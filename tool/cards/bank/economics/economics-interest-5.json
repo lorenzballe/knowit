@@ -38,5 +38,6 @@
   "source": "FCA, high-cost short-term credit price cap, 2015",
   "source_kind": "primary_document",
   "reference": "Financial Conduct Authority, PS14/16: Detailed rules for the price cap on high-cost short-term credit, 2014",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

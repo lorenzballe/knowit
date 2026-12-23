@@ -36,5 +36,6 @@
   "figure": "none",
   "source": "Declaration of Helsinki, contested since 2000",
   "source_kind": "primary_document",
-  "reference": "World Medical Association, Declaration of Helsinki, 2013 revision"
+  "reference": "World Medical Association, Declaration of Helsinki, 2013 revision",
+  "disabled": true
 }

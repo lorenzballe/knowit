@@ -39,5 +39,6 @@
   "source": "Policyholder Pulse, Red Sea premiums, 2024",
   "source_kind": "news_archive",
   "reference": "https://www.policyholderpulse.com/red-sea-transit-insurance-premiums-coverage-exclusions/",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

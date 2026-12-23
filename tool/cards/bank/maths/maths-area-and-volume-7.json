@@ -36,5 +36,6 @@
   "source": "Euclid, Elements, Book XII, Proposition 12",
   "source_kind": "book",
   "reference": "https://mathcs.clarku.edu/~djoyce/java/elements/bookXII/propXII12.html",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "pick": 2
 }

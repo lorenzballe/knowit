@@ -59,5 +59,6 @@
   "source": "SwRI, Lucy mission, Main Belt density",
   "source_kind": "institution",
   "reference": "Southwest Research Institute, Lucy mission, The Density of the Asteroid Belt (average distance between objects about 965,600 km): https://lucy.swri.edu/MainBeltDensity.html",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "pick": 2
 }

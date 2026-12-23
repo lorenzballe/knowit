@@ -35,5 +35,6 @@
   "source": "USB-IF, USB Power Delivery Specification, 2021",
   "source_kind": "standard",
   "reference": "USB Implementers Forum, USB Power Delivery Specification, Revision 3.1, 2021",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

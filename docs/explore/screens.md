@@ -200,7 +200,7 @@ and confirmation. An expert with fewer than two cards is not shown.
 
 ```json
 {"id": "experts", "block": "expert", "experts": ["statistician", "historian",
-  {"id": "doctor", "source": {"ids": ["medicine-symptoms-7", "medicine-resistance-7"]}}]}
+  {"id": "doctor", "source": {"ids": ["medicine-symptoms-7", "medicine-blood-tests-2"]}}]}
 ```
 
 ### `connect-dots` — Connect the dots (140c)
@@ -346,7 +346,7 @@ card twice. A part that names its cards shows those.
 | `edition-end` | `title`, `subtitle`. |
 
 ```json
-{"id": "lead", "block": "front-lead", "source": {"ids": ["space-expansion-8"]}}
+{"id": "lead", "block": "front-lead", "source": {"ids": ["space-asteroid-risk-2"]}}
 ```
 
 ## Whole screens

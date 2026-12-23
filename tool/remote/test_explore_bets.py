@@ -23,9 +23,9 @@ SHARE_TYPED = "art-detection-9"        # range, day, bigger, closer
 SHARE_PICK = "art-who-gets-in-museums-1"  # stake, bigger, closer
 AMOUNTS_PICK = "art-motives-2"         # stake
 ODDS_PICK = "language-spin-2"          # stake, magnitude
-ESTIMATE = "art-marble-3"              # magnitude
+ESTIMATE = "economics-container-ships-9"              # magnitude
 STEPPED = "art-art-and-money-3"        # number
-WORDS_PICK = "art-abstraction-1"       # nothing: its options are words
+WORDS_PICK = "art-street-art-1"       # nothing: its options are words
 READ = "art-abstraction-4"             # nothing: no question to answer
 
 

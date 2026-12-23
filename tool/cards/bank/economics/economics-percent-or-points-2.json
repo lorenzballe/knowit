@@ -38,5 +38,6 @@
   "source": "Tax-inclusive price arithmetic",
   "source_kind": "arithmetic",
   "reference": "Blastland & Dilnot, The Tiger That Isn't: Seeing Through a World of Numbers, Profile Books, 2007",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

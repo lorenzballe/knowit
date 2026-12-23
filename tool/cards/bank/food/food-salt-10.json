@@ -59,5 +59,6 @@
   "source": "WHO guideline on sodium intake, 2012",
   "source_kind": "institution",
   "reference": "World Health Organization, Guideline: Sodium intake for adults and children, WHO, 2012",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -9,6 +9,7 @@
   "question": "Worldwide, which kills the most people each year: terrorism, murder, suicide or road crashes?",
   "answer": "Road crashes, about 1.2 million a year, then suicide at about 727,000. Fear follows what is reported: a terror attack fills the news for days, a suicide almost never makes it. Yet suicide kills about one and a half times as many people as murder, and terrorism kills under 2% as many as murder.",
   "move": "Before fearing a danger, compare it with the dull ones beside it.",
+  "ask": "Which danger do I fear most, and how many people does it kill in a year?",
   "keywords": [
     "suicide",
     "homicide",
@@ -26,11 +27,6 @@
   "mature": false,
   "language": "en",
   "figure": "bars",
-  "source": "WHO, UNODC and Global Terrorism Index",
-  "source_kind": "statistics",
-  "reference": "WHO (2023) Global status report on road safety 2023; WHO (2025) Suicide worldwide in 2021; UNODC (2023) Global Study on Homicide; Institute for Economics & Peace (2024) Global Terrorism Index",
-  "written": "2026-10-07",
-  "ask": "Which danger do I fear most, and how many people does it kill in a year?",
   "scene": {
     "type": "rank",
     "quantity": "Deaths a year, thousands",
@@ -58,5 +54,10 @@
         "note": "About 727,000: one and a half times murder, and rarely in the news."
       }
     ]
-  }
+  },
+  "source": "WHO, UNODC and Global Terrorism Index",
+  "source_kind": "statistics",
+  "reference": "WHO (2023) Global status report on road safety 2023; WHO (2025) Suicide worldwide in 2021; UNODC (2023) Global Study on Homicide; Institute for Economics & Peace (2024) Global Terrorism Index",
+  "written": "2026-10-07",
+  "pick": 2
 }

@@ -40,5 +40,6 @@
   "source": "Moore et al., Cochrane overview, 2015",
   "source_kind": "paper",
   "reference": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008659.pub3/full",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

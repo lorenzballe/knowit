@@ -36,5 +36,6 @@
   "source": "Décret n° 93-1074, Légifrance, 1993",
   "source_kind": "primary_document",
   "reference": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000727617/",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

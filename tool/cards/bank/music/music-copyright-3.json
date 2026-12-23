@@ -38,5 +38,6 @@
   "source": "EU Directive 2006/116/EC on copyright term",
   "source_kind": "primary_document",
   "reference": "Directive 2006/116/EC of the European Parliament and of the Council on the term of protection of copyright and certain related rights, 2006",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

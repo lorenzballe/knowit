@@ -21,7 +21,7 @@
             "ids": [
               "economics-who-pays-3",
               "economics-subscriptions-10",
-              "economics-education-3",
+              "economics-averages-that-mislead-3",
               "economics-charm-prices-7"
             ]
           }
@@ -44,7 +44,7 @@
               "medicine-symptoms-7",
               "medicine-shared-decisions-4",
               "science-cold-myths-1",
-              "medicine-resistance-7"
+              "medicine-blood-tests-2"
             ]
           }
         },
@@ -53,7 +53,7 @@
           "source": {
             "ids": [
               "technology-training-9",
-              "space-expansion-8",
+              "space-asteroid-risk-2",
               "nature-deep-sea-8",
               "science-experiments-3"
             ]

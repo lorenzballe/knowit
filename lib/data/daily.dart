@@ -293,7 +293,7 @@ Deal dealDay({
   Place? home,
 
   /// Which of the reader's days this is, 0 for the first: in their first
-  /// week the day leans hard to the cards with a drawing ([drawnWeights]).
+  /// week the day leans hardest to the best cards ([cardWeights]).
   int? day,
 }) {
   final int asks = asksInADay(count);

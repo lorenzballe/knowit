@@ -60,5 +60,6 @@
   "source": "Glasspool & Gastaldo, GSA, 2022; Lyons et al., 2014",
   "source_kind": "institution",
   "reference": "https://www.geosociety.org/GSA/News/pr/2022/22-34.aspx",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

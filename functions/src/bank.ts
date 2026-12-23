@@ -38,6 +38,8 @@ export interface Card {
   shelf_life?: string;
   builds_on?: string[];
   disabled?: boolean;
+  /** How good the card is: 2 the best, 1 good, absent for any other (tool/cards/schema.json). */
+  pick?: number;
   /** The day a person or the re-check last confirmed the card against its source: reports from before it are answered. */
   checked?: string;
   /** Where the card belongs, for a card about a place: dealt only to readers who live there (place.ts). */

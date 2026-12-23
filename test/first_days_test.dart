@@ -10,7 +10,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/daily.dart';
-import 'package:astuto/data/drawn_ranks.dart';
 import 'package:astuto/data/first_days.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
@@ -553,7 +552,10 @@ void main() {
         final Set<String> subjects = {
           for (final key in _subjectsOf(e.value.mix)) ?kTopics[key]?.name,
         };
-        final Set<String> ranked = {...kStrongDrawings, ...kFairDrawings};
+        final Set<String> ranked = {
+          for (final Pill p in PillBank.cards)
+            if (p.pick > 0 && p.hasPage) p.id,
+        };
         // The opening read first, as a reader does.
         final Set<String> read = {};
         for (var day = 0; day < kOpeningDays; day++) {
@@ -641,7 +643,7 @@ void main() {
       final Deal deal = _weekDay(_choices['skipped']!, day: 3, read: read)!;
       final List<Pill> drawn = [
         for (final p in deal.cards)
-          if (kStrongDrawings.contains(p.id)) p,
+          if (p.pick == 2 && p.hasPage) p,
       ];
       expect(drawn, hasLength(greaterThanOrEqualTo(firstWeekDrawnOn(3))));
     });

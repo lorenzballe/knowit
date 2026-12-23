@@ -31,5 +31,6 @@
   "figure": "none",
   "source": "CIE colorimetry, metamerism",
   "source_kind": "reference_work",
-  "reference": "Wyszecki & Stiles, Color Science: Concepts and Methods, Quantitative Data and Formulae, Wiley, 1982"
+  "reference": "Wyszecki & Stiles, Color Science: Concepts and Methods, Quantitative Data and Formulae, Wiley, 1982",
+  "pick": 2
 }

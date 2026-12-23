@@ -30,5 +30,6 @@
   "source": "USGS Mineral Commodity Summaries, 2024",
   "source_kind": "institution",
   "reference": "US Geological Survey, Mineral Commodity Summaries 2024: Zirconium and Hafnium, 2024",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

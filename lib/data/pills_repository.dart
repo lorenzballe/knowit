@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../remote/knobs.dart';
 import 'pill_bank.dart';
 import 'topics.dart';
 
@@ -39,42 +40,75 @@ const int kPillsPerDay = 5;
 /// to open the app before coffee.
 const double kAskShare = 0.4;
 
-/// What a card with a drawing — its face a page made with the card kit, to
-/// be played — weighs against one of words alone of its subject, every
-/// day. Those are the app at its best, and dealt as often as the rest only
-/// one day in two held one. As the server deals (functions/src/deal.ts).
-const double kDrawnWeight = 2;
+/// What one of the bank's best cards ([Pill.pick] 2) weighs against any
+/// other of its subject, every day (`deal.best`). A subject of 250 cards
+/// with 25 of the best deals one of them more than one time in two. The
+/// server deals by the same weights (functions/src/deal.ts).
+const RemoteNumber kBestWeight = RemoteNumber(
+  'deal.best',
+  fallback: 12,
+  min: 1,
+  max: 60,
+);
+
+/// What a good one ([Pill.pick] 1) weighs (`deal.good`).
+const RemoteNumber kGoodWeight = RemoteNumber(
+  'deal.good',
+  fallback: 6,
+  min: 1,
+  max: 60,
+);
+
+/// How many times more a picked card with a drawing weighs, past the first
+/// week, than a picked one of words alone (`deal.drawn`): the second week
+/// used to lose the drawings all at once.
+const RemoteNumber kDrawnWeight = RemoteNumber(
+  'deal.drawn',
+  fallback: 3,
+  min: 1,
+  max: 10,
+);
 
 /// The reader's first days, counted by the days finished before them: the
 /// first impression.
 const int kShowcaseDays = 7;
 
-/// What a drawn card weighs in the reader's first [kShowcaseDays] instead:
-/// enough for about three of the five to be drawn where the mix has them.
-/// Dealt as on any other day, two readers in five met no drawing at all on
-/// their first morning.
-const double kShowcaseWeight = 8;
+/// How many times more a picked card weighs in the reader's first
+/// [kShowcaseDays]: one of words alone, and one with a drawing, the app at
+/// its best.
+const double kShowcaseWords = 2;
+const double kShowcaseDrawn = 6;
 
-/// What each of [cards] weighs for being drawn or not on the reader's [day]
-/// (0 for their first), in a race among those cards: a drawn card
-/// [kDrawnWeight] times one of words alone of its subject, [kShowcaseWeight]
-/// times in the first week — with the subject's cards together weighing
-/// what they did, so the drawing is preferred inside a subject and the mix
-/// stays the reader's. A subject with more drawings is not dealt more for
-/// having them. Null [day] is a day past the first week.
-double Function(Pill) drawnWeights(List<Pill> cards, int? day) {
-  final double boost = (day ?? kShowcaseDays) < kShowcaseDays
-      ? kShowcaseWeight
-      : kDrawnWeight;
-  final Map<String, (int, int)> counts = {};
+/// What each of [cards] weighs for how good it is ([Pill.pick]) on the
+/// reader's [day] (0 for their first), in a race among those cards: the
+/// best [kBestWeight] times any other of its subject, the good
+/// [kGoodWeight] times, and more in the first week, the drawn ones most —
+/// with the subject's cards together weighing what they did, so the good
+/// ones come first inside a subject and the mix stays the reader's. A
+/// subject with more good cards is not dealt more for having them. A
+/// drawing nobody picked weighs nothing by itself: an ugly one is no better
+/// than words.
+/// Null [day] is a day past the first week.
+double Function(Pill) cardWeights(List<Pill> cards, int? day) {
+  final bool early = (day ?? kShowcaseDays) < kShowcaseDays;
+  final int best = kBestWeight.value;
+  final int good = kGoodWeight.value;
+  final int drawn = kDrawnWeight.value;
+  double raw(Pill c) {
+    if (c.pick <= 0) return 1;
+    final double w = (c.pick >= 2 ? best : good).toDouble();
+    if (early) return w * (c.hasPage ? kShowcaseDrawn : kShowcaseWords);
+    return c.hasPage ? w * drawn : w;
+  }
+
+  final Map<String, (int, double)> sums = {};
   for (final Pill c in cards) {
-    final (int all, int drawn) = counts[c.topic] ?? (0, 0);
-    counts[c.topic] = (all + 1, drawn + (c.hasPage ? 1 : 0));
+    final (int n, double w) = sums[c.topic] ?? (0, 0);
+    sums[c.topic] = (n + 1, w + raw(c));
   }
   return (Pill c) {
-    final (int all, int drawn) = counts[c.topic] ?? (0, 0);
-    final double share = all > 0 ? drawn / all : 0;
-    return (c.hasPage ? boost : 1) / (share * boost + 1 - share);
+    final (int n, double w) = sums[c.topic] ?? (0, 0);
+    return w > 0 ? raw(c) * n / w : raw(c);
   };
 }
 
@@ -137,7 +171,7 @@ List<Pill> pillsForDate(
   int debatesDealt = 0,
 
   /// Which of the reader's days this is, 0 for the first: a drawn card
-  /// weighs most in their first week ([drawnWeights]).
+  /// weighs most in their first week ([cardWeights]).
   int? day,
 }) {
   final seed = date.year * 10000 + date.month * 100 + date.day;
@@ -385,7 +419,7 @@ List<Pill> pillsAtRandom(
   for (final p in pool) {
     tierCards[tierOf(p)].add(p);
   }
-  final drawing = [for (final cards in tierCards) drawnWeights(cards, day)];
+  final drawing = [for (final cards in tierCards) cardWeights(cards, day)];
   final tiers = List.generate(8, (_) => <(double, Pill)>[]);
   for (final p in pool) {
     final double w =
@@ -583,7 +617,7 @@ List<Pill> _weightedOrder(
   int? day,
 }) {
   if (pills.isEmpty) return pills;
-  final double Function(Pill) drawing = drawnWeights(pills, day);
+  final double Function(Pill) drawing = cardWeights(pills, day);
   final keyed = <(double, Pill)>[];
   for (final pill in pills) {
     final w =
@@ -675,6 +709,8 @@ List<Pill> pickedPills({
       ? List<Pill>.from(PillBank.cards)
       : PillBank.cards.where((p) => p.topic == topic).toList();
 
+  // The cards judged best come before the good, and those before the rest;
+  // inside each, the hardest first.
   int rank(Pill p) => switch (p.difficulty) {
     Difficulty.hard => 0,
     Difficulty.medium => 1,
@@ -688,7 +724,7 @@ List<Pill> pickedPills({
     for (final p in pool)
       (
         pill: p,
-        rank: rank(p),
+        rank: rank(p) - 3 * p.pick,
         asking: p.asksSomething ? 0 : 1,
         key: _keyed('$seed${p.id}'),
       ),
@@ -717,6 +753,8 @@ List<Pill> pickedPills({
 List<Pill> askingPills({required String seed, required int count}) {
   final pool = PillBank.cards.where((p) => p.isGraded).toList()
     ..sort((a, b) {
+      final int byPick = b.pick.compareTo(a.pick);
+      if (byPick != 0) return byPick;
       final int byKey = _keyed('$seed${a.id}')
           .compareTo(_keyed('$seed${b.id}'));
       // Two ids can share a key; their own order settles it, on the phone

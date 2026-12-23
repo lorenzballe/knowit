@@ -30,5 +30,6 @@
   "source": "Post & Parcel",
   "source_kind": "news_archive",
   "reference": "https://postandparcel.info/6311/news/change-of-consignia-name-to-royal-mail-could-cost-gbp-1m/",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

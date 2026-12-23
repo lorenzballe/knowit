@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "reflection",
   "question": "Russia looks bigger than Africa. Laid on Africa at true size, how big?",
-  "answer": "Russia is smaller than Africa, though it looks bigger. Mercator draws land bigger the farther it lies from the equator. Russia lies far north, so it swells; Africa straddles the equator and stays close to true.",
+  "answer": "Russia is smaller than Africa, though it looks bigger. The map stretches land the farther it lies from the equator. Russia is far north, so it swells; Africa stays close to true.",
   "move": "On a Mercator map, distance from the equator buys size: compare countries only at the same latitude.",
   "keywords": [
     "russia",
@@ -33,5 +33,6 @@
   },
   "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
   "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=71s",
-  "written": "2026-11-07"
+  "written": "2026-11-07",
+  "pick": 2
 }

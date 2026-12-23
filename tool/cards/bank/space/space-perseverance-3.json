@@ -42,5 +42,6 @@
   "source": "NASA JPL, MOXIE mission results, 2023",
   "source_kind": "institution",
   "reference": "NASA Jet Propulsion Laboratory, NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission, 2023",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

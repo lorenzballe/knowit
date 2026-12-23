@@ -38,5 +38,6 @@
   "source": "Bank of England, Annual Report 2024",
   "source_kind": "institution",
   "reference": "Bank of England, Annual Report and Accounts, 1 March 2023 to 29 February 2024, Issue Department accounts, 2024",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

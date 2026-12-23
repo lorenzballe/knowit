@@ -39,5 +39,6 @@
   "source": "WHO, Monitoring vaccine wastage, 2005",
   "source_kind": "institution",
   "reference": "World Health Organization, Monitoring vaccine wastage at country level: guidelines for programme managers, WHO/V&B/03.18 Rev.1, 2005",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

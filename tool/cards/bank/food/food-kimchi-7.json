@@ -30,5 +30,6 @@
   "source": "ISO 24220:2020, Pao cai specification",
   "source_kind": "standard",
   "reference": "ISO 24220:2020, Pao cai (salted fermented vegetables) — Specification and test methods, International Organization for Standardization, 2020",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

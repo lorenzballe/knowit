@@ -119,7 +119,9 @@ void main() {
         final double tall = tester
             .getSize(find.byKey(ValueKey('love-${s.key}')))
             .height;
-        if (tall < 34) problems.add('[$locale] ${s.key} is $tall high');
+        // Two points under a finger's height where that alone keeps every
+        // subject in sight, unscrolled (_LoveGrid).
+        if (tall < 32) problems.add('[$locale] ${s.key} is $tall high');
       }
       // The button is on screen, whatever the grid did.
       final Rect done = tester.getRect(

@@ -926,6 +926,13 @@ class Pill {
   /// Sex, drugs, violence, gambling or death in detail.
   final bool mature;
 
+  /// How good the card is against the owner's bar, from the pass that
+  /// judged every card in the bank (docs/cards/ESEMPI.md): 2 the best, fit
+  /// for a first day, 1 good, 0 any other. A picked card is dealt sooner
+  /// inside its subject (cardWeights, lib/data/pills_repository.dart). It
+  /// travels with the bank, so a card can be raised or lowered with no build.
+  final int pick;
+
   /// The language the card is written in.
   final String language;
 
@@ -1017,6 +1024,7 @@ class Pill {
     this.abstraction = '',
     this.shelfLife = '',
     this.mature = false,
+    this.pick = 0,
     this.language = 'en',
     this.buildsOn = const [],
     this.figure = '',
@@ -1086,6 +1094,7 @@ class Pill {
         abstraction: abstraction,
         shelfLife: shelfLife,
         mature: mature,
+        pick: pick,
         language: language,
         buildsOn: buildsOn,
         figure: figure,

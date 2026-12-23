@@ -31,5 +31,6 @@
   "figure": "none",
   "source": "US Geological Survey, helium commodity summaries",
   "source_kind": "statistics",
-  "reference": "US Geological Survey, Mineral Commodity Summaries: Helium, 2024"
+  "reference": "US Geological Survey, Mineral Commodity Summaries: Helium, 2024",
+  "pick": 2
 }

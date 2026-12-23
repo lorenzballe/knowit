@@ -35,5 +35,6 @@
   "source": "IBM, z/Architecture Principles of Operation",
   "source_kind": "company",
   "reference": "IBM, z/Architecture Principles of Operation, SA22-7832, 2022",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

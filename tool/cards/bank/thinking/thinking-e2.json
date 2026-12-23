@@ -36,5 +36,6 @@
   "figure": "none",
   "source": "Standard brick dimensions and coursing",
   "source_kind": "arithmetic",
-  "reference": "BS 3921:1985, Specification for clay bricks"
+  "reference": "BS 3921:1985, Specification for clay bricks",
+  "disabled": true
 }

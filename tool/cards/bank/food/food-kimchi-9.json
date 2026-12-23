@@ -36,5 +36,6 @@
   "source": "IARC Monographs, Volume 56, 1993",
   "source_kind": "institution",
   "reference": "IARC Monographs on the Evaluation of Carcinogenic Risks to Humans, Volume 56: Some Naturally Occurring Substances, International Agency for Research on Cancer, 1993",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

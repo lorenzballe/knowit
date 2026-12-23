@@ -29,5 +29,6 @@
   "source": "Guinness World Records",
   "source_kind": "reference_work",
   "reference": "https://www.guinnessworldrecords.com/world-records/209723-most-siblings-born-on-leap-day",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

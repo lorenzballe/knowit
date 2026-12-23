@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612231849,
- "built": "2026-12-23T18:49:35Z",
+ "version": 202612232012,
+ "built": "2026-12-23T20:12:37Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -48,7 +48,8 @@ const String kEmbeddedBank = r'''
    "source": "Ringbom, The Sounding Cosmos, 1970",
    "source_kind": "book",
    "reference": "Sixten Ringbom, The Sounding Cosmos: A Study in the Spiritualism of Kandinsky and the Genesis of Abstract Painting, Åbo Akademi, 1970, https://openlibrary.org/works/OL1422684W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-abstraction-2",
@@ -127,7 +128,8 @@ const String kEmbeddedBank = r'''
    "source": "Barnett, Kandinsky Watercolours, 1992",
    "source_kind": "reference_work",
    "reference": "Vivian Endicott Barnett, Kandinsky Watercolours: Catalogue Raisonné, Volume One 1900-1921, Sotheby's Publications, 1992",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-abstraction-4",
@@ -194,7 +196,8 @@ const String kEmbeddedBank = r'''
    "source": "Kunstsammlung Nordrhein-Westfalen, 2022",
    "source_kind": "institution",
    "reference": "Kunstsammlung Nordrhein-Westfalen, Düsseldorf, announcement on Mondrian's New York City I, October 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "art-abstraction-6",
@@ -392,7 +395,8 @@ const String kEmbeddedBank = r'''
    "source": "Saunders, Who Paid the Piper?, 1999",
    "source_kind": "book",
    "reference": "Frances Stonor Saunders, Who Paid the Piper? The CIA and the Cultural Cold War, Granta, 1999, https://openlibrary.org/works/OL548260W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-art-and-money-1",
@@ -432,7 +436,8 @@ const String kEmbeddedBank = r'''
    "source": "Korteweg et al., Review of Financial Studies, 2016",
    "source_kind": "paper",
    "reference": "Arthur Korteweg, Roman Kräussl & Patrick Verwijmeren, Does it pay to invest in art? A selection-corrected returns perspective, Review of Financial Studies, 2016, doi:10.1093/rfs/hhv062",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-art-and-money-2",
@@ -465,7 +470,8 @@ const String kEmbeddedBank = r'''
    "source": "EU Fifth Anti-Money Laundering Directive, 2018",
    "source_kind": "primary_document",
    "reference": "Directive (EU) 2018/843 of the European Parliament and of the Council (Fifth Anti-Money Laundering Directive), 2018",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-art-and-money-3",
@@ -998,7 +1004,8 @@ const String kEmbeddedBank = r'''
    "source": "Mattusch, Classical Bronzes, 1996",
    "source_kind": "book",
    "reference": "Carol C. Mattusch, Classical Bronzes: The Art and Craft of Greek and Roman Statuary, Cornell University Press, 1996, https://openlibrary.org/works/OL2637532W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-bronze-2",
@@ -1083,7 +1090,8 @@ const String kEmbeddedBank = r'''
    "source": "Skowronek et al., PLOS ONE, 2023",
    "source_kind": "paper",
    "reference": "doi:10.1371/journal.pone.0283415",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-bronze-4",
@@ -1272,7 +1280,8 @@ const String kEmbeddedBank = r'''
    "source": "Bagley, Shang Ritual Bronzes, 1987",
    "source_kind": "book",
    "reference": "Robert W. Bagley, Shang Ritual Bronzes in the Arthur M. Sackler Collections, Harvard University Press, 1987, https://openlibrary.org/works/OL5286766W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-bronze-9",
@@ -1313,7 +1322,8 @@ const String kEmbeddedBank = r'''
    "source": "Calcagnile et al., Nucl. Instrum. Methods B, 2019",
    "source_kind": "paper",
    "reference": "Calcagnile, Quarta, D'Elia et al., Solving an historical puzzle: Radiocarbon dating the Capitoline she wolf, Nuclear Instruments and Methods in Physics Research B, 2019, doi:10.1016/j.nimb.2019.01.008",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-bronze-10",
@@ -1466,7 +1476,8 @@ const String kEmbeddedBank = r'''
    "source": "Barron, Degenerate Art, 1991",
    "source_kind": "book",
    "reference": "Stephanie Barron (ed.), Degenerate Art: The Fate of the Avant-Garde in Nazi Germany, Los Angeles County Museum of Art, 1991, https://openlibrary.org/works/OL31282784W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-colour-and-mood-1",
@@ -1539,7 +1550,8 @@ const String kEmbeddedBank = r'''
    "source": "Chevreul, On Simultaneous Contrast of Colours, 1839",
    "source_kind": "book",
    "reference": "Michel-Eugène Chevreul, The Principles of Harmony and Contrast of Colors (1839), ed. Faber Birren, Reinhold, 1967, https://openlibrary.org/works/OL12380733W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-colour-and-mood-3",
@@ -1579,7 +1591,8 @@ const String kEmbeddedBank = r'''
    "source": "GfK Bluemoon, plain packaging research, 2011",
    "source_kind": "institution",
    "reference": "GfK Bluemoon, Market Research to Determine Effective Plain Packaging of Tobacco Products, report for the Australian Department of Health and Ageing, 2011",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-composition-1",
@@ -1980,7 +1993,8 @@ const String kEmbeddedBank = r'''
    "source": "Henderson, The Fourth Dimension, 1983",
    "source_kind": "book",
    "reference": "Linda Dalrymple Henderson, The Fourth Dimension and Non-Euclidean Geometry in Modern Art, Princeton University Press, 1983, https://openlibrary.org/works/OL2731890W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-cubism-9",
@@ -2021,7 +2035,8 @@ const String kEmbeddedBank = r'''
    "source": "Danchev, Georges Braque: A Life, 2005",
    "source_kind": "book",
    "reference": "Alex Danchev, Georges Braque: A Life, Hamish Hamilton, 2005, https://openlibrary.org/works/OL2665485W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-cubism-10",
@@ -2062,7 +2077,8 @@ const String kEmbeddedBank = r'''
    "source": "Doran, Conversations with Cézanne, 2001",
    "source_kind": "book",
    "reference": "Michael Doran (ed.), Conversations with Cézanne, University of California Press, 2001",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-darkroom-1",
@@ -2102,7 +2118,8 @@ const String kEmbeddedBank = r'''
    "source": "Langford, Basic Photography, 2010",
    "source_kind": "book",
    "reference": "Michael Langford, Anna Fox & Richard Sawdon Smith, Langford's Basic Photography, 9th edition, Focal Press, 2010, https://openlibrary.org/works/OL19811734W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-darkroom-2",
@@ -2179,7 +2196,8 @@ const String kEmbeddedBank = r'''
    "source": "Adams, The Negative, 1981",
    "source_kind": "book",
    "reference": "Ansel Adams, The Negative, New York Graphic Society, 1981, https://openlibrary.org/works/OL79155W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-darkroom-4",
@@ -2281,7 +2299,8 @@ const String kEmbeddedBank = r'''
    "source": "Hurter & Driffield, Photographic Researches, 1920",
    "source_kind": "book",
    "reference": "W. B. Ferguson (ed), The Photographic Researches of Ferdinand Hurter & Vero C. Driffield, Royal Photographic Society, 1920",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-darkroom-7",
@@ -2439,7 +2458,8 @@ const String kEmbeddedBank = r'''
    "source": "Schwarzschild, Astrophysical Journal, 1900",
    "source_kind": "paper",
    "reference": "Karl Schwarzschild, On the deviations from the law of reciprocity for bromide of silver gelatine, Astrophysical Journal, 1900, doi:10.1086/140669",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-detection-1",
@@ -3507,7 +3527,8 @@ const String kEmbeddedBank = r'''
    "source": "Tiggemann et al., Body Image, 2013",
    "source_kind": "paper",
    "reference": "Marika Tiggemann et al., Disclaimer labels on fashion magazine advertisements: effects on social comparison and body dissatisfaction, Body Image, 2013, doi:10.1016/j.bodyim.2012.08.001",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-edited-photos-2",
@@ -3814,7 +3835,8 @@ const String kEmbeddedBank = r'''
    "source": "Langlois & Roggman, Psychological Science, 1990",
    "source_kind": "paper",
    "reference": "Judith H. Langlois & Lori A. Roggman, Attractive faces are only average, Psychological Science, 1990, doi:10.1111/j.1467-9280.1990.tb00079.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-faces-3",
@@ -3847,7 +3869,8 @@ const String kEmbeddedBank = r'''
    "source": "Kotchemidova, Critical Studies in Media Communication, 2005",
    "source_kind": "paper",
    "reference": "Christina Kotchemidova, Why we say cheese: producing the smile in snapshot photography, Critical Studies in Media Communication, 2005, doi:10.1080/0739318042000331853",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-fakes-today-1",
@@ -4479,7 +4502,8 @@ const String kEmbeddedBank = r'''
    "source": "Kingslake, A History of the Photographic Lens, 1989",
    "source_kind": "book",
    "reference": "Rudolf Kingslake, A History of the Photographic Lens, Academic Press, 1989, https://openlibrary.org/works/OL4284288W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-first-photos-4",
@@ -4557,7 +4581,8 @@ const String kEmbeddedBank = r'''
    "source": "Heritage, the tartan ribbon, 2023",
    "source_kind": "paper",
    "reference": "doi:10.3390/heritage6020054",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-first-photos-6",
@@ -4632,7 +4657,8 @@ const String kEmbeddedBank = r'''
    "source": "Barger & White, The Daguerreotype, 1991",
    "source_kind": "book",
    "reference": "M. Susan Barger & William B. White, The Daguerreotype: Nineteenth-Century Technology and Modern Science, Smithsonian Institution Press, 1991, https://openlibrary.org/works/OL4471415W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-first-photos-8",
@@ -4947,7 +4973,8 @@ const String kEmbeddedBank = r'''
    "source": "King, Brunelleschi's Dome, 2000",
    "source_kind": "book",
    "reference": "Ross King, Brunelleschi's Dome: The Story of the Great Cathedral in Florence, Chatto & Windus, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 1
   },
   {
    "id": "art-florence-6",
@@ -5068,7 +5095,8 @@ const String kEmbeddedBank = r'''
    "source": "Krautheimer, Lorenzo Ghiberti, 1956",
    "source_kind": "book",
    "reference": "Richard Krautheimer, Lorenzo Ghiberti, Princeton University Press, 1956, https://openlibrary.org/works/OL4528767W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-florence-9",
@@ -5208,7 +5236,8 @@ const String kEmbeddedBank = r'''
    "source": "Scotti, Vanished Smile, 2009",
    "source_kind": "book",
    "reference": "R. A. Scotti, Vanished Smile: The Mysterious Theft of Mona Lisa, Knopf, 2009, https://openlibrary.org/works/OL4651805W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-hype-in-art-3",
@@ -5397,7 +5426,8 @@ const String kEmbeddedBank = r'''
    "source": "Tucker, Claude Monet: Life and Art, 1995",
    "source_kind": "book",
    "reference": "Paul Hayes Tucker, Claude Monet: Life and Art, Yale University Press, 1995, https://openlibrary.org/works/OL3515557W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-light-2",
@@ -5990,7 +6020,8 @@ const String kEmbeddedBank = r'''
    "source": "Galleria dell'Accademia di Firenze",
    "source_kind": "institution",
    "reference": "https://www.galleriaaccademiafirenze.it/en/artworks/david-michelangelo/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-marble-4",
@@ -6752,7 +6783,8 @@ const String kEmbeddedBank = r'''
    "source": "Charney, The Art of Forgery, 2015",
    "source_kind": "book",
    "reference": "Noah Charney, The Art of Forgery: The Minds, Motives and Methods of Master Forgers, Phaidon, 2015, https://openlibrary.org/works/OL17900922W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-motives-10",
@@ -6973,7 +7005,8 @@ const String kEmbeddedBank = r'''
    "source": "McCouat, Journal of Art in Society, 2013",
    "source_kind": "paper",
    "reference": "Philip McCouat, The Life and Death of Mummy Brown, Journal of Art in Society, 2013",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-mummy-brown-6",
@@ -7048,7 +7081,8 @@ const String kEmbeddedBank = r'''
    "source": "Eastaugh et al., Pigment Compendium, 2004",
    "source_kind": "reference_work",
    "reference": "Nicholas Eastaugh, Valentine Walsh, Tracey Chaplin and Ruth Siddall, Pigment Compendium: A Dictionary of Historical Pigments, Elsevier Butterworth-Heinemann, 2004",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-mummy-brown-8",
@@ -7222,7 +7256,8 @@ const String kEmbeddedBank = r'''
    "source": "British Museum, collection overview",
    "source_kind": "institution",
    "reference": "https://www.britishmuseum.org/collection",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-museums-2",
@@ -7590,7 +7625,8 @@ const String kEmbeddedBank = r'''
    "source": "Gombrich, The Early Medici as Patrons",
    "source_kind": "book",
    "reference": "E. H. Gombrich, The Early Medici as Patrons of Art, in Norm and Form, Phaidon, 1966",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-patrons-3",
@@ -7784,7 +7820,8 @@ const String kEmbeddedBank = r'''
    "source": "Hibbard, Michelangelo, 1974",
    "source_kind": "book",
    "reference": "Howard Hibbard, Michelangelo, Harper & Row, 1974",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-patrons-8",
@@ -7859,7 +7896,8 @@ const String kEmbeddedBank = r'''
    "source": "Ramsden, The Letters of Michelangelo, 1963",
    "source_kind": "primary_document",
    "reference": "E. H. Ramsden (trans. and ed.), The Letters of Michelangelo, 2 vols, Peter Owen, 1963",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-patrons-10",
@@ -8040,7 +8078,8 @@ const String kEmbeddedBank = r'''
    "source": "Field, Piero della Francesca, 2005",
    "source_kind": "book",
    "reference": "J. V. Field, Piero della Francesca: A Mathematician's Art, Yale University Press, 2005, https://openlibrary.org/works/OL680526W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-perspective-5",
@@ -8736,7 +8775,8 @@ const String kEmbeddedBank = r'''
    "source": "Waldman, Roy Lichtenstein, Guggenheim, 1993",
    "source_kind": "book",
    "reference": "Diane Waldman, Roy Lichtenstein, Solomon R. Guggenheim Museum, 1993, https://openlibrary.org/works/OL732004W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-pop-4",
@@ -9377,7 +9417,8 @@ const String kEmbeddedBank = r'''
    "source": "Haskell & Penny, Taste and the Antique, 1981",
    "source_kind": "book",
    "reference": "Francis Haskell & Nicholas Penny, Taste and the Antique: The Lure of Classical Sculpture 1500–1900, Yale University Press, 1981, https://openlibrary.org/works/OL4313252W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-public-statues-2",
@@ -9443,7 +9484,8 @@ const String kEmbeddedBank = r'''
    "source": "Baboian et al., Statue of Liberty Restoration, 1990",
    "source_kind": "book",
    "reference": "Robert Baboian, E. L. Bellante & E. Blaine Cliver (eds), The Statue of Liberty Restoration, National Association of Corrosion Engineers, 1990, https://openlibrary.org/works/OL18863370W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-rare-colours-1",
@@ -9487,7 +9529,8 @@ const String kEmbeddedBank = r'''
    "source": "Friedländer, Ber. Dtsch. Chem. Ges., 1909",
    "source_kind": "paper",
    "reference": "Paul Friedländer, Über den Farbstoff des antiken Purpurs aus Murex brandaris, Berichte der Deutschen Chemischen Gesellschaft, 1909, doi:10.1002/cber.190904201122",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "art-rare-colours-2",
@@ -9637,10 +9680,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Smith & Smith, 2001; Roberts, 2013",
-   "source_kind": "institution",
-   "reference": "Smith & Smith, Spending Time on Art, Empirical Studies of the Arts 19(2), 2001, doi:10.2190/5MQM-59JH-X21R-JN5J; Roberts, The Power of Patience, Harvard Magazine, 2013",
-   "written": "2026-10-06",
    "scene": {
     "type": "hold",
     "what": "One look at a painting, the Met",
@@ -9655,7 +9694,12 @@ const String kEmbeddedBank = r'''
       "seconds": 10
      }
     ]
-   }
+   },
+   "source": "Smith & Smith, 2001; Roberts, 2013",
+   "source_kind": "institution",
+   "reference": "Smith & Smith, Spending Time on Art, Empirical Studies of the Arts 19(2), 2001, doi:10.2190/5MQM-59JH-X21R-JN5J; Roberts, The Power of Patience, Harvard Magazine, 2013",
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "art-seeing-for-yourself-3",
@@ -9694,7 +9738,8 @@ const String kEmbeddedBank = r'''
    "source": "Henkel, Psychological Science, 2014",
    "source_kind": "paper",
    "reference": "Linda A. Henkel, Point-and-shoot memories: the influence of taking photos on memory for a museum tour, Psychological Science, 2014, doi:10.1177/0956797613504438",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-stolen-art-1",
@@ -9862,7 +9907,8 @@ const String kEmbeddedBank = r'''
    "source": "Sotheby's London, October 2021 sale",
    "source_kind": "company",
    "reference": "Sotheby's London, Contemporary Art Evening Auction, 14 October 2021, Banksy, Love is in the Bin",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-street-art-2",
@@ -10051,7 +10097,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall, Dictionary of Subjects and Symbols, 1974",
    "source_kind": "reference_work",
    "reference": "James Hall, Hall's Dictionary of Subjects and Symbols in Art, John Murray, 1974",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "art-synthetics-1",
@@ -10368,7 +10415,8 @@ const String kEmbeddedBank = r'''
    "source": "Osmond, AICCM Bulletin, 2012",
    "source_kind": "paper",
    "reference": "Gillian Osmond, Zinc white: a review of zinc oxide pigment properties and implications for conservation, AICCM Bulletin, 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-synthetics-8",
@@ -10402,7 +10450,8 @@ const String kEmbeddedBank = r'''
    "source": "Kühn, Artists' Pigments, 1993",
    "source_kind": "book",
    "reference": "Hermann Kühn, Lead-Tin Yellow, in Artists' Pigments vol. 2, ed. Ashok Roy, National Gallery of Art, Washington, 1993",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-synthetics-9",
@@ -10555,7 +10604,8 @@ const String kEmbeddedBank = r'''
    "source": "Ball, Bright Earth, 2001",
    "source_kind": "book",
    "reference": "Philip Ball, Bright Earth: The Invention of Colour, Viking, 2001, https://openlibrary.org/works/OL1868967W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "art-ultramarine-3",
@@ -10741,7 +10791,8 @@ const String kEmbeddedBank = r'''
    "source": "Baxandall, Painting and Experience, 1972",
    "source_kind": "book",
    "reference": "Michael Baxandall, Painting and Experience in Fifteenth-Century Italy, Oxford University Press, 1972, https://openlibrary.org/works/OL3515581W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-ultramarine-8",
@@ -10861,14 +10912,12 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "art-ultramarine-2"
-   ],
    "figure": "none",
    "source": "Plesters, Artists' Pigments, 1993",
    "source_kind": "book",
    "reference": "Joyce Plesters, Ultramarine Blue, Natural and Artificial, in Artists' Pigments vol. 2, ed. Ashok Roy, National Gallery of Art, Washington, 1993",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "art-what-artists-hide-1",
@@ -11253,7 +11302,8 @@ const String kEmbeddedBank = r'''
    "source": "Council Directive 93/98/EEC, Article 2",
    "source_kind": "primary_document",
    "reference": "Council Directive 93/98/EEC harmonizing the term of protection of copyright and certain related rights, Official Journal L 290, 1993",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-based-on-a-true-story-1",
@@ -12053,7 +12103,8 @@ const String kEmbeddedBank = r'''
    "source": "Georgia Entertainment Industry Investment Act",
    "source_kind": "primary_document",
    "reference": "Georgia Entertainment Industry Investment Act, O.C.G.A. § 48-7-40.26, 2008",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "cinema-budgets-4",
@@ -12310,7 +12361,8 @@ const String kEmbeddedBank = r'''
    "source": "O'Donnell & McDougal, Fatal Subtraction, 1992",
    "source_kind": "book",
    "reference": "O'Donnell & McDougal, Fatal Subtraction: The Inside Story of Buchwald v. Paramount, Doubleday, 1992",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "cinema-budgets-8",
@@ -12504,7 +12556,8 @@ const String kEmbeddedBank = r'''
    "source": "Hewison, Monty Python: The Case Against",
    "source_kind": "book",
    "reference": "Robert Hewison, Monty Python: The Case Against, Eyre Methuen, 1981, https://openlibrary.org/works/OL3197510W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-censored-films-3",
@@ -12614,7 +12667,8 @@ const String kEmbeddedBank = r'''
    "source": "Cook, Porter & Carpenter, SIGGRAPH, 1984",
    "source_kind": "paper",
    "reference": "Cook, Porter & Carpenter, Distributed Ray Tracing, Computer Graphics (SIGGRAPH) 18(3), 1984, doi:10.1145/964965.808590",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "cinema-cgi-3",
@@ -13025,7 +13079,8 @@ const String kEmbeddedBank = r'''
    "source": "Rotten Tomatoes, About the Tomatometer",
    "source_kind": "company",
    "reference": "https://www.rottentomatoes.com/about",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-critics-or-crowds-2",
@@ -13453,7 +13508,8 @@ const String kEmbeddedBank = r'''
    "source": "National Film Preservation Foundation guide",
    "source_kind": "institution",
    "reference": "National Film Preservation Foundation, The Film Preservation Guide: The Basics for Archives, Libraries, and Museums, 2004",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-destroyed-9",
@@ -13529,7 +13585,8 @@ const String kEmbeddedBank = r'''
    "source": "Academy, The Digital Dilemma, 2007",
    "source_kind": "institution",
    "reference": "Academy of Motion Picture Arts and Sciences Science and Technology Council, The Digital Dilemma: Strategic Issues in Archiving and Accessing Digital Motion Picture Materials, 2007",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-dialogue-1",
@@ -13562,7 +13619,8 @@ const String kEmbeddedBank = r'''
    "source": "Holman, Sound for Film and Television",
    "source_kind": "book",
    "reference": "Tomlinson Holman, Sound for Film and Television, 3rd edn, Focal Press, 2010",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-dialogue-2",
@@ -13666,7 +13724,8 @@ const String kEmbeddedBank = r'''
    "source": "Murch, In the Blink of an Eye",
    "source_kind": "book",
    "reference": "Murch, In the Blink of an Eye: A Perspective on Film Editing, 2nd edn, Silman-James Press, 2001, https://openlibrary.org/works/OL2973051W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-editing-2",
@@ -13978,7 +14037,8 @@ const String kEmbeddedBank = r'''
    "source": "Murch, In the Blink of an Eye",
    "source_kind": "book",
    "reference": "Murch, In the Blink of an Eye: A Perspective on Film Editing, 2nd edn, Silman-James Press, 2001, https://openlibrary.org/works/OL2973051W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-editing-10",
@@ -14114,7 +14174,8 @@ const String kEmbeddedBank = r'''
    "source": "Rabiger, Directing the Documentary",
    "source_kind": "book",
    "reference": "Michael Rabiger, Directing the Documentary, 6th edn, Focal Press, 2015, https://openlibrary.org/works/OL19984013W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-editing-tricks-3",
@@ -14157,7 +14218,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of a broadcast edit",
    "source_kind": "arithmetic",
    "reference": "Proportion of an interview broadcast, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-fake-or-real-1",
@@ -14197,7 +14259,8 @@ const String kEmbeddedBank = r'''
    "source": "Prince, Digital Visual Effects in Cinema",
    "source_kind": "book",
    "reference": "Stephen Prince, Digital Visual Effects in Cinema: The Seduction of Reality, Rutgers University Press, 2012, https://openlibrary.org/works/OL16517884W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-fake-or-real-2",
@@ -14647,7 +14710,8 @@ const String kEmbeddedBank = r'''
    "source": "Vogel, Entertainment Industry Economics",
    "source_kind": "book",
    "reference": "Vogel, Entertainment Industry Economics: A Guide for Financial Analysis, 9th edition, Cambridge University Press, 2015, https://openlibrary.org/works/OL20716318W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-flops-3",
@@ -14798,7 +14862,8 @@ const String kEmbeddedBank = r'''
    "source": "Deadline, Warner Bros profit statement, 2010",
    "source_kind": "news_archive",
    "reference": "https://deadline.com/2010/07/studio-shame-even-harry-potter-pic-loses-money-because-of-warner-bros-phony-baloney-accounting-51886/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "cinema-flops-7",
@@ -15024,7 +15089,8 @@ const String kEmbeddedBank = r'''
    "source": "Yewdall, Practical Art of Motion Picture Sound",
    "source_kind": "book",
    "reference": "Yewdall, Practical Art of Motion Picture Sound, 4th edition, Focal Press, 2012, https://openlibrary.org/works/OL16002014W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "cinema-foley-3",
@@ -15240,7 +15306,8 @@ const String kEmbeddedBank = r'''
    "source": "Chion, Audio-Vision, 1994",
    "source_kind": "book",
    "reference": "Chion, Audio-Vision: Sound on Screen, trans. Gorbman, Columbia University Press, 1994, https://openlibrary.org/works/OL1880270W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "cinema-foley-9",
@@ -15471,7 +15538,8 @@ const String kEmbeddedBank = r'''
    "source": "Shermer, The Believing Brain, 2011",
    "source_kind": "book",
    "reference": "Michael Shermer, The Believing Brain, Times Books, 2011, https://openlibrary.org/works/OL15456879W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-hidden-meanings-2",
@@ -16491,7 +16559,8 @@ const String kEmbeddedBank = r'''
    "source": "National Association of Theatre Owners",
    "source_kind": "statistics",
    "reference": "National Association of Theatre Owners, Annual Average U.S. Ticket Price, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-hits-11",
@@ -16524,7 +16593,8 @@ const String kEmbeddedBank = r'''
    "source": "Harmetz, On the Road to Tara, 1996",
    "source_kind": "book",
    "reference": "Harmetz, On the Road to Tara: The Making of Gone with the Wind, Harry N. Abrams, 1996, https://openlibrary.org/works/OL1977416W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-kubrick-1",
@@ -16999,7 +17069,8 @@ const String kEmbeddedBank = r'''
    "source": "Box, Set Lighting Technician's Handbook",
    "source_kind": "book",
    "reference": "Box, Set Lighting Technician's Handbook, 4th edn, Focal Press, 2010, https://openlibrary.org/works/OL16602756W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-lighting-3",
@@ -17156,7 +17227,8 @@ const String kEmbeddedBank = r'''
    "source": "Bordwell, Staiger & Thompson, 1985",
    "source_kind": "book",
    "reference": "Bordwell, Staiger & Thompson, The Classical Hollywood Cinema: Film Style and Mode of Production to 1960, Columbia University Press, 1985, https://openlibrary.org/works/OL20724934W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-lighting-7",
@@ -17351,7 +17423,8 @@ const String kEmbeddedBank = r'''
    "source": "Cook, Lost Illusions, 2000",
    "source_kind": "book",
    "reference": "Cook, Lost Illusions: American Cinema in the Shadow of Watergate and Vietnam, 1970–1979, Scribner, 2000, https://openlibrary.org/works/OL14744W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "cinema-marketing-2",
@@ -18222,7 +18295,8 @@ const String kEmbeddedBank = r'''
    "source": "Davis, Complete Guide to Film Scoring",
    "source_kind": "book",
    "reference": "Davis, Complete Guide to Film Scoring: The Art and Business of Writing Music for Movies and TV, 2nd edition, Berklee Press, 2010, https://openlibrary.org/works/OL7801216W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-music-cues-2",
@@ -18404,7 +18478,8 @@ const String kEmbeddedBank = r'''
    "source": "Karlin and Wright, On the Track, 2004",
    "source_kind": "book",
    "reference": "Karlin and Wright, On the Track: A Guide to Contemporary Film Scoring, 2nd edition, Routledge, 2004, https://openlibrary.org/works/OL3918008W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-music-cues-7",
@@ -18599,7 +18674,8 @@ const String kEmbeddedBank = r'''
    "source": "de Baecque & Toubiana, Truffaut",
    "source_kind": "book",
    "reference": "de Baecque & Toubiana, Truffaut: A Biography, Knopf, 1999, https://openlibrary.org/works/OL15867443W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-new-wave-2",
@@ -18671,7 +18747,8 @@ const String kEmbeddedBank = r'''
    "source": "Marie, The French New Wave, 2003",
    "source_kind": "book",
    "reference": "Marie, The French New Wave: An Artistic School, Blackwell, 2003, https://openlibrary.org/works/OL4219445W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-new-wave-4",
@@ -18789,7 +18866,8 @@ const String kEmbeddedBank = r'''
    "source": "Andrew, Breathless, 1987",
    "source_kind": "book",
    "reference": "Andrew (ed.), Breathless: Jean-Luc Godard, Director, Rutgers University Press, 1987, https://openlibrary.org/works/OL16515505W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-new-wave-7",
@@ -18870,7 +18948,8 @@ const String kEmbeddedBank = r'''
    "source": "Neupert, French New Wave Cinema, 2002",
    "source_kind": "book",
    "reference": "Neupert, A History of the French New Wave Cinema, University of Wisconsin Press, 2002, https://openlibrary.org/works/OL3513457W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-new-wave-9",
@@ -19274,7 +19353,8 @@ const String kEmbeddedBank = r'''
    "source": "Mueller, Astaire Dancing, 1985",
    "source_kind": "book",
    "reference": "Mueller, Astaire Dancing: The Musical Films, Knopf, 1985, https://openlibrary.org/works/OL3455277W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "cinema-practical-7",
@@ -19503,7 +19583,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of advertising reach",
    "source_kind": "arithmetic",
    "reference": "Cost per thousand viewers, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-product-placement-3",
@@ -19714,7 +19795,8 @@ const String kEmbeddedBank = r'''
    "source": "Morrison, Dawson City: Frozen Time, 2016",
    "source_kind": "primary_document",
    "reference": "Morrison (director), Dawson City: Frozen Time, Hypnotic Pictures, 2016",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "cinema-rediscovered-2",
@@ -19869,7 +19951,8 @@ const String kEmbeddedBank = r'''
    "source": "Cherchi Usai, Silent Cinema, 2000",
    "source_kind": "book",
    "reference": "Cherchi Usai, Silent Cinema: An Introduction, BFI Publishing, 2000, https://openlibrary.org/works/OL3110046W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "cinema-rediscovered-6",
@@ -19940,7 +20023,8 @@ const String kEmbeddedBank = r'''
    "source": "Wood, New York Review of Books, 2013",
    "source_kind": "news_archive",
    "reference": "https://www.nybooks.com/articles/2013/12/19/discovering-orson-welles/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "cinema-rediscovered-8",
@@ -20098,7 +20182,8 @@ const String kEmbeddedBank = r'''
    "source": "Verevis, Film Remakes",
    "source_kind": "book",
    "reference": "Constantine Verevis, Film Remakes, Edinburgh University Press, 2006, https://openlibrary.org/works/OL8717324W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-remakes-2",
@@ -20210,7 +20295,8 @@ const String kEmbeddedBank = r'''
    "source": "Hu, Pavlou and Zhang, 2009",
    "source_kind": "paper",
    "reference": "Hu, Pavlou and Zhang, Overcoming the J-shaped Distribution of Product Reviews, Communications of the ACM, 52(10), 2009, doi:10.1145/1562764.1562800",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-reviews-2",
@@ -20309,7 +20395,8 @@ const String kEmbeddedBank = r'''
    "source": "Wainer, American Scientist, 2007",
    "source_kind": "paper",
    "reference": "Howard Wainer, The Most Dangerous Equation, American Scientist, 95(3), 2007, doi:10.1511/2007.65.1026",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "cinema-screenwriting-1",
@@ -20536,7 +20623,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of repeated percentages",
    "source_kind": "arithmetic",
    "reference": "Compound percentage change, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-shots-and-angles-1",
@@ -20608,7 +20696,8 @@ const String kEmbeddedBank = r'''
    "source": "Ward et al., JAMA Facial Plastic Surgery, 2018",
    "source_kind": "paper",
    "reference": "Ward, Ward, Fried and Paskhover, Nasal Distortion in Short-Distance Photographs: The Selfie Effect, JAMA Facial Plastic Surgery, 20(4), 2018, doi:10.1001/jamafacial.2018.0009",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "cinema-shots-and-angles-3",
@@ -22127,7 +22216,8 @@ const String kEmbeddedBank = r'''
    "source": "Conservation of momentum, worked arithmetic",
    "source_kind": "arithmetic",
    "reference": "Conservation of linear momentum, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "cinema-women-directors-1",
@@ -22286,7 +22376,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Digital colour grading practice, post-2000",
    "source_kind": "book",
-   "reference": "Misek, Chromatic Cinema: A History of Screen Color, Wiley-Blackwell, 2010, https://openlibrary.org/works/OL21450016W"
+   "reference": "Misek, Chromatic Cinema: A History of Screen Color, Wiley-Blackwell, 2010, https://openlibrary.org/works/OL21450016W",
+   "pick": 2
   },
   {
    "id": "economics-1",
@@ -22347,7 +22438,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Royal FloraHolland, Aalsmeer",
    "source_kind": "company",
-   "reference": "Royal FloraHolland, Annual Report, 2022"
+   "reference": "Royal FloraHolland, Annual Report, 2022",
+   "pick": 2
   },
   {
    "id": "economics-3",
@@ -22408,7 +22500,8 @@ const String kEmbeddedBank = r'''
    "figure": "bars",
    "source": "Simpson's paradox in labour statistics",
    "source_kind": "paper",
-   "reference": "Wagner, Simpson's Paradox in Real Life, The American Statistician, 1982, doi:10.1080/00031305.1982.10482778"
+   "reference": "Wagner, Simpson's Paradox in Real Life, The American Statistician, 1982, doi:10.1080/00031305.1982.10482778",
+   "pick": 2
   },
   {
    "id": "economics-5",
@@ -22544,7 +22637,8 @@ const String kEmbeddedBank = r'''
    "source": "Friedman and Schwartz, A Monetary History, 1963",
    "source_kind": "book",
    "reference": "Friedman & Schwartz, A Monetary History of the United States, 1867-1960, Princeton University Press, 1963, https://openlibrary.org/works/OL2747776W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "economics-1929-3",
@@ -22700,7 +22794,8 @@ const String kEmbeddedBank = r'''
    "source": "Darby, Journal of Political Economy, 1976",
    "source_kind": "paper",
    "reference": "doi:10.1086/260407",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-1929-7",
@@ -22815,7 +22910,8 @@ const String kEmbeddedBank = r'''
    "source": "Irwin, Financial History Review, 2012",
    "source_kind": "paper",
    "reference": "Irwin, Gold sterilization and the recession of 1937-1938, Financial History Review, 2012, doi:10.1017/s0968565012000236",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-1929-10",
@@ -23115,7 +23211,8 @@ const String kEmbeddedBank = r'''
    "source": "Gorton & Metrick, Journal of Financial Economics, 2012",
    "source_kind": "paper",
    "reference": "Gorton & Metrick, Securitized banking and the run on repo, Journal of Financial Economics, 2012, doi:10.1016/j.jfineco.2011.03.016",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-2008-7",
@@ -23199,7 +23296,8 @@ const String kEmbeddedBank = r'''
    "source": "Lehman Brothers, Form 10-K, fiscal 2007",
    "source_kind": "company",
    "reference": "Lehman Brothers Holdings Inc., Annual Report on Form 10-K for the fiscal year ended 30 November 2007, 2008",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-2008-9",
@@ -23443,7 +23541,8 @@ const String kEmbeddedBank = r'''
    "source": "Baker, Pan and Wurgler, J. Financial Economics, 2012",
    "source_kind": "paper",
    "reference": "Baker, Pan & Wurgler, The effect of reference point prices on mergers and acquisitions, Journal of Financial Economics, 2012, doi:10.1016/j.jfineco.2012.04.010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "economics-anchoring-2",
@@ -23477,7 +23576,8 @@ const String kEmbeddedBank = r'''
    "source": "J.C. Penney, Form 10-K, fiscal 2012",
    "source_kind": "company",
    "reference": "J.C. Penney Company, Inc., Annual Report on Form 10-K for the fiscal year ended 2 February 2013, 2013",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-anchoring-3",
@@ -23598,7 +23698,8 @@ const String kEmbeddedBank = r'''
    "source": "Stewart, Psychological Science, 2009",
    "source_kind": "paper",
    "reference": "doi:10.1111/j.1467-9280.2008.02255.x",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-anchoring-6",
@@ -23639,7 +23740,8 @@ const String kEmbeddedBank = r'''
    "source": "EU Price Indication Directive, Article 6a",
    "source_kind": "primary_document",
    "reference": "Directive (EU) 2019/2161 of the European Parliament and of the Council, Article 2, inserting Article 6a into Directive 98/6/EC, 2019",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "economics-anchoring-7",
@@ -23826,7 +23928,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “▶️QUANTO GUADAGNA UN GEOLOGO? STIPENDI IN ITALIA E ALL'ESTERO |GeologiaPOP🌍” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=6dfqhXf8JGk&t=215s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-automation-1",
@@ -23867,7 +23970,8 @@ const String kEmbeddedBank = r'''
    "source": "Bessen, IMF Finance & Development, 2015",
    "source_kind": "institution",
    "reference": "https://www.imf.org/external/pubs/ft/fandd/2015/03/bessen.htm",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-automation-2",
@@ -24067,7 +24171,8 @@ const String kEmbeddedBank = r'''
    "source": "Federal Reserve, Survey of Consumer Finances, 2022",
    "source_kind": "statistics",
    "reference": "Board of Governors of the Federal Reserve System, Changes in U.S. Family Finances from 2019 to 2022: Evidence from the Survey of Consumer Finances, Federal Reserve Bulletin, October 2023",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-averages-that-mislead-3",
@@ -24109,7 +24214,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of gains and losses",
    "source_kind": "arithmetic",
    "reference": "Arithmetic versus compound average returns, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-bank-runs-1",
@@ -24142,7 +24248,8 @@ const String kEmbeddedBank = r'''
    "source": "Federal Reserve, Review of SVB, 2023",
    "source_kind": "institution",
    "reference": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-bank-runs-2",
@@ -26037,7 +26144,8 @@ const String kEmbeddedBank = r'''
    "source": "Sprott, Manning and Miyazaki, Journal of Marketing, 2003",
    "source_kind": "paper",
    "reference": "Sprott, Manning & Miyazaki, Grocery Price Setting and Quantity Surcharges, Journal of Marketing, 2003, doi:10.1509/jmkg.67.3.34.18653",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-buy-or-rent-1",
@@ -26080,7 +26188,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of owning versus renting",
    "source_kind": "arithmetic",
    "reference": "Unrecoverable costs of owning versus renting, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-buy-or-rent-2",
@@ -26191,7 +26300,8 @@ const String kEmbeddedBank = r'''
    "source": "Anderson & Simester, Quant. Mark. Econ., 2003",
    "source_kind": "paper",
    "reference": "Anderson & Simester, Effects of $9 Price Endings on Retail Sales: Evidence from Field Experiments, Quantitative Marketing and Economics, 2003, doi:10.1023/a:1023581927405",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-charm-prices-2",
@@ -26225,7 +26335,8 @@ const String kEmbeddedBank = r'''
    "source": "Lacetera, Pope and Sydnor, American Economic Review, 2012",
    "source_kind": "paper",
    "reference": "doi:10.1257/aer.102.5.2206",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-charm-prices-3",
@@ -26515,7 +26626,8 @@ const String kEmbeddedBank = r'''
    "source": "Council Regulation (EC) No 2866/98",
    "source_kind": "primary_document",
    "reference": "Council Regulation (EC) No 2866/98 of 31 December 1998 on the conversion rates between the euro and the currencies of the Member States adopting the euro, 1998",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-charm-prices-10",
@@ -26683,7 +26795,8 @@ const String kEmbeddedBank = r'''
    "source": "Tufte, The Visual Display of Quantitative Information",
    "source_kind": "book",
    "reference": "Tufte, The Visual Display of Quantitative Information, Graphics Press, 1983, https://openlibrary.org/works/OL2824012W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-cherry-picked-charts-3",
@@ -26790,7 +26903,8 @@ const String kEmbeddedBank = r'''
    "source": "Haan et al., European Economic Review, 2012",
    "source_kind": "paper",
    "reference": "Haan, Heijnen, Schoonbeek & Toolsema, Sound taxation? On the use of self-declared value, European Economic Review 56(2), 2012, doi:10.1016/j.euroecorev.2011.09.003",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-chokepoints-3",
@@ -27032,7 +27146,8 @@ const String kEmbeddedBank = r'''
    "source": "Policyholder Pulse, Red Sea premiums, 2024",
    "source_kind": "news_archive",
    "reference": "https://www.policyholderpulse.com/red-sea-transit-insurance-premiums-coverage-exclusions/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-chokepoints-9",
@@ -27159,7 +27274,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=I-MMteT9YTM&t=359s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "economics-compound-interest-1",
@@ -27199,7 +27315,8 @@ const String kEmbeddedBank = r'''
    "source": "Future value of yearly savings at 7%",
    "source_kind": "arithmetic",
    "reference": "Malkiel, A Random Walk Down Wall Street, 12th edition, W. W. Norton, 2019",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-compound-interest-2",
@@ -27293,7 +27410,8 @@ const String kEmbeddedBank = r'''
    "source": "Loan amortisation arithmetic",
    "source_kind": "arithmetic",
    "reference": "Brealey, Myers & Allen, Principles of Corporate Finance, 13th edition, McGraw-Hill, 2020",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-compound-interest-3",
@@ -27376,7 +27494,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=I-MMteT9YTM&t=319s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-container-ships-1",
@@ -27477,7 +27596,8 @@ const String kEmbeddedBank = r'''
    "source": "Notteboom, Pallis and Rodrigue, Port Economics, 2022",
    "source_kind": "book",
    "reference": "https://porteconomicsmanagement.org/pemp/contents/part1/maritime-shipping-and-international-trade/world-container-throughput/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-container-ships-4",
@@ -28695,7 +28815,8 @@ const String kEmbeddedBank = r'''
    "source": "Lea and Ryan, Science, 2015",
    "source_kind": "paper",
    "reference": "Lea & Ryan, Irrationality in mate choice revealed by túngara frogs, Science, 2015, doi:10.1126/science.aab2012",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "economics-decoy-options-5",
@@ -28888,7 +29009,8 @@ const String kEmbeddedBank = r'''
    "source": "Heath and Chatterjee, JCR, 1995",
    "source_kind": "paper",
    "reference": "https://academic.oup.com/jcr/article-abstract/22/3/268/1791719",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-decoy-options-10",
@@ -28924,7 +29046,8 @@ const String kEmbeddedBank = r'''
    "source": "Wu and Cosguner, Marketing Science, 2020",
    "source_kind": "paper",
    "reference": "Wu & Cosguner, Profiting from the Decoy Effect: A Case Study of an Online Diamond Retailer, Marketing Science, 2020, doi:10.1287/mksc.2020.1231",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-digital-money-1",
@@ -29017,7 +29140,8 @@ const String kEmbeddedBank = r'''
    "source": "Brunton, Digital Cash, Princeton University Press, 2019",
    "source_kind": "book",
    "reference": "Brunton, Digital Cash: The Unknown History of the Anarchists, Utopians, and Technologists Who Created Cryptocurrency, Princeton University Press, 2019, https://openlibrary.org/works/OL21686601W",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "economics-digital-money-3",
@@ -29434,7 +29558,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall, Kendrick and Nosko, Uber case study, 2015",
    "source_kind": "company",
    "reference": "Hall, Kendrick & Nosko, The Effects of Uber's Surge Pricing: A Case Study, University of Chicago Booth School of Business, 2015",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-dynamic-pricing-3",
@@ -29589,7 +29714,8 @@ const String kEmbeddedBank = r'''
    "source": "Psacharopoulos and Patrinos, Education Economics, 2018",
    "source_kind": "paper",
    "reference": "Psacharopoulos & Patrinos, Returns to Investment in Education: A Decennial Review of the Global Literature, Education Economics, 2018, doi:10.1596/30154",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-education-4",
@@ -30077,7 +30203,8 @@ const String kEmbeddedBank = r'''
    "source": "Obar & Oeldorf-Hirsch, Inf. Commun. Soc., 2020",
    "source_kind": "paper",
    "reference": "doi:10.1080/1369118X.2018.1486870",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-fine-print-2",
@@ -30223,7 +30350,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=643s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-four-day-week-1",
@@ -30636,7 +30764,8 @@ const String kEmbeddedBank = r'''
    "source": "Shampanier, Mazar and Ariely, Marketing Science, 2007",
    "source_kind": "paper",
    "reference": "https://web.mit.edu/ariely/www/MIT/Papers/zero.pdf",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-free-is-not-free-2",
@@ -30890,7 +31019,8 @@ const String kEmbeddedBank = r'''
    "source": "Chague, De-Losso and Giovannetti, 2019",
    "source_kind": "paper",
    "reference": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3423101",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-get-rich-quick-2",
@@ -30923,7 +31053,8 @@ const String kEmbeddedBank = r'''
    "source": "SEC Office of Inspector General, Report OIG-509",
    "source_kind": "primary_document",
    "reference": "SEC Office of Inspector General, Investigation of Failure of the SEC to Uncover Bernard Madoff's Ponzi Scheme, Report No. OIG-509, 2009",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-get-rich-quick-3",
@@ -31188,7 +31319,8 @@ const String kEmbeddedBank = r'''
    "source": "California Proposition 22, 2020",
    "source_kind": "primary_document",
    "reference": "California Proposition 22, Protect App-Based Drivers and Services Act, Business and Professions Code sections 7448-7467, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-gig-work-7",
@@ -31761,7 +31893,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=129s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "economics-hidden-costs-1",
@@ -31804,7 +31937,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of car running costs",
    "source_kind": "arithmetic",
    "reference": "Full cost of running a car per kilometre, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-hidden-costs-2",
@@ -31878,7 +32012,8 @@ const String kEmbeddedBank = r'''
    "source": "Blake, Moshary, Sweeney and Tadelis, Marketing Science, 2021",
    "source_kind": "paper",
    "reference": "https://www.nber.org/system/files/working_papers/w25186/w25186.pdf",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-hidden-incentives-1",
@@ -31918,7 +32053,8 @@ const String kEmbeddedBank = r'''
    "source": "Levitt and Syverson, REStat, 2008",
    "source_kind": "paper",
    "reference": "Levitt & Syverson, Market Distortions When Agents Are Better Informed: The Value of Information in Real Estate Transactions, Review of Economics and Statistics, 2008, doi:10.1162/rest.90.4.599",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-hidden-incentives-2",
@@ -32094,7 +32230,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=1549s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-hormuz-pipeline-shortfall",
@@ -33331,7 +33468,8 @@ const String kEmbeddedBank = r'''
    "source": "FCA, high-cost short-term credit price cap, 2015",
    "source_kind": "primary_document",
    "reference": "Financial Conduct Authority, PS14/16: Detailed rules for the price cap on high-cost short-term credit, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "economics-interest-6",
@@ -33588,7 +33726,8 @@ const String kEmbeddedBank = r'''
    "source": "Brealey, Myers & Allen, Corporate Finance",
    "source_kind": "book",
    "reference": "Brealey, Myers & Allen, Principles of Corporate Finance, 13th edition, McGraw-Hill, 2020, https://openlibrary.org/works/OL72078W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-interest-10",
@@ -33896,7 +34035,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=1468s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-loyalty-traps-1",
@@ -34003,7 +34143,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of a teaser savings rate",
    "source_kind": "arithmetic",
    "reference": "Teaser rate versus switching, worked arithmetic, 2026",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-loyalty-traps-3",
@@ -34043,7 +34184,8 @@ const String kEmbeddedBank = r'''
    "source": "Kivetz, Urminsky and Zheng, JMR, 2006",
    "source_kind": "paper",
    "reference": "Kivetz, Urminsky & Zheng, The Goal-Gradient Hypothesis Resurrected: Purchase Acceleration, Illusionary Goal Progress, and Customer Retention, Journal of Marketing Research, 2006, doi:10.1509/jmkr.43.1.39",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-loyalty-traps-4",
@@ -34823,7 +34965,8 @@ const String kEmbeddedBank = r'''
    "source": "BLS, Consumer Price Index, 2025",
    "source_kind": "statistics",
    "reference": "US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers (CPI-U), 2025",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-minimum-wage-10",
@@ -35063,7 +35206,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Uranio: la risorsa chiave per la fissione nucleare tra estrazione e Paesi produttori più ricchi” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=adkGcJt0P6s&t=494s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-opportunity-cost-1",
@@ -35297,7 +35441,8 @@ const String kEmbeddedBank = r'''
    "source": "Tax-inclusive price arithmetic",
    "source_kind": "arithmetic",
    "reference": "Blastland & Dilnot, The Tiger That Isn't: Seeing Through a World of Numbers, Profile Books, 2007",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-percent-or-points-3",
@@ -35772,7 +35917,8 @@ const String kEmbeddedBank = r'''
    "source": "Federal Reserve Board, currency in circulation data",
    "source_kind": "statistics",
    "reference": "Board of Governors of the Federal Reserve System, Currency in Circulation: Volume, 2024",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-printing-cash-2",
@@ -36042,7 +36188,8 @@ const String kEmbeddedBank = r'''
    "source": "Bank of England, Annual Report 2024",
    "source_kind": "institution",
    "reference": "Bank of England, Annual Report and Accounts, 1 March 2023 to 29 February 2024, Issue Department accounts, 2024",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-printing-cash-9",
@@ -36823,7 +36970,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=922s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "economics-risk-and-reward-1",
@@ -37224,7 +37372,8 @@ const String kEmbeddedBank = r'''
    "source": "Pegolotti, La Pratica della Mercatura, c. 1340",
    "source_kind": "primary_document",
    "reference": "Pegolotti, La Pratica della Mercatura, ed. Allan Evans, Medieval Academy of America, 1936",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-silk-roads-8",
@@ -37308,7 +37457,8 @@ const String kEmbeddedBank = r'''
    "source": "Pliny the Elder, Natural History, Book 6",
    "source_kind": "primary_document",
    "reference": "Pliny the Elder, Natural History, Book 6, trans. Rackham, Loeb Classical Library, Harvard University Press, 1942",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "economics-silk-roads-10",
@@ -37445,7 +37595,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=240s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-subscriptions-1",
@@ -37560,7 +37711,8 @@ const String kEmbeddedBank = r'''
    "source": "Fader and Hardie, J. Interactive Marketing, 2007",
    "source_kind": "paper",
    "reference": "Fader & Hardie, How to Project Customer Retention, Journal of Interactive Marketing, 2007, doi:10.1002/dir.20074",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "economics-subscriptions-4",
@@ -37601,7 +37753,8 @@ const String kEmbeddedBank = r'''
    "source": "DellaVigna and Malmendier, AER, 2006",
    "source_kind": "paper",
    "reference": "DellaVigna & Malmendier, Paying Not to Go to the Gym, American Economic Review, 2006",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "economics-subscriptions-5",
@@ -37996,7 +38149,8 @@ const String kEmbeddedBank = r'''
    "source": "Flaaen, Hortaçsu and Tintelnot, AER, 2020",
    "source_kind": "paper",
    "reference": "https://www.aeaweb.org/articles?id=10.1257/aer.20190611",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-tariffs-2",
@@ -38039,7 +38193,8 @@ const String kEmbeddedBank = r'''
    "source": "Corden, Journal of Political Economy, 1966",
    "source_kind": "paper",
    "reference": "Corden, The Structure of a Tariff System and the Effective Protective Rate, Journal of Political Economy, 1966, doi:10.1086/259151",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-tariffs-3",
@@ -38279,7 +38434,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=pp21fmWKe48&t=574s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-too-good-to-be-true-1",
@@ -38425,7 +38581,8 @@ const String kEmbeddedBank = r'''
    "source": "Herley, Microsoft Research, WEIS 2012",
    "source_kind": "paper",
    "reference": "Cormac Herley, Why do Nigerian Scammers Say They are From Nigeria?, Workshop on the Economics of Information Security, 2012",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-too-good-to-be-true-4",
@@ -38578,7 +38735,8 @@ const String kEmbeddedBank = r'''
    "source": "Hardin, Science, 1968",
    "source_kind": "arithmetic",
    "reference": "Garrett Hardin, The Tragedy of the Commons, Science, 1968",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-tragedy-of-the-commons-3",
@@ -38690,7 +38848,8 @@ const String kEmbeddedBank = r'''
    "source": "Mian and Sufi, Quarterly Journal of Economics, 2012",
    "source_kind": "paper",
    "reference": "Mian & Sufi, The Effects of Fiscal Stimulus: Evidence from the 2009 Cash for Clunkers Program, Quarterly Journal of Economics, 2012, doi:10.3386/w16351",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-unintended-effects-3",
@@ -38850,7 +39009,8 @@ const String kEmbeddedBank = r'''
    "source": "Samuelson, Newsweek, 19 September 1966",
    "source_kind": "news_archive",
    "reference": "Paul Samuelson, Science and Stocks, Newsweek, 19 September 1966",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-who-pays-1",
@@ -38890,7 +39050,8 @@ const String kEmbeddedBank = r'''
    "source": "Gruber, Journal of Labor Economics, 1997",
    "source_kind": "paper",
    "reference": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=225832",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-who-pays-2",
@@ -39006,7 +39167,8 @@ const String kEmbeddedBank = r'''
    "source": "Schuh, Shy and Stavins, Boston Fed, 2010",
    "source_kind": "institution",
    "reference": "https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/ppdp1003.pdf",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-who-wins-from-trade-1",
@@ -39084,7 +39246,8 @@ const String kEmbeddedBank = r'''
    "source": "Comparative advantage, Ricardo, 1817",
    "source_kind": "arithmetic",
    "reference": "Ricardo, On the Principles of Political Economy and Taxation, ed. Sraffa, Cambridge University Press, 1951",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "economics-who-wins-from-trade-3",
@@ -39158,7 +39321,8 @@ const String kEmbeddedBank = r'''
    "source": "Rosen, American Economic Review, 1981",
    "source_kind": "paper",
    "reference": "Rosen, The Economics of Superstars, American Economic Review, 1981",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "economics-why-pay-differs-2",
@@ -39239,7 +39403,8 @@ const String kEmbeddedBank = r'''
    "source": "Kleven, Landais and Søgaard, AEJ Applied, 2019",
    "source_kind": "paper",
    "reference": "https://www.henrikkleven.com/research/published/kleven-landais-sogaard_aej-applied_sep2018.pdf",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "thinking-d10",
@@ -39425,7 +39590,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=5G0YVPLSbW8&t=364s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "food-apple-slow-breath",
@@ -39468,7 +39634,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché le mele sono disponibili tutto l'anno? Il viaggio dalla raccolta alla conservazione” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=YEMGl9gG9Zk&t=129s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "food-beer-1",
@@ -39505,7 +39672,8 @@ const String kEmbeddedBank = r'''
    "source": "Hornsey, A History of Beer and Brewing",
    "source_kind": "book",
    "reference": "Hornsey, A History of Beer and Brewing, Royal Society of Chemistry, 2003, https://openlibrary.org/works/OL10251459W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-beer-2",
@@ -39736,7 +39904,8 @@ const String kEmbeddedBank = r'''
    "source": "Glamann, Jacobsen of Carlsberg, 1991",
    "source_kind": "book",
    "reference": "Glamann, Jacobsen of Carlsberg: Brewer and Philanthropist, Gyldendal, 1991, https://openlibrary.org/works/OL1391032W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-beer-8",
@@ -39874,6 +40043,7 @@ const String kEmbeddedBank = r'''
    "question": "Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?",
    "answer": "The large glass of wine: about 3.3 units, against 2.8 for a pint of lager and 1 for a single shot. A UK unit is 10 ml of pure alcohol: millilitres times percent strength, divided by 1,000. A large glass is a third of a bottle; 14 units a week is barely four.",
    "move": "Count what is in the glass, not how many glasses.",
+   "ask": "How many units did I drink last week, counted by the glasses I actually used?",
    "keywords": [
     "alcohol units",
     "wine",
@@ -39890,11 +40060,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "UK Chief Medical Officers' drinking guidelines, 2016",
-   "source_kind": "institution",
-   "reference": "UK Chief Medical Officers (2016) Low Risk Drinking Guidelines, Department of Health; units = volume in ml x ABV% / 1,000",
-   "written": "2026-10-07",
-   "ask": "How many units did I drink last week, counted by the glasses I actually used?",
    "scene": {
     "type": "rank",
     "quantity": "UK units of alcohol",
@@ -39921,7 +40086,12 @@ const String kEmbeddedBank = r'''
       "note": "250 ml at 13%: more than a pint, in a glass that looks smaller."
      }
     ]
-   }
+   },
+   "source": "UK Chief Medical Officers' drinking guidelines, 2016",
+   "source_kind": "institution",
+   "reference": "UK Chief Medical Officers (2016) Low Risk Drinking Guidelines, Department of Health; units = volume in ml x ABV% / 1,000",
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "food-book-salt-fat-acid-heat-1",
@@ -40490,7 +40660,8 @@ const String kEmbeddedBank = r'''
    "source": "Collingham, The Taste of War, 2011",
    "source_kind": "book",
    "reference": "Collingham, The Taste of War: World War II and the Battle for Food, Allen Lane, 2011, https://openlibrary.org/works/OL16216185W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "food-caffeine-1",
@@ -40634,7 +40805,8 @@ const String kEmbeddedBank = r'''
    "source": "Starbucks, beverage nutrition information, 2024",
    "source_kind": "company",
    "reference": "Starbucks Coffee Company, Nutrition information for espresso and brewed coffee beverages, 2024",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-calories-1",
@@ -40710,7 +40882,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall et al., The Lancet, 2011",
    "source_kind": "paper",
    "reference": "Hall, Sacks, Chandramohan, Chow, Wang, Gortmaker & Swinburn, Quantification of the effect of energy imbalance on bodyweight, The Lancet, 2011, doi:10.1016/s0140-6736(11)60812-x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "food-calories-3",
@@ -40866,7 +41039,8 @@ const String kEmbeddedBank = r'''
    "source": "Tansman et al., Dairy Science & Technology, 2015",
    "source_kind": "paper",
    "reference": "Tansman, Kindstedt & Hughes, Crystal fingerprinting: elucidating the crystals of Cheddar, Parmigiano-Reggiano, Gouda, and soft washed-rind cheeses using powder x-ray diffractometry, Dairy Science & Technology, 2015, doi:10.1007/s13594-015-0225-6",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-cheese-3",
@@ -40982,7 +41156,8 @@ const String kEmbeddedBank = r'''
    "source": "FDA and Health Canada risk assessment, 2015",
    "source_kind": "institution",
    "reference": "https://www.fda.gov/food/risk-and-safety-assessments-food/joint-fda-health-canada-quantitative-assessment-risk-listeriosis-soft-ripened-cheese-consumption",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-cheese-6",
@@ -41284,7 +41459,8 @@ const String kEmbeddedBank = r'''
    "source": "Bosland & Votava, Peppers, CABI, 2012",
    "source_kind": "book",
    "reference": "Bosland & Votava, Peppers: Vegetable and Spice Capsicums, 2nd edition, CABI, 2012, https://openlibrary.org/works/OL16474538W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-chilli-4",
@@ -41364,7 +41540,8 @@ const String kEmbeddedBank = r'''
    "source": "Caterina et al., Nature, 1997",
    "source_kind": "paper",
    "reference": "Caterina, Schumacher, Tominaga, Rosen, Levine & Julius, The capsaicin receptor: a heat-activated ion channel in the pain pathway, Nature, 1997, doi:10.1038/39807",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-chilli-6",
@@ -41750,7 +41927,8 @@ const String kEmbeddedBank = r'''
    "source": "McGee, On Food and Cooking, 2004",
    "source_kind": "book",
    "reference": "McGee, On Food and Cooking: The Science and Lore of the Kitchen, Scribner, 2004, https://openlibrary.org/works/OL4110479W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-cooking-myths-2",
@@ -41790,7 +41968,8 @@ const String kEmbeddedBank = r'''
    "source": "USDA, Nutrient Retention Factors, Release 6, 2007",
    "source_kind": "statistics",
    "reference": "US Department of Agriculture, USDA Table of Nutrient Retention Factors, Release 6, 2007",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-cooking-myths-3",
@@ -41976,7 +42155,8 @@ const String kEmbeddedBank = r'''
    "source": "Figoni, How Baking Works, 2011",
    "source_kind": "book",
    "reference": "Figoni, How Baking Works: Exploring the Fundamentals of Baking Science, 3rd edition, Wiley, 2011, https://openlibrary.org/works/OL8227472W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-crust-4",
@@ -42651,7 +42831,8 @@ const String kEmbeddedBank = r'''
    "source": "de Castro & Brewer, Physiology & Behavior, 1992",
    "source_kind": "paper",
    "reference": "de Castro & Brewer, The amount eaten in meals by humans is a power function of the number of people present, Physiology & Behavior, 1992, doi:10.1016/0031-9384(92)90212-k",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-eating-together-3",
@@ -42916,7 +43097,8 @@ const String kEmbeddedBank = r'''
    "source": "US Code of Federal Regulations, 21 CFR 169.140",
    "source_kind": "primary_document",
    "reference": "Code of Federal Regulations, Title 21, Section 169.140, Mayonnaise, US Food and Drug Administration, 2023",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-emulsions-6",
@@ -43599,7 +43781,8 @@ const String kEmbeddedBank = r'''
    "source": "Newton, Philosophical Transactions, 1701",
    "source_kind": "paper",
    "reference": "Newton, Scala graduum caloris, Philosophical Transactions 22:824-829, 1701; temperatures computed for a gap to room temperature that shrinks by 2/7 every 10 minutes",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "disabled": true
   },
   {
    "id": "food-estimated-weight-mark",
@@ -43648,7 +43831,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2024)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "food-estimated-weight-tolerance",
@@ -43692,7 +43876,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Avete mai notato questo simbolo di fianco al peso dei prodotti confezionati? #alimenti #scienze” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=yqEeMsCXrus&t=18s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "food-fast-food-1",
@@ -43854,7 +44039,8 @@ const String kEmbeddedBank = r'''
    "source": "Miranda & Schaffner, 2016",
    "source_kind": "paper",
    "reference": "Miranda & Schaffner, Longer contact times increase cross-contamination of Enterobacter aerogenes from surfaces to food, Applied and Environmental Microbiology 82(21), 2016, doi:10.1128/aem.01838-16",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "food-food-safety-2",
@@ -45053,7 +45239,8 @@ const String kEmbeddedBank = r'''
    "source": "npj Science of Food, 2025",
    "source_kind": "paper",
    "reference": "https://www.nature.com/articles/s41538-025-00415-w",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-kimchi-4",
@@ -45096,7 +45283,8 @@ const String kEmbeddedBank = r'''
    "source": "The Korea Herald, 2025",
    "source_kind": "news_archive",
    "reference": "https://www.koreaherald.com/article/10622311",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-kimchi-5",
@@ -45198,7 +45386,8 @@ const String kEmbeddedBank = r'''
    "source": "ISO 24220:2020, Pao cai specification",
    "source_kind": "standard",
    "reference": "ISO 24220:2020, Pao cai (salted fermented vegetables) — Specification and test methods, International Organization for Standardization, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-kimchi-8",
@@ -45279,7 +45468,8 @@ const String kEmbeddedBank = r'''
    "source": "IARC Monographs, Volume 56, 1993",
    "source_kind": "institution",
    "reference": "IARC Monographs on the Evaluation of Carcinogenic Risks to Humans, Volume 56: Some Naturally Occurring Substances, International Agency for Research on Cancer, 1993",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-kimchi-10",
@@ -45362,7 +45552,8 @@ const String kEmbeddedBank = r'''
    "source": "UK Food Standards Agency, date labels guidance",
    "source_kind": "institution",
    "reference": "https://www.food.gov.uk/safety-hygiene/best-before-and-use-by-dates",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-labels-2",
@@ -45612,7 +45803,8 @@ const String kEmbeddedBank = r'''
    "source": "Martins et al., Trends Food Sci. Technol., 2000",
    "source_kind": "paper",
    "reference": "Martins, Jongen & van Boekel, A review of Maillard reaction in food and implications to kinetic modelling, Trends in Food Science & Technology, 2000, doi:10.1016/s0924-2244(01)00022-x",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-maillard-2",
@@ -45692,7 +45884,8 @@ const String kEmbeddedBank = r'''
    "source": "McGee, On Food and Cooking, 2004",
    "source_kind": "book",
    "reference": "McGee, On Food and Cooking: The Science and Lore of the Kitchen, Scribner, 2004, https://openlibrary.org/works/OL4110479W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-maillard-4",
@@ -45733,7 +45926,8 @@ const String kEmbeddedBank = r'''
    "source": "López-Alt, The Food Lab, 2015",
    "source_kind": "book",
    "reference": "López-Alt, The Food Lab: Better Home Cooking Through Science, W. W. Norton, 2015, https://openlibrary.org/works/OL18146664W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-maillard-5",
@@ -46603,7 +46797,8 @@ const String kEmbeddedBank = r'''
    "source": "Salojärvi et al., Nature Genetics, 2024",
    "source_kind": "paper",
    "reference": "https://www.nature.com/articles/s41588-024-01695-w",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-origins-2",
@@ -47509,7 +47704,8 @@ const String kEmbeddedBank = r'''
    "source": "World History Encyclopedia, Pepper",
    "source_kind": "reference_work",
    "reference": "https://www.worldhistory.org/Pepper/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-pepper-5",
@@ -47582,7 +47778,8 @@ const String kEmbeddedBank = r'''
    "source": "Molecules, 2018, on pepper blackening",
    "source_kind": "paper",
    "reference": "doi:10.3390/molecules23020370",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-pepper-7",
@@ -47813,7 +48010,8 @@ const String kEmbeddedBank = r'''
    "source": "Euclid, Elements, Book XII, Proposition 2",
    "source_kind": "arithmetic",
    "reference": "Euclid, Elements, Book XII, Proposition 2, trans. Heath, Cambridge University Press, 1908",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "food-portion-sizes-3",
@@ -48669,7 +48867,8 @@ const String kEmbeddedBank = r'''
    "source": "Loomis et al., Lancet Oncology, 2016",
    "source_kind": "paper",
    "reference": "doi:10.1016/S1470-2045(16)30239-X",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-roasting-5",
@@ -48927,7 +49126,8 @@ const String kEmbeddedBank = r'''
    "source": "Nemati et al., Mol. Phylogenet. Evol., 2019",
    "source_kind": "paper",
    "reference": "Nemati et al., Saffron (Crocus sativus) is an autotriploid that evolved in Attica (Greece) from wild Crocus cartwrightianus, Molecular Phylogenetics and Evolution, 2019, doi:10.1016/j.ympev.2019.03.022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-saffron-2",
@@ -49088,7 +49288,8 @@ const String kEmbeddedBank = r'''
    "source": "ISO 3632-2, Saffron test methods",
    "source_kind": "standard",
    "reference": "ISO 3632-2:2010, Spices — Saffron (Crocus sativus L.) — Part 2: Test methods, 2010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-saffron-6",
@@ -49162,7 +49363,8 @@ const String kEmbeddedBank = r'''
    "source": "Immerwahr, Aegean Painting, 1990",
    "source_kind": "book",
    "reference": "Immerwahr, Aegean Painting in the Bronze Age, Pennsylvania State University Press, 1990, https://openlibrary.org/works/OL4987580W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-saffron-8",
@@ -49199,14 +49401,12 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "food-saffron-5"
-   ],
    "figure": "none",
    "source": "Food Chemistry, 2018, on gardenia adulteration",
    "source_kind": "paper",
    "reference": "https://pubmed.ncbi.nlm.nih.gov/29622218/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-saffron-9",
@@ -49247,7 +49447,8 @@ const String kEmbeddedBank = r'''
    "source": "Khaksarian et al., PRBM, 2019",
    "source_kind": "paper",
    "reference": "doi:10.2147/PRBM.S199343",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-saffron-10",
@@ -49335,7 +49536,8 @@ const String kEmbeddedBank = r'''
    "source": "Atkins & de Paula, Physical Chemistry, 2006",
    "source_kind": "book",
    "reference": "Atkins & de Paula, Atkins' Physical Chemistry, 8th edition, Oxford University Press, 2006, https://openlibrary.org/works/OL1907505W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-salt-2",
@@ -49379,7 +49581,8 @@ const String kEmbeddedBank = r'''
    "source": "Breslin & Beauchamp, Nature, 1997",
    "source_kind": "paper",
    "reference": "Breslin & Beauchamp, Salt enhances flavour by suppressing bitterness, Nature, 1997, doi:10.1038/42388",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "food-salt-3",
@@ -49699,7 +49902,8 @@ const String kEmbeddedBank = r'''
    "source": "WHO guideline on sodium intake, 2012",
    "source_kind": "institution",
    "reference": "World Health Organization, Guideline: Sodium intake for adults and children, WHO, 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "food-shark-fin-soup",
@@ -49742,7 +49946,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=643s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "food-sourdough-1",
@@ -49808,7 +50013,8 @@ const String kEmbeddedBank = r'''
    "source": "Minervini et al., Appl. Environ. Microbiol., 2012",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273004/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-sourdough-3",
@@ -49848,7 +50054,8 @@ const String kEmbeddedBank = r'''
    "source": "Décret n° 93-1074, Légifrance, 1993",
    "source_kind": "primary_document",
    "reference": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000727617/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-sourdough-4",
@@ -50014,7 +50221,8 @@ const String kEmbeddedBank = r'''
    "source": "Powers of three, 3^10",
    "source_kind": "arithmetic",
    "reference": "Hamelman, Bread: A Baker's Book of Techniques and Recipes, Wiley, 2004",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "food-sourdough-6",
@@ -51166,7 +51374,8 @@ const String kEmbeddedBank = r'''
    "source": "Zhang et al., PNAS, 2016",
    "source_kind": "paper",
    "reference": "Zhang, Wang, Tieman et al., Chilling-induced tomato flavor loss is associated with altered volatile synthesis and transient changes in DNA methylation, PNAS, 2016, doi:10.1073/pnas.1613910113",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "food-vacuum-reactor",
@@ -52099,7 +52308,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall, Slave Society, Danish West Indies, 1992",
    "source_kind": "book",
    "reference": "Hall, Slave Society in the Danish West Indies: St Thomas, St John and St Croix, ed. Higman, Johns Hopkins University Press, 1992",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-1848-5",
@@ -52284,7 +52494,8 @@ const String kEmbeddedBank = r'''
    "source": "Siemann, The German Revolution of 1848–49",
    "source_kind": "book",
    "reference": "Siemann, The German Revolution of 1848–49, Macmillan, 1998, https://openlibrary.org/works/OL1889661W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-1848-10",
@@ -52455,7 +52666,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=JswYQiixMT8&t=172s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-ashgabat-star-symbol",
@@ -52498,7 +52710,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=JswYQiixMT8&t=268s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-atmosphere-fusion-fire",
@@ -52541,7 +52754,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=1314s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-atomic-shadow",
@@ -52584,7 +52798,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=578s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-baia-sunken-city",
@@ -52627,7 +52842,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=z_mawLbnXNQ&t=633s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-bakelite-fossil-plastic",
@@ -52713,7 +52929,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=1001s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-bermuda-triangle-name",
@@ -52895,7 +53112,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=JsBZOcqZerk&t=1974s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-book-guns-germs-and-steel-1",
@@ -53390,7 +53608,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché esiste la Repubblica di San Marino e come mai non è mai entrata a far parte dell'Italia?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=KniHBbR_Nv4&t=340s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-british-1",
@@ -53876,7 +54095,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=_pZ1C8ag1YM&t=234s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-capaci-timing-error",
@@ -53919,7 +54139,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La ricostruzione 3D dell’attentato a Giovanni Falcone – Le dinamiche tecniche della strage Capaci” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=lvja_hkYI6U&t=510s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-cathedrals-1",
@@ -53962,7 +54183,8 @@ const String kEmbeddedBank = r'''
    "source": "Heyman, Ingenia, Royal Academy of Engineering",
    "source_kind": "institution",
    "reference": "https://www.ingenia.org.uk/articles/why-ancient-cathedrals-stand-up-the-structural-design-of-masonry/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-cathedrals-2",
@@ -54207,14 +54429,12 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "history-cathedrals-1"
-   ],
    "figure": "none",
    "source": "Heyman, The stone skeleton, 1966",
    "source_kind": "paper",
    "reference": "Heyman, The stone skeleton, International Journal of Solids and Structures 2, 1966, 249-279",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-cathedrals-8",
@@ -54384,7 +54604,8 @@ const String kEmbeddedBank = r'''
    "source": "Rogers Commission report, 1986",
    "source_kind": "primary_document",
    "reference": "Report of the Presidential Commission on the Space Shuttle Challenger Accident, vol. 1, figures 6 and 7 (1986); Dalal, Fowlkes and Hoadley, Risk analysis of the space shuttle, JASA 84(408):945-957, 1989, table 1",
-   "written": "2026-10-19"
+   "written": "2026-10-19",
+   "pick": 1
   },
   {
    "id": "history-china-execution-count",
@@ -54427,7 +54648,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=360s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-china-philippines-route",
@@ -54470,7 +54692,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=1209s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-clothes-1",
@@ -54511,7 +54734,8 @@ const String kEmbeddedBank = r'''
    "source": "Styles, Threads of Feeling, 2010",
    "source_kind": "book",
    "reference": "Styles, Threads of Feeling: The London Foundling Hospital's Textile Tokens, 1740–1770, Foundling Museum, 2010, https://openlibrary.org/works/OL22738462W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-clothes-2",
@@ -54588,7 +54812,8 @@ const String kEmbeddedBank = r'''
    "source": "Turbin, Working Women of Collar City, 1992",
    "source_kind": "book",
    "reference": "Turbin, Working Women of Collar City: Gender, Class, and Community in Troy, New York, 1864–86, University of Illinois Press, 1992, https://openlibrary.org/works/OL4082660W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-clothes-4",
@@ -54731,7 +54956,8 @@ const String kEmbeddedBank = r'''
    "source": "Tebbutt, Making Ends Meet, 1983",
    "source_kind": "book",
    "reference": "Tebbutt, Making Ends Meet: Pawnbroking and Working-Class Credit, Leicester University Press, 1983, https://openlibrary.org/works/OL3496454W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "history-clothes-7",
@@ -54937,7 +55163,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costa Concordia, la ricostruzione del naufragio dal momento dell’impatto alla rimozione del relitto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=ebznV-0cKF4",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-crimea-1954-gift",
@@ -54980,7 +55207,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=328s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-daily-rome-1",
@@ -55014,7 +55242,8 @@ const String kEmbeddedBank = r'''
    "source": "Tabula Heracleensis, Caesar's municipal law",
    "source_kind": "primary_document",
    "reference": "https://avalon.law.yale.edu/ancient/law_of_caesar.asp",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-daily-rome-2",
@@ -55331,7 +55560,8 @@ const String kEmbeddedBank = r'''
    "source": "Sablayrolles, Libertinus miles, 1996",
    "source_kind": "book",
    "reference": "Sablayrolles, Libertinus miles: les cohortes de vigiles, Collection de l'École française de Rome 224, 1996, https://openlibrary.org/works/OL2057122W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-daily-rome-10",
@@ -55416,7 +55646,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vW8FrJywMhA&t=391s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-directors-light-sentence",
@@ -55468,7 +55699,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=_pZ1C8ag1YM&t=402s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-disarm-in-steps",
@@ -55554,7 +55786,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché Putin cammina come un pistolero? La vita di Vladimir tra risse, servizi segreti e politica” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=REFrqE1jOUI&t=230s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-ecuador-terrorist-label",
@@ -55597,7 +55830,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'Ecuador sotto attacco dei narcos. Perché il Paese è in stato d'emergenza e cosa sta succedendo” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=8-KoJBcxLek&t=141s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-elephants-foot-dose",
@@ -55640,7 +55874,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=ksyOBogBKvc&t=1198s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-elevator-fall-record",
@@ -55683,7 +55918,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=xM7FfVQMjPU&t=280s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-ethyl-name-trick",
@@ -55727,7 +55963,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=548s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-fat-man-implosion",
@@ -55856,7 +56093,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=WALo6GLp_to&t=333s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-food-1",
@@ -56208,7 +56446,8 @@ const String kEmbeddedBank = r'''
    "source": "Carlin, Food and Eating in Medieval Europe",
    "source_kind": "book",
    "reference": "Carlin, Fast Food and Urban Living Standards in Medieval England, in Carlin & Rosenthal (eds), Food and Eating in Medieval Europe, Hambledon Press, 1998, https://openlibrary.org/works/OL19237866W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "history-food-10",
@@ -56504,7 +56743,8 @@ const String kEmbeddedBank = r'''
    "source": "Tackett, Religion, Revolution, and Regional Culture, 1986",
    "source_kind": "book",
    "reference": "Tackett, Religion, Revolution, and Regional Culture in Eighteenth-Century France: The Ecclesiastical Oath of 1791, Princeton University Press, 1986, https://openlibrary.org/works/OL21089154W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-france-8",
@@ -56674,7 +56914,8 @@ const String kEmbeddedBank = r'''
    "source": "Jones, The Peasantry in the French Revolution",
    "source_kind": "book",
    "reference": "Jones, The Peasantry in the French Revolution, Cambridge University Press, 1988, https://openlibrary.org/works/OL3254560W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-france-9",
@@ -56805,7 +57046,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Fu6AT5WLgJg&t=37s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-gardening-mines-crib",
@@ -56848,7 +57090,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=JsBZOcqZerk&t=2550s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-gaza-kept-controls",
@@ -56891,7 +57134,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Le ragioni storiche della questione israelo-palestinese. Perché si fanno la guerra? La spiegazione” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=hBImPpGnYKE&t=919s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-glass-that-fell",
@@ -56934,7 +57178,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Radioactive Places on Earth” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=TRL7o2kPqw0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-gold-codes-card",
@@ -57019,7 +57264,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=231s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-great-power-war",
@@ -57061,7 +57307,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=WZuXvvDRTgg&t=2003s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-greenland-compact",
@@ -57104,7 +57351,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=P0PF8r7i6Zw&t=985s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-guayaquil-prison-bars",
@@ -57309,7 +57557,8 @@ const String kEmbeddedBank = r'''
    "source": "The Goldsmiths' Company, Trial of the Pyx",
    "source_kind": "institution",
    "reference": "https://www.thegoldsmiths.co.uk/the-trial-of-the-pyx",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-guilds-4",
@@ -57384,7 +57633,8 @@ const String kEmbeddedBank = r'''
    "source": "Britannica, Revolt of the Ciompi",
    "source_kind": "reference_work",
    "reference": "https://www.britannica.com/event/Revolt-of-the-Ciompi",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-guilds-6",
@@ -57574,7 +57824,8 @@ const String kEmbeddedBank = r'''
    "source": "Epstein and Prak, Guilds, Innovation, 2008",
    "source_kind": "book",
    "reference": "Epstein and Prak (eds.), Guilds, Innovation and the European Economy, 1400-1800, Cambridge University Press, 2008, https://openlibrary.org/works/OL25657181W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-hitlers-unbreakable-machine",
@@ -57618,7 +57869,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=JsBZOcqZerk&t=2781s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-hydrogen-wall",
@@ -57661,7 +57913,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-hygiene-1",
@@ -57772,7 +58025,8 @@ const String kEmbeddedBank = r'''
    "source": "Hanley, Journal of Interdisciplinary History, 1987",
    "source_kind": "paper",
    "reference": "Hanley, Urban Sanitation in Preindustrial Japan, Journal of Interdisciplinary History, 1987, doi:10.2307/204726",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-hygiene-4",
@@ -57882,7 +58136,8 @@ const String kEmbeddedBank = r'''
    "source": "Davidson, A Woman's Work Is Never Done, 1982",
    "source_kind": "book",
    "reference": "Davidson, A Woman's Work Is Never Done: A History of Housework in the British Isles 1650–1950, Chatto & Windus, 1982",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "history-hygiene-7",
@@ -58356,7 +58611,8 @@ const String kEmbeddedBank = r'''
    "source": "Hobsbawm, The Machine Breakers, 1952",
    "source_kind": "paper",
    "reference": "Hobsbawm, The Machine Breakers, Past & Present, 1952",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-industrial-5",
@@ -58730,7 +58986,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=34s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-italy-nuclear-bases",
@@ -58773,7 +59030,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché ci sono così tante basi USA e NATO in Italia? Ecco dove si trovano i 12.000 soldati americani” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=LnPbJEl6dH0&t=169s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-ivy-mike-blocks",
@@ -58867,7 +59125,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=GDR2odTE7dM&t=3364s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-kgb-pistolero-walk",
@@ -58910,7 +59169,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché Putin cammina come un pistolero? La vita di Vladimir tra risse, servizi segreti e politica” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=REFrqE1jOUI&t=138s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-kiev-cradle-rus",
@@ -58953,7 +59213,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=73s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-kilogram-prefix",
@@ -58996,7 +59257,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Roundest Object!” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=ZMByI4s-D-Y",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-korean-auschwitz",
@@ -59040,7 +59302,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=_pZ1C8ag1YM&t=252s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-leaded-iq-loss",
@@ -59092,7 +59355,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=1059s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-little-boy-efficiency",
@@ -59135,7 +59399,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=236s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-llull-before-condorcet",
@@ -59177,7 +59442,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=589s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-lost-countries-1",
@@ -59762,7 +60028,8 @@ const String kEmbeddedBank = r'''
    "source": "Halperin, Russia and the Golden Horde, 1985",
    "source_kind": "book",
    "reference": "Halperin, Russia and the Golden Horde: The Mongol Impact on Medieval Russian History, Indiana University Press, 1985, https://openlibrary.org/works/OL5034262W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-mongol-3",
@@ -59839,7 +60106,8 @@ const String kEmbeddedBank = r'''
    "source": "Zerjal et al., Am. J. Human Genetics, 2003",
    "source_kind": "paper",
    "reference": "Zerjal et al., The Genetic Legacy of the Mongols, American Journal of Human Genetics 72, 2003, doi:10.1086/367774",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-mongol-5",
@@ -60187,7 +60455,8 @@ const String kEmbeddedBank = r'''
    "source": "Allsen, Asia Major, 1989",
    "source_kind": "paper",
    "reference": "Allsen, Mongolian Princes and Their Merchant Partners, 1200-1260, Asia Major, third series, 2, 1989, 83-126",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-nagasaki-radiation-fade",
@@ -60231,7 +60500,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=1213s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-national-redoubt",
@@ -60317,7 +60587,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché ci sono così tante basi USA e NATO in Italia? Ecco dove si trovano i 12.000 soldati americani” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=LnPbJEl6dH0&t=385s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-nato-shrinking-cushion",
@@ -60360,7 +60631,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=128s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-north-korea-classes",
@@ -60403,7 +60675,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=202s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-north-korea-famine",
@@ -60446,7 +60719,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=621s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-norwegian-rocket-alarm",
@@ -60523,7 +60797,8 @@ const String kEmbeddedBank = r'''
    "source": "Monmonier, Rhumb Lines and Map Wars, 2004",
    "source_kind": "book",
    "reference": "Monmonier, Rhumb Lines and Map Wars: A Social History of the Mercator Projection, University of Chicago Press, 2004, https://openlibrary.org/works/OL8350603W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-old-maps-2",
@@ -60566,7 +60841,8 @@ const String kEmbeddedBank = r'''
    "source": "Snyder, Map Projections: A Working Manual, 1987",
    "source_kind": "reference_work",
    "reference": "Snyder, Map Projections: A Working Manual, US Geological Survey Professional Paper 1395, 1987",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-old-maps-3",
@@ -60647,7 +60923,8 @@ const String kEmbeddedBank = r'''
    "source": "Berggren & Jones, Ptolemy's Geography, 2000",
    "source_kind": "book",
    "reference": "Berggren & Jones, Ptolemy's Geography: An Annotated Translation of the Theoretical Chapters, Princeton University Press, 2000, https://openlibrary.org/works/OL12000162W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-old-maps-5",
@@ -60787,7 +61064,8 @@ const String kEmbeddedBank = r'''
    "source": "McIntosh, The Piri Reis Map of 1513, 2000",
    "source_kind": "book",
    "reference": "McIntosh, The Piri Reis Map of 1513, University of Georgia Press, 2000, https://openlibrary.org/works/OL11521164W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-old-maps-9",
@@ -60826,7 +61104,8 @@ const String kEmbeddedBank = r'''
    "source": "Bassett & Porter, Journal of African History, 1991",
    "source_kind": "paper",
    "reference": "Bassett & Porter, From the Best Authorities: The Mountains of Kong in the Cartography of West Africa, Journal of African History, 1991, doi:10.1017/s0021853700031522",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "history-old-maps-10",
@@ -60963,7 +61242,8 @@ const String kEmbeddedBank = r'''
    "source": "Devereux, 1963; Grand National Assembly of Türkiye",
    "source_kind": "book",
    "reference": "Devereux, The First Ottoman Constitutional Period, Johns Hopkins Press, 1963; https://www.tbmm.gov.tr/history/",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "history-ottoman-3",
@@ -60997,7 +61277,8 @@ const String kEmbeddedBank = r'''
    "source": "Peirce, The Imperial Harem, 1993",
    "source_kind": "book",
    "reference": "Peirce, The Imperial Harem: Women and Sovereignty in the Ottoman Empire, Oxford University Press, 1993, https://openlibrary.org/works/OL3924452W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-ottoman-4",
@@ -61112,7 +61393,8 @@ const String kEmbeddedBank = r'''
    "source": "Pamuk, A Monetary History of the Ottoman Empire",
    "source_kind": "book",
    "reference": "Pamuk, A Monetary History of the Ottoman Empire, Cambridge University Press, 2000, https://openlibrary.org/works/OL1021308W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-ottoman-7",
@@ -61273,7 +61555,8 @@ const String kEmbeddedBank = r'''
    "source": "Karpat, Ottoman Population, 1830-1914",
    "source_kind": "book",
    "reference": "Karpat, Ottoman Population, 1830-1914: Demographic and Social Characteristics, University of Wisconsin Press, 1985",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-paradox-of-escalation",
@@ -61316,7 +61599,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=WZuXvvDRTgg&t=1972s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "history-pile-one-reactor",
@@ -61359,7 +61643,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=883s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-plague-1",
@@ -61857,7 +62142,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=mpjXhnluCv4&t=42s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-pompeii-flow-density",
@@ -61899,7 +62185,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “\"Lo sapevate che i corpi di Pompei in realtà non sono “pietrificati”?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=mpjXhnluCv4&t=42s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-pompeii-pyroclastic-flow",
@@ -61943,7 +62230,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=z_mawLbnXNQ&t=454s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-popular-mechanics-flaw",
@@ -61986,7 +62274,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Fuga da Alcatraz: la verità sul tentativo di evasione dal carcere più famoso della storia” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Q8GEU8YQSiE&t=437s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-prison-forced-labour",
@@ -62030,7 +62319,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Squid Game si ispira a una storia vera? Il tragico caso del campo di concentramento in Corea del Sud” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=_pZ1C8ag1YM&t=362s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-putins-domestic-mirror",
@@ -62073,7 +62363,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=454s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-pyramid-sun-rays",
@@ -62115,7 +62406,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=305s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-pyramid-top-third",
@@ -62159,7 +62451,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=268s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-pyramid-worker-tombs",
@@ -62585,7 +62878,8 @@ const String kEmbeddedBank = r'''
    "source": "Mitchell, Journal of Roman Studies, 1976",
    "source_kind": "paper",
    "reference": "Mitchell, Requisitioned Transport in the Roman Empire: A New Inscription from Pisidia, Journal of Roman Studies 66, 1976, 106-131, doi:10.2307/299783",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "history-roads-6",
@@ -62785,7 +63079,8 @@ const String kEmbeddedBank = r'''
    "source": "Pliny the Elder, Natural History 7.84",
    "source_kind": "primary_document",
    "reference": "Pliny the Elder, Natural History, vol. 2, trans. H. Rackham, Loeb Classical Library, Harvard University Press, 1942",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-russia-warhead-share",
@@ -62828,7 +63123,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=l4RqFtMYvjo&t=59s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-san-marino-appeals",
@@ -62913,7 +63209,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché esiste la Repubblica di San Marino e come mai non è mai entrata a far parte dell'Italia?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=KniHBbR_Nv4&t=302s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-sand-to-sword",
@@ -62956,7 +63253,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=1381s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-senna-suspension-fragment",
@@ -62999,7 +63297,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=gh5UkpxPTFA&t=134s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-senna-throttle-lift",
@@ -63043,7 +63342,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=gh5UkpxPTFA&t=448s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-shield-or-dove",
@@ -63087,7 +63387,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=2Y0RgQmmESI&t=303s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-silent-death-penalty",
@@ -63129,7 +63430,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=45s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-silk-road-sentence",
@@ -63172,7 +63474,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vW8FrJywMhA&t=391s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "history-soviet-bomb-isotopes",
@@ -63215,7 +63518,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=mScpHTIi-kM&t=34s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-soviet-lifeline-cut",
@@ -63258,7 +63562,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=621s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-sperm-whale-oil",
@@ -63301,7 +63606,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=1030s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-straight-lines-1",
@@ -63416,7 +63722,8 @@ const String kEmbeddedBank = r'''
    "source": "BLM, Manual of Surveying Instructions, 2009",
    "source_kind": "primary_document",
    "reference": "Bureau of Land Management, Manual of Surveying Instructions for the Survey of the Public Lands of the United States, 2009",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "history-straight-lines-4",
@@ -63607,7 +63914,8 @@ const String kEmbeddedBank = r'''
    "source": "Treaty of Paris, 1783, Article 2",
    "source_kind": "primary_document",
    "reference": "Treaty of Paris, 1783, Article 2, and Convention of 1818, Article 2, in Miller (ed.), Treaties and Other International Acts of the United States of America, vol. 2, Government Printing Office, 1931",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "history-straight-lines-9",
@@ -63776,7 +64084,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=2Y0RgQmmESI&t=380s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-swiss-cushion-state",
@@ -63819,7 +64128,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=2Y0RgQmmESI&t=193s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-swiss-nazi-gold",
@@ -63862,7 +64172,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=2Y0RgQmmESI&t=398s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-the-fall-1",
@@ -64128,7 +64439,8 @@ const String kEmbeddedBank = r'''
    "source": "Victor of Vita, History of the Vandal Persecution",
    "source_kind": "primary_document",
    "reference": "Victor of Vita, History of the Vandal Persecution, trans. John Moorhead, Liverpool University Press, 1992",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-the-fall-8",
@@ -64169,7 +64481,8 @@ const String kEmbeddedBank = r'''
    "source": "Heather, The Fall of the Roman Empire, 2005",
    "source_kind": "book",
    "reference": "Heather, The Fall of the Roman Empire: A New History, Macmillan, 2005, https://openlibrary.org/works/OL3242717W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-the-fall-9",
@@ -64262,7 +64575,8 @@ const String kEmbeddedBank = r'''
    "source": "Goffart, Barbarians and Romans, 1980",
    "source_kind": "book",
    "reference": "Goffart, Barbarians and Romans, A.D. 418-584: The Techniques of Accommodation, Princeton University Press, 1980, https://openlibrary.org/works/OL4645955W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "history-three-deadly-inventions",
@@ -64313,7 +64627,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-titanic-lifeboat-shortfall",
@@ -64398,7 +64713,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=hR2yfGGHniY&t=110s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-titanic-propeller-lever",
@@ -64441,7 +64757,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=hR2yfGGHniY&t=485s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-towers-sway-30cm",
@@ -64485,7 +64802,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=PvhMUg70Jtc&t=462s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-trieste-window-crack",
@@ -64529,7 +64847,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Scendere a 10.900 m di profondità nella Fossa delle Marianne: l’impresa del Batiscafo Trieste” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=CYUaD_ROqGM&t=461s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-tsar-cloud-height",
@@ -64580,7 +64899,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Bomba Zar in 3D: ecco come funziona l’arma atomica più potente mai realizzata” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=tesv0xoNhCo&t=436s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "history-turing-weather-crib",
@@ -64623,7 +64943,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=JsBZOcqZerk&t=1574s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-un-partition-scale",
@@ -64666,7 +64987,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Le ragioni storiche della questione israelo-palestinese. Perché si fanno la guerra? La spiegazione” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=hBImPpGnYKE&t=558s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-us-iran-axis",
@@ -64709,7 +65031,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Iran, USA, Israele: come siamo arrivati alla guerra e cosa può succedere adesso” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=WZuXvvDRTgg&t=876s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-us-warhead-inventory",
@@ -64753,7 +65076,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=l4RqFtMYvjo&t=59s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-vajont-four-minutes",
@@ -64848,7 +65172,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=xUtCwhN8-pQ&t=487s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "history-vesuvius-first-film",
@@ -64891,7 +65216,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IxqDIGusjko",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-walled-city-crowd",
@@ -64935,7 +65261,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6fBSVSmYSaE&t=402s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "history-weighing-the-air",
@@ -64979,7 +65306,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Longest Straw” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=HUmZrtiXDik",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "history-welchman-diagonal-board",
@@ -65022,7 +65350,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Real Engineering of the Nazi Enigma Machine” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=JsBZOcqZerk&t=2344s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-wet-sand-sled",
@@ -65065,7 +65394,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=138s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "human_body-1",
@@ -65187,7 +65517,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "CIE colorimetry, metamerism",
    "source_kind": "reference_work",
-   "reference": "Wyszecki & Stiles, Color Science: Concepts and Methods, Quantitative Data and Formulae, Wiley, 1982"
+   "reference": "Wyszecki & Stiles, Color Science: Concepts and Methods, Quantitative Data and Formulae, Wiley, 1982",
+   "pick": 2
   },
   {
    "id": "human_body-5",
@@ -65292,7 +65623,8 @@ const String kEmbeddedBank = r'''
    "source": "Studenski et al., JAMA, 2011",
    "source_kind": "paper",
    "reference": "Studenski S, Perera S, Patel K et al., Gait speed and survival in older adults, JAMA, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-ageing-well-2",
@@ -65332,7 +65664,8 @@ const String kEmbeddedBank = r'''
    "source": "Fiatarone et al., JAMA, 1990",
    "source_kind": "paper",
    "reference": "Fiatarone MA, Marks EC, Ryan ND et al., High-intensity strength training in nonagenarians: effects on skeletal muscle, JAMA, 1990",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-ageing-well-3",
@@ -65414,7 +65747,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=r3KrMPQSUFs&t=180s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "human_body-alcohol-neuron-apoptosis",
@@ -65457,7 +65791,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=r3KrMPQSUFs&t=444s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-alcohol-synapse",
@@ -65501,7 +65836,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede al nostro corpo quando ci ubriachiamo? Gli effetti dell'alcol sul nostro cervello” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=r3KrMPQSUFs&t=326s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "human_body-anti-ageing-claims-1",
@@ -65639,7 +65975,8 @@ const String kEmbeddedBank = r'''
    "source": "Bannister et al., Diabetes Obes Metab, 2014",
    "source_kind": "paper",
    "reference": "Bannister CA, Holden SE, Jenkins-Jones S et al., Can people with type 2 diabetes live longer than those without? A comparison of mortality in people initiated with metformin or sulphonylurea monotherapy and matched, non-diabetic controls, Diabetes, Obesity and Metabolism, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-antiperspirant-pore-plug",
@@ -65837,7 +66174,8 @@ const String kEmbeddedBank = r'''
    "source": "J.C., New England Journal of Medicine, 1952",
    "source_kind": "paper",
    "reference": "J.C., Living without a balancing mechanism, New England Journal of Medicine, 1952",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-balance-5",
@@ -65950,7 +66288,8 @@ const String kEmbeddedBank = r'''
    "source": "Cappa et al., Neuropsychologia, 1987",
    "source_kind": "paper",
    "reference": "Cappa, Sterzi, Vallar & Bisiach, Remission of hemineglect and anosognosia during vestibular stimulation, Neuropsychologia, 1987, doi:10.1016/0028-3932(87)90115-1",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-balance-8",
@@ -66254,7 +66593,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vCWzf0yxik8&t=344s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-blood-pressure-1",
@@ -66369,7 +66709,8 @@ const String kEmbeddedBank = r'''
    "source": "Pickering et al., Hypertension, 2005",
    "source_kind": "paper",
    "reference": "Pickering TG, Hall JE, Appel LJ et al., Recommendations for blood pressure measurement in humans and experimental animals, Hypertension, 2005",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-blood-pressure-4",
@@ -66562,7 +66903,8 @@ const String kEmbeddedBank = r'''
    "source": "Brinc & Lazarus, ASH Education Program, 2009",
    "source_kind": "paper",
    "reference": "doi:10.1182/asheducation-2009.1.185",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-blood-types-4",
@@ -66608,7 +66950,8 @@ const String kEmbeddedBank = r'''
    "source": "Nawata, Japanese Journal of Psychology, 2014",
    "source_kind": "paper",
    "reference": "doi:10.4992/jjpsy.85.13016",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-blood-types-5",
@@ -66841,7 +67184,8 @@ const String kEmbeddedBank = r'''
    "source": "Hartl & Clark, Principles of Population Genetics",
    "source_kind": "book",
    "reference": "Hartl & Clark, Principles of Population Genetics, 4th edition, Sinauer Associates, 2007, https://openlibrary.org/works/OL15036588W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-blood-types-10",
@@ -67057,7 +67401,8 @@ const String kEmbeddedBank = r'''
    "source": "Czeisler et al., Science, 1999",
    "source_kind": "paper",
    "reference": "Czeisler CA, Duffy JF, Shanahan TL et al., Stability, precision, and near-24-hour period of the human circadian pacemaker, Science, 1999",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-body-clock-2",
@@ -67172,7 +67517,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come avviene la cremazione dal punto di vista tecnico” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=53_ck1r6kJs&t=230s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-bone-strength-1",
@@ -67514,7 +67860,8 @@ const String kEmbeddedBank = r'''
    "source": "Gibson, Journal of Biomechanics, 1985",
    "source_kind": "paper",
    "reference": "Gibson, The mechanical behaviour of cancellous bone, Journal of Biomechanics, 1985, doi:10.1016/0021-9290(85)90287-8",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-bone-strength-9",
@@ -68303,7 +68650,8 @@ const String kEmbeddedBank = r'''
    "source": "Somerville, 2016; Nielsen et al., 2013; Raichle, 2002",
    "source_kind": "paper",
    "reference": "Somerville, Neuron 92:1164, 2016; Nielsen et al., PLOS ONE, 2013, doi:10.1371/journal.pone.0071275; Raichle & Gusnard, PNAS 99:10237, 2002",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-breath-1",
@@ -68531,7 +68879,8 @@ const String kEmbeddedBank = r'''
    "source": "West, Respiratory Physiology: The Essentials, 2012",
    "source_kind": "book",
    "reference": "West JB, Respiratory Physiology: The Essentials, 9th edition, Lippincott Williams & Wilkins, 2012",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-breathing-4",
@@ -68764,16 +69113,17 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A slider labeled from No coffee to Lots. Sliding to pour in caffeine shows which molecules take the seats on a receptor, and the page asks how caffeine stops you feeling tired.",
-    "page": "pages/human_body-caffeine-steals-seat.html?v=1bcb88b4f392",
-    "bytes": 8476,
+    "page": "pages/human_body-caffeine-steals-seat.html?v=03866f95d2f6",
+    "bytes": 8473,
     "thumbs": {
-     "front": "thumbs/human_body-caffeine-steals-seat-front.webp?v=eebd0a47ca6b",
-     "back": "thumbs/human_body-caffeine-steals-seat-back.webp?v=eebd0a47ca6b"
+     "front": "thumbs/human_body-caffeine-steals-seat-front.webp?v=eede7437347d",
+     "back": "thumbs/human_body-caffeine-steals-seat-back.webp?v=eede7437347d"
     }
    },
    "source": "Geopop, “Ho bevuto 4 caffè tutti insieme: gli effetti della caffeina sul corpo umano e sul cervello” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=isJTROxgAtU&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "human_body-calories-burned-1",
@@ -69968,7 +70318,8 @@ const String kEmbeddedBank = r'''
    "source": "Dawson & Karpen, Journal of Lipid Research, 2015",
    "source_kind": "paper",
    "reference": "Dawson & Karpen, Intestinal transport and metabolism of bile acids, Journal of Lipid Research, 2015, doi:10.1194/jlr.r054114",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-digestion-8",
@@ -70175,7 +70526,8 @@ const String kEmbeddedBank = r'''
    "source": "Deloose et al., Nat Rev Gastroenterol Hepatol, 2012",
    "source_kind": "paper",
    "reference": "Deloose, Janssen, Depoortere & Tack, The migrating motor complex: control mechanisms and its role in health and disease, Nature Reviews Gastroenterology & Hepatology, 2012, doi:10.1038/nrgastro.2012.57",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-dream-switch",
@@ -70218,7 +70570,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=ddHHHndH-6c&t=428s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "human_body-egg-breaks-spell",
@@ -70261,7 +70614,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vCWzf0yxik8&t=193s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "human_body-egg-chemical-call",
@@ -70304,7 +70658,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vCWzf0yxik8&t=122s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-exercise-and-the-brain-1",
@@ -70459,7 +70814,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come nasce un essere umano: l'incredibile percorso dalla fecondazione al parto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=vCWzf0yxik8&t=588s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-fingerprints-1",
@@ -70795,7 +71151,8 @@ const String kEmbeddedBank = r'''
    "source": "Stigler, Genetics, 1995",
    "source_kind": "paper",
    "reference": "Stigler, Galton and identification by fingerprints, Genetics, 1995, doi:10.1093/genetics/140.3.857",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-fingerprints-10",
@@ -70946,7 +71303,8 @@ const String kEmbeddedBank = r'''
    "source": "Rogers et al., Neuropsychopharmacology, 2010",
    "source_kind": "paper",
    "reference": "Rogers PJ, Hohoff C, Heatherley SV et al., Association of the anxiogenic and alerting effects of caffeine with ADORA2A and ADORA1 polymorphisms and habitual level of caffeine consumption, Neuropsychopharmacology, 2010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-forgotten-dreams",
@@ -70988,7 +71346,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=ddHHHndH-6c&t=506s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-freedive-hardest-depth",
@@ -71031,7 +71390,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Immergersi in apnea a 100 metri di profondità. Le tecniche del freediving con Antonio Mogavero” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=gFnFsXjqoHo&t=284s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-freediving-burning-phase",
@@ -71074,7 +71434,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Immergersi in apnea a 100 metri di profondità. Le tecniche del freediving con Antonio Mogavero” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=gFnFsXjqoHo&t=284s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-grey-hair-1",
@@ -71766,7 +72127,8 @@ const String kEmbeddedBank = r'''
    "source": "Marshall et al., Gastroenterology, 2006",
    "source_kind": "paper",
    "reference": "Marshall, Thabane, Garg et al., Incidence and epidemiology of irritable bowel syndrome after a large waterborne outbreak of bacterial dysentery, Gastroenterology, 2006, doi:10.1053/j.gastro.2006.05.053",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-gut-and-mood-9",
@@ -71885,7 +72247,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=BD6h-wDj7bw&t=266s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "human_body-hangover-headache-dehydration",
@@ -72125,7 +72488,8 @@ const String kEmbeddedBank = r'''
    "source": "Marucha et al., Psychosomatic Medicine, 1998",
    "source_kind": "paper",
    "reference": "doi:10.1097/00006842-199805000-00025",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-healing-6",
@@ -73012,7 +73376,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=1i1Z63xL3MQ&t=333s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-humidity-traps-sweat",
@@ -73055,7 +73420,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché quando c'è più umidità sentiamo più caldo e cos'è la temperatura percepita?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=AIVEax2_yEA&t=43s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-hunger-signals-1",
@@ -73088,7 +73454,8 @@ const String kEmbeddedBank = r'''
    "source": "Cummings et al., Diabetes, 2001",
    "source_kind": "paper",
    "reference": "Cummings DE, Purnell JQ, Frayo RS et al., A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans, Diabetes, 2001",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-hunger-signals-2",
@@ -73127,7 +73494,8 @@ const String kEmbeddedBank = r'''
    "source": "Rolls et al., Physiology & Behavior, 1981",
    "source_kind": "paper",
    "reference": "Rolls BJ, Rolls ET, Rowe EA, Sweeney K, Sensory specific satiety in man, Physiology & Behavior, 1981",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-hunger-signals-3",
@@ -73170,7 +73538,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall et al., Cell Metabolism, 2019",
    "source_kind": "paper",
    "reference": "Hall KD, Ayuketah A, Brychta R et al., Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake, Cell Metabolism, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-hyper-g-dizziness",
@@ -73213,7 +73582,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=78s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-hyper-g-head",
@@ -73300,7 +73670,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=BD6h-wDj7bw&t=285s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-ink-meets-macrophages",
@@ -73342,7 +73713,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=305s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-lead-hardened-arteries",
@@ -73418,7 +73790,8 @@ const String kEmbeddedBank = r'''
    "source": "Wada & Rasmussen, Journal of Neurosurgery, 1960",
    "source_kind": "paper",
    "reference": "doi:10.3171/jns.1960.17.2.0266",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-left-and-right-2",
@@ -73695,7 +74068,8 @@ const String kEmbeddedBank = r'''
    "source": "Pfeifer et al., BMC Psychology, 2022",
    "source_kind": "paper",
    "reference": "doi:10.1186/s40359-021-00695-3",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-left-and-right-8",
@@ -73842,7 +74216,8 @@ const String kEmbeddedBank = r'''
    "source": "Cacioppo and Patrick, Loneliness, Norton, 2008",
    "source_kind": "book",
    "reference": "Cacioppo JT, Patrick W, Loneliness: Human Nature and the Need for Social Connection, W. W. Norton, 2008",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-loneliness-2",
@@ -74446,7 +74821,8 @@ const String kEmbeddedBank = r'''
    "source": "Vaupel, Manton & Stallard, Demography, 1979",
    "source_kind": "paper",
    "reference": "Vaupel, Manton & Stallard, The impact of heterogeneity in individual frailty on the dynamics of mortality, Demography, 1979, doi:10.2307/2061224",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-longevity-9",
@@ -74707,7 +75083,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede nel nostro cervello quando ci innamoriamo? La biochimica dell’amore” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=8J1oZkA9D3E&t=216s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-love-survival-mechanism",
@@ -74751,7 +75128,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede nel nostro cervello quando ci innamoriamo? La biochimica dell’amore” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=8J1oZkA9D3E&t=125s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-mescaline-serotonin-locks",
@@ -74794,7 +75172,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=tfQTsycN6KQ&t=499s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-microbiome-1",
@@ -75162,7 +75541,8 @@ const String kEmbeddedBank = r'''
    "source": "Walter et al., Cell, 2020",
    "source_kind": "paper",
    "reference": "Walter, Armet, Finlay & Shanahan, Establishing or exaggerating causality for the gut microbiome: lessons from human microbiota-associated rodents, Cell, 2020, doi:10.1016/j.cell.2019.12.025",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-microbiome-10",
@@ -75380,7 +75760,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Mosquitoes Bite Some People More Than Others” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=38gVZgE39K8",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-neurons-1",
@@ -75414,7 +75795,8 @@ const String kEmbeddedBank = r'''
    "source": "Shepherd, Foundations of the Neuron Doctrine, 1991",
    "source_kind": "book",
    "reference": "Shepherd, Foundations of the Neuron Doctrine, Oxford University Press, 1991, https://openlibrary.org/works/OL3454757W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-neurons-2",
@@ -76032,7 +76414,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Abbiamo bevuto una birra da 8,6% e fatto l'alcol test con un etilometro professionale ogni 10 minuti” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=iEM_OvUoolY&t=294s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 2
   },
   {
    "id": "human_body-one-strong-beer",
@@ -76076,7 +76459,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Abbiamo bevuto una birra da 8,6% e fatto l'alcol test con un etilometro professionale ogni 10 minuti” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=iEM_OvUoolY",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-osmotic-pressure-cells",
@@ -76118,7 +76502,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=238s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-pain-1",
@@ -76279,7 +76664,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=2531s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-pfas-exit-routes",
@@ -76322,7 +76708,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=2971s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-plastic-credit-card",
@@ -76666,7 +77053,8 @@ const String kEmbeddedBank = r'''
    "source": "Hope et al., Brain, 2019",
    "source_kind": "paper",
    "reference": "Hope et al., Recovery after stroke: not so proportional after all?, Brain, 2019, doi:10.1093/brain/awy302",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-plasticity-9",
@@ -76892,7 +77280,8 @@ const String kEmbeddedBank = r'''
    "source": "Verbeek et al., Cochrane Review, 2011",
    "source_kind": "paper",
    "reference": "Verbeek JH, Martimo KP, Karppinen J et al., Manual material handling advice and assistive devices for preventing and treating back pain in workers, Cochrane Database of Systematic Reviews, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-probiotic-claims-1",
@@ -77047,7 +77436,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=wQmnztyXwVA&t=34s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-radioactive-atom-inside",
@@ -77090,7 +77480,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Radiation vs Radioactive Atoms” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=sehKAccM8p0&t=139s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-recovery-1",
@@ -77288,7 +77679,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WtF2R7J9DUo&t=250s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-salt-sea-glass",
@@ -77332,7 +77724,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WtF2R7J9DUo&t=105s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-sea-water-harm",
@@ -77375,7 +77768,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WtF2R7J9DUo&t=290s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-senses-fooled-1",
@@ -77487,7 +77881,8 @@ const String kEmbeddedBank = r'''
    "source": "Yarrow et al., Nature, 2001",
    "source_kind": "paper",
    "reference": "Yarrow K, Haggard P, Heal R, Brown P, Rothwell JC, Illusory perceptions of space and time preserve cross-saccadic perceptual continuity, Nature, 2001",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-sleep-and-thinking-1",
@@ -77530,7 +77925,8 @@ const String kEmbeddedBank = r'''
    "source": "Brooks and Lack, Sleep, 2006",
    "source_kind": "paper",
    "reference": "Brooks A, Lack L, A brief afternoon nap following nocturnal sleep restriction: which nap duration is most recuperative?, Sleep, 2006",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-sleep-and-thinking-2",
@@ -77648,7 +78044,8 @@ const String kEmbeddedBank = r'''
    "source": "Wagner et al., Nature, 2004",
    "source_kind": "paper",
    "reference": "Wagner U, Gais S, Haider H, Verleger R, Born J, Sleep inspires insight, Nature, 2004",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-small-daily-habits-1",
@@ -77687,7 +78084,8 @@ const String kEmbeddedBank = r'''
    "source": "Public Health England, Delivering better oral health, 2017",
    "source_kind": "institution",
    "reference": "Public Health England, Delivering better oral health: an evidence-based toolkit for prevention, 3rd edition, 2017",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-small-daily-habits-2",
@@ -77727,7 +78125,8 @@ const String kEmbeddedBank = r'''
    "source": "Hall et al., The Lancet, 2011",
    "source_kind": "paper",
    "reference": "Hall KD, Sacks G, Chandramohan D et al., Quantification of the effect of energy imbalance on bodyweight, The Lancet, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-small-daily-habits-3",
@@ -77761,7 +78160,8 @@ const String kEmbeddedBank = r'''
    "source": "Buffey et al., Sports Medicine, 2022",
    "source_kind": "paper",
    "reference": "Buffey AJ, Herring MP, Langley CK, Donnelly AE, Carson BP, The acute effects of interrupting prolonged sitting time in adults with standing and light-intensity walking on biomarkers of cardiometabolic health: a systematic review and meta-analysis, Sports Medicine, 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-small-daily-habits-4",
@@ -78454,7 +78854,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=BD6h-wDj7bw&t=163s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-studies-on-mice-1",
@@ -78670,7 +79071,8 @@ const String kEmbeddedBank = r'''
    "source": "Boxer Wachler, JAMA Ophthalmology, 2016",
    "source_kind": "paper",
    "reference": "Boxer Wachler BS, Assessment of levels of ultraviolet A light protection in automobile windshields and side windows, JAMA Ophthalmology, 2016",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "human_body-sun-and-skin-3",
@@ -78750,7 +79152,8 @@ const String kEmbeddedBank = r'''
    "source": "ATBC Study Group, NEJM, 1994",
    "source_kind": "paper",
    "reference": "The Alpha-Tocopherol, Beta Carotene Cancer Prevention Study Group, The effect of vitamin E and beta carotene on the incidence of lung cancer and other cancers in male smokers, New England Journal of Medicine, 1994",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "human_body-supplements-2",
@@ -79277,7 +79680,8 @@ const String kEmbeddedBank = r'''
    "source": "Guyton and Hall, Medical Physiology",
    "source_kind": "book",
    "reference": "Hall & Hall, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, 2020, https://openlibrary.org/works/OL17627866W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-taste-9",
@@ -79631,7 +80035,8 @@ const String kEmbeddedBank = r'''
    "source": "Benetos et al., Aging Cell, 2013",
    "source_kind": "paper",
    "reference": "Benetos, Kark, Susser et al., Tracking and fixed ranking of leukocyte telomere length across the adult life course, Aging Cell, 2013, doi:10.1111/acel.12086",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "human_body-telomeres-7",
@@ -79866,7 +80271,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=1382s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "human_body-uv-retina-damage",
@@ -79908,7 +80314,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=7CUTjOwAU4w&t=49s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-water-only-marathon",
@@ -79951,7 +80358,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=298s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "human_body-water-overdose",
@@ -79994,7 +80402,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=174s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "human_body-wellness-trends-1",
@@ -80261,7 +80670,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Dingemanse, Torreira & Enfield, PLOS ONE, 2013",
    "source_kind": "paper",
-   "reference": "doi:10.1371/journal.pone.0078273"
+   "reference": "doi:10.1371/journal.pone.0078273",
+   "pick": 2
   },
   {
    "id": "language-2",
@@ -80383,7 +80793,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Saenger, Space Between Words, 1997",
    "source_kind": "book",
-   "reference": "Saenger, Space Between Words: The Origins of Silent Reading, Stanford University Press, 1997, https://openlibrary.org/works/OL38052090W"
+   "reference": "Saenger, Space Between Words: The Origins of Silent Reading, Stanford University Press, 1997, https://openlibrary.org/works/OL38052090W",
+   "pick": 2
   },
   {
    "id": "language-accent-bias-1",
@@ -80665,7 +81076,8 @@ const String kEmbeddedBank = r'''
    "source": "Healey, The Early Alphabet, 1990",
    "source_kind": "book",
    "reference": "Healey, The Early Alphabet, British Museum Publications, 1990, https://openlibrary.org/works/OL4472193W",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "language-alphabets-5",
@@ -80710,7 +81122,8 @@ const String kEmbeddedBank = r'''
    "source": "Unicode Standard, Conjoining Jamo Behaviour",
    "source_kind": "institution",
    "reference": "The Unicode Standard, Version 15.0, section 3.12 Conjoining Jamo Behavior, Unicode Consortium, 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-alphabets-6",
@@ -80823,7 +81236,8 @@ const String kEmbeddedBank = r'''
    "source": "Decree No. 569, President of Kazakhstan, 2017",
    "source_kind": "primary_document",
    "reference": "Decree of the President of the Republic of Kazakhstan No. 569, On the transfer of the Kazakh alphabet from Cyrillic to Latin script, 26 October 2017",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-alphabets-9",
@@ -81399,7 +81813,8 @@ const String kEmbeddedBank = r'''
    "source": "Crystal, Cambridge Encyclopedia of English, 1995",
    "source_kind": "reference_work",
    "reference": "Crystal, The Cambridge Encyclopedia of the English Language, Cambridge University Press, 1995",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "language-borrowed-words-3",
@@ -82196,7 +82611,8 @@ const String kEmbeddedBank = r'''
    "source": "DuPont v. Yoshida, E.D.N.Y. 1975",
    "source_kind": "primary_document",
    "reference": "https://law.justia.com/cases/federal/district-courts/FSupp/393/502/1452659/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-chinese-characters-1",
@@ -82269,7 +82685,8 @@ const String kEmbeddedBank = r'''
    "source": "Mair, Language Log, University of Pennsylvania",
    "source_kind": "institution",
    "reference": "https://languagelog.ldc.upenn.edu/nll/?p=5669",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "language-chinese-characters-3",
@@ -82385,7 +82802,8 @@ const String kEmbeddedBank = r'''
    "source": "Mullaney, The Chinese Typewriter, 2017",
    "source_kind": "book",
    "reference": "Mullaney, The Chinese Typewriter: A History, MIT Press, 2017, https://openlibrary.org/works/OL19723940W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-chinese-characters-6",
@@ -82509,7 +82927,8 @@ const String kEmbeddedBank = r'''
    "source": "List of Common Characters in Modern Chinese, 1988",
    "source_kind": "primary_document",
    "reference": "State Language Commission and State Education Commission of China, List of Commonly Used Characters in Modern Chinese (Xiandai Hanyu Changyong Zi Biao), explanatory notes, 1988",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-chinese-characters-9",
@@ -82728,7 +83147,8 @@ const String kEmbeddedBank = r'''
    "source": "Weinreich, YIVO Bleter, 1945",
    "source_kind": "primary_document",
    "reference": "Weinreich, Der YIVO un di problemen fun undzer tsayt, YIVO Bleter 25, 1945",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-dialects-2",
@@ -82955,7 +83375,8 @@ const String kEmbeddedBank = r'''
    "source": "Chambers & Trudgill, Dialectology, 1998",
    "source_kind": "book",
    "reference": "Chambers & Trudgill, Dialectology, 2nd ed., Cambridge University Press, 1998, https://openlibrary.org/works/OL1921818W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-dialects-8",
@@ -83143,7 +83564,8 @@ const String kEmbeddedBank = r'''
    "source": "Benson, The Riverside Chaucer, 1987",
    "source_kind": "book",
    "reference": "Benson (ed.), The Riverside Chaucer, Houghton Mifflin, 1987",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-double-negatives-3",
@@ -83466,7 +83888,8 @@ const String kEmbeddedBank = r'''
    "source": "Wason & Reich, QJEP, 1979",
    "source_kind": "paper",
    "reference": "Wason & Reich, A verbal illusion, Quarterly Journal of Experimental Psychology, 1979",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "language-emoji-1",
@@ -83605,7 +84028,8 @@ const String kEmbeddedBank = r'''
    "source": "Pinker, The Blank Slate, 2002",
    "source_kind": "book",
    "reference": "Pinker, The Blank Slate: The Modern Denial of Human Nature, Viking, 2002, https://openlibrary.org/works/OL477826W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-euphemisms-2",
@@ -83670,7 +84094,8 @@ const String kEmbeddedBank = r'''
    "source": "Orwell, Politics and the English Language, 1946",
    "source_kind": "primary_document",
    "reference": "Orwell, Politics and the English Language, Horizon 13(76), 1946",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "language-euphemisms-3",
@@ -83938,7 +84363,8 @@ const String kEmbeddedBank = r'''
    "source": "Kashdan et al., Psychological Science, 2010",
    "source_kind": "paper",
    "reference": "Kashdan, Ferssizidis, Collins & Muraven, Emotion differentiation as resilience against excessive alcohol use, Psychological Science 21(9), 2010, doi:10.1177/0956797610379863",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-gendered-nouns-1",
@@ -84159,7 +84585,8 @@ const String kEmbeddedBank = r'''
    "source": "Holmes & Hinchliffe, Swedish: A Comprehensive Grammar",
    "source_kind": "book",
    "reference": "Holmes & Hinchliffe, Swedish: A Comprehensive Grammar, 3rd edition, Routledge, 2013, https://openlibrary.org/works/OL3339739W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-gendered-nouns-7",
@@ -84200,7 +84627,8 @@ const String kEmbeddedBank = r'''
    "source": "Corbett, Agreement, Cambridge University Press, 2006",
    "source_kind": "book",
    "reference": "Corbett, Agreement, Cambridge Textbooks in Linguistics, Cambridge University Press, 2006, https://openlibrary.org/works/OL4464694W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-gendered-nouns-8",
@@ -84931,7 +85359,8 @@ const String kEmbeddedBank = r'''
    "source": "McCulloch, Because Internet, 2019",
    "source_kind": "book",
    "reference": "McCulloch, Because Internet: Understanding the New Rules of Language, Riverhead Books, 2019, https://openlibrary.org/works/OL20092649W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "language-internet-slang-4",
@@ -85414,7 +85843,8 @@ const String kEmbeddedBank = r'''
    "source": "Marcus et al., SRCD Monographs, 1992",
    "source_kind": "paper",
    "reference": "Marcus, Pinker, Ullman, Hollander, Rosen & Xu, Overregularization in Language Acquisition, Monographs of the Society for Research in Child Development, 1992, doi:10.2307/1166115",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "language-irregular-verbs-6",
@@ -85645,7 +86075,8 @@ const String kEmbeddedBank = r'''
    "source": "Castiglione, The Book of the Courtier, 1528",
    "source_kind": "primary_document",
    "reference": "Castiglione, The Book of the Courtier, trans. George Bull, Penguin Classics, 1967",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-italian-2",
@@ -85678,7 +86109,8 @@ const String kEmbeddedBank = r'''
    "source": "Hallin & Mancini, Comparing Media Systems, 2004",
    "source_kind": "book",
    "reference": "Hallin & Mancini, Comparing Media Systems: Three Models of Media and Politics, Cambridge University Press, 2004, https://openlibrary.org/works/OL3928133W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-italian-3",
@@ -85791,7 +86223,8 @@ const String kEmbeddedBank = r'''
    "source": "Tomasi di Lampedusa, Il Gattopardo, 1958",
    "source_kind": "book",
    "reference": "Tomasi di Lampedusa, Il Gattopardo, Feltrinelli, 1958, https://openlibrary.org/works/OL2386305W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-italian-6",
@@ -86080,7 +86513,8 @@ const String kEmbeddedBank = r'''
    "source": "Keene, World Within Walls, 1976",
    "source_kind": "book",
    "reference": "Keene, World Within Walls: Japanese Literature of the Pre-Modern Era 1600-1867, Holt, Rinehart and Winston, 1976",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-japanese-4",
@@ -86275,7 +86709,8 @@ const String kEmbeddedBank = r'''
    "source": "Nakamura, Bukkyōgo daijiten, 1975",
    "source_kind": "reference_work",
    "reference": "Nakamura Hajime, Bukkyōgo daijiten (Great Dictionary of Buddhist Terms), Tokyo Shoseki, 1975",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-japanese-9",
@@ -86348,7 +86783,8 @@ const String kEmbeddedBank = r'''
    "source": "Education ministry final report, 2017",
    "source_kind": "primary_document",
    "reference": "Ministry of Education, Culture, Sports, Science and Technology, Saishūshoku-tō mondai ni kakaru chōsa hōkoku (saishū matome), Tokyo, 30 March 2017",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-jargon-1",
@@ -87256,7 +87692,8 @@ const String kEmbeddedBank = r'''
    "source": "Loftus & Palmer, J. Verbal Learn. Verbal Behav., 1974",
    "source_kind": "paper",
    "reference": "Loftus & Palmer, Reconstruction of automobile destruction: an example of the interaction between language and memory, Journal of Verbal Learning and Verbal Behavior 13(5), 1974, doi:10.1016/s0022-5371(74)80011-3",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-lost-scripts-1",
@@ -87402,7 +87839,8 @@ const String kEmbeddedBank = r'''
    "source": "Chadwick, The Decipherment of Linear B, 1958",
    "source_kind": "book",
    "reference": "Chadwick, The Decipherment of Linear B, Cambridge University Press, 1958, https://openlibrary.org/works/OL3259700W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 1
   },
   {
    "id": "language-lost-scripts-4",
@@ -87442,7 +87880,8 @@ const String kEmbeddedBank = r'''
    "source": "Bonfante & Bonfante, The Etruscan Language, 2002",
    "source_kind": "book",
    "reference": "Bonfante & Bonfante, The Etruscan Language: An Introduction, 2nd ed., Manchester University Press, 2002, https://openlibrary.org/works/OL740939W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-lost-scripts-5",
@@ -87558,7 +87997,8 @@ const String kEmbeddedBank = r'''
    "source": "Fox, The Riddle of the Labyrinth, 2013",
    "source_kind": "book",
    "reference": "Fox, The Riddle of the Labyrinth: The Quest to Crack an Ancient Code, Ecco, 2013, https://openlibrary.org/works/OL17573855W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-lost-scripts-8",
@@ -87598,7 +88038,8 @@ const String kEmbeddedBank = r'''
    "source": "Robinson, Lost Languages, 2002",
    "source_kind": "book",
    "reference": "Robinson, Lost Languages: The Enigma of the World's Undeciphered Scripts, McGraw-Hill, 2002, https://openlibrary.org/works/OL2990493W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-lost-scripts-9",
@@ -87639,7 +88080,8 @@ const String kEmbeddedBank = r'''
    "source": "Ferrara et al., Scientific Reports, 2024",
    "source_kind": "paper",
    "reference": "https://www.nature.com/articles/s41598-024-53063-7",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-lost-scripts-10",
@@ -87801,7 +88243,8 @@ const String kEmbeddedBank = r'''
    "source": "Sandemose, En flyktning krysser sitt spor, 1933",
    "source_kind": "book",
    "reference": "Sandemose, En flyktning krysser sitt spor, Oslo, 1933",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "language-nordic-3",
@@ -87834,7 +88277,8 @@ const String kEmbeddedBank = r'''
    "source": "Häkkinen, Nykysuomen etymologinen sanakirja, 2004",
    "source_kind": "reference_work",
    "reference": "Häkkinen, Nykysuomen etymologinen sanakirja, WSOY, 2004",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-nordic-4",
@@ -87867,7 +88311,8 @@ const String kEmbeddedBank = r'''
    "source": "Gelter, Canadian Journal of Environmental Education, 2000",
    "source_kind": "paper",
    "reference": "Gelter, Friluftsliv: The Scandinavian Philosophy of Outdoor Life, Canadian Journal of Environmental Education, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-nordic-5",
@@ -87900,7 +88345,8 @@ const String kEmbeddedBank = r'''
    "source": "Wiking, The Little Book of Hygge, 2016",
    "source_kind": "book",
    "reference": "Wiking, The Little Book of Hygge, Penguin Life, 2016, https://openlibrary.org/works/OL19352003W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "language-nordic-6",
@@ -88404,7 +88850,8 @@ const String kEmbeddedBank = r'''
    "source": "Coleman, A History of Cant and Slang Dictionaries",
    "source_kind": "book",
    "reference": "Coleman, A History of Cant and Slang Dictionaries, Volume 1: 1567–1784, Oxford University Press, 2004, https://openlibrary.org/works/OL5754623W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "language-old-slang-8",
@@ -88942,7 +89389,8 @@ const String kEmbeddedBank = r'''
    "source": "Heritage et al., Journal of General Internal Medicine, 2007",
    "source_kind": "paper",
    "reference": "Heritage, Robinson, Elliott, Beckett & Wilkes, Reducing patients' unmet concerns in primary care: the difference one word can make, Journal of General Internal Medicine 22(10), 2007, doi:10.1007/s11606-007-0279-0",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-questions-that-lead-2",
@@ -88985,7 +89433,8 @@ const String kEmbeddedBank = r'''
    "source": "Strack & Mussweiler, JPSP, 1997",
    "source_kind": "paper",
    "reference": "Strack & Mussweiler, Explaining the enigmatic anchoring effect: mechanisms of selective accessibility, Journal of Personality and Social Psychology 73(3), 1997, doi:10.1037/0022-3514.73.3.437",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-questions-that-lead-3",
@@ -89498,7 +89947,8 @@ const String kEmbeddedBank = r'''
    "source": "Crystal, Spell It Out, 2012",
    "source_kind": "book",
    "reference": "Crystal, Spell It Out: The Singular Story of English Spelling, Profile Books, 2012, https://openlibrary.org/works/OL25733676W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-spelling-2",
@@ -89537,7 +89987,8 @@ const String kEmbeddedBank = r'''
    "source": "Cook, The English Writing System, 2004",
    "source_kind": "book",
    "reference": "Cook, The English Writing System, Arnold, 2004, https://openlibrary.org/works/OL2943622W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "language-spelling-3",
@@ -89619,7 +90070,8 @@ const String kEmbeddedBank = r'''
    "source": "McNeil et al., New England Journal of Medicine, 1982",
    "source_kind": "paper",
    "reference": "McNeil, Pauker, Sox & Tversky, On the elicitation of preferences for alternative therapies, New England Journal of Medicine 306(21), 1982, doi:10.1056/nejm198205273062103",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "language-spin-2",
@@ -89662,7 +90114,8 @@ const String kEmbeddedBank = r'''
    "source": "Gigerenzer, Risk Savvy, 2014",
    "source_kind": "book",
    "reference": "Gigerenzer, Risk Savvy: How to Make Good Decisions, Allen Lane, 2014, https://openlibrary.org/works/OL20003220W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "language-spin-3",
@@ -89846,7 +90299,8 @@ const String kEmbeddedBank = r'''
    "source": "Labov, Principles of Linguistic Change, Vol. 2, 2001",
    "source_kind": "book",
    "reference": "Labov, Principles of Linguistic Change, Volume 2: Social Factors, Blackwell, 2001, https://openlibrary.org/works/OL4342746W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "language-who-invents-words-2",
@@ -90104,7 +90558,8 @@ const String kEmbeddedBank = r'''
    "source": "Online Etymology Dictionary; Oxford English Dictionary",
    "source_kind": "reference_work",
    "reference": "https://www.etymonline.com/word/nice",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "language-words-that-changed-meaning-2",
@@ -90226,7 +90681,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=VNWX06NkitE&t=418s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "life-apologies-1",
@@ -90443,7 +90899,8 @@ const String kEmbeddedBank = r'''
    "source": "Bushman, PSPB, 2002",
    "source_kind": "paper",
    "reference": "Bushman, Does venting anger feed or extinguish the flame? Catharsis, rumination, distraction, anger, and aggressive responding, Personality and Social Psychology Bulletin, 2002, doi:10.1177/0146167202289002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-asking-for-more-1",
@@ -90515,7 +90972,8 @@ const String kEmbeddedBank = r'''
    "source": "Roghanizad & Bohns, J. Exp. Soc. Psychol., 2017",
    "source_kind": "paper",
    "reference": "Roghanizad and Bohns, Ask in person: You're less persuasive than you think over email, Journal of Experimental Social Psychology, 2017, doi:10.1016/j.jesp.2016.10.002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-asking-for-more-3",
@@ -90600,7 +91058,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “RISCHIO VULCANICO CAMPI FLEGREI: LA SIMULAZIONE D'EVACUAZIONE FUNZIONERA? Considerazioni e dubbi” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=9fBuH-jXu3Y&t=272s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "life-big-choices-1",
@@ -90714,7 +91173,8 @@ const String kEmbeddedBank = r'''
    "source": "Scheibehenne, Greifeneder and Todd, 2010",
    "source_kind": "paper",
    "reference": "Scheibehenne, Greifeneder and Todd, Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload, Journal of Consumer Research, 2010, doi:10.1086/651235",
-   "written": "2026-09-29"
+   "written": "2026-09-29",
+   "pick": 2
   },
   {
    "id": "life-big-choices-3",
@@ -91482,7 +91942,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista esclusiva a un fuggitivo nordcoreano: come si vive e si scappa dalla Corea del Nord?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=uLqfa27S4TQ&t=135s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "life-boredom-1",
@@ -91859,7 +92320,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6fBSVSmYSaE&t=321s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "life-cage-home-size",
@@ -92276,7 +92738,8 @@ const String kEmbeddedBank = r'''
    "source": "Buffett, Berkshire Hathaway shareholder letter, 1996",
    "source_kind": "company",
    "reference": "Buffett, Chairman's Letter to Shareholders, Berkshire Hathaway Annual Report, 1996",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-circle-of-competence-2",
@@ -92436,7 +92899,8 @@ const String kEmbeddedBank = r'''
    "source": "Craske and colleagues, Behaviour Research and Therapy, 2014",
    "source_kind": "paper",
    "reference": "Craske, Treanor, Conway, Zbozinek and Vervliet, Maximizing exposure therapy: An inhibitory learning approach, Behaviour Research and Therapy, 2014, doi:10.1016/j.brat.2014.04.006",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-comfort-zone-3",
@@ -92690,7 +93154,8 @@ const String kEmbeddedBank = r'''
    "source": "Boothby and colleagues, Psychological Science, 2018",
    "source_kind": "paper",
    "reference": "Boothby, Cooney, Sandstrom and Clark, The Liking Gap in Conversations: Do People Like Us More Than We Think? Psychological Science, 2018, doi:10.1177/0956797618783714",
-   "written": "2026-09-29"
+   "written": "2026-09-29",
+   "pick": 2
   },
   {
    "id": "life-conversation-3",
@@ -92730,7 +93195,8 @@ const String kEmbeddedBank = r'''
    "source": "Epley and Schroeder, JEP: General, 2014",
    "source_kind": "paper",
    "reference": "Epley and Schroeder, Mistakenly Seeking Solitude, Journal of Experimental Psychology: General, 2014, doi:10.1037/a0037323",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-conversation-4",
@@ -92920,7 +93386,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=619s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "life-deep-focus-1",
@@ -92959,7 +93426,8 @@ const String kEmbeddedBank = r'''
    "source": "Stothart, Mitchum and Yehnert, JEP: HPP, 2015",
    "source_kind": "paper",
    "reference": "Stothart, Mitchum and Yehnert, The attentional cost of receiving a cell phone notification, Journal of Experimental Psychology: Human Perception and Performance, 2015, doi:10.1037/xhp0000100",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-deep-focus-2",
@@ -93185,7 +93653,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'Ecuador sotto attacco dei narcos. Perché il Paese è in stato d'emergenza e cosa sta succedendo” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=8-KoJBcxLek&t=409s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "life-enough-money-1",
@@ -93268,7 +93737,8 @@ const String kEmbeddedBank = r'''
    "source": "Stevenson and Wolfers, Brookings Papers, 2008",
    "source_kind": "paper",
    "reference": "Stevenson and Wolfers, Economic Growth and Subjective Well-Being: Reassessing the Easterlin Paradox, Brookings Papers on Economic Activity, 2008, doi:10.1353/eca.0.0001",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-enough-money-3",
@@ -93309,7 +93779,8 @@ const String kEmbeddedBank = r'''
    "source": "Solnick and Hemenway, JEBO, 1998",
    "source_kind": "paper",
    "reference": "Solnick and Hemenway, Is More Always Better? A Survey on Positional Concerns, Journal of Economic Behavior and Organization, 1998, doi:10.1016/s0167-2681(98)00089-4",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-failing-forward-1",
@@ -93762,7 +94233,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "life-feedback-1",
@@ -93837,7 +94309,8 @@ const String kEmbeddedBank = r'''
    "source": "Butler, British Journal of Educational Psychology, 1988",
    "source_kind": "paper",
    "reference": "Butler, Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance, British Journal of Educational Psychology, 1988, doi:10.1111/j.2044-8279.1988.tb00874.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-feedback-3",
@@ -93874,7 +94347,8 @@ const String kEmbeddedBank = r'''
    "source": "Eskreis-Winkler and Fishbach, Psychological Science, 2019",
    "source_kind": "paper",
    "reference": "Eskreis-Winkler and Fishbach, Not Learning From Failure: The Greatest Failure of All, Psychological Science, 2019, doi:10.1177/0956797619881133",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-first-principles-1",
@@ -93915,7 +94389,8 @@ const String kEmbeddedBank = r'''
    "source": "Unit cost from the box price",
    "source_kind": "arithmetic",
    "reference": "Pólya, How to Solve It, Princeton University Press, 1945",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-first-principles-2",
@@ -94291,7 +94766,8 @@ const String kEmbeddedBank = r'''
    "source": "Ferguson, Statistical Science, 1989",
    "source_kind": "paper",
    "reference": "Ferguson, Who Solved the Secretary Problem?, Statistical Science, 1989, doi:10.1214/ss/1177012493",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-good-enough-3",
@@ -94330,7 +94806,8 @@ const String kEmbeddedBank = r'''
    "source": "Schwartz and colleagues, JPSP, 2002",
    "source_kind": "paper",
    "reference": "Schwartz, Ward, Monterosso, Lyubomirsky, White and Lehman, Maximizing Versus Satisficing: Happiness Is a Matter of Choice, Journal of Personality and Social Psychology, 2002, doi:10.1037/0022-3514.83.5.1178",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-gratitude-1",
@@ -94656,7 +95133,8 @@ const String kEmbeddedBank = r'''
    "source": "Kahneman and Klein, American Psychologist, 2009",
    "source_kind": "paper",
    "reference": "Kahneman and Klein, Conditions for Intuitive Expertise: A Failure to Disagree, American Psychologist, 2009, doi:10.1037/a0016755",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "life-inversion-1",
@@ -94767,7 +95245,8 @@ const String kEmbeddedBank = r'''
    "source": "Product rule of probability",
    "source_kind": "arithmetic",
    "reference": "Feller, An Introduction to Probability Theory and Its Applications, Wiley, 1968",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-jerks-dont-climb",
@@ -94813,7 +95292,8 @@ const String kEmbeddedBank = r'''
    "source_kind": "paper",
    "reference": "https://doi.org/10.1073/pnas.2005088117",
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "life-kindness-1",
@@ -95005,7 +95485,8 @@ const String kEmbeddedBank = r'''
    "source": "Roediger and Karpicke, Psychological Science, 2006",
    "source_kind": "paper",
    "reference": "Roediger and Karpicke, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science, 2006, doi:10.1111/j.1467-9280.2006.01693.x",
-   "written": "2026-09-29"
+   "written": "2026-09-29",
+   "pick": 2
   },
   {
    "id": "life-learning-2",
@@ -95145,7 +95626,8 @@ const String kEmbeddedBank = r'''
    "source": "Kornell, Hays and Bjork, JEP: LMC, 2009",
    "source_kind": "paper",
    "reference": "Kornell, Hays and Bjork, Unsuccessful retrieval attempts enhance subsequent learning, Journal of Experimental Psychology: Learning, Memory, and Cognition, 2009, doi:10.1037/a0015729",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-learning-from-mistakes-3",
@@ -95230,7 +95712,8 @@ const String kEmbeddedBank = r'''
    "source": "Coop, How many genetic ancestors, 2013",
    "source_kind": "arithmetic",
    "reference": "Coop, How many genetic ancestors do I have?, gcbias blog, 2013",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-legacy-2",
@@ -95415,7 +95898,8 @@ const String kEmbeddedBank = r'''
    "source": "Van Dongen and colleagues, Sleep, 2003",
    "source_kind": "paper",
    "reference": "Van Dongen, Maislin, Mullington and Dinges, The Cumulative Cost of Additional Wakefulness, Sleep, 2003, doi:10.1093/sleep/26.2.117",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-listening-1",
@@ -95499,7 +95983,8 @@ const String kEmbeddedBank = r'''
    "source": "Keysar and Henly, Psychological Science, 2002",
    "source_kind": "paper",
    "reference": "Keysar and Henly, Speakers' overestimation of their effectiveness, Psychological Science, 2002, doi:10.1111/1467-9280.00439",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-listening-3",
@@ -95721,7 +96206,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=XuSUFo5JdZo&t=1184s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "life-meetings-1",
@@ -95837,7 +96323,8 @@ const String kEmbeddedBank = r'''
    "source": "Cost of a weekly meeting",
    "source_kind": "arithmetic",
    "reference": "Rogelberg, The Surprising Science of Meetings, Oxford University Press, 2019",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-memory-tricks-1",
@@ -96206,7 +96693,8 @@ const String kEmbeddedBank = r'''
    "source": "Urban, The Tail End, 2015",
    "source_kind": "arithmetic",
    "reference": "https://waitbutwhy.com/2015/12/the-tail-end.html",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-mortality-4",
@@ -96219,6 +96707,7 @@ const String kEmbeddedBank = r'''
    "question": "Worldwide, which kills the most people each year: terrorism, murder, suicide or road crashes?",
    "answer": "Road crashes, about 1.2 million a year, then suicide at about 727,000. Fear follows what is reported: a terror attack fills the news for days, a suicide almost never makes it. Yet suicide kills about one and a half times as many people as murder, and terrorism kills under 2% as many as murder.",
    "move": "Before fearing a danger, compare it with the dull ones beside it.",
+   "ask": "Which danger do I fear most, and how many people does it kill in a year?",
    "keywords": [
     "suicide",
     "homicide",
@@ -96236,11 +96725,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "WHO, UNODC and Global Terrorism Index",
-   "source_kind": "statistics",
-   "reference": "WHO (2023) Global status report on road safety 2023; WHO (2025) Suicide worldwide in 2021; UNODC (2023) Global Study on Homicide; Institute for Economics & Peace (2024) Global Terrorism Index",
-   "written": "2026-10-07",
-   "ask": "Which danger do I fear most, and how many people does it kill in a year?",
    "scene": {
     "type": "rank",
     "quantity": "Deaths a year, thousands",
@@ -96268,7 +96752,12 @@ const String kEmbeddedBank = r'''
       "note": "About 727,000: one and a half times murder, and rarely in the news."
      }
     ]
-   }
+   },
+   "source": "WHO, UNODC and Global Terrorism Index",
+   "source_kind": "statistics",
+   "reference": "WHO (2023) Global status report on road safety 2023; WHO (2025) Suicide worldwide in 2021; UNODC (2023) Global Study on Homicide; Institute for Economics & Peace (2024) Global Terrorism Index",
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "life-permanent-time-choice",
@@ -96503,7 +96992,8 @@ const String kEmbeddedBank = r'''
    "source": "Vanderkam, 168 Hours, 2010",
    "source_kind": "book",
    "reference": "Vanderkam, 168 Hours: You Have More Time Than You Think, Portfolio, 2010, https://openlibrary.org/works/OL18626082W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-priorities-3",
@@ -96759,7 +97249,8 @@ const String kEmbeddedBank = r'''
    "source": "Grant and colleagues, OBHDP, 2007",
    "source_kind": "paper",
    "reference": "Grant, Campbell, Chen, Cottone, Lapedis and Lee, Impact and the art of motivation maintenance: The effects of contact with beneficiaries on persistence behavior, Organizational Behavior and Human Decision Processes, 2007, doi:10.1016/j.obhdp.2006.05.004",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-questions-to-others-1",
@@ -96949,7 +97440,8 @@ const String kEmbeddedBank = r'''
    "source": "Mitchell, Russo and Pennington, 1989",
    "source_kind": "paper",
    "reference": "Mitchell, Russo and Pennington, Back to the future: Temporal perspective in the explanation of events, Journal of Behavioral Decision Making, 1989, doi:10.1002/bdm.3960020103",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-questions-to-yourself-3",
@@ -97030,7 +97522,8 @@ const String kEmbeddedBank = r'''
    "source": "Brysbaert, J. Memory and Language, 2019",
    "source_kind": "paper",
    "reference": "Brysbaert, How many words do we read per minute? A review and meta-analysis of reading rate, Journal of Memory and Language, 2019, doi:10.31234/osf.io/xynwg",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-reading-well-2",
@@ -97291,7 +97784,8 @@ const String kEmbeddedBank = r'''
    "source": "Gilovich and Medvec, Psychological Review, 1995",
    "source_kind": "paper",
    "reference": "Gilovich and Medvec, The Experience of Regret: What, When, and Why, Psychological Review 102:379, 1995; Roese and Summerville, What We Regret Most... and Why, Personality and Social Psychology Bulletin 31:1273, 2005, doi:10.1037/0033-295x.102.2.379",
-   "written": "2026-09-29"
+   "written": "2026-09-29",
+   "pick": 2
   },
   {
    "id": "life-regret-2",
@@ -97325,7 +97819,8 @@ const String kEmbeddedBank = r'''
    "source": "Gilbert and Ebert, JPSP, 2002",
    "source_kind": "paper",
    "reference": "Gilbert and Ebert, Decisions and Revisions: The Affective Forecasting of Changeable Outcomes, Journal of Personality and Social Psychology, 2002, doi:10.1037/0022-3514.82.4.503",
-   "written": "2026-09-29"
+   "written": "2026-09-29",
+   "pick": 2
   },
   {
    "id": "life-regret-3",
@@ -97380,7 +97875,8 @@ const String kEmbeddedBank = r'''
    "source": "Kahneman and Tversky, The Simulation Heuristic, 1982",
    "source_kind": "book",
    "reference": "Kahneman and Tversky, The simulation heuristic, in Kahneman, Slovic and Tversky (eds), Judgment under Uncertainty, Cambridge University Press, 1982",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "life-rest-1",
@@ -97453,7 +97949,8 @@ const String kEmbeddedBank = r'''
    "source": "Van Dongen and colleagues, Sleep, 2003",
    "source_kind": "paper",
    "reference": "Van Dongen, Maislin, Mullington and Dinges, The cumulative cost of additional wakefulness: Dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation, Sleep, 2003, doi:10.1093/sleep/26.2.117",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-rest-3",
@@ -97527,7 +98024,8 @@ const String kEmbeddedBank = r'''
    "source": "Bezos, letter to Amazon shareholders, 2015",
    "source_kind": "primary_document",
    "reference": "Bezos, 2015 Letter to Shareholders, Amazon.com Inc., 2016",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-reversible-or-not-2",
@@ -97566,7 +98064,8 @@ const String kEmbeddedBank = r'''
    "source": "Janakiraman and colleagues, Journal of Retailing, 2016",
    "source_kind": "paper",
    "reference": "Janakiraman, Syrdal and Freling, The Effect of Return Policy Leniency on Consumer Purchase and Return Decisions: A Meta-analytic Review, Journal of Retailing, 2016, doi:10.1016/j.jretai.2015.11.002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-reversible-or-not-3",
@@ -97761,7 +98260,8 @@ const String kEmbeddedBank = r'''
    "source": "Cooper, Woo and Dunkelberg, 1988",
    "source_kind": "paper",
    "reference": "Cooper, Woo and Dunkelberg, Entrepreneurs' Perceived Chances for Success, Journal of Business Venturing, 1988, doi:10.1016/0883-9026(88)90020-1",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-risk-taking-4",
@@ -97911,7 +98411,8 @@ const String kEmbeddedBank = r'''
    "source": "Neal, Wood and colleagues, PSPB, 2011",
    "source_kind": "paper",
    "reference": "Neal, Wood, Wu and Kurlander, The Pull of the Past: When Do Habits Persist Despite Conflict With Motives?, Personality and Social Psychology Bulletin, 2011",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-saving-1",
@@ -98556,7 +99057,8 @@ const String kEmbeddedBank = r'''
    "source": "Vann, French Colonial History, 2003",
    "source_kind": "paper",
    "reference": "Vann, Of Rats, Rice, and Race: The Great Hanoi Rat Massacre, an Episode in French Colonial History, French Colonial History, 2003, doi:10.1353/fch.2003.0027",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "life-side-projects-1",
@@ -98679,7 +99181,8 @@ const String kEmbeddedBank = r'''
    "source": "Hours in a year of weekdays",
    "source_kind": "arithmetic",
    "reference": "Newport, Deep Work: Rules for Focused Success in a Distracted World, Grand Central Publishing, 2016",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-small-wins-1",
@@ -98798,7 +99301,8 @@ const String kEmbeddedBank = r'''
    "source": "Arithmetic of daily output",
    "source_kind": "arithmetic",
    "reference": "Graham, Knuth and Patashnik, Concrete Mathematics, Addison-Wesley, 1994",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-spending-1",
@@ -99266,7 +99770,8 @@ const String kEmbeddedBank = r'''
    "source": "Frazier, Gelman and Wellman, Child Development, 2009",
    "source_kind": "paper",
    "reference": "Frazier, Gelman and Wellman, Preschoolers' search for explanatory information within adult-child conversation, Child Development, 2009, doi:10.1111/j.1467-8624.2009.01356.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "life-the-why-behind-3",
@@ -100037,7 +100542,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-algorithms-3",
@@ -100104,7 +100610,8 @@ const String kEmbeddedBank = r'''
    "source": "Khan Academy, Running time of binary search",
    "source_kind": "institution",
    "reference": "https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/running-time-of-binary-search",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-algorithms-4",
@@ -100146,7 +100653,8 @@ const String kEmbeddedBank = r'''
    "source": "Luhn, US Patent 2,950,048, 1960",
    "source_kind": "primary_document",
    "reference": "https://patents.google.com/patent/US2950048A/en",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-algorithms-5",
@@ -100261,7 +100769,8 @@ const String kEmbeddedBank = r'''
    "source": "All England Lawn Tennis Club, Wimbledon draws",
    "source_kind": "institution",
    "reference": "All England Lawn Tennis Club, The Championships, Wimbledon, singles draws of 128 players, 2025",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-algorithms-8",
@@ -100294,7 +100803,8 @@ const String kEmbeddedBank = r'''
    "source": "Frana, interview with Dijkstra, Commun. ACM",
    "source_kind": "primary_document",
    "reference": "https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra/",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-all-nines-minus-one",
@@ -100337,7 +100847,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=292s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-area-and-volume-3",
@@ -100488,7 +100999,8 @@ const String kEmbeddedBank = r'''
    "source": "Fermat's Library, the 18-inch pizza, 2019",
    "source_kind": "arithmetic",
    "reference": "Fermat's Library, one 18-inch pizza against two 12-inch pizzas, January 2019",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-area-and-volume-6",
@@ -100571,7 +101083,8 @@ const String kEmbeddedBank = r'''
    "source": "Euclid, Elements, Book XII, Proposition 12",
    "source_kind": "book",
    "reference": "https://mathcs.clarku.edu/~djoyce/java/elements/bookXII/propXII12.html",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-area-and-volume-8",
@@ -100604,7 +101117,8 @@ const String kEmbeddedBank = r'''
    "source": "Rorres, Archimedes' tomb, on Cicero",
    "source_kind": "reference_work",
    "reference": "https://math.nyu.edu/Archimedes/Tomb/Cicero.html",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-averages-3",
@@ -100647,7 +101161,8 @@ const String kEmbeddedBank = r'''
    "source": "Feld and Grofman, the class size paradox, 1977",
    "source_kind": "paper",
    "reference": "Scott Feld and Bernard Grofman, Variation in Class Size, the Class Size Paradox, and Some Consequences for Students, Research in Higher Education 6:215–222, 1977, doi:10.1007/bf00991287",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-averages-4",
@@ -100686,7 +101201,8 @@ const String kEmbeddedBank = r'''
    "source": "Our World in Data, life expectancy improved at all ages",
    "source_kind": "statistics",
    "reference": "https://ourworldindata.org/its-not-just-about-child-mortality-life-expectancy-improved-at-all-ages",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-averages-5",
@@ -100808,7 +101324,8 @@ const String kEmbeddedBank = r'''
    "source": "ESPNcricinfo, Don Bradman, Test batting statistics",
    "source_kind": "statistics",
    "reference": "https://www.espncricinfo.com/cricketers/don-bradman-4188",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-averages-8",
@@ -101069,7 +101586,8 @@ const String kEmbeddedBank = r'''
    "source": "Kasner and Newman, Mathematics and the Imagination, 1940",
    "source_kind": "book",
    "reference": "Edward Kasner and James R. Newman, Mathematics and the Imagination, Simon and Schuster, 1940, https://openlibrary.org/works/OL4972652W",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-book-how-not-to-be-wrong-1",
@@ -101580,7 +102098,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=506s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "maths-charts-3",
@@ -101824,7 +102343,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=FUHkTs-Ipfg&t=334s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-coin-rotation-paradox",
@@ -101876,7 +102396,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=FUHkTs-Ipfg&t=216s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-collatz-loop-length",
@@ -101920,7 +102441,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-collatz-peak",
@@ -101963,7 +102485,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-collatz-rival-loop",
@@ -102006,7 +102529,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg&t=658s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-compounding-3",
@@ -102268,7 +102792,8 @@ const String kEmbeddedBank = r'''
    "source": "Quote Investigator, on compound interest and Einstein, 2011",
    "source_kind": "reference_work",
    "reference": "https://quoteinvestigator.com/2011/10/31/compound-interest/",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-compounding-5",
@@ -102398,7 +102923,8 @@ const String kEmbeddedBank = r'''
    "source": "Guinness World Records, most times to fold a piece of paper",
    "source_kind": "reference_work",
    "reference": "https://guinnessworldrecords.com/world-records/494571-most-times-to-fold-a-piece-of-paper",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-compounding-8",
@@ -102527,7 +103053,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=862s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-feigenbaum-universality",
@@ -102570,7 +103097,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=900s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-fermat-padic-numbers",
@@ -102612,7 +103140,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=748s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-fermi-3",
@@ -102842,7 +103371,8 @@ const String kEmbeddedBank = r'''
    "source": "Met Office, UK climate averages, London",
    "source_kind": "statistics",
    "reference": "Met Office, UK climate averages 1991–2020, London, annual rainfall",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-fermi-8",
@@ -102927,7 +103457,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=48sCx-wBs34&t=855s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "maths-flattening-a-sphere",
@@ -102970,7 +103501,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'inganno delle mappe: le vere dimensioni dei Paesi come Russia e USA non sono come crediamo” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=JCLxcJNIU4U&t=17s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-game-theory-3",
@@ -103260,7 +103792,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=644s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-halting-problem",
@@ -103303,7 +103836,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Math's Fundamental Flaw” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=HeQX2HjkcNo",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-hensel-lifting",
@@ -103346,7 +103880,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=853s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-hundred-bets-safety",
@@ -103389,7 +103924,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=vBX-KulgJ1o&t=237s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-hundred-good-bets",
@@ -103432,7 +103968,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=vBX-KulgJ1o&t=237s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-kepler-proof-dial",
@@ -103575,7 +104112,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=1909s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "maths-knot-tricolorability",
@@ -103617,7 +104155,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=872s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-logarithms-3",
@@ -103894,7 +104433,8 @@ const String kEmbeddedBank = r'''
    "source": "McGuire et al., There is no 16-clue Sudoku, 2012",
    "source_kind": "paper",
    "reference": "https://arxiv.org/abs/1201.0749",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-logic-5",
@@ -103974,7 +104514,8 @@ const String kEmbeddedBank = r'''
    "source": "Smullyan, What Is the Name of This Book?, 1978",
    "source_kind": "book",
    "reference": "Raymond Smullyan, What Is the Name of This Book? The Riddle of Dracula and Other Logical Puzzles, Prentice-Hall, 1978, https://openlibrary.org/works/OL1867037W",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-logic-7",
@@ -104007,7 +104548,8 @@ const String kEmbeddedBank = r'''
    "source": "Lander & Parkin, Bull. Amer. Math. Soc., 1966",
    "source_kind": "paper",
    "reference": "Leon J. Lander and Thomas R. Parkin, Counterexample to Euler's conjecture on sums of like powers, Bulletin of the American Mathematical Society 72(6):1079, 1966, doi:10.1090/s0002-9904-1966-11654-3",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-logic-8",
@@ -104040,7 +104582,8 @@ const String kEmbeddedBank = r'''
    "source": "Thomas, The four colour theorem, Georgia Tech",
    "source_kind": "reference_work",
    "reference": "https://thomas.math.gatech.edu/FC/fourcolor.html",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-mandelbrot-bifurcation-slice",
@@ -104083,7 +104626,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=388s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-mercator-greenland",
@@ -104126,7 +104670,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=147s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "maths-mercator-russia",
@@ -104137,7 +104682,7 @@ const String kEmbeddedBank = r'''
    "difficulty": "medium",
    "principle": "reflection",
    "question": "Russia looks bigger than Africa. Laid on Africa at true size, how big?",
-   "answer": "Russia is smaller than Africa, though it looks bigger. Mercator draws land bigger the farther it lies from the equator. Russia lies far north, so it swells; Africa straddles the equator and stays close to true.",
+   "answer": "Russia is smaller than Africa, though it looks bigger. The map stretches land the farther it lies from the equator. Russia is far north, so it swells; Africa stays close to true.",
    "move": "On a Mercator map, distance from the equator buys size: compare countries only at the same latitude.",
    "keywords": [
     "russia",
@@ -104160,16 +104705,17 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "drags",
     "label": "A white Russia shape drawn over a map of Africa, sized by dragging up or down. The page asks how big Russia would be if laid on Africa at true size.",
-    "page": "pages/maths-mercator-russia.html?v=ae5dd2935544",
-    "bytes": 21985,
+    "page": "pages/maths-mercator-russia.html?v=5c5afc04e744",
+    "bytes": 21935,
     "thumbs": {
-     "front": "thumbs/maths-mercator-russia-front.webp?v=0f46ac6fd343",
-     "back": "thumbs/maths-mercator-russia-back.webp?v=0f46ac6fd343"
+     "front": "thumbs/maths-mercator-russia-front.webp?v=b6f2d9e6316a",
+     "back": "thumbs/maths-mercator-russia-back.webp?v=b6f2d9e6316a"
     }
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=71s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 2
   },
   {
    "id": "maths-mercator-stretch",
@@ -104212,7 +104758,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=55s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-mersenne-glass-rack",
@@ -104263,7 +104810,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=1308s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "maths-money-3",
@@ -104641,7 +105189,8 @@ const String kEmbeddedBank = r'''
    "source": "Financial Conduct Authority, Handbook glossary",
    "source_kind": "institution",
    "reference": "Financial Conduct Authority, FCA Handbook glossary: annual equivalent rate (AER), 2024",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-odd-perfect-bound",
@@ -104684,7 +105233,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=1368s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-odd-perfect-numbers",
@@ -104727,7 +105277,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=925s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-one-seventh-10adic",
@@ -104770,7 +105321,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=144s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-padic-own-squares",
@@ -104814,7 +105366,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=654s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-paradoxes-3",
@@ -105013,7 +105566,8 @@ const String kEmbeddedBank = r'''
    "source": "Feller, Introduction to Probability, vol. II, 1971",
    "source_kind": "book",
    "reference": "William Feller, An Introduction to Probability Theory and Its Applications, Volume II, second edition, Wiley, 1971, https://openlibrary.org/works/OL146759W",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-paradoxes-8",
@@ -105132,7 +105686,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=48sCx-wBs34&t=688s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-pentagons-never-tile",
@@ -105175,7 +105730,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=48sCx-wBs34&t=268s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-percentages-3",
@@ -105215,7 +105771,8 @@ const String kEmbeddedBank = r'''
    "source": "Chen et al., Journal of Marketing, 2012",
    "source_kind": "paper",
    "reference": "Haipeng Chen, Howard Marmorstein, Michael Tsiros and Akshay Rao, When More Is Less: The Impact of Base Value Neglect on Consumer Preferences for Bonus Packs over Price Discounts, Journal of Marketing 76(4):64–77, 2012, doi:10.1509/jm.10.0443",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-percentages-4",
@@ -105383,7 +105940,8 @@ const String kEmbeddedBank = r'''
    "source": "Electoral Commission, EU referendum results, 2016",
    "source_kind": "statistics",
    "reference": "Electoral Commission, EU referendum results and turnout, 23 June 2016",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-perfect-tiling",
@@ -105426,7 +105984,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=779s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "maths-perfect-triangle-cubes",
@@ -105469,7 +106028,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=171s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-period-doubling-chaos",
@@ -105564,7 +106124,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=244s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-perko-pair-knots",
@@ -105608,7 +106169,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=1296s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-pivotal-voter-dictator",
@@ -105651,7 +106213,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=957s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-polls-3",
@@ -105794,7 +106357,8 @@ const String kEmbeddedBank = r'''
    "source": "Freedman, Pisani and Purves, Statistics, 2007",
    "source_kind": "book",
    "reference": "David Freedman, Robert Pisani and Roger Purves, Statistics, fourth edition, W. W. Norton, 2007, https://openlibrary.org/works/OL2679203W",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-polls-6",
@@ -105959,7 +106523,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La futura eruzione sottomarina del Marsili e le cause del rischio tsunami - l'animazione realistica” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=lF4UA-9ksVI&t=313s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-projections-3",
@@ -106023,7 +106588,8 @@ const String kEmbeddedBank = r'''
    "source": "Florida International University News, 2017",
    "source_kind": "news_archive",
    "reference": "https://news.fiu.edu/2017/03/a-different-world-map-makes-classroom-debut/110071",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-projections-4",
@@ -106096,7 +106662,8 @@ const String kEmbeddedBank = r'''
    "source": "Great Circle Mapper, London Heathrow to Los Angeles",
    "source_kind": "reference_work",
    "reference": "http://www.gcmap.com/mapui?P=LHR-LAX",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-projections-6",
@@ -106256,7 +106823,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=FUHkTs-Ipfg&t=86s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "maths-ranked-choice-paradox",
@@ -106308,7 +106876,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Democracy Is Mathematically Impossible” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=qf7ws2DF-zk&t=412s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-reidemeister-upper-bound",
@@ -106351,7 +106920,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=696s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-risk-3",
@@ -106434,7 +107004,8 @@ const String kEmbeddedBank = r'''
    "source": "Newshub, over 2,000 play 1-2-3-4-5-6 Lotto numbers, 2010",
    "source_kind": "news_archive",
    "reference": "https://www.newshub.co.nz/entertainment/over-2000-play-1-2-3-4-5-6-lotto-numbers-2010100812",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 2
   },
   {
    "id": "maths-risk-5",
@@ -106562,7 +107133,8 @@ const String kEmbeddedBank = r'''
    "source": "Wolfram MathWorld, de Méré's problem",
    "source_kind": "reference_work",
    "reference": "https://mathworld.wolfram.com/deMeresProblem.html",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "disabled": true
   },
   {
    "id": "maths-risk-8",
@@ -106648,7 +107220,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-scaling-3",
@@ -106898,7 +107471,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Oldest Unsolved Problem in Math” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Zrv1EDIqHkY&t=1435s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-st-petersburg",
@@ -106941,7 +107515,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "maths-storm-jar-odds",
@@ -106984,7 +107559,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=1129s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "maths-tao-arbitrarily-small",
@@ -107035,7 +107611,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Simplest Math Problem No One Can Solve - Collatz Conjecture” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=094y1Z2wpJg",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-ten-adic-third",
@@ -107078,7 +107655,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=251s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-three-adic-squares",
@@ -107121,7 +107699,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What happens if you just keep squaring?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=tRaq4aYPzCc&t=1424s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-true-but-unprovable",
@@ -107164,7 +107743,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Math's Fundamental Flaw” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=HeQX2HjkcNo",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-two-tiles-never",
@@ -107545,7 +108125,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=346s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "maths-wyoming-mercator-pole",
@@ -107587,7 +108168,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Quanto sono grandi i paesi del mondo per davvero?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=cKRRHQStYH0&t=55s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "medicine-alcohol-iceberg",
@@ -107630,7 +108212,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=EE4KyY3lTGg&t=224s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-alcohol-one-in-twenty",
@@ -107673,7 +108256,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=EE4KyY3lTGg&t=52s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-alternative-medicine-1",
@@ -107715,7 +108299,8 @@ const String kEmbeddedBank = r'''
    "source": "Avogadro constant, CODATA",
    "source_kind": "standard",
    "reference": "Tiesinga et al., CODATA recommended values of the fundamental physical constants: 2018, Reviews of Modern Physics, 2021",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-alternative-medicine-2",
@@ -107856,7 +108441,8 @@ const String kEmbeddedBank = r'''
    "source": "Fenster, Ether Day, 2001",
    "source_kind": "book",
    "reference": "Fenster, Ether Day: The Strange Tale of America's Greatest Medical Discovery and the Haunted Men Who Made It, HarperCollins, 2001, https://openlibrary.org/works/OL4813908W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-anaesthesia-3",
@@ -107975,7 +108561,8 @@ const String kEmbeddedBank = r'''
    "source": "Rosenberg et al., Orphanet J Rare Diseases, 2015",
    "source_kind": "paper",
    "reference": "Rosenberg, Pollock, Schiemann, Bulger & Stowell, Malignant hyperthermia: a review, Orphanet Journal of Rare Diseases, 2015, doi:10.1186/s13023-015-0310-1",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-anaesthesia-6",
@@ -108171,7 +108758,8 @@ const String kEmbeddedBank = r'''
    "source": "Miller's Anesthesia, 9th edition, 2020",
    "source_kind": "reference_work",
    "reference": "Gropper (ed.), Miller's Anesthesia, 9th edition, Elsevier, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-back-pain-1",
@@ -108249,7 +108837,8 @@ const String kEmbeddedBank = r'''
    "source": "Pengel et al., BMJ, 2003",
    "source_kind": "paper",
    "reference": "Pengel et al., Acute low back pain: systematic review of its prognosis, BMJ, 2003, doi:10.1136/bmj.327.7410.323",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-back-pain-3",
@@ -108700,7 +109289,8 @@ const String kEmbeddedBank = r'''
    "source": "Amundsen, Bulletin of the History of Medicine, 1978",
    "source_kind": "paper",
    "reference": "Amundsen, Medieval canon law on medical and surgical practice by the clergy, Bulletin of the History of Medicine, 1978",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-barbers-7",
@@ -108740,7 +109330,8 @@ const String kEmbeddedBank = r'''
    "source": "James Lind Library, Louis 1835",
    "source_kind": "reference_work",
    "reference": "https://www.jameslindlibrary.org/articles/pierre-charles-alexandre-louis-and-the-evaluation-of-bloodletting/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-barbers-8",
@@ -108815,7 +109406,8 @@ const String kEmbeddedBank = r'''
    "source": "Siraisi, Medieval and Early Renaissance Medicine, 1990",
    "source_kind": "book",
    "reference": "Siraisi, Medieval and Early Renaissance Medicine: An Introduction to Knowledge and Practice, University of Chicago Press, 1990, https://openlibrary.org/works/OL3348038W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-barbers-10",
@@ -109273,7 +109865,8 @@ const String kEmbeddedBank = r'''
    "source": "Vincent et al., JAMA, 2002",
    "source_kind": "paper",
    "reference": "Vincent et al., Anemia and blood transfusion in critically ill patients, JAMA, 2002, doi:10.1001/jama.288.12.1499",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-blood-tests-9",
@@ -109837,7 +110430,8 @@ const String kEmbeddedBank = r'''
    "source": "Treede et al., Pain, 2019",
    "source_kind": "paper",
    "reference": "Treede et al., Chronic pain as a symptom or a disease: the IASP Classification of Chronic Pain for the International Classification of Diseases (ICD-11), Pain, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-chronic-2",
@@ -110219,7 +110813,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “5 curiosità sulle sigarette che forse non sapevi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=lKBS9b924KA&t=19s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-clean-water-1",
@@ -110260,7 +110855,8 @@ const String kEmbeddedBank = r'''
    "source": "Cutler & Miller, Demography, 2005",
    "source_kind": "paper",
    "reference": "Cutler & Miller, The role of public health improvements in health advances: the twentieth-century United States, Demography, 2005, doi:10.1353/dem.2005.0002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-clean-water-2",
@@ -110451,7 +111047,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Lean, la droga viola che si fa dallo sciroppo per la tosse con la codeina: cosa fa la Purple Drank” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=XUgqO5XKzB0&t=312s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-cold-and-flu-myths-1",
@@ -110751,7 +111348,8 @@ const String kEmbeddedBank = r'''
    "source": "McCarney et al., Vaccine, 2013",
    "source_kind": "paper",
    "reference": "McCarney, Robertson, Arnaud, Lorenson & Lloyd, Using solar-powered refrigeration for vaccine storage where other sources of reliable electricity are inadequate, Vaccine, 2013, doi:10.1016/j.vaccine.2013.07.076",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-cold-chain-6",
@@ -110788,7 +111386,8 @@ const String kEmbeddedBank = r'''
    "source": "WHO, Controlled temperature chain roadmap, 2017",
    "source_kind": "institution",
    "reference": "World Health Organization, Controlled Temperature Chain: Strategic Roadmap for Priority Vaccines 2017–2020, 2017",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-cold-chain-7",
@@ -110866,7 +111465,8 @@ const String kEmbeddedBank = r'''
    "source": "WHO, Temperature sensitivity of vaccines, 2006",
    "source_kind": "institution",
    "reference": "World Health Organization, Temperature sensitivity of vaccines, WHO/IVB/06.10, 2006",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-cold-chain-9",
@@ -110949,7 +111549,8 @@ const String kEmbeddedBank = r'''
    "source": "WHO, Monitoring vaccine wastage, 2005",
    "source_kind": "institution",
    "reference": "World Health Organization, Monitoring vaccine wastage at country level: guidelines for programme managers, WHO/V&B/03.18 Rev.1, 2005",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-deadliest-drug-alcohol",
@@ -111177,7 +111778,8 @@ const String kEmbeddedBank = r'''
    "source": "Goldacre, Bad Science, 2008",
    "source_kind": "book",
    "reference": "Goldacre, Bad Science, Fourth Estate, 2008, https://openlibrary.org/works/OL10951W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-doctors-who-were-right-1",
@@ -111517,7 +112119,8 @@ const String kEmbeddedBank = r'''
    "source": "Wellcome Global Monitor, 2018",
    "source_kind": "statistics",
    "reference": "https://wellcome.org/reports/wellcome-global-monitor/2018/chapter-5-attitudes-vaccines",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-doubt-3",
@@ -111787,7 +112390,8 @@ const String kEmbeddedBank = r'''
    "source": "ONS, Deaths registered in England and Wales",
    "source_kind": "statistics",
    "reference": "Office for National Statistics, Deaths registered in England and Wales: 2019, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-doubt-10",
@@ -111872,7 +112476,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=1097s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "medicine-dupont-safe-dose",
@@ -111915,7 +112520,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=1405s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-eclipse-blind-spot",
@@ -111959,7 +112565,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=7CUTjOwAU4w&t=30s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 2
   },
   {
    "id": "medicine-false-positives-1",
@@ -112271,7 +112878,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=3030s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-first-drop-risk",
@@ -112314,7 +112922,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=EE4KyY3lTGg&t=611s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-flesh-eating-vibrio",
@@ -112357,7 +112966,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se bevi acqua di mare? Ecco perché causa disidratazione e infezioni batteriche” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WtF2R7J9DUo&t=337s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-folk-remedies-1",
@@ -112695,7 +113305,8 @@ const String kEmbeddedBank = r'''
    "source": "Loudon, James Lind Library, 2013",
    "source_kind": "paper",
    "reference": "https://www.jameslindlibrary.org/articles/ignaz-phillip-semmelweis-studies-of-death-in-childbirth/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-germ-theory-2",
@@ -112843,7 +113454,8 @@ const String kEmbeddedBank = r'''
    "source": "Drews, FEMS Microbiology Reviews, 2000",
    "source_kind": "paper",
    "reference": "https://academic.oup.com/femsre/article/24/3/225/561657",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-germ-theory-5",
@@ -112965,7 +113577,8 @@ const String kEmbeddedBank = r'''
    "source": "Scollard et al., Clinical Microbiology Reviews, 2006",
    "source_kind": "paper",
    "reference": "Scollard et al., The continuing challenges of leprosy, Clinical Microbiology Reviews, 2006, doi:10.1128/cmr.19.2.338-381.2006",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-germ-theory-8",
@@ -113008,7 +113621,8 @@ const String kEmbeddedBank = r'''
    "source": "Tröhler, JRSM, 2015",
    "source_kind": "paper",
    "reference": "Tröhler, Statistics and the British controversy about the effects of Joseph Lister's system of antisepsis for surgery, 1867-1890, Journal of the Royal Society of Medicine, 2015, doi:10.1177/0141076815593720",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-germ-theory-9",
@@ -113076,7 +113690,8 @@ const String kEmbeddedBank = r'''
    "source": "Marshall, Nobel Lecture, 2005",
    "source_kind": "primary_document",
    "reference": "Marshall, Helicobacter connections, Nobel Lecture, Nobel Foundation, 2005",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "medicine-germ-theory-10",
@@ -113115,7 +113730,8 @@ const String kEmbeddedBank = r'''
    "source": "Loudon, The Tragedy of Childbed Fever, 2000",
    "source_kind": "book",
    "reference": "Loudon, The Tragedy of Childbed Fever, Oxford University Press, 2000, https://openlibrary.org/works/OL4292844W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-getting-a-second-opinion-1",
@@ -113328,7 +113944,8 @@ const String kEmbeddedBank = r'''
    "source": "Preston, Population Studies, 1975",
    "source_kind": "paper",
    "reference": "Preston, The changing relation between mortality and level of economic development, Population Studies, 1975, doi:10.1080/00324728.1975.10410201",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-health-and-wealth-3",
@@ -113414,7 +114031,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=762s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-heated-glycerol-aldehydes",
@@ -113457,7 +114075,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=B3VHnN4UzEg&t=481s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-herd-immunity-1",
@@ -113488,10 +114107,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Zucker et al., NEJM, 2020; Anderson & May",
-   "source_kind": "paper",
-   "reference": "Zucker et al., Consequences of Undervaccination: Measles Outbreak, New York City, 2018-2019, New England Journal of Medicine, 2020; Anderson & May, Infectious Diseases of Humans: Dynamics and Control, Oxford University Press, 1991, doi:10.1056/nejmoa1912514",
-   "written": "2026-10-03",
    "scene": {
     "type": "slider",
     "control": "Immune in the neighbourhood",
@@ -113640,7 +114255,12 @@ const String kEmbeddedBank = r'''
       "text": "The city's average: chains fizzle out after a case or two."
      }
     ]
-   }
+   },
+   "source": "Zucker et al., NEJM, 2020; Anderson & May",
+   "source_kind": "paper",
+   "reference": "Zucker et al., Consequences of Undervaccination: Measles Outbreak, New York City, 2018-2019, New England Journal of Medicine, 2020; Anderson & May, Infectious Diseases of Humans: Dynamics and Control, Oxford University Press, 1991, doi:10.1056/nejmoa1912514",
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-herd-immunity-2",
@@ -113758,7 +114378,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=meoJvw-9tM4&t=312s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-hospitals-1",
@@ -113947,7 +114568,8 @@ const String kEmbeddedBank = r'''
    "source": "The Curious History of L'Hôtel-Dieu de Paris",
    "source_kind": "paper",
    "reference": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5212799/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-hospitals-6",
@@ -114060,7 +114682,8 @@ const String kEmbeddedBank = r'''
    "source": "Nightingale, Notes on Hospitals, 1863",
    "source_kind": "primary_document",
    "reference": "McDonald (ed.), Florence Nightingale and Hospital Reform, Collected Works of Florence Nightingale vol. 16, Wilfrid Laurier University Press, 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-hospitals-9",
@@ -114326,7 +114949,8 @@ const String kEmbeddedBank = r'''
    "source": "Fine, Eames & Heymann, Clinical Infectious Diseases, 2011",
    "source_kind": "paper",
    "reference": "Fine, Eames & Heymann, Herd immunity: a rough guide, Clinical Infectious Diseases, 2011, doi:10.1093/cid/cir007",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-how-they-work-6",
@@ -114520,7 +115144,8 @@ const String kEmbeddedBank = r'''
    "source": "Cunningham et al., NEJM, 2016",
    "source_kind": "paper",
    "reference": "Cunningham et al., Efficacy of the herpes zoster subunit vaccine in adults 70 years of age or older, New England Journal of Medicine, 2016",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-how-they-work-10",
@@ -114597,7 +115222,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'insediamento umano più isolato del mondo è su un'isola sperduta nell'Atlantico: Tristan da Cunha” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=c-OafbhvBZM&t=186s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-ketamine-mdma-clash",
@@ -114639,7 +115265,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=meoJvw-9tM4&t=292s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-laser-eye-monitor",
@@ -114725,7 +115352,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=643s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-lingering-flashbacks",
@@ -114768,7 +115396,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=tfQTsycN6KQ&t=638s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-mescaline-dopamine-reward",
@@ -114811,7 +115440,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Peyote e allucinazioni: la verità scientifica sul cactus psichedelico” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=tfQTsycN6KQ&t=611s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "medicine-modena-1",
@@ -114913,7 +115543,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2025)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "medicine-new-ones-1",
@@ -115024,7 +115655,8 @@ const String kEmbeddedBank = r'''
    "source": "Jacobs, The New York Times, 2019",
    "source_kind": "news_archive",
    "reference": "Jacobs, Crisis Looms in Antibiotics as Drug Makers Go Bankrupt, The New York Times, 25 December 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-new-ones-4",
@@ -115172,7 +115804,8 @@ const String kEmbeddedBank = r'''
    "source": "Zhanel et al., Drugs, 2019",
    "source_kind": "paper",
    "reference": "Zhanel et al., Cefiderocol: a siderophore cephalosporin with activity against carbapenem-resistant and multidrug-resistant Gram-negative bacilli, Drugs, 2019, doi:10.1007/s40265-019-1055-2",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-new-ones-8",
@@ -115293,7 +115926,8 @@ const String kEmbeddedBank = r'''
    "source": "Jault et al., Lancet Infectious Diseases, 2019",
    "source_kind": "paper",
    "reference": "Jault et al., Efficacy and tolerability of a cocktail of bacteriophages to treat burn wounds infected by Pseudomonas aeruginosa (PhagoBurn): a randomised, controlled, double-blind phase 1/2 trial, The Lancet Infectious Diseases, 2019, doi:10.1016/s1473-3099(18)30482-1",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-online-diagnosis-1",
@@ -115479,7 +116113,8 @@ const String kEmbeddedBank = r'''
    "source": "Fisher, Hassan & O'Connor, BMJ, 1995",
    "source_kind": "paper",
    "reference": "Fisher, Hassan & O'Connor, Minerva, BMJ 310:70, 1995",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-pain-and-mind-3",
@@ -115518,7 +116153,8 @@ const String kEmbeddedBank = r'''
    "source": "Varelmann et al., Anesthesia & Analgesia, 2010",
    "source_kind": "paper",
    "reference": "Varelmann et al., Nocebo-induced hyperalgesia during local anesthetic injection, Anesthesia & Analgesia, 2010, doi:10.1213/ane.0b013e3181cc5727",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-painkillers-1",
@@ -115629,7 +116265,8 @@ const String kEmbeddedBank = r'''
    "source": "Minett et al., Nature Communications, 2015",
    "source_kind": "paper",
    "reference": "https://www.nature.com/articles/ncomms9967",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-painkillers-4",
@@ -115713,7 +116350,8 @@ const String kEmbeddedBank = r'''
    "source": "Moore et al., Cochrane overview, 2015",
    "source_kind": "paper",
    "reference": "https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD008659.pub3/full",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-painkillers-6",
@@ -115796,7 +116434,8 @@ const String kEmbeddedBank = r'''
    "source": "Patrono, New England Journal of Medicine, 1994",
    "source_kind": "paper",
    "reference": "Patrono, Aspirin as an antiplatelet drug, New England Journal of Medicine, 1994, doi:10.1056/nejm199405053301808",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-painkillers-8",
@@ -116053,7 +116692,8 @@ const String kEmbeddedBank = r'''
    "source": "Doubling arithmetic",
    "source_kind": "arithmetic",
    "reference": "Bartlett, The Essential Exponential for the Future of Our Planet, University of Nebraska, 2004",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-pandemics-2",
@@ -116317,7 +116957,8 @@ const String kEmbeddedBank = r'''
    "source": "Goodman & Gilman's Pharmacological Basis of Therapeutics",
    "source_kind": "reference_work",
    "reference": "Brunton, Hilal-Dandan & Knollmann (eds), Goodman & Gilman's The Pharmacological Basis of Therapeutics, 13th edition, McGraw-Hill, 2018",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "medicine-penicillin-6",
@@ -116476,7 +117117,8 @@ const String kEmbeddedBank = r'''
    "source": "Gaynes, Emerging Infectious Diseases, 2017",
    "source_kind": "paper",
    "reference": "https://wwwnc.cdc.gov/eid/article/23/5/16-1556",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-penicillin-10",
@@ -116559,7 +117201,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cocaina rosa: cos'è, cosa contiene e quali sono i pericolosi effetti di questa nuova droga” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=meoJvw-9tM4&t=208s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-placebo-1",
@@ -116708,7 +117351,8 @@ const String kEmbeddedBank = r'''
    "source": "Wood et al., NEJM, 2020",
    "source_kind": "paper",
    "reference": "https://www.nejm.org/doi/full/10.1056/NEJMc2031173",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-placebo-5",
@@ -116826,7 +117470,8 @@ const String kEmbeddedBank = r'''
    "source": "Tuttle et al., Pain, 2015",
    "source_kind": "paper",
    "reference": "https://journals.lww.com/pain/abstract/2015/12000/increasing_placebo_responses_over_time_in_u_s_.27.aspx",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-placebo-8",
@@ -116928,7 +117573,8 @@ const String kEmbeddedBank = r'''
    "source": "Laupacis, Sackett & Roberts, NEJM, 1988",
    "source_kind": "arithmetic",
    "reference": "Laupacis, Sackett & Roberts, An assessment of clinically useful measures of the consequences of treatment, New England Journal of Medicine, 1988",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-placebo-10",
@@ -116972,7 +117618,8 @@ const String kEmbeddedBank = r'''
    "source": "Benedetti et al., Nature Medicine, 2011",
    "source_kind": "paper",
    "reference": "https://www.nature.com/articles/nm.2435",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-placebo-or-real-1",
@@ -117157,7 +117804,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=708s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-premium-lens-race",
@@ -117200,7 +117848,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervento alla cataratta: vi spieghiamo cosa succede con delle animazioni 3D” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Y3b8egQvI0A&t=160s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-prevention-1",
@@ -117384,7 +118033,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WS2LAuwpFzM&t=105s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-questions-to-ask-1",
@@ -117652,7 +118302,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=wQmnztyXwVA&t=42s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-reading-results-1",
@@ -118055,7 +118706,8 @@ const String kEmbeddedBank = r'''
    "source": "Iseman, A Clinician's Guide to Tuberculosis, 2000",
    "source_kind": "book",
    "reference": "Iseman, A Clinician's Guide to Tuberculosis, Lippincott Williams & Wilkins, 2000",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-resistance-8",
@@ -118219,7 +118871,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede al nostro corpo durante una risonanza magnetica?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WS2LAuwpFzM&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-risk-explained-1",
@@ -118393,7 +119046,8 @@ const String kEmbeddedBank = r'''
    "source": "Grimes & Snively, Obstet Gynecol, 1999",
    "source_kind": "paper",
    "reference": "Grimes & Snively, Patients' understanding of medical risks: implications for genetic counseling, Obstetrics & Gynecology, 1999, doi:10.1097/00006250-199906000-00004",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-risk-explained-3",
@@ -118540,7 +119194,8 @@ const String kEmbeddedBank = r'''
    "source": "Shepherd et al., NEJM, 1995",
    "source_kind": "paper",
    "reference": "Shepherd et al., Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia, New England Journal of Medicine, 1995, doi:10.1056/nejm199511163332001",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-risk-numbers-2",
@@ -118583,7 +119238,8 @@ const String kEmbeddedBank = r'''
    "source": "Gigerenzer, Risk Savvy, 2014",
    "source_kind": "book",
    "reference": "Gigerenzer, Risk Savvy: How to Make Good Decisions, Viking, 2014, https://openlibrary.org/works/OL20003220W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-risk-numbers-3",
@@ -118820,10 +119476,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Marescaux et al., Nature, 2001",
-   "source_kind": "paper",
-   "reference": "Marescaux et al., Transatlantic robot-assisted telesurgery, Nature, 2001, doi:10.1038/35096636",
-   "written": "2026-10-06",
    "scene": {
     "type": "hold",
     "what": "Lag, New York hand to screen",
@@ -118835,7 +119487,12 @@ const String kEmbeddedBank = r'''
       "seconds": 0.33
      }
     ]
-   }
+   },
+   "source": "Marescaux et al., Nature, 2001",
+   "source_kind": "paper",
+   "reference": "Marescaux et al., Transatlantic robot-assisted telesurgery, Nature, 2001, doi:10.1038/35096636",
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "medicine-robots-3",
@@ -119114,7 +119771,8 @@ const String kEmbeddedBank = r'''
    "source": "Barbash & Glied, NEJM, 2010",
    "source_kind": "paper",
    "reference": "Barbash & Glied, New technology and health care costs: the case of robot-assisted surgery, New England Journal of Medicine, 2010, doi:10.1056/nejmp1006602",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-robots-10",
@@ -119214,7 +119872,8 @@ const String kEmbeddedBank = r'''
    "source": "Brinjikji et al., AJNR, 2015",
    "source_kind": "paper",
    "reference": "https://pubmed.ncbi.nlm.nih.gov/25430861/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-scans-2",
@@ -119322,7 +119981,8 @@ const String kEmbeddedBank = r'''
    "source": "Szabo, Diagnostic Ultrasound Imaging, 2004",
    "source_kind": "book",
    "reference": "Szabo, Diagnostic Ultrasound Imaging: Inside Out, Elsevier Academic Press, 2004, https://openlibrary.org/works/OL7177444W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-scans-5",
@@ -119447,7 +120107,8 @@ const String kEmbeddedBank = r'''
    "source": "Mettler et al., Radiology, 2008",
    "source_kind": "paper",
    "reference": "Mettler, Huda, Yoshizumi & Mahesh, Effective doses in radiology and diagnostic nuclear medicine: a catalog, Radiology, 2008, doi:10.1148/radiol.2481071451",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-scans-8",
@@ -119602,7 +120263,8 @@ const String kEmbeddedBank = r'''
    "source": "Welch, Schwartz & Woloshin, JAMA, 2000",
    "source_kind": "paper",
    "reference": "Welch, Schwartz & Woloshin, Are increasing 5-year survival rates evidence of success against cancer?, JAMA, 2000, doi:10.1001/jama.283.22.2975",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-screening-2",
@@ -120140,7 +120802,8 @@ const String kEmbeddedBank = r'''
    "source": "Mondaini et al., J Sex Med, 2007",
    "source_kind": "paper",
    "reference": "Mondaini et al., Finasteride 5 mg and sexual side effects: how many of these are related to a nocebo phenomenon?, Journal of Sexual Medicine, 2007, doi:10.1111/j.1743-6109.2007.00563.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "medicine-side-effects-2",
@@ -120182,7 +120845,8 @@ const String kEmbeddedBank = r'''
    "source": "Hanley & Lippman-Hand, JAMA, 1983",
    "source_kind": "paper",
    "reference": "Hanley & Lippman-Hand, If nothing goes wrong, is everything all right? Interpreting zero numerators, JAMA, 1983, doi:10.1001/jama.1983.03330370053031",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-side-effects-3",
@@ -120404,7 +121068,8 @@ const String kEmbeddedBank = r'''
    "source": "Patel et al., NEJM, 2011",
    "source_kind": "paper",
    "reference": "Patel et al., Intussusception risk and health benefits of rotavirus vaccination in Mexico and Brazil, New England Journal of Medicine, 2011",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "medicine-side-effects-in-numbers-3",
@@ -120806,7 +121471,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=591s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-symptoms-1",
@@ -120944,7 +121610,8 @@ const String kEmbeddedBank = r'''
    "source": "Bailey & Love's Short Practice of Surgery",
    "source_kind": "reference_work",
    "reference": "Williams, O'Connell & McCaskie (eds), Bailey & Love's Short Practice of Surgery, 27th edition, CRC Press, 2018",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-symptoms-4",
@@ -121018,7 +121685,8 @@ const String kEmbeddedBank = r'''
    "source": "Harrison's Principles of Internal Medicine",
    "source_kind": "reference_work",
    "reference": "Dinarello & Porat, Fever, in Harrison's Principles of Internal Medicine, 20th edition, McGraw-Hill, 2018",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-symptoms-6",
@@ -121204,7 +121872,8 @@ const String kEmbeddedBank = r'''
    "source": "Holland-Frei Cancer Medicine, renal cancer chapter",
    "source_kind": "reference_work",
    "reference": "Kufe et al. (eds), Holland-Frei Cancer Medicine, 6th edition, BC Decker, 2003",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "medicine-symptoms-10",
@@ -121280,7 +121949,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=1220s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "medicine-tattoo-lymph-nodes",
@@ -121331,7 +122001,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si fanno i tatuaggi, cosa succede al corpo e come si rimuovono: storia e procedure” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=S0ZTLBLhG6Y&t=1166s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "medicine-too-much-testing-1",
@@ -121536,7 +122207,8 @@ const String kEmbeddedBank = r'''
    "source": "NHS, Kidney transplant: what happens",
    "source_kind": "institution",
    "reference": "https://www.nhs.uk/conditions/kidney-transplant/what-happens/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "medicine-transplants-3",
@@ -121776,7 +122448,8 @@ const String kEmbeddedBank = r'''
    "source": "Janeway's Immunobiology, 9th edition, 2016",
    "source_kind": "book",
    "reference": "Murphy & Weaver, Janeway's Immunobiology, 9th edition, Garland Science, 2016, https://openlibrary.org/works/OL15991578W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "medicine-transplants-9",
@@ -121902,7 +122575,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il 96% delle persone non riesce a smettere di fumare da solo: perché e quali sono i metodi migliori” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=BqJhH7s_s74&t=9s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "medicine-water-kidney-stones",
@@ -121944,7 +122618,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=502s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "medicine-when-not-to-take-them-1",
@@ -122148,7 +122823,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Contested question in transplant policy",
    "source_kind": "paper",
-   "reference": "Arshad, Anderson & Sharif, Comparison of organ donation and transplantation rates between opt-out and opt-in systems, Kidney International, 2019, doi:10.1016/j.kint.2019.01.036"
+   "reference": "Arshad, Anderson & Sharif, Comparison of organ donation and transplantation rates between opt-out and opt-in systems, Kidney International, 2019, doi:10.1016/j.kint.2019.01.036",
+   "disabled": true
   },
   {
    "id": "thinking-d7",
@@ -122185,7 +122861,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Contested question in research ethics",
    "source_kind": "paper",
-   "reference": "Eyal, Lipsitch & Smith, Human Challenge Studies to Accelerate Coronavirus Vaccine Licensure, Journal of Infectious Diseases, 2020, doi:10.1093/infdis/jiaa152"
+   "reference": "Eyal, Lipsitch & Smith, Human Challenge Studies to Accelerate Coronavirus Vaccine Licensure, Journal of Infectious Diseases, 2020, doi:10.1093/infdis/jiaa152",
+   "disabled": true
   },
   {
    "id": "thinking-d8",
@@ -122222,7 +122899,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Contested question in preventive medicine",
    "source_kind": "paper",
-   "reference": "Welch & Black, Overdiagnosis in Cancer, Journal of the National Cancer Institute, 2010"
+   "reference": "Welch & Black, Overdiagnosis in Cancer, Journal of the National Cancer Institute, 2010",
+   "disabled": true
   },
   {
    "id": "thinking-d15",
@@ -122259,7 +122937,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Contested question in pharmaceutical economics",
    "source_kind": "paper",
-   "reference": "Kesselheim, Avorn & Sarpatwari, The High Cost of Prescription Drugs in the United States: Origins and Prospects for Reform, JAMA, 2016, doi:10.1001/jama.2016.11237"
+   "reference": "Kesselheim, Avorn & Sarpatwari, The High Cost of Prescription Drugs in the United States: Origins and Prospects for Reform, JAMA, 2016, doi:10.1001/jama.2016.11237",
+   "disabled": true
   },
   {
    "id": "thinking-d17",
@@ -122299,7 +122978,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Declaration of Helsinki, contested since 2000",
    "source_kind": "primary_document",
-   "reference": "World Medical Association, Declaration of Helsinki, 2013 revision"
+   "reference": "World Medical Association, Declaration of Helsinki, 2013 revision",
+   "disabled": true
   },
   {
    "id": "music-acoustics-1",
@@ -122333,7 +123013,8 @@ const String kEmbeddedBank = r'''
    "source": "Sabine, Collected Papers on Acoustics, 1922",
    "source_kind": "paper",
    "reference": "Sabine, Collected Papers on Acoustics, Harvard University Press, 1922",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-acoustics-2",
@@ -122452,7 +123133,8 @@ const String kEmbeddedBank = r'''
    "source": "Beranek, Riding the Waves, 2008",
    "source_kind": "book",
    "reference": "Beranek, Riding the Waves: A Life in Sound, Science, and Industry, MIT Press, 2008, https://openlibrary.org/works/OL21014233W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-acoustics-5",
@@ -122607,7 +123289,8 @@ const String kEmbeddedBank = r'''
    "source": "Everest and Pohlmann, Master Handbook of Acoustics",
    "source_kind": "book",
    "reference": "Everest and Pohlmann, Master Handbook of Acoustics, 5th edition, McGraw-Hill, 2009, https://openlibrary.org/works/OL1153818W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-acoustics-9",
@@ -122686,7 +123369,8 @@ const String kEmbeddedBank = r'''
    "source": "Meyer, Acoustics and the Performance of Music",
    "source_kind": "book",
    "reference": "Meyer, Acoustics and the Performance of Music, 5th edition, Springer, 2009, https://openlibrary.org/works/OL12087201W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "music-autotune-1",
@@ -122720,7 +123404,8 @@ const String kEmbeddedBank = r'''
    "source": "Marshall, History and Technology, 2024",
    "source_kind": "paper",
    "reference": "doi:10.1080/07341512.2024.2402580",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-autotune-2",
@@ -122754,7 +123439,8 @@ const String kEmbeddedBank = r'''
    "source": "Tompkins, How to Wreck a Nice Beach, 2010",
    "source_kind": "book",
    "reference": "Tompkins, How to Wreck a Nice Beach: The Vocoder from World War II to Hip-Hop, Melville House, 2010, https://openlibrary.org/works/OL16412042W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-autotune-3",
@@ -122946,7 +123632,8 @@ const String kEmbeddedBank = r'''
    "source": "Antares Auto-Tune Realtime Advanced manual",
    "source_kind": "company",
    "reference": "https://media.uaudio.com/support/manuals/dd/Auto-Tune%20Realtime%20Advanced%20Manual.pdf",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-autotune-8",
@@ -123071,7 +123758,8 @@ const String kEmbeddedBank = r'''
    "source": "Bayes' theorem",
    "source_kind": "arithmetic",
    "reference": "Gigerenzer, Calculated Risks: How to Know When Numbers Deceive You, Simon & Schuster, 2002",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "music-autotune-10",
@@ -123145,7 +123833,8 @@ const String kEmbeddedBank = r'''
    "source": "The New Bach Reader, 1998",
    "source_kind": "primary_document",
    "reference": "David and Mendel, rev. Wolff, The New Bach Reader, W. W. Norton, 1998",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-bach-2",
@@ -123179,7 +123868,8 @@ const String kEmbeddedBank = r'''
    "source": "Wolff, Bach: The Learned Musician, 2000",
    "source_kind": "book",
    "reference": "Wolff, Johann Sebastian Bach: The Learned Musician, W. W. Norton, 2000, https://openlibrary.org/works/OL4310960W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-bach-3",
@@ -124168,7 +124858,8 @@ const String kEmbeddedBank = r'''
    "source": "Official Charts Company, streaming rules, 2014",
    "source_kind": "company",
    "reference": "Official Charts Company, Streaming to count towards the Official Singles Chart, June 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-chills-1",
@@ -124411,7 +125102,8 @@ const String kEmbeddedBank = r'''
    "source": "Everett, The Foundations of Rock, 2009",
    "source_kind": "book",
    "reference": "Everett, The Foundations of Rock: From Blue Suede Shoes to Suite: Judy Blue Eyes, Oxford University Press, 2009, https://openlibrary.org/works/OL1901198W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-chord-loops-2",
@@ -124878,7 +125570,8 @@ const String kEmbeddedBank = r'''
    "source": "Fritz et al., PNAS, 2014",
    "source_kind": "paper",
    "reference": "Fritz et al., Soloist evaluations of six Old Italian and six new violins, Proceedings of the National Academy of Sciences, 2014, doi:10.1073/pnas.1323367111",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-classical-3",
@@ -125056,7 +125749,8 @@ const String kEmbeddedBank = r'''
    "source": "EU Directive 2006/116/EC on copyright term",
    "source_kind": "primary_document",
    "reference": "Directive 2006/116/EC of the European Parliament and of the Council on the term of protection of copyright and certain related rights, 2006",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-earworms-1",
@@ -125288,7 +125982,8 @@ const String kEmbeddedBank = r'''
    "source": "Berlyne, Aesthetics and Psychobiology, 1971",
    "source_kind": "book",
    "reference": "Berlyne, Aesthetics and Psychobiology, Appleton-Century-Crofts, 1971",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-film-scores-1",
@@ -125322,7 +126017,8 @@ const String kEmbeddedBank = r'''
    "source": "Academy Awards database, 1973 and 1975",
    "source_kind": "institution",
    "reference": "Academy of Motion Picture Arts and Sciences, Official Academy Awards Database, 45th (1973) and 47th (1975) Awards",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-film-scores-2",
@@ -125713,7 +126409,8 @@ const String kEmbeddedBank = r'''
    "source": "Smithsonian Folkways, Anthology reissue, 1997",
    "source_kind": "institution",
    "reference": "Smith (ed.), Anthology of American Folk Music, reissue with notes, Smithsonian Folkways Recordings, 1997",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-folk-2",
@@ -126370,7 +127067,8 @@ const String kEmbeddedBank = r'''
    "source": "Plack, The Sense of Hearing, 2014",
    "source_kind": "book",
    "reference": "Plack, The Sense of Hearing, 2nd edition, Psychology Press, 2014, https://openlibrary.org/works/OL9237494W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "music-frequencies-8",
@@ -126649,7 +127347,8 @@ const String kEmbeddedBank = r'''
    "source": "Rossing et al., The Science of Sound, 2002",
    "source_kind": "book",
    "reference": "Rossing, Moore & Wheeler, The Science of Sound, 3rd edn, Addison-Wesley, 2002, ch. 8 (beats: the beat rate is the difference of the two frequencies); equal-tempered A1 55 Hz, Bb1 58.27 Hz, E2 82.41 Hz, https://openlibrary.org/works/OL83263W",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "music-guitar-1",
@@ -127222,7 +127921,8 @@ const String kEmbeddedBank = r'''
    "source": "NIOSH, Occupational Noise Exposure criteria, 1998",
    "source_kind": "institution",
    "reference": "NIOSH, Criteria for a Recommended Standard: Occupational Noise Exposure, Revised Criteria 1998, DHHS (NIOSH) Publication No. 98-126",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-hearing-2",
@@ -127653,7 +128353,8 @@ const String kEmbeddedBank = r'''
    "source": "Deutsch, Henthorn & Lapidis, JASA, 2011",
    "source_kind": "paper",
    "reference": "Deutsch, Henthorn & Lapidis, Illusory transformation from speech to song, Journal of the Acoustical Society of America, 2011, doi:10.1121/1.3562174",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-hooks-2",
@@ -127732,7 +128433,8 @@ const String kEmbeddedBank = r'''
    "source": "Montecchio, Roy & Pachet, PLoS ONE, 2020",
    "source_kind": "paper",
    "reference": "doi:10.1371/journal.pone.0239418",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-hooks-4",
@@ -128201,7 +128903,8 @@ const String kEmbeddedBank = r'''
    "source": "DeVeaux, The Birth of Bebop, 1997",
    "source_kind": "book",
    "reference": "DeVeaux, The Birth of Bebop: A Social and Musical History, University of California Press, 1997, https://openlibrary.org/works/OL3349002W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-jazz-4",
@@ -128282,7 +128985,8 @@ const String kEmbeddedBank = r'''
    "source": "Kahn, Kind of Blue, 2000",
    "source_kind": "book",
    "reference": "Kahn, Kind of Blue: The Making of the Miles Davis Masterpiece, Da Capo Press, 2000, https://openlibrary.org/works/OL5843485W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-jazz-6",
@@ -128525,7 +129229,8 @@ const String kEmbeddedBank = r'''
    "source": "Passman, All You Need to Know, 2019",
    "source_kind": "book",
    "reference": "Passman, All You Need to Know About the Music Business, 10th edition, Simon & Schuster, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-labels-2",
@@ -129023,7 +129728,8 @@ const String kEmbeddedBank = r'''
    "source": "Stevens, JASA, 1955",
    "source_kind": "paper",
    "reference": "Stevens, The Measurement of Loudness, Journal of the Acoustical Society of America, 1955",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-layering-8",
@@ -129233,7 +129939,8 @@ const String kEmbeddedBank = r'''
    "source": "Fletcher & Rossing, Physics of Musical Instruments, 1998",
    "source_kind": "book",
    "reference": "Fletcher & Rossing, The Physics of Musical Instruments, 2nd edition, Springer, 1998, https://openlibrary.org/works/OL2715267W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-learning-an-instrument-3",
@@ -129354,7 +130061,8 @@ const String kEmbeddedBank = r'''
    "source": "Toole, Sound Reproduction, 2008",
    "source_kind": "book",
    "reference": "Toole, Sound Reproduction: The Acoustics and Psychoacoustics of Loudspeakers and Rooms, Focal Press, 2008, https://openlibrary.org/works/OL11877447W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-loudness-war-3",
@@ -129424,7 +130132,8 @@ const String kEmbeddedBank = r'''
    "source": "Wright, Harper's Magazine, November 1954",
    "source_kind": "news_archive",
    "reference": "Wright, The Death of Lady Mondegreen, Harper's Magazine, November 1954",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-lyrics-2",
@@ -129461,7 +130170,8 @@ const String kEmbeddedBank = r'''
    "source": "Reagan, remarks in Hammonton, New Jersey, 1984",
    "source_kind": "primary_document",
    "reference": "Reagan, Remarks at a Reagan-Bush Rally in Hammonton, New Jersey, 19 September 1984, Public Papers of the Presidents of the United States",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-lyrics-3",
@@ -129574,7 +130284,8 @@ const String kEmbeddedBank = r'''
    "source": "Czech Museum of Music, Prague, 2016",
    "source_kind": "institution",
    "reference": "Czech Museum of Music, presentation of Per la ricuperata salute di Ophelia, National Museum, Prague, 2016",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-mozart-3",
@@ -129870,7 +130581,8 @@ const String kEmbeddedBank = r'''
    "source": "Hedges, Music & Letters, 1978",
    "source_kind": "paper",
    "reference": "Hedges, Dice Music in the Eighteenth Century, Music & Letters, 1978, doi:10.1093/ml/59.2.180",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-music-and-memory-1",
@@ -129939,7 +130651,8 @@ const String kEmbeddedBank = r'''
    "source": "Jacobsen et al., Brain, 2015",
    "source_kind": "paper",
    "reference": "Jacobsen et al., Why musical memory can be preserved in advanced Alzheimer's disease, Brain, 2015, doi:10.1093/brain/awv135",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-music-and-memory-3",
@@ -130424,7 +131137,8 @@ const String kEmbeddedBank = r'''
    "source": "UK Department of Transport, CRTN, 1988",
    "source_kind": "institution",
    "reference": "Department of Transport and Welsh Office, Calculation of Road Traffic Noise, HMSO, 1988",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-noise-and-health-4",
@@ -130500,7 +131214,8 @@ const String kEmbeddedBank = r'''
    "source": "Kahneman, Thinking, Fast and Slow, 2011",
    "source_kind": "book",
    "reference": "Kahneman, Thinking, Fast and Slow, Farrar, Straus and Giroux, 2011, https://openlibrary.org/works/OL15992072W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-one-hit-wonders-2",
@@ -130539,7 +131254,8 @@ const String kEmbeddedBank = r'''
    "source": "Whitburn, Top 40 Hits, 2010",
    "source_kind": "reference_work",
    "reference": "Whitburn, The Billboard Book of Top 40 Hits, 9th edition, Billboard Books, 2010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-one-hit-wonders-3",
@@ -130733,7 +131449,8 @@ const String kEmbeddedBank = r'''
    "source": "Railsback, JASA, 1938",
    "source_kind": "paper",
    "reference": "Railsback, Scale temperament as applied to piano tuning, Journal of the Acoustical Society of America, 1938, doi:10.1121/1.1902056",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 1
   },
   {
    "id": "music-piano-2",
@@ -131088,7 +131805,8 @@ const String kEmbeddedBank = r'''
    "source": "Jorgensen, Tuning, 1991",
    "source_kind": "book",
    "reference": "Jorgensen, Tuning: Containing the Perfection of Eighteenth-Century Temperament, Michigan State University Press, 1991, https://openlibrary.org/works/OL4482919W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-pop-songwriters-1",
@@ -131124,7 +131842,8 @@ const String kEmbeddedBank = r'''
    "source": "Copyright Royalty Board, Phonorecords III, 2018",
    "source_kind": "primary_document",
    "reference": "Copyright Royalty Board, Determination of Royalty Rates and Terms for Making and Distributing Phonorecords (Phonorecords III), 2018",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-pop-songwriters-2",
@@ -131254,7 +131973,8 @@ const String kEmbeddedBank = r'''
    "source": "Walker et al., Neuron, 2002",
    "source_kind": "paper",
    "reference": "Walker, Brakefield, Morgan, Hobson & Stickgold, Practice with sleep makes perfect: sleep-dependent motor skill learning, Neuron, 2002, doi:10.1016/s0896-6273(02)00746-8",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-practice-2",
@@ -131399,7 +132119,8 @@ const String kEmbeddedBank = r'''
    "source": "Välimäki et al., IEEE Transactions, 2012",
    "source_kind": "paper",
    "reference": "Välimäki, Parker, Savioja, Smith & Abel, Fifty Years of Artificial Reverberation, IEEE Transactions on Audio, Speech, and Language Processing, 2012, doi:10.1109/tasl.2012.2189567",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-reverb-3",
@@ -131432,7 +132153,8 @@ const String kEmbeddedBank = r'''
    "source": "Farina, AES Convention, 2000",
    "source_kind": "paper",
    "reference": "Farina, Simultaneous measurement of impulse response and distortion with a swept-sine technique, Audio Engineering Society Convention 108, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-reverb-4",
@@ -131512,7 +132234,8 @@ const String kEmbeddedBank = r'''
    "source": "Hammond, US Patent 2,230,836, 1941",
    "source_kind": "primary_document",
    "reference": "Hammond, Electrical musical instrument, US Patent 2,230,836, filed 1939, granted 1941",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-reverb-6",
@@ -131581,7 +132304,8 @@ const String kEmbeddedBank = r'''
    "source": "Parkin & Morgan, JASA, 1970",
    "source_kind": "paper",
    "reference": "Parkin & Morgan, 'Assisted Resonance' in The Royal Festival Hall, London: 1965–1969, Journal of the Acoustical Society of America, 1970, doi:10.1121/1.1912240",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-reverb-8",
@@ -131621,7 +132345,8 @@ const String kEmbeddedBank = r'''
    "source": "Zahorik, Brungart & Bronkhorst, 2005",
    "source_kind": "paper",
    "reference": "Zahorik, Brungart & Bronkhorst, Auditory distance perception in humans: A summary of past and present research, Acta Acustica united with Acustica, 2005",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-reverb-9",
@@ -131742,7 +132467,8 @@ const String kEmbeddedBank = r'''
    "source": "Izhaki, Mixing Audio, 2008",
    "source_kind": "book",
    "reference": "Izhaki, Mixing Audio: Concepts, Practices and Tools, Focal Press, 2008, https://openlibrary.org/works/OL9350797W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-reverb-10",
@@ -131781,9 +132507,6 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "music-reverb-3"
-   ],
    "figure": "none",
    "source": "Gardner, JAES, 1995",
    "source_kind": "paper",
@@ -132022,7 +132745,8 @@ const String kEmbeddedBank = r'''
    "source": "Repp, Psychonomic Bulletin & Review, 2005",
    "source_kind": "paper",
    "reference": "Repp, Sensorimotor synchronization: A review of the tapping literature, Psychonomic Bulletin & Review, 2005, doi:10.3758/bf03206433",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-rhythm-6",
@@ -132366,10 +133090,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "MacDougall & Moore, 2005",
-   "source_kind": "paper",
-   "reference": "MacDougall & Moore, Marching to the beat of the same drummer: the spontaneous tempo of human locomotion, Journal of Applied Physiology, 2005, doi:10.1152/japplphysiol.00138.2005",
-   "written": "2026-10-06",
    "scene": {
     "type": "hold",
     "what": "One step of an everyday walk",
@@ -132380,7 +133100,12 @@ const String kEmbeddedBank = r'''
       "seconds": 0.857
      }
     ]
-   }
+   },
+   "source": "MacDougall & Moore, 2005",
+   "source_kind": "paper",
+   "reference": "MacDougall & Moore, Marching to the beat of the same drummer: the spontaneous tempo of human locomotion, Journal of Applied Physiology, 2005, doi:10.1152/japplphysiol.00138.2005",
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "music-rhythm-in-the-body-3",
@@ -132684,7 +133409,8 @@ const String kEmbeddedBank = r'''
    "source": "Pritchett, The Music of John Cage, 1993",
    "source_kind": "book",
    "reference": "Pritchett, The Music of John Cage, Cambridge University Press, 1993, https://openlibrary.org/works/OL4316373W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-silence-4",
@@ -132952,7 +133678,8 @@ const String kEmbeddedBank = r'''
    "source": "Heller and Bergman, 1953",
    "source_kind": "paper",
    "reference": "Heller and Bergman, Tinnitus Aurium in Normally Hearing Persons, Annals of Otology, Rhinology and Laryngology, 1953",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-silence-11",
@@ -133181,7 +133908,8 @@ const String kEmbeddedBank = r'''
    "source": "Glinsky, Theremin: Ether Music and Espionage",
    "source_kind": "book",
    "reference": "Glinsky, Theremin: Ether Music and Espionage, University of Illinois Press, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-strange-ones-2",
@@ -133214,7 +133942,8 @@ const String kEmbeddedBank = r'''
    "source": "Franklin, letter to Beccaria, 1762",
    "source_kind": "primary_document",
    "reference": "Franklin, letter to Giambatista Beccaria, 13 July 1762, in The Papers of Benjamin Franklin, vol. 10, Yale University Press, 1966",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-strange-ones-3",
@@ -133258,7 +133987,8 @@ const String kEmbeddedBank = r'''
    "source": "The Birds, screen credits, 1963",
    "source_kind": "primary_document",
    "reference": "Hitchcock (dir.), The Birds, Universal Pictures, 1963, opening credits",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-strange-ones-4",
@@ -133299,7 +134029,8 @@ const String kEmbeddedBank = r'''
    "source": "Baines, Brass Instruments, 1976",
    "source_kind": "book",
    "reference": "Baines, Brass Instruments: Their History and Development, Faber & Faber, 1976",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "music-strange-ones-5",
@@ -133490,7 +134221,8 @@ const String kEmbeddedBank = r'''
    "source": "NPR, All Songs Considered, 2013",
    "source_kind": "news_archive",
    "reference": "https://www.npr.org/sections/allsongs/2013/02/07/171385175/no-it-wasn-t-a-theremin-on-good-vibrations-remembering-paul-tanner",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-strange-ones-10",
@@ -133768,7 +134500,8 @@ const String kEmbeddedBank = r'''
    "source": "BBC News, ICM vinyl poll, April 2016",
    "source_kind": "news_archive",
    "reference": "BBC News, Vinyl revival: Records being bought but not played, April 2016",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "music-techno-1",
@@ -134138,7 +134871,8 @@ const String kEmbeddedBank = r'''
    "source": "National Planning Policy Framework, 2018",
    "source_kind": "primary_document",
    "reference": "Ministry of Housing, Communities and Local Government, National Planning Policy Framework, 2018",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "music-voice-1",
@@ -134409,7 +135143,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "UNEP, Sand and Sustainability, 2019",
    "source_kind": "institution",
-   "reference": "UNEP, Sand and Sustainability: Finding new solutions for environmental governance of global sand resources, 2019"
+   "reference": "UNEP, Sand and Sustainability: Finding new solutions for environmental governance of global sand resources, 2019",
+   "pick": 2
   },
   {
    "id": "nature-3",
@@ -134439,9 +135174,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "Bar-On, Phillips & Milo, PNAS, 2018",
-   "source_kind": "paper",
-   "reference": "Bar-On, Phillips & Milo, The biomass distribution on Earth, PNAS 115(25): 6506-6511, 2018, doi:10.1073/pnas.1711842115",
    "scene": {
     "type": "rank",
     "quantity": "Mammals, million t carbon",
@@ -134464,6 +135196,9 @@ const String kEmbeddedBank = r'''
      }
     ]
    },
+   "source": "Bar-On, Phillips & Milo, PNAS, 2018",
+   "source_kind": "paper",
+   "reference": "Bar-On, Phillips & Milo, The biomass distribution on Earth, PNAS 115(25): 6506-6511, 2018, doi:10.1073/pnas.1711842115",
    "written": "2026-10-06"
   },
   {
@@ -134599,7 +135334,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=TU196LhDGT4",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-adaptation-1",
@@ -134957,7 +135693,8 @@ const String kEmbeddedBank = r'''
    "source": "Renfrew, Before Civilization, 1973; UNESCO",
    "source_kind": "book",
    "reference": "Renfrew, Before Civilization: The Radiocarbon Revolution and Prehistoric Europe, Jonathan Cape, 1973, https://openlibrary.org/works/OL526706W",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "nature-ancient-trees-2",
@@ -134996,7 +135733,8 @@ const String kEmbeddedBank = r'''
    "source": "Stephenson et al., Nature, 2014",
    "source_kind": "paper",
    "reference": "Stephenson et al., Rate of tree carbon accumulation increases continuously with tree size, Nature, 2014, doi:10.1038/nature12914",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-ancient-trees-3",
@@ -135064,7 +135802,8 @@ const String kEmbeddedBank = r'''
    "source": "Patrut et al., Nature Plants, 2018",
    "source_kind": "paper",
    "reference": "Patrut et al., The demise of the largest and oldest African baobabs, Nature Plants, 2018, doi:10.1038/s41477-018-0170-5",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-ancient-trees-5",
@@ -135427,7 +136166,8 @@ const String kEmbeddedBank = r'''
    "source": "Horowitz, Behavioural Processes, 2009",
    "source_kind": "paper",
    "reference": "Horowitz, Disambiguating the guilty look: salient prompts to a familiar dog behaviour, Behavioural Processes, 2009, doi:10.1016/j.beproc.2009.03.014",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-animal-myths-1",
@@ -135466,7 +136206,8 @@ const String kEmbeddedBank = r'''
    "source": "Mech, Canadian Journal of Zoology, 1999",
    "source_kind": "paper",
    "reference": "Mech, Alpha status, dominance, and division of labor in wolf packs, Canadian Journal of Zoology, 1999, doi:10.1139/z99-099",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-animal-myths-2",
@@ -135731,7 +136472,8 @@ const String kEmbeddedBank = r'''
    "source": "Lengyel et al., Perspectives in Plant Ecology, 2010",
    "source_kind": "paper",
    "reference": "Lengyel, Gove, Latimer, Majer & Dunn, Convergent evolution of seed dispersal by ants, and phylogeny and biogeography in flowering plants: a global survey, Perspectives in Plant Ecology, Evolution and Systematics, 2010, doi:10.1016/j.ppees.2009.08.001",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-ants-6",
@@ -135935,7 +136677,8 @@ const String kEmbeddedBank = r'''
    "source": "Schmidt-Nielsen, Scaling, 1984",
    "source_kind": "book",
    "reference": "Schmidt-Nielsen, Scaling: Why Is Animal Size So Important?, Cambridge University Press, 1984, https://openlibrary.org/works/OL1594766W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-ants-9",
@@ -135974,7 +136717,8 @@ const String kEmbeddedBank = r'''
    "source": "Achenbach & Foitzik, Evolution, 2009",
    "source_kind": "paper",
    "reference": "Achenbach & Foitzik, First evidence for slave rebellion: enslaved ant workers systematically kill the brood of their social parasite Protomognathus americanus, Evolution, 2009, doi:10.1111/j.1558-5646.2009.00591.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-ants-10",
@@ -136050,7 +136794,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=666s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-balance-of-nature-1",
@@ -136204,7 +136949,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-bay-funnel-tide",
@@ -136586,7 +137332,8 @@ const String kEmbeddedBank = r'''
    "source": "Ratnieks & Visscher, Nature, 1989",
    "source_kind": "paper",
    "reference": "Ratnieks & Visscher, Worker policing in the honeybee, Nature, 1989, doi:10.1038/342796a0",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-bees-10",
@@ -137537,7 +138284,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=WALo6GLp_to&t=468s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-campi-flegrei-uplift",
@@ -137578,10 +138326,11 @@ const String kEmbeddedBank = r'''
     }
    },
    "source": "INGV Osservatorio Vesuviano (2026)",
-   "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
    "source_kind": "institution",
+   "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
    "written": "2026-11-03",
-   "checked": "2026-11-22"
+   "checked": "2026-11-22",
+   "disabled": true
   },
   {
    "id": "nature-carbon-footprint-1",
@@ -137621,7 +138370,8 @@ const String kEmbeddedBank = r'''
    "source": "Poore & Nemecek, Science, 2018",
    "source_kind": "paper",
    "reference": "Poore & Nemecek, Reducing food's environmental impacts through producers and consumers, Science, 2018, doi:10.1126/science.aaq0216",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-carbon-footprint-2",
@@ -137764,7 +138514,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “SPELEOLOGIA: ME LA SONO FATTA UN PO' SOTTO, MA CHE AVVENTURA! 🎬” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=alSGiLnBsnQ&t=290s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-chain-reactions-1",
@@ -137965,7 +138716,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=277s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "nature-climate-myths-1",
@@ -138274,7 +139026,8 @@ const String kEmbeddedBank = r'''
    "source": "Wallace & Hobbs, Atmospheric Science, 2006",
    "source_kind": "book",
    "reference": "Wallace & Hobbs, Atmospheric Science: An Introductory Survey, 2nd edition, Academic Press, 2006, https://openlibrary.org/works/OL5841699W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "nature-clouds-2",
@@ -138308,7 +139061,8 @@ const String kEmbeddedBank = r'''
    "source": "Hamblyn, The Invention of Clouds, 2001",
    "source_kind": "book",
    "reference": "Hamblyn, The Invention of Clouds: How an Amateur Meteorologist Forged the Language of the Skies, Picador, 2001, https://openlibrary.org/works/OL222362W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-clouds-3",
@@ -138673,7 +139427,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=nCRYmQqs-yc&t=575s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-coevolution-1",
@@ -138827,7 +139582,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=JxXQOLGsJuM&t=320s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-column-collapse-flows-2",
@@ -138870,7 +139626,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=D3ftPHDNXPg&t=200s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-common-myths-1",
@@ -139402,7 +140159,8 @@ const String kEmbeddedBank = r'''
    "source": "Seager et al., QJRMS, 2002",
    "source_kind": "paper",
    "reference": "Seager et al., Is the Gulf Stream responsible for Europe's mild winters?, Quarterly Journal of the Royal Meteorological Society, 2002, doi:10.1256/qj.01.128",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-currents-2",
@@ -139521,7 +140279,8 @@ const String kEmbeddedBank = r'''
    "source": "Larsen & Sanford, Science, 1985",
    "source_kind": "paper",
    "reference": "Larsen & Sanford, Florida Current volume transports from voltage measurements, Science, 1985, doi:10.1126/science.227.4684.302",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-currents-5",
@@ -139639,7 +140398,8 @@ const String kEmbeddedBank = r'''
    "source": "Stommel, Transactions AGU, 1948",
    "source_kind": "paper",
    "reference": "Stommel, The westward intensification of wind-driven ocean currents, Transactions, American Geophysical Union, 1948",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-currents-8",
@@ -139835,7 +140595,8 @@ const String kEmbeddedBank = r'''
    "source": "Conover et al., Wildlife Society Bulletin, 1995",
    "source_kind": "paper",
    "reference": "Conover, Pitt, Kessler, DuBow & Sanborn, Review of human injuries, illnesses, and economic losses caused by wildlife in the United States, Wildlife Society Bulletin, 1995",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-cute-and-dangerous-3",
@@ -139887,6 +140648,7 @@ const String kEmbeddedBank = r'''
    "question": "In the US, which kills the most birds each year: wind turbines, cars, windows, or pet and stray cats?",
    "answer": "Cats, by a wide margin: about 2.4 billion birds a year, Loss and colleagues estimated, most killed by strays and ferals but many by pets. Windows come next at about 600 million. Wind turbines, often blamed, killed about 234,000 a year when counted, roughly one bird for every 10,000 taken by cats.",
    "move": "Blame falls on what is new and visible; old, familiar culprits go unnoticed.",
+   "ask": "Does my cat, or my neighbour's, hunt outdoors, and what does it bring home?",
    "keywords": [
     "cats",
     "birds",
@@ -139903,11 +140665,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "Loss, Will & Marra, Nature Communications, 2013",
-   "source_kind": "paper",
-   "reference": "Loss, Will & Marra (2013) The impact of free-ranging domestic cats on wildlife of the United States, Nature Communications 4: 1396; Loss et al. (2014) The Condor 116: 8-23; Loss et al. (2014) Journal of Wildlife Management 78: 763-771; Loss, Will & Marra (2013) Biological Conservation 168: 201-209, doi:10.1038/ncomms2380",
-   "written": "2026-10-07",
-   "ask": "Does my cat, or my neighbour's, hunt outdoors, and what does it bring home?",
    "scene": {
     "type": "rank",
     "quantity": "US birds killed, millions",
@@ -139935,7 +140692,11 @@ const String kEmbeddedBank = r'''
       "note": "About 200 million, though estimates run from 89 to 340 million."
      }
     ]
-   }
+   },
+   "source": "Loss, Will & Marra, Nature Communications, 2013",
+   "source_kind": "paper",
+   "reference": "Loss, Will & Marra (2013) The impact of free-ranging domestic cats on wildlife of the United States, Nature Communications 4: 1396; Loss et al. (2014) The Condor 116: 8-23; Loss et al. (2014) Journal of Wildlife Management 78: 763-771; Loss, Will & Marra (2013) Biological Conservation 168: 201-209, doi:10.1038/ncomms2380",
+   "written": "2026-10-07"
   },
   {
    "id": "nature-deep-sea-1",
@@ -140044,7 +140805,8 @@ const String kEmbeddedBank = r'''
    "source": "Rozwadowski, Fathoming the Ocean, 2005",
    "source_kind": "book",
    "reference": "Rozwadowski, Fathoming the Ocean: The Discovery and Exploration of the Deep Sea, Harvard University Press, 2005, https://openlibrary.org/works/OL8275972W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-deep-sea-4",
@@ -140835,7 +141597,8 @@ const String kEmbeddedBank = r'''
    "source": "Henson 1965; Surlykke & Kalko 2008",
    "source_kind": "paper",
    "reference": "Henson, The activity and function of the middle-ear muscles in echo-locating bats, Journal of Physiology, 1965; Surlykke & Kalko, Echolocating bats cry out loud to detect their prey, PLoS ONE, 2008, doi:10.1113/jphysiol.1965.sp007737",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "nature-echolocation-2",
@@ -141035,7 +141798,8 @@ const String kEmbeddedBank = r'''
    "source": "Thomas & Hahn, Molecular Biology and Evolution, 2015",
    "source_kind": "paper",
    "reference": "Thomas & Hahn, Determining the null model for detecting adaptive convergence from genomic data: a case study using echolocating mammals, Molecular Biology and Evolution, 2015; Parker et al., Genome-wide signatures of convergent evolution in echolocating mammals, Nature, 2013, doi:10.1093/molbev/msv013",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-echolocation-7",
@@ -141156,7 +141920,8 @@ const String kEmbeddedBank = r'''
    "source": "Au & Hastings, Principles of Marine Bioacoustics, 2008",
    "source_kind": "book",
    "reference": "Au & Hastings, Principles of Marine Bioacoustics, Springer, 2008; Møhl et al., The monopulsed nature of sperm whale clicks, Journal of the Acoustical Society of America, 2003, https://openlibrary.org/works/OL17462941W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-echolocation-10",
@@ -141233,7 +141998,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7GaeRnYefws",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-etna-flank-collapse",
@@ -141319,7 +142085,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Davvero l’Etna è cresciuto di 31 metri in pochi mesi? #shorts” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=gcxGUCqPso0&t=20s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-europe-slab-swing",
@@ -141370,7 +142137,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=DTOssDc8keo&t=777s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "nature-everest-trench-flip",
@@ -141413,7 +142181,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=6rdDnFsCYSo",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-everest-underwater",
@@ -141462,7 +142231,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2024)"
    },
    "written": "2026-11-06",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "nature-feedback-loops-1",
@@ -141631,7 +142401,8 @@ const String kEmbeddedBank = r'''
    "source": "Devauchelle et al., PNAS, 2012",
    "source_kind": "paper",
    "reference": "Devauchelle, Petroff, Seybold & Rothman, Ramification of stream networks, PNAS 109(51):20832-20836, 2012, doi:10.1073/pnas.1215218109",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "disabled": true
   },
   {
    "id": "nature-forecast-odds-1",
@@ -141724,7 +142495,8 @@ const String kEmbeddedBank = r'''
    "source": "Silver, The Signal and the Noise, 2012",
    "source_kind": "book",
    "reference": "Silver, The Signal and the Noise: Why So Many Predictions Fail but Some Don't, Penguin Press, 2012, https://openlibrary.org/works/OL16700318W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-forecast-odds-3",
@@ -141874,7 +142646,8 @@ const String kEmbeddedBank = r'''
    "source": "Gigerenzer et al., Risk Analysis, 2005",
    "source_kind": "paper",
    "reference": "Gigerenzer, Hertwig, van den Broek, Fasolo & Katsikopoulos, A 30% chance of rain tomorrow: How does the public understand probabilistic weather forecasts?, Risk Analysis, 2005, doi:10.1111/j.1539-6924.2005.00608.x",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "nature-forecasting-4",
@@ -142405,7 +143178,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bEL4wbv_nOo&t=320s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-glass-co2-savings",
@@ -142448,7 +143222,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il processo di riciclo del vetro” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=QJNBtzPshVU&t=264s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-greenhouse-effect-1",
@@ -142679,7 +143454,8 @@ const String kEmbeddedBank = r'''
    "source": "Myhre et al., Geophysical Research Letters, 1998",
    "source_kind": "paper",
    "reference": "Myhre, Highwood, Shine & Stordal, New estimates of radiative forcing due to well mixed greenhouse gases, Geophysical Research Letters, 1998, doi:10.1029/98gl01908",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "nature-greenland-ice-air",
@@ -142722,7 +143498,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=P0PF8r7i6Zw&t=59s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-greenland-ice-thickness",
@@ -142808,7 +143585,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=322s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-gulf-stream-storms-2",
@@ -142851,7 +143629,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Esiste davvero il triangolo delle Bermuda? In realtà il \"mistero\" ha una spiegazione scientifica” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=xZiI-xXYZiA&t=19s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-half-mountain-tsunami",
@@ -142900,7 +143679,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2018)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "nature-heatwave-only-beginning-2",
@@ -142943,7 +143723,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=TU196LhDGT4&t=19s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-hidden-shark-toll",
@@ -143248,7 +144029,8 @@ const String kEmbeddedBank = r'''
    "source": "Phillips et al., Nature, 2006",
    "source_kind": "paper",
    "reference": "Phillips, Brown, Webb & Shine, Invasion and the evolution of speed in toads, Nature, 2006, doi:10.1038/439803a",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-invasive-species-2",
@@ -143370,7 +144152,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=pp21fmWKe48&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-landslide-speed-range",
@@ -143413,7 +144196,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=518s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-landslide-speed-water",
@@ -143498,7 +144282,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bEL4wbv_nOo&t=157s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-leaking-fracking-tank",
@@ -143541,7 +144326,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “IL FRACKING - La spiegazione geologica con parole semplici” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=fRT6ACeEh0o&t=109s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-limestone-water-network",
@@ -143628,7 +144414,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bEL4wbv_nOo&t=17s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-longest-straw",
@@ -143676,7 +144463,8 @@ const String kEmbeddedBank = r'''
     "by": "Veritasium (YouTube, 2012)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "nature-magnetic-sense-1",
@@ -143797,7 +144585,8 @@ const String kEmbeddedBank = r'''
    "source": "Treiber et al., Nature, 2012",
    "source_kind": "paper",
    "reference": "Treiber et al., Clusters of iron-rich cells in the upper beak of pigeons are macrophages not magnetosensitive neurons, Nature, 2012, doi:10.1038/nature11046",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-magnetic-sense-4",
@@ -143981,7 +144770,8 @@ const String kEmbeddedBank = r'''
    "source": "Hert et al., Journal of Comparative Physiology, 2011",
    "source_kind": "paper",
    "reference": "Hert et al., No alignment of cattle along geomagnetic field lines found, Journal of Comparative Physiology A, 2011; Begall et al., Magnetic alignment in grazing and resting cattle and deer, PNAS, 2008, doi:10.1007/s00359-011-0628-7",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-magnetic-sense-9",
@@ -144061,7 +144851,8 @@ const String kEmbeddedBank = r'''
    "source": "Bassetto et al., Nature, 2023",
    "source_kind": "paper",
    "reference": "Bassetto et al., No evidence for magnetic field effects on the behaviour of Drosophila, Nature, 2023, doi:10.1038/s41586-023-06397-7",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-malaria-smell-trick",
@@ -144103,7 +144894,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Mosquitoes Bite Some People More Than Others” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=38gVZgE39K8",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-mariana-trench-depth",
@@ -144146,7 +144938,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Quanto è profonda la fossa delle marianne?#shorts” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=t_gYMAbeT9c",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-marsili-water-shield",
@@ -144189,7 +144982,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Marsili: cosa accadrebbe in caso di eruzione del vulcano più grande d'Europa?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Zc1cuRnqFIg&t=152s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-marsili-wave-height",
@@ -144233,7 +145027,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La futura eruzione sottomarina del Marsili e le cause del rischio tsunami - l'animazione realistica” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=lF4UA-9ksVI&t=359s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-mediterranean-plates",
@@ -144276,7 +145071,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=-Jcz-q5tih4&t=59s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-migration-1",
@@ -144577,7 +145373,8 @@ const String kEmbeddedBank = r'''
    "source": "Pleasants & Oberhauser 2013; Inamine 2016",
    "source_kind": "paper",
    "reference": "Pleasants & Oberhauser, Milkweed loss in agricultural fields because of herbicide use, Insect Conservation and Diversity, 2013; Inamine, Ellner, Springer & Agrawal, Linking the continental migratory cycle of the monarch butterfly to understand its population decline, Oikos, 2016, doi:10.1111/j.1752-4598.2012.00196.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "nature-migration-8",
@@ -144736,7 +145533,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché fa così tanto caldo? C'è una relazione con la crisi climatica?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=PYf8dpcHm_E&t=47s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-mosquito-blood-eggs",
@@ -144779,7 +145577,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "CDC, “DPDx – Malaria: Anopheles biology” (2024)",
    "reference": "https://www.cdc.gov/dpdx/malaria/index.html",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-mosquito-deadly-year",
@@ -144822,7 +145621,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pZcUFk1fcsg&t=131s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-mosquito-ear-heat",
@@ -144866,7 +145666,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pZcUFk1fcsg&t=351s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-mosquito-six-needles",
@@ -144909,7 +145710,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pZcUFk1fcsg&t=113s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-mosquito-winter-basement",
@@ -144952,7 +145754,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dove vanno le #zanzare d’inverno? Saperlo, può aiutarci a ridurne la proliferazione” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=W4at5XxD9y0&t=1s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-mosquito-winter-eggs",
@@ -145111,7 +145914,8 @@ const String kEmbeddedBank = r'''
    "source": "Lynch, PNAS, 2010",
    "source_kind": "paper",
    "reference": "Lynch, Rate, molecular spectrum, and consequences of human mutation, Proceedings of the National Academy of Sciences, 2010, doi:10.1073/pnas.0912629107",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "nature-nacre-two-components",
@@ -145155,7 +145959,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=3RiQ05xqWwY&t=117s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-natural-is-better-1",
@@ -145412,7 +146217,8 @@ const String kEmbeddedBank = r'''
    "source": "Haldane, Cambridge Philosophical Society, 1924",
    "source_kind": "paper",
    "reference": "Haldane, A mathematical theory of natural and artificial selection, Part I, Transactions of the Cambridge Philosophical Society, 1924",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "nature-natural-selection-4",
@@ -145501,7 +146307,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché le onde più alte del mondo si formano proprio a Nazarè in Portogallo? E come si creano?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=eJwBf76MMBs&t=124s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-night-vision-1",
@@ -145980,7 +146787,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché il sodio esplode a contatto con l’acqua? La reazione chimica spiegata con un esperimento” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=x-7g0VrlPQ0&t=719s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-overfishing-1",
@@ -146217,7 +147025,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=3RiQ05xqWwY&t=520s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-pearl-defence",
@@ -146260,7 +147069,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=3RiQ05xqWwY&t=78s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-permafrost-thaw-line",
@@ -146303,7 +147113,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=311s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-pests-1",
@@ -146650,7 +147461,8 @@ const String kEmbeddedBank = r'''
    "source": "Environment Agency, carrier bag review, 2011",
    "source_kind": "institution",
    "reference": "Edwards & Fry, Life cycle assessment of supermarket carrier bags: a review of the bags available in 2006, Environment Agency, 2011",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-plastic-3",
@@ -146862,7 +147674,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=920s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-rainforests-1",
@@ -147284,7 +148097,8 @@ const String kEmbeddedBank = r'''
    "source": "Malhi, University of Oxford, 2019",
    "source_kind": "institution",
    "reference": "https://nature.ox.ac.uk/research_stories/rainforests-are-not-the-lungs-of-our-planet/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "nature-recent-losses-1",
@@ -147415,7 +148229,8 @@ const String kEmbeddedBank = r'''
    "source": "Ceballos et al., Science Advances, 2015",
    "source_kind": "paper",
    "reference": "Ceballos et al., Accelerated modern human-induced species losses: Entering the sixth mass extinction, Science Advances, 2015, doi:10.1126/sciadv.1400253",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "nature-recent-losses-4",
@@ -147806,7 +148621,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=9DWnjcSo9J0&t=237s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-red-sea-algae",
@@ -147848,7 +148664,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=6_AkkpTNgLY&t=2s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-reggio-emilia-1",
@@ -148008,7 +148825,8 @@ const String kEmbeddedBank = r'''
    "source": "Gilman, Journal of Arboriculture, 1988",
    "source_kind": "paper",
    "reference": "Gilman, Predicting root spread from trunk diameter and branch spread, Journal of Arboriculture, 1988; Perry, The ecology of tree roots and the practical significance thereof, Journal of Arboriculture, 1982, doi:10.48044/jauf.1988.021",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "nature-root-networks-4",
@@ -148565,7 +149383,8 @@ const String kEmbeddedBank = r'''
    "source": "Neitz, Geist & Jacobs, Visual Neuroscience, 1989",
    "source_kind": "paper",
    "reference": "Neitz, Geist & Jacobs, Color vision in the dog, Visual Neuroscience, 1989, doi:10.1017/s0952523800004430",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-seeing-like-an-animal-2",
@@ -148687,7 +149506,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=138s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "nature-sharks-overfishing-toll",
@@ -148730,7 +149550,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=126s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-siberian-anticyclone-trap",
@@ -148773,7 +149594,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=127s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-smallest-eruption-volume",
@@ -148817,7 +149639,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-1” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=XWY6k59MgvE&t=94s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-spider-alarm-line",
@@ -148860,7 +149683,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=_Uch42IMwbM&t=107s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-spider-empty-shell",
@@ -148903,7 +149727,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ragnatele in 3D: ecco come fanno i ragni a crearle così geometriche, letali e resistenti” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=_Uch42IMwbM&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-spineless-peyote-defense",
@@ -149260,7 +150085,8 @@ const String kEmbeddedBank = r'''
    "source": "Haque et al., Bulletin of the WHO, 2012",
    "source_kind": "paper",
    "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302549/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "nature-storms-8",
@@ -149433,7 +150259,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Supercooled Water - Explained!” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=ph8xusY3GTM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-survival-of-the-fittest-1",
@@ -149588,7 +150415,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-thermal-inversion-lid",
@@ -149631,7 +150459,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Roma è 7 volte Milano, ma meno inquinata: l'analisi del territorio e i numeri a confronto” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=x75-xpsPT9c&t=227s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-tipping-points-1",
@@ -149743,7 +150572,8 @@ const String kEmbeddedBank = r'''
    "source": "Robinson et al., Nature Climate Change, 2012",
    "source_kind": "paper",
    "reference": "Robinson, Calov & Ganopolski, Multistability and critical thresholds of the Greenland ice sheet, Nature Climate Change, 2012, doi:10.1038/nclimate1449",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-tree-pressure-climb",
@@ -149786,7 +150616,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=BickMFHAZR0&t=38s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-tree-water-tension",
@@ -149828,7 +150659,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=BickMFHAZR0&t=170s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-trees-from-air",
@@ -149872,7 +150704,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Where Do Trees Get Their Mass?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=2KZb2_vcNTg",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-trench-volcano-food",
@@ -149915,7 +150748,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=6rdDnFsCYSo&t=275s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-tristan-hot-spot",
@@ -149958,7 +150792,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'insediamento umano più isolato del mondo è su un'isola sperduta nell'Atlantico: Tristan da Cunha” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=c-OafbhvBZM&t=18s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-tsunami-no-wall",
@@ -150044,7 +150879,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=937s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "nature-tsunami-slows-down",
@@ -150087,7 +150923,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=893s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-twin-landslide-tsunami",
@@ -150192,7 +151029,8 @@ const String kEmbeddedBank = r'''
    "source": "Shapiro, Mao's War against Nature, 2001",
    "source_kind": "book",
    "reference": "Shapiro, Mao's War against Nature: Politics and the Environment in Revolutionary China, Cambridge University Press, 2001, https://openlibrary.org/works/OL25659171W",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "nature-unintended-fixes-2",
@@ -150232,7 +151070,8 @@ const String kEmbeddedBank = r'''
    "source": "Vann, French Colonial History, 2003",
    "source_kind": "paper",
    "reference": "Vann, Of rats, rice, and race: the Great Hanoi Rat Massacre, an episode in French colonial history, French Colonial History, 2003, doi:10.1353/fch.2003.0027",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-unintended-fixes-3",
@@ -150305,7 +151144,8 @@ const String kEmbeddedBank = r'''
    "source": "Shapiro, Mao's War against Nature, 2001",
    "source_kind": "book",
    "reference": "Shapiro, Mao's War against Nature: Politics and the Environment in Revolutionary China, Cambridge University Press, 2001, https://openlibrary.org/works/OL25659171W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "nature-venice-flood-causes",
@@ -150391,7 +151231,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “ACQUA ALTA VENEZIA:  L'ANALISI SCIENTIFICA DELLE CAUSE” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=j6YkctHvs9U&t=558s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-vesuvius-1631-shape",
@@ -150433,7 +151274,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=JxXQOLGsJuM&t=197s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-vesuvius-ash-volume",
@@ -150476,7 +151318,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IxqDIGusjko&t=300s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "pick": 1
   },
   {
    "id": "nature-vesuvius-inside-somma",
@@ -150561,7 +151404,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Eruzione del Vesuvio del 1944: la ricostruzione dell'ultimo evento eruttivo” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IxqDIGusjko&t=44s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-vesuvius-warning-signs",
@@ -150604,7 +151448,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=JxXQOLGsJuM&t=216s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "nature-water-carves-caves",
@@ -150647,7 +151492,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “SPELEOLOGIA: ME LA SONO FATTA UN PO' SOTTO, MA CHE AVVENTURA! 🎬” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=alSGiLnBsnQ&t=16s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-weather-or-climate-1",
@@ -150826,7 +151672,8 @@ const String kEmbeddedBank = r'''
    "source": "Wynes & Nicholas, Environmental Research Letters, 2017",
    "source_kind": "paper",
    "reference": "Wynes & Nicholas, The climate mitigation gap: education and government recommendations miss the most effective individual actions, Environmental Research Letters, 2017, doi:10.1088/1748-9326/aa7541",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "nature-what-one-person-can-do-2",
@@ -151156,7 +152003,8 @@ const String kEmbeddedBank = r'''
    "source": "MacArthur & Wilson, Island Biogeography, 1967",
    "source_kind": "book",
    "reference": "MacArthur & Wilson, The Theory of Island Biogeography, Princeton University Press, 1967, https://openlibrary.org/works/OL5605777W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "nature-xylem-no-bubbles",
@@ -151199,7 +152047,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Trees Bend the Laws of Physics” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=BickMFHAZR0&t=228s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-yakutsk-heat-spikes",
@@ -151242,7 +152091,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=332s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "nature-yakutsk-record-cold",
@@ -151294,7 +152144,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=1s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-4",
@@ -151361,7 +152212,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Williams and Nagel, Moral Luck, 1976",
    "source_kind": "paper",
-   "reference": "Williams & Nagel, Moral Luck, Proceedings of the Aristotelian Society, Supplementary Volume 50, 1976"
+   "reference": "Williams & Nagel, Moral Luck, Proceedings of the Aristotelian Society, Supplementary Volume 50, 1976",
+   "pick": 2
   },
   {
    "id": "philosophy-2",
@@ -151920,7 +152772,8 @@ const String kEmbeddedBank = r'''
    "source": "Popper, Nature, 1956",
    "source_kind": "paper",
    "reference": "Popper, The Arrow of Time, Nature 177, 1956, p. 538",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-arrow-of-time-6",
@@ -151953,7 +152806,8 @@ const String kEmbeddedBank = r'''
    "source": "Albert, Time and Chance, 2000",
    "source_kind": "book",
    "reference": "Albert, Time and Chance, Harvard University Press, 2000, chapter 4, https://openlibrary.org/works/OL4302572W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-arrow-of-time-7",
@@ -151996,7 +152850,8 @@ const String kEmbeddedBank = r'''
    "source": "Penrose, Cycles of Time, 2010",
    "source_kind": "book",
    "reference": "Penrose, Cycles of Time: An Extraordinary New View of the Universe, Bodley Head, 2010, https://openlibrary.org/works/OL15916386W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-arrow-of-time-8",
@@ -152943,7 +153798,8 @@ const String kEmbeddedBank = r'''
    "source": "Descartes, Principles of Philosophy, IV.205",
    "source_kind": "book",
    "reference": "Descartes, Principles of Philosophy IV.205, in The Philosophical Writings of Descartes I, trans. Cottingham, Stoothoff & Murdoch, Cambridge University Press, 1985",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-certainty-5",
@@ -152977,7 +153833,8 @@ const String kEmbeddedBank = r'''
    "source": "Wittgenstein, On Certainty, 1969",
    "source_kind": "book",
    "reference": "Wittgenstein, On Certainty, ed. Anscombe and von Wright, Blackwell, 1969",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-certainty-6",
@@ -153050,7 +153907,8 @@ const String kEmbeddedBank = r'''
    "source": "Fischhoff, Slovic & Lichtenstein, 1977",
    "source_kind": "paper",
    "reference": "Fischhoff, Slovic & Lichtenstein, Knowing with certainty: The appropriateness of extreme confidence, Journal of Experimental Psychology: Human Perception and Performance 3 (4), 1977, pp. 552-564, doi:10.1037/0096-1523.3.4.552",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "philosophy-certainty-8",
@@ -153281,7 +154139,8 @@ const String kEmbeddedBank = r'''
    "source": "Schurger, Sitt & Dehaene, PNAS, 2012",
    "source_kind": "paper",
    "reference": "Schurger, Sitt & Dehaene, An accumulator model for spontaneous neural activity prior to self-initiated movement, Proceedings of the National Academy of Sciences 109 (42), 2012, doi:10.1073/pnas.1210467109",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-choice-2",
@@ -153638,7 +154497,8 @@ const String kEmbeddedBank = r'''
    "source": "van Inwagen, Philosophical Perspectives, 2000",
    "source_kind": "paper",
    "reference": "van Inwagen, Free Will Remains a Mystery, Philosophical Perspectives 14, 2000",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-confucius-1",
@@ -153672,7 +154532,8 @@ const String kEmbeddedBank = r'''
    "source": "Confucius, Analects 13.3",
    "source_kind": "book",
    "reference": "Confucius, The Analects, trans. D. C. Lau, Penguin Classics, 1979, 13.3, https://openlibrary.org/works/OL27033818W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "philosophy-confucius-2",
@@ -154065,7 +154926,8 @@ const String kEmbeddedBank = r'''
    "source": "Laplace, Philosophical Essay on Probabilities, 1814",
    "source_kind": "book",
    "reference": "Laplace, A Philosophical Essay on Probabilities, trans. Truscott & Emory, Dover, 1951",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-determinism-2",
@@ -154254,7 +155116,8 @@ const String kEmbeddedBank = r'''
    "source": "Lighthill, Proceedings of the Royal Society, 1986",
    "source_kind": "paper",
    "reference": "Lighthill, The recently recognized failure of predictability in Newtonian dynamics, Proceedings of the Royal Society of London A 407, 1986, doi:10.1098/rspa.1986.0082",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-determinism-7",
@@ -154366,7 +155229,8 @@ const String kEmbeddedBank = r'''
    "source": "Laskar, Is the Solar System Stable?, 2013",
    "source_kind": "paper",
    "reference": "https://arxiv.org/pdf/1209.5996",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-determinism-9",
@@ -154663,7 +155527,8 @@ const String kEmbeddedBank = r'''
    "source": "Albert, Treatise on Critical Reason",
    "source_kind": "book",
    "reference": "Albert, Treatise on Critical Reason, trans. Rorty, Princeton University Press, 1985 (German original 1968), https://openlibrary.org/works/OL21089305W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-doubt-7",
@@ -154960,7 +155825,8 @@ const String kEmbeddedBank = r'''
    "source": "Ross, The Right and the Good, 1930",
    "source_kind": "book",
    "reference": "Ross, The Right and the Good, Clarendon Press, 1930, chapter 2, https://openlibrary.org/works/OL1308345W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-duty-5",
@@ -155151,7 +156017,8 @@ const String kEmbeddedBank = r'''
    "source": "Kant, The Metaphysics of Morals, 6:333",
    "source_kind": "book",
    "reference": "Kant, The Metaphysics of Morals, trans. Gregor, Cambridge University Press, 1996, 6:333",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-duty-10",
@@ -155223,7 +156090,8 @@ const String kEmbeddedBank = r'''
    "source": "Henricks, Lao Tzu's Tao Te Ching, 2000",
    "source_kind": "book",
    "reference": "Henricks, Lao Tzu's Tao Te Ching: A Translation of the Startling New Documents Found at Guodian, Columbia University Press, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-eastern-2",
@@ -155446,7 +156314,8 @@ const String kEmbeddedBank = r'''
    "source": "Graham, Disputers of the Tao, 1989",
    "source_kind": "book",
    "reference": "Graham, Disputers of the Tao: Philosophical Argument in Ancient China, Open Court, 1989, https://openlibrary.org/works/OL4295066W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-eastern-8",
@@ -155526,7 +156395,8 @@ const String kEmbeddedBank = r'''
    "source": "Bhattacharya, Studies on the Carvaka/Lokayata, 2011",
    "source_kind": "book",
    "reference": "Bhattacharya, Studies on the Carvaka/Lokayata, Anthem Press, 2011, https://openlibrary.org/works/OL28620093W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-eastern-10",
@@ -155678,7 +156548,8 @@ const String kEmbeddedBank = r'''
    "source": "McCracken, Culture and Consumption, 1988",
    "source_kind": "book",
    "reference": "McCracken, Culture and Consumption, Indiana University Press, 1988; Diderot, Regrets on Parting with My Old Dressing Gown, 1769, https://openlibrary.org/works/OL2253990W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-epicurus-1",
@@ -155793,7 +156664,8 @@ const String kEmbeddedBank = r'''
    "source": "Seneca, Letters on Ethics 19",
    "source_kind": "book",
    "reference": "Seneca, Letters on Ethics, trans. Graver & Long, University of Chicago Press, 2015, Letter 19",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-equality-1",
@@ -155941,7 +156813,8 @@ const String kEmbeddedBank = r'''
    "source": "Boethius, The Consolation of Philosophy, V.6",
    "source_kind": "book",
    "reference": "Boethius, The Consolation of Philosophy V.6, trans. Walsh, Oxford University Press, 1999",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-eternity-2",
@@ -155978,7 +156851,8 @@ const String kEmbeddedBank = r'''
    "source": "al-Ghazali, The Incoherence of the Philosophers",
    "source_kind": "book",
    "reference": "al-Ghazali, The Incoherence of the Philosophers, trans. Marmura, Brigham Young University Press, 2000, First Discussion",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-eternity-3",
@@ -156059,7 +156933,8 @@ const String kEmbeddedBank = r'''
    "source": "Krauss and Starkman, Astrophysical Journal, 2000",
    "source_kind": "paper",
    "reference": "Dyson, Time without end, Reviews of Modern Physics 51, 1979; Krauss & Starkman, Life, the Universe, and Nothing, Astrophysical Journal 531, 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-eternity-5",
@@ -156327,7 +157202,8 @@ const String kEmbeddedBank = r'''
    "source": "Camerer, Behavioral Game Theory, 2003",
    "source_kind": "book",
    "reference": "Camerer, Behavioral Game Theory: Experiments in Strategic Interaction, Princeton University Press, 2003, https://openlibrary.org/works/OL8328353W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-fairness-2",
@@ -156402,7 +157278,8 @@ const String kEmbeddedBank = r'''
    "source": "Gneezy, Haruvy & Yafe, Economic Journal, 2004",
    "source_kind": "paper",
    "reference": "Gneezy, Haruvy & Yafe, The Inefficiency of Splitting the Bill, Economic Journal 114 (495), 2004, doi:10.1111/j.1468-0297.2004.00209.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-fairness-4",
@@ -156661,7 +157538,8 @@ const String kEmbeddedBank = r'''
    "source": "Mill, On Liberty, chapter 5",
    "source_kind": "book",
    "reference": "Mill, On Liberty, ed. Rapaport, Hackett, 1978, chapter 5, https://openlibrary.org/works/OL1068091W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-freedom-3",
@@ -156917,7 +157795,8 @@ const String kEmbeddedBank = r'''
    "source": "Dennett, Intuition Pumps, 2013",
    "source_kind": "book",
    "reference": "Dennett, Intuition Pumps and Other Tools for Thinking, W. W. Norton, 2013, https://openlibrary.org/works/OL16816583W",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "philosophy-good-arguments-3",
@@ -157112,7 +157991,8 @@ const String kEmbeddedBank = r'''
    "source": "Aristotle, On Rhetoric, trans. Kennedy",
    "source_kind": "book",
    "reference": "Aristotle, On Rhetoric, trans. Kennedy, 2nd edition, Oxford University Press, 2007",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-hidden-premises-2",
@@ -157259,7 +158139,8 @@ const String kEmbeddedBank = r'''
    "source": "Fazio et al., J. Exp. Psychology: General, 2015",
    "source_kind": "paper",
    "reference": "Fazio, Brashier, Payne & Marsh, Knowledge Does Not Protect Against Illusory Truth, Journal of Experimental Psychology: General 144 (5), 2015, doi:10.1037/xge0000098",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-how-do-you-know-3",
@@ -157292,7 +158173,8 @@ const String kEmbeddedBank = r'''
    "source": "Clifford, The Ethics of Belief",
    "source_kind": "book",
    "reference": "Clifford, The Ethics of Belief and Other Essays, Prometheus Books, 1999, https://openlibrary.org/works/OL1102791W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-identity-1",
@@ -157367,7 +158249,8 @@ const String kEmbeddedBank = r'''
    "source": "Strohminger & Nichols, Cognition, 2014",
    "source_kind": "paper",
    "reference": "Strohminger & Nichols, The Essential Moral Self, Cognition 131 (1), 2014; Strohminger & Nichols, Neurodegeneration and Identity, Psychological Science 26 (9), 2015, doi:10.1016/j.cognition.2013.12.005",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-identity-3",
@@ -157479,7 +158362,8 @@ const String kEmbeddedBank = r'''
    "source": "Sorensen, A Brief History of the Paradox, 2003",
    "source_kind": "book",
    "reference": "Sorensen, A Brief History of the Paradox, Oxford University Press, 2003, https://openlibrary.org/works/OL8004490W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-liar-3",
@@ -157552,7 +158436,8 @@ const String kEmbeddedBank = r'''
    "source": "Kripke, Journal of Philosophy, 1975",
    "source_kind": "paper",
    "reference": "Kripke, Outline of a Theory of Truth, Journal of Philosophy 72 (19), 1975, doi:10.2307/2024634",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-liar-5",
@@ -157585,7 +158470,8 @@ const String kEmbeddedBank = r'''
    "source": "Yablo, Analysis, 1993",
    "source_kind": "paper",
    "reference": "Yablo, Paradox without Self-Reference, Analysis 53 (4), 1993; Priest, Yablo's Paradox, Analysis 57 (4), 1997, doi:10.1093/analys/53.4.251",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-liar-6",
@@ -157777,7 +158663,8 @@ const String kEmbeddedBank = r'''
    "source": "Priest, In Contradiction, 1987",
    "source_kind": "book",
    "reference": "Priest, In Contradiction: A Study of the Transconsistent, Martinus Nijhoff, 1987, https://openlibrary.org/works/OL3483752W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-living-in-the-present-1",
@@ -157818,7 +158705,8 @@ const String kEmbeddedBank = r'''
    "source": "Killingsworth & Gilbert, Science, 2010",
    "source_kind": "paper",
    "reference": "Killingsworth & Gilbert, A Wandering Mind Is an Unhappy Mind, Science 330 (6006), 2010, doi:10.1126/science.1192439",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-living-in-the-present-2",
@@ -158576,7 +159464,8 @@ const String kEmbeddedBank = r'''
    "source": "Quoidbach, Gilbert & Wilson, Science, 2013",
    "source_kind": "paper",
    "reference": "Quoidbach, Gilbert & Wilson, The End of History Illusion, Science 339 (6115), 2013, doi:10.1126/science.1229294",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-past-and-future-selves-2",
@@ -158610,7 +159499,8 @@ const String kEmbeddedBank = r'''
    "source": "Thaler & Benartzi, Journal of Political Economy, 2004",
    "source_kind": "paper",
    "reference": "Thaler & Benartzi, Save More Tomorrow: Using Behavioral Economics to Increase Employee Saving, Journal of Political Economy 112 (S1), 2004",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-past-and-future-selves-3",
@@ -158727,7 +159617,8 @@ const String kEmbeddedBank = r'''
    "source": "Prior, Philosophy, 1959",
    "source_kind": "paper",
    "reference": "Prior, Thank Goodness That's Over, Philosophy 34 (128), 1959, pp. 12-17, doi:10.1017/s0031819100029685",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-presentism-3",
@@ -158833,7 +159724,8 @@ const String kEmbeddedBank = r'''
    "source": "Smart, The River of Time, Mind, 1949",
    "source_kind": "paper",
    "reference": "Smart, The River of Time, Mind 58 (232), 1949, pp. 483-494",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-presentism-6",
@@ -158866,7 +159758,8 @@ const String kEmbeddedBank = r'''
    "source": "Bigelow, Philosophical Perspectives, 1996",
    "source_kind": "paper",
    "reference": "Bigelow, Presentism and Properties, Philosophical Perspectives 10, 1996, pp. 35-52",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-presentism-7",
@@ -158939,7 +159832,8 @@ const String kEmbeddedBank = r'''
    "source": "Braddon-Mitchell, Analysis, 2004",
    "source_kind": "paper",
    "reference": "Braddon-Mitchell, How do we know it is now now?, Analysis 64 (3), 2004, pp. 199-203, doi:10.1093/analys/64.3.199",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-presentism-9",
@@ -159063,7 +159957,8 @@ const String kEmbeddedBank = r'''
    "source": "Nagin, Crime and Justice, 2013",
    "source_kind": "paper",
    "reference": "Nagin, Deterrence in the Twenty-First Century, Crime and Justice 42 (1), 2013, doi:10.1086/670398",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-punishment-2",
@@ -159358,7 +160253,8 @@ const String kEmbeddedBank = r'''
    "source": "Moran, Knowing Right from Wrong, 1981",
    "source_kind": "book",
    "reference": "Moran, Knowing Right from Wrong: The Insanity Defense of Daniel McNaughtan, Free Press, 1981, https://openlibrary.org/works/OL5956504W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-responsibility-7",
@@ -160563,7 +161459,8 @@ const String kEmbeddedBank = r'''
    "source": "Aristophanes, Clouds, ed. Dover, 1968",
    "source_kind": "book",
    "reference": "Aristophanes, Clouds, ed. K. J. Dover, Clarendon Press, 1968, https://openlibrary.org/works/OL20247W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-socrates-2",
@@ -160605,7 +161502,8 @@ const String kEmbeddedBank = r'''
    "source": "Plato, Apology 36a",
    "source_kind": "primary_document",
    "reference": "Plato, Apology 36a, trans. Grube, in Plato: Complete Works, ed. Cooper, Hackett, 1997",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-socrates-3",
@@ -160788,14 +161686,12 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "philosophy-socrates-2"
-   ],
    "figure": "bars",
    "source": "Diogenes Laertius, Lives II.42",
    "source_kind": "primary_document",
    "reference": "Diogenes Laertius, Lives of Eminent Philosophers II.42, trans. Hicks, Loeb Classical Library, Harvard University Press, 1925",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "philosophy-socrates-8",
@@ -161143,7 +162039,8 @@ const String kEmbeddedBank = r'''
    "source": "LaFreniere & Newman, Behavior Therapy, 2020",
    "source_kind": "paper",
    "reference": "LaFreniere & Newman, Exposing Worry's Deceit: Percentage of Untrue Worries in Generalized Anxiety Disorder Treatment, Behavior Therapy 51 (3), 2020, doi:10.1016/j.beth.2019.07.003",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "philosophy-stoics-1",
@@ -161988,7 +162885,8 @@ const String kEmbeddedBank = r'''
    "source": "Bostyn, Sevenhant & Roets, Psychological Science, 2018",
    "source_kind": "paper",
    "reference": "doi:10.1177/0956797617752640",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "philosophy-trolley-problems-9",
@@ -162294,7 +163192,8 @@ const String kEmbeddedBank = r'''
    "source": "Aristotle, Nicomachean Ethics, IV.3",
    "source_kind": "book",
    "reference": "Aristotle, Nicomachean Ethics, trans. D. P. Chase, Everyman's Library, 1911, IV.3, 1124b-1125a, https://openlibrary.org/works/OL8273964W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-virtue-4",
@@ -162697,7 +163596,8 @@ const String kEmbeddedBank = r'''
    "source": "Plato, Parmenides 127d-128e",
    "source_kind": "primary_document",
    "reference": "Plato, Parmenides 127d-128e, trans. Gill & Ryan, in Plato: Complete Works, ed. Cooper, Hackett, 1997",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-zeno-2",
@@ -162829,7 +163729,8 @@ const String kEmbeddedBank = r'''
    "source": "Itano et al., Physical Review A, 1990",
    "source_kind": "paper",
    "reference": "Itano, Heinzen, Bollinger & Wineland, Quantum Zeno effect, Physical Review A 41, 1990, doi:10.1103/physreva.41.2295",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "philosophy-zeno-5",
@@ -163476,7 +164377,8 @@ const String kEmbeddedBank = r'''
    "source": "Bikhchandani et al., Journal of Political Economy, 1992",
    "source_kind": "paper",
    "reference": "Sushil Bikhchandani, David Hirshleifer and Ivo Welch, A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades, Journal of Political Economy, 1992, doi:10.1086/261849",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "pop_culture-bandwagons-3",
@@ -163627,7 +164529,8 @@ const String kEmbeddedBank = r'''
    "source": "Horvath et al., First Monday, 2017",
    "source_kind": "paper",
    "reference": "Jared Cooney Horvath et al., The impact of binge watching on memory and perceived comprehension, First Monday, 2017, doi:10.5210/fm.v22i9.7729",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-book-amusing-ourselves-to-death-1",
@@ -164331,7 +165234,8 @@ const String kEmbeddedBank = r'''
    "source": "Boorstin, The Image, 1961",
    "source_kind": "book",
    "reference": "Daniel J. Boorstin, The Image: A Guide to Pseudo-Events in America, Atheneum, 1961, https://openlibrary.org/works/OL1169616W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-celebrity-2",
@@ -164364,7 +165268,8 @@ const String kEmbeddedBank = r'''
    "source": "Horton & Wohl, Psychiatry, 1956",
    "source_kind": "primary_document",
    "reference": "Horton and Wohl, Mass Communication and Para-Social Interaction: Observations on Intimacy at a Distance, Psychiatry, 1956",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-celebrity-3",
@@ -164511,7 +165416,8 @@ const String kEmbeddedBank = r'''
    "source": "De Havilland v. Warner Bros. Pictures, 1944",
    "source_kind": "primary_document",
    "reference": "De Havilland v. Warner Bros. Pictures, 67 Cal. App. 2d 225, California Court of Appeal, 1944",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-celebrity-7",
@@ -164552,7 +165458,8 @@ const String kEmbeddedBank = r'''
    "source": "Kidscreen, on how Q Scores work, 1996",
    "source_kind": "news_archive",
    "reference": "https://kidscreen.com/1996/10/01/17324-19961001/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-celebrity-8",
@@ -164932,7 +165839,8 @@ const String kEmbeddedBank = r'''
    "source": "Tiffany & Co., Tiffany Blue",
    "source_kind": "company",
    "reference": "https://press.tiffany.com/our-story/tiffany-blue/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-colours-5",
@@ -165228,7 +166136,8 @@ const String kEmbeddedBank = r'''
    "source": "Jordan et al., PSPB, 2011",
    "source_kind": "paper",
    "reference": "Alexander H. Jordan et al., Misery Has More Company Than People Think: Underestimating the Prevalence of Others' Negative Emotions, Personality and Social Psychology Bulletin, 2011, doi:10.1177/0146167210390822",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-comparison-2",
@@ -165378,7 +166287,8 @@ const String kEmbeddedBank = r'''
    "source": "Sullivan, Jeans, Gotham Books, 2006",
    "source_kind": "book",
    "reference": "James Sullivan, Jeans: A Cultural History of an American Icon, Gotham Books, 2006, https://openlibrary.org/works/OL5842665W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-denim-3",
@@ -165545,7 +166455,8 @@ const String kEmbeddedBank = r'''
    "source": "Balfour-Paul, Indigo, British Museum Press",
    "source_kind": "book",
    "reference": "Jenny Balfour-Paul, Indigo: Egyptian Mummies to Blue Jeans, British Museum Press, 2011, https://openlibrary.org/works/OL831364W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "pop_culture-denim-7",
@@ -165806,7 +166717,8 @@ const String kEmbeddedBank = r'''
    "source": "Federal Trade Commission, Fashion Nova case, 2022",
    "source_kind": "primary_document",
    "reference": "Federal Trade Commission, press release on the Fashion Nova review suppression settlement, 25 January 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-fake-reviews-3",
@@ -165880,7 +166792,8 @@ const String kEmbeddedBank = r'''
    "source": "Warner, All Our Yesterdays, 1969",
    "source_kind": "book",
    "reference": "Harry Warner Jr., All Our Yesterdays: An Informal History of Science Fiction Fandom in the Forties, Advent Publishers, 1969",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-fan-clubs-2",
@@ -166832,7 +167745,8 @@ const String kEmbeddedBank = r'''
    "source": "Deri, Davidai and Gilovich, JPSP, 2017",
    "source_kind": "paper",
    "reference": "Sebastian Deri, Shai Davidai and Thomas Gilovich, Home Alone: Why People Believe Others' Social Lives Are Richer Than Their Own, Journal of Personality and Social Psychology, 2017, doi:10.1037/pspa0000105",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-fear-of-missing-out-3",
@@ -167188,7 +168102,8 @@ const String kEmbeddedBank = r'''
    "source": "Christian Selig, r/apolloapp, May 2023",
    "source_kind": "primary_document",
    "reference": "Christian Selig, post to r/apolloapp on Reddit's API pricing, 31 May 2023",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-forums-9",
@@ -167375,7 +168290,8 @@ const String kEmbeddedBank = r'''
    "source": "Hillebrand, GSM and UMTS, 2002",
    "source_kind": "book",
    "reference": "Friedhelm Hillebrand (ed.), GSM and UMTS: The Creation of Global Mobile Communication, Wiley, 2002, https://openlibrary.org/works/OL21386175W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-gadgets-4",
@@ -168057,7 +168973,8 @@ const String kEmbeddedBank = r'''
    "source": "Bärtl, Convergence, 2018",
    "source_kind": "paper",
    "reference": "Mathias Bärtl, YouTube channels, uploads and views: A statistical analysis of the past 10 years, Convergence, 2018, doi:10.1177/1354856517736979",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-influencers-2",
@@ -169286,7 +170203,8 @@ const String kEmbeddedBank = r'''
    "source": "Mitchell et al., J. Experimental Social Psychology, 1997",
    "source_kind": "paper",
    "reference": "Terence R. Mitchell, Leigh Thompson, Erika Peterson and Randy Cronk, Temporal Adjustments in the Evaluation of Events: The Rosy View, Journal of Experimental Social Psychology, 1997, doi:10.1006/jesp.1997.1333",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-nostalgia-3",
@@ -169608,7 +170526,8 @@ const String kEmbeddedBank = r'''
    "source": "Ruoff, An American Family, 2002",
    "source_kind": "book",
    "reference": "Jeffrey Ruoff, An American Family: A Televised Life, University of Minnesota Press, 2002, https://openlibrary.org/works/OL11610458W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-reality-2",
@@ -169910,7 +170829,8 @@ const String kEmbeddedBank = r'''
    "source": "Ruoff, An American Family, 2002",
    "source_kind": "book",
    "reference": "Jeffrey Ruoff, An American Family: A Televised Life, University of Minnesota Press, 2002, https://openlibrary.org/works/OL11610458W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-reality-10",
@@ -169944,7 +170864,8 @@ const String kEmbeddedBank = r'''
    "source": "Gold and Gold, Suspicious Minds, 2014",
    "source_kind": "book",
    "reference": "Joel Gold and Ian Gold, Suspicious Minds: How Culture Shapes Madness, Free Press, 2014, https://openlibrary.org/works/OL19987136W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-rebrands-1",
@@ -170134,7 +171055,8 @@ const String kEmbeddedBank = r'''
    "source": "Post & Parcel",
    "source_kind": "news_archive",
    "reference": "https://postandparcel.info/6311/news/change-of-consignia-name-to-royal-mail-could-cost-gbp-1m/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-rebrands-6",
@@ -170282,7 +171204,8 @@ const String kEmbeddedBank = r'''
    "source": "Foreign Policy, Blackwater's Descendants, 2014",
    "source_kind": "news_archive",
    "reference": "https://foreignpolicy.com/2014/07/01/blackwaters-descendants-are-doing-just-fine/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-rebrands-10",
@@ -170806,7 +171729,8 @@ const String kEmbeddedBank = r'''
    "source": "Harmonized Tariff Schedule, chapter 64",
    "source_kind": "primary_document",
    "reference": "US International Trade Commission, Harmonized Tariff Schedule of the United States, Chapter 64: Footwear, 2024",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-sneakers-3",
@@ -170949,7 +171873,8 @@ const String kEmbeddedBank = r'''
    "source": "Shashoua, Conservation of Plastics, 2008",
    "source_kind": "book",
    "reference": "Yvonne Shashoua, Conservation of Plastics: Materials Science, Degradation and Preservation, Butterworth-Heinemann, 2008",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "pop_culture-sneakers-7",
@@ -170983,7 +171908,8 @@ const String kEmbeddedBank = r'''
    "source": "Garcia, Where'd You Get Those?, 2003",
    "source_kind": "book",
    "reference": "Bobbito Garcia, Where'd You Get Those? New York City's Sneaker Culture: 1960-1987, Testify Books, 2003, https://openlibrary.org/works/OL8836870W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "pop_culture-sneakers-8",
@@ -171331,7 +172257,8 @@ const String kEmbeddedBank = r'''
    "source": "Agarwal et al., Review of Financial Studies, 2020",
    "source_kind": "paper",
    "reference": "Sumit Agarwal, Vyacheslav Mikhed and Barry Scholnick, Does Inequality Cause Financial Distress? Evidence from Lottery Winners and Neighboring Bankruptcies, Review of Financial Studies, 2020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-streaming-1",
@@ -171444,7 +172371,8 @@ const String kEmbeddedBank = r'''
    "source": "Netflix letter to shareholders, January 2020",
    "source_kind": "company",
    "reference": "Netflix, Fourth Quarter 2019 Letter to Shareholders, 21 January 2020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-streaming-4",
@@ -172057,7 +172985,8 @@ const String kEmbeddedBank = r'''
    "source": "Laver, Taste and Fashion, 1937",
    "source_kind": "book",
    "reference": "James Laver, Taste and Fashion: From the French Revolution to the Present Day, Harrap, 1937, https://openlibrary.org/works/OL1298715W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-style-10",
@@ -172166,7 +173095,8 @@ const String kEmbeddedBank = r'''
    "source": "Nike, company history of the Swoosh",
    "source_kind": "company",
    "reference": "https://about.nike.com/en/magazine/nike-swoosh-logo-history",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-swooshes-3",
@@ -172518,7 +173448,8 @@ const String kEmbeddedBank = r'''
    "source": "Leveson Inquiry report, 2012",
    "source_kind": "primary_document",
    "reference": "Lord Justice Leveson, An Inquiry into the Culture, Practices and Ethics of the Press, The Stationery Office, 2012",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-tabloids-2",
@@ -172954,7 +173885,8 @@ const String kEmbeddedBank = r'''
    "source": "Gallup crime surveys, via Pew Research Center",
    "source_kind": "statistics",
    "reference": "Pew Research Center, What the data says (and doesn't say) about crime in the United States, November 2020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-then-and-now-3",
@@ -173052,7 +173984,8 @@ const String kEmbeddedBank = r'''
    "source": "Berger and Le Mens, PNAS, 2009",
    "source_kind": "paper",
    "reference": "Jonah Berger and Gaël Le Mens, How adoption speed affects the abandonment of cultural tastes, PNAS, 2009, doi:10.1073/pnas.0812647106",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-trends-2",
@@ -173111,7 +174044,8 @@ const String kEmbeddedBank = r'''
    "source": "Gallup, Is Quiet Quitting Real?, 2022",
    "source_kind": "statistics",
    "reference": "Jim Harter, Is Quiet Quitting Real?, Gallup, September 2022",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "pop_culture-trends-3",
@@ -173151,7 +174085,8 @@ const String kEmbeddedBank = r'''
    "source": "Taleb, Antifragile, 2012",
    "source_kind": "book",
    "reference": "Nassim Nicholas Taleb, Antifragile: Things That Gain from Disorder, Random House, 2012, https://openlibrary.org/works/OL16726829W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-villains-1",
@@ -173184,7 +174119,8 @@ const String kEmbeddedBank = r'''
    "source": "Los Angeles Times, March 2011",
    "source_kind": "news_archive",
    "reference": "Los Angeles Times, report on the digital changes to the Red Dawn remake, March 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-villains-2",
@@ -173258,7 +174194,8 @@ const String kEmbeddedBank = r'''
    "source": "Lippi-Green, English with an Accent, 1997",
    "source_kind": "book",
    "reference": "Rosina Lippi-Green, English with an Accent: Language, Ideology, and Discrimination in the United States, Routledge, 1997, https://openlibrary.org/works/OL3292954W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-virality-1",
@@ -173526,7 +174463,8 @@ const String kEmbeddedBank = r'''
    "source": "Pew Research Center, The Viral Kony 2012 Video",
    "source_kind": "institution",
    "reference": "Rainie, Hitlin, Jurkowitz, Dimock & Neidorf, The Viral Kony 2012 Video, Pew Research Center, 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "pop_culture-virality-8",
@@ -173680,7 +174618,8 @@ const String kEmbeddedBank = r'''
    "source": "Cour de cassation, chambre sociale, 3 June 2009",
    "source_kind": "primary_document",
    "reference": "Cour de cassation, chambre sociale, arrêt du 3 juin 2009 (L'Île de la tentation)",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-what-reality-tv-hides-2",
@@ -173713,7 +174652,8 @@ const String kEmbeddedBank = r'''
    "source": "Pozner, Reality Bites Back, 2010",
    "source_kind": "book",
    "reference": "Jennifer L. Pozner, Reality Bites Back: The Troubling Truth About Guilty Pleasure TV, Seal Press, 2010, https://openlibrary.org/works/OL18623077W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "pop_culture-what-reality-tv-hides-3",
@@ -173861,7 +174801,8 @@ const String kEmbeddedBank = r'''
    "source": "Epstein, The Atlantic, February 1982",
    "source_kind": "news_archive",
    "reference": "Edward Jay Epstein, Have You Ever Tried to Sell a Diamond?, The Atlantic, February 1982",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "pop_culture-why-brands-sell-feelings-3",
@@ -173900,7 +174841,8 @@ const String kEmbeddedBank = r'''
    "source": "Plassmann et al., PNAS, 2008",
    "source_kind": "paper",
    "reference": "Hilke Plassmann et al., Marketing actions can modulate neural representations of experienced pleasantness, PNAS, 2008, doi:10.1073/pnas.0706929105",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "pop_culture-why-brands-sell-feelings-4",
@@ -174100,7 +175042,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Henrich, Heine & Norenzayan, Behav. Brain Sci., 2010",
    "source_kind": "paper",
-   "reference": "Henrich, Heine & Norenzayan, The weirdest people in the world?, Behavioral and Brain Sciences, 2010, doi:10.1017/s0140525x0999152x"
+   "reference": "Henrich, Heine & Norenzayan, The weirdest people in the world?, Behavioral and Brain Sciences, 2010, doi:10.1017/s0140525x0999152x",
+   "disabled": true
   },
   {
    "id": "psychology-3",
@@ -174164,7 +175107,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Rozenblit & Keil, Cognitive Science, 2002",
    "source_kind": "paper",
-   "reference": "Rozenblit & Keil, The misunderstood limits of folk science: an illusion of explanatory depth, Cognitive Science, 2002, doi:10.1207/s15516709cog2605_1"
+   "reference": "Rozenblit & Keil, The misunderstood limits of folk science: an illusion of explanatory depth, Cognitive Science, 2002, doi:10.1207/s15516709cog2605_1",
+   "pick": 2
   },
   {
    "id": "psychology-5",
@@ -174196,7 +175140,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Johansson et al., Science, 2005",
    "source_kind": "paper",
-   "reference": "Johansson, Hall, Sikström & Olsson, Failure to detect mismatches between intention and outcome in a simple decision task, Science, 2005, doi:10.1126/science.1111709"
+   "reference": "Johansson, Hall, Sikström & Olsson, Failure to detect mismatches between intention and outcome in a simple decision task, Science, 2005, doi:10.1126/science.1111709",
+   "pick": 2
   },
   {
    "id": "psychology-adaptation-1",
@@ -174308,7 +175253,8 @@ const String kEmbeddedBank = r'''
    "source": "Nelson, Meyvis & Galak, J Consumer Research, 2009",
    "source_kind": "paper",
    "reference": "Nelson, Meyvis & Galak, Enhancing the television-viewing experience through commercial interruptions, Journal of Consumer Research, 2009, doi:10.1086/597030",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-anchoring-bias-1",
@@ -174425,7 +175371,8 @@ const String kEmbeddedBank = r'''
    "source": "Tversky & Kahneman, Science, 1974",
    "source_kind": "paper",
    "reference": "Tversky & Kahneman, Judgment under uncertainty: Heuristics and biases, Science, 1974, doi:10.21236/ad0767426",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "psychology-anger-1",
@@ -174465,7 +175412,8 @@ const String kEmbeddedBank = r'''
    "source": "Bushman, Personality and Social Psychology Bulletin, 2002",
    "source_kind": "paper",
    "reference": "Bushman, Does venting anger feed or extinguish the flame? Catharsis, rumination, distraction, anger, and aggressive responding, Personality and Social Psychology Bulletin, 2002, doi:10.1177/0146167202289002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-anger-2",
@@ -174738,7 +175686,8 @@ const String kEmbeddedBank = r'''
    "source": "Ross & Sicoly, JPSP, 1979",
    "source_kind": "paper",
    "reference": "Ross & Sicoly, Egocentric biases in availability and attribution, Journal of Personality and Social Psychology, 1979, doi:10.1037/0022-3514.37.3.322",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-availability-3",
@@ -174931,7 +175880,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “SEDURRE un UOMO per una RELAZIONE. 12 ERRORI Madornali.” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=vOtnYyTkv4Y&t=1876s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-being-wrong-1",
@@ -175044,7 +175994,8 @@ const String kEmbeddedBank = r'''
    "source": "Edmondson, J Applied Behavioral Science, 1996",
    "source_kind": "paper",
    "reference": "Edmondson, Learning from mistakes is easier said than done: group and organizational influences on the detection and correction of human error, Journal of Applied Behavioral Science, 1996, doi:10.1177/0021886396321001",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-blind-spots-1",
@@ -175103,7 +176054,8 @@ const String kEmbeddedBank = r'''
    "source": "Pronin et al., PSPB, 2002; Pronin & Kugler, JESP, 2007",
    "source_kind": "paper",
    "reference": "Pronin, Lin & Ross, The bias blind spot: perceptions of bias in self versus others, Personality and Social Psychology Bulletin 28 (2002): 369-381; Pronin & Kugler, Valuing thoughts, ignoring behavior, Journal of Experimental Social Psychology, 2007, doi:10.1177/0146167202286008",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "psychology-blind-spots-2",
@@ -176209,7 +177161,8 @@ const String kEmbeddedBank = r'''
    "source": "Lindson-Hawley et al., Annals of Internal Medicine, 2016",
    "source_kind": "paper",
    "reference": "Lindson-Hawley, Banting, West, Michie, Shinkins & Aveyard, Gradual versus abrupt smoking cessation: a randomized, controlled noninferiority trial, Annals of Internal Medicine, 2016, doi:10.7326/m14-2805",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-breaking-them-3",
@@ -176367,7 +177320,8 @@ const String kEmbeddedBank = r'''
    "source": "Hughes, Keely & Naud, Addiction, 2004",
    "source_kind": "paper",
    "reference": "Hughes, Keely & Naud, Shape of the relapse curve and long-term abstinence among untreated smokers, Addiction, 2004, doi:10.1111/j.1360-0443.2004.00540.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-breaking-them-7",
@@ -176667,7 +177621,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eVtCO84MDj8&t=205s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-confirmation-1",
@@ -176775,7 +177730,8 @@ const String kEmbeddedBank = r'''
    "source": "Wason, Quarterly Journal of Experimental Psychology, 1960",
    "source_kind": "paper",
    "reference": "Wason, On the failure to eliminate hypotheses in a conceptual task, Quarterly Journal of Experimental Psychology, 1960, doi:10.1080/17470216008416717",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "psychology-confirmation-4",
@@ -176889,7 +177845,8 @@ const String kEmbeddedBank = r'''
    "source": "Miller et al., J Personality Social Psychology, 1993",
    "source_kind": "paper",
    "reference": "Miller, McHoskey, Bane & Dowd, The attitude polarization phenomenon: role of response measure, attitude extremity, and behavioral consequences of reported attitude change, Journal of Personality and Social Psychology, 1993, doi:10.1037/0022-3514.64.4.561",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-confirmation-7",
@@ -176930,7 +177887,8 @@ const String kEmbeddedBank = r'''
    "source": "Evans & Lynch, British Journal of Psychology, 1973",
    "source_kind": "paper",
    "reference": "Evans & Lynch, Matching bias in the selection task, British Journal of Psychology, 1973, doi:10.1111/j.2044-8295.1973.tb01365.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-confirmation-8",
@@ -177011,7 +177969,8 @@ const String kEmbeddedBank = r'''
    "source": "Tweney et al., Quarterly J Experimental Psychology, 1980",
    "source_kind": "paper",
    "reference": "https://journals.sagepub.com/doi/10.1080/00335558008248237",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-confirmation-10",
@@ -177093,7 +178052,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw&t=1912s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 2
   },
   {
    "id": "psychology-conformity-1",
@@ -177187,7 +178147,8 @@ const String kEmbeddedBank = r'''
    "source": "Asch, 1956; Deutsch & Gerard, 1955",
    "source_kind": "paper",
    "reference": "Asch, Studies of independence and conformity, Psychological Monographs 70 (9), 1956; Deutsch & Gerard, A study of normative and informational social influences upon individual judgment, Journal of Abnormal and Social Psychology 51, 1955",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "psychology-conformity-3",
@@ -177300,7 +178261,8 @@ const String kEmbeddedBank = r'''
    "source": "Neal et al., Pers Soc Psychol Bulletin, 2011",
    "source_kind": "paper",
    "reference": "Neal, Wood, Wu & Kurlander, The pull of the past: when do habits persist despite conflict with motives?, Personality and Social Psychology Bulletin, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "psychology-cues-3",
@@ -177829,7 +178791,8 @@ const String kEmbeddedBank = r'''
    "source": "Killingsworth & Gilbert, Science, 2010",
    "source_kind": "paper",
    "reference": "Killingsworth & Gilbert, A wandering mind is an unhappy mind, Science, 2010, doi:10.1126/science.1192439",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-distraction-4",
@@ -178068,7 +179031,8 @@ const String kEmbeddedBank = r'''
    "source": "Mark, Attention Span, 2023",
    "source_kind": "book",
    "reference": "Mark, Attention Span: A Groundbreaking Way to Restore Balance, Happiness and Productivity, Hanover Square Press, 2023",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-distraction-10",
@@ -178176,7 +179140,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa accade nel nostro cervello quando sogniamo?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=ddHHHndH-6c&t=333s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-e-on-forehead",
@@ -178219,7 +179184,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Diventa POTENTE in 8 Punti” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=n_cabfHr3L0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-effort-means-learning",
@@ -178263,7 +179229,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eVtCO84MDj8&t=362s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-empathy-1",
@@ -178738,7 +179705,8 @@ const String kEmbeddedBank = r'''
    "source": "Roediger & McDermott, 1995",
    "source_kind": "paper",
    "reference": "Roediger & McDermott, Creating false memories: remembering words not presented in lists, Journal of Experimental Psychology: Learning, Memory, and Cognition, 1995, doi:10.1037/0278-7393.21.4.803",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "psychology-false-memories-5",
@@ -178970,7 +179938,8 @@ const String kEmbeddedBank = r'''
    "source": "Geraerts et al., Psychological Science, 2007",
    "source_kind": "paper",
    "reference": "doi:10.1111/j.1467-9280.2007.01940.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-fast-and-slow-1",
@@ -179116,7 +180085,8 @@ const String kEmbeddedBank = r'''
    "source": "Feinstein et al., Nature Neuroscience, 2013",
    "source_kind": "paper",
    "reference": "doi:10.1038/nn.3323",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-fear-2",
@@ -179383,7 +180353,8 @@ const String kEmbeddedBank = r'''
    "source": "Möller, Söndergaard & Helström, Acta Obstetricia, 2017",
    "source_kind": "paper",
    "reference": "doi:10.1111/aogs.13174",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-fear-8",
@@ -179520,6 +180491,7 @@ const String kEmbeddedBank = r'''
    "question": "In one US year, which happened to most children: kidnap by a stranger, abduction by a relative or by someone else, or running away?",
    "answer": "Running away: about 1.7 million in a national study of 1999, against about 204,000 taken by a family member and about 115 kidnappings of the kind that make the news. The rare case gets the coverage, so it feels common. Warnings about strangers aim where the risk is smallest.",
    "move": "Guard against where the risk lies, not where the story is.",
+   "ask": "Which danger to me or my family do I guard against mainly because of a story?",
    "keywords": [
     "child abduction",
     "kidnapping",
@@ -179536,11 +180508,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "NISMART-2, US Department of Justice, 2002",
-   "source_kind": "statistics",
-   "reference": "Finkelhor, Hammer & Sedlak (2002) Nonfamily Abducted Children: National Estimates and Characteristics; Hammer, Finkelhor & Sedlak (2002) Children Abducted by Family Members and Runaway/Thrownaway Children, NISMART Bulletins, OJJDP, US Department of Justice",
-   "written": "2026-10-07",
-   "ask": "Which danger to me or my family do I guard against mainly because of a story?",
    "scene": {
     "type": "rank",
     "quantity": "US children, thousands",
@@ -179568,7 +180535,12 @@ const String kEmbeddedBank = r'''
       "note": "About 58,000, mostly brief, by acquaintances; the 115 kidnappings are among them."
      }
     ]
-   }
+   },
+   "source": "NISMART-2, US Department of Justice, 2002",
+   "source_kind": "statistics",
+   "reference": "Finkelhor, Hammer & Sedlak (2002) Nonfamily Abducted Children: National Estimates and Characteristics; Hammer, Finkelhor & Sedlak (2002) Children Abducted by Family Members and Runaway/Thrownaway Children, NISMART Bulletins, OJJDP, US Department of Justice",
+   "written": "2026-10-07",
+   "disabled": true
   },
   {
    "id": "psychology-fear-12",
@@ -179839,7 +180811,8 @@ const String kEmbeddedBank = r'''
    "source": "Massimini & Carli, in Optimal Experience, 1988",
    "source_kind": "book",
    "reference": "Massimini & Carli, The systematic assessment of flow in daily experience, in Csikszentmihalyi & Csikszentmihalyi (eds), Optimal Experience, Cambridge University Press, 1988",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-flow-4",
@@ -180022,7 +180995,8 @@ const String kEmbeddedBank = r'''
    "source": "Ericsson et al., Psychological Review, 1993",
    "source_kind": "paper",
    "reference": "Ericsson, Krampe & Tesch-Römer, The role of deliberate practice in the acquisition of expert performance, Psychological Review, 1993, doi:10.1037/0033-295x.100.3.363",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-flow-9",
@@ -180101,7 +181075,8 @@ const String kEmbeddedBank = r'''
    "source": "Moneta, Journal of Happiness Studies, 2004",
    "source_kind": "paper",
    "reference": "Moneta, The flow model of intrinsic motivation in Chinese: cultural and personal moderators, Journal of Happiness Studies, 2004, doi:10.1023/b:johs.0000035916.27782.e4",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-focus-1",
@@ -180466,7 +181441,8 @@ const String kEmbeddedBank = r'''
    "source": "Treisman & Gelade, Cognitive Psychology, 1980",
    "source_kind": "paper",
    "reference": "Treisman & Gelade, A feature-integration theory of attention, Cognitive Psychology, 1980, doi:10.1016/0010-0285(80)90005-5",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-focus-10",
@@ -180671,7 +181647,8 @@ const String kEmbeddedBank = r'''
    "source": "Murre & Dros, PLOS ONE, 2015",
    "source_kind": "paper",
    "reference": "doi:10.1371/journal.pone.0120644",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-forgetting-curve-3",
@@ -180823,7 +181800,8 @@ const String kEmbeddedBank = r'''
    "source": "Murre & Chessa, Psychonomic Bulletin & Review, 2011",
    "source_kind": "paper",
    "reference": "doi:10.3758/s13423-011-0076-y",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-forgetting-curve-7",
@@ -180907,7 +181885,8 @@ const String kEmbeddedBank = r'''
    "source": "Ebbinghaus, Memory, 1885, trans. 1913",
    "source_kind": "book",
    "reference": "Ebbinghaus, Memory: A Contribution to Experimental Psychology, trans. Ruger & Bussenius, Teachers College, Columbia University, 1913",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-forgetting-curve-9",
@@ -181013,7 +181992,8 @@ const String kEmbeddedBank = r'''
    "source": "Levin & Gaeth, Journal of Consumer Research, 1988",
    "source_kind": "paper",
    "reference": "Levin & Gaeth, How consumers are affected by the framing of attribute information before and after consuming the product, Journal of Consumer Research, 1988, doi:10.1086/209174",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-framing-2",
@@ -181074,7 +182054,8 @@ const String kEmbeddedBank = r'''
    "source": "Gourville, Journal of Consumer Research, 1998",
    "source_kind": "paper",
    "reference": "Gourville, Pennies-a-day: The effect of temporal reframing on transaction evaluation, Journal of Consumer Research, 1998, doi:10.1086/209517",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "psychology-framing-3",
@@ -181399,7 +182380,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=GDR2odTE7dM&t=1269s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "disabled": true
   },
   {
    "id": "psychology-goals-that-work-1",
@@ -181664,7 +182646,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=GDR2odTE7dM&t=918s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "psychology-group-thinking-1",
@@ -181894,7 +182877,8 @@ const String kEmbeddedBank = r'''
    "source": "Kruger, Wirtz & Miller, JPSP, 2005",
    "source_kind": "paper",
    "reference": "Kruger, Wirtz & Miller, Counterfactual thinking and the first instinct fallacy, Journal of Personality and Social Psychology, 2005, doi:10.1037/0022-3514.88.5.725",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-gut-feelings-2",
@@ -182149,7 +183133,8 @@ const String kEmbeddedBank = r'''
    "source": "Nauts et al., Social Psychology, 2014",
    "source_kind": "paper",
    "reference": "doi:10.1027/1864-9335/a000179",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-halo-effect-6",
@@ -182411,7 +183396,8 @@ const String kEmbeddedBank = r'''
    "source": "Kamin & Rachlinski, Law and Human Behavior, 1995",
    "source_kind": "paper",
    "reference": "Kamin & Rachlinski, Ex post is not ex ante: Determining liability in hindsight, Law and Human Behavior, 1995",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "psychology-hindsight-2",
@@ -182784,7 +183770,8 @@ const String kEmbeddedBank = r'''
    "source": "Glass et al., BMJ, 2005",
    "source_kind": "paper",
    "reference": "doi:10.1136/bmj.38623.768588.47",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-insomnia-6",
@@ -182818,7 +183805,8 @@ const String kEmbeddedBank = r'''
    "source": "Morgenthaler et al., Sleep, 2006",
    "source_kind": "paper",
    "reference": "Morgenthaler, Kramer, Alessi et al., Practice parameters for the psychological and behavioral treatment of insomnia: an update, Sleep, 2006, doi:10.1093/sleep/29.11.1415",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "psychology-insomnia-7",
@@ -182921,7 +183909,8 @@ const String kEmbeddedBank = r'''
    "source": "Ohayon, Sleep Medicine Reviews, 2002",
    "source_kind": "paper",
    "reference": "Ohayon, Epidemiology of insomnia: what we know and what we still need to learn, Sleep Medicine Reviews, 2002, doi:10.1053/smrv.2002.0186",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-insomnia-9",
@@ -183307,7 +184296,8 @@ const String kEmbeddedBank = r'''
    "source": "Brown, Sokal & Friedman, American Psychologist, 2013",
    "source_kind": "paper",
    "reference": "Brown, Sokal & Friedman, The complex dynamics of wishful thinking: the critical positivity ratio, American Psychologist, 2013, doi:10.1037/a0032850",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-joy-7",
@@ -183512,7 +184502,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=1083s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-loss-weighs-double",
@@ -183555,7 +184546,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Would You Take This Bet?” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=vBX-KulgJ1o&t=152s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-lottery-versus-love",
@@ -183599,7 +184591,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Sei MENO Intelligente di Quanto Pensi: 7 Segni” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cevmdNkWJ5g&t=741s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 2
   },
   {
    "id": "psychology-memory-and-stress-1",
@@ -183753,7 +184746,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-misconception-memory",
@@ -183795,7 +184789,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eVtCO84MDj8&t=227s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-mnemonics-1",
@@ -183828,7 +184823,8 @@ const String kEmbeddedBank = r'''
    "source": "Rhetorica ad Herennium, Book III",
    "source_kind": "book",
    "reference": "[Cicero], Rhetorica ad Herennium, trans. Caplan, Loeb Classical Library, Harvard University Press, 1954, https://openlibrary.org/works/OL15218139W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-mnemonics-2",
@@ -184023,7 +185019,8 @@ const String kEmbeddedBank = r'''
    "source": "Dunlosky et al., Psychol. Sci. Public Interest, 2013",
    "source_kind": "paper",
    "reference": "Dunlosky, Rawson, Marsh, Nathan & Willingham, Improving students' learning with effective learning techniques, Psychological Science in the Public Interest, 2013, doi:10.1177/1529100612453266",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-mnemonics-6",
@@ -184171,9 +185168,6 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "psychology-mnemonics-1"
-   ],
    "figure": "none",
    "source": "McDaniel & Einstein, JEP: Learning, Memory, Cognition, 1986",
    "source_kind": "paper",
@@ -184437,7 +185431,8 @@ const String kEmbeddedBank = r'''
    "source": "Kahneman et al., Psychological Science, 1993",
    "source_kind": "paper",
    "reference": "doi:10.1111/j.1467-9280.1993.tb00589.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-multitasking-1",
@@ -184775,7 +185770,8 @@ const String kEmbeddedBank = r'''
    "source": "Horne & Reyner, Psychophysiology, 1996",
    "source_kind": "paper",
    "reference": "Horne & Reyner, Counteracting driver sleepiness: effects of napping, caffeine, and placebo, Psychophysiology, 1996, doi:10.1111/j.1469-8986.1996.tb00428.x",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-naps-3",
@@ -184900,7 +185896,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-overconfidence-1",
@@ -184940,7 +185937,8 @@ const String kEmbeddedBank = r'''
    "source": "Soll & Klayman, JEP: LMC, 2004",
    "source_kind": "paper",
    "reference": "Soll & Klayman, Overconfidence in interval estimates, Journal of Experimental Psychology: Learning, Memory, and Cognition, 2004, doi:10.1037/0278-7393.30.2.299",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-overconfidence-2",
@@ -185583,7 +186581,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Capire Se Piaci Dal Suo Sguardo E Da Cosa Ti Guarda” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=2NECFXJG3A0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-reading-faces-1",
@@ -185616,7 +186615,8 @@ const String kEmbeddedBank = r'''
    "source": "Barrett et al., Psychol. Sci. Public Interest, 2019",
    "source_kind": "paper",
    "reference": "Barrett, Adolphs, Marsella, Martinez & Pollak, Emotional expressions reconsidered: challenges to inferring emotion from human facial movements, Psychological Science in the Public Interest, 2019, doi:10.1177/1529100619832930",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-reading-faces-2",
@@ -185656,7 +186656,8 @@ const String kEmbeddedBank = r'''
    "source": "Bond & DePaulo, PSPR, 2006",
    "source_kind": "paper",
    "reference": "Bond & DePaulo, Accuracy of deception judgments, Personality and Social Psychology Review, 2006, doi:10.1207/s15327957pspr1003_2",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-reading-faces-3",
@@ -185695,7 +186696,8 @@ const String kEmbeddedBank = r'''
    "source": "Aviezer, Trope & Todorov, Science, 2012",
    "source_kind": "paper",
    "reference": "Aviezer, Trope & Todorov, Body cues, not facial expressions, discriminate between intense positive and negative emotions, Science, 2012, doi:10.1126/science.1224313",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-reciprocity-1",
@@ -185868,7 +186870,8 @@ const String kEmbeddedBank = r'''
    "source": "Strohmetz et al., J Applied Social Psychology, 2002",
    "source_kind": "paper",
    "reference": "Strohmetz, Rind, Fisher & Lynn, Sweetening the till: The use of candy to increase restaurant tipping, Journal of Applied Social Psychology, 2002",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-remembering-better-1",
@@ -186221,7 +187224,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Gestire Chi Parla Male Di Te Alle Spalle” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=qLjrwAHB4uc&t=143s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 2
   },
   {
    "id": "psychology-scarcity-tricks-1",
@@ -186261,7 +187265,8 @@ const String kEmbeddedBank = r'''
    "source": "Worchel, Lee & Adewole, JPSP, 1975",
    "source_kind": "paper",
    "reference": "Worchel, Lee & Adewole, Effects of supply and demand on ratings of object value, Journal of Personality and Social Psychology, 1975, doi:10.1037/0022-3514.32.5.906",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-scarcity-tricks-2",
@@ -186403,7 +187408,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "psychology-self-deception-1",
@@ -186599,7 +187605,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “5 Segnali che PIACI ad una Persona (linguaggio del corpo)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=X4ux3a_UAuM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-sleep-debt-1",
@@ -186904,7 +187911,8 @@ const String kEmbeddedBank = r'''
    "source": "Carskadon & Dement, Normal human sleep, 2011",
    "source_kind": "reference_work",
    "reference": "Carskadon & Dement, Normal human sleep: an overview, in Principles and Practice of Sleep Medicine, 5th edition, Elsevier, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-sleep-stages-6",
@@ -186938,7 +187946,8 @@ const String kEmbeddedBank = r'''
    "source": "Rosenberg & Van Hout, JCSM, 2013",
    "source_kind": "paper",
    "reference": "Rosenberg & Van Hout, The American Academy of Sleep Medicine inter-scorer reliability program: sleep stage scoring, Journal of Clinical Sleep Medicine, 2013, doi:10.5664/jcsm.2350",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-sleep-stages-7",
@@ -187016,7 +188025,8 @@ const String kEmbeddedBank = r'''
    "source": "Van Cauter, Leproult & Plat, JAMA, 2000",
    "source_kind": "paper",
    "reference": "Van Cauter, Leproult & Plat, Age-related changes in slow wave sleep and REM sleep and relationship with growth hormone and cortisol levels in healthy men, JAMA, 2000, doi:10.1001/jama.284.7.861",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-sleep-stages-9",
@@ -187141,7 +188151,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Slot machine, la tecnologia che c'è dietro e i meccanismi che ci spingono a continuare a giocare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=5x3OF3zIuAc",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-social-proof-1",
@@ -187318,7 +188329,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-spinning-tube-trick-1",
@@ -187361,7 +188373,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-spinning-tube-trick-3",
@@ -187405,7 +188418,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "psychology-spotlight",
@@ -187449,7 +188463,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come apparire Dominanti, Sicuri di sé stessi, Determinati, Alpha, Tosti e Produttivi” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=ztJI8JOLJmY",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-status-leverage",
@@ -187493,7 +188508,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Fregarsene Di Tutto E Di Tutti (giudizio degli altri, resistere, durare)” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=r9nhyukd_Sw&t=159s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "psychology-steelmanning-1",
@@ -187605,7 +188621,8 @@ const String kEmbeddedBank = r'''
    "source": "Eyal, Steffel & Epley, JPSP, 2018",
    "source_kind": "paper",
    "reference": "Eyal, Steffel & Epley, Perspective mistaking: accurately understanding the mind of another requires getting perspective, not taking perspective, Journal of Personality and Social Psychology, 2018, doi:10.1037/pspa0000115",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "psychology-stranger-distance",
@@ -187647,7 +188664,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “►MiniCorso: Come Capire Se Piaci A Qualcuno con il Linguaggio Del Corpo (completo)” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=i8FeDp1g5Ic",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "psychology-streaks-1",
@@ -188449,7 +189467,8 @@ const String kEmbeddedBank = r'''
    "source": "J. R. Stroop, Journal of Experimental Psychology, 1935",
    "source_kind": "paper",
    "reference": "J. Ridley Stroop, Studies of interference in serial verbal reactions, Journal of Experimental Psychology 18(6):643-662, 1935, experiments 1 and 2, doi:10.1037/h0054651",
-   "written": "2026-10-19"
+   "written": "2026-10-19",
+   "pick": 2
   },
   {
    "id": "psychology-sunk-cost-1",
@@ -188503,7 +189522,8 @@ const String kEmbeddedBank = r'''
    "source": "Arkes & Blumer, OBHDP, 1985",
    "source_kind": "paper",
    "reference": "Arkes & Blumer, The psychology of sunk cost, Organizational Behavior and Human Decision Processes 35 (1985): 124-140; Dawkins & Carlisle, Nature 262 (1976): 131-133, doi:10.1016/0749-5978(85)90049-4",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "psychology-sunk-cost-2",
@@ -188540,7 +189560,8 @@ const String kEmbeddedBank = r'''
    "source": "Staw & Hoang, Administrative Science Quarterly, 1995",
    "source_kind": "paper",
    "reference": "Staw & Hoang, Sunk costs in the NBA: why draft order affects playing time and survival in professional basketball, Administrative Science Quarterly, 1995, doi:10.2307/2393794",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-sunk-cost-3",
@@ -188894,7 +189915,8 @@ const String kEmbeddedBank = r'''
    "source": "Dawkins & Carlisle, Nature, 1976",
    "source_kind": "paper",
    "reference": "doi:10.1038/262131a0",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-the-lucky-trap",
@@ -188938,7 +189960,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=XuSUFo5JdZo&t=567s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "psychology-tiny-habits-1",
@@ -189101,7 +190124,8 @@ const String kEmbeddedBank = r'''
    "source": "Gigerenzer & Hoffrage, Psychological Review, 1995",
    "source_kind": "paper",
    "reference": "Gigerenzer & Hoffrage, How to improve Bayesian reasoning without instruction: frequency formats, Psychological Review, 1995, doi:10.1037/0033-295x.102.4.684",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "psychology-updating-beliefs-2",
@@ -189320,7 +190344,8 @@ const String kEmbeddedBank = r'''
    "source": "Reijneveld et al., The Lancet, 2004",
    "source_kind": "paper",
    "reference": "Reijneveld, van der Wal, Brugman, Hira Sing & Verloove-Vanhorick, Infant crying and abuse, The Lancet, 2004, doi:10.1016/s0140-6736(04)17191-2",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "psychology-why-we-cry-4",
@@ -189604,7 +190629,8 @@ const String kEmbeddedBank = r'''
    "source": "Wolke, Bilgin & Samara, Journal of Pediatrics, 2017",
    "source_kind": "paper",
    "reference": "https://www.jpeds.com/article/S0022-3476(17)30218-4/fulltext",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-why-we-dream-1",
@@ -189948,7 +190974,8 @@ const String kEmbeddedBank = r'''
    "source": "Schredl, Researching Dreams, 2018",
    "source_kind": "book",
    "reference": "Schredl, Researching Dreams: The Fundamentals, Palgrave Macmillan, 2018, https://openlibrary.org/works/OL20508376W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-why-we-dream-10",
@@ -189988,7 +191015,8 @@ const String kEmbeddedBank = r'''
    "source": "Krakow et al., JAMA, 2001",
    "source_kind": "paper",
    "reference": "Krakow, Hollifield, Johnston et al., Imagery rehearsal therapy for chronic nightmares in sexual assault survivors with posttraumatic stress disorder: a randomized controlled trial, JAMA, 2001, doi:10.1001/jama.286.5.537",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "psychology-willpower-myths-1",
@@ -190218,7 +191246,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Contested question in road safety",
    "source_kind": "paper",
-   "reference": "Rosén & Sander, Pedestrian fatality risk as a function of car impact speed, Accident Analysis & Prevention, 2009, doi:10.1016/j.aap.2009.02.002"
+   "reference": "Rosén & Sander, Pedestrian fatality risk as a function of car impact speed, Accident Analysis & Prevention, 2009, doi:10.1016/j.aap.2009.02.002",
+   "disabled": true
   },
   {
    "id": "science-1",
@@ -190320,7 +191349,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Baldwin, Notes and Records of the Royal Society, 2015",
    "source_kind": "paper",
-   "reference": "Baldwin, Credibility, peer review, and Nature, 1945-1990, Notes and Records of the Royal Society, 2015, doi:10.1098/rsnr.2015.0029"
+   "reference": "Baldwin, Credibility, peer review, and Nature, 1945-1990, Notes and Records of the Royal Society, 2015, doi:10.1098/rsnr.2015.0029",
+   "disabled": true
   },
   {
    "id": "science-5",
@@ -190415,7 +191445,8 @@ const String kEmbeddedBank = r'''
    "source": "Pauling, Journal of the American Chemical Society, 1935",
    "source_kind": "paper",
    "reference": "Pauling, The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement, Journal of the American Chemical Society, 1935, doi:10.1021/ja01315a102",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-absolute-zero-2",
@@ -190449,7 +191480,8 @@ const String kEmbeddedBank = r'''
    "source": "Congressional Research Service, The Helium-3 Shortage, 2010",
    "source_kind": "institution",
    "reference": "Shea & Morgan, The Helium-3 Shortage: Supply, Demand, and Options for Congress, Congressional Research Service, 2010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-absolute-zero-3",
@@ -190482,7 +191514,8 @@ const String kEmbeddedBank = r'''
    "source": "Blundell & Blundell, Concepts in Thermal Physics, 2010",
    "source_kind": "book",
    "reference": "Blundell & Blundell, Concepts in Thermal Physics, 2nd edition, Oxford University Press, 2010, https://openlibrary.org/works/OL15116547W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-absolute-zero-4",
@@ -190564,7 +191597,8 @@ const String kEmbeddedBank = r'''
    "source": "Wilks & Betts, Introduction to Liquid Helium, 1987",
    "source_kind": "book",
    "reference": "Wilks & Betts, An Introduction to Liquid Helium, 2nd edition, Clarendon Press, Oxford, 1987, https://openlibrary.org/works/OL13320274W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-absolute-zero-6",
@@ -190711,7 +191745,8 @@ const String kEmbeddedBank = r'''
    "source": "Pobell, Matter and Methods at Low Temperatures",
    "source_kind": "book",
    "reference": "Pobell, Matter and Methods at Low Temperatures, 3rd edition, Springer, 2007, https://openlibrary.org/works/OL3243119W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-absolute-zero-10",
@@ -190795,7 +191830,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire Syringe” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=4qe1Ueifekg",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-adriatic-flexural-basin",
@@ -190838,7 +191874,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=DTOssDc8keo&t=964s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-aharonov-bohm",
@@ -190881,7 +191918,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-air-off-bacteria",
@@ -191053,7 +192091,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=vqDbMEdLiCs&t=103s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-antarctica-ancient-craton",
@@ -191096,7 +192135,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=nCRYmQqs-yc&t=90s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-antarctica-co2-2100",
@@ -191139,7 +192179,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sotto l'Antartide: come sarebbe il continente senza la calotta di ghiaccio? E come si è formato?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=nCRYmQqs-yc&t=614s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-anthropocene-boundary-layer",
@@ -191182,7 +192223,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=99s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-apparent-dip",
@@ -191225,7 +192267,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=792s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-arlington-teflon-blast",
@@ -191310,7 +192353,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ricostruzione 3D inedita dell'incidente di Vermicino: come hanno estratto il corpo di Alfredino” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=sbaPzuSkEuQ&t=210s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-aseismic-fault-creep",
@@ -191352,7 +192396,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=4cJ9IdeTZ2A&t=447s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-averages-1",
@@ -191460,7 +192505,8 @@ const String kEmbeddedBank = r'''
    "source": "Feld, American Journal of Sociology, 1991",
    "source_kind": "paper",
    "reference": "Feld, Why your friends have more friends than you do, American Journal of Sociology 96(6):1464–1477, 1991, doi:10.1086/229693",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-averages-3",
@@ -191501,7 +192547,8 @@ const String kEmbeddedBank = r'''
    "source": "Daniels, The Average Man?, USAF, 1952",
    "source_kind": "paper",
    "reference": "Daniels, The 'Average Man'?, Technical Note WCRD 53-7, Wright Air Development Center, US Air Force, 1952",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-backward-spin-x",
@@ -191544,7 +192591,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=7rAiZR_zasg&t=27s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-bank-floor-rubbish",
@@ -191587,7 +192635,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=aRTxjOeJRbY&t=391s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-base-rates-1",
@@ -191780,7 +192829,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=-i0InwW0V9k&t=172s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-bermuda-gas-myth",
@@ -191829,7 +192879,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2025)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "science-big-globe-spin",
@@ -191915,7 +192966,8 @@ const String kEmbeddedBank = r'''
    "source": "Paulos, Innumeracy, 1988",
    "source_kind": "book",
    "reference": "Paulos, Innumeracy: Mathematical Illiteracy and Its Consequences, Hill and Wang, 1988",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-big-numbers-2",
@@ -192073,7 +193125,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=AeJ9q45PfD0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-boiling-point-pressure",
@@ -192211,7 +193264,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=49s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "disabled": true
   },
   {
    "id": "science-book-the-double-helix-1",
@@ -192698,7 +193752,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=CKE7qFWpADI&t=28s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-bradyseism-breathing-ground",
@@ -192741,7 +193796,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=z_mawLbnXNQ&t=673s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-branches-human-summary",
@@ -192784,7 +193840,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=1072s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-branching-body-decays",
@@ -192828,7 +193885,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=826s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-branching-energy-slices",
@@ -192871,7 +193929,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=787s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-bubbles-feed-bacteria",
@@ -192914,7 +193973,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=vmwPachp1SE&t=157s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-bunny-suit-cleanroom",
@@ -192957,7 +194017,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=787s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-burning-plastic-energy",
@@ -193001,7 +194062,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come viene riciclata la plastica? Il ciclo di vita dei rifiuti: raccolta, smaltimento e riuso” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=WALo6GLp_to&t=468s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-campi-flegrei-cycles",
@@ -193044,7 +194106,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “▶️ALLARME CAMPI FLEGREI? ANALISI ARTICOLO SCIENTIFICO- ScienceAdvances (Nov-2018) -GeologiaPOP” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=u1Zjir6YhDc&t=63s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-canadair-foam-surfactant",
@@ -193087,7 +194150,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona il Canadair e quando interviene nelle missioni antincendio?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=ABswZpkL2SY&t=268s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-carbon-filter-pores",
@@ -193173,7 +194237,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=969s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-cat-already-decided",
@@ -193215,7 +194280,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=617s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "science-cerberus-heat-dome",
@@ -193310,7 +194376,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Accidentally Killed The Most People In History” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=IV3dnLzthDA&t=1261s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-chain-reaction",
@@ -193353,7 +194420,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Einstein Thought Nuclear Weapons Were Impossible” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=HD3k1hgbUXQ",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-channel-tunnel-chalk",
@@ -193481,7 +194549,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=4G-cqJy_6_o&t=592s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-chernobyl-steam-blast",
@@ -193524,7 +194593,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=9DWnjcSo9J0&t=1s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-cherry-picking-1",
@@ -194347,10 +195417,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Falk & Konold, Psychological Review, 1997",
-   "source_kind": "paper",
-   "reference": "Falk & Konold, Making sense of randomness: implicit encoding as a basis for judgment, Psychological Review 104:301–318, 1997, doi:10.1037/0033-295x.104.2.301",
-   "written": "2026-09-26",
    "scene": {
     "type": "slider",
     "control": "Songs played",
@@ -194499,7 +195565,12 @@ const String kEmbeddedBank = r'''
       "text": "30 songs: 95%. A playlist with no pairs is the suspicious one."
      }
     ]
-   }
+   },
+   "source": "Falk & Konold, Psychological Review, 1997",
+   "source_kind": "paper",
+   "reference": "Falk & Konold, Making sense of randomness: implicit encoding as a basis for judgment, Psychological Review 104:301–318, 1997, doi:10.1037/0033-295x.104.2.301",
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-coincidences-2",
@@ -194622,7 +195693,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Deodorante o antitraspirante? Come funzionano i sali di alluminio e perché non dobbiamo preoccuparci” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=1P8szAIszo0&t=500s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-cold-laminar-flow-6",
@@ -194673,7 +195745,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “FLUSSO LAMINARE STAZIONARIO - Ecco la spiegazione scientifica e l'esperimento in casa” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=I3IpKEtWqvU&t=413s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "science-cold-myths-1",
@@ -194712,7 +195785,8 @@ const String kEmbeddedBank = r'''
    "source": "Vreeman & Carroll, BMJ, 2008",
    "source_kind": "paper",
    "reference": "Vreeman & Carroll, Festive medical myths, BMJ 337:a2769, 2008, doi:10.1136/bmj.a2769",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-cold-myths-2",
@@ -194867,7 +195941,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Misunderstood Concept in Physics” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=DxL2HoqLbyA",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-control-groups-1",
@@ -195177,7 +196252,8 @@ const String kEmbeddedBank = r'''
    "source": "Belitz, Grosch and Schieberle, Food Chemistry, 2009",
    "source_kind": "book",
    "reference": "Belitz, Grosch and Schieberle, Food Chemistry, 4th edition, Springer, 2009, https://openlibrary.org/works/OL16661124W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-cooking-reactions-5",
@@ -195445,7 +196521,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=ksyOBogBKvc&t=816s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-correlation-or-cause-1",
@@ -195881,7 +196958,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La \"Porta dell'Inferno\", come si è formata e perché dopo 50 anni brucia nel deserto in Turkmenistan?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=5hk3wTF3Ti0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-decoherence-branching",
@@ -195924,7 +197002,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=578s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-deet-plugs-pores",
@@ -196053,7 +197132,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5RAJM6Yi5wc",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-diamond-sandpaper-test",
@@ -196095,7 +197175,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5RAJM6Yi5wc",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-dilute-fukushima-water",
@@ -196138,7 +197219,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=IPH3uqi0a-w&t=240s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "disabled": true
   },
   {
    "id": "science-dna-spooled-tight",
@@ -196180,7 +197262,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Women Are Stripey” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=BD6h-wDj7bw&t=18s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-doubled-gem-facets",
@@ -196266,7 +197349,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Lightest Solid!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=AeJ9q45PfD0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-dry-ice-frost",
@@ -196309,7 +197393,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=rM04U5BO3Ug&t=156s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-earth-stops-wind",
@@ -196352,7 +197437,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=2s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-einstein-synchronization",
@@ -196394,7 +197480,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=pTn6Ewhb27k&t=440s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-elevator-air-drag",
@@ -196437,7 +197524,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=xM7FfVQMjPU&t=99s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-energy-1",
@@ -196478,7 +197566,8 @@ const String kEmbeddedBank = r'''
    "source": "NIST Guide for the Use of SI, 2008",
    "source_kind": "standard",
    "reference": "Thompson & Taylor, Guide for the Use of the International System of Units (SI), NIST Special Publication 811, 2008",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-energy-2",
@@ -196689,7 +197778,8 @@ const String kEmbeddedBank = r'''
    "source": "The Highway Code, Rule 126, stopping distances",
    "source_kind": "primary_document",
    "reference": "Department for Transport, The Highway Code, Rule 126 and typical stopping distances (30 mph: 9 m thinking + 14 m braking; 40 mph: 12 m + 24 m); impact speeds computed from these with steady braking",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "science-energy-glass",
@@ -196732,7 +197822,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=TU196LhDGT4&t=89s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-eruption-cloud-heat",
@@ -196816,7 +197907,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=D3ftPHDNXPg&t=582s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-estimating-1",
@@ -196984,7 +198076,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “RISCHIO VULCANICO CAMPI FLEGREI: LA SIMULAZIONE D'EVACUAZIONE FUNZIONERA? Considerazioni e dubbi” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=9fBuH-jXu3Y&t=323s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-experiments-1",
@@ -197545,7 +198638,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Puoi sopravvivere a un ascensore in caduta libera saltando? La migliore strategia secondo la scienza” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=xM7FfVQMjPU&t=218s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-falling-slinky-centre",
@@ -197630,7 +198724,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=49s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-fallout-two-weeks",
@@ -197673,7 +198768,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=VNWX06NkitE&t=466s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-fault-breaks-layer",
@@ -197716,7 +198812,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=2956s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "science-feeling-cold-flow",
@@ -197793,16 +198890,17 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "Card titled Astute: a metal hard drive and a book share a room. It asks which is colder, offering three choices: the hard drive, the book, or neither (same temperature). The reader picks one, then rates how sure they are.",
-    "page": "pages/science-feeling-heat-flow.html?v=054186fd599d",
-    "bytes": 9483,
+    "page": "pages/science-feeling-heat-flow.html?v=cd4be937b286",
+    "bytes": 9482,
     "thumbs": {
-     "front": "thumbs/science-feeling-heat-flow-front.webp?v=81c36ddfc64e",
-     "back": "thumbs/science-feeling-heat-flow-back.webp?v=81c36ddfc64e"
+     "front": "thumbs/science-feeling-heat-flow-front.webp?v=bf9aff7af967",
+     "back": "thumbs/science-feeling-heat-flow-back.webp?v=bf9aff7af967"
     }
    },
    "source": "Veritasium, “Misconceptions About Temperature” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=vqDbMEdLiCs&t=210s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-field-light-speed",
@@ -197845,7 +198943,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=729s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-fire-1",
@@ -197909,7 +199008,8 @@ const String kEmbeddedBank = r'''
    "source": "Glasspool & Gastaldo, GSA, 2022; Lyons et al., 2014",
    "source_kind": "institution",
    "reference": "https://www.geosociety.org/GSA/News/pr/2022/22-34.aspx",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "science-fire-2",
@@ -197943,7 +199043,8 @@ const String kEmbeddedBank = r'''
    "source": "Drysdale, An Introduction to Fire Dynamics, 2011",
    "source_kind": "book",
    "reference": "Drysdale, An Introduction to Fire Dynamics, 3rd edition, Wiley, 2011, https://openlibrary.org/works/OL15933887W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-fire-3",
@@ -198136,7 +199237,8 @@ const String kEmbeddedBank = r'''
    "source": "Page et al., Nature, 2002",
    "source_kind": "paper",
    "reference": "Page, Siegert, Rieley, Boehm, Jaya & Limin, The amount of carbon released from peat and forest fires in Indonesia during 1997, Nature, 2002, doi:10.1038/nature01131",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-fire-8",
@@ -198178,7 +199280,8 @@ const String kEmbeddedBank = r'''
    "source": "Eckhoff, Dust Explosions in the Process Industries",
    "source_kind": "book",
    "reference": "Eckhoff, Dust Explosions in the Process Industries, 3rd edition, Gulf Professional Publishing, 2003, https://openlibrary.org/works/OL3333597W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-fire-9",
@@ -198327,7 +199430,8 @@ const String kEmbeddedBank = r'''
    "source": "NHS, Carbon monoxide poisoning",
    "source_kind": "institution",
    "reference": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "science-flame-gravity-meter",
@@ -198421,7 +199525,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What's In A Candle Flame?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=a7_8Gc_Llr8&t=123s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-flame-shape-gravity",
@@ -198464,7 +199569,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=224s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-flame-spark-gap",
@@ -198549,7 +199655,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What's In A Candle Flame?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=a7_8Gc_Llr8&t=17s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-flames-standing-wave",
@@ -198591,7 +199698,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Musical Fire Table!” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=2awbKQ2DLRE",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-flashover-temperature",
@@ -198678,7 +199786,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=ErPrRuFkc6s&t=275s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-foam-fire-water",
@@ -198721,7 +199830,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona il Canadair e quando interviene nelle missioni antincendio?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=ABswZpkL2SY&t=268s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-foraminifera-clay-line",
@@ -198764,7 +199874,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’estinzione dei dinosauri fu causata da un asteroide più grande del monte Everest: cosa accadde” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=_oHnlF70NaQ&t=360s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-fourth-power-glow",
@@ -198820,7 +199931,8 @@ const String kEmbeddedBank = r'''
     "by": "Veritasium (YouTube, 2025)"
    },
    "written": "2026-11-08",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "science-fractures-reach-aquifer",
@@ -198906,7 +200018,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qjTnrecXtSU&t=86s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-fukushima-hydrogen-blast",
@@ -198949,7 +200062,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=yoTTJ9BJYIM&t=293s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-fukushima-tritium-filter",
@@ -199035,7 +200149,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=IPH3uqi0a-w&t=221s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-fully-developed-sea",
@@ -199077,7 +200192,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pir_muTzYM8&t=760s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-fusion-fuel-grams",
@@ -199120,7 +200236,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Fusione nucleare: quando terminerà il progetto ITER e avremo i primi reattori a energia pulita?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=MFSwkFK7_ws&t=140s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-gap-colour",
@@ -199163,7 +200280,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-gibraltar-mega-cascade",
@@ -199205,7 +200323,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=K3pwfIsKCjY&t=302s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-glass-1",
@@ -199620,7 +200739,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=DdSUTw-a4Ls&t=64s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-glass-pass-window",
@@ -199707,7 +200827,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il processo di riciclo del vetro” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=QJNBtzPshVU&t=20s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-glass-shatters-voice",
@@ -199749,7 +200870,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Si può rompere un calice di vetro solo con la voce?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=w7MQKNWAlpA&t=78s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-globe-inertia-tons",
@@ -199792,7 +200914,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=91s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-globe-spin-inertia",
@@ -199836,7 +200959,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=73s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-globe-water-film",
@@ -199880,7 +201004,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=16s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-granite-near-diamond",
@@ -199965,7 +201090,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=wCrtk-pyP0I&t=260s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-grape-microwave-trap",
@@ -200052,7 +201178,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=wCrtk-pyP0I&t=301s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-graphene-helium-seal",
@@ -200094,7 +201221,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=133s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-graphene-one-atom",
@@ -200137,7 +201265,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=55s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-graphene-relativistic-electrons",
@@ -200180,7 +201309,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How To Make Graphene” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=PifL8bAybyc&t=137s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-graphene-sticky-tape",
@@ -200262,7 +201392,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-gravel-third-friction",
@@ -200353,7 +201484,8 @@ const String kEmbeddedBank = r'''
    "source": "IERS Conventions 2010, numerical standards",
    "source_kind": "standard",
    "reference": "Petit and Luzum (eds.), IERS Conventions (2010), IERS Technical Note 36, 2010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-gravity-2",
@@ -200504,7 +201636,8 @@ const String kEmbeddedBank = r'''
    "source": "Clotfelter, American Journal of Physics, 1987",
    "source_kind": "paper",
    "reference": "Clotfelter, The Cavendish experiment as Cavendish knew it, American Journal of Physics 55, 210, 1987, doi:10.1119/1.15214",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-gravity-6",
@@ -200535,10 +201668,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Alder, The Measure of All Things, 2002",
-   "source_kind": "book",
-   "reference": "Alder, The Measure of All Things: The Seven-Year Odyssey and Hidden Error That Transformed the World, Free Press, 2002, https://openlibrary.org/works/OL3279069W",
-   "written": "2026-09-27",
    "scene": {
     "type": "slider",
     "control": "Pendulum length",
@@ -200616,7 +201745,12 @@ const String kEmbeddedBank = r'''
       "text": "Two metres: 1.42 s. Four times the half metre, only twice the swing."
      }
     ]
-   }
+   },
+   "source": "Alder, The Measure of All Things, 2002",
+   "source_kind": "book",
+   "reference": "Alder, The Measure of All Things: The Seven-Year Odyssey and Hidden Error That Transformed the World, Free Press, 2002, https://openlibrary.org/works/OL3279069W",
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-gravity-7",
@@ -200739,7 +201873,8 @@ const String kEmbeddedBank = r'''
    "source": "Trenberth & Smith, Journal of Climate, 2005",
    "source_kind": "paper",
    "reference": "Trenberth & Smith, The Mass of the Atmosphere: A Constraint on Global Analyses, Journal of Climate 18, 864, 2005, doi:10.1175/jcli-3299.1",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-gravity-10",
@@ -200768,14 +201903,12 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "science-gravity-1"
-   ],
    "figure": "none",
    "source": "Mohr & Taylor, Reviews of Modern Physics, 2000",
    "source_kind": "paper",
    "reference": "Mohr & Taylor, CODATA recommended values of the fundamental physical constants: 1998, Reviews of Modern Physics 72, 351, 2000, doi:10.1103/revmodphys.72.351",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-greenland-craton-ores",
@@ -200818,7 +201951,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa c'è di così prezioso in Groenlandia e perché Trump la vuole: un ripasso geopolitico” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=P0PF8r7i6Zw&t=231s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-half-life-clock",
@@ -200905,7 +202039,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Gyroscopic Precession” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=ty9QSiVC2g0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-headlines-and-papers-1",
@@ -201092,7 +202227,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché fa così tanto caldo? C'è una relazione con la crisi climatica?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=PYf8dpcHm_E&t=57s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-heat-of-a-drag",
@@ -201135,7 +202271,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “5 curiosità sulle sigarette che forse non sapevi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=lKBS9b924KA&t=56s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-heat-runaway-loop",
@@ -201178,7 +202315,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’incendio di Crans-Montana: perché 40 persone non sono riuscite a salvarsi?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=ErPrRuFkc6s&t=325s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-heatwave-without-emissions",
@@ -201230,7 +202368,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=TU196LhDGT4&t=137s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-hotter-than-sun",
@@ -201307,7 +202446,8 @@ const String kEmbeddedBank = r'''
    "source": "Hunt, The Reproduction of Colour, 2004",
    "source_kind": "book",
    "reference": "Hunt, The Reproduction of Colour, 6th ed., Wiley, 2004, https://openlibrary.org/works/OL3094696W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-how-eyes-see-colour-2",
@@ -201433,7 +202573,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "The Action Lab, “Hydrophobic Projectiles Slice Through Water With No Drag” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=EQCzO4RfZAM&t=285s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-hypergravity-flame",
@@ -201476,7 +202617,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=256s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-ice-lifts-gibraltar",
@@ -201519,7 +202661,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=K3pwfIsKCjY&t=159s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-ice-regelation-wire",
@@ -201621,7 +202764,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’estinzione dei dinosauri fu causata da un asteroide più grande del monte Everest: cosa accadde” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=_oHnlF70NaQ&t=171s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-indium-traps",
@@ -201664,7 +202808,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-infinity-1",
@@ -201698,7 +202843,8 @@ const String kEmbeddedBank = r'''
    "source": "Cohen, PNAS, 1963",
    "source_kind": "paper",
    "reference": "Cohen, The Independence of the Continuum Hypothesis, Proceedings of the National Academy of Sciences of the USA, 1963, doi:10.1073/pnas.50.6.1143",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-infinity-2",
@@ -201732,7 +202878,8 @@ const String kEmbeddedBank = r'''
    "source": "Dauben, Georg Cantor, 1979",
    "source_kind": "book",
    "reference": "Dauben, Georg Cantor: His Mathematics and Philosophy of the Infinite, Harvard University Press, 1979, https://openlibrary.org/works/OL3505354W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-infinity-3",
@@ -201997,7 +203144,8 @@ const String kEmbeddedBank = r'''
    "source": "Rudin, Principles of Mathematical Analysis, 1976",
    "source_kind": "book",
    "reference": "Rudin, Principles of Mathematical Analysis, 3rd edition, McGraw-Hill, 1976, https://openlibrary.org/works/OL1295436W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-infinity-4",
@@ -202151,7 +203299,8 @@ const String kEmbeddedBank = r'''
    "source": "Havil, Gamma: Exploring Euler's Constant, 2003",
    "source_kind": "book",
    "reference": "Havil, Gamma: Exploring Euler's Constant, Princeton University Press, 2003, https://openlibrary.org/works/OL8328497W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-infinity-6",
@@ -202224,7 +203373,8 @@ const String kEmbeddedBank = r'''
    "source": "Kirby & Paris, Bull. London Math. Soc., 1982",
    "source_kind": "paper",
    "reference": "Kirby & Paris, Accessible independence results for Peano arithmetic, Bulletin of the London Mathematical Society, 1982, doi:10.1112/blms/14.4.285",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-infinity-8",
@@ -202496,7 +203646,8 @@ const String kEmbeddedBank = r'''
    "source": "Mendelssohn, The Quest for Absolute Zero, 1966",
    "source_kind": "book",
    "reference": "Mendelssohn, The Quest for Absolute Zero: The Meaning of Low Temperature Physics, Weidenfeld & Nicolson, 1966",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "science-insulation-3",
@@ -202793,7 +203944,8 @@ const String kEmbeddedBank = r'''
    "source": "ISO 6946, thermal transmittance calculation",
    "source_kind": "standard",
    "reference": "ISO 6946:2017, Building components and building elements — Thermal resistance and thermal transmittance — Calculation methods",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-insulation-10",
@@ -202919,7 +204071,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=341s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-iter-cold-magnets",
@@ -202971,7 +204124,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=W3C02y8A8LY&t=57s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-iter-hot-cold",
@@ -203014,7 +204168,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=W3C02y8A8LY&t=57s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-kelvin-vortex-atoms",
@@ -203057,7 +204212,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=321s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-kepler-water-units",
@@ -203100,7 +204256,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=48sCx-wBs34&t=189s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "science-kitchen-myths-1",
@@ -203268,7 +204425,8 @@ const String kEmbeddedBank = r'''
    "source": "USDA Food Safety and Inspection Service, 2019",
    "source_kind": "institution",
    "reference": "US Department of Agriculture, Food Safety Consumer Research Project: Meal Preparation Experiment Related to Poultry Washing, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-knotted-molecule",
@@ -203310,7 +204468,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=1467s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-kola-coring",
@@ -203353,7 +204512,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=88ZLlziYdZg&t=428s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-kola-rock-cores",
@@ -203395,7 +204555,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il buco più profondo della Terra, il racconto scientifico del pozzo Kola in Russia con animazioni 3D” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=88ZLlziYdZg&t=489s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-landslide-depth-volume",
@@ -203478,7 +204639,8 @@ const String kEmbeddedBank = r'''
    "source": "ANSI Z136.1, Safe Use of Lasers",
    "source_kind": "standard",
    "reference": "American National Standards Institute, ANSI Z136.1, American National Standard for Safe Use of Lasers, Laser Institute of America, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-lasers-2",
@@ -203861,7 +205023,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-leidenfrost-vapor-cushion",
@@ -203946,7 +205109,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=_Z0X0yE8Ioc&t=158s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-light-energy-flow",
@@ -203998,7 +205162,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=315s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-light-fields-in-phase",
@@ -204040,7 +205205,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=213s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-liquid-gas-ships",
@@ -204083,7 +205249,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=717s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-little-boy-waste",
@@ -204134,7 +205301,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La bomba atomica di Oppenheimer - Animazione 3D di come funziona e com'è fatta dentro” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=oDETa3ktK8M&t=200s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-lowside-vs-highside",
@@ -204221,7 +205389,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qjTnrecXtSU&t=194s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-magnetic-stripes",
@@ -204264,7 +205433,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “INVERSIONE DEI POLI MAGNETICI E PALEOMAGNETISMO - LA DIMOSTRAZIONE GEOLOGICA” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qjTnrecXtSU&t=194s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-many-worlds-dice",
@@ -204350,7 +205520,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=694s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-martensite-needles",
@@ -204437,7 +205608,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Misconceptions About Falling Objects” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=_mCC-68LyZM&t=169s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-mediterranean-refill-speed",
@@ -204522,7 +205694,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=K3pwfIsKCjY&t=242s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-mercury-period-doubling",
@@ -204565,7 +205738,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This equation will change how you see the world (the logistic map)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=ovJcsL7vyrk&t=681s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-metals-boil-thermite",
@@ -204670,7 +205844,8 @@ const String kEmbeddedBank = r'''
    "source": "CDC, Facts About Chlorine; NHS, bleach safety",
    "source_kind": "institution",
    "reference": "https://emergency.cdc.gov/agent/chlorine/basics/facts.asp",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "science-mixing-cleaners-2",
@@ -204821,7 +205996,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=129s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-neutron-slips-in",
@@ -204864,7 +206040,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=396s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-ocean-salt-mass",
@@ -204914,7 +206091,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché il sodio esplode a contatto con l’acqua? La reazione chimica spiegata con un esperimento” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=x-7g0VrlPQ0&t=698s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-one-shared-wavefunction",
@@ -204957,7 +206135,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Parallel Universes Are Probably Real” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=kTXTPe3wahc&t=413s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-one-way-light",
@@ -204999,7 +206178,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=pTn6Ewhb27k&t=286s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-opposite-lens-errors",
@@ -205042,7 +206222,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Can You Keep Zooming In Infinitely?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=88bMVbx1dzM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-optical-illusions-1",
@@ -205184,7 +206365,8 @@ const String kEmbeddedBank = r'''
    "source": "Ross & Plug, The Mystery of the Moon Illusion",
    "source_kind": "book",
    "reference": "Ross & Plug, The Mystery of the Moon Illusion, Oxford University Press, 2002, https://openlibrary.org/works/OL7058339W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-pacific-background-radiation",
@@ -205227,7 +206409,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'acqua di Fukushima - tanta disinformazione. Facciamo chiarezza con l'Avvocato dell'Atomo” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=IPH3uqi0a-w&t=384s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-paper-plastic-cycles",
@@ -205503,7 +206686,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Damaging is Radiation?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=wQmnztyXwVA&t=109s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-piccard-white-mud",
@@ -205693,7 +206877,8 @@ const String kEmbeddedBank = r'''
    "source": "Lekner and Dorf, Applied Optics, 1988",
    "source_kind": "paper",
    "reference": "Lekner and Dorf, Why some things are darker when wet, Applied Optics 27, 1278, 1988; Hecht, Optics, 5th edition, Pearson, 2017 (refractive indices), doi:10.1364/ao.27.001278",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "science-pigments-4",
@@ -205957,7 +207142,8 @@ const String kEmbeddedBank = r'''
    "source": "Kubelka & Munk, Z. techn. Physik, 1931",
    "source_kind": "paper",
    "reference": "Kubelka & Munk, Ein Beitrag zur Optik der Farbanstriche, Zeitschrift für technische Physik 12, 593, 1931",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-pinhole-sun-image",
@@ -206086,7 +207272,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Antropocene - La nuova era geologica sarà ufficiale?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=CpGW8eA6Qik&t=72s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-plastics-1",
@@ -206502,7 +207689,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=267s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-poynting-vector-arrow",
@@ -206545,7 +207733,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=279s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-pressure-at-depth",
@@ -206588,7 +207777,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OPBaIzgJOKE&t=360s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 1
   },
   {
    "id": "science-pressure-in-tons",
@@ -206630,7 +207820,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Com'è avvenuta l'implosione del sottomarino Titan? La spiegazione tecnica con immagini inedite in 3D” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=2wC4fyRA6cM&t=204s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-pressure-melts-ice",
@@ -206674,7 +207865,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Does Pressure Melt Ice?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=gM3zP72-rJE",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-primes-1",
@@ -206708,7 +207900,8 @@ const String kEmbeddedBank = r'''
    "source": "Polymath, Research in the Mathematical Sciences, 2014",
    "source_kind": "paper",
    "reference": "D. H. J. Polymath, Variants of the Selberg sieve, and bounded intervals with many primes, Research in the Mathematical Sciences, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-primes-2",
@@ -206742,7 +207935,8 @@ const String kEmbeddedBank = r'''
    "source": "Caldwell & Xiong, Journal of Integer Sequences, 2012",
    "source_kind": "paper",
    "reference": "Caldwell & Xiong, What is the Smallest Prime?, Journal of Integer Sequences, 2012",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-primes-3",
@@ -206782,7 +207976,8 @@ const String kEmbeddedBank = r'''
    "source": "Crandall & Pomerance, Prime Numbers, 2005",
    "source_kind": "book",
    "reference": "Crandall & Pomerance, Prime Numbers: A Computational Perspective, 2nd edition, Springer, 2005, https://openlibrary.org/works/OL2362595W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-primes-4",
@@ -206936,7 +208131,8 @@ const String kEmbeddedBank = r'''
    "source": "Littlewood, Comptes Rendus, 1914",
    "source_kind": "paper",
    "reference": "Littlewood, Sur la distribution des nombres premiers, Comptes Rendus de l'Académie des Sciences, 1914",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-primes-8",
@@ -207052,7 +208248,8 @@ const String kEmbeddedBank = r'''
    "source": "Euclid, Elements, trans. Heath",
    "source_kind": "book",
    "reference": "Euclid, The Thirteen Books of Euclid's Elements, trans. Heath, Cambridge University Press, 1908, https://openlibrary.org/works/OL8483465W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-probability-1",
@@ -207281,7 +208478,8 @@ const String kEmbeddedBank = r'''
    "source": "Devlin, The Unfinished Game, 2008",
    "source_kind": "book",
    "reference": "Devlin, The Unfinished Game: Pascal, Fermat, and the Seventeenth-Century Letter That Made the World Modern, Basic Books, 2008, https://openlibrary.org/works/OL16954679W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-probability-4",
@@ -207322,7 +208520,8 @@ const String kEmbeddedBank = r'''
    "source": "Miller & Sanjurjo, Econometrica, 2018",
    "source_kind": "paper",
    "reference": "Miller & Sanjurjo, Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers, Econometrica, 2018, doi:10.3982/ecta14943",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-probability-5",
@@ -207394,7 +208593,8 @@ const String kEmbeddedBank = r'''
    "source": "Jaynes, Foundations of Physics, 1973",
    "source_kind": "paper",
    "reference": "Jaynes, The Well-Posed Problem, Foundations of Physics, 1973, doi:10.1007/bf00709116",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-probability-7",
@@ -207568,7 +208768,8 @@ const String kEmbeddedBank = r'''
    "source": "Elga, Analysis, 2000",
    "source_kind": "paper",
    "reference": "Elga, Self-locating belief and the Sleeping Beauty problem, Analysis, 2000, doi:10.1093/analys/60.2.143",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-pseudoscience-1",
@@ -207661,7 +208862,8 @@ const String kEmbeddedBank = r'''
    "source": "Forer, Journal of Abnormal and Social Psychology, 1949",
    "source_kind": "paper",
    "reference": "Forer, The fallacy of personal validation: a classroom demonstration of gullibility, Journal of Abnormal and Social Psychology 44:118–123, 1949, doi:10.1037/h0059240",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-pseudoscience-3",
@@ -207767,7 +208969,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=27s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-push-spins-globe",
@@ -207810,7 +209013,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-quakes-rising-ground",
@@ -207932,7 +209136,8 @@ const String kEmbeddedBank = r'''
    "source": "ATLAS Experiment, CERN, 2016 briefing",
    "source_kind": "institution",
    "reference": "https://atlas.cern/updates/briefing/high-mass-di-photon-resonances-first-2016-atlas-results",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-quantum-3",
@@ -208075,7 +209280,8 @@ const String kEmbeddedBank = r'''
    "source": "Dyson & Lenard, J. Math. Phys., 1967",
    "source_kind": "paper",
    "reference": "Dyson & Lenard, Stability of Matter. I, Journal of Mathematical Physics 8, 423, 1967",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-quantum-7",
@@ -208199,7 +209405,8 @@ const String kEmbeddedBank = r'''
    "source": "Friedrich & Herschbach, Physics Today, 2003",
    "source_kind": "paper",
    "reference": "Friedrich & Herschbach, Stern and Gerlach: How a Bad Cigar Helped Reorient Atomic Physics, Physics Today 56(12), 53, 2003, doi:10.1063/1.1650229",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-quantum-10",
@@ -208396,7 +209603,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=g_IaVepNDT4&t=81s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-quasi-crystal-icosahedrons",
@@ -208482,7 +209690,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Radiation vs Radioactive Atoms” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=sehKAccM8p0&t=28s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-rail-heat-growth",
@@ -208608,7 +209817,8 @@ const String kEmbeddedBank = r'''
    "source": "Minnaert, Light and Colour in the Outdoors, 1993",
    "source_kind": "book",
    "reference": "Minnaert, Light and Colour in the Outdoors, trans. Seymour, Springer, 1993",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-rainbows-3",
@@ -208939,7 +210149,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=2SCEUgazR_8&t=186s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-rally-thousandth-second",
@@ -209025,7 +210236,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=2SCEUgazR_8&t=430s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-recycling-claims-1",
@@ -209621,7 +210833,8 @@ const String kEmbeddedBank = r'''
    "source": "CERN, LHC Design Report, 2004",
    "source_kind": "institution",
    "reference": "Brüning et al. (eds), LHC Design Report, Volume 1: The LHC Main Ring, CERN-2004-003, CERN, 2004",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-relativity-8",
@@ -209727,7 +210940,8 @@ const String kEmbeddedBank = r'''
    "source": "Clemence, Reviews of Modern Physics, 1947",
    "source_kind": "paper",
    "reference": "Clemence, The Relativity Effect in Planetary Motions, Reviews of Modern Physics 19, 361, 1947, doi:10.1103/revmodphys.19.361",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-relativity-x1",
@@ -210686,7 +211900,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=ybWJKthgRcg&t=156s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-salt-rusts-cables",
@@ -210729,7 +211944,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il crollo del Ponte Morandi a Genova, l'inedita ricostruzione video in 3D al momento del collasso” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=mh5JHir3bYQ&t=177s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-sample-size-1",
@@ -210979,7 +212195,8 @@ const String kEmbeddedBank = r'''
    "source": "Binomial arithmetic; ONS Labour Force Survey",
    "source_kind": "arithmetic",
    "reference": "Binomial distribution: P(X >= 30) for 50 fair tosses = 0.10; 6,000 of 10,000 is 20 standard deviations from 5,000; ONS, A guide to labour market statistics: sampling variability of the unemployment rate",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "disabled": true
   },
   {
    "id": "science-sardinia-corsica-door",
@@ -211022,7 +212239,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La storia geologica dell’Italia da 250 milioni di anni fa ad oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=DTOssDc8keo&t=1398s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-sardinia-stable-block",
@@ -211107,7 +212325,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Can You Keep Zooming In Infinitely?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=88bMVbx1dzM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-scotch-tape-graphene",
@@ -211150,7 +212369,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How To Make Graphene” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=PifL8bAybyc&t=79s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-seismic-aseismic-faults",
@@ -211193,7 +212413,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=4cJ9IdeTZ2A&t=428s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-seismic-chalk-map",
@@ -211236,7 +212457,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=1i1Z63xL3MQ&t=106s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-seismic-time-axis",
@@ -211280,7 +212502,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=5515s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-shade-ball-raft",
@@ -211366,7 +212589,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Are 96,000,000 Black Balls on This Reservoir?” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=uxPdPpi5W4o",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "science-shared-volcanic-rock",
@@ -211409,7 +212633,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “PERCHÉ CI SONO POCHISSIMI TERREMOTI IN SARDEGNA? Geologia POP” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=mu0U-eYaGxM&t=299s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-sketch-before-measuring",
@@ -211452,7 +212677,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=2087s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-slinky-bottom-waits",
@@ -211545,7 +212771,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=uiyMuHuCFo4&t=321s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-slinky-compression-wave",
@@ -211588,7 +212815,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Slinky Drop Answer” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eCMmmEEyOO0&t=92s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-slinky-tennis-ball",
@@ -211640,7 +212868,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Slinky Drop Answer” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eCMmmEEyOO0&t=186s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-slinky-twist-first",
@@ -211683,7 +212912,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=uiyMuHuCFo4&t=285s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-sludge-cannibalism",
@@ -211726,7 +212956,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dove finisce la cacca quando tiriamo lo sciacquone? Dentro a un depuratore di acque reflue” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=vmwPachp1SE&t=266s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-snow-flips-friction",
@@ -211769,7 +213000,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=2SCEUgazR_8&t=345s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-solid-inner-core",
@@ -211812,7 +213044,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “LA STRUTTURA INTERNA DELLA TERRA” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=ybWJKthgRcg&t=229s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-solid-nitrogen-bath",
@@ -211854,7 +213087,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Making SOLID Nitrogen!” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=rM04U5BO3Ug&t=132s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-spinning-proton-magnets",
@@ -211949,7 +213183,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=385s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-spinning-tube-speed",
@@ -211991,7 +213226,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=7rAiZR_zasg&t=48s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-spinning-wheel",
@@ -212034,7 +213270,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Anti-Gravity Wheel?” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=GeyDf4ooPdo",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-spinning-x-slowdown",
@@ -212077,7 +213314,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Spinning Tube Trick Explained” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=7rAiZR_zasg&t=48s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-squeezed-plutonium",
@@ -212128,7 +213366,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=1105s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-steam-feeds-power",
@@ -212171,7 +213410,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=4G-cqJy_6_o&t=551s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-steel-1",
@@ -212358,7 +213598,8 @@ const String kEmbeddedBank = r'''
    "source": "Esveld, Modern Railway Track, 2001",
    "source_kind": "book",
    "reference": "Esveld, Modern Railway Track, 2nd edition, MRT-Productions, 2001, https://openlibrary.org/works/OL10102584W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "science-steel-6",
@@ -212478,7 +213719,8 @@ const String kEmbeddedBank = r'''
    "source": "Allwood & Cullen, Sustainable Materials",
    "source_kind": "book",
    "reference": "Allwood & Cullen, Sustainable Materials: With Both Eyes Open, UIT Cambridge, 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "science-steel-9",
@@ -212604,7 +213846,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Does a Falling Slinky Defy Gravity?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=uiyMuHuCFo4&t=169s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-steel-heat-capacity",
@@ -212733,7 +213976,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=hR2yfGGHniY&t=600s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-superacids-hammett-scale",
@@ -212776,7 +214020,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=5G0YVPLSbW8&t=270s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-supersaturation-crystals",
@@ -212819,7 +214064,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come creare i cristalli fatti in casa? Esperimento facile” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=6d8wdEsQBEo&t=148s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-swell-travels-far",
@@ -212861,7 +214107,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pir_muTzYM8&t=632s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-tatara-heat",
@@ -212903,7 +214150,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=589s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-teflon-chain-reaction",
@@ -212945,7 +214193,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=165s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-teflon-mechanical-grip",
@@ -212987,7 +214236,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Chemical Coverup In History” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=SC2eSujzrUY&t=662s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-telephoto-steep-bridge",
@@ -213073,7 +214323,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=2205s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-testable-claims-1",
@@ -213176,7 +214427,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Vi mostro cosa è sepolto sotto lo Stretto di Messina - la geologia tra Calabria e Sicilia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=zDIbAY7Br5k&t=142s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-theories-and-laws-1",
@@ -213334,7 +214586,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=1308s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-thermite-density-separation",
@@ -213377,7 +214630,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=725s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-thermite-oxide-seal",
@@ -213420,7 +214674,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=1947s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-thermite-pulsing",
@@ -213472,7 +214727,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=507s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-thermite-steel-damper",
@@ -213514,7 +214770,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=1382s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-thermite-tap-time",
@@ -213557,7 +214814,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=1424s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-thin-air-same-heat",
@@ -213601,7 +214859,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-tiny-earth-wobble",
@@ -213643,7 +214902,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Best Film on Newton's Third Law. Ever.” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=8bTdMmNZm2M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-titan-implosion-speed",
@@ -213921,7 +215181,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “È vero o no che il dentifricio può corrodere il guscio d’uovo? #esperimenti #chemistry #science” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=wmat7bFOCTk&t=26s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-transtensional-fault",
@@ -213965,7 +215226,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Identificata la faglia del Terremoto di Messina del 1908 - Vi spiego tutto” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=4cJ9IdeTZ2A&t=135s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-truck-squeezes-water",
@@ -214009,7 +215271,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La \"scienza\" delle buche stradali” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=QgjgV4v8HKY&t=231s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-tsar-bomba-stages",
@@ -214269,7 +215532,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Original Double Slit Experiment” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=Iuv6hY6zsd0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-two-spheres-focus",
@@ -214312,7 +215576,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=wCrtk-pyP0I&t=416s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-tyres-stir-cesium",
@@ -214397,7 +215662,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=GOtrvOVaCpk&t=556s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-underground-crystal-cavities",
@@ -214484,7 +215750,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=958s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-urchin-neutron-initiator",
@@ -214527,7 +215794,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=Xzv84ZdtlE0&t=1178s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-vajont-wet-clay",
@@ -214570,7 +215838,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=xUtCwhN8-pQ&t=149s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-vapor-lava-bubbles",
@@ -214613,7 +215882,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=DdSUTw-a4Ls&t=38s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-venezuela-buried-folds",
@@ -214656,7 +215926,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La questione \"Petrolio Venezuela\" spiegata dal punto di vista geologico e industriale” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=pp21fmWKe48&t=96s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-vertical-faults-mistake",
@@ -214699,7 +215970,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=4103s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-vinegar-eats-eggshell",
@@ -214742,7 +216014,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=CKE7qFWpADI",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "science-viscous-laminar-flow",
@@ -214828,10 +216101,11 @@ const String kEmbeddedBank = r'''
     }
    },
    "source": "INGV Osservatorio Vesuviano, 2026; Battaglia et al., 2006",
-   "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
    "source_kind": "institution",
+   "reference": "https://www.ov.ingv.it/index.php/divulgazione/comprendere-i-campi-flegrei",
    "written": "2026-11-03",
-   "checked": "2026-11-22"
+   "checked": "2026-11-22",
+   "pick": 1
   },
   {
    "id": "science-volcano-depth-tsunami",
@@ -214873,7 +216147,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=563s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "science-water-meets-lava",
@@ -214916,7 +216191,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “▶️LAVA vs ACQUA : LE IMMAGINI DELLA REAZIONE |GeoPOP🌍” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=DdSUTw-a4Ls&t=26s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-wave-base-depth",
@@ -214959,7 +216235,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Inside The Navy's Indoor Ocean” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pir_muTzYM8&t=157s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-wave-energy-depth",
@@ -215002,7 +216279,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Perché le onde più alte del mondo si formano proprio a Nazarè in Portogallo? E come si creano?” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=eJwBf76MMBs&t=124s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-weather-attribution-method",
@@ -215044,7 +216322,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=TU196LhDGT4&t=137s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-weight-is-a-pull",
@@ -215087,7 +216366,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=_Z0X0yE8Ioc&t=23s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-well-to-time",
@@ -215130,7 +216410,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=5bpnCxW-HSI&t=5687s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-who-funded-it-1",
@@ -215536,7 +216817,8 @@ const String kEmbeddedBank = r'''
    "source": "Court of Inquiry, Comet G-ALYP and G-ALYY, 1955",
    "source_kind": "institution",
    "reference": "Report of the Court of Inquiry into the Accidents to Comet Aircraft G-ALYP and G-ALYY, HMSO, London, 1955",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "science-why-things-break-2",
@@ -215864,7 +217146,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Does Pressure Melt Ice?” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=gM3zP72-rJE",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-xenon-blind-control",
@@ -215906,7 +217189,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ricostruzione del disastro di Chernobyl, come e perché si è arrivati all'esplosione del reattore 4” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=4G-cqJy_6_o&t=408s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-yoyo-string-binding",
@@ -215948,7 +217232,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Stringless Yo-Yo!” (YouTube, 2016)",
    "reference": "https://www.youtube.com/watch?v=-i0InwW0V9k&t=82s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "science-zero-g-smoke",
@@ -215991,7 +217276,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=285s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "science-zero-g-thrust",
@@ -216034,7 +217320,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Fire in ZERO-G!!” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=xdJwG_9kF8s&t=57s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "thinking-d5",
@@ -216400,7 +217687,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=TSsregL8H2o&t=465s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-asteroid-risk-1",
@@ -216555,7 +217843,8 @@ const String kEmbeddedBank = r'''
    "source": "Popova et al., Science, 2013",
    "source_kind": "paper",
    "reference": "doi:10.1126/science.1242642",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-asteroid-risk-3",
@@ -216634,7 +217923,8 @@ const String kEmbeddedBank = r'''
    "source": "Kaler, The Ever-Changing Sky, 1996",
    "source_kind": "book",
    "reference": "Kaler, The Ever-Changing Sky: A Guide to the Celestial Sphere, Cambridge University Press, 1996, https://openlibrary.org/works/OL3343041W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-astrology-or-astronomy-2",
@@ -216677,7 +217967,8 @@ const String kEmbeddedBank = r'''
    "source": "Carlson, Nature, 1985",
    "source_kind": "paper",
    "reference": "doi:10.1038/318419a0",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-astrology-or-astronomy-3",
@@ -216713,7 +218004,8 @@ const String kEmbeddedBank = r'''
    "source": "Forer, Journal of Abnormal and Social Psychology, 1949",
    "source_kind": "paper",
    "reference": "Forer, The fallacy of personal validation, Journal of Abnormal and Social Psychology, 1949",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-astrology-or-astronomy-4",
@@ -216773,7 +218065,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA Planetary Fact Sheet; Kepler, 1596",
    "source_kind": "institution",
    "reference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/ (sidereal periods: Jupiter 4,332.59 days, Saturn 10,759.22 days); Kepler, Mysterium Cosmographicum, 1596, great-conjunction trigon figure",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "disabled": true
   },
   {
    "id": "space-before-the-big-bang-1",
@@ -217133,7 +218426,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=SAQ-iIJkLzA&t=144s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "pick": 2
   },
   {
    "id": "space-book-a-brief-history-of-time-1",
@@ -217660,7 +218954,8 @@ const String kEmbeddedBank = r'''
    "source": "Clark, Visual Astronomy of the Deep Sky, 1990",
    "source_kind": "book",
    "reference": "Clark, Visual Astronomy of the Deep Sky, Cambridge University Press and Sky Publishing, 1990, https://openlibrary.org/works/OL4622207W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-colours-of-stars-3",
@@ -217803,7 +219098,8 @@ const String kEmbeddedBank = r'''
    "source": "Wyszecki & Stiles, Color Science, 1982",
    "source_kind": "book",
    "reference": "Wyszecki & Stiles, Color Science: Concepts and Methods, Quantitative Data and Formulae, 2nd ed., Wiley, 1982, https://openlibrary.org/works/OL5897216W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-colours-of-stars-7",
@@ -218013,7 +219309,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What it’s like to watch a Total Solar Eclipse” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=G10m2ZZRH4U",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-cosmic-background-1",
@@ -218072,7 +219369,8 @@ const String kEmbeddedBank = r'''
    "source": "McKellar, 1941; Alpher & Herman, Nature, 1948",
    "source_kind": "paper",
    "reference": "McKellar, Molecular Lines from the Lowest States of Diatomic Molecules Composed of Atoms Probably Present in Interstellar Space, Publications of the Dominion Astrophysical Observatory 7, 251, 1941",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "space-cosmic-background-2",
@@ -218193,7 +219491,8 @@ const String kEmbeddedBank = r'''
    "source": "Bennett et al., ApJ Supplement, 2011",
    "source_kind": "paper",
    "reference": "Bennett et al., Seven-Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Are There Cosmic Microwave Background Anomalies?, The Astrophysical Journal Supplement Series 192, 17, 2011, doi:10.1088/0067-0049/192/2/17",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-cosmic-background-5",
@@ -218331,9 +219630,6 @@ const String kEmbeddedBank = r'''
    "shelf_life": "evergreen",
    "mature": false,
    "language": "en",
-   "builds_on": [
-    "space-cosmic-background-1"
-   ],
    "figure": "none",
    "source": "Srianand, Petitjean & Ledoux, Nature, 2000",
    "source_kind": "paper",
@@ -218458,7 +219754,8 @@ const String kEmbeddedBank = r'''
    "source": "Dodelson & Schmidt, Modern Cosmology, 2020",
    "source_kind": "book",
    "reference": "Dodelson & Schmidt, Modern Cosmology, 2nd ed., Academic Press, 2020, https://openlibrary.org/works/OL5968057W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-cost-of-space-1",
@@ -219414,7 +220711,8 @@ const String kEmbeddedBank = r'''
    "source": "Stockman, Monroe & Cordner, Physics Today, 2019",
    "source_kind": "paper",
    "reference": "Stockman, Monroe & Cordner, Venus is not Earth's closest neighbor, Physics Today, 2019",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-distances-3",
@@ -219477,7 +220775,8 @@ const String kEmbeddedBank = r'''
    "source": "SwRI, Lucy mission, Main Belt density",
    "source_kind": "institution",
    "reference": "Southwest Research Institute, Lucy mission, The Density of the Asteroid Belt (average distance between objects about 965,600 km): https://lucy.swri.edu/MainBeltDensity.html",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "space-dzhanibekov-flip",
@@ -219521,7 +220820,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=SAQ-iIJkLzA&t=260s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-earth-from-above-1",
@@ -219672,7 +220972,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa succederebbe se la terra entrasse in un buco nero?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=DZJ1sHAvsu8&t=197s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "pick": 1
   },
   {
    "id": "space-elastic-resistance",
@@ -219715,7 +221016,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Drinking in ZERO-G! (and other challenges of a trip to Mars)” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=SAQ-iIJkLzA&t=114s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-entropy-then-now",
@@ -219766,7 +221068,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Misunderstood Concept in Physics” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=DxL2HoqLbyA",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-event-horizons-1",
@@ -220187,7 +221490,8 @@ const String kEmbeddedBank = r'''
    "source": "Tanaka et al., Nature, 1995",
    "source_kind": "paper",
    "reference": "Tanaka et al., Gravitationally redshifted emission implying an accretion disk and massive black hole in the active galaxy MCG-6-30-15, Nature, 1995, doi:10.1038/375659a0",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-event-horizons-10",
@@ -220568,7 +221872,8 @@ const String kEmbeddedBank = r'''
    "source": "Lewis & Brewer, Nature Astronomy, 2023",
    "source_kind": "paper",
    "reference": "Lewis & Brewer, Detection of the cosmological time dilation of high-redshift quasars, Nature Astronomy 7, 1265, 2023, doi:10.1038/s41550-023-02029-2",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-expansion-7",
@@ -220649,7 +221954,8 @@ const String kEmbeddedBank = r'''
    "source": "Ryden, Introduction to Cosmology, 2017",
    "source_kind": "book",
    "reference": "Ryden, Introduction to Cosmology, 2nd ed., Cambridge University Press, 2017, https://openlibrary.org/works/OL8446280W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-expansion-9",
@@ -220989,7 +222295,8 @@ const String kEmbeddedBank = r'''
    "source": "Wright, Kanodia & Lubar, Astronomical Journal, 2018",
    "source_kind": "paper",
    "reference": "Wright, Kanodia & Lubar, How Much SETI Has Been Done? Finding Needles in the n-dimensional Cosmic Haystack, Astronomical Journal, 2018, doi:10.3847/1538-3881/aae099",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-fermi-paradox-3",
@@ -221071,7 +222378,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=TSsregL8H2o&t=438s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-flash-then-silence",
@@ -221115,7 +222423,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=4Wrc4fHSCpw",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-four-copies",
@@ -221158,7 +222467,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Do we know how magnets work yet?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=XKSjCOKDtpk",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-frozen-horizon-light",
@@ -221201,7 +222511,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6akmv1bsz1M&t=54s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "space-frozen-horizon-light-2",
@@ -221244,7 +222555,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6akmv1bsz1M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-fuel-chemistry-1",
@@ -221899,7 +223211,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sai come funziona il GPS? FIGO! NON LO SAPEVO!” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=ac5iJvjd2pI&t=264s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-graphene-space-elevator",
@@ -221985,7 +223298,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come potremmo sopravvivere se il Sole scomparisse: gli scenari di una Terra senza luce” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=WEyRS1_p2PA&t=126s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-hawking-radiation-1",
@@ -222028,7 +223342,8 @@ const String kEmbeddedBank = r'''
    "source": "Hawking, Communications in Mathematical Physics, 1975",
    "source_kind": "paper",
    "reference": "Hawking, Particle Creation by Black Holes, Communications in Mathematical Physics, 1975, doi:10.1007/bf02345020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-hawking-radiation-2",
@@ -222184,7 +223499,8 @@ const String kEmbeddedBank = r'''
    "source": "Dardashti, Thébault & Winsberg, BJPS, 2017",
    "source_kind": "paper",
    "reference": "Dardashti, Thébault & Winsberg, Confirmation via Analogue Simulation: What Dumb Holes Could Tell Us about Gravity, British Journal for the Philosophy of Science, 2017, doi:10.1093/bjps/axv010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-hawking-radiation-6",
@@ -222473,7 +223789,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Far Away is the Moon? (The Scale of the Universe)” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=Bz9D6xba9Og",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-lagrange-hilltops",
@@ -222623,7 +223940,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA, Apollo 17 Mission Report, 1973",
    "source_kind": "institution",
    "reference": "NASA Manned Spacecraft Center, Apollo 17 Mission Report, 1973",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-landing-sites-4",
@@ -223405,7 +224723,8 @@ const String kEmbeddedBank = r'''
    "source": "Greenberg, Europa: The Ocean Moon, 2005",
    "source_kind": "book",
    "reference": "Greenberg, Europa: The Ocean Moon: Search for an Alien Biosphere, Springer, 2005, https://openlibrary.org/works/OL464119W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "space-light-years-1",
@@ -223445,7 +224764,8 @@ const String kEmbeddedBank = r'''
    "source": "ESA Hipparcos Catalogue, 1997",
    "source_kind": "reference_work",
    "reference": "ESA, The Hipparcos and Tycho Catalogues, ESA SP-1200, 1997",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-light-years-2",
@@ -223985,7 +225305,8 @@ const String kEmbeddedBank = r'''
    "source": "Thorpe, Fize & Marlot, Nature, 1996",
    "source_kind": "paper",
    "reference": "doi:10.1038/381520a0",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-looking-back-in-time-2",
@@ -224562,10 +225883,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Rotton & Kelly, Psychological Bulletin, 1985",
-   "source_kind": "paper",
-   "reference": "Rotton & Kelly, Much ado about the full moon: a meta-analysis of lunar-lunacy research, Psychological Bulletin 97:286–306, 1985, doi:10.1037/0033-2909.97.2.286",
-   "written": "2026-10-03",
    "scene": {
     "type": "sample",
     "dots": "Simulated bad nights",
@@ -224586,7 +225903,12 @@ const String kEmbeddedBank = r'''
      "Ten years: 10.1%, next to 3 in 29.5. No moon effect is built in."
     ],
     "max": 0.4
-   }
+   },
+   "source": "Rotton & Kelly, Psychological Bulletin, 1985",
+   "source_kind": "paper",
+   "reference": "Rotton & Kelly, Much ado about the full moon: a meta-analysis of lunar-lunacy research, Psychological Bulletin 97:286–306, 1985, doi:10.1037/0033-2909.97.2.286",
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-moon-dust-1",
@@ -225239,7 +226561,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=FeVJxB41oNY&t=77s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "space-moon-landing-doubts-1",
@@ -225275,7 +226598,8 @@ const String kEmbeddedBank = r'''
    "source": "Grimes, PLOS ONE, 2016",
    "source_kind": "paper",
    "reference": "doi:10.1371/journal.pone.0147905",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-moon-landing-doubts-2",
@@ -225356,7 +226680,8 @@ const String kEmbeddedBank = r'''
    "source": "Hecht, Optics, 2017",
    "source_kind": "book",
    "reference": "Hecht, Optics, 5th edition, Pearson, 2017, https://openlibrary.org/works/OL29783W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "space-multiverse-1",
@@ -225512,7 +226837,8 @@ const String kEmbeddedBank = r'''
    "source": "Thorne, Black Holes and Time Warps, 1994",
    "source_kind": "book",
    "reference": "Thorne, Black Holes and Time Warps: Einstein's Outrageous Legacy, W. W. Norton, 1994, https://openlibrary.org/works/OL3902081W",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-myths-about-them-2",
@@ -225674,7 +227000,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA Earth fact sheet; U.S. Naval Observatory",
    "source_kind": "institution",
    "reference": "NASA Goddard Space Flight Center, Earth Fact Sheet (perihelion 147.10, aphelion 152.10 million km, eccentricity 0.0167); U.S. Naval Observatory, Earth's Seasons and Apsides (perihelion 2 to 5 January, aphelion 3 to 6 July)",
-   "written": "2026-10-19"
+   "written": "2026-10-19",
+   "pick": 1
   },
   {
    "id": "space-no-water-phases",
@@ -225717,7 +227044,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa si mangia su Artemis II, la navicella spaziale che sta facendo il giro attorno alla luna?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=W7hfmLtz_As&t=62s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-odds-of-life-1",
@@ -225835,7 +227163,8 @@ const String kEmbeddedBank = r'''
    "source": "Petigura, Howard & Marcy, PNAS, 2013",
    "source_kind": "paper",
    "reference": "doi:10.1073/pnas.1319909110",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "space-penrose-two-universes",
@@ -225877,7 +227206,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “White holes and wormholes are probably real. Here's why.” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=6akmv1bsz1M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-perseverance-1",
@@ -226002,7 +227332,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA JPL, MOXIE mission results, 2023",
    "source_kind": "institution",
    "reference": "NASA Jet Propulsion Laboratory, NASA's Oxygen-Generating Experiment MOXIE Completes Mars Mission, 2023",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-perseverance-4",
@@ -226308,7 +227639,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=yoTTJ9BJYIM&t=102s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-red-moon-eclipse",
@@ -226351,7 +227683,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Eclissi lunare: la spiegazione semplice per capire come avviene” (YouTube, 2018)",
    "reference": "https://www.youtube.com/watch?v=Uba7HtQ3MiM&t=105s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "space-reusable-boosters-1",
@@ -226385,7 +227718,8 @@ const String kEmbeddedBank = r'''
    "source": "Blackmore, The Bridge, 2016",
    "source_kind": "institution",
    "reference": "Blackmore, Autonomous Precision Landing of Space Rockets, The Bridge 46(4), National Academy of Engineering, 2016",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-reusable-boosters-2",
@@ -226419,7 +227753,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA, press release, 1 May 2020",
    "source_kind": "institution",
    "reference": "NASA, NASA Commits to Future Artemis Missions With More SLS Rocket Engines, press release, 1 May 2020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-reusable-boosters-3",
@@ -226800,7 +228135,8 @@ const String kEmbeddedBank = r'''
    "source": "Clarke, Wireless World, 1945",
    "source_kind": "paper",
    "reference": "Clarke, Extra-Terrestrial Relays: Can Rocket Stations Give World-wide Radio Coverage?, Wireless World, 1945",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-satellites-2",
@@ -226925,7 +228261,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=FUHkTs-Ipfg&t=691s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "space-signals-1",
@@ -227160,7 +228497,8 @@ const String kEmbeddedBank = r'''
    "source": "NASA Sun Fact Sheet",
    "source_kind": "reference_work",
    "reference": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-sizes-2",
@@ -227199,7 +228537,8 @@ const String kEmbeddedBank = r'''
    "source": "Geoscience Australia, Area of Australia",
    "source_kind": "institution",
    "reference": "https://www.ga.gov.au/scientific-topics/national-location-information/dimensions/area-of-australia-states-and-territories",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-sizes-3",
@@ -227236,7 +228575,8 @@ const String kEmbeddedBank = r'''
    "source": "Lineweaver & Norman, The Potato Radius, 2010",
    "source_kind": "paper",
    "reference": "Lineweaver & Norman, The Potato Radius: a Lower Minimum Size for Dwarf Planets, arXiv:1004.1091, 2010",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-solar-day-spin",
@@ -227279,7 +228619,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=FUHkTs-Ipfg&t=744s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-space-junk-1",
@@ -227444,7 +228785,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa si mangia su Artemis II, la navicella spaziale che sta facendo il giro attorno alla luna?” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=W7hfmLtz_As&t=71s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-spin-magnetic-shield",
@@ -227487,7 +228829,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=479s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-spinoffs-1",
@@ -227526,7 +228869,8 @@ const String kEmbeddedBank = r'''
    "source": "Science History Institute, Roy J. Plunkett",
    "source_kind": "institution",
    "reference": "https://www.sciencehistory.org/education/scientific-biographies/roy-j-plunkett/",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-spinoffs-2",
@@ -227744,10 +229088,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "timeline",
-   "source": "Hirata et al., PRL, 1987",
-   "source_kind": "paper",
-   "reference": "doi:10.1103/PhysRevLett.58.1490",
-   "written": "2026-10-06",
    "scene": {
     "type": "hold",
     "what": "Neutrino burst at Kamiokande",
@@ -227758,7 +229098,12 @@ const String kEmbeddedBank = r'''
       "seconds": 5.6
      }
     ]
-   }
+   },
+   "source": "Hirata et al., PRL, 1987",
+   "source_kind": "paper",
+   "reference": "doi:10.1103/PhysRevLett.58.1490",
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "space-star-death-4",
@@ -228149,7 +229494,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “These are the asteroids to worry about” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=4Wrc4fHSCpw",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "space-supermassive-ones-1",
@@ -228458,7 +229804,8 @@ const String kEmbeddedBank = r'''
    "source": "Kormendy & Ho, Annual Reviews, 2013",
    "source_kind": "paper",
    "reference": "Kormendy & Ho, Coevolution (Or Not) of Supermassive Black Holes and Host Galaxies, Annual Review of Astronomy and Astrophysics, 2013, doi:10.1146/annurev-astro-082708-101811",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "space-supermassive-ones-6",
@@ -228611,7 +229958,8 @@ const String kEmbeddedBank = r'''
    "source": "Bogdán et al., Nature Astronomy, 2024",
    "source_kind": "paper",
    "reference": "Bogdán et al., Evidence for heavy-seed origin of early supermassive black holes from a z≈10 X-ray quasar, Nature Astronomy, 2024, doi:10.1038/s41550-023-02111-9",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-supermassive-ones-10",
@@ -228805,7 +230153,8 @@ const String kEmbeddedBank = r'''
    "source": "Cartwright, Tides: A Scientific History, 1999",
    "source_kind": "book",
    "reference": "Cartwright, Tides: A Scientific History, Cambridge University Press, 1999, https://openlibrary.org/works/OL1811740W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-tides-2",
@@ -229131,7 +230480,8 @@ const String kEmbeddedBank = r'''
    "source": "Wells, Nature, 1963",
    "source_kind": "paper",
    "reference": "Wells, Coral growth and geochronometry, Nature, 1963, doi:10.1038/197948a0",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "space-tides-10",
@@ -229220,7 +230570,8 @@ const String kEmbeddedBank = r'''
    "source": "NOAA, How much water is in the ocean",
    "source_kind": "institution",
    "reference": "https://oceanservice.noaa.gov/facts/oceanwater.html",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "disabled": true
   },
   {
    "id": "space-tiny-and-huge-2",
@@ -229256,7 +230607,8 @@ const String kEmbeddedBank = r'''
    "source": "Dyson & Lenard, Journal of Mathematical Physics, 1967",
    "source_kind": "paper",
    "reference": "Dyson & Lenard, Stability of Matter. I, Journal of Mathematical Physics, 1967",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-tiny-and-huge-3",
@@ -229331,7 +230683,8 @@ const String kEmbeddedBank = r'''
    "source": "ITU, Facts and Figures, 2023",
    "source_kind": "statistics",
    "reference": "International Telecommunication Union, Measuring digital development: Facts and Figures, 2023",
-   "written": "2026-10-03"
+   "written": "2026-10-03",
+   "pick": 2
   },
   {
    "id": "space-ufo-claims-2",
@@ -229453,7 +230806,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “L’uomo è mai stato sulla Luna? Sì, ecco cosa dice la scienza in merito alle teorie negazioniste” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=FeVJxB41oNY&t=338s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "space-water-on-mars-1",
@@ -229484,10 +230838,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Haberle et al., 2001; US Standard Atmosphere",
-   "source_kind": "paper",
-   "reference": "Haberle, McKay, Schaeffer et al., On the possibility of liquid water on present-day Mars, Journal of Geophysical Research: Planets 106(E10), 2001; U.S. Standard Atmosphere, 1976, NOAA, NASA and US Air Force, doi:10.1029/2000je001360",
-   "written": "2026-09-26",
    "scene": {
     "type": "slider",
     "control": "Height above sea level",
@@ -229596,7 +230946,12 @@ const String kEmbeddedBank = r'''
       "text": "About 34 km, air as thin as Mars's: liquid only between 0 and 1 °C."
      }
     ]
-   }
+   },
+   "source": "Haberle et al., 2001; US Standard Atmosphere",
+   "source_kind": "paper",
+   "reference": "Haberle, McKay, Schaeffer et al., On the possibility of liquid water on present-day Mars, Journal of Geophysical Research: Planets 106(E10), 2001; U.S. Standard Atmosphere, 1976, NOAA, NASA and US Air Force, doi:10.1029/2000je001360",
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "space-water-on-mars-2",
@@ -230779,7 +232134,8 @@ const String kEmbeddedBank = r'''
    "source": "Klaassen & Magnus, Analyzing Wimbledon, 2014",
    "source_kind": "arithmetic",
    "reference": "Franc Klaassen & Jan R. Magnus, Analyzing Wimbledon: The Power of Statistics, Oxford University Press, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-analytics-3",
@@ -230908,7 +232264,8 @@ const String kEmbeddedBank = r'''
    "source_kind": "paper",
    "reference": "doi:10.1038/420141a",
    "written": "2026-09-26",
-   "checked": "2026-12-03"
+   "checked": "2026-12-03",
+   "pick": 2
   },
   {
    "id": "sport-ancient-3",
@@ -231501,7 +232858,8 @@ const String kEmbeddedBank = r'''
    "source": "Mehta, Sports Engineering, 2005",
    "source_kind": "paper",
    "reference": "Mehta, An overview of cricket ball swing, Sports Engineering, 2005, doi:10.1007/bf02844161",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-balls-3",
@@ -231575,7 +232933,8 @@ const String kEmbeddedBank = r'''
    "source": "CBS Sports, golf ball rollback, 2023",
    "source_kind": "news_archive",
    "reference": "https://www.cbssports.com/golf/news/usga-r-a-announce-universal-golf-ball-rollback-to-limit-distance-with-implementation-set-for-2028",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-balls-5",
@@ -231724,7 +233083,8 @@ const String kEmbeddedBank = r'''
    "source": "Adair, The Physics of Baseball",
    "source_kind": "book",
    "reference": "Adair, The Physics of Baseball, 3rd edition, HarperCollins, 2002, https://openlibrary.org/works/OL3592439W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "sport-balls-9",
@@ -231849,7 +233209,8 @@ const String kEmbeddedBank = r'''
    "source": "Sauer, Journal of Economic Literature, 1998",
    "source_kind": "arithmetic",
    "reference": "Raymond D. Sauer, The Economics of Wagering Markets, Journal of Economic Literature, 1998",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-betting-odds-2",
@@ -232869,7 +234230,8 @@ const String kEmbeddedBank = r'''
    "source": "ter Weel, De Economist, 2011",
    "source_kind": "paper",
    "reference": "ter Weel, Does Manager Turnover Improve Firm Performance? Evidence from Dutch Soccer, 1986–2004, De Economist, 2011, doi:10.1007/s10645-010-9157-y",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-coaching-2",
@@ -232943,7 +234305,8 @@ const String kEmbeddedBank = r'''
    "source": "Wilson, The Anatomy of England, 2010",
    "source_kind": "book",
    "reference": "Wilson, The Anatomy of England: A History in Ten Matches, Orion, 2010, https://openlibrary.org/works/OL20440063W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-coaching-4",
@@ -233130,7 +234493,8 @@ const String kEmbeddedBank = r'''
    "source": "Asness & Brown, Pulling the Goalie, 2018",
    "source_kind": "paper",
    "reference": "Asness & Brown, Pulling the Goalie: Hockey and Investment Implications, AQR Capital Management working paper, 2018, doi:10.2139/ssrn.3132563",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-coaching-9",
@@ -233247,7 +234611,8 @@ const String kEmbeddedBank = r'''
    "source": "Diaconis, Holmes & Montgomery, SIAM Review, 2007",
    "source_kind": "paper",
    "reference": "Persi Diaconis, Susan Holmes & Richard Montgomery, Dynamical Bias in the Coin Toss, SIAM Review, 2007, doi:10.1137/s0036144504446436",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-coin-tosses-2",
@@ -233281,10 +234646,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "ESPN, NFL owners pass playoff OT rules, 2010",
-   "source_kind": "news_archive",
-   "reference": "https://www.espn.com/nfl/news/story?id=5022064",
-   "written": "2026-09-26",
    "scene": {
     "type": "sample",
     "dots": "Simulated overtimes",
@@ -233313,7 +234674,12 @@ const String kEmbeddedBank = r'''
      "445 games, as many as the real record: 48% against 64.4%. Now it shows.",
      "Ten times the record: 47.5% against 60%. Built in: 46.8% and 59.8%."
     ]
-   }
+   },
+   "source": "ESPN, NFL owners pass playoff OT rules, 2010",
+   "source_kind": "news_archive",
+   "reference": "https://www.espn.com/nfl/news/story?id=5022064",
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-coin-tosses-3",
@@ -233344,10 +234710,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "von Neumann, random digits, 1951",
-   "source_kind": "paper",
-   "reference": "John von Neumann, Various techniques used in connection with random digits, National Bureau of Standards Applied Mathematics Series 12, 1951",
-   "written": "2026-09-26",
    "scene": {
     "type": "slider",
     "control": "How often the coin lands heads",
@@ -233429,7 +234791,12 @@ const String kEmbeddedBank = r'''
       "text": "95% heads: about 21 tosses. Patience buys back a fair result."
      }
     ]
-   }
+   },
+   "source": "von Neumann, random digits, 1951",
+   "source_kind": "paper",
+   "reference": "John von Neumann, Various techniques used in connection with random digits, National Bureau of Standards Applied Mathematics Series 12, 1951",
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-coin-tosses-4",
@@ -233644,7 +235011,8 @@ const String kEmbeddedBank = r'''
    "source": "Duggan & Levitt, American Economic Review, 2002",
    "source_kind": "paper",
    "reference": "Mark Duggan & Steven D. Levitt, Winning Isn't Everything: Corruption in Sumo Wrestling, American Economic Review, 2002, doi:10.1257/000282802762024665",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-corruption-2",
@@ -234016,7 +235384,8 @@ const String kEmbeddedBank = r'''
    "source": "Beedie et al., Med Sci Sports Exerc, 2006",
    "source_kind": "paper",
    "reference": "Beedie, Stuart, Coleman & Foad, Placebo effects of caffeine on cycling performance, Medicine & Science in Sports & Exercise, 2006, doi:10.1249/01.mss.0000233805.56315.a9",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "sport-diet-9",
@@ -234173,7 +235542,8 @@ const String kEmbeddedBank = r'''
    "source": "Almond et al., NEJM, 2005",
    "source_kind": "paper",
    "reference": "Almond et al., Hyponatremia among runners in the Boston Marathon, New England Journal of Medicine 352:1550-1556, 2005, doi:10.1056/NEJMoa043901",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "sport-doping-1",
@@ -234767,7 +236137,8 @@ const String kEmbeddedBank = r'''
    "source": "Studd, Herbert Chapman, Football Emperor, 1981",
    "source_kind": "book",
    "reference": "Studd, Herbert Chapman, Football Emperor: A Study in the Origins of Modern Soccer, Peter Owen, 1981, https://openlibrary.org/works/OL6165348W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-formations-3",
@@ -234801,7 +236172,8 @@ const String kEmbeddedBank = r'''
    "source": "Wilson, Inverting the Pyramid, 2008",
    "source_kind": "book",
    "reference": "Wilson, Inverting the Pyramid: The History of Football Tactics, Orion, 2008, https://openlibrary.org/works/OL19953961W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-formations-4",
@@ -235308,7 +236680,8 @@ const String kEmbeddedBank = r'''
    "source": "Oliver, Basketball on Paper, 2004",
    "source_kind": "book",
    "reference": "Oliver, Basketball on Paper: Rules and Tools for Performance Analysis, Potomac Books, 2004, https://openlibrary.org/works/OL8923828W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-fouls-7",
@@ -235342,7 +236715,8 @@ const String kEmbeddedBank = r'''
    "source": "IFAB, Laws of the Game 2021/22",
    "source_kind": "primary_document",
    "reference": "International Football Association Board, Laws of the Game 2021/22, Law 12 Fouls and Misconduct, Handling the ball",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-fouls-8",
@@ -236304,7 +237678,8 @@ const String kEmbeddedBank = r'''
    "source": "Gilovich et al., 1985; Miller & Sanjurjo, 2018",
    "source_kind": "paper",
    "reference": "Gilovich, Vallone & Tversky, The hot hand in basketball: On the misperception of random sequences, Cognitive Psychology 17 (1985); Miller & Sanjurjo, Surprised by the hot hand fallacy?, Econometrica 86 (2018), doi:10.1016/0010-0285(85)90010-6",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "sport-hot-hand-3",
@@ -236381,7 +237756,8 @@ const String kEmbeddedBank = r'''
    "source": "UK Sport, Rio 2016 investment",
    "source_kind": "institution",
    "reference": "UK Sport, Annual Report and Accounts 2016–17, UK Sport, 2017",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-is-it-worth-it-2",
@@ -236743,7 +238119,8 @@ const String kEmbeddedBank = r'''
    "source": "IAAF & AIMS, Road Race Courses, 2004",
    "source_kind": "standard",
    "reference": "IAAF & AIMS, The Measurement of Road Race Courses, 2nd edition, 2004",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "sport-marathon-5",
@@ -236979,7 +238356,8 @@ const String kEmbeddedBank = r'''
    "source": "Allen et al., Management Science, 2017",
    "source_kind": "paper",
    "reference": "Allen, Dechow, Pope & Wu, Reference-dependent preferences: evidence from marathon runners, Management Science, 2017, doi:10.1287/mnsc.2015.2417",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "sport-marathon-11",
@@ -237085,7 +238463,8 @@ const String kEmbeddedBank = r'''
    "source": "IOC, Jim Thorpe decision, 2022",
    "source_kind": "institution",
    "reference": "International Olympic Committee, Jim Thorpe to be displayed as sole Olympic champion of 1912 pentathlon and decathlon, press release, 15 July 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-modern-2",
@@ -237278,7 +238657,8 @@ const String kEmbeddedBank = r'''
    "source": "Official Report, London 1908",
    "source_kind": "primary_document",
    "reference": "Cook, The Fourth Olympiad: Being the Official Report of the Olympic Games of 1908, British Olympic Association, 1908",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-modern-7",
@@ -237660,7 +239040,8 @@ const String kEmbeddedBank = r'''
    "source": "Lewis, Moneyball, 2003",
    "source_kind": "book",
    "reference": "Michael Lewis, Moneyball: The Art of Winning an Unfair Game, W. W. Norton, 2003, https://openlibrary.org/works/OL7944813W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-moneyball-3",
@@ -237929,7 +239310,8 @@ const String kEmbeddedBank = r'''
    "source": "Helsen et al., Journal of Sports Sciences, 2006",
    "source_kind": "paper",
    "reference": "Helsen, Gilis & Weston, Errors in judging offside in association football: test of the optical error versus the perceptual flash-lag hypothesis, Journal of Sports Sciences, 2006, doi:10.1080/02640410500298065",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-offside-4",
@@ -238404,7 +239786,8 @@ const String kEmbeddedBank = r'''
    "source": "Trainor, StatsBomb, 2014",
    "source_kind": "company",
    "reference": "Colin Trainor, Passes Allowed per Defensive Action (PPDA), StatsBomb, 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-pressure-2",
@@ -238445,7 +239828,8 @@ const String kEmbeddedBank = r'''
    "source": "Pope & Schweitzer, American Economic Review, 2011",
    "source_kind": "paper",
    "reference": "Devin G. Pope & Maurice E. Schweitzer, Is Tiger Woods Loss Averse? Persistent Bias in the Face of Experience, Competition, and High Stakes, American Economic Review, 2011, doi:10.1257/aer.101.1.129",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-pressure-3",
@@ -238519,7 +239903,8 @@ const String kEmbeddedBank = r'''
    "source": "Cheung, Hume & Maxwell, Sports Medicine, 2003",
    "source_kind": "paper",
    "reference": "Cheung, Hume & Maxwell, Delayed onset muscle soreness: treatment strategies and performance factors, Sports Medicine, 2003, doi:10.2165/00007256-200333020-00005",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-recovery-2",
@@ -238591,7 +239976,8 @@ const String kEmbeddedBank = r'''
    "source": "Roberts et al., Journal of Physiology, 2015",
    "source_kind": "paper",
    "reference": "Roberts et al., Post-exercise cold water immersion attenuates acute anabolic signalling and long-term adaptations in muscle to strength training, Journal of Physiology, 2015, doi:10.1113/jp270570",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-recovery-4",
@@ -238672,7 +240058,8 @@ const String kEmbeddedBank = r'''
    "source": "Connolly, Sayers & McHugh, 2003",
    "source_kind": "paper",
    "reference": "Connolly, Sayers & McHugh, Treatment and prevention of delayed onset muscle soreness, Journal of Strength and Conditioning Research, 2003, doi:10.1519/00124278-200302000-00030",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-recovery-6",
@@ -239135,7 +240522,8 @@ const String kEmbeddedBank = r'''
    "source": "MacDougall et al., Can J Appl Physiol, 1995",
    "source_kind": "paper",
    "reference": "MacDougall et al., The time course for elevated muscle protein synthesis following heavy resistance exercise, Canadian Journal of Applied Physiology, 1995, doi:10.1139/h95-038",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-rest-days-2",
@@ -239427,7 +240815,8 @@ const String kEmbeddedBank = r'''
    "source": "Naismith Basketball Hall of Fame, Danny Biasone",
    "source_kind": "institution",
    "reference": "Naismith Memorial Basketball Hall of Fame, Danny Biasone, contributor, enshrined 2000",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-rule-changes-3",
@@ -239980,7 +241369,8 @@ const String kEmbeddedBank = r'''
    "source": "IAAF Scoring Tables for Combined Events",
    "source_kind": "standard",
    "reference": "International Association of Athletics Federations, Scoring Tables for Combined Events, 2001",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-scoring-8",
@@ -240154,7 +241544,8 @@ const String kEmbeddedBank = r'''
    "source": "Bar-Eli et al., J Economic Psychology, 2007",
    "source_kind": "paper",
    "reference": "Bar-Eli, Azar, Ritov, Keidar-Levin & Schein, Action bias among elite soccer goalkeepers: The case of penalty kicks, Journal of Economic Psychology, 2007, doi:10.1016/j.joep.2006.12.001",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-set-pieces-2",
@@ -240302,7 +241693,8 @@ const String kEmbeddedBank = r'''
    "source": "IFAB, Laws of the Game 2019/20",
    "source_kind": "standard",
    "reference": "The International Football Association Board, Laws of the Game 2019/20, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-set-pieces-5",
@@ -240416,7 +241808,8 @@ const String kEmbeddedBank = r'''
    "source": "Anderson & Sally, The Numbers Game",
    "source_kind": "book",
    "reference": "Anderson & Sally, The Numbers Game: Why Everything You Know About Football Is Wrong, Viking, 2013, https://openlibrary.org/works/OL16811205W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-set-pieces-8",
@@ -241075,10 +242468,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "none",
-   "source": "Hymans, IAAF World Records, 2015",
-   "source_kind": "statistics",
-   "reference": "Hymans & Matrahazi, Progression of IAAF World Records, 2015 Edition, IAAF, 2015; Track & Field News, Remember Hand Timing, trackandfieldnews.com",
-   "written": "2026-10-06",
    "scene": {
     "type": "hold",
     "what": "What a hand-timed 100 m gains",
@@ -241090,7 +242479,12 @@ const String kEmbeddedBank = r'''
       "seconds": 0.13
      }
     ]
-   }
+   },
+   "source": "Hymans, IAAF World Records, 2015",
+   "source_kind": "statistics",
+   "reference": "Hymans & Matrahazi, Progression of IAAF World Records, 2015 Edition, IAAF, 2015; Track & Field News, Remember Hand Timing, trackandfieldnews.com",
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "sport-sprint-5",
@@ -241240,7 +242634,8 @@ const String kEmbeddedBank = r'''
    "source": "World Athletics Technical Rules, TR 19",
    "source_kind": "standard",
    "reference": "World Athletics, Competition and Technical Rules, 2024 edition, TR 19 Timing and Photo Finish",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-sprint-9",
@@ -241461,7 +242856,8 @@ const String kEmbeddedBank = r'''
    "source": "Schilling, College Mathematics Journal, 1990",
    "source_kind": "paper",
    "reference": "Mark F. Schilling, The Longest Run of Heads, The College Mathematics Journal, 1990, doi:10.1080/07468342.1990.11973306",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-streaks-3",
@@ -241670,7 +243066,8 @@ const String kEmbeddedBank = r'''
    "source": "Baltimore Sun, 2018",
    "source_kind": "news_archive",
    "reference": "https://www.baltimoresun.com/sports/olympics/bs-bz-under-armour-speedskating-20180130-story.html",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-suits-5",
@@ -242126,7 +243523,8 @@ const String kEmbeddedBank = r'''
    "source": "SwimSwam, relay start rules explained",
    "source_kind": "news_archive",
    "reference": "https://swimswam.com/why-was-australias-0-03-relay-start-not-a-dq-a-rules-deep-dive/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "sport-swimming-7",
@@ -242446,7 +243844,8 @@ const String kEmbeddedBank = r'''
    "source": "Boardman, Triumphs and Turbulence, 2016",
    "source_kind": "book",
    "reference": "Chris Boardman, Triumphs and Turbulence: My Autobiography, Ebury Press, 2016, https://openlibrary.org/works/OL21142936W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-tech-doping-2",
@@ -242600,7 +243999,8 @@ const String kEmbeddedBank = r'''
    "source": "Pham & Taylor, Pers Soc Psychol Bull, 1999",
    "source_kind": "paper",
    "reference": "Lien B. Pham & Shelley E. Taylor, From thought to action: effects of process- versus outcome-based mental simulations on performance, Personality and Social Psychology Bulletin, 1999, doi:10.1177/0146167299025002010",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "sport-visualisation-3",
@@ -242747,7 +244147,8 @@ const String kEmbeddedBank = r'''
    "source": "IAAF, Progression of World Records, 2015",
    "source_kind": "reference_work",
    "reference": "IAAF, Progression of IAAF World Records, 2015 edition, IAAF, 2015",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "sport-why-records-fall-3",
@@ -242887,7 +244288,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "US Geological Survey, helium commodity summaries",
    "source_kind": "statistics",
-   "reference": "US Geological Survey, Mineral Commodity Summaries: Helium, 2024"
+   "reference": "US Geological Survey, Mineral Commodity Summaries: Helium, 2024",
+   "pick": 2
   },
   {
    "id": "technology-5",
@@ -242959,7 +244361,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Jo7Sd0wxNE0&t=364s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-backlash-pin-hole",
@@ -243007,7 +244410,8 @@ const String kEmbeddedBank = r'''
     "by": "Veritasium (YouTube, 2019)"
    },
    "written": "2026-11-07",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "technology-ballast-drains-water",
@@ -243050,7 +244454,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “A cosa servono le pietre sui binari?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=UQV7O6qHxYU",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-battery-myths-1",
@@ -243170,7 +244575,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=97t7Xj_iBv0&t=466s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-bologna-1",
@@ -243942,7 +245348,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Siamo letteralmente entrati dentro le Alpi per mostrarvi gli scavi delle gallerie del Brennero” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=aw3SGAwrWIo&t=71s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-bridge-quake-test",
@@ -243984,7 +245391,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bwPQHnbeYpo&t=145s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-bullet-splitting-sword",
@@ -244225,7 +245633,8 @@ const String kEmbeddedBank = r'''
    "source": "Agrawal, Fiber-Optic Communication Systems, 2010",
    "source_kind": "book",
    "reference": "Agrawal, Fiber-Optic Communication Systems, 4th edition, Wiley, 2010, https://openlibrary.org/works/OL21456153W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-cables-5",
@@ -244501,7 +245910,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OPBaIzgJOKE&t=607s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-carrier-catapult-launch",
@@ -244544,7 +245954,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sulle portaerei come funziona la fase di decollo? Con le… catapulte! #geopop #aerei #airplane” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=R019u_QzMEo",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-centrifugal-clutch",
@@ -244695,7 +246106,8 @@ const String kEmbeddedBank = r'''
    "source": "Linden's Handbook of Batteries, 2011",
    "source_kind": "book",
    "reference": "Reddy (ed.), Linden's Handbook of Batteries, 4th edition, McGraw-Hill, 2011, https://openlibrary.org/works/OL15981548W",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "technology-charging-2",
@@ -244814,7 +246226,8 @@ const String kEmbeddedBank = r'''
    "source": "USB-IF, USB Power Delivery Specification, 2021",
    "source_kind": "standard",
    "reference": "USB Implementers Forum, USB Power Delivery Specification, Revision 3.1, 2021",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-charging-5",
@@ -244855,7 +246268,8 @@ const String kEmbeddedBank = r'''
    "source": "EU Regulation 2019/1782, external power supplies",
    "source_kind": "primary_document",
    "reference": "Commission Regulation (EU) 2019/1782 laying down ecodesign requirements for external power supplies, 2019",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-charging-6",
@@ -245004,7 +246418,8 @@ const String kEmbeddedBank = r'''
    "source": "Hughes, Electrical and Electronic Technology, 2016",
    "source_kind": "book",
    "reference": "Hughes, Electrical and Electronic Technology, 12th edition, Pearson, 2016",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-charging-10",
@@ -245057,6 +246472,7 @@ const String kEmbeddedBank = r'''
    "question": "Which uses the most energy: a full phone charge, an evening of LED light, boiling a litre, a hot shower or a 10 km drive?",
    "answer": "The drive, then the shower. Heating water and moving a tonne of car take energy on a scale chargers never reach: about 5 kWh for 10 km in a petrol car, about 2 for an 8-minute shower, 0.02 for a full phone charge. Unplugging chargers is tidy; a shorter shower shows on the bill.",
    "move": "Energy goes where things are heated or moved; look there first.",
+   "ask": "Which of my daily habits heats water or moves a heavy machine?",
    "keywords": [
     "energy use",
     "phone charging",
@@ -245074,11 +246490,6 @@ const String kEmbeddedBank = r'''
    "mature": false,
    "language": "en",
    "figure": "bars",
-   "source": "Arithmetic from heat capacity and fuel energy",
-   "source_kind": "arithmetic",
-   "reference": "Water: 4.18 kJ per kg per degree; petrol: about 32 MJ (8.9 kWh) per litre; assumptions: 6 L per 100 km, a 4,000 mAh 3.85 V phone battery with charger losses, a 10 W LED for 5 hours, 8 L a minute of shower water warmed by 25 degrees",
-   "written": "2026-10-07",
-   "ask": "Which of my daily habits heats water or moves a heavy machine?",
    "scene": {
     "type": "rank",
     "quantity": "Energy used, once",
@@ -245112,7 +246523,12 @@ const String kEmbeddedBank = r'''
       "note": "Water is slow to heat: one litre to boiling takes about 0.1 kWh."
      }
     ]
-   }
+   },
+   "source": "Arithmetic from heat capacity and fuel energy",
+   "source_kind": "arithmetic",
+   "reference": "Water: 4.18 kJ per kg per degree; petrol: about 32 MJ (8.9 kWh) per litre; assumptions: 6 L per 100 km, a 4,000 mAh 3.85 V phone battery with charger losses, a 10 W LED for 5 hours, 8 L a minute of shower water warmed by 25 degrees",
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "technology-chatbots-1",
@@ -245178,7 +246594,8 @@ const String kEmbeddedBank = r'''
    "source": "Sharma et al., Anthropic, 2023",
    "source_kind": "paper",
    "reference": "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-chatbots-2",
@@ -245255,7 +246672,8 @@ const String kEmbeddedBank = r'''
    "source": "Moffatt v. Air Canada, 2024 BCCRT 149",
    "source_kind": "primary_document",
    "reference": "Moffatt v. Air Canada, 2024 BCCRT 149, Civil Resolution Tribunal of British Columbia, 2024",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 2
   },
   {
    "id": "technology-chatbots-3",
@@ -245332,7 +246750,8 @@ const String kEmbeddedBank = r'''
    "source": "Brown et al., NeurIPS, 2020",
    "source_kind": "paper",
    "reference": "Brown et al., Language Models are Few-Shot Learners, Advances in Neural Information Processing Systems, 2020",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-chatbots-5",
@@ -245544,7 +246963,8 @@ const String kEmbeddedBank = r'''
    "source": "Vaswani et al., NeurIPS, 2017",
    "source_kind": "paper",
    "reference": "Vaswani et al., Attention Is All You Need, Advances in Neural Information Processing Systems, 2017",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-chatbots-10",
@@ -245660,7 +247080,8 @@ const String kEmbeddedBank = r'''
    "source": "Wineburg and McGrew, Teachers College Record, 2019",
    "source_kind": "paper",
    "reference": "Sam Wineburg and Sarah McGrew, Lateral Reading and the Nature of Expertise: Reading Less and Learning More When Evaluating Digital Information, Teachers College Record 121(11), 2019, doi:10.1177/016146811912101102",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "technology-chernobyl-arch-slide",
@@ -246238,7 +247659,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=TS8CgfiGFEE&t=442s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-corner-wind-braces",
@@ -246281,7 +247703,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=849s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-damper-mass-fraction",
@@ -246325,7 +247748,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=531s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-damper-saves-millions",
@@ -246369,7 +247793,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=624s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-data-centres-1",
@@ -246433,7 +247858,8 @@ const String kEmbeddedBank = r'''
    "source": "Dean, LADIS keynote, 2009",
    "source_kind": "company",
    "reference": "Dean, Designs, Lessons and Advice from Building Large Distributed Systems, LADIS keynote, 2009",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "technology-data-centres-2",
@@ -246934,7 +248360,8 @@ const String kEmbeddedBank = r'''
    "source": "Ofgem, Typical Domestic Consumption Values, 2023",
    "source_kind": "institution",
    "reference": "Ofgem, Review of Typical Domestic Consumption Values 2023, Ofgem, 2023",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-deep-alpine-tunnel",
@@ -246977,7 +248404,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Jo7Sd0wxNE0&t=198s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-diagonal-turn-explosion",
@@ -247128,7 +248556,8 @@ const String kEmbeddedBank = r'''
    "source": "CERT/CC Vulnerability Note VU#800113, 2008",
    "source_kind": "institution",
    "reference": "CERT Coordination Center, Vulnerability Note VU#800113: Multiple DNS implementations vulnerable to cache poisoning, 2008",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-dns-4",
@@ -247241,7 +248670,8 @@ const String kEmbeddedBank = r'''
    "source": "IANA, Root KSK Ceremonies",
    "source_kind": "institution",
    "reference": "https://www.iana.org/dnssec/ceremonies",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-dns-7",
@@ -247447,7 +248877,8 @@ const String kEmbeddedBank = r'''
    "source": "CISA Alert TA14-017A, 2014",
    "source_kind": "institution",
    "reference": "https://www.cisa.gov/news-events/alerts/2014/01/17/udp-based-amplification-attacks",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-dry-plastic-fizz",
@@ -247491,7 +248922,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=x3aSdfmYbZM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-engines-freeze-yakutsk",
@@ -247577,7 +249009,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=aU4aGIzz1W4&t=321s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-eshima-steep-ramp",
@@ -247620,7 +249053,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=aU4aGIzz1W4&t=84s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-evolved-footpaths",
@@ -247663,7 +249097,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “34 Years Of Strandbeest Evolution” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=IFaAjR_RRJs",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-factories-1",
@@ -247883,7 +249318,8 @@ const String kEmbeddedBank = r'''
    "source": "Wright, Journal of the Aeronautical Sciences, 1936",
    "source_kind": "paper",
    "reference": "Wright, Factors Affecting the Cost of Airplanes, Journal of the Aeronautical Sciences 3(4), 1936, doi:10.2514/8.155",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-factories-6",
@@ -247920,7 +249356,8 @@ const String kEmbeddedBank = r'''
    "source": "Peaucelle, Euro. J. History of Economic Thought, 2006",
    "source_kind": "paper",
    "reference": "doi:10.1080/09672560601025829",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-factories-7",
@@ -247964,7 +249401,8 @@ const String kEmbeddedBank = r'''
    "source": "Little, Operations Research, 1961",
    "source_kind": "paper",
    "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research 9(3), 1961",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-factories-8",
@@ -248380,7 +249818,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=651s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-fire-contains-methane",
@@ -248423,7 +249862,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La \"Porta dell'Inferno\", come si è formata e perché dopo 50 anni brucia nel deserto in Turkmenistan?” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=5hk3wTF3Ti0&t=17s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "technology-five-times-downforce",
@@ -248474,7 +249914,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=1214s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "technology-flip-pivoting-fixtures",
@@ -248559,7 +250000,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona la manovra della FLIP, la \"nave\" che si immergeva in verticale sul mare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=zAFFxBWjct0&t=256s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-fukushima-sea-wall",
@@ -248602,7 +250044,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=yoTTJ9BJYIM&t=228s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-google-googol-name",
@@ -248645,7 +250088,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ma perché #google si chiama così? #scienza #science #geopop #tech #informatica” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=WM75J2p9hMM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-gps-light-rose",
@@ -248730,7 +250174,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=167s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-graphene-desalination",
@@ -248773,7 +250218,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-graphene-fast-charge",
@@ -248815,7 +250261,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=207s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "technology-graphene-flagship-billion",
@@ -248858,7 +250305,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=262s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-graphene-plastic-century",
@@ -248901,7 +250349,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “GRAFENE: il materiale del futuro” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7xDUOqecmRM&t=298s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-gripper-costs-cents",
@@ -248953,7 +250402,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=97t7Xj_iBv0&t=186s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-heat-pump-savings",
@@ -249044,7 +250494,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2022)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "technology-human-hair-mechanism",
@@ -249087,7 +250538,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=97t7Xj_iBv0&t=641s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-hydrogen-plugs-holes",
@@ -249130,7 +250582,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M&t=1234s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-induction-cassette-press",
@@ -249173,7 +250626,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=fj1g14cwH0I&t=320s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-induction-foil-stick",
@@ -249216,7 +250670,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Apriamo una sigaretta con tabacco riscaldato in laboratorio” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=B3VHnN4UzEg&t=316s",
-   "written": "2026-11-04"
+   "written": "2026-11-04",
+   "disabled": true
   },
   {
    "id": "technology-induction-it-control",
@@ -249258,7 +250713,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=fj1g14cwH0I&t=379s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-induction-magnetic-field",
@@ -249301,7 +250757,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Consuma più un piano a induzione o un piano a gas? Abbiamo fatto un test per scoprirlo” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=fj1g14cwH0I&t=50s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-iron-armor-capacitance",
@@ -249344,7 +250801,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=672s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-italy-free-route",
@@ -249387,7 +250845,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dentro una Torre di controllo, come si gestisce il traffico aereo in Italia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=aFGI2WAYkyo&t=244s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-kids-and-screens-1",
@@ -249689,7 +251148,8 @@ const String kEmbeddedBank = r'''
    "source": "OpenAI, AI text classifier, 2023",
    "source_kind": "company",
    "reference": "OpenAI, New AI classifier for indicating AI-written text, 2023",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-limits-6",
@@ -249729,7 +251189,8 @@ const String kEmbeddedBank = r'''
    "source": "Recht et al., ICML, 2019",
    "source_kind": "paper",
    "reference": "Recht, Roelofs, Schmidt & Shankar, Do ImageNet Classifiers Generalize to ImageNet?, ICML, 2019",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-limits-7",
@@ -249989,7 +251450,8 @@ const String kEmbeddedBank = r'''
    "source": "Apple, message to customers, December 2017",
    "source_kind": "company",
    "reference": "Apple, A Message to Our Customers about iPhone Batteries and Performance, 2017",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-lithium-4",
@@ -250190,7 +251652,8 @@ const String kEmbeddedBank = r'''
    "source": "US DOE and EPA, fueleconomy.gov",
    "source_kind": "institution",
    "reference": "https://www.fueleconomy.gov/feg/atv.shtml",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-lithium-9",
@@ -250396,7 +251859,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=TS8CgfiGFEE&t=160s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-louvre-blind-spots",
@@ -250439,7 +251903,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Furto di gioielli in pieno giorno al Louvre, com'è stato possibile? L’inedita ricostruzione 3D” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=eoBKuUMG2WU",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-low-pressure-lifting",
@@ -250481,7 +251946,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=228s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-mainframes-1",
@@ -250702,7 +252168,8 @@ const String kEmbeddedBank = r'''
    "source": "Mackenzie, Coded Character Sets, 1980",
    "source_kind": "book",
    "reference": "Mackenzie, Coded Character Sets: History and Development, Addison-Wesley, 1980, https://openlibrary.org/works/OL8019369W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-mainframes-7",
@@ -250741,7 +252208,8 @@ const String kEmbeddedBank = r'''
    "source": "IBM, z/Architecture Principles of Operation",
    "source_kind": "company",
    "reference": "IBM, z/Architecture Principles of Operation, SA22-7832, 2022",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-mainframes-8",
@@ -250902,7 +252370,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OPBaIzgJOKE&t=628s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-messina-record-span",
@@ -250944,7 +252413,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=-Jcz-q5tih4&t=441s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "technology-micromouse-diagonal-blinders",
@@ -250987,7 +252457,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=893s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-micromouse-diagonal-cut-15",
@@ -251030,7 +252501,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=826s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-micromouse-diagonals-16",
@@ -251074,7 +252546,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=844s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-micromouse-fan-grip",
@@ -251117,7 +252590,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=1144s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-micromouse-navigation-speed",
@@ -251203,7 +252677,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=AFEMHZioqJU&t=282s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "pick": 2
   },
   {
    "id": "technology-morandi-rusted-cables",
@@ -251247,7 +252722,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il crollo del Ponte Morandi a Genova, l'inedita ricostruzione video in 3D al momento del collasso” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=mh5JHir3bYQ&t=299s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-neutral-temperature-welding",
@@ -251375,7 +252851,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “In uno dei cantieri più grandi d’Europa per assistere alla costruzione di una nave di più 300 m” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Q0FlhJ7-P-g&t=224s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-no-continuous-wire",
@@ -251461,7 +252938,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “RISPARMIARE SULLE BOLLETTE SFRUTTANDO IL CALORE DELLA TERRA - Impianti Geotermici” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=1HiwKPHVc-8&t=639s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-not-a-flamethrower-2",
@@ -251546,7 +253024,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Il primo treno solare” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=1famKvkfFKM&t=1s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-oled-1",
@@ -251960,7 +253439,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=aRTxjOeJRbY&t=202s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-onion-hops-anonymity",
@@ -252046,7 +253526,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Costa Concordia, la ricostruzione del naufragio dal momento dell’impatto alla rimozione del relitto” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=ebznV-0cKF4",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-passwords-1",
@@ -252166,7 +253647,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come funziona l’illusione ottica del ponte giapponese Eshima Ohashi?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=aU4aGIzz1W4&t=339s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-predictable-safing",
@@ -252210,7 +253692,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=97t7Xj_iBv0&t=668s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-printed-micro-machines",
@@ -252253,7 +253736,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Machines That Bend Are Better” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=97t7Xj_iBv0&t=418s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-punctured-vine-robot",
@@ -252296,7 +253780,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=68s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-quake-prevention-pays",
@@ -252380,7 +253865,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Does a Quantum Computer Work?” (YouTube, 2013)",
    "reference": "https://www.youtube.com/watch?v=g_IaVepNDT4&t=366s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-rail-expansion-gaps",
@@ -252423,7 +253909,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Rdj5-6t6QI8&t=133s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-rail-neutral-temperature",
@@ -252466,7 +253953,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Rdj5-6t6QI8&t=1553s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-rainy-summer-hydro",
@@ -252509,7 +253997,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=VTtMdKzQn48&t=69s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-rally-jump-throttle",
@@ -252552,7 +254041,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=2SCEUgazR_8&t=382s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-rare-metals-1",
@@ -252586,7 +254076,8 @@ const String kEmbeddedBank = r'''
    "source": "USGS Mineral Commodity Summaries, 2024",
    "source_kind": "institution",
    "reference": "US Geological Survey, Mineral Commodity Summaries 2024: Zirconium and Hafnium, 2024",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-rare-metals-2",
@@ -253488,7 +254979,8 @@ const String kEmbeddedBank = r'''
    "source": "Ascher & Pincus, The Filmmaker's Handbook, 2012",
    "source_kind": "book",
    "reference": "Ascher & Pincus, The Filmmaker's Handbook, 4th edition, Plume, 2012, https://openlibrary.org/works/OL1969340W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "technology-refresh-rates-5",
@@ -253600,7 +255092,8 @@ const String kEmbeddedBank = r'''
    "source": "VESA, Adaptive-Sync announcement, 2014",
    "source_kind": "standard",
    "reference": "VESA, VESA Adds Adaptive-Sync to Popular DisplayPort Video Standard, press release, 12 May 2014",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-refresh-rates-8",
@@ -253848,7 +255341,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Fastest Maze-Solving Competition On Earth” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=ZMQbHMgK2rw&t=55s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-rich-get-linked",
@@ -253891,7 +255385,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “You've (Likely) Been Playing The Game Of Life Wrong” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=HBluLfX2F_k",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-rotor-sail",
@@ -253934,7 +255429,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Backspin Basketball Flies Off Dam” (YouTube, 2015)",
    "reference": "https://www.youtube.com/watch?v=2OSrvzNW9FE",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-scams-1",
@@ -254095,7 +255591,8 @@ const String kEmbeddedBank = r'''
    "source": "UK Finance, Take Five to Stop Fraud",
    "source_kind": "institution",
    "reference": "https://www.takefive-stopfraud.org.uk/ ; Ofcom, Tackling scam calls and texts, 2022",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 2
   },
   {
    "id": "technology-secretly-blue",
@@ -254138,7 +255635,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why It Was Almost Impossible to Make the Blue LED” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=AF8d72mA41M",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-sewer-spoil-removal",
@@ -254181,7 +255679,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La ricostruzione 3D della rapina in banca a Napoli, hanno scavato nella monnezza” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=aRTxjOeJRbY&t=518s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-sky-airspace-blocks",
@@ -254224,7 +255723,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dentro la cabina dal decollo all’atterraggio - tutto quello che non si vede di un volo di linea” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=kIkfQs_8ny0&t=295s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-sludge-to-biogas",
@@ -254310,7 +255810,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “i motivi dei tempi biblici della Salerno - Reggio Calabria? Sono anche geologici! #shorts” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=WNXPja-xG8c",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-solar-oil-eroi",
@@ -254396,7 +255897,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=TS8CgfiGFEE&t=500s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-steam-heavy-oil",
@@ -254482,7 +255984,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La simulazione del crollo delle Torri Gemelle dopo gli attentati dell'11 settembre 2001” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=TS8CgfiGFEE&t=442s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-steel-softens-first",
@@ -254525,7 +256028,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=PvhMUg70Jtc&t=528s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-swaying-tower-stress",
@@ -254567,7 +256071,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=1089s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-tail-pull-retract",
@@ -254653,7 +256158,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=744s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "technology-tatara-steel-race",
@@ -254697,7 +256203,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=52s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-telephones-1",
@@ -254734,7 +256241,8 @@ const String kEmbeddedBank = r'''
    "source": "Schenker, Bell System Technical Journal, 1960",
    "source_kind": "paper",
    "reference": "Schenker, Pushbutton Calling with a Two-Group Voice-Frequency Code, Bell System Technical Journal, 1960, doi:10.1002/j.1538-7305.1960.tb03929.x",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-telephones-2",
@@ -254864,7 +256372,8 @@ const String kEmbeddedBank = r'''
    "source": "Ofcom, emergency calls during power cuts, 2018",
    "source_kind": "institution",
    "reference": "Ofcom, Protecting access to emergency organisations when there is a power cut at the customer's premises, 2018",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "technology-telephones-4",
@@ -254986,7 +256495,8 @@ const String kEmbeddedBank = r'''
    "source": "ITU-T Recommendation G.711",
    "source_kind": "standard",
    "reference": "ITU-T Recommendation G.711, Pulse code modulation (PCM) of voice frequencies, 1988",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-telephones-7",
@@ -255180,7 +256690,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=QB4WuTk_ja8&t=129s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "technology-the-weak-weld",
@@ -255266,7 +256777,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “People said this experiment was impossible, so we tested it” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=cUBz04LlLVk&t=1013s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "technology-thermite-rail-welds",
@@ -255308,7 +256820,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why don't trains make that clacking noise anymore?” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Rdj5-6t6QI8&t=1416s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-third-impact-load",
@@ -255351,7 +256864,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Attentati 11 settembre 2001, documentario tecnico: come sono crollate le Torri Gemelle e la Torre 7” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=PvhMUg70Jtc&t=443s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-tin-pancake",
@@ -255394,7 +256908,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Closest Thing We Have to Alien Technology” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=MiUHjLxm3V0",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-titan-hull-shape",
@@ -255438,7 +256953,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TITAN, due anni dopo: la ricostruzione 3D dell'implosione del batiscafo e le possibili cause” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OPBaIzgJOKE&t=566s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-touch-1",
@@ -255717,7 +257233,8 @@ const String kEmbeddedBank = r'''
    "source": "Walker, Journal of the SID, 2012",
    "source_kind": "paper",
    "reference": "Walker, A review of technologies for sensing contact location on the surface of a display, Journal of the Society for Information Display 20(8), 2012, doi:10.1002/jsid.100",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "technology-touch-8",
@@ -255881,7 +257398,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sai come funziona uno schermo touch screen? FIGO! NON LO SAPEVO” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=RDLaITwXBVk&t=44s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-touch-screen-conductor",
@@ -255924,7 +257442,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sai come funziona uno schermo touch screen? FIGO! NON LO SAPEVO” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=RDLaITwXBVk&t=22s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-tower-leg-sections",
@@ -255966,7 +257485,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=hdLF8GyPO_o&t=363s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-towers-casualty-multiplier",
@@ -256051,7 +257571,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Intervista integrale a Valentino Rossi: il dio della MotoGP in esclusiva al Pop Corner” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=9AvpiROfyUM&t=1144s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-training-1",
@@ -256610,7 +258131,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Scendere a 10.900 m di profondità nella Fossa delle Marianne: l’impresa del Batiscafo Trieste” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=CYUaD_ROqGM&t=198s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-trucks-to-rail",
@@ -256653,7 +258175,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Jo7Sd0wxNE0&t=515s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-tunnel-foam-mix",
@@ -256695,7 +258218,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dove portano le uscite di emergenza delle gallerie autostradali? Quelle con le luci verdi” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=ZH5nAfBRtjQ&t=285s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-tunnel-ground-freezing",
@@ -256833,7 +258357,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Alta Velocità Napoli-Bari: siamo andati a vedere come la stanno scavando attraverso gli Appennini” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=mJXC1Sn-xDM&t=181s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-twin-tunnel-links",
@@ -256876,7 +258401,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “TAV Torino-Lione: a che punto è? Gli aspetti tecnici di cui non si parla (quasi) mai” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=Jo7Sd0wxNE0&t=156s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-typewriters-1",
@@ -257287,7 +258813,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Biggest Misconception About Electricity” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=bHIhgxav9LY&t=632s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "technology-upside-down-blocks",
@@ -257330,7 +258857,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “In uno dei cantieri più grandi d’Europa per assistere alla costruzione di una nave di più 300 m” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=Q0FlhJ7-P-g&t=149s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-v1-decision-speed-1",
@@ -257373,7 +258901,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Dentro la cabina dal decollo all’atterraggio - tutto quello che non si vede di un volo di linea” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=kIkfQs_8ny0&t=251s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-vine-robot-camera",
@@ -257416,7 +258945,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=320s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-vine-robot-retraction",
@@ -257459,7 +258989,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=171s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-vine-robot-sand",
@@ -257545,7 +259076,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Come è fatto un vinile e come funziona? Figo! Non lo sapevo” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=E5NV8VQQaKQ&t=158s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "technology-weakest-floor-thirty",
@@ -257589,7 +259121,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “This Skyscraper Was Days From Collapsing And No One Knew” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=Q56PMJbCFXQ&t=1107s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-xm42-flamethrower",
@@ -257632,7 +259165,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=CKMyBFiiED8",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "disabled": true
   },
   {
    "id": "technology-yakutsk-stilt-houses",
@@ -257675,7 +259209,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=252s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "technology-yellow-button-anomaly",
@@ -257718,7 +259253,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=gh5UkpxPTFA&t=609s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "thinking-d13",
@@ -257908,7 +259444,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Base rate neglect in universal screening",
    "source_kind": "arithmetic",
-   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980"
+   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980",
+   "pick": 2
   },
   {
    "id": "thinking-2",
@@ -257945,7 +259482,8 @@ const String kEmbeddedBank = r'''
    "figure": "nested_circles",
    "source": "Conjunction rule of probability",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment, Psychological Review, 1983, doi:10.1037/0033-295x.90.4.293"
+   "reference": "Tversky & Kahneman, Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment, Psychological Review, 1983, doi:10.1037/0033-295x.90.4.293",
+   "disabled": true
   },
   {
    "id": "thinking-3",
@@ -257982,7 +259520,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "The three prisoners problem, Gardner 1959",
    "source_kind": "paper",
-   "reference": "Gardner, Mathematical Games, Scientific American, October 1959"
+   "reference": "Gardner, Mathematical Games, Scientific American, October 1959",
+   "disabled": true
   },
   {
    "id": "thinking-4",
@@ -258137,7 +259676,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Survivorship bias in surviving artefacts",
    "source_kind": "paper",
-   "reference": "Denrell, Vicarious Learning, Undersampling of Failure, and the Myths of Management, Organization Science, 2003, doi:10.1287/orsc.14.2.227.15164"
+   "reference": "Denrell, Vicarious Learning, Undersampling of Failure, and the Myths of Management, Organization Science, 2003, doi:10.1287/orsc.14.2.227.15164",
+   "pick": 2
   },
   {
    "id": "thinking-6",
@@ -258211,7 +259751,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "The Wason selection task, in a hiring file",
    "source_kind": "paper",
-   "reference": "Wason, Reasoning about a rule, Quarterly Journal of Experimental Psychology, 1968, doi:10.1080/14640746808400161"
+   "reference": "Wason, Reasoning about a rule, Quarterly Journal of Experimental Psychology, 1968, doi:10.1080/14640746808400161",
+   "disabled": true
   },
   {
    "id": "thinking-8",
@@ -258286,7 +259827,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Framing of multi-buy discounts",
    "source_kind": "arithmetic",
-   "reference": "Paulos, Innumeracy: Mathematical Illiteracy and Its Consequences, Hill and Wang, 1988"
+   "reference": "Paulos, Innumeracy: Mathematical Illiteracy and Its Consequences, Hill and Wang, 1988",
+   "pick": 2
   },
   {
    "id": "thinking-10",
@@ -258435,7 +259977,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Anchoring in negotiation",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124"
+   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124",
+   "pick": 2
   },
   {
    "id": "thinking-14",
@@ -258624,7 +260167,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "thinking-b1",
@@ -258698,7 +260242,8 @@ const String kEmbeddedBank = r'''
    "figure": "dots",
    "source": "Base rate neglect in selection",
    "source_kind": "arithmetic",
-   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980"
+   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980",
+   "disabled": true
   },
   {
    "id": "thinking-because",
@@ -258738,7 +260283,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Farsi Valere: 5 Comandamenti. Nelle Relazioni Sentimentali, rapporti personali e con gli amici” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=bb-dOh0FDAM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-bermuda-per-ship",
@@ -260361,7 +261907,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Science of Thinking” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=UBVV8pch1dM&t=550s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "thinking-cool-down",
@@ -260403,7 +261950,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Ti OFFEDONO? Rispondi così agli STRONZI” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=iHOo5DLuFTE",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-d1",
@@ -260583,7 +262131,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "International Coffee Organization",
    "source_kind": "arithmetic",
-   "reference": "International Coffee Organization, domestic consumption statistics, 2019"
+   "reference": "International Coffee Organization, domestic consumption statistics, 2019",
+   "disabled": true
   },
   {
    "id": "thinking-e2",
@@ -260623,7 +262172,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Standard brick dimensions and coursing",
    "source_kind": "arithmetic",
-   "reference": "BS 3921:1985, Specification for clay bricks"
+   "reference": "BS 3921:1985, Specification for clay bricks",
+   "disabled": true
   },
   {
    "id": "thinking-e3",
@@ -260742,7 +262292,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Platform disclosures, order-of-magnitude",
    "source_kind": "arithmetic",
-   "reference": "YouTube, press statistics: 500 hours of video uploaded every minute, 2019"
+   "reference": "YouTube, press statistics: 500 hours of video uploaded every minute, 2019",
+   "disabled": true
   },
   {
    "id": "thinking-easiest-to-fool",
@@ -260783,7 +262334,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Why Do You Make People Look Stupid?” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=cY_o4A1wzsg&t=179s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-effort-body-signs",
@@ -260824,7 +262376,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Science of Thinking” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=UBVV8pch1dM&t=380s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-eyes-dont-tell",
@@ -260865,7 +262418,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “MiniCorso: Come Leggere Pensieri, Bugie, Emozioni. Accessi Oculari. PNL Linguaggio Del Corpo” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=eD5TvPac24Q",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "thinking-f1",
@@ -261098,7 +262652,8 @@ const String kEmbeddedBank = r'''
     "by": "Geopop (YouTube, 2021)"
    },
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "thinking-g1",
@@ -261254,7 +262809,8 @@ const String kEmbeddedBank = r'''
    "source": "Averaging speeds over equal distances",
    "source_kind": "arithmetic",
    "reference": "Paulos, Innumeracy: Mathematical Illiteracy and Its Consequences, Hill and Wang, 1988",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h2",
@@ -261311,7 +262867,8 @@ const String kEmbeddedBank = r'''
    "source": "Kanamori, Journal of Geophysical Research, 1977",
    "source_kind": "paper",
    "reference": "Kanamori, The energy release in great earthquakes, Journal of Geophysical Research, 1977, doi:10.1029/jb082i020p02981",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h3",
@@ -261349,7 +262906,8 @@ const String kEmbeddedBank = r'''
    "source": "Larrick & Soll, Science, 2008",
    "source_kind": "paper",
    "reference": "Larrick & Soll, The MPG Illusion, Science, 2008",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h4",
@@ -261387,7 +262945,8 @@ const String kEmbeddedBank = r'''
    "source": "Laupacis, Sackett & Roberts, NEJM, 1988",
    "source_kind": "paper",
    "reference": "Laupacis, Sackett & Roberts, An assessment of clinically useful measures of the consequences of treatment, New England Journal of Medicine, 1988, doi:10.1056/nejm198806303182605",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h5",
@@ -261462,7 +263021,8 @@ const String kEmbeddedBank = r'''
    "source": "Circumference and radius of a circle",
    "source_kind": "arithmetic",
    "reference": "Courant & Robbins, What Is Mathematics?, revised by Stewart, Oxford University Press, 1996",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h7",
@@ -261615,7 +263175,8 @@ const String kEmbeddedBank = r'''
    "source": "Conjunction rule, applied to a forecast",
    "source_kind": "paper",
    "reference": "Tversky & Kahneman, Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment, Psychological Review, 1983, doi:10.1037/0033-295x.90.4.293",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "thinking-h9",
@@ -261767,7 +263328,8 @@ const String kEmbeddedBank = r'''
    "source": "Evans, Traffic Safety, 2004",
    "source_kind": "book",
    "reference": "Evans, Traffic Safety, Science Serving Society, 2004, https://openlibrary.org/works/OL4475954W",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "thinking-h13",
@@ -262177,7 +263739,8 @@ const String kEmbeddedBank = r'''
    "source_kind": "paper",
    "reference": "https://doi.org/10.1016/j.jesp.2005.12.002",
    "written": "2026-11-03",
-   "checked": "2026-11-28"
+   "checked": "2026-11-28",
+   "pick": 2
   },
   {
    "id": "thinking-hypnosis-recall",
@@ -262218,7 +263781,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Persuasione Ipnotica. \"Comandi Nascosti\". Convincere Persuadere E Influenzare: Linguaggio Ipnotico” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=rgMUHXLPtuc",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-i1",
@@ -262255,7 +263819,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Gambler's fallacy in hiring",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Belief in the law of small numbers, Psychological Bulletin, 1971, doi:10.1037/h0031322"
+   "reference": "Tversky & Kahneman, Belief in the law of small numbers, Psychological Bulletin, 1971, doi:10.1037/h0031322",
+   "disabled": true
   },
   {
    "id": "thinking-inaction-sure-failure",
@@ -262297,7 +263862,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Eliminare Blocchi Emotivi E Mentali” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=fQI6yxRsP74&t=585s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "thinking-k1",
@@ -262334,7 +263900,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Counterfactual reasoning in operations",
    "source_kind": "paper",
-   "reference": "Holland, Statistics and Causal Inference, Journal of the American Statistical Association, 1986, doi:10.1080/01621459.1986.10478354"
+   "reference": "Holland, Statistics and Causal Inference, Journal of the American Statistical Association, 1986, doi:10.1080/01621459.1986.10478354",
+   "disabled": true
   },
   {
    "id": "thinking-known-last-round",
@@ -262374,7 +263941,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=mScpHTIi-kM&t=742s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "thinking-m1",
@@ -262516,7 +264084,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Combinations, C(20,2)",
    "source_kind": "arithmetic",
-   "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994"
+   "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994",
+   "disabled": true
   },
   {
    "id": "thinking-n2",
@@ -262553,7 +264122,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Round-robin scheduling",
    "source_kind": "arithmetic",
-   "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994"
+   "reference": "Graham, Knuth & Patashnik, Concrete Mathematics, Addison-Wesley, 1994",
+   "disabled": true
   },
   {
    "id": "thinking-n3",
@@ -262787,7 +264357,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Powers of two",
    "source_kind": "arithmetic",
-   "reference": "Bartlett, Forgotten Fundamentals of the Energy Crisis, American Journal of Physics, 1978"
+   "reference": "Bartlett, Forgotten Fundamentals of the Energy Crisis, American Journal of Physics, 1978",
+   "pick": 2
   },
   {
    "id": "thinking-n6",
@@ -262824,7 +264395,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Least common multiple",
    "source_kind": "arithmetic",
-   "reference": "Hardy & Wright, An Introduction to the Theory of Numbers, Oxford University Press, 2008"
+   "reference": "Hardy & Wright, An Introduction to the Theory of Numbers, Oxford University Press, 2008",
+   "disabled": true
   },
   {
    "id": "thinking-nice-strategies-win",
@@ -262906,7 +264478,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Once you understand game theory, you understand the world.” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=mScpHTIi-kM&t=1244s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "thinking-one-word",
@@ -262948,7 +264521,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Frasi dei Manipolatori: Non Farti Fregare” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=56T0yfszBkk",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "thinking-p1",
@@ -262985,7 +264559,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Percentage change, arithmetic",
    "source_kind": "paper",
-   "reference": "Frederick, Cognitive Reflection and Decision Making, Journal of Economic Perspectives, 2005, doi:10.1257/089533005775196732"
+   "reference": "Frederick, Cognitive Reflection and Decision Making, Journal of Economic Perspectives, 2005, doi:10.1257/089533005775196732",
+   "pick": 2
   },
   {
    "id": "thinking-power-of-no",
@@ -263026,7 +264601,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=vKA4w2O61Xo&t=230s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-r1",
@@ -263146,7 +264722,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Gz7sy88tSQw&t=1627s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "thinking-s1",
@@ -263260,7 +264837,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “What Game Theory Reveals About Life, The Universe, and Everything” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=mScpHTIi-kM&t=836s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-the-blame-trap",
@@ -263302,7 +264880,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Diventare Strong, “Mentalità D'Acciaio: 7 Pensieri da Eliminare dalla Tua Mente (Atteggiamento Mentale Vincente Strong)” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=XuSUFo5JdZo&t=844s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "pick": 1
   },
   {
    "id": "thinking-three-letters",
@@ -263385,7 +264964,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=vKA4w2O61Xo&t=14s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "thinking-u1",
@@ -263498,7 +265078,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “Khan Academy and the Effectiveness of Science Videos” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=eVtCO84MDj8&t=398s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-w1",
@@ -263535,7 +265116,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Law of truly large numbers",
    "source_kind": "paper",
-   "reference": "Diaconis & Mosteller, Methods for Studying Coincidences, Journal of the American Statistical Association, 1989, doi:10.1080/01621459.1989.10478847"
+   "reference": "Diaconis & Mosteller, Methods for Studying Coincidences, Journal of the American Statistical Association, 1989, doi:10.1080/01621459.1989.10478847",
+   "pick": 2
   },
   {
    "id": "thinking-weight-of-disproof",
@@ -263576,7 +265158,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “The Most Common Cognitive Bias” (YouTube, 2014)",
    "reference": "https://www.youtube.com/watch?v=vKA4w2O61Xo&t=243s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "thinking-x1",
@@ -263687,7 +265270,8 @@ const String kEmbeddedBank = r'''
    "figure": "dots",
    "source": "Base rate neglect in claims screening",
    "source_kind": "arithmetic",
-   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980"
+   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980",
+   "disabled": true
   },
   {
    "id": "thinking-z2",
@@ -263724,7 +265308,8 @@ const String kEmbeddedBank = r'''
    "figure": "dots",
    "source": "Screening for rare conditions",
    "source_kind": "arithmetic",
-   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980"
+   "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980",
+   "disabled": true
   },
   {
    "id": "thinking-z3",
@@ -263835,7 +265420,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Survivorship in local business",
    "source_kind": "paper",
-   "reference": "Denrell, Vicarious Learning, Undersampling of Failure, and the Myths of Management, Organization Science, 2003, doi:10.1287/orsc.14.2.227.15164"
+   "reference": "Denrell, Vicarious Learning, Undersampling of Failure, and the Myths of Management, Organization Science, 2003, doi:10.1287/orsc.14.2.227.15164",
+   "disabled": true
   },
   {
    "id": "thinking-z6",
@@ -263946,7 +265532,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Regression to the mean in management",
    "source_kind": "paper",
-   "reference": "Barnett, van der Pols & Dobson, Regression to the mean: what it is and how to deal with it, International Journal of Epidemiology, 2005, doi:10.1093/ije/dyh299"
+   "reference": "Barnett, van der Pols & Dobson, Regression to the mean: what it is and how to deal with it, International Journal of Epidemiology, 2005, doi:10.1093/ije/dyh299",
+   "disabled": true
   },
   {
    "id": "thinking-z9",
@@ -264057,7 +265644,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Anchoring in menu design",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124"
+   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124",
+   "pick": 2
   },
   {
    "id": "thinking-z12",
@@ -264094,7 +265682,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Anchoring in fundraising",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124"
+   "reference": "Tversky & Kahneman, Judgment under Uncertainty: Heuristics and Biases, Science, 1974, doi:10.1126/science.185.4157.1124",
+   "disabled": true
   },
   {
    "id": "thinking-z13",
@@ -264131,7 +265720,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Self-selection in call-in polling",
    "source_kind": "paper",
-   "reference": "Squire, Why the 1936 Literary Digest Poll Failed, Public Opinion Quarterly, 1988, doi:10.1086/269085"
+   "reference": "Squire, Why the 1936 Literary Digest Poll Failed, Public Opinion Quarterly, 1988, doi:10.1086/269085",
+   "disabled": true
   },
   {
    "id": "thinking-z14",
@@ -264494,7 +266084,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Lichtenstein et al., judged frequency of lethal events",
    "source_kind": "paper",
-   "reference": "Lichtenstein, Slovic, Fischhoff, Layman & Combs, Judged frequency of lethal events, Journal of Experimental Psychology: Human Learning and Memory, 1978, doi:10.1037/0278-7393.4.6.551"
+   "reference": "Lichtenstein, Slovic, Fischhoff, Layman & Combs, Judged frequency of lethal events, Journal of Experimental Psychology: Human Learning and Memory, 1978, doi:10.1037/0278-7393.4.6.551",
+   "pick": 2
   },
   {
    "id": "thinking-z23",
@@ -264568,7 +266159,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Escalation of commitment",
    "source_kind": "paper",
-   "reference": "Staw, Knee-deep in the big muddy: a study of escalating commitment to a chosen course of action, Organizational Behavior and Human Performance, 1976, doi:10.1016/0030-5073(76)90005-2"
+   "reference": "Staw, Knee-deep in the big muddy: a study of escalating commitment to a chosen course of action, Organizational Behavior and Human Performance, 1976, doi:10.1016/0030-5073(76)90005-2",
+   "disabled": true
   },
   {
    "id": "thinking-z25",
@@ -264753,7 +266345,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "The law of truly large numbers",
    "source_kind": "paper",
-   "reference": "Diaconis & Mosteller, Methods for Studying Coincidences, Journal of the American Statistical Association, 1989, doi:10.1080/01621459.1989.10478847"
+   "reference": "Diaconis & Mosteller, Methods for Studying Coincidences, Journal of the American Statistical Association, 1989, doi:10.1080/01621459.1989.10478847",
+   "disabled": true
   },
   {
    "id": "thinking-z30",
@@ -264975,7 +266568,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "The missing control group",
    "source_kind": "paper",
-   "reference": "Holland, Statistics and Causal Inference, Journal of the American Statistical Association, 1986, doi:10.1080/01621459.1986.10478354"
+   "reference": "Holland, Statistics and Causal Inference, Journal of the American Statistical Association, 1986, doi:10.1080/01621459.1986.10478354",
+   "disabled": true
   },
   {
    "id": "thinking-z36",
@@ -265049,7 +266643,8 @@ const String kEmbeddedBank = r'''
    "figure": "nested_circles",
    "source": "Conjunction in expert forecasting",
    "source_kind": "paper",
-   "reference": "Tversky & Kahneman, Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment, Psychological Review, 1983, doi:10.1037/0033-295x.90.4.293"
+   "reference": "Tversky & Kahneman, Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment, Psychological Review, 1983, doi:10.1037/0033-295x.90.4.293",
+   "disabled": true
   },
   {
    "id": "thinking-z38",
@@ -265123,7 +266718,8 @@ const String kEmbeddedBank = r'''
    "figure": "none",
    "source": "Rate problems",
    "source_kind": "arithmetic",
-   "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research, 1961"
+   "reference": "Little, A Proof for the Queuing Formula: L = λW, Operations Research, 1961",
+   "disabled": true
   },
   {
    "id": "weird_facts-1",
@@ -265287,7 +266883,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “World's Heaviest Weight” (YouTube, 2017)",
    "reference": "https://www.youtube.com/watch?v=_k9egfWvb7Y",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 2
   },
   {
    "id": "weird_facts-axolotls-1",
@@ -265473,7 +267070,8 @@ const String kEmbeddedBank = r'''
    "source": "Max Planck Society, January 2018",
    "source_kind": "institution",
    "reference": "https://www.mpg.de/11886639/decoding-the-axolotl-genome",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-axolotls-5",
@@ -265592,7 +267190,8 @@ const String kEmbeddedBank = r'''
    "source": "Suetsugu-Maki et al., BMC Biology, 2012",
    "source_kind": "primary_document",
    "reference": "doi:10.1186/1741-7007-10-103",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-axolotls-8",
@@ -265742,7 +267341,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=462s",
-   "written": "2026-11-08"
+   "written": "2026-11-08",
+   "disabled": true
   },
   {
    "id": "weird_facts-book-a-short-history-of-nearly-everything-1",
@@ -266236,7 +267836,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=190s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "weird_facts-covered-ferris-wheel",
@@ -266278,7 +267879,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=JswYQiixMT8&t=248s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "weird_facts-dates-1",
@@ -266357,7 +267959,8 @@ const String kEmbeddedBank = r'''
    "source": "Diaconis and Mosteller, JASA, 1989",
    "source_kind": "reference_work",
    "reference": "doi:10.1080/01621459.1989.10478847",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-dates-3",
@@ -266429,7 +268032,8 @@ const String kEmbeddedBank = r'''
    "source": "Guinness World Records",
    "source_kind": "reference_work",
    "reference": "https://www.guinnessworldrecords.com/world-records/209723-most-siblings-born-on-leap-day",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-dates-5",
@@ -266975,7 +268579,8 @@ const String kEmbeddedBank = r'''
    "source": "Kozlovsky, Superdeep Well of Kola, 1987",
    "source_kind": "reference_work",
    "reference": "Kozlovsky (ed.), The Superdeep Well of the Kola Peninsula, Springer, 1987",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-extreme-spots-4",
@@ -267407,7 +269012,8 @@ const String kEmbeddedBank = r'''
    "source": "Rubin, Wright et al., Experimental Biology, 2014",
    "source_kind": "primary_document",
    "reference": "Rubin, Wright et al., Paratarsotomus macropalpis running speed, FASEB Journal abstract, Experimental Biology 2014",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-fastest-3",
@@ -268276,7 +269882,8 @@ const String kEmbeddedBank = r'''
    "source": "Salimpoor et al., Nature Neuroscience, 2011",
    "source_kind": "primary_document",
    "reference": "Salimpoor et al., Anatomically distinct dopamine release during anticipation and experience of peak emotion to music, Nature Neuroscience, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-goosebumps-5",
@@ -268342,7 +269949,8 @@ const String kEmbeddedBank = r'''
    "source": "Guyton and Hall, Medical Physiology, 2021",
    "source_kind": "reference_work",
    "reference": "Hall and Hall, Guyton and Hall Textbook of Medical Physiology, 14th edition, Elsevier, 2021",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "weird_facts-goosebumps-7",
@@ -268417,7 +270025,8 @@ const String kEmbeddedBank = r'''
    "source": "Saukko and Knight, Forensic Pathology, 2016",
    "source_kind": "reference_work",
    "reference": "Saukko and Knight, Knight's Forensic Pathology, 4th edition, CRC Press, 2016",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-goosebumps-9",
@@ -268537,7 +270146,8 @@ const String kEmbeddedBank = r'''
    "source": "Straus et al., BioEssays, 2003",
    "source_kind": "reference_work",
    "reference": "Straus et al., A phylogenetic hypothesis for the origin of hiccough, BioEssays, 2003",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-hiccups-2",
@@ -268570,7 +270180,8 @@ const String kEmbeddedBank = r'''
    "source": "Fesmire, Annals of Emergency Medicine, 1988",
    "source_kind": "primary_document",
    "reference": "Fesmire, Termination of intractable hiccups with digital rectal massage, Annals of Emergency Medicine, 1988",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-hiccups-3",
@@ -268683,7 +270294,8 @@ const String kEmbeddedBank = r'''
    "source": "Guinness World Records",
    "source_kind": "reference_work",
    "reference": "https://www.guinnessworldrecords.com/news/2023/7/extreme-measures-person-with-68-year-attack-of-hiccups-took-to-try-and-stop-them-754877",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "weird_facts-hiccups-6",
@@ -269115,7 +270727,8 @@ const String kEmbeddedBank = r'''
    "source": "Carmel-by-the-Sea Municipal Code, 1963",
    "source_kind": "primary_document",
    "reference": "Carmel-by-the-Sea Municipal Code, high-heeled shoes permit ordinance, 1963",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-local-bans-4",
@@ -269236,7 +270849,8 @@ const String kEmbeddedBank = r'''
    "source": "Davis, Journal of Political Economy, 2008",
    "source_kind": "primary_document",
    "reference": "doi:10.1086/529398",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "weird_facts-local-bans-7",
@@ -269280,7 +270894,8 @@ const String kEmbeddedBank = r'''
    "source": "Taylor, J. Environmental Economics and Management, 2019",
    "source_kind": "primary_document",
    "reference": "Taylor, Bag leakage: The effect of disposable carryout bag regulations on unregulated bags, Journal of Environmental Economics and Management, 2019",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "weird_facts-local-bans-8",
@@ -269429,7 +271044,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “La città con più marmo al mondo è quasi impossibile da visitare: storia di Ashgabat, in Turkmenistan” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=JswYQiixMT8&t=172s",
-   "written": "2026-11-06"
+   "written": "2026-11-06",
+   "pick": 2
   },
   {
    "id": "weird_facts-names-1",
@@ -269646,7 +271262,8 @@ const String kEmbeddedBank = r'''
    "source": "Brouwer, Meertens Instituut, 2006",
    "source_kind": "institution",
    "reference": "Brouwer, De naammythe van Napoleon, Respons: Mededelingen van het Meertens Instituut 8, 2006",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-names-7",
@@ -269723,7 +271340,8 @@ const String kEmbeddedBank = r'''
    "source": "Stigler, Trans NY Acad Sci, 1980",
    "source_kind": "reference_work",
    "reference": "Stigler, Stigler's law of eponymy, Transactions of the New York Academy of Sciences, 1980",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-names-9",
@@ -269852,7 +271470,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Geopop, “Sapevate che Elon Musk ha la sua linea di lanciafiamme? Reggerà il confronto con altri modelli?” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=CKMyBFiiED8",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "weird_facts-octopuses-1",
@@ -270121,7 +271740,8 @@ const String kEmbeddedBank = r'''
    "source": "Cosgrove & McDaniel, Super Suckers, 2009",
    "source_kind": "reference_work",
    "reference": "Cosgrove & McDaniel, Super Suckers: The Giant Pacific Octopus and Other Cephalopods of the Pacific Coast, Harbour Publishing, 2009",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-octopuses-8",
@@ -270403,7 +272023,8 @@ const String kEmbeddedBank = r'''
    "source": "Chicago Public Library, 2019",
    "source_kind": "institution",
    "reference": "https://www.chipublib.org/news/mayor-lightfoot-and-chicago-public-library-announce-elimination-of-late-fees-outstanding-debt-to-increase-access-to-libraries-citywide/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-odd-fines-4",
@@ -270437,7 +272058,8 @@ const String kEmbeddedBank = r'''
    "source": "CBS Corp. v. FCC, Third Circuit, 2011",
    "source_kind": "primary_document",
    "reference": "CBS Corporation v. Federal Communications Commission, US Court of Appeals for the Third Circuit, 2011",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-odd-fines-5",
@@ -270675,7 +272297,8 @@ const String kEmbeddedBank = r'''
    "source": "US Department of Justice, Ferguson report, 2015",
    "source_kind": "primary_document",
    "reference": "https://www.justice.gov/sites/default/files/opa/press-releases/attachments/2015/03/04/ferguson_police_department_report.pdf",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-odd-fines-10",
@@ -270773,7 +272396,8 @@ const String kEmbeddedBank = r'''
    "source": "Butler et al., Bangor University, 2013",
    "source_kind": "primary_document",
    "reference": "Butler et al., Variability of marine climate on the North Icelandic Shelf in a 1357-year proxy archive based on growth increments in the bivalve Arctica islandica, Palaeogeography, Palaeoclimatology, Palaeoecology, 2013",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "weird_facts-oldest-2",
@@ -271248,7 +272872,8 @@ const String kEmbeddedBank = r'''
    },
    "source": "Veritasium, “I Waterproofed Myself With Aerogel!” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=GcdB5bFwio4",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "pick": 1
   },
   {
    "id": "weird_facts-sneezes-1",
@@ -271314,7 +272939,8 @@ const String kEmbeddedBank = r'''
    "source": "Teebi and al-Saleh, J Med Genet, 1989",
    "source_kind": "primary_document",
    "reference": "Teebi and al-Saleh, Autosomal dominant sneezing disorder provoked by fullness of stomach, Journal of Medical Genetics, 1989",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-sneezes-3",
@@ -271494,7 +273120,8 @@ const String kEmbeddedBank = r'''
    "source": "Bourouiba, JAMA, 2020",
    "source_kind": "primary_document",
    "reference": "Bourouiba, Turbulent gas clouds and respiratory pathogen emissions: potential implications for reducing transmission of COVID-19, JAMA, 2020",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 2
   },
   {
    "id": "weird_facts-sneezes-8",
@@ -271737,7 +273364,8 @@ const String kEmbeddedBank = r'''
    "source": "Baker, English Legal History; legislation.gov.uk",
    "source_kind": "reference_work",
    "reference": "Baker, An Introduction to English Legal History, 5th edition, Oxford University Press, 2019; https://www.legislation.gov.uk/aep/Hen3cc1415/52/1",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "disabled": true
   },
   {
    "id": "weird_facts-still-on-the-books-3",
@@ -271771,7 +273399,8 @@ const String kEmbeddedBank = r'''
    "source": "Torcaso v. Watkins, US Supreme Court, 1961",
    "source_kind": "primary_document",
    "reference": "Torcaso v. Watkins, 367 U.S. 488, Supreme Court of the United States, 1961",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-still-on-the-books-4",
@@ -272116,7 +273745,8 @@ const String kEmbeddedBank = r'''
    "source": "Koch, Sillett et al., Nature, 2004",
    "source_kind": "primary_document",
    "reference": "Koch, Sillett, Jennings & Davis, The limits to tree height, Nature, 2004",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-tallest-2",
@@ -272149,7 +273779,8 @@ const String kEmbeddedBank = r'''
    "source": "National Park Service, Redwood National Park, 2022",
    "source_kind": "institution",
    "reference": "National Park Service, Redwood National and State Parks, Hyperion area closure notice, July 2022",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-tallest-3",
@@ -272190,7 +273821,8 @@ const String kEmbeddedBank = r'''
    "source": "CTBUH, Vanity Height study, 2013",
    "source_kind": "institution",
    "reference": "Council on Tall Buildings and Urban Habitat, Vanity Height: The Empty Space in Today's Tallest, 2013",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-tallest-4",
@@ -272388,7 +274020,8 @@ const String kEmbeddedBank = r'''
    "source": "UVA Health, March 2012",
    "source_kind": "institution",
    "reference": "https://www.uvahealth.com/news/worlds-tallest-man-stops-growing",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-tallest-9",
@@ -272893,7 +274526,8 @@ const String kEmbeddedBank = r'''
    "source": "Twins Days Festival, Community of Twinsburg",
    "source_kind": "institution",
    "reference": "https://twinsdays.org/about/community-of-twinsburg/",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "disabled": true
   },
   {
    "id": "weird_facts-twins-2",
@@ -273307,7 +274941,8 @@ const String kEmbeddedBank = r'''
    "source": "Yang, Hu et al., Georgia Tech, 2021",
    "source_kind": "institution",
    "reference": "https://hu.gatech.edu/wp-content/uploads/2021/01/Hu21-wombat.pdf",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 2
   },
   {
    "id": "weird_facts-wombats-2",
@@ -273491,7 +275126,8 @@ const String kEmbeddedBank = r'''
    "source": "ABC News, April 2024",
    "source_kind": "news_archive",
    "reference": "https://www.abc.net.au/news/science/2024-04-13/how-fast-can-a-womat-actually-run-faster-than-usain-bolt/103648118",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "disabled": true
   },
   {
    "id": "weird_facts-wombats-7",
@@ -273642,529 +275278,529 @@ const String kEmbeddedBank = r'''
   }
  ],
  "editions": {
-  "1": "thinking-p1",
-  "2": "thinking-z25",
-  "3": "thinking-z22",
-  "4": "thinking-w1",
-  "5": "thinking-z8",
-  "6": "thinking-10",
-  "7": "thinking-e5",
-  "8": "thinking-z29",
-  "9": "thinking-8",
-  "10": "thinking-z6",
-  "11": "thinking-z17",
-  "12": "thinking-z28",
-  "13": "thinking-x2",
-  "14": "thinking-z18",
-  "15": "thinking-2",
-  "16": "thinking-f5",
-  "17": "thinking-a2",
-  "18": "thinking-n5",
-  "19": "thinking-z31",
-  "20": "thinking-g2",
-  "21": "thinking-z9",
-  "22": "thinking-n6",
-  "23": "thinking-i1",
-  "24": "thinking-f3",
-  "25": "thinking-k1",
-  "26": "thinking-1",
-  "27": "thinking-4",
-  "28": "thinking-z35",
-  "29": "thinking-z37",
-  "30": "thinking-5",
-  "31": "thinking-s1",
-  "32": "thinking-z7",
-  "33": "thinking-a1",
-  "34": "thinking-h20",
-  "35": "thinking-h14",
-  "36": "thinking-z27",
-  "37": "thinking-z23",
-  "38": "thinking-s2",
-  "39": "thinking-h10",
-  "40": "thinking-z11",
-  "41": "thinking-e2",
-  "42": "thinking-z24",
-  "43": "thinking-c1",
-  "44": "thinking-z21",
+  "1": "thinking-h2",
+  "2": "thinking-z7",
+  "3": "thinking-book-range-2",
+  "4": "thinking-9",
+  "5": "thinking-z25",
+  "6": "thinking-g1",
+  "7": "thinking-h12",
+  "8": "thinking-h5",
+  "9": "thinking-g2",
+  "10": "thinking-f2",
+  "11": "thinking-p1",
+  "12": "thinking-h14",
+  "13": "thinking-z32",
+  "14": "thinking-z9",
+  "15": "thinking-f5",
+  "16": "thinking-z31",
+  "17": "thinking-z18",
+  "18": "thinking-book-the-signal-and-the-noise-1",
+  "19": "thinking-1",
+  "20": "thinking-z21",
+  "21": "thinking-z20",
+  "22": "thinking-book-factfulness-1",
+  "23": "thinking-z4",
+  "24": "thinking-f1",
+  "25": "thinking-w1",
+  "26": "thinking-z3",
+  "27": "thinking-book-the-signal-and-the-noise-3",
+  "28": "thinking-h20",
+  "29": "thinking-u1",
+  "30": "thinking-s2",
+  "31": "thinking-book-the-demon-haunted-world-2",
+  "32": "thinking-12",
+  "33": "thinking-h1",
+  "34": "thinking-book-superforecasting-4",
+  "35": "thinking-z17",
+  "36": "thinking-x2",
+  "37": "thinking-h21",
+  "38": "thinking-h10",
+  "39": "thinking-z22",
+  "40": "thinking-h15",
+  "41": "thinking-5",
+  "42": "thinking-z10",
+  "43": "thinking-4",
+  "44": "thinking-h4",
   "45": "thinking-14",
   "46": "thinking-b1",
-  "47": "thinking-h5",
-  "48": "thinking-b2",
-  "49": "thinking-h9",
-  "50": "thinking-m1",
-  "51": "thinking-u1",
-  "52": "thinking-z34",
+  "47": "thinking-m1",
+  "48": "thinking-book-factfulness-4",
+  "49": "thinking-s1",
+  "50": "thinking-v1",
+  "51": "thinking-z16",
+  "52": "thinking-z36",
   "53": "thinking-h19",
-  "54": "thinking-11",
-  "55": "thinking-m2",
-  "56": "thinking-z26",
-  "57": "thinking-v1",
-  "58": "thinking-z16",
-  "59": "thinking-z10",
-  "60": "thinking-z30",
-  "61": "thinking-z19",
-  "62": "thinking-z12",
-  "63": "thinking-h12",
-  "64": "thinking-h8",
-  "65": "thinking-n2",
-  "66": "thinking-7",
-  "67": "thinking-z36",
-  "68": "thinking-z38",
-  "69": "thinking-z14",
-  "70": "thinking-h17",
-  "71": "thinking-n1",
-  "72": "thinking-z5",
-  "73": "thinking-z39",
-  "74": "thinking-x1",
-  "75": "thinking-h2",
-  "76": "thinking-z13",
-  "77": "thinking-6",
-  "78": "thinking-z20",
-  "79": "thinking-h1",
-  "80": "thinking-h6",
-  "81": "thinking-12",
-  "82": "thinking-h15",
-  "83": "thinking-f1",
-  "84": "thinking-h18",
-  "85": "thinking-e1",
-  "86": "thinking-z33",
-  "87": "thinking-z32",
-  "88": "thinking-f2",
-  "89": "thinking-z8",
-  "90": "thinking-w1",
-  "91": "thinking-10",
-  "92": "thinking-h21",
-  "93": "thinking-z25",
+  "54": "thinking-10",
+  "55": "thinking-x1",
+  "56": "thinking-book-the-demon-haunted-world-4",
+  "57": "thinking-z23",
+  "58": "thinking-z6",
+  "59": "thinking-z28",
+  "60": "thinking-z38",
+  "61": "thinking-13",
+  "62": "thinking-z33",
+  "63": "thinking-h13",
+  "64": "thinking-z14",
+  "65": "thinking-h11",
+  "66": "thinking-z30",
+  "67": "thinking-h7",
+  "68": "thinking-h9",
+  "69": "thinking-h17",
+  "70": "thinking-book-the-black-swan-3",
+  "71": "thinking-f3",
+  "72": "thinking-r1",
+  "73": "thinking-m2",
+  "74": "thinking-h18",
+  "75": "thinking-z19",
+  "76": "thinking-c1",
+  "77": "thinking-9",
+  "78": "thinking-8",
+  "79": "thinking-g1",
+  "80": "thinking-z15",
+  "81": "thinking-book-the-black-swan-5",
+  "82": "thinking-h12",
+  "83": "thinking-book-range-4",
+  "84": "thinking-h16",
+  "85": "thinking-book-range-2",
+  "86": "thinking-book-superforecasting-2",
+  "87": "thinking-h5",
+  "88": "thinking-f5",
+  "89": "thinking-z26",
+  "90": "thinking-z27",
+  "91": "thinking-1",
+  "92": "thinking-h3",
+  "93": "thinking-z34",
   "94": "thinking-p1",
-  "95": "thinking-13",
-  "96": "thinking-3",
-  "97": "thinking-h3",
-  "98": "thinking-z15",
-  "99": "thinking-n5",
-  "100": "thinking-9",
-  "101": "thinking-z29",
-  "102": "thinking-z18",
-  "103": "thinking-n6",
-  "104": "thinking-h7",
-  "105": "thinking-8",
-  "106": "thinking-g2",
-  "107": "thinking-r1",
-  "108": "thinking-4",
-  "109": "thinking-h16",
-  "110": "thinking-z4",
-  "111": "thinking-z31",
-  "112": "thinking-e5",
-  "113": "thinking-g1",
-  "114": "thinking-z35",
-  "115": "thinking-i1",
-  "116": "thinking-z37",
-  "117": "thinking-z6",
-  "118": "thinking-a1",
-  "119": "thinking-s1",
-  "120": "thinking-z9",
-  "121": "thinking-z2",
-  "122": "thinking-e2",
-  "123": "thinking-z27",
-  "124": "thinking-c1",
-  "125": "thinking-f3",
+  "95": "thinking-15",
+  "96": "thinking-a2",
+  "97": "thinking-h6",
+  "98": "thinking-z25",
+  "99": "thinking-z11",
+  "100": "thinking-book-the-signal-and-the-noise-1",
+  "101": "thinking-z7",
+  "102": "thinking-z21",
+  "103": "thinking-s2",
+  "104": "thinking-h20",
+  "105": "thinking-a1",
+  "106": "thinking-f1",
+  "107": "thinking-w1",
+  "108": "thinking-book-superforecasting-4",
+  "109": "thinking-h2",
+  "110": "thinking-x2",
+  "111": "thinking-z4",
+  "112": "thinking-book-thinking-in-bets-2",
+  "113": "thinking-g2",
+  "114": "thinking-z32",
+  "115": "thinking-h21",
+  "116": "thinking-z9",
+  "117": "thinking-book-the-signal-and-the-noise-3",
+  "118": "thinking-6",
+  "119": "thinking-m1",
+  "120": "thinking-book-factfulness-4",
+  "121": "thinking-z20",
+  "122": "thinking-book-factfulness-1",
+  "123": "thinking-z31",
+  "124": "thinking-book-the-demon-haunted-world-2",
+  "125": "thinking-f2",
   "126": "thinking-z22",
-  "127": "thinking-f5",
-  "128": "thinking-z3",
-  "129": "thinking-15",
-  "130": "thinking-h9",
+  "127": "thinking-h10",
+  "128": "thinking-z36",
+  "129": "thinking-14",
+  "130": "thinking-v1",
   "131": "thinking-5",
-  "132": "thinking-z24",
-  "133": "thinking-z7",
-  "134": "thinking-z23",
-  "135": "thinking-2",
-  "136": "thinking-k1",
-  "137": "thinking-z21",
-  "138": "thinking-z28",
-  "139": "thinking-h13",
-  "140": "thinking-z17",
-  "141": "thinking-h20",
-  "142": "thinking-m2",
-  "143": "thinking-h19",
-  "144": "thinking-h10",
-  "145": "thinking-14",
+  "132": "thinking-z28",
+  "133": "thinking-h4",
+  "134": "thinking-z17",
+  "135": "thinking-4",
+  "136": "thinking-z10",
+  "137": "thinking-z6",
+  "138": "thinking-z3",
+  "139": "thinking-h14",
+  "140": "thinking-book-the-demon-haunted-world-4",
+  "141": "thinking-h7",
+  "142": "thinking-s1",
+  "143": "thinking-h15",
+  "144": "thinking-h1",
+  "145": "thinking-13",
   "146": "thinking-u1",
-  "147": "thinking-m1",
+  "147": "thinking-n5",
   "148": "thinking-h11",
-  "149": "thinking-z30",
-  "150": "thinking-z14",
-  "151": "thinking-z36",
+  "149": "thinking-z38",
+  "150": "thinking-z19",
+  "151": "thinking-m2",
   "152": "thinking-b1",
-  "153": "thinking-z16",
-  "154": "thinking-h8",
-  "155": "thinking-a2",
-  "156": "thinking-n2",
+  "153": "thinking-z23",
+  "154": "thinking-h13",
+  "155": "thinking-9",
+  "156": "thinking-h17",
   "157": "thinking-11",
-  "158": "thinking-h14",
-  "159": "thinking-n1",
-  "160": "thinking-z34",
-  "161": "thinking-z26",
-  "162": "thinking-h4",
-  "163": "thinking-7",
-  "164": "thinking-v1",
-  "165": "thinking-6",
-  "166": "thinking-z1",
-  "167": "thinking-h18",
-  "168": "thinking-h1",
-  "169": "thinking-z20",
-  "170": "thinking-s2",
-  "171": "thinking-h12",
-  "172": "thinking-e1",
-  "173": "thinking-h6",
+  "158": "thinking-book-the-black-swan-3",
+  "159": "thinking-h12",
+  "160": "thinking-z33",
+  "161": "thinking-z30",
+  "162": "thinking-g1",
+  "163": "thinking-8",
+  "164": "thinking-h5",
+  "165": "thinking-12",
+  "166": "thinking-z14",
+  "167": "thinking-h16",
+  "168": "thinking-book-superforecasting-2",
+  "169": "thinking-z26",
+  "170": "thinking-h6",
+  "171": "thinking-c1",
+  "172": "thinking-book-range-2",
+  "173": "thinking-h9",
   "174": "thinking-z25",
-  "175": "thinking-z8",
-  "176": "thinking-f1",
-  "177": "thinking-b2",
-  "178": "thinking-h15",
-  "179": "thinking-x1",
-  "180": "thinking-f2",
-  "181": "thinking-h21",
-  "182": "thinking-13",
-  "183": "thinking-z18",
-  "184": "thinking-n5",
-  "185": "thinking-z10",
-  "186": "thinking-z29",
-  "187": "thinking-z39",
-  "188": "thinking-n6",
-  "189": "thinking-z32",
-  "190": "thinking-g2",
-  "191": "thinking-8",
-  "192": "thinking-10",
-  "193": "thinking-z11",
-  "194": "thinking-z12",
-  "195": "thinking-z33",
-  "196": "thinking-h17",
-  "197": "thinking-1",
-  "198": "thinking-9",
-  "199": "thinking-a1",
-  "200": "thinking-s1",
-  "201": "thinking-z31",
-  "202": "thinking-3",
-  "203": "thinking-z2",
-  "204": "thinking-h5",
-  "205": "thinking-x2",
-  "206": "thinking-h16",
+  "175": "thinking-p1",
+  "176": "thinking-book-the-black-swan-5",
+  "177": "thinking-book-range-4",
+  "178": "thinking-f1",
+  "179": "thinking-w1",
+  "180": "thinking-book-superforecasting-4",
+  "181": "thinking-h19",
+  "182": "thinking-a1",
+  "183": "thinking-z21",
+  "184": "thinking-h20",
+  "185": "thinking-x2",
+  "186": "thinking-z34",
+  "187": "thinking-1",
+  "188": "thinking-s2",
+  "189": "thinking-z9",
+  "190": "thinking-f3",
+  "191": "thinking-book-the-signal-and-the-noise-3",
+  "192": "thinking-15",
+  "193": "thinking-z16",
+  "194": "thinking-z18",
+  "195": "thinking-z4",
+  "196": "thinking-g2",
+  "197": "thinking-10",
+  "198": "thinking-book-factfulness-4",
+  "199": "thinking-book-the-demon-haunted-world-2",
+  "200": "thinking-x1",
+  "201": "thinking-z27",
+  "202": "thinking-6",
+  "203": "thinking-z22",
+  "204": "thinking-h18",
+  "205": "thinking-v1",
+  "206": "thinking-h10",
   "207": "thinking-4",
-  "208": "thinking-i1",
-  "209": "thinking-e5",
-  "210": "thinking-f5",
-  "211": "thinking-p1",
-  "212": "thinking-z5",
-  "213": "thinking-g1",
-  "214": "thinking-z19",
-  "215": "thinking-h2",
-  "216": "thinking-f3",
-  "217": "thinking-z3",
-  "218": "thinking-h3",
-  "219": "thinking-12",
-  "220": "thinking-5",
-  "221": "thinking-z24",
-  "222": "thinking-z17",
-  "223": "thinking-z23",
-  "224": "thinking-z13",
-  "225": "thinking-h7",
-  "226": "thinking-z4",
-  "227": "thinking-c1",
-  "228": "thinking-2",
-  "229": "thinking-z35",
-  "230": "thinking-m2",
-  "231": "thinking-z27",
-  "232": "thinking-m1",
-  "233": "thinking-z22",
-  "234": "thinking-z28",
-  "235": "thinking-z7",
-  "236": "thinking-z37",
-  "237": "thinking-z9",
-  "238": "thinking-z38",
-  "239": "thinking-h10",
-  "240": "thinking-r1",
+  "208": "thinking-h4",
+  "209": "thinking-book-factfulness-1",
+  "210": "thinking-f2",
+  "211": "thinking-r1",
+  "212": "thinking-z15",
+  "213": "thinking-f5",
+  "214": "thinking-z17",
+  "215": "thinking-h15",
+  "216": "thinking-h1",
+  "217": "thinking-z31",
+  "218": "thinking-h14",
+  "219": "thinking-13",
+  "220": "thinking-a2",
+  "221": "thinking-z28",
+  "222": "thinking-z10",
+  "223": "thinking-z20",
+  "224": "thinking-s1",
+  "225": "thinking-h3",
+  "226": "thinking-z7",
+  "227": "thinking-b1",
+  "228": "thinking-9",
+  "229": "thinking-z36",
+  "230": "thinking-h7",
+  "231": "thinking-z23",
+  "232": "thinking-h2",
+  "233": "thinking-z3",
+  "234": "thinking-z30",
+  "235": "thinking-m1",
+  "236": "thinking-z6",
+  "237": "thinking-book-the-demon-haunted-world-4",
+  "238": "thinking-z19",
+  "239": "thinking-book-the-signal-and-the-noise-1",
+  "240": "thinking-n5",
   "241": "thinking-u1",
-  "242": "thinking-15",
-  "243": "thinking-b1",
-  "244": "thinking-n1",
-  "245": "thinking-z30",
-  "246": "thinking-w1",
-  "247": "thinking-h15",
-  "248": "thinking-z1",
-  "249": "thinking-h18",
-  "250": "thinking-h1",
-  "251": "thinking-k1",
-  "252": "thinking-h14",
-  "253": "thinking-z20",
-  "254": "thinking-e1",
-  "255": "thinking-z34",
-  "256": "thinking-h9",
-  "257": "thinking-h6",
+  "242": "thinking-14",
+  "243": "thinking-8",
+  "244": "thinking-h5",
+  "245": "thinking-z38",
+  "246": "thinking-z11",
+  "247": "thinking-h11",
+  "248": "thinking-p1",
+  "249": "thinking-g1",
+  "250": "thinking-book-the-black-swan-3",
+  "251": "thinking-h21",
+  "252": "thinking-c1",
+  "253": "thinking-z26",
+  "254": "thinking-book-range-4",
+  "255": "thinking-h12",
+  "256": "thinking-h20",
+  "257": "thinking-h19",
   "258": "thinking-z14",
-  "259": "thinking-z16",
-  "260": "thinking-h4",
-  "261": "thinking-z6",
-  "262": "thinking-e2",
-  "263": "thinking-h20",
-  "264": "thinking-h19",
-  "265": "thinking-z15",
-  "266": "thinking-x1",
-  "267": "thinking-v1",
-  "268": "thinking-a2",
-  "269": "thinking-h11",
-  "270": "thinking-h13",
-  "271": "thinking-z18",
-  "272": "thinking-f2",
-  "273": "thinking-z29",
-  "274": "thinking-b2",
-  "275": "thinking-z12",
-  "276": "thinking-h12",
-  "277": "thinking-6",
-  "278": "thinking-14",
-  "279": "thinking-7",
-  "280": "thinking-s2",
-  "281": "thinking-h21",
-  "282": "thinking-z26",
-  "283": "thinking-f1",
-  "284": "thinking-3",
-  "285": "thinking-z11",
-  "286": "thinking-g2",
-  "287": "thinking-n5",
-  "288": "thinking-1",
-  "289": "thinking-4",
-  "290": "thinking-h17",
-  "291": "thinking-n2",
-  "292": "thinking-z10",
+  "259": "thinking-z25",
+  "260": "thinking-h6",
+  "261": "thinking-1",
+  "262": "thinking-book-superforecasting-4",
+  "263": "thinking-f1",
+  "264": "thinking-h16",
+  "265": "thinking-z32",
+  "266": "thinking-z18",
+  "267": "thinking-z16",
+  "268": "thinking-book-range-2",
+  "269": "thinking-book-the-signal-and-the-noise-3",
+  "270": "thinking-book-thinking-in-bets-2",
+  "271": "thinking-x2",
+  "272": "thinking-book-the-black-swan-5",
+  "273": "thinking-z4",
+  "274": "thinking-book-factfulness-4",
+  "275": "thinking-z22",
+  "276": "thinking-f3",
+  "277": "thinking-5",
+  "278": "thinking-6",
+  "279": "thinking-4",
+  "280": "thinking-v1",
+  "281": "thinking-h17",
+  "282": "thinking-z27",
+  "283": "thinking-f2",
+  "284": "thinking-a1",
+  "285": "thinking-w1",
+  "286": "thinking-f5",
+  "287": "thinking-h9",
+  "288": "thinking-10",
+  "289": "thinking-book-factfulness-1",
+  "290": "thinking-h13",
+  "291": "thinking-m2",
+  "292": "thinking-z15",
   "293": "thinking-z21",
-  "294": "thinking-n6",
-  "295": "thinking-z5",
-  "296": "thinking-z36",
-  "297": "thinking-10",
-  "298": "thinking-s1",
-  "299": "thinking-z8",
-  "300": "thinking-z33",
-  "301": "thinking-z2",
-  "302": "thinking-f3",
-  "303": "thinking-h3",
-  "304": "thinking-e5",
-  "305": "thinking-z3",
-  "306": "thinking-h2",
-  "307": "thinking-z24",
-  "308": "thinking-f5",
-  "309": "thinking-z23",
-  "310": "thinking-i1",
-  "311": "thinking-11",
-  "312": "thinking-z27",
-  "313": "thinking-9",
-  "314": "thinking-5",
+  "294": "thinking-r1",
+  "295": "thinking-h14",
+  "296": "thinking-h18",
+  "297": "thinking-11",
+  "298": "thinking-z17",
+  "299": "thinking-s1",
+  "300": "thinking-h1",
+  "301": "thinking-z36",
+  "302": "thinking-g2",
+  "303": "thinking-s2",
+  "304": "thinking-book-the-demon-haunted-world-2",
+  "305": "thinking-z9",
+  "306": "thinking-h3",
+  "307": "thinking-z33",
+  "308": "thinking-h15",
+  "309": "thinking-z34",
+  "310": "thinking-z19",
+  "311": "thinking-12",
+  "312": "thinking-z31",
+  "313": "thinking-book-superforecasting-2",
+  "314": "thinking-9",
   "315": "thinking-8",
-  "316": "thinking-2",
-  "317": "thinking-m2",
-  "318": "thinking-13",
-  "319": "thinking-z35",
-  "320": "thinking-a1",
-  "321": "thinking-m1",
-  "322": "thinking-z4",
-  "323": "thinking-12",
-  "324": "thinking-h7",
-  "325": "thinking-h8",
-  "326": "thinking-z28",
-  "327": "thinking-x2",
-  "328": "thinking-b1",
-  "329": "thinking-z32",
-  "330": "thinking-g1",
-  "331": "thinking-z9",
-  "332": "thinking-h1",
-  "333": "thinking-z30",
-  "334": "thinking-h15",
-  "335": "thinking-h20",
-  "336": "thinking-15",
-  "337": "thinking-z31",
-  "338": "thinking-w1",
-  "339": "thinking-z19",
-  "340": "thinking-h16",
-  "341": "thinking-z17",
-  "342": "thinking-h18",
-  "343": "thinking-c1",
-  "344": "thinking-z34",
-  "345": "thinking-e2",
-  "346": "thinking-z22",
-  "347": "thinking-h4",
-  "348": "thinking-z13",
-  "349": "thinking-u1",
-  "350": "thinking-a2",
-  "351": "thinking-z7",
-  "352": "thinking-z6",
-  "353": "thinking-r1",
-  "354": "thinking-z25",
-  "355": "thinking-z20",
-  "356": "thinking-z18",
-  "357": "thinking-h11",
-  "358": "thinking-h19",
-  "359": "thinking-h14",
-  "360": "thinking-n1",
-  "361": "thinking-z29",
-  "362": "thinking-h21",
-  "363": "thinking-v1",
-  "364": "thinking-z16",
-  "365": "thinking-z12",
-  "366": "thinking-k1",
-  "367": "thinking-h5",
-  "368": "thinking-z38",
-  "369": "thinking-p1",
-  "370": "thinking-g2",
-  "371": "thinking-z11",
-  "372": "thinking-e1",
-  "373": "thinking-z37",
-  "374": "thinking-f2",
-  "375": "thinking-f1",
-  "376": "thinking-h10",
-  "377": "thinking-6",
-  "378": "thinking-b2",
-  "379": "thinking-3",
-  "380": "thinking-z21",
-  "381": "thinking-z39",
-  "382": "thinking-z14",
-  "383": "thinking-h12",
-  "384": "thinking-z36",
-  "385": "thinking-7",
-  "386": "thinking-14",
-  "387": "thinking-z10",
-  "388": "thinking-z24",
-  "389": "thinking-n6",
-  "390": "thinking-11",
-  "391": "thinking-f3",
-  "392": "thinking-z23",
-  "393": "thinking-f5",
-  "394": "thinking-z5",
-  "395": "thinking-4",
-  "396": "thinking-z8",
-  "397": "thinking-z26",
-  "398": "thinking-e5",
-  "399": "thinking-2",
-  "400": "thinking-x1",
-  "401": "thinking-n2",
-  "402": "thinking-z1",
-  "403": "thinking-10",
-  "404": "thinking-m2",
-  "405": "thinking-a1",
-  "406": "thinking-s1",
-  "407": "thinking-z4",
-  "408": "thinking-m1",
-  "409": "thinking-h17",
-  "410": "thinking-9",
-  "411": "thinking-h8",
+  "316": "thinking-15",
+  "317": "thinking-m1",
+  "318": "thinking-14",
+  "319": "thinking-z30",
+  "320": "thinking-a2",
+  "321": "thinking-h5",
+  "322": "thinking-z38",
+  "323": "thinking-13",
+  "324": "thinking-h2",
+  "325": "thinking-h21",
+  "326": "thinking-z23",
+  "327": "thinking-p1",
+  "328": "thinking-book-range-4",
+  "329": "thinking-z3",
+  "330": "thinking-book-the-demon-haunted-world-4",
+  "331": "thinking-u1",
+  "332": "thinking-book-the-signal-and-the-noise-1",
+  "333": "thinking-z28",
+  "334": "thinking-c1",
+  "335": "thinking-h11",
+  "336": "thinking-1",
+  "337": "thinking-z32",
+  "338": "thinking-x1",
+  "339": "thinking-z18",
+  "340": "thinking-f1",
+  "341": "thinking-z16",
+  "342": "thinking-book-the-signal-and-the-noise-3",
+  "343": "thinking-b1",
+  "344": "thinking-z26",
+  "345": "thinking-book-superforecasting-4",
+  "346": "thinking-z25",
+  "347": "thinking-g1",
+  "348": "thinking-z10",
+  "349": "thinking-h6",
+  "350": "thinking-5",
+  "351": "thinking-6",
+  "352": "thinking-4",
+  "353": "thinking-n5",
+  "354": "thinking-z6",
+  "355": "thinking-z4",
+  "356": "thinking-z27",
+  "357": "thinking-book-thinking-in-bets-2",
+  "358": "thinking-h12",
+  "359": "thinking-h16",
+  "360": "thinking-h7",
+  "361": "thinking-z7",
+  "362": "thinking-h10",
+  "363": "thinking-m2",
+  "364": "thinking-z20",
+  "365": "thinking-z14",
+  "366": "thinking-h9",
+  "367": "thinking-h19",
+  "368": "thinking-book-factfulness-4",
+  "369": "thinking-v1",
+  "370": "thinking-h14",
+  "371": "thinking-z17",
+  "372": "thinking-f2",
+  "373": "thinking-z36",
+  "374": "thinking-f5",
+  "375": "thinking-f3",
+  "376": "thinking-g2",
+  "377": "thinking-book-range-2",
+  "378": "thinking-book-the-demon-haunted-world-2",
+  "379": "thinking-book-factfulness-1",
+  "380": "thinking-z22",
+  "381": "thinking-h3",
+  "382": "thinking-z19",
+  "383": "thinking-h13",
+  "384": "thinking-book-the-black-swan-3",
+  "385": "thinking-book-superforecasting-2",
+  "386": "thinking-12",
+  "387": "thinking-z21",
+  "388": "thinking-z33",
+  "389": "thinking-s1",
+  "390": "thinking-9",
+  "391": "thinking-8",
+  "392": "thinking-z31",
+  "393": "thinking-a2",
+  "394": "thinking-11",
+  "395": "thinking-15",
+  "396": "thinking-10",
+  "397": "thinking-z9",
+  "398": "thinking-h18",
+  "399": "thinking-h1",
+  "400": "thinking-z15",
+  "401": "thinking-w1",
+  "402": "thinking-z3",
+  "403": "thinking-14",
+  "404": "thinking-s2",
+  "405": "thinking-h17",
+  "406": "thinking-z11",
+  "407": "thinking-x2",
+  "408": "thinking-p1",
+  "409": "thinking-h15",
+  "410": "thinking-book-the-signal-and-the-noise-1",
+  "411": "thinking-m1",
   "412": "thinking-h2",
-  "413": "thinking-z35",
-  "414": "thinking-z33",
-  "415": "thinking-z3",
-  "416": "thinking-h6",
+  "413": "thinking-z34",
+  "414": "thinking-r1",
+  "415": "thinking-z38",
+  "416": "thinking-h4",
   "417": "thinking-h20",
-  "418": "thinking-z27",
-  "419": "thinking-n5",
-  "420": "thinking-h7",
-  "421": "thinking-13",
-  "422": "thinking-h13",
-  "423": "thinking-x2",
-  "424": "thinking-h1",
-  "425": "thinking-g1",
-  "426": "thinking-8",
-  "427": "thinking-z19",
-  "428": "thinking-z30",
-  "429": "thinking-z13",
-  "430": "thinking-z9",
-  "431": "thinking-12",
-  "432": "thinking-z34",
+  "418": "thinking-z28",
+  "419": "thinking-x1",
+  "420": "thinking-h21",
+  "421": "thinking-b1",
+  "422": "thinking-c1",
+  "423": "thinking-z16",
+  "424": "thinking-book-the-demon-haunted-world-4",
+  "425": "thinking-book-the-black-swan-5",
+  "426": "thinking-a1",
+  "427": "thinking-z25",
+  "428": "thinking-z4",
+  "429": "thinking-z18",
+  "430": "thinking-5",
+  "431": "thinking-4",
+  "432": "thinking-z10",
   "433": "thinking-1",
-  "434": "thinking-z31",
-  "435": "thinking-u1",
-  "436": "thinking-h18",
-  "437": "thinking-h15",
-  "438": "thinking-s2",
-  "439": "thinking-z7",
-  "440": "thinking-z2",
-  "441": "thinking-h4",
-  "442": "thinking-c1",
-  "443": "thinking-n1",
-  "444": "thinking-z16",
-  "445": "thinking-5",
-  "446": "thinking-h21",
-  "447": "thinking-h5",
-  "448": "thinking-e2",
-  "449": "thinking-v1",
-  "450": "thinking-k1",
-  "451": "thinking-r1",
-  "452": "thinking-z15",
-  "453": "thinking-h9",
-  "454": "thinking-b1",
-  "455": "thinking-z37",
-  "456": "thinking-e1",
-  "457": "thinking-z28",
-  "458": "thinking-p1",
+  "434": "thinking-z7",
+  "435": "thinking-m2",
+  "436": "thinking-h10",
+  "437": "thinking-g1",
+  "438": "thinking-n5",
+  "439": "thinking-h6",
+  "440": "thinking-z27",
+  "441": "thinking-h19",
+  "442": "thinking-book-superforecasting-4",
+  "443": "thinking-h9",
+  "444": "thinking-z17",
+  "445": "thinking-6",
+  "446": "thinking-h11",
+  "447": "thinking-h12",
+  "448": "thinking-book-the-signal-and-the-noise-3",
+  "449": "thinking-h7",
+  "450": "thinking-h14",
+  "451": "thinking-h16",
+  "452": "thinking-z20",
+  "453": "thinking-f5",
+  "454": "thinking-book-factfulness-4",
+  "455": "thinking-z6",
+  "456": "thinking-book-range-2",
+  "457": "thinking-z32",
+  "458": "thinking-h5",
   "459": "thinking-h3",
-  "460": "thinking-z6",
-  "461": "thinking-z20",
-  "462": "thinking-h14",
-  "463": "thinking-z17",
-  "464": "thinking-z38",
-  "465": "thinking-h19",
-  "466": "thinking-14",
-  "467": "thinking-h10",
-  "468": "thinking-i1",
-  "469": "thinking-15",
-  "470": "thinking-z18",
-  "471": "thinking-f3",
-  "472": "thinking-f1",
-  "473": "thinking-f5",
-  "474": "thinking-b2",
-  "475": "thinking-z29",
-  "476": "thinking-z32",
-  "477": "thinking-h16",
-  "478": "thinking-g2",
-  "479": "thinking-book-superforecasting-4",
-  "480": "thinking-f2",
-  "481": "thinking-z21",
-  "482": "thinking-6",
-  "483": "thinking-book-the-demon-haunted-world-4",
-  "484": "thinking-z14",
-  "485": "thinking-7",
-  "486": "thinking-4",
-  "487": "thinking-z11",
-  "488": "thinking-book-the-black-swan-3",
-  "489": "thinking-book-range-2",
-  "490": "thinking-book-factfulness-1",
-  "491": "thinking-book-the-signal-and-the-noise-1",
-  "492": "thinking-n6",
-  "493": "thinking-book-range-4",
-  "494": "thinking-n2",
-  "495": "thinking-w1",
-  "496": "thinking-11",
-  "497": "thinking-s1",
-  "498": "thinking-book-superforecasting-2",
-  "499": "thinking-10",
-  "500": "thinking-a2",
-  "501": "thinking-a1",
-  "502": "thinking-z39",
-  "503": "thinking-z35",
-  "504": "thinking-book-factfulness-4",
-  "505": "thinking-z26",
-  "506": "thinking-h12",
-  "507": "thinking-z36",
-  "508": "thinking-9",
-  "509": "thinking-x1",
-  "510": "thinking-h2",
-  "511": "thinking-2",
-  "512": "thinking-z33",
-  "513": "thinking-h7",
-  "514": "thinking-x2"
+  "460": "thinking-v1",
+  "461": "thinking-z23",
+  "462": "thinking-f2",
+  "463": "thinking-z21",
+  "464": "thinking-h13",
+  "465": "thinking-g2",
+  "466": "thinking-11",
+  "467": "thinking-book-the-black-swan-3",
+  "468": "thinking-f1",
+  "469": "thinking-10",
+  "470": "thinking-z26",
+  "471": "thinking-book-superforecasting-2",
+  "472": "thinking-book-factfulness-1",
+  "473": "thinking-book-the-demon-haunted-world-2",
+  "474": "thinking-a2",
+  "475": "thinking-z36",
+  "476": "thinking-z33",
+  "477": "thinking-h17",
+  "478": "thinking-h1",
+  "479": "thinking-8",
+  "480": "thinking-h18",
+  "481": "thinking-z22",
+  "482": "thinking-14",
+  "483": "thinking-s2",
+  "484": "thinking-z31",
+  "485": "thinking-9",
+  "486": "thinking-15",
+  "487": "thinking-z3",
+  "488": "thinking-h4",
+  "489": "thinking-h15",
+  "490": "thinking-book-thinking-in-bets-2",
+  "491": "thinking-r1",
+  "492": "thinking-z11",
+  "493": "thinking-h2",
+  "494": "thinking-x2",
+  "495": "thinking-z15",
+  "496": "thinking-13",
+  "497": "thinking-x1",
+  "498": "thinking-book-the-signal-and-the-noise-1",
+  "499": "thinking-12",
+  "500": "thinking-book-the-demon-haunted-world-4",
+  "501": "thinking-book-the-black-swan-5",
+  "502": "thinking-z38",
+  "503": "thinking-b1",
+  "504": "thinking-book-range-4",
+  "505": "thinking-z9",
+  "506": "thinking-p1",
+  "507": "thinking-u1",
+  "508": "thinking-5",
+  "509": "thinking-z18",
+  "510": "thinking-m1",
+  "511": "thinking-4",
+  "512": "thinking-z28",
+  "513": "thinking-s1",
+  "514": "thinking-z19"
  },
  "commons": {
   "1": [
    "space-3",
-   "science-primes-2",
+   "science-pacific-background-radiation",
    "nature-magnetic-sense-4",
    "psychology-focus-3",
    "weird_facts-ghost-towns-2",
-   "philosophy-eastern-1",
+   "life-regret-2",
    "music-jazz-1",
    "medicine-how-they-work-1"
   ],
@@ -274182,8 +275818,8 @@ const String kEmbeddedBank = r'''
    "pop_culture-denim-2",
    "human_body-gut-and-mood-4",
    "psychology-insomnia-2",
-   "art-pop-3",
-   "medicine-robots-2",
+   "technology-twin-tunnel-links",
+   "cinema-practical-6",
    "history-roads-4",
    "sport-shoes-1",
    "nature-ants-4"
@@ -274191,8 +275827,8 @@ const String kEmbeddedBank = r'''
   "4": [
    "nature-bees-2",
    "space-reusable-boosters-1",
-   "weird_facts-still-on-the-books-2",
-   "history-old-maps-1",
+   "psychology-insomnia-6",
+   "maths-algorithms-3",
    "music-guitar-1",
    "science-fire-3",
    "economics-anchoring-3",
@@ -274216,12 +275852,12 @@ const String kEmbeddedBank = r'''
    "pop_culture-fast-fashion-1",
    "cinema-budgets-2",
    "technology-refresh-rates-1",
-   "history-mongol-2"
+   "science-how-eyes-see-colour-1"
   ],
   "7": [
    "weird_facts-dates-5",
    "medicine-chronic-4",
-   "language-italian-1",
+   "music-lyrics-1",
    "technology-mainframes-2",
    "space-hawking-radiation-3",
    "economics-interest-3",
@@ -274239,11 +275875,11 @@ const String kEmbeddedBank = r'''
    "philosophy-4"
   ],
   "9": [
-   "medicine-painkillers-3",
+   "food-food-safety-1",
    "human_body-smell-1",
-   "language-nordic-3",
+   "medicine-water-kidney-stones",
    "philosophy-arrow-of-time-4",
-   "weird_facts-hiccups-5",
+   "history-kgb-pistolero-walk",
    "technology-chips-2",
    "art-darkroom-4",
    "economics-4"
@@ -274255,12 +275891,12 @@ const String kEmbeddedBank = r'''
    "pop_culture-swooshes-1",
    "human_body-left-and-right-2",
    "history-food-4",
-   "language-japanese-3",
+   "nature-permafrost-thaw-line",
    "space-fuel-chemistry-2"
   ],
   "11": [
    "pop_culture-music-2",
-   "science-fire-1",
+   "science-yoyo-string-binding",
    "nature-bees-3",
    "history-cathedrals-3",
    "psychology-fear-2",
@@ -274282,17 +275918,17 @@ const String kEmbeddedBank = r'''
    "music-rhythm-1",
    "technology-oled-1",
    "medicine-resistance-5",
-   "history-guilds-3",
+   "food-crust-3",
    "art-digital-3",
    "human_body-digestion-3",
-   "pop_culture-rebrands-5",
+   "maths-flattening-a-sphere",
    "pop_culture-3"
   ],
   "14": [
    "philosophy-virtue-4",
    "food-salt-4",
    "pop_culture-2",
-   "weird_facts-odd-fines-4",
+   "psychology-second-knock",
    "music-frequencies-2",
    "cinema-miniatures-3",
    "technology-recycling-1",
@@ -274306,11 +275942,11 @@ const String kEmbeddedBank = r'''
    "weird_facts-sneezes-1",
    "space-launch-windows-4",
    "language-brand-names-4",
-   "music-bach-1"
+   "nature-mosquito-winter-basement"
   ],
   "16": [
    "medicine-blood-tests-4",
-   "weird_facts-tallest-2",
+   "art-faces-3",
    "technology-recycling-4",
    "history-guilds-4",
    "human_body-fingerprints-2",
@@ -274322,7 +275958,7 @@ const String kEmbeddedBank = r'''
    "weird_facts-octopuses-4",
    "human_body-gut-and-mood-2",
    "science-cleaning-5",
-   "philosophy-eternity-2",
+   "philosophy-how-do-you-know-3",
    "history-the-fall-1",
    "medicine-symptoms-2",
    "language-internet-slang-4",
@@ -274334,7 +275970,7 @@ const String kEmbeddedBank = r'''
    "medicine-resistance-4",
    "economics-silk-roads-2",
    "history-france-4",
-   "psychology-forgetting-curve-2",
+   "thinking-airport-tells",
    "food-pasta-1",
    "space-hawking-radiation-4"
   ],
@@ -274343,34 +275979,34 @@ const String kEmbeddedBank = r'''
    "art-perspective-2",
    "science-rust-5",
    "sport-recovery-2",
-   "psychology-why-we-cry-3",
+   "economics-anchoring-2",
    "language-double-negatives-1",
-   "food-beer-1",
+   "food-hunger-or-habit-4",
    "weird_facts-wombats-1"
   ],
   "20": [
-   "science-gravity-5",
+   "nature-echolocation-1",
    "history-british-4",
    "food-potatoes-3",
    "technology-training-1",
    "pop_culture-sitcoms-4",
-   "philosophy-liar-2",
+   "science-pressure-in-tons",
    "medicine-doubt-1",
-   "sport-sprint-4"
+   "space-corona-outshone"
   ],
   "21": [
    "technology-touch-3",
    "human_body-taste-1",
-   "nature-ancient-trees-1",
+   "psychology-overconfidence-4",
    "cinema-foley-4",
    "sport-balls-5",
    "philosophy-trolley-problems-4",
    "economics-hyperinflation-1",
-   "music-reverb-3"
+   "space-satellites-1"
   ],
   "22": [
    "sport-fouls-2",
-   "cinema-music-cues-1",
+   "technology-touch-field-change",
    "weird_facts-wombats-5",
    "economics-minimum-wage-3",
    "science-cooking-reactions-3",
@@ -274383,23 +276019,23 @@ const String kEmbeddedBank = r'''
    "cinema-unfinished-4",
    "pop_culture-style-1",
    "science-quantum-4",
-   "philosophy-zeno-1",
-   "music-acoustics-4",
+   "psychology-framing-5",
+   "human_body-brain-myths-3",
    "history-lost-countries-5",
-   "sport-coaching-3"
+   "weird_facts-skin-of-aerogel"
   ],
   "24": [
-   "philosophy-liar-4",
+   "food-tomatoes-2",
    "sport-formations-1",
-   "cinema-lighting-2",
-   "history-roads-5",
+   "space-reusable-boosters-1",
+   "philosophy-enough-3",
    "nature-migration-5",
    "economics-chokepoints-1",
    "pop_culture-denim-1",
    "music-hooks-1"
   ],
   "25": [
-   "space-supermassive-ones-5",
+   "science-coincidences-1",
    "food-chilli-5",
    "psychology-insomnia-3",
    "economics-printing-cash-4",
@@ -274412,9 +276048,9 @@ const String kEmbeddedBank = r'''
    "psychology-sunk-cost-1",
    "cinema-music-cues-2",
    "human_body-heartbeat-2",
-   "nature-deep-sea-3",
+   "history-kgb-pistolero-walk",
    "language-chinese-characters-4",
-   "philosophy-liar-5",
+   "medicine-firefighters-blood-donation",
    "science-plastics-1",
    "sport-sprint-5"
   ],
@@ -274422,7 +276058,7 @@ const String kEmbeddedBank = r'''
    "human_body-smell-3",
    "nature-night-vision-3",
    "science-cooking-reactions-5",
-   "weird_facts-still-on-the-books-3",
+   "psychology-framing-2",
    "technology-3",
    "food-potatoes-2",
    "language-old-slang-5",
@@ -274436,7 +276072,7 @@ const String kEmbeddedBank = r'''
    "art-first-photos-1",
    "weird_facts-hiccups-1",
    "science-insulation-1",
-   "pop_culture-fan-clubs-1"
+   "food-food-safety-1"
   ],
   "29": [
    "science-glass-1",
@@ -274452,18 +276088,18 @@ const String kEmbeddedBank = r'''
    "art-marble-5",
    "history-2",
    "cinema-budgets-3",
-   "nature-ancient-trees-4",
+   "thinking-vicious-cycle",
    "psychology-forgetting-curve-1",
-   "philosophy-virtue-3",
+   "technology-twin-tunnel-links",
    "language-prestige-accents-2",
    "music-silence-2"
   ],
   "31": [
    "history-british-5",
-   "food-maillard-1",
+   "thinking-confusion-helps-memory",
    "art-florence-1",
-   "science-infinity-3",
-   "language-italian-5",
+   "human_body-sleep-and-thinking-4",
+   "science-adiabatic-compression",
    "weird_facts-names-3",
    "economics-rent-2",
    "sport-swimming-1"
@@ -274473,10 +276109,10 @@ const String kEmbeddedBank = r'''
    "human_body-digestion-2",
    "music-techno-1",
    "pop_culture-tabloids-3",
-   "science-infinity-1",
+   "food-shark-fin-soup",
    "science-3",
    "psychology-insomnia-1",
-   "economics-anchoring-1"
+   "philosophy-fairness-4"
   ],
   "33": [
    "economics-hyperinflation-2",
@@ -274490,7 +276126,7 @@ const String kEmbeddedBank = r'''
   ],
   "34": [
    "cinema-destroyed-9",
-   "music-autotune-2",
+   "science-fusion-fuel-grams",
    "sport-diet-2",
    "history-plague-1",
    "space-martian-weather-2",
@@ -274502,7 +276138,7 @@ const String kEmbeddedBank = r'''
    "technology-mainframes-9",
    "human_body-grey-hair-6",
    "economics-container-ships-6",
-   "philosophy-certainty-4",
+   "maths-flattening-a-sphere",
    "sport-altitude-7",
    "pop_culture-reality-5",
    "cinema-marketing-10",
@@ -274513,16 +276149,16 @@ const String kEmbeddedBank = r'''
    "life-purpose-1",
    "philosophy-virtue-5",
    "language-gendered-nouns-2",
-   "weird_facts-tallest-8",
+   "economics-anchoring-2",
    "science-plastics-6",
    "food-sugar-4",
    "sport-sprint-9"
   ],
   "37": [
    "pop_culture-style-6",
-   "weird_facts-sneezes-2",
+   "science-knotted-molecule",
    "music-acoustics-6",
-   "cinema-lighting-6",
+   "history-hygiene-3",
    "technology-oled-7",
    "art-detection-7",
    "nature-night-vision-4",
@@ -274532,7 +276168,7 @@ const String kEmbeddedBank = r'''
    "cinema-destroyed-1",
    "technology-chatbots-2",
    "economics-minimum-wage-7",
-   "philosophy-presentism-2",
+   "human_body-pfas-builds-up",
    "music-bach-6",
    "nature-dinosaurs-1",
    "psychology-forgetting-curve-10",
@@ -274543,39 +276179,39 @@ const String kEmbeddedBank = r'''
    "space-supermassive-ones-4",
    "sport-modern-5",
    "history-straight-lines-5",
-   "science-insulation-2",
+   "technology-telephones-3",
    "psychology-insomnia-6",
-   "cinema-unfinished-6",
+   "nature-bared-teeth",
    "human_body-heartbeat-5"
   ],
   "40": [
    "nature-night-vision-2",
-   "music-mozart-2",
+   "art-seeing-for-yourself-2",
    "philosophy-determinism-4",
    "life-time-2",
    "medicine-placebo-8",
    "pop_culture-sneakers-6",
-   "cinema-music-cues-6",
+   "science-campi-flegrei-cycles",
    "human_body-taste-2"
   ],
   "41": [
    "food-origins-4",
-   "psychology-sunk-cost-2",
+   "language-chinese-characters-2",
    "science-probability-1",
    "weird_facts-goosebumps-3",
    "economics-four-day-week-1",
-   "pop_culture-celebrity-2",
+   "history-crimea-1954-gift",
    "space-event-horizons-5",
    "human_body-plasticity-1"
   ],
   "42": [
    "pop_culture-forums-1",
    "science-cooking-reactions-8",
-   "weird_facts-names-6",
+   "maths-mercator-greenland",
    "technology-cables-1",
    "nature-coral-4",
    "psychology-distraction-2",
-   "medicine-hospitals-8",
+   "human_body-thrown-from-car",
    "life-routines-1"
   ],
   "43": [
@@ -274606,31 +276242,31 @@ const String kEmbeddedBank = r'''
    "music-guitar-9",
    "medicine-chronic-5",
    "space-star-death-4",
-   "psychology-fear-1"
+   "weird_facts-wombats-1"
   ],
   "46": [
    "psychology-focus-10",
-   "weird_facts-twins-1",
-   "history-ottoman-2",
+   "science-artesian-well-pressure",
+   "life-feedback-2",
    "art-famous-fakes-3",
    "sport-swimming-5",
    "economics-decoy-options-6",
-   "language-japanese-10",
-   "food-saffron-5"
+   "nature-invasive-species-1",
+   "space-moon-landing-doubts-1"
   ],
   "47": [
    "human_body-plasticity-10",
-   "space-reusable-boosters-2",
+   "economics-gulf-idle-fleet",
    "philosophy-zeno-3",
    "psychology-why-we-dream-1",
    "technology-charging-7",
-   "sport-marathon-4",
+   "science-yoyo-string-binding",
    "nature-coral-3",
-   "art-perspective-4"
+   "space-distances-3"
   ],
   "48": [
-   "sport-formations-3",
-   "technology-data-centres-1",
+   "thinking-effort-body-signs",
+   "science-flame-splits-field",
    "pop_culture-memes-7",
    "psychology-halo-effect-7",
    "history-guilds-6",
@@ -274641,11 +276277,11 @@ const String kEmbeddedBank = r'''
   "49": [
    "music-mozart-9",
    "sport-marathon-3",
-   "language-italian-2",
-   "philosophy-determinism-1",
+   "science-adiabatic-compression",
+   "space-signals-4",
    "psychology-breaking-them-8",
    "pop_culture-sneakers-2",
-   "art-bronze-1",
+   "human_body-digestion-3",
    "economics-decoy-options-1"
   ],
   "50": [
@@ -274660,8 +276296,8 @@ const String kEmbeddedBank = r'''
   ],
   "51": [
    "music-autotune-6",
-   "philosophy-determinism-6",
-   "economics-decoy-options-4",
+   "life-second-order-effects-4",
+   "weird_facts-goosebumps-6",
    "medicine-symptoms-3",
    "sport-recovery-7",
    "art-perspective-5",
@@ -274669,13 +276305,13 @@ const String kEmbeddedBank = r'''
    "food-sugar-3"
   ],
   "52": [
-   "music-reverb-2",
+   "human_body-small-daily-habits-3",
    "weird_facts-sneezes-3",
    "space-light-years-6",
    "psychology-why-we-dream-7",
-   "medicine-barbers-9",
+   "medicine-water-kidney-stones",
    "cinema-hitchcock-10",
-   "sport-formations-2",
+   "nature-column-collapse-flows",
    "science-steel-3"
   ],
   "53": [
@@ -274685,7 +276321,7 @@ const String kEmbeddedBank = r'''
    "food-roasting-7",
    "economics-container-ships-3",
    "art-abstraction-5",
-   "philosophy-eternity-1",
+   "history-daily-rome-1",
    "pop_culture-sneakers-7"
   ],
   "54": [
@@ -274694,7 +276330,7 @@ const String kEmbeddedBank = r'''
    "psychology-focus-4",
    "science-steel-6",
    "language-regional-slang-4",
-   "space-cosmic-background-1",
+   "maths-sandpile-any-size",
    "art-darkroom-2",
    "history-old-maps-5"
   ],
@@ -274705,13 +276341,13 @@ const String kEmbeddedBank = r'''
    "nature-bringing-back-1",
    "music-mozart-3",
    "science-rainbows-3",
-   "pop_culture-virality-7",
-   "weird_facts-dates-4"
+   "language-words-that-changed-meaning-1",
+   "thinking-airport-tells"
   ],
   "56": [
    "weird_facts-extreme-spots-4",
    "cinema-miniatures-6",
-   "science-probability-6",
+   "science-spinning-wheel",
    "history-the-fall-4",
    "technology-typewriters-6",
    "psychology-cues-7",
@@ -274722,7 +276358,7 @@ const String kEmbeddedBank = r'''
    "cinema-cgi-2",
    "art-ultramarine-5",
    "language-regional-slang-7",
-   "sport-balls-4",
+   "psychology-second-knock",
    "technology-chips-1",
    "economics-groceries-6",
    "medicine-scans-2",
@@ -274730,8 +276366,8 @@ const String kEmbeddedBank = r'''
   ],
   "58": [
    "nature-forecasting-1",
-   "music-strange-ones-2",
-   "psychology-confirmation-6",
+   "science-campi-flegrei-cycles",
+   "art-art-and-money-2",
    "economics-gig-work-2",
    "space-martian-weather-1",
    "philosophy-ship-of-theseus-4",
@@ -274740,7 +276376,7 @@ const String kEmbeddedBank = r'''
   ],
   "59": [
    "technology-typewriters-4",
-   "space-supermassive-ones-9",
+   "art-hype-in-art-2",
    "economics-interest-2",
    "food-salt-9",
    "psychology-false-memories-1",
@@ -274751,10 +276387,10 @@ const String kEmbeddedBank = r'''
   "60": [
    "food-chilli-1",
    "science-pigments-3",
-   "cinema-editing-1",
+   "technology-v1-decision-speed-1",
    "human_body-healing-7",
-   "space-cosmic-background-4",
-   "language-nordic-4",
+   "thinking-weight-of-disproof",
+   "psychology-loss-weighs-double",
    "history-clothes-6",
    "weird_facts-odd-fines-1"
   ],
@@ -274766,15 +276402,15 @@ const String kEmbeddedBank = r'''
    "music-silence-9",
    "art-synthetics-2",
    "sport-hosting-4",
-   "pop_culture-rebrands-9"
+   "space-looking-back-in-time-1"
   ],
   "62": [
    "space-4",
    "pop_culture-denim-6",
-   "sport-sprint-8",
+   "science-salt-rusts-cables",
    "technology-2",
    "weird_facts-still-on-the-books-1",
-   "food-sourdough-2",
+   "life-comparison-2",
    "art-darkroom-5",
    "psychology-confirmation-1"
   ],
@@ -274791,7 +276427,7 @@ const String kEmbeddedBank = r'''
   "64": [
    "art-cubism-1",
    "music-hooks-10",
-   "pop_culture-celebrity-1",
+   "weird_facts-sneezes-7",
    "technology-charging-2",
    "life-saving-1",
    "food-cheese-6",
@@ -274802,30 +276438,30 @@ const String kEmbeddedBank = r'''
    "philosophy-trolley-problems-6",
    "pop_culture-fast-fashion-2",
    "space-dark-matter-2",
-   "human_body-blood-types-3",
+   "sport-rest-days-1",
    "food-sugar-10",
    "art-cubism-3",
    "science-relativity-3",
    "economics-digital-money-1"
   ],
   "66": [
-   "pop_culture-celebrity-6",
-   "food-saffron-7",
+   "science-yoyo-string-binding",
+   "life-asking-for-more-2",
    "human_body-digestion-10",
    "technology-lithium-2",
    "art-mummy-brown-1",
    "psychology-sleep-stages-2",
-   "history-ottoman-6",
-   "space-star-death-3"
+   "cinema-marketing-1",
+   "maths-mercator-greenland"
   ],
   "67": [
    "space-supermassive-ones-3",
    "psychology-mnemonics-3",
-   "music-strange-ones-1",
-   "philosophy-eastern-7",
+   "sport-recovery-1",
+   "thinking-two-four-seven",
    "economics-chokepoints-2",
    "technology-chips-3",
-   "nature-clouds-2",
+   "food-eating-together-2",
    "art-ultramarine-1"
   ],
   "68": [
@@ -274839,7 +276475,7 @@ const String kEmbeddedBank = r'''
    "food-crust-6"
   ],
   "69": [
-   "economics-1929-6",
+   "history-kiev-cradle-rus",
    "human_body-circulation-3",
    "art-lost-colour-4",
    "weird_facts-names-2",
@@ -274856,7 +276492,7 @@ const String kEmbeddedBank = r'''
    "food-espresso-5",
    "philosophy-science-6",
    "cinema-flops-9",
-   "economics-digital-money-2"
+   "technology-battery-myths-1"
   ],
   "71": [
    "medicine-resistance-6",
@@ -274872,7 +276508,7 @@ const String kEmbeddedBank = r'''
    "nature-rainforests-4",
    "food-cheese-7",
    "language-italian-6",
-   "psychology-joy-6",
+   "art-colour-and-mood-2",
    "cinema-lighting-1",
    "music-layering-1",
    "technology-limits-8",
@@ -274883,10 +276519,10 @@ const String kEmbeddedBank = r'''
    "nature-echolocation-1",
    "technology-dns-1",
    "food-pepper-1",
-   "music-acoustics-1",
+   "weird_facts-octopuses-11",
    "economics-minimum-wage-4",
    "human_body-healing-2",
-   "history-ottoman-3"
+   "psychology-insomnia-11"
   ],
   "74": [
    "history-hygiene-6",
@@ -274894,17 +276530,17 @@ const String kEmbeddedBank = r'''
    "technology-chatbots-7",
    "science-rust-4",
    "space-launch-windows-7",
-   "pop_culture-reality-1",
+   "music-rhythm-in-the-body-2",
    "language-5",
    "weird_facts-goosebumps-1"
   ],
   "75": [
    "cinema-destroyed-3",
    "language-lost-scripts-2",
-   "music-autotune-7",
+   "music-lyrics-1",
    "psychology-breaking-them-7",
-   "food-origins-1",
-   "economics-silk-roads-7",
+   "space-solar-day-spin",
+   "food-crust-3",
    "nature-deep-sea-6",
    "history-clothes-5"
   ],
@@ -274914,28 +276550,28 @@ const String kEmbeddedBank = r'''
    "economics-subscriptions-6",
    "history-plague-5",
    "technology-charging-6",
-   "philosophy-arrow-of-time-6",
+   "human_body-final-push-phase",
    "food-pepper-9",
    "sport-modern-7"
   ],
   "77": [
-   "medicine-anaesthesia-2",
+   "history-titanic-propeller-lever",
    "life-mortality-1",
-   "philosophy-duty-4",
-   "music-jazz-3",
+   "space-van-allen-donut",
+   "philosophy-death-4",
    "language-alphabets-3",
    "technology-dns-2",
    "economics-groceries-7",
-   "nature-currents-1"
+   "medicine-scans-4"
   ],
   "78": [
    "history-industrial-4",
-   "science-gravity-6",
+   "pop_culture-denim-2",
    "medicine-placebo-1",
    "technology-touch-6",
    "human_body-balance-1",
    "food-kimchi-2",
-   "philosophy-presentism-5",
+   "life-regret-1",
    "space-cosmic-background-5"
   ],
   "79": [
@@ -274945,7 +276581,7 @@ const String kEmbeddedBank = r'''
    "food-yeast-6",
    "language-prestige-accents-10",
    "economics-digital-money-7",
-   "sport-fouls-7",
+   "maths-algorithms-3",
    "technology-telephones-1"
   ],
   "80": [
@@ -274955,15 +276591,15 @@ const String kEmbeddedBank = r'''
    "history-the-fall-9",
    "art-first-photos-10",
    "cinema-marketing-8",
-   "medicine-chronic-1",
+   "technology-tin-pancake",
    "weird_facts-sneezes-7"
   ],
   "81": [
    "psychology-sunk-cost-6",
-   "medicine-how-they-work-9",
+   "medicine-germ-theory-9",
    "nature-migration-1",
    "art-patrons-10",
-   "science-absolute-zero-2",
+   "human_body-small-daily-habits-3",
    "philosophy-ship-of-theseus-1",
    "weird_facts-extreme-spots-2",
    "pop_culture-memes-4"
@@ -274974,16 +276610,16 @@ const String kEmbeddedBank = r'''
    "economics-anchoring-2",
    "life-purpose-2",
    "space-perseverance-10",
-   "art-darkroom-6",
-   "history-1848-4",
+   "maths-wyoming-mercator-pole",
+   "weird_facts-chainsaw-frozen-meat",
    "cinema-unfinished-1"
   ],
   "83": [
    "nature-root-networks-5",
-   "medicine-cold-chain-6",
+   "economics-compound-interest-2",
    "pop_culture-fast-fashion-6",
    "weird_facts-dates-6",
-   "philosophy-socrates-1",
+   "art-faces-3",
    "music-jazz-2",
    "technology-mainframes-1",
    "language-irregular-verbs-5"
@@ -274993,7 +276629,7 @@ const String kEmbeddedBank = r'''
    "medicine-blood-tests-7",
    "sport-recovery-6",
    "technology-limits-2",
-   "space-expansion-6",
+   "human_body-egg-breaks-spell",
    "music-chord-loops-1",
    "nature-bringing-back-4",
    "economics-rent-3"
@@ -275003,8 +276639,8 @@ const String kEmbeddedBank = r'''
    "food-kimchi-5",
    "weird_facts-tallest-1",
    "music-hooks-5",
-   "philosophy-certainty-5",
-   "cinema-rediscovered-7",
+   "psychology-stranger-distance",
+   "history-hygiene-3",
    "weird_facts-4",
    "human_body-healing-3"
   ],
@@ -275025,12 +276661,12 @@ const String kEmbeddedBank = r'''
    "language-borrowed-words-6",
    "weird_facts-tiny-nations-2",
    "space-tides-4",
-   "human_body-balance-7",
-   "technology-mainframes-6"
+   "thinking-hidden-popcorn",
+   "nature-1976-impossible-heatwave"
   ],
   "88": [
    "human_body-smell-2",
-   "economics-1929-2",
+   "psychology-scarcity-tricks-2",
    "food-salt-8",
    "pop_culture-colours-5",
    "space-reusable-boosters-7",
@@ -275039,13 +276675,13 @@ const String kEmbeddedBank = r'''
    "nature-clouds-1"
   ],
   "89": [
-   "cinema-rediscovered-1",
+   "human_body-alcohol-heat-loss",
    "art-synthetics-4",
    "language-dialects-3",
    "food-origins-6",
    "medicine-germ-theory-3",
    "space-martian-weather-3",
-   "pop_culture-swooshes-2",
+   "technology-induction-magnetic-field",
    "science-relativity-9"
   ],
   "90": [
@@ -275054,7 +276690,7 @@ const String kEmbeddedBank = r'''
    "cinema-foley-1",
    "economics-2008-2",
    "human_body-telomeres-2",
-   "sport-balls-2",
+   "space-water-on-mars-1",
    "science-4",
    "psychology-streaks-9"
   ],
@@ -275063,7 +276699,7 @@ const String kEmbeddedBank = r'''
    "space-colours-of-stars-2",
    "economics-printing-cash-2",
    "life-learning-2",
-   "language-nordic-5",
+   "thinking-weight-of-disproof",
    "history-daily-rome-1",
    "human_body-longevity-10",
    "food-cheese-1"
@@ -275084,7 +276720,7 @@ const String kEmbeddedBank = r'''
    "nature-ants-2",
    "human_body-bone-strength-1",
    "sport-altitude-8",
-   "science-infinity-2",
+   "maths-pentagons-never-tile",
    "language-old-slang-2",
    "philosophy-stoics-6"
   ],
@@ -275094,12 +276730,12 @@ const String kEmbeddedBank = r'''
    "weird_facts-local-bans-2",
    "cinema-silence-1",
    "space-fuel-chemistry-7",
-   "history-the-fall-10",
+   "history-clothes-6",
    "science-relativity-4",
    "nature-storms-4"
   ],
   "95": [
-   "pop_culture-colours-4",
+   "maths-st-petersburg",
    "music-silence-1",
    "art-florence-10",
    "food-pasta-4",
@@ -275109,7 +276745,7 @@ const String kEmbeddedBank = r'''
    "economics-charm-prices-7"
   ],
   "96": [
-   "food-beer-7",
+   "technology-graphene-plastic-century",
    "human_body-plasticity-4",
    "music-techno-2",
    "language-latin-roots-3",
@@ -275120,8 +276756,8 @@ const String kEmbeddedBank = r'''
   ],
   "97": [
    "art-florence-6",
-   "technology-dns-6",
-   "weird_facts-hiccups-2",
+   "history-industrial-4",
+   "nature-cute-and-dangerous-4",
    "economics-subscriptions-1",
    "medicine-symptoms-10",
    "music-hooks-4",
@@ -275134,35 +276770,35 @@ const String kEmbeddedBank = r'''
    "art-bronze-5",
    "weird_facts-oldest-10",
    "food-emulsions-1",
-   "science-primes-1",
+   "space-moon-and-sleep-3",
    "human_body-circulation-1",
    "history-1848-1"
   ],
   "99": [
    "sport-diet-10",
    "food-chilli-2",
-   "language-lost-scripts-7",
+   "human_body-4",
    "philosophy-science-4",
    "medicine-painkillers-9",
    "cinema-silence-6",
    "science-glass-2",
-   "economics-decoy-options-10"
+   "nature-bared-teeth"
   ],
   "100": [
    "psychology-distraction-10",
-   "weird_facts-oldest-1",
+   "language-words-that-changed-meaning-1",
    "nature-root-networks-6",
    "life-limits-2",
    "art-patrons-4",
    "medicine-germ-theory-9",
    "technology-oled-6",
-   "cinema-new-wave-1"
+   "food-shark-fin-soup"
   ],
   "101": [
    "economics-hyperinflation-7",
-   "language-gendered-nouns-6",
+   "human_body-digestion-12",
    "psychology-cues-3",
-   "sport-modern-6",
+   "food-crust-3",
    "history-1",
    "pop_culture-celebrity-5",
    "science-rainbows-8",
@@ -275186,15 +276822,15 @@ const String kEmbeddedBank = r'''
    "medicine-penicillin-6",
    "space-perseverance-5",
    "language-latin-roots-2",
-   "science-fire-2"
+   "maths-area-and-volume-5"
   ],
   "104": [
    "human_body-circulation-2",
-   "weird_facts-axolotls-4",
+   "maths-sandpile-any-size",
    "psychology-false-memories-2",
-   "economics-2008-6",
+   "nature-cave-rescue-time",
    "sport-suits-3",
-   "science-absolute-zero-3",
+   "technology-3",
    "cinema-foley-5",
    "art-digital-1"
   ],
@@ -275214,19 +276850,19 @@ const String kEmbeddedBank = r'''
    "language-italian-10",
    "art-motives-7",
    "human_body-blood-types-1",
-   "sport-modern-1",
+   "science-vapor-lava-bubbles",
    "technology-training-10",
    "medicine-painkillers-1"
   ],
   "107": [
    "economics-5",
    "science-rust-3",
-   "space-colours-of-stars-6",
-   "art-pop-3",
+   "medicine-alcohol-iceberg",
+   "music-chord-loops-1",
    "technology-recycling-6",
    "nature-forecasting-2",
    "sport-sprint-1",
-   "language-double-negatives-2"
+   "space-apollo-slingshot"
   ],
   "108": [
    "food-yeast-5",
@@ -275234,7 +276870,7 @@ const String kEmbeddedBank = r'''
    "weird_facts-twins-2",
    "space-fuel-chemistry-5",
    "science-plastics-2",
-   "psychology-2",
+   "nature-echolocation-1",
    "life-conversation-1",
    "pop_culture-reality-4"
   ],
@@ -275243,7 +276879,7 @@ const String kEmbeddedBank = r'''
    "music-hooks-8",
    "philosophy-choice-2",
    "weird_facts-odd-fines-6",
-   "sport-set-pieces-4",
+   "language-internet-slang-3",
    "space-dark-matter-5",
    "science-cleaning-4",
    "cinema-hitchcock-3"
@@ -275252,20 +276888,20 @@ const String kEmbeddedBank = r'''
    "language-prestige-accents-1",
    "music-techno-3",
    "life-screens-2",
-   "art-synthetics-8",
+   "technology-charging-1",
    "nature-magnetic-sense-4",
    "human_body-heartbeat-3",
    "philosophy-5",
    "pop_culture-streaming-1"
   ],
   "111": [
-   "history-france-7",
+   "life-asking-for-more-2",
    "cinema-practical-5",
    "technology-refresh-rates-1",
    "psychology-distraction-1",
    "food-kimchi-1",
-   "science-primes-2",
-   "philosophy-arrow-of-time-5",
+   "nature-storms-9",
+   "pop_culture-sneakers-6",
    "language-japanese-1"
   ],
   "112": [
@@ -275281,7 +276917,7 @@ const String kEmbeddedBank = r'''
   "113": [
    "economics-groceries-2",
    "food-espresso-1",
-   "philosophy-eastern-1",
+   "space-looking-back-in-time-1",
    "nature-ants-7",
    "language-dialects-2",
    "technology-data-centres-6",
@@ -275299,7 +276935,7 @@ const String kEmbeddedBank = r'''
    "life-spending-2"
   ],
   "115": [
-   "medicine-hospitals-5",
+   "technology-charging-11",
    "music-techno-6",
    "economics-charm-prices-2",
    "language-nordic-9",
@@ -275310,7 +276946,7 @@ const String kEmbeddedBank = r'''
   ],
   "116": [
    "food-potatoes-7",
-   "music-reverb-7",
+   "human_body-caffeine-steals-seat",
    "weird_facts-local-bans-1",
    "philosophy-socrates-6",
    "history-food-1",
@@ -275321,9 +276957,9 @@ const String kEmbeddedBank = r'''
   "117": [
    "food-yeast-2",
    "science-cleaning-7",
-   "language-dialects-1",
+   "economics-chokepoints-2",
    "art-mummy-brown-6",
-   "nature-currents-4",
+   "thinking-because",
    "sport-marathon-9",
    "space-fuel-chemistry-6",
    "technology-chatbots-4"
@@ -275344,13 +276980,13 @@ const String kEmbeddedBank = r'''
    "pop_culture-gadgets-1",
    "sport-scoring-2",
    "cinema-miniatures-4",
-   "space-event-horizons-9",
+   "psychology-second-knock",
    "nature-bees-2",
-   "food-kimchi-7"
+   "space-solar-day-spin"
   ],
   "120": [
    "music-layering-5",
-   "history-old-maps-1",
+   "food-taste-and-smell-1",
    "psychology-false-memories-8",
    "technology-cables-6",
    "science-lasers-4",
@@ -275371,9 +277007,9 @@ const String kEmbeddedBank = r'''
   "122": [
    "psychology-insomnia-2",
    "philosophy-determinism-5",
-   "medicine-painkillers-3",
+   "space-corona-outshone",
    "technology-recycling-4",
-   "food-saffron-1",
+   "history-titanic-propeller-lever",
    "nature-night-vision-8",
    "pop_culture-memes-3",
    "science-rust-8"
@@ -275381,11 +277017,11 @@ const String kEmbeddedBank = r'''
   "123": [
    "human_body-circulation-6",
    "history-roads-4",
-   "food-beer-1",
-   "psychology-forgetting-curve-2",
+   "life-mortality-4",
+   "science-cooking-reactions-4",
    "economics-four-day-week-2",
    "space-water-on-mars-6",
-   "medicine-germ-theory-4",
+   "thinking-two-four-seven",
    "art-cubism-2"
   ],
   "124": [
@@ -275404,14 +277040,14 @@ const String kEmbeddedBank = r'''
    "food-crust-3",
    "psychology-breaking-them-4",
    "philosophy-ship-of-theseus-6",
-   "weird_facts-still-on-the-books-2",
+   "weird_facts-tallest-1",
    "music-bach-3",
    "language-double-negatives-1"
   ],
   "126": [
    "history-industrial-6",
    "human_body-digestion-3",
-   "weird_facts-tallest-2",
+   "science-bradyseism-breathing-ground",
    "medicine-chronic-4",
    "technology-chips-2",
    "food-yeast-3",
@@ -275422,16 +277058,16 @@ const String kEmbeddedBank = r'''
    "technology-typewriters-5",
    "economics-container-ships-2",
    "philosophy-eastern-3",
-   "psychology-sleep-stages-6",
+   "psychology-gravity-hill",
    "food-beer-2",
    "pop_culture-rebrands-8",
    "history-lost-countries-2",
    "sport-ancient-5"
   ],
   "128": [
-   "science-2",
-   "medicine-robots-2",
-   "philosophy-liar-2",
+   "nature-leaking-fracking-tank",
+   "science-magnetic-stripes",
+   "technology-scams-1",
    "space-hawking-radiation-4",
    "history-the-fall-5",
    "cinema-unfinished-4",
@@ -275440,18 +277076,18 @@ const String kEmbeddedBank = r'''
   ],
   "129": [
    "language-chinese-characters-2",
-   "cinema-music-cues-1",
+   "music-autotune-1",
    "history-lost-countries-5",
-   "pop_culture-rebrands-5",
+   "art-faces-3",
    "food-salt-3",
-   "human_body-neurons-1",
+   "nature-longest-straw",
    "philosophy-determinism-10",
    "technology-typewriters-1"
   ],
   "130": [
    "economics-hyperinflation-6",
-   "psychology-mnemonics-1",
-   "weird_facts-hiccups-5",
+   "nature-cute-and-dangerous-4",
+   "medicine-cigarette-filter-myth",
    "life-deep-work-1",
    "sport-fouls-2",
    "philosophy-socrates-4",
@@ -275469,7 +277105,7 @@ const String kEmbeddedBank = r'''
    "language-alphabets-4"
   ],
   "132": [
-   "music-acoustics-4",
+   "technology-scams-2",
    "language-brand-names-4",
    "science-probability-2",
    "philosophy-1",
@@ -275484,8 +277120,8 @@ const String kEmbeddedBank = r'''
    "human_body-smell-3",
    "pop_culture-virality-3",
    "space-hawking-radiation-6",
-   "history-roads-5",
-   "technology-factories-6",
+   "economics-chokepoints-2",
+   "language-borrowed-words-2",
    "music-piano-2"
   ],
   "134": [
@@ -275501,7 +277137,7 @@ const String kEmbeddedBank = r'''
   "135": [
    "history-2",
    "science-glass-1",
-   "technology-rare-metals-1",
+   "life-regret-1",
    "economics-interest-1",
    "art-marble-6",
    "pop_culture-virality-5",
@@ -275511,9 +277147,9 @@ const String kEmbeddedBank = r'''
   "136": [
    "nature-5",
    "human_body-left-and-right-2",
-   "philosophy-eternity-2",
+   "thinking-hidden-popcorn",
    "medicine-cold-chain-4",
-   "science-infinity-1",
+   "music-silence-11",
    "food-maillard-5",
    "economics-hyperinflation-1",
    "space-moon-dust-2"
@@ -275524,18 +277160,18 @@ const String kEmbeddedBank = r'''
    "philosophy-trolley-problems-1",
    "sport-fouls-1",
    "music-frequencies-2",
-   "language-nordic-3",
+   "economics-get-rich-quick-2",
    "technology-data-centres-2",
    "human_body-microbiome-7"
   ],
   "138": [
-   "science-quantum-6",
+   "thinking-vicious-cycle",
    "space-moon-dust-3",
    "medicine-cold-chain-7",
    "human_body-digestion-2",
    "music-guitar-1",
    "history-france-1",
-   "sport-sprint-4",
+   "language-feelings-without-names-3",
    "nature-recent-losses-5"
   ],
   "139": [
@@ -275546,17 +277182,17 @@ const String kEmbeddedBank = r'''
    "art-florence-1",
    "psychology-sleep-stages-7",
    "history-lost-countries-7",
-   "language-japanese-3"
+   "science-fully-developed-sea"
   ],
   "140": [
    "human_body-grey-hair-10",
    "space-cosmic-background-6",
-   "weird_facts-tallest-8",
+   "language-words-that-changed-meaning-1",
    "economics-4",
    "cinema-practical-2",
-   "medicine-new-ones-7",
+   "pop_culture-denim-2",
    "history-british-4",
-   "science-gravity-5"
+   "life-second-order-effects-1"
   ],
   "141": [
    "science-plastics-6",
@@ -275580,10 +277216,10 @@ const String kEmbeddedBank = r'''
   ],
   "143": [
    "language-japanese-2",
-   "food-maillard-1",
+   "medicine-alcohol-iceberg",
    "space-supermassive-ones-4",
    "technology-3",
-   "philosophy-certainty-4",
+   "maths-pentagons-never-tile",
    "weird_facts-goosebumps-6",
    "history-mongol-3",
    "science-cleaning-5"
@@ -275591,9 +277227,9 @@ const String kEmbeddedBank = r'''
   "144": [
    "human_body-grey-hair-6",
    "nature-ants-4",
-   "music-film-scores-1",
+   "maths-mercator-greenland",
    "art-digital-3",
-   "weird_facts-sneezes-2",
+   "history-llull-before-condorcet",
    "space-dark-matter-6",
    "pop_culture-sneakers-6",
    "food-potatoes-2"
@@ -275602,10 +277238,10 @@ const String kEmbeddedBank = r'''
    "space-3",
    "pop_culture-forums-2",
    "cinema-practical-6",
-   "food-pepper-4",
+   "food-hunger-or-habit-4",
    "language-brand-names-3",
    "psychology-5",
-   "philosophy-liar-4",
+   "technology-telephones-3",
    "history-straight-lines-5"
   ],
   "146": [
@@ -275616,10 +277252,10 @@ const String kEmbeddedBank = r'''
    "nature-echolocation-2",
    "art-detection-7",
    "sport-sprint-5",
-   "music-mozart-2"
+   "food-food-safety-1"
   ],
   "147": [
-   "philosophy-presentism-6",
+   "human_body-alcohol-heat-loss",
    "weird_facts-wombats-5",
    "psychology-forgetting-curve-9",
    "medicine-resistance-4",
@@ -275633,14 +277269,14 @@ const String kEmbeddedBank = r'''
    "language-1",
    "art-florence-5",
    "life-spending-1",
-   "science-absolute-zero-1",
+   "space-sunward-blind-spot",
    "human_body-healing-6",
    "nature-migration-5",
    "psychology-mnemonics-2"
   ],
   "149": [
    "pop_culture-swooshes-1",
-   "history-guilds-3",
+   "maths-wyoming-mercator-pole",
    "economics-four-day-week-1",
    "technology-mainframes-9",
    "weird_facts-names-3",
@@ -275649,33 +277285,33 @@ const String kEmbeddedBank = r'''
    "philosophy-determinism-4"
   ],
   "150": [
-   "nature-ancient-trees-4",
+   "thinking-weight-of-disproof",
    "human_body-smell-6",
    "cinema-rediscovered-2",
-   "pop_culture-fan-clubs-1",
+   "life-material-trap",
    "art-famous-fakes-3",
-   "psychology-why-we-cry-3",
-   "science-fire-1",
+   "psychology-blind-spots-4",
+   "nature-tsunami-sea-retreat",
    "weird_facts-dates-5"
   ],
   "151": [
    "history-hygiene-1",
    "technology-charging-7",
-   "science-gravity-10",
+   "economics-why-pay-differs-1",
    "cinema-budgets-3",
-   "music-autotune-2",
+   "psychology-seven-percent",
    "philosophy-choice-4",
-   "sport-coaching-3",
-   "space-supermassive-ones-5"
+   "science-sulfur-brittle-steel",
+   "thinking-eyes-dont-tell"
   ],
   "152": [
    "human_body-digestion-1",
-   "language-japanese-10",
+   "science-cold-deodorant-spray",
    "space-water-on-mars-2",
    "nature-dinosaurs-2",
    "medicine-symptoms-2",
    "psychology-cues-1",
-   "cinema-unfinished-6",
+   "language-double-negatives-10",
    "economics-silk-roads-1"
   ],
   "153": [
@@ -275689,7 +277325,7 @@ const String kEmbeddedBank = r'''
    "science-rust-5"
   ],
   "154": [
-   "food-saffron-5",
+   "thinking-power-of-no",
    "pop_culture-memes-7",
    "psychology-halo-effect-1",
    "human_body-grey-hair-1",
@@ -275712,7 +277348,7 @@ const String kEmbeddedBank = r'''
    "history-food-4",
    "music-frequencies-1",
    "science-rainbows-4",
-   "space-reusable-boosters-2",
+   "nature-3",
    "pop_culture-music-5",
    "weird_facts-goosebumps-5",
    "psychology-3",
@@ -275725,7 +277361,7 @@ const String kEmbeddedBank = r'''
    "medicine-chronic-5",
    "language-old-slang-5",
    "cinema-hitchcock-1",
-   "technology-data-centres-1",
+   "technology-scams-2",
    "music-hooks-1"
   ],
   "158": [
@@ -275736,23 +277372,23 @@ const String kEmbeddedBank = r'''
    "cinema-destroyed-1",
    "nature-migration-4",
    "science-cooking-reactions-5",
-   "music-reverb-3"
+   "history-clothes-3"
   ],
   "159": [
    "technology-chatbots-2",
    "space-hawking-radiation-3",
-   "cinema-lighting-6",
+   "human_body-hyper-g-dizziness",
    "weird_facts-still-on-the-books-10",
    "art-abstraction-5",
    "sport-coaching-6",
    "economics-interest-3",
-   "medicine-hospitals-8"
+   "science-liquid-gas-ships"
   ],
   "160": [
    "food-salt-4",
-   "science-insulation-2",
+   "psychology-pupil-pick",
    "history-roads-2",
-   "space-cosmic-background-1",
+   "science-adiabatic-compression",
    "pop_culture-sneakers-5",
    "technology-rare-metals-2",
    "life-purpose-1",
@@ -275764,9 +277400,9 @@ const String kEmbeddedBank = r'''
    "psychology-focus-4",
    "weird_facts-hiccups-1",
    "human_body-healing-1",
-   "philosophy-responsibility-6",
+   "nature-invasive-species-1",
    "science-cooking-reactions-8",
-   "pop_culture-reality-10"
+   "economics-bank-runs-1"
   ],
   "162": [
    "philosophy-eastern-6",
@@ -275783,10 +277419,10 @@ const String kEmbeddedBank = r'''
    "cinema-cgi-2",
    "art-darkroom-2",
    "psychology-halo-effect-6",
-   "philosophy-doubt-6",
-   "nature-deep-sea-3",
+   "technology-secretly-blue",
+   "medicine-laser-tattoo-removal",
    "music-rhythm-2",
-   "sport-balls-4"
+   "nature-ten-am-rule"
   ],
   "164": [
    "economics-printing-cash-4",
@@ -275794,8 +277430,8 @@ const String kEmbeddedBank = r'''
    "psychology-why-we-dream-1",
    "language-old-slang-1",
    "art-patrons-1",
-   "space-supermassive-ones-9",
-   "philosophy-liar-5",
+   "space-signals-4",
+   "science-antarctica-ancient-craton",
    "food-cheese-3"
   ],
   "165": [
@@ -275816,12 +277452,12 @@ const String kEmbeddedBank = r'''
    "psychology-distraction-2",
    "cinema-music-cues-3",
    "pop_culture-memes-2",
-   "weird_facts-odd-fines-4"
+   "philosophy-how-do-you-know-3"
   ],
   "167": [
    "art-abstraction-4",
-   "pop_culture-rebrands-9",
-   "language-italian-5",
+   "music-hearing-4",
+   "history-greenland-compact",
    "psychology-halo-effect-7",
    "nature-storms-5",
    "cinema-music-cues-2",
@@ -275831,7 +277467,7 @@ const String kEmbeddedBank = r'''
   "168": [
    "medicine-cold-chain-1",
    "sport-diet-1",
-   "cinema-lighting-2",
+   "food-beer-11",
    "music-chord-loops-2",
    "philosophy-choice-6",
    "psychology-why-we-dream-7",
@@ -275844,14 +277480,14 @@ const String kEmbeddedBank = r'''
    "art-darkroom-5",
    "space-light-years-6",
    "psychology-forgetting-curve-10",
-   "weird_facts-names-6",
+   "medicine-mri-field-strength",
    "nature-dinosaurs-1",
    "history-1848-3"
   ],
   "170": [
    "technology-refresh-rates-6",
    "food-salt-9",
-   "cinema-music-cues-6",
+   "nature-half-mountain-tsunami",
    "history-plague-4",
    "human_body-heartbeat-2",
    "space-dark-matter-2",
@@ -275863,7 +277499,7 @@ const String kEmbeddedBank = r'''
    "language-regional-slang-4",
    "space-launch-windows-4",
    "economics-minimum-wage-7",
-   "philosophy-presentism-2",
+   "maths-fermat-padic-numbers",
    "music-silence-2",
    "psychology-insomnia-6",
    "food-pasta-1"
@@ -275871,18 +277507,18 @@ const String kEmbeddedBank = r'''
   "172": [
    "weird_facts-fastest-1",
    "space-2",
-   "language-italian-2",
-   "food-sourdough-2",
+   "history-crimea-1954-gift",
+   "science-flame-splits-field",
    "sport-swimming-1",
-   "music-bach-2",
+   "pop_culture-sneakers-2",
    "psychology-joy-1",
    "medicine-scans-9"
   ],
   "173": [
    "food-sourdough-1",
-   "philosophy-zeno-1",
-   "science-primes-10",
-   "human_body-blood-types-3",
+   "sport-ancient-2",
+   "nature-bared-teeth",
+   "maths-collatz-peak",
    "economics-gig-work-5",
    "medicine-symptoms-3",
    "psychology-4",
@@ -275893,15 +277529,15 @@ const String kEmbeddedBank = r'''
    "language-prestige-accents-2",
    "space-landing-sites-8",
    "history-british-5",
-   "psychology-flow-3",
+   "art-art-and-money-2",
    "music-autotune-1",
    "science-glass-6",
    "nature-recent-losses-1"
   ],
   "175": [
-   "technology-refresh-rates-7",
-   "food-saffron-7",
-   "pop_culture-celebrity-1",
+   "art-abstraction-5",
+   "technology-parbuckling-winch-cables",
+   "psychology-group-thinking-4",
    "weird_facts-wombats-3",
    "cinema-miniatures-3",
    "economics-groceries-1",
@@ -275911,7 +277547,7 @@ const String kEmbeddedBank = r'''
   "176": [
    "art-mummy-brown-1",
    "psychology-flow-2",
-   "sport-formations-3",
+   "thinking-confusion-helps-memory",
    "economics-interest-2",
    "philosophy-trolley-problems-6",
    "nature-bringing-back-1",
@@ -275919,27 +277555,27 @@ const String kEmbeddedBank = r'''
    "medicine-placebo-3"
   ],
   "177": [
-   "language-italian-1",
+   "thinking-power-of-no",
    "pop_culture-gadgets-2",
    "human_body-neurons-5",
    "food-roasting-5",
-   "space-cosmic-background-4",
-   "psychology-joy-6",
-   "weird_facts-dates-4",
+   "nature-permafrost-thaw-line",
+   "medicine-water-kidney-stones",
+   "psychology-distraction-10",
    "economics-interest-8"
   ],
   "178": [
    "music-mozart-3",
    "technology-training-1",
    "human_body-neurons-3",
-   "economics-1929-6",
+   "space-spin-magnetic-shield",
    "nature-root-networks-1",
    "psychology-flow-6",
    "medicine-penicillin-1",
    "sport-ancient-6"
   ],
   "179": [
-   "food-origins-1",
+   "science-cleaning-5",
    "history-france-4",
    "psychology-false-memories-1",
    "economics-minimum-wage-4",
@@ -275960,16 +277596,16 @@ const String kEmbeddedBank = r'''
   ],
   "181": [
    "food-cheese-7",
-   "music-strange-ones-2",
+   "medicine-alcohol-iceberg",
    "technology-rare-metals-6",
    "sport-sprint-9",
    "science-rainbows-3",
-   "philosophy-virtue-3",
+   "art-faces-3",
    "nature-forecasting-1",
    "cinema-cgi-3"
   ],
   "182": [
-   "philosophy-duty-4",
+   "economics-gulf-idle-fleet",
    "life-regret-1",
    "history-guilds-6",
    "space-martian-weather-2",
@@ -275979,10 +277615,10 @@ const String kEmbeddedBank = r'''
    "language-old-slang-10"
   ],
   "183": [
-   "philosophy-eternity-1",
+   "nature-cute-and-dangerous-4",
    "history-industrial-4",
    "sport-marathon-3",
-   "human_body-left-and-right-1",
+   "science-salt-rusts-cables",
    "pop_culture-style-6",
    "economics-decoy-options-1",
    "language-how-they-form-6",
@@ -275992,10 +277628,10 @@ const String kEmbeddedBank = r'''
    "space-event-horizons-5",
    "science-insulation-1",
    "economics-gig-work-9",
-   "history-ottoman-2",
+   "maths-sandpile-any-size",
    "pop_culture-reality-5",
    "language-how-they-form-1",
-   "philosophy-presentism-5",
+   "weird_facts-octopuses-11",
    "psychology-focus-10"
   ],
   "185": [
@@ -276009,7 +277645,7 @@ const String kEmbeddedBank = r'''
    "space-supermassive-ones-3"
   ],
   "186": [
-   "music-acoustics-1",
+   "history-glass-that-fell",
    "space-star-death-6",
    "art-detection-5",
    "life-purpose-2",
@@ -276035,13 +277671,13 @@ const String kEmbeddedBank = r'''
    "medicine-blood-tests-7",
    "economics-anchoring-3",
    "life-saving-1",
-   "space-expansion-6",
+   "science-shade-balls",
    "technology-telephones-1"
   ],
   "189": [
    "space-cosmic-background-5",
    "life-mortality-2",
-   "sport-fouls-7",
+   "sport-visualisation-2",
    "cinema-practical-1",
    "pop_culture-sitcoms-10",
    "art-ultramarine-4",
@@ -276051,22 +277687,22 @@ const String kEmbeddedBank = r'''
   "190": [
    "food-sugar-3",
    "language-5",
-   "philosophy-eastern-7",
+   "science-fusion-fuel-grams",
    "technology-charging-6",
    "pop_culture-2",
    "human_body-taste-2",
    "nature-recent-losses-7",
-   "economics-decoy-options-4"
+   "space-frozen-horizon-light"
   ],
   "191": [
-   "music-folk-1",
+   "science-spinning-wheel",
    "technology-dns-1",
    "human_body-circulation-3",
    "language-regional-slang-5",
-   "weird_facts-still-on-the-books-3",
+   "nature-oyster-water-filter",
    "cinema-practical-8",
    "medicine-penicillin-7",
-   "psychology-fear-1"
+   "thinking-weight-of-disproof"
   ],
   "192": [
    "economics-subscriptions-6",
@@ -276076,12 +277712,12 @@ const String kEmbeddedBank = r'''
    "sport-offside-1",
    "human_body-digestion-10",
    "cinema-unfinished-1",
-   "space-star-death-3"
+   "science-earth-stops-wind"
   ],
   "193": [
    "sport-altitude-2",
    "economics-digital-money-7",
-   "pop_culture-virality-7",
+   "science-carbon-in-steel",
    "philosophy-ship-of-theseus-4",
    "technology-typewriters-6",
    "space-launch-windows-5",
@@ -276096,7 +277732,7 @@ const String kEmbeddedBank = r'''
    "economics-2008-2",
    "technology-oled-7",
    "art-cubism-1",
-   "science-absolute-zero-2"
+   "space-elastic-resistance"
   ],
   "195": [
    "nature-rainforests-4",
@@ -276111,19 +277747,19 @@ const String kEmbeddedBank = r'''
   "196": [
    "psychology-confirmation-1",
    "language-irregular-verbs-8",
-   "history-1848-4",
+   "maths-pentagons-never-tile",
    "science-relativity-3",
    "music-acoustics-6",
    "sport-diet-7",
    "economics-chokepoints-2",
-   "philosophy-determinism-1"
+   "life-second-order-effects-4"
   ],
   "197": [
-   "science-probability-6",
+   "cinema-dialogue-1",
    "language-italian-6",
-   "medicine-barbers-9",
+   "science-energy-5",
    "space-tides-5",
-   "art-bronze-1",
+   "medicine-firefighters-blood-donation",
    "life-learning-2",
    "music-mozart-9",
    "nature-coral-3"
@@ -276135,11 +277771,11 @@ const String kEmbeddedBank = r'''
    "sport-set-pieces-2",
    "space-1",
    "medicine-germ-theory-3",
-   "nature-ancient-trees-1",
+   "language-euphemisms-1",
    "art-first-photos-10"
   ],
   "199": [
-   "psychology-confirmation-6",
+   "maths-wyoming-mercator-pole",
    "science-plastics-1",
    "philosophy-doubt-2",
    "weird_facts-extreme-spots-2",
@@ -276165,12 +277801,12 @@ const String kEmbeddedBank = r'''
    "science-cooking-reactions-4",
    "human_body-blood-types-2",
    "philosophy-presentism-3",
-   "pop_culture-colours-4",
+   "nature-column-collapse-flows",
    "psychology-cues-7"
   ],
   "202": [
    "pop_culture-fan-clubs-2",
-   "philosophy-socrates-1",
+   "science-vapor-lava-bubbles",
    "cinema-flops-1",
    "weird_facts-extreme-spots-4",
    "nature-deep-sea-2",
@@ -276182,11 +277818,11 @@ const String kEmbeddedBank = r'''
    "nature-rainforests-3",
    "sport-recovery-2",
    "economics-container-ships-7",
-   "music-jazz-3",
-   "medicine-cold-chain-6",
+   "human_body-brain-myths-3",
+   "food-eating-together-2",
    "pop_culture-forums-1",
    "cinema-silence-1",
-   "weird_facts-hiccups-2"
+   "thinking-hidden-popcorn"
   ],
   "204": [
    "music-hooks-4",
@@ -276194,7 +277830,7 @@ const String kEmbeddedBank = r'''
    "nature-echolocation-1",
    "food-chilli-2",
    "space-tides-6",
-   "philosophy-certainty-5",
+   "economics-2",
    "cinema-editing-4",
    "technology-2"
   ],
@@ -276202,10 +277838,10 @@ const String kEmbeddedBank = r'''
    "science-glass-2",
    "language-borrowed-words-6",
    "sport-swimming-7",
-   "music-bach-1",
+   "psychology-midas-touch",
    "cinema-miniatures-6",
    "history-clothes-3",
-   "nature-currents-1",
+   "art-digital-1",
    "medicine-symptoms-10"
   ],
   "206": [
@@ -276215,15 +277851,15 @@ const String kEmbeddedBank = r'''
    "weird_facts-goosebumps-3",
    "human_body-smell-10",
    "language-borrowed-words-2",
-   "sport-sprint-8",
+   "science-fallout-two-weeks",
    "technology-training-2"
   ],
   "207": [
    "philosophy-ship-of-theseus-2",
    "weird_facts-goosebumps-1",
    "space-martian-weather-6",
-   "medicine-anaesthesia-2",
-   "economics-1929-2",
+   "food-tomatoes-2",
+   "human_body-digestion-3",
    "art-mummy-brown-3",
    "history-clothes-4",
    "psychology-joy-2"
@@ -276234,7 +277870,7 @@ const String kEmbeddedBank = r'''
    "technology-charging-1",
    "cinema-foley-1",
    "nature-migration-1",
-   "sport-balls-2",
+   "music-lyrics-2",
    "pop_culture-denim-1",
    "history-plague-5"
   ],
@@ -276244,18 +277880,18 @@ const String kEmbeddedBank = r'''
    "human_body-grey-hair-2",
    "technology-oled-6",
    "sport-balls-5",
-   "weird_facts-axolotls-4",
+   "weird_facts-hiccups-1",
    "science-steel-1",
    "music-piano-1"
   ],
   "210": [
-   "economics-digital-money-2",
+   "pop_culture-3",
    "technology-chips-3",
    "science-4",
-   "history-guilds-10",
+   "art-faces-3",
    "science-steel-6",
    "weird_facts-fastest-5",
-   "language-nordic-4",
+   "human_body-water-only-marathon",
    "philosophy-arrow-of-time-4"
   ],
   "211": [
@@ -276265,21 +277901,21 @@ const String kEmbeddedBank = r'''
    "art-marble-1",
    "psychology-forgetting-curve-1",
    "economics-charm-prices-4",
-   "science-infinity-3",
-   "history-the-fall-10"
+   "language-chinese-characters-2",
+   "philosophy-how-do-you-know-3"
   ],
   "212": [
    "music-guitar-10",
    "philosophy-responsibility-5",
-   "sport-modern-1",
-   "science-primes-1",
+   "technology-quantum-fewer-steps",
+   "nature-1976-impossible-heatwave",
    "history-clothes-5",
    "weird_facts-tiny-nations-1",
    "pop_culture-music-2",
    "human_body-microbiome-4"
   ],
   "213": [
-   "language-double-negatives-2",
+   "music-frequencies-12",
    "technology-chatbots-7",
    "economics-digital-money-1",
    "science-steel-2",
@@ -276290,7 +277926,7 @@ const String kEmbeddedBank = r'''
   ],
   "214": [
    "medicine-symptoms-6",
-   "music-strange-ones-1",
+   "weird_facts-tallest-1",
    "sport-altitude-8",
    "art-cubism-3",
    "economics-anchoring-2",
@@ -276315,14 +277951,14 @@ const String kEmbeddedBank = r'''
    "food-pasta-4",
    "economics-container-ships-3",
    "language-chinese-characters-4",
-   "philosophy-arrow-of-time-6",
+   "psychology-reading-faces-1",
    "weird_facts-twins-2"
   ],
   "217": [
-   "history-france-7",
+   "technology-checking-a-source-1",
    "music-hooks-5",
    "pop_culture-denim-2",
-   "cinema-rediscovered-1",
+   "cinema-marketing-1",
    "economics-anchoring-7",
    "space-colours-of-stars-4",
    "sport-recovery-6",
@@ -276332,7 +277968,7 @@ const String kEmbeddedBank = r'''
    "language-old-slang-2",
    "food-pepper-9",
    "nature-storms-4",
-   "music-autotune-7",
+   "history-kilogram-prefix",
    "art-florence-10",
    "medicine-blood-tests-1",
    "science-rust-4",
@@ -276340,9 +277976,9 @@ const String kEmbeddedBank = r'''
   ],
   "219": [
    "medicine-germ-theory-9",
-   "sport-modern-6",
+   "psychology-reciprocity-4",
    "art-synthetics-4",
-   "food-beer-7",
+   "history-industrial-4",
    "science-plastics-2",
    "nature-ants-7",
    "weird_facts-oldest-8",
@@ -276352,10 +277988,10 @@ const String kEmbeddedBank = r'''
    "art-synthetics-2",
    "weird_facts-odd-fines-6",
    "food-origins-6",
-   "pop_culture-celebrity-6",
+   "space-satellites-1",
    "psychology-cues-3",
    "science-rust-3",
-   "philosophy-determinism-6",
+   "technology-ballast-drains-water",
    "history-the-fall-9"
   ],
   "221": [
@@ -276364,7 +278000,7 @@ const String kEmbeddedBank = r'''
    "space-fuel-chemistry-4",
    "nature-deep-sea-6",
    "human_body-telomeres-2",
-   "philosophy-eastern-1",
+   "psychology-scarcity-tricks-2",
    "music-techno-3",
    "science-probability-1"
   ],
@@ -276372,20 +278008,20 @@ const String kEmbeddedBank = r'''
    "weird_facts-dates-6",
    "technology-lithium-1",
    "economics-rent-1",
-   "medicine-hospitals-5",
+   "space-distances-3",
    "nature-root-networks-5",
    "philosophy-responsibility-10",
    "art-marble-5",
    "history-food-1"
   ],
   "223": [
-   "history-ottoman-3",
+   "history-elevator-fall-record",
    "human_body-longevity-10",
    "medicine-chronic-9",
-   "language-dialects-1",
+   "science-campi-flegrei-cycles",
    "psychology-distraction-10",
    "technology-training-10",
-   "art-pop-3",
+   "life-gut-or-data-4",
    "economics-gig-work-1"
   ],
   "224": [
@@ -276393,7 +278029,7 @@ const String kEmbeddedBank = r'''
    "sport-diet-2",
    "food-emulsions-1",
    "economics-1929-1",
-   "science-fire-2",
+   "music-chord-loops-1",
    "space-tides-4",
    "human_body-plasticity-4",
    "technology-mainframes-1"
@@ -276405,21 +278041,21 @@ const String kEmbeddedBank = r'''
    "music-rhythm-1",
    "nature-bees-10",
    "language-gendered-nouns-1",
-   "pop_culture-swooshes-2",
+   "life-comparison-2",
    "food-pepper-1"
   ],
   "226": [
    "science-rust-8",
    "philosophy-stoics-6",
-   "history-ottoman-6",
+   "psychology-sunk-cost-1",
    "technology-chatbots-4",
-   "space-colours-of-stars-6",
+   "nature-burning-plastic-waste",
    "sport-ancient-2",
    "cinema-destroyed-3",
    "music-layering-5"
   ],
   "227": [
-   "sport-formations-2",
+   "nature-yakutsk-heat-spikes",
    "human_body-balance-9",
    "pop_culture-streaming-1",
    "art-ultramarine-1",
@@ -276429,7 +278065,7 @@ const String kEmbeddedBank = r'''
    "technology-refresh-rates-1"
   ],
   "228": [
-   "food-kimchi-7",
+   "thinking-confusion-helps-memory",
    "cinema-miniatures-4",
    "human_body-bone-strength-2",
    "psychology-why-we-cry-2",
@@ -276439,14 +278075,14 @@ const String kEmbeddedBank = r'''
    "weird_facts-local-bans-1"
   ],
   "229": [
-   "philosophy-arrow-of-time-5",
-   "medicine-painkillers-3",
+   "nature-clouds-1",
+   "science-cleaning-5",
    "cinema-silence-9",
    "language-internet-slang-10",
    "life-risk-taking-2",
    "psychology-streaks-4",
    "art-cubism-2",
-   "space-event-horizons-9"
+   "technology-passwords-1"
   ],
   "230": [
    "music-techno-6",
@@ -276465,7 +278101,7 @@ const String kEmbeddedBank = r'''
    "food-kimchi-1",
    "cinema-silence-5",
    "philosophy-zeno-3",
-   "medicine-chronic-1",
+   "weird_facts-extreme-spots-11",
    "history-old-maps-5"
   ],
   "232": [
@@ -276484,19 +278120,19 @@ const String kEmbeddedBank = r'''
    "history-1848-1",
    "pop_culture-sitcoms-1",
    "art-digital-1",
-   "science-absolute-zero-3",
+   "life-regret-3",
    "psychology-insomnia-2",
    "medicine-symptoms-4"
   ],
   "234": [
-   "weird_facts-twins-1",
+   "psychology-insomnia-6",
    "economics-container-ships-2",
    "human_body-taste-1",
    "language-dialects-2",
    "food-yeast-3",
    "technology-typewriters-5",
    "pop_culture-rebrands-8",
-   "music-reverb-7"
+   "science-pressure-in-tons"
   ],
   "235": [
    "psychology-why-we-cry-1",
@@ -276521,7 +278157,7 @@ const String kEmbeddedBank = r'''
   "237": [
    "philosophy-science-5",
    "human_body-longevity-4",
-   "sport-marathon-4",
+   "weird_facts-sneezes-7",
    "technology-oled-2",
    "psychology-forgetting-curve-4",
    "music-film-scores-6",
@@ -276529,20 +278165,20 @@ const String kEmbeddedBank = r'''
    "economics-silk-roads-2"
   ],
   "238": [
-   "history-roads-5",
+   "science-glass-fused-rock",
    "science-3",
    "technology-typewriters-1",
    "sport-altitude-1",
    "human_body-balance-1",
    "music-piano-2",
-   "nature-currents-4",
+   "psychology-pupil-pick",
    "language-nordic-9"
   ],
   "239": [
    "weird_facts-axolotls-1",
    "sport-modern-7",
-   "technology-factories-6",
-   "psychology-forgetting-curve-2",
+   "science-flame-splits-field",
+   "space-solar-day-spin",
    "art-first-photos-4",
    "philosophy-science-4",
    "human_body-telomeres-1",
@@ -276552,9 +278188,9 @@ const String kEmbeddedBank = r'''
    "philosophy-3",
    "technology-chips-1",
    "weird_facts-ghost-towns-2",
-   "science-infinity-1",
+   "science-antarctica-ancient-craton",
    "language-latin-roots-2",
-   "cinema-editing-1",
+   "life-regret-1",
    "medicine-cold-chain-4",
    "nature-ancient-trees-3"
   ],
@@ -276562,7 +278198,7 @@ const String kEmbeddedBank = r'''
    "technology-cables-1",
    "weird_facts-4",
    "pop_culture-memes-3",
-   "psychology-mnemonics-1",
+   "psychology-naps-2",
    "art-perspective-2",
    "philosophy-determinism-10",
    "food-salt-8",
@@ -276573,24 +278209,24 @@ const String kEmbeddedBank = r'''
    "life-spending-2",
    "human_body-heartbeat-5",
    "psychology-fear-2",
-   "sport-sprint-4",
+   "history-crimea-1954-gift",
    "technology-limits-2",
    "cinema-unfinished-4",
    "weird_facts-ghost-towns-3"
   ],
   "243": [
-   "art-perspective-4",
-   "food-beer-1",
+   "human_body-radiation-breaks-dna",
+   "science-magnetic-stripes",
    "music-techno-1",
    "sport-sprint-1",
    "economics-hyperinflation-1",
    "pop_culture-1",
-   "philosophy-liar-2",
-   "weird_facts-oldest-1"
+   "nature-seeing-like-an-animal-1",
+   "technology-scams-1"
   ],
   "244": [
    "economics-digital-money-6",
-   "technology-mainframes-6",
+   "thinking-two-four-seven",
    "science-probability-2",
    "space-light-years-4",
    "human_body-digestion-6",
@@ -276616,7 +278252,7 @@ const String kEmbeddedBank = r'''
    "life-friendship-1",
    "sport-hosting-2",
    "cinema-flops-5",
-   "nature-clouds-2"
+   "history-greenland-compact"
   ],
   "247": [
    "food-yeast-2",
@@ -276626,7 +278262,7 @@ const String kEmbeddedBank = r'''
    "nature-ants-2",
    "science-lasers-4",
    "language-latin-roots-1",
-   "music-reverb-2"
+   "pop_culture-villains-3"
   ],
   "248": [
    "medicine-chronic-4",
@@ -276635,11 +278271,11 @@ const String kEmbeddedBank = r'''
    "human_body-grey-hair-6",
    "cinema-budgets-1",
    "philosophy-certainty-9",
-   "psychology-sleep-stages-6",
-   "science-gravity-5"
+   "technology-eshima-rigid-frame",
+   "nature-water-carves-caves"
   ],
   "249": [
-   "science-primes-2",
+   "life-gut-or-data-4",
    "technology-dns-2",
    "technology-4",
    "philosophy-5",
@@ -276649,10 +278285,10 @@ const String kEmbeddedBank = r'''
    "psychology-sleep-stages-1"
   ],
   "250": [
-   "cinema-new-wave-6",
+   "maths-sandpile-any-size",
    "language-brand-names-4",
    "space-light-years-2",
-   "pop_culture-celebrity-2",
+   "history-industrial-4",
    "music-guitar-1",
    "economics-four-day-week-2",
    "art-bronze-7",
@@ -276661,7 +278297,7 @@ const String kEmbeddedBank = r'''
   "251": [
    "history-mongol-1",
    "pop_culture-sneakers-6",
-   "medicine-new-ones-7",
+   "nature-column-collapse-flows",
    "space-colours-of-stars-3",
    "art-motives-1",
    "economics-2",
@@ -276672,7 +278308,7 @@ const String kEmbeddedBank = r'''
    "music-folk-2",
    "psychology-false-memories-8",
    "art-florence-5",
-   "science-2",
+   "thinking-airport-tells",
    "economics-four-day-week-8",
    "technology-data-centres-6",
    "medicine-transplants-4",
@@ -276689,12 +278325,12 @@ const String kEmbeddedBank = r'''
    "science-lasers-3"
   ],
   "254": [
-   "science-absolute-zero-1",
+   "thinking-eyes-dont-tell",
    "nature-night-vision-3",
    "cinema-marketing-10",
-   "human_body-balance-7",
+   "science-plastic-sediment-layer",
    "language-double-negatives-1",
-   "psychology-2",
+   "technology-lithium-3",
    "medicine-resistance-6",
    "philosophy-1"
   ],
@@ -276710,7 +278346,7 @@ const String kEmbeddedBank = r'''
   ],
   "256": [
    "language-internet-slang-4",
-   "pop_culture-fan-clubs-1",
+   "nature-permafrost-thaw-line",
    "life-spending-1",
    "medicine-blood-tests-4",
    "economics-groceries-2",
@@ -276723,13 +278359,13 @@ const String kEmbeddedBank = r'''
    "life-friendship-2",
    "economics-hyperinflation-7",
    "history-hygiene-3",
-   "cinema-new-wave-1",
-   "language-japanese-3",
+   "human_body-caffeine-steals-seat",
+   "nature-mariana-trench-depth",
    "pop_culture-gadgets-1",
    "philosophy-4"
   ],
   "258": [
-   "medicine-how-they-work-9",
+   "nature-ocean-salt-cube",
    "art-famous-fakes-3",
    "science-plastics-6",
    "sport-marathon-9",
@@ -276739,38 +278375,38 @@ const String kEmbeddedBank = r'''
    "space-perseverance-4"
   ],
   "259": [
-   "music-acoustics-4",
+   "history-crimea-1954-gift",
    "science-cleaning-7",
    "food-espresso-5",
    "language-brand-names-3",
    "nature-night-vision-4",
    "space-water-on-mars-1",
-   "psychology-why-we-cry-3",
+   "human_body-alcohol-heat-loss",
    "technology-data-centres-7"
   ],
   "260": [
-   "music-mozart-2",
-   "nature-ancient-trees-4",
+   "music-chord-loops-1",
+   "medicine-water-kidney-stones",
    "technology-mainframes-2",
    "philosophy-ship-of-theseus-6",
-   "sport-set-pieces-4",
+   "nature-glass-co2-savings",
    "human_body-plasticity-10",
    "history-industrial-6",
    "cinema-foley-8"
   ],
   "261": [
    "food-roasting-2",
-   "language-nordic-3",
+   "nature-root-networks-11",
    "psychology-why-we-cry-6",
    "weird_facts-dates-5",
    "technology-recycling-4",
    "economics-container-ships-1",
    "life-time-2",
-   "human_body-neurons-1"
+   "space-gravity-delay"
   ],
   "262": [
-   "economics-anchoring-1",
-   "music-reverb-3",
+   "nature-yakutsk-heat-spikes",
+   "human_body-hyper-g-dizziness",
    "space-launch-windows-6",
    "pop_culture-fast-fashion-6",
    "medicine-symptoms-2",
@@ -276782,37 +278418,37 @@ const String kEmbeddedBank = r'''
    "cinema-hitchcock-1",
    "medicine-robots-6",
    "philosophy-eastern-3",
-   "history-guilds-3",
-   "language-gendered-nouns-6",
+   "science-vapor-lava-bubbles",
+   "space-van-allen-donut",
    "nature-root-networks-4",
    "psychology-3",
-   "economics-silk-roads-7"
+   "weird_facts-wombats-1"
   ],
   "264": [
    "nature-bees-3",
    "weird_facts-oldest-2",
    "medicine-scans-4",
-   "language-nordic-5",
+   "music-frequencies-12",
    "food-beer-2",
-   "science-quantum-6",
-   "philosophy-presentism-6",
+   "life-feedback-2",
+   "human_body-digestion-12",
    "space-landing-sites-2"
   ],
   "265": [
    "human_body-microbiome-7",
-   "space-reusable-boosters-2",
+   "science-cold-deodorant-spray",
    "art-bronze-5",
    "pop_culture-memes-7",
    "food-crust-3",
    "history-plague-10",
-   "economics-2008-6",
-   "medicine-germ-theory-4"
+   "music-autotune-1",
+   "psychology-framing-2"
   ],
   "266": [
    "space-hawking-radiation-3",
    "art-digital-3",
    "medicine-placebo-1",
-   "technology-dns-6",
+   "technology-yakutsk-stilt-houses",
    "science-rainbows-4",
    "cinema-budgets-3",
    "pop_culture-streaming-5",
@@ -276822,14 +278458,14 @@ const String kEmbeddedBank = r'''
    "science-rust-5",
    "economics-silk-roads-1",
    "space-moon-dust-3",
-   "cinema-unfinished-6",
+   "human_body-ageing-well-1",
    "food-cheese-1",
    "pop_culture-swooshes-1",
    "technology-oled-3",
    "sport-ancient-7"
   ],
   "268": [
-   "nature-deep-sea-3",
+   "psychology-midas-touch",
    "life-conversation-1",
    "technology-recycling-1",
    "history-ottoman-1",
@@ -276840,19 +278476,19 @@ const String kEmbeddedBank = r'''
   ],
   "269": [
    "sport-shoes-4",
-   "medicine-hospitals-8",
-   "philosophy-doubt-6",
-   "food-pepper-4",
+   "space-looking-back-in-time-1",
+   "language-euphemisms-1",
+   "nature-oyster-water-filter",
    "art-famous-fakes-6",
    "human_body-digestion-2",
    "life-screens-2",
    "technology-touch-1"
   ],
   "270": [
-   "philosophy-certainty-4",
+   "space-moon-dust-10",
    "music-mozart-4",
-   "cinema-music-cues-1",
-   "science-fire-1",
+   "psychology-e-on-forehead",
+   "science-fully-developed-sea",
    "pop_culture-fast-fashion-1",
    "technology-charging-7",
    "history-cathedrals-2",
@@ -276862,7 +278498,7 @@ const String kEmbeddedBank = r'''
    "space-reusable-boosters-7",
    "economics-subscriptions-2",
    "food-maillard-5",
-   "weird_facts-hiccups-5",
+   "science-pacific-background-radiation",
    "cinema-flops-9",
    "history-straight-lines-5",
    "music-hooks-1",
@@ -276874,14 +278510,14 @@ const String kEmbeddedBank = r'''
    "history-the-fall-1",
    "sport-suits-3",
    "economics-2008-1",
-   "technology-data-centres-1",
+   "science-averages-2",
    "music-chord-loops-2",
    "human_body-left-and-right-2"
   ],
   "273": [
    "sport-fouls-2",
    "space-water-on-mars-2",
-   "cinema-lighting-6",
+   "science-vinegar-eats-eggshell",
    "language-1",
    "pop_culture-style-1",
    "art-darkroom-5",
@@ -276893,7 +278529,7 @@ const String kEmbeddedBank = r'''
    "cinema-music-cues-2",
    "language-alphabets-4",
    "philosophy-choice-6",
-   "weird_facts-names-6",
+   "technology-sewer-spoil-removal",
    "food-salt-4",
    "economics-interest-1",
    "art-mummy-brown-6"
@@ -276916,21 +278552,21 @@ const String kEmbeddedBank = r'''
    "human_body-plasticity-1",
    "space-martian-weather-10",
    "language-gendered-nouns-2",
-   "philosophy-presentism-2"
+   "maths-projections-3"
   ],
   "277": [
-   "pop_culture-reality-10",
+   "pop_culture-3",
    "art-marble-6",
    "technology-oled-1",
-   "medicine-robots-2",
-   "space-supermassive-ones-5",
+   "economics-container-ships-3",
+   "space-ufo-claims-1",
    "weird_facts-tallest-1",
    "music-silence-1",
-   "food-saffron-1"
+   "nature-glass-co2-savings"
   ],
   "278": [
    "philosophy-doubt-3",
-   "cinema-rediscovered-7",
+   "thinking-tester-probes-forgiveness",
    "science-cleaning-5",
    "space-launch-windows-4",
    "medicine-anaesthesia-1",
@@ -276942,14 +278578,14 @@ const String kEmbeddedBank = r'''
    "psychology-why-we-dream-7",
    "technology-refresh-rates-6",
    "philosophy-eastern-6",
-   "language-italian-2",
-   "pop_culture-reality-1",
-   "cinema-lighting-2",
+   "space-moon-landing-doubts-1",
+   "thinking-hidden-popcorn",
+   "life-second-order-effects-4",
    "sport-altitude-7",
-   "weird_facts-still-on-the-books-2"
+   "medicine-germ-theory-9"
   ],
   "280": [
-   "food-saffron-7",
+   "maths-sandpile-any-size",
    "pop_culture-memes-2",
    "philosophy-choice-2",
    "music-jazz-1",
@@ -276959,13 +278595,13 @@ const String kEmbeddedBank = r'''
    "medicine-how-they-work-2"
   ],
   "281": [
-   "philosophy-zeno-1",
+   "medicine-water-kidney-stones",
    "art-detection-7",
-   "music-bach-2",
-   "science-primes-10",
+   "technology-v1-decision-speed-1",
+   "human_body-hyper-g-dizziness",
    "sport-sprint-5",
    "history-lost-countries-7",
-   "weird_facts-sneezes-2",
+   "philosophy-past-and-future-selves-2",
    "economics-minimum-wage-3"
   ],
   "282": [
@@ -276974,16 +278610,16 @@ const String kEmbeddedBank = r'''
    "cinema-budgets-2",
    "history-cathedrals-6",
    "technology-lithium-3",
-   "language-lost-scripts-7",
+   "thinking-weight-of-disproof",
    "medicine-doubt-1",
    "science-cooking-reactions-5"
   ],
   "283": [
-   "science-gravity-6",
+   "science-bradyseism-breathing-ground",
    "space-star-death-4",
-   "food-sourdough-2",
+   "psychology-scarcity-tricks-2",
    "nature-ants-4",
-   "music-film-scores-1",
+   "music-silence-11",
    "human_body-digestion-1",
    "cinema-marketing-1",
    "art-detection-1"
@@ -277005,14 +278641,14 @@ const String kEmbeddedBank = r'''
    "pop_culture-virality-5",
    "sport-fouls-1",
    "economics-groceries-1",
-   "philosophy-eternity-2",
+   "technology-graphene-plastic-century",
    "art-famous-fakes-2"
   ],
   "286": [
    "philosophy-stoics-1",
-   "art-synthetics-8",
+   "psychology-spinning-tube",
    "language-prestige-accents-2",
-   "space-cosmic-background-1",
+   "economics-2",
    "weird_facts-names-2",
    "pop_culture-music-5",
    "food-cheese-6",
@@ -277025,18 +278661,18 @@ const String kEmbeddedBank = r'''
    "language-double-negatives-10",
    "psychology-insomnia-1",
    "human_body-healing-1",
-   "philosophy-duty-4",
+   "music-hearing-4",
    "history-roads-2"
   ],
   "288": [
    "history-british-5",
-   "science-infinity-2",
+   "sport-rest-days-1",
    "space-dark-matter-2",
    "technology-touch-2",
    "economics-hyperinflation-2",
    "music-guitar-9",
-   "psychology-flow-3",
-   "cinema-music-cues-6"
+   "human_body-ageing-well-1",
+   "thinking-effort-body-signs"
   ],
   "289": [
    "economics-5",
@@ -277050,7 +278686,7 @@ const String kEmbeddedBank = r'''
   ],
   "290": [
    "life-purpose-2",
-   "language-japanese-10",
+   "technology-quantum-fewer-steps",
    "history-industrial-4",
    "human_body-grey-hair-10",
    "economics-4",
@@ -277060,10 +278696,10 @@ const String kEmbeddedBank = r'''
   ],
   "291": [
    "space-reusable-boosters-1",
-   "weird_facts-tallest-2",
+   "technology-hoover-dam-blocks",
    "language-latin-roots-3",
    "human_body-neurons-5",
-   "science-insulation-2",
+   "economics-why-pay-differs-1",
    "medicine-penicillin-1",
    "food-chilli-1",
    "psychology-flow-6"
@@ -277080,8 +278716,8 @@ const String kEmbeddedBank = r'''
   ],
   "293": [
    "technology-rare-metals-2",
-   "history-mongol-2",
-   "philosophy-responsibility-6",
+   "life-gut-or-data-4",
+   "science-cooking-reactions-4",
    "music-autotune-6",
    "nature-forecasting-1",
    "language-regional-slang-7",
@@ -277089,7 +278725,7 @@ const String kEmbeddedBank = r'''
    "economics-printing-cash-6"
   ],
   "294": [
-   "philosophy-liar-5",
+   "art-art-and-money-2",
    "technology-rare-metals-6",
    "language-italian-10",
    "medicine-how-they-work-1",
@@ -277102,8 +278738,8 @@ const String kEmbeddedBank = r'''
    "technology-charging-6",
    "weird_facts-sneezes-3",
    "nature-recent-losses-7",
-   "space-supermassive-ones-9",
-   "music-strange-ones-2",
+   "space-corona-outshone",
+   "human_body-radiation-breaks-dna",
    "language-japanese-2",
    "economics-four-day-week-1",
    "history-france-4"
@@ -277111,7 +278747,7 @@ const String kEmbeddedBank = r'''
   "296": [
    "cinema-foley-4",
    "psychology-streaks-3",
-   "economics-decoy-options-10",
+   "technology-touch-field-change",
    "science-relativity-5",
    "space-supermassive-ones-3",
    "history-industrial-1",
@@ -277122,7 +278758,7 @@ const String kEmbeddedBank = r'''
    "sport-hosting-4",
    "nature-bees-2",
    "psychology-distraction-2",
-   "food-saffron-5",
+   "technology-vinyl-stereo-groove",
    "science-fire-3",
    "art-first-photos-1",
    "human_body-heartbeat-3",
@@ -277140,7 +278776,7 @@ const String kEmbeddedBank = r'''
   ],
   "299": [
    "space-2",
-   "philosophy-presentism-5",
+   "philosophy-how-do-you-know-3",
    "medicine-blood-tests-7",
    "history-hygiene-1",
    "pop_culture-style-3",
@@ -277162,21 +278798,21 @@ const String kEmbeddedBank = r'''
    "science-quantum-5",
    "technology-telephones-3",
    "weird_facts-tiny-nations-2",
-   "art-bronze-1",
+   "thinking-because",
    "sport-scoring-2",
    "history-plague-1",
    "economics-rent-6",
-   "philosophy-virtue-3"
+   "pop_culture-denim-2"
   ],
   "302": [
    "space-event-horizons-5",
    "nature-migration-4",
-   "technology-rare-metals-1",
+   "life-conversation-1",
    "economics-digital-money-7",
-   "weird_facts-dates-4",
+   "weird_facts-tallest-1",
    "psychology-forgetting-curve-9",
    "science-steel-3",
-   "pop_culture-celebrity-1"
+   "medicine-water-kidney-stones"
   ],
   "303": [
    "cinema-destroyed-9",
@@ -277186,7 +278822,7 @@ const String kEmbeddedBank = r'''
    "economics-chokepoints-2",
    "weird_facts-hiccups-1",
    "nature-coral-3",
-   "language-italian-5"
+   "music-frequencies-12"
   ],
   "304": [
    "psychology-confirmation-1",
@@ -277194,8 +278830,8 @@ const String kEmbeddedBank = r'''
    "sport-offside-4",
    "cinema-foley-6",
    "science-glass-3",
-   "music-autotune-2",
-   "language-italian-1",
+   "nature-natural-selection-4",
+   "space-sizes-3",
    "medicine-germ-theory-3"
   ],
   "305": [
@@ -277212,7 +278848,7 @@ const String kEmbeddedBank = r'''
    "food-sugar-10",
    "technology-mainframes-9",
    "space-moon-dust-10",
-   "psychology-fear-1",
+   "thinking-confusion-helps-memory",
    "sport-swimming-1",
    "nature-dinosaurs-1",
    "philosophy-stoics-3",
@@ -277226,7 +278862,7 @@ const String kEmbeddedBank = r'''
    "art-mummy-brown-1",
    "psychology-breaking-them-7",
    "human_body-taste-2",
-   "sport-balls-4"
+   "science-campi-flegrei-cycles"
   ],
   "308": [
    "economics-container-ships-7",
@@ -277275,7 +278911,7 @@ const String kEmbeddedBank = r'''
    "technology-charging-1",
    "pop_culture-fan-clubs-5",
    "economics-minimum-wage-4",
-   "sport-fouls-7",
+   "science-averages-2",
    "nature-recent-losses-1"
   ],
   "313": [
@@ -277301,7 +278937,7 @@ const String kEmbeddedBank = r'''
   "315": [
    "art-detection-5",
    "space-cosmic-background-5",
-   "music-jazz-3",
+   "nature-ocean-salt-cube",
    "science-steel-1",
    "technology-oled-7",
    "medicine-symptoms-3",
@@ -277312,14 +278948,14 @@ const String kEmbeddedBank = r'''
    "psychology-mnemonics-2",
    "art-first-photos-10",
    "cinema-practical-6",
-   "food-origins-1",
-   "sport-modern-1",
+   "philosophy-fairness-4",
+   "science-blue-aerogel",
    "music-silence-9",
-   "space-star-death-3",
-   "history-the-fall-10"
+   "nature-venice-high-water",
+   "language-words-that-changed-meaning-1"
   ],
   "317": [
-   "medicine-cold-chain-6",
+   "science-pacific-background-radiation",
    "history-1848-7",
    "human_body-circulation-3",
    "cinema-hitchcock-10",
@@ -277333,17 +278969,17 @@ const String kEmbeddedBank = r'''
    "human_body-plasticity-6",
    "economics-gig-work-5",
    "history-plague-5",
-   "nature-currents-1",
+   "medicine-mescaline-dopamine-reward",
    "science-relativity-3",
    "weird_facts-goosebumps-1",
-   "philosophy-eternity-1"
+   "art-faces-3"
   ],
   "319": [
    "language-borrowed-words-2",
    "history-1848-3",
    "philosophy-2",
-   "science-absolute-zero-2",
-   "weird_facts-tallest-8",
+   "human_body-thrown-from-car",
+   "science-fire-11",
    "economics-groceries-7",
    "nature-magnetic-sense-4",
    "food-sugar-4"
@@ -277351,7 +278987,7 @@ const String kEmbeddedBank = r'''
   "320": [
    "space-tides-5",
    "art-perspective-5",
-   "philosophy-liar-4",
+   "science-fusion-fuel-grams",
    "language-brand-names-5",
    "economics-interest-2",
    "pop_culture-colours-5",
@@ -277366,26 +279002,26 @@ const String kEmbeddedBank = r'''
    "space-colours-of-stars-4",
    "science-cooking-reactions-3",
    "music-autotune-1",
-   "cinema-rediscovered-1"
+   "economics-why-pay-differs-1"
   ],
   "322": [
-   "sport-coaching-3",
+   "medicine-water-kidney-stones",
    "psychology-flow-2",
    "pop_culture-reality-4",
    "history-clothes-4",
    "technology-touch-3",
    "music-hooks-5",
    "human_body-smell-1",
-   "philosophy-eastern-7"
+   "philosophy-past-and-future-selves-2"
   ],
   "323": [
    "weird_facts-octopuses-4",
    "sport-formations-1",
-   "food-beer-7",
+   "nature-ten-am-rule",
    "cinema-practical-8",
-   "pop_culture-rebrands-5",
+   "art-public-statues-3",
    "technology-telephones-2",
-   "human_body-left-and-right-1",
+   "music-hooks-1",
    "life-gratitude-1"
   ],
   "324": [
@@ -277415,17 +279051,17 @@ const String kEmbeddedBank = r'''
    "food-yeast-7",
    "economics-rent-1",
    "language-italian-6",
-   "art-darkroom-6",
+   "space-gravity-delay",
    "music-mozart-9"
   ],
   "327": [
-   "pop_culture-rebrands-9",
+   "human_body-4",
    "sport-altitude-8",
    "psychology-joy-1",
    "economics-rent-2",
    "science-cooking-reactions-8",
    "philosophy-presentism-3",
-   "history-old-maps-1",
+   "music-lyrics-2",
    "space-4"
   ],
   "328": [
@@ -277436,7 +279072,7 @@ const String kEmbeddedBank = r'''
    "food-potatoes-2",
    "cinema-flops-1",
    "human_body-grey-hair-2",
-   "philosophy-certainty-5"
+   "art-art-and-money-2"
   ],
   "329": [
    "nature-forecasting-2",
@@ -277449,14 +279085,14 @@ const String kEmbeddedBank = r'''
    "economics-gig-work-1"
   ],
   "330": [
-   "space-expansion-6",
-   "music-folk-1",
-   "economics-1929-6",
+   "life-regret-3",
+   "psychology-framing-2",
+   "art-abstraction-5",
    "pop_culture-sneakers-3",
    "sport-swimming-7",
    "technology-chips-7",
    "science-1",
-   "philosophy-arrow-of-time-6"
+   "maths-st-petersburg"
   ],
   "331": [
    "food-crust-6",
@@ -277466,14 +279102,14 @@ const String kEmbeddedBank = r'''
    "history-mongol-3",
    "language-4",
    "nature-rainforests-4",
-   "weird_facts-hiccups-2"
+   "science-artesian-well-pressure"
   ],
   "332": [
    "nature-bringing-back-4",
-   "science-infinity-3",
-   "language-dialects-1",
-   "sport-formations-3",
-   "medicine-hospitals-5",
+   "pop_culture-denim-6",
+   "thinking-power-of-no",
+   "food-tomatoes-2",
+   "science-earth-stops-wind",
    "music-bach-6",
    "human_body-bone-strength-1",
    "history-mongol-6"
@@ -277494,17 +279130,17 @@ const String kEmbeddedBank = r'''
    "music-rhythm-1",
    "food-crust-2",
    "sport-shoes-1",
-   "medicine-barbers-9",
+   "language-alphabets-4",
    "philosophy-stoics-6",
    "cinema-music-cues-3"
   ],
   "335": [
    "sport-diet-2",
-   "history-1848-4",
+   "economics-2",
    "language-borrowed-words-1",
    "food-cheese-7",
    "technology-lithium-6",
-   "music-strange-ones-1",
+   "history-clothes-6",
    "medicine-symptoms-6",
    "human_body-bone-strength-2"
   ],
@@ -277512,7 +279148,7 @@ const String kEmbeddedBank = r'''
    "nature-clouds-10",
    "cinema-hits-9",
    "language-borrowed-words-6",
-   "pop_culture-virality-7",
+   "technology-telephones-1",
    "economics-anchoring-3",
    "food-emulsions-1",
    "human_body-longevity-10",
@@ -277531,7 +279167,7 @@ const String kEmbeddedBank = r'''
   "338": [
    "medicine-symptoms-4",
    "space-expansion-4",
-   "technology-refresh-rates-7",
+   "science-liquid-gas-ships",
    "human_body-plasticity-4",
    "art-ultramarine-4",
    "history-straight-lines-3",
@@ -277546,11 +279182,11 @@ const String kEmbeddedBank = r'''
    "human_body-microbiome-2",
    "art-florence-10",
    "psychology-distraction-10",
-   "economics-1929-2"
+   "technology-old-solar-train"
   ],
   "340": [
    "nature-night-vision-8",
-   "food-kimchi-7",
+   "cinema-dialogue-1",
    "technology-typewriters-5",
    "pop_culture-rebrands-8",
    "music-acoustics-6",
@@ -277564,27 +279200,27 @@ const String kEmbeddedBank = r'''
    "psychology-cues-7",
    "philosophy-science-5",
    "language-prestige-accents-1",
-   "history-france-7",
+   "nature-water-carves-caves",
    "life-risk-taking-2",
    "science-relativity-4"
   ],
   "342": [
-   "economics-decoy-options-4",
+   "psychology-overconfidence-4",
    "history-daily-rome-2",
    "technology-refresh-rates-1",
    "human_body-fingerprints-2",
    "science-steel-2",
-   "medicine-chronic-1",
-   "space-cosmic-background-4",
+   "nature-ten-am-rule",
+   "maths-flattening-a-sphere",
    "language-irregular-verbs-5"
   ],
   "343": [
-   "medicine-anaesthesia-2",
+   "psychology-midas-touch",
    "pop_culture-denim-1",
    "nature-rainforests-3",
    "cinema-practical-5",
    "science-rust-3",
-   "human_body-blood-types-3",
+   "language-euphemisms-1",
    "weird_facts-still-on-the-books-1",
    "music-techno-3"
   ],
@@ -277593,7 +279229,7 @@ const String kEmbeddedBank = r'''
    "pop_culture-denim-2",
    "technology-typewriters-1",
    "space-fuel-chemistry-5",
-   "science-primes-1",
+   "science-fully-developed-sea",
    "weird_facts-local-bans-2",
    "cinema-hitchcock-3",
    "medicine-blood-tests-1"
@@ -277601,7 +279237,7 @@ const String kEmbeddedBank = r'''
   "345": [
    "food-origins-4",
    "technology-training-3",
-   "space-colours-of-stars-6",
+   "language-5",
    "art-marble-5",
    "life-limits-2",
    "cinema-silence-9",
@@ -277624,7 +279260,7 @@ const String kEmbeddedBank = r'''
    "technology-chips-3",
    "pop_culture-gadgets-2",
    "food-origins-6",
-   "sport-sprint-8",
+   "nature-supercooled-bottle",
    "science-glass-6",
    "human_body-blood-types-1"
   ],
@@ -277651,27 +279287,27 @@ const String kEmbeddedBank = r'''
   "350": [
    "economics-gig-work-9",
    "nature-coral-4",
-   "sport-marathon-4",
+   "thinking-airport-tells",
    "pop_culture-1",
    "space-hawking-radiation-4",
    "philosophy-science-4",
-   "language-nordic-4",
+   "life-comparison-2",
    "food-potatoes-7"
   ],
   "351": [
-   "nature-currents-4",
+   "medicine-symptoms-3",
    "psychology-cues-3",
    "art-patrons-10",
-   "science-gravity-10",
+   "maths-st-petersburg",
    "economics-hyperinflation-1",
    "space-dark-matter-5",
-   "philosophy-determinism-6",
+   "food-hunger-or-habit-4",
    "human_body-taste-3"
   ],
   "352": [
    "philosophy-socrates-6",
    "psychology-halo-effect-3",
-   "art-perspective-4",
+   "history-llull-before-condorcet",
    "sport-diet-7",
    "food-pasta-1",
    "cinema-unfinished-4",
@@ -277692,10 +279328,10 @@ const String kEmbeddedBank = r'''
    "technology-cables-1",
    "life-failure-1",
    "space-martian-weather-6",
-   "music-reverb-7",
+   "history-pyramid-sun-rays",
    "pop_culture-3",
    "language-gendered-nouns-1",
-   "medicine-painkillers-3",
+   "science-diamond-sandpaper-test",
    "philosophy-choice-4"
   ],
   "355": [
@@ -277706,21 +279342,21 @@ const String kEmbeddedBank = r'''
    "human_body-4",
    "technology-training-10",
    "space-fuel-chemistry-7",
-   "philosophy-determinism-1"
+   "sport-coin-tosses-3"
   ],
   "356": [
-   "music-acoustics-1",
-   "pop_culture-celebrity-6",
-   "history-roads-5",
+   "art-digital-1",
+   "space-red-moon-eclipse",
+   "history-greenland-compact",
    "human_body-longevity-4",
    "weird_facts-odd-fines-6",
    "science-probability-2",
    "philosophy-determinism-5",
-   "cinema-editing-1"
+   "technology-hoover-dam-blocks"
   ],
   "357": [
    "space-launch-windows-5",
-   "history-ottoman-6",
+   "nature-3",
    "food-salt-9",
    "medicine-transplants-4",
    "philosophy-certainty-9",
@@ -277732,16 +279368,16 @@ const String kEmbeddedBank = r'''
    "psychology-4",
    "art-bronze-7",
    "human_body-fingerprints-1",
-   "weird_facts-odd-fines-4",
+   "space-spice-stuffy-nose",
    "cinema-flops-5",
    "language-regional-slang-4",
    "music-techno-6",
-   "science-absolute-zero-1"
+   "sport-visualisation-2"
   ],
   "359": [
    "psychology-cues-10",
    "food-potatoes-3",
-   "science-primes-2",
+   "nature-oyster-water-filter",
    "economics-four-day-week-2",
    "technology-chatbots-7",
    "art-lost-colour-2",
@@ -277751,15 +279387,15 @@ const String kEmbeddedBank = r'''
   "360": [
    "art-motives-7",
    "nature-deep-sea-6",
-   "science-absolute-zero-3",
+   "maths-wyoming-mercator-pole",
    "pop_culture-sneakers-6",
    "food-salt-3",
    "economics-2",
    "music-piano-2",
-   "psychology-joy-6"
+   "thinking-effort-body-signs"
   ],
   "361": [
-   "science-infinity-1",
+   "human_body-digestion-3",
    "weird_facts-2",
    "technology-training-2",
    "life-friendship-1",
@@ -277770,10 +279406,10 @@ const String kEmbeddedBank = r'''
   ],
   "362": [
    "technology-oled-6",
-   "language-japanese-3",
+   "life-conversation-1",
    "human_body-blood-types-6",
    "music-bach-3",
-   "weird_facts-twins-1",
+   "language-5",
    "psychology-why-we-cry-2",
    "economics-hyperinflation-7",
    "medicine-scans-2"
@@ -277790,9 +279426,9 @@ const String kEmbeddedBank = r'''
   ],
   "364": [
    "philosophy-5",
-   "weird_facts-still-on-the-books-3",
+   "life-limits-3",
    "music-hooks-8",
-   "nature-ancient-trees-1",
+   "history-popular-mechanics-flaw",
    "language-alphabets-1",
    "economics-subscriptions-1",
    "cinema-foley-8",
@@ -277800,7 +279436,7 @@ const String kEmbeddedBank = r'''
   ],
   "365": [
    "philosophy-ship-of-theseus-1",
-   "history-ottoman-2",
+   "science-artesian-well-pressure",
    "life-friendship-2",
    "weird_facts-odd-fines-1",
    "medicine-blood-tests-4",
@@ -277811,19 +279447,19 @@ const String kEmbeddedBank = r'''
   "366": [
    "pop_culture-sitcoms-4",
    "psychology-breaking-them-1",
-   "philosophy-arrow-of-time-5",
+   "science-shade-balls",
    "space-hawking-radiation-6",
    "human_body-gut-and-mood-4",
-   "sport-formations-2",
+   "thinking-eyes-dont-tell",
    "language-nordic-9",
    "economics-groceries-2"
   ],
   "367": [
    "weird_facts-dates-5",
    "history-2",
-   "music-reverb-3",
+   "maths-pentagons-never-tile",
    "human_body-balance-1",
-   "sport-balls-2",
+   "life-asking-for-more-2",
    "philosophy-science-6",
    "science-cooking-reactions-4",
    "economics-1929-1"
@@ -277833,29 +279469,29 @@ const String kEmbeddedBank = r'''
    "language-chinese-characters-2",
    "weird_facts-fastest-1",
    "life-big-choices-1",
-   "psychology-sleep-stages-6",
+   "pop_culture-tabloids-1",
    "food-roasting-2",
    "nature-ancient-trees-3",
    "economics-decoy-options-6"
   ],
   "369": [
-   "music-acoustics-4",
+   "medicine-scans-4",
    "food-yeast-2",
    "space-colours-of-stars-3",
-   "nature-ancient-trees-4",
-   "philosophy-eastern-1",
+   "nature-natural-selection-4",
+   "science-flame-splits-field",
    "life-mortality-2",
    "cinema-unfinished-1",
    "human_body-balance-2"
   ],
   "370": [
-   "art-pop-3",
+   "history-baia-sunken-city",
    "nature-ants-7",
-   "psychology-sunk-cost-2",
+   "human_body-final-push-phase",
    "space-perseverance-10",
    "economics-digital-money-1",
-   "science-2",
-   "technology-mainframes-6",
+   "life-material-trap",
+   "music-familiarity-3",
    "food-chilli-5"
   ],
   "371": [
@@ -277880,8 +279516,8 @@ const String kEmbeddedBank = r'''
   ],
   "373": [
    "food-pepper-1",
-   "science-quantum-6",
-   "philosophy-doubt-6",
+   "nature-supercooled-bottle",
+   "sport-ancient-2",
    "human_body-heartbeat-5",
    "pop_culture-music-2",
    "psychology-mnemonics-3",
@@ -277889,7 +279525,7 @@ const String kEmbeddedBank = r'''
    "music-frequencies-1"
   ],
   "374": [
-   "history-ottoman-3",
+   "space-gps-relativity-clocks",
    "sport-altitude-1",
    "human_body-gut-and-mood-10",
    "pop_culture-swooshes-1",
@@ -277902,7 +279538,7 @@ const String kEmbeddedBank = r'''
    "human_body-grey-hair-1",
    "art-cubism-2",
    "economics-container-ships-1",
-   "cinema-unfinished-6",
+   "technology-scams-2",
    "food-salt-8",
    "psychology-false-memories-2",
    "science-gravity-4",
@@ -277910,10 +279546,10 @@ const String kEmbeddedBank = r'''
   ],
   "376": [
    "weird_facts-oldest-2",
-   "music-mozart-2",
+   "history-industrial-4",
    "psychology-fear-2",
    "food-crust-3",
-   "philosophy-certainty-4",
+   "science-liquid-gas-ships",
    "space-perseverance-4",
    "economics-container-ships-2",
    "nature-night-vision-4"
@@ -277923,8 +279559,8 @@ const String kEmbeddedBank = r'''
    "human_body-telomeres-1",
    "pop_culture-memes-3",
    "space-tides-4",
-   "language-gendered-nouns-6",
-   "cinema-new-wave-6",
+   "history-hygiene-6",
+   "science-bank-floor-rubbish",
    "medicine-symptoms-2",
    "technology-touch-1"
   ],
@@ -277933,13 +279569,13 @@ const String kEmbeddedBank = r'''
    "language-internet-slang-10",
    "nature-bringing-back-1",
    "human_body-digestion-2",
-   "pop_culture-swooshes-2",
-   "medicine-new-ones-7",
-   "psychology-confirmation-6",
+   "life-second-order-effects-1",
+   "art-light-1",
+   "history-greenland-compact",
    "science-plastics-6"
   ],
   "379": [
-   "technology-factories-6",
+   "food-shark-fin-soup",
    "human_body-left-and-right-2",
    "psychology-sleep-stages-1",
    "history-straight-lines-5",
@@ -277952,9 +279588,9 @@ const String kEmbeddedBank = r'''
    "art-darkroom-5",
    "history-the-fall-5",
    "nature-bringing-back-3",
-   "music-autotune-7",
+   "psychology-reciprocity-4",
    "technology-typewriters-6",
-   "medicine-germ-theory-4",
+   "medicine-germ-theory-9",
    "pop_culture-denim-6",
    "food-cheese-1"
   ],
@@ -277963,7 +279599,7 @@ const String kEmbeddedBank = r'''
    "food-yeast-5",
    "science-plastics-7",
    "pop_culture-fast-fashion-1",
-   "psychology-mnemonics-1",
+   "space-moon-dust-10",
    "music-chord-loops-1",
    "weird_facts-dates-6",
    "human_body-grey-hair-6"
@@ -277971,7 +279607,7 @@ const String kEmbeddedBank = r'''
   "382": [
    "weird_facts-tallest-1",
    "space-launch-windows-4",
-   "nature-deep-sea-3",
+   "human_body-small-daily-habits-3",
    "technology-4",
    "medicine-anaesthesia-1",
    "economics-printing-cash-4",
@@ -277980,17 +279616,17 @@ const String kEmbeddedBank = r'''
   ],
   "383": [
    "nature-night-vision-3",
-   "technology-dns-6",
-   "cinema-new-wave-1",
+   "space-frozen-horizon-light",
+   "medicine-water-kidney-stones",
    "psychology-streaks-9",
    "music-layering-5",
    "pop_culture-style-1",
    "art-bronze-5",
-   "economics-silk-roads-7"
+   "science-push-spins-globe"
   ],
   "384": [
    "psychology-breaking-them-4",
-   "philosophy-socrates-1",
+   "human_body-radiation-breaks-dna",
    "sport-sprint-1",
    "medicine-placebo-1",
    "science-lasers-4",
@@ -278004,7 +279640,7 @@ const String kEmbeddedBank = r'''
    "space-perseverance-5",
    "medicine-resistance-5",
    "philosophy-eastern-6",
-   "pop_culture-fan-clubs-1",
+   "music-rhythm-11",
    "food-kimchi-1",
    "cinema-marketing-10"
   ],
@@ -278014,14 +279650,14 @@ const String kEmbeddedBank = r'''
    "art-ultramarine-1",
    "food-yeast-6",
    "philosophy-choice-6",
-   "sport-set-pieces-4",
-   "pop_culture-celebrity-2",
+   "nature-tsunami-sea-retreat",
+   "thinking-because",
    "psychology-sunk-cost-1"
   ],
   "387": [
    "philosophy-ship-of-theseus-6",
    "history-cathedrals-3",
-   "science-fire-2",
+   "technology-vinyl-stereo-groove",
    "weird_facts-axolotls-1",
    "food-pepper-5",
    "language-irregular-verbs-8",
@@ -278034,16 +279670,16 @@ const String kEmbeddedBank = r'''
    "space-landing-sites-2",
    "psychology-5",
    "art-digital-3",
-   "music-reverb-2",
+   "life-material-trap",
    "technology-chips-1",
-   "language-italian-2"
+   "science-adiabatic-compression"
   ],
   "389": [
    "history-1",
    "language-1",
    "weird_facts-tiny-nations-1",
    "sport-shoes-4",
-   "medicine-how-they-work-9",
+   "food-chilli-5",
    "nature-storms-5",
    "space-hawking-radiation-3",
    "art-famous-fakes-6"
@@ -278051,35 +279687,35 @@ const String kEmbeddedBank = r'''
   "390": [
    "sport-coaching-4",
    "technology-factories-2",
-   "cinema-rediscovered-7",
+   "science-fusion-fuel-grams",
    "space-expansion-2",
    "economics-minimum-wage-3",
-   "food-maillard-1",
+   "nature-glass-co2-savings",
    "weird_facts-names-2",
    "music-silence-1"
   ],
   "391": [
    "space-light-years-6",
    "medicine-placebo-8",
-   "philosophy-zeno-1",
+   "human_body-loneliness-1",
    "history-old-maps-5",
-   "sport-sprint-4",
-   "language-double-negatives-2",
-   "pop_culture-colours-4",
-   "economics-2008-6"
+   "thinking-airport-tells",
+   "maths-st-petersburg",
+   "music-lyrics-1",
+   "psychology-overconfidence-4"
   ],
   "392": [
    "history-roads-4",
    "science-lasers-3",
    "cinema-marketing-2",
    "technology-touch-6",
-   "weird_facts-hiccups-5",
-   "economics-digital-money-2",
+   "nature-yakutsk-heat-spikes",
+   "thinking-power-of-no",
    "space-1",
-   "medicine-robots-2"
+   "medicine-mri-field-strength"
   ],
   "393": [
-   "food-sourdough-2",
+   "science-spinning-wheel",
    "psychology-sleep-stages-2",
    "space-martian-weather-1",
    "medicine-how-they-work-2",
@@ -278095,11 +279731,11 @@ const String kEmbeddedBank = r'''
    "music-mozart-4",
    "pop_culture-memes-2",
    "sport-fouls-2",
-   "cinema-lighting-2",
+   "nature-cute-and-dangerous-4",
    "philosophy-1"
   ],
   "395": [
-   "technology-data-centres-1",
+   "pop_culture-3",
    "language-latin-roots-3",
    "music-hooks-10",
    "pop_culture-fast-fashion-6",
@@ -278112,7 +279748,7 @@ const String kEmbeddedBank = r'''
    "science-relativity-9",
    "pop_culture-virality-5",
    "sport-ancient-7",
-   "weird_facts-axolotls-4",
+   "technology-induction-magnetic-field",
    "cinema-music-cues-2",
    "music-mozart-3",
    "medicine-resistance-6",
@@ -278120,18 +279756,18 @@ const String kEmbeddedBank = r'''
   ],
   "397": [
    "language-double-negatives-1",
-   "science-insulation-2",
+   "science-chain-reaction",
    "medicine-penicillin-1",
    "technology-mainframes-2",
    "art-florence-1",
-   "economics-anchoring-1",
+   "thinking-hypnosis-recall",
    "human_body-plasticity-1",
    "sport-altitude-2"
   ],
   "398": [
    "food-salt-4",
    "economics-interest-3",
-   "language-lost-scripts-7",
+   "nature-red-sea-algae",
    "music-techno-1",
    "human_body-circulation-2",
    "sport-altitude-7",
@@ -278140,29 +279776,29 @@ const String kEmbeddedBank = r'''
   ],
   "399": [
    "technology-data-centres-6",
-   "science-primes-10",
+   "economics-4",
    "cinema-foley-5",
    "language-how-they-form-1",
-   "weird_facts-still-on-the-books-2",
+   "psychology-naps-2",
    "human_body-blood-types-2",
    "history-roads-2",
-   "space-supermassive-ones-9"
+   "nature-ten-am-rule"
   ],
   "400": [
    "language-old-slang-5",
-   "psychology-2",
+   "life-limits-3",
    "nature-bees-10",
    "science-3",
    "technology-refresh-rates-2",
-   "music-bach-2",
+   "economics-gulf-idle-fleet",
    "weird_facts-twins-6",
    "science-plastics-2"
   ],
   "401": [
-   "science-gravity-5",
+   "science-bouncing-egg-bubbles",
    "weird_facts-still-on-the-books-10",
    "sport-suits-3",
-   "cinema-music-cues-6",
+   "history-kilogram-prefix",
    "technology-cables-2",
    "nature-storms-4",
    "pop_culture-fast-fashion-2",
@@ -278175,21 +279811,21 @@ const String kEmbeddedBank = r'''
    "medicine-chronic-5",
    "weird_facts-octopuses-2",
    "pop_culture-memes-7",
-   "history-guilds-3",
+   "space-tiny-and-huge-2",
    "sport-marathon-9"
   ],
   "403": [
    "medicine-scans-4",
    "human_body-taste-1",
    "sport-coaching-6",
-   "science-probability-6",
+   "technology-v1-decision-speed-1",
    "nature-migration-5",
    "language-brand-names-4",
-   "cinema-lighting-6",
+   "music-rhythm-11",
    "space-dark-matter-6"
   ],
   "404": [
-   "food-saffron-5",
+   "human_body-final-push-phase",
    "art-perspective-2",
    "psychology-flow-6",
    "science-4",
@@ -278200,10 +279836,10 @@ const String kEmbeddedBank = r'''
   ],
   "405": [
    "medicine-cold-chain-1",
-   "music-strange-ones-2",
+   "psychology-insomnia-11",
    "sport-sprint-5",
    "human_body-neurons-3",
-   "science-gravity-6",
+   "science-artesian-well-pressure",
    "philosophy-doubt-7",
    "space-moon-dust-2",
    "nature-bees-2"
@@ -278226,7 +279862,7 @@ const String kEmbeddedBank = r'''
    "economics-digital-money-7",
    "nature-root-networks-5",
    "food-beer-2",
-   "space-reusable-boosters-2"
+   "thinking-tester-probes-forgiveness"
   ],
   "408": [
    "art-first-photos-1",
@@ -278263,10 +279899,10 @@ const String kEmbeddedBank = r'''
    "economics-silk-roads-1",
    "language-prestige-accents-10",
    "space-moon-dust-10",
-   "pop_culture-reality-10",
+   "history-pyramid-sun-rays",
    "sport-offside-4",
    "philosophy-ship-of-theseus-4",
-   "science-fire-1"
+   "science-cold-deodorant-spray"
   ],
   "412": [
    "history-industrial-1",
@@ -278281,12 +279917,12 @@ const String kEmbeddedBank = r'''
   "413": [
    "human_body-grey-hair-10",
    "economics-rent-3",
-   "psychology-why-we-cry-3",
+   "music-piano-1",
    "space-fuel-chemistry-4",
    "philosophy-responsibility-3",
-   "language-nordic-5",
+   "thinking-weight-of-disproof",
    "science-pigments-4",
-   "history-guilds-10"
+   "art-public-statues-3"
   ],
   "414": [
    "economics-four-day-week-8",
@@ -278294,7 +279930,7 @@ const String kEmbeddedBank = r'''
    "sport-modern-5",
    "science-quantum-5",
    "human_body-telomeres-8",
-   "psychology-forgetting-curve-2",
+   "space-moon-flag-wave",
    "language-gendered-nouns-2",
    "pop_culture-tabloids-3"
   ],
@@ -278316,15 +279952,15 @@ const String kEmbeddedBank = r'''
    "music-guitar-1",
    "space-launch-windows-6",
    "history-plague-1",
-   "language-italian-1"
+   "psychology-insomnia-6"
   ],
   "417": [
    "history-food-9",
-   "music-autotune-2",
+   "maths-mercator-greenland",
    "weird_facts-names-3",
    "economics-printing-cash-6",
-   "language-japanese-10",
-   "philosophy-presentism-5",
+   "technology-chatbots-1",
+   "human_body-brain-myths-3",
    "psychology-breaking-them-8",
    "art-cubism-1"
   ],
@@ -278340,7 +279976,7 @@ const String kEmbeddedBank = r'''
   ],
   "419": [
    "history-cathedrals-6",
-   "space-supermassive-ones-5",
+   "music-chord-loops-1",
    "cinema-budgets-1",
    "philosophy-trolley-problems-1",
    "human_body-smell-2",
@@ -278353,7 +279989,7 @@ const String kEmbeddedBank = r'''
    "science-glass-3",
    "life-regret-2",
    "economics-rent-6",
-   "technology-rare-metals-1",
+   "nature-longest-straw",
    "art-motives-1",
    "history-british-5",
    "human_body-circulation-6"
@@ -278390,17 +280026,17 @@ const String kEmbeddedBank = r'''
   ],
   "424": [
    "music-guitar-9",
-   "philosophy-liar-4",
+   "nature-2",
    "cinema-silence-1",
    "language-old-slang-10",
    "life-regret-1",
-   "food-pepper-4",
-   "weird_facts-dates-4",
+   "human_body-dream-switch",
+   "history-hygiene-6",
    "sport-offside-1"
   ],
   "425": [
    "language-italian-10",
-   "human_body-neurons-1",
+   "maths-area-and-volume-5",
    "space-cosmic-background-6",
    "technology-oled-7",
    "philosophy-stoics-3",
@@ -278410,7 +280046,7 @@ const String kEmbeddedBank = r'''
   ],
   "426": [
    "psychology-halo-effect-6",
-   "nature-clouds-2",
+   "nature-column-collapse-flows",
    "medicine-penicillin-7",
    "science-cleaning-5",
    "technology-charging-1",
@@ -278430,23 +280066,23 @@ const String kEmbeddedBank = r'''
   ],
   "428": [
    "human_body-heartbeat-2",
-   "pop_culture-rebrands-5",
-   "art-synthetics-8",
+   "science-fallout-two-weeks",
+   "language-irregular-verbs-5",
    "sport-diet-1",
    "technology-oled-3",
    "cinema-hitchcock-1",
    "nature-recent-losses-7",
-   "psychology-fear-1"
+   "food-chilli-5"
   ],
   "429": [
    "pop_culture-memes-4",
    "language-lost-scripts-1",
-   "nature-currents-1",
+   "nature-mosquito-blood-eggs",
    "medicine-robots-6",
    "cinema-destroyed-1",
    "science-fire-3",
    "art-mummy-brown-6",
-   "sport-fouls-7"
+   "human_body-sleep-and-thinking-4"
   ],
   "430": [
    "food-chilli-2",
@@ -278459,18 +280095,18 @@ const String kEmbeddedBank = r'''
    "language-borrowed-words-2"
   ],
   "431": [
-   "philosophy-responsibility-6",
+   "history-hygiene-11",
    "medicine-cold-chain-7",
-   "weird_facts-tallest-8",
+   "psychology-reading-faces-1",
    "science-cooking-reactions-3",
-   "space-cosmic-background-1",
+   "technology-touch-field-change",
    "nature-night-vision-2",
-   "food-beer-7",
+   "music-lyrics-1",
    "sport-ancient-6"
   ],
   "432": [
    "economics-groceries-6",
-   "pop_culture-rebrands-9",
+   "pop_culture-denim-2",
    "human_body-digestion-1",
    "philosophy-presentism-3",
    "space-colours-of-stars-2",
@@ -278481,7 +280117,7 @@ const String kEmbeddedBank = r'''
   "433": [
    "space-spinoffs-2",
    "psychology-hindsight-2",
-   "sport-modern-6",
+   "weird_facts-hiccups-1",
    "art-museums-3",
    "science-sample-size-3",
    "pop_culture-then-and-now-1",
@@ -278489,7 +280125,7 @@ const String kEmbeddedBank = r'''
    "language-great-speeches-3"
   ],
   "434": [
-   "pop_culture-what-reality-tv-hides-2",
+   "technology-battery-myths-1",
    "nature-forecast-odds-1",
    "science-why-ice-floats-1",
    "psychology-friends-and-health-1",
@@ -278502,8 +280138,8 @@ const String kEmbeddedBank = r'''
    "art-stolen-art-2",
    "life-kindness-3",
    "space-astrology-or-astronomy-3",
-   "medicine-herd-immunity-1",
-   "weird_facts-oldest-1",
+   "pop_culture-villains-3",
+   "psychology-group-thinking-4",
    "human_body-heart-rate-2",
    "music-hearing-3",
    "economics-bubbles-1"
@@ -278525,8 +280161,8 @@ const String kEmbeddedBank = r'''
    "cinema-sound-and-fear-1",
    "science-experiments-3",
    "human_body-cortisol-1",
-   "sport-tech-doping-1",
-   "psychology-self-deception-1"
+   "technology-scams-1",
+   "philosophy-past-and-future-selves-2"
   ],
   "438": [
    "music-hearing-5",
@@ -278544,7 +280180,7 @@ const String kEmbeddedBank = r'''
    "art-power-patrons-1",
    "cinema-heroes-and-villains-2",
    "philosophy-meaning-3",
-   "pop_culture-why-brands-sell-feelings-2",
+   "human_body-senses-fooled-3",
    "space-what-we-can-see-3",
    "life-inversion-1"
   ],
@@ -278632,7 +280268,7 @@ const String kEmbeddedBank = r'''
    "nature-twin-landslide-tsunami",
    "music-copyright-1",
    "science-cold-deodorant-spray",
-   "history-swiss-cushion-state",
+   "psychology-5",
    "life-learning-3",
    "language-euphemisms-1",
    "technology-chips-11",
@@ -278652,25 +280288,25 @@ const String kEmbeddedBank = r'''
    "technology-night-weld-ranking",
    "pop_culture-villains-3",
    "art-power-patrons-3",
-   "history-vesuvius-first-film",
-   "medicine-pink-cocaine-name",
+   "history-hygiene-3",
+   "human_body-hyper-g-dizziness",
    "food-resveratrol-wine-flood",
-   "nature-feedback-loops-4",
-   "psychology-spinning-tube-trick-1"
+   "cinema-cgi-2",
+   "nature-supercooled-bottle"
   ],
   "451": [
-   "nature-gulf-stream-storms",
+   "language-irregular-verbs-5",
    "science-granite-near-diamond",
-   "space-quake-shortened-day",
+   "economics-compound-interest-2",
    "technology-flip-vertical-stability",
    "philosophy-freedom-1",
    "art-public-statues-3",
    "psychology-memory-and-stress-1",
-   "maths-pivotal-voter-dictator"
+   "history-popular-mechanics-flaw"
   ],
   "452": [
-   "psychology-hindsight-1",
-   "history-borgia-alberoni-occupations",
+   "psychology-insomnia-11",
+   "space-looking-back-in-time-1",
    "science-carbon-in-steel",
    "food-calories-1",
    "life-arguments-2",
@@ -278681,11 +280317,11 @@ const String kEmbeddedBank = r'''
   "453": [
    "space-graphene-space-elevator",
    "cinema-uncanny-valley-1",
-   "nature-vesuvius-1631-shape",
-   "history-putins-domestic-mirror",
+   "life-material-trap",
+   "nature-column-collapse-flows-2",
    "human_body-miracle-cures-1",
-   "science-xenon-blind-control",
-   "pop_culture-what-reality-tv-hides-1",
+   "history-kgb-pistolero-walk",
+   "technology-scams-2",
    "weird_facts-still-on-the-books-9"
   ],
   "454": [
@@ -278701,12 +280337,12 @@ const String kEmbeddedBank = r'''
   "455": [
    "human_body-hangover-headache-dehydration",
    "medicine-reading-results-2",
-   "music-sampling-2",
+   "technology-battery-myths-1",
    "maths-compounding-3",
    "art-public-statues-2",
-   "science-zero-g-thrust",
+   "nature-invasive-species-1",
    "cinema-shots-and-angles-1",
-   "history-un-partition-scale"
+   "weird_facts-skin-of-aerogel"
   ],
   "456": [
    "life-apologies-2",
@@ -278721,10 +280357,10 @@ const String kEmbeddedBank = r'''
   "457": [
    "cinema-music-and-mood-2",
    "science-telephoto-steep-bridge",
-   "maths-feigenbaum-ratio-ladder",
+   "human_body-radiation-breaks-dna",
    "space-martian-weather-2",
-   "technology-punctured-vine-robot",
-   "history-gaza-kept-controls",
+   "medicine-cigarette-filter-myth",
+   "language-1",
    "food-bread-and-history-2",
    "psychology-fear-12"
   ],
@@ -278734,66 +280370,66 @@ const String kEmbeddedBank = r'''
    "sport-regression-2",
    "weird_facts-octopuses-11",
    "science-quantum-nonsense-1",
-   "human_body-highway-hypnosis",
+   "music-lyrics-2",
    "nature-gulf-stream-storms-2",
-   "maths-padic-own-squares"
+   "human_body-final-push-phase"
   ],
   "459": [
    "music-rhythm-in-the-body-2",
    "nature-6",
    "science-pseudoscience-3",
    "psychology-memory-and-stress-2",
-   "history-pompeii-flow-density",
+   "history-kiev-cradle-rus",
    "technology-steam-heavy-oil",
    "human_body-supplements-3",
-   "maths-one-seventh-10adic"
+   "space-distances-3"
   ],
   "460": [
-   "medicine-soft-robot-throat",
+   "nature-ocean-salt-cube",
    "science-shade-balls",
    "philosophy-hidden-premises-2",
    "cinema-film-preservation-3",
    "history-greenland-compact",
    "pop_culture-parasocial-bonds-3",
    "life-mortality-4",
-   "technology-fire-contains-methane"
+   "music-chord-loops-1"
   ],
   "461": [
-   "psychology-lead-crime-echo",
+   "pop_culture-3",
    "science-fusion-fuel-grams",
-   "nature-xylem-no-bubbles",
-   "space-astrology-or-astronomy-4",
+   "music-hearing-4",
+   "language-words-that-changed-meaning-1",
    "economics-inflation-2",
    "history-bakelite-fossil-plastic",
-   "technology-yellow-button-anomaly",
+   "technology-chatbots-2",
    "sport-hot-hand-3"
   ],
   "462": [
    "psychology-decision-fatigue-3",
-   "science-graphene-one-atom",
+   "economics-get-rich-quick-2",
    "music-one-hit-wonders-3",
    "space-apollo13-tank-fire",
-   "history-san-marino-small",
+   "science-pigments-3",
    "life-practice-that-works-2",
    "human_body-bmi-1",
-   "technology-printed-micro-machines"
+   "history-baia-sunken-city"
   ],
   "463": [
    "space-earth-from-above-3",
    "maths-algorithms-3",
-   "history-sand-to-sword",
+   "nature-water-carves-caves",
    "medicine-shared-decisions-4",
    "human_body-miracle-cures-2",
    "psychology-authority-3",
-   "science-heat-feeds-extremes",
+   "language-alphabets-4",
    "pop_culture-spoilers-3"
   ],
   "464": [
-   "nature-thermal-inversion-lid",
+   "science-vapor-lava-bubbles",
    "space-red-moon-eclipse",
    "history-gold-codes-card",
    "thinking-weight-of-disproof",
-   "psychology-misconception-memory",
+   "food-beer-11",
    "music-sampling-3",
    "sport-confidence-1",
    "life-curiosity-1"
@@ -278803,7 +280439,7 @@ const String kEmbeddedBank = r'''
    "life-limits-3",
    "music-loudness-war-3",
    "space-sizes-3",
-   "technology-sky-airspace-blocks",
+   "technology-touch-field-change",
    "science-hotter-than-sun",
    "maths-collatz-peak",
    "psychology-multitasking-4"
@@ -278813,7 +280449,7 @@ const String kEmbeddedBank = r'''
    "history-elevator-fall-record",
    "economics-fine-print-2",
    "language-words-and-thought-2",
-   "technology-steel-softens-first",
+   "maths-st-petersburg",
    "science-sardinia-stable-block",
    "food-taste-and-smell-1",
    "music-labels-2"
@@ -278821,10 +280457,10 @@ const String kEmbeddedBank = r'''
   "467": [
    "maths-projections-4",
    "medicine-firefighters-blood-donation",
-   "science-aharonov-bohm",
+   "life-regret-1",
    "nature-coevolution-1",
    "human_body-longevity-11",
-   "technology-graphene-flagship-billion",
+   "history-clothes-3",
    "psychology-phones-and-focus-1",
    "art-colour-and-mood-2"
   ],
@@ -278836,7 +280472,7 @@ const String kEmbeddedBank = r'''
    "nature-cave-rescue-time",
    "medicine-smoking-2",
    "psychology-room-you-hear",
-   "history-silent-death-penalty"
+   "space-moon-dust-10"
   ],
   "469": [
    "economics-gulf-idle-fleet",
@@ -278850,8 +280486,8 @@ const String kEmbeddedBank = r'''
   ],
   "470": [
    "pop_culture-fan-clubs-2",
-   "maths-period-two-split",
-   "science-water-meets-lava",
+   "nature-mariana-trench-depth",
+   "food-hunger-or-habit-4",
    "medicine-too-much-testing-3",
    "cinema-censored-films-1",
    "psychology-anger-3",
@@ -278860,22 +280496,22 @@ const String kEmbeddedBank = r'''
   ],
   "471": [
    "science-quakes-rising-ground",
-   "nature-greenland-ice-air",
+   "space-moon-flag-wave",
    "psychology-loss-weighs-double",
-   "technology-rally-jump-throttle",
+   "nature-bared-teeth",
    "music-taste-and-status-1",
    "medicine-doctors-who-were-right-3",
    "language-learning-an-accent-2",
-   "maths-windows-of-order"
+   "pop_culture-denim-6"
   ],
   "472": [
    "science-antarctica-ancient-craton",
    "life-family-4",
-   "medicine-premium-lens-race",
+   "psychology-second-knock",
    "pop_culture-why-brands-sell-feelings-1",
    "sport-corruption-2",
    "thinking-because",
-   "music-music-and-memory-2",
+   "weird_facts-tallest-1",
    "economics-loyalty-traps-1"
   ],
   "473": [
@@ -278884,18 +280520,18 @@ const String kEmbeddedBank = r'''
    "life-what-you-control-1",
    "psychology-environment-design-1",
    "sport-rule-changes-4",
-   "history-concordia-salvage-crew",
+   "history-straight-lines-3",
    "human_body-lead-hardened-arteries",
    "maths-mercator-greenland"
   ],
   "474": [
    "economics-automation-3",
-   "pop_culture-trends-2",
+   "psychology-naps-2",
    "food-apple-slow-breath",
    "science-steam-feeds-power",
    "technology-chernobyl-arch-slide",
    "philosophy-living-in-the-present-2",
-   "human_body-radioactive-atom-inside",
+   "language-double-negatives-10",
    "maths-game-theory-6"
   ],
   "475": [
@@ -278903,15 +280539,15 @@ const String kEmbeddedBank = r'''
    "cinema-cgi-11",
    "art-leonardo-3",
    "life-pros-and-cons-1",
-   "maths-spoof-perfect-numbers",
+   "maths-fermat-padic-numbers",
    "psychology-availability-2",
    "sport-flow-3",
    "space-tiny-and-huge-2"
   ],
   "476": [
-   "technology-one-hammer-tunnel",
-   "medicine-tattoo-flu-boost",
-   "history-great-power-war",
+   "music-silence-11",
+   "psychology-stranger-distance",
+   "history-crimea-1954-gift",
    "science-yoyo-string-binding",
    "economics-fees-that-grow-4",
    "life-saying-no-1",
@@ -278923,9 +280559,9 @@ const String kEmbeddedBank = r'''
    "thinking-random-end-cooperation",
    "nature-yakutsk-heat-spikes",
    "art-what-artists-hide-3",
-   "technology-steel-at-1000",
+   "language-words-that-changed-meaning-1",
    "human_body-recovery-2",
-   "maths-logic-7",
+   "life-second-order-effects-4",
    "space-deep-time-1"
   ],
   "478": [
@@ -278941,7 +280577,7 @@ const String kEmbeddedBank = r'''
   "479": [
    "language-book-the-language-instinct-5",
    "medicine-placebo-or-real-2",
-   "maths-algorithms-8",
+   "psychology-framing-2",
    "history-glass-that-fell",
    "nature-venice-high-water",
    "science-air-wrapped-drag",
@@ -278951,8 +280587,8 @@ const String kEmbeddedBank = r'''
   "480": [
    "nature-common-myths-3",
    "space-signals-2",
-   "history-bombe-single-loop",
-   "technology-upside-down-blocks",
+   "food-shark-fin-soup",
+   "science-artesian-well-pressure",
    "human_body-hyper-g-dizziness",
    "medicine-laser-eye-monitor",
    "maths-fermi-3",
@@ -278961,32 +280597,32 @@ const String kEmbeddedBank = r'''
   "481": [
    "nature-half-mountain-tsunami",
    "food-cooking-myths-3",
-   "science-mediterranean-salt-layer",
+   "thinking-effort-body-signs",
    "art-book-the-story-of-art-4",
    "language-emoji-3",
    "history-book-sapiens-1",
-   "medicine-codeine-to-morphine",
+   "economics-why-pay-differs-1",
    "technology-sludge-to-biogas"
   ],
   "482": [
    "language-questions-that-lead-3",
    "space-heat-death-clock",
    "psychology-book-stumbling-on-happiness-3",
-   "science-rally-pendulum-effect",
-   "music-bach-1",
+   "cinema-marketing-1",
+   "history-popular-mechanics-flaw",
    "technology-v1-decision-speed-1",
    "human_body-water-only-marathon",
    "economics-plastic-glass-weight"
   ],
   "483": [
-   "technology-brenner-freight-time",
+   "space-corona-outshone",
    "cinema-book-in-the-blink-of-an-eye-3",
    "psychology-book-influence-4",
    "history-atmosphere-fusion-fire",
    "science-spinning-proton-magnets",
    "life-gut-or-data-2",
    "economics-fees-that-grow-2",
-   "human_body-mosquito-dna-spots"
+   "human_body-dream-switch"
   ],
   "484": [
    "life-gratitude-3",
@@ -278995,13 +280631,13 @@ const String kEmbeddedBank = r'''
    "music-music-and-memory-1",
    "human_body-blood-pressure-1",
    "food-local-or-not-2",
-   "science-sardinia-corsica-door",
-   "maths-three-adic-squares"
+   "medicine-alcohol-iceberg",
+   "nature-invasive-species-1"
   ],
   "485": [
    "psychology-empathy-2",
    "technology-closed-loop-geothermal",
-   "history-hydrogen-wall",
+   "space-astrology-or-astronomy-3",
    "science-why-things-fall-2",
    "pop_culture-hype-and-money-2",
    "thinking-two-four-seven",
@@ -279012,10 +280648,10 @@ const String kEmbeddedBank = r'''
    "thinking-airport-tells",
    "sport-doping-1",
    "maths-pentagons-never-tile",
-   "technology-induction-it-control",
+   "life-asking-for-more-2",
    "science-air-off-bacteria",
    "human_body-breath-1",
-   "nature-siberian-anticyclone-trap",
+   "art-symbols-3",
    "economics-book-business-adventures-5"
   ],
   "487": [
@@ -279023,7 +280659,7 @@ const String kEmbeddedBank = r'''
    "psychology-insomnia-11",
    "pop_culture-brand-loyalty-3",
    "technology-sewer-spoil-removal",
-   "maths-all-nines-minus-one",
+   "human_body-brain-myths-3",
    "weird_facts-book-a-short-history-of-nearly-everything-1",
    "history-pyramid-sun-rays",
    "art-myths-about-genius-1"
@@ -279044,7 +280680,7 @@ const String kEmbeddedBank = r'''
    "art-perspective-11",
    "music-chills-1",
    "economics-debt-1",
-   "technology-swaying-tower-stress",
+   "nature-oyster-water-filter",
    "food-book-the-omnivores-dilemma-4",
    "human_body-digestion-12"
   ],
@@ -279052,10 +280688,10 @@ const String kEmbeddedBank = r'''
    "history-fat-man-implosion",
    "medicine-smoking-6",
    "science-experts-disagree-1",
-   "economics-the-great-split",
+   "philosophy-fairness-4",
    "psychology-book-influence-3",
-   "technology-asbestos-stays-onsite",
-   "maths-ten-adic-third",
+   "technology-chatbots-4",
+   "human_body-egg-breaks-spell",
    "life-small-wins-2"
   ],
   "491": [
@@ -279073,7 +280709,7 @@ const String kEmbeddedBank = r'''
    "space-looking-back-in-time-1",
    "psychology-book-stumbling-on-happiness-1",
    "art-book-the-story-of-art-1",
-   "technology-micromouse-fan-grip",
+   "history-industrial-4",
    "thinking-book-thinking-in-bets-3",
    "nature-balance-of-nature-1",
    "economics-dynamic-pricing-1"
@@ -279084,12 +280720,12 @@ const String kEmbeddedBank = r'''
    "nature-natural-selection-1",
    "language-correct-or-not-2",
    "thinking-book-factfulness-3",
-   "science-sample-size-4",
+   "psychology-reciprocity-4",
    "cinema-screenwriting-1",
    "maths-projections-3"
   ],
   "494": [
-   "science-tatara-heat",
+   "food-taste-and-smell-1",
    "nature-tsunami-no-wall",
    "history-titanic-open-bulkheads",
    "art-faces-3",
@@ -279103,14 +280739,14 @@ const String kEmbeddedBank = r'''
    "food-book-the-omnivores-dilemma-5",
    "maths-fermi-5",
    "medicine-codeine-breathing-brake",
-   "philosophy-confucius-1",
+   "nature-ten-am-rule",
    "space-before-the-big-bang-1",
    "thinking-bermuda-per-ship",
    "psychology-environment-design-3"
   ],
   "496": [
    "language-language-change-2",
-   "nature-landslide-speed-range",
+   "medicine-mri-field-strength",
    "thinking-power-of-no",
    "technology-parbuckling-winch-cables",
    "economics-real-or-nominal-4",
@@ -279122,26 +280758,26 @@ const String kEmbeddedBank = r'''
    "economics-measuring-it-2",
    "language-old-slang-2",
    "medicine-book-bad-science-3",
-   "life-cage-home-ages",
-   "technology-hydrogen-plugs-holes",
+   "nature-mariana-trench-depth",
+   "science-pigments-3",
    "psychology-decision-fatigue-1",
    "sport-home-advantage-1",
-   "history-beccaria-deterrence"
+   "art-hype-in-art-2"
   ],
   "498": [
-   "science-solid-inner-core",
+   "economics-charm-prices-2",
    "life-legacy-2",
    "nature-root-networks-11",
-   "human_body-freediving-burning-phase",
-   "history-little-boy-efficiency",
+   "science-coincidences-1",
+   "history-clothes-6",
    "food-hunger-or-habit-1",
    "art-light-1",
    "philosophy-past-and-future-selves-2"
   ],
   "499": [
    "medicine-second-opinions-2",
-   "maths-question-seventeen",
-   "science-s-waves-vanish",
+   "space-ufo-claims-1",
+   "art-abstraction-5",
    "food-portion-sizes-3",
    "psychology-blind-spots-4",
    "philosophy-sorites-1",
@@ -279154,18 +280790,18 @@ const String kEmbeddedBank = r'''
    "economics-survivor-stories-1",
    "human_body-hyper-g-head",
    "psychology-adaptation-1",
-   "space-sidereal-extra-spin",
-   "technology-vine-robot-retraction",
+   "sport-recovery-1",
+   "nature-mosquito-six-needles",
    "maths-book-how-not-to-be-wrong-1"
   ],
   "501": [
    "history-titanic-propeller-lever",
    "technology-charging-11",
-   "science-decoherence-branching",
+   "nature-burning-plastic-waste",
    "life-risk-taking-4",
    "thinking-book-superforecasting-1",
    "food-beer-11",
-   "psychology-once-in-a-while",
+   "psychology-framing-5",
    "economics-free-is-not-free-2"
   ],
   "502": [
@@ -279176,12 +280812,12 @@ const String kEmbeddedBank = r'''
    "art-patrons-4",
    "philosophy-determinism-10",
    "sport-rest-days-1",
-   "maths-perfect-triangle-cubes"
+   "history-hygiene-6"
   ],
   "503": [
    "nature-chain-reactions-1",
    "life-big-choices-3",
-   "science-tiny-earth-wobble",
+   "science-vapor-lava-bubbles",
    "economics-book-nudge-4",
    "food-gluten-claims-2",
    "medicine-pandemics-2",
@@ -279201,10 +280837,10 @@ const String kEmbeddedBank = r'''
   "505": [
    "medicine-risk-explained-1",
    "technology-old-solar-train",
-   "science-bubbles-feed-bacteria",
+   "pop_culture-sneakers-2",
    "maths-penrose-golden-ratio",
    "thinking-book-thinking-in-bets-1",
-   "sport-hot-hand-2",
+   "life-second-order-effects-1",
    "nature-hidden-shark-toll",
    "psychology-reciprocity-2"
   ],
@@ -279212,8 +280848,8 @@ const String kEmbeddedBank = r'''
    "life-choosing-work-5",
    "technology-scams-1",
    "pop_culture-manufactured-fame-1",
-   "weird_facts-covered-ferris-wheel",
-   "science-template-horizon",
+   "space-apollo-slingshot",
+   "thinking-weight-of-disproof",
    "economics-hormuz-pipeline-shortfall",
    "food-book-salt-fat-acid-heat-1",
    "history-wet-sand-sled"
@@ -279221,27 +280857,27 @@ const String kEmbeddedBank = r'''
   "507": [
    "science-leidenfrost-vapor-cushion",
    "nature-what-one-person-can-do-2",
-   "history-granite-five-millimetres-5",
-   "maths-hundred-good-bets",
+   "technology-battery-myths-1",
+   "psychology-seven-percent",
    "weird_facts-skin-of-aerogel",
    "life-memory-tricks-2",
    "medicine-screening-3",
    "economics-bank-runs-1"
   ],
   "508": [
-   "maths-mercator-stretch",
-   "science-graphene-vs-steel",
+   "language-5",
+   "science-how-eyes-see-colour-1",
    "technology-diagonal-turn-explosion",
    "nature-adaptation-1",
    "psychology-reading-faces-1",
-   "human_body-balance-7",
+   "history-vajont-lake-710",
    "space-book-a-brief-history-of-time-3",
    "food-food-safety-1"
   ],
   "509": [
    "human_body-sun-and-skin-1",
-   "technology-thermite-rail-welds",
-   "science-opposite-lens-errors",
+   "space-satellites-1",
+   "science-magnetic-stripes",
    "history-llull-before-condorcet",
    "art-symbols-3",
    "food-fast-food-2",
@@ -279249,7 +280885,7 @@ const String kEmbeddedBank = r'''
    "language-emoji-1"
   ],
   "510": [
-   "science-two-slit-fringes",
+   "science-energy-5",
    "cinema-book-in-the-blink-of-an-eye-1",
    "human_body-book-gut-1",
    "space-the-end-of-everything-1",
@@ -279259,10 +280895,10 @@ const String kEmbeddedBank = r'''
    "philosophy-book-justice-5"
   ],
   "511": [
-   "science-graphene-helium-seal",
+   "science-salt-rusts-cables",
    "psychology-reciprocity-4",
    "technology-limits-2",
-   "maths-feigenbaum-universality",
+   "language-words-that-changed-meaning-1",
    "life-starting-again-1",
    "economics-book-the-intelligent-investor-2",
    "art-art-and-money-2",
@@ -279271,7 +280907,7 @@ const String kEmbeddedBank = r'''
   "512": [
    "medicine-screening-4",
    "maths-knot-tricolorability",
-   "science-poles-closer-center",
+   "history-kgb-pistolero-walk",
    "cinema-book-adventures-in-the-screen-trade-4",
    "human_body-thrown-from-car",
    "nature-saving-species-1",
@@ -279281,7 +280917,7 @@ const String kEmbeddedBank = r'''
   "513": [
    "life-book-quiet-4",
    "maths-wang-never-repeats",
-   "technology-material-fatigue",
+   "economics-compound-interest-2",
    "psychology-sleep-debt-2",
    "pop_culture-heroes-1",
    "philosophy-ship-of-theseus-11",
@@ -279291,8 +280927,8 @@ const String kEmbeddedBank = r'''
   "514": [
    "medicine-side-effects-4",
    "maths-area-and-volume-5",
-   "nature-glacier-wave-amplifier",
-   "science-aseismic-fault-creep",
+   "history-first-plastic-plant",
+   "science-sulfur-brittle-steel",
    "weird_facts-air-holds-you-up",
    "cinema-based-on-a-true-story-1",
    "thinking-book-thinking-in-bets-5",

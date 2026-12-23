@@ -38,5 +38,6 @@
   "source": "Luhn, US Patent 2,950,048, 1960",
   "source_kind": "primary_document",
   "reference": "https://patents.google.com/patent/US2950048A/en",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

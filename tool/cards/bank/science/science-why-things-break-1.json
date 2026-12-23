@@ -58,5 +58,6 @@
   "source": "Court of Inquiry, Comet G-ALYP and G-ALYY, 1955",
   "source_kind": "institution",
   "reference": "Report of the Court of Inquiry into the Accidents to Comet Aircraft G-ALYP and G-ALYY, HMSO, London, 1955",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

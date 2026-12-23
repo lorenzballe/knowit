@@ -58,5 +58,6 @@
   "source": "Mendelssohn, The Quest for Absolute Zero, 1966",
   "source_kind": "book",
   "reference": "Mendelssohn, The Quest for Absolute Zero: The Meaning of Low Temperature Physics, Weidenfeld & Nicolson, 1966",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

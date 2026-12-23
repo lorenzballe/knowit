@@ -22,7 +22,7 @@ CARD = "space-sunlight-eight-minutes"
 
 def _bank_card() -> tuple[str, dict, str]:
     """A card of the bank with a page, its JSON and its page."""
-    path = ROOT / "tool" / "cards" / "bank" / "nature" / "nature-mosquito-deadly-year.json"
+    path = ROOT / "tool" / "cards" / "bank" / "nature" / "nature-mosquito-blood-eggs.json"
     return path.stem, json.loads(path.read_text()), path.with_suffix(".html").read_text()
 
 

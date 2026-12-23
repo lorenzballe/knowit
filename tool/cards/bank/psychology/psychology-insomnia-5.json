@@ -41,5 +41,6 @@
   "source": "Glass et al., BMJ, 2005",
   "source_kind": "paper",
   "reference": "doi:10.1136/bmj.38623.768588.47",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

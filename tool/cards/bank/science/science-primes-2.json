@@ -30,5 +30,6 @@
   "source": "Caldwell & Xiong, Journal of Integer Sequences, 2012",
   "source_kind": "paper",
   "reference": "Caldwell & Xiong, What is the Smallest Prime?, Journal of Integer Sequences, 2012",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

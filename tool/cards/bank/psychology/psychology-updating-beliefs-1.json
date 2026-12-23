@@ -40,5 +40,6 @@
   "source": "Gigerenzer & Hoffrage, Psychological Review, 1995",
   "source_kind": "paper",
   "reference": "Gigerenzer & Hoffrage, How to improve Bayesian reasoning without instruction: frequency formats, Psychological Review, 1995, doi:10.1037/0033-295x.102.4.684",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

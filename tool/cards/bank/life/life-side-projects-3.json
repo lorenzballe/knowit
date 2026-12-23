@@ -38,5 +38,6 @@
   "source": "Hours in a year of weekdays",
   "source_kind": "arithmetic",
   "reference": "Newport, Deep Work: Rules for Focused Success in a Distracted World, Grand Central Publishing, 2016",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

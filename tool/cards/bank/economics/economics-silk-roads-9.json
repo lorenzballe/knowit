@@ -39,5 +39,6 @@
   "source": "Pliny the Elder, Natural History, Book 6",
   "source_kind": "primary_document",
   "reference": "Pliny the Elder, Natural History, Book 6, trans. Rackham, Loeb Classical Library, Harvard University Press, 1942",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

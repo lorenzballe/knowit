@@ -34,5 +34,6 @@
   "source": "Circumference and radius of a circle",
   "source_kind": "arithmetic",
   "reference": "Courant & Robbins, What Is Mathematics?, revised by Stewart, Oxford University Press, 1996",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

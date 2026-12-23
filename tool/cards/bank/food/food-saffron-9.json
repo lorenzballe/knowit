@@ -37,5 +37,6 @@
   "source": "Khaksarian et al., PRBM, 2019",
   "source_kind": "paper",
   "reference": "doi:10.2147/PRBM.S199343",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

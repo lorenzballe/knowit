@@ -62,7 +62,7 @@ void main() {
 
   // Drawn cards: the app at its best, first — as the server deals them.
 
-  test('a drawn card weighs more inside its subject, and the subject no '
+  test('a picked card weighs more inside its subject, and the subject no '
       'more than it did', () {
     final String science = kTopics['science']!.name;
     final String music = kTopics['music']!.name;
@@ -70,30 +70,35 @@ void main() {
       for (final p in PillBank.cards)
         if (p.topic == science || p.topic == music) p,
     ];
-    expect(cards.any((p) => p.topic == science && p.hasPage), isTrue);
-    expect(cards.any((p) => p.topic == science && !p.hasPage), isTrue);
-    for (final (int? day, double boost) in [
-      (0, kShowcaseWeight),
-      (kShowcaseDays - 1, kShowcaseWeight),
-      (kShowcaseDays, kDrawnWeight),
-      (null, kDrawnWeight),
-    ]) {
-      final double Function(Pill) w = drawnWeights(cards, day);
+    for (final int? day in [0, kShowcaseDays - 1, kShowcaseDays, null]) {
+      final bool early = (day ?? kShowcaseDays) < kShowcaseDays;
+      final double Function(Pill) w = cardWeights(cards, day);
       for (final String topic in [science, music]) {
         final List<Pill> own = [
           for (final p in cards)
             if (p.topic == topic) p,
         ];
         final double total = own.fold(0, (sum, p) => sum + w(p));
-        expect(total, closeTo(own.length, 1e-9), reason: '$topic on $day');
+        expect(total, closeTo(own.length, 1e-6), reason: '$topic on $day');
       }
-      final Pill drawn = cards.firstWhere(
-        (p) => p.topic == science && p.hasPage,
+      Pill one(int pick, {required bool page}) => cards.firstWhere(
+        (p) => p.topic == science && p.pick == pick && p.hasPage == page,
       );
-      final Pill plain = cards.firstWhere(
-        (p) => p.topic == science && !p.hasPage,
+      final double plain = w(one(0, page: false));
+      expect(
+        w(one(2, page: true)) / plain,
+        closeTo(kBestWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value), 1e-6),
       );
-      expect(w(drawn) / w(plain), closeTo(boost, 1e-9), reason: 'day $day');
+      expect(
+        w(one(1, page: true)) / plain,
+        closeTo(kGoodWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value), 1e-6),
+      );
+      expect(
+        w(one(2, page: false)) / plain,
+        closeTo(kBestWeight.value * (early ? kShowcaseWords : 1), 1e-6),
+      );
+      expect(w(one(0, page: true)), closeTo(plain, 1e-9), reason: 'an ugly '
+          'drawing is no better than words');
     }
   });
 

@@ -256,6 +256,7 @@
         "labelled": {"type": "string", "description": "Who filled these and when, for instance \"jev-1.14.0 2026-11-07\"."}
       }
     },
+    "pick": { "type": "integer", "minimum": 1, "maximum": 2, "description": "How good the card is against the owner's bar: 2 the best, a first day's; 1 good. Dealt sooner inside its subject; left out for every other card." },
     "disabled": { "type": "boolean", "description": "Retired: never dealt again, still opens in a deck that already holds it." }
   }
 }

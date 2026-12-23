@@ -80,7 +80,8 @@ function placed(base: string, id: string, place: Record<string, unknown>, questi
   if (!card) throw new Error(`no ${base}`);
   // A new id: one the bank already holds would be two cards under one name.
   if (bank.byId.has(id)) throw new Error(`${id} is in the bank already`);
-  return { ...card, id, place, ...(question ? { question } : {}) };
+  // Live, whether or not the card it is made from is still dealt.
+  return { ...card, disabled: false, id, place, ...(question ? { question } : {}) };
 }
 
 const local: Card[] = [

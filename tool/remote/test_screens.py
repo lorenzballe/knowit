@@ -114,7 +114,8 @@ class GamesTest(unittest.TestCase):
         self.assertEqual(games.check(doc), [])
 
     def test_picks_must_fit_the_game(self):
-        not_tf = next(cid for cid, c in sorted(bank().items()) if "trueOrFalse" not in c["formats"])
+        not_tf = next(cid for cid, c in sorted(bank().items())
+                      if "trueOrFalse" not in c["formats"] and not c.get("disabled"))
         p = games.check({"games": {"sixty": {"picks": [{"date": "2026-12-24", "ids": _tf(7) + [not_tf]}]},
                                    "crossword": {"picks": []}}})
         self.assertTrue(_said(p, "is not a true-or-false card"), p)

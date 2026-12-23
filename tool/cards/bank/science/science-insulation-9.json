@@ -54,5 +54,6 @@
   "source": "ISO 6946, thermal transmittance calculation",
   "source_kind": "standard",
   "reference": "ISO 6946:2017, Building components and building elements — Thermal resistance and thermal transmittance — Calculation methods",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

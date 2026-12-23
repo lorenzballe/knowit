@@ -80,5 +80,6 @@
   "source": "The Goldsmiths' Company, Trial of the Pyx",
   "source_kind": "institution",
   "reference": "https://www.thegoldsmiths.co.uk/the-trial-of-the-pyx",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

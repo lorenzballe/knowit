@@ -29,5 +29,6 @@
   "source": "Federal Reserve, Review of SVB, 2023",
   "source_kind": "institution",
   "reference": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "pick": 2
 }

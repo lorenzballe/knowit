@@ -79,5 +79,6 @@
   "source": "OpenAI, AI text classifier, 2023",
   "source_kind": "company",
   "reference": "OpenAI, New AI classifier for indicating AI-written text, 2023",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

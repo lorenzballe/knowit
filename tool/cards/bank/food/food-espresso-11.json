@@ -69,5 +69,6 @@
   "source": "Newton, Philosophical Transactions, 1701",
   "source_kind": "paper",
   "reference": "Newton, Scala graduum caloris, Philosophical Transactions 22:824-829, 1701; temperatures computed for a gap to room temperature that shrinks by 2/7 every 10 minutes",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

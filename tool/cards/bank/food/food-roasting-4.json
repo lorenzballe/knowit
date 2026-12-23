@@ -35,5 +35,6 @@
   "source": "Loomis et al., Lancet Oncology, 2016",
   "source_kind": "paper",
   "reference": "doi:10.1016/S1470-2045(16)30239-X",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

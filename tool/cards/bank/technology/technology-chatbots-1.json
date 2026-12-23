@@ -62,5 +62,6 @@
   "source": "Sharma et al., Anthropic, 2023",
   "source_kind": "paper",
   "reference": "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

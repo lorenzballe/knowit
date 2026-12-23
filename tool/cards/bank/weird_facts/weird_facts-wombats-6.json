@@ -35,5 +35,6 @@
   "source": "ABC News, April 2024",
   "source_kind": "news_archive",
   "reference": "https://www.abc.net.au/news/science/2024-04-13/how-fast-can-a-womat-actually-run-faster-than-usain-bolt/103648118",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

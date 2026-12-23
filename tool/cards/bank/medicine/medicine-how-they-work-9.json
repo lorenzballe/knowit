@@ -30,5 +30,6 @@
   "source": "Cunningham et al., NEJM, 2016",
   "source_kind": "paper",
   "reference": "Cunningham et al., Efficacy of the herpes zoster subunit vaccine in adults 70 years of age or older, New England Journal of Medicine, 2016",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

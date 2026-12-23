@@ -30,5 +30,6 @@
   "source": "Confucius, Analects 13.3",
   "source_kind": "book",
   "reference": "Confucius, The Analects, trans. D. C. Lau, Penguin Classics, 1979, 13.3, https://openlibrary.org/works/OL27033818W",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

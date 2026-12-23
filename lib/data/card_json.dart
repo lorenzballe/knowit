@@ -103,6 +103,7 @@ Map<String, Object?> cardToJson(Pill p) {
   if (p.views.length == 2) out['views'] = p.views;
   if (p.sureOdds != null) out['sure'] = p.sureOdds;
   if (p.reacts) out['reacts'] = true;
+  if (p.pick > 0) out['pick'] = p.pick;
   if (p.genre.isNotEmpty) out['genre'] = p.genre;
   if (p.strand.isNotEmpty) out['strand'] = p.strand;
   if (p.also.isNotEmpty) out['also'] = p.also;
@@ -438,6 +439,7 @@ Pill cardFromJson(Map<String, Object?> raw) {
     abstraction: text('abstraction'),
     shelfLife: text('shelf_life'),
     mature: raw['mature'] == true,
+    pick: number('pick', fallback: 0).toInt().clamp(0, 2),
     language: text('language', fallback: 'en'),
     buildsOn: list('builds_on'),
     figure: text('figure'),

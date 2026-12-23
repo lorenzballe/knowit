@@ -18,7 +18,8 @@ import { keyed } from './rng.js';
 
 // ── The shelves that turn over (pickedPills) ─────────────────────────────
 
-const rank = (c: Card) => (c.difficulty === 'hard' ? 0 : c.difficulty === 'medium' ? 1 : 2);
+/** The cards judged best before the good, those before the rest; inside each, the hardest first. */
+const rank = (c: Card) => (c.difficulty === 'hard' ? 0 : c.difficulty === 'medium' ? 1 : 2) - 3 * (c.pick ?? 0);
 
 /** A rotating pick, the same for everybody: hardest first, then asking, then the seed's order, round the subjects. */
 export function pickedCards(bank: Bank, seed: string, count: number, topic?: string): Card[] {
@@ -40,6 +41,8 @@ export function pickedCards(bank: Bank, seed: string, count: number, topic?: str
  */
 export function askingCards(bank: Bank, seed: string, count: number): Card[] {
   const pool = bank.live.filter(graded).sort((a, b) => {
+    const byPick = (b.pick ?? 0) - (a.pick ?? 0);
+    if (byPick) return byPick;
     const byKey = keyed(`${seed}${a.id}`) - keyed(`${seed}${b.id}`);
     // Two ids can share a key; their own order settles it, by code unit, as Dart's compareTo does.
     return byKey || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);

@@ -41,5 +41,6 @@
   "source": "Unicode Standard, Conjoining Jamo Behaviour",
   "source_kind": "institution",
   "reference": "The Unicode Standard, Version 15.0, section 3.12 Conjoining Jamo Behavior, Unicode Consortium, 2022",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

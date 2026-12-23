@@ -90,5 +90,6 @@
   "source": "Loan amortisation arithmetic",
   "source_kind": "arithmetic",
   "reference": "Brealey, Myers & Allen, Principles of Corporate Finance, 13th edition, McGraw-Hill, 2020",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "pick": 2
 }

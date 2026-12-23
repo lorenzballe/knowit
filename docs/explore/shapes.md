@@ -249,7 +249,7 @@ guess. The stamp shows the cards whose country is known first.
 
 ```json
 {"id": "europe", "block": "shape-stamp", "variant": 2, "style": {"tilt": true}}
-{"id": "postcards", "block": "shape-postcard", "codes": {"sport-formations-3": "HU"}}
+{"id": "postcards", "block": "shape-postcard", "codes": {"sport-diet-11": "HU"}}
 ```
 
 ### Something to try: `shape-ticket`, `shape-try`, `shape-rows`, `shape-checklist`

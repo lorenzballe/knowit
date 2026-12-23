@@ -36,5 +36,6 @@
   "source": "Jacobs, The New York Times, 2019",
   "source_kind": "news_archive",
   "reference": "Jacobs, Crisis Looms in Antibiotics as Drug Makers Go Bankrupt, The New York Times, 25 December 2019",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

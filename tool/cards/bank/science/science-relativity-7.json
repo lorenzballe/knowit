@@ -36,5 +36,6 @@
   "source": "CERN, LHC Design Report, 2004",
   "source_kind": "institution",
   "reference": "Brüning et al. (eds), LHC Design Report, Volume 1: The LHC Main Ring, CERN-2004-003, CERN, 2004",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

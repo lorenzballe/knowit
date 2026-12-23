@@ -36,5 +36,6 @@
   "source": "Recht et al., ICML, 2019",
   "source_kind": "paper",
   "reference": "Recht, Roelofs, Schmidt & Shankar, Do ImageNet Classifiers Generalize to ImageNet?, ICML, 2019",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

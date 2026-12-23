@@ -36,5 +36,6 @@
   "source": "Wellcome Global Monitor, 2018",
   "source_kind": "statistics",
   "reference": "https://wellcome.org/reports/wellcome-global-monitor/2018/chapter-5-attitudes-vaccines",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

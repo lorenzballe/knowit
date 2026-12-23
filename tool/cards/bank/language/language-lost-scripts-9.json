@@ -37,5 +37,6 @@
   "source": "Ferrara et al., Scientific Reports, 2024",
   "source_kind": "paper",
   "reference": "https://www.nature.com/articles/s41598-024-53063-7",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

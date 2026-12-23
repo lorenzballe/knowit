@@ -38,5 +38,6 @@
   "source": "Euclid, Elements, Book XII, Proposition 2",
   "source_kind": "arithmetic",
   "reference": "Euclid, Elements, Book XII, Proposition 2, trans. Heath, Cambridge University Press, 1908",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

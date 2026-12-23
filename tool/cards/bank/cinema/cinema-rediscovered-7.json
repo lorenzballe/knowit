@@ -29,5 +29,6 @@
   "source": "Wood, New York Review of Books, 2013",
   "source_kind": "news_archive",
   "reference": "https://www.nybooks.com/articles/2013/12/19/discovering-orson-welles/",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

@@ -29,5 +29,6 @@
   "source": "Farina, AES Convention, 2000",
   "source_kind": "paper",
   "reference": "Farina, Simultaneous measurement of impulse response and distortion with a swept-sine technique, Audio Engineering Society Convention 108, 2000",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

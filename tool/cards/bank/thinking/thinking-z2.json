@@ -33,5 +33,6 @@
   "figure": "dots",
   "source": "Screening for rare conditions",
   "source_kind": "arithmetic",
-  "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980"
+  "reference": "Bar-Hillel, The base-rate fallacy in probability judgments, Acta Psychologica, 1980",
+  "disabled": true
 }

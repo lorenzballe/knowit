@@ -37,5 +37,6 @@
   "source": "Schwarzschild, Astrophysical Journal, 1900",
   "source_kind": "paper",
   "reference": "Karl Schwarzschild, On the deviations from the law of reciprocity for bromide of silver gelatine, Astrophysical Journal, 1900, doi:10.1086/140669",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

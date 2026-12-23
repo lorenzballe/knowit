@@ -25,12 +25,10 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "builds_on": [
-    "science-gravity-1"
-  ],
   "figure": "none",
   "source": "Mohr & Taylor, Reviews of Modern Physics, 2000",
   "source_kind": "paper",
   "reference": "Mohr & Taylor, CODATA recommended values of the fundamental physical constants: 1998, Reviews of Modern Physics 72, 351, 2000, doi:10.1103/revmodphys.72.351",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

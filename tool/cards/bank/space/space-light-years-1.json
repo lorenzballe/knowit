@@ -36,5 +36,6 @@
   "source": "ESA Hipparcos Catalogue, 1997",
   "source_kind": "reference_work",
   "reference": "ESA, The Hipparcos and Tycho Catalogues, ESA SP-1200, 1997",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 2
 }

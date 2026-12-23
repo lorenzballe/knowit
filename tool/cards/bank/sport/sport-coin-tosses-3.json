@@ -27,10 +27,6 @@
   "mature": false,
   "language": "en",
   "figure": "none",
-  "source": "von Neumann, random digits, 1951",
-  "source_kind": "paper",
-  "reference": "John von Neumann, Various techniques used in connection with random digits, National Bureau of Standards Applied Mathematics Series 12, 1951",
-  "written": "2026-09-26",
   "scene": {
     "type": "slider",
     "control": "How often the coin lands heads",
@@ -112,5 +108,10 @@
         "text": "95% heads: about 21 tosses. Patience buys back a fair result."
       }
     ]
-  }
+  },
+  "source": "von Neumann, random digits, 1951",
+  "source_kind": "paper",
+  "reference": "John von Neumann, Various techniques used in connection with random digits, National Bureau of Standards Applied Mathematics Series 12, 1951",
+  "written": "2026-09-26",
+  "pick": 2
 }
