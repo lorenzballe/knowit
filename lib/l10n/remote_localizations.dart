@@ -9554,4 +9554,67 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get sixthMoreLine =>
       _words.text('sixthMoreLine') ?? _base.sixthMoreLine;
+
+  @override
+  String get goalsTitle => _words.text('goalsTitle') ?? _base.goalsTitle;
+
+  @override
+  String get goalsLine => _words.text('goalsLine') ?? _base.goalsLine;
+
+  @override
+  String goalStep(int n) =>
+      _words.format('goalStep', localeName, {'n': n}) ?? _base.goalStep(n);
+
+  @override
+  String get goalFirst => _words.text('goalFirst') ?? _base.goalFirst;
+
+  @override
+  String get goalFirstLine =>
+      _words.text('goalFirstLine') ?? _base.goalFirstLine;
+
+  @override
+  String get goalProve => _words.text('goalProve') ?? _base.goalProve;
+
+  @override
+  String get goalProveLine =>
+      _words.text('goalProveLine') ?? _base.goalProveLine;
+
+  @override
+  String get goalStart => _words.text('goalStart') ?? _base.goalStart;
+
+  @override
+  String get goalGoOn => _words.text('goalGoOn') ?? _base.goalGoOn;
+
+  @override
+  String get goalUnlock => _words.text('goalUnlock') ?? _base.goalUnlock;
+
+  @override
+  String get goalFreeLine => _words.text('goalFreeLine') ?? _base.goalFreeLine;
+
+  @override
+  String goalScore(int n, int m) =>
+      _words.format('goalScore', localeName, {'n': n, 'm': m}) ??
+      _base.goalScore(n, m);
+
+  @override
+  String get goalBefore => _words.text('goalBefore') ?? _base.goalBefore;
+
+  @override
+  String get goalNow => _words.text('goalNow') ?? _base.goalNow;
+
+  @override
+  String get goalNotYet => _words.text('goalNotYet') ?? _base.goalNotYet;
+
+  @override
+  String get goalNotYetLine =>
+      _words.text('goalNotYetLine') ?? _base.goalNotYetLine;
+
+  @override
+  String get goalAgain => _words.text('goalAgain') ?? _base.goalAgain;
+
+  @override
+  String get goalNext => _words.text('goalNext') ?? _base.goalNext;
+
+  @override
+  String get goalReached => _words.text('goalReached') ?? _base.goalReached;
 }

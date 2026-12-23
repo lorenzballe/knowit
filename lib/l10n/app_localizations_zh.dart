@@ -9535,4 +9535,65 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
+
+  @override
+  String get goalsTitle => '路径';
+
+  @override
+  String get goalsLine => '每条一个目标，一步一步来。';
+
+  @override
+  String goalStep(int n) {
+    return '第 $n 步';
+  }
+
+  @override
+  String get goalFirst => '你现在在哪里？';
+
+  @override
+  String get goalFirstLine => '开始前的三个问题';
+
+  @override
+  String get goalProve => '证明一下';
+
+  @override
+  String get goalProveLine => '新问题，没有提示';
+
+  @override
+  String get goalStart => '开始';
+
+  @override
+  String get goalGoOn => '继续';
+
+  @override
+  String get goalUnlock => '解锁所有路径';
+
+  @override
+  String get goalFreeLine => '第一条路径免费。';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$m 题对 $n 题';
+  }
+
+  @override
+  String get goalBefore => '之前';
+
+  @override
+  String get goalNow => '现在';
+
+  @override
+  String get goalNotYet => '还差一点。';
+
+  @override
+  String get goalNotYetLine => '再过一遍步骤，然后试试新问题。';
+
+  @override
+  String get goalAgain => '再过一遍';
+
+  @override
+  String get goalNext => '选择下一个目标';
+
+  @override
+  String get goalReached => '目标达成';
 }

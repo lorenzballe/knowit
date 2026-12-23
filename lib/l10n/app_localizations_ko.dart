@@ -9585,4 +9585,65 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sixthMoreLine => '탐색에서 새로운 카드, 게임, 책이 기다려요.';
+
+  @override
+  String get goalsTitle => '경로';
+
+  @override
+  String get goalsLine => '목표는 하나, 한 걸음씩.';
+
+  @override
+  String goalStep(int n) {
+    return '$n단계';
+  }
+
+  @override
+  String get goalFirst => '지금 어디쯤인가요?';
+
+  @override
+  String get goalFirstLine => '시작 전 질문 세 개';
+
+  @override
+  String get goalProve => '증명해 보세요';
+
+  @override
+  String get goalProveLine => '새 질문, 도움 없이';
+
+  @override
+  String get goalStart => '시작';
+
+  @override
+  String get goalGoOn => '계속';
+
+  @override
+  String get goalUnlock => '모든 경로 잠금 해제';
+
+  @override
+  String get goalFreeLine => '첫 경로는 무료예요.';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$m개 중 $n개';
+  }
+
+  @override
+  String get goalBefore => '이전';
+
+  @override
+  String get goalNow => '지금';
+
+  @override
+  String get goalNotYet => '아직이에요.';
+
+  @override
+  String get goalNotYetLine => '단계를 다시 보고 새 질문에 도전하세요.';
+
+  @override
+  String get goalAgain => '다시 보기';
+
+  @override
+  String get goalNext => '다음 목표 고르기';
+
+  @override
+  String get goalReached => '목표 달성';
 }

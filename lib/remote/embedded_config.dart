@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "282cb4bb523ca93c",
+ "hash": "732fa215028d429e",
  "app": {
   "gate": null,
   "flags": {
@@ -76,7 +76,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} Karten",
    "paywallFaqIncludeA": "Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.",
-   "learnForLine": "Karten, Bücher und Kurse für das, was du lernen willst."
+   "learnForLine": "Karten, Bücher und Kurse für das, was du lernen willst.",
+   "sixthMoreLine": "In Entdecken warten neue Karten und Bücher.",
+   "learnTitle": "Kurse",
+   "learnLine": "Ein Thema in zehn Karten, in jedem Fach."
   },
   "en": {
    "learnForShelf": "{skill}",
@@ -100,7 +103,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Course",
    "coverMiniLabel": "Course · {n} cards",
    "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
-   "learnForLine": "Cards, books and courses for what you want to learn."
+   "learnForLine": "Cards, books and courses for what you want to learn.",
+   "sixthMoreLine": "New cards and books are waiting in Explore.",
+   "learnTitle": "Courses",
+   "learnLine": "One theme in ten cards, in every subject."
   },
   "es": {
    "learnForShelf": "{skill}",
@@ -124,7 +130,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} tarjetas",
    "paywallFaqIncludeA": "Todo lo de arriba: cinco tarjetas tuyas cada día, cada curso y cada libro completos, tus últimos días para volver a abrir y tu progreso semana a semana.",
-   "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender."
+   "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender.",
+   "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos.",
+   "learnTitle": "Cursos",
+   "learnLine": "Un tema en diez cartas, en cada materia."
   },
   "fr": {
    "learnForShelf": "{skill}",
@@ -148,7 +157,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Cours",
    "coverMiniLabel": "Cours · {n} cartes",
    "paywallFaqIncludeA": "Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.",
-   "learnForLine": "Des cartes, des livres et des cours pour ce que tu veux apprendre."
+   "learnForLine": "Des cartes, des livres et des cours pour ce que tu veux apprendre.",
+   "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer.",
+   "learnTitle": "Cours",
+   "learnLine": "Un thème en dix cartes, dans chaque matière."
   },
   "it": {
    "learnForShelf": "{skill}",
@@ -172,7 +184,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Corso",
    "coverMiniLabel": "Corso · {n} carte",
    "paywallFaqIncludeA": "Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.",
-   "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare."
+   "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare.",
+   "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri.",
+   "learnTitle": "Corsi",
+   "learnLine": "Un tema in dieci carte, per ogni materia."
   },
   "ja": {
    "learnForShelf": "{skill}",
@@ -196,7 +211,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "コース",
    "coverMiniLabel": "コース · {n}枚",
    "paywallFaqIncludeA": "上に挙げたすべて：毎日あなた専用のカード5枚、すべてのコースと本を最後まで、最近読んだ日の振り返り、そして週ごとの成長の記録です。",
-   "learnForLine": "学びたいことのためのカード、本、コース。"
+   "learnForLine": "学びたいことのためのカード、本、コース。",
+   "sixthMoreLine": "「探す」で新しいカードと本が待っています。",
+   "learnTitle": "コース",
+   "learnLine": "ひとつのテーマを10枚で。どの分野にも。"
   },
   "ko": {
    "learnForShelf": "{skill}",
@@ -220,7 +238,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "코스",
    "coverMiniLabel": "코스 · 카드 {n}장",
    "paywallFaqIncludeA": "위의 모든 것: 매일 나만의 카드 5장, 모든 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.",
-   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 코스."
+   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 코스.",
+   "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요.",
+   "learnTitle": "코스",
+   "learnLine": "하나의 주제를 카드 열 장으로, 모든 분야에서."
   },
   "nl": {
    "learnForShelf": "{skill}",
@@ -244,7 +265,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Cursus",
    "coverMiniLabel": "Cursus · {n} kaarten",
    "paywallFaqIncludeA": "Alles hierboven: elke dag vijf eigen kaarten, elke cursus en elk boek compleet, je recente dagen om opnieuw te openen en je voortgang week na week.",
-   "learnForLine": "Kaarten, boeken en cursussen voor wat je wilt leren."
+   "learnForLine": "Kaarten, boeken en cursussen voor wat je wilt leren.",
+   "sixthMoreLine": "In Ontdek wachten nieuwe kaarten en boeken.",
+   "learnTitle": "Cursussen",
+   "learnLine": "Eén thema in tien kaarten, in elk vak."
   },
   "pl": {
    "learnForShelf": "{skill}",
@@ -268,7 +292,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Wszystko powyżej: pięć własnych kart każdego dnia, każdy kurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.",
-   "learnForLine": "Karty, książki i kursy do tego, czego chcesz się nauczyć."
+   "learnForLine": "Karty, książki i kursy do tego, czego chcesz się nauczyć.",
+   "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki.",
+   "learnTitle": "Kursy",
+   "learnLine": "Jeden temat w dziesięciu kartach, z każdej dziedziny."
   },
   "pt": {
    "learnForShelf": "{skill}",
@@ -292,7 +319,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} cartões",
    "paywallFaqIncludeA": "Tudo o que está acima: cinco cards seus por dia, cada curso e cada livro completos, seus últimos dias para abrir de novo e seu progresso semana a semana.",
-   "learnForLine": "Cartas, livros e cursos para o que queres aprender."
+   "learnForLine": "Cartas, livros e cursos para o que queres aprender.",
+   "sixthMoreLine": "Novas cartas e livros esperam por ti em Explorar.",
+   "learnTitle": "Cursos",
+   "learnLine": "Um tema em dez cartas, em cada matéria."
   },
   "ru": {
    "learnForShelf": "{skill}",
@@ -316,7 +346,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Курс",
    "coverMiniLabel": "Курс · {n} карт.",
    "paywallFaqIncludeA": "Всё, что выше: пять своих карточек каждый день, каждый курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.",
-   "learnForLine": "Карточки, книги и курсы о том, чему ты хочешь научиться."
+   "learnForLine": "Карточки, книги и курсы о том, чему ты хочешь научиться.",
+   "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги.",
+   "learnTitle": "Курсы",
+   "learnLine": "Одна тема в десяти карточках, по каждому предмету."
   },
   "tr": {
    "learnForShelf": "{skill}",
@@ -340,7 +373,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Yukarıdaki her şey: her gün sana ait beş kart, her kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.",
-   "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve kurslar."
+   "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve kurslar.",
+   "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor.",
+   "learnTitle": "Kurslar",
+   "learnLine": "On kartta tek bir konu, her alandan."
   },
   "zh": {
    "learnForShelf": "{skill}",
@@ -363,7 +399,10 @@ const String kEmbeddedRemote = r'''
    "learnMiniTitle": "课程",
    "learnMiniKicker": "课程",
    "coverMiniLabel": "课程 · {n} 张卡片",
-   "learnForLine": "为你想学的内容准备的卡片、书和课程。"
+   "learnForLine": "为你想学的内容准备的卡片、书和课程。",
+   "sixthMoreLine": "“探索”里有新的卡片和书在等你。",
+   "learnTitle": "课程",
+   "learnLine": "十张卡片讲一个主题，覆盖每个学科。"
   }
  },
  "explore": {
@@ -371,6 +410,15 @@ const String kEmbeddedRemote = r'''
   "dailyThemes": true,
   "themes": {
    "_": "Per themed row (stories, debates, did-you-know, origins, true-false, practical, sharpest, what-if, series, unmask, how-sure, sixty, surprise, numbers): title, subtitle, source (ids and/or query), size (s, m, l), style (accent, tint), off, and dates [{from, until, ...}] for some days only. Given to the row wherever it stands, the document's own or the day's rota. Empty: every row as the app has it. docs/explore/core.md, \"Themed rows from the server\".",
+   "how-sure": {
+    "off": true
+   },
+   "sixty": {
+    "off": true
+   },
+   "true-false": {
+    "off": true
+   },
    "unmask": {
     "off": true
    }
@@ -464,38 +512,43 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "goals",
+    "block": "goals",
+    "subjectPages": true
+   },
+   {
     "id": "learn",
     "block": "learn",
     "books": false,
     "title": {
-     "en": "Learn",
-     "it": "Impara",
-     "de": "Lernen",
-     "es": "Aprende",
-     "fr": "Apprendre",
-     "pt": "Aprende",
-     "nl": "Leren",
-     "pl": "Ucz się",
-     "ru": "Учиться",
-     "tr": "Öğren",
-     "ja": "学ぶ",
-     "ko": "배우기",
-     "zh": "学习"
+     "en": "Courses",
+     "it": "Corsi",
+     "de": "Kurse",
+     "es": "Cursos",
+     "fr": "Cours",
+     "pt": "Cursos",
+     "nl": "Cursussen",
+     "pl": "Kursy",
+     "ru": "Курсы",
+     "tr": "Kurslar",
+     "ja": "コース",
+     "ko": "코스",
+     "zh": "课程"
     },
     "subtitle": {
-     "en": "From ten minutes to an hour: pick by the time you have.",
-     "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-     "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-     "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-     "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-     "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-     "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-     "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-     "ru": "От десяти минут до часа: выбирай по свободному времени.",
-     "tr": "On dakikadan bir saate: vaktine göre seç.",
-     "ja": "10分から1時間まで。使える時間で選ぼう。",
-     "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-     "zh": "从十分钟到一小时：按你有的时间来选。"
+     "en": "One theme in ten cards, in every subject.",
+     "it": "Un tema in dieci carte, per ogni materia.",
+     "de": "Ein Thema in zehn Karten, in jedem Fach.",
+     "es": "Un tema en diez cartas, en cada materia.",
+     "fr": "Un thème en dix cartes, dans chaque matière.",
+     "pt": "Um tema em dez cartas, em cada matéria.",
+     "nl": "Eén thema in tien kaarten, in elk vak.",
+     "pl": "Jeden temat w dziesięciu kartach, z każdej dziedziny.",
+     "ru": "Одна тема в десяти карточках, по каждому предмету.",
+     "tr": "On kartta tek bir konu, her alandan.",
+     "ja": "ひとつのテーマを10枚で。どの分野にも。",
+     "ko": "하나의 주제를 카드 열 장으로, 모든 분야에서.",
+     "zh": "十张卡片讲一个主题，覆盖每个学科。"
     }
    },
    {
@@ -797,53 +850,6 @@ const String kEmbeddedRemote = r'''
           "android"
          ]
         }
-       ]
-      }
-     ]
-    }
-   },
-   {
-    "id": "quick-games",
-    "block": "quick-games",
-    "title": {
-     "en": "Challenges",
-     "it": "Sfide",
-     "de": "Herausforderungen",
-     "es": "Desafíos",
-     "fr": "Défis",
-     "ja": "チャレンジ",
-     "ko": "챌린지",
-     "nl": "Uitdagingen",
-     "pl": "Wyzwania",
-     "pt": "Desafios",
-     "ru": "Испытания",
-     "tr": "Meydan okumalar",
-     "zh": "挑战"
-    },
-    "subtitle": {
-     "en": "Short exercises in judgement and estimation, a few minutes each.",
-     "it": "Brevi esercizi di giudizio e di stima, pochi minuti ciascuno.",
-     "de": "Kurze Übungen in Urteilskraft und Schätzung, je ein paar Minuten.",
-     "es": "Ejercicios breves de juicio y estimación, de unos minutos cada uno.",
-     "fr": "De courts exercices de jugement et d'estimation, de quelques minutes chacun.",
-     "ja": "判断と見積もりの短い練習。どれも数分で終わります。",
-     "ko": "판단과 추정을 위한 짧은 연습, 하나에 몇 분이면 됩니다.",
-     "nl": "Korte oefeningen in oordeel en schatting, elk een paar minuten.",
-     "pl": "Krótkie ćwiczenia z oceniania i szacowania, po kilka minut każde.",
-     "pt": "Exercícios breves de juízo e estimativa, de poucos minutos cada.",
-     "ru": "Короткие упражнения на суждение и оценку, по несколько минут каждое.",
-     "tr": "Muhakeme ve tahmin üzerine kısa alıştırmalar, her biri birkaç dakika.",
-     "zh": "关于判断与估算的简短练习，每个只需几分钟。"
-    },
-    "audience": {
-     "any": [
-      {
-       "minBuild": 55
-      },
-      {
-       "platforms": [
-        "web",
-        "android"
        ]
       }
      ]
@@ -1349,39 +1355,6 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
-    "id": "unmask",
-    "block": "unmask",
-    "audience": {
-     "all": [
-      {
-       "platforms": [
-        "ios"
-       ]
-      },
-      {
-       "maxBuild": 54
-      }
-     ]
-    }
-   },
-   {
-    "id": "how-sure",
-    "block": "how-sure",
-    "gap": 28,
-    "audience": {
-     "all": [
-      {
-       "platforms": [
-        "ios"
-       ]
-      },
-      {
-       "maxBuild": 54
-      }
-     ]
-    }
-   },
-   {
     "id": "what-if",
     "block": "what-if",
     "audience": {
@@ -1400,22 +1373,6 @@ const String kEmbeddedRemote = r'''
    {
     "id": "series",
     "block": "series",
-    "audience": {
-     "all": [
-      {
-       "platforms": [
-        "ios"
-       ]
-      },
-      {
-       "maxBuild": 54
-      }
-     ]
-    }
-   },
-   {
-    "id": "sixty",
-    "block": "sixty",
     "audience": {
      "all": [
       {
@@ -1634,6 +1591,564 @@ const String kEmbeddedRemote = r'''
  "paywall": null,
  "onboarding": null,
  "games": null,
- "notifications": null
+ "notifications": null,
+ "goals": {
+  "goals": [
+   {
+    "id": "prices",
+    "topic": "economics",
+    "color": "#FFE600",
+    "title": {
+     "en": "Never fall for a price trick"
+    },
+    "can": {
+     "en": "You can tell a real deal from a staged one."
+    },
+    "done": {
+     "en": "You see through prices now."
+    },
+    "doneLine": {
+     "en": "Next time a menu opens with a €95 dish, you’ll know why."
+    },
+    "before": [
+     "thinking-p1",
+     "economics-charm-prices-1",
+     "thinking-9",
+     "economics-hidden-incentives-1"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "See the anchor"
+      },
+      "line": {
+       "en": "Why a €95 dish is on the menu"
+      },
+      "cards": [
+       "thinking-z11",
+       "thinking-13",
+       "economics-anchoring-6"
+      ]
+     },
+     {
+      "title": {
+       "en": "Spot the bait"
+      },
+      "line": {
+       "en": "Scarce, free, almost full"
+      },
+      "cards": [
+       "psychology-scarcity-tricks-1",
+       "economics-free-is-not-free-1",
+       "economics-loyalty-traps-3"
+      ]
+     },
+     {
+      "title": {
+       "en": "Find the real cost"
+      },
+      "line": {
+       "en": "Fees, passes and points"
+      },
+      "cards": [
+       "economics-hidden-costs-3",
+       "economics-subscriptions-4",
+       "maths-area-and-volume-5"
+      ]
+     }
+    ],
+    "after": [
+     "maths-percentages-3",
+     "economics-bundles-3",
+     "economics-who-pays-3",
+     "economics-fine-print-1",
+     "economics-dynamic-pricing-2"
+    ],
+    "art": {
+     "w": 220,
+     "h": 150,
+     "tilt": -12,
+     "paths": [
+      {
+       "d": "M58 10H196a14 14 0 0 1 14 14V126a14 14 0 0 1-14 14H58L14 86a16 16 0 0 1 0-22Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M39 75a11 11 0 1 0 22 0a11 11 0 1 0 -22 0Z",
+       "fill": "ground"
+      },
+      {
+       "d": "M116.1 57.5Q116 58.7 115.3 59.9Q114.7 61.2 113.6 62.2Q112.5 63.3 110.9 63.9Q109.3 64.5 107.3 64.5Q103.9 64.5 101.5 63Q99.1 61.5 97.8 58.8Q96.5 56 96.5 52.3Q96.5 48.6 98 45.8Q99.4 42.9 102.2 41.3Q104.9 39.7 108.7 39.7Q110.1 39.7 111.3 40Q112.5 40.3 113.4 40.7Q114.4 41.2 115 41.7Q115.5 42 115.7 42.3Q115.9 42.6 115.8 43L114.9 46.6Q114.8 47 114.6 47.2Q114.4 47.5 114.1 47.5Q113.7 47.5 113.5 47.3Q113.4 47 113.3 46.7Q113.2 44.8 112.6 43.6Q112 42.3 111 41.7Q110 41.1 108.7 41.1Q107.4 41.1 106.3 41.8Q105.2 42.5 104.4 43.8Q103.5 45.2 103.1 47.2Q102.6 49.2 102.6 51.8Q102.6 55.3 103.4 57.6Q104.2 59.8 105.6 61Q107 62.1 109 62.1Q110.9 62.1 112.4 60.9Q113.8 59.7 114.5 57.7Q114.8 57.3 114.9 57.1Q115 56.8 115.2 56.7Q115.3 56.6 115.5 56.6Q115.9 56.6 116 56.8Q116.2 57.1 116.1 57.5ZM93.9 50.4Q93.9 50.1 94.1 50Q94.2 49.9 94.5 49.9H111.9Q112.1 49.9 112.3 50Q112.4 50.1 112.4 50.4Q112.4 50.9 111.9 50.9H94.5Q93.9 50.9 93.9 50.4ZM94 53.9Q94 53.7 94.1 53.6Q94.3 53.4 94.5 53.4H110.9Q111.1 53.4 111.3 53.6Q111.4 53.7 111.4 53.9Q111.4 54.4 110.9 54.4H94.5Q94 54.4 94 53.9ZM119.6 43.1 121.4 43.1Q121.9 43.1 122.1 43.3Q122.3 43.6 122.3 44.3V60.8Q122.3 61.4 122.1 61.7Q121.8 62 121.3 62.1L119.2 62.5Q118.4 62.6 118.4 63.2Q118.4 63.6 118.6 63.8Q118.9 64 119.4 64H130.9Q131.3 64 131.5 63.8Q131.8 63.6 131.8 63.3Q131.8 62.6 131.1 62.5L129.2 62.1Q128.7 62 128.4 61.7Q128.2 61.4 128.2 60.8V40.5Q128.2 39.6 127.3 39.6Q127 39.6 126.7 39.7Q126.5 39.7 126.2 40Q125.2 40.7 124.2 41Q123.2 41.3 121.7 41.3L119.6 41.4Q119.1 41.4 118.9 41.6Q118.6 41.8 118.6 42.2Q118.6 42.6 118.8 42.8Q119.1 43.1 119.6 43.1ZM144.3 39.7Q147.6 39.7 149.9 41.1Q152.2 42.6 153.4 45.4Q154.6 48.2 154.6 52.2Q154.6 56 153.3 58.8Q152 61.5 149.7 63Q147.3 64.5 144.1 64.5Q140.9 64.5 138.6 63.1Q136.3 61.6 135.1 58.8Q133.9 56 133.9 52Q133.9 48.2 135.2 45.5Q136.5 42.7 138.8 41.2Q141.2 39.7 144.3 39.7ZM148.6 53Q148.6 48.7 148.1 46.1Q147.6 43.4 146.6 42.2Q145.6 41 144.1 41Q142.7 41 141.8 42.1Q140.8 43.2 140.4 45.4Q139.9 47.7 139.9 51.2Q139.9 55.5 140.4 58.1Q140.9 60.8 141.9 62Q142.9 63.2 144.4 63.2Q145.7 63.2 146.7 62.1Q147.6 61.1 148.1 58.8Q148.6 56.6 148.6 53ZM167.3 39.7Q170.6 39.7 172.9 41.1Q175.2 42.6 176.4 45.4Q177.6 48.2 177.6 52.2Q177.6 56 176.3 58.8Q175 61.5 172.7 63Q170.3 64.5 167.1 64.5Q163.9 64.5 161.6 63.1Q159.3 61.6 158.1 58.8Q156.9 56 156.9 52Q156.9 48.2 158.2 45.5Q159.5 42.7 161.8 41.2Q164.2 39.7 167.3 39.7ZM171.6 53Q171.6 48.7 171.1 46.1Q170.6 43.4 169.6 42.2Q168.6 41 167.1 41Q165.7 41 164.8 42.1Q163.8 43.2 163.4 45.4Q162.9 47.7 162.9 51.2Q162.9 55.5 163.4 58.1Q163.9 60.8 164.9 62Q165.9 63.2 167.4 63.2Q168.7 63.2 169.7 62.1Q170.6 61.1 171.1 58.8Q171.6 56.6 171.6 53Z",
+       "fill": "#8C8C8C"
+      },
+      {
+       "d": "M91 50h90a3 3 0 0 1 3 3v0a3 3 0 0 1 -3 3h-90a3 3 0 0 1 -3 -3v0a3 3 0 0 1 3 -3Z",
+       "fill": "#FF3B30"
+      },
+      {
+       "d": "M119.7 108.4Q119.5 110.2 118.6 112Q117.6 113.9 116 115.4Q114.4 116.9 112 117.8Q109.7 118.8 106.7 118.8Q101.8 118.8 98.3 116.5Q94.7 114.3 92.8 110.3Q90.9 106.2 90.9 100.8Q90.9 95.4 93 91.2Q95.2 87 99.2 84.7Q103.2 82.3 108.8 82.3Q110.9 82.3 112.6 82.7Q114.4 83.1 115.8 83.8Q117.1 84.5 118.1 85.2Q118.8 85.6 119.1 86.1Q119.4 86.6 119.2 87.2L117.9 92.5Q117.7 93 117.5 93.4Q117.2 93.7 116.8 93.7Q116.2 93.7 115.9 93.4Q115.6 93.1 115.5 92.5Q115.4 89.8 114.5 87.9Q113.6 86.1 112.2 85.2Q110.7 84.3 108.8 84.3Q106.8 84.3 105.2 85.3Q103.6 86.3 102.4 88.3Q101.2 90.3 100.6 93.3Q99.9 96.2 99.9 100.1Q99.9 105.2 101 108.5Q102.2 111.9 104.3 113.5Q106.4 115.2 109.2 115.2Q112.1 115.2 114.2 113.5Q116.3 111.7 117.4 108.8Q117.7 108.2 117.9 107.8Q118.1 107.5 118.3 107.3Q118.5 107.2 118.8 107.2Q119.3 107.2 119.6 107.5Q119.8 107.8 119.7 108.4ZM87.1 98Q87.1 97.6 87.3 97.4Q87.5 97.2 87.8 97.2H113.4Q113.8 97.2 114 97.4Q114.3 97.6 114.3 98Q114.3 98.7 113.4 98.7H87.8Q87.1 98.7 87.1 98ZM87.1 103.2Q87.1 102.8 87.4 102.6Q87.6 102.4 88 102.4H112Q112.4 102.4 112.6 102.6Q112.8 102.8 112.8 103.2Q112.8 103.9 112 103.9H87.9Q87.1 103.9 87.1 103.2ZM135.9 118.8Q131.7 118.8 128.9 117.7Q126.1 116.6 124.7 114.7Q123.4 112.7 123.4 110.3Q123.4 108.3 124.5 106.7Q125.6 105 128 103.8Q130.4 102.7 134.1 102.2L134.3 102.7Q132.8 103.8 132.2 105.7Q131.5 107.7 131.5 109.6Q131.5 113.2 132.9 115.2Q134.3 117.1 136.9 117.1Q139.3 117.1 140.6 115.6Q141.8 114.1 141.8 111.5Q141.8 109.8 141.1 108.4Q140.5 107 138.8 105.9Q137.2 104.7 134.3 103.9Q128.5 102.1 126 99.4Q123.4 96.6 123.4 93.1Q123.4 90.1 125 87.7Q126.6 85.2 129.8 83.7Q132.9 82.2 137.5 82.2Q141.6 82.2 144.4 83.4Q147.3 84.6 148.8 86.8Q150.3 88.9 150.3 91.7Q150.3 94 149.1 96Q147.9 97.9 145.4 99.3Q142.9 100.6 139 101L138.5 100.4Q139.6 99.6 140.5 98.3Q141.4 97 141.9 95.4Q142.4 93.8 142.4 91.9Q142.4 89.4 141.7 87.6Q141 85.8 139.7 84.9Q138.4 84 136.6 84Q135 84 133.8 84.7Q132.7 85.5 132.1 86.8Q131.4 88.1 131.4 89.9Q131.4 92.1 132.2 93.8Q133 95.6 134.8 96.9Q136.7 98.2 139.8 99.2Q145.3 101 147.8 103.4Q150.3 105.9 150.3 109Q150.3 111.9 148.6 114.1Q146.9 116.3 143.7 117.5Q140.5 118.8 135.9 118.8ZM169.1 82.2Q173.9 82.2 177.3 84.4Q180.7 86.5 182.4 90.6Q184.2 94.7 184.2 100.6Q184.2 106.2 182.3 110.3Q180.4 114.4 177 116.6Q173.5 118.8 168.9 118.8Q164.1 118.8 160.7 116.6Q157.4 114.5 155.6 110.3Q153.8 106.2 153.8 100.4Q153.8 94.8 155.7 90.7Q157.6 86.7 161 84.5Q164.5 82.2 169.1 82.2ZM175.5 101.8Q175.5 95.5 174.7 91.6Q174 87.8 172.5 86Q171 84.2 168.8 84.2Q166.8 84.2 165.4 85.8Q164 87.4 163.3 90.7Q162.6 94 162.6 99.2Q162.6 105.5 163.3 109.4Q164.1 113.2 165.5 115Q167 116.8 169.2 116.8Q171.2 116.8 172.6 115.2Q174 113.7 174.7 110.4Q175.5 107.1 175.5 101.8Z",
+       "fill": "#FFFFFF"
+      }
+     ]
+    }
+   },
+   {
+    "id": "numbers",
+    "topic": "maths",
+    "color": "#00A6FF",
+    "title": {
+     "en": "Never be fooled by a number"
+    },
+    "can": {
+     "en": "You know what to ask before you believe a number."
+    },
+    "done": {
+     "en": "Numbers don’t scare you now."
+    },
+    "doneLine": {
+     "en": "Next time a risk “doubles”, you’ll ask: from what?"
+    },
+    "before": [
+     "thinking-1",
+     "maths-averages-4",
+     "maths-polls-5",
+     "thinking-z22"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "Ask which average"
+      },
+      "line": {
+       "en": "Most people can be below it"
+      },
+      "cards": [
+       "economics-averages-that-mislead-2",
+       "economics-4",
+       "maths-averages-3"
+      ]
+     },
+     {
+      "title": {
+       "en": "Ask out of how many"
+      },
+      "line": {
+       "en": "Double of almost nothing"
+      },
+      "cards": [
+       "language-spin-2",
+       "thinking-h12",
+       "life-gut-or-data-4"
+      ]
+     },
+     {
+      "title": {
+       "en": "Ask who is missing"
+      },
+      "line": {
+       "en": "The ones who left the count"
+      },
+      "cards": [
+       "thinking-5",
+       "psychology-being-wrong-3",
+       "economics-get-rich-quick-1"
+      ]
+     }
+    ],
+    "after": [
+     "thinking-h4",
+     "economics-averages-that-mislead-3",
+     "thinking-w1",
+     "maths-risk-4",
+     "maths-paradoxes-7"
+    ],
+    "art": {
+     "w": 200,
+     "h": 150,
+     "paths": [
+      {
+       "d": "M12 104h32a12 12 0 0 1 12 12v22a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-22a12 12 0 0 1 12 -12Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M84 70h32a12 12 0 0 1 12 12v56a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-56a12 12 0 0 1 12 -12Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M156 0h32a12 12 0 0 1 12 12v126a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-126a12 12 0 0 1 12 -12Z",
+       "fill": "#FFFFFF"
+      }
+     ]
+    }
+   },
+   {
+    "id": "played",
+    "topic": "psychology",
+    "color": "#FF3D7F",
+    "title": {
+     "en": "Know when you’re being played"
+    },
+    "can": {
+     "en": "You notice the nudge before you answer it."
+    },
+    "done": {
+     "en": "You notice the strings now."
+    },
+    "doneLine": {
+     "en": "Next time someone starts with a tiny favour, you’ll see where it goes."
+    },
+    "before": [
+     "psychology-reading-faces-2",
+     "psychology-reading-faces-3",
+     "language-questions-that-lead-1",
+     "psychology-scarcity-tricks-1"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "Drop the myths"
+      },
+      "line": {
+       "en": "Eyes, faces and other bad clues"
+      },
+      "cards": [
+       "thinking-airport-tells",
+       "psychology-seven-percent",
+       "thinking-eyes-dont-tell"
+      ]
+     },
+     {
+      "title": {
+       "en": "Hear the loaded word"
+      },
+      "line": {
+       "en": "One word can steer you"
+      },
+      "cards": [
+       "thinking-one-word",
+       "language-loaded-words-3",
+       "psychology-framing-2"
+      ]
+     },
+     {
+      "title": {
+       "en": "Feel the small yes"
+      },
+      "line": {
+       "en": "How a favour grows"
+      },
+      "cards": [
+       "psychology-second-knock",
+       "psychology-reciprocity-4",
+       "thinking-because"
+      ]
+     }
+    ],
+    "after": [
+     "language-questions-that-lead-2",
+     "psychology-framing-1",
+     "economics-too-good-to-be-true-3",
+     "psychology-steelmanning-3",
+     "psychology-confirmation-3"
+    ],
+    "art": {
+     "w": 170,
+     "h": 160,
+     "paths": [
+      {
+       "d": "M16 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M85 0h0a2 2 0 0 1 2 2v30a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-30a2 2 0 0 1 2 -2Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M154 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M59 56a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M6 50a11 11 0 0 1 20-6Q44 84 85 84T144 44a11 11 0 0 1 20 6Q152 92 116 106L122 160H48L54 106Q18 92 6 50Z",
+       "fill": "ink"
+      }
+     ]
+    }
+   },
+   {
+    "id": "learn",
+    "topic": "psychology",
+    "color": "#00D451",
+    "title": {
+     "en": "Remember what you learn"
+    },
+    "can": {
+     "en": "You study less and keep more."
+    },
+    "done": {
+     "en": "You study smarter now."
+    },
+    "doneLine": {
+     "en": "Next time, close the book and test yourself first."
+    },
+    "before": [
+     "life-learning-1",
+     "psychology-gut-feelings-1",
+     "life-deep-focus-1",
+     "psychology-cues-2"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "Make it harder"
+      },
+      "line": {
+       "en": "Easy reading leaves fast"
+      },
+      "cards": [
+       "thinking-confusion-helps-memory",
+       "life-feedback-2",
+       "thinking-power-of-no"
+      ]
+     },
+     {
+      "title": {
+       "en": "Guard your focus"
+      },
+      "line": {
+       "en": "What feels like learning isn’t"
+      },
+      "cards": [
+       "psychology-effort-means-learning",
+       "thinking-effort-body-signs",
+       "life-routines-3"
+      ]
+     },
+     {
+      "title": {
+       "en": "Let sleep finish it"
+      },
+      "line": {
+       "en": "What the night does for you"
+      },
+      "cards": [
+       "human_body-sleep-and-thinking-4",
+       "life-limits-3",
+       "psychology-naps-2"
+      ]
+     }
+    ],
+    "after": [
+     "human_body-sleep-and-thinking-1",
+     "psychology-false-memories-4",
+     "psychology-confirmation-3",
+     "psychology-mood-and-memory-3"
+    ],
+    "art": {
+     "w": 170,
+     "h": 150,
+     "paths": [
+      {
+       "d": "M0 24Q46 4 81 24V146Q46 126 0 146Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M170 24Q124 4 89 24V146Q124 126 170 146Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M118 0h28v72l-14-13-14 13Z",
+       "fill": "#FFFFFF"
+      }
+     ]
+    }
+   },
+   {
+    "id": "money",
+    "topic": "economics",
+    "color": "#FF7A1A",
+    "title": {
+     "en": "Understand how money grows and vanishes"
+    },
+    "can": {
+     "en": "You can judge a loan, a return and a promise."
+    },
+    "done": {
+     "en": "You can follow the money now."
+    },
+    "doneLine": {
+     "en": "Next time a return looks perfect, you’ll look twice."
+    },
+    "before": [
+     "economics-compound-interest-1",
+     "maths-money-8",
+     "thinking-n5"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "Let time work"
+      },
+      "line": {
+       "en": "Early beats big"
+      },
+      "cards": [
+       "maths-compounding-7",
+       "economics-compound-interest-2",
+       "economics-anchoring-5"
+      ]
+     },
+     {
+      "title": {
+       "en": "Smell a bad promise"
+      },
+      "line": {
+       "en": "Too steady, too good"
+      },
+      "cards": [
+       "economics-get-rich-quick-2",
+       "maths-st-petersburg",
+       "life-risk-taking-3"
+      ]
+     },
+     {
+      "title": {
+       "en": "See the whole machine"
+      },
+      "line": {
+       "en": "Why one push moves it all"
+      },
+      "cards": [
+       "economics-bank-runs-1",
+       "economics-tariffs-1",
+       "economics-unintended-effects-2"
+      ]
+     }
+    ],
+    "after": [
+     "economics-averages-that-mislead-3",
+     "economics-get-rich-quick-1",
+     "economics-too-good-to-be-true-3",
+     "economics-who-pays-1",
+     "economics-automation-1"
+    ],
+    "art": {
+     "w": 190,
+     "h": 150,
+     "paths": [
+      {
+       "d": "M17 116h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M25 76h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M17 36h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
+       "fill": "ink"
+      },
+      {
+       "d": "M90 100a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z",
+       "fill": "#FFFFFF"
+      },
+      {
+       "d": "M161.3 109.3Q161 111.7 159.7 114.1Q158.5 116.5 156.4 118.5Q154.2 120.6 151.1 121.8Q148.1 123 144 123Q137.6 123 132.9 120.1Q128.3 117.1 125.7 111.8Q123.2 106.5 123.2 99.3Q123.2 92.2 126 86.7Q128.9 81.1 134.2 78Q139.5 74.8 146.9 74.8Q149.6 74.8 151.9 75.4Q154.2 76 156 76.8Q157.9 77.7 159.1 78.7Q160 79.2 160.5 79.9Q160.9 80.5 160.6 81.3L158.8 88.3Q158.6 89 158.3 89.5Q158 89.9 157.4 89.9Q156.6 89.9 156.3 89.5Q155.9 89.1 155.7 88.3Q155.5 84.7 154.4 82.3Q153.3 79.9 151.3 78.7Q149.4 77.5 146.8 77.5Q144.3 77.5 142.1 78.8Q140 80.2 138.4 82.8Q136.9 85.5 136 89.4Q135.1 93.3 135.1 98.3Q135.1 105.1 136.6 109.5Q138.1 113.9 140.9 116.1Q143.6 118.3 147.4 118.3Q151.2 118.3 153.9 116Q156.7 113.7 158.2 109.8Q158.6 109 158.9 108.6Q159.2 108.1 159.4 107.9Q159.7 107.7 160.1 107.7Q160.7 107.7 161.1 108.1Q161.4 108.5 161.3 109.3ZM118.2 95.5Q118.2 95.1 118.5 94.8Q118.8 94.5 119.2 94.5H153Q153.5 94.5 153.8 94.8Q154.1 95.1 154.1 95.5Q154.1 96.5 153 96.5H119.2Q118.2 96.5 118.2 95.5ZM118.3 102.4Q118.3 102 118.6 101.7Q118.9 101.5 119.3 101.5H151Q151.6 101.5 151.9 101.7Q152.2 102 152.2 102.4Q152.2 103.4 151 103.4H119.3Q118.3 103.4 118.3 102.4Z",
+       "fill": "#10100C"
+      }
+     ]
+    }
+   },
+   {
+    "id": "sky",
+    "topic": "space",
+    "color": "#6E3AFF",
+    "title": {
+     "en": "Explain the sky to anyone"
+    },
+    "can": {
+     "en": "You can answer what children ask at night."
+    },
+    "done": {
+     "en": "You can explain the sky now."
+    },
+    "doneLine": {
+     "en": "Next clear night, someone will ask. You’ll have an answer."
+    },
+    "before": [
+     "space-distances-2",
+     "space-light-years-1",
+     "space-tides-1",
+     "space-spinoffs-1"
+    ],
+    "steps": [
+     {
+      "title": {
+       "en": "Get the sizes right"
+      },
+      "line": {
+       "en": "Everything is further apart"
+      },
+      "cards": [
+       "space-sizes-1",
+       "space-sizes-2",
+       "space-distances-3"
+      ]
+     },
+     {
+      "title": {
+       "en": "Follow the light"
+      },
+      "line": {
+       "en": "You are looking at the past"
+      },
+      "cards": [
+       "space-looking-back-in-time-1",
+       "space-red-moon-eclipse",
+       "space-colours-of-stars-2"
+      ]
+     },
+     {
+      "title": {
+       "en": "Feel the pull"
+      },
+      "line": {
+       "en": "What the Sun and Moon do to us"
+      },
+      "cards": [
+       "space-nearest-day",
+       "space-gravity-delay",
+       "space-elastic-resistance"
+      ]
+     }
+    ],
+    "after": [
+     "space-myths-about-them-1",
+     "space-asteroid-risk-2",
+     "space-astrology-or-astronomy-1",
+     "space-astrology-or-astronomy-2",
+     "space-landing-sites-3",
+     "space-fermi-paradox-2"
+    ],
+    "art": {
+     "w": 180,
+     "h": 160,
+     "paths": [
+      {
+       "d": "M110 8A80 80 0 1 0 172 118A66 66 0 1 1 110 8Z",
+       "fill": "#FFFFFF"
+      },
+      {
+       "d": "M138 34l6 17 17 6-17 6-6 17-6-17-17-6 17-6Z",
+       "fill": "#FFE600"
+      }
+     ]
+    }
+   }
+  ]
+ }
 }
 ''';

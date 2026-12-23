@@ -9868,4 +9868,65 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get sixthMoreLine =>
       'Keşfet’te yeni kartlar, oyunlar ve kitaplar seni bekliyor.';
+
+  @override
+  String get goalsTitle => 'Yollar';
+
+  @override
+  String get goalsLine => 'Her birinde tek hedef, adım adım.';
+
+  @override
+  String goalStep(int n) {
+    return 'Adım $n';
+  }
+
+  @override
+  String get goalFirst => 'Şu an neredesin?';
+
+  @override
+  String get goalFirstLine => 'Başlamadan önce üç soru';
+
+  @override
+  String get goalProve => 'Kanıtla';
+
+  @override
+  String get goalProveLine => 'Yeni sorular, yardım yok';
+
+  @override
+  String get goalStart => 'Başla';
+
+  @override
+  String get goalGoOn => 'Devam et';
+
+  @override
+  String get goalUnlock => 'Tüm yolların kilidini aç';
+
+  @override
+  String get goalFreeLine => 'İlk yolun ücretsiz.';
+
+  @override
+  String goalScore(int n, int m) {
+    return '$n/$m';
+  }
+
+  @override
+  String get goalBefore => 'Önce';
+
+  @override
+  String get goalNow => 'Şimdi';
+
+  @override
+  String get goalNotYet => 'Henüz değil.';
+
+  @override
+  String get goalNotYetLine => 'Adımları tekrar et, sonra yeni soruları dene.';
+
+  @override
+  String get goalAgain => 'Tekrar et';
+
+  @override
+  String get goalNext => 'Sonraki hedefi seç';
+
+  @override
+  String get goalReached => 'Hedefe ulaşıldı';
 }

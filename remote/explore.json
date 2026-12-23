@@ -3,7 +3,10 @@
   "dailyThemes": true,
   "themes": {
     "_": "Per themed row (stories, debates, did-you-know, origins, true-false, practical, sharpest, what-if, series, unmask, how-sure, sixty, surprise, numbers): title, subtitle, source (ids and/or query), size (s, m, l), style (accent, tint), off, and dates [{from, until, ...}] for some days only. Given to the row wherever it stands, the document's own or the day's rota. Empty: every row as the app has it. docs/explore/core.md, \"Themed rows from the server\".",
-    "unmask": {
+    "how-sure": {"off": true},
+  "sixty": {"off": true},
+  "true-false": {"off": true},
+  "unmask": {
       "off": true
     }
   },
@@ -96,39 +99,16 @@
       }
     },
     {
+      "id": "goals",
+      "block": "goals",
+      "subjectPages": true
+    },
+    {
       "id": "learn",
       "block": "learn",
       "books": false,
-      "title": {
-        "en": "Learn",
-        "it": "Impara",
-        "de": "Lernen",
-        "es": "Aprende",
-        "fr": "Apprendre",
-        "pt": "Aprende",
-        "nl": "Leren",
-        "pl": "Ucz się",
-        "ru": "Учиться",
-        "tr": "Öğren",
-        "ja": "学ぶ",
-        "ko": "배우기",
-        "zh": "学习"
-      },
-      "subtitle": {
-        "en": "From ten minutes to an hour: pick by the time you have.",
-        "it": "Da dieci minuti a un’ora: scegli in base al tempo che hai.",
-        "de": "Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.",
-        "es": "De diez minutos a una hora: elige según el tiempo que tengas.",
-        "fr": "De dix minutes à une heure : choisis selon le temps que tu as.",
-        "pt": "De dez minutos a uma hora: escolhe conforme o tempo que tens.",
-        "nl": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
-        "pl": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
-        "ru": "От десяти минут до часа: выбирай по свободному времени.",
-        "tr": "On dakikadan bir saate: vaktine göre seç.",
-        "ja": "10分から1時間まで。使える時間で選ぼう。",
-        "ko": "10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.",
-        "zh": "从十分钟到一小时：按你有的时间来选。"
-      }
+      "title": {"en": "Courses", "it": "Corsi", "de": "Kurse", "es": "Cursos", "fr": "Cours", "pt": "Cursos", "nl": "Cursussen", "pl": "Kursy", "ru": "Курсы", "tr": "Kurslar", "ja": "コース", "ko": "코스", "zh": "课程"},
+      "subtitle": {"en": "One theme in ten cards, in every subject.", "it": "Un tema in dieci carte, per ogni materia.", "de": "Ein Thema in zehn Karten, in jedem Fach.", "es": "Un tema en diez cartas, en cada materia.", "fr": "Un thème en dix cartes, dans chaque matière.", "pt": "Um tema em dez cartas, em cada matéria.", "nl": "Eén thema in tien kaarten, in elk vak.", "pl": "Jeden temat w dziesięciu kartach, z każdej dziedziny.", "ru": "Одна тема в десяти карточках, по каждому предмету.", "tr": "On kartta tek bir konu, her alandan.", "ja": "ひとつのテーマを10枚で。どの分野にも。", "ko": "하나의 주제를 카드 열 장으로, 모든 분야에서.", "zh": "十张卡片讲一个主题，覆盖每个学科。"}
     },
     {
       "id": "skills",
@@ -429,53 +409,6 @@
                   "android"
                 ]
               }
-            ]
-          }
-        ]
-      }
-    },
-    {
-      "id": "quick-games",
-      "block": "quick-games",
-      "title": {
-        "en": "Challenges",
-        "it": "Sfide",
-        "de": "Herausforderungen",
-        "es": "Desafíos",
-        "fr": "Défis",
-        "ja": "チャレンジ",
-        "ko": "챌린지",
-        "nl": "Uitdagingen",
-        "pl": "Wyzwania",
-        "pt": "Desafios",
-        "ru": "Испытания",
-        "tr": "Meydan okumalar",
-        "zh": "挑战"
-      },
-      "subtitle": {
-        "en": "Short exercises in judgement and estimation, a few minutes each.",
-        "it": "Brevi esercizi di giudizio e di stima, pochi minuti ciascuno.",
-        "de": "Kurze Übungen in Urteilskraft und Schätzung, je ein paar Minuten.",
-        "es": "Ejercicios breves de juicio y estimación, de unos minutos cada uno.",
-        "fr": "De courts exercices de jugement et d'estimation, de quelques minutes chacun.",
-        "ja": "判断と見積もりの短い練習。どれも数分で終わります。",
-        "ko": "판단과 추정을 위한 짧은 연습, 하나에 몇 분이면 됩니다.",
-        "nl": "Korte oefeningen in oordeel en schatting, elk een paar minuten.",
-        "pl": "Krótkie ćwiczenia z oceniania i szacowania, po kilka minut każde.",
-        "pt": "Exercícios breves de juízo e estimativa, de poucos minutos cada.",
-        "ru": "Короткие упражнения на суждение и оценку, по несколько минут каждое.",
-        "tr": "Muhakeme ve tahmin üzerine kısa alıştırmalar, her biri birkaç dakika.",
-        "zh": "关于判断与估算的简短练习，每个只需几分钟。"
-      },
-      "audience": {
-        "any": [
-          {
-            "minBuild": 55
-          },
-          {
-            "platforms": [
-              "web",
-              "android"
             ]
           }
         ]
@@ -981,39 +914,6 @@
       }
     },
     {
-      "id": "unmask",
-      "block": "unmask",
-      "audience": {
-        "all": [
-          {
-            "platforms": [
-              "ios"
-            ]
-          },
-          {
-            "maxBuild": 54
-          }
-        ]
-      }
-    },
-    {
-      "id": "how-sure",
-      "block": "how-sure",
-      "gap": 28,
-      "audience": {
-        "all": [
-          {
-            "platforms": [
-              "ios"
-            ]
-          },
-          {
-            "maxBuild": 54
-          }
-        ]
-      }
-    },
-    {
       "id": "what-if",
       "block": "what-if",
       "audience": {
@@ -1032,22 +932,6 @@
     {
       "id": "series",
       "block": "series",
-      "audience": {
-        "all": [
-          {
-            "platforms": [
-              "ios"
-            ]
-          },
-          {
-            "maxBuild": 54
-          }
-        ]
-      }
-    },
-    {
-      "id": "sixty",
-      "block": "sixty",
       "audience": {
         "all": [
           {

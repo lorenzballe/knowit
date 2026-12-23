@@ -10,6 +10,7 @@ import 'package:intl/date_symbols.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../goals/goal_progress.dart';
 import '../courses/course_catalog.dart';
 import '../analytics.dart';
 import '../data/card_pages.dart';
@@ -5594,6 +5595,7 @@ class AppState extends ChangeNotifier {
     judgements = [];
     readingLog = [];
     pathsOpened = [];
+    unawaited(GoalProgress.instance.forget());
     journeySeen = {};
     journeySeenOn = null;
     journeyClear = null;
