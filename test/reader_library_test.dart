@@ -41,27 +41,51 @@ void main() {
     expect(booksOnShelf(app, BookShelf.myList), isEmpty);
   });
 
-  testWidgets('the library shows only the shelves with books, and opens one', (
-    tester,
-  ) async {
+  testWidgets('one list, a book under another, and the shelves as filters '
+      'over it', (tester) async {
     await _size(tester);
-    final AppState app = await readyApp({'knowit.savedIds': ['x', 'y']});
-    final CardBook c = booksOf(PillBank.live, today: app.today)[2];
-    await app.toggleBookList(c.id);
+    final AppState app = await readyApp({
+      'knowit.savedIds': ['x', 'y'],
+    });
+    final List<CardBook> all = booksOf(PillBank.live, today: app.today);
+    final CardBook reading = all[0], done = all[1], a = all[2], b = all[3];
+    app.seenIds = {reading.cards.first.id, for (final p in done.cards) p.id};
+    await app.toggleBookList(a.id);
+    await app.toggleBookList(b.id);
     await tester.pumpWidget(_frame(ReaderLibraryScreen(app: app)));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('library-myList')), findsOneWidget);
-    expect(find.byKey(const ValueKey('library-started')), findsNothing);
-    expect(find.byKey(const ValueKey('library-finished')), findsNothing);
-    expect(find.textContaining('Saved', findRichText: true), findsOneWidget);
-    expect(find.byKey(const ValueKey('library-reading')), findsNothing);
+    Finder row(CardBook x) => find.byKey(ValueKey('library-book-${x.id}'));
+    // Every book: the one being read on top, once, the rest under it.
+    expect(find.byKey(const ValueKey('library-reading')), findsOneWidget);
+    expect(row(reading), findsNothing);
+    expect(row(done), findsOneWidget);
+    expect(
+      tester.getTopLeft(row(a)).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(row(b)).dy),
+    );
+    expect(tester.getTopLeft(row(a)).dx, tester.getTopLeft(row(b)).dx);
     // Books only: saved and liked cards live on Profile.
     expect(find.byKey(const ValueKey('library-saved-cards')), findsNothing);
-    expect(find.byKey(const ValueKey('library-liked-cards')), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('library-myList')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('library-grid')), findsOneWidget);
-    expect(find.text(c.book.title), findsOneWidget);
+
+    Future<void> pick(String shelf) async {
+      final Finder chip = find.byKey(ValueKey('library-$shelf'));
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+    }
+
+    await pick('finished');
+    expect(row(done), findsOneWidget);
+    expect(row(a), findsNothing);
+    expect(find.byKey(const ValueKey('library-reading')), findsNothing);
+    await pick('myList');
+    expect(row(a), findsOneWidget);
+    expect(row(done), findsNothing);
+    await pick('started');
+    expect(row(reading), findsOneWidget);
+    expect(row(a), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('an empty shelf says so in a line and leads to the books', (
@@ -70,10 +94,13 @@ void main() {
     await _size(tester);
     final AppState app = await readyApp();
     await tester.pumpWidget(
-      _frame(BookShelfScreen(app: app, shelf: BookShelf.finished)),
+      _frame(ReaderLibraryScreen(app: app, shelf: BookShelf.finished)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Books you read to the end show up here.'), findsOneWidget);
+    expect(
+      find.text('Books you read to the end show up here.'),
+      findsOneWidget,
+    );
     await tester.tap(find.byKey(const ValueKey('library-browse')));
     await tester.pumpAndSettle();
     expect(find.byType(LibraryScreen), findsOneWidget);

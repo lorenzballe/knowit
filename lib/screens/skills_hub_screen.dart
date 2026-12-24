@@ -937,7 +937,6 @@ class _SkillScreenState extends State<SkillScreen> {
             mergeSort(parts, compare: (a, b) => a.$1.compareTo(b.$1));
             return _pinned(
               context,
-              title: head ? null : _SkillMark(skill: skill),
               edgeAtRest: false,
               (context, top) => Stack(
                 fit: StackFit.expand,
@@ -978,19 +977,31 @@ class _SkillScreenState extends State<SkillScreen> {
                     ),
                   ),
                   ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      0,
-                      head ? 0 : top + 8,
-                      0,
-                      safe.bottom + 40,
-                    ),
+                    padding: EdgeInsets.fromLTRB(0, 0, 0, safe.bottom + 40),
                     children: _inset([
                       if (head)
                         _Bleed(
                           _SkillHead(standing: s, top: top, stands: !record),
                         )
-                      else
+                      else ...[
+                        // Level with the way back at rest, and gone with the
+                        // page as it moves: only the way back stays (owner,
+                        // 24 December 2026).
+                        SizedBox(
+                          height: top + 8,
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              top: top - BackHeaderPage.height,
+                              bottom: 8,
+                            ),
+                            child: OverflowBox(
+                              maxHeight: double.infinity,
+                              child: _SkillMark(skill: skill),
+                            ),
+                          ),
+                        ),
                         _SkillName(skill: skill),
+                      ],
                       SizedBox(height: head ? 28 : 24),
                       if (record) ...[
                         if (library) const SizedBox(height: 24),
@@ -1071,20 +1082,16 @@ class _SkillMark extends StatelessWidget {
   final Skill skill;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    // As wide as the way back on the other side, so it stands in the middle.
-    padding: const EdgeInsetsDirectional.only(end: 52),
-    child: Center(
-      child: CustomPaint(
-        size: Size.square(SkillScreen.kMarkWide.value.toDouble()),
-        painter: SkillGlyph(
-          skill,
-          // On its own colour it is drawn in the page's ink.
-          SkillScreen.kLight.value > 0
-              ? context.p.ink
-              : skill.mark(context.p.isDark),
-          weight: SkillScreen.kMarkLine.value / 100,
-        ),
+  Widget build(BuildContext context) => Center(
+    child: CustomPaint(
+      size: Size.square(SkillScreen.kMarkWide.value.toDouble()),
+      painter: SkillGlyph(
+        skill,
+        // On its own colour it is drawn in the page's ink.
+        SkillScreen.kLight.value > 0
+            ? context.p.ink
+            : skill.mark(context.p.isDark),
+        weight: SkillScreen.kMarkLine.value / 100,
       ),
     ),
   );

@@ -42,6 +42,8 @@ import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
+import 'package:astuto/screens/reader_library_screen.dart'
+    show ReaderLibraryScreen;
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
@@ -168,7 +170,12 @@ final List<Object> _declared = [
   ThemeDayBlock.kCount,
   ThemeDayBlock.kSize,
   BetButton.kLetters,
+  ReaderLibraryScreen.kCover,
   BetButton.kExplain,
+  BetButton.kTile,
+  BetButton.kAnswer,
+  BetButton.kQuestion,
+  BetButton.kWords,
   ChallengeScreen.kEndColour,
   ChallengeScreen.kConfettiFrom,
   NewsField.kPictures,

@@ -917,6 +917,35 @@ class BetButton extends StatelessWidget {
     max: 1,
   );
 
+  /// The day's challenge, in points: how tall an answer stands, how large
+  /// its words and the question's are set at most, and the words of its
+  /// button (`three.tile`, `three.answer`, `three.question`,
+  /// `three.button`).
+  static const RemoteNumber kTile = RemoteNumber(
+    'three.tile',
+    fallback: 56,
+    min: 46,
+    max: 72,
+  );
+  static const RemoteNumber kAnswer = RemoteNumber(
+    'three.answer',
+    fallback: 16,
+    min: 14,
+    max: 20,
+  );
+  static const RemoteNumber kQuestion = RemoteNumber(
+    'three.question',
+    fallback: 30,
+    min: 22,
+    max: 40,
+  );
+  static const RemoteNumber kWords = RemoteNumber(
+    'three.button',
+    fallback: 17,
+    min: 13,
+    max: 20,
+  );
+
   @override
   Widget build(BuildContext context) {
     // Taller at a large text size, never cut: the label is the button.
@@ -930,6 +959,8 @@ class BetButton extends StatelessWidget {
       foreground: quiet ? ink.ink.withValues(alpha: 0.55) : ink.onInk,
       height: h,
       expand: expand,
+      // A button the width of its card is read as one, not as a chip.
+      size: expand && height >= 48 ? kWords.value.toDouble() : 12.5,
       padding: const EdgeInsets.symmetric(horizontal: 18),
       onTap: onTap,
     );

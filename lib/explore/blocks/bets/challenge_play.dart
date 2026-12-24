@@ -236,7 +236,7 @@ class FiveIntro extends StatelessWidget {
 /// little less, tall most of the screen, hero all of it.
 double fiveCardHeight(BuildContext context) {
   final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
-  final double standard = 490 + (s - 1) * 200;
+  final double standard = 490 + (s - 1) * 340;
   final SlotHeight height =
       SlotScope.maybeOf(context)?.height ?? SlotHeight.standard;
   return switch (height) {

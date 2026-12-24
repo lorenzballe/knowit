@@ -46,7 +46,9 @@ import '../../../sync/daily_crowd.dart';
 import '../../../sync/served.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
+import '../../../widgets/balanced_text.dart';
 import '../../../widgets/crowd_panel.dart';
+import '../../../widgets/fit_text.dart' as whole;
 import '../../../widgets/sheet_actions.dart';
 import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
@@ -654,7 +656,7 @@ class _DailyStep extends StatelessWidget {
     final double scale = MediaQuery.textScalerOf(context)
         .scale(1)
         .clamp(1.0, 1.3);
-    final double? tile = bare ? 46 * scale : null;
+    final double? tile = bare ? BetButton.kTile.value * scale : null;
     final Widget game0 = share != null
         ? _ShareGame(
             pill: pill,
@@ -965,7 +967,8 @@ class _DailyStep extends StatelessWidget {
           );
           // The least the page needs: below it, the page scrolls rather
           // than squeeze.
-          final double least = question + 170 * scale + 150;
+          final double least =
+              72 + 68 + (3 * BetButton.kTile.value + 104) * scale;
           final double height = math.max(box.maxHeight, least);
           Widget? came;
           // The why waits for the end, where "See the why" tells each card in
@@ -974,7 +977,11 @@ class _DailyStep extends StatelessWidget {
           final bool explains = BetButton.kExplain.value == 1;
           Widget? verdict;
           if (laid) {
-            final String said = switch (pill.challenge) {
+            final int points = dailyPoints(pill, bet!.said);
+            // The right answer is lit and ticked right under it: said again
+            // here it took three lines from the question and the answers
+            // (owner, 24 December 2026). A screen reader still hears it.
+            final String whole = switch (pill.challenge) {
               PickOne(:final correctOption) =>
                 bet!.right
                     ? l.dailyPickRight(l.quoted(correctOption))
@@ -983,6 +990,9 @@ class _DailyStep extends StatelessWidget {
                 '${l.betsItIs(n.percent(answerOf(pill)?.value ?? 0))} '
                     '${l.threeYouSaid(n.percent(double.tryParse(bet!.said) ?? 0))}',
             };
+            final String said = pill.challenge is PickOne && !explains
+                ? (bet!.right ? l.verdictRight : l.verdictWrong)
+                : whole;
             verdict = Row(
               crossAxisAlignment: explains
                   ? CrossAxisAlignment.start
@@ -994,10 +1004,13 @@ class _DailyStep extends StatelessWidget {
                     child: Text(
                       said,
                       key: ValueKey('three-said-${pill.id}'),
+                      semanticsLabel: whole,
                       maxLines: explains ? 2 : 3,
                       overflow: TextOverflow.ellipsis,
                       style: AppText.display(
-                        size: explains ? 15.5 : 17.5,
+                        size: explains
+                            ? 15.5
+                            : (pill.challenge is PickOne ? 20 : 17.5),
                         weight: FontWeight.w600,
                         height: 1.25,
                         spacing: -0.3,
@@ -1006,33 +1019,35 @@ class _DailyStep extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 10),
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: betMotion(context, 420),
-                  curve: Curves.easeOutBack,
-                  builder: (context, v, child) =>
-                      Transform.scale(scale: 0.7 + 0.3 * v, child: child),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: ink.ink,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      l.threePoints(dailyPoints(pill, bet!.said)),
-                      key: ValueKey('three-points-${pill.id}'),
-                      style: AppText.body(
-                        size: 14,
-                        weight: FontWeight.w800,
-                        color: ink.onInk,
+                // Points are shown when there are some: none is not a prize.
+                if (points > 0) const SizedBox(width: 10),
+                if (points > 0)
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: betMotion(context, 420),
+                    curve: Curves.easeOutBack,
+                    builder: (context, v, child) =>
+                        Transform.scale(scale: 0.7 + 0.3 * v, child: child),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: ink.ink,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        l.threePoints(points),
+                        key: ValueKey('three-points-${pill.id}'),
+                        style: AppText.body(
+                          size: 14,
+                          weight: FontWeight.w800,
+                          color: ink.onInk,
+                        ),
                       ),
                     ),
                   ),
-                ),
               ],
             );
             if (explains) {
@@ -1063,7 +1078,7 @@ class _DailyStep extends StatelessWidget {
           }
           final bool tight = laid && explains;
           Widget words(double max) => Align(
-            alignment: tight ? Alignment.topLeft : const Alignment(-1, -0.2),
+            alignment: Alignment.topLeft,
             heightFactor: tight ? 1 : null,
             child: FitText(
               pill.question,
@@ -1131,7 +1146,7 @@ class _DailyStep extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
                 // Before it is answered, the question takes all the room
                 // the answers leave it, set as large as that room holds;
                 // once answered, a box of one height, the rest for what
@@ -1155,12 +1170,20 @@ class _DailyStep extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(child: words(40)),
-                        if (verdict != null) ...[
-                          const SizedBox(height: 10),
-                          verdict,
-                          const SizedBox(height: 4),
-                        ],
+                        Expanded(
+                          child: words(BetButton.kQuestion.value.toDouble()),
+                        ),
+                        // The verdict's room is kept before there is one, so
+                        // the question never changes size when it comes.
+                        const SizedBox(height: 10),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: 32 * scale),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            heightFactor: 1,
+                            child: verdict,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -1294,8 +1317,59 @@ class _PickGame extends StatelessWidget {
   /// On the challenge's own page: taller targets, each with its letter.
   final bool big;
 
+  /// Whether two short answers (true or false, yes or no) stand side by side.
+  bool _pair(BuildContext context) {
+    final List<String> options = (pill.challenge as PickOne).options;
+    return options.length == 2 &&
+        options.every((o) => o.characters.length <= 12) &&
+        MediaQuery.textScalerOf(context).scale(1) <= 1.3;
+  }
+
+  /// The one size the answers of a question are set at, [width] across: the
+  /// largest at which every one keeps to two lines and breaks no word, so
+  /// no two differ. On a narrow phone at a large text size, three lines
+  /// before words too small to read.
+  double _size(BuildContext context, double width) {
+    final List<String> options = (pill.challenge as PickOne).options;
+    double size = BetButton.kAnswer.value.toDouble();
+    final double room = _pair(context)
+        ? (width - 10) / 2 - _Option.beside - 24
+        : width - _Option.beside;
+    if (!room.isFinite || room <= 0) return size;
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final TextDirection direction = Directionality.of(context);
+    final TextStyle base = DefaultTextStyle.of(context).style;
+    bool fits(int lines) => options.every((o) {
+      // With the page's own text style under it, as it will be drawn.
+      final TextStyle style = base.merge(_Option.words(size, null));
+      final TextPainter tp = TextPainter(
+        text: TextSpan(text: o, style: style),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: lines,
+      )..layout(maxWidth: room);
+      final bool ok = !tp.didExceedMaxLines && tp.height <= tile! - 8;
+      tp.dispose();
+      return ok && whole.FitText.wordsFit(o, style, scaler, direction, room);
+    });
+    while (size > 12 && !fits(2)) {
+      size -= 0.5;
+    }
+    while (size > 8 && !fits(3)) {
+      size -= 0.5;
+    }
+    return size;
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => tile == null
+      ? _answers(context, null)
+      : LayoutBuilder(
+          builder: (context, box) =>
+              _answers(context, _size(context, box.maxWidth)),
+        );
+
+  Widget _answers(BuildContext context, double? size) {
     final l = context.l10n;
     final PickOne pick = pill.challenge as PickOne;
     final bool letters = big && BetButton.kLetters.value == 1;
@@ -1308,6 +1382,7 @@ class _PickGame extends StatelessWidget {
       centred: !letters,
       letter: letters ? String.fromCharCode(65 + i) : null,
       height: tile,
+      size: size,
       state: !laid
           ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
           : i == pick.correct
@@ -1326,9 +1401,7 @@ class _PickGame extends StatelessWidget {
     );
     // Two short answers (true or false, yes or no) side by side: the same
     // targets in half the height, so the day's challenge stays compact.
-    if (pick.options.length == 2 &&
-        pick.options.every((o) => o.characters.length <= 12) &&
-        MediaQuery.textScalerOf(context).scale(1) <= 1.3) {
+    if (_pair(context)) {
       if (tile != null) {
         return SizedBox(
           height: tile,
@@ -1365,6 +1438,7 @@ class _PickGame extends StatelessWidget {
             big: big,
             letter: letters ? String.fromCharCode(65 + i) : null,
             height: tile,
+            size: size,
             state: !laid
                 ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
                 : i == pick.correct
@@ -1402,6 +1476,7 @@ class _Option extends StatelessWidget {
     this.onTap,
     this.letter,
     this.height,
+    this.size,
     this.big = false,
     this.centred = false,
   });
@@ -1419,6 +1494,21 @@ class _Option extends StatelessWidget {
 
   /// A fixed height, the words fitted inside it; null grows with them.
   final double? height;
+
+  /// The size of its words where the height is fixed: the same on every
+  /// answer of the question.
+  final double? size;
+
+  /// What stands either side of the words at a fixed height: the margins
+  /// and the tick's room.
+  static const double beside = 18 + 14 + 8 + 20;
+
+  static TextStyle words(double size, Color? color) => AppText.body(
+    size: size,
+    weight: FontWeight.w600,
+    height: 1.2,
+    color: color,
+  );
 
   /// The option's letter in a round mark at its left, on the challenge's
   /// own page; null on a shelf.
@@ -1459,7 +1549,7 @@ class _Option extends StatelessWidget {
                 ? null
                 : BoxConstraints(minHeight: big ? 60 : 48),
             padding: height != null
-                ? const EdgeInsets.fromLTRB(12, 3, 14, 3)
+                ? const EdgeInsets.fromLTRB(18, 3, 14, 3)
                 : letter != null
                 ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
                 : big
@@ -1478,7 +1568,7 @@ class _Option extends StatelessWidget {
               children: [
                 // As much room as the tick's, so the words stand in the
                 // option's own middle.
-                if (centred) const SizedBox(width: 30),
+                if (centred) SizedBox(width: height == null ? 30 : 24),
                 if (letter case final String mark) ...[
                   AnimatedContainer(
                     duration: motion,
@@ -1504,18 +1594,19 @@ class _Option extends StatelessWidget {
                 ],
                 Expanded(
                   child: height != null
-                      ? FitText(
-                          label,
-                          max: 17,
-                          min: 12,
-                          lines: 2,
-                          align: centred ? TextAlign.center : TextAlign.start,
-                          style: (size) => AppText.body(
-                            size: size,
-                            weight: FontWeight.w600,
-                            height: 1.2,
-                            color: fg,
-                          ),
+                      ? Column(
+                          // As tall as its words, so they stand in the middle.
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            BalancedText(
+                              label,
+                              textAlign: centred
+                                  ? TextAlign.center
+                                  : TextAlign.start,
+                              style: words(size ?? 16, fg),
+                            ),
+                          ],
                         )
                       : Text(
                           label,
@@ -1530,7 +1621,7 @@ class _Option extends StatelessWidget {
                 ),
                 // The tick's room kept from the start, so the words never
                 // rewrap, nor the option grow, once the pick is locked in.
-                const SizedBox(width: 10),
+                const SizedBox(width: 8),
                 SizedBox(
                   width: 20,
                   child: icon == null ? null : Icon(icon, size: 20, color: fg),
