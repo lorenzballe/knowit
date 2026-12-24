@@ -10207,4 +10207,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hardRight => 'ont trouvé';
+
+  @override
+  String get journeySaySure => 'Ton assurance annoncée';
+
+  @override
+  String get journeyAreRight => 'Tes bonnes réponses';
 }

@@ -10801,4 +10801,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get hardRight => 'trafnych odpowiedzi';
+
+  @override
+  String get journeySaySure => 'Pewność, którą podajesz';
+
+  @override
+  String get journeyAreRight => 'Jak często masz rację';
 }

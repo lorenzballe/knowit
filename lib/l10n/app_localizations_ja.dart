@@ -9643,4 +9643,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hardRight => 'が正解';
+
+  @override
+  String get journeySaySure => '答えたときの自信';
+
+  @override
+  String get journeyAreRight => '実際の正答率';
 }

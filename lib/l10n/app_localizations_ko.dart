@@ -9686,4 +9686,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hardRight => '정답률';
+
+  @override
+  String get journeySaySure => '답할 때의 확신';
+
+  @override
+  String get journeyAreRight => '실제 정답률';
 }

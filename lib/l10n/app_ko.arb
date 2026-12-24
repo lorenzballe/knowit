@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, other{책 {n}권}}",
   "hardTitle": "대부분이 틀려요",
   "hardLine": "당신은요?",
-  "hardRight": "정답률"
+  "hardRight": "정답률",
+  "journeySaySure": "답할 때의 확신",
+  "journeyAreRight": "실제 정답률"
 }

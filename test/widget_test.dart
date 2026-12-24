@@ -34,6 +34,7 @@ import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/screens/intro_more_scenes.dart';
 import 'package:astuto/screens/intro_screen.dart';
+import 'package:astuto/screens/levels_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/mix_screen.dart';
@@ -3533,8 +3534,11 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('journey-week')));
       await _settle(tester);
-      expect(find.text('Your week'), findsOneWidget);
-      expect(find.text('WHERE THIS IS GOING'), findsOneWidget);
+      // The days and the story open one page: the levels, from the first to
+      // the last, with the one the reader is on.
+      expect(find.byType(LevelsScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('level-curiosity')), findsOneWidget);
+      expect(find.text('YOU ARE HERE'), findsOneWidget);
       await tester.tap(find.byType(BackCircle));
       await _settle(tester);
       await tester.scrollUntilVisible(
@@ -3543,17 +3547,12 @@ void main() {
         scrollable: list,
       );
       await _settle(tester);
-
-      // The path of milestones is one tap under the story.
       await tester.tap(find.byKey(const ValueKey('journey-story')));
       await _settle(tester);
-      expect(find.byKey(const ValueKey('stop-day_one')), findsOneWidget);
-      expect(find.text('YOU ARE HERE'), findsOneWidget);
-      expect(find.byKey(const ValueKey('stop-sharp')), findsOneWidget);
-      expect(find.text('15 more cards to read → Reading'), findsOneWidget);
+      expect(find.byType(LevelsScreen), findsOneWidget);
     });
 
-    testWidgets('a rung climbed today gets today on the path', (tester) async {
+    testWidgets('a rung climbed today is kept with its day', (tester) async {
       // Every chapter: the few it keeps today have tests of their own.
       JourneyScreen.debugWhole = true;
       addTearDown(() => JourneyScreen.debugWhole = false);
@@ -3586,11 +3585,6 @@ void main() {
       // The story says the milestone reached today.
       expect(find.textContaining('Reading'), findsWidgets);
 
-      await tester.tap(find.byKey(const ValueKey('journey-story')));
-      await _settle(tester);
-      expect(find.byKey(const ValueKey('stop-reading')), findsOneWidget);
-      expect(find.text('YOU ARE HERE'), findsOneWidget);
-      expect(find.textContaining('Reached'), findsOneWidget);
       final prefs = await SharedPreferences.getInstance();
       final dates = jsonDecode(prefs.getString('knowit.rungDates')!) as Map;
       expect(dates['reading'], dateKey(DateTime.now()));

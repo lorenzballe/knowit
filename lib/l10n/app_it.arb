@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, =1{1 libro} other{{n} libri}}",
   "hardTitle": "La maggior parte sbaglia",
   "hardLine": "E tu?",
-  "hardRight": "ha risposto giusto"
+  "hardRight": "ha risposto giusto",
+  "journeySaySure": "La sicurezza che dichiari",
+  "journeyAreRight": "Quanto spesso hai ragione"
 }

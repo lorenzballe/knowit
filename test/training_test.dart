@@ -1,7 +1,7 @@
 // The reader's training (lib/widgets/training.dart): their Astute score and
 // the skills they picked with their score in each, first in Your journey —
-// the one number large, the skills tight under it and the others two to a
-// row below — and as a box on the profile. Nothing rises over the finished
+// the one number large, the skills tight under it and the rest behind See
+// all — and as a box on the profile. Nothing rises over the finished
 // day any more: the scores count up in the journey (test/journey_test.dart).
 //
 //   flutter test test/training_test.dart
@@ -189,8 +189,8 @@ void main() {
 
   group('in Your journey', () {
     testWidgets('the Astute score at the head, large; each skill picked '
-        'under it, tight, with its score and its week, or how it starts; the '
-        'others two to a row with theirs; Edit opens What to learn', (
+        'under it, tight, with its score and its week, or how it starts; '
+        'three in all, the rest behind See all; Edit opens What to learn', (
       tester,
     ) async {
       await phone(tester, const Size(390, 1400));
@@ -240,17 +240,17 @@ void main() {
       expect(inRow('numbers', l.scoreStart), findsOneWidget);
       // Nobody starts high: a skill no answer has moved is at nothing.
       expect(inRow('numbers', _n(0)), findsOneWidget);
-      for (final Skill s in Skill.values) {
-        final bool picked = s == Skill.money || s == Skill.numbers;
-        expect(
-          find.byKey(ValueKey('training-other-${s.name}')),
-          picked ? findsNothing : findsOneWidget,
-          reason: s.name,
-        );
-      }
+      // Three stand under the score: the two picked and the one of the others
+      // with the highest score. The rest are behind See all.
+      final Finder rows = find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('training-row-'),
+      );
+      expect(rows, findsNWidgets(TrainingChapter.kSkills.value));
+      expect(find.byKey(const ValueKey('training-all')), findsOneWidget);
       // The one number stays large; the skills are a size and more under
-      // it, a row each no taller than its badge and two lines; the others
-      // sit two to a row.
+      // it, a row each no taller than its badge and two lines.
       double sizeOf(Finder text) => tester.widget<Text>(text).style!.fontSize!;
       final double big = sizeOf(
         find.descendant(
@@ -263,14 +263,6 @@ void main() {
         tester.getSize(find.byKey(const ValueKey('training-row-money'))).height,
         lessThan(48),
       );
-      final Offset a = tester.getTopLeft(
-        find.byKey(const ValueKey('training-other-critical')),
-      );
-      final Offset b = tester.getTopLeft(
-        find.byKey(const ValueKey('training-other-decisions')),
-      );
-      expect(b.dy, a.dy, reason: 'two to a row');
-      expect(b.dx, greaterThan(a.dx));
       // The chapter ends there: the strong point and the blind spot are on
       // each skill's record.
       expect(

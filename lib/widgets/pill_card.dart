@@ -16,6 +16,7 @@ import '../models/pill.dart';
 import '../models/place.dart';
 import '../state/personal_answers.dart';
 import '../sync/crowd.dart';
+import '../remote/knobs.dart';
 import '../theme.dart';
 import 'card_edge.dart';
 import 'crowd_panel.dart';
@@ -40,6 +41,14 @@ import 'web/web_card_page.dart';
 /// Full-bleed, one-colour-per-topic card — the "card is the screen" look,
 /// carrying the line to keep and a source once flipped.
 class PillCard extends StatelessWidget {
+  /// The air between the subject's name and the question, in points.
+  static const RemoteNumber kTitleGap = RemoteNumber(
+    'cards.titleGap',
+    fallback: 14,
+    min: 0,
+    max: 40,
+  );
+
   final Pill pill;
 
   /// Where this card sits in the set, or null when something else on screen
@@ -599,6 +608,11 @@ class PillCard extends StatelessWidget {
               ink: pill.ink,
               onTap: onNote,
             ),
+          // Air between the subject's name and a long question, which fills
+          // its room to the top (a card with a scene leaves its own).
+          if (!flipped &&
+              !(pill.challenge is NoChallenge && pill.scene != null))
+            SizedBox(height: kTitleGap.value.toDouble()),
           Expanded(
             child: flipped
                 ? _BackFace(

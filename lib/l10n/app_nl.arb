@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, =1{1 boek} other{{n} boeken}}",
   "hardTitle": "De meesten hebben dit fout",
   "hardLine": "En jij?",
-  "hardRight": "had het goed"
+  "hardRight": "had het goed",
+  "journeySaySure": "Hoe zeker je zegt te zijn",
+  "journeyAreRight": "Hoe vaak je gelijk hebt"
 }

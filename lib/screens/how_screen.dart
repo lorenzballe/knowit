@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../theme.dart';
+import '../widgets/colour_panel.dart';
+import '../widgets/how_scenes.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 
 /// The disclosure screen — says up front that the cards are model-written,
-/// and how one reaches the reader.
+/// and how one reaches the reader: four panels of full colour, each a flat
+/// scene (lib/widgets/how_scenes.dart) over what it says.
 ///
 /// Every line here is a claim about how the app works, so each has to stay
 /// true, and says no more than is: the cards are written ahead into a bank,
@@ -28,10 +31,30 @@ class HowScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final steps = [
-      (n: '01', title: l.howStep1Title, sub: l.howStep1Line),
-      (n: '02', title: l.howStep2Title, sub: l.howStep2Line),
-      (n: '03', title: l.howStep3Title, sub: l.howStep3Line),
-      (n: '04', title: l.howStep4Title, sub: l.howStep4Line),
+      (
+        scene: HowScene.written,
+        colour: const Color(0xFF6E3AFF),
+        title: l.howStep1Title,
+        sub: l.howStep1Line,
+      ),
+      (
+        scene: HowScene.checked,
+        colour: const Color(0xFF00875F),
+        title: l.howStep2Title,
+        sub: l.howStep2Line,
+      ),
+      (
+        scene: HowScene.dealt,
+        colour: const Color(0xFFE2501C),
+        title: l.howStep3Title,
+        sub: l.howStep3Line,
+      ),
+      (
+        scene: HowScene.readers,
+        colour: const Color(0xFFD81F68),
+        title: l.howStep4Title,
+        sub: l.howStep4Line,
+      ),
     ];
     return ScreenView(
       name: 'how',
@@ -44,7 +67,7 @@ class HowScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: BackHeaderPage(
-                  side: 22,
+                  side: 20,
                   header: Align(
                     alignment: Alignment.centerLeft,
                     child: BackCircle(
@@ -52,130 +75,112 @@ class HowScreen extends StatelessWidget {
                     ),
                   ),
                   builder: (context, top) => ListView(
-                    padding: EdgeInsets.fromLTRB(22, top + 22, 22, 24),
+                    padding: EdgeInsets.fromLTRB(16, top + 20, 16, 28),
                     children: [
-                      Text(
-                        l.howTitle,
-                        style: AppText.display(
-                          size: 31,
-                          weight: FontWeight.w700,
-                          height: 1.07,
-                          spacing: -1.2,
-                          color: context.p.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        l.howIntro,
-                        style: AppText.body(
-                          size: 14.5,
-                          height: 1.5,
-                          color: context.p.inkMuted,
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      for (final s in steps)
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: 17),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(color: context.p.line),
-                            ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Text(
+                          l.howTitle,
+                          style: AppText.display(
+                            size: 36,
+                            weight: FontWeight.w600,
+                            height: 1.08,
+                            spacing: -1.2,
+                            color: context.p.ink,
                           ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Text(
+                          l.howIntro,
+                          style: AppText.body(
+                            size: 17,
+                            height: 1.45,
+                            color: context.p.ink.withValues(alpha: .7),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 28),
+                      for (final s in steps) ...[
+                        ColourPanel(
+                          colour: s.colour,
+                          radius: 30,
+                          light: const Alignment(0, -.62),
+                          reach: .78,
+                          padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              HowScenePicture(s.scene),
+                              const SizedBox(height: 24),
                               Text(
-                                s.n,
-                                style: AppText.label(
-                                  size: 11,
-                                  height: 1.5,
-                                  color: context.p.link,
+                                s.title,
+                                style: AppText.display(
+                                  size: 28,
+                                  weight: FontWeight.w600,
+                                  height: 1.1,
+                                  spacing: -.7,
+                                  color: Colors.white,
                                 ),
                               ),
-                              const SizedBox(width: 15),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      s.title,
-                                      style: AppText.body(
-                                        size: 15,
-                                        weight: FontWeight.w600,
-                                        height: 1.3,
-                                        color: context.p.ink,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 5),
-                                    Text(
-                                      s.sub,
-                                      style: AppText.body(
-                                        size: 13,
-                                        height: 1.5,
-                                        color: context.p.inkMuted,
-                                      ),
-                                    ),
-                                  ],
+                              const SizedBox(height: 10),
+                              Text(
+                                s.sub,
+                                style: AppText.body(
+                                  size: 16,
+                                  weight: FontWeight.w500,
+                                  height: 1.45,
+                                  color: Colors.white.withValues(alpha: .92),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(19),
-                        decoration: BoxDecoration(
-                          color: context.p.surfaceRaised,
-                          borderRadius: BorderRadius.circular(20),
-                        ),
+                        const SizedBox(height: 12),
+                      ],
+                      const SizedBox(height: 22),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
                               l.howReportTitle,
-                              style: AppText.body(
-                                size: 15,
+                              style: AppText.display(
+                                size: 26,
                                 weight: FontWeight.w600,
-                                height: 1.3,
+                                height: 1.12,
+                                spacing: -.6,
                                 color: context.p.ink,
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              l.howReportLine,
+                              '${l.howReportLine}\n${l.howFoot}',
+                              style: AppText.body(
+                                size: 16,
+                                height: 1.45,
+                                color: context.p.ink.withValues(alpha: .7),
+                              ),
+                            ),
+                            // The books' covers are their publishers' own,
+                            // fetched from Open Library: said where the app
+                            // says how it is made
+                            // (web/cards/covers/SOURCES.json has each one's
+                            // record).
+                            const SizedBox(height: 26),
+                            Text(
+                              l.howCoverCredit,
+                              key: const ValueKey('how-cover-credit'),
                               style: AppText.body(
                                 size: 13,
                                 height: 1.45,
-                                color: context.p.ink.withValues(alpha: 0.6),
+                                color: context.p.ink.withValues(alpha: .5),
                               ),
                             ),
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: 22),
-                      Text(
-                        l.howFoot,
-                        textAlign: TextAlign.center,
-                        style: AppText.body(
-                          size: 11.5,
-                          height: 1.5,
-                          color: context.p.inkFaint,
-                        ),
-                      ),
-                      // The books' covers are their publishers' own,
-                      // fetched from Open Library: said where the app says
-                      // how it is made (web/cards/covers/SOURCES.json has
-                      // each one's record).
-                      const SizedBox(height: 14),
-                      Text(
-                        l.howCoverCredit,
-                        key: const ValueKey('how-cover-credit'),
-                        textAlign: TextAlign.center,
-                        style: AppText.body(
-                          size: 11,
-                          height: 1.5,
-                          color: context.p.inkFaint,
                         ),
                       ),
                     ],

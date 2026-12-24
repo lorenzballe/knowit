@@ -811,18 +811,18 @@ void main() {
       expect(find.text('7 DAYS OF READING'), findsOneWidget);
       expect(find.text('Your first week'), findsOneWidget);
       expect(find.text('35'), findsOneWidget);
-      expect(find.text('CARDS READ'), findsOneWidget);
+      expect(find.text('cards read'), findsOneWidget);
       expect(find.text('80%'), findsOneWidget);
-      expect(find.text('RIGHT WHEN SURE'), findsOneWidget);
+      expect(find.text('Right when sure'), findsOneWidget);
       expect(find.text('8 of 10 right'), findsOneWidget);
       expect(find.text('History'), findsOneWidget);
-      expect(find.text('STRONGEST'), findsOneWidget);
+      expect(find.text('Strongest'), findsOneWidget);
       expect(find.text('5 of 6 right'), findsOneWidget);
       expect(find.text('7 days'), findsOneWidget);
-      expect(find.text('IN A ROW'), findsOneWidget);
-      expect(find.text('THE WEEK\'S BEST CARD'), findsOneWidget);
+      expect(find.text('In a row'), findsOneWidget);
+      expect(find.textContaining('The week\'s best card'), findsOneWidget);
       expect(find.text(told.question), findsOneWidget);
-      expect(find.text('You told someone about it.'), findsOneWidget);
+      expect(find.textContaining('You told someone about it.'), findsOneWidget);
       // The trial as its days, at the store's price.
       expect(find.text('Astute+, free for 14 days'), findsOneWidget);
       expect(find.text(_en.trialStepToday), findsOneWidget);

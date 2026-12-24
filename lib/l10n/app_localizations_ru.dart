@@ -10765,4 +10765,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hardRight => 'ответили верно';
+
+  @override
+  String get journeySaySure => 'Уверенность в ответах';
+
+  @override
+  String get journeyAreRight => 'Доля верных ответов';
 }

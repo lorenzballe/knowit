@@ -46,8 +46,8 @@ import '../sync/review_access.dart';
 import '../sync/subscription.dart';
 import '../theme.dart';
 import '../utils/reminders.dart' show remindersSupported;
-import '../widgets/card_edge.dart' show cardFace;
 import '../widgets/chunky.dart';
+import '../widgets/colour_panel.dart';
 import '../widgets/deeper_sheet.dart' show cardAiOn;
 import '../widgets/explore/card_tiles.dart'
     show BoxTile, TileLook, questionFits;
