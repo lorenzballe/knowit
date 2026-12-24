@@ -9658,7 +9658,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get goalAgain => '다시 보기';
 
   @override
-  String get goalNext => '다음 목표 고르기';
+  String get goalNext => '다음 코스 고르기';
 
   @override
   String get goalReached => '목표 달성';

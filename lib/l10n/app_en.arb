@@ -10254,7 +10254,7 @@
   "@goalNotYetLine": {"description": "Under goalNotYet"},
   "goalAgain": "Go over it again",
   "@goalAgain": {"description": "Goes over the steps again"},
-  "goalNext": "Choose the next goal",
+  "goalNext": "Choose the next course",
   "@goalNext": {"description": "Back to the paths"},
   "goalReached": "Goal reached",
   "@goalReached": {"description": "On a finished path"},

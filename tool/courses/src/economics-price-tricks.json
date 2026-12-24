@@ -1,0 +1,179 @@
+{
+ "id": "economics-price-tricks",
+ "subject": "economics",
+ "title": "Never fall for a price trick",
+ "line": "You can tell a real deal from a staged one.",
+ "end": "You see through prices now.",
+ "order": 0,
+ "themes": [
+  "economics.pricing_tricks",
+  "economics.spot_a_bad_deal"
+ ],
+ "parts": [
+  {
+   "title": "Never fall for a price trick",
+   "lessons": [
+    {
+     "id": "economics-price-tricks-anchor",
+     "title": "The number you see first",
+     "kind": "read",
+     "minutes": 3,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#3A0CA3\"/><circle cx=\"195\" cy=\"205\" r=\"176.0\" fill=\"#4A17BD\"/><circle cx=\"195\" cy=\"205\" r=\"142.0\" fill=\"#5B25D6\"/><circle cx=\"195\" cy=\"205\" r=\"108.0\" fill=\"#6F38EC\"/><circle cx=\"195\" cy=\"205\" r=\"74.0\" fill=\"#FFC933\"/><rect x=\"0.0\" y=\"338.0\" width=\"390.0\" height=\"92.0\" fill=\"#22076B\"/><rect x=\"0.0\" y=\"338.0\" width=\"390.0\" height=\"7.0\" fill=\"#5B25D6\"/><g transform=\"translate(195 338) scale(1.55)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FF9F0A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FFE08A\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#C2410C\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#FF9F0A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#FF9F0A\" rx=\"1\" opacity=\"0.6\"/></g><g transform=\"translate(92 338) scale(0.82)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#16A36A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#7CF0B8\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#0B5C3B\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#16A36A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#16A36A\" rx=\"1\" opacity=\"0.6\"/></g><g transform=\"translate(298 338) scale(0.82)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#E11D5A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FF9DBC\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#8A0F36\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#E11D5A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#E11D5A\" rx=\"1\" opacity=\"0.6\"/></g></svg>",
+     "paragraphs": [
+      "A wine list opens at €120. You weren’t going to spend that, so you go down the page and settle on a bottle at €38. It feels sensible, even a little modest. But nobody told you what that wine is worth. The only thing you really know about €38 is that it is much less than €120.",
+      "In 1974 two psychologists, Amos Tversky and Daniel Kahneman, showed how strong this pull is. They spun a wheel of fortune in front of people, then asked what share of the United Nations was African countries. The wheel was rigged to stop at 10 or at 65. People who saw 10 guessed 25 per cent on average. People who saw 65 guessed 45. Everyone could see that a wheel knows nothing about Africa, and it moved their answers anyway.",
+      "You have no scale in your head for most prices. Ask yourself what a good suitcase should cost, or a lamp, and you will notice how wide your honest answer is. When the mind has no scale it borrows one, and it borrows the nearest number. The first figure it meets becomes the middle of the world, and everything after is judged as a distance from there.",
+      "Shops learned this long before the laboratories did. A kitchen retailer in the United States was selling a bread maker for $275, and few people wanted it. The company added a second one, larger and much more expensive. Hardly anybody bought the new machine, but sales of the old one almost doubled. Next to its big sister, it had become the reasonable choice.",
+      "Knowing about anchors isn’t enough. In the experiments, people who were warned still drifted towards the number. What works is having a number of your own before you see theirs. Before you open the menu, the listing or the salary offer, decide what the thing is worth to you and say it, even just in your head.",
+      "And when you are the one who names a figure, remember that the same force is on your side. In a negotiation, the first serious number on the table pulls the final one towards it. If you wait politely for the other person to speak, you will spend the rest of the talk arguing around their anchor."
+     ],
+     "heads": {
+      "2": "Why it works",
+      "4": "How to get free of it"
+     },
+     "ask": {
+      "after": 4,
+      "q": "A jacket: €200 crossed out, €90 in red. What tells you whether €90 is a good price?",
+      "options": [
+       "The size of the discount",
+       "What similar jackets cost in other shops",
+       "How long the sale lasts"
+      ],
+      "answer": 1,
+      "why": "The crossed-out price was written by the shop. It is an anchor, not evidence. Only a price from somewhere else can tell you what the jacket is worth."
+     },
+     "rule": "Decide your number before you see theirs.",
+     "sources": [
+      {
+       "title": "Tversky & Kahneman, Judgment under Uncertainty, Science (1974)"
+      },
+      {
+       "title": "William Poundstone, Priceless: The Myth of Fair Value (2010)"
+      }
+     ]
+    },
+    {
+     "id": "economics-price-tricks-scarce",
+     "title": "Only two left",
+     "kind": "read",
+     "minutes": 3,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#073B52\"/><circle cx=\"195\" cy=\"214\" r=\"176.0\" fill=\"#0B4F6C\"/><circle cx=\"195\" cy=\"214\" r=\"148.0\" fill=\"#0F678C\"/><circle cx=\"195\" cy=\"214\" r=\"120.0\" fill=\"#1586B3\"/><circle cx=\"195\" cy=\"214\" r=\"92.0\" fill=\"#2BA8D8\"/><path d=\"M150 0H240L336 346H54Z\" fill=\"#D9F6FF\" opacity=\"0.16\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"78.0\" fill=\"#052B3D\"/><ellipse cx=\"195\" cy=\"364\" rx=\"150\" ry=\"20\" fill=\"#031C29\" opacity=\"0.7\"/><ellipse cx=\"195\" cy=\"352\" rx=\"136\" ry=\"20\" fill=\"#C08A3E\"/><ellipse cx=\"195\" cy=\"346\" rx=\"136\" ry=\"20\" fill=\"#FFD27A\"/><ellipse cx=\"195\" cy=\"344\" rx=\"118\" ry=\"15\" fill=\"#FFF1CC\"/><g transform=\"translate(195 300) scale(1.32) translate(-191 -318)\"><path d=\"M150 296L238 262V310L150 338Z\" fill=\"#FFD9A8\"/><path d=\"M150 311L238 277V288L150 323Z\" fill=\"#FF3D7F\"/><path d=\"M150 296L238 262V270L150 304Z\" fill=\"#FFFFFF\" opacity=\"0.55\"/><path d=\"M150 296L238 262Q220 240 190 250L132 280Q136 296 150 296Z\" fill=\"#FF7FAE\"/><path d=\"M150 252Q186 240 214 252L178 266Q160 262 132 280Z\" fill=\"#FFB0CD\" opacity=\"0.8\"/><path d=\"M132 280Q136 296 150 296V338Q134 334 132 324Z\" fill=\"#E8B77E\"/><path d=\"M132 294Q136 310 150 311V323Q134 320 132 306Z\" fill=\"#D11F5F\"/><circle cx=\"192\" cy=\"240\" r=\"13.0\" fill=\"#E11D2E\"/><circle cx=\"187\" cy=\"235\" r=\"4.0\" fill=\"#FF9AA6\"/><path d=\"M193 228Q196 212 208 208\" fill=\"none\" stroke=\"#1FA35B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M86 344V214A109 109 0 0 1 304 214V344Q195 366 86 344Z\" fill=\"#EAFBFF\" opacity=\"0.15\"/><path d=\"M86 344V214A109 109 0 0 1 304 214V344\" fill=\"none\" opacity=\"0.9\" stroke=\"#EAFBFF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M108 316V216A88 88 0 0 1 150 141\" fill=\"none\" opacity=\"0.85\" stroke=\"#FFFFFF\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M284 306V250\" fill=\"none\" opacity=\"0.45\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"187.0\" y=\"92.0\" width=\"16.0\" height=\"16.0\" fill=\"#C08A3E\"/><circle cx=\"195\" cy=\"84\" r=\"14.0\" fill=\"#FFD27A\"/><circle cx=\"190\" cy=\"79\" r=\"4.5\" fill=\"#FFFFFF\"/></svg>",
+     "paragraphs": [
+      "You are looking at a hotel room. In red, under the price: only 2 rooms left. Fourteen people are viewing this now. You were comparing three hotels a minute ago. Now you are looking for your credit card.",
+      "In 1975 three researchers offered people a biscuit from a glass jar. For some the jar held ten biscuits, for others just two. The biscuits were identical, and yet the ones from the nearly empty jar were rated as more desirable and worth more money. They weren’t rated as tasting any better. People wanted them more without liking them more.",
+      "A shortage says two things at once. The first is that other people have already chosen this, so it is probably good. The second is that the chance is about to close. The first replaces your judgement, and the second takes away the time you would need to use it.",
+      "For most of human history both signals were honest. If the berries were nearly gone, they really were good, and they really were nearly gone. On a screen the signal costs nothing to produce. When researchers from Princeton examined about eleven thousand shopping sites in 2019, they found countdown timers that went back to the start when the page was reloaded, and low-stock messages made up by a few lines of code.",
+      "In the same year the British competition authority made several of the largest hotel booking sites change the way they put pressure on customers. One of the problems was those counters of people “looking right now”, who were often looking at the same hotel for completely different dates.",
+      "Sometimes the shortage is real. Concert tickets do run out, and so do cheap seats on a plane. You can’t always check, but you can always notice what the message is doing: it is moving your attention from “is this good for me?” to “will I lose it?”. They are different questions, and only the first is about your money.",
+      "So make a rule for yourself while you are calm. For anything above a certain sum, you sleep on it once. Most offers that end tonight come back next week. And if one of them really is gone in the morning, you will have lost something you had known about for a few minutes."
+     ],
+     "heads": {
+      "2": "Two signals in one",
+      "5": "Give the hurry back"
+     },
+     "ask": {
+      "after": 5,
+      "q": "A course costs €300. “Price goes up at midnight.” What is the most useful question?",
+      "options": [
+       "How much will it cost tomorrow?",
+       "Would I want it at €300 if there were no deadline?",
+       "How many people have already bought it?"
+      ],
+      "answer": 1,
+      "why": "The deadline says something about the seller’s plans and nothing about the course. Take it away and see what is left of your interest."
+     },
+     "rule": "If it hurries you, stop and take the deadline away.",
+     "sources": [
+      {
+       "title": "Worchel, Lee & Adewole, Effects of supply and demand on ratings of object value (1975)"
+      },
+      {
+       "title": "Mathur et al., Dark Patterns at Scale (2019)"
+      },
+      {
+       "title": "UK Competition and Markets Authority, Hotel booking sites to make major changes (2019)"
+      }
+     ]
+    },
+    {
+     "id": "economics-price-tricks-free",
+     "title": "The most expensive word",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#00786F\"/><path d=\"M0 90Q50 76 98 90T195 90T292 90T390 90V430H0Z\" fill=\"#009688\"/><path d=\"M0 170Q50 156 98 170T195 170T292 170T390 170V430H0Z\" fill=\"#00A99D\"/><path d=\"M0 0H390V92Q340 104 292 90T195 90T98 90T0 90Z\" fill=\"#FFD9B0\"/><circle cx=\"300\" cy=\"50\" r=\"24.0\" fill=\"#FF7A1A\"/><path d=\"M195 0V148\" fill=\"none\" stroke=\"#F4F1E8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 148V322Q195 352 166 352Q138 352 138 324\" fill=\"none\" stroke=\"#E9EEF0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M128 330L138 300L150 328Z\" fill=\"#E9EEF0\"/><g transform=\"rotate(-7 195 236)\"><rect x=\"133.0\" y=\"206.0\" width=\"124.0\" height=\"94.0\" fill=\"#FF2D6F\" rx=\"10\"/><rect x=\"125.0\" y=\"186.0\" width=\"140.0\" height=\"32.0\" fill=\"#FF5C90\" rx=\"8\"/><rect x=\"184.0\" y=\"186.0\" width=\"22.0\" height=\"114.0\" fill=\"#FFE14D\"/><path d=\"M195 186C170 140 130 158 152 178Q166 188 195 186ZM195 186C220 140 260 158 238 178Q224 188 195 186Z\" fill=\"#FFE14D\"/><circle cx=\"195\" cy=\"184\" r=\"9.0\" fill=\"#F5B700\"/></g><g transform=\"translate(22 250) scale(1)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FFB703\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><g transform=\"translate(300 310) scale(1.1)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FF7A1A\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><g transform=\"translate(40 372) scale(0.8)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FFE14D\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><circle cx=\"86\" cy=\"214\" r=\"6.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"98\" cy=\"194\" r=\"4.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"310\" cy=\"244\" r=\"6.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"322\" cy=\"222\" r=\"4.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"300\" cy=\"206\" r=\"3.0\" fill=\"#fff\" opacity=\"0.35\"/></svg>",
+     "paragraphs": [
+      "Imagine a table with two kinds of chocolate. A very good Lindt truffle for 15 cents, and an ordinary Hershey’s Kiss for 1 cent. You can take only one. In an experiment published in 2007, 73 per cent of people chose the truffle. It was a bargain, and they saw it.",
+      "Then the researchers took one cent off both. The truffle was now 14 cents, and the Kiss was free. The difference in price was the same, and so was the difference in quality. If people were simply weighing one against the other, nothing should have changed. Instead 69 per cent took the Kiss.",
+      "Every purchase carries a small fear: that you will pay and regret it. At one cent that fear is tiny but alive. At zero it disappears completely, and the relief is so pleasant that it covers everything else. You stop asking whether you want the thing. You only see that you can’t lose.",
+      "Except that you can. You can lose your time in a queue, the better truffle, or the money you spend to reach the free thing. Add a €9 item to earn free delivery worth €5 and you have paid four euros more to feel that you paid nothing, plus you own something you weren’t looking for.",
+      "Free also hides who is paying. A free trial is often a paid subscription with a delay, counting on the day you forget. A free app is usually paid for by advertisers, and what they are buying is your attention. That can be a perfectly fair exchange, as long as you have seen it.",
+      "There is a simple way to make the word harmless. Put a small price in its place. Would you take this if it cost one euro? Would you still queue, sign up, or add the extra item to the basket? If the answer is no, what you wanted was the zero."
+     ],
+     "heads": {
+      "2": "Zero is not a low price",
+      "4": "Who pays for free"
+     },
+     "ask": {
+      "after": 4,
+      "q": "A shop delivers free above €40. Your basket is at €32 and delivery costs €4.90. What is the cheapest thing to do, if you need nothing else?",
+      "options": [
+       "Add something for €8",
+       "Pay the €4.90",
+       "Add something for €10 to be safe"
+      ],
+      "answer": 1,
+      "why": "Paying for delivery takes you to €36.90. Reaching the threshold takes you to €40 or more. The free delivery is the dearer option."
+     },
+     "rule": "Give the free thing a price of one euro, and ask again.",
+     "sources": [
+      {
+       "title": "Shampanier, Mazar & Ariely, Zero as a Special Price, Marketing Science (2007)"
+      },
+      {
+       "title": "Dan Ariely, Predictably Irrational (2008)"
+      }
+     ]
+    },
+    {
+     "id": "economics-price-tricks-realcost",
+     "title": "What it costs in the end",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8A3D\"/><circle cx=\"284\" cy=\"96\" r=\"78.0\" fill=\"#FF9A52\"/><circle cx=\"284\" cy=\"96\" r=\"52.0\" fill=\"#FFB26B\"/><circle cx=\"284\" cy=\"96\" r=\"26.0\" fill=\"#FFD9A0\"/><path d=\"M0 168H390V430H0Z\" fill=\"#0A4BD6\"/><path d=\"M0 250H390V430H0Z\" fill=\"#083BB0\"/><path d=\"M0 330H390V430H0Z\" fill=\"#062A85\"/><path d=\"M196 74L236 118L252 168H140L158 112Z\" fill=\"#FFFFFF\"/><path d=\"M196 74L188 130L206 168H140L158 112Z\" fill=\"#CFE4FF\"/><path d=\"M104 168H296L326 226L290 318L214 392L148 346L84 262Z\" fill=\"#8FC1FF\"/><path d=\"M104 168H206L188 250L214 392L148 346L84 262Z\" fill=\"#5E9DF7\"/><path d=\"M206 168H296L326 226L250 236Z\" fill=\"#B9D9FF\"/><path d=\"M0 168H390\" fill=\"none\" opacity=\"0.8\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 204h40\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M334 190h36\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 300h30\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M340 290h34\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+     "paragraphs": [
+      "Two economists once looked at the records of almost eight thousand people who had joined three American gyms. Many had chosen the monthly contract, about seventy dollars, because it seemed the better deal than paying ten dollars a visit. Then they went to the gym about four times a month. Each of those visits cost them more than seventeen dollars.",
+      "They weren’t bad at arithmetic. On the day they signed they were buying for the person they planned to become, who went to the gym three times a week. The bill was paid by the person they already were.",
+      "Sellers know that you feel a price most sharply at the moment you pay, so they push the cost somewhere else. They split it into small monthly pieces. They sell the printer cheaply and the ink dearly. They show you a ticket at €50 and add the fees on the last page, when you have already chosen the seats and imagined the evening.",
+      "The last trick was measured in 2021 on the ticket site StubHub, with several million users. Half of them saw the full price from the start, and the others saw the fees only at the end. Those in the second group spent about 21 per cent more. The tickets were the same, and they were free to walk away. Very few people do, once they have mentally sat down.",
+      "Before you decide, bring the whole cost back to the present. What will I have paid after a year, with everything included? How many times will I honestly use it, judging by what I did last year rather than by what I hope for? And what will it cost me to leave?",
+      "Divide the first answer by the second and you get the real price: the price of each use. A €200 coat worn a hundred times costs two euros a time. A €40 shirt worn once costs forty. It is the only tag that never appears in the shop, and the one you end up paying."
+     ],
+     "heads": {
+      "2": "The price moves away from you",
+      "4": "Three questions"
+     },
+     "ask": {
+      "after": 4,
+      "q": "A coffee machine costs €60, and its capsules 45 cents. Another costs €140, and its coffee 12 cents a cup. You drink two cups a day. Which is cheaper after a year?",
+      "options": [
+       "The first one",
+       "The second one",
+       "They come out about the same"
+      ],
+      "answer": 1,
+      "why": "730 cups cost €328 with capsules and €88 without. The first machine totals €388, the second €228. The low price was on the wrong object."
+     },
+     "rule": "The real price is what you pay for each use.",
+     "sources": [
+      {
+       "title": "DellaVigna & Malmendier, Paying Not to Go to the Gym, American Economic Review (2006)"
+      },
+      {
+       "title": "Blake, Moshary, Sweeney & Tadelis, Price Salience and Product Choice, Marketing Science (2021)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

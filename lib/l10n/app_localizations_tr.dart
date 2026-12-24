@@ -9939,7 +9939,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get goalAgain => 'Tekrar et';
 
   @override
-  String get goalNext => 'Sonraki hedefi seç';
+  String get goalNext => 'Sıradaki kursu seç';
 
   @override
   String get goalReached => 'Hedefe ulaşıldı';

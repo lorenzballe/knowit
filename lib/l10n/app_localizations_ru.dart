@@ -10737,7 +10737,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get goalAgain => 'Повторить';
 
   @override
-  String get goalNext => 'Выбрать следующую цель';
+  String get goalNext => 'Выбери следующий курс';
 
   @override
   String get goalReached => 'Цель достигнута';

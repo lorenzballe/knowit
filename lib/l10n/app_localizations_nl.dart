@@ -10132,7 +10132,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get goalAgain => 'Nog eens doornemen';
 
   @override
-  String get goalNext => 'Kies het volgende doel';
+  String get goalNext => 'Kies de volgende cursus';
 
   @override
   String get goalReached => 'Doel bereikt';

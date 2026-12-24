@@ -130,6 +130,31 @@ Course? courseFromJson(Object? raw) {
     themes: themes is List
         ? List.unmodifiable(themes.whereType<String>())
         : const [],
+    end: _text(raw['end']),
+  );
+}
+
+/// A lesson's question, or null when it cannot be asked.
+LessonAsk? _askFromJson(Object? raw) {
+  if (raw is! Map) return null;
+  final String? question = _text(raw['q']);
+  final String? why = _text(raw['why']);
+  final Object? after = raw['after'];
+  final Object? answer = raw['answer'];
+  final Object? said = raw['options'];
+  final List<String> options = said is List
+      ? said.whereType<String>().toList()
+      : const [];
+  if (question == null || why == null || after is! int || answer is! int) {
+    return null;
+  }
+  if (options.length < 2 || answer < 0 || answer >= options.length) return null;
+  return LessonAsk(
+    after: after,
+    question: question,
+    options: List.unmodifiable(options),
+    answer: answer,
+    why: why,
   );
 }
 
@@ -153,7 +178,18 @@ Lesson? lessonFromJson(Object? raw) {
   };
   final Object? minutes = raw['minutes'];
   final Object? rawSources = raw['sources'];
+  final Object? heads = raw['heads'];
   return Lesson(
+    heads: heads is Map
+        ? {
+            for (final MapEntry<Object?, Object?> h in heads.entries)
+              if (int.tryParse('${h.key}') != null && _text(h.value) != null)
+                int.parse('${h.key}'): h.value as String,
+          }
+        : const {},
+    ask: _askFromJson(raw['ask']),
+    rule: _text(raw['rule']),
+    art: _text(raw['art']),
     id: id,
     title: title,
     kind: kind,

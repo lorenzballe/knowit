@@ -106,17 +106,42 @@ class _CoursePageState extends State<CoursePage> {
                     ),
                   ],
                 ),
-                builder: (context, under) => ListView(
-                  physics: const ClampingScrollPhysics(),
-                  padding: const EdgeInsets.only(bottom: 20),
+                builder: (context, under) => Stack(
                   children: [
-                    SizedBox(height: head, child: _head(under)),
-                    const SizedBox(height: 24),
-                    for (final Widget row in widget.rows)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
-                        child: row,
+                    ListView(
+                      physics: const ClampingScrollPhysics(),
+                      padding: const EdgeInsets.only(bottom: 20),
+                      children: [
+                        SizedBox(height: head, child: _head(under)),
+                        const SizedBox(height: 24),
+                        for (final Widget row in widget.rows)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: row,
+                          ),
+                      ],
+                    ),
+                    // The rows go into the button's ground, not cut at it.
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      height: 36,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                p.surface.withValues(alpha: 0),
+                                p.surface,
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
+                    ),
                   ],
                 ),
               ),

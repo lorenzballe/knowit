@@ -9608,7 +9608,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goalAgain => '再过一遍';
 
   @override
-  String get goalNext => '选择下一个目标';
+  String get goalNext => '选择下一门课程';
 
   @override
   String get goalReached => '目标达成';
