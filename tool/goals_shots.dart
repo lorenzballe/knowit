@@ -6,12 +6,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/data/genres.dart';
+import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart';
+import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/goals/goal_run.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/goals/goals_screens.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 import 'package:flutter/material.dart';
@@ -95,6 +99,8 @@ void main() {
     'done': ({'prices': won}, 'en', (app) => _done('prices')),
     'not-yet': ({'prices': missed}, 'en', (app) => _done('prices')),
     'kept': ({'prices': kept}, 'en', (app) => _done('prices')),
+    'theme': ({}, 'en', (app) => _theme(app, 0)),
+    'theme-half': ({}, 'en', (app) => _theme(app, 3)),
     'half-small': ({'prices': half}, 'de', (app) => _page(app, 'prices')),
     'kept-small': ({'prices': kept}, 'it', (app) => _done('prices')),
     'rule-small': (
@@ -154,6 +160,18 @@ void main() {
       );
     });
   }
+}
+
+Widget _theme(AppState app, int read) {
+  final CardPath path = partsOf(
+    kGenres['history']!.firstWhere(
+      (g) => g.id == 'history.decisions_that_changed_history',
+    ),
+    'history',
+    PillBank.live,
+  ).first;
+  app.seenIds.addAll(path.cards.take(read).map((p) => p.id));
+  return CardPathScreen(app: app, path: path);
 }
 
 GoalPath _goal(String id) => kGoals.firstWhere((g) => g.id == id);
