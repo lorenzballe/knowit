@@ -196,6 +196,43 @@ void main() {
     }
     expect(findings, isEmpty, reason: findings.join('\n'));
   });
+
+  testWidgets('it stands whole on a phone: nothing to scroll, in every '
+      'language', (tester) async {
+    await tester.runAsync(_loadRealFonts);
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1.0;
+    tester.view.padding = const FakeViewPadding(top: 47, bottom: 34);
+    tester.view.viewPadding = const FakeViewPadding(top: 47, bottom: 34);
+    addTearDown(tester.view.reset);
+    for (final Locale locale in AppLocalizations.supportedLocales) {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAstutoTheme(Brightness.light),
+          home: Scaffold(
+            body: Align(
+              alignment: Alignment.bottomCenter,
+              child: WidgetAsk(
+                card: PillBank.live.first,
+                canPin: false,
+                apple: true,
+              ),
+            ),
+          ),
+        ),
+      );
+      final ScrollableState page = tester.state(find.byType(Scrollable).first);
+      expect(page.position.maxScrollExtent, 0, reason: '$locale');
+      expect(
+        tester.getRect(find.byKey(const ValueKey('widget-ask'))).top,
+        greaterThanOrEqualTo(47),
+        reason: '$locale',
+      );
+    }
+  });
 }
 
 Future<void> _loadRealFonts() async {

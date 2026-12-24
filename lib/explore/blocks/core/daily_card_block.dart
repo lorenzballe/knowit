@@ -27,6 +27,7 @@ import '../../../theme.dart';
 import '../../../widgets/explore/section_look.dart' show colourOf;
 import '../../explore_block.dart';
 import '../bets/bet_host.dart';
+import 'shelves.dart';
 import 'daily_card_art.dart';
 import 'daily_card_page.dart';
 import 'daily_card_play.dart';
@@ -241,7 +242,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         host.app.today,
         host.language,
         count: kDailyRow.value,
-        isRead: host.isRead,
+        // Not what is read by now: a card read stays in its place until
+        // the page is dealt again.
+        isRead: (p) => !ExploreShelves.of(host).unread(p),
       );
       if (items.isEmpty) return null;
       return SectionFrame(

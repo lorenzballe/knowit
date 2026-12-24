@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'lesson_stops.dart' show CourseObject;
 import '../widgets/play_wait.dart';
 import '../l10n/l10n.dart';
 import '../screens/mix_screen.dart' show MixSubject, kMixSubjects;
@@ -16,7 +17,6 @@ import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage, QuickReturn;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import '../widgets/chunky.dart';
-import 'course_box.dart' show SubjectObject;
 import 'course_page.dart';
 import 'course_progress.dart';
 import 'courses.dart';
@@ -941,7 +941,7 @@ class CourseScreen extends StatelessWidget {
       color: course.color,
       seed: course.id,
       shape: 1,
-      object: SubjectObject(subject: course.subject.name, ink: Colors.white),
+      object: CourseObject(course: course),
       done: done,
       of: all.length,
       rows: [

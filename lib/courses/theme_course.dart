@@ -5,9 +5,10 @@ library;
 
 import 'package:flutter/material.dart';
 
+import 'lesson_stops.dart' show CourseObject;
 import '../l10n/l10n.dart';
 import '../theme.dart';
-import 'course_box.dart' show CourseMini, SubjectObject;
+import 'course_box.dart' show CourseMini;
 import 'courses.dart';
 import 'courses_screen.dart';
 
@@ -49,10 +50,7 @@ class ContinueWithCourse extends StatelessWidget {
               CourseMini(
                 color: course.color,
                 seed: course.id,
-                object: SubjectObject(
-                  subject: course.subject.name,
-                  ink: Colors.white,
-                ),
+                object: CourseObject(course: course),
               ),
               const SizedBox(width: 12),
               Expanded(

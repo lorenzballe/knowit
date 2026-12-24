@@ -35,6 +35,7 @@ import '../../../widgets/explore/first_shelves.dart';
 import '../../explore_block.dart';
 import 'books_block.dart' show BookCover, openBookPage, openLibrary;
 import 'held.dart';
+import 'shelves.dart';
 import 'layout.dart';
 import 'learn_block.dart'
     show LearnBookCard, LearnRow, courseTile, learnShelf, openMiniCourses;
@@ -122,19 +123,22 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
     if (skill == null) return null;
     final l = context.l10n;
     CourseProgress.instance.load();
+    // As the page was dealt: a pull at the top deals this shelf again too.
+    final ExploreShelves dealt = ExploreShelves.of(host);
+    final Set<String> read = dealt.readWhenDealt;
     // Not the cards the area of the day shows: a skill and the area it
     // serves often share cards, and one card in two rows reads as a slip.
     final Set<String> area = {
       for (final Pill p in Goal.ofDayAmong(
         app.aims,
         app.today,
-      ).cardsFor(app.today, app.seenIds))
+      ).cardsFor(app.today, read))
         p.id,
     };
     final List<Pill> cards = held(
       app,
-      'learn-for:${skill.name}',
-      () => learnForCards(skill, app.today, app.seenIds, skip: area),
+      'learn-for:${skill.name}:${dealt.dealtOn}',
+      () => learnForCards(skill, app.today, read, skip: area),
     );
     // Not the covers the Books shelf leads with, nor an earlier skill's:
     // one cover met twice a scroll apart reads as a slip.

@@ -146,8 +146,11 @@ class ExploreShelves {
   /// What the reader had read when the shelves were dealt, and the day they
   /// were dealt on. The shelves for finding things leave those cards out; a
   /// card read since stays where it is, marked, until the next day deals
-  /// them again. Taken off the moment it was read, it went from under the
-  /// reader's thumb: back from the card, the row had closed up over it.
+  /// them again or the reader pulls the page ([nextRound]). Taken off the
+  /// moment it was read, it went from under the reader's thumb: back from
+  /// the card, the row had closed up over it. Kept on the phone
+  /// ([AppState.exploreDeal]), so leaving the app and coming back is not an
+  /// update of the page either (owner, 24 December 2026).
   Set<String> _readWhenDealt = const {};
   String? _dealtOn;
 
@@ -163,8 +166,15 @@ class ExploreShelves {
     final String today = daySeed(_clock());
     if (_dealtOn != today) {
       _dealtOn = today;
+      final kept = app.exploreDeal;
+      if (kept != null && kept.day == today) {
+        _round = kept.round;
+        _readWhenDealt = kept.read;
+        return;
+      }
       _round = 0;
       _readWhenDealt = {...app.seenIds};
+      app.keepExploreDeal(today, 0, _readWhenDealt);
     }
   }
 
@@ -178,6 +188,7 @@ class ExploreShelves {
     _dealToday();
     _round++;
     _readWhenDealt = {...app.seenIds};
+    app.keepExploreDeal(_dealtOn!, _round, _readWhenDealt);
     _queries.clear();
     _cards.clear();
     _mix = null;
@@ -185,6 +196,10 @@ class ExploreShelves {
 
   /// Whether [pill] was not read when the shelves were dealt: a find.
   bool unread(Pill pill) => !_readWhenDealt.contains(pill.id);
+
+  /// The cards read when the shelves were dealt, for a shelf that picks its
+  /// own.
+  Set<String> get readWhenDealt => _readWhenDealt;
 
   /// Whether the reader has read [pill], by now.
   bool isRead(Pill pill) => app.seenIds.contains(pill.id);
@@ -959,7 +974,7 @@ class ExploreShelves {
       final String salt = 'forYou:$dealtOn';
       final List<(Pill, double)> scored = [
         for (final Pill p in PillBank.cards)
-          if (!isRead(p) && reachesReader(p, app.place))
+          if (unread(p) && reachesReader(p, app.place))
             (p, leanOf(p, taste) + shelfHash('$salt:${p.id}') % 1000 / 5000),
       ]..sort((a, b) => b.$2.compareTo(a.$2));
       final Map<String, int> perSubject = {};

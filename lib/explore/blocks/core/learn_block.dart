@@ -18,6 +18,7 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 
+import '../../../courses/lesson_stops.dart' show CourseObject;
 import '../../../courses/course_progress.dart';
 import '../../../courses/courses.dart';
 import '../../../courses/courses_screen.dart';
@@ -458,7 +459,7 @@ class LearnCourseCard extends StatelessWidget {
       color: course.color,
       seed: course.id,
       shape: 1,
-      object: SubjectObject(subject: course.subject.name, ink: Colors.white),
+      object: CourseObject(course: course),
       progress: done == 0 ? null : done / all.length,
       done: done == all.length,
       label: [

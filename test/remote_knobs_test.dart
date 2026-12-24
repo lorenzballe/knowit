@@ -14,6 +14,7 @@ import 'package:astuto/explore/blocks/core/continue_block.dart'
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
+import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
@@ -40,7 +41,15 @@ import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart' show kCourseDecks;
 import 'package:astuto/courses/course_page.dart' show kCourseHead;
 import 'package:astuto/courses/lesson_page.dart'
-    show kCoursesFree, kCoursesTaste, kLessonScene, kLessonText;
+    show
+        kCoursesFree,
+        kCoursesTaste,
+        kLessonHeading,
+        kLessonRow,
+        kLessonRule,
+        kLessonScene,
+        kLessonText,
+        kLessonTitle;
 import 'package:astuto/explore/blocks/core/daily_card_play.dart';
 import 'package:astuto/explore/blocks/core/hard_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
@@ -138,6 +147,7 @@ final List<Object> _declared = [
   SkillScreen.kScoreSize,
   JourneyScreen.kSubjects,
   ScoreSun.kSize,
+  WidgetAsk.kPhone,
   PillCard.kTitleGap,
   TrainingChapter.kSkills,
   SkillScreen.kPageHead,
@@ -165,6 +175,10 @@ final List<Object> _declared = [
   kCoursesTaste,
   kLessonScene,
   kLessonText,
+  kLessonTitle,
+  kLessonHeading,
+  kLessonRule,
+  kLessonRow,
   kCourseDecks,
   WebCardPage.retryEvery,
   WebCardPage.waits,

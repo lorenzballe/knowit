@@ -24,6 +24,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Color;
 import 'package:http/http.dart' as http;
 
 import '../analytics.dart';
@@ -131,7 +132,72 @@ Course? courseFromJson(Object? raw) {
         ? List.unmodifiable(themes.whereType<String>())
         : const [],
     end: _text(raw['end']),
+    cover: _text(raw['cover']),
+    colour: _colour(raw['color']),
   );
+}
+
+/// `#RRGGBB`, or null.
+Color? _colour(Object? v) {
+  if (v is! String || !RegExp(r'^#[0-9A-Fa-f]{6}$').hasMatch(v)) return null;
+  return Color(0xFF000000 | int.parse(v.substring(1), radix: 16));
+}
+
+/// What stands between a lesson's paragraphs, or null for a kind this build
+/// does not know, or one that cannot be drawn: passed over, alone.
+LessonStop? _stopFromJson(Object? raw) {
+  if (raw is! Map) return null;
+  final Object? after = raw['after'];
+  if (after is! int) return null;
+  final String? line = _text(raw['line']);
+  switch (raw['kind']) {
+    case 'ask':
+      return _askFromJson(raw);
+    case 'guess':
+      final String? question = _text(raw['q']);
+      final String? why = _text(raw['why']);
+      final Object? min = raw['min'], max = raw['max'];
+      final Object? answer = raw['answer'], step = raw['step'] ?? 1;
+      if (question == null || why == null) return null;
+      if (min is! int || max is! int || answer is! int || step is! int) {
+        return null;
+      }
+      if (min >= max || answer < min || answer > max || step < 1) return null;
+      return LessonGuess(
+        after: after,
+        question: question,
+        min: min,
+        max: max,
+        step: step,
+        answer: answer,
+        unit: _text(raw['unit']) ?? '{n}',
+        why: why,
+      );
+    case 'art':
+      final String? art = _text(raw['art']);
+      if (art == null) return null;
+      final Object? shape = raw['shape'];
+      return LessonDrawing(
+        after: after,
+        art: art,
+        shape: shape is num && shape >= 0.4 && shape <= 4
+            ? shape.toDouble()
+            : 1,
+        line: line,
+      );
+    case 'figure':
+      final String? big = _text(raw['big']);
+      if (big == null || line == null) return null;
+      return LessonFigure(after: after, big: big, line: line);
+    case 'quote':
+      final String? text = _text(raw['text']);
+      if (text == null) return null;
+      return LessonQuote(after: after, text: text, by: _text(raw['by']));
+    case 'card':
+      final String? card = _text(raw['card']);
+      return card == null ? null : LessonCard(after: after, card: card);
+  }
+  return null;
 }
 
 /// A lesson's question, or null when it cannot be asked.
@@ -179,6 +245,8 @@ Lesson? lessonFromJson(Object? raw) {
   final Object? minutes = raw['minutes'];
   final Object? rawSources = raw['sources'];
   final Object? heads = raw['heads'];
+  final LessonAsk? ask = _askFromJson(raw['ask']);
+  final Object? stops = raw['stops'];
   return Lesson(
     heads: heads is Map
         ? {
@@ -187,7 +255,12 @@ Lesson? lessonFromJson(Object? raw) {
                 int.parse('${h.key}'): h.value as String,
           }
         : const {},
-    ask: _askFromJson(raw['ask']),
+    ask: ask,
+    stops: List.unmodifiable([
+      ?ask,
+      if (stops is List)
+        for (final Object? s in stops) ?_stopFromJson(s),
+    ]),
     rule: _text(raw['rule']),
     art: _text(raw['art']),
     id: id,

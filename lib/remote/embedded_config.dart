@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "f20234c7f87380a1",
+ "hash": "8d1472a6b6be6abc",
  "app": {
   "gate": null,
   "flags": {
@@ -1633,7 +1633,6 @@ const String kEmbeddedRemote = r'''
       "colour": "#6E3AFF"
      },
      {
-      "image": "daily/h-bread.webp",
       "card": "food-crust-9",
       "question": "How much of a baguette is crust?",
       "note": "6 cm across, with 3 mm of crust.",
@@ -1658,7 +1657,6 @@ const String kEmbeddedRemote = r'''
       "colour": "#9B1FE8"
      },
      {
-      "image": "daily/h-space.webp",
       "card": "space-space-junk-2",
       "question": "How hard does a pea of metal hit at 10 km a second?",
       "note": "1.4 grams. Compare it with a one-tonne car.",
