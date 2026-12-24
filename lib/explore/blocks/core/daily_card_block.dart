@@ -467,28 +467,10 @@ class DailyCard extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => _open(context),
         child: switch (_kind) {
-          'person' => DailyFrame(
-            ground: Color.lerp(accent, Colors.black, .93)!,
-            art: DailyPhoto(image: item.text('image')!, tag: _tag),
-            scrim: Color.lerp(accent, Colors.black, .93)!,
-            children: [
-              Text(
-                item.text('name')!,
-                style: AppText.body(
-                  size: 15,
-                  weight: FontWeight.w700,
-                  color: Color.lerp(accent, Colors.white, .3),
-                ),
-              ),
-              const SizedBox(height: 8),
-              DailyTitle(item.text('line')!, size: title),
-              const SizedBox(height: 22),
-              DailyButton(button, onTap: () => _open(context)),
-            ],
-          ),
+          'person' => _person(context, accent, title, button),
           'story' => DailyFrame(
             ground: item.colour('colour', const Color(0xFF120C07)),
-            art: DailyPhoto(image: item.text('image') ?? '', tag: _tag),
+            art: DailyPhoto(image: item.text('image') ?? ''),
             scrim: item.colour('colour', const Color(0xFF120C07)),
             children: [
               DailyTitle(item.text('question')!, size: title),
@@ -544,6 +526,53 @@ class DailyCard extends StatelessWidget {
             ],
           ),
         },
+      ),
+    );
+  }
+
+  Widget _person(
+    BuildContext context,
+    Color accent,
+    double title,
+    String button,
+  ) {
+    final Color ground = Color.lerp(accent, Colors.black, .93)!;
+    final List<Widget> words = [
+      Text(
+        item.text('name')!,
+        style: AppText.body(
+          size: 15,
+          weight: FontWeight.w700,
+          color: Color.lerp(accent, Colors.white, .3),
+        ),
+      ),
+      const SizedBox(height: 8),
+      DailyTitle(item.text('line')!, size: title),
+      const SizedBox(height: 22),
+      DailyButton(button, onTap: () => _open(context)),
+    ];
+    return PersonFace(
+      tag: _tag,
+      image: item.text('image')!,
+      tall: kDailyHeight.value * .84,
+      corners: 30,
+      sink: ground,
+      fade: DailyFrame.sinking(ground, from: .3),
+      type: title,
+      under: 22 + 54,
+      words: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: words,
+        ),
+      ),
+      child: DailyFrame(
+        ground: ground,
+        art: DailyPhoto(image: item.text('image')!, tag: _tag),
+        scrim: ground,
+        children: words,
       ),
     );
   }

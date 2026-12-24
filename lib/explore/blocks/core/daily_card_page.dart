@@ -46,7 +46,12 @@ class DailyCardPage extends StatelessWidget {
       photoWord: photoWord,
     ),
     transitionsBuilder: (_, a, _, child) => FadeTransition(
-      opacity: CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
+      opacity: CurvedAnimation(
+        parent: a,
+        curve: kind == 'person'
+            ? const Interval(.3, 1, curve: Curves.easeOut)
+            : Curves.easeOutCubic,
+      ),
       child: child,
     ),
   );
@@ -116,14 +121,7 @@ class DailyCardPage extends StatelessWidget {
                   ),
                 ],
               ),
-              Positioned(
-                left: 16,
-                top: safe.top + 6,
-                child: BackCircle(
-                  floating: true,
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-              ),
+              Positioned(left: 16, top: safe.top + 6, child: const _Back()),
             ],
           ),
         ),
@@ -185,59 +183,80 @@ class DailyCardPage extends StatelessWidget {
       380,
       620,
     );
-    return ConstrainedBox(
-      constraints: BoxConstraints(minHeight: tall),
-      child: Stack(
-        alignment: Alignment.bottomLeft,
+    final Widget words = Padding(
+      padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: tall,
-            child: ExcludeSemantics(
-              child: DailyPhoto(
-                image: item.text('image')!,
-                tag: tag,
-                moves: false,
-              ),
+          Text(
+            item.text('name')!,
+            style: AppText.body(
+              size: 16,
+              weight: FontWeight.w700,
+              color: Color.lerp(accent, Colors.white, .3),
             ),
           ),
-          const Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0xD9000000), Colors.black],
-                  stops: [.46, .74, .97],
-                ),
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  item.text('name')!,
-                  style: AppText.body(
-                    size: 16,
-                    weight: FontWeight.w700,
-                    color: Color.lerp(accent, Colors.white, .3),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                DailyTitle(item.text('line')!, size: 36),
-              ],
-            ),
-          ),
+          const SizedBox(height: 8),
+          DailyTitle(item.text('line')!, size: 36),
         ],
       ),
     );
+    const Gradient fade = LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [Color(0x00000000), Color(0xD9000000), Colors.black],
+      stops: [.46, .74, .97],
+    );
+    return PersonFace(
+      tag: tag,
+      image: item.text('image')!,
+      tall: tall,
+      corners: 0,
+      sink: Colors.black,
+      fade: fade,
+      words: words,
+      type: 36,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: tall),
+        child: Stack(
+          alignment: Alignment.bottomLeft,
+          children: [
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              height: tall,
+              child: ExcludeSemantics(
+                child: DailyPhoto(image: item.text('image')!, moves: false),
+              ),
+            ),
+            const Positioned.fill(
+              child: DecoratedBox(decoration: BoxDecoration(gradient: fade)),
+            ),
+            words,
+          ],
+        ),
+      ),
+    );
   }
+}
+
+/// The way back, coming once the picture has landed under it.
+class _Back extends StatelessWidget {
+  const _Back();
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: CurvedAnimation(
+      parent: ModalRoute.of(context)!.animation!,
+      curve: const Interval(.8, 1),
+    ),
+    child: BackCircle(
+      floating: true,
+      onPressed: () => Navigator.of(context).maybePop(),
+    ),
+  );
 }
 
 /// What to take from it, large, on the person's own colour.
