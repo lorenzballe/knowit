@@ -161,7 +161,9 @@ ScrollPosition _list(WidgetTester tester) => tester
     .position;
 
 void main() {
-  setUpAll(() {
+  setUpAll(() async {
+    // The app's own faces: the test's square ones are far wider.
+    await loadFonts();
     kExploreBlocks['test-tall'] = const _Tall();
     kExploreBlocks['test-for-all'] = const _ForAll();
     kExploreBlocks['test-broken'] = const _Broken();

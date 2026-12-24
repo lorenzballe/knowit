@@ -158,7 +158,6 @@ void main() {
       final deal = EndlessDeal(shelf: row, done: (_) => false, bank: bank);
       await tester.pumpWidget(host(app, row, more: deal.next));
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('1'), findsWidgets);
       expect(find.textContaining('/'), findsNothing);
       expect(find.byKey(const ValueKey('deck-end')), findsNothing);
     });

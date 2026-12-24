@@ -49,6 +49,17 @@ List<List<String>> _fortnight({required int build}) {
   ];
 }
 
+/// How many themed rows a day the live document asks for; the app's own
+/// three where it says nothing.
+int get _each {
+  final Map<String, Object?> part =
+      jsonDecode(File('remote/explore.json').readAsStringSync())
+          as Map<String, Object?>;
+  final Object? rota = part['rota'];
+  final Object? n = rota is Map ? rota['perDay'] : null;
+  return n is int ? n : perDay;
+}
+
 void main() {
   for (final int build in [70, 0]) {
     test('14 days running (build $build): every themed row its fair share, '
@@ -56,18 +67,19 @@ void main() {
       final List<List<String>> days = _fortnight(build: build);
       final Map<String, int> times = {};
       for (final List<String> d in days) {
-        expect(d.length, perDay);
+        expect(d.length, _each);
         expect(d.toSet().length, d.length);
         for (final String b in d) {
           times[b] = (times[b] ?? 0) + 1;
         }
       }
-      // 42 places over 13 rows: none more than four times in a fortnight.
-      final int fair = (14 * perDay / kDailyPool.length).ceil();
+      // As evenly as the places allow: at three a day, 42 over 13 rows,
+      // none more than four times in a fortnight.
+      final int fair = (14 * _each / kDailyPool.length).ceil();
       for (final MapEntry<String, int> e in times.entries) {
         expect(e.value, lessThanOrEqualTo(fair), reason: e.key);
       }
-      expect(times['debates'], lessThanOrEqualTo(fair));
+      expect(times['debates'] ?? 0, lessThanOrEqualTo(fair));
       for (var i = 1; i < days.length; i++) {
         expect(
           days[i].toSet().intersection(days[i - 1].toSet()),
