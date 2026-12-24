@@ -188,6 +188,82 @@ def event(section: dict) -> list[str]:
     return problems
 
 
+# The large card of the day (lib/explore/blocks/core/daily_card_block.dart).
+DAILY_KINDS = ("person", "number", "side", "hard", "story")
+DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "hear", "keep", "move", "kept", "moved"}
+DAILY_ITEM = {
+    "person": ({"name", "line", "image", "story"}, {"accent", "take", "source", "url", "credit", "card"}),
+    "number": ({"card", "figure", "line"}, {"lit", "colour", "accent", "dots", "image", "story", "take", "source", "url"}),
+    "side": ({"card", "question", "sides"}, {"image", "look", "left", "right", "one", "two"}),
+    "hard": ({"card", "question"}, {"note", "colour"}),
+    "story": ({"card", "question"}, {"image", "colour"}),
+}
+
+
+def daily_card(section: dict) -> list[str]:
+    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "per", "start", "items"})
+    problems += _words(section, "title", required=True)
+    for field in sorted(DAILY_WORDS | {"subtitle"}):
+        problems += _words(section, field)
+    kind, items = section.get("kind"), section.get("items")
+    if kind not in DAILY_KINDS:
+        return problems + [f"`kind` is one of {', '.join(DAILY_KINDS)}"]
+    problems += _choice(section, "per", {"week", "turn"}, "`week` or `turn`: how often the next item comes")
+    if "start" in section:
+        try:
+            datetime.date.fromisoformat(section["start"])
+        except (TypeError, ValueError):
+            problems.append("`start` is a day, as 2026-12-28")
+    if not isinstance(items, list) or not items:
+        return problems + ["needs `items`, what it shows one after the other"]
+    needs, may = DAILY_ITEM[kind]
+    said = {"name", "line", "figure", "question", "note", "lit", "take", "source", "credit", "one", "two"}
+    for i, item in enumerate(items):
+        at = f"item {i + 1}"
+        if not isinstance(item, dict):
+            problems.append(f"{at} is not an object")
+            continue
+        problems += [f"{at} needs `{k}`" for k in sorted(needs - set(item))]
+        problems += [f"{at}: `{k}` is not read on a {kind}" for k in sorted(set(item) - needs - may) if not k.startswith("_")]
+        for k in sorted(said & set(item)):
+            problems += common.check_words(item[k], at, k)
+        for k in ("accent", "colour", "left", "right"):
+            problems += common.check_colour(item.get(k), at, k)
+        if "card" in item:
+            problems += common.check_source({"ids": [item["card"]]}, at)
+        image = item.get("image")
+        if image is not None and not (
+            isinstance(image, str) and image.startswith("daily/") and (common.ROOT / "web" / "cards" / image).is_file()
+        ):
+            problems.append(f"{at}: `image` {image!r} is not a picture in web/cards/daily/")
+        if "url" in item and not str(item["url"]).startswith("https://"):
+            problems.append(f"{at}: `url` starts with https://")
+        story = item.get("story", [])
+        if not isinstance(story, list):
+            problems.append(f"{at}: `story` is a list of paragraphs")
+        else:
+            for p in story:
+                problems += common.check_words(p, at, "story")
+        dots = item.get("dots", {})
+        if not isinstance(dots, dict) or set(dots) - {"count", "lit", "pace"} or not all(
+            isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 1500 for v in dots.values()
+        ):
+            problems.append(f"{at}: `dots` is count, lit and pace, whole numbers up to 1500")
+        if item.get("look", "framed") not in ("framed", "twin", "cutout"):
+            problems.append(f"{at}: `look` is framed, twin or cutout")
+        if kind == "side":
+            both = item.get("sides")
+            if not isinstance(both, list) or len(both) != 2 or not all(
+                isinstance(s, dict) and set(s) == {"label", "title", "text"} for s in both
+            ):
+                problems.append(f"{at}: `sides` is two, each with label, title and text")
+            else:
+                for s in both:
+                    for k, v in s.items():
+                        problems += common.check_words(v, at, k)
+    return problems
+
+
 def true_false(section: dict) -> list[str]:
     problems = themed("spot")(section)
     if "spot" in section and not isinstance(section["spot"], bool):
@@ -546,4 +622,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # The banner of a special theme (lib/explore/explore_event.dart): its
     # words, its colour and a little art of the app's own.
     "event": event,
+    # One large card a day: a person, a number, a side to take, a hard
+    # question, a true story (`kind`), from its own `items`.
+    "daily-card": daily_card,
 }

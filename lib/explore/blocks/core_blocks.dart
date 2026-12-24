@@ -10,6 +10,7 @@ import 'core/books_block.dart';
 import 'core/card_blocks.dart';
 import 'core/continue_block.dart';
 import 'core/cover_block.dart';
+import 'core/daily_card_block.dart';
 import 'core/event_block.dart';
 import 'core/feed_block.dart';
 import 'core/focus_block.dart';
@@ -64,4 +65,5 @@ const List<ExploreBlock> blocks = [
   LearnForBlock(),
   SkillsRowBlock(),
   EventBlock(),
+  DailyCardBlock(),
 ];

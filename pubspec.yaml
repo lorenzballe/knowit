@@ -183,6 +183,9 @@ flutter:
     # Wikimedia Commons: who took each one, and its licence, are in the
     # CREDITS.md beside them (lib/data/founders.dart).
     - assets/founders/
+    # The diamond of For the sharpest, six stills of its turn
+    # (lib/explore/blocks/core/daily_card_art.dart).
+    - assets/daily/
     # The first frame of each video card, so its card is there at once
     # (lib/data/video_cards.dart).
     - assets/video/

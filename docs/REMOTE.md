@@ -362,6 +362,9 @@ The knobs this build reads:
 | `news.pictureScrim` | number | 94 | 60 to 100 | How solid the foot of a story's photograph goes under its words, in hundredths | `NewsField.kScrim` (lib/widgets/news/news_field.dart) |
 | `news.pictureLift` | number | 56 | 0 to 160 | How much taller the row of stories stands when one has a photograph, in points | `NewsField.kLift` (lib/widgets/news/news_field.dart) |
 | `news.storyPicture` | number | 210 | 120 to 360 | The height of the photograph at the head of a story's page, in points | `NewsStoryPicture.kHeight` (lib/widgets/news/news_field.dart) |
+| `daily.height` | number | 512 | 420 to 640 | How tall the large card of the day stands on Explore, in points; it grows with the reader's text | `kDailyHeight` (lib/explore/blocks/core/daily_card_block.dart) |
+| `daily.title` | number | 30 | 24 to 40 | The size of its headline, in points | `kDailyTitle` (same file) |
+| `daily.motion` | number | 1 | 0 or 1 | Whether its pictures move: 0 stands them still | `kDailyMotion` (same file) |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |
