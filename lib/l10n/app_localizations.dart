@@ -14070,7 +14070,7 @@ abstract class AppLocalizations {
   /// Back to the paths
   ///
   /// In en, this message translates to:
-  /// **'Choose the next goal'**
+  /// **'Choose the next course'**
   String get goalNext;
 
   /// On a finished path

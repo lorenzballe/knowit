@@ -32,6 +32,27 @@ class LessonSource {
   final String? url;
 }
 
+/// The question a lesson asks half way.
+@immutable
+class LessonAsk {
+  const LessonAsk({
+    required this.after,
+    required this.question,
+    required this.options,
+    required this.answer,
+    required this.why,
+  });
+
+  /// How many paragraphs stand before it.
+  final int after;
+  final String question;
+  final List<String> options;
+
+  /// The right one, from 0.
+  final int answer;
+  final String why;
+}
+
 /// One lesson.
 @immutable
 class Lesson {
@@ -42,6 +63,10 @@ class Lesson {
     required this.minutes,
     required this.paragraphs,
     this.sources = const [],
+    this.heads = const {},
+    this.ask,
+    this.rule,
+    this.art,
   });
 
   final String id;
@@ -50,6 +75,17 @@ class Lesson {
   final int minutes;
   final List<String> paragraphs;
   final List<LessonSource> sources;
+
+  /// The headings, by the paragraph each stands over, from 0. Not read
+  /// aloud.
+  final Map<int, String> heads;
+  final LessonAsk? ask;
+
+  /// What it leaves, in a line.
+  final String? rule;
+
+  /// Its scene, an SVG.
+  final String? art;
 
   /// Everything the voice reads.
   String get script => [title, ...paragraphs].join('\n\n');
@@ -73,6 +109,7 @@ class Course {
     required this.line,
     required this.parts,
     this.themes = const [],
+    this.end,
   });
 
   final String id;
@@ -84,6 +121,9 @@ class Course {
   /// The mini-courses' themes (genre ids) this course goes on from: a
   /// mini-course on one of them ends on "Continue with the course".
   final List<String> themes;
+
+  /// What the reader can do once it is read.
+  final String? end;
 
   List<Lesson> get lessons => [for (final p in parts) ...p.lessons];
   int get minutes => lessons.fold(0, (s, l) => s + l.minutes);

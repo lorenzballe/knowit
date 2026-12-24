@@ -10068,7 +10068,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goalAgain => 'Go over it again';
 
   @override
-  String get goalNext => 'Choose the next goal';
+  String get goalNext => 'Choose the next course';
 
   @override
   String get goalReached => 'Goal reached';

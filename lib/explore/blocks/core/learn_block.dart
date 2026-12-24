@@ -36,6 +36,7 @@ import '../../../data/pill_bank.dart';
 import '../../../models/book_summary.dart' show SummaryRef;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
+import '../../../remote/knobs.dart' show RemoteNumber;
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -466,6 +467,16 @@ class LearnCourseCard extends StatelessWidget {
   }
 }
 
+/// Whether ten cards of a theme, and the courses of cards with a goal, stand
+/// with the courses (`courses.decks`: 1 they do, 0 only the courses of
+/// lessons).
+const RemoteNumber kCourseDecks = RemoteNumber(
+  'courses.decks',
+  fallback: 0,
+  min: 0,
+  max: 1,
+);
+
 /// Every course there is for this reader, in the order they are offered: the
 /// one under way, then those with a goal, then lessons, then the best themes
 /// (kBestThemes), those that train what the reader wants to learn first,
@@ -493,6 +504,10 @@ List<Object> courseShelf(
       : mine.contains(m.genre.id)
       ? 0
       : 1;
+  // Ten cards of a theme are not a course (owner, 24 December 2026): they
+  // stand with the courses only where the document says so, or where there is
+  // no course at all.
+  final bool decks = kCourseDecks.value == 1 || kCourses.isEmpty;
   final List<CardPath> minis = [
     for (final CardPath m in pathsOf(
       PillBank.live,
@@ -501,9 +516,24 @@ List<Object> courseShelf(
       limit: 400,
       read: app.seenIds,
     ))
-      if (every || key != null || rank(m) < 2) m,
+      if (decks && (every || key != null || rank(m) < 2)) m,
   ];
-  final List<GoalPath> goals = goalsFor(topicKey: key);
+  final List<GoalPath> goals = decks ? goalsFor(topicKey: key) : const [];
+  // The course under way leads, what is finished waits at the end.
+  int stage(Course c) {
+    final int n = CourseProgress.instance.doneIn(c.lessons.map((x) => x.id));
+    return n == 0
+        ? 1
+        : n < c.lessons.length
+        ? 0
+        : 2;
+  }
+
+  final List<Course> lessons = [
+    for (int s = 0; s < 3; s++)
+      for (final Course c in key == null ? shelfCourses() : coursesOf(key))
+        if (stage(c) == s) c,
+  ];
   bool reached(GoalPath g) => GoalProgress.instance.of(g.id).reached;
   // On Explore the course under way stands in Continue, at the top of the
   // page: here its place goes to something new, and it waits after the best.
@@ -514,7 +544,7 @@ List<Object> courseShelf(
   final List<Object> out = [
     for (final GoalPath g in goals)
       if (!reached(g) && !going.contains(g)) g,
-    ...key == null ? kCourses : coursesOf(key),
+    ...lessons,
     for (int r = 0; r < 3; r++)
       for (final CardPath m in minis)
         if (rank(m) == r) m,
@@ -705,6 +735,10 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
             subject: widget.subject,
             every: true,
           );
+          // A subject with none of its own shows them all.
+          if (every.isEmpty && widget.subject != null) {
+            every.addAll(courseShelf(app, every: true));
+          }
           // The subjects there is something of, in the app's own order.
           final Set<String> met = {for (final Object i in every) _topicOf(i)};
           final List<String> subjects = widget.subject != null

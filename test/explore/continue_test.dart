@@ -70,6 +70,10 @@ void main() {
       hash: 'goals',
       schema: kRemoteSchema,
       parts: {
+        // The courses of cards stand on the shelf only where it says so.
+        'app': {
+          'tunables': {'courses.decks': 1},
+        },
         'goals': jsonDecode(File('remote/goals.json').readAsStringSync()),
       },
     );

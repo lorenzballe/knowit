@@ -76,6 +76,7 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `subject` | one of the app's subjects (`lib/screens/mix_screen.dart`, `kMixSubjects`): economics, sport, nature, science, maths, language, technology, space, philosophy, cinema, psychology, music, weird_facts, art, pop_culture, human_body, medicine, food, history, life |
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
+   | `end` | optional: what the reader can do once it is read, large on the last page |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
    | `draft` | optional: `true` keeps the course out of the published document while it is written and reviewed |
    | `parts[].title` | the part's name; each part has at least one lesson |
@@ -83,6 +84,10 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `lessons[].kind` | `read`, `listen` or `watch` (how the lesson page presents it; every lesson can be heard) |
    | `lessons[].minutes` | 1–60 |
    | `lessons[].paragraphs` | the lesson's text, one string a paragraph. Title + paragraphs ≤ 9000 characters (what the voice reads in one clip): split a longer lesson |
+   | `lessons[].heads` | optional headings, by the paragraph each stands over, from 0: `{"2": "Why it works"}`; not read aloud |
+   | `lessons[].ask` | optional question half way: `{"after": 4, "q": …, "options": [2 to 4], "answer": 1 (from 0), "why": …}` |
+   | `lessons[].rule` | optional: the one line the lesson leaves, large at its foot and on the last page |
+   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, plain shapes, no gradients or links); the object stands between 100 and 340 from the top |
    | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }` (`url` optional); shown at the end of the lesson |
 
    Stand-in words (`sample lesson`, `placeholder`, `lorem ipsum`, `TODO`…)

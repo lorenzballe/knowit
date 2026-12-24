@@ -9615,7 +9615,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get goalAgain => '見直す';
 
   @override
-  String get goalNext => '次の目標を選ぶ';
+  String get goalNext => '次のコースを選ぶ';
 
   @override
   String get goalReached => '目標達成';

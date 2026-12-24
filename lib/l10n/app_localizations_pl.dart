@@ -10773,7 +10773,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get goalAgain => 'Powtórz';
 
   @override
-  String get goalNext => 'Wybierz następny cel';
+  String get goalNext => 'Wybierz następny kurs';
 
   @override
   String get goalReached => 'Cel osiągnięty';

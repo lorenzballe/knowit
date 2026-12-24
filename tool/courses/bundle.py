@@ -64,9 +64,13 @@ PLACEHOLDER = re.compile(
     re.IGNORECASE,
 )
 
-COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts"}
+COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end"}
 PART_KEYS = {"title", "lessons"}
-LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources"}
+LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art"}
+ASK_KEYS = {"after", "q", "options", "answer", "why"}
+
+#: The largest a lesson's scene may be, in characters of SVG.
+MOST_ART = 20000
 SOURCE_KEYS = {"title", "url"}
 
 
@@ -122,6 +126,8 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
         bad("order: a whole number")
     if "draft" in doc and not isinstance(doc["draft"], bool):
         bad("draft: true or false")
+    if "end" in doc and not _text(doc["end"]):
+        bad("end: what the reader can do now, in a line")
     parts = doc.get("parts")
     if not isinstance(parts, list) or not parts:
         bad("parts: at least one part")
@@ -177,12 +183,49 @@ def check_lesson(lesson: object) -> list[str]:
             url = s.get("url")
             if url is not None and (not isinstance(url, str) or not url.startswith("https://")):
                 out.append(f"source {si}: url starts with https://")
+    out.extend(check_page(lesson, len(paras)))
     title = lesson.get("title") if isinstance(lesson.get("title"), str) else ""
     script = "\n\n".join([title, *[p for p in paras if isinstance(p, str)]])
     if len(script) > MOST_SCRIPT:
         out.append(f"{len(script)} characters, more than the voice reads in one go ({MOST_SCRIPT}): split it")
     if PLACEHOLDER.search(script):
         out.append("still has stand-in words (sample, placeholder, TODO): write the real lesson")
+    return out
+
+
+def check_page(lesson: dict, paras: int) -> list[str]:
+    """What a lesson's page has beside its words: headings, a question, the
+    rule it leaves and its scene."""
+    out: list[str] = []
+    heads = lesson.get("heads", {})
+    if not isinstance(heads, dict) or not all(_text(v) for v in heads.values()):
+        out.append("heads: headings by the paragraph each stands over, like {\"2\": \"Why it works\"}")
+    elif not all(k.isdigit() and 0 < int(k) < paras for k in heads):
+        out.append("heads: each is over a paragraph there is, and not over the first")
+    if "rule" in lesson and not _text(lesson["rule"]):
+        out.append("rule: a line")
+    ask = lesson.get("ask")
+    if ask is not None:
+        if not isinstance(ask, dict) or set(ask) != ASK_KEYS:
+            out.append(f"ask: an object with {', '.join(sorted(ASK_KEYS))}")
+        else:
+            options = ask["options"]
+            if not isinstance(options, list) or not 2 <= len(options) <= 4 or not all(_text(o) for o in options):
+                out.append("ask: two to four options")
+            elif not isinstance(ask["answer"], int) or not 0 <= ask["answer"] < len(options):
+                out.append("ask: answer is the right option's place, from 0")
+            if not isinstance(ask["after"], int) or not 1 <= ask["after"] <= paras:
+                out.append("ask: after is how many paragraphs stand before it")
+            if not _text(ask["q"]) or not _text(ask["why"]):
+                out.append("ask: q and why are lines of text")
+    art = lesson.get("art")
+    if art is not None:
+        if not isinstance(art, str) or not art.startswith("<svg ") or not art.endswith("</svg>"):
+            out.append("art: an SVG, as text")
+        elif len(art) > MOST_ART:
+            out.append(f"art: {len(art)} characters, more than {MOST_ART}")
+        elif re.search(r"<script|<image|<foreignObject|href|url\(|'{3}", art):
+            out.append("art: plain shapes only")
     return out
 
 
@@ -223,6 +266,7 @@ def published(c: dict) -> dict:
         "subject": c["subject"],
         "title": c["title"],
         "line": c["line"],
+        **({"end": c["end"]} if "end" in c else {}),
         "themes": list(c.get("themes", [])),
         "parts": [
             {
@@ -237,6 +281,7 @@ def published(c: dict) -> dict:
                         "sources": [
                             {k: s[k] for k in ("title", "url") if k in s} for s in l["sources"]
                         ],
+                        **{k: l[k] for k in ("heads", "ask", "rule", "art") if k in l},
                     }
                     for l in p["lessons"]
                 ],

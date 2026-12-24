@@ -10179,7 +10179,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goalAgain => 'Revoir';
 
   @override
-  String get goalNext => 'Choisir le prochain objectif';
+  String get goalNext => 'Choisis le prochain cours';
 
   @override
   String get goalReached => 'Objectif atteint';

@@ -1,0 +1,172 @@
+{
+ "id": "psychology-decide-better",
+ "subject": "psychology",
+ "title": "Decide better",
+ "line": "Four habits for the choices that matter.",
+ "end": "You have a way to choose.",
+ "order": 0,
+ "themes": [
+  "psychology.bias",
+  "life.decisions"
+ ],
+ "parts": [
+  {
+   "title": "Decide better",
+   "lessons": [
+    {
+     "id": "psychology-decide-better-sunk",
+     "title": "The film you don’t like",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#1A0B2E\"/><path d=\"M60 92H330L390 300H0Z\" fill=\"#FFE9B0\" opacity=\"0.12\"/><rect x=\"56.0\" y=\"84.0\" width=\"278.0\" height=\"142.0\" fill=\"#FFF3D1\" rx=\"6\"/><rect x=\"56.0\" y=\"84.0\" width=\"278.0\" height=\"142.0\" fill=\"#FF6B4A\" rx=\"6\" opacity=\"0.18\"/><circle cx=\"195\" cy=\"154\" r=\"44.0\" fill=\"#FF6B4A\"/><path d=\"M178 128L222 154L178 180Z\" fill=\"#FFF3D1\"/><g transform=\"translate(30 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(85 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(140 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(195 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(250 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(305 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(360 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(6 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(78 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(150 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(294 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(366 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(222 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#FFB703\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#FFD04D\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#FFB703\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#FFB703\" rx=\"6\"/></g><g transform=\"translate(30 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(122 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(214 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(306 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(398 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g></svg>",
+     "paragraphs": [
+      "You have paid for the ticket, and after forty minutes you know the film is bad. You stay. Leaving would mean wasting the money. But the money is gone whether you stay or not. The only thing still in your hands is the next hour and a half, and you are about to throw that in as well.",
+      "In the 1980s a theatre in Ohio helped two psychologists run a quiet experiment. People who came to buy a season ticket were charged different prices at random: some paid in full, others were given a discount. Everyone had the same seats for the same plays. In the first months, those who had paid full price went more often. They went for the sake of the money.",
+      "What you have already spent is called a sunk cost. It can’t come back, so it shouldn’t count. It counts because stopping forces you to admit a loss, while going on lets you keep hoping. The larger the loss, the stronger the wish not to have been wrong.",
+      "Governments do it with billions. Britain and France went on paying for Concorde long after it was clear that it would never earn back its cost, partly because so much had already been spent. We do it with degrees we no longer want, projects that nobody needs, and relationships that finished a year ago.",
+      "There is a question that cuts through it. Imagine that somebody else takes your place this morning. They have your job, your project, your half-read book, but none of your history. What would they do? They would look only at what lies ahead, because it is all they have.",
+      "If the newcomer would continue, continue with a lighter heart. If they would stop, you have your answer, and the only thing holding you is the past. Whatever you spent was the price of finding out."
+     ],
+     "heads": {
+      "2": "Why it is hard to stop",
+      "4": "Ask the newcomer"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You have two non-refundable trips on the same weekend: one cost €100, the other €50, and you would enjoy the €50 one more. Which do you take?",
+      "options": [
+       "The €100 one, to waste less",
+       "The €50 one",
+       "Neither"
+      ],
+      "answer": 1,
+      "why": "The €150 is spent in every case. All that is left to choose is the better weekend. When people were asked this in a study, more than half picked the expensive one."
+     },
+     "rule": "Decide on what is ahead. What is spent is spent.",
+     "sources": [
+      {
+       "title": "Arkes & Blumer, The Psychology of Sunk Cost (1985)"
+      }
+     ]
+    },
+    {
+     "id": "psychology-decide-better-outside",
+     "title": "It will take longer",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF5C2B\"/><circle cx=\"286\" cy=\"142\" r=\"134.0\" fill=\"#FF7241\"/><circle cx=\"286\" cy=\"142\" r=\"104.0\" fill=\"#FF8F5C\"/><circle cx=\"286\" cy=\"142\" r=\"74.0\" fill=\"#FFB284\"/><circle cx=\"286\" cy=\"142\" r=\"44.0\" fill=\"#FFEBC6\"/><g transform=\"translate(80 92) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFD0B0\" opacity=\"0.75\"/></g><path d=\"M0 304Q60 286 130 296T270 292T390 300V350H0Z\" fill=\"#C2355A\"/><path d=\"M228 312Q229 242 300 242Q281 281 294 312Z\" fill=\"#FFFFFF\"/><path d=\"M228 312Q229 242 300 242Q252 273 257 312Z\" fill=\"#C9D2EE\"/><path d=\"M257 312Q252 273 300 242Q264 277 273 312Z\" fill=\"#E8ECFA\"/><path d=\"M150 312Q152 194 246 194Q221 260 238 312Z\" fill=\"#FFFFFF\"/><path d=\"M150 312Q152 194 246 194Q183 246 188 312Z\" fill=\"#C9D2EE\"/><path d=\"M188 312Q183 246 246 194Q198 253 210 312Z\" fill=\"#E8ECFA\"/><path d=\"M48 312Q50 142 166 142Q135 237 157 312Z\" fill=\"#FFFFFF\"/><path d=\"M48 312Q50 142 166 142Q88 217 95 312Z\" fill=\"#C9D2EE\"/><path d=\"M95 312Q88 217 166 142Q107 227 121 312Z\" fill=\"#E8ECFA\"/><path d=\"M286 312Q287 266 340 266Q326 292 336 312Z\" fill=\"#FFFFFF\"/><path d=\"M286 312Q287 266 340 266Q304 286 308 312Z\" fill=\"#C9D2EE\"/><path d=\"M308 312Q304 286 340 266Q313 289 319 312Z\" fill=\"#E8ECFA\"/><rect x=\"28.0\" y=\"310.0\" width=\"326.0\" height=\"12.0\" fill=\"#FFE0B8\" rx=\"2\"/><rect x=\"20.0\" y=\"322.0\" width=\"342.0\" height=\"18.0\" fill=\"#C58B5A\" rx=\"2\"/><rect x=\"34.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"56.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"78.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"100.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"122.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"144.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"166.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"188.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"210.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"232.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"254.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"276.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"298.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"320.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"342.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"0.0\" y=\"340.0\" width=\"390.0\" height=\"90.0\" fill=\"#0B2E7A\"/><rect x=\"55.0\" y=\"350.0\" width=\"110.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"80.0\" y=\"362.0\" width=\"76.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"170.0\" y=\"352.0\" width=\"60.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"241.0\" y=\"356.0\" width=\"90.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"262.0\" y=\"368.0\" width=\"60.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"80.0\" y=\"374.0\" width=\"48.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><path d=\"M0 388Q50 378 98 388T195 388T292 388T390 388V430H0Z\" fill=\"#082260\"/></svg>",
+     "paragraphs": [
+      "In 1957 the plan for the Sydney Opera House said it would open in 1963 and cost 7 million Australian dollars. It opened in 1973 and cost 102 million. The people in charge weren’t fools. They had made the mistake that almost everybody makes, on a larger scale.",
+      "Some years ago researchers asked students when they would finish their thesis. On average they said 34 days. Then they were asked to imagine that everything went as badly as it possibly could, and they said 49. It took them 56. Even their nightmare was optimistic.",
+      "When you plan, you tell yourself a story: first I do this, then that. Each step looks reasonable, and the story has no room for the illness, the missing document or the week when you simply don’t feel like it. You can’t list those things, because you don’t know which of them will happen. You only know that something will.",
+      "Daniel Kahneman discovered it at his own expense. He was writing a textbook with a team, and everyone thought it would take about two years. Then he asked the one expert in the room how long it had taken other teams like theirs. The man went quiet. About forty per cent had never finished, he said, and nobody had needed less than seven years. The book was finished eight years later.",
+      "The way out is to stop looking at your case and look at the others. How long did it take the last time you did something similar? How long does it take most people? Start from that number and adjust it a little for what is truly different about you. There will be less of that than you think.",
+      "It isn’t pessimism. A deadline you can keep is worth more than one that sounds good, to the people who are waiting and to you. And if you happen to finish early, nobody has ever complained."
+     ],
+     "heads": {
+      "2": "From the inside",
+      "4": "From the outside"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You are renovating a kitchen and the builder says four weeks. What is the best way to predict the real time?",
+      "options": [
+       "Ask him to list every step",
+       "Add a day or two for safety",
+       "Ask his last five clients how long theirs took"
+      ],
+      "answer": 2,
+      "why": "A detailed list makes the plan more convincing without making it more accurate. The last five kitchens already include all the surprises."
+     },
+     "rule": "Look at how long it took the others.",
+     "sources": [
+      {
+       "title": "Buehler, Griffin & Ross, Exploring the Planning Fallacy (1994)"
+      },
+      {
+       "title": "Daniel Kahneman, Thinking, Fast and Slow (2011)"
+      }
+     ]
+    },
+    {
+     "id": "psychology-decide-better-doors",
+     "title": "Two kinds of doors",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#1741C4\"/><circle cx=\"110\" cy=\"236\" r=\"188.0\" fill=\"#1F50DC\"/><circle cx=\"110\" cy=\"236\" r=\"154.0\" fill=\"#2C63F0\"/><circle cx=\"110\" cy=\"236\" r=\"120.0\" fill=\"#4A80FF\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"78.0\" fill=\"#0C2478\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"6.0\" fill=\"#3E6BF0\"/><rect x=\"38.0\" y=\"112.0\" width=\"142.0\" height=\"246.0\" fill=\"#081A5C\" rx=\"5\"/><rect x=\"46.0\" y=\"120.0\" width=\"126.0\" height=\"232.0\" fill=\"#FFE68A\"/><circle cx=\"109\" cy=\"190\" r=\"46.0\" fill=\"#FFEFAE\"/><circle cx=\"109\" cy=\"190\" r=\"26.0\" fill=\"#FFF8D8\"/><path d=\"M46 298Q80 276 112 292T172 284V352H46Z\" fill=\"#35C27A\"/><path d=\"M46 322Q90 304 172 320V352H46Z\" fill=\"#1E9E5E\"/><path d=\"M46 120L102 144V376L46 352Z\" fill=\"#FF5470\"/><path d=\"M56 142L92 157V236L56 226Z\" fill=\"#D92B4E\"/><path d=\"M56 244L92 254V350L56 336Z\" fill=\"#D92B4E\"/><circle cx=\"94\" cy=\"250\" r=\"5.0\" fill=\"#FFE68A\"/><path d=\"M102 358H172L236 430H60L102 376Z\" fill=\"#FFE68A\" opacity=\"0.42\"/><rect x=\"218.0\" y=\"112.0\" width=\"142.0\" height=\"246.0\" fill=\"#081A5C\" rx=\"5\"/><rect x=\"226.0\" y=\"120.0\" width=\"126.0\" height=\"232.0\" fill=\"#0F8A6A\"/><rect x=\"226.0\" y=\"120.0\" width=\"14.0\" height=\"232.0\" fill=\"#0A6B52\"/><rect x=\"252.0\" y=\"138.0\" width=\"82.0\" height=\"86.0\" fill=\"#0A6B52\" rx=\"4\"/><rect x=\"252.0\" y=\"240.0\" width=\"82.0\" height=\"96.0\" fill=\"#0A6B52\" rx=\"4\"/><rect x=\"258.0\" y=\"144.0\" width=\"76.0\" height=\"80.0\" fill=\"#12A17C\" rx=\"3\"/><rect x=\"258.0\" y=\"246.0\" width=\"76.0\" height=\"90.0\" fill=\"#12A17C\" rx=\"3\"/><circle cx=\"338\" cy=\"238\" r=\"6.5\" fill=\"#FFD23F\"/><circle cx=\"336\" cy=\"236\" r=\"2.0\" fill=\"#FFFFFF\"/><rect x=\"334.0\" y=\"250.0\" width=\"8.0\" height=\"14.0\" fill=\"#063D2F\" rx=\"3\"/><rect x=\"218.0\" y=\"352.0\" width=\"142.0\" height=\"10.0\" fill=\"#2E56D8\" rx=\"2\"/></svg>",
+     "paragraphs": [
+      "Jeff Bezos once told his shareholders that there are two kinds of decision. Some are doors that open only one way: once you are through you can’t come back, so they should be made slowly and carefully. Most are doors that open both ways. You go in, look around, and if you don’t like it you walk out again. His worry was that large companies treat all doors as if they were the first kind.",
+      "People do it too. We compare forty sofas for a month, read reviews for a €20 lamp, and leave a message unanswered for days because we can’t find the perfect words. Each choice feels as if it could go wrong for ever, and almost none of them could.",
+      "Not deciding looks free. It isn’t, because while you think about it you are living with the old situation, and paying for it. An economist, Steven Levitt, once built a website where people who couldn’t make up their mind could let a coin do it: leave the job, end the relationship. More than twenty thousand coins were tossed. Six months later, on the important questions, those who had made a change were happier than those who had stayed as they were.",
+      "It doesn’t prove that change is always right. It suggests that by the time we are stuck for that long, we have usually been too careful.",
+      "Before you start weighing a choice, ask what it would take to undo it. If the answer is an afternoon or a small sum, decide today with what you know. You will learn more by going through the door than by standing in front of it.",
+      "If it can’t be undone, slow down on purpose. Sleep on it, talk to someone who has already been through it, and look for a way to try a small version first. Very often a door that opens one way has a window beside it."
+     ],
+     "heads": {
+      "2": "The price of waiting",
+      "4": "How to use it"
+     },
+     "ask": {
+      "after": 4,
+      "q": "Which of these is truly a door that opens only one way?",
+      "options": [
+       "Trying a new job in the same city",
+       "Selling the family house to pay for a business",
+       "Moving to another flat with a one-year lease"
+      ],
+      "answer": 1,
+      "why": "A job can be changed again and a lease comes to an end. A house that has been sold can’t. That one deserves months."
+     },
+     "rule": "Can you undo it? Then decide today.",
+     "sources": [
+      {
+       "title": "Jeff Bezos, Letter to Amazon shareholders (2015)"
+      },
+      {
+       "title": "Steven Levitt, Heads or Tails, Review of Economic Studies (2021)"
+      }
+     ]
+    },
+    {
+     "id": "psychology-decide-better-luck",
+     "title": "A good choice that went badly",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#059669\"/><circle cx=\"195\" cy=\"206\" r=\"172.0\" fill=\"#0AA574\"/><circle cx=\"195\" cy=\"206\" r=\"140.0\" fill=\"#14B985\"/><circle cx=\"195\" cy=\"206\" r=\"108.0\" fill=\"#34D399\"/><path d=\"M40 380Q80 150 178 128\" fill=\"none\" opacity=\"0.6\" stroke=\"#A7F3D0\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 384Q124 230 206 206\" fill=\"none\" opacity=\"0.4\" stroke=\"#A7F3D0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(214 196) rotate(14) scale(1.3)\"><path d=\"M0 -62L56 -31V31L0 62L-56 31V-31Z\" fill=\"#FFFFFF\"/><path d=\"M0 0L56 -31V31L0 62Z\" fill=\"#D5DAF0\"/><path d=\"M0 0L-56 -31V31L0 62Z\" fill=\"#F1F3FC\"/><ellipse cx=\"0\" cy=\"-31\" rx=\"10\" ry=\"6\" fill=\"#E11D48\"/><ellipse cx=\"-42\" cy=\"-6\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-14\" cy=\"34\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-28\" cy=\"14\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"10\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"16\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"36\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"-8\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/></g><g transform=\"translate(104 300) rotate(-22) scale(0.72)\"><path d=\"M0 -62L56 -31V31L0 62L-56 31V-31Z\" fill=\"#FFFFFF\"/><path d=\"M0 0L56 -31V31L0 62Z\" fill=\"#D5DAF0\"/><path d=\"M0 0L-56 -31V31L0 62Z\" fill=\"#F1F3FC\"/><ellipse cx=\"0\" cy=\"-31\" rx=\"10\" ry=\"6\" fill=\"#E11D48\"/><ellipse cx=\"-42\" cy=\"-6\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-14\" cy=\"34\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-28\" cy=\"14\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"10\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"16\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"36\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"-8\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/></g><path d=\"M306 94Q306 110 322 110Q306 110 306 126Q306 110 290 110Q306 110 306 94Z\" fill=\"#FFE14D\"/><path d=\"M74 139Q74 150 85 150Q74 150 74 161Q74 150 63 150Q74 150 74 139Z\" fill=\"#FFE14D\"/><path d=\"M312 298Q312 310 324 310Q312 310 312 322Q312 310 300 310Q312 310 312 298Z\" fill=\"#FFFFFF\"/><ellipse cx=\"214\" cy=\"372\" rx=\"86\" ry=\"12\" fill=\"#047857\"/></svg>",
+     "paragraphs": [
+      "In the last seconds of the 2015 Super Bowl, Seattle was one yard from winning. Everyone expected them to run with the ball. The coach called a pass, it was intercepted, and they lost. By the next morning it had been named the worst decision in the history of the game. Yet passes from that position are very rarely intercepted. If it had been caught, the same newspapers would have called him brave.",
+      "We judge decisions by how they turn out, because the result is what we can see. But a result is made of two things, the choice and luck. A man who drives home drunk and arrives safely has made a terrible decision. A woman who puts on her seat belt and still has an accident has made a good one.",
+      "In one study people read about a surgeon who decided on a risky operation. Half were told that the patient lived, and the others that the patient died. Everything the surgeon knew was the same, and yet those who read about a death thought the decision was worse. They were blaming the doctor for something nobody could have known.",
+      "When you do it to yourself, you learn the wrong things. You repeat a reckless choice because it went well once. You give up a sound one because it failed the first time. Over the years that costs more than any single mistake.",
+      "Memory won’t help you here. As soon as you know how something ended, you feel that you knew it all along. The remedy is a few lines written before you find out: what I am choosing, why, and how likely I think it is to go well.",
+      "After some months, read them again. You will find good choices that ended badly and poor ones that luck has covered. Nobody gets to choose the result. You can choose how you decide, and over many decisions the results follow."
+     ],
+     "heads": {
+      "2": "Learning the wrong lesson",
+      "4": "Write it down"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You turned down a job after thinking it through carefully. A year later that company is a great success. Was it a bad decision?",
+      "options": [
+       "Yes, the facts have proved it",
+       "It depends on what you could have known then",
+       "No, decisions are never wrong"
+      ],
+      "answer": 1,
+      "why": "If the signs were there and you missed them, there is something to learn. If they weren’t, you made a good choice and had bad luck."
+     },
+     "rule": "Judge the choice by what you knew, not by how it ended.",
+     "sources": [
+      {
+       "title": "Baron & Hershey, Outcome Bias in Decision Evaluation (1988)"
+      },
+      {
+       "title": "Annie Duke, Thinking in Bets (2018)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

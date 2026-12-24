@@ -1,0 +1,174 @@
+{
+ "id": "economics-money-grows",
+ "subject": "economics",
+ "title": "How money grows",
+ "line": "Interest, inflation, fees and risk, without the jargon.",
+ "end": "You know what your money is doing.",
+ "order": 1,
+ "themes": [
+  "economics.your_money_decisions",
+  "economics.money_and_banks"
+ ],
+ "parts": [
+  {
+   "title": "How money grows",
+   "lessons": [
+    {
+     "id": "economics-money-grows-compound",
+     "title": "The patience of money",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FFB703\"/><circle cx=\"292\" cy=\"120\" r=\"92.0\" fill=\"#FFC533\"/><circle cx=\"292\" cy=\"120\" r=\"64.0\" fill=\"#FFD35C\"/><circle cx=\"292\" cy=\"120\" r=\"36.0\" fill=\"#FFF0B8\"/><path d=\"M0 318Q120 270 390 300V430H0Z\" fill=\"#13A35B\"/><path d=\"M0 356Q180 316 390 352V430H0Z\" fill=\"#0B7D43\"/><g transform=\"translate(38 322) scale(0.3)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#1FC46F\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#1FC46F\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#1FC46F\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#7BE8A9\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(88 320) scale(0.55)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#18B463\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#18B463\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#18B463\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#7BE8A9\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(166 322) scale(1.0)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#12994F\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#12994F\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#12994F\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#4FDB8C\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(290 336) scale(2.05)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#0A7A3E\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#0A7A3E\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#0A7A3E\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#2DBB6A\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g></svg>",
+     "paragraphs": [
+      "Two people save the same way, 2,000 a year, and earn the same 7 per cent. Anna starts at 25, saves for ten years and never adds another cent. Marco starts at 35 and saves every year until he is 65. He puts in 60,000, she puts in 20,000. At 65 he has about 189,000. She has about 210,000.",
+      "It looks like a mistake, but it is only multiplication. In the first year, 1,000 at 7 per cent earns you 70. In the second you earn 7 per cent on 1,070, so the interest itself earns a little: 74.90. The extra 4.90 seems like nothing. After twenty years the 1,000 has become 3,870. After forty it is almost 15,000.",
+      "Our minds expect growth in straight lines. If a plant grows two centimetres a week, we can picture it in a year. Growth that feeds on itself behaves differently: it does very little for a long time, then nearly everything at the end. About half of what 1,000 becomes in forty years arrives in the last ten.",
+      "There is a shortcut for seeing it. Divide 72 by the yearly rate and you have, roughly, the number of years it takes for money to double. At 6 per cent, twelve years. At 3 per cent, twenty-four.",
+      "The rate is largely outside your control. The time isn’t. Someone who starts early with little can finish ahead of someone who starts late with a lot, and nothing Marco did in thirty careful years could buy back Anna’s first ten.",
+      "The same mechanism explains why stopping is so costly. Taking the money out for a few years costs you more than the interest of those years. You are cutting off the end of the curve, the part where most of the growth was waiting."
+     ],
+     "heads": {
+      "2": "Why it surprises us",
+      "4": "What it asks of you"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You owe 1,000 on a credit card at 18 per cent and pay nothing back. In about how many years is the debt 2,000?",
+      "options": [
+       "4 years",
+       "9 years",
+       "18 years"
+      ],
+      "answer": 0,
+      "why": "72 divided by 18 is 4. The rule works just as well against you, which is why expensive debt is worth paying off before you invest anything."
+     },
+     "rule": "Time does more of the work than the amount.",
+     "sources": [
+      {
+       "title": "U.S. SEC, Investor.gov: Compound Interest Calculator",
+       "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+      }
+     ]
+    },
+    {
+     "id": "economics-money-grows-inflation",
+     "title": "The money that melts",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF4D6D\"/><circle cx=\"195\" cy=\"190\" r=\"164.0\" fill=\"#FF6680\"/><circle cx=\"195\" cy=\"190\" r=\"134.0\" fill=\"#FF8096\"/><circle cx=\"195\" cy=\"190\" r=\"104.0\" fill=\"#FF9CAE\"/><rect x=\"183.0\" y=\"300.0\" width=\"24.0\" height=\"86.0\" fill=\"#E8B77E\" rx=\"10\"/><rect x=\"183.0\" y=\"300.0\" width=\"8.0\" height=\"86.0\" fill=\"#C98F52\" rx=\"4\"/><path d=\"M118 170A77 77 0 0 1 272 170V292Q272 306 262 306Q252 306 252 320V338A9 9 0 0 1 234 338V318Q234 306 222 306Q210 306 210 324V356A10 10 0 0 1 190 356V320Q190 306 176 306Q166 306 166 316A9 9 0 0 1 148 316V310Q118 306 118 290Z\" fill=\"#FFD23F\"/><path d=\"M118 170A77 77 0 0 1 160 102V304Q118 306 118 290Z\" fill=\"#F5B700\" opacity=\"0.6\"/><circle cx=\"195\" cy=\"196\" r=\"46.0\" fill=\"#F5B700\"/><circle cx=\"195\" cy=\"196\" r=\"37.0\" fill=\"#FFE27A\"/><path d=\"M212 176A24 24 0 1 0 212 216M168 189H200M168 203H198\" fill=\"none\" stroke=\"#B97900\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M244 132Q256 148 256 172\" fill=\"none\" stroke=\"#FFF6D1\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"200\" cy=\"392\" rx=\"96\" ry=\"14\" fill=\"#D92E50\"/><ellipse cx=\"204\" cy=\"390\" rx=\"60\" ry=\"8\" fill=\"#FFD23F\"/></svg>",
+     "paragraphs": [
+      "Put 1,000 in a drawer today and forget it. Open the drawer in twenty years and there will be 1,000 in it, every note in its place. But if prices have risen by 3 per cent a year in the meantime, that money will buy what 554 buys now. Nobody touched the drawer, and nearly half of it is gone.",
+      "Inflation is just the name for prices rising in general. A note is a promise to exchange paper for things, and when the things cost more, the promise is worth less. The European Central Bank aims for about 2 per cent a year, low enough that you barely notice. Even at that pace, twenty years take away a third of what a note can buy.",
+      "Three researchers asked people about two men. One gets a 2 per cent raise while prices don’t move. The other gets 5 per cent while prices go up by 4. Most people see that the first is better off, since he gained 2 and the other only 1. Ask instead which of them is happier, and the answers flip to the one with the bigger raise. We know that prices matter, and we still feel the number on the payslip.",
+      "Economists call this the money illusion. It is the reason a pay cut makes people furious, while a pay rise that is smaller than inflation passes almost in silence, although both leave you able to buy less.",
+      "This changes the meaning of the word safe. Cash protects you from one danger, that of opening the account and finding less in it. It leaves you exposed to the other, slower one. For the money you need this year the first danger is the serious one, and cash is right. For the money you need in twenty years it is the other way round.",
+      "So when you look at any return, take away inflation before you feel anything about it. What is left is called the real return, and it is the only part you will ever be able to spend."
+     ],
+     "heads": {
+      "2": "The number that lies",
+      "4": "Safe from what?"
+     },
+     "ask": {
+      "after": 4,
+      "q": "Your savings account pays 1 per cent. Prices rise by 3 per cent. After a year, what has happened?",
+      "options": [
+       "You have gained 1 per cent",
+       "You can buy about 2 per cent less",
+       "Nothing, the money is safe"
+      ],
+      "answer": 1,
+      "why": "The balance went up and what it can buy went down. The return that matters is what the bank pays minus what prices take."
+     },
+     "rule": "What counts is what the money buys, not how much there is.",
+     "sources": [
+      {
+       "title": "Shafir, Diamond & Tversky, Money Illusion, Quarterly Journal of Economics (1997)"
+      },
+      {
+       "title": "European Central Bank, Two per cent inflation target",
+       "url": "https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html"
+      }
+     ]
+    },
+    {
+     "id": "economics-money-grows-fees",
+     "title": "The leak you don’t see",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#5B21B6\"/><circle cx=\"195\" cy=\"210\" r=\"176.0\" fill=\"#6B2CCB\"/><circle cx=\"195\" cy=\"210\" r=\"146.0\" fill=\"#7C3AED\"/><circle cx=\"195\" cy=\"210\" r=\"116.0\" fill=\"#9461FF\"/><path d=\"M110 176A85 92 0 0 1 280 176\" fill=\"none\" stroke=\"#E5E7F5\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(140 168) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(176 158) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(214 162) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(250 170) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(158 150) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(196 142) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(232 150) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><path d=\"M100 176H290L268 326Q266 338 254 338H136Q124 338 122 326Z\" fill=\"#FF4D8D\"/><path d=\"M100 176H150L160 338H136Q124 338 122 326Z\" fill=\"#D9266B\"/><rect x=\"92.0\" y=\"168.0\" width=\"206.0\" height=\"20.0\" fill=\"#FF85B2\" rx=\"10\"/><ellipse cx=\"240\" cy=\"286\" rx=\"9\" ry=\"12\" fill=\"#3B0F80\"/><g transform=\"translate(262 318) scale(0.7)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(276 358) scale(0.62)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(264 396) scale(0.55)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><path d=\"M0 404H390V430H0Z\" fill=\"#3B0F80\"/></svg>",
+     "paragraphs": [
+      "A fund charges 2 per cent a year. It sounds like almost nothing: two euros in every hundred. Leave 10,000 in it for forty years, growing at 7 per cent before costs, and without the fee you would have about 150,000. With it you have about 70,000. The two per cent took more than half.",
+      "The mistake is in reading the percentage as a share of the result. It is taken every year from everything you own, including last year’s growth, and what is taken stops growing. The fee compounds exactly as your money does, in the opposite direction.",
+      "With most things a higher price buys at least a little more quality. You would expect the managers who charge more to earn it back by choosing better. The evidence has pointed the other way for decades. Over fifteen years, roughly nine in ten of the professional funds that try to beat the American market end up behind it, and costs are a large part of the reason.",
+      "It makes sense when you think about who is on the other side. For every professional who buys a share thinking it is cheap, there is another who sells it thinking it is dear. Together they are the market, so on average they earn what the market earns. Then the fees come off.",
+      "Nobody sends you an invoice for this, and that is why it goes unnoticed. The fee is taken inside the fund before you see the price, so the only trace is a line in a document. In Europe it is called ongoing charges, in the United States the expense ratio.",
+      "Find that line before you look at past returns. What a fund did last year tells you very little about next year. What it charges you is the one number about the future that is already written down."
+     ],
+     "heads": {
+      "2": "Paying more for less",
+      "4": "Where to look"
+     },
+     "ask": {
+      "after": 4,
+      "q": "Two funds hold the same shares. One costs 0.2 per cent a year, the other 1.2. Over twenty years, what should you expect?",
+      "options": [
+       "The dearer one to do better",
+       "About the same result",
+       "The cheaper one to end well ahead"
+      ],
+      "answer": 2,
+      "why": "The same shares give the same return before costs. After them, a one-point gap every year grows to almost a fifth of the final sum."
+     },
+     "rule": "The return is a hope. The fee is certain.",
+     "sources": [
+      {
+       "title": "U.S. SEC, How Fees and Expenses Affect Your Investment Portfolio"
+      },
+      {
+       "title": "S&P Dow Jones Indices, SPIVA U.S. Scorecard"
+      }
+     ]
+    },
+    {
+     "id": "economics-money-grows-risk",
+     "title": "Many small boats",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8A2B\"/><circle cx=\"195\" cy=\"146\" r=\"136.0\" fill=\"#FF9C45\"/><circle cx=\"195\" cy=\"146\" r=\"106.0\" fill=\"#FFB266\"/><circle cx=\"195\" cy=\"146\" r=\"76.0\" fill=\"#FFCF8F\"/><circle cx=\"195\" cy=\"146\" r=\"46.0\" fill=\"#FFF3D6\"/><g transform=\"translate(66 96) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFE6C7\" opacity=\"0.8\"/></g><g transform=\"translate(330 76) scale(0.6)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFE6C7\" opacity=\"0.7\"/></g><rect x=\"0.0\" y=\"188.0\" width=\"390.0\" height=\"242.0\" fill=\"#0A6FB0\"/><rect x=\"147.0\" y=\"196.0\" width=\"96.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"160.0\" y=\"208.0\" width=\"70.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"160.0\" y=\"220.0\" width=\"84.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"167.0\" y=\"232.0\" width=\"46.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><g transform=\"translate(66 214) scale(0.42)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFF4E0\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFF4E0\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#E11D48\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#9F1239\"/></g><g transform=\"translate(322 212) scale(0.46)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFF4E0\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFF4E0\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#059669\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#065F46\"/></g><path d=\"M0 240Q50 228 98 240T195 240T292 240T390 240V430H0Z\" fill=\"#0C88CC\"/><g transform=\"translate(112 268) scale(0.7)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#FFC933\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#D99100\"/></g><g transform=\"translate(300 262) scale(0.66)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#FF5A8A\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#BE185D\"/></g><path d=\"M0 292Q50 278 98 292T195 292T292 292T390 292V430H0Z\" fill=\"#12A5E6\"/><g transform=\"translate(204 334) scale(1.25)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#6D28D9\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#4C1D95\"/></g><path d=\"M0 358Q50 342 98 358T195 358T292 358T390 358V430H0Z\" fill=\"#0A7DBF\"/><path d=\"M30 318Q50 311 70 318\" fill=\"none\" opacity=\"0.8\" stroke=\"#A7E4FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M318 324Q338 317 358 324\" fill=\"none\" opacity=\"0.8\" stroke=\"#A7E4FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+     "paragraphs": [
+      "In 2001 the people who worked at Enron had good reasons to believe in Enron. It was one of the largest companies in America, and they saw it from the inside every day. More than half of the money in their pension plan was in the company’s own shares. In December it went bankrupt. Thousands of them lost their job and their savings in the same month, for the same reason.",
+      "We usually think of risk as something that belongs to an object: this share is risky, that one is solid. But a good part of risk is in how things are put together. The people at Enron didn’t own a bad thing. They owned one thing.",
+      "Picture twenty boats leaving in different directions. A storm will probably sink one or two, but no storm sinks them all. Put the whole cargo on the finest of the twenty and you have made your fortune depend on a single patch of sea. Spreading doesn’t make any boat stronger. It makes your fate depend on the average, and averages are calmer.",
+      "There is a second reason, less well known. An American study followed about 26,000 shares from 1926 to 2016. Most of them did worse than simple government bills. The whole gain of the market came from 4 per cent of the companies. If you choose a few shares, the likeliest outcome is that you miss those few. If you own all of them, you own the winners too, without having to recognise them.",
+      "Spreading protects you from the disaster of one company. It doesn’t protect you from a year when everything falls, and those years come. The only defence against them is time: money you won’t need soon can wait for the sea to calm down, and money you will need soon shouldn’t be at sea at all.",
+      "So ask two things of any investment, in this order. When will I need this money? And if one single thing goes wrong, how much of it goes with it? They are less exciting than guessing the next great company, and they decide much more."
+     ],
+     "heads": {
+      "2": "Why spreading works",
+      "4": "What it can’t do"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You work for a bank and want to invest. Which choice carries the most hidden risk?",
+      "options": [
+       "A fund with 1,000 companies from many countries",
+       "Shares of your own bank, which you know well",
+       "Government bonds"
+      ],
+      "answer": 1,
+      "why": "If the bank goes through a crisis, your salary and your savings are hit together. Knowing a company well doesn’t stop them from sinking in the same storm."
+     },
+     "rule": "Never let one storm reach everything you have.",
+     "sources": [
+      {
+       "title": "Hendrik Bessembinder, Do Stocks Outperform Treasury Bills?, Journal of Financial Economics (2018)"
+      },
+      {
+       "title": "U.S. Congressional Research Service, The Enron Bankruptcy and Employer Stock in Retirement Plans (2002)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

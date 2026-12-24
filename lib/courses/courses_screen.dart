@@ -14,9 +14,13 @@ import '../data/topics.dart' show inkOn, legibleOn;
 import '../theme.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage, QuickReturn;
-import '../widgets/ui.dart' show BackCircle;
+import '../widgets/ui.dart' show BackCircle, ScreenView;
+import '../widgets/chunky.dart';
+import 'course_box.dart' show SubjectObject;
+import 'course_page.dart';
 import 'course_progress.dart';
 import 'courses.dart';
+import 'lesson_page.dart';
 import 'voice.dart';
 import 'voice_player_view.dart';
 
@@ -906,460 +910,68 @@ class _Bar extends StatelessWidget {
 
 // ── One course ──────────────────────────────────────────────────────────
 
-/// A course as a book's contents page: a calm head (its subject, its name
-/// set large, its promise, how long it is, the one thing to do next and a
-/// way to listen), then each part as a section and each lesson a numbered
-/// line — done ones ticked, the next one lifted, the rest locked until the
-/// one before is done.
+/// A course's own page: its cover, what it gives, its lessons, and the way
+/// on.
 class CourseScreen extends StatelessWidget {
   const CourseScreen({super.key, required this.course});
   final Course course;
 
   @override
-  Widget build(BuildContext context) {
-    return _Page(
-      title: '',
-      builder: (context, top) => ListenableBuilder(
-        listenable: CourseProgress.instance,
-        builder: (context, _) {
-          final List<Lesson> all = course.lessons;
-          final int nextAt = all.indexWhere(
-            (l) => !CourseProgress.instance.isDone(l.id),
-          );
-          return ListView(
-            key: const ValueKey('course-lessons'),
-            padding: EdgeInsets.only(
-              bottom: 48 + MediaQuery.paddingOf(context).bottom,
-            ),
-            children: [
-              _CourseHead(course: course, top: top, nextAt: nextAt),
-              for (final (int pi, CoursePart part) in course.parts.indexed)
-                _PartSection(
-                  course: course,
-                  number: pi + 1,
-                  part: part,
-                  first: all.indexOf(part.lessons.first),
-                  nextAt: nextAt,
-                ),
-            ],
-          );
-        },
+  Widget build(BuildContext context) => ScreenView(
+    name: 'course',
+    child: Scaffold(
+      backgroundColor: context.p.surface,
+      body: ListenableBuilder(
+        listenable: Listenable.merge([CourseProgress.instance, ?courseReader]),
+        builder: (context, _) => _page(context),
       ),
-    );
-  }
-}
-
-class _CourseHead extends StatelessWidget {
-  const _CourseHead({
-    required this.course,
-    required this.top,
-    required this.nextAt,
-  });
-  final Course course;
-  final double top;
-  final int nextAt;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final List<Lesson> all = course.lessons;
-    final int total = all.length;
-    final int done = CourseProgress.instance.doneIn(all.map((l) => l.id));
-    final Color tone = _tone(context, course.color);
-    final Color fill = p.isDark ? tone : legibleOn(course.color, p.surface);
-    final int parts = course.parts.length;
-    final Lesson open = all[nextAt < 0 ? 0 : nextAt];
-    final String go = nextAt < 0
-        ? context.l10n.courseStartAgain
-        : done == 0
-        ? context.l10n.courseStart
-        : context.l10n.courseContinueLesson(nextAt + 1);
-    return DecoratedBox(
-      // The course's colour as the faintest light from the top of the
-      // screen, gone before the lessons begin.
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            course.color.withValues(alpha: p.isDark ? 0.16 : 0.12),
-            course.color.withValues(alpha: 0),
-          ],
-        ),
-      ),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(24, top + 18, 24, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.l10n.subjectName(course.subject.key).toUpperCase(),
-              style: AppText.label(
-                size: 12,
-                weight: FontWeight.w700,
-                spacing: 1.4,
-                color: tone,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Semantics(
-              header: true,
-              child: Text(
-                course.title,
-                style: AppText.display(
-                  size: 38,
-                  weight: FontWeight.w600,
-                  height: 1.04,
-                  spacing: -1.1,
-                  color: p.ink,
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              course.line,
-              style: AppText.body(size: 17, height: 1.4, color: p.inkMuted),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              '${context.l10n.lessonsCount(total)} · '
-              '${_hours(context, course.minutes)} · '
-              '${context.l10n.partsCount(parts)}',
-              style: AppText.body(
-                size: 13.5,
-                weight: FontWeight.w600,
-                color: p.inkFaint,
-              ),
-            ),
-            if (done > 0) ...[
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  Expanded(
-                    child: _Bar(
-                      share: done / total,
-                      color: tone,
-                      track: p.ink.withValues(alpha: 0.08),
-                      height: 3,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Text(
-                    done == total
-                        ? context.l10n.sjFinished
-                        : context.l10n.doneOf(done, total),
-                    style: AppText.body(
-                      size: 12.5,
-                      weight: FontWeight.w600,
-                      color: p.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-            const SizedBox(height: 22),
-            Semantics(
-              button: true,
-              label: go,
-              child: GestureDetector(
-                key: const ValueKey('course-start'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  openLesson(context, course, open);
-                },
-                child: Container(
-                  height: 54,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: fill,
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: ExcludeSemantics(
-                    child: Text(
-                      go,
-                      style: AppText.body(
-                        size: 16,
-                        weight: FontWeight.w700,
-                        color: inkOn(fill),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-            Center(
-              child: PlayAllButton(
-                label: done > 0 && done < total
-                    ? context.l10n.courseListenRest
-                    : context.l10n.courseListenAll,
-                color: p.ink,
-                fill: p.surfaceRaised,
-                items: [
-                  for (final Lesson l in all.skip(nextAt < 0 ? 0 : nextAt))
-                    VoiceItem.of(course, l),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-enum _LessonState { done, next, open, locked }
-
-/// One part: its number and name as a section head, then its lessons.
-class _PartSection extends StatelessWidget {
-  const _PartSection({
-    required this.course,
-    required this.number,
-    required this.part,
-    required this.first,
-    required this.nextAt,
-  });
-  final Course course;
-  final int number;
-  final CoursePart part;
-  final int first;
-  final int nextAt;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final int minutes = part.lessons.fold(0, (n, l) => n + l.minutes);
-    final List<Lesson> ls = part.lessons;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 30, 12, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        context.l10n.coursePart(number).toUpperCase(),
-                        style: AppText.label(
-                          size: 12,
-                          weight: FontWeight.w700,
-                          spacing: 1.3,
-                          color: p.inkFaint,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          part.title,
-                          style: AppText.display(
-                            size: 23,
-                            weight: FontWeight.w600,
-                            height: 1.1,
-                            spacing: -0.4,
-                            color: p.ink,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Text(
-                  context.l10n.learnCourseDuration(ls.length, minutes),
-                  style: AppText.body(size: 12.5, color: p.inkFaint),
-                ),
-              ],
-            ),
-          ),
-          for (int i = 0; i < ls.length; i++)
-            _LessonRow(
-              course: course,
-              lesson: ls[i],
-              number: first + i + 1,
-              last: i == ls.length - 1,
-              state: first + i == nextAt
-                  ? _LessonState.next
-                  : CourseProgress.instance.isDone(ls[i].id)
-                  ? _LessonState.done
-                  : (nextAt >= 0 && first + i > nextAt)
-                  ? _LessonState.locked
-                  : _LessonState.open,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _LessonRow extends StatelessWidget {
-  const _LessonRow({
-    required this.course,
-    required this.lesson,
-    required this.number,
-    required this.last,
-    required this.state,
-  });
-  final Course course;
-  final Lesson lesson;
-  final int number;
-  final bool last;
-  final _LessonState state;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    final Color tone = _tone(context, course.color);
-    final bool next = state == _LessonState.next;
-    final bool locked = state == _LessonState.locked;
-    final Color fill = p.isDark ? tone : legibleOn(course.color, p.surface);
-    final Widget mark = switch (state) {
-      _LessonState.done => Container(
-        width: 26,
-        height: 26,
-        decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
-        child: Icon(Icons.check_rounded, size: 17, color: inkOn(fill)),
-      ),
-      _LessonState.next => Container(
-        width: 34,
-        height: 34,
-        decoration: BoxDecoration(color: fill, shape: BoxShape.circle),
-        child: Icon(
-          lesson.kind == LessonKind.read
-              ? Icons.arrow_forward_rounded
-              : Icons.play_arrow_rounded,
-          size: 20,
-          color: inkOn(fill),
-        ),
-      ),
-      _LessonState.locked => Icon(
-        Icons.lock_rounded,
-        size: 16,
-        color: p.inkFaint.withValues(alpha: 0.7),
-      ),
-      _LessonState.open => const SizedBox(width: 26),
-    };
-    return Semantics(
-      button: true,
-      label: [
-        context.l10n.lessonNumberA11y(lesson.title, number),
-        if (state == _LessonState.done)
-          context.l10n.lessonDoneA11y
-        else if (locked)
-          context.l10n.lessonLockedA11y,
-      ].join(', '),
-      child: GestureDetector(
-        key: ValueKey('lesson-${lesson.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: locked
-            ? () => ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                SnackBar(content: Text(context.l10n.lessonLockedFirst)),
-              )
-            : () => openLesson(context, course, lesson),
-        child: ExcludeSemantics(
-          child: Container(
-            padding: const EdgeInsets.fromLTRB(12, 0, 14, 0),
-            decoration: next
-                ? BoxDecoration(
-                    color: Color.alphaBlend(
-                      course.color.withValues(alpha: p.isDark ? 0.14 : 0.08),
-                      p.surfaceRaised,
-                    ),
-                    borderRadius: BorderRadius.circular(18),
-                  )
-                : null,
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: next ? 18 : 15),
-              decoration: BoxDecoration(
-                border: next || last
-                    ? null
-                    : Border(bottom: BorderSide(color: p.line, width: 0.6)),
-              ),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 40,
-                    child: Text(
-                      '$number',
-                      style: AppText.display(
-                        size: 20,
-                        weight: FontWeight.w500,
-                        height: 1,
-                        color: next
-                            ? tone
-                            : locked
-                            ? p.inkFaint.withValues(alpha: 0.6)
-                            : p.inkFaint,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (next) ...[
-                          Text(
-                            number == 1 ? 'START HERE' : 'UP NEXT',
-                            style: AppText.label(
-                              size: 12,
-                              weight: FontWeight.w700,
-                              spacing: 1.2,
-                              color: tone,
-                            ),
-                          ),
-                          const SizedBox(height: 3),
-                        ],
-                        Text(
-                          lesson.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: AppText.body(
-                            size: 16,
-                            weight: FontWeight.w600,
-                            height: 1.25,
-                            color: locked ? p.inkFaint : p.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          '${kindName(context, lesson.kind)} · '
-                          '${context.l10n.minutesLabel(lesson.minutes)}',
-                          style: AppText.body(
-                            size: 13,
-                            color: locked
-                                ? p.inkFaint.withValues(alpha: 0.7)
-                                : p.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  SizedBox(width: 34, child: Center(child: mark)),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ── One lesson ──────────────────────────────────────────────────────────
-
-void openLesson(BuildContext context, Course course, Lesson lesson) {
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => LessonScreen(course: course, lesson: lesson),
     ),
   );
+
+  Widget _page(BuildContext context) {
+    final l = context.l10n;
+    final List<Lesson> all = course.lessons;
+    final int done = CourseProgress.instance.doneIn(all.map((x) => x.id));
+    final int at = all.indexWhere((x) => !CourseProgress.instance.isDone(x.id));
+    final bool open = lessonOpen(course, at < 0 ? 0 : at);
+    return CoursePage(
+      key: const ValueKey('course-lessons'),
+      title: course.title,
+      line: course.line,
+      color: course.color,
+      seed: course.id,
+      shape: 1,
+      object: SubjectObject(subject: course.subject.name, ink: Colors.white),
+      done: done,
+      of: all.length,
+      rows: [
+        for (int i = 0; i < all.length; i++)
+          LessonRow(
+            key: ValueKey('lesson-${all[i].id}'),
+            course: course,
+            at: i,
+            onTap: () => openLesson(context, course, i),
+          ),
+      ],
+      action: ChunkyButton(
+        key: const ValueKey('course-go'),
+        label: !open
+            ? l.goalUnlock
+            : done == 0
+            ? l.goalStart
+            : at < 0
+            ? l.courseStartAgain
+            : l.courseContinueLesson(at + 1),
+        fill: context.p.inverse,
+        ink: context.p.onInverse,
+        height: 56,
+        onPressed: () => openLesson(context, course, at < 0 ? 0 : at),
+      ),
+      note: !(courseReader?.isPlus ?? true) && courseFree(course)
+          ? l.goalFreeLine
+          : null,
+    );
+  }
 }
 
 class LessonScreen extends StatelessWidget {

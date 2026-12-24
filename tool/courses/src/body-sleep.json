@@ -1,0 +1,169 @@
+{
+ "id": "body-sleep",
+ "subject": "human_body",
+ "title": "How sleep works",
+ "line": "What happens at night, and how to have a better one.",
+ "end": "You know how to give yourself a good night.",
+ "order": 0,
+ "themes": [
+  "psychology.sleep_and_dreams",
+  "human_body.your_body_your_choices"
+ ],
+ "parts": [
+  {
+   "title": "How sleep works",
+   "lessons": [
+    {
+     "id": "body-sleep-twoforces",
+     "title": "What makes you sleepy",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#170A52\"/><circle cx=\"58\" cy=\"220\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"52\" cy=\"198\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"150\" cy=\"55\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"342\" cy=\"101\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"175\" cy=\"188\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"362\" cy=\"234\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"18\" cy=\"141\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"89\" cy=\"110\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"91\" cy=\"114\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"95\" cy=\"60\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"364\" cy=\"241\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"353\" cy=\"26\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"286\" cy=\"233\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"318\" cy=\"174\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"228\" cy=\"229\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"327\" cy=\"125\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"257\" cy=\"95\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"172\" cy=\"132\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"322\" cy=\"96\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"24\" cy=\"183\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"72\" cy=\"131\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"210\" cy=\"224\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"200\" cy=\"248\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"348\" cy=\"171\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"301\" cy=\"213\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"299\" cy=\"53\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"333\" cy=\"148\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"163\" cy=\"211\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"9\" cy=\"140\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"232\" cy=\"209\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"227\" cy=\"224\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"323\" cy=\"175\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"177\" cy=\"196\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"108\" cy=\"207\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"117\" cy=\"44\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"364\" cy=\"171\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"271\" cy=\"129\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"125\" cy=\"89\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"49\" cy=\"234\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"169\" cy=\"254\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"157\" cy=\"9\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"272\" cy=\"176\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"306\" cy=\"134\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"251\" cy=\"103\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"244\" cy=\"15\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"370\" cy=\"228\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"329\" cy=\"81\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"67\" cy=\"147\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"218\" cy=\"221\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"180\" cy=\"215\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"83\" cy=\"26\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"81\" cy=\"27\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"197\" cy=\"4\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"15\" cy=\"52\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"301\" cy=\"88\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"260\" cy=\"218\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"208\" cy=\"200\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"279\" cy=\"22\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"349\" cy=\"55\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"197\" cy=\"66\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"51\" cy=\"61\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"225\" cy=\"200\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"160\" cy=\"99\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"135\" cy=\"160\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"221\" cy=\"58\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"144\" cy=\"77\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"343\" cy=\"28\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"13\" cy=\"174\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"51\" cy=\"230\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"98\" cy=\"257\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"51\" cy=\"44\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"286\" cy=\"27\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"348\" cy=\"76\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"186\" cy=\"26\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"18\" cy=\"205\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"231\" cy=\"117\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"32\" cy=\"237\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"102\" cy=\"204\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"141\" cy=\"48\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"83\" cy=\"94\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"268\" cy=\"136\" r=\"146.0\" fill=\"#22136B\"/><circle cx=\"268\" cy=\"136\" r=\"116.0\" fill=\"#301F87\"/><circle cx=\"268\" cy=\"136\" r=\"86.0\" fill=\"#4431A8\"/><circle cx=\"268\" cy=\"136\" r=\"56.0\" fill=\"#5E49CC\"/><path d=\"M286 89A50 50 0 1 0 315 154A39 39 0 0 1 286 89Z\" fill=\"#FFF3C4\"/><g transform=\"translate(96 120) scale(0.75)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#3A289A\" opacity=\"0.9\"/></g><path d=\"M0 292Q90 220 190 276T390 236V430H0Z\" fill=\"#3D22B0\"/><path d=\"M0 330Q120 280 240 316T390 300V430H0Z\" fill=\"#2B1688\"/><g transform=\"translate(322 340) scale(0.95)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><g transform=\"translate(362 352) scale(0.75)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><g transform=\"translate(26 346) scale(0.8)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><path d=\"M150 214Q138 196 152 182Q166 168 152 150\" fill=\"none\" opacity=\"0.5\" stroke=\"#8C7BE0\" stroke-width=\"9\" stroke-linecap=\"round\"/><rect x=\"142.0\" y=\"222.0\" width=\"20.0\" height=\"36.0\" fill=\"#E0457B\"/><path d=\"M68 268L118 214L200 214L232 268Z\" fill=\"#FF5D8F\"/><path d=\"M68 268L118 214L160 268Z\" fill=\"#D63A71\"/><path d=\"M118 226L158 268V350H80V268Z\" fill=\"#FFD9C2\"/><rect x=\"158.0\" y=\"268.0\" width=\"64.0\" height=\"82.0\" fill=\"#E9A98E\"/><rect x=\"100.0\" y=\"290.0\" width=\"36.0\" height=\"60.0\" fill=\"#6D28D9\" rx=\"3\"/><circle cx=\"129\" cy=\"322\" r=\"2.5\" fill=\"#FFE27A\"/><rect x=\"174.0\" y=\"288.0\" width=\"34.0\" height=\"32.0\" fill=\"#FFE27A\" rx=\"2\"/><path d=\"M191 288V320M174 304H208\" fill=\"none\" stroke=\"#C2741F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"118\" cy=\"256\" r=\"8.0\" fill=\"#FFE27A\"/><path d=\"M100 350H136L176 430H50Z\" fill=\"#FFE27A\" opacity=\"0.22\"/><path d=\"M0 350Q100 344 200 352T390 350V430H0Z\" fill=\"#1B0C61\"/><path d=\"M100 351H136L172 430H56Z\" fill=\"#FFD9A0\" opacity=\"0.28\"/></svg>",
+     "paragraphs": [
+      "Think of a night you didn’t sleep at all. Around four in the morning you could hardly keep your eyes open. By ten you felt strangely better, although you had been awake for even longer. If tiredness were only a matter of hours, that couldn’t happen. Something else is going on.",
+      "Sleep is governed by two forces. The first is a pressure that builds from the moment you wake. As your brain works, a substance called adenosine collects in it, and the more there is, the sleepier you feel. Sleep clears it away. The second is a clock, a small group of cells deep in the brain that sets a rhythm of roughly a day, and it runs whether you have slept or not.",
+      "In the evening the two work together. The pressure is at its highest, the clock stops pushing you to stay awake, and you fall asleep. After a night without sleep they disagree: the pressure is enormous, but in the morning the clock is calling you to get up, and for a few hours it wins.",
+      "In 1938 the scientist Nathaniel Kleitman went to live with a student in a cave in Kentucky, far from any daylight, to try living on days of 28 hours. The student adapted. Kleitman, twenty years older, never did: his body went on warming and cooling on its old schedule. We now know that left alone, the human clock runs a little slow, on average about ten minutes longer than a day. Morning light sets it right.",
+      "It explains why the hour you wake matters more than the hour you go to bed. Waking at the same time sets the clock and starts the pressure from the same point every day. Sleeping until noon on Sunday moves both, and on Sunday night you lie awake wondering why.",
+      "It also tells you what to do after a bad night. Get up at the usual time, stay in the light, and let the pressure build. It feels cruel in the morning, and it is the reason the next night will be a good one."
+     ],
+     "heads": {
+      "2": "When they agree",
+      "4": "What this changes"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You slept badly and it’s three in the afternoon. What does a two-hour nap do to tonight?",
+      "options": [
+       "Nothing, it is only recovery",
+       "It lowers the pressure, so falling asleep will be harder",
+       "It moves the clock to an earlier time"
+      ],
+      "answer": 1,
+      "why": "A long nap late in the day spends the pressure you need at bedtime. Twenty minutes, before three, gives you the energy and leaves the pressure."
+     },
+     "rule": "Get up at the same hour. The night will follow.",
+     "sources": [
+      {
+       "title": "Alexander Borbély, A Two Process Model of Sleep Regulation (1982)"
+      },
+      {
+       "title": "Czeisler et al., Stability of the Human Circadian Pacemaker, Science (1999)"
+      }
+     ]
+    },
+    {
+     "id": "body-sleep-caffeine",
+     "title": "The coffee that stays",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#7A2E0E\"/><circle cx=\"195\" cy=\"226\" r=\"176.0\" fill=\"#93390F\"/><circle cx=\"195\" cy=\"226\" r=\"144.0\" fill=\"#B44A14\"/><circle cx=\"195\" cy=\"226\" r=\"112.0\" fill=\"#D8621F\"/><path d=\"M150 142C128 118 172 100 150 74\" fill=\"none\" opacity=\"0.55\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 142C173 118 217 100 195 74\" fill=\"none\" opacity=\"0.9\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M240 142C218 118 262 100 240 74\" fill=\"none\" opacity=\"0.55\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M280 214H298A32 32 0 0 1 298 278H268\" fill=\"none\" stroke=\"#FFF4E3\" stroke-width=\"17\"/><path d=\"M96 184H288V240A78 78 0 0 1 210 318H174A78 78 0 0 1 96 240Z\" fill=\"#FFFFFF\"/><path d=\"M96 184H140V300Q96 280 96 240Z\" fill=\"#F0DCC5\"/><ellipse cx=\"192\" cy=\"186\" rx=\"96\" ry=\"18\" fill=\"#FFF4E3\"/><ellipse cx=\"192\" cy=\"187\" rx=\"82\" ry=\"13\" fill=\"#3A1403\"/><path d=\"M200 231A24 24 0 1 0 215 262A19 19 0 0 1 200 231Z\" fill=\"#D8621F\"/><ellipse cx=\"192\" cy=\"338\" rx=\"132\" ry=\"16\" fill=\"#FFF4E3\"/><ellipse cx=\"192\" cy=\"333\" rx=\"92\" ry=\"9\" fill=\"#E5CBAE\"/><path d=\"M0 352H390V430H0Z\" fill=\"#4A1A06\"/></svg>",
+     "paragraphs": [
+      "Coffee doesn’t give you energy. It hides your tiredness. All day long adenosine has been collecting in your brain, and it makes you sleepy by fitting into tiny receptors, as a key fits a lock. Caffeine has almost the same shape. It gets into the lock, doesn’t turn, and keeps the real key out.",
+      "The adenosine is still there, and it goes on building up behind the closed door. When the caffeine finally leaves, everything that was waiting comes in at once. That is the collapse you sometimes feel two or three hours after a cup.",
+      "In an average adult, about half of the caffeine is still in the blood after five hours. A quarter is left after ten. Drink a large coffee at five in the afternoon, and at three in the morning your brain is still dealing with something like a quarter of a cup.",
+      "In 2013 a group of researchers gave people a strong dose of caffeine, about as much as four small coffees, at bedtime, or three hours before, or six hours before. Even six hours earlier it took away more than an hour of sleep. The surprising part is that the people often didn’t notice. They thought they had slept as usual.",
+      "None of this means giving it up. It means moving it. Count back eight or ten hours from when you want to sleep and make that the time of your last cup. For somebody who goes to bed at eleven, it is early afternoon.",
+      "And if you want to know what coffee is doing to you, try two weeks with none after lunch. Don’t judge by how you fall asleep. Judge by how you feel at ten in the morning before the first cup."
+     ],
+     "heads": {
+      "2": "How long it stays",
+      "4": "Using it well"
+     },
+     "ask": {
+      "after": 4,
+      "q": "“I can drink an espresso after dinner and I sleep perfectly.” What is the most likely explanation?",
+      "options": [
+       "Caffeine has no effect on some people",
+       "They fall asleep, but sleep less deeply than they think",
+       "Espresso contains no caffeine"
+      ],
+      "answer": 1,
+      "why": "People do break it down at very different speeds, but we are poor judges of our own nights. Caffeine reduces the deepest sleep even when you drop off easily."
+     },
+     "rule": "Have your last coffee ten hours before bed.",
+     "sources": [
+      {
+       "title": "Drake et al., Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed, Journal of Clinical Sleep Medicine (2013)"
+      }
+     ]
+    },
+    {
+     "id": "body-sleep-light",
+     "title": "The light that sets you",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8FA3\"/><circle cx=\"195\" cy=\"266\" r=\"184.0\" fill=\"#FFA38F\"/><circle cx=\"195\" cy=\"266\" r=\"142.0\" fill=\"#FFB97A\"/><circle cx=\"195\" cy=\"266\" r=\"100.0\" fill=\"#FFD166\"/><circle cx=\"195\" cy=\"266\" r=\"58.0\" fill=\"#FFF3B0\"/><path d=\"M0 262L70 190L128 252L196 168L268 256L322 204L390 268V430H0Z\" fill=\"#5B2A86\"/><path d=\"M196 168L222 200L204 212L190 204L170 200Z\" fill=\"#FFE6EC\"/><path d=\"M70 190L88 209L70 218L54 206Z\" fill=\"#FFE6EC\"/><path d=\"M0 322Q110 262 250 312T390 300V430H0Z\" fill=\"#3A1A66\"/><path d=\"M126 356L196 246L266 356Z\" fill=\"#FF5A36\"/><path d=\"M196 246L266 356H214Z\" fill=\"#D93A1B\"/><path d=\"M180 356L196 300L212 356Z\" fill=\"#FFE27A\"/><path d=\"M0 354H390V430H0Z\" fill=\"#220D45\"/><path d=\"M8 360L24 306L40 360Z\" fill=\"#220D45\"/><path d=\"M40 362L56 308L72 362Z\" fill=\"#220D45\"/><path d=\"M306 360L322 306L338 360Z\" fill=\"#220D45\"/><path d=\"M340 362L356 308L372 362Z\" fill=\"#220D45\"/></svg>",
+     "paragraphs": [
+      "In 2013 eight people went camping in the Rocky Mountains of Colorado. They had no torches and no phones, just the sun and a campfire. Before leaving, most of them went to sleep after midnight and struggled in the morning. After one week their bodies were getting ready for the night about two hours earlier. Those who had been the greatest night owls had moved the most.",
+      "They hadn’t tried to change. The light had done it. Your internal clock can’t see the time. It knows only how bright it is, through special cells in your eyes which have nothing to do with seeing shapes. Bright light in the morning tells it that the day has begun, and brings your evening forward. Bright light late at night tells it that the day isn’t over, and pushes it back.",
+      "Your eyes deceive you about this. A well-lit office seems bright, but measured with an instrument it gives about 500 lux. Outside, under a grey sky, there are often ten thousand. In full sun, up to a hundred thousand. We spend our days in what the clock takes for twilight, and our evenings under lamps it takes for twilight too. It is no wonder that it loses its way.",
+      "That is why phones are only part of the story. A screen is much weaker than people think. What it does very well is keep you interested, and an interested person doesn’t go to bed.",
+      "What the clock wants is contrast: days that are truly bright, and evenings that are truly dim. Have your first coffee by the window or, better, outside. Walk part of the way to work. An hour or two before bed, turn off the ceiling light and leave a lamp.",
+      "You don’t have to go camping. You only need to give your body back the difference between day and night, which it had for the whole of its history, and lost about a hundred and forty years ago with the light bulb."
+     ],
+     "heads": {
+      "2": "Brighter than you think",
+      "4": "A day with edges"
+     },
+     "ask": {
+      "after": 4,
+      "q": "You want to fall asleep earlier. What helps the most?",
+      "options": [
+       "A blue-light filter on the phone",
+       "Half an hour outside soon after waking",
+       "Going to bed an hour early and waiting"
+      ],
+      "answer": 1,
+      "why": "Morning light outdoors is many times stronger than anything indoors, and it moves the whole clock forward. Lying in bed before it is ready just teaches you to lie awake."
+     },
+     "rule": "Bright mornings, dim evenings.",
+     "sources": [
+      {
+       "title": "Wright et al., Entrainment of the Human Circadian Clock to the Natural Light-Dark Cycle, Current Biology (2013)"
+      }
+     ]
+    },
+    {
+     "id": "body-sleep-stages",
+     "title": "What the night is for",
+     "kind": "read",
+     "minutes": 2,
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#0A1657\"/><circle cx=\"129\" cy=\"29\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"315\" cy=\"18\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"88\" cy=\"16\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"98\" cy=\"105\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"54\" cy=\"42\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"227\" cy=\"9\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"216\" cy=\"25\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"210\" cy=\"108\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"226\" cy=\"121\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"213\" cy=\"12\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"85\" cy=\"129\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"182\" cy=\"175\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"101\" cy=\"34\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"223\" cy=\"100\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"176\" cy=\"116\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"199\" cy=\"31\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"357\" cy=\"80\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"222\" cy=\"166\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"268\" cy=\"113\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"322\" cy=\"179\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"256\" cy=\"12\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"224\" cy=\"129\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"276\" cy=\"169\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"360\" cy=\"68\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"30\" cy=\"146\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"101\" cy=\"74\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"70\" cy=\"76\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"314\" cy=\"164\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"163\" cy=\"68\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"64\" cy=\"33\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"95\" cy=\"92\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"113\" cy=\"28\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"220\" cy=\"181\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"344\" cy=\"148\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"157\" cy=\"20\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"79\" cy=\"187\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"49\" cy=\"114\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"220\" cy=\"102\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"18\" cy=\"166\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"245\" cy=\"182\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"54\" cy=\"161\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"189\" cy=\"16\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"136\" cy=\"50\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"17\" cy=\"181\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"266\" cy=\"174\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"331\" cy=\"132\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"145\" cy=\"32\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"211\" cy=\"96\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"312\" cy=\"187\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"314\" cy=\"141\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"202\" cy=\"68\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"304\" cy=\"90\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"234\" cy=\"65\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"38\" cy=\"19\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"134\" cy=\"92\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"348\" cy=\"65\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"53\" cy=\"74\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"340\" cy=\"82\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"308\" cy=\"185\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"158\" cy=\"180\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"296\" cy=\"92\" r=\"118.0\" fill=\"#13226F\"/><circle cx=\"296\" cy=\"92\" r=\"92.0\" fill=\"#1E3190\"/><circle cx=\"296\" cy=\"92\" r=\"66.0\" fill=\"#2D45B5\"/><circle cx=\"296\" cy=\"92\" r=\"40.0\" fill=\"#4460D8\"/><path d=\"M309 58A36 36 0 1 0 330 105A28 28 0 0 1 309 58Z\" fill=\"#FFF3C4\"/><path d=\"M0 150Q34 150 48 250Q60 344 88 344Q116 344 126 190Q136 168 146 190Q158 314 184 314Q208 314 218 182Q228 160 238 182Q250 282 272 282Q292 282 301 176Q311 154 321 176Q332 246 350 246Q374 246 390 140V430H0Z\" fill=\"#1E3FCB\"/><path d=\"M0 176Q34 176 48 276Q60 358 88 358Q116 358 126 216Q136 194 146 216Q158 328 184 328Q208 328 218 208Q228 186 238 208Q250 296 272 296Q292 296 301 202Q311 180 321 202Q332 260 350 260Q374 260 390 166V430H0Z\" fill=\"#3563F2\"/><path d=\"M0 204Q34 204 48 304Q60 359 88 359Q116 359 126 244Q136 222 146 244Q158 329 184 329Q208 329 218 236Q228 214 238 236Q250 297 272 297Q292 297 301 230Q311 208 321 230Q332 261 350 261Q374 261 390 194V430H0Z\" fill=\"#5C8BFF\"/><path d=\"M0 236Q34 236 48 336Q60 348 88 348Q116 348 126 276Q136 254 146 276Q158 318 184 318Q208 318 218 268Q228 246 238 268Q250 286 272 286Q292 286 301 262Q311 240 321 262Q332 250 350 250Q374 250 390 226V430H0Z\" fill=\"#16309E\"/><circle cx=\"136\" cy=\"176\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"136\" cy=\"176\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"136\" cy=\"176\" r=\"7.0\" fill=\"#FFF0B0\"/><circle cx=\"228\" cy=\"168\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"228\" cy=\"168\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"228\" cy=\"168\" r=\"7.0\" fill=\"#FFF0B0\"/><circle cx=\"311\" cy=\"162\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"311\" cy=\"162\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"311\" cy=\"162\" r=\"7.0\" fill=\"#FFF0B0\"/></svg>",
+     "paragraphs": [
+      "A night isn’t one long sleep. It is four or five journeys, each about ninety minutes, down into deep sleep and up again towards the surface. And they are not all alike. In the first ones you go deepest. In the last ones, before morning, you spend much longer in REM, the stage where most of your vivid dreams take place.",
+      "In deep sleep the brain’s cells fall silent and fire together in slow waves. It is then that the body releases most of its growth hormone, and that it is hardest to wake you. In REM the brain is almost as active as it is now, while your muscles are switched off, so that you don’t act out what you dream.",
+      "In 1924 two psychologists had students learn lists of meaningless syllables, then tested them after some hours spent either awake or asleep. Those who had slept remembered far more. A century of studies has added the reason: during the night the brain goes over what it has learned and settles it. A skill you practised today will often be a little better tomorrow, without any more practice.",
+      "Because the stages aren’t spread evenly, cutting the night short doesn’t cut everything by the same amount. If you sleep six hours instead of eight you lose a quarter of the time, but a much larger share of your REM, because most of it was in the two hours you gave up.",
+      "This is the difficult thing about sleeping too little: the judge is tired too. After a few days you forget what being rested is like, and your new normal seems fine. A holiday is often the first time you find out, around the fourth or fifth day.",
+      "You can use it as a test. If on a free morning you sleep two hours longer than usual, those two hours aren’t laziness. They are the part of the night that you have been leaving behind."
+     ],
+     "heads": {
+      "2": "Finishing the day’s work",
+      "4": "The part you can’t feel"
+     },
+     "ask": {
+      "after": 4,
+      "q": "People slept six hours a night for two weeks. How did they do on tests at the end?",
+      "options": [
+       "They had got used to it",
+       "About as badly as after a night or two with no sleep",
+       "Slightly worse than on the first day"
+      ],
+      "answer": 1,
+      "why": "They got worse day after day. When asked, they said they were only a little sleepy. They had stopped noticing how much they had lost."
+     },
+     "rule": "The last two hours are not the spare ones.",
+     "sources": [
+      {
+       "title": "Van Dongen et al., The Cumulative Cost of Additional Wakefulness, Sleep (2003)"
+      },
+      {
+       "title": "Jenkins & Dallenbach, Obliviscence during Sleep and Waking (1924)"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

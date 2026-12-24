@@ -284,6 +284,11 @@ The knobs this build reads:
 | `goals.spine` | number | 11 | 0 to 24 | how wide a course's spine is, in points; 0 takes the book away and leaves a plain box | `kCourseSpine` (lib/courses/course_box.dart) |
 | `goals.line` | number | 12 | 8 to 30 | how thick the line of a course's drawing is, in tenths; 27 is the heavy line of before | `kCourseLine` (lib/courses/course_box.dart) |
 | `goals.head` | number | 412 | 280 to 520 | how tall the coloured head of a course's page is, status bar included, in points | `kCourseHead` (lib/courses/course_page.dart) |
+| `courses.free` | number | 1 | 0 to 20 | how many courses a reader on the free plan reads whole, the first ones they begin | `kCoursesFree` (lib/courses/lesson_page.dart) |
+| `courses.taste` | number | 1 | 0 to 20 | how many lessons of every other course are open on the free plan | `kCoursesTaste` (lib/courses/lesson_page.dart) |
+| `courses.scene` | number | 430 | 240 to 560 | how tall the scene at the top of a lesson is, status bar included, in points | `kLessonScene` (lib/courses/lesson_page.dart) |
+| `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
+| `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
 | `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
 | `goals.object` | number | 48 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |

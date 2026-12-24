@@ -40,7 +40,12 @@ import '../../../goals/goal_progress.dart';
 import '../../../goals/goals.dart';
 import '../../../goals/goals_screens.dart'
     show GoalPicture, GoalScreen, goalCount;
+import '../../../courses/course_progress.dart';
+import '../../../courses/courses.dart';
+import '../../../courses/courses_screen.dart' show openCourse;
+import '../../../courses/lesson_page.dart' show coursesBegun, lessonOpen;
 import 'layout.dart';
+import 'learn_block.dart' show kCourseDecks;
 import 'paths_block.dart';
 
 /// Something started and not finished: a course with a goal, a part of a
@@ -52,7 +57,8 @@ class Started {
     required this.next,
     required this.at,
   }) : book = null,
-       goal = null;
+       goal = null,
+       course = null;
 
   const Started.book(
     CardBook this.book, {
@@ -60,18 +66,32 @@ class Started {
     required this.next,
     required this.at,
   }) : path = null,
-       goal = null;
+       goal = null,
+       course = null;
 
   /// [read] and [next] count its stages (goalCount), not its cards.
   const Started.goal(GoalPath this.goal, {required this.read})
     : path = null,
       book = null,
+      course = null,
       next = read,
       at = 0;
+
+  /// A course of lessons, [read] of them done and [next] the first that is
+  /// not.
+  const Started.course(
+    Course this.course, {
+    required this.read,
+    required this.next,
+  }) : path = null,
+       book = null,
+       goal = null,
+       at = 0;
 
   final CardPath? path;
   final CardBook? book;
   final GoalPath? goal;
+  final Course? course;
 
   /// How many of its cards are read, and where the first one not read is.
   final int read;
@@ -83,14 +103,17 @@ class Started {
   List<Pill> get cards =>
       path?.cards ??
       book?.cards ??
-      [for (final GoalStep s in goal!.steps) ...s.cards];
+      [for (final GoalStep s in goal?.steps ?? const []) ...s.cards];
 
   /// How far it is read, of 1.
-  double get share =>
-      goal != null ? read / goalCount(goal!).of : read / cards.length;
+  double get share => course != null
+      ? read / course!.lessons.length
+      : goal != null
+      ? read / goalCount(goal!).of
+      : read / cards.length;
 
   /// Its subject, by name.
-  String get topic => cards.first.topic;
+  String get topic => course?.subject.name ?? cards.first.topic;
 }
 
 /// A path the reader opened, as AppState.pathsOpened keeps it:
@@ -118,6 +141,7 @@ const RemoteNumber kContinueCourses = RemoteNumber(
 /// The courses with a goal under way, the latest begun first, and the ones
 /// reached whose check a week later is due.
 List<GoalPath> goalsUnderWay({String? subject}) {
+  if (kCourseDecks.value == 0) return const [];
   final DateTime now = DateTime.now();
   final Map<String, GoalPath> all = {
     for (final GoalPath g in kGoals)
@@ -132,6 +156,19 @@ List<GoalPath> goalsUnderWay({String? subject}) {
           g,
   ];
 }
+
+/// The courses of lessons begun and not finished, the latest first.
+List<Started> coursesUnderWay({String? subject}) => [
+  for (final Course c in coursesBegun().reversed)
+    if (subject == null || c.subject.name == subject)
+      if (c.lessons.indexWhere((x) => !CourseProgress.instance.isDone(x.id))
+          case final int next when next >= 0)
+        Started.course(
+          c,
+          read: CourseProgress.instance.doneIn(c.lessons.map((x) => x.id)),
+          next: next,
+        ),
+];
 
 /// What [app]'s reader started and has not finished, the latest first,
 /// [limit] at most, narrowed to [subject] (a subject's name) when there is
@@ -206,6 +243,7 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
   }
   out.sort((a, b) => b.at.compareTo(a.at));
   return [
+    ...coursesUnderWay(subject: subject).take(kContinueCourses.value),
     for (final GoalPath g in goalsUnderWay(
       subject: subject,
     ).take(kContinueCourses.value))
@@ -218,6 +256,7 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
 /// Whether the card [s] goes on with is past what the free plan opens.
 bool isLocked(AppState app, Started s, {String? weekly}) {
   if (app.isPlus) return false;
+  if (s.course != null) return !lessonOpen(s.course!, s.next);
   if (s.goal != null) {
     return !goalOpen(app, s.goal!) &&
         !GoalProgress.instance.of(s.goal!.id).reached;
@@ -232,15 +271,21 @@ Future<void> goOn(BuildContext context, AppState app, Started s) {
   final String? weekly = bookOfTheWeek(PillBank.live, app.today);
   final bool locked = isLocked(app, s, weekly: weekly);
   Analytics.capture('continue opened', {
-    'kind': s.goal != null
+    'kind': s.course != null
+        ? 'course'
+        : s.goal != null
         ? 'goal'
         : s.path != null
         ? 'path'
         : 'book',
     'read': s.read,
-    'of': s.cards.length,
+    'of': s.course?.lessons.length ?? s.cards.length,
     'locked': locked,
   });
+  if (s.course case final Course c?) {
+    openCourse(context, c);
+    return Future<void>.value();
+  }
   if (s.goal != null) {
     return GoalScreen.open(context, app, s.goal!, from: 'continue');
   }
@@ -269,6 +314,7 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     GoalProgress.instance.load();
+    CourseProgress.instance.load();
     final AppState app = host.app;
     final List<Started> started = startedOf(
       app,
@@ -362,10 +408,13 @@ class StartedTile extends StatelessWidget {
     final CardPath? path = started.path;
     final CardBook? book = started.book;
     final GoalPath? goal = started.goal;
+    final Course? course = started.course;
     final TopicStyle style =
         kTopics[path?.topicKey ?? topicKeyForName(started.topic)] ??
         kTopics.values.first;
-    final String name = goal != null
+    final String name = course != null
+        ? course.title
+        : goal != null
         ? goal.title(l.localeName)
         : path != null
         ? l.themeOf(path.genre)
@@ -374,7 +423,10 @@ class StartedTile extends StatelessWidget {
     // Otherwise the line is the card the reader goes on with, by its place
     // and its question: what is next pulls harder than what is done, and
     // the bar above already says how far (prototype A3).
-    final String meta = goal != null
+    final String meta = course != null
+        ? '${started.next + 1}/${course.lessons.length} · '
+              '${course.lessons[started.next].title}'
+        : goal != null
         ? _nextOf(l, goal)
         : path != null && started.read == 0
         ? l.pathNextPart(path.part)
@@ -382,7 +434,9 @@ class StartedTile extends StatelessWidget {
               '${started.cards[started.next].question}';
     final String read = [
       if (path != null && path.parts > 1) l.pathPartOf(path.part, path.parts),
-      goal != null
+      course != null
+          ? l.goalScore(started.read, course.lessons.length)
+          : goal != null
           ? l.goalScore(started.read, goalCount(goal).of)
           : l.pathReadOf(started.read, started.cards.length),
     ].join(' · ');
@@ -402,7 +456,16 @@ class StartedTile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
             child: Row(
               children: [
-                if (goal != null)
+                if (course != null)
+                  CourseMini(
+                    color: course.color,
+                    seed: course.id,
+                    object: SubjectObject(
+                      subject: course.subject.name,
+                      ink: Colors.white,
+                    ),
+                  )
+                else if (goal != null)
                   CourseMini(
                     color: goal.color,
                     seed: goal.id,

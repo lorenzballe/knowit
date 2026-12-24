@@ -31,7 +31,13 @@ void _adopt(Object? goals) {
   Remote.baseline = RemoteConfig(
     hash: 'goals',
     schema: kRemoteSchema,
-    parts: {'goals': goals},
+    parts: {
+      // The courses of cards stand on the shelf only where it says so.
+      'app': {
+        'tunables': {'courses.decks': 1},
+      },
+      'goals': goals,
+    },
   );
   Remote.reset();
 }

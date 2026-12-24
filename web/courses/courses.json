@@ -1,5 +1,1044 @@
 {
  "schema": 1,
- "hash": "71bf4699119bb783",
- "courses": []
+ "hash": "5d49fdeeaf80fbb6",
+ "courses": [
+  {
+   "id": "economics-price-tricks",
+   "subject": "economics",
+   "title": "Never fall for a price trick",
+   "line": "You can tell a real deal from a staged one.",
+   "end": "You see through prices now.",
+   "themes": [
+    "economics.pricing_tricks",
+    "economics.spot_a_bad_deal"
+   ],
+   "parts": [
+    {
+     "title": "Never fall for a price trick",
+     "lessons": [
+      {
+       "id": "economics-price-tricks-anchor",
+       "title": "The number you see first",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "A wine list opens at €120. You weren’t going to spend that, so you go down the page and settle on a bottle at €38. It feels sensible, even a little modest. But nobody told you what that wine is worth. The only thing you really know about €38 is that it is much less than €120.",
+        "In 1974 two psychologists, Amos Tversky and Daniel Kahneman, showed how strong this pull is. They spun a wheel of fortune in front of people, then asked what share of the United Nations was African countries. The wheel was rigged to stop at 10 or at 65. People who saw 10 guessed 25 per cent on average. People who saw 65 guessed 45. Everyone could see that a wheel knows nothing about Africa, and it moved their answers anyway.",
+        "You have no scale in your head for most prices. Ask yourself what a good suitcase should cost, or a lamp, and you will notice how wide your honest answer is. When the mind has no scale it borrows one, and it borrows the nearest number. The first figure it meets becomes the middle of the world, and everything after is judged as a distance from there.",
+        "Shops learned this long before the laboratories did. A kitchen retailer in the United States was selling a bread maker for $275, and few people wanted it. The company added a second one, larger and much more expensive. Hardly anybody bought the new machine, but sales of the old one almost doubled. Next to its big sister, it had become the reasonable choice.",
+        "Knowing about anchors isn’t enough. In the experiments, people who were warned still drifted towards the number. What works is having a number of your own before you see theirs. Before you open the menu, the listing or the salary offer, decide what the thing is worth to you and say it, even just in your head.",
+        "And when you are the one who names a figure, remember that the same force is on your side. In a negotiation, the first serious number on the table pulls the final one towards it. If you wait politely for the other person to speak, you will spend the rest of the talk arguing around their anchor."
+       ],
+       "sources": [
+        {
+         "title": "Tversky & Kahneman, Judgment under Uncertainty, Science (1974)"
+        },
+        {
+         "title": "William Poundstone, Priceless: The Myth of Fair Value (2010)"
+        }
+       ],
+       "heads": {
+        "2": "Why it works",
+        "4": "How to get free of it"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A jacket: €200 crossed out, €90 in red. What tells you whether €90 is a good price?",
+        "options": [
+         "The size of the discount",
+         "What similar jackets cost in other shops",
+         "How long the sale lasts"
+        ],
+        "answer": 1,
+        "why": "The crossed-out price was written by the shop. It is an anchor, not evidence. Only a price from somewhere else can tell you what the jacket is worth."
+       },
+       "rule": "Decide your number before you see theirs.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#3A0CA3\"/><circle cx=\"195\" cy=\"205\" r=\"176.0\" fill=\"#4A17BD\"/><circle cx=\"195\" cy=\"205\" r=\"142.0\" fill=\"#5B25D6\"/><circle cx=\"195\" cy=\"205\" r=\"108.0\" fill=\"#6F38EC\"/><circle cx=\"195\" cy=\"205\" r=\"74.0\" fill=\"#FFC933\"/><rect x=\"0.0\" y=\"338.0\" width=\"390.0\" height=\"92.0\" fill=\"#22076B\"/><rect x=\"0.0\" y=\"338.0\" width=\"390.0\" height=\"7.0\" fill=\"#5B25D6\"/><g transform=\"translate(195 338) scale(1.55)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FF9F0A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FFE08A\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#C2410C\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#FF9F0A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#FF9F0A\" rx=\"1\" opacity=\"0.6\"/></g><g transform=\"translate(92 338) scale(0.82)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#16A36A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#7CF0B8\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#0B5C3B\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#16A36A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#16A36A\" rx=\"1\" opacity=\"0.6\"/></g><g transform=\"translate(298 338) scale(0.82)\"><path d=\"M-14 -150H14V-104C14 -88 30 -84 30 -62V-8Q30 0 22 0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#E11D5A\"/><path d=\"M-14 -150H-6V-104C-6 -88 -20 -82 -20 -62V0H-22Q-30 0 -30 -8V-62C-30 -84 -14 -88 -14 -104Z\" fill=\"#FF9DBC\" opacity=\"0.35\"/><rect x=\"-16.0\" y=\"-156.0\" width=\"32.0\" height=\"30.0\" fill=\"#8A0F36\" rx=\"4\"/><rect x=\"-30.0\" y=\"-56.0\" width=\"60.0\" height=\"34.0\" fill=\"#FFF4D6\"/><rect x=\"-16.0\" y=\"-46.0\" width=\"32.0\" height=\"4.0\" fill=\"#E11D5A\" rx=\"2\"/><rect x=\"-10.0\" y=\"-37.0\" width=\"20.0\" height=\"3.0\" fill=\"#E11D5A\" rx=\"1\" opacity=\"0.6\"/></g></svg>"
+      },
+      {
+       "id": "economics-price-tricks-scarce",
+       "title": "Only two left",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "You are looking at a hotel room. In red, under the price: only 2 rooms left. Fourteen people are viewing this now. You were comparing three hotels a minute ago. Now you are looking for your credit card.",
+        "In 1975 three researchers offered people a biscuit from a glass jar. For some the jar held ten biscuits, for others just two. The biscuits were identical, and yet the ones from the nearly empty jar were rated as more desirable and worth more money. They weren’t rated as tasting any better. People wanted them more without liking them more.",
+        "A shortage says two things at once. The first is that other people have already chosen this, so it is probably good. The second is that the chance is about to close. The first replaces your judgement, and the second takes away the time you would need to use it.",
+        "For most of human history both signals were honest. If the berries were nearly gone, they really were good, and they really were nearly gone. On a screen the signal costs nothing to produce. When researchers from Princeton examined about eleven thousand shopping sites in 2019, they found countdown timers that went back to the start when the page was reloaded, and low-stock messages made up by a few lines of code.",
+        "In the same year the British competition authority made several of the largest hotel booking sites change the way they put pressure on customers. One of the problems was those counters of people “looking right now”, who were often looking at the same hotel for completely different dates.",
+        "Sometimes the shortage is real. Concert tickets do run out, and so do cheap seats on a plane. You can’t always check, but you can always notice what the message is doing: it is moving your attention from “is this good for me?” to “will I lose it?”. They are different questions, and only the first is about your money.",
+        "So make a rule for yourself while you are calm. For anything above a certain sum, you sleep on it once. Most offers that end tonight come back next week. And if one of them really is gone in the morning, you will have lost something you had known about for a few minutes."
+       ],
+       "sources": [
+        {
+         "title": "Worchel, Lee & Adewole, Effects of supply and demand on ratings of object value (1975)"
+        },
+        {
+         "title": "Mathur et al., Dark Patterns at Scale (2019)"
+        },
+        {
+         "title": "UK Competition and Markets Authority, Hotel booking sites to make major changes (2019)"
+        }
+       ],
+       "heads": {
+        "2": "Two signals in one",
+        "5": "Give the hurry back"
+       },
+       "ask": {
+        "after": 5,
+        "q": "A course costs €300. “Price goes up at midnight.” What is the most useful question?",
+        "options": [
+         "How much will it cost tomorrow?",
+         "Would I want it at €300 if there were no deadline?",
+         "How many people have already bought it?"
+        ],
+        "answer": 1,
+        "why": "The deadline says something about the seller’s plans and nothing about the course. Take it away and see what is left of your interest."
+       },
+       "rule": "If it hurries you, stop and take the deadline away.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#073B52\"/><circle cx=\"195\" cy=\"214\" r=\"176.0\" fill=\"#0B4F6C\"/><circle cx=\"195\" cy=\"214\" r=\"148.0\" fill=\"#0F678C\"/><circle cx=\"195\" cy=\"214\" r=\"120.0\" fill=\"#1586B3\"/><circle cx=\"195\" cy=\"214\" r=\"92.0\" fill=\"#2BA8D8\"/><path d=\"M150 0H240L336 346H54Z\" fill=\"#D9F6FF\" opacity=\"0.16\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"78.0\" fill=\"#052B3D\"/><ellipse cx=\"195\" cy=\"364\" rx=\"150\" ry=\"20\" fill=\"#031C29\" opacity=\"0.7\"/><ellipse cx=\"195\" cy=\"352\" rx=\"136\" ry=\"20\" fill=\"#C08A3E\"/><ellipse cx=\"195\" cy=\"346\" rx=\"136\" ry=\"20\" fill=\"#FFD27A\"/><ellipse cx=\"195\" cy=\"344\" rx=\"118\" ry=\"15\" fill=\"#FFF1CC\"/><g transform=\"translate(195 300) scale(1.32) translate(-191 -318)\"><path d=\"M150 296L238 262V310L150 338Z\" fill=\"#FFD9A8\"/><path d=\"M150 311L238 277V288L150 323Z\" fill=\"#FF3D7F\"/><path d=\"M150 296L238 262V270L150 304Z\" fill=\"#FFFFFF\" opacity=\"0.55\"/><path d=\"M150 296L238 262Q220 240 190 250L132 280Q136 296 150 296Z\" fill=\"#FF7FAE\"/><path d=\"M150 252Q186 240 214 252L178 266Q160 262 132 280Z\" fill=\"#FFB0CD\" opacity=\"0.8\"/><path d=\"M132 280Q136 296 150 296V338Q134 334 132 324Z\" fill=\"#E8B77E\"/><path d=\"M132 294Q136 310 150 311V323Q134 320 132 306Z\" fill=\"#D11F5F\"/><circle cx=\"192\" cy=\"240\" r=\"13.0\" fill=\"#E11D2E\"/><circle cx=\"187\" cy=\"235\" r=\"4.0\" fill=\"#FF9AA6\"/><path d=\"M193 228Q196 212 208 208\" fill=\"none\" stroke=\"#1FA35B\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M86 344V214A109 109 0 0 1 304 214V344Q195 366 86 344Z\" fill=\"#EAFBFF\" opacity=\"0.15\"/><path d=\"M86 344V214A109 109 0 0 1 304 214V344\" fill=\"none\" opacity=\"0.9\" stroke=\"#EAFBFF\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M108 316V216A88 88 0 0 1 150 141\" fill=\"none\" opacity=\"0.85\" stroke=\"#FFFFFF\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M284 306V250\" fill=\"none\" opacity=\"0.45\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"187.0\" y=\"92.0\" width=\"16.0\" height=\"16.0\" fill=\"#C08A3E\"/><circle cx=\"195\" cy=\"84\" r=\"14.0\" fill=\"#FFD27A\"/><circle cx=\"190\" cy=\"79\" r=\"4.5\" fill=\"#FFFFFF\"/></svg>"
+      },
+      {
+       "id": "economics-price-tricks-free",
+       "title": "The most expensive word",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Imagine a table with two kinds of chocolate. A very good Lindt truffle for 15 cents, and an ordinary Hershey’s Kiss for 1 cent. You can take only one. In an experiment published in 2007, 73 per cent of people chose the truffle. It was a bargain, and they saw it.",
+        "Then the researchers took one cent off both. The truffle was now 14 cents, and the Kiss was free. The difference in price was the same, and so was the difference in quality. If people were simply weighing one against the other, nothing should have changed. Instead 69 per cent took the Kiss.",
+        "Every purchase carries a small fear: that you will pay and regret it. At one cent that fear is tiny but alive. At zero it disappears completely, and the relief is so pleasant that it covers everything else. You stop asking whether you want the thing. You only see that you can’t lose.",
+        "Except that you can. You can lose your time in a queue, the better truffle, or the money you spend to reach the free thing. Add a €9 item to earn free delivery worth €5 and you have paid four euros more to feel that you paid nothing, plus you own something you weren’t looking for.",
+        "Free also hides who is paying. A free trial is often a paid subscription with a delay, counting on the day you forget. A free app is usually paid for by advertisers, and what they are buying is your attention. That can be a perfectly fair exchange, as long as you have seen it.",
+        "There is a simple way to make the word harmless. Put a small price in its place. Would you take this if it cost one euro? Would you still queue, sign up, or add the extra item to the basket? If the answer is no, what you wanted was the zero."
+       ],
+       "sources": [
+        {
+         "title": "Shampanier, Mazar & Ariely, Zero as a Special Price, Marketing Science (2007)"
+        },
+        {
+         "title": "Dan Ariely, Predictably Irrational (2008)"
+        }
+       ],
+       "heads": {
+        "2": "Zero is not a low price",
+        "4": "Who pays for free"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A shop delivers free above €40. Your basket is at €32 and delivery costs €4.90. What is the cheapest thing to do, if you need nothing else?",
+        "options": [
+         "Add something for €8",
+         "Pay the €4.90",
+         "Add something for €10 to be safe"
+        ],
+        "answer": 1,
+        "why": "Paying for delivery takes you to €36.90. Reaching the threshold takes you to €40 or more. The free delivery is the dearer option."
+       },
+       "rule": "Give the free thing a price of one euro, and ask again.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#00786F\"/><path d=\"M0 90Q50 76 98 90T195 90T292 90T390 90V430H0Z\" fill=\"#009688\"/><path d=\"M0 170Q50 156 98 170T195 170T292 170T390 170V430H0Z\" fill=\"#00A99D\"/><path d=\"M0 0H390V92Q340 104 292 90T195 90T98 90T0 90Z\" fill=\"#FFD9B0\"/><circle cx=\"300\" cy=\"50\" r=\"24.0\" fill=\"#FF7A1A\"/><path d=\"M195 0V148\" fill=\"none\" stroke=\"#F4F1E8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 148V322Q195 352 166 352Q138 352 138 324\" fill=\"none\" stroke=\"#E9EEF0\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M128 330L138 300L150 328Z\" fill=\"#E9EEF0\"/><g transform=\"rotate(-7 195 236)\"><rect x=\"133.0\" y=\"206.0\" width=\"124.0\" height=\"94.0\" fill=\"#FF2D6F\" rx=\"10\"/><rect x=\"125.0\" y=\"186.0\" width=\"140.0\" height=\"32.0\" fill=\"#FF5C90\" rx=\"8\"/><rect x=\"184.0\" y=\"186.0\" width=\"22.0\" height=\"114.0\" fill=\"#FFE14D\"/><path d=\"M195 186C170 140 130 158 152 178Q166 188 195 186ZM195 186C220 140 260 158 238 178Q224 188 195 186Z\" fill=\"#FFE14D\"/><circle cx=\"195\" cy=\"184\" r=\"9.0\" fill=\"#F5B700\"/></g><g transform=\"translate(22 250) scale(1)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FFB703\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><g transform=\"translate(300 310) scale(1.1)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FF7A1A\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><g transform=\"translate(40 372) scale(0.8)\"><path d=\"M0 0Q22 -20 46 0Q22 20 0 0ZM42 0L62 -13V13Z\" fill=\"#FFE14D\"/><circle cx=\"12\" cy=\"-3\" r=\"2.6\" fill=\"#fff\"/></g><circle cx=\"86\" cy=\"214\" r=\"6.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"98\" cy=\"194\" r=\"4.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"310\" cy=\"244\" r=\"6.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"322\" cy=\"222\" r=\"4.0\" fill=\"#fff\" opacity=\"0.35\"/><circle cx=\"300\" cy=\"206\" r=\"3.0\" fill=\"#fff\" opacity=\"0.35\"/></svg>"
+      },
+      {
+       "id": "economics-price-tricks-realcost",
+       "title": "What it costs in the end",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Two economists once looked at the records of almost eight thousand people who had joined three American gyms. Many had chosen the monthly contract, about seventy dollars, because it seemed the better deal than paying ten dollars a visit. Then they went to the gym about four times a month. Each of those visits cost them more than seventeen dollars.",
+        "They weren’t bad at arithmetic. On the day they signed they were buying for the person they planned to become, who went to the gym three times a week. The bill was paid by the person they already were.",
+        "Sellers know that you feel a price most sharply at the moment you pay, so they push the cost somewhere else. They split it into small monthly pieces. They sell the printer cheaply and the ink dearly. They show you a ticket at €50 and add the fees on the last page, when you have already chosen the seats and imagined the evening.",
+        "The last trick was measured in 2021 on the ticket site StubHub, with several million users. Half of them saw the full price from the start, and the others saw the fees only at the end. Those in the second group spent about 21 per cent more. The tickets were the same, and they were free to walk away. Very few people do, once they have mentally sat down.",
+        "Before you decide, bring the whole cost back to the present. What will I have paid after a year, with everything included? How many times will I honestly use it, judging by what I did last year rather than by what I hope for? And what will it cost me to leave?",
+        "Divide the first answer by the second and you get the real price: the price of each use. A €200 coat worn a hundred times costs two euros a time. A €40 shirt worn once costs forty. It is the only tag that never appears in the shop, and the one you end up paying."
+       ],
+       "sources": [
+        {
+         "title": "DellaVigna & Malmendier, Paying Not to Go to the Gym, American Economic Review (2006)"
+        },
+        {
+         "title": "Blake, Moshary, Sweeney & Tadelis, Price Salience and Product Choice, Marketing Science (2021)"
+        }
+       ],
+       "heads": {
+        "2": "The price moves away from you",
+        "4": "Three questions"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A coffee machine costs €60, and its capsules 45 cents. Another costs €140, and its coffee 12 cents a cup. You drink two cups a day. Which is cheaper after a year?",
+        "options": [
+         "The first one",
+         "The second one",
+         "They come out about the same"
+        ],
+        "answer": 1,
+        "why": "730 cups cost €328 with capsules and €88 without. The first machine totals €388, the second €228. The low price was on the wrong object."
+       },
+       "rule": "The real price is what you pay for each use.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8A3D\"/><circle cx=\"284\" cy=\"96\" r=\"78.0\" fill=\"#FF9A52\"/><circle cx=\"284\" cy=\"96\" r=\"52.0\" fill=\"#FFB26B\"/><circle cx=\"284\" cy=\"96\" r=\"26.0\" fill=\"#FFD9A0\"/><path d=\"M0 168H390V430H0Z\" fill=\"#0A4BD6\"/><path d=\"M0 250H390V430H0Z\" fill=\"#083BB0\"/><path d=\"M0 330H390V430H0Z\" fill=\"#062A85\"/><path d=\"M196 74L236 118L252 168H140L158 112Z\" fill=\"#FFFFFF\"/><path d=\"M196 74L188 130L206 168H140L158 112Z\" fill=\"#CFE4FF\"/><path d=\"M104 168H296L326 226L290 318L214 392L148 346L84 262Z\" fill=\"#8FC1FF\"/><path d=\"M104 168H206L188 250L214 392L148 346L84 262Z\" fill=\"#5E9DF7\"/><path d=\"M206 168H296L326 226L250 236Z\" fill=\"#B9D9FF\"/><path d=\"M0 168H390\" fill=\"none\" opacity=\"0.8\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 204h40\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M334 190h36\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 300h30\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M340 290h34\" fill=\"none\" opacity=\"0.25\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economics-money-grows",
+   "subject": "economics",
+   "title": "How money grows",
+   "line": "Interest, inflation, fees and risk, without the jargon.",
+   "end": "You know what your money is doing.",
+   "themes": [
+    "economics.your_money_decisions",
+    "economics.money_and_banks"
+   ],
+   "parts": [
+    {
+     "title": "How money grows",
+     "lessons": [
+      {
+       "id": "economics-money-grows-compound",
+       "title": "The patience of money",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Two people save the same way, 2,000 a year, and earn the same 7 per cent. Anna starts at 25, saves for ten years and never adds another cent. Marco starts at 35 and saves every year until he is 65. He puts in 60,000, she puts in 20,000. At 65 he has about 189,000. She has about 210,000.",
+        "It looks like a mistake, but it is only multiplication. In the first year, 1,000 at 7 per cent earns you 70. In the second you earn 7 per cent on 1,070, so the interest itself earns a little: 74.90. The extra 4.90 seems like nothing. After twenty years the 1,000 has become 3,870. After forty it is almost 15,000.",
+        "Our minds expect growth in straight lines. If a plant grows two centimetres a week, we can picture it in a year. Growth that feeds on itself behaves differently: it does very little for a long time, then nearly everything at the end. About half of what 1,000 becomes in forty years arrives in the last ten.",
+        "There is a shortcut for seeing it. Divide 72 by the yearly rate and you have, roughly, the number of years it takes for money to double. At 6 per cent, twelve years. At 3 per cent, twenty-four.",
+        "The rate is largely outside your control. The time isn’t. Someone who starts early with little can finish ahead of someone who starts late with a lot, and nothing Marco did in thirty careful years could buy back Anna’s first ten.",
+        "The same mechanism explains why stopping is so costly. Taking the money out for a few years costs you more than the interest of those years. You are cutting off the end of the curve, the part where most of the growth was waiting."
+       ],
+       "sources": [
+        {
+         "title": "U.S. SEC, Investor.gov: Compound Interest Calculator",
+         "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"
+        }
+       ],
+       "heads": {
+        "2": "Why it surprises us",
+        "4": "What it asks of you"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You owe 1,000 on a credit card at 18 per cent and pay nothing back. In about how many years is the debt 2,000?",
+        "options": [
+         "4 years",
+         "9 years",
+         "18 years"
+        ],
+        "answer": 0,
+        "why": "72 divided by 18 is 4. The rule works just as well against you, which is why expensive debt is worth paying off before you invest anything."
+       },
+       "rule": "Time does more of the work than the amount.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FFB703\"/><circle cx=\"292\" cy=\"120\" r=\"92.0\" fill=\"#FFC533\"/><circle cx=\"292\" cy=\"120\" r=\"64.0\" fill=\"#FFD35C\"/><circle cx=\"292\" cy=\"120\" r=\"36.0\" fill=\"#FFF0B8\"/><path d=\"M0 318Q120 270 390 300V430H0Z\" fill=\"#13A35B\"/><path d=\"M0 356Q180 316 390 352V430H0Z\" fill=\"#0B7D43\"/><g transform=\"translate(38 322) scale(0.3)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#1FC46F\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#1FC46F\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#1FC46F\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#7BE8A9\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(88 320) scale(0.55)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#18B463\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#18B463\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#18B463\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#7BE8A9\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(166 322) scale(1.0)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#12994F\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#12994F\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#12994F\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#4FDB8C\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g><g transform=\"translate(290 336) scale(2.05)\"><path d=\"M-5 0L-3 -60H3L5 0Z\" fill=\"#5A2E10\"/><circle cx=\"0\" cy=\"-84\" r=\"34.0\" fill=\"#0A7A3E\"/><circle cx=\"-22\" cy=\"-66\" r=\"24.0\" fill=\"#0A7A3E\"/><circle cx=\"22\" cy=\"-66\" r=\"24.0\" fill=\"#0A7A3E\"/><circle cx=\"-8\" cy=\"-94\" r=\"16.0\" fill=\"#2DBB6A\" opacity=\"0.7\"/><circle cx=\"-20\" cy=\"-66\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"4\" cy=\"-72\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"22\" cy=\"-60\" r=\"4.5\" fill=\"#FFD23F\"/><circle cx=\"12\" cy=\"-98\" r=\"4.5\" fill=\"#FFD23F\"/></g></svg>"
+      },
+      {
+       "id": "economics-money-grows-inflation",
+       "title": "The money that melts",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Put 1,000 in a drawer today and forget it. Open the drawer in twenty years and there will be 1,000 in it, every note in its place. But if prices have risen by 3 per cent a year in the meantime, that money will buy what 554 buys now. Nobody touched the drawer, and nearly half of it is gone.",
+        "Inflation is just the name for prices rising in general. A note is a promise to exchange paper for things, and when the things cost more, the promise is worth less. The European Central Bank aims for about 2 per cent a year, low enough that you barely notice. Even at that pace, twenty years take away a third of what a note can buy.",
+        "Three researchers asked people about two men. One gets a 2 per cent raise while prices don’t move. The other gets 5 per cent while prices go up by 4. Most people see that the first is better off, since he gained 2 and the other only 1. Ask instead which of them is happier, and the answers flip to the one with the bigger raise. We know that prices matter, and we still feel the number on the payslip.",
+        "Economists call this the money illusion. It is the reason a pay cut makes people furious, while a pay rise that is smaller than inflation passes almost in silence, although both leave you able to buy less.",
+        "This changes the meaning of the word safe. Cash protects you from one danger, that of opening the account and finding less in it. It leaves you exposed to the other, slower one. For the money you need this year the first danger is the serious one, and cash is right. For the money you need in twenty years it is the other way round.",
+        "So when you look at any return, take away inflation before you feel anything about it. What is left is called the real return, and it is the only part you will ever be able to spend."
+       ],
+       "sources": [
+        {
+         "title": "Shafir, Diamond & Tversky, Money Illusion, Quarterly Journal of Economics (1997)"
+        },
+        {
+         "title": "European Central Bank, Two per cent inflation target",
+         "url": "https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html"
+        }
+       ],
+       "heads": {
+        "2": "The number that lies",
+        "4": "Safe from what?"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Your savings account pays 1 per cent. Prices rise by 3 per cent. After a year, what has happened?",
+        "options": [
+         "You have gained 1 per cent",
+         "You can buy about 2 per cent less",
+         "Nothing, the money is safe"
+        ],
+        "answer": 1,
+        "why": "The balance went up and what it can buy went down. The return that matters is what the bank pays minus what prices take."
+       },
+       "rule": "What counts is what the money buys, not how much there is.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF4D6D\"/><circle cx=\"195\" cy=\"190\" r=\"164.0\" fill=\"#FF6680\"/><circle cx=\"195\" cy=\"190\" r=\"134.0\" fill=\"#FF8096\"/><circle cx=\"195\" cy=\"190\" r=\"104.0\" fill=\"#FF9CAE\"/><rect x=\"183.0\" y=\"300.0\" width=\"24.0\" height=\"86.0\" fill=\"#E8B77E\" rx=\"10\"/><rect x=\"183.0\" y=\"300.0\" width=\"8.0\" height=\"86.0\" fill=\"#C98F52\" rx=\"4\"/><path d=\"M118 170A77 77 0 0 1 272 170V292Q272 306 262 306Q252 306 252 320V338A9 9 0 0 1 234 338V318Q234 306 222 306Q210 306 210 324V356A10 10 0 0 1 190 356V320Q190 306 176 306Q166 306 166 316A9 9 0 0 1 148 316V310Q118 306 118 290Z\" fill=\"#FFD23F\"/><path d=\"M118 170A77 77 0 0 1 160 102V304Q118 306 118 290Z\" fill=\"#F5B700\" opacity=\"0.6\"/><circle cx=\"195\" cy=\"196\" r=\"46.0\" fill=\"#F5B700\"/><circle cx=\"195\" cy=\"196\" r=\"37.0\" fill=\"#FFE27A\"/><path d=\"M212 176A24 24 0 1 0 212 216M168 189H200M168 203H198\" fill=\"none\" stroke=\"#B97900\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M244 132Q256 148 256 172\" fill=\"none\" stroke=\"#FFF6D1\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"200\" cy=\"392\" rx=\"96\" ry=\"14\" fill=\"#D92E50\"/><ellipse cx=\"204\" cy=\"390\" rx=\"60\" ry=\"8\" fill=\"#FFD23F\"/></svg>"
+      },
+      {
+       "id": "economics-money-grows-fees",
+       "title": "The leak you don’t see",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "A fund charges 2 per cent a year. It sounds like almost nothing: two euros in every hundred. Leave 10,000 in it for forty years, growing at 7 per cent before costs, and without the fee you would have about 150,000. With it you have about 70,000. The two per cent took more than half.",
+        "The mistake is in reading the percentage as a share of the result. It is taken every year from everything you own, including last year’s growth, and what is taken stops growing. The fee compounds exactly as your money does, in the opposite direction.",
+        "With most things a higher price buys at least a little more quality. You would expect the managers who charge more to earn it back by choosing better. The evidence has pointed the other way for decades. Over fifteen years, roughly nine in ten of the professional funds that try to beat the American market end up behind it, and costs are a large part of the reason.",
+        "It makes sense when you think about who is on the other side. For every professional who buys a share thinking it is cheap, there is another who sells it thinking it is dear. Together they are the market, so on average they earn what the market earns. Then the fees come off.",
+        "Nobody sends you an invoice for this, and that is why it goes unnoticed. The fee is taken inside the fund before you see the price, so the only trace is a line in a document. In Europe it is called ongoing charges, in the United States the expense ratio.",
+        "Find that line before you look at past returns. What a fund did last year tells you very little about next year. What it charges you is the one number about the future that is already written down."
+       ],
+       "sources": [
+        {
+         "title": "U.S. SEC, How Fees and Expenses Affect Your Investment Portfolio"
+        },
+        {
+         "title": "S&P Dow Jones Indices, SPIVA U.S. Scorecard"
+        }
+       ],
+       "heads": {
+        "2": "Paying more for less",
+        "4": "Where to look"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Two funds hold the same shares. One costs 0.2 per cent a year, the other 1.2. Over twenty years, what should you expect?",
+        "options": [
+         "The dearer one to do better",
+         "About the same result",
+         "The cheaper one to end well ahead"
+        ],
+        "answer": 2,
+        "why": "The same shares give the same return before costs. After them, a one-point gap every year grows to almost a fifth of the final sum."
+       },
+       "rule": "The return is a hope. The fee is certain.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#5B21B6\"/><circle cx=\"195\" cy=\"210\" r=\"176.0\" fill=\"#6B2CCB\"/><circle cx=\"195\" cy=\"210\" r=\"146.0\" fill=\"#7C3AED\"/><circle cx=\"195\" cy=\"210\" r=\"116.0\" fill=\"#9461FF\"/><path d=\"M110 176A85 92 0 0 1 280 176\" fill=\"none\" stroke=\"#E5E7F5\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(140 168) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(176 158) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(214 162) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(250 170) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(158 150) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(196 142) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(232 150) scale(1.15)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><path d=\"M100 176H290L268 326Q266 338 254 338H136Q124 338 122 326Z\" fill=\"#FF4D8D\"/><path d=\"M100 176H150L160 338H136Q124 338 122 326Z\" fill=\"#D9266B\"/><rect x=\"92.0\" y=\"168.0\" width=\"206.0\" height=\"20.0\" fill=\"#FF85B2\" rx=\"10\"/><ellipse cx=\"240\" cy=\"286\" rx=\"9\" ry=\"12\" fill=\"#3B0F80\"/><g transform=\"translate(262 318) scale(0.7)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(276 358) scale(0.62)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><g transform=\"translate(264 396) scale(0.55)\"><circle cx=\"0\" cy=\"0\" r=\"16.0\" fill=\"#F5A300\"/><circle cx=\"0\" cy=\"-2\" r=\"16.0\" fill=\"#FFD23F\"/><circle cx=\"0\" cy=\"-2\" r=\"10.0\" fill=\"#FFE88F\"/></g><path d=\"M0 404H390V430H0Z\" fill=\"#3B0F80\"/></svg>"
+      },
+      {
+       "id": "economics-money-grows-risk",
+       "title": "Many small boats",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In 2001 the people who worked at Enron had good reasons to believe in Enron. It was one of the largest companies in America, and they saw it from the inside every day. More than half of the money in their pension plan was in the company’s own shares. In December it went bankrupt. Thousands of them lost their job and their savings in the same month, for the same reason.",
+        "We usually think of risk as something that belongs to an object: this share is risky, that one is solid. But a good part of risk is in how things are put together. The people at Enron didn’t own a bad thing. They owned one thing.",
+        "Picture twenty boats leaving in different directions. A storm will probably sink one or two, but no storm sinks them all. Put the whole cargo on the finest of the twenty and you have made your fortune depend on a single patch of sea. Spreading doesn’t make any boat stronger. It makes your fate depend on the average, and averages are calmer.",
+        "There is a second reason, less well known. An American study followed about 26,000 shares from 1926 to 2016. Most of them did worse than simple government bills. The whole gain of the market came from 4 per cent of the companies. If you choose a few shares, the likeliest outcome is that you miss those few. If you own all of them, you own the winners too, without having to recognise them.",
+        "Spreading protects you from the disaster of one company. It doesn’t protect you from a year when everything falls, and those years come. The only defence against them is time: money you won’t need soon can wait for the sea to calm down, and money you will need soon shouldn’t be at sea at all.",
+        "So ask two things of any investment, in this order. When will I need this money? And if one single thing goes wrong, how much of it goes with it? They are less exciting than guessing the next great company, and they decide much more."
+       ],
+       "sources": [
+        {
+         "title": "Hendrik Bessembinder, Do Stocks Outperform Treasury Bills?, Journal of Financial Economics (2018)"
+        },
+        {
+         "title": "U.S. Congressional Research Service, The Enron Bankruptcy and Employer Stock in Retirement Plans (2002)"
+        }
+       ],
+       "heads": {
+        "2": "Why spreading works",
+        "4": "What it can’t do"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You work for a bank and want to invest. Which choice carries the most hidden risk?",
+        "options": [
+         "A fund with 1,000 companies from many countries",
+         "Shares of your own bank, which you know well",
+         "Government bonds"
+        ],
+        "answer": 1,
+        "why": "If the bank goes through a crisis, your salary and your savings are hit together. Knowing a company well doesn’t stop them from sinking in the same storm."
+       },
+       "rule": "Never let one storm reach everything you have.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8A2B\"/><circle cx=\"195\" cy=\"146\" r=\"136.0\" fill=\"#FF9C45\"/><circle cx=\"195\" cy=\"146\" r=\"106.0\" fill=\"#FFB266\"/><circle cx=\"195\" cy=\"146\" r=\"76.0\" fill=\"#FFCF8F\"/><circle cx=\"195\" cy=\"146\" r=\"46.0\" fill=\"#FFF3D6\"/><g transform=\"translate(66 96) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFE6C7\" opacity=\"0.8\"/></g><g transform=\"translate(330 76) scale(0.6)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFE6C7\" opacity=\"0.7\"/></g><rect x=\"0.0\" y=\"188.0\" width=\"390.0\" height=\"242.0\" fill=\"#0A6FB0\"/><rect x=\"147.0\" y=\"196.0\" width=\"96.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"160.0\" y=\"208.0\" width=\"70.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"160.0\" y=\"220.0\" width=\"84.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><rect x=\"167.0\" y=\"232.0\" width=\"46.0\" height=\"5.0\" fill=\"#FFE3AE\" rx=\"2.5\" opacity=\"0.9\"/><g transform=\"translate(66 214) scale(0.42)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFF4E0\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFF4E0\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#E11D48\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#9F1239\"/></g><g transform=\"translate(322 212) scale(0.46)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFF4E0\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFF4E0\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#059669\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#065F46\"/></g><path d=\"M0 240Q50 228 98 240T195 240T292 240T390 240V430H0Z\" fill=\"#0C88CC\"/><g transform=\"translate(112 268) scale(0.7)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#FFC933\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#D99100\"/></g><g transform=\"translate(300 262) scale(0.66)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#FF5A8A\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#BE185D\"/></g><path d=\"M0 292Q50 278 98 292T195 292T292 292T390 292V430H0Z\" fill=\"#12A5E6\"/><g transform=\"translate(204 334) scale(1.25)\"><ellipse cx=\"0\" cy=\"22\" rx=\"48\" ry=\"6\" fill=\"#003F6B\" opacity=\"0.35\"/><rect x=\"-2.0\" y=\"-92.0\" width=\"4.0\" height=\"92.0\" fill=\"#4A230C\"/><path d=\"M5 -90Q46 -50 50 -8H5Z\" fill=\"#FFFFFF\"/><path d=\"M5 -90Q22 -50 20 -8H5Z\" fill=\"#FFFFFF\" opacity=\"0.6\"/><path d=\"M-5 -76Q-30 -40 -40 -8H-5Z\" fill=\"#FFFFFF\" opacity=\"0.82\"/><path d=\"M-52 0H56L38 24Q0 32 -36 24Z\" fill=\"#6D28D9\"/><path d=\"M-52 0H56L52 6H-48Z\" fill=\"#FFFFFF\" opacity=\"0.5\"/><path d=\"M-44 11L-36 24Q0 32 38 24L42 18Q0 24 -44 11Z\" fill=\"#4C1D95\"/></g><path d=\"M0 358Q50 342 98 358T195 358T292 358T390 358V430H0Z\" fill=\"#0A7DBF\"/><path d=\"M30 318Q50 311 70 318\" fill=\"none\" opacity=\"0.8\" stroke=\"#A7E4FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M318 324Q338 317 358 324\" fill=\"none\" opacity=\"0.8\" stroke=\"#A7E4FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "maths-read-numbers",
+   "subject": "maths",
+   "title": "Read any number",
+   "line": "What a statistic says, and what it is hiding.",
+   "end": "Numbers have to answer to you now.",
+   "themes": [
+    "maths.statistics",
+    "maths.everyday_maths"
+   ],
+   "parts": [
+    {
+     "title": "Read any number",
+     "lessons": [
+      {
+       "id": "maths-read-numbers-double",
+       "title": "Twice the risk of what?",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In October 1995 British doctors received an urgent letter. A new kind of contraceptive pill doubled the risk of a dangerous blood clot. The news was everywhere within hours, and thousands of frightened women stopped taking it. In the following year there were an estimated 13,000 additional abortions in England and Wales.",
+        "Here is what the studies had found. Among 7,000 women taking the older pill, about one had a clot. Among 7,000 taking the new one, about two did. The risk had doubled, exactly as the letter said. It had also gone up by one woman in 7,000. And the risk of a clot is higher in pregnancy than with either pill.",
+        "“Twice the risk” is a relative number. It compares two things with each other and tells you nothing about how big either of them is. “One more in 7,000” is an absolute number. It tells you how much the world has really changed. Both are true, and only the second can help you decide.",
+        "Relative numbers are popular because they sound large. A medicine that brings a risk down from 2 in 1,000 to 1 in 1,000 can be advertised as cutting it by 50 per cent. Its side effect, which rises from 1 to 2 in 1,000, will probably be described as one more case in a thousand. The same change appears big in one sentence and small in the next.",
+        "Whenever you meet a percentage that goes up or down, ask one thing: out of how many? Turn it into people. Imagine a hundred of them, or a thousand, standing in a square. How many had the problem before, and how many have it now?",
+        "The picture does the work the percentage was avoiding. Sometimes the change is still frightening when you see it as people, and then you should take it seriously. Often you will find yourself looking for the one extra person in a very large crowd."
+       ],
+       "sources": [
+        {
+         "title": "Gigerenzer et al., Helping Doctors and Patients Make Sense of Health Statistics (2007)"
+        }
+       ],
+       "heads": {
+        "2": "Two ways to say the same thing",
+        "4": "The question that fixes it"
+       },
+       "ask": {
+        "after": 4,
+        "q": "“People who eat this every day have an 18 per cent higher risk of the disease.” What do you need to know first?",
+        "options": [
+         "How many people were in the study",
+         "How common the disease is to begin with",
+         "Who paid for the research"
+        ],
+        "answer": 1,
+        "why": "All three matter, but without the starting point the 18 per cent has no size. If 5 people in 100 get the disease anyway, it becomes about 6 in 100."
+       },
+       "rule": "Always ask: out of how many?",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#0F766E\"/><g transform=\"translate(28 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(65 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(102 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(139 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(176 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(213 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(250 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(287 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(324 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(361 112) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(40 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(77 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(114 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(151 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(188 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(225 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(262 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(299 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(336 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(373 146) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(28 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(65 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(102 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(139 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(176 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(213 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(250 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(287 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(324 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(361 180) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(40 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(77 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(114 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(151 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(188 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(225 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(262 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(299 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(336 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(373 214) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(28 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(65 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(102 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(139 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(176 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(213 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(250 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(287 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(324 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(361 248) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(40 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(77 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(114 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(151 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(188 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(225 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(262 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(299 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(336 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(373 282) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(28 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(65 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(102 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(139 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(176 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(213 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(250 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(287 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(324 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(361 316) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(40 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(77 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(114 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(151 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(188 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(225 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(262 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(299 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(336 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(373 350) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(28 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(65 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(102 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(139 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(176 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(213 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(250 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(287 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(324 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><g transform=\"translate(361 384) scale(0.9)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#2BA99E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#2BA99E\"/></g><circle cx=\"206\" cy=\"214\" r=\"92.0\" fill=\"#042F2C\"/><circle cx=\"206\" cy=\"214\" r=\"84.0\" fill=\"#D9FFF6\"/><g transform=\"translate(178 250) scale(2.3)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#0F766E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#0F766E\"/></g><g transform=\"translate(236 250) scale(2.3)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FF5A36\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FF5A36\"/></g><path d=\"M136 156A84 84 0 0 1 196 131\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\"/><path d=\"M142 282L74 356\" fill=\"none\" stroke=\"#042F2C\" stroke-width=\"26\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M136 288L78 352\" fill=\"none\" stroke=\"#FFB703\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      },
+      {
+       "id": "maths-read-numbers-average",
+       "title": "Nobody is average",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Ten people are sitting in a bar, and each earns about 40,000 a year. A man walks in who earns a hundred million. On average, everyone in the bar now makes more than nine million. Nobody’s life has changed, and the statistic is correct.",
+        "This is what happens to an average when one value is far from the others. It adds everything up and shares it out equally, as if the money had been passed around the room. For things like height that works well, because nobody is a thousand times taller than you. For money, house prices, or followers, it describes a person who doesn’t exist.",
+        "There is another way to find the centre. Put everyone in a line from the poorest to the richest and look at the person in the middle. That is the median. When the rich man walks in, the middle moves by half a place, and still says 40,000.",
+        "The gap between the two is a clue in itself. In 2022 the average American family owned a little over a million dollars. The family in the middle owned 193,000. The distance between those numbers tells you that a small group at the top is pulling the average far away from everyone else.",
+        "Around 1950 the American air force measured more than 4,000 pilots to design a cockpit for the average man. A young lieutenant called Gilbert Daniels then checked how many of them were close to average on all ten of the most important measurements. The answer was none. The cockpit had been designed for everybody and it fitted nobody.",
+        "The air force changed its approach and asked for seats and pedals that could be adjusted. It is a good thing to remember the next time somebody tells you what the average person needs, sleeps, earns or feels. An average is a fact about a group. It may not be true of a single person in it."
+       ],
+       "sources": [
+        {
+         "title": "Federal Reserve, Survey of Consumer Finances (2022)",
+         "url": "https://www.federalreserve.gov/publications/october-2023-changes-in-us-family-finances-from-2019-to-2022.htm"
+        },
+        {
+         "title": "Gilbert S. Daniels, The “Average Man”? (1952)"
+        }
+       ],
+       "heads": {
+        "2": "The one in the middle",
+        "4": "When average fits no one"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A company says its average salary is 60,000. Most people there earn around 35,000. What is likely?",
+        "options": [
+         "The company is lying",
+         "A few people earn very much",
+         "The figure is out of date"
+        ],
+        "answer": 1,
+        "why": "Both sentences can be true. A handful of very large salaries lifts the average without lifting anybody else. Ask for the median."
+       },
+       "rule": "Ask for the one in the middle, not the average.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#2F49D1\"/><circle cx=\"276\" cy=\"150\" r=\"172.0\" fill=\"#3D58E0\"/><circle cx=\"276\" cy=\"150\" r=\"138.0\" fill=\"#4F6BEE\"/><circle cx=\"276\" cy=\"150\" r=\"104.0\" fill=\"#6C86FB\"/><circle cx=\"276\" cy=\"150\" r=\"70.0\" fill=\"#93A8FF\"/><g transform=\"translate(80 140) scale(0.95)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#C9D4FF\" opacity=\"0.8\"/></g><g transform=\"translate(344 96) scale(0.6)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#C9D4FF\" opacity=\"0.6\"/></g><path d=\"M202 362V200H236V362Z\" fill=\"#22318F\"/><path d=\"M330 362V236H372V362Z\" fill=\"#22318F\"/><rect x=\"275.0\" y=\"44.0\" width=\"5.0\" height=\"48.0\" fill=\"#141A4D\"/><circle cx=\"277\" cy=\"42\" r=\"5.0\" fill=\"#FF5A5A\"/><path d=\"M250 92H304V112H250Z\" fill=\"#28348C\"/><path d=\"M232 112H292V362H232Z\" fill=\"#1B2368\"/><path d=\"M292 112H326V362H292Z\" fill=\"#0F1444\"/><rect x=\"240.0\" y=\"124.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"145.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"166.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"187.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"208.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"229.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"250.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"271.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"292.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"313.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"240.0\" y=\"334.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"124.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"145.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"166.0\" width=\"11.0\" height=\"13.0\" fill=\"#3B4AAF\" rx=\"1.5\"/><rect x=\"257.0\" y=\"187.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"208.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"229.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"250.0\" width=\"11.0\" height=\"13.0\" fill=\"#3B4AAF\" rx=\"1.5\"/><rect x=\"257.0\" y=\"271.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"292.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"257.0\" y=\"313.0\" width=\"11.0\" height=\"13.0\" fill=\"#3B4AAF\" rx=\"1.5\"/><rect x=\"257.0\" y=\"334.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"124.0\" width=\"11.0\" height=\"13.0\" fill=\"#3B4AAF\" rx=\"1.5\"/><rect x=\"274.0\" y=\"145.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"166.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"187.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"208.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"229.0\" width=\"11.0\" height=\"13.0\" fill=\"#3B4AAF\" rx=\"1.5\"/><rect x=\"274.0\" y=\"250.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"271.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"292.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"313.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"274.0\" y=\"334.0\" width=\"11.0\" height=\"13.0\" fill=\"#FFE27A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"124.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"145.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"166.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"187.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"208.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"229.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"250.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"271.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"292.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"313.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"299.0\" y=\"334.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"124.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"145.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"166.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"187.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"208.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"229.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"250.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"271.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"292.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"313.0\" width=\"8.0\" height=\"13.0\" fill=\"#26308A\" rx=\"1.5\"/><rect x=\"312.0\" y=\"334.0\" width=\"8.0\" height=\"13.0\" fill=\"#F2B53A\" rx=\"1.5\"/><rect x=\"0.0\" y=\"362.0\" width=\"390.0\" height=\"68.0\" fill=\"#0E1440\"/><path d=\"M18 362V312H68V362Z\" fill=\"#FF7A7A\"/><rect x=\"52.0\" y=\"312.0\" width=\"16.0\" height=\"50.0\" fill=\"#C93A4C\" opacity=\"0.45\"/><path d=\"M12 314L43 286L74 314Z\" fill=\"#C93A4C\"/><rect x=\"26.0\" y=\"322.0\" width=\"13.0\" height=\"13.0\" fill=\"#FFE9A3\" rx=\"2\"/><rect x=\"45.0\" y=\"334.0\" width=\"14.0\" height=\"28.0\" fill=\"#1A1E4B\" rx=\"2\"/><circle cx=\"55\" cy=\"349\" r=\"1.6\" fill=\"#FFE9A3\"/><path d=\"M84 362V312H134V362Z\" fill=\"#FFC247\"/><rect x=\"118.0\" y=\"312.0\" width=\"16.0\" height=\"50.0\" fill=\"#D98A0B\" opacity=\"0.45\"/><path d=\"M78 314L109 286L140 314Z\" fill=\"#D98A0B\"/><rect x=\"92.0\" y=\"322.0\" width=\"13.0\" height=\"13.0\" fill=\"#FFE9A3\" rx=\"2\"/><rect x=\"111.0\" y=\"334.0\" width=\"14.0\" height=\"28.0\" fill=\"#1A1E4B\" rx=\"2\"/><circle cx=\"121\" cy=\"349\" r=\"1.6\" fill=\"#FFE9A3\"/><path d=\"M150 362V312H200V362Z\" fill=\"#35D6C2\"/><rect x=\"184.0\" y=\"312.0\" width=\"16.0\" height=\"50.0\" fill=\"#0E9384\" opacity=\"0.45\"/><path d=\"M144 314L175 286L206 314Z\" fill=\"#0E9384\"/><rect x=\"158.0\" y=\"322.0\" width=\"13.0\" height=\"13.0\" fill=\"#FFE9A3\" rx=\"2\"/><rect x=\"177.0\" y=\"334.0\" width=\"14.0\" height=\"28.0\" fill=\"#1A1E4B\" rx=\"2\"/><circle cx=\"187\" cy=\"349\" r=\"1.6\" fill=\"#FFE9A3\"/><rect x=\"0.0\" y=\"362.0\" width=\"390.0\" height=\"6.0\" fill=\"#33429F\"/></svg>"
+      },
+      {
+       "id": "maths-read-numbers-baserate",
+       "title": "The test says yes",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "A disease affects one person in a thousand. There is a test for it that wrongly says yes to 5 healthy people in every 100. You take it, for no particular reason, and it comes back positive. How likely is it that you are ill?",
+        "In 1978 this question was put to sixty doctors and students at Harvard’s teaching hospitals. Almost half answered 95 per cent. The right answer is about 2 per cent, and only eleven of them found it.",
+        "It becomes easy when you stop thinking in percentages and imagine a thousand people taking the test. One of them is ill, and let’s say the test finds that person. Of the other 999, who are healthy, 5 per cent get a wrong yes. That is about fifty people. So there are 51 people holding a positive result, and one of them is ill.",
+        "The test hasn’t failed. It has done something very useful, taking you from one chance in a thousand to one in fifty. What misleads us is that we forget where we started. The disease was so rare that the few mistakes made on the many healthy people outnumbered the one true case.",
+        "The starting point has a name: the base rate. It is how common something is before you have looked at this particular case. A friend is late and doesn’t answer: accidents happen, but people who are late with a dead phone are far more common. A headache can be a tumour, and it is almost always a headache.",
+        "This doesn’t mean ignoring the evidence. A second positive test, or a symptom, changes the crowd you belong to, and the numbers rise quickly. It means that a surprising signal about something rare is usually a mistake, and deserves one more check before it deserves your fear."
+       ],
+       "sources": [
+        {
+         "title": "Casscells, Schoenberger & Graboys, Interpretation by Physicians of Clinical Laboratory Results, NEJM (1978)"
+        },
+        {
+         "title": "Gerd Gigerenzer, Reckoning with Risk (2002)"
+        }
+       ],
+       "heads": {
+        "2": "Count the people",
+        "4": "Start from the crowd"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A camera recognises wanted criminals and is wrong on 1 passer-by in 1,000. In a station with 100,000 passengers, 10 of them are wanted. It rings. What is most likely?",
+        "options": [
+         "It has found a criminal",
+         "It has stopped an innocent person",
+         "The chances are even"
+        ],
+        "answer": 1,
+        "why": "It will ring for about 100 innocent people and at most 10 wanted ones. Nine times out of ten it has the wrong person, even though it is right 99.9 per cent of the time."
+       },
+       "rule": "First ask how common it is. Then look at the clue.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#6B210A\"/><circle cx=\"195\" cy=\"214\" r=\"206.0\" fill=\"#842C0D\"/><circle cx=\"195\" cy=\"214\" r=\"172.0\" fill=\"#A03A12\"/><circle cx=\"195\" cy=\"214\" r=\"138.0\" fill=\"#C04B18\"/><circle cx=\"195\" cy=\"214\" r=\"104.0\" fill=\"#E0611F\"/><g transform=\"translate(28 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(74 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(120 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(166 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(212 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(258 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(304 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(350 122) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(44 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(90 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(136 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFFFFF\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(182 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(228 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(274 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(320 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(366 164) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(28 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(74 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(120 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(258 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(304 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFFFFF\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(350 206) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(44 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(90 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(136 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(274 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(320 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(366 248) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(28 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(74 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(120 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(258 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(304 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(350 290) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(44 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(90 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFFFFF\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(136 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(182 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(228 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(274 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFFFFF\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFFFFF\"/></g><g transform=\"translate(320 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(366 332) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(28 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(74 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(120 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(166 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(212 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(258 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(304 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><g transform=\"translate(350 374) scale(1.18)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#FFB877\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#FFB877\"/></g><circle cx=\"195\" cy=\"222\" r=\"66.0\" fill=\"#4A1403\" opacity=\"0.35\"/><circle cx=\"195\" cy=\"214\" r=\"66.0\" fill=\"#FFFFFF\"/><circle cx=\"195\" cy=\"214\" r=\"56.0\" fill=\"#FFE4E8\"/><g transform=\"translate(195 246) scale(2.5)\"><circle cx=\"0\" cy=\"-26\" r=\"8.0\" fill=\"#E11D2E\"/><path d=\"M-12 0V-6A12 12 0 0 1 12 -6V0Z\" fill=\"#E11D2E\"/></g><path d=\"M171 246V236Q171 220 186 217Q180 230 182 246Z\" fill=\"#FF6B78\" opacity=\"0.8\"/><circle cx=\"189\" cy=\"177\" r=\"5.0\" fill=\"#FF8A95\"/></svg>"
+      },
+      {
+       "id": "maths-read-numbers-cause",
+       "title": "Ice cream and sharks",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "On the days when more ice cream is sold, more people are attacked by sharks. The link is real and comes back every year. Nobody thinks that ice cream attracts sharks. When it is hot, people buy ice cream, and when it is hot, people swim.",
+        "That one is easy because the true cause is in plain sight. The trouble starts when it isn’t. In 2012 a respected medical journal published a chart showing that countries which eat more chocolate win more Nobel Prizes. The author wrote it with a smile. Rich countries buy chocolate, and rich countries also pay for universities.",
+        "When two things move together, there are always at least three possibilities. The first causes the second. The second causes the first. Or something else is moving both. And there is a fourth: with enough things to compare, some will match by pure chance.",
+        "Mistakes of this kind can cost lives. For years, studies showed that women who took hormones after the menopause had fewer heart attacks, and doctors prescribed them for that reason. But the women who took hormones were also wealthier, and in many ways healthier to begin with. In 2002 a large trial assigned the hormones by chance, so that the two groups were alike. The protection vanished, and there were slightly more heart attacks.",
+        "The best way to find a cause is to change one thing and leave the rest to chance. That is what a randomised trial does: a coin decides who gets the treatment, so the two groups differ in nothing else that matters. When you read that something was “linked to” something, there was probably no coin.",
+        "So look for the hot day. Ask what kind of people, places or moments would have both things at once. If you find a good answer in ten seconds, you have learned more than the headline knew."
+       ],
+       "sources": [
+        {
+         "title": "Franz Messerli, Chocolate Consumption, Cognitive Function, and Nobel Laureates, NEJM (2012)"
+        },
+        {
+         "title": "Women’s Health Initiative, Risks and Benefits of Estrogen Plus Progestin, JAMA (2002)"
+        }
+       ],
+       "heads": {
+        "2": "Three explanations, not one",
+        "4": "How to tell"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Children with more books at home do better at school. What can you conclude from this alone?",
+        "options": [
+         "Buying books raises marks",
+         "Good pupils ask for more books",
+         "Neither: something else may explain both"
+        ],
+        "answer": 2,
+        "why": "Parents who own many books often have more education, time and money. The books may help too, but this fact on its own can’t tell you."
+       },
+       "rule": "When two things move together, look for the third.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#0FA8DC\"/><circle cx=\"276\" cy=\"120\" r=\"134.0\" fill=\"#2BBBE8\"/><circle cx=\"276\" cy=\"120\" r=\"106.0\" fill=\"#55CDF1\"/><circle cx=\"276\" cy=\"120\" r=\"78.0\" fill=\"#8BE0F8\"/><circle cx=\"276\" cy=\"120\" r=\"50.0\" fill=\"#FFE45C\"/><g transform=\"translate(76 96) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#E6F9FF\" opacity=\"0.9\"/></g><path d=\"M0 246Q50 232 98 246T195 246T292 246T390 246V430H0Z\" fill=\"#0B7FBE\"/><path d=\"M214 292Q222 190 326 150Q300 214 338 292Z\" fill=\"#40566B\"/><path d=\"M214 292Q222 190 326 150Q252 206 250 292Z\" fill=\"#6A8297\"/><path d=\"M196 296Q214 286 232 296\" fill=\"none\" stroke=\"#DDF6FF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M322 296Q342 286 360 296\" fill=\"none\" stroke=\"#DDF6FF\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 292Q50 276 98 292T195 292T292 292T390 292V430H0Z\" fill=\"#0A67A3\"/><g transform=\"translate(128 236) rotate(-9)\"><path d=\"M-40 6H40L4 126Q0 134 -4 126Z\" fill=\"#EFA95B\"/><path d=\"M-40 6H-12L0 130Q-2 132 -4 126Z\" fill=\"#D38435\"/><path d=\"M-28 34L20 78M-18 66L12 100M28 34L-20 78M18 66L-12 100\" fill=\"none\" opacity=\"0.8\" stroke=\"#B5651D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-24\" cy=\"-10\" r=\"30.0\" fill=\"#FFF0D2\"/><circle cx=\"26\" cy=\"-10\" r=\"30.0\" fill=\"#8B5CF6\"/><circle cx=\"0\" cy=\"-46\" r=\"34.0\" fill=\"#FF6FAE\"/><path d=\"M-34 -44A34 34 0 0 1 -6 -80A30 30 0 0 0 -18 -30Z\" fill=\"#FFB0D3\" opacity=\"0.9\"/><path d=\"M-52 0Q-40 18 -26 8Q-14 24 0 8Q14 24 28 8Q42 18 56 0Z\" fill=\"#FFD9E8\"/><circle cx=\"18\" cy=\"-18\" r=\"7.0\" fill=\"#B79BFF\"/><circle cx=\"2\" cy=\"-88\" r=\"11.0\" fill=\"#E11D2E\"/><circle cx=\"-2\" cy=\"-92\" r=\"3.5\" fill=\"#FFA3AC\"/><path d=\"M4 -98Q8 -112 20 -114\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M0 346Q50 330 98 346T195 346T292 346T390 346V430H0Z\" fill=\"#075085\"/><path d=\"M40 326Q60 318 80 326\" fill=\"none\" opacity=\"0.6\" stroke=\"#8FD8FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M250 326Q270 318 290 326\" fill=\"none\" opacity=\"0.6\" stroke=\"#8FD8FF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "space-how-we-know",
+   "subject": "space",
+   "title": "How we know the universe",
+   "line": "What the light tells us, and how we learned to read it.",
+   "end": "You can read the sky.",
+   "themes": [
+    "space.stars_and_light",
+    "space.edge_of_the_universe"
+   ],
+   "parts": [
+    {
+     "title": "How we know the universe",
+     "lessons": [
+      {
+       "id": "space-how-we-know-oldlight",
+       "title": "You are looking at the past",
+       "kind": "read",
+       "minutes": 3,
+       "paragraphs": [
+        "Look at the Moon tonight and you will see it as it was just over a second ago. The Sun is eight minutes old when it reaches you: if it went out now, you would go on enjoying a sunny day until the darkness arrived. The nearest star after that is four years old. You have never seen anything as it is. You have only ever seen it as it was when the light left.",
+        "Light is so fast that for a long time people thought it took no time at all. The first to notice otherwise was a Danish astronomer, Ole Rømer, in 1676. He was timing one of Jupiter’s moons as it went behind the planet. When the Earth was moving away from Jupiter the eclipses came later and later, and when we were coming back they came early. The moon was perfectly regular. Its light simply had further to travel.",
+        "This delay looks like a nuisance, and it is the greatest gift astronomers have. A historian can only read what the past has left behind. An astronomer can look at the past itself, just by looking further away. Andromeda, the most distant thing you can see with the naked eye, appears as it was two and a half million years ago, when our ancestors were beginning to work stone.",
+        "With a telescope you can go back almost to the beginning. The James Webb telescope has photographed galaxies as they were less than 300 million years after the Big Bang, when the universe had lived about 2 per cent of its life. They look small and strangely bright, and we are still trying to understand why.",
+        "So the night sky isn’t a picture of one moment. It is an album. The Moon from a second ago stands beside a star from the time of Napoleon, and next to it a galaxy from before there were people. They reach your eye together, and only appear to belong together.",
+        "Some of those stars may no longer exist. Most of them do, since stars live for millions or billions of years and those you can see are fairly close. But you couldn’t tell by looking. There is no way to see the universe as it is now. There is only what has reached us so far."
+       ],
+       "sources": [
+        {
+         "title": "NASA, James Webb Space Telescope",
+         "url": "https://science.nasa.gov/mission/webb/"
+        },
+        {
+         "title": "Carniani et al., Spectroscopic confirmation of two luminous galaxies at a redshift of 14, Nature (2024)"
+        }
+       ],
+       "heads": {
+        "2": "A machine for seeing back",
+        "4": "The sky is not a photograph"
+       },
+       "ask": {
+        "after": 4,
+        "q": "A star is 500 light years away. Tonight you see it explode. When did it happen?",
+        "options": [
+         "Tonight",
+         "About 500 years ago",
+         "It can’t be known"
+        ],
+        "answer": 1,
+        "why": "A light year is how far light travels in one year. The news of the explosion has been on its way since the Renaissance and has just arrived."
+       },
+       "rule": "To look far away is to look back in time.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#0A0A3C\"/><circle cx=\"97\" cy=\"180\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"185\" cy=\"192\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"105\" cy=\"77\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"321\" cy=\"157\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"245\" cy=\"286\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"14\" cy=\"256\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"24\" cy=\"257\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"230\" cy=\"304\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"303\" cy=\"141\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"337\" cy=\"32\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"89\" cy=\"319\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"328\" cy=\"139\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"139\" cy=\"193\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"263\" cy=\"307\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"259\" cy=\"54\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"346\" cy=\"188\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"319\" cy=\"189\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"32\" cy=\"282\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"137\" cy=\"22\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"118\" cy=\"254\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"234\" cy=\"251\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"227\" cy=\"182\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"96\" cy=\"12\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"48\" cy=\"177\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"117\" cy=\"87\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"125\" cy=\"316\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"180\" cy=\"172\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"372\" cy=\"268\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"245\" cy=\"236\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"374\" cy=\"172\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"303\" cy=\"326\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"149\" cy=\"194\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"245\" cy=\"110\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"351\" cy=\"201\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"191\" cy=\"194\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"102\" cy=\"151\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"144\" cy=\"103\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"107\" cy=\"260\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"371\" cy=\"226\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"195\" cy=\"216\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"131\" cy=\"224\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"233\" cy=\"313\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"311\" cy=\"317\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"286\" cy=\"72\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"92\" cy=\"40\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"310\" cy=\"277\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"135\" cy=\"273\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"137\" cy=\"43\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"305\" cy=\"89\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"164\" cy=\"139\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"352\" cy=\"51\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"361\" cy=\"290\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"363\" cy=\"306\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"287\" cy=\"276\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"136\" cy=\"75\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"371\" cy=\"40\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"21\" cy=\"265\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"224\" cy=\"4\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"196\" cy=\"79\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"209\" cy=\"18\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"55\" cy=\"321\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"140\" cy=\"65\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"98\" cy=\"90\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"190\" cy=\"188\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"291\" cy=\"82\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"185\" cy=\"256\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"298\" cy=\"15\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"189\" cy=\"11\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"196\" cy=\"104\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"139\" cy=\"213\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"107\" cy=\"326\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"56\" cy=\"1\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"220\" cy=\"14\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"251\" cy=\"179\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"340\" cy=\"18\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"126\" cy=\"314\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"15\" cy=\"72\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"229\" cy=\"265\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"57\" cy=\"9\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"370\" cy=\"184\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"182\" cy=\"41\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"49\" cy=\"105\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"276\" cy=\"156\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"25\" cy=\"30\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"337\" cy=\"59\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"323\" cy=\"40\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"188\" cy=\"230\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"120\" cy=\"29\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"215\" cy=\"33\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"129\" cy=\"186\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><g transform=\"rotate(-24 268 118)\"><ellipse cx=\"268\" cy=\"118\" rx=\"96\" ry=\"30\" fill=\"#4B2FD6\" opacity=\"0.5\"/><ellipse cx=\"268\" cy=\"118\" rx=\"70\" ry=\"20\" fill=\"#8B6BFF\" opacity=\"0.7\"/><ellipse cx=\"268\" cy=\"118\" rx=\"40\" ry=\"12\" fill=\"#FFC6F0\"/><circle cx=\"268\" cy=\"118\" r=\"9.0\" fill=\"#FFFFFF\"/></g><path d=\"M150 262L246 128L286 150L172 282Z\" fill=\"#FFF1B8\" opacity=\"0.22\"/><path d=\"M0 344Q120 300 390 338V430H0Z\" fill=\"#1C1480\"/><g transform=\"rotate(-52 150 276)\"><rect x=\"96.0\" y=\"256.0\" width=\"116.0\" height=\"38.0\" fill=\"#FF5A36\" rx=\"8\"/><rect x=\"96.0\" y=\"256.0\" width=\"116.0\" height=\"13.0\" fill=\"#FF8A66\" rx=\"6\"/><rect x=\"204.0\" y=\"250.0\" width=\"26.0\" height=\"50.0\" fill=\"#FFD23F\" rx=\"6\"/><rect x=\"74.0\" y=\"264.0\" width=\"26.0\" height=\"22.0\" fill=\"#C23A1A\" rx=\"5\"/></g><path d=\"M146 288L112 366M150 288L190 366M148 288V366\" fill=\"none\" stroke=\"#FFD23F\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 364Q180 344 390 364V430H0Z\" fill=\"#0A0A3C\"/></svg>"
+      },
+      {
+       "id": "space-how-we-know-ladder",
+       "title": "A ruler for the stars",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Hold up a finger at arm’s length and look at it with one eye, then with the other. The finger seems to jump against the wall behind. Bring it closer, and it jumps further. You have just measured a distance without touching anything, and your brain does it all day.",
+        "Astronomers do the same with the whole Earth. They photograph a star in January and again in July, when our planet is on the other side of the Sun, 300 million kilometres away. If the star is near enough, it will have moved a tiny bit against those behind it. In 1838 the German Friedrich Bessel managed it for the first time. His star turned out to be about ten light years away, and the sky suddenly had depth.",
+        "For most stars the movement is too small to see. Another method was needed, and it was found by a woman whose job was to examine photographs for a few cents an hour. Henrietta Leavitt was studying stars that grow brighter and dimmer with great regularity. In 1912 she showed that the slower the pulse, the more powerful the star.",
+        "It was the key to everything. If you know how powerful a lamp really is, and you see how faint it looks, you can work out how far away it is. Leavitt had found lamps with their power written on them, all over the sky.",
+        "In the 1920s Edwin Hubble found one of Leavitt’s stars in the smudge of light called Andromeda. Until then many had thought that our galaxy was the whole universe. He measured the pulse, compared the brightness, and the distance came out far beyond the edge of the Milky Way. Andromeda was another galaxy, and there were thousands of smudges like it.",
+        "That is how it still works. Each method reaches a certain distance and is used to test the next, which reaches further. Astronomers call it the distance ladder. The first rung is a finger held up in front of your nose."
+       ],
+       "sources": [
+        {
+         "title": "Henrietta Leavitt & Edward Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud (1912)"
+        },
+        {
+         "title": "ESA, Gaia: measuring stellar distances by parallax"
+        }
+       ],
+       "heads": {
+        "2": "When the jump disappears",
+        "4": "Out of our galaxy"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Two stars pulse at exactly the same rhythm. One looks far dimmer than the other. What do you conclude?",
+        "options": [
+         "The dim one is smaller",
+         "The dim one is further away",
+         "The dim one is older"
+        ],
+        "answer": 1,
+        "why": "The same rhythm means the same true power. If one looks weaker, there is only more distance between you and it."
+       },
+       "rule": "Know how bright it really is, and you know how far.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#25128A\"/><circle cx=\"181\" cy=\"112\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"332\" cy=\"2\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"38\" cy=\"166\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"150\" cy=\"211\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"166\" cy=\"51\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"58\" cy=\"262\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"151\" cy=\"224\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"85\" cy=\"67\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"297\" cy=\"273\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"136\" cy=\"13\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"28\" cy=\"114\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"17\" cy=\"127\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"9\" cy=\"229\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"132\" cy=\"268\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"351\" cy=\"150\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"352\" cy=\"126\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"247\" cy=\"28\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"359\" cy=\"216\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"109\" cy=\"205\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"108\" cy=\"298\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"333\" cy=\"121\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"237\" cy=\"13\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"203\" cy=\"170\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"49\" cy=\"265\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"87\" cy=\"60\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"307\" cy=\"99\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"88\" cy=\"133\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"123\" cy=\"85\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"151\" cy=\"168\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"137\" cy=\"233\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"250\" cy=\"29\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"147\" cy=\"258\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"258\" cy=\"51\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"27\" cy=\"293\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"362\" cy=\"296\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"26\" cy=\"135\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"237\" cy=\"290\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"61\" cy=\"169\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"288\" cy=\"89\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"165\" cy=\"43\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"340\" cy=\"51\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"337\" cy=\"148\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"112\" cy=\"39\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"300\" cy=\"67\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"74\" cy=\"137\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"73\" cy=\"145\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"33\" cy=\"195\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"123\" cy=\"158\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"223\" cy=\"287\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"92\" cy=\"41\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"192\" cy=\"18\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"233\" cy=\"112\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"147\" cy=\"289\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"21\" cy=\"179\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"161\" cy=\"177\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"21\" cy=\"226\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"19\" cy=\"187\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"271\" cy=\"23\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"11\" cy=\"286\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"377\" cy=\"250\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"259\" cy=\"135\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"370\" cy=\"33\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"36\" cy=\"194\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"47\" cy=\"7\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"335\" cy=\"24\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"293\" cy=\"205\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"103\" cy=\"183\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"307\" cy=\"17\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"327\" cy=\"182\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"30\" cy=\"83\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"307\" cy=\"293\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"336\" cy=\"276\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"127\" cy=\"74\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"219\" cy=\"264\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"86\" cy=\"83\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"236\" cy=\"171\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"78\" cy=\"121\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"72\" cy=\"163\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"274\" cy=\"198\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"40\" cy=\"292\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"270\" cy=\"126\" r=\"162.0\" fill=\"#3120A0\"/><circle cx=\"270\" cy=\"126\" r=\"134.0\" fill=\"#412FBB\"/><circle cx=\"270\" cy=\"126\" r=\"106.0\" fill=\"#5846D8\"/><circle cx=\"270\" cy=\"126\" r=\"78.0\" fill=\"#7866F0\"/><circle cx=\"270\" cy=\"126\" r=\"68.0\" fill=\"#FFF0BF\"/><path d=\"M270 58A68 68 0 1 1 212 162A74 74 0 0 0 270 58Z\" fill=\"#E9CF84\" opacity=\"0.75\"/><circle cx=\"246\" cy=\"108\" r=\"12.0\" fill=\"#E3C878\"/><circle cx=\"290\" cy=\"148\" r=\"16.0\" fill=\"#D8BA66\"/><circle cx=\"284\" cy=\"92\" r=\"7.0\" fill=\"#E3C878\"/><circle cx=\"252\" cy=\"150\" r=\"6.0\" fill=\"#D8BA66\"/><g transform=\"translate(80 150) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#4A39C4\" opacity=\"0.9\"/></g><g transform=\"translate(344 232) scale(0.7)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#4A39C4\" opacity=\"0.9\"/></g><path d=\"M0 346Q130 300 390 340V430H0Z\" fill=\"#0E8F62\"/><path d=\"M0 376Q160 336 390 372V430H0Z\" fill=\"#0A6B4A\"/><g transform=\"rotate(25 160 356)\"><rect x=\"134.0\" y=\"122.0\" width=\"10.0\" height=\"238.0\" fill=\"#FF5A8A\" rx=\"5\"/><rect x=\"182.0\" y=\"122.0\" width=\"10.0\" height=\"238.0\" fill=\"#FF5A8A\" rx=\"5\"/><rect x=\"136.0\" y=\"140.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"164.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"188.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"212.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"236.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"260.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"284.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"308.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"136.0\" y=\"332.0\" width=\"54.0\" height=\"8.0\" fill=\"#FFC2D6\" rx=\"4\"/><rect x=\"134.0\" y=\"122.0\" width=\"4.0\" height=\"238.0\" fill=\"#FFA3BF\" rx=\"2\"/><g transform=\"translate(164 262)\"><circle cx=\"2\" cy=\"-52\" r=\"14.0\" fill=\"#FFD1A6\"/><path d=\"M-12 -56A14 14 0 0 1 16 -58Q4 -64 -12 -56Z\" fill=\"#3B1A0A\"/><path d=\"M-14 -34Q2 -44 18 -34L16 8H-12Z\" fill=\"#FFC933\"/><path d=\"M-10 -28L-20 -56\" fill=\"none\" stroke=\"#FFC933\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 -28L22 -44\" fill=\"none\" stroke=\"#FFC933\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-6 8L-10 38\" fill=\"none\" stroke=\"#1A0F5C\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 8L14 24\" fill=\"none\" stroke=\"#1A0F5C\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g></svg>"
+      },
+      {
+       "id": "space-how-we-know-stars",
+       "title": "What burns in the Sun",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In the nineteenth century the Sun was an embarrassment. If it were made of coal it would have burned out in a few thousand years. Lord Kelvin, the greatest physicist of the time, calculated that a ball of gas slowly shrinking under its own weight could shine for some tens of millions. But geologists were finding rocks that were much older than that. The Earth couldn’t be older than the Sun.",
+        "The first clue came from a student of twenty-five. In 1925 Cecilia Payne worked out what the stars are made of by reading the colours of their light. Everyone believed they were like the Earth, with a lot of iron. She found that they were nearly all hydrogen, the lightest thing there is. A famous professor persuaded her to write that the result was probably wrong. Four years later he had to admit that she was right.",
+        "Hydrogen doesn’t burn in the Sun, since there is no oxygen to burn it. In the centre, at fifteen million degrees, the pressure is so great that its nuclei are pushed together until they become helium. The helium weighs slightly less than the hydrogen that made it, by about 0.7 per cent. The missing part has turned into energy, and Einstein’s equation says how much: an immense amount for very little matter.",
+        "Every second the Sun turns some 600 million tonnes of hydrogen into helium, and about four million tonnes disappear as light. It has been doing it for four and a half billion years, and it has enough for about as long again.",
+        "When larger stars run out of hydrogen they go on to heavier things: carbon, oxygen, then iron. In the end some of them explode and scatter it all into space. Out of that dust come new stars and planets, and everything that grows on them.",
+        "The oxygen you are breathing was made inside a star, and so were the calcium in your teeth and the iron in your blood. The question of what makes the stars shine turned out to have a second answer, about where we come from."
+       ],
+       "sources": [
+        {
+         "title": "Cecilia Payne, Stellar Atmospheres (1925)"
+        },
+        {
+         "title": "NASA, Our Sun: Facts",
+         "url": "https://science.nasa.gov/sun/facts/"
+        }
+       ],
+       "heads": {
+        "2": "Lighter than the sum",
+        "4": "What is left behind"
+       },
+       "ask": {
+        "after": 4,
+        "q": "What stops the Sun from collapsing under its own weight?",
+        "options": [
+         "It is solid in the centre",
+         "The heat from fusion pushes outwards",
+         "The planets hold it in balance"
+        ],
+        "answer": 1,
+        "why": "Gravity pulls in and the hot gas pushes out. If fusion slows, the Sun shrinks, heats up, and fusion speeds up again. It regulates itself."
+       },
+       "rule": "Stars shine by making heavier things out of lighter ones.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#5F0F0F\"/><circle cx=\"241\" cy=\"319\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"298\" cy=\"107\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"50\" cy=\"202\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"211\" cy=\"247\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"89\" cy=\"120\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"293\" cy=\"31\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"57\" cy=\"418\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"297\" cy=\"413\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"116\" cy=\"413\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"360\" cy=\"297\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"16\" cy=\"178\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"32\" cy=\"130\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"262\" cy=\"145\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"314\" cy=\"207\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"188\" cy=\"303\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"373\" cy=\"10\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"15\" cy=\"339\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"224\" cy=\"4\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"76\" cy=\"411\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"291\" cy=\"400\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"200\" cy=\"384\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"48\" cy=\"322\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"22\" cy=\"407\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"135\" cy=\"263\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"111\" cy=\"302\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"265\" cy=\"132\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"64\" cy=\"296\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"277\" cy=\"35\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"97\" cy=\"255\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"251\" cy=\"63\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"133\" cy=\"89\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"343\" cy=\"178\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"148\" cy=\"25\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"61\" cy=\"396\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"178\" cy=\"210\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"110\" cy=\"202\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"149\" cy=\"425\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"358\" cy=\"373\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"192\" cy=\"222\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"302\" cy=\"333\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"195\" cy=\"214\" r=\"172.0\" fill=\"#8A1A0C\"/><circle cx=\"195\" cy=\"214\" r=\"147.0\" fill=\"#B72C0B\"/><circle cx=\"195\" cy=\"214\" r=\"122.0\" fill=\"#E2480D\"/><circle cx=\"195\" cy=\"214\" r=\"97.0\" fill=\"#FF7A12\"/><circle cx=\"195\" cy=\"214\" r=\"72.0\" fill=\"#FFB01F\"/><circle cx=\"195\" cy=\"214\" r=\"47.0\" fill=\"#FFE066\"/><circle cx=\"195\" cy=\"214\" r=\"22.0\" fill=\"#FFFBE0\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(0)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(20)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(40)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(60)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(80)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(100)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(120)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(140)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(160)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(180)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(200)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(220)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(240)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(260)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(280)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(300)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(320)\"/><path d=\"M0 -190Q10 -206 0 -226Q-10 -206 0 -190Z\" fill=\"#FF9A2E\" transform=\"translate(195 214) rotate(340)\"/></svg>"
+      },
+      {
+       "id": "space-how-we-know-bigbang",
+       "title": "The noise that wouldn’t go away",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In 1964 two engineers in New Jersey had a problem. Their antenna, built to receive signals from satellites, picked up a faint hiss that never stopped. It was the same by day and by night, and in every direction. They checked every cable. They found that two pigeons had nested in it, and cleaned out what they politely called white dielectric material. The noise was still there.",
+        "A few miles away at Princeton a group of physicists was preparing to look for exactly that hiss. If the universe had begun very hot and very dense, its first light should still be travelling through space, cooled by now almost to nothing. When the phone rang and they heard about the antenna, their leader turned to the others and said: boys, we’ve been scooped.",
+        "The idea had begun with something Edwin Hubble noticed in 1929. Nearly all galaxies are moving away from us, and the further they are, the faster they go. It sounds as if we were at the centre of something. But think of raisins in a loaf as it rises. Each raisin sees all the others move away, and the furthest ones fastest, although none of them is in the middle. It is the dough that is growing.",
+        "Run the film backwards and everything comes closer, hotter and denser. The expansion we measure today puts that beginning 13.8 billion years ago. For the first 380,000 years the universe was a glowing fog that light couldn’t cross. Then it cooled, the fog cleared, and the light set off. That is the hiss.",
+        "That first light is all around you. There are about four hundred particles of it in every cubic centimetre of space, and they have been travelling since before there were stars. Some of the snow on an old television without a channel, around one per cent, was the Big Bang.",
+        "We don’t know what came before, or whether “before” means anything. But the two engineers won a Nobel Prize for a noise they had tried to clean away, and the rest of us know something no one in history had ever known: that the universe has an age."
+       ],
+       "sources": [
+        {
+         "title": "Penzias & Wilson, A Measurement of Excess Antenna Temperature at 4080 Mc/s (1965)"
+        },
+        {
+         "title": "ESA, Planck: the cosmic microwave background"
+        }
+       ],
+       "heads": {
+        "2": "Running the film backwards",
+        "4": "Still arriving"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Where in space did the Big Bang happen?",
+        "options": [
+         "At the centre of the universe",
+         "Everywhere",
+         "In a point we haven’t found yet"
+        ],
+        "answer": 1,
+        "why": "It wasn’t an explosion inside an empty space. Space itself was small, and has been growing ever since. The place where you are sitting was there."
+       },
+       "rule": "The universe had a beginning, and its light is still arriving.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#12052E\"/><circle cx=\"185\" cy=\"283\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"151\" cy=\"429\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"249\" cy=\"198\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"9\" cy=\"268\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"69\" cy=\"390\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"314\" cy=\"32\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"159\" cy=\"362\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"315\" cy=\"285\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"378\" cy=\"182\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"255\" cy=\"418\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"217\" cy=\"420\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"72\" cy=\"351\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"165\" cy=\"256\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"152\" cy=\"13\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"373\" cy=\"285\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"332\" cy=\"166\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"102\" cy=\"144\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"222\" cy=\"329\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"150\" cy=\"369\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"18\" cy=\"291\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"84\" cy=\"261\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"37\" cy=\"118\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"194\" cy=\"259\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"180\" cy=\"90\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"186\" cy=\"412\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"366\" cy=\"72\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"79\" cy=\"322\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"350\" cy=\"345\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"305\" cy=\"216\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"51\" cy=\"155\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"355\" cy=\"379\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"52\" cy=\"337\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"242\" cy=\"113\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"69\" cy=\"125\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"131\" cy=\"371\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"304\" cy=\"316\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"264\" cy=\"298\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"340\" cy=\"181\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"171\" cy=\"421\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"164\" cy=\"253\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"225\" cy=\"149\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"283\" cy=\"242\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"274\" cy=\"389\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"349\" cy=\"230\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"274\" cy=\"81\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"265\" cy=\"211\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"208\" cy=\"301\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"100\" cy=\"175\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"264\" cy=\"61\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"125\" cy=\"299\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><path d=\"M195 214L525 214L523 247Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L505 327L492 357Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L448 426L425 450Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L360 500L331 515Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L252 539L220 543Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L138 539L106 532Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L30 500L2 482Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L-58 426L-78 400Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L-115 327L-125 295Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L-135 214L-133 181Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L-115 101L-102 71Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L-58 2L-35 -22Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L30 -72L59 -87Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L138 -111L170 -115Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L252 -111L284 -104Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L360 -72L388 -54Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L448 2L468 28Z\" fill=\"#C026D3\" opacity=\"0.28\"/><path d=\"M195 214L505 101L515 133Z\" fill=\"#C026D3\" opacity=\"0.28\"/><circle cx=\"195\" cy=\"214\" r=\"97.0\" fill=\"#4A1183\"/><circle cx=\"195\" cy=\"214\" r=\"80.0\" fill=\"#8B1FB8\"/><circle cx=\"195\" cy=\"214\" r=\"63.0\" fill=\"#E12D9B\"/><circle cx=\"195\" cy=\"214\" r=\"46.0\" fill=\"#FF7A59\"/><circle cx=\"195\" cy=\"214\" r=\"29.0\" fill=\"#FFE27A\"/><circle cx=\"195\" cy=\"214\" r=\"12.0\" fill=\"#FFFFFF\"/><g transform=\"translate(313 214) rotate(50) scale(0.70)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#6EE7F9\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(102 299) rotate(188) scale(0.76)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFB3E6\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(207 80) rotate(325) scale(0.81)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFD23F\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(282 327) rotate(463) scale(0.86)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#A78BFA\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(47 188) rotate(600) scale(0.92)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#6EE7F9\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(329 129) rotate(738) scale(0.97)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFB3E6\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(152 375) rotate(875) scale(1.03)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFD23F\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(114 58) rotate(1013) scale(1.08)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#A78BFA\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(367 277) rotate(1150) scale(1.14)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#6EE7F9\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(18 287) rotate(1288) scale(1.19)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFB3E6\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(280 33) rotate(1425) scale(1.25)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFD23F\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(257 413) rotate(1563) scale(1.30)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#A78BFA\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(8 105) rotate(1700) scale(1.36)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#6EE7F9\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(414 166) rotate(1838) scale(1.42)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFB3E6\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(61 404) rotate(1975) scale(1.47)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#FFD23F\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g><g transform=\"translate(164 -25) rotate(2113) scale(1.52)\"><ellipse cx=\"0\" cy=\"0\" rx=\"17\" ry=\"6\" fill=\"#A78BFA\"/><ellipse cx=\"0\" cy=\"0\" rx=\"8\" ry=\"3\" fill=\"#fff\"/></g></svg>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psychology-decide-better",
+   "subject": "psychology",
+   "title": "Decide better",
+   "line": "Four habits for the choices that matter.",
+   "end": "You have a way to choose.",
+   "themes": [
+    "psychology.bias",
+    "life.decisions"
+   ],
+   "parts": [
+    {
+     "title": "Decide better",
+     "lessons": [
+      {
+       "id": "psychology-decide-better-sunk",
+       "title": "The film you don’t like",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "You have paid for the ticket, and after forty minutes you know the film is bad. You stay. Leaving would mean wasting the money. But the money is gone whether you stay or not. The only thing still in your hands is the next hour and a half, and you are about to throw that in as well.",
+        "In the 1980s a theatre in Ohio helped two psychologists run a quiet experiment. People who came to buy a season ticket were charged different prices at random: some paid in full, others were given a discount. Everyone had the same seats for the same plays. In the first months, those who had paid full price went more often. They went for the sake of the money.",
+        "What you have already spent is called a sunk cost. It can’t come back, so it shouldn’t count. It counts because stopping forces you to admit a loss, while going on lets you keep hoping. The larger the loss, the stronger the wish not to have been wrong.",
+        "Governments do it with billions. Britain and France went on paying for Concorde long after it was clear that it would never earn back its cost, partly because so much had already been spent. We do it with degrees we no longer want, projects that nobody needs, and relationships that finished a year ago.",
+        "There is a question that cuts through it. Imagine that somebody else takes your place this morning. They have your job, your project, your half-read book, but none of your history. What would they do? They would look only at what lies ahead, because it is all they have.",
+        "If the newcomer would continue, continue with a lighter heart. If they would stop, you have your answer, and the only thing holding you is the past. Whatever you spent was the price of finding out."
+       ],
+       "sources": [
+        {
+         "title": "Arkes & Blumer, The Psychology of Sunk Cost (1985)"
+        }
+       ],
+       "heads": {
+        "2": "Why it is hard to stop",
+        "4": "Ask the newcomer"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You have two non-refundable trips on the same weekend: one cost €100, the other €50, and you would enjoy the €50 one more. Which do you take?",
+        "options": [
+         "The €100 one, to waste less",
+         "The €50 one",
+         "Neither"
+        ],
+        "answer": 1,
+        "why": "The €150 is spent in every case. All that is left to choose is the better weekend. When people were asked this in a study, more than half picked the expensive one."
+       },
+       "rule": "Decide on what is ahead. What is spent is spent.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#1A0B2E\"/><path d=\"M60 92H330L390 300H0Z\" fill=\"#FFE9B0\" opacity=\"0.12\"/><rect x=\"56.0\" y=\"84.0\" width=\"278.0\" height=\"142.0\" fill=\"#FFF3D1\" rx=\"6\"/><rect x=\"56.0\" y=\"84.0\" width=\"278.0\" height=\"142.0\" fill=\"#FF6B4A\" rx=\"6\" opacity=\"0.18\"/><circle cx=\"195\" cy=\"154\" r=\"44.0\" fill=\"#FF6B4A\"/><path d=\"M178 128L222 154L178 180Z\" fill=\"#FFF3D1\"/><g transform=\"translate(30 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(85 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(140 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(195 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(250 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(305 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(360 272) scale(0.8)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#8A1538\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#A81C46\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"6\"/></g><g transform=\"translate(6 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(78 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(150 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(294 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(366 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#B51D4C\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#D62A5E\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#B51D4C\" rx=\"6\"/></g><g transform=\"translate(222 326) scale(1.05)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#FFB703\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#FFD04D\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#FFB703\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#FFB703\" rx=\"6\"/></g><g transform=\"translate(30 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(122 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(214 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(306 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g><g transform=\"translate(398 392) scale(1.35)\"><rect x=\"-26.0\" y=\"-46.0\" width=\"52.0\" height=\"60.0\" fill=\"#6B0F2B\" rx=\"14\"/><rect x=\"-20.0\" y=\"-40.0\" width=\"40.0\" height=\"30.0\" fill=\"#8A1538\" rx=\"10\"/><rect x=\"-34.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/><rect x=\"22.0\" y=\"-8.0\" width=\"12.0\" height=\"30.0\" fill=\"#6B0F2B\" rx=\"6\"/></g></svg>"
+      },
+      {
+       "id": "psychology-decide-better-outside",
+       "title": "It will take longer",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In 1957 the plan for the Sydney Opera House said it would open in 1963 and cost 7 million Australian dollars. It opened in 1973 and cost 102 million. The people in charge weren’t fools. They had made the mistake that almost everybody makes, on a larger scale.",
+        "Some years ago researchers asked students when they would finish their thesis. On average they said 34 days. Then they were asked to imagine that everything went as badly as it possibly could, and they said 49. It took them 56. Even their nightmare was optimistic.",
+        "When you plan, you tell yourself a story: first I do this, then that. Each step looks reasonable, and the story has no room for the illness, the missing document or the week when you simply don’t feel like it. You can’t list those things, because you don’t know which of them will happen. You only know that something will.",
+        "Daniel Kahneman discovered it at his own expense. He was writing a textbook with a team, and everyone thought it would take about two years. Then he asked the one expert in the room how long it had taken other teams like theirs. The man went quiet. About forty per cent had never finished, he said, and nobody had needed less than seven years. The book was finished eight years later.",
+        "The way out is to stop looking at your case and look at the others. How long did it take the last time you did something similar? How long does it take most people? Start from that number and adjust it a little for what is truly different about you. There will be less of that than you think.",
+        "It isn’t pessimism. A deadline you can keep is worth more than one that sounds good, to the people who are waiting and to you. And if you happen to finish early, nobody has ever complained."
+       ],
+       "sources": [
+        {
+         "title": "Buehler, Griffin & Ross, Exploring the Planning Fallacy (1994)"
+        },
+        {
+         "title": "Daniel Kahneman, Thinking, Fast and Slow (2011)"
+        }
+       ],
+       "heads": {
+        "2": "From the inside",
+        "4": "From the outside"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You are renovating a kitchen and the builder says four weeks. What is the best way to predict the real time?",
+        "options": [
+         "Ask him to list every step",
+         "Add a day or two for safety",
+         "Ask his last five clients how long theirs took"
+        ],
+        "answer": 2,
+        "why": "A detailed list makes the plan more convincing without making it more accurate. The last five kitchens already include all the surprises."
+       },
+       "rule": "Look at how long it took the others.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF5C2B\"/><circle cx=\"286\" cy=\"142\" r=\"134.0\" fill=\"#FF7241\"/><circle cx=\"286\" cy=\"142\" r=\"104.0\" fill=\"#FF8F5C\"/><circle cx=\"286\" cy=\"142\" r=\"74.0\" fill=\"#FFB284\"/><circle cx=\"286\" cy=\"142\" r=\"44.0\" fill=\"#FFEBC6\"/><g transform=\"translate(80 92) scale(0.8)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#FFD0B0\" opacity=\"0.75\"/></g><path d=\"M0 304Q60 286 130 296T270 292T390 300V350H0Z\" fill=\"#C2355A\"/><path d=\"M228 312Q229 242 300 242Q281 281 294 312Z\" fill=\"#FFFFFF\"/><path d=\"M228 312Q229 242 300 242Q252 273 257 312Z\" fill=\"#C9D2EE\"/><path d=\"M257 312Q252 273 300 242Q264 277 273 312Z\" fill=\"#E8ECFA\"/><path d=\"M150 312Q152 194 246 194Q221 260 238 312Z\" fill=\"#FFFFFF\"/><path d=\"M150 312Q152 194 246 194Q183 246 188 312Z\" fill=\"#C9D2EE\"/><path d=\"M188 312Q183 246 246 194Q198 253 210 312Z\" fill=\"#E8ECFA\"/><path d=\"M48 312Q50 142 166 142Q135 237 157 312Z\" fill=\"#FFFFFF\"/><path d=\"M48 312Q50 142 166 142Q88 217 95 312Z\" fill=\"#C9D2EE\"/><path d=\"M95 312Q88 217 166 142Q107 227 121 312Z\" fill=\"#E8ECFA\"/><path d=\"M286 312Q287 266 340 266Q326 292 336 312Z\" fill=\"#FFFFFF\"/><path d=\"M286 312Q287 266 340 266Q304 286 308 312Z\" fill=\"#C9D2EE\"/><path d=\"M308 312Q304 286 340 266Q313 289 319 312Z\" fill=\"#E8ECFA\"/><rect x=\"28.0\" y=\"310.0\" width=\"326.0\" height=\"12.0\" fill=\"#FFE0B8\" rx=\"2\"/><rect x=\"20.0\" y=\"322.0\" width=\"342.0\" height=\"18.0\" fill=\"#C58B5A\" rx=\"2\"/><rect x=\"34.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"56.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"78.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"100.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"122.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"144.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"166.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"188.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"210.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"232.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"254.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"276.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"298.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"320.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"342.0\" y=\"326.0\" width=\"10.0\" height=\"10.0\" fill=\"#7A4524\" rx=\"1.5\"/><rect x=\"0.0\" y=\"340.0\" width=\"390.0\" height=\"90.0\" fill=\"#0B2E7A\"/><rect x=\"55.0\" y=\"350.0\" width=\"110.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"80.0\" y=\"362.0\" width=\"76.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"170.0\" y=\"352.0\" width=\"60.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"241.0\" y=\"356.0\" width=\"90.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"262.0\" y=\"368.0\" width=\"60.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><rect x=\"80.0\" y=\"374.0\" width=\"48.0\" height=\"5.0\" fill=\"#FFC9A0\" rx=\"2.5\" opacity=\"0.55\"/><path d=\"M0 388Q50 378 98 388T195 388T292 388T390 388V430H0Z\" fill=\"#082260\"/></svg>"
+      },
+      {
+       "id": "psychology-decide-better-doors",
+       "title": "Two kinds of doors",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Jeff Bezos once told his shareholders that there are two kinds of decision. Some are doors that open only one way: once you are through you can’t come back, so they should be made slowly and carefully. Most are doors that open both ways. You go in, look around, and if you don’t like it you walk out again. His worry was that large companies treat all doors as if they were the first kind.",
+        "People do it too. We compare forty sofas for a month, read reviews for a €20 lamp, and leave a message unanswered for days because we can’t find the perfect words. Each choice feels as if it could go wrong for ever, and almost none of them could.",
+        "Not deciding looks free. It isn’t, because while you think about it you are living with the old situation, and paying for it. An economist, Steven Levitt, once built a website where people who couldn’t make up their mind could let a coin do it: leave the job, end the relationship. More than twenty thousand coins were tossed. Six months later, on the important questions, those who had made a change were happier than those who had stayed as they were.",
+        "It doesn’t prove that change is always right. It suggests that by the time we are stuck for that long, we have usually been too careful.",
+        "Before you start weighing a choice, ask what it would take to undo it. If the answer is an afternoon or a small sum, decide today with what you know. You will learn more by going through the door than by standing in front of it.",
+        "If it can’t be undone, slow down on purpose. Sleep on it, talk to someone who has already been through it, and look for a way to try a small version first. Very often a door that opens one way has a window beside it."
+       ],
+       "sources": [
+        {
+         "title": "Jeff Bezos, Letter to Amazon shareholders (2015)"
+        },
+        {
+         "title": "Steven Levitt, Heads or Tails, Review of Economic Studies (2021)"
+        }
+       ],
+       "heads": {
+        "2": "The price of waiting",
+        "4": "How to use it"
+       },
+       "ask": {
+        "after": 4,
+        "q": "Which of these is truly a door that opens only one way?",
+        "options": [
+         "Trying a new job in the same city",
+         "Selling the family house to pay for a business",
+         "Moving to another flat with a one-year lease"
+        ],
+        "answer": 1,
+        "why": "A job can be changed again and a lease comes to an end. A house that has been sold can’t. That one deserves months."
+       },
+       "rule": "Can you undo it? Then decide today.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#1741C4\"/><circle cx=\"110\" cy=\"236\" r=\"188.0\" fill=\"#1F50DC\"/><circle cx=\"110\" cy=\"236\" r=\"154.0\" fill=\"#2C63F0\"/><circle cx=\"110\" cy=\"236\" r=\"120.0\" fill=\"#4A80FF\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"78.0\" fill=\"#0C2478\"/><rect x=\"0.0\" y=\"352.0\" width=\"390.0\" height=\"6.0\" fill=\"#3E6BF0\"/><rect x=\"38.0\" y=\"112.0\" width=\"142.0\" height=\"246.0\" fill=\"#081A5C\" rx=\"5\"/><rect x=\"46.0\" y=\"120.0\" width=\"126.0\" height=\"232.0\" fill=\"#FFE68A\"/><circle cx=\"109\" cy=\"190\" r=\"46.0\" fill=\"#FFEFAE\"/><circle cx=\"109\" cy=\"190\" r=\"26.0\" fill=\"#FFF8D8\"/><path d=\"M46 298Q80 276 112 292T172 284V352H46Z\" fill=\"#35C27A\"/><path d=\"M46 322Q90 304 172 320V352H46Z\" fill=\"#1E9E5E\"/><path d=\"M46 120L102 144V376L46 352Z\" fill=\"#FF5470\"/><path d=\"M56 142L92 157V236L56 226Z\" fill=\"#D92B4E\"/><path d=\"M56 244L92 254V350L56 336Z\" fill=\"#D92B4E\"/><circle cx=\"94\" cy=\"250\" r=\"5.0\" fill=\"#FFE68A\"/><path d=\"M102 358H172L236 430H60L102 376Z\" fill=\"#FFE68A\" opacity=\"0.42\"/><rect x=\"218.0\" y=\"112.0\" width=\"142.0\" height=\"246.0\" fill=\"#081A5C\" rx=\"5\"/><rect x=\"226.0\" y=\"120.0\" width=\"126.0\" height=\"232.0\" fill=\"#0F8A6A\"/><rect x=\"226.0\" y=\"120.0\" width=\"14.0\" height=\"232.0\" fill=\"#0A6B52\"/><rect x=\"252.0\" y=\"138.0\" width=\"82.0\" height=\"86.0\" fill=\"#0A6B52\" rx=\"4\"/><rect x=\"252.0\" y=\"240.0\" width=\"82.0\" height=\"96.0\" fill=\"#0A6B52\" rx=\"4\"/><rect x=\"258.0\" y=\"144.0\" width=\"76.0\" height=\"80.0\" fill=\"#12A17C\" rx=\"3\"/><rect x=\"258.0\" y=\"246.0\" width=\"76.0\" height=\"90.0\" fill=\"#12A17C\" rx=\"3\"/><circle cx=\"338\" cy=\"238\" r=\"6.5\" fill=\"#FFD23F\"/><circle cx=\"336\" cy=\"236\" r=\"2.0\" fill=\"#FFFFFF\"/><rect x=\"334.0\" y=\"250.0\" width=\"8.0\" height=\"14.0\" fill=\"#063D2F\" rx=\"3\"/><rect x=\"218.0\" y=\"352.0\" width=\"142.0\" height=\"10.0\" fill=\"#2E56D8\" rx=\"2\"/></svg>"
+      },
+      {
+       "id": "psychology-decide-better-luck",
+       "title": "A good choice that went badly",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In the last seconds of the 2015 Super Bowl, Seattle was one yard from winning. Everyone expected them to run with the ball. The coach called a pass, it was intercepted, and they lost. By the next morning it had been named the worst decision in the history of the game. Yet passes from that position are very rarely intercepted. If it had been caught, the same newspapers would have called him brave.",
+        "We judge decisions by how they turn out, because the result is what we can see. But a result is made of two things, the choice and luck. A man who drives home drunk and arrives safely has made a terrible decision. A woman who puts on her seat belt and still has an accident has made a good one.",
+        "In one study people read about a surgeon who decided on a risky operation. Half were told that the patient lived, and the others that the patient died. Everything the surgeon knew was the same, and yet those who read about a death thought the decision was worse. They were blaming the doctor for something nobody could have known.",
+        "When you do it to yourself, you learn the wrong things. You repeat a reckless choice because it went well once. You give up a sound one because it failed the first time. Over the years that costs more than any single mistake.",
+        "Memory won’t help you here. As soon as you know how something ended, you feel that you knew it all along. The remedy is a few lines written before you find out: what I am choosing, why, and how likely I think it is to go well.",
+        "After some months, read them again. You will find good choices that ended badly and poor ones that luck has covered. Nobody gets to choose the result. You can choose how you decide, and over many decisions the results follow."
+       ],
+       "sources": [
+        {
+         "title": "Baron & Hershey, Outcome Bias in Decision Evaluation (1988)"
+        },
+        {
+         "title": "Annie Duke, Thinking in Bets (2018)"
+        }
+       ],
+       "heads": {
+        "2": "Learning the wrong lesson",
+        "4": "Write it down"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You turned down a job after thinking it through carefully. A year later that company is a great success. Was it a bad decision?",
+        "options": [
+         "Yes, the facts have proved it",
+         "It depends on what you could have known then",
+         "No, decisions are never wrong"
+        ],
+        "answer": 1,
+        "why": "If the signs were there and you missed them, there is something to learn. If they weren’t, you made a good choice and had bad luck."
+       },
+       "rule": "Judge the choice by what you knew, not by how it ended.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#059669\"/><circle cx=\"195\" cy=\"206\" r=\"172.0\" fill=\"#0AA574\"/><circle cx=\"195\" cy=\"206\" r=\"140.0\" fill=\"#14B985\"/><circle cx=\"195\" cy=\"206\" r=\"108.0\" fill=\"#34D399\"/><path d=\"M40 380Q80 150 178 128\" fill=\"none\" opacity=\"0.6\" stroke=\"#A7F3D0\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M96 384Q124 230 206 206\" fill=\"none\" opacity=\"0.4\" stroke=\"#A7F3D0\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(214 196) rotate(14) scale(1.3)\"><path d=\"M0 -62L56 -31V31L0 62L-56 31V-31Z\" fill=\"#FFFFFF\"/><path d=\"M0 0L56 -31V31L0 62Z\" fill=\"#D5DAF0\"/><path d=\"M0 0L-56 -31V31L0 62Z\" fill=\"#F1F3FC\"/><ellipse cx=\"0\" cy=\"-31\" rx=\"10\" ry=\"6\" fill=\"#E11D48\"/><ellipse cx=\"-42\" cy=\"-6\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-14\" cy=\"34\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-28\" cy=\"14\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"10\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"16\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"36\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"-8\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/></g><g transform=\"translate(104 300) rotate(-22) scale(0.72)\"><path d=\"M0 -62L56 -31V31L0 62L-56 31V-31Z\" fill=\"#FFFFFF\"/><path d=\"M0 0L56 -31V31L0 62Z\" fill=\"#D5DAF0\"/><path d=\"M0 0L-56 -31V31L0 62Z\" fill=\"#F1F3FC\"/><ellipse cx=\"0\" cy=\"-31\" rx=\"10\" ry=\"6\" fill=\"#E11D48\"/><ellipse cx=\"-42\" cy=\"-6\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-14\" cy=\"34\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"-28\" cy=\"14\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"10\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"16\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"14\" cy=\"36\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/><ellipse cx=\"42\" cy=\"-8\" rx=\"5.5\" ry=\"8\" fill=\"#1E1B4B\"/></g><path d=\"M306 94Q306 110 322 110Q306 110 306 126Q306 110 290 110Q306 110 306 94Z\" fill=\"#FFE14D\"/><path d=\"M74 139Q74 150 85 150Q74 150 74 161Q74 150 63 150Q74 150 74 139Z\" fill=\"#FFE14D\"/><path d=\"M312 298Q312 310 324 310Q312 310 312 322Q312 310 300 310Q312 310 312 298Z\" fill=\"#FFFFFF\"/><ellipse cx=\"214\" cy=\"372\" rx=\"86\" ry=\"12\" fill=\"#047857\"/></svg>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "body-sleep",
+   "subject": "human_body",
+   "title": "How sleep works",
+   "line": "What happens at night, and how to have a better one.",
+   "end": "You know how to give yourself a good night.",
+   "themes": [
+    "psychology.sleep_and_dreams",
+    "human_body.your_body_your_choices"
+   ],
+   "parts": [
+    {
+     "title": "How sleep works",
+     "lessons": [
+      {
+       "id": "body-sleep-twoforces",
+       "title": "What makes you sleepy",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Think of a night you didn’t sleep at all. Around four in the morning you could hardly keep your eyes open. By ten you felt strangely better, although you had been awake for even longer. If tiredness were only a matter of hours, that couldn’t happen. Something else is going on.",
+        "Sleep is governed by two forces. The first is a pressure that builds from the moment you wake. As your brain works, a substance called adenosine collects in it, and the more there is, the sleepier you feel. Sleep clears it away. The second is a clock, a small group of cells deep in the brain that sets a rhythm of roughly a day, and it runs whether you have slept or not.",
+        "In the evening the two work together. The pressure is at its highest, the clock stops pushing you to stay awake, and you fall asleep. After a night without sleep they disagree: the pressure is enormous, but in the morning the clock is calling you to get up, and for a few hours it wins.",
+        "In 1938 the scientist Nathaniel Kleitman went to live with a student in a cave in Kentucky, far from any daylight, to try living on days of 28 hours. The student adapted. Kleitman, twenty years older, never did: his body went on warming and cooling on its old schedule. We now know that left alone, the human clock runs a little slow, on average about ten minutes longer than a day. Morning light sets it right.",
+        "It explains why the hour you wake matters more than the hour you go to bed. Waking at the same time sets the clock and starts the pressure from the same point every day. Sleeping until noon on Sunday moves both, and on Sunday night you lie awake wondering why.",
+        "It also tells you what to do after a bad night. Get up at the usual time, stay in the light, and let the pressure build. It feels cruel in the morning, and it is the reason the next night will be a good one."
+       ],
+       "sources": [
+        {
+         "title": "Alexander Borbély, A Two Process Model of Sleep Regulation (1982)"
+        },
+        {
+         "title": "Czeisler et al., Stability of the Human Circadian Pacemaker, Science (1999)"
+        }
+       ],
+       "heads": {
+        "2": "When they agree",
+        "4": "What this changes"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You slept badly and it’s three in the afternoon. What does a two-hour nap do to tonight?",
+        "options": [
+         "Nothing, it is only recovery",
+         "It lowers the pressure, so falling asleep will be harder",
+         "It moves the clock to an earlier time"
+        ],
+        "answer": 1,
+        "why": "A long nap late in the day spends the pressure you need at bedtime. Twenty minutes, before three, gives you the energy and leaves the pressure."
+       },
+       "rule": "Get up at the same hour. The night will follow.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#170A52\"/><circle cx=\"58\" cy=\"220\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"52\" cy=\"198\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"150\" cy=\"55\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"342\" cy=\"101\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"175\" cy=\"188\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"362\" cy=\"234\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"18\" cy=\"141\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"89\" cy=\"110\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"91\" cy=\"114\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"95\" cy=\"60\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"364\" cy=\"241\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"353\" cy=\"26\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"286\" cy=\"233\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"318\" cy=\"174\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"228\" cy=\"229\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"327\" cy=\"125\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"257\" cy=\"95\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"172\" cy=\"132\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"322\" cy=\"96\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"24\" cy=\"183\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"72\" cy=\"131\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"210\" cy=\"224\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"200\" cy=\"248\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"348\" cy=\"171\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"301\" cy=\"213\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"299\" cy=\"53\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"333\" cy=\"148\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"163\" cy=\"211\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"9\" cy=\"140\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"232\" cy=\"209\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"227\" cy=\"224\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"323\" cy=\"175\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"177\" cy=\"196\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"108\" cy=\"207\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"117\" cy=\"44\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"364\" cy=\"171\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"271\" cy=\"129\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"125\" cy=\"89\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"49\" cy=\"234\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"169\" cy=\"254\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"157\" cy=\"9\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"272\" cy=\"176\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"306\" cy=\"134\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"251\" cy=\"103\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"244\" cy=\"15\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"370\" cy=\"228\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"329\" cy=\"81\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"67\" cy=\"147\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"218\" cy=\"221\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"180\" cy=\"215\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"83\" cy=\"26\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"81\" cy=\"27\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"197\" cy=\"4\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"15\" cy=\"52\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"301\" cy=\"88\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"260\" cy=\"218\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"208\" cy=\"200\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"279\" cy=\"22\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"349\" cy=\"55\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"197\" cy=\"66\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"51\" cy=\"61\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"225\" cy=\"200\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"160\" cy=\"99\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"135\" cy=\"160\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"221\" cy=\"58\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"144\" cy=\"77\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"343\" cy=\"28\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"13\" cy=\"174\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"51\" cy=\"230\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"98\" cy=\"257\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"51\" cy=\"44\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"286\" cy=\"27\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"348\" cy=\"76\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"186\" cy=\"26\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"18\" cy=\"205\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"231\" cy=\"117\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"32\" cy=\"237\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"102\" cy=\"204\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"141\" cy=\"48\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"83\" cy=\"94\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"268\" cy=\"136\" r=\"146.0\" fill=\"#22136B\"/><circle cx=\"268\" cy=\"136\" r=\"116.0\" fill=\"#301F87\"/><circle cx=\"268\" cy=\"136\" r=\"86.0\" fill=\"#4431A8\"/><circle cx=\"268\" cy=\"136\" r=\"56.0\" fill=\"#5E49CC\"/><path d=\"M286 89A50 50 0 1 0 315 154A39 39 0 0 1 286 89Z\" fill=\"#FFF3C4\"/><g transform=\"translate(96 120) scale(0.75)\"><path d=\"M-52 0A18 18 0 0 1 -40 -30A28 28 0 0 1 10 -40A22 22 0 0 1 44 -24A14 14 0 0 1 50 0Z\" fill=\"#3A289A\" opacity=\"0.9\"/></g><path d=\"M0 292Q90 220 190 276T390 236V430H0Z\" fill=\"#3D22B0\"/><path d=\"M0 330Q120 280 240 316T390 300V430H0Z\" fill=\"#2B1688\"/><g transform=\"translate(322 340) scale(0.95)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><g transform=\"translate(362 352) scale(0.75)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><g transform=\"translate(26 346) scale(0.8)\"><rect x=\"-4.0\" y=\"-14.0\" width=\"8.0\" height=\"14.0\" fill=\"#2A1206\"/><path d=\"M0 -52L30 -14H-30Z\" fill=\"#24106F\"/><path d=\"M0 -52L-30 -14H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -78L24 -40H-24Z\" fill=\"#24106F\"/><path d=\"M0 -78L-24 -40H0Z\" fill=\"#1B0A58\"/><path d=\"M0 -100L17 -62H-17Z\" fill=\"#24106F\"/><path d=\"M0 -100L-17 -62H0Z\" fill=\"#1B0A58\"/></g><path d=\"M150 214Q138 196 152 182Q166 168 152 150\" fill=\"none\" opacity=\"0.5\" stroke=\"#8C7BE0\" stroke-width=\"9\" stroke-linecap=\"round\"/><rect x=\"142.0\" y=\"222.0\" width=\"20.0\" height=\"36.0\" fill=\"#E0457B\"/><path d=\"M68 268L118 214L200 214L232 268Z\" fill=\"#FF5D8F\"/><path d=\"M68 268L118 214L160 268Z\" fill=\"#D63A71\"/><path d=\"M118 226L158 268V350H80V268Z\" fill=\"#FFD9C2\"/><rect x=\"158.0\" y=\"268.0\" width=\"64.0\" height=\"82.0\" fill=\"#E9A98E\"/><rect x=\"100.0\" y=\"290.0\" width=\"36.0\" height=\"60.0\" fill=\"#6D28D9\" rx=\"3\"/><circle cx=\"129\" cy=\"322\" r=\"2.5\" fill=\"#FFE27A\"/><rect x=\"174.0\" y=\"288.0\" width=\"34.0\" height=\"32.0\" fill=\"#FFE27A\" rx=\"2\"/><path d=\"M191 288V320M174 304H208\" fill=\"none\" stroke=\"#C2741F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"118\" cy=\"256\" r=\"8.0\" fill=\"#FFE27A\"/><path d=\"M100 350H136L176 430H50Z\" fill=\"#FFE27A\" opacity=\"0.22\"/><path d=\"M0 350Q100 344 200 352T390 350V430H0Z\" fill=\"#1B0C61\"/><path d=\"M100 351H136L172 430H56Z\" fill=\"#FFD9A0\" opacity=\"0.28\"/></svg>"
+      },
+      {
+       "id": "body-sleep-caffeine",
+       "title": "The coffee that stays",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "Coffee doesn’t give you energy. It hides your tiredness. All day long adenosine has been collecting in your brain, and it makes you sleepy by fitting into tiny receptors, as a key fits a lock. Caffeine has almost the same shape. It gets into the lock, doesn’t turn, and keeps the real key out.",
+        "The adenosine is still there, and it goes on building up behind the closed door. When the caffeine finally leaves, everything that was waiting comes in at once. That is the collapse you sometimes feel two or three hours after a cup.",
+        "In an average adult, about half of the caffeine is still in the blood after five hours. A quarter is left after ten. Drink a large coffee at five in the afternoon, and at three in the morning your brain is still dealing with something like a quarter of a cup.",
+        "In 2013 a group of researchers gave people a strong dose of caffeine, about as much as four small coffees, at bedtime, or three hours before, or six hours before. Even six hours earlier it took away more than an hour of sleep. The surprising part is that the people often didn’t notice. They thought they had slept as usual.",
+        "None of this means giving it up. It means moving it. Count back eight or ten hours from when you want to sleep and make that the time of your last cup. For somebody who goes to bed at eleven, it is early afternoon.",
+        "And if you want to know what coffee is doing to you, try two weeks with none after lunch. Don’t judge by how you fall asleep. Judge by how you feel at ten in the morning before the first cup."
+       ],
+       "sources": [
+        {
+         "title": "Drake et al., Caffeine Effects on Sleep Taken 0, 3, or 6 Hours before Going to Bed, Journal of Clinical Sleep Medicine (2013)"
+        }
+       ],
+       "heads": {
+        "2": "How long it stays",
+        "4": "Using it well"
+       },
+       "ask": {
+        "after": 4,
+        "q": "“I can drink an espresso after dinner and I sleep perfectly.” What is the most likely explanation?",
+        "options": [
+         "Caffeine has no effect on some people",
+         "They fall asleep, but sleep less deeply than they think",
+         "Espresso contains no caffeine"
+        ],
+        "answer": 1,
+        "why": "People do break it down at very different speeds, but we are poor judges of our own nights. Caffeine reduces the deepest sleep even when you drop off easily."
+       },
+       "rule": "Have your last coffee ten hours before bed.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#7A2E0E\"/><circle cx=\"195\" cy=\"226\" r=\"176.0\" fill=\"#93390F\"/><circle cx=\"195\" cy=\"226\" r=\"144.0\" fill=\"#B44A14\"/><circle cx=\"195\" cy=\"226\" r=\"112.0\" fill=\"#D8621F\"/><path d=\"M150 142C128 118 172 100 150 74\" fill=\"none\" opacity=\"0.55\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M195 142C173 118 217 100 195 74\" fill=\"none\" opacity=\"0.9\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M240 142C218 118 262 100 240 74\" fill=\"none\" opacity=\"0.55\" stroke=\"#FFE3C2\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M280 214H298A32 32 0 0 1 298 278H268\" fill=\"none\" stroke=\"#FFF4E3\" stroke-width=\"17\"/><path d=\"M96 184H288V240A78 78 0 0 1 210 318H174A78 78 0 0 1 96 240Z\" fill=\"#FFFFFF\"/><path d=\"M96 184H140V300Q96 280 96 240Z\" fill=\"#F0DCC5\"/><ellipse cx=\"192\" cy=\"186\" rx=\"96\" ry=\"18\" fill=\"#FFF4E3\"/><ellipse cx=\"192\" cy=\"187\" rx=\"82\" ry=\"13\" fill=\"#3A1403\"/><path d=\"M200 231A24 24 0 1 0 215 262A19 19 0 0 1 200 231Z\" fill=\"#D8621F\"/><ellipse cx=\"192\" cy=\"338\" rx=\"132\" ry=\"16\" fill=\"#FFF4E3\"/><ellipse cx=\"192\" cy=\"333\" rx=\"92\" ry=\"9\" fill=\"#E5CBAE\"/><path d=\"M0 352H390V430H0Z\" fill=\"#4A1A06\"/></svg>"
+      },
+      {
+       "id": "body-sleep-light",
+       "title": "The light that sets you",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "In 2013 eight people went camping in the Rocky Mountains of Colorado. They had no torches and no phones, just the sun and a campfire. Before leaving, most of them went to sleep after midnight and struggled in the morning. After one week their bodies were getting ready for the night about two hours earlier. Those who had been the greatest night owls had moved the most.",
+        "They hadn’t tried to change. The light had done it. Your internal clock can’t see the time. It knows only how bright it is, through special cells in your eyes which have nothing to do with seeing shapes. Bright light in the morning tells it that the day has begun, and brings your evening forward. Bright light late at night tells it that the day isn’t over, and pushes it back.",
+        "Your eyes deceive you about this. A well-lit office seems bright, but measured with an instrument it gives about 500 lux. Outside, under a grey sky, there are often ten thousand. In full sun, up to a hundred thousand. We spend our days in what the clock takes for twilight, and our evenings under lamps it takes for twilight too. It is no wonder that it loses its way.",
+        "That is why phones are only part of the story. A screen is much weaker than people think. What it does very well is keep you interested, and an interested person doesn’t go to bed.",
+        "What the clock wants is contrast: days that are truly bright, and evenings that are truly dim. Have your first coffee by the window or, better, outside. Walk part of the way to work. An hour or two before bed, turn off the ceiling light and leave a lamp.",
+        "You don’t have to go camping. You only need to give your body back the difference between day and night, which it had for the whole of its history, and lost about a hundred and forty years ago with the light bulb."
+       ],
+       "sources": [
+        {
+         "title": "Wright et al., Entrainment of the Human Circadian Clock to the Natural Light-Dark Cycle, Current Biology (2013)"
+        }
+       ],
+       "heads": {
+        "2": "Brighter than you think",
+        "4": "A day with edges"
+       },
+       "ask": {
+        "after": 4,
+        "q": "You want to fall asleep earlier. What helps the most?",
+        "options": [
+         "A blue-light filter on the phone",
+         "Half an hour outside soon after waking",
+         "Going to bed an hour early and waiting"
+        ],
+        "answer": 1,
+        "why": "Morning light outdoors is many times stronger than anything indoors, and it moves the whole clock forward. Lying in bed before it is ready just teaches you to lie awake."
+       },
+       "rule": "Bright mornings, dim evenings.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#FF8FA3\"/><circle cx=\"195\" cy=\"266\" r=\"184.0\" fill=\"#FFA38F\"/><circle cx=\"195\" cy=\"266\" r=\"142.0\" fill=\"#FFB97A\"/><circle cx=\"195\" cy=\"266\" r=\"100.0\" fill=\"#FFD166\"/><circle cx=\"195\" cy=\"266\" r=\"58.0\" fill=\"#FFF3B0\"/><path d=\"M0 262L70 190L128 252L196 168L268 256L322 204L390 268V430H0Z\" fill=\"#5B2A86\"/><path d=\"M196 168L222 200L204 212L190 204L170 200Z\" fill=\"#FFE6EC\"/><path d=\"M70 190L88 209L70 218L54 206Z\" fill=\"#FFE6EC\"/><path d=\"M0 322Q110 262 250 312T390 300V430H0Z\" fill=\"#3A1A66\"/><path d=\"M126 356L196 246L266 356Z\" fill=\"#FF5A36\"/><path d=\"M196 246L266 356H214Z\" fill=\"#D93A1B\"/><path d=\"M180 356L196 300L212 356Z\" fill=\"#FFE27A\"/><path d=\"M0 354H390V430H0Z\" fill=\"#220D45\"/><path d=\"M8 360L24 306L40 360Z\" fill=\"#220D45\"/><path d=\"M40 362L56 308L72 362Z\" fill=\"#220D45\"/><path d=\"M306 360L322 306L338 360Z\" fill=\"#220D45\"/><path d=\"M340 362L356 308L372 362Z\" fill=\"#220D45\"/></svg>"
+      },
+      {
+       "id": "body-sleep-stages",
+       "title": "What the night is for",
+       "kind": "read",
+       "minutes": 2,
+       "paragraphs": [
+        "A night isn’t one long sleep. It is four or five journeys, each about ninety minutes, down into deep sleep and up again towards the surface. And they are not all alike. In the first ones you go deepest. In the last ones, before morning, you spend much longer in REM, the stage where most of your vivid dreams take place.",
+        "In deep sleep the brain’s cells fall silent and fire together in slow waves. It is then that the body releases most of its growth hormone, and that it is hardest to wake you. In REM the brain is almost as active as it is now, while your muscles are switched off, so that you don’t act out what you dream.",
+        "In 1924 two psychologists had students learn lists of meaningless syllables, then tested them after some hours spent either awake or asleep. Those who had slept remembered far more. A century of studies has added the reason: during the night the brain goes over what it has learned and settles it. A skill you practised today will often be a little better tomorrow, without any more practice.",
+        "Because the stages aren’t spread evenly, cutting the night short doesn’t cut everything by the same amount. If you sleep six hours instead of eight you lose a quarter of the time, but a much larger share of your REM, because most of it was in the two hours you gave up.",
+        "This is the difficult thing about sleeping too little: the judge is tired too. After a few days you forget what being rested is like, and your new normal seems fine. A holiday is often the first time you find out, around the fourth or fifth day.",
+        "You can use it as a test. If on a free morning you sleep two hours longer than usual, those two hours aren’t laziness. They are the part of the night that you have been leaving behind."
+       ],
+       "sources": [
+        {
+         "title": "Van Dongen et al., The Cumulative Cost of Additional Wakefulness, Sleep (2003)"
+        },
+        {
+         "title": "Jenkins & Dallenbach, Obliviscence during Sleep and Waking (1924)"
+        }
+       ],
+       "heads": {
+        "2": "Finishing the day’s work",
+        "4": "The part you can’t feel"
+       },
+       "ask": {
+        "after": 4,
+        "q": "People slept six hours a night for two weeks. How did they do on tests at the end?",
+        "options": [
+         "They had got used to it",
+         "About as badly as after a night or two with no sleep",
+         "Slightly worse than on the first day"
+        ],
+        "answer": 1,
+        "why": "They got worse day after day. When asked, they said they were only a little sleepy. They had stopped noticing how much they had lost."
+       },
+       "rule": "The last two hours are not the spare ones.",
+       "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0.0\" y=\"0.0\" width=\"390.0\" height=\"430.0\" fill=\"#0A1657\"/><circle cx=\"129\" cy=\"29\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"315\" cy=\"18\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"88\" cy=\"16\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"98\" cy=\"105\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"54\" cy=\"42\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"227\" cy=\"9\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"216\" cy=\"25\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"210\" cy=\"108\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"226\" cy=\"121\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"213\" cy=\"12\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"85\" cy=\"129\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"182\" cy=\"175\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"101\" cy=\"34\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"223\" cy=\"100\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"176\" cy=\"116\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"199\" cy=\"31\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"357\" cy=\"80\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"222\" cy=\"166\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"268\" cy=\"113\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"322\" cy=\"179\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"256\" cy=\"12\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"224\" cy=\"129\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"276\" cy=\"169\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"360\" cy=\"68\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"30\" cy=\"146\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"101\" cy=\"74\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"70\" cy=\"76\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"314\" cy=\"164\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"163\" cy=\"68\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"64\" cy=\"33\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"95\" cy=\"92\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"113\" cy=\"28\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"220\" cy=\"181\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"344\" cy=\"148\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"157\" cy=\"20\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"79\" cy=\"187\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"49\" cy=\"114\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"220\" cy=\"102\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"18\" cy=\"166\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"245\" cy=\"182\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"54\" cy=\"161\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"189\" cy=\"16\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"136\" cy=\"50\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"17\" cy=\"181\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"266\" cy=\"174\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"331\" cy=\"132\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"145\" cy=\"32\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"211\" cy=\"96\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"312\" cy=\"187\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"314\" cy=\"141\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"202\" cy=\"68\" r=\"0.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"304\" cy=\"90\" r=\"1.0\" fill=\"#fff\"/><circle cx=\"234\" cy=\"65\" r=\"1.2\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"38\" cy=\"19\" r=\"1.8\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"134\" cy=\"92\" r=\"0.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"348\" cy=\"65\" r=\"0.8\" fill=\"#fff\"/><circle cx=\"53\" cy=\"74\" r=\"1.0\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"340\" cy=\"82\" r=\"1.2\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"308\" cy=\"185\" r=\"1.8\" fill=\"#fff\" opacity=\"0.7\"/><circle cx=\"158\" cy=\"180\" r=\"1.0\" fill=\"#fff\" opacity=\"0.4\"/><circle cx=\"296\" cy=\"92\" r=\"118.0\" fill=\"#13226F\"/><circle cx=\"296\" cy=\"92\" r=\"92.0\" fill=\"#1E3190\"/><circle cx=\"296\" cy=\"92\" r=\"66.0\" fill=\"#2D45B5\"/><circle cx=\"296\" cy=\"92\" r=\"40.0\" fill=\"#4460D8\"/><path d=\"M309 58A36 36 0 1 0 330 105A28 28 0 0 1 309 58Z\" fill=\"#FFF3C4\"/><path d=\"M0 150Q34 150 48 250Q60 344 88 344Q116 344 126 190Q136 168 146 190Q158 314 184 314Q208 314 218 182Q228 160 238 182Q250 282 272 282Q292 282 301 176Q311 154 321 176Q332 246 350 246Q374 246 390 140V430H0Z\" fill=\"#1E3FCB\"/><path d=\"M0 176Q34 176 48 276Q60 358 88 358Q116 358 126 216Q136 194 146 216Q158 328 184 328Q208 328 218 208Q228 186 238 208Q250 296 272 296Q292 296 301 202Q311 180 321 202Q332 260 350 260Q374 260 390 166V430H0Z\" fill=\"#3563F2\"/><path d=\"M0 204Q34 204 48 304Q60 359 88 359Q116 359 126 244Q136 222 146 244Q158 329 184 329Q208 329 218 236Q228 214 238 236Q250 297 272 297Q292 297 301 230Q311 208 321 230Q332 261 350 261Q374 261 390 194V430H0Z\" fill=\"#5C8BFF\"/><path d=\"M0 236Q34 236 48 336Q60 348 88 348Q116 348 126 276Q136 254 146 276Q158 318 184 318Q208 318 218 268Q228 246 238 268Q250 286 272 286Q292 286 301 262Q311 240 321 262Q332 250 350 250Q374 250 390 226V430H0Z\" fill=\"#16309E\"/><circle cx=\"136\" cy=\"176\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"136\" cy=\"176\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"136\" cy=\"176\" r=\"7.0\" fill=\"#FFF0B0\"/><circle cx=\"228\" cy=\"168\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"228\" cy=\"168\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"228\" cy=\"168\" r=\"7.0\" fill=\"#FFF0B0\"/><circle cx=\"311\" cy=\"162\" r=\"20.0\" fill=\"#FFD23F\" opacity=\"0.22\"/><circle cx=\"311\" cy=\"162\" r=\"12.0\" fill=\"#FFD23F\" opacity=\"0.45\"/><circle cx=\"311\" cy=\"162\" r=\"7.0\" fill=\"#FFF0B0\"/></svg>"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

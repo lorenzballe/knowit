@@ -22,9 +22,21 @@ class CourseProgress extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// The lessons finished, the first first.
+  Iterable<String> get done => _done;
+
   bool isDone(String lessonId) => _done.contains(lessonId);
 
   int doneIn(Iterable<String> ids) => ids.where(_done.contains).length;
+
+  @visibleForTesting
+  void resetForTests([List<String> done = const []]) {
+    _loaded = true;
+    _done
+      ..clear()
+      ..addAll(done);
+    notifyListeners();
+  }
 
   Future<void> finish(String lessonId) async {
     if (!_done.add(lessonId)) return;

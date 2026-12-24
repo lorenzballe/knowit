@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'analytics.dart';
 import 'books/book_player_view.dart' show BookPlayerHost, BookPlayerRoom;
 import 'courses/course_catalog.dart';
+import 'courses/lesson_page.dart' show courseReader;
 import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
@@ -281,7 +282,7 @@ class AstutoApp extends StatefulWidget {
 }
 
 class _AstutoAppState extends State<AstutoApp> {
-  final AppState _app = AppState();
+  late final AppState _app = courseReader = AppState();
 
   /// Tells the screens which full-screen route is on top, and nothing more:
   /// every screen names itself (see ScreenView).
@@ -627,9 +628,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         if (_app.ready) _app.refreshHomeWidget();
         // From the late afternoon, tomorrow is fetched as the reader leaves,
         // so the morning opens on cards the phone already holds.
-        unawaited(
-          _app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead),
-        );
+        unawaited(_app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead));
         // The sitting is over, and the questions put in it with it — and
         // the experiments it was in, said again in the next one.
         _askedThisSitting = false;
@@ -671,9 +670,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         // Where the reader lives, read again once a week for a reader who
         // allowed it, and never with a prompt.
         if (_app.ready) _app.refreshPlaceIfDue();
-        unawaited(
-          _app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead),
-        );
+        unawaited(_app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead));
         // A night asleep in memory: the day turned while the app was away,
         // and it is dealt before a widget's tap looks for its card in it.
         unawaited(
@@ -1857,8 +1854,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         return SkillsSheet.firstRun(
           app: _app,
           last: _nextStep('skills') == null,
-          page:
-              OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
+          page: OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
           onBack: _app.lovesAsked ? () => _go(_Stage.loves) : null,
           onDone: () => unawaited(_askStep('skills')),
         );

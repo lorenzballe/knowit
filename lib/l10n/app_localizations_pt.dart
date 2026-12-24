@@ -10182,7 +10182,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get goalAgain => 'Rever';
 
   @override
-  String get goalNext => 'Escolhe o próximo objetivo';
+  String get goalNext => 'Escolhe o próximo curso';
 
   @override
   String get goalReached => 'Objetivo alcançado';
