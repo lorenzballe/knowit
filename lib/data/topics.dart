@@ -1,17 +1,38 @@
 import 'package:flutter/material.dart';
 
+/// The ground the app is drawn on, said once by its frame (lib/main.dart):
+/// true on the day paper, false on the night black.
+///
+/// Every subject keeps its colour on both, but Thinking's: its white is the
+/// paper's own, and a card, a tile or a button in it melted into the page
+/// (the owner, December 2026). By day it is written the other way round, in
+/// graphite with white ink.
+abstract final class DayGround {
+  static bool on = false;
+
+  static Color colour(Color c) => on && c == kThinkingWhite ? kThinkingInk : c;
+
+  /// The ink that goes on [colour] of [ground], [ink] as given by night.
+  static Color ink(Color ground, Color ink) =>
+      on && ground == kThinkingWhite ? Colors.white : ink;
+}
+
 class TopicStyle {
   final String name;
-  final Color color;
-  final Color ink;
+  final Color _color;
+  final Color _ink;
   final Color tint;
+
+  Color get color => DayGround.colour(_color);
+  Color get ink => DayGround.ink(_color, _ink);
 
   const TopicStyle({
     required this.name,
-    required this.color,
-    required this.ink,
+    required Color color,
+    required Color ink,
     required this.tint,
-  });
+  }) : _color = color,
+       _ink = ink;
 }
 
 /// The wheel every subject is drawn from.
@@ -133,6 +154,9 @@ const Color kMathsJade = Color(0xFF0E9A70);
 
 /// The paper a reasoning card is printed on.
 const Color kThinkingWhite = Color(0xFFF2F1EC);
+
+/// Thinking by day ([DayGround]).
+const Color kThinkingInk = Color(0xFF2B2B34);
 
 /// Display order used by the topic picker and the profile chips.
 const List<String> kTopicOrder = [

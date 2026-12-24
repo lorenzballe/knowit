@@ -141,7 +141,7 @@ class DayLineCard extends StatelessWidget {
       child: Container(
         key: const ValueKey('day-line'),
         decoration: BoxDecoration(
-          color: p.ink.withValues(alpha: 0.045),
+          color: p.panel(0.045),
           borderRadius: BorderRadius.circular(22),
         ),
         // A little more room than a card without an edge needs, so the

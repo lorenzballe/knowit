@@ -3,7 +3,9 @@
 All free to use: public domain, CC0, or no known restrictions. The photos of
 people are the originals, cropped and tinted in one colour.
 
-- p-*.webp: Library of Congress, Prints and Photographs Division.
+- p-*.webp: Library of Congress, Prints and Photographs Division. Behind
+  Florence Nightingale (p-florence, p-nightingale: the same picture) the
+  backdrop alone is darkened, so her lace cap stands off it.
 - s-scurvy.webp: J. M. W. Turner, Art Institute of Chicago 4796.
 - s-tahiti.webp: Paul Gauguin, Te burao, Art Institute of Chicago 8360.
 - s-silk.webp: kosode, Art Institute of Chicago 5554, on a ground of our own.

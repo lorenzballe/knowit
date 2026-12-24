@@ -686,7 +686,7 @@ class _Box extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: padding,
     decoration: BoxDecoration(
-      color: context.p.ink.withValues(alpha: 0.06),
+      color: context.p.panel(0.06),
       borderRadius: BorderRadius.circular(22),
     ),
     child: child,

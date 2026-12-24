@@ -247,6 +247,8 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
 
   Widget _page(BuildContext context) {
     final l = context.l10n;
+    // Night and day are the same take, black and white the other way round.
+    final Palette p = context.p;
     final bool still = MediaQuery.disableAnimationsOf(context);
     final EdgeInsets pad = MediaQuery.viewPaddingOf(context);
     // While the store's answer is awaited there is no way back: the reader
@@ -254,9 +256,11 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
     return PopScope(
       canPop: !_waiting,
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: p.isDark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
         child: Scaffold(
-          backgroundColor: Colors.black,
+          backgroundColor: p.surface,
           body: AnimatedBuilder(
             animation: Listenable.merge([_t, _w]),
             builder: (context, _) {
@@ -290,6 +294,39 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                   return Stack(
                     clipBehavior: Clip.none,
                     children: [
+                      // Below the middle, where the store lays its own sheet
+                      // ("You're all set") over this screen while it waits:
+                      // higher up the two were written one on the other.
+                      if (wait > 0)
+                        Positioned(
+                          left: 22,
+                          right: 22,
+                          top: box.maxHeight * .66,
+                          child: IgnorePointer(
+                            child: Opacity(
+                              opacity: wait,
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 320,
+                                  ),
+                                  child: Text(
+                                    slow > 0
+                                        ? l.purchaseConfirmingSlow
+                                        : l.purchaseConfirming,
+                                    key: const ValueKey('purchase-confirming'),
+                                    textAlign: TextAlign.center,
+                                    style: AppText.body(
+                                      size: 17,
+                                      height: 1.45,
+                                      color: p.ink.withValues(alpha: .72),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       // One screen, no scrolling — unless a long language on a
                       // short phone needs more than it has, which scrolls
                       // rather than overflows.
@@ -338,38 +375,10 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                                       size: 40,
                                       height: 1.04,
                                       spacing: -1.5,
-                                      color: Colors.white,
+                                      color: p.isDark ? Colors.white : p.ink,
                                     ),
                                   ),
                                 ),
-                                if (wait > 0)
-                                  Opacity(
-                                    opacity: wait,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 10),
-                                      child: ConstrainedBox(
-                                        constraints: const BoxConstraints(
-                                          maxWidth: 320,
-                                        ),
-                                        child: Text(
-                                          slow > 0
-                                              ? l.purchaseConfirmingSlow
-                                              : l.purchaseConfirming,
-                                          key: const ValueKey(
-                                            'purchase-confirming',
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          style: AppText.body(
-                                            size: 17,
-                                            height: 1.45,
-                                            color: Colors.white.withValues(
-                                              alpha: .72,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
                               ],
                             ),
                             const SizedBox(height: 12),
@@ -390,7 +399,9 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                                     style: AppText.body(
                                       size: 17,
                                       height: 1.45,
-                                      color: Colors.white.withValues(alpha: .6),
+                                      color: p.ink.withValues(
+                                        alpha: p.isDark ? .6 : .68,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -426,7 +437,9 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                                     size: 12.5,
                                     weight: FontWeight.w500,
                                     height: 1.4,
-                                    color: Colors.white.withValues(alpha: .5),
+                                    color: p.ink.withValues(
+                                      alpha: p.isDark ? .5 : .62,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -510,10 +523,11 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
   }
 
   Widget _plan(AppLocalizations l) {
+    final Palette p = context.p;
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
       decoration: BoxDecoration(
-        color: const Color(0xFF141416),
+        color: p.isDark ? const Color(0xFF141416) : p.surfaceRaised,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
@@ -528,7 +542,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                     size: 15,
                     weight: FontWeight.w600,
                     height: 1.1,
-                    color: Colors.white,
+                    color: p.isDark ? Colors.white : p.ink,
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -537,7 +551,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                   style: AppText.body(
                     size: 12.5,
                     height: 1.3,
-                    color: Colors.white.withValues(alpha: .62),
+                    color: p.ink.withValues(alpha: .66),
                   ),
                 ),
               ],
@@ -554,7 +568,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
                   size: 13,
                   weight: FontWeight.w600,
                   height: 1,
-                  color: Colors.white.withValues(alpha: .7),
+                  color: p.ink.withValues(alpha: .72),
                 ),
               ),
             ),
@@ -565,6 +579,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
   }
 
   Widget _button(AppLocalizations l) {
+    final bool dark = context.p.isDark;
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -577,15 +592,15 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
           height: 60,
           transform: Matrix4.translationValues(0, _pressed ? 3 : 0, 0),
           decoration: BoxDecoration(
-            color: const Color(0xFFF1EFEA),
+            color: dark ? const Color(0xFFF1EFEA) : const Color(0xFF131316),
             borderRadius: BorderRadius.circular(22),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFA8A59D),
+                color: dark ? const Color(0xFFA8A59D) : const Color(0xFF4A4A52),
                 offset: Offset(0, _pressed ? 2 : 5),
               ),
               BoxShadow(
-                color: Colors.black.withValues(alpha: .45),
+                color: Colors.black.withValues(alpha: dark ? .45 : .16),
                 offset: Offset(0, _pressed ? 10 : 16),
                 blurRadius: _pressed ? 24 : 34,
               ),
@@ -599,7 +614,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
               weight: FontWeight.w700,
               height: 1,
               spacing: .3,
-              color: const Color(0xFF111113),
+              color: dark ? const Color(0xFF111113) : Colors.white,
             ),
           ),
         ),
@@ -681,7 +696,12 @@ class _Hero extends StatelessWidget {
             child: Transform.scale(
               scale: beat,
               child: CustomPaint(
-                painter: _CardsPainter(t: t, now: now, wait: wait),
+                painter: _CardsPainter(
+                  t: t,
+                  now: now,
+                  wait: wait,
+                  ink: context.p.isDark ? Colors.white : context.p.ink,
+                ),
               ),
             ),
           ),
@@ -696,6 +716,8 @@ class _Hero extends StatelessWidget {
                   child: LaunchFrame(
                     t: math.max(0, fan),
                     solid: 1 - _prog(t, .85, .3),
+                    paper: context.p.isDark ? null : context.p.surface,
+                    ink: context.p.isDark ? null : context.p.ink,
                   ),
                 ),
               ),
@@ -729,7 +751,16 @@ class _Pose {
 /// the first frame to the last, over the one before it in the row: an order
 /// that changed on the way made a card jump over another at once.
 class _CardsPainter extends CustomPainter {
-  _CardsPainter({required this.t, required this.now, required this.wait});
+  _CardsPainter({
+    required this.t,
+    required this.now,
+    required this.wait,
+    required this.ink,
+  });
+
+  /// What the wheel's quiet track is a breath of: white on black, ink on
+  /// paper.
+  final Color ink;
 
   final double t, now, wait;
   static const int n = 20;
@@ -893,7 +924,7 @@ class _CardsPainter extends CustomPainter {
         sweep,
         false,
         Paint()
-          ..color = Colors.white.withValues(alpha: .09)
+          ..color = ink.withValues(alpha: .09)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3
           ..strokeCap = StrokeCap.round,
@@ -909,7 +940,7 @@ class _CardsPainter extends CustomPainter {
         circle,
         start,
         sweep,
-        Color.lerp(kMixSubjects[i].color, Colors.white, flare)!,
+        Color.lerp(kMixSubjects[i].color, ink, flare)!,
         shown,
       );
     }
@@ -965,7 +996,7 @@ class _CardsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CardsPainter old) =>
-      old.t != t || old.now != now || old.wait != wait;
+      old.t != t || old.now != now || old.wait != wait || old.ink != ink;
 }
 
 /// One bit of confetti, its flight fixed when the screen opens.
