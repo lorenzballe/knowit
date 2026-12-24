@@ -283,6 +283,8 @@ The knobs this build reads:
 | `goals.tall` | number | 204 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
 | `goals.wide` | number | 86 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
 | `goals.object` | number | 46 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
+| `pages.daysAhead` | number | 3 | 0 to 7 | how many days after today have their cards' drawings put on the phone before they come | `AppState.pagesDaysAhead` (lib/state/app_state.dart) |
 | `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |

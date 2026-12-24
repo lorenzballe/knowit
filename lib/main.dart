@@ -627,7 +627,9 @@ class _AstutoRootState extends State<AstutoRoot> {
         if (_app.ready) _app.refreshHomeWidget();
         // From the late afternoon, tomorrow is fetched as the reader leaves,
         // so the morning opens on cards the phone already holds.
-        unawaited(_app.askTomorrowIfDue());
+        unawaited(
+          _app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead),
+        );
         // The sitting is over, and the questions put in it with it — and
         // the experiments it was in, said again in the next one.
         _askedThisSitting = false;
@@ -669,7 +671,9 @@ class _AstutoRootState extends State<AstutoRoot> {
         // Where the reader lives, read again once a week for a reader who
         // allowed it, and never with a prompt.
         if (_app.ready) _app.refreshPlaceIfDue();
-        unawaited(_app.askTomorrowIfDue());
+        unawaited(
+          _app.askTomorrowIfDue().whenComplete(_app.keepPagesAhead),
+        );
         // A night asleep in memory: the day turned while the app was away,
         // and it is dealt before a widget's tap looks for its card in it.
         unawaited(

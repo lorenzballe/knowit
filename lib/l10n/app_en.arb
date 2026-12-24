@@ -3268,6 +3268,18 @@
  "lovedLine": "What readers kept most, and you have not read yet",
  "forYouShelf": "For you",
  "forYouLine": "What your reading puts first",
+ "cardComing": "Loading",
+ "@cardComing": {
+  "description": "Read aloud by a screen reader where a card's drawing is being fetched."
+ },
+ "cardNoSignal": "No connection",
+ "@cardNoSignal": {
+  "description": "On a card whose drawing cannot be fetched: there is no internet connection."
+ },
+ "cardNoSignalLine": "It appears as soon as you're back online.",
+ "@cardNoSignalLine": {
+  "description": "Under cardNoSignal: the drawing comes on its own once the phone is online again."
+ },
  "exploreOffline": "You are offline. This is Explore as it was last read.",
  "askYourselfCaps": "ASK YOURSELF",
  "themeMyths": "Myths, busted",

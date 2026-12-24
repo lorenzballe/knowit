@@ -3076,6 +3076,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get forYouLine => 'Wat je lezen vooropzet';
 
   @override
+  String get cardComing => 'Laden';
+
+  @override
+  String get cardNoSignal => 'Geen verbinding';
+
+  @override
+  String get cardNoSignalLine => 'Verschijnt zodra je weer online bent.';
+
+  @override
   String get exploreOffline =>
       'Je bent offline. Dit is Verkennen zoals het het laatst gelezen is.';
 

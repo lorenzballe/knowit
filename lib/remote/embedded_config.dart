@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "c1b0b4c7e2359d30",
+ "hash": "bd87c25a71e6701a",
  "app": {
   "gate": null,
   "flags": {
@@ -429,7 +429,7 @@ const String kEmbeddedRemote = r'''
   "rota": {
    "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day. after: the id of the section the day's rows stand behind.",
    "perDay": 1,
-   "after": "loved-top"
+   "after": "line-of-day"
   },
   "events": [],
   "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
@@ -516,6 +516,41 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "news-today",
+    "block": "news-today",
+    "title": {
+     "en": "Latest news",
+     "it": "Ultime notizie",
+     "de": "Neueste Nachrichten",
+     "es": "Últimas noticias",
+     "fr": "Dernières nouvelles",
+     "pt": "Últimas notícias",
+     "nl": "Laatste nieuws",
+     "pl": "Najnowsze wiadomości",
+     "ru": "Последние новости",
+     "tr": "Son haberler",
+     "ja": "最新ニュース",
+     "ko": "최신 뉴스",
+     "zh": "最新消息"
+    },
+    "subtitle": {
+     "en": "The stories of these days, and the why behind each.",
+     "it": "Le storie di questi giorni, e il perché di ognuna.",
+     "de": "Die Geschichten dieser Tage und das Warum dahinter.",
+     "es": "Las historias de estos días y el porqué de cada una.",
+     "fr": "Les histoires de ces jours-ci, et le pourquoi de chacune.",
+     "pt": "As histórias destes dias e o porquê de cada uma.",
+     "nl": "De verhalen van deze dagen, en het waarom erachter.",
+     "pl": "Historie tych dni i to, dlaczego się wydarzyły.",
+     "ru": "Истории этих дней и то, почему они случились.",
+     "tr": "Bu günlerin haberleri ve her birinin nedeni.",
+     "ja": "この数日のニュースと、その理由。",
+     "ko": "요 며칠의 이야기와 그 이유.",
+     "zh": "这几天的新闻，以及背后的原因。"
+    },
+    "look": "row"
+   },
+   {
     "id": "learn-for-1",
     "block": "learn-for",
     "index": 0,
@@ -556,75 +591,6 @@ const String kEmbeddedRemote = r'''
      "zh": "选一样，把它学好。"
     },
     "limit": 12
-   },
-   {
-    "id": "news-today",
-    "block": "news-today",
-    "title": {
-     "en": "Latest news",
-     "it": "Ultime notizie",
-     "de": "Neueste Nachrichten",
-     "es": "Últimas noticias",
-     "fr": "Dernières nouvelles",
-     "pt": "Últimas notícias",
-     "nl": "Laatste nieuws",
-     "pl": "Najnowsze wiadomości",
-     "ru": "Последние новости",
-     "tr": "Son haberler",
-     "ja": "最新ニュース",
-     "ko": "최신 뉴스",
-     "zh": "最新消息"
-    },
-    "subtitle": {
-     "en": "The stories of these days, and the why behind each.",
-     "it": "Le storie di questi giorni, e il perché di ognuna.",
-     "de": "Die Geschichten dieser Tage und das Warum dahinter.",
-     "es": "Las historias de estos días y el porqué de cada una.",
-     "fr": "Les histoires de ces jours-ci, et le pourquoi de chacune.",
-     "pt": "As histórias destes dias e o porquê de cada uma.",
-     "nl": "De verhalen van deze dagen, en het waarom erachter.",
-     "pl": "Historie tych dni i to, dlaczego się wydarzyły.",
-     "ru": "Истории этих дней и то, почему они случились.",
-     "tr": "Bu günlerin haberleri ve her birinin nedeni.",
-     "ja": "この数日のニュースと、その理由。",
-     "ko": "요 며칠의 이야기와 그 이유.",
-     "zh": "这几天的新闻，以及背后的原因。"
-    },
-    "look": "row"
-   },
-   {
-    "id": "cover",
-    "block": "cover",
-    "gap": 32,
-    "title": {
-     "en": "On the cover today",
-     "it": "Oggi in copertina",
-     "de": "Heute auf dem Titel",
-     "es": "Hoy en portada",
-     "fr": "En couverture aujourd’hui",
-     "pt": "Hoje na capa",
-     "nl": "Vandaag op de cover",
-     "pl": "Dziś na okładce",
-     "ru": "Сегодня на обложке",
-     "tr": "Bugün kapakta",
-     "ja": "今日の表紙",
-     "ko": "오늘의 표지",
-     "zh": "今日封面"
-    },
-    "source": {
-     "query": {
-      "unread": true,
-      "perSubject": 1,
-      "limit": 40
-     }
-    },
-    "audience": {
-     "weekdays": [
-      1,
-      6
-     ]
-    },
-    "subjectPages": false
    },
    {
     "id": "books",
@@ -706,28 +672,41 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false
    },
    {
-    "id": "learn-for-2",
-    "block": "learn-for",
-    "index": 1,
-    "subjectPages": false
+    "id": "top",
+    "block": "top"
    },
    {
-    "id": "loved-top",
-    "block": "loved",
-    "gap": 20,
-    "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
-    "audience": {
-     "any": [
-      {
-       "minBuild": 55
-      },
-      {
-       "platforms": [
-        "web",
-        "android"
-       ]
-      }
-     ]
+    "id": "line-of-day",
+    "block": "line-of-day",
+    "title": {
+     "en": "Line of the day",
+     "it": "La frase del giorno",
+     "de": "Der Satz des Tages",
+     "es": "La frase del día",
+     "fr": "La phrase du jour",
+     "pt": "A frase do dia",
+     "nl": "De zin van de dag",
+     "pl": "Zdanie dnia",
+     "ru": "Фраза дня",
+     "tr": "Günün sözü",
+     "ja": "今日のひとこと",
+     "ko": "오늘의 한 줄",
+     "zh": "每日一句"
+    },
+    "subtitle": {
+     "en": "Every line checked against where it was first written.",
+     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
+     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
+     "es": "Cada frase comprobada donde se escribió por primera vez.",
+     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
+     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
+     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
+     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
+     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
+     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
+     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
+     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
+     "zh": "每一句都对照过它最初写下的地方。"
     }
    },
    {
@@ -948,40 +927,6 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
-    "id": "line-of-day",
-    "block": "line-of-day",
-    "title": {
-     "en": "Line of the day",
-     "it": "La frase del giorno",
-     "de": "Der Satz des Tages",
-     "es": "La frase del día",
-     "fr": "La phrase du jour",
-     "pt": "A frase do dia",
-     "nl": "De zin van de dag",
-     "pl": "Zdanie dnia",
-     "ru": "Фраза дня",
-     "tr": "Günün sözü",
-     "ja": "今日のひとこと",
-     "ko": "오늘의 한 줄",
-     "zh": "每日一句"
-    },
-    "subtitle": {
-     "en": "Every line checked against where it was first written.",
-     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
-     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
-     "es": "Cada frase comprobada donde se escribió por primera vez.",
-     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
-     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
-     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
-     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
-     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
-     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
-     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
-     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
-     "zh": "每一句都对照过它最初写下的地方。"
-    }
-   },
-   {
     "id": "maths-daily",
     "block": "maths-daily",
     "title": {
@@ -1014,10 +959,6 @@ const String kEmbeddedRemote = r'''
      "ko": "매일 새로운 문제, 모두에게 같은 문제.",
      "zh": "每天一道新题，人人相同。"
     }
-   },
-   {
-    "id": "top",
-    "block": "top"
    },
    {
     "id": "courses",

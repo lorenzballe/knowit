@@ -35,6 +35,7 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
+import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
@@ -136,6 +137,8 @@ final List<Object> _declared = [
   kCourseTall,
   kCourseWide,
   kCourseObject,
+  WebCardPage.retryEvery,
+  AppState.pagesDaysAhead,
   kSkillShelfWhole,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,

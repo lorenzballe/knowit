@@ -3405,6 +3405,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forYouLine => 'То, что ваше чтение ставит на первое место';
 
   @override
+  String get cardComing => 'Загрузка';
+
+  @override
+  String get cardNoSignal => 'Нет соединения';
+
+  @override
+  String get cardNoSignalLine => 'Появится, как только вы снова будете онлайн.';
+
+  @override
   String get exploreOffline =>
       'Вы офлайн. Это раздел «Обзор» в том виде, в каком он был прочитан в последний раз.';
 

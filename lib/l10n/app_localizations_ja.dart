@@ -2939,6 +2939,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get forYouLine => 'あなたの読み方が最初に置くもの';
 
   @override
+  String get cardComing => '読み込み中';
+
+  @override
+  String get cardNoSignal => '接続がありません';
+
+  @override
+  String get cardNoSignalLine => 'オンラインに戻ると表示されます。';
+
+  @override
   String get exploreOffline => 'オフラインです。これは最後に読み込んだ「探す」です。';
 
   @override

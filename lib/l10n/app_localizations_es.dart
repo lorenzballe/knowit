@@ -3074,6 +3074,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get forYouLine => 'Lo que tu lectura pone primero';
 
   @override
+  String get cardComing => 'Cargando';
+
+  @override
+  String get cardNoSignal => 'Sin conexión';
+
+  @override
+  String get cardNoSignalLine =>
+      'Aparecerá en cuanto vuelvas a tener conexión.';
+
+  @override
   String get exploreOffline =>
       'Estás sin conexión. Esto es Explorar tal como se leyó por última vez.';
 

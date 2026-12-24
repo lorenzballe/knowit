@@ -184,14 +184,15 @@ void main() {
         );
         final List<ExploreSection> seen = out.where(shown).toList();
         final List<String> blocks = [for (final s in seen) s.block];
-        // The day's two skills have a shelf each, placed by the document;
-        // of every other kind, one: courses and books have one home.
+        // One shelf of every kind: the day's skill, the courses, the
+        // readers' top list, the books, the day's themed row.
         final List<String> kinds = [
           for (final String b in blocks)
             if (b != 'learn-for') b,
         ];
         expect(kinds.toSet(), hasLength(kinds.length), reason: '$day');
-        expect(blocks.where((b) => b == 'learn-for'), hasLength(2));
+        expect(blocks.where((b) => b == 'learn-for'), hasLength(1));
+        expect(blocks, containsAll(['news-today', 'learn', 'top']));
         expect({for (final s in out) s.id}, hasLength(out.length));
         expect(blocks.last, 'feed');
         // None of the weekday rows: the rota's three in their place.

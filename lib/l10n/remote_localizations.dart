@@ -2860,6 +2860,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get forYouLine => _words.text('forYouLine') ?? _base.forYouLine;
 
   @override
+  String get cardComing => _words.text('cardComing') ?? _base.cardComing;
+
+  @override
+  String get cardNoSignal => _words.text('cardNoSignal') ?? _base.cardNoSignal;
+
+  @override
+  String get cardNoSignalLine =>
+      _words.text('cardNoSignalLine') ?? _base.cardNoSignalLine;
+
+  @override
   String get exploreOffline =>
       _words.text('exploreOffline') ?? _base.exploreOffline;
 

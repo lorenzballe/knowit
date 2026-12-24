@@ -2950,6 +2950,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get forYouLine => '당신의 읽기가 앞세우는 것';
 
   @override
+  String get cardComing => '불러오는 중';
+
+  @override
+  String get cardNoSignal => '연결되지 않음';
+
+  @override
+  String get cardNoSignalLine => '다시 온라인이 되면 바로 나타나요.';
+
+  @override
   String get exploreOffline => '오프라인 상태예요. 마지막으로 불러온 탐색 화면이에요.';
 
   @override

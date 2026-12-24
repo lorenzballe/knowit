@@ -3433,6 +3433,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get forYouLine => 'To, co twoje czytanie stawia na pierwszym miejscu';
 
   @override
+  String get cardComing => 'Wczytywanie';
+
+  @override
+  String get cardNoSignal => 'Brak połączenia';
+
+  @override
+  String get cardNoSignalLine => 'Pojawi się, gdy znów będziesz online.';
+
+  @override
   String get exploreOffline =>
       'Jesteś offline. To Odkrywaj w wersji z ostatniego odczytu.';
 

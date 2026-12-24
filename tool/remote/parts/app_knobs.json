@@ -125,6 +125,8 @@
   "goals.tall": {"type": "count", "default": 204, "min": 150, "max": 320},
   "goals.wide": {"type": "count", "default": 86, "min": 60, "max": 140},
   "goals.object": {"type": "count", "default": 46, "min": 25, "max": 60},
+  "card.retryEvery": {"type": "count", "default": 4, "min": 2, "max": 60},
+  "pages.daysAhead": {"type": "count", "default": 3, "min": 0, "max": 7},
   "skills.shelfWhole": {"type": "count", "default": 0, "min": 0, "max": 1},
   "path.step": {"type": "count", "default": 104, "min": 84, "max": 140},
   "done.wordsQuestion": {"type": "count", "default": 24, "min": 16, "max": 34, "retired": true},

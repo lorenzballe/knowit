@@ -4269,6 +4269,24 @@ abstract class AppLocalizations {
   /// **'What your reading puts first'**
   String get forYouLine;
 
+  /// Read aloud by a screen reader where a card's drawing is being fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get cardComing;
+
+  /// On a card whose drawing cannot be fetched: there is no internet connection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get cardNoSignal;
+
+  /// Under cardNoSignal: the drawing comes on its own once the phone is online again.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears as soon as you\'re back online.'**
+  String get cardNoSignalLine;
+
   /// No description provided for @exploreOffline.
   ///
   /// In en, this message translates to:

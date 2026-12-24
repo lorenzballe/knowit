@@ -3040,6 +3040,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get forYouLine => 'Okumanın öne çıkardıkları';
 
   @override
+  String get cardComing => 'Yükleniyor';
+
+  @override
+  String get cardNoSignal => 'Bağlantı yok';
+
+  @override
+  String get cardNoSignalLine => 'Yeniden çevrimiçi olduğunda görünecek.';
+
+  @override
   String get exploreOffline =>
       'Çevrimdışısın. Bu, Keşfet\'in en son okunduğu hâli.';
 

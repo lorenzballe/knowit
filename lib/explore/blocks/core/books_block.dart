@@ -195,7 +195,16 @@ class BooksBlock extends ExploreBlock with SectionLayout {
               // A little over where the reader's type is larger: a title set
               // a step smaller there keeps its lines a fraction taller.
               height:
-                  _BookTile.heightOf(context, rest, width, lines: 2) +
+                  _BookTile.heightOf(
+                    context,
+                    rest,
+                    width,
+                    // At a large text size a long title takes a third line
+                    // however small it is set.
+                    lines: MediaQuery.textScalerOf(context).scale(10) > 13
+                        ? 3
+                        : 2,
+                  ) +
                   (MediaQuery.textScalerOf(context).scale(10) > 10 ? 10 : 0),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,

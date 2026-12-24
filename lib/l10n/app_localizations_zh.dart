@@ -2936,6 +2936,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get forYouLine => '你的阅读最先带来的内容';
 
   @override
+  String get cardComing => '加载中';
+
+  @override
+  String get cardNoSignal => '无网络连接';
+
+  @override
+  String get cardNoSignalLine => '恢复联网后会立即显示。';
+
+  @override
   String get exploreOffline => '你已离线。这是上次读取的\"探索\"页面。';
 
   @override

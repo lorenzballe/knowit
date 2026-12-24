@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../analytics.dart';
 import '../../data/card_pages.dart';
 import '../../models/pill.dart';
+import '../../remote/knobs.dart';
 import 'card_kit.dart';
 import 'page_messages.dart';
 import 'web_surface.dart';
@@ -81,6 +82,19 @@ class WebCardPage extends ChangeNotifier {
   /// a reader wondering what is wrong.
   static const Duration patience = Duration(seconds: 6);
 
+  /// How often a card whose page could not be fetched looks for the signal
+  /// again on its own, in seconds (`card.retryEvery`).
+  static const RemoteNumber retryEvery = RemoteNumber(
+    'card.retryEvery',
+    fallback: 4,
+    min: 2,
+    max: 60,
+  );
+
+  /// How long the wait is shown, at the least, when the reader asks again:
+  /// with no signal the answer comes at once, and a tap must be seen.
+  static const Duration tried = Duration(milliseconds: 700);
+
   /// How long the card is kept out of sight while its page draws, so that
   /// it arrives whole, its question and its drawing together, instead of
   /// as a poster that the drawing lands on a moment later. A page the
@@ -104,6 +118,10 @@ class WebCardPage extends ChangeNotifier {
   bool _primed = false;
   bool _gone = false;
   bool _heldLong = false;
+  bool _offline = false;
+  bool _retrying = false;
+  bool _looking = false;
+  Timer? _again;
   List<Rect> _zones = const [];
   Timer? _waiting;
   Timer? _holding;
@@ -118,6 +136,47 @@ class WebCardPage extends ChangeNotifier {
   /// Whether the page could not be shown: the card is drawn natively.
   bool get failed => _failed;
 
+  /// Whether the page could not be fetched: no signal, most likely. The
+  /// card says so and is looked for again ([retry]), on its own and at a
+  /// tap, where a page that broke is not.
+  bool get offline => _offline;
+
+  /// Whether the page is being asked for again at the reader's tap.
+  bool get retrying => _retrying;
+
+  /// Asks for the page again. On its own ([quiet]) nothing on the card
+  /// moves until the page is there.
+  Future<void> retry({bool quiet = false}) async {
+    if (!_offline || _looking || _gone) return;
+    _looking = true;
+    if (!quiet) {
+      _retrying = true;
+      notifyListeners();
+    }
+    bool had = false;
+    try {
+      await Future.wait([
+        CardPages.instance.html(pill.web!),
+        if (!quiet) Future<void>.delayed(tried),
+      ]);
+      had = true;
+    } catch (_) {
+      if (!quiet) await Future<void>.delayed(tried);
+    }
+    _looking = false;
+    if (_gone) return;
+    _retrying = false;
+    if (had) {
+      _again?.cancel();
+      _offline = false;
+      _failed = false;
+      // The poster stands, its shapes waiting, until the page has drawn.
+      _heldLong = true;
+      _start();
+    }
+    notifyListeners();
+  }
+
   /// Whether the card is kept out of sight for its page (see [hold]): it
   /// was in front when the page was made, the page has not drawn yet, has
   /// not failed, and the hold is not over.
@@ -131,16 +190,23 @@ class WebCardPage extends ChangeNotifier {
 
   Future<void> _start() async {
     if (!surface.available) return _fail('no web view');
-    _waiting = Timer(patience, () => _fail('timeout'));
-    if (_waits) _holdOn();
+    if (_waits && !_heldLong) _holdOn();
+    bool had = false;
+    _waiting = Timer(patience, () => _fail('timeout', null, !had));
     try {
       // The page is fetched now when the deck did not have it in hand: the
       // card's patience counts the wait, and a page that cannot be had (no
       // signal, never met) draws the card natively, as a page that breaks.
       _fetched = !CardPages.instance.inHand(pill.web!);
-      final String source = await CardPages.instance.html(pill.web!);
+      final String source;
+      try {
+        source = await CardPages.instance.html(pill.web!);
+      } catch (error) {
+        return _fail('load', '$error', true);
+      }
+      had = true;
       CardTags.remember(pill.id, source);
-      if (_gone) return;
+      if (_gone || _failed) return;
       // Built as things stand once the page is in hand: a card put on top
       // while it came is built shown, so its entrance starts with its first
       // frame, as the card comes out of its hold, and not from a still of
@@ -211,9 +277,17 @@ class WebCardPage extends ChangeNotifier {
     }
   }
 
-  void _fail(String reason, [String? message]) {
+  void _fail(String reason, [String? message, bool unfetched = false]) {
     if (_failed || _ready || _gone) return;
     _failed = true;
+    if (unfetched) {
+      _offline = true;
+      _again?.cancel();
+      _again = Timer.periodic(
+        Duration(seconds: retryEvery.value),
+        (_) => retry(quiet: true),
+      );
+    }
     _waiting?.cancel();
     _holding?.cancel();
     Analytics.capture('card page failed', {
@@ -274,6 +348,7 @@ class WebCardPage extends ChangeNotifier {
     _waiting?.cancel();
     _holding?.cancel();
     _entering?.cancel();
+    _again?.cancel();
     listener = null;
     surface.dispose();
     super.dispose();
