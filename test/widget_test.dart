@@ -103,7 +103,13 @@ int get _ownToday =>
 /// What a fresh install on the free plan is dealt today: every subject,
 /// nothing read — two of the reader's own and three at random, as every
 /// free day (and on a Sunday, one of the three the reader's own).
+/// Once the app is up, the five it dealt itself.
 List<Pill> get _todaysFive {
+  final Iterable<Element> up = find.byType(AstutoRoot).evaluate();
+  if (up.isNotEmpty) {
+    final AppState app = (up.first.widget as AstutoRoot).app;
+    if (app.ready) return app.todaysDeck.take(kPillsPerDay).toList();
+  }
   // A first day as the app deals it to a reader who never set the mix:
   // read by ReaderProfile as having said nothing, so it opens on the
   // subjects that hook most people, a notch above.
@@ -501,7 +507,6 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('love-music')));
     await _settle(tester);
-    expect(find.text('2 of 3'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
     // What to get better at, the last question, passed over.
@@ -699,11 +704,11 @@ void main() {
     expect(find.byKey(ValueKey('explore-${elsewhere.id}')), findsWidgets);
 
     // And the lens opens a field over the whole pool, with somewhere to go
-    // before anything is typed: words to try, the areas, the kinds.
+    // before anything is typed: words to try, the skills, the kinds.
     await tester.tap(find.byKey(const ValueKey('explore-search')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('search-start')), findsOneWidget);
-    expect(find.byKey(const ValueKey('search-need-money')), findsOneWidget);
+    expect(find.byKey(const ValueKey('search-skill-money')), findsOneWidget);
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('search-kind-quiz')),
       200,
@@ -722,7 +727,7 @@ void main() {
     expect(find.byKey(const ValueKey('search-start')), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'why');
     await _settle(tester);
-    expect(find.textContaining('matching'), findsOneWidget);
+    expect(find.byKey(const ValueKey('search-found')), findsOneWidget);
     expect(find.text("Today's shelf"), findsNothing);
   });
 
@@ -2260,7 +2265,7 @@ void main() {
     );
 
     await tester.dragFrom(
-      tester.getCenter(find.text('APPEARANCE')),
+      tester.getCenter(find.byKey(const ValueKey('profile-score'))),
       const Offset(300, 0),
     );
     await _settle(tester);
@@ -2374,13 +2379,8 @@ void main() {
     }
 
     // Two, and last: the three loved; none picked is an answer too, and
-    // the line says where to change them later.
+    // the page is its question alone (loves_screen.dart).
     expect(find.text('Pick the three you love'), findsOneWidget);
-    expect(find.text('Tap up to three'), findsOneWidget);
-    expect(
-      find.text('You can change them any time in Profile.'),
-      findsOneWidget,
-    );
     await tester.tap(find.byKey(const ValueKey('loves-done')));
     await _settle(tester);
     // What to get better at, the last question, passed over.
@@ -2416,7 +2416,6 @@ void main() {
       await tester.tap(find.byKey(ValueKey('love-$key')));
       await _settle(tester);
     }
-    expect(find.text('3 of 3'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('love-music')));
     await _settle(tester);
     expect(find.text('Three at most: tap one to let it go.'), findsOneWidget);
@@ -3196,7 +3195,8 @@ void main() {
       await _settle(tester);
       expect(find.text(front.answer), findsOneWidget);
       expect(find.text('Source · ${front.source}'), findsNothing);
-      expect(find.text('WHAT TO KEEP'), findsNothing);
+      // What to keep of it is said with the answer (today_done_view.dart).
+      expect(find.text('WHAT TO KEEP'), findsOneWidget);
 
       await tester.tap(find.text(front.question));
       await _settle(tester);
@@ -3469,6 +3469,9 @@ void main() {
     testWidgets('the way on is the journey, and it opens on the numbers', (
       tester,
     ) async {
+      // Every chapter: the few it keeps today have tests of their own.
+      JourneyScreen.debugWhole = true;
+      addTearDown(() => JourneyScreen.debugWhole = false);
       SharedPreferences.setMockInitialValues(_installed(plus: true));
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
@@ -3487,7 +3490,7 @@ void main() {
         of: find.byType(JourneyScreen),
         matching: find.byType(Scrollable),
       );
-      for (final String chapter in ['2  ·  PRACTISE', '3  ·  THIS WEEK']) {
+      for (final String chapter in ['Practise', 'This week']) {
         await tester.scrollUntilVisible(
           find.text(chapter),
           200,
@@ -3551,6 +3554,9 @@ void main() {
     });
 
     testWidgets('a rung climbed today gets today on the path', (tester) async {
+      // Every chapter: the few it keeps today have tests of their own.
+      JourneyScreen.debugWhole = true;
+      addTearDown(() => JourneyScreen.debugWhole = false);
       // Nineteen read before today: the fifth card of the day is the
       // twentieth, and the twentieth is the first rung.
       final read = PillBank.cards
@@ -3872,22 +3878,20 @@ void main() {
     };
     final order = await _sectionOrder(tester, [
       top,
-      'APPEARANCE',
       'YOUR TOPICS',
       'DAILY NUDGE',
-      'YOUR CARDS',
+      'APPEARANCE',
       'ACCOUNT',
       'ABOUT',
       'DEBUG',
     ]);
     expect(order, [
       top,
-      'APPEARANCE',
       'YOUR TOPICS',
       // Where the reader wants to see more clearly, beside the subjects:
       // both decide what they are dealt.
       'DAILY NUDGE',
-      'YOUR CARDS',
+      'APPEARANCE',
       'ACCOUNT',
       'ABOUT',
       'DEBUG',

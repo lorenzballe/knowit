@@ -358,7 +358,8 @@ void main() {
     // shelves', never a game's.
     expect(viewer.more, isNull);
     expect(viewer.source, 'explore review');
-    expect(find.text('1/5'), findsOneWidget);
+    // No count at the head of a deck opened from Explore (21 December 2026).
+    expect(find.text('1/5'), findsNothing);
 
     // From a card in the middle, the same five, open where it was tapped.
     Navigator.of(tester.element(find.byType(DeckViewerScreen))).pop();
@@ -369,7 +370,7 @@ void main() {
     expect(again.deck, hasLength(5));
     expect(again.initialIndex, 2);
     expect(again.more, isNull);
-    expect(find.text('3/5'), findsOneWidget);
+    expect(find.text('3/5'), findsNothing);
   });
 
   testWidgets('a subject from a section narrows Explore as its chip does, '

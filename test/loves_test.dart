@@ -84,8 +84,7 @@ void main() {
   });
 
   group('the first run\'s one question', () {
-    testWidgets('can be skipped while nothing is picked, and says where to '
-        'change it later', (tester) async {
+    testWidgets('can be skipped while nothing is picked', (tester) async {
       final List<List<String>> done = [];
       int skipped = 0;
       await tester.pumpWidget(
@@ -93,7 +92,8 @@ void main() {
       );
       await _settle(tester);
       expect(find.text('Pick the three you love'), findsOneWidget);
-      expect(find.textContaining('any time in Profile'), findsOneWidget);
+      // The question alone, no line under it (loves_screen.dart).
+      expect(find.textContaining('any time in Profile'), findsNothing);
       // Every subject, not the ones a mix kept: there is no mix before it.
       for (final MixSubject s in kMixSubjects) {
         expect(find.byKey(ValueKey('love-${s.key}')), findsOneWidget);

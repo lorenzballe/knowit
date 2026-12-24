@@ -725,7 +725,8 @@ void main() {
         expect(viewer.deck, hasLength(kPathFree));
         expect(viewer.of, kPathLength);
         expect(viewer.end, isA<PathMore>());
-        expect(find.text('1/$kPathLength'), findsOneWidget);
+        // No count at the head of a deck opened from Explore.
+        expect(find.text('1/$kPathLength'), findsNothing);
         expect(PaywallVariant.of('paths'), PaywallVariant.paths);
       },
     );
