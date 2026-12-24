@@ -218,6 +218,7 @@ The knobs this build reads:
 | `retention.improving` | switch | on | — | "You're answering better", said once, when the answers say so | `lib/retention/retention_live.dart` |
 | `retention.subjectUp` | switch | on | — | a subject's new title (Keen, Expert, Scholar, Master), as a screen of its own in the evening | `lib/retention/retention_live.dart` |
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
+| `challenge.fold` | switch | on | — | today's challenge, once played and come back to, is one short row a tap opens; off, its result stands whole all day | `FiveInline` (lib/explore/blocks/bets/challenge_play.dart) |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `skills.reading` | switch | off | — | the strong point and the blind spot stand under the scores in Your journey | `TrainingChapter.kReading` (lib/widgets/training.dart) |
 | `firstRun.lights` | switch | off | — | the subjects' and the skills' pages of the first run have the welcome's lights behind them, in the colours picked | `FirstRunLights.kEverywhere` (lib/screens/personalize_screen.dart) |
@@ -279,8 +280,15 @@ The knobs this build reads:
 | `done.wordsMargin` | number | 25 | 10 to 32 | the margin round a finished day's card in words, in points on a card 324 across | `lib/screens/today_done_view.dart` |
 | `done.wordsAnswer` | number | 130 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
 | `goals.free` | number | 1 | 0 to 20 | how many paths with a goal a reader on the free plan goes through whole, the first ones they begin; of any other they answer the questions before | `kGoalsFree` (lib/goals/goals.dart) |
-| `goals.asks` | number | 3 | 2 to 5 | how many questions a path asks before and after its steps | `kGoalsAsks` (lib/goals/goals.dart) |
-| `goals.tall` | number | 216 | 150 to 320 | how tall a path's tile is on Explore, in points | `kGoalsTall` (lib/goals/goals.dart) |
+| `goals.later` | number | 7 | 1 to 60 | how many days after a course is proven it asks once more | `kGoalsLater` (lib/goals/goals.dart) |
+| `goals.tall` | number | 204 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
+| `goals.wide` | number | 86 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
+| `goals.object` | number | 46 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
+| `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
+| `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
+| `pages.daysAhead` | number | 3 | 0 to 7 | how many days after today have their cards' drawings put on the phone before they come | `AppState.pagesDaysAhead` (lib/state/app_state.dart) |
+| `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
 | `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
 | `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
@@ -288,7 +296,9 @@ The knobs this build reads:
 | `done.tallMost` | number | 125 | 100 to 125 | retired, builds before `done.cardTall`: how tall a finished day's card may stand over the shape its picture was taken at, in hundredths: 100, every card is filled by its picture and "tap to flip" is level with save and share on all of them; 125, a quarter taller where the phone has room, with empty ground under a drawn card's picture | builds before `TodayDoneView.kTallMost` (lib/screens/today_done_view.dart) |
 | `challenges.vivid` | number | 1 | 0 to 1 | 1: the challenges' tiles and screens in the app's full colours with their flat pictures; 0: the line drawings on muted grounds | `kVividChallenges` (lib/widgets/explore/game_scenes.dart) |
 | `cards.secondMark` | number | 0 | 0 to 1 | 1: a card that trains thinking too shows the lightbulb beside its subject's mark; 0: the subject's mark alone | `CardMark.kSecondMark` (lib/widgets/subject_icon.dart) |
-| `skills.shelfMark` | number | 0 | 0 to 1 | 1: a skill's mark beside See all on its shelf in Explore; 0: none | `kShelfMark` (lib/explore/blocks/core/learn_for_block.dart) |
+| `skills.shelfMark` | number | 1 | 0 to 1 | 1: a skill's mark before its name on its shelf in Explore; 0: none | `kShelfMark` (lib/explore/blocks/core/learn_for_block.dart) |
+| `skills.shelfMarkSize` | number | 21 | 12 to 32 | how large that mark is, in points | `kShelfMarkSize` (lib/explore/blocks/core/learn_for_block.dart) |
+| `why.thumb` | number | 620 | 200 to 1500 | how long the thumb on More and Less in Why this card takes, in milliseconds | `kWhyThumb` (lib/widgets/why_sheet.dart) |
 | `sixth.pictureMost` | number | 210 | 84 to 280 | the most points tall the fan of five stands on the card after the fifth; less where the words need the room | `MagicCard.kPictureMost` (lib/widgets/magic_card.dart) |
 | `success.pace` | number | 140 | 60 to 300 | how fast the animation after a purchase runs, in hundredths of the pace it was drawn at; the confetti always falls at its own pace | `kSuccessPace` (lib/screens/purchase_success_screen.dart) |
 | `success.confetti` | number | 220 | 0 to 400 | how many pieces of confetti burst out of the circle after a purchase | `kSuccessConfetti` (lib/screens/purchase_success_screen.dart) |
@@ -301,14 +311,14 @@ The knobs this build reads:
 | `done.wordsPlain` | number | 1 | 0 to 1 | 1: a finished day's card in words has no thin rule across its middle and no number at its head, like a drawn card; 0: both as before | `TodayDoneView.kWordsPlain` (lib/screens/today_done_view.dart) |
 | `done.drawnInset` | number | 100 | 85 to 100 | how large a plain drawn card's picture is drawn on a finished day's card, in hundredths, so its sides match a card in words | `TodayDoneView.kDrawnInset` |
 | `tile.readLine` | number | 0 | 0 to 1 | 1: an Explore tile read shows the line to keep in its foot; 0: it stays as it was before reading | `kTileReadLine` (lib/widgets/explore/card_tiles.dart) |
+| `learn.coverLock` | number | 0 | 0 to 1 | retired: a lock under a mini-course's cover, in builds before the one box for every course | none |
+| `learn.merged` | number | 1 | 0 to 1 | retired: courses and mini-courses on one page, which newer builds always have | none |
 | `done.wordsQuestion` | number | 24 | 16 to 34 | retired: the largest a words card's question was set, in builds before `done.wordsHead` | none |
 | `done.fillMost` | number | 100 | 100 to 125 | retired: how far a drawn card's picture grew on a taller card, in builds before `done.pictureFill` | none |
 | `done.wordsFront` | number | 340 | 200 to 400 | the largest the question of a finished day's card in words is set on its front, in tenths of a point on a card 324 across; it comes down until it fits | `lib/screens/today_done_view.dart` |
 | `done.wordsAnswerMost` | number | 175 | 120 to 220 | the largest its answer is set on the back, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsShort` | number | 360 | 130 to 480 | the largest an answer of a few words is set, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
-| `learn.coverLock` | number | 0 | 0 to 1 | 1: a mini-course not paid for shows a lock under its cover; 0: no lock there (its first cards are free; the lock stays inside, on the cards it shuts) | `MiniCourseTile.kCoverLock` (lib/explore/blocks/core/learn_block.dart) |
-| `learn.merged` | number | 1 | 0 to 1 | 1: Learn's "See all" opens one page with the subjects' chips, the courses, then the mini-courses; 0: the courses and the mini-courses each on their own page | `MiniCoursesScreen.kMerged` (lib/explore/blocks/core/learn_block.dart) |
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |
 | `explore.seeAllCards` | number | 60 | 0 to 200 | the most cards the page behind See all on a shelf of cards holds; 0 takes See all off those shelves | `CardsSeeAll.kMost` (lib/explore/blocks/core/cards_see_all.dart) |
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
@@ -539,7 +549,7 @@ Beside `sections`, the part may say:
 | `daily` | `true`: the app adds the day's own rows over the list (three themed rows from a rota, the area of the day, what the reader wants to learn) |
 | `dailyThemes` | `true`: the document's own themed rows give way to that rota |
 | `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
-| `rota` | the rota's `order` and how many a day (`perDay`) |
+| `rota` | the rota's `order` and how many a day (`perDay`), and the id of the section they come after (`after`; without it, spread down the page) |
 | `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
 
 docs/explore/core.md ("Themed rows from the server", "Size and style",
@@ -1268,15 +1278,23 @@ build reads and the ones with the kit show as pages.
 4. Commit, open the pull request, merge: the deploy publishes it, and phones
    take it up at their next launch or return.
 
-## Paths with a goal (`remote/goals.json`)
+## Courses with a goal (`remote/goals.json`)
 
-What a reader will be able to do, three questions before, a few steps of
-cards, and three new questions after: the words, the cards, the colour and
-the drawing of each are here, so a path is added or changed with no build
-(from the build that carries lib/goals/). `tool/remote/parts/goals.py` says
-every key and checks the cards. `"off": true` hides one; the order is the
-shelf's. Never change an `id`: progress is kept by it. They are apart from
-the mini-courses, which are ten cards of one theme made by the app itself.
+Explore has one Courses shelf (`learn`): these first, then the `themes` this
+file lists, best first; See all has every theme too. All come in one box
+(lib/courses/course_box.dart).
+
+What a reader will be able to do, and the steps that make it up. A step is
+one rule to use in real life: it opens on a question answered before
+starting, shows why through a few cards, says the rule, and has it tried. The
+rule is asked again at the end and `goals.later` days on, each time in a case
+not seen, so what was learnt is known rule by rule. Words, questions, cards,
+colours and drawings are all here: a course is added or changed with no build
+(from the build that carries lib/goals/goal_run.dart). A new kind of page in
+a step needs one. `tool/remote/parts/goals.py` says every key and checks
+them. `"off": true` hides a course; the order is the shelf's. Never change an
+`id`: progress is kept by it. `tool/goals/drafts.json` holds the five of the
+first format, still to be rewritten.
 
 The games are off Explore since 23 December 2026: the shelf's sections are
 kept in `remote/examples/explore-games.json`, to be put back in

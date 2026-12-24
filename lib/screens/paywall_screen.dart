@@ -72,10 +72,10 @@ part 'paywall_looks.dart';
 /// asserted. A hardcoded "save 37%" is a number that quietly stops being true
 /// the first time a price moves.
 ///
-/// €3,99 a month is the anchor; €29,99 a year is the plan, preselected, at
-/// two and a half a month. No lifetime, no third tier.
-const int kMonthlyCents = 399;
-const int kYearlyCents = 2999;
+/// €9,99 a month is the anchor; €44,99 a year is the plan, preselected, at
+/// under four a month. Shown only until the store has said its own. No lifetime, no third tier.
+const int kMonthlyCents = 999;
+const int kYearlyCents = 4499;
 
 String _euros(int cents) {
   final whole = cents ~/ 100;

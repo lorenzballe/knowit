@@ -99,9 +99,7 @@ List<String> dailyBlocks(
   // tomorrow's rows and short of yesterday's, so the two days either side
   // still share nothing with this one.
   final int spare = pool.length - count;
-  final List<String> fill = [
-    for (var i = 2 * count; i < spare; i++) turned[i],
-  ];
+  final List<String> fill = [for (var i = 2 * count; i < spare; i++) turned[i]];
   return [
     ...turned.take(count),
     ...fill,
@@ -141,7 +139,7 @@ List<ExploreSection> withDailyRows(
           for (final ExploreSection s in sections)
             if (!(pool.contains(s.block) && reaches(s))) s,
         ]
-      : sections;
+      : [...sections];
   final Set<String> placed = {
     ...taken,
     for (final ExploreSection s in kept)
@@ -159,7 +157,19 @@ List<ExploreSection> withDailyRows(
         s,
   ];
   if (picks.isEmpty && !goal && mine.isEmpty) {
-    return identical(kept, sections) ? sections : kept;
+    return themes ? kept : sections;
+  }
+  // Where the document says the day's row stands (`rota.after`), it stands.
+  final int place = rules.after == null
+      ? -1
+      : kept.indexWhere((s) => s.id == rules.after);
+  if (place >= 0 && picks.isNotEmpty) {
+    kept.insertAll(place + 1, [
+      for (final String b in picks)
+        rules.apply(ExploreSection(id: 'day-$b', block: b)),
+    ]);
+    picks.clear();
+    if (!goal && mine.isEmpty) return kept;
   }
   var at = 0;
   for (final (int i, ExploreSection s) in kept.indexed) {

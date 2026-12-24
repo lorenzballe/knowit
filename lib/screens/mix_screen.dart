@@ -71,7 +71,6 @@ class MixTile extends StatelessWidget {
     required this.onDragAt,
     this.onTap,
     this.duration = follow,
-    this.mark,
   });
 
   final MixSubject subject;
@@ -88,11 +87,6 @@ class MixTile extends StatelessWidget {
 
   static const Duration follow = Duration(milliseconds: 90);
   static const Duration settle = Duration(milliseconds: 280);
-
-  /// Where the reader last set the bar themselves, 0 to 100, when the app
-  /// has since moved it: a thin line on the tile, so what was learned and
-  /// what was asked for can be told apart. Null where the two agree.
-  final int? mark;
 
   @override
   Widget build(BuildContext context) {
@@ -199,32 +193,6 @@ class MixTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // What the reader asked for, where the app has since
-                      // moved the bar away from it.
-                      // Two notches, at the tile's top and bottom edges,
-                      // rather than a line through it: a line crossed the
-                      // subject's name.
-                      if (mark != null)
-                        for (final bool top in const [true, false])
-                          Positioned(
-                            left: (mark! / 100 * box.maxWidth - 1.5).clamp(
-                              0.0,
-                              box.maxWidth - 3,
-                            ),
-                            top: top ? 0 : null,
-                            bottom: top ? null : 0,
-                            width: 3,
-                            height: 8,
-                            child: DecoratedBox(
-                              key: ValueKey(
-                                'mix-mark-${subject.key}-${top ? 'top' : 'bottom'}',
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.85),
-                                borderRadius: BorderRadius.circular(1.5),
-                              ),
-                            ),
-                          ),
                       // inset:0 — the row has to fill the tile, or an
                       // unpositioned Stack child takes only the height it needs
                       // and the label rides at the top instead of the middle.

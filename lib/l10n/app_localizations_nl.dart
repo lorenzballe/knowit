@@ -3076,6 +3076,15 @@ class AppLocalizationsNl extends AppLocalizations {
   String get forYouLine => 'Wat je lezen vooropzet';
 
   @override
+  String get cardComing => 'Laden';
+
+  @override
+  String get cardNoSignal => 'Geen verbinding';
+
+  @override
+  String get cardNoSignalLine => 'Verschijnt zodra je weer online bent.';
+
+  @override
   String get exploreOffline =>
       'Je bent offline. Dit is Verkennen zoals het het laatst gelezen is.';
 
@@ -9141,10 +9150,18 @@ class AppLocalizationsNl extends AppLocalizations {
   String get libraryTitle => 'Bibliotheek';
 
   @override
-  String get libraryBooks => 'Boeken';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n boeken',
+      one: '1 boek',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'Mijn lijst';
+  String get libraryMyList => 'Opgeslagen';
 
   @override
   String get libraryStarted => 'Begonnen';
@@ -9500,8 +9517,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Kaarten, boeken en minicursussen voor wat je wilt leren.';
+  String get learnForLine => 'Kaarten voor wat je wilt leren.';
 
   @override
   String get libraryForYou => 'Voor jou';
@@ -10061,7 +10077,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'In Ontdek wachten nieuwe kaarten, spellen en boeken.';
 
   @override
-  String get goalsTitle => 'Routes';
+  String get goalsTitle => 'Cursussen';
 
   @override
   String get goalsLine => 'Eén doel per route, stap voor stap.';
@@ -10090,10 +10106,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get goalGoOn => 'Ga verder';
 
   @override
-  String get goalUnlock => 'Ontgrendel alle routes';
+  String get goalUnlock => 'Ontgrendel alle cursussen';
 
   @override
-  String get goalFreeLine => 'Je eerste route is gratis.';
+  String get goalFreeLine => 'Je eerste cursus is gratis.';
 
   @override
   String goalScore(int n, int m) {
@@ -10121,4 +10137,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get goalReached => 'Doel bereikt';
+
+  @override
+  String get goalSaid => 'Je eerste antwoord';
+
+  @override
+  String get goalTry => 'Probeer het';
+
+  @override
+  String get goalLater => 'Een week later';
+
+  @override
+  String get goalLaterLine => 'Om te zien of het is blijven hangen';
+
+  @override
+  String get goalKept => 'Het is blijven hangen.';
 }

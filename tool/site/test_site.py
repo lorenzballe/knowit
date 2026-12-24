@@ -143,7 +143,7 @@ class Languages(unittest.TestCase):
         self.assertIn("edition", en)
         # Its prices are the page's, said the same way.
         table = i18n.table("it")
-        self.assertIn("yearly: '" + table["Try 14 days free, then €29.99/yr"] + "'", script)
+        self.assertIn("yearly: '" + table["Try 14 days free, then €44.99/yr"] + "'", script)
         self.assertIn("right: (acc, gap) => 'Ci hai preso il ' + acc + '% delle volte: ' + gap + ' punti di sicurezza in più del dovuto.'", script)
         self.assertEqual(table["You were right 63% of the time. 7 points overconfident."],
                          "Ci hai preso il 63% delle volte: 7 punti di sicurezza in più del dovuto.")

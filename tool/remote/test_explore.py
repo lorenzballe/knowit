@@ -391,12 +391,16 @@ class ThemesTest(unittest.TestCase):
         # every game (owner, 23 December 2026).
         self.assertEqual(
             {k: v for k, v in live["themes"].items() if not k.startswith("_")},
-            {k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask")},
+            {
+                **{k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask")},
+                "sharpest": {"seeAll": False},
+            },
         )
         games = {"quick-games", "sixty", "how-sure", "unmask"}
         self.assertFalse(games & {s["block"] for s in live["sections"]})
         # One themed row a day, not three (owner, 21 December 2026).
-        self.assertEqual({k: v for k, v in live["rota"].items() if not k.startswith("_")}, {"perDay": 1})
+        self.assertEqual({k: v for k, v in live["rota"].items() if not k.startswith("_")},
+                         {"perDay": 1, "after": "line-of-day"})
         self.assertEqual(live["events"], [])
 
 

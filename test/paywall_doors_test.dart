@@ -327,7 +327,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('billed every month'), findsOneWidget);
-      expect(find.text('Try 14 days free, then €29,99/yr'), findsOneWidget);
+      expect(find.text('Try 14 days free, then €44,99/yr'), findsOneWidget);
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-cancel')),

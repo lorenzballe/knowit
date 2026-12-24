@@ -42,6 +42,8 @@ import '../../../books/sharpen_view.dart';
 import '../../../books/summary_entry.dart';
 import '../../../data/book_areas.dart';
 import '../../../data/founders.dart';
+import '../../../data/learn_for.dart';
+import '../../../data/skills.dart';
 import '../../../data/books.dart';
 import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
@@ -96,16 +98,30 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       subject: host.subject,
     );
     if (books.isEmpty) return null;
+    // The days another row of the page has the books (What founders read):
+    // one row of books a day. A subject's page keeps its own.
+    if (host.subject == null) {
+      if (section.json['givesWay'] case final List days
+          when days.contains(app.today.weekday)) {
+        return null;
+      }
+    }
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
     // The week's book at the head when it is among them (on a subject's
     // page it may not be), the others in a row under it.
     final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
-    // The books of the reader's own areas first (lib/data/book_areas.dart),
-    // the week's turn kept among them.
-    final List<CardBook> rest = favouring([
+    // The books for what the reader wants to learn today first, then those of
+    // their areas (lib/data/book_areas.dart), the week's turn kept.
+    final List<CardBook> turn = favouring([
       for (final CardBook b in books)
         if (b.id != weekly) b,
     ], app.aims);
+    final List<CardBook> rest = {
+      if (host.subject == null)
+        for (final Skill s in skillsOfDay(learnSkillsOf(app), app.today))
+          ...booksForSkill(s, turn).take(3),
+      ...turn,
+    }.toList();
     int readOf(CardBook b) =>
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
     const double width = _BookTile.rowWidth;
@@ -179,7 +195,16 @@ class BooksBlock extends ExploreBlock with SectionLayout {
               // A little over where the reader's type is larger: a title set
               // a step smaller there keeps its lines a fraction taller.
               height:
-                  _BookTile.heightOf(context, rest, width, lines: 2) +
+                  _BookTile.heightOf(
+                    context,
+                    rest,
+                    width,
+                    // At a large text size a long title takes a third line
+                    // however small it is set.
+                    lines: MediaQuery.textScalerOf(context).scale(10) > 13
+                        ? 3
+                        : 2,
+                  ) +
                   (MediaQuery.textScalerOf(context).scale(10) > 10 ? 10 : 0),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
@@ -1095,47 +1120,47 @@ class BookScreen extends StatelessWidget {
                     onTap: () => _openAt(context, next == -1 ? 0 : next),
                   ),
                 ] else ...[
-                const SizedBox(height: 28),
-                Text(
-                  l.bookTheIdeas.toUpperCase(),
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w800,
-                    spacing: 1.3,
-                    color: p.ink.withValues(alpha: 0.5),
-                  ),
-                ),
-                // Under a summary, the cards are the short way in: their
-                // minutes, and the button that plays them.
-                if (summary != null) ...[
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 28),
                   Text(
-                    '${l.bookIdeas(book.cards.length)} · '
-                    '${l.bookMinutes(bookMinutes(book))}',
+                    l.bookTheIdeas.toUpperCase(),
                     style: AppText.body(
-                      size: 13,
-                      weight: FontWeight.w600,
-                      color: p.inkMuted,
+                      size: 12,
+                      weight: FontWeight.w800,
+                      spacing: 1.3,
+                      color: p.ink.withValues(alpha: 0.5),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  SheetTonal(
-                    key: const ValueKey('book-go'),
-                    label: go,
-                    onTap: () => _openAt(context, next == -1 ? 0 : next),
-                  ),
-                  const SizedBox(height: 6),
-                ],
-                const SizedBox(height: 8),
-                for (int i = 0; i < book.cards.length; i++)
-                  NumberedRow(
-                    key: ValueKey('book-idea-$i'),
-                    n: i + 1,
-                    question: book.cards[i].question,
-                    read: read[i],
-                    locked: !whole && i >= kBookFree,
-                    onTap: () => _openAt(context, i),
-                  ),
+                  // Under a summary, the cards are the short way in: their
+                  // minutes, and the button that plays them.
+                  if (summary != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      '${l.bookIdeas(book.cards.length)} · '
+                      '${l.bookMinutes(bookMinutes(book))}',
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SheetTonal(
+                      key: const ValueKey('book-go'),
+                      label: go,
+                      onTap: () => _openAt(context, next == -1 ? 0 : next),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+                  const SizedBox(height: 8),
+                  for (int i = 0; i < book.cards.length; i++)
+                    NumberedRow(
+                      key: ValueKey('book-idea-$i'),
+                      n: i + 1,
+                      question: book.cards[i].question,
+                      read: read[i],
+                      locked: !whole && i >= kBookFree,
+                      onTap: () => _openAt(context, i),
+                    ),
                 ],
                 const SizedBox(height: 18),
                 Text(

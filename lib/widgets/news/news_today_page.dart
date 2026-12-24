@@ -23,16 +23,21 @@ import '../../theme.dart';
 import '../top_edge.dart' show SoftTop;
 import '../ui.dart' show BackCircle;
 import 'news_field.dart';
+import 'news_listen_mark.dart';
 import 'news_parts.dart' show NewsDesk;
 import 'news_story_page.dart';
 import 'news_week_page.dart' show NewsWeekSection;
 import '../../courses/mini_dock.dart' show voiceDockRoom;
 
+/// The player's id for [stories] read one after another.
+String newsAllId(List<Pill> stories) =>
+    'news-${NewsPaper.date}-${stories.length}';
+
 /// Reads [stories] aloud, one after another. Tests replace it.
 void Function(List<Pill> stories) newsListenAll = (List<Pill> stories) {
-  if (stories.isEmpty) return;
+  if (stories.isEmpty || NewsListenMark.toggle(newsAllId(stories))) return;
   VoicePlayer.instance.play(
-    'news-${NewsPaper.date}-${stories.length}',
+    newsAllId(stories),
     stories.map(newsSpoken).join('\n\n'),
     title: stories.first.scene is NewsScene
         ? (stories.first.scene! as NewsScene).headline
@@ -169,8 +174,9 @@ class _ListenButton extends StatelessWidget {
                 width: 28,
                 height: 28,
                 decoration: BoxDecoration(color: p.ink, shape: BoxShape.circle),
-                child: Icon(
-                  Icons.play_arrow_rounded,
+                alignment: Alignment.center,
+                child: NewsListenMark(
+                  id: newsAllId(stories),
                   size: 19,
                   color: p.surface,
                 ),

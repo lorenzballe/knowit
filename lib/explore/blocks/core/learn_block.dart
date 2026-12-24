@@ -21,16 +21,21 @@ import 'package:flutter/material.dart';
 import '../../../courses/course_progress.dart';
 import '../../../courses/courses.dart';
 import '../../../courses/courses_screen.dart';
-import '../../../courses/cover.dart';
+import '../../../courses/course_box.dart';
 import '../../../courses/theme_course.dart';
 import '../../../data/books.dart';
 import '../../../data/learn_for.dart';
+import '../../../data/skill_levels.dart';
+import '../../../data/skills.dart';
+import '../../../goals/goal_progress.dart';
+import '../../../goals/goals.dart';
+import '../../../goals/goals_screens.dart';
+import '../../../models/pill.dart';
 import '../../../data/genre_names.dart';
 import '../../../data/pill_bank.dart';
 import '../../../models/book_summary.dart' show SummaryRef;
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
-import '../../../remote/knobs.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -41,6 +46,7 @@ import '../../explore_block.dart';
 import 'books_block.dart'
     show BookCover, SubjectChips, openBookPage, openLibrary;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
+import 'continue_block.dart' show goalsUnderWay, kContinueCourses;
 import 'layout.dart';
 import 'paths_block.dart';
 
@@ -61,18 +67,12 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     final l = context.l10n;
     CourseProgress.instance.load();
 
-    final List<CardPath> minis = pathsOf(
-      PillBank.live,
-      today: app.today,
+    GoalProgress.instance.load();
+    final List<Object> shelf = courseShelf(
+      app,
       subject: host.subject,
-      limit: section.limit ?? 8,
-      read: app.seenIds,
+      limit: section.limit ?? 12,
     );
-
-    final String? key = host.subject == null
-        ? null
-        : (topicKeyForName(host.subject!) ?? host.subject);
-    final List<Course> courses = key == null ? shelfCourses() : coursesOf(key);
 
     final List<CardBook> allBooks = booksOf(
       PillBank.live,
@@ -96,54 +96,36 @@ class LearnBlock extends ExploreBlock with SectionLayout {
           ).take(10).toList();
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
-    if (minis.isEmpty && courses.isEmpty && books.isEmpty) return null;
+    if (shelf.isEmpty && books.isEmpty) return null;
 
     final List<Widget> rows = [];
     void gap() {
       if (rows.isNotEmpty) rows.add(const SizedBox(height: 26));
     }
 
-    // One shelf of mini-courses and courses together, as a journey: each
-    // mini-course (a free taste) followed by the course that goes on from
-    // it; a mini-course without one alternates with the other courses, so
-    // both kinds show in the first screen width.
-    final List<Object> shelf = learnShelf(minis, courses);
     if (shelf.isNotEmpty) {
+      final Size box = courseBoxSize(context);
       rows.add(
         ListenableBuilder(
           key: const ValueKey('learn-shelf'),
-          listenable: CourseProgress.instance,
+          listenable: Listenable.merge([
+            CourseProgress.instance,
+            GoalProgress.instance,
+          ]),
           builder: (context, _) => LearnRow(
-            height: MiniCourseTile.heightFor(context),
-            gap: 12,
+            height: box.height,
+            gap: 10,
             count: shelf.length,
-            builder: (context, i) {
-              final Object item = shelf[i];
-              if (item is Course) {
-                return LearnCourseCard(
-                  course: item,
-                  onTap: () {
-                    host.note(section, 'course opened', {'course': item.id});
-                    openCourse(context, item);
-                  },
-                );
-              }
-              final CardPath path = item as CardPath;
-              return MiniCourseTile(
-                path: path,
-                read: path.cards
-                    .where((c) => app.seenIds.contains(c.id))
-                    .length,
-                locked: !app.isPlus,
-                onTap: () {
-                  host.note(section, 'mini-course opened', {
-                    'genre': path.genre.id,
-                    'level': path.part,
-                  });
-                  CardPathScreen.open(context, app, path, from: 'learn');
-                },
-              );
-            },
+            builder: (context, i) => SizedBox(
+              width: box.width,
+              child: courseTile(
+                context,
+                app,
+                shelf[i],
+                from: 'learn',
+                note: (event, what) => host.note(section, event, what),
+              ),
+            ),
           ),
         ),
       );
@@ -181,24 +163,15 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
       line: section.subtitle(host.language) ?? l.learnLine,
-      // The way to every course, as the books' row has to the library; none
-      // while there is no course to go to.
-      // Always a way to all of it (owner, 20 December 2026: a Learn of
-      // mini-courses alone had none): the courses where there are any, or
-      // every mini-course on a page of their own.
-      trailing: courses.isEmpty && minis.isEmpty
+      // The way to all of them, on a page of their own.
+      trailing: shelf.isEmpty
           ? null
           : ShelfLink(
               key: const ValueKey('learn-all'),
               label: l.learnSeeAll,
               onTap: () {
-                if (courses.isEmpty || MiniCoursesScreen.kMerged.value == 1) {
-                  host.note(section, 'mini-courses opened', const {});
-                  openMiniCourses(context, app, subject: host.subject);
-                  return;
-                }
-                host.note(section, 'courses opened', const {});
-                openCourses(context, subject: key);
+                host.note(section, 'mini-courses opened', const {});
+                openMiniCourses(context, app, subject: host.subject);
               },
             ),
       child: Column(
@@ -430,214 +403,181 @@ class GlassChip extends StatelessWidget {
   }
 }
 
-/// The words under a cover on a shelf: a line of 13 and one of 11.5, at the
-/// reader's text size, with the bar and the room round them.
-double _footHeight(BuildContext context) {
-  final TextScaler t = MediaQuery.textScalerOf(context);
-  return (10 + 4 + 8 + t.scale(12.5) * 1.3 + 4).ceilToDouble();
-}
-
-/// One mini-course, as a book on a shelf: a drawn cover with its theme on
-/// it and "Mini-course · 10 cards" in its corner; under it, its ten steps,
-/// its level, and whether it leads to a course or is locked.
+/// One theme in ten cards, in the box every course comes in.
 class MiniCourseTile extends StatelessWidget {
   const MiniCourseTile({
     super.key,
     required this.path,
     required this.read,
-    required this.locked,
     required this.onTap,
+    this.lead = false,
   });
 
   final CardPath path;
   final int read;
-  final bool locked;
   final VoidCallback onTap;
-
-  /// Whether a mini-course not paid for carries a lock under its cover
-  /// (1) or not (0). Its first cards are free whoever reads, and a shelf of
-  /// locks reads as a row of shut doors (owner, 21 December 2026): the
-  /// lock stays inside, on the cards it does shut.
-  static const RemoteNumber kCoverLock = RemoteNumber(
-    'learn.coverLock',
-    fallback: 0,
-    min: 0,
-    max: 1,
-  );
-
-  static const double width = 138;
-  static const double aspect = 1.3;
-  static const double coverHeight = width * aspect;
-
-  static double heightFor(BuildContext context) =>
-      coverHeight + _footHeight(context);
+  final bool lead;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final TopicStyle style = kTopics[path.topicKey]!;
-    final bool course = courseForTheme(path.genre.id) != null;
-    final Color tint = p.isDark
-        ? style.color
-        : Color.lerp(style.color, p.ink, 0.35)!;
-    return Semantics(
-      button: true,
-      label: [
-        l.learnMiniKicker,
-        l.themeOf(path.genre),
-        l.learnLevel(path.part),
-        l.learnMiniDuration,
-        if (locked) l.pathFree(kPathFree),
-      ].join(', '),
-      excludeSemantics: true,
-      child: GestureDetector(
-        key: ValueKey('path-${path.genre.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
-          width: width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ShelfCover(
-                spec: miniCourseCover(context, path),
-                width: width,
-                aspect: MiniCourseTile.aspect,
-                label: l.coverMiniLabel(path.cards.length),
-                labelIcon: Icons.bolt_rounded,
-              ),
-              const SizedBox(height: 10),
-              // Ten steps, the read ones filled: the mini-course at a glance.
-              Row(
-                children: [
-                  for (int i = 0; i < path.cards.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 2.5),
-                    Expanded(
-                      child: Container(
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: i < read
-                              ? tint
-                              : p.ink.withValues(
-                                  alpha: locked && i >= kPathFree ? 0.07 : 0.16,
-                                ),
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l.learnLevel(path.part),
-                      key: ValueKey('level-${path.genre.id}'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.body(
-                        size: 12.5,
-                        weight: FontWeight.w700,
-                        height: 1.3,
-                        color: p.inkMuted,
-                      ),
-                    ),
-                  ),
-                  if (course)
-                    Icon(Icons.school_rounded, size: 14, color: p.inkMuted),
-                  if (locked && kCoverLock.value == 1) ...[
-                    const SizedBox(width: 4),
-                    Icon(Icons.lock_rounded, size: 13, color: p.inkMuted),
-                  ],
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+    final String title = l.themeOf(path.genre);
+    return CourseBox(
+      key: ValueKey('path-${path.genre.id}'),
+      title: title,
+      color: style.color,
+      ink: style.ink,
+      lead: lead,
+      shape: 1,
+      object: SubjectObject(subject: style.name, ink: style.ink),
+      foot: path.part > 1
+          ? l.learnLevel(path.part)
+          : l.nCards(path.cards.length),
+      done: read >= path.cards.length,
+      label: [title, l.learnLevel(path.part), l.learnMiniDuration].join(', '),
+      onTap: onTap,
     );
   }
 }
 
-/// One course, as a book on a shelf: its drawn cover with "Course" in the
-/// corner; under it how far, and its lessons and minutes.
+/// One course of lessons, in the same box.
 class LearnCourseCard extends StatelessWidget {
   const LearnCourseCard({super.key, required this.course, required this.onTap});
 
   final Course course;
   final VoidCallback onTap;
 
-  static const double width = MiniCourseTile.width;
-
   @override
   Widget build(BuildContext context) {
-    final Palette p = context.p;
     final l = context.l10n;
     final List<Lesson> all = course.lessons;
     final int done = CourseProgress.instance.doneIn(all.map((x) => x.id));
-    return Semantics(
-      button: true,
+    final Color ink = course.color.computeLuminance() > 0.34
+        ? const Color(0xFF10100C)
+        : Colors.white;
+    return CourseBox(
+      key: ValueKey('course-${course.id}'),
+      title: course.title,
+      color: course.color,
+      ink: ink,
+      shape: 1,
+      object: SubjectObject(subject: course.subject.name, ink: ink),
+      foot: done == 0
+          ? l.bookMinutes(course.minutes)
+          : l.goalScore(done, all.length),
+      done: done == all.length,
       label: [
-        l.coverCourseLabel,
         course.title,
         l.learnCourseDuration(all.length, course.minutes),
       ].join(', '),
-      excludeSemantics: true,
-      child: GestureDetector(
-        key: ValueKey('course-${course.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: SizedBox(
-          width: width,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ShelfCover(
-                spec: CoverSpec.of(
-                  course,
-                  eyebrow: l.subjectName(course.subject.key),
-                ),
-                width: width,
-                aspect: MiniCourseTile.aspect,
-                label: l.coverCourseLabel,
-                labelIcon: Icons.headphones_rounded,
-              ),
-              const SizedBox(height: 10),
-              // How far, once begun; before, the room it will take.
-              if (done == 0)
-                const SizedBox(height: 4)
-              else
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(2),
-                  child: LinearProgressIndicator(
-                    value: done / all.length,
-                    minHeight: 4,
-                    color: p.isDark
-                        ? course.color
-                        : Color.lerp(course.color, p.ink, 0.35),
-                    backgroundColor: p.ink.withValues(alpha: 0.12),
-                  ),
-                ),
-              const SizedBox(height: 8),
-              Text(
-                l.learnCourseDuration(all.length, course.minutes),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppText.body(
-                  size: 12.5,
-                  weight: FontWeight.w700,
-                  height: 1.3,
-                  color: p.inkMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      onTap: onTap,
     );
+  }
+}
+
+/// Every course there is for this reader, in the order they are offered: the
+/// one under way, then those with a goal, then lessons, then the best themes
+/// (kBestThemes), those that train what the reader wants to learn first,
+/// turning weekly; what is finished last. [every] for the page of all of
+/// them, and for a subject's: the other themes too, after the best.
+List<Object> courseShelf(
+  AppState app, {
+  String? subject,
+  bool every = false,
+  int? limit,
+}) {
+  final String? key = subject == null
+      ? null
+      : (topicKeyForName(subject) ?? subject);
+  final List<String> best = kBestThemes;
+  final Set<String> mine = {
+    for (final Skill s in learnSkillsOf(app)) ...s.genres,
+  };
+  int read(CardPath m) =>
+      m.cards.where((Pill c) => app.seenIds.contains(c.id)).length;
+  int rank(CardPath m) => read(m) >= m.cards.length
+      ? 3
+      : !best.contains(m.genre.id)
+      ? 2
+      : mine.contains(m.genre.id)
+      ? 0
+      : 1;
+  final List<CardPath> minis = [
+    for (final CardPath m in pathsOf(
+      PillBank.live,
+      today: app.today,
+      subject: subject,
+      limit: 400,
+      read: app.seenIds,
+    ))
+      if (every || key != null || rank(m) < 2) m,
+  ];
+  final List<GoalPath> goals = goalsFor(topicKey: key);
+  bool reached(GoalPath g) => GoalProgress.instance.of(g.id).reached;
+  // On Explore the course under way stands in Continue, at the top of the
+  // page: here its place goes to something new, and it waits after the best.
+  final bool shelf = key == null && !every;
+  final Set<GoalPath> going = {
+    if (shelf) ...goalsUnderWay().take(kContinueCourses.value),
+  };
+  final List<Object> out = [
+    for (final GoalPath g in goals)
+      if (!reached(g) && !going.contains(g)) g,
+    ...key == null ? kCourses : coursesOf(key),
+    for (int r = 0; r < 3; r++)
+      for (final CardPath m in minis)
+        if (rank(m) == r) m,
+    for (final GoalPath g in going)
+      if (!reached(g)) g,
+    for (final GoalPath g in goals)
+      if (reached(g)) g,
+    for (final CardPath m in minis)
+      if (rank(m) == 3) m,
+  ];
+  return limit == null ? out : out.take(limit).toList();
+}
+
+/// One of [courseShelf], in its box, opening what it is. [from] says where
+/// it was met; [note] is told what was opened.
+Widget courseTile(
+  BuildContext context,
+  AppState app,
+  Object item, {
+  required String from,
+  bool lead = false,
+  void Function(String event, Map<String, Object?> what)? note,
+}) {
+  switch (item) {
+    case final GoalPath g:
+      return GoalTile(
+        key: ValueKey('goal-${g.id}'),
+        goal: g,
+        lead: lead,
+        onTap: () => GoalScreen.open(context, app, g, from: from),
+      );
+    case final Course c:
+      return LearnCourseCard(
+        course: c,
+        onTap: () {
+          note?.call('course opened', {'course': c.id});
+          openCourse(context, c);
+        },
+      );
+    default:
+      final CardPath path = item as CardPath;
+      return MiniCourseTile(
+        path: path,
+        lead: lead,
+        read: path.cards.where((c) => app.seenIds.contains(c.id)).length,
+        onTap: () {
+          note?.call('mini-course opened', {
+            'genre': path.genre.id,
+            'level': path.part,
+          });
+          CardPathScreen.open(context, app, path, from: from);
+        },
+      );
   }
 }
 
@@ -736,22 +676,13 @@ void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
   );
 }
 
+/// Every course on one page: the subjects to narrow it by, the first large,
+/// the others two across.
 class MiniCoursesScreen extends StatefulWidget {
   const MiniCoursesScreen({super.key, required this.app, this.subject});
 
   final AppState app;
   final String? subject;
-
-  /// Whether this page holds the courses too (1), under the subjects' row
-  /// and over the mini-courses, and Learn's "See all" always leads here;
-  /// 0: the mini-courses alone, the courses on their own page (owner, 21
-  /// December 2026: one place for both).
-  static const RemoteNumber kMerged = RemoteNumber(
-    'learn.merged',
-    fallback: 1,
-    min: 0,
-    max: 1,
-  );
 
   @override
   State<MiniCoursesScreen> createState() => _MiniCoursesScreenState();
@@ -763,142 +694,125 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
 
   AppState get app => widget.app;
 
-  Widget _label(BuildContext context, String text) => Padding(
-    padding: const EdgeInsets.only(bottom: 12, top: 4),
-    child: Text(text, style: AppText.display(size: 22, color: context.p.ink)),
-  );
+  static String _topicOf(Object item) => switch (item) {
+    final GoalPath g => g.topicKey,
+    final Course c => c.subject.key,
+    _ => (item as CardPath).topicKey,
+  };
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final Palette p = context.p;
-    final bool merged = MiniCoursesScreen.kMerged.value == 1;
     return Scaffold(
       backgroundColor: p.surface,
       body: ListenableBuilder(
-        listenable: Listenable.merge([app, CourseProgress.instance]),
+        listenable: Listenable.merge([
+          app,
+          CourseProgress.instance,
+          GoalProgress.instance,
+        ]),
         builder: (context, _) {
-          final List<CardPath> every = pathsOf(
-            PillBank.live,
-            today: app.today,
+          final List<Object> every = courseShelf(
+            app,
             subject: widget.subject,
-            limit: 400,
-            read: app.seenIds,
+            every: true,
           );
           // The subjects there is something of, in the app's own order.
-          final List<String> subjects = widget.subject != null || !merged
+          final Set<String> met = {for (final Object i in every) _topicOf(i)};
+          final List<String> subjects = widget.subject != null
               ? const []
               : [
                   for (final MapEntry<String, TopicStyle> t in kTopics.entries)
-                    if (every.any((m) => m.topicKey == t.key) ||
-                        coursesOf(t.key).isNotEmpty)
-                      t.value.name,
+                    if (met.contains(t.key)) t.value.name,
                 ];
           final String? only = subjects.contains(_picked) ? _picked : null;
-          final String? name = widget.subject ?? only;
-          final String? key = name == null
-              ? null
-              : (topicKeyForName(name) ?? name);
-          final List<CardPath> minis = [
-            for (final CardPath m in every)
-              if (only == null || m.topicKey == key) m,
+          final List<Object> items = [
+            for (final Object i in every)
+              if (only == null || kTopics[_topicOf(i)]?.name == only) i,
           ];
-          final List<Course> courses = !merged
-              ? const []
-              : key == null
-              ? kCourses
-              : coursesOf(key);
           return LayoutBuilder(
             builder: (context, box) {
-              const double side = 20, gap = 14;
+              const double side = 20, gap = 10;
+              final double scale =
+                  MediaQuery.textScalerOf(context).scale(10) / 10;
               final int across = box.maxWidth >= 600 ? 4 : 2;
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
-              final double k = width / MiniCourseTile.width;
-              final double height = MiniCourseTile.heightFor(context) * k;
-              final int rows = (minis.length + across - 1) ~/ across;
+              final int rows = (items.length - 1 + across - 1) ~/ across;
               final List<Widget> head = [
+                Text(
+                  l.goalsTitle,
+                  style: AppText.display(
+                    size: 34,
+                    weight: FontWeight.w600,
+                    height: 1.05,
+                    spacing: -1,
+                    color: p.ink,
+                  ),
+                ),
+                const SizedBox(height: 14),
                 if (subjects.length > 1)
                   SubjectChips(
                     subjects: subjects,
                     picked: only,
                     onPick: (s) => setState(() => _picked = s),
                   ),
-                if (courses.isNotEmpty) ...[
-                  _label(context, context.l10n.learnCoursesTitle),
-                  for (final Course c in courses)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: CourseTile(
-                        course: c,
-                        onTap: () => openCourse(context, c),
-                      ),
+                if (items.isNotEmpty)
+                  SizedBox(
+                    height: 250 * scale,
+                    child: courseTile(
+                      context,
+                      app,
+                      items.first,
+                      from: 'learn all',
+                      lead: true,
+                      note: Analytics.capture,
                     ),
-                  const SizedBox(height: 14),
-                  if (minis.isNotEmpty)
-                    _label(context, context.l10n.learnMiniTitle),
-                ],
+                  ),
               ];
               return BackHeaderPage(
                 header: Row(
                   children: [
                     BackCircle(onPressed: () => Navigator.of(context).pop()),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          merged
-                              ? context.l10n.learnTitle
-                              : context.l10n.learnMiniTitle,
-                          style: AppText.body(
-                            size: 17,
-                            weight: FontWeight.w700,
-                            color: p.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 56),
                   ],
                 ),
                 builder: (context, top) => ListView.builder(
                   key: const ValueKey('mini-courses-all'),
                   padding: EdgeInsets.fromLTRB(
                     side,
-                    top + 12,
+                    top + 14,
                     side,
                     MediaQuery.paddingOf(context).bottom + 24,
                   ),
                   itemCount: rows + head.length,
                   itemBuilder: (context, at) {
                     if (at < head.length) return head[at];
-                    final int r = at - head.length;
+                    final int first = (at - head.length) * across + 1;
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 18),
-                      child: Row(
-                        children: [
-                          for (int c = 0; c < across; c++) ...[
-                            if (c > 0) const SizedBox(width: gap),
-                            SizedBox(
-                              width: width,
-                              height: height,
-                              child: r * across + c >= minis.length
-                                  ? null
-                                  : FittedBox(
-                                      alignment: Alignment.topLeft,
-                                      child: SizedBox(
-                                        width: MiniCourseTile.width,
-                                        height: MiniCourseTile.heightFor(
-                                          context,
-                                        ),
-                                        child: _mini(
-                                          context,
-                                          minis[r * across + c],
-                                        ),
+                      padding: const EdgeInsets.only(top: gap),
+                      child: SizedBox(
+                        height: width * 100 / kCourseWide.value * scale,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (int c = 0; c < across; c++) ...[
+                              if (c > 0) const SizedBox(width: gap),
+                              SizedBox(
+                                width: width,
+                                child: first + c >= items.length
+                                    ? null
+                                    : courseTile(
+                                        context,
+                                        app,
+                                        items[first + c],
+                                        from: 'learn all',
+                                        note: Analytics.capture,
                                       ),
-                                    ),
-                            ),
+                              ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     );
                   },
@@ -910,18 +824,4 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
       ),
     );
   }
-
-  Widget _mini(BuildContext context, CardPath path) => MiniCourseTile(
-    path: path,
-    read: path.cards.where((c) => app.seenIds.contains(c.id)).length,
-    locked: !app.isPlus,
-    onTap: () {
-      Analytics.capture('mini-course opened', {
-        'genre': path.genre.id,
-        'level': path.part,
-        'from': 'learn all',
-      });
-      CardPathScreen.open(context, app, path, from: 'learn all');
-    },
-  );
 }

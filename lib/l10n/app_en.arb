@@ -3268,6 +3268,18 @@
  "lovedLine": "What readers kept most, and you have not read yet",
  "forYouShelf": "For you",
  "forYouLine": "What your reading puts first",
+ "cardComing": "Loading",
+ "@cardComing": {
+  "description": "Read aloud by a screen reader where a card's drawing is being fetched."
+ },
+ "cardNoSignal": "No connection",
+ "@cardNoSignal": {
+  "description": "On a card whose drawing cannot be fetched: there is no internet connection."
+ },
+ "cardNoSignalLine": "It appears as soon as you're back online.",
+ "@cardNoSignalLine": {
+  "description": "Under cardNoSignal: the drawing comes on its own once the phone is online again."
+ },
  "exploreOffline": "You are offline. This is Explore as it was last read.",
  "askYourselfCaps": "ASK YOURSELF",
  "themeMyths": "Myths, busted",
@@ -9785,7 +9797,7 @@
  "@libraryTitle": {"description": "Reader's Library (Profile and Explore books): libraryTitle"},
  "libraryBooks": "Books",
  "@libraryBooks": {"description": "Reader's Library (Profile and Explore books): libraryBooks"},
- "libraryMyList": "My list",
+ "libraryMyList": "Saved",
  "@libraryMyList": {"description": "Reader's Library (Profile and Explore books): libraryMyList"},
  "libraryStarted": "Started",
  "@libraryStarted": {"description": "Reader's Library (Profile and Explore books): libraryStarted"},
@@ -9950,7 +9962,7 @@
   "@renewCancelIos": {"description": "One line under the subscribe button on iPhone: the plan renews by itself, and where to cancel (the Settings app)."},
   "@renewCancelAndroid": {"description": "One line under the subscribe button on Android: the plan renews by itself, and where to cancel (Google Play)."},
   "learnForShelf": "To learn: {skill}",
-  "learnForLine": "Cards, books and mini-courses for what you want to learn.",
+  "learnForLine": "Cards for what you want to learn.",
   "libraryForYou": "For you",
   "@learnForShelf": {"description": "Explore: a shelf for one skill the reader picked in What you want to learn (cards, books and mini-courses for it). skill is the skill's name, as skillName gives it.", "placeholders": {"skill": {"type": "String"}}},
   "@learnForLine": {"description": "Explore: the line under a shelf for one skill the reader wants to learn."},
@@ -10208,7 +10220,7 @@
   "@sixthMoreLine": {
     "description": "Under sixthMore: what waits in the Explore tab (named as the tab is)."
   },
-  "goalsTitle": "Paths",
+  "goalsTitle": "Courses",
   "@goalsTitle": {"description": "Paths with a goal: the shelf and page title"},
   "goalsLine": "One goal each, step by step.",
   "@goalsLine": {"description": "Under goalsTitle"},
@@ -10226,9 +10238,9 @@
   "@goalStart": {"description": "Starts a path"},
   "goalGoOn": "Continue",
   "@goalGoOn": {"description": "Goes on with a path"},
-  "goalUnlock": "Unlock every path",
+  "goalUnlock": "Unlock every course",
   "@goalUnlock": {"description": "Opens Astute+ from a path"},
-  "goalFreeLine": "Your first path is free.",
+  "goalFreeLine": "Your first course is free.",
   "@goalFreeLine": {"description": "Under goalUnlock"},
   "goalScore": "{n} of {m}",
   "@goalScore": {"description": "Right answers out of asked", "placeholders": {"n": {"type": "int"}, "m": {"type": "int"}}},
@@ -10245,5 +10257,17 @@
   "goalNext": "Choose the next goal",
   "@goalNext": {"description": "Back to the paths"},
   "goalReached": "Goal reached",
-  "@goalReached": {"description": "On a finished path"}
+  "@goalReached": {"description": "On a finished path"},
+  "goalSaid": "Your first answer",
+  "@goalSaid": {"description": "Over a question the reader answered before a course, now that its answer is shown."},
+  "goalTry": "Try it",
+  "@goalTry": {"description": "Button after a course step's rule: on to a question to use it on."},
+  "goalLater": "A week later",
+  "@goalLater": {"description": "Last row of a course, and a column of its marks: the check a week after it is proven."},
+  "goalLaterLine": "To see if it stayed with you",
+  "@goalLaterLine": {"description": "Under goalLater."},
+  "goalKept": "It stayed with you.",
+  "@goalKept": {"description": "Title when every rule of a course is still known a week later."},
+  "libraryBooks": "{n, plural, =1{1 book} other{{n} books}}",
+  "@libraryBooks": {"description": "Under Library in Profile: how many books are the reader's.", "placeholders": {"n": {"type": "int"}}}
 }

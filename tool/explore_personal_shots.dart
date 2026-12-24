@@ -9,6 +9,7 @@
 //     --dart-define=SHOTS_DIR=/abs/path
 //
 // A camera, not a check: it lives outside test/ so CI never runs it.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -17,6 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/analytics.dart';
+import 'package:astuto/data/news_paper.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/daily_rows.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -33,6 +35,9 @@ import '../test/explore/core_harness.dart';
 const String _dirGiven = String.fromEnvironment('SHOTS_DIR');
 const String _dir = _dirGiven == '' ? 'shots/explore-personal' : _dirGiven;
 const String _lang = String.fromEnvironment('SHOTS_LANG', defaultValue: 'en');
+/// The whole page's height and its pixels a point.
+const int _tall = int.fromEnvironment('SHOTS_TALL', defaultValue: 12000);
+const int _ratio = int.fromEnvironment('SHOTS_RATIO', defaultValue: 1);
 const Size _phone = Size(402, 874);
 const EdgeInsets _insets = EdgeInsets.only(top: 62, bottom: 34);
 
@@ -89,6 +94,15 @@ Future<AppState> _open(
   );
   view.viewPadding = view.padding;
   addTearDown(view.reset);
+  // A morning's paper (tool/news/paper.json, a fixture), so the news stands
+  // on the page as it does on a phone with a signal.
+  final Map<String, Object?> paper = jsonDecode(
+    File('tool/news/paper.json').readAsStringSync(),
+  ) as Map<String, Object?>;
+  // ignore: invalid_use_of_visible_for_testing_member
+  NewsPaper.reset();
+  NewsPaper.clock = () => DateTime.utc(2026, 11, 26, 7, 30);
+  NewsPaper.adopt(paper['date'] as String?, paper['cards']! as List<Object?>);
   final AppState app = await readyApp(prefs, () => day);
   await tester.pumpWidget(
     MaterialApp(
@@ -130,7 +144,7 @@ void main() {
     'none': {},
   };
   final List<DateTime> days = [
-    for (int i = 0; i < 3; i++) DateTime(2026, 12, 16 + i, 9),
+    for (int i = 0; i < 3; i++) DateTime(2026, 12, 21 + i, 9),
   ];
 
   for (final MapEntry<String, Map<String, Object>> reader in readers.entries) {
@@ -138,7 +152,7 @@ void main() {
       final String name = '${reader.key}-day${i + 1}';
       testWidgets('page $name', (tester) async {
         debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-        await _open(tester, reader.value, day, height: 12000, ratio: 1);
+        await _open(tester, reader.value, day, height: _tall.toDouble(), ratio: _ratio.toDouble());
         await _take(tester, '$name-page');
         debugDefaultTargetPlatformOverride = null;
       });

@@ -2939,6 +2939,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get forYouLine => 'あなたの読み方が最初に置くもの';
 
   @override
+  String get cardComing => '読み込み中';
+
+  @override
+  String get cardNoSignal => '接続がありません';
+
+  @override
+  String get cardNoSignalLine => 'オンラインに戻ると表示されます。';
+
+  @override
   String get exploreOffline => 'オフラインです。これは最後に読み込んだ「探す」です。';
 
   @override
@@ -8655,10 +8664,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get libraryTitle => 'ライブラリ';
 
   @override
-  String get libraryBooks => '本';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n冊');
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'マイリスト';
+  String get libraryMyList => '保存済み';
 
   @override
   String get libraryStarted => '読みかけ';
@@ -8999,7 +9011,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get learnForLine => '学びたいことのためのカード、本、ミニコース。';
+  String get learnForLine => '学びたいことのためのカード。';
 
   @override
   String get libraryForYou => 'おすすめ';
@@ -9548,7 +9560,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sixthMoreLine => '「探す」で新しいカード、ゲーム、本が待っています。';
 
   @override
-  String get goalsTitle => 'パス';
+  String get goalsTitle => 'コース';
 
   @override
   String get goalsLine => '目標はひとつ、一歩ずつ。';
@@ -9577,10 +9589,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get goalGoOn => '続ける';
 
   @override
-  String get goalUnlock => 'すべてのパスを解除';
+  String get goalUnlock => 'すべてのコースを解除';
 
   @override
-  String get goalFreeLine => '最初のパスは無料です。';
+  String get goalFreeLine => '最初のコースは無料です。';
 
   @override
   String goalScore(int n, int m) {
@@ -9607,4 +9619,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get goalReached => '目標達成';
+
+  @override
+  String get goalSaid => '最初の答え';
+
+  @override
+  String get goalTry => '試してみる';
+
+  @override
+  String get goalLater => '1週間後';
+
+  @override
+  String get goalLaterLine => '身についたか確かめよう';
+
+  @override
+  String get goalKept => '身についています。';
 }

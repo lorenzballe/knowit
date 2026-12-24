@@ -2,6 +2,9 @@
 // idea, the latest first, each a tap from the card where the reader stopped;
 // locked past what the free plan opens; nothing for a reader who started
 // nothing; and a tile that fits a small phone at a large text size.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -11,6 +14,11 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart' show courseShelf;
+import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/goals/goals.dart';
+import 'package:astuto/goals/goals_screens.dart' show GoalScreen;
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -55,7 +63,74 @@ Future<AppState> _app(WidgetTester? tester, {bool plus = false}) async {
 }
 
 void main() {
-  setUp(PillBank.reset);
+  setUp(() {
+    PillBank.reset();
+    // The document's own courses, whatever the test before left in force.
+    Remote.baseline = RemoteConfig(
+      hash: 'goals',
+      schema: kRemoteSchema,
+      parts: {
+        'goals': jsonDecode(File('remote/goals.json').readAsStringSync()),
+      },
+    );
+    Remote.reset();
+    GoalProgress.instance.resetForTests();
+  });
+
+  tearDown(() {
+    Remote.baseline = null;
+    Remote.reset();
+  });
+
+  test('a course begun comes first, and leaves its place on the shelf to '
+      'something new; reached, it is gone until its check is due', () async {
+    final AppState app = await _app(null, plus: true);
+    final (Genre g, String key, CardPath path) = _theme();
+    await app.notePathOpened(g.id, key, 1);
+    app.seenIds.add(path.cards.first.id);
+    final GoalPath goal = kGoals.first;
+    expect(courseShelf(app).first, goal);
+    void stand(GoalStand s) =>
+        GoalProgress.instance.resetForTests({goal.id: s});
+
+    stand(const GoalStand(first: [0, 0, 0], steps: {0}));
+    List<Started> started = startedOf(app);
+    expect(started.first.goal, goal);
+    expect(started.first.read, 2);
+    expect(started.last.path!.genre.id, g.id);
+    expect(courseShelf(app).first, isNot(goal));
+    expect(courseShelf(app), contains(goal));
+
+    final DateTime now = DateTime.now();
+    stand(GoalStand(first: const [0, 0, 0], provedOn: now));
+    started = startedOf(app);
+    expect(started.any((s) => s.goal != null), isFalse);
+    stand(
+      GoalStand(
+        first: const [0, 0, 0],
+        provedOn: now.subtract(const Duration(days: 30)),
+      ),
+    );
+    expect(startedOf(app).first.goal, goal);
+  });
+
+  testWidgets('a course under way fits, says its next step and opens', (
+    tester,
+  ) async {
+    final AppState app = await _app(tester);
+    GoalProgress.instance.resetForTests({
+      kGoals.first.id: const GoalStand(first: [0, 0, 0], steps: {0}),
+    });
+    for (final double text in [2, 1]) {
+      await pumpSections(tester, CoreHost(app), [_section], text: text);
+      expect(tester.takeException(), isNull);
+    }
+    expect(find.textContaining('Step 2 · '), findsOneWidget);
+    await tester.tap(find.byType(StartedTile));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(GoalScreen), findsOneWidget);
+  });
 
   test('nothing started, nothing to go on with', () async {
     final AppState app = await _app(null);

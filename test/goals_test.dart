@@ -1,17 +1,18 @@
-// Paths with a goal (lib/goals/): the document's own six are read whole; a
-// path walked from the questions before to the before and after; what the
-// free plan opens; and a second try asks other questions.
+// Courses with a goal (lib/goals/): the document's own are read whole; one
+// walked from its first questions to the check a week later; what the free
+// plan opens.
 //
 //   flutter test test/goals_test.dart
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/goals/goal_progress.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart' show courseShelf;
+import 'package:astuto/explore/blocks/core/paths_block.dart' show CardPath;
+import 'package:astuto/goals/goal_run.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/goals/goals_screens.dart';
 import 'package:astuto/l10n/app_localizations.dart';
-import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -51,56 +52,70 @@ void main() {
 
   GoalPath goal(String id) => kGoals.firstWhere((g) => g.id == id);
 
-  test('the document\'s own paths are read whole, each with its picture', () {
+  test('the document\'s own courses are read whole, each with its picture', () {
     final List<Object?> said = _document()['goals']! as List<Object?>;
     expect(kGoals.length, said.length);
     for (final GoalPath g in kGoals) {
-      expect(g.before.length, greaterThanOrEqualTo(3), reason: g.id);
-      expect(g.after.length, greaterThanOrEqualTo(3), reason: g.id);
       expect(g.steps, hasLength(3), reason: g.id);
       expect(g.art, isNotNull, reason: g.id);
+      for (final GoalStep s in g.steps) {
+        expect(s.cards, hasLength(3), reason: g.id);
+        expect(s.prove.length, greaterThanOrEqualTo(2), reason: g.id);
+      }
     }
     expect({for (final g in kGoals) g.color}, hasLength(kGoals.length));
   });
 
-  test('a path this build cannot show is left out, the others stand', () {
-    final Map<String, Object?> doc = _document();
-    ((doc['goals']! as List).first as Map)['before'] = ['no-such-card'];
-    _adopt(doc);
-    expect(kGoals.map((g) => g.id), isNot(contains('prices')));
-    expect(kGoals, isNotEmpty);
+  test('a course this build cannot show whole is left out', () {
+    for (final (String key, Object bad) in <(String, Object)>[
+      ('cards', ['no-such-card']),
+      ('later', {'q': 'x'}),
+      ('prove', <Object>[]),
+    ]) {
+      final Map<String, Object?> doc = _document();
+      (((doc['goals']! as List).first as Map)['steps'] as List).first[key] =
+          bad;
+      _adopt(doc);
+      expect(kGoals.map((g) => g.id), isNot(contains('prices')), reason: key);
+    }
     _adopt({'goals': 'nonsense'});
     expect(kGoals, isEmpty);
   });
 
-  test('reached: every new question right, or more than before', () {
-    GoalStand s(int b, int a) =>
-        GoalStand(before: b, beforeOf: 3, after: a, afterOf: 3);
-    expect(s(1, 2).reached, isTrue);
-    expect(s(3, 3).reached, isTrue);
-    expect(s(2, 2).reached, isFalse);
-    expect(s(2, 1).reached, isFalse);
+  test('the first course is free whole, the next asks for Astute+', () async {
+    final AppState app = await readyApp();
+    expect(goalOpen(app, goal('prices')), isTrue);
+    GoalProgress.instance.resetForTests(const {
+      'another': GoalStand(first: [0, 0, 0]),
+      'prices': GoalStand(first: [0, 0, 0]),
+    });
+    expect(goalOpen(app, goal('prices')), isFalse);
+    GoalProgress.instance.resetForTests(const {
+      'prices': GoalStand(first: [0, 0, 0]),
+    });
+    expect(goalOpen(app, goal('prices')), isTrue);
   });
 
-  test('the first path is free whole, the next asks for Astute+; a second '
-      'try asks the questions not met', () async {
+  test('one shelf: with a goal first, then the best themes; the page of all '
+      'has every theme, each once', () async {
     final AppState app = await readyApp();
-    expect(goalOpen(app, goal('sky')), isTrue);
-    await GoalProgress.instance.put(
-      'prices',
-      const GoalStand(before: 1, beforeOf: 3),
+    final List<Object> shelf = courseShelf(app);
+    expect(shelf.first, goal('prices'));
+    final Set<String> best = kBestThemes.toSet();
+    final Iterable<CardPath> themes = shelf.whereType<CardPath>();
+    expect(themes, hasLength(best.length));
+    expect(themes.map((t) => t.genre.id).toSet(), best);
+    final List<Object> every = courseShelf(app, every: true);
+    expect(every.toSet(), hasLength(every.length));
+    expect(every.length, greaterThan(shelf.length));
+    expect(
+      every
+          .whereType<CardPath>()
+          .take(best.length)
+          .map((t) => t.genre.id)
+          .toSet(),
+      best,
     );
-    expect(goalOpen(app, goal('prices')), isTrue);
-    expect(goalOpen(app, goal('sky')), isFalse);
-    final GoalPath g = goal('prices');
-    final List<Pill> first = asksFrom(g.after, const GoalStand(), app);
-    final List<Pill> again = asksFrom(
-      g.after,
-      GoalStand(met: {for (final Pill p in first) p.id}),
-      app,
-    );
-    expect(first, hasLength(3));
-    expect(again.take(2).toSet().intersection(first.toSet()), isEmpty);
   });
 
   Future<AppState> open(WidgetTester tester, String id) async {
@@ -130,93 +145,125 @@ void main() {
     await _wait(tester);
   }
 
-  Future<void> answer(WidgetTester tester, Pill p, {required bool right}) async {
-    final PickOne c = p.challenge as PickOne;
-    final int at = right ? c.correct : (c.correct + 1) % c.options.length;
-    await tester.tap(find.text(c.options[at]).last);
+  Future<void> tap(WidgetTester tester, String key) async {
+    final Finder f = find.byKey(ValueKey(key));
+    await tester.ensureVisible(f);
+    await tester.tap(f);
     await _wait(tester);
-    if (find.text('80%').evaluate().isNotEmpty) {
-      await tester.tap(find.text('80%').last);
-      await _wait(tester);
-    }
-    await throwCard(tester);
   }
 
-  testWidgets('walked whole: one right before, three steps, three right '
-      'after, and the page that shows both', (tester) async {
-    final AppState app = await open(tester, 'prices');
+  /// Answers [ask], right or not, and goes on where it is judged.
+  Future<void> answer(
+    WidgetTester tester,
+    GoalAsk ask, {
+    bool right = true,
+    bool judged = true,
+  }) async {
+    await tap(
+      tester,
+      'ask-${right ? ask.answer : (ask.answer + 1) % ask.options.length}',
+    );
+    if (!judged) return;
+    expect(find.byKey(const ValueKey('ask-why')), findsOneWidget);
+    await tap(tester, 'goal-next');
+  }
+
+  Future<void> step(WidgetTester tester, GoalStep s) async {
+    await tap(tester, 'goal-go');
+    // The answer given before starting, now judged.
+    expect(find.text('Your first answer'), findsOneWidget);
+    await tap(tester, 'goal-next');
+    for (int i = 0; i < s.cards.length; i++) {
+      await throwCard(tester);
+    }
+    expect(find.byType(GoalRulePage), findsOneWidget);
+    await tap(tester, 'goal-next');
+    await answer(tester, s.practice);
+  }
+
+  testWidgets('walked whole: what was missed is gone over again and asked in '
+      'another case, then once more a week later', (tester) async {
+    await open(tester, 'prices');
     final GoalPath g = goal('prices');
-    Future<void> go() async {
-      await tester.tap(find.byKey(const ValueKey('goal-go')));
-      await _wait(tester);
-    }
+    GoalStand stand() => GoalProgress.instance.of('prices');
 
-    await go();
-    final List<Pill> before = g.before.take(3).toList();
-    for (final (int i, Pill p) in before.indexed) {
-      await answer(tester, p, right: i == 0);
+    await tap(tester, 'goal-go');
+    for (final (int i, GoalStep s) in g.steps.indexed) {
+      await answer(tester, s.open, right: i == 0, judged: false);
     }
-    expect(GoalProgress.instance.of('prices').before, 1);
+    expect(firstRight(g), {0});
     expect(find.text('1 of 3'), findsOneWidget);
-    expect(app.answerFor(before.first.id), isNotNull);
 
-    for (int s = 0; s < 3; s++) {
-      await go();
-      for (int i = 0; i < g.steps[s].cards.length; i++) {
-        await throwCard(tester);
-      }
-      expect(GoalProgress.instance.of('prices').steps, contains(s));
+    for (final GoalStep s in g.steps) {
+      await step(tester, s);
     }
+    expect(stand().steps, {0, 1, 2});
 
-    await go();
-    for (final Pill p in g.after.take(3)) {
-      await answer(tester, p, right: true);
+    await tap(tester, 'goal-go');
+    for (final (int i, GoalStep s) in g.steps.indexed) {
+      await answer(tester, s.prove.first, right: i != 1);
     }
     expect(find.byType(GoalDoneScreen), findsOneWidget);
+    expect(find.text('Not there yet.'), findsOneWidget);
+    expect(stand().reached, isFalse);
+    expect(stand().steps, {0, 2});
+    await tap(tester, 'goal-done-go');
+
+    await step(tester, g.steps[1]);
+    await tap(tester, 'goal-go');
+    await answer(tester, g.steps[1].prove[1]);
     expect(find.text('You see through prices now.'), findsOneWidget);
-    expect(find.text('1 of 3'), findsOneWidget);
-    expect(find.text('3 of 3'), findsOneWidget);
+    expect(stand().reached, isTrue);
+
+    expect(laterOn(g)!.isAfter(DateTime.now()), isTrue);
+    GoalProgress.instance.resetForTests({
+      'prices': stand().copyWith(
+        provedOn: DateTime.now().subtract(const Duration(days: 8)),
+      ),
+    });
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, 'prices');
+    await tap(tester, 'goal-go');
+    for (final GoalStep s in g.steps) {
+      await answer(tester, s.later);
+    }
+    expect(find.text('It stayed with you.'), findsOneWidget);
+    expect(laterOn(g), isNull);
     expect(tester.takeException(), isNull);
   });
 
   testWidgets('left half way, the questions count for nothing', (tester) async {
     await open(tester, 'prices');
-    await tester.tap(find.byKey(const ValueKey('goal-go')));
-    await _wait(tester);
-    await answer(tester, goal('prices').before.first, right: true);
-    await tester.binding.handlePopRoute();
-    await _wait(tester);
+    await tap(tester, 'goal-go');
+    await answer(tester, goal('prices').steps.first.open, judged: false);
+    await tap(tester, 'goal-close');
     expect(GoalProgress.instance.of('prices').begun, isFalse);
   });
 
-  testWidgets('a second path stops at the plans after its questions', (
+  testWidgets('a second course stops at the plans after its questions', (
     tester,
   ) async {
     GoalProgress.instance.resetForTests(const {
-      'prices': GoalStand(before: 1, beforeOf: 3),
-      'sky': GoalStand(before: 1, beforeOf: 3),
+      'another': GoalStand(first: [0, 0, 0]),
+      'prices': GoalStand(first: [0, 0, 0]),
     });
-    await open(tester, 'sky');
-    expect(find.text('Unlock every path'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('goal-go')));
-    await _wait(tester);
+    await open(tester, 'prices');
+    await tap(tester, 'goal-go');
     expect(find.byType(PaywallScreen), findsOneWidget);
   });
 
-  test('kept on the phone, and read back', () async {
-    await readyApp();
-    const GoalStand s = GoalStand(
-      before: 1,
-      beforeOf: 3,
-      steps: {0, 1},
-      met: {'a'},
+  test('kept on the phone, and read back', () {
+    final GoalStand s = GoalStand(
+      first: const [1, 0, 2],
+      steps: const {0, 1},
+      proven: const {0},
+      tries: 2,
+      provedOn: DateTime(2026, 12, 23),
+      kept: const {1},
     );
     final GoalStand back = GoalStand.fromJson(
       jsonDecode(jsonEncode(s.toJson())) as Map<String, dynamic>,
     );
-    expect(back.before, 1);
-    expect(back.steps, {0, 1});
-    expect(back.met, {'a'});
-    expect(PillBank.live, isNotEmpty);
+    expect(back.toJson(), s.toJson());
   });
 }

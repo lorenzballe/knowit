@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/theme_course.dart';
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/blocks/core/learn_block.dart'
+    show LearnCourseCard;
 import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/explore/catalogue.dart';
 import 'package:astuto/explore/explore_block.dart';
@@ -21,8 +23,9 @@ import 'core_harness.dart';
 
 void main() {
   learnCompat();
-  testWidgets('Learn shows mini-courses, courses and books, each with its '
-      'time, and mini-courses carry their level', (tester) async {
+  testWidgets('Learn shows every kind of course on one shelf, and the books', (
+    tester,
+  ) async {
     final AppState app = await readyApp();
     await pumpSections(tester, CoreHost(app), [
       ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
@@ -32,8 +35,7 @@ void main() {
     // Mini-courses and courses share one shelf, with no head of their own.
     expect(find.text('Mini-courses'), findsNothing);
     expect(find.byKey(const ValueKey('learn-shelf')), findsOneWidget);
-    expect(find.textContaining('Level '), findsWidgets);
-    expect(find.textContaining('lessons'), findsWidgets);
+    expect(find.byType(LearnCourseCard), findsWidgets);
   });
 
   testWidgets('with no course published, Learn shows mini-courses and books '
@@ -47,7 +49,7 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Learn'), findsOneWidget);
     expect(find.byKey(const ValueKey('learn-shelf')), findsOneWidget);
-    expect(find.textContaining('Level '), findsWidgets);
+    expect(find.text('10 cards'), findsWidgets);
     expect(
       find.byWidgetPredicate(
         (w) =>

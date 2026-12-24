@@ -3078,6 +3078,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get forYouLine => 'Ce que ta lecture met en premier';
 
   @override
+  String get cardComing => 'Chargement';
+
+  @override
+  String get cardNoSignal => 'Pas de connexion';
+
+  @override
+  String get cardNoSignalLine =>
+      'Elle s\'affiche dès que tu es de nouveau en ligne.';
+
+  @override
   String get exploreOffline =>
       'Tu es hors ligne. Voici Explorer tel qu\'il a été lu la dernière fois.';
 
@@ -9182,10 +9192,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryTitle => 'Bibliothèque';
 
   @override
-  String get libraryBooks => 'Livres';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n livres',
+      one: '1 livre',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'Ma liste';
+  String get libraryMyList => 'Enregistrés';
 
   @override
   String get libraryStarted => 'Commencés';
@@ -9545,8 +9563,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Des cartes, des livres et des mini-cours pour ce que tu veux apprendre.';
+  String get learnForLine => 'Des cartes pour ce que tu veux apprendre.';
 
   @override
   String get libraryForYou => 'Pour toi';
@@ -10107,7 +10124,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'De nouvelles cartes, des jeux et des livres t’attendent dans Explorer.';
 
   @override
-  String get goalsTitle => 'Parcours';
+  String get goalsTitle => 'Cours';
 
   @override
   String get goalsLine => 'Un objectif chacun, pas à pas.';
@@ -10136,10 +10153,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get goalGoOn => 'Continuer';
 
   @override
-  String get goalUnlock => 'Débloquer tous les parcours';
+  String get goalUnlock => 'Débloquer tous les cours';
 
   @override
-  String get goalFreeLine => 'Ton premier parcours est gratuit.';
+  String get goalFreeLine => 'Ton premier cours est gratuit.';
 
   @override
   String goalScore(int n, int m) {
@@ -10167,4 +10184,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goalReached => 'Objectif atteint';
+
+  @override
+  String get goalSaid => 'Ta première réponse';
+
+  @override
+  String get goalTry => 'Essaie';
+
+  @override
+  String get goalLater => 'Une semaine plus tard';
+
+  @override
+  String get goalLaterLine => 'Pour voir si c’est resté';
+
+  @override
+  String get goalKept => 'C’est resté.';
 }

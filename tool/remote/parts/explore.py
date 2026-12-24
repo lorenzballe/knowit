@@ -320,8 +320,10 @@ def check_themes(themes, rota) -> list[str]:
             problems.append("rota: is not an object")
         else:
             for k in rota:
-                if k not in ("order", "perDay") and not k.startswith("_"):
-                    problems.append(f"rota: `{k}` is not read (order, perDay)")
+                if k not in ("order", "perDay", "after") and not k.startswith("_"):
+                    problems.append(f"rota: `{k}` is not read (order, perDay, after)")
+            if "after" in rota and not isinstance(rota["after"], str):
+                problems.append("rota: `after` is the id of the section the day's rows come after")
             order = rota.get("order")
             if order is not None:
                 if not isinstance(order, list) or not order:

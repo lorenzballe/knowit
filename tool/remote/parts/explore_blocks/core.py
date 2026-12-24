@@ -149,11 +149,13 @@ def shelf(*own: str, words: bool = True, source: bool = False, sized: bool = Fal
     section's, and it deals its own cards — unless it takes a `source`
     (the themed rows), which picks them. A shelf the engine sizes takes a
     `size`: s, m (the size it always had) or l."""
-    allowed = set(own) | (WORDS if words else set()) | ({"source"} if source else set()) | ({"size"} if sized else set())
+    allowed = set(own) | (WORDS if words else set()) | ({"source"} if source else set()) | ({"size"} if sized else set()) | {"seeAll"}
 
     def check(section: dict) -> list[str]:
         # A `source` it does not read is said below, in words of its own.
         problems = _fields(section, allowed | {"source"})
+        if not isinstance(section.get("seeAll", True), bool):
+            problems.append("`seeAll` is true or false: whether See all stands at the end of its name")
         if "source" in section and not source:
             problems.append("deals its own cards and reads no `source`: use a carousel, grid or list for cards of your choosing")
         if sized:
@@ -166,6 +168,14 @@ def shelf(*own: str, words: bool = True, source: bool = False, sized: bool = Fal
 def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict], list[str]]:
     """A themed row: its words, its size, and the cards a `source` picks."""
     return shelf(*own, words=words, source=source, sized=True)
+
+
+def books(section: dict) -> list[str]:
+    problems = shelf("library", "givesWay")(section)
+    days = section.get("givesWay", [])
+    if not isinstance(days, list) or any(type(d) is not int or not 1 <= d <= 7 for d in days):
+        problems.append("`givesWay` is a list of weekdays, 1 (Monday) to 7")
+    return problems
 
 
 def event(section: dict) -> list[str]:
@@ -487,7 +497,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "learn": shelf("limit", "books"),
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
-    "books": shelf("library"),
+    # `givesWay`: weekdays (1, Monday, to 7) on which another row of the page
+    # has the books (What founders read); a subject's page keeps its own.
+    "books": books,
     # What founders read: the people who built the companies everyone
     # knows, each opening the books they recommended in public
     # (lib/data/founders.dart); on a subject's page, that subject's books
@@ -524,8 +536,6 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "learn-for": shelf("skill", "index"),
     # Every skill in one row, the reader's first, each to its own page.
     "skills": shelf(),
-    # Paths with a goal (remote/goals.json): the one begun first.
-    "goals": shelf("limit"),
     # Cards that are short films (lib/data/video_cards.dart), opened to the
     # whole screen and played with a second tap: they are its own.
     "video-cards": shelf(),

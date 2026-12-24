@@ -27,9 +27,7 @@ class CoursesBlock extends ExploreBlock with SectionLayout {
     CourseProgress.instance.load();
     final String? page = host.subject;
     final String? key = page == null ? null : (topicKeyForName(page) ?? page);
-    final List<Course> shown = key == null
-        ? shelfCourses()
-        : coursesOf(key);
+    final List<Course> shown = key == null ? shelfCourses() : coursesOf(key);
     if (shown.isEmpty) return null;
     return SectionFrame(
       title: section.title(host.language) ?? 'Courses',

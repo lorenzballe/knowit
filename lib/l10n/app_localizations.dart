@@ -4269,6 +4269,24 @@ abstract class AppLocalizations {
   /// **'What your reading puts first'**
   String get forYouLine;
 
+  /// Read aloud by a screen reader where a card's drawing is being fetched.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get cardComing;
+
+  /// On a card whose drawing cannot be fetched: there is no internet connection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get cardNoSignal;
+
+  /// Under cardNoSignal: the drawing comes on its own once the phone is online again.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears as soon as you\'re back online.'**
+  String get cardNoSignalLine;
+
   /// No description provided for @exploreOffline.
   ///
   /// In en, this message translates to:
@@ -12681,16 +12699,16 @@ abstract class AppLocalizations {
   /// **'Library'**
   String get libraryTitle;
 
-  /// Reader's Library (Profile and Explore books): libraryBooks
+  /// Under Library in Profile: how many books are the reader's.
   ///
   /// In en, this message translates to:
-  /// **'Books'**
-  String get libraryBooks;
+  /// **'{n, plural, =1{1 book} other{{n} books}}'**
+  String libraryBooks(int n);
 
   /// Reader's Library (Profile and Explore books): libraryMyList
   ///
   /// In en, this message translates to:
-  /// **'My list'**
+  /// **'Saved'**
   String get libraryMyList;
 
   /// Reader's Library (Profile and Explore books): libraryStarted
@@ -13188,7 +13206,7 @@ abstract class AppLocalizations {
   /// Explore: the line under a shelf for one skill the reader wants to learn.
   ///
   /// In en, this message translates to:
-  /// **'Cards, books and mini-courses for what you want to learn.'**
+  /// **'Cards for what you want to learn.'**
   String get learnForLine;
 
   /// The books' library: the chip that narrows the shelf to the books recommended for the reader's own areas. Short.
@@ -13950,7 +13968,7 @@ abstract class AppLocalizations {
   /// Paths with a goal: the shelf and page title
   ///
   /// In en, this message translates to:
-  /// **'Paths'**
+  /// **'Courses'**
   String get goalsTitle;
 
   /// Under goalsTitle
@@ -14004,13 +14022,13 @@ abstract class AppLocalizations {
   /// Opens Astute+ from a path
   ///
   /// In en, this message translates to:
-  /// **'Unlock every path'**
+  /// **'Unlock every course'**
   String get goalUnlock;
 
   /// Under goalUnlock
   ///
   /// In en, this message translates to:
-  /// **'Your first path is free.'**
+  /// **'Your first course is free.'**
   String get goalFreeLine;
 
   /// Right answers out of asked
@@ -14060,6 +14078,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Goal reached'**
   String get goalReached;
+
+  /// Over a question the reader answered before a course, now that its answer is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first answer'**
+  String get goalSaid;
+
+  /// Button after a course step's rule: on to a question to use it on.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get goalTry;
+
+  /// Last row of a course, and a column of its marks: the check a week after it is proven.
+  ///
+  /// In en, this message translates to:
+  /// **'A week later'**
+  String get goalLater;
+
+  /// Under goalLater.
+  ///
+  /// In en, this message translates to:
+  /// **'To see if it stayed with you'**
+  String get goalLaterLine;
+
+  /// Title when every rule of a course is still known a week later.
+  ///
+  /// In en, this message translates to:
+  /// **'It stayed with you.'**
+  String get goalKept;
 }
 
 class _AppLocalizationsDelegate

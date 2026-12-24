@@ -48,7 +48,7 @@ import '../widgets/top_edge.dart' show UnderStatusBar;
 import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'saved_screen.dart';
-import 'reader_library_screen.dart' show openReaderLibrary;
+import 'reader_library_screen.dart' show libraryBooks, openReaderLibrary;
 import 'how_screen.dart';
 import 'paywall_screen.dart';
 import '../widgets/learn_looks.dart';
@@ -247,6 +247,20 @@ class ProfileScreen extends StatelessWidget {
       ProfileLayout.title(id, Localizations.localeOf(context).languageCode) ??
       built;
 
+  /// The head the server gives section [id], or the room it would take.
+  List<Widget> _head(BuildContext context, String id, {required double top}) {
+    final String? words = ProfileLayout.title(
+      id,
+      Localizations.localeOf(context).languageCode,
+    );
+    return [
+      if (words == null)
+        SizedBox(height: top)
+      else
+        ProfileHeader(words, top: 26, bottom: 12),
+    ];
+  }
+
   /// Whether the server put another section above the record, which then
   /// takes the room above it that every other section has.
   bool get _topMoved {
@@ -328,11 +342,9 @@ class ProfileScreen extends StatelessWidget {
                 // behind it before it is opened — how many cards, how far back,
                 // which city, which plan — where a list of bare labels made each
                 // one a door to try.
-                ProfileHeader(
-                  _title(context, 'library', context.l10n.libraryTitle),
-                  top: 30,
-                  bottom: 12,
-                ),
+                // Each row says its own name: no head over them unless the
+                // server gives one (owner, 23 December 2026).
+                ..._head(context, 'library', top: 30),
                 // The reader's library: the books on their list, begun and read
                 // whole, and the two card shelves, each with how many it holds.
                 // A tile like the two shelves under it, not a row of the
@@ -342,9 +354,8 @@ class ProfileScreen extends StatelessWidget {
                   key: const ValueKey('profile-library'),
                   mark: ProfileMarks.book,
                   title: context.l10n.libraryTitle,
-                  hint: context.l10n.libraryProfileValue(
-                    app.bookListIds.length,
-                  ),
+                  hint: context.l10n.libraryEmptyMyList,
+                  books: libraryBooks(app),
                   // Amber, the lamp a book is read by.
                   tint: kSpectrum[17],
                   ids: const [],
@@ -359,11 +370,7 @@ class ProfileScreen extends StatelessWidget {
             (
               'cards',
               <Widget>[
-                ProfileHeader(
-                  _title(context, 'cards', context.l10n.yourCards),
-                  top: 26,
-                  bottom: 12,
-                ),
+                ..._head(context, 'cards', top: 10),
                 // Your own shelf, which is a thing you own and not a place to go
                 // looking — so it lives here, with the rest of what is yours,
                 // rather than taking one of three tabs. Shown as a hand of its own

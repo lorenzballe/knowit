@@ -6,6 +6,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/continue_block.dart'
+    show kContinueCourses;
+import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
@@ -13,7 +16,8 @@ import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/widgets/subject_icon.dart' show CardMark;
 import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
-import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark;
+import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark, kShelfMarkSize, kSkillShelfWhole;
+import 'package:astuto/widgets/why_sheet.dart' show kWhyThumb;
 import 'package:astuto/screens/purchase_success_screen.dart'
     show kSuccessConfetti, kSuccessPace;
 import 'package:astuto/explore/blocks/core/books_block.dart' show kOneList, kWholeRows;
@@ -26,8 +30,7 @@ import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
-import 'package:astuto/explore/blocks/core/learn_block.dart'
-    show MiniCourseTile, MiniCoursesScreen;
+import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -35,6 +38,7 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/remote/knobs.dart';
+import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/pill_list_screen.dart';
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
@@ -94,6 +98,8 @@ final List<Object> _declared = [
   kVividChallenges,
   CardMark.kSecondMark,
   kShelfMark,
+  kShelfMarkSize,
+  kWhyThumb,
   MagicCard.kPictureMost,
   kSuccessPace,
   kSuccessConfetti,
@@ -130,8 +136,15 @@ final List<Object> _declared = [
   SkillScreen.kAtCards,
   CardPathScreen.kStep,
   kGoalsFree,
-  kGoalsAsks,
-  kGoalsTall,
+  kGoalsLater,
+  kCourseTall,
+  kCourseWide,
+  kCourseObject,
+  WebCardPage.retryEvery,
+  WebCardPage.waits,
+  kContinueCourses,
+  AppState.pagesDaysAhead,
+  kSkillShelfWhole,
   TodayDoneView.kWordsAlign,
   TodayDoneView.kWordsMargin,
   TodayDoneView.kWordsAnswer,
@@ -142,8 +155,6 @@ final List<Object> _declared = [
   TodayDoneView.kWordsFront,
   TodayDoneView.kWordsAnswerMost,
   TodayDoneView.kWordsShort,
-  MiniCourseTile.kCoverLock,
-  MiniCoursesScreen.kMerged,
   LibraryScreen.kCoverLock,
   LibraryScreen.kGrouped,
   InsideBlock.kCount,
@@ -231,6 +242,7 @@ final List<Object> _declared = [
   kWholeRows,
   MagicCard.kRim,
   WeekGoalKnobs.nudge,
+  FiveInline.fold,
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,
   WeekGoalKnobs.nudgeHour,

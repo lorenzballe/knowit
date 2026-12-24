@@ -2936,6 +2936,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get forYouLine => '你的阅读最先带来的内容';
 
   @override
+  String get cardComing => '加载中';
+
+  @override
+  String get cardNoSignal => '无网络连接';
+
+  @override
+  String get cardNoSignalLine => '恢复联网后会立即显示。';
+
+  @override
   String get exploreOffline => '你已离线。这是上次读取的\"探索\"页面。';
 
   @override
@@ -8646,10 +8655,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get libraryTitle => '书库';
 
   @override
-  String get libraryBooks => '书籍';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 本书',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => '我的书单';
+  String get libraryMyList => '已保存';
 
   @override
   String get libraryStarted => '已开始';
@@ -8988,7 +9004,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get learnForLine => '为你想学的内容准备的卡片、书和微课程。';
+  String get learnForLine => '为你想学的内容准备的卡片。';
 
   @override
   String get libraryForYou => '为你推荐';
@@ -9537,7 +9553,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
 
   @override
-  String get goalsTitle => '路径';
+  String get goalsTitle => '课程';
 
   @override
   String get goalsLine => '每条一个目标，一步一步来。';
@@ -9566,10 +9582,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goalGoOn => '继续';
 
   @override
-  String get goalUnlock => '解锁所有路径';
+  String get goalUnlock => '解锁所有课程';
 
   @override
-  String get goalFreeLine => '第一条路径免费。';
+  String get goalFreeLine => '第一门课程免费。';
 
   @override
   String goalScore(int n, int m) {
@@ -9596,4 +9612,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalReached => '目标达成';
+
+  @override
+  String get goalSaid => '你最初的答案';
+
+  @override
+  String get goalTry => '试一试';
+
+  @override
+  String get goalLater => '一周之后';
+
+  @override
+  String get goalLaterLine => '看看你还记得多少';
+
+  @override
+  String get goalKept => '你记住了。';
 }

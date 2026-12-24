@@ -119,6 +119,22 @@ class CardPages {
     }
   }
 
+  /// Puts the pages of [cards] on the phone, one after the other, those it
+  /// has already left alone, so the days ahead open whole on a plane. Stops
+  /// at the first that cannot be had: there is no signal, and the next time
+  /// goes on from there. Never throws.
+  Future<void> keep(Iterable<Pill> cards) async {
+    for (final Pill p in cards) {
+      final WebFace? face = p.web;
+      if (face == null || !p.hasPage || await kept(face)) continue;
+      try {
+        await html(face);
+      } catch (_) {
+        return;
+      }
+    }
+  }
+
   /// Forgets what is held in memory. The pages kept on the phone stay.
   @visibleForTesting
   void forget() => _held.clear();

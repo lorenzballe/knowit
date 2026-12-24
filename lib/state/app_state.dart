@@ -3157,6 +3157,34 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// How many days after today have their cards' drawings put on the phone
+  /// before they come (`pages.daysAhead`), so a day opened with no signal
+  /// is drawn like any other.
+  static const RemoteNumber pagesDaysAhead = RemoteNumber(
+    'pages.daysAhead',
+    fallback: 3,
+    min: 0,
+    max: 7,
+  );
+
+  bool _keepingPages = false;
+
+  /// Puts on the phone the drawings of today's cards and of the days after
+  /// it, as far as today can tell what they will deal.
+  Future<void> keepPagesAhead() async {
+    if (!ready || _keepingPages) return;
+    _keepingPages = true;
+    try {
+      await CardPages.instance.keep([
+        ...todaysDeck,
+        for (int i = 1; i <= pagesDaysAhead.value; i++)
+          ...i == 1 ? tomorrowsDeck : _deckAhead(dayShift(today, i)),
+      ]);
+    } finally {
+      _keepingPages = false;
+    }
+  }
+
   /// True when tomorrow is the morning after a full week kept, and so has
   /// three cards of the reader's own instead of two. Astute+ has five every
   /// day, so there it is nothing to say.

@@ -3074,6 +3074,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get forYouLine => 'Quello che la tua lettura mette al primo posto';
 
   @override
+  String get cardComing => 'In caricamento';
+
+  @override
+  String get cardNoSignal => 'Nessuna connessione';
+
+  @override
+  String get cardNoSignalLine => 'Appare appena torni online.';
+
+  @override
   String get exploreOffline =>
       'Sei offline. Questa è Esplora come l’hai letta l’ultima volta.';
 
@@ -9138,10 +9147,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get libraryTitle => 'Libreria';
 
   @override
-  String get libraryBooks => 'Libri';
+  String libraryBooks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n libri',
+      one: '1 libro',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get libraryMyList => 'La mia lista';
+  String get libraryMyList => 'Salvati';
 
   @override
   String get libraryStarted => 'Iniziati';
@@ -9497,8 +9514,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get learnForLine =>
-      'Carte, libri e mini-corsi per ciò che vuoi imparare.';
+  String get learnForLine => 'Carte per ciò che vuoi imparare.';
 
   @override
   String get libraryForYou => 'Per te';
@@ -10057,7 +10073,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'In Esplora ti aspettano nuove carte, giochi e libri.';
 
   @override
-  String get goalsTitle => 'Percorsi';
+  String get goalsTitle => 'Corsi';
 
   @override
   String get goalsLine => 'Un obiettivo ciascuno, un passo alla volta.';
@@ -10086,10 +10102,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goalGoOn => 'Continua';
 
   @override
-  String get goalUnlock => 'Sblocca tutti i percorsi';
+  String get goalUnlock => 'Sblocca tutti i corsi';
 
   @override
-  String get goalFreeLine => 'Il primo percorso è gratis.';
+  String get goalFreeLine => 'Il primo corso è gratis.';
 
   @override
   String goalScore(int n, int m) {
@@ -10116,4 +10132,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goalReached => 'Obiettivo raggiunto';
+
+  @override
+  String get goalSaid => 'La tua prima risposta';
+
+  @override
+  String get goalTry => 'Provala';
+
+  @override
+  String get goalLater => 'Una settimana dopo';
+
+  @override
+  String get goalLaterLine => 'Per vedere se ti è rimasto';
+
+  @override
+  String get goalKept => 'Ti è rimasto.';
 }

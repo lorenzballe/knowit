@@ -31,6 +31,7 @@ class ShelfFrame extends StatelessWidget {
     required this.child,
     this.trailing,
     this.onTitle,
+    this.mark,
   });
 
   /// The shelf's name.
@@ -50,6 +51,9 @@ class ShelfFrame extends StatelessWidget {
   final Widget? trailing;
 
   final VoidCallback? onTitle;
+
+  /// A small mark just before the name, part of it.
+  final Widget? mark;
 
   /// The name of the shelf a finger was last put on, and when: what the
   /// cards opened from it a moment later are read under, so the reader
@@ -79,7 +83,7 @@ class ShelfFrame extends StatelessWidget {
     // it, a little larger when the document makes the shelf larger.
     final Color? accent = ShelfAccent.of(context);
     final double scale = ShelfScale.of(context);
-    final Widget words = Text(
+    final Widget text = Text(
       title,
       style: AppText.body(
         size: 19 * (scale > 1 ? 1.1 : 1),
@@ -89,6 +93,16 @@ class ShelfFrame extends StatelessWidget {
         color: accent ?? context.p.ink,
       ),
     );
+    final Widget words = mark == null
+        ? text
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              mark!,
+              const SizedBox(width: 9),
+              Flexible(child: text),
+            ],
+          );
     final Widget name = onTitle == null
         ? words
         : Semantics(

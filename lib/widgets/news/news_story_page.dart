@@ -43,6 +43,7 @@ import '../quick_return.dart';
 import '../segmented.dart';
 import '../ui.dart' show BackCircle;
 import 'news_field.dart';
+import 'news_listen_mark.dart';
 import 'news_parts.dart';
 
 /// How a report is opened. Tests replace it.
@@ -222,8 +223,8 @@ class _Bar extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.play_arrow_rounded,
+                      NewsListenMark(
+                        id: pill.id,
                         size: 22,
                         color: p.onInverse,
                       ),

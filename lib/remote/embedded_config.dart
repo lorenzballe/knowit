@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "732fa215028d429e",
+ "hash": "aa35bde0ee538725",
  "app": {
   "gate": null,
   "flags": {
@@ -76,7 +76,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} Karten",
    "paywallFaqIncludeA": "Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.",
-   "learnForLine": "Karten, Bücher und Kurse für das, was du lernen willst.",
+   "learnForLine": "Karten für das, was du lernen willst.",
    "sixthMoreLine": "In Entdecken warten neue Karten und Bücher.",
    "learnTitle": "Kurse",
    "learnLine": "Ein Thema in zehn Karten, in jedem Fach."
@@ -103,7 +103,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Course",
    "coverMiniLabel": "Course · {n} cards",
    "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
-   "learnForLine": "Cards, books and courses for what you want to learn.",
+   "learnForLine": "Cards for what you want to learn.",
    "sixthMoreLine": "New cards and books are waiting in Explore.",
    "learnTitle": "Courses",
    "learnLine": "One theme in ten cards, in every subject."
@@ -130,7 +130,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} tarjetas",
    "paywallFaqIncludeA": "Todo lo de arriba: cinco tarjetas tuyas cada día, cada curso y cada libro completos, tus últimos días para volver a abrir y tu progreso semana a semana.",
-   "learnForLine": "Tarjetas, libros y cursos para lo que quieres aprender.",
+   "learnForLine": "Tarjetas para lo que quieres aprender.",
    "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos.",
    "learnTitle": "Cursos",
    "learnLine": "Un tema en diez cartas, en cada materia."
@@ -157,7 +157,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Cours",
    "coverMiniLabel": "Cours · {n} cartes",
    "paywallFaqIncludeA": "Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.",
-   "learnForLine": "Des cartes, des livres et des cours pour ce que tu veux apprendre.",
+   "learnForLine": "Des cartes pour ce que tu veux apprendre.",
    "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer.",
    "learnTitle": "Cours",
    "learnLine": "Un thème en dix cartes, dans chaque matière."
@@ -184,7 +184,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Corso",
    "coverMiniLabel": "Corso · {n} carte",
    "paywallFaqIncludeA": "Tutto quello che vedi sopra: cinque carte tue ogni giorno, ogni corso e ogni libro per intero, i tuoi ultimi giorni da riaprire e i tuoi progressi settimana per settimana.",
-   "learnForLine": "Carte, libri e corsi per ciò che vuoi imparare.",
+   "learnForLine": "Carte per ciò che vuoi imparare.",
    "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri.",
    "learnTitle": "Corsi",
    "learnLine": "Un tema in dieci carte, per ogni materia."
@@ -211,7 +211,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "コース",
    "coverMiniLabel": "コース · {n}枚",
    "paywallFaqIncludeA": "上に挙げたすべて：毎日あなた専用のカード5枚、すべてのコースと本を最後まで、最近読んだ日の振り返り、そして週ごとの成長の記録です。",
-   "learnForLine": "学びたいことのためのカード、本、コース。",
+   "learnForLine": "学びたいことのためのカード。",
    "sixthMoreLine": "「探す」で新しいカードと本が待っています。",
    "learnTitle": "コース",
    "learnLine": "ひとつのテーマを10枚で。どの分野にも。"
@@ -238,7 +238,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "코스",
    "coverMiniLabel": "코스 · 카드 {n}장",
    "paywallFaqIncludeA": "위의 모든 것: 매일 나만의 카드 5장, 모든 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.",
-   "learnForLine": "배우고 싶은 것을 위한 카드, 책, 코스.",
+   "learnForLine": "배우고 싶은 것을 위한 카드.",
    "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요.",
    "learnTitle": "코스",
    "learnLine": "하나의 주제를 카드 열 장으로, 모든 분야에서."
@@ -265,7 +265,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Cursus",
    "coverMiniLabel": "Cursus · {n} kaarten",
    "paywallFaqIncludeA": "Alles hierboven: elke dag vijf eigen kaarten, elke cursus en elk boek compleet, je recente dagen om opnieuw te openen en je voortgang week na week.",
-   "learnForLine": "Kaarten, boeken en cursussen voor wat je wilt leren.",
+   "learnForLine": "Kaarten voor wat je wilt leren.",
    "sixthMoreLine": "In Ontdek wachten nieuwe kaarten en boeken.",
    "learnTitle": "Cursussen",
    "learnLine": "Eén thema in tien kaarten, in elk vak."
@@ -292,7 +292,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Wszystko powyżej: pięć własnych kart każdego dnia, każdy kurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.",
-   "learnForLine": "Karty, książki i kursy do tego, czego chcesz się nauczyć.",
+   "learnForLine": "Karty do tego, czego chcesz się nauczyć.",
    "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki.",
    "learnTitle": "Kursy",
    "learnLine": "Jeden temat w dziesięciu kartach, z każdej dziedziny."
@@ -319,7 +319,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Curso",
    "coverMiniLabel": "Curso · {n} cartões",
    "paywallFaqIncludeA": "Tudo o que está acima: cinco cards seus por dia, cada curso e cada livro completos, seus últimos dias para abrir de novo e seu progresso semana a semana.",
-   "learnForLine": "Cartas, livros e cursos para o que queres aprender.",
+   "learnForLine": "Cartas para o que queres aprender.",
    "sixthMoreLine": "Novas cartas e livros esperam por ti em Explorar.",
    "learnTitle": "Cursos",
    "learnLine": "Um tema em dez cartas, em cada matéria."
@@ -346,7 +346,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Курс",
    "coverMiniLabel": "Курс · {n} карт.",
    "paywallFaqIncludeA": "Всё, что выше: пять своих карточек каждый день, каждый курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.",
-   "learnForLine": "Карточки, книги и курсы о том, чему ты хочешь научиться.",
+   "learnForLine": "Карточки о том, чему ты хочешь научиться.",
    "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги.",
    "learnTitle": "Курсы",
    "learnLine": "Одна тема в десяти карточках, по каждому предмету."
@@ -373,7 +373,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniKicker": "Kurs",
    "coverMiniLabel": "Kurs · {n} kart",
    "paywallFaqIncludeA": "Yukarıdaki her şey: her gün sana ait beş kart, her kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.",
-   "learnForLine": "Öğrenmek istediğin konu için kartlar, kitaplar ve kurslar.",
+   "learnForLine": "Öğrenmek istediğin konu için kartlar.",
    "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor.",
    "learnTitle": "Kurslar",
    "learnLine": "On kartta tek bir konu, her alandan."
@@ -399,7 +399,7 @@ const String kEmbeddedRemote = r'''
    "learnMiniTitle": "课程",
    "learnMiniKicker": "课程",
    "coverMiniLabel": "课程 · {n} 张卡片",
-   "learnForLine": "为你想学的内容准备的卡片、书和课程。",
+   "learnForLine": "为你想学的内容准备的卡片。",
    "sixthMoreLine": "“探索”里有新的卡片和书在等你。",
    "learnTitle": "课程",
    "learnLine": "十张卡片讲一个主题，覆盖每个学科。"
@@ -421,11 +421,15 @@ const String kEmbeddedRemote = r'''
    },
    "unmask": {
     "off": true
+   },
+   "sharpest": {
+    "seeAll": false
    }
   },
   "rota": {
-   "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day.",
-   "perDay": 1
+   "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day. after: the id of the section the day's rows stand behind.",
+   "perDay": 1,
+   "after": "line-of-day"
   },
   "events": [],
   "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
@@ -512,99 +516,6 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
-    "id": "goals",
-    "block": "goals",
-    "subjectPages": true
-   },
-   {
-    "id": "learn",
-    "block": "learn",
-    "books": false,
-    "title": {
-     "en": "Courses",
-     "it": "Corsi",
-     "de": "Kurse",
-     "es": "Cursos",
-     "fr": "Cours",
-     "pt": "Cursos",
-     "nl": "Cursussen",
-     "pl": "Kursy",
-     "ru": "Курсы",
-     "tr": "Kurslar",
-     "ja": "コース",
-     "ko": "코스",
-     "zh": "课程"
-    },
-    "subtitle": {
-     "en": "One theme in ten cards, in every subject.",
-     "it": "Un tema in dieci carte, per ogni materia.",
-     "de": "Ein Thema in zehn Karten, in jedem Fach.",
-     "es": "Un tema en diez cartas, en cada materia.",
-     "fr": "Un thème en dix cartes, dans chaque matière.",
-     "pt": "Um tema em dez cartas, em cada matéria.",
-     "nl": "Eén thema in tien kaarten, in elk vak.",
-     "pl": "Jeden temat w dziesięciu kartach, z każdej dziedziny.",
-     "ru": "Одна тема в десяти карточках, по каждому предмету.",
-     "tr": "On kartta tek bir konu, her alandan.",
-     "ja": "ひとつのテーマを10枚で。どの分野にも。",
-     "ko": "하나의 주제를 카드 열 장으로, 모든 분야에서.",
-     "zh": "十张卡片讲一个主题，覆盖每个学科。"
-    }
-   },
-   {
-    "id": "skills",
-    "block": "skills",
-    "title": {
-     "en": "Skills",
-     "it": "Abilità",
-     "es": "Habilidades",
-     "fr": "Compétences",
-     "de": "Fähigkeiten",
-     "pt": "Habilidades",
-     "nl": "Vaardigheden",
-     "pl": "Umiejętności",
-     "ru": "Навыки",
-     "tr": "Beceriler",
-     "ja": "スキル",
-     "ko": "스킬",
-     "zh": "技能"
-    },
-    "subtitle": {
-     "en": "The cards, books and courses of each.",
-     "it": "Le carte, i libri e i corsi di ognuna.",
-     "es": "Las tarjetas, los libros y los cursos de cada una.",
-     "fr": "Les cartes, les livres et les cours de chacune.",
-     "de": "Karten, Bücher und Kurse zu jeder.",
-     "pt": "As cartas, os livros e os cursos de cada uma.",
-     "nl": "De kaarten, boeken en cursussen van elk.",
-     "pl": "Karty, książki i kursy do każdej z nich.",
-     "ru": "Карточки, книги и курсы по каждому.",
-     "tr": "Her birinin kartları, kitapları ve kursları.",
-     "ja": "それぞれのカード、本、コース。",
-     "ko": "스킬별 카드, 책, 강좌.",
-     "zh": "每项技能的卡片、书籍和课程。"
-    }
-   },
-   {
-    "id": "loved-top",
-    "block": "loved",
-    "gap": 20,
-    "_": "The subjects the reader chose at the start, straight under the day's challenge and their own five: Explore speaks of what they asked for before anything else.",
-    "audience": {
-     "any": [
-      {
-       "minBuild": 55
-      },
-      {
-       "platforms": [
-        "web",
-        "android"
-       ]
-      }
-     ]
-    }
-   },
-   {
     "id": "news-today",
     "block": "news-today",
     "title": {
@@ -640,38 +551,159 @@ const String kEmbeddedRemote = r'''
     "look": "row"
    },
    {
-    "id": "cover",
-    "block": "cover",
-    "gap": 32,
+    "id": "learn-for-1",
+    "block": "learn-for",
+    "index": 0,
+    "subjectPages": false
+   },
+   {
+    "id": "learn",
+    "block": "learn",
+    "books": false,
     "title": {
-     "en": "On the cover today",
-     "it": "Oggi in copertina",
-     "de": "Heute auf dem Titel",
-     "es": "Hoy en portada",
-     "fr": "En couverture aujourd’hui",
-     "pt": "Hoje na capa",
-     "nl": "Vandaag op de cover",
-     "pl": "Dziś na okładce",
-     "ru": "Сегодня на обложке",
-     "tr": "Bugün kapakta",
-     "ja": "今日の表紙",
-     "ko": "오늘의 표지",
-     "zh": "今日封面"
+     "en": "Courses",
+     "it": "Corsi",
+     "de": "Kurse",
+     "es": "Cursos",
+     "fr": "Cours",
+     "pt": "Cursos",
+     "nl": "Cursussen",
+     "pl": "Kursy",
+     "ru": "Курсы",
+     "tr": "Kurslar",
+     "ja": "コース",
+     "ko": "코스",
+     "zh": "课程"
     },
-    "source": {
-     "query": {
-      "unread": true,
-      "perSubject": 1,
-      "limit": 40
-     }
+    "subtitle": {
+     "en": "Pick one thing and get good at it.",
+     "it": "Scegli una cosa e diventaci bravo.",
+     "de": "Such dir etwas aus und werd gut darin.",
+     "es": "Elige una cosa y hazte bueno en ella.",
+     "fr": "Choisis une chose et deviens bon.",
+     "pt": "Escolhe uma coisa e fica bom nela.",
+     "nl": "Kies iets en word er goed in.",
+     "pl": "Wybierz jedną rzecz i opanuj ją.",
+     "ru": "Выбери одно и разберись как следует.",
+     "tr": "Bir şey seç ve onda iyi ol.",
+     "ja": "ひとつ選んで、得意になろう。",
+     "ko": "하나를 골라 잘하게 되세요.",
+     "zh": "选一样，把它学好。"
     },
+    "limit": 12
+   },
+   {
+    "id": "books",
+    "block": "books",
+    "title": {
+     "en": "Books",
+     "it": "Libri",
+     "de": "Bücher",
+     "es": "Libros",
+     "fr": "Livres",
+     "ja": "本",
+     "ko": "책",
+     "nl": "Boeken",
+     "pl": "Książki",
+     "pt": "Livros",
+     "ru": "Книги",
+     "tr": "Kitaplar",
+     "zh": "书籍"
+    },
+    "subtitle": {
+     "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",
+     "it": "Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.",
+     "de": "Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.",
+     "es": "Las grandes ideas de los bestsellers, cinco tarjetas por libro, unos minutos en total.",
+     "fr": "Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.",
+     "ja": "ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。",
+     "ko": "베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.",
+     "nl": "De grote ideeën van bestsellers, vijf kaarten per boek, een paar minuten in totaal.",
+     "pl": "Najważniejsze idee bestsellerów, pięć kart na książkę, kilka minut w sumie.",
+     "pt": "As grandes ideias dos bestsellers, cinco cartas por livro, poucos minutos ao todo.",
+     "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
+     "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
+     "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
+    }
+   },
+   {
+    "id": "top",
+    "block": "top"
+   },
+   {
+    "id": "founders",
+    "block": "founders",
     "audience": {
      "weekdays": [
-      1,
-      6
+      2,
+      5
      ]
     },
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
     "subjectPages": false
+   },
+   {
+    "id": "line-of-day",
+    "block": "line-of-day",
+    "title": {
+     "en": "Line of the day",
+     "it": "La frase del giorno",
+     "de": "Der Satz des Tages",
+     "es": "La frase del día",
+     "fr": "La phrase du jour",
+     "pt": "A frase do dia",
+     "nl": "De zin van de dag",
+     "pl": "Zdanie dnia",
+     "ru": "Фраза дня",
+     "tr": "Günün sözü",
+     "ja": "今日のひとこと",
+     "ko": "오늘의 한 줄",
+     "zh": "每日一句"
+    },
+    "subtitle": {
+     "en": "Every line checked against where it was first written.",
+     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
+     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
+     "es": "Cada frase comprobada donde se escribió por primera vez.",
+     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
+     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
+     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
+     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
+     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
+     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
+     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
+     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
+     "zh": "每一句都对照过它最初写下的地方。"
+    }
    },
    {
     "id": "surprise-mon",
@@ -780,6 +812,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "surprise-fri",
     "block": "sharpest",
+    "seeAll": false,
     "audience": {
      "all": [
       {
@@ -856,37 +889,37 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
-    "id": "line-of-day",
-    "block": "line-of-day",
+    "id": "skills",
+    "block": "skills",
     "title": {
-     "en": "Line of the day",
-     "it": "La frase del giorno",
-     "de": "Der Satz des Tages",
-     "es": "La frase del día",
-     "fr": "La phrase du jour",
-     "pt": "A frase do dia",
-     "nl": "De zin van de dag",
-     "pl": "Zdanie dnia",
-     "ru": "Фраза дня",
-     "tr": "Günün sözü",
-     "ja": "今日のひとこと",
-     "ko": "오늘의 한 줄",
-     "zh": "每日一句"
+     "en": "Skills",
+     "it": "Abilità",
+     "es": "Habilidades",
+     "fr": "Compétences",
+     "de": "Fähigkeiten",
+     "pt": "Habilidades",
+     "nl": "Vaardigheden",
+     "pl": "Umiejętności",
+     "ru": "Навыки",
+     "tr": "Beceriler",
+     "ja": "スキル",
+     "ko": "스킬",
+     "zh": "技能"
     },
     "subtitle": {
-     "en": "Every line checked against where it was first written.",
-     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
-     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
-     "es": "Cada frase comprobada donde se escribió por primera vez.",
-     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
-     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
-     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
-     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
-     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
-     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
-     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
-     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
-     "zh": "每一句都对照过它最初写下的地方。"
+     "en": "The cards, books and courses of each.",
+     "it": "Le carte, i libri e i corsi di ognuna.",
+     "es": "Las tarjetas, los libros y los cursos de cada una.",
+     "fr": "Les cartes, les livres et les cours de chacune.",
+     "de": "Karten, Bücher und Kurse zu jeder.",
+     "pt": "As cartas, os livros e os cursos de cada uma.",
+     "nl": "De kaarten, boeken en cursussen van elk.",
+     "pl": "Karty, książki i kursy do każdej z nich.",
+     "ru": "Карточки, книги и курсы по каждому.",
+     "tr": "Her birinin kartları, kitapları ve kursları.",
+     "ja": "それぞれのカード、本、コース。",
+     "ko": "스킬별 카드, 책, 강좌.",
+     "zh": "每项技能的卡片、书籍和课程。"
     }
    },
    {
@@ -922,10 +955,6 @@ const String kEmbeddedRemote = r'''
      "ko": "매일 새로운 문제, 모두에게 같은 문제.",
      "zh": "每天一道新题，人人相同。"
     }
-   },
-   {
-    "id": "top",
-    "block": "top"
    },
    {
     "id": "courses",
@@ -981,81 +1010,6 @@ const String kEmbeddedRemote = r'''
      ]
     },
     "replacedBy": "learn"
-   },
-   {
-    "id": "books",
-    "block": "books",
-    "title": {
-     "en": "Books",
-     "it": "Libri",
-     "de": "Bücher",
-     "es": "Libros",
-     "fr": "Livres",
-     "ja": "本",
-     "ko": "책",
-     "nl": "Boeken",
-     "pl": "Książki",
-     "pt": "Livros",
-     "ru": "Книги",
-     "tr": "Kitaplar",
-     "zh": "书籍"
-    },
-    "subtitle": {
-     "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",
-     "it": "Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.",
-     "de": "Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.",
-     "es": "Las grandes ideas de los bestsellers, cinco tarjetas por libro, unos minutos en total.",
-     "fr": "Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.",
-     "ja": "ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。",
-     "ko": "베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.",
-     "nl": "De grote ideeën van bestsellers, vijf kaarten per boek, een paar minuten in totaal.",
-     "pl": "Najważniejsze idee bestsellerów, pięć kart na książkę, kilka minut w sumie.",
-     "pt": "As grandes ideias dos bestsellers, cinco cartas por livro, poucos minutos ao todo.",
-     "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
-     "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
-     "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
-    }
-   },
-   {
-    "id": "founders",
-    "block": "founders",
-    "audience": {
-     "weekdays": [
-      2,
-      5
-     ]
-    },
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
    },
    {
     "id": "where-you-live",
@@ -1470,19 +1424,19 @@ const String kEmbeddedRemote = r'''
      "zh": "继续探索"
     },
     "subtitle": {
-     "en": "The same for everyone. Nothing here is picked for you.",
-     "it": "Uguale per tutti. Niente qui è scelto per te.",
-     "de": "Für alle gleich. Nichts hier ist für dich ausgesucht.",
-     "es": "Igual para todos. Nada aquí está elegido para ti.",
-     "fr": "Pareil pour tout le monde. Rien ici n'est choisi pour toi.",
-     "ja": "誰にとっても同じ。あなた向けに選んだものはありません。",
-     "ko": "누구에게나 똑같아요. 맞춤으로 고른 건 없어요.",
-     "nl": "Voor iedereen hetzelfde. Niets hier is voor jou gekozen.",
-     "pl": "Dla wszystkich to samo. Nic tu nie jest wybrane dla ciebie.",
-     "pt": "Igual para todos. Nada aqui foi escolhido para ti.",
-     "ru": "Для всех одинаково. Здесь ничего не подобрано под тебя.",
-     "tr": "Herkes için aynı. Burada hiçbir şey senin için seçilmedi.",
-     "zh": "人人看到的都一样，没有为你挑选。"
+     "en": "Something new from every subject.",
+     "it": "Qualcosa di nuovo da ogni materia.",
+     "de": "Etwas Neues aus jedem Fach.",
+     "es": "Algo nuevo de cada materia.",
+     "fr": "Du nouveau dans chaque matière.",
+     "ja": "あらゆる分野から、新しい発見を。",
+     "ko": "모든 분야의 새로운 이야기.",
+     "nl": "Iets nieuws uit elk vak.",
+     "pl": "Coś nowego z każdej dziedziny.",
+     "pt": "Algo novo de cada matéria.",
+     "ru": "Что-то новое из каждой темы.",
+     "tr": "Her konudan yeni bir şey.",
+     "zh": "每个主题，都有新发现。"
     }
    }
   ]
@@ -1593,6 +1547,26 @@ const String kEmbeddedRemote = r'''
  "games": null,
  "notifications": null,
  "goals": {
+  "themes": [
+   "psychology.other_people",
+   "science.physics",
+   "history.decisions_that_changed_history",
+   "medicine.public_health",
+   "nature.systems_thinking",
+   "technology.where_things_come_from",
+   "maths.shapes",
+   "space.think_at_scale",
+   "life.decisions",
+   "nature.oceans",
+   "science.materials",
+   "history.everyday_life",
+   "human_body.your_body_your_choices",
+   "space.stars_and_light",
+   "technology.old_machines",
+   "science.cold_and_heat",
+   "nature.weather",
+   "history.learn_from_the_past"
+  ],
   "goals": [
    {
     "id": "prices",
@@ -1608,14 +1582,8 @@ const String kEmbeddedRemote = r'''
      "en": "You see through prices now."
     },
     "doneLine": {
-     "en": "Next time a menu opens with a €95 dish, you’ll know why."
+     "en": "This week: on the next menu you open, find the dish that is only there to make the others look cheap."
     },
-    "before": [
-     "thinking-p1",
-     "economics-charm-prices-1",
-     "thinking-9",
-     "economics-hidden-incentives-1"
-    ],
     "steps": [
      {
       "title": {
@@ -1624,11 +1592,119 @@ const String kEmbeddedRemote = r'''
       "line": {
        "en": "Why a €95 dish is on the menu"
       },
+      "rule": {
+       "en": "A price only looks cheap next to another one."
+      },
+      "use": {
+       "en": "Cover the big number. Would you still pay?"
+      },
+      "open": {
+       "q": {
+        "en": "A wine list starts at €120. You pick the €38 bottle and feel sensible. What made €38 feel sensible?"
+       },
+       "options": [
+        {
+         "en": "How good the wine is"
+        },
+        {
+         "en": "The €120 above it"
+        },
+        {
+         "en": "Where it sits on the list"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "You judged €38 against €120, not against what that wine is worth."
+       }
+      },
       "cards": [
        "thinking-z11",
        "thinking-13",
        "economics-anchoring-6"
-      ]
+      ],
+      "try": {
+       "q": {
+        "en": "A jacket: €200 crossed out, €90 in red. What tells you if €90 is a good price?"
+       },
+       "options": [
+        {
+         "en": "The 55% discount"
+        },
+        {
+         "en": "How soon the sale ends"
+        },
+        {
+         "en": "What similar jackets cost elsewhere"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "The crossed-out price is the shop’s own number. Another shop’s price isn’t."
+       }
+      },
+      "prove": [
+       {
+        "q": {
+         "en": "An agent shows you a flat at €600,000, then one at €420,000. What should you do before you say yes?"
+        },
+        "options": [
+         {
+          "en": "Enjoy saving €180,000"
+         },
+         {
+          "en": "Ask why the first costs more"
+         },
+         {
+          "en": "Compare it with others at €420,000"
+         }
+        ],
+        "answer": 2,
+        "why": {
+         "en": "The first flat was the anchor. The second one has to stand up without it."
+        }
+       },
+       {
+        "q": {
+         "en": "A recruiter opens at €28,000. You were hoping for €35,000. What is the danger?"
+        },
+        "options": [
+         {
+          "en": "You start arguing from 28, not 35"
+         },
+         {
+          "en": "They withdraw the offer"
+         },
+         {
+          "en": "You look greedy"
+         }
+        ],
+        "answer": 0,
+        "why": {
+         "en": "The first number said becomes the middle of the talk. Bring your own."
+        }
+       }
+      ],
+      "later": {
+       "q": {
+        "en": "A shop puts a €1,900 phone by the door. Most people leave with the €900 one. What did the first phone do?"
+       },
+       "options": [
+        {
+         "en": "Nothing, it didn’t sell"
+        },
+        {
+         "en": "It made €900 look moderate"
+        },
+        {
+         "en": "It proved the shop is good"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "It never had to sell. It only had to be seen first."
+       }
+      }
      },
      {
       "title": {
@@ -1637,11 +1713,146 @@ const String kEmbeddedRemote = r'''
       "line": {
        "en": "Scarce, free, almost full"
       },
+      "art": {
+       "w": 190,
+       "h": 160,
+       "tilt": 0,
+       "paths": [
+        {
+         "d": "M29 92a66 66 0 1 0 132 0a66 66 0 1 0 -132 0Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M81 4h28v18h-28Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M45 92a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z",
+         "fill": "#FFFFFF"
+        },
+        {
+         "d": "M95 92V42A50 50 0 0 1 145 92Z",
+         "fill": "#FF3B30"
+        },
+        {
+         "d": "M87 92a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z",
+         "fill": "ink"
+        }
+       ]
+      },
+      "rule": {
+       "en": "If it hurries you, it wants you to stop comparing."
+      },
+      "use": {
+       "en": "Ask: would I still want it tomorrow?"
+      },
+      "open": {
+       "q": {
+        "en": "“Only 2 rooms left at this price.” What do you know for sure?"
+       },
+       "options": [
+        {
+         "en": "Two rooms are left in the hotel"
+        },
+        {
+         "en": "Others are booking right now"
+        },
+        {
+         "en": "Two are left at this price, on this site"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "“At this price” and “on this site” do the work. The hotel may be half empty."
+       }
+      },
       "cards": [
        "psychology-scarcity-tricks-1",
        "economics-free-is-not-free-1",
        "economics-loyalty-traps-3"
-      ]
+      ],
+      "try": {
+       "q": {
+        "en": "Your basket is €42, delivery €5, free from €50. You add an €11 candle you didn’t want. What happened?"
+       },
+       "options": [
+        {
+         "en": "You spent €6 more"
+        },
+        {
+         "en": "You saved €5"
+        },
+        {
+         "en": "You broke even"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "€42 and €5 is €47. With the candle you pay €53."
+       }
+      },
+      "prove": [
+       {
+        "q": {
+         "en": "A timer says the offer ends in 9:58. You reload the page: 9:58 again. What is the timer for?"
+        },
+        "options": [
+         {
+          "en": "To show when stock runs out"
+         },
+         {
+          "en": "To stop you comparing"
+         },
+         {
+          "en": "To treat every buyer the same"
+         }
+        ],
+        "answer": 1,
+        "why": {
+         "en": "A real deadline doesn’t start again for each visitor."
+        }
+       },
+       {
+        "q": {
+         "en": "Yoghurt: buy two, get one free. It lasts ten days and you eat one a week. What is the free one worth to you?"
+        },
+        "options": [
+         {
+          "en": "A third of the price"
+         },
+         {
+          "en": "The price of one"
+         },
+         {
+          "en": "Nothing, it goes in the bin"
+         }
+        ],
+        "answer": 2,
+        "why": {
+         "en": "Free is only worth something if you’d use it."
+        }
+       }
+      ],
+      "later": {
+       "q": {
+        "en": "A café hands you a card for ten coffees, two already stamped. Why the two stamps?"
+       },
+       "options": [
+        {
+         "en": "So you feel you’ve already started"
+        },
+        {
+         "en": "To give you 20% off"
+        },
+        {
+         "en": "To use up old cards"
+        }
+       ],
+       "answer": 0,
+       "why": {
+        "en": "Two of ten is the same walk as none of eight, but people finish it more often."
+       }
+      }
      },
      {
       "title": {
@@ -1650,19 +1861,159 @@ const String kEmbeddedRemote = r'''
       "line": {
        "en": "Fees, passes and points"
       },
+      "art": {
+       "w": 150,
+       "h": 190,
+       "tilt": 8,
+       "paths": [
+        {
+         "d": "M6 8H144V190l-15-12-15 12-15-12-14 12-15-12-15 12-15-12-15 12-15-12Z",
+         "fill": "ink"
+        },
+        {
+         "d": "M28 28h46a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-46a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#FFFFFF"
+        },
+        {
+         "d": "M108 28h14a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-14a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#FFFFFF"
+        },
+        {
+         "d": "M28 52h62a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-62a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#8C8C8C"
+        },
+        {
+         "d": "M114 52h8a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#8C8C8C"
+        },
+        {
+         "d": "M28 76h36a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-36a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#8C8C8C"
+        },
+        {
+         "d": "M110 76h12a4 4 0 0 1 4 4v0a4 4 0 0 1 -4 4h-12a4 4 0 0 1 -4 -4v0a4 4 0 0 1 4 -4Z",
+         "fill": "#8C8C8C"
+        },
+        {
+         "d": "M62.8 136.8Q62.6 138.5 61.7 140.3Q60.8 142 59.2 143.5Q57.7 145 55.4 145.8Q53.2 146.7 50.3 146.7Q45.6 146.7 42.2 144.6Q38.8 142.5 37 138.6Q35.1 134.7 35.1 129.5Q35.1 124.3 37.2 120.3Q39.2 116.3 43.1 114Q47 111.7 52.4 111.7Q54.3 111.7 56 112.1Q57.7 112.5 59 113.2Q60.3 113.8 61.2 114.5Q61.9 114.9 62.2 115.4Q62.5 115.8 62.3 116.4L61 121.5Q60.9 122 60.7 122.3Q60.4 122.7 60 122.7Q59.4 122.7 59.2 122.4Q58.9 122.1 58.8 121.5Q58.6 118.9 57.8 117.1Q57 115.4 55.6 114.5Q54.2 113.6 52.3 113.6Q50.5 113.6 48.9 114.6Q47.3 115.6 46.2 117.5Q45 119.5 44.4 122.3Q43.8 125.1 43.8 128.8Q43.8 133.7 44.9 136.9Q46 140.1 48 141.7Q50 143.3 52.7 143.3Q55.5 143.3 57.5 141.6Q59.5 140 60.6 137.1Q60.9 136.6 61.1 136.2Q61.3 135.9 61.5 135.7Q61.7 135.6 62 135.6Q62.4 135.6 62.7 135.9Q62.9 136.2 62.8 136.8ZM31.5 126.8Q31.5 126.4 31.7 126.2Q31.9 126 32.2 126H56.8Q57.2 126 57.4 126.2Q57.6 126.4 57.6 126.8Q57.6 127.5 56.8 127.5H32.2Q31.5 127.5 31.5 126.8ZM31.5 131.8Q31.5 131.4 31.8 131.3Q32 131.1 32.3 131.1H55.4Q55.8 131.1 56 131.3Q56.2 131.4 56.2 131.8Q56.2 132.5 55.4 132.5H32.3Q31.5 132.5 31.5 131.8ZM84.1 118.5 85.3 119.2H70.7Q69.9 119.2 69.5 119.5Q69.2 119.7 69 120.4L68.2 123.3Q68.1 123.8 67.8 124.1Q67.4 124.4 66.9 124.4Q66.3 124.4 66 124Q65.6 123.7 65.7 123.1L66.5 114Q66.5 113.3 67 112.8Q67.4 112.4 68.3 112.4H88.2Q89.1 112.4 89.6 112.8Q90 113.2 90 113.8Q90 114.2 89.8 114.7Q89.5 115.2 88.8 116.1L82.8 124.7Q81.3 126.7 80.3 128.1Q79.3 129.5 78.8 130.6Q78.3 131.7 78.1 132.5Q77.9 133.4 77.9 134.3Q77.9 135.5 78.3 136.4Q78.8 137.3 79.4 138.1Q80 139 80.5 139.9Q81 140.9 81 142.2Q81 144.1 79.7 145.4Q78.4 146.8 75.9 146.8Q73.5 146.8 72 145.3Q70.6 143.8 70.6 140.9Q70.6 139.1 71.1 137.3Q71.7 135.5 73.1 133.3Q74.5 131.1 76.8 128.2ZM106.6 111.7Q110 111.7 112.3 112.7Q114.7 113.7 115.9 115.3Q117.1 116.9 117.1 118.8Q117.1 120.8 116 121.9Q114.9 123 113 123Q111.1 123 110 122Q108.9 120.9 108.9 119V116.8Q108.9 115.2 108.2 114.4Q107.4 113.5 105.8 113.5Q104.5 113.5 103.3 114.4Q102.2 115.3 101.3 117.4Q100.4 119.4 99.9 122.7Q99.4 126 99.4 130.7Q99.4 136.2 100.2 139.3Q100.9 142.4 102.2 143.6Q103.5 144.9 105.1 144.9Q107.4 144.9 108.8 142.8Q110.1 140.8 110.1 136.4Q110.1 132.4 108.6 130.4Q107 128.3 104.5 128.3Q103.1 128.3 101.8 129Q100.5 129.7 99.7 130.9Q98.9 132.2 98.8 133.8L97.5 133.2Q97.6 131.1 98.9 129.4Q100.3 127.7 102.6 126.7Q104.8 125.6 107.6 125.6Q110.8 125.6 113.1 126.8Q115.4 127.9 116.7 130.2Q118 132.4 117.9 135.5Q117.9 138.9 116.3 141.4Q114.8 143.9 111.9 145.3Q109 146.7 105.1 146.7Q100.8 146.7 97.7 144.8Q94.6 142.8 92.9 139.2Q91.3 135.5 91.3 130.4Q91.3 124.3 93.2 120.1Q95.1 116 98.5 113.8Q102 111.7 106.6 111.7Z",
+         "fill": "#FFFFFF"
+        }
+       ]
+      },
+      "rule": {
+       "en": "The price is what you’ve paid by the end."
+      },
+      "use": {
+       "en": "Add it all up, then divide by the times you’ll use it."
+      },
+      "open": {
+       "q": {
+        "en": "A gym is €40 a month, or €12 a visit. You go twice a month. What costs you less?"
+       },
+       "options": [
+        {
+         "en": "The monthly pass"
+        },
+        {
+         "en": "Paying per visit"
+        },
+        {
+         "en": "They cost the same"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "Two visits are €24. The pass costs €20 each time you go."
+       }
+      },
       "cards": [
        "economics-hidden-costs-3",
        "economics-subscriptions-4",
        "maths-area-and-volume-5"
-      ]
+      ],
+      "try": {
+       "q": {
+        "en": "Flight A: €29, plus €35 for a bag and €12 for a seat. Flight B: €69, all included. Which is cheaper?"
+       },
+       "options": [
+        {
+         "en": "Flight A, by €40"
+        },
+        {
+         "en": "Flight B, by €7"
+        },
+        {
+         "en": "They cost the same"
+        }
+       ],
+       "answer": 1,
+       "why": {
+        "en": "€29, €35 and €12 make €76. The first number was only the start."
+       }
+      },
+      "prove": [
+       {
+        "q": {
+         "en": "A printer costs €49 with ink for four months. New ink is €45 and lasts four more. What does the first year cost?"
+        },
+        "options": [
+         {
+          "en": "€94"
+         },
+         {
+          "en": "€49"
+         },
+         {
+          "en": "€139"
+         }
+        ],
+        "answer": 2,
+        "why": {
+         "en": "The printer, then ink twice: €49, €45 and €45."
+        }
+       },
+       {
+        "q": {
+         "en": "A €120 coat you’ll wear 60 times, or a €40 one you’ll wear 10 times. Which costs less each time you wear it?"
+        },
+        "options": [
+         {
+          "en": "The €120 coat"
+         },
+         {
+          "en": "The €40 coat"
+         },
+         {
+          "en": "They cost the same"
+         }
+        ],
+        "answer": 0,
+        "why": {
+         "en": "€2 a wear against €4 a wear."
+        }
+       }
+      ],
+      "later": {
+       "q": {
+        "en": "A phone is “€0 today”, then €38 a month for 24 months. The same plan without it is €15. What does the phone cost?"
+       },
+       "options": [
+        {
+         "en": "€0"
+        },
+        {
+         "en": "€912"
+        },
+        {
+         "en": "€552"
+        }
+       ],
+       "answer": 2,
+       "why": {
+        "en": "€23 more a month, for 24 months."
+       }
+      }
      }
-    ],
-    "after": [
-     "maths-percentages-3",
-     "economics-bundles-3",
-     "economics-who-pays-3",
-     "economics-fine-print-1",
-     "economics-dynamic-pricing-2"
     ],
     "art": {
      "w": 220,
@@ -1688,462 +2039,6 @@ const String kEmbeddedRemote = r'''
       {
        "d": "M119.7 108.4Q119.5 110.2 118.6 112Q117.6 113.9 116 115.4Q114.4 116.9 112 117.8Q109.7 118.8 106.7 118.8Q101.8 118.8 98.3 116.5Q94.7 114.3 92.8 110.3Q90.9 106.2 90.9 100.8Q90.9 95.4 93 91.2Q95.2 87 99.2 84.7Q103.2 82.3 108.8 82.3Q110.9 82.3 112.6 82.7Q114.4 83.1 115.8 83.8Q117.1 84.5 118.1 85.2Q118.8 85.6 119.1 86.1Q119.4 86.6 119.2 87.2L117.9 92.5Q117.7 93 117.5 93.4Q117.2 93.7 116.8 93.7Q116.2 93.7 115.9 93.4Q115.6 93.1 115.5 92.5Q115.4 89.8 114.5 87.9Q113.6 86.1 112.2 85.2Q110.7 84.3 108.8 84.3Q106.8 84.3 105.2 85.3Q103.6 86.3 102.4 88.3Q101.2 90.3 100.6 93.3Q99.9 96.2 99.9 100.1Q99.9 105.2 101 108.5Q102.2 111.9 104.3 113.5Q106.4 115.2 109.2 115.2Q112.1 115.2 114.2 113.5Q116.3 111.7 117.4 108.8Q117.7 108.2 117.9 107.8Q118.1 107.5 118.3 107.3Q118.5 107.2 118.8 107.2Q119.3 107.2 119.6 107.5Q119.8 107.8 119.7 108.4ZM87.1 98Q87.1 97.6 87.3 97.4Q87.5 97.2 87.8 97.2H113.4Q113.8 97.2 114 97.4Q114.3 97.6 114.3 98Q114.3 98.7 113.4 98.7H87.8Q87.1 98.7 87.1 98ZM87.1 103.2Q87.1 102.8 87.4 102.6Q87.6 102.4 88 102.4H112Q112.4 102.4 112.6 102.6Q112.8 102.8 112.8 103.2Q112.8 103.9 112 103.9H87.9Q87.1 103.9 87.1 103.2ZM135.9 118.8Q131.7 118.8 128.9 117.7Q126.1 116.6 124.7 114.7Q123.4 112.7 123.4 110.3Q123.4 108.3 124.5 106.7Q125.6 105 128 103.8Q130.4 102.7 134.1 102.2L134.3 102.7Q132.8 103.8 132.2 105.7Q131.5 107.7 131.5 109.6Q131.5 113.2 132.9 115.2Q134.3 117.1 136.9 117.1Q139.3 117.1 140.6 115.6Q141.8 114.1 141.8 111.5Q141.8 109.8 141.1 108.4Q140.5 107 138.8 105.9Q137.2 104.7 134.3 103.9Q128.5 102.1 126 99.4Q123.4 96.6 123.4 93.1Q123.4 90.1 125 87.7Q126.6 85.2 129.8 83.7Q132.9 82.2 137.5 82.2Q141.6 82.2 144.4 83.4Q147.3 84.6 148.8 86.8Q150.3 88.9 150.3 91.7Q150.3 94 149.1 96Q147.9 97.9 145.4 99.3Q142.9 100.6 139 101L138.5 100.4Q139.6 99.6 140.5 98.3Q141.4 97 141.9 95.4Q142.4 93.8 142.4 91.9Q142.4 89.4 141.7 87.6Q141 85.8 139.7 84.9Q138.4 84 136.6 84Q135 84 133.8 84.7Q132.7 85.5 132.1 86.8Q131.4 88.1 131.4 89.9Q131.4 92.1 132.2 93.8Q133 95.6 134.8 96.9Q136.7 98.2 139.8 99.2Q145.3 101 147.8 103.4Q150.3 105.9 150.3 109Q150.3 111.9 148.6 114.1Q146.9 116.3 143.7 117.5Q140.5 118.8 135.9 118.8ZM169.1 82.2Q173.9 82.2 177.3 84.4Q180.7 86.5 182.4 90.6Q184.2 94.7 184.2 100.6Q184.2 106.2 182.3 110.3Q180.4 114.4 177 116.6Q173.5 118.8 168.9 118.8Q164.1 118.8 160.7 116.6Q157.4 114.5 155.6 110.3Q153.8 106.2 153.8 100.4Q153.8 94.8 155.7 90.7Q157.6 86.7 161 84.5Q164.5 82.2 169.1 82.2ZM175.5 101.8Q175.5 95.5 174.7 91.6Q174 87.8 172.5 86Q171 84.2 168.8 84.2Q166.8 84.2 165.4 85.8Q164 87.4 163.3 90.7Q162.6 94 162.6 99.2Q162.6 105.5 163.3 109.4Q164.1 113.2 165.5 115Q167 116.8 169.2 116.8Q171.2 116.8 172.6 115.2Q174 113.7 174.7 110.4Q175.5 107.1 175.5 101.8Z",
        "fill": "#FFFFFF"
-      }
-     ]
-    }
-   },
-   {
-    "id": "numbers",
-    "topic": "maths",
-    "color": "#00A6FF",
-    "title": {
-     "en": "Never be fooled by a number"
-    },
-    "can": {
-     "en": "You know what to ask before you believe a number."
-    },
-    "done": {
-     "en": "Numbers don’t scare you now."
-    },
-    "doneLine": {
-     "en": "Next time a risk “doubles”, you’ll ask: from what?"
-    },
-    "before": [
-     "thinking-1",
-     "maths-averages-4",
-     "maths-polls-5",
-     "thinking-z22"
-    ],
-    "steps": [
-     {
-      "title": {
-       "en": "Ask which average"
-      },
-      "line": {
-       "en": "Most people can be below it"
-      },
-      "cards": [
-       "economics-averages-that-mislead-2",
-       "economics-4",
-       "maths-averages-3"
-      ]
-     },
-     {
-      "title": {
-       "en": "Ask out of how many"
-      },
-      "line": {
-       "en": "Double of almost nothing"
-      },
-      "cards": [
-       "language-spin-2",
-       "thinking-h12",
-       "life-gut-or-data-4"
-      ]
-     },
-     {
-      "title": {
-       "en": "Ask who is missing"
-      },
-      "line": {
-       "en": "The ones who left the count"
-      },
-      "cards": [
-       "thinking-5",
-       "psychology-being-wrong-3",
-       "economics-get-rich-quick-1"
-      ]
-     }
-    ],
-    "after": [
-     "thinking-h4",
-     "economics-averages-that-mislead-3",
-     "thinking-w1",
-     "maths-risk-4",
-     "maths-paradoxes-7"
-    ],
-    "art": {
-     "w": 200,
-     "h": 150,
-     "paths": [
-      {
-       "d": "M12 104h32a12 12 0 0 1 12 12v22a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-22a12 12 0 0 1 12 -12Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M84 70h32a12 12 0 0 1 12 12v56a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-56a12 12 0 0 1 12 -12Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M156 0h32a12 12 0 0 1 12 12v126a12 12 0 0 1 -12 12h-32a12 12 0 0 1 -12 -12v-126a12 12 0 0 1 12 -12Z",
-       "fill": "#FFFFFF"
-      }
-     ]
-    }
-   },
-   {
-    "id": "played",
-    "topic": "psychology",
-    "color": "#FF3D7F",
-    "title": {
-     "en": "Know when you’re being played"
-    },
-    "can": {
-     "en": "You notice the nudge before you answer it."
-    },
-    "done": {
-     "en": "You notice the strings now."
-    },
-    "doneLine": {
-     "en": "Next time someone starts with a tiny favour, you’ll see where it goes."
-    },
-    "before": [
-     "psychology-reading-faces-2",
-     "psychology-reading-faces-3",
-     "language-questions-that-lead-1",
-     "psychology-scarcity-tricks-1"
-    ],
-    "steps": [
-     {
-      "title": {
-       "en": "Drop the myths"
-      },
-      "line": {
-       "en": "Eyes, faces and other bad clues"
-      },
-      "cards": [
-       "thinking-airport-tells",
-       "psychology-seven-percent",
-       "thinking-eyes-dont-tell"
-      ]
-     },
-     {
-      "title": {
-       "en": "Hear the loaded word"
-      },
-      "line": {
-       "en": "One word can steer you"
-      },
-      "cards": [
-       "thinking-one-word",
-       "language-loaded-words-3",
-       "psychology-framing-2"
-      ]
-     },
-     {
-      "title": {
-       "en": "Feel the small yes"
-      },
-      "line": {
-       "en": "How a favour grows"
-      },
-      "cards": [
-       "psychology-second-knock",
-       "psychology-reciprocity-4",
-       "thinking-because"
-      ]
-     }
-    ],
-    "after": [
-     "language-questions-that-lead-2",
-     "psychology-framing-1",
-     "economics-too-good-to-be-true-3",
-     "psychology-steelmanning-3",
-     "psychology-confirmation-3"
-    ],
-    "art": {
-     "w": 170,
-     "h": 160,
-     "paths": [
-      {
-       "d": "M16 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M85 0h0a2 2 0 0 1 2 2v30a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-30a2 2 0 0 1 2 -2Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M154 0h0a2 2 0 0 1 2 2v48a2 2 0 0 1 -2 2h0a2 2 0 0 1 -2 -2v-48a2 2 0 0 1 2 -2Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M59 56a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M6 50a11 11 0 0 1 20-6Q44 84 85 84T144 44a11 11 0 0 1 20 6Q152 92 116 106L122 160H48L54 106Q18 92 6 50Z",
-       "fill": "ink"
-      }
-     ]
-    }
-   },
-   {
-    "id": "learn",
-    "topic": "psychology",
-    "color": "#00D451",
-    "title": {
-     "en": "Remember what you learn"
-    },
-    "can": {
-     "en": "You study less and keep more."
-    },
-    "done": {
-     "en": "You study smarter now."
-    },
-    "doneLine": {
-     "en": "Next time, close the book and test yourself first."
-    },
-    "before": [
-     "life-learning-1",
-     "psychology-gut-feelings-1",
-     "life-deep-focus-1",
-     "psychology-cues-2"
-    ],
-    "steps": [
-     {
-      "title": {
-       "en": "Make it harder"
-      },
-      "line": {
-       "en": "Easy reading leaves fast"
-      },
-      "cards": [
-       "thinking-confusion-helps-memory",
-       "life-feedback-2",
-       "thinking-power-of-no"
-      ]
-     },
-     {
-      "title": {
-       "en": "Guard your focus"
-      },
-      "line": {
-       "en": "What feels like learning isn’t"
-      },
-      "cards": [
-       "psychology-effort-means-learning",
-       "thinking-effort-body-signs",
-       "life-routines-3"
-      ]
-     },
-     {
-      "title": {
-       "en": "Let sleep finish it"
-      },
-      "line": {
-       "en": "What the night does for you"
-      },
-      "cards": [
-       "human_body-sleep-and-thinking-4",
-       "life-limits-3",
-       "psychology-naps-2"
-      ]
-     }
-    ],
-    "after": [
-     "human_body-sleep-and-thinking-1",
-     "psychology-false-memories-4",
-     "psychology-confirmation-3",
-     "psychology-mood-and-memory-3"
-    ],
-    "art": {
-     "w": 170,
-     "h": 150,
-     "paths": [
-      {
-       "d": "M0 24Q46 4 81 24V146Q46 126 0 146Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M170 24Q124 4 89 24V146Q124 126 170 146Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M118 0h28v72l-14-13-14 13Z",
-       "fill": "#FFFFFF"
-      }
-     ]
-    }
-   },
-   {
-    "id": "money",
-    "topic": "economics",
-    "color": "#FF7A1A",
-    "title": {
-     "en": "Understand how money grows and vanishes"
-    },
-    "can": {
-     "en": "You can judge a loan, a return and a promise."
-    },
-    "done": {
-     "en": "You can follow the money now."
-    },
-    "doneLine": {
-     "en": "Next time a return looks perfect, you’ll look twice."
-    },
-    "before": [
-     "economics-compound-interest-1",
-     "maths-money-8",
-     "thinking-n5"
-    ],
-    "steps": [
-     {
-      "title": {
-       "en": "Let time work"
-      },
-      "line": {
-       "en": "Early beats big"
-      },
-      "cards": [
-       "maths-compounding-7",
-       "economics-compound-interest-2",
-       "economics-anchoring-5"
-      ]
-     },
-     {
-      "title": {
-       "en": "Smell a bad promise"
-      },
-      "line": {
-       "en": "Too steady, too good"
-      },
-      "cards": [
-       "economics-get-rich-quick-2",
-       "maths-st-petersburg",
-       "life-risk-taking-3"
-      ]
-     },
-     {
-      "title": {
-       "en": "See the whole machine"
-      },
-      "line": {
-       "en": "Why one push moves it all"
-      },
-      "cards": [
-       "economics-bank-runs-1",
-       "economics-tariffs-1",
-       "economics-unintended-effects-2"
-      ]
-     }
-    ],
-    "after": [
-     "economics-averages-that-mislead-3",
-     "economics-get-rich-quick-1",
-     "economics-too-good-to-be-true-3",
-     "economics-who-pays-1",
-     "economics-automation-1"
-    ],
-    "art": {
-     "w": 190,
-     "h": 150,
-     "paths": [
-      {
-       "d": "M17 116h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M25 76h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M17 36h66a17 17 0 0 1 17 17v0a17 17 0 0 1 -17 17h-66a17 17 0 0 1 -17 -17v0a17 17 0 0 1 17 -17Z",
-       "fill": "ink"
-      },
-      {
-       "d": "M90 100a50 50 0 1 0 100 0a50 50 0 1 0 -100 0Z",
-       "fill": "#FFFFFF"
-      },
-      {
-       "d": "M161.3 109.3Q161 111.7 159.7 114.1Q158.5 116.5 156.4 118.5Q154.2 120.6 151.1 121.8Q148.1 123 144 123Q137.6 123 132.9 120.1Q128.3 117.1 125.7 111.8Q123.2 106.5 123.2 99.3Q123.2 92.2 126 86.7Q128.9 81.1 134.2 78Q139.5 74.8 146.9 74.8Q149.6 74.8 151.9 75.4Q154.2 76 156 76.8Q157.9 77.7 159.1 78.7Q160 79.2 160.5 79.9Q160.9 80.5 160.6 81.3L158.8 88.3Q158.6 89 158.3 89.5Q158 89.9 157.4 89.9Q156.6 89.9 156.3 89.5Q155.9 89.1 155.7 88.3Q155.5 84.7 154.4 82.3Q153.3 79.9 151.3 78.7Q149.4 77.5 146.8 77.5Q144.3 77.5 142.1 78.8Q140 80.2 138.4 82.8Q136.9 85.5 136 89.4Q135.1 93.3 135.1 98.3Q135.1 105.1 136.6 109.5Q138.1 113.9 140.9 116.1Q143.6 118.3 147.4 118.3Q151.2 118.3 153.9 116Q156.7 113.7 158.2 109.8Q158.6 109 158.9 108.6Q159.2 108.1 159.4 107.9Q159.7 107.7 160.1 107.7Q160.7 107.7 161.1 108.1Q161.4 108.5 161.3 109.3ZM118.2 95.5Q118.2 95.1 118.5 94.8Q118.8 94.5 119.2 94.5H153Q153.5 94.5 153.8 94.8Q154.1 95.1 154.1 95.5Q154.1 96.5 153 96.5H119.2Q118.2 96.5 118.2 95.5ZM118.3 102.4Q118.3 102 118.6 101.7Q118.9 101.5 119.3 101.5H151Q151.6 101.5 151.9 101.7Q152.2 102 152.2 102.4Q152.2 103.4 151 103.4H119.3Q118.3 103.4 118.3 102.4Z",
-       "fill": "#10100C"
-      }
-     ]
-    }
-   },
-   {
-    "id": "sky",
-    "topic": "space",
-    "color": "#6E3AFF",
-    "title": {
-     "en": "Explain the sky to anyone"
-    },
-    "can": {
-     "en": "You can answer what children ask at night."
-    },
-    "done": {
-     "en": "You can explain the sky now."
-    },
-    "doneLine": {
-     "en": "Next clear night, someone will ask. You’ll have an answer."
-    },
-    "before": [
-     "space-distances-2",
-     "space-light-years-1",
-     "space-tides-1",
-     "space-spinoffs-1"
-    ],
-    "steps": [
-     {
-      "title": {
-       "en": "Get the sizes right"
-      },
-      "line": {
-       "en": "Everything is further apart"
-      },
-      "cards": [
-       "space-sizes-1",
-       "space-sizes-2",
-       "space-distances-3"
-      ]
-     },
-     {
-      "title": {
-       "en": "Follow the light"
-      },
-      "line": {
-       "en": "You are looking at the past"
-      },
-      "cards": [
-       "space-looking-back-in-time-1",
-       "space-red-moon-eclipse",
-       "space-colours-of-stars-2"
-      ]
-     },
-     {
-      "title": {
-       "en": "Feel the pull"
-      },
-      "line": {
-       "en": "What the Sun and Moon do to us"
-      },
-      "cards": [
-       "space-nearest-day",
-       "space-gravity-delay",
-       "space-elastic-resistance"
-      ]
-     }
-    ],
-    "after": [
-     "space-myths-about-them-1",
-     "space-asteroid-risk-2",
-     "space-astrology-or-astronomy-1",
-     "space-astrology-or-astronomy-2",
-     "space-landing-sites-3",
-     "space-fermi-paradox-2"
-    ],
-    "art": {
-     "w": 180,
-     "h": 160,
-     "paths": [
-      {
-       "d": "M110 8A80 80 0 1 0 172 118A66 66 0 1 1 110 8Z",
-       "fill": "#FFFFFF"
-      },
-      {
-       "d": "M138 34l6 17 17 6-17 6-6 17-6-17-17-6 17-6Z",
-       "fill": "#FFE600"
       }
      ]
     }

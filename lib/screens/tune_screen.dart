@@ -222,17 +222,6 @@ class _TuneScreenState extends State<TuneScreen>
       ),
   };
 
-  /// Where the reader had each bar, 0 to 100, where the app has moved it
-  /// far enough to see.
-  late final Map<String, int> _mark = {
-    for (final MixSubject s in kMixSubjects)
-      if (_asked[s.key]! > 0 &&
-          ((_asked[s.key]! * 100).round().clamp(0, 100) - _value[s.key]!)
-                  .abs() >=
-              3)
-        s.key: (_asked[s.key]! * 100).round().clamp(0, 100),
-  };
-
   /// The bars the reader moved on this page. The rest are saved as the
   /// reader last asked for them, so the lean is not counted twice.
   final Set<String> _touched = {};
@@ -423,7 +412,6 @@ class _TuneScreenState extends State<TuneScreen>
                             const SizedBox(height: 14),
                             _Bars(
                               value: _value,
-                              mark: _mark,
                               tapped: _tapped,
                               onDragAt: _setAt,
                               onTap: _toggle,
@@ -547,14 +535,12 @@ class _TuneScreenState extends State<TuneScreen>
 class _Bars extends StatelessWidget {
   const _Bars({
     required this.value,
-    required this.mark,
     required this.onDragAt,
     required this.onTap,
     this.tapped,
   });
 
   final Map<String, int> value;
-  final Map<String, int> mark;
   final void Function(MixSubject, double dx, double width) onDragAt;
   final ValueChanged<MixSubject> onTap;
 
@@ -585,7 +571,6 @@ class _Bars extends StatelessWidget {
                             ),
                             subject: kMixSubjects[r * columns + c],
                             value: value[kMixSubjects[r * columns + c].key]!,
-                            mark: mark[kMixSubjects[r * columns + c].key],
                             index: r * columns + c,
                             onDragAt: onDragAt,
                             onTap: () => onTap(kMixSubjects[r * columns + c]),

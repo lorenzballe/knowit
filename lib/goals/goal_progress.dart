@@ -6,74 +6,79 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// One path as this reader has gone through it.
+/// One course as this reader has gone through it. Its steps each teach one
+/// thing to do, and the same thing is asked before, after and a week later,
+/// each time in a case not seen: what changed is known step by step.
 @immutable
 class GoalStand {
   const GoalStand({
-    this.before,
-    this.beforeOf = 0,
-    this.after,
-    this.afterOf = 0,
+    this.first = const [],
     this.steps = const {},
-    this.met = const {},
+    this.proven = const {},
+    this.tries = 0,
+    this.provedOn,
+    this.kept,
   });
 
-  /// Right answers before the steps, of how many asked; null, not asked yet.
-  final int? before;
-  final int beforeOf;
-
-  /// The same after them, the last time the reader tried.
-  final int? after;
-  final int afterOf;
+  /// The option chosen in each opening question, by step; empty, not asked.
+  final List<int> first;
 
   /// The steps gone through, by index.
   final Set<int> steps;
 
-  /// The questions this path has asked, so a second try asks new ones.
-  final Set<String> met;
+  /// The steps whose new question was answered right.
+  final Set<int> proven;
 
-  bool get begun => before != null;
+  /// How many times the reader has tried to prove it.
+  final int tries;
 
-  /// Reached: every new question right, or more of them than before.
-  bool get reached {
-    final int? now = after;
-    if (now == null || afterOf == 0) return false;
-    return now == afterOf || now * beforeOf > (before ?? 0) * afterOf;
-  }
+  /// The day every step was proven: the check a week later counts from it.
+  final DateTime? provedOn;
+
+  /// The steps still known at that check; null, not asked yet.
+  final Set<int>? kept;
+
+  bool get begun => first.isNotEmpty;
+  bool get reached => provedOn != null;
 
   GoalStand copyWith({
-    int? before,
-    int? beforeOf,
-    int? after,
-    int? afterOf,
+    List<int>? first,
     Set<int>? steps,
-    Set<String>? met,
+    Set<int>? proven,
+    int? tries,
+    DateTime? provedOn,
+    Set<int>? kept,
   }) => GoalStand(
-    before: before ?? this.before,
-    beforeOf: beforeOf ?? this.beforeOf,
-    after: after ?? this.after,
-    afterOf: afterOf ?? this.afterOf,
+    first: first ?? this.first,
     steps: steps ?? this.steps,
-    met: met ?? this.met,
+    proven: proven ?? this.proven,
+    tries: tries ?? this.tries,
+    provedOn: provedOn ?? this.provedOn,
+    kept: kept ?? this.kept,
   );
 
   Map<String, Object?> toJson() => {
-    'before': before,
-    'beforeOf': beforeOf,
-    'after': after,
-    'afterOf': afterOf,
+    'first': first,
     'steps': steps.toList(),
-    'met': met.toList(),
+    'proven': proven.toList(),
+    'tries': tries,
+    'on': provedOn?.toIso8601String(),
+    'kept': kept?.toList(),
   };
 
-  static GoalStand fromJson(Map<String, dynamic> j) => GoalStand(
-    before: j['before'] as int?,
-    beforeOf: j['beforeOf'] as int? ?? 0,
-    after: j['after'] as int?,
-    afterOf: j['afterOf'] as int? ?? 0,
-    steps: {for (final Object? s in j['steps'] as List? ?? const []) s! as int},
-    met: {for (final Object? s in j['met'] as List? ?? const []) s! as String},
-  );
+  static GoalStand fromJson(Map<String, dynamic> j) {
+    List<int> ints(Object? v) => [
+      for (final Object? i in v as List? ?? const []) i! as int,
+    ];
+    return GoalStand(
+      first: ints(j['first']),
+      steps: ints(j['steps']).toSet(),
+      proven: ints(j['proven']).toSet(),
+      tries: j['tries'] as int? ?? 0,
+      provedOn: DateTime.tryParse(j['on'] as String? ?? ''),
+      kept: j['kept'] == null ? null : ints(j['kept']).toSet(),
+    );
+  }
 }
 
 class GoalProgress extends ChangeNotifier {

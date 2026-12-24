@@ -1,4 +1,4 @@
-"""The paths with a goal: the live document passes, and what the app would
+"""The courses with a goal: the live document passes, and what the app would
 leave out is named.
 
     cd tool/remote && python3 -m unittest -q test_goals
@@ -23,8 +23,14 @@ class GoalsTest(unittest.TestCase):
         self.assertEqual(goals.check(LIVE), [])
 
     def test_what_would_be_left_out(self):
-        self.assertIn("not in tool/cards/bank", self.said(lambda g: g["before"].append("no-such-card")))
-        self.assertIn("is there twice", self.said(lambda g: g["after"].append(g["before"][0])))
+        def step(**kw):
+            return lambda g: g["steps"][0].update(kw)
+        first = LIVE["goals"][0]["steps"][0]
+        self.assertIn("not in tool/cards/bank", self.said(step(cards=["no-such-card", *first["cards"]])))
+        self.assertIn("is there twice", self.said(step(cards=[first["cards"][0]] * 2)))
+        self.assertIn("is asked twice", self.said(step(later=first["open"])))
+        self.assertIn("so a second try is new", self.said(step(prove=first["prove"][:1])))
+        self.assertIn("place of the right option", self.said(step(later={**first["later"], "answer": 9})))
         self.assertIn("2 to 6 steps", self.said(lambda g: g.update(steps=[])))
         self.assertIn("not a subject", self.said(lambda g: g.update(topic="alchemy")))
         self.assertIn("is not a key", self.said(lambda g: g.update(price=3)))

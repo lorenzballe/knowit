@@ -740,7 +740,7 @@ void main() {
     );
     expect(tester.getSize(usage).height, greaterThanOrEqualTo(44));
     // The headings are headings.
-    for (final String heading in ['YOUR CARDS', 'ACCOUNT', 'ABOUT']) {
+    for (final String heading in ['ACCOUNT', 'ABOUT']) {
       await tester.scrollUntilVisible(
         find.text(heading),
         200,
