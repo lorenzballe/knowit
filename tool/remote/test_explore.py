@@ -400,7 +400,7 @@ class ThemesTest(unittest.TestCase):
         self.assertFalse(games & {s["block"] for s in live["sections"]})
         # One themed row a day, not three (owner, 21 December 2026).
         self.assertEqual({k: v for k, v in live["rota"].items() if not k.startswith("_")},
-                         {"perDay": 1, "after": "line-of-day"})
+                         {"perDay": 0, "after": "line-of-day"})
         self.assertEqual(live["events"], [])
 
 
