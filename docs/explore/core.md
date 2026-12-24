@@ -710,8 +710,8 @@ one of five by its `kind`:
 | `kind` | The card | Each item |
 |---|---|---|
 | `person` | a photo in the person's colour; opens their story | `name`, `line`, `image`, `story` (paragraphs), `accent`, `take`, `source`, `url`, `credit` |
-| `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, and `pace`, seconds the lit ones take, for a figure that is a pace) or `image`, `story` |
-| `side` | a claim and a scale from Disagree to Agree, the middle too; once the reader has said where they stand, the best case each way, the far one first, and a question to leave with. The scale stays, and shows where they began | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
+| `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, `pace`, seconds the lit ones take, for a figure that is a pace, and `shape` and `litShape`, what each mark is: person, baby, coin, rocket, food, truck, cake, recycle, bottle) or `image`, `story` |
+| `side` | wide cards in a row (`daily.claims` of them a day), each a claim and a scale from Disagree to Agree, the middle too; once the reader has said where they stand, a page has the best case each way, the far one first, and a question to leave with | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
 | `hard` | a diamond that turns, and a hard question; opens its card | `card`, `question`, `note`, `colour` |
 | `story` | a painting or a photo; plays the card's story | `card`, `question`, `image`, `colour` |
 

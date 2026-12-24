@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "f48ceb03e8c950ae",
+ "hash": "394ed07445298da5",
  "app": {
   "gate": null,
   "flags": {
@@ -869,7 +869,7 @@
       "card": "maths-big-numbers-4",
       "figure": "117 billion",
       "line": "people have ever been born.",
-      "lit": "8 billion are alive today.",
+      "lit": "Each is a billion. 8 are alive today.",
       "colour": "#2047F5",
       "accent": "#FFE600",
       "story": [
@@ -877,15 +877,16 @@
        "You may have heard that the living outnumber the dead. They are nowhere near it. The total is not larger still because for most of history few people lived, and most died young."
       ],
       "dots": {
-       "count": 1170,
-       "lit": 80
+       "count": 117,
+       "lit": 8,
+       "shape": "person"
       }
      },
      {
       "card": "maths-fermi-5",
       "figure": "250",
       "line": "babies are born every minute.",
-      "lit": "Stay a minute. Each dot is one.",
+      "lit": "Stay a minute and watch them arrive.",
       "colour": "#D0006F",
       "accent": "#FFE600",
       "story": [
@@ -895,14 +896,15 @@
       "dots": {
        "count": 250,
        "lit": 250,
-       "pace": 60
+       "pace": 60,
+       "shape": "baby"
       }
      },
      {
       "card": "science-recycling-claims-2",
       "figure": "9%",
       "line": "of the plastic thrown away up to 2015 was recycled.",
-      "lit": "9 pieces in every 100.",
+      "lit": "9 bottles in every 100.",
       "colour": "#00806B",
       "accent": "#FFE600",
       "story": [
@@ -911,14 +913,15 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 9
+       "lit": 9,
+       "shape": "bottle"
       }
      },
      {
       "card": "economics-book-the-psychology-of-money-1",
       "figure": "96%",
       "line": "of Warren Buffett’s wealth came after he turned 65.",
-      "lit": "He started as a child.",
+      "lit": "All the years before gave him the other 4%.",
       "colour": "#0A7A3C",
       "accent": "#FFE600",
       "story": [
@@ -927,14 +930,15 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 96
+       "lit": 96,
+       "shape": "coin"
       }
      },
      {
       "card": "space-cost-of-space-2",
       "figure": "0.4%",
       "line": "of the US federal budget goes to NASA.",
-      "lit": "4 dots in every 1,000.",
+      "lit": "1 dollar in every 250.",
       "colour": "#2A1A9E",
       "accent": "#FF7AD9",
       "story": [
@@ -942,8 +946,10 @@
        "At its peak, in 1966, in the race to the Moon, it was a little over 4 cents. Launches make the evening news, so it feels like far more."
       ],
       "dots": {
-       "count": 1000,
-       "lit": 4
+       "count": 250,
+       "lit": 1,
+       "shape": "coin",
+       "litShape": "rocket"
       }
      },
      {
@@ -963,7 +969,7 @@
       "card": "nature-carbon-footprint-1",
       "figure": "6%",
       "line": "of the emissions from food come from moving it.",
-      "lit": "6 dots in every 100.",
+      "lit": "6 parts in every 100.",
       "colour": "#C93A00",
       "accent": "#FFE600",
       "story": [
@@ -972,7 +978,9 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 6
+       "lit": 6,
+       "shape": "food",
+       "litShape": "truck"
       }
      },
      {
@@ -988,7 +996,9 @@
       ],
       "dots": {
        "count": 253,
-       "lit": 1
+       "lit": 1,
+       "shape": "person",
+       "litShape": "cake"
       }
      }
     ]
@@ -1147,6 +1157,36 @@
      "ko": "가장 좋은 반대 이유",
      "zh": "最有力的反对理由"
     },
+    "both": {
+     "en": "See both sides",
+     "it": "Guarda i due lati",
+     "de": "Beide Seiten ansehen",
+     "es": "Ver los dos lados",
+     "fr": "Voir les deux côtés",
+     "pt": "Ver os dois lados",
+     "nl": "Bekijk beide kanten",
+     "pl": "Zobacz obie strony",
+     "ru": "Обе стороны",
+     "tr": "İki tarafı da gör",
+     "ja": "両方の意見を見る",
+     "ko": "양쪽 보기",
+     "zh": "看看两边"
+    },
+    "next": {
+     "en": "Next question",
+     "it": "Prossima domanda",
+     "de": "Nächste Frage",
+     "es": "Siguiente pregunta",
+     "fr": "Question suivante",
+     "pt": "Próxima pergunta",
+     "nl": "Volgende vraag",
+     "pl": "Następne pytanie",
+     "ru": "Следующий вопрос",
+     "tr": "Sonraki soru",
+     "ja": "次の質問",
+     "ko": "다음 질문",
+     "zh": "下一个问题"
+    },
     "askWord": {
      "en": "Ask yourself",
      "it": "Chiediti",
@@ -1201,19 +1241,19 @@
     },
     "items": [
      {
-      "card": "philosophy-confucius-3",
-      "question": "The law should make you look after your ageing parents.",
-      "ask": "What do I owe my parents, and is it a debt or something I give freely?",
+      "card": "thinking-d1",
+      "question": "Nobody under 16 should be on social media.",
+      "ask": "What practical detail would really decide this for me?",
       "sides": [
        {
         "label": "Agree",
-        "title": "Love is not always enough.",
-        "text": "Care for the old falls on families everywhere, and some children drift away. China’s law has asked for visits since 2013. A duty with a name protects the parents nobody calls."
+        "title": "No parent can fight it alone.",
+        "text": "It is hard to keep one child off the place where every classmate lives. A minimum age for everyone removes that trap at once, as with alcohol and gambling."
        },
        {
         "label": "Disagree",
-        "title": "You can’t order someone to love.",
-        "text": "Favours you ask for create debts. A parent’s sacrifices were never asked for. A visit made under threat of a fine gives a parent company, not a child."
+        "title": "They will lie about their age.",
+        "text": "Then they are still there, less visible and less protected. Checking ages means more personal data from everyone. And the evidence of harm is still disputed."
        }
       ]
      },
@@ -1269,36 +1309,87 @@
       ]
      },
      {
-      "card": "life-boundaries-3",
-      "question": "Parents should read their teenager’s messages.",
-      "ask": "Do I learn more by checking on people, or by being easy to talk to?",
+      "card": "philosophy-eternity-5",
+      "question": "Living forever would become unbearable.",
+      "ask": "Which of the things I love would I still love in a thousand years?",
       "sides": [
        {
         "label": "Agree",
-        "title": "You can’t help with what you can’t see.",
-        "text": "Bullying, strangers, pressure to share pictures: none of it shows from the kitchen. A parent who checks can find the trouble a child is too ashamed to mention."
+        "title": "Everything would have happened to you.",
+        "text": "The philosopher Bernard Williams saw it like this: keep your character and you run out of new desires. Keep changing and it is no longer you who survives."
        },
        {
         "label": "Disagree",
-        "title": "Watch them, and they tell you less.",
-        "text": "Two researchers found that what parents know comes mostly from what their children choose to say, not from checking. Trust keeps that door open. Spying can close it."
+        "title": "The best things don’t wear out.",
+        "text": "A favourite song, a meal with friends, a walk by the sea: we want them again and again. An endless life could be made of such returns."
        }
       ]
      },
      {
-      "card": "philosophy-duty-5",
-      "question": "Ignoring a stranger in danger should be a crime.",
-      "ask": "What help would I owe a stranger, and do I give it?",
+      "card": "philosophy-lying-3",
+      "question": "Misleading someone is not as bad as lying.",
+      "ask": "When I choose my words carefully, whom am I protecting?",
       "sides": [
        {
         "label": "Agree",
-        "title": "It asks only for what is decent.",
-        "text": "In France, someone who could safely help and does nothing risks up to five years in prison. That matters most on the day when everyone assumes someone else will act."
+        "title": "A lie breaks something more.",
+        "text": "When you state a thing, you vouch for it. That trust is what lets us rely on plain words. The careful speaker leaves you free to ask one more question."
        },
        {
         "label": "Disagree",
-        "title": "Where would it stop?",
-        "text": "Is the rich man who lets a beggar starve a criminal? Thomas Macaulay asked it in 1837. A law can forbid harm cleanly. Commanding help also punishes the frightened."
+        "title": "They end up believing the same thing.",
+        "text": "And they were led there on purpose. A doctor who says the lungs look clear, and stays silent about the liver, has deceived as surely as a liar."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-confucius-3",
+      "question": "The law should make you look after your ageing parents.",
+      "ask": "What do I owe my parents, and is it a debt or something I give freely?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Love is not always enough.",
+        "text": "Care for the old falls on families everywhere, and some children drift away. China’s law has asked for visits since 2013. A duty with a name protects the parents nobody calls."
+       },
+       {
+        "label": "Disagree",
+        "title": "You can’t order someone to love.",
+        "text": "Favours you ask for create debts. A parent’s sacrifices were never asked for. A visit made under threat of a fine gives a parent company, not a child."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-trolley-problems-5",
+      "question": "A hijacked plane heading for a crowd should be shot down.",
+      "ask": "Does a life that is ending anyway still count in full?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "The people below have a right to live too.",
+        "text": "If the plane hits its target, the passengers die either way. A state that could stop it, and refuses, lets many more people die to keep its own hands clean."
+       },
+       {
+        "label": "Disagree",
+        "title": "You are never certain in time.",
+        "text": "Germany’s constitutional court struck down such a law in 2006: a life with minutes left is still protected. And on United 93, in 2001, the passengers fought back."
+       }
+      ]
+     },
+     {
+      "card": "thinking-d4",
+      "question": "We should bring extinct animals back.",
+      "ask": "Would I be more careless if I knew I could undo it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "We are the ones who wiped many out.",
+        "text": "Bringing back a lost species could repair the place that depended on it. And the same techniques could help animals that are still alive, but failing."
+       },
+       {
+        "label": "Disagree",
+        "title": "Save the ones still here.",
+        "text": "The money is limited, and living species need it now. An animal brought back would find a world that has moved on. And if extinction can be undone, who will fear it?"
        }
       ]
      },
@@ -1320,19 +1411,87 @@
       ]
      },
      {
-      "card": "life-legacy-3",
-      "question": "Parents should leave their children as much money as they can.",
-      "ask": "What do I most want to hand on, and is money the best form of it?",
+      "card": "life-boundaries-3",
+      "question": "Parents should read their teenager’s messages.",
+      "ask": "Do I learn more by checking on people, or by being easy to talk to?",
       "sides": [
        {
         "label": "Agree",
-        "title": "It buys them choices.",
-        "text": "A home, a safer start, the freedom to take a risky job. Wealth handed on is a security that wages alone rarely build."
+        "title": "You can’t help with what you can’t see.",
+        "text": "Bullying, strangers, pressure to share pictures: none of it shows from the kitchen. A parent who checks can find the trouble a child is too ashamed to mention."
        },
        {
         "label": "Disagree",
-        "title": "It can quiet ambition.",
-        "text": "In one American study, people who inherited over $150,000 were about four times as likely to stop working as those who inherited under $25,000. An education lasts longer than a cheque."
+        "title": "Watch them, and they tell you less.",
+        "text": "Two researchers found that what parents know comes mostly from what their children choose to say, not from checking. Trust keeps that door open. Spying can close it."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-blame-3",
+      "question": "Nobody chooses who they are, so nobody deserves blame.",
+      "ask": "When I blame someone, do I want them to suffer, or the harm to stop?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "You can stop harm without hate.",
+        "text": "We quarantine the sick without thinking they deserve it. The philosopher Derk Pereboom says we can protect people, and still call a wrong a wrong, without making anyone suffer for its own sake."
+       },
+       {
+        "label": "Disagree",
+        "title": "Blame takes people seriously.",
+        "text": "It says that your act mattered, and that you can answer for it. To treat wrongdoers as patients to be managed takes away their dignity. And victims are owed more than an excuse."
+       }
+      ]
+     },
+     {
+      "card": "economics-four-day-week-5",
+      "question": "The law should give everyone a four-day week on full pay.",
+      "ask": "Would I back this if I were the one paying for it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Firms won’t dare go first.",
+        "text": "In a study of 141 organisations, burnout fell and health improved after hours were cut. Few bosses dare to do it alone. A law made forty hours normal once."
+       },
+       {
+        "label": "Disagree",
+        "title": "Someone still has to do Friday.",
+        "text": "A nurse can’t fit a week of shifts into four days. Covering the same hours takes 25% more staff, and hospitals would pay the bill. In that study, every firm had chosen to take part."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-duty-5",
+      "question": "Ignoring a stranger in danger should be a crime.",
+      "ask": "What help would I owe a stranger, and do I give it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "It asks only for what is decent.",
+        "text": "In France, someone who could safely help and does nothing risks up to five years in prison. That matters most on the day when everyone assumes someone else will act."
+       },
+       {
+        "label": "Disagree",
+        "title": "Where would it stop?",
+        "text": "Is the rich man who lets a beggar starve a criminal? Thomas Macaulay asked it in 1837. A law can forbid harm cleanly. Commanding help also punishes the frightened."
+       }
+      ]
+     },
+     {
+      "card": "art-stolen-art-1",
+      "question": "Museums should give back what armies took.",
+      "ask": "When I give something back, do I know who should really get it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Nobody sold them.",
+        "text": "British troops seized the Benin Bronzes when they sacked Benin City in 1897. By one French estimate, over 90% of sub-Saharan Africa’s heritage is held outside the continent."
+       },
+       {
+        "label": "Disagree",
+        "title": "Give them back to whom?",
+        "text": "In 2023 Nigeria gave ownership of its returned bronzes to a traditional king, not to a public museum, and some lenders paused. In a great museum, millions can see them side by side."
        }
       ]
      },
@@ -1350,6 +1509,40 @@
         "label": "Disagree",
         "title": "What matters is the suffering.",
         "text": "An animal with no plans loses none. Peter Singer once considered that if one happy life is followed by another that would not have existed, nothing is lost overall."
+       }
+      ]
+     },
+     {
+      "card": "thinking-d16",
+      "question": "An AI should be allowed to diagnose you without a doctor.",
+      "ask": "Where do I trust a smart tool alone?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Sometimes there is no doctor.",
+        "text": "In some narrow tasks these systems already match specialists, at three in the morning, in places with no specialist at all. Waiting for a signature can cost more than it protects."
+       },
+       {
+        "label": "Disagree",
+        "title": "It doesn’t know what it doesn’t know.",
+        "text": "A doctor can catch the case the machine has never seen. The machine can’t tell you which case that is. And when it is wrong, who answers for it?"
+       }
+      ]
+     },
+     {
+      "card": "life-legacy-3",
+      "question": "Parents should leave their children as much money as they can.",
+      "ask": "What do I most want to hand on, and is money the best form of it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "It buys them choices.",
+        "text": "A home, a safer start, the freedom to take a risky job. Wealth handed on is a security that wages alone rarely build."
+       },
+       {
+        "label": "Disagree",
+        "title": "It can quiet ambition.",
+        "text": "In one American study, people who inherited over $150,000 were about four times as likely to stop working as those who inherited under $25,000. An education lasts longer than a cheque."
        }
       ]
      }

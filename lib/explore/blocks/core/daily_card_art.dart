@@ -412,6 +412,9 @@ class NumberArt extends StatelessWidget {
   /// The colour of the dots not lit; white on a coloured card.
   final Color? ground;
 
+  static String? _shape(Object? v) =>
+      v is String && (v == 'bottle' || kDailyShapes.containsKey(v)) ? v : null;
+
   @override
   Widget build(BuildContext context) {
     if (item.text('image') case final String image) {
@@ -460,38 +463,136 @@ class NumberArt extends StatelessWidget {
           colour: item.colour('accent', const Color(0xFFFFE600)),
           paced: pace > 0,
           ground: ground ?? Colors.white,
+          shape: _shape(dots['shape']),
+          litShape: _shape(dots['litShape']),
         ),
       ),
     );
   }
 }
 
-/// [count] dots in a sunflower's order, [lit] of them in [colour].
+/// What a mark of a figure stands for: a person, a bottle, a coin. Named by
+/// the document (`dots.shape`, and `dots.litShape` for the ones that light);
+/// a name this build has not got is a dot.
+const Map<String, IconData> kDailyShapes = {
+  'person': Icons.person_rounded,
+  'baby': Icons.child_friendly_rounded,
+  'coin': Icons.paid_rounded,
+  'rocket': Icons.rocket_launch_rounded,
+  'food': Icons.restaurant_rounded,
+  'truck': Icons.local_shipping_rounded,
+  'cake': Icons.cake_rounded,
+  'recycle': Icons.recycling_rounded,
+};
+
+/// [count] marks in a sunflower's order, [lit] of them in [colour].
 class DotsPainter extends CustomPainter {
-  const DotsPainter({
+  DotsPainter({
     required this.count,
     required this.lit,
     required this.t,
     required this.colour,
     this.paced = false,
     this.ground = Colors.white,
+    this.shape,
+    this.litShape,
   });
 
   final int count, lit;
   final double t;
   final Color colour, ground;
   final bool paced;
+  final String? shape, litShape;
 
   static const double _golden = 2.399963229728653;
+
+  /// The glyphs drawn before, by name, size and colour: hundreds of marks a
+  /// frame are a handful of these.
+  static final Map<(String, int, int), TextPainter> _glyphs = {};
+
+  void _mark(Canvas canvas, String? name, Offset at, double size, Color c) {
+    if (name == 'bottle') {
+      canvas.drawPath(_bottle(at, size), Paint()..color = c);
+      return;
+    }
+    final IconData? icon = kDailyShapes[name];
+    if (icon == null) {
+      canvas.drawCircle(at, size * .3, Paint()..color = c);
+      return;
+    }
+    // Sixteen strengths of a colour are as many as the eye tells apart.
+    final Color flat = c.withValues(alpha: (c.a * 16).round() / 16);
+    if (_glyphs.length > 400) _glyphs.clear();
+    final TextPainter glyph = _glyphs.putIfAbsent(
+      (name!, (size * 4).round(), flat.toARGB32()),
+      () => TextPainter(
+        textDirection: TextDirection.ltr,
+        text: TextSpan(
+          text: String.fromCharCode(icon.codePoint),
+          style: TextStyle(
+            fontFamily: icon.fontFamily,
+            package: icon.fontPackage,
+            fontSize: size,
+            height: 1,
+            color: flat,
+          ),
+        ),
+      )..layout(),
+    );
+    glyph.paint(canvas, at - Offset(glyph.width / 2, glyph.height / 2));
+  }
+
+  static Path _bottle(Offset at, double size) {
+    final double h = size * .92, w = size * .36;
+    final double top = at.dy - h / 2;
+    Radius r(double v) => Radius.circular(size * v);
+    return Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: Offset(at.dx, top + h * .06),
+            width: w * .56,
+            height: h * .12,
+          ),
+          r(.03),
+        ),
+      )
+      ..moveTo(at.dx - w * .2, top + h * .16)
+      ..lineTo(at.dx + w * .2, top + h * .16)
+      ..cubicTo(
+        at.dx + w * .22,
+        top + h * .28,
+        at.dx + w / 2,
+        top + h * .28,
+        at.dx + w / 2,
+        top + h * .42,
+      )
+      ..lineTo(at.dx + w / 2, top + h * .92)
+      ..arcToPoint(Offset(at.dx + w / 2 - size * .07, top + h), radius: r(.07))
+      ..lineTo(at.dx - w / 2 + size * .07, top + h)
+      ..arcToPoint(Offset(at.dx - w / 2, top + h * .92), radius: r(.07))
+      ..lineTo(at.dx - w / 2, top + h * .42)
+      ..cubicTo(
+        at.dx - w / 2,
+        top + h * .28,
+        at.dx - w * .22,
+        top + h * .28,
+        at.dx - w * .2,
+        top + h * .16,
+      )
+      ..close();
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final Offset middle = size.center(Offset.zero);
     final double radius = size.shortestSide / 2;
-    // The room each dot has, and a dot that fills under half of it.
+    // The room each mark has: a dot fills under half of it, a thing nearly
+    // all, or it could not be told.
     final double step = radius / math.sqrt(count + .5);
-    final double dot = math.min(9, step * .4);
-    final Paint paint = Paint()..isAntiAlias = true;
+    final double mark = shape == null
+        ? math.min(9, step * .4) / .3 * .82
+        : math.min(34, step * 1.62);
     for (int i = count - 1; i >= 0; i--) {
       final double r = step * math.sqrt(i + .5);
       // Everyone comes in from the middle outward, then the lit catch.
@@ -506,18 +607,35 @@ class DotsPainter extends CustomPainter {
           Offset(math.cos(i * _golden), math.sin(i * _golden)) *
               r *
               (.86 + .14 * here);
-      paint.color = ground.withValues(alpha: (.9 - .5 * i / count) * here);
-      canvas.drawCircle(at, dot * .82, paint);
-      if (i >= lit) continue;
-      final double from = lit <= 1 ? 0 : i / lit;
-      final double on = paced
-          ? ((t - from) * lit).clamp(0, 1)
-          : ((t - .42 - from * .42) / .16).clamp(0, 1);
+      double on = 0;
+      if (i < lit) {
+        final double from = lit <= 1 ? 0 : i / lit;
+        on = paced
+            ? ((t - from) * lit).clamp(0, 1)
+            : ((t - .42 - from * .42) / .16).clamp(0, 1);
+      }
+      if (on < 1) {
+        _mark(
+          canvas,
+          shape,
+          at,
+          mark,
+          ground.withValues(alpha: (.9 - .5 * i / count) * here * (1 - on)),
+        );
+      }
       if (on <= 0) continue;
-      paint.color = colour.withValues(alpha: .2 * on);
-      canvas.drawCircle(at, dot * (2.1 + 1.4 * (1 - on)), paint);
-      paint.color = Color.lerp(Colors.white, colour, on)!;
-      canvas.drawCircle(at, dot * (.82 + .3 * on), paint);
+      canvas.drawCircle(
+        at,
+        mark * (.62 + .4 * (1 - on)),
+        Paint()..color = colour.withValues(alpha: .2 * on),
+      );
+      _mark(
+        canvas,
+        litShape ?? shape,
+        at,
+        mark * (shape == null ? 1.36 : 1.12),
+        Color.lerp(Colors.white, colour, on)!.withValues(alpha: on),
+      );
     }
   }
 
@@ -526,7 +644,9 @@ class DotsPainter extends CustomPainter {
       old.t != t ||
       old.count != count ||
       old.lit != lit ||
-      old.colour != colour;
+      old.colour != colour ||
+      old.shape != shape ||
+      old.litShape != litShape;
 }
 
 /// The diamond, turning: six stills of one facet's turn, each melting into

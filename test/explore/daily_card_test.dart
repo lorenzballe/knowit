@@ -138,7 +138,7 @@ void main() {
           );
           expect(
             find.byType(switch ((kind, look)) {
-              ('side', _) => StanceCard,
+              ('side', _) => StanceRow,
               ('number', null) => NumberOpen,
               ('hard', null) => HardRow,
               ('story', null) => PosterRow,
@@ -258,51 +258,77 @@ void main() {
     expect(dots().t, 1);
   });
 
-  testWidgets('a claim: anywhere on the scale, then the far side first; where '
-      'they stood is kept', (tester) async {
+  testWidgets('claims stand in a row; a view said opens both sides, the far '
+      'one first, and the next claim; where they stood is kept', (
+    tester,
+  ) async {
     final app = await readyApp();
     final CoreHost host = CoreHost(app);
-    final ExploreSection row = _one('side');
-    final Map<Object?, Object?> item =
-        (_of('side')['items']! as List).first as Map;
+    final List<Object?> items = _of('side')['items']! as List;
+    final Map<Object?, Object?> item = items.first! as Map;
     final String id = item['card']! as String;
     final List<Object?> sides = item['sides']! as List;
     final Finder forIt = find.text((sides[0]! as Map)['title']! as String);
     final Finder against = find.text((sides[1]! as Map)['title']! as String);
+    final Finder scale = find.byKey(const ValueKey('stance-scale'));
+    Finder claim(int i) => find.text((items[i]! as Map)['question']! as String);
+    final ExploreSection row = sectionsOf([
+      {..._of('side'), 'audience': null, 'items': items.take(3).toList()},
+    ]).single;
     Future<void> show() => pumpSections(
       tester,
       host,
       [row],
-      size: const Size(390, 1400),
+      size: const Size(390, 1500),
       calm: true,
     );
     await show();
-    expect(forIt, findsNothing);
-    final Rect scale = tester.getRect(
-      find.byKey(const ValueKey('stance-scale')),
-    );
-    await tester.tapAt(scale.centerRight - const Offset(24, 0));
+    host.pushScreen = tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push;
+    // The next one is seen to be there, and nothing is open yet.
+    expect(claim(0), findsOneWidget);
+    expect(claim(1), findsOneWidget);
+    expect(find.text('See both sides'), findsNothing);
+    final Rect at = tester.getRect(scale.first);
+    // Dragged all the way: the row stays where it is.
+    final double left = tester.getTopLeft(claim(0)).dx;
+    await tester.dragFrom(at.center, Offset(at.width / 2, 0));
     await tester.pumpAndSettle();
+    expect(tester.getTopLeft(claim(0)).dx, left);
     expect(host.leaned.single.$1, id);
     expect(host.leaned.single.$2, 0);
     expect(find.text('I completely agree'), findsOneWidget);
+
+    await tester.tap(find.text('See both sides'));
+    await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(against).dy,
       lessThan(tester.getTopLeft(forIt).dy),
     );
     // Moved after reading: noted, and not a second answer.
-    await tester.tapAt(scale.center);
+    await tester.tapAt(tester.getCenter(scale));
     await tester.pumpAndSettle();
     expect(find.text('I see both sides'), findsOneWidget);
     expect(host.leaned, hasLength(1));
     expect(host.notes.last.$2, 'stance moved');
+    // The next claim is asked before its reasons are given.
+    await tester.tap(find.byKey(const ValueKey('stance-next')));
+    // The scale not touched yet keeps moving: no settling.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(claim(1), findsOneWidget);
+    expect(find.byKey(const ValueKey('stance-next')), findsNothing);
+    await tester.tapAt(tester.getCenter(scale));
+    await tester.pumpAndSettle();
+    expect(host.leaned, hasLength(2));
+    expect(find.byKey(const ValueKey('stance-next')), findsOneWidget);
 
     await app.recordAnswer(id, '1', confidence: 90);
     await tester.pumpWidget(const SizedBox());
     await show();
     await tester.pumpAndSettle();
     expect(find.text('I completely disagree'), findsOneWidget);
-    expect(forIt, findsOneWidget);
   });
 
   testWidgets('a person opens their story, on a small phone with large text '

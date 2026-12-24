@@ -369,6 +369,8 @@ The knobs this build reads:
 | `daily.hard` | number | 264 | 210 to 380 | How tall a card of For the sharpest stands, in points | `kDailyHard` (same file) |
 | `daily.dots` | number | 288 | 200 to 360 | How tall the dots of One number stand, in points | `kDailyDots` (same file) |
 | `daily.row` | number | 4 | 2 to 10 | How many of its own cards a row of the day shows at a time | `kDailyRow` (same file) |
+| `daily.claims` | number | 4 | 1 to 8 | How many claims Where do you stand? has in a day | `kDailyClaims` (daily_card_stance.dart) |
+| `daily.claim` | number | 302 | 264 to 400 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |

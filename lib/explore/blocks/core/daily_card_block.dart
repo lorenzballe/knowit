@@ -241,22 +241,29 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
               ),
       );
     }
-    final DailyItem? item = dailyItemOf(section, host.app.today, host.language);
-    if (item == null) return null;
     if (kind == 'side') {
+      // The order is the day's, whatever has been answered: a claim never
+      // leaves from under the reader's finger.
+      final List<DailyItem> items = dailyRowOf(
+        section,
+        host.app.today,
+        host.language,
+        count: kDailyClaims.value,
+        isRead: (_) => false,
+      );
+      if (items.isEmpty) return null;
       final DailyCard card = DailyCard(
         host: host,
         section: section,
-        item: item,
+        item: items.first,
       );
-      host.seen(section, item.pill!);
       return SectionFrame(
         title: section.title(host.language),
         line: section.subtitle(host.language),
-        child: StanceCard(
+        child: StanceRow(
           host: host,
           section: section,
-          item: item,
+          items: items,
           words: (
             slide: card._word('slide', 'Slide to where you stand'),
             places: [
@@ -271,10 +278,14 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
             before: card._word('forWord', 'The best case for'),
             against: card._word('againstWord', 'The best case against'),
             ask: card._word('askWord', 'Ask yourself'),
+            next: card._word('next', 'Next question'),
+            both: card._word('both', 'See both sides'),
           ),
         ),
       );
     }
+    final DailyItem? item = dailyItemOf(section, host.app.today, host.language);
+    if (item == null) return null;
     if (look == 'open' && kind == 'number') {
       final DailyCard card = DailyCard(
         host: host,

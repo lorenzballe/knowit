@@ -189,9 +189,11 @@ def event(section: dict) -> list[str]:
 
 
 # The large card of the day (lib/explore/blocks/core/daily_card_block.dart).
+# What a mark of a figure can be (kDailyShapes, daily_card_art.dart).
+DAILY_SHAPES = {"person", "baby", "coin", "rocket", "food", "truck", "cake", "recycle", "bottle"}
 DAILY_KINDS = ("person", "number", "side", "hard", "story")
 DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "slide", "place1", "place2", "place3", "place4", "place5",
-               "agree", "disagree", "forWord", "againstWord", "askWord"}
+               "agree", "disagree", "forWord", "againstWord", "askWord", "next", "both"}
 DAILY_ITEM = {
     "person": ({"name", "line", "image", "story"}, {"accent", "take", "source", "url", "credit", "card"}),
     "number": ({"card", "figure", "line"}, {"lit", "colour", "accent", "dots", "image", "story", "take", "source", "url"}),
@@ -250,6 +252,11 @@ def daily_card(section: dict) -> list[str]:
             for p in story:
                 problems += common.check_words(p, at, "story")
         dots = item.get("dots", {})
+        shapes = {k: dots[k] for k in ("shape", "litShape") if k in dots} if isinstance(dots, dict) else {}
+        if any(v not in DAILY_SHAPES for v in shapes.values()):
+            problems.append(f"{at}: a shape is one of {', '.join(sorted(DAILY_SHAPES))}")
+        if isinstance(dots, dict):
+            dots = {k: v for k, v in dots.items() if k not in shapes}
         if not isinstance(dots, dict) or set(dots) - {"count", "lit", "pace"} or not all(
             isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 1500 for v in dots.values()
         ):

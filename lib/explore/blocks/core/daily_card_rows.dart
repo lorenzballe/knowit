@@ -292,7 +292,7 @@ class HardCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Expanded(
-                  child: _Headline(
+                  child: DailyHeadline(
                     text: question,
                     min: 12,
                     max: 25,
@@ -406,7 +406,7 @@ class PosterRow extends StatelessWidget {
                                 stops: const [0, .46, .82],
                               ),
                             ),
-                            child: _Headline(
+                            child: DailyHeadline(
                               text: item.text('question')!,
                               min: 14,
                               max: 26,
@@ -504,8 +504,9 @@ List<DailyItem> dailyRowOf(
 
 /// [text] as large as its room lets it be, from [max] down to [min], on
 /// lines of a length: never a last word left alone. At the foot when [low].
-class _Headline extends StatelessWidget {
-  const _Headline({
+class DailyHeadline extends StatelessWidget {
+  const DailyHeadline({
+    super.key,
     required this.text,
     required this.min,
     required this.max,

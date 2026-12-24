@@ -196,7 +196,9 @@
   "daily.poster": {"type": "count", "default": 356, "min": 280, "max": 460},
   "daily.hard": {"type": "count", "default": 264, "min": 210, "max": 380},
   "daily.dots": {"type": "count", "default": 288, "min": 200, "max": 360},
-  "daily.row": {"type": "count", "default": 4, "min": 2, "max": 10}
+  "daily.row": {"type": "count", "default": 4, "min": 2, "max": 10},
+  "daily.claims": {"type": "count", "default": 4, "min": 1, "max": 8},
+  "daily.claim": {"type": "count", "default": 302, "min": 264, "max": 400}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},
