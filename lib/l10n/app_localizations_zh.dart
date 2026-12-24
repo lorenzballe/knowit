@@ -1633,7 +1633,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n 门微课程 · 每门十张卡片',
+      other: '$n 门课程 · 每门十张卡片',
     );
     return '$_temp0';
   }
@@ -1645,7 +1645,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get areaMoreCards => '更多相关卡片';
 
   @override
-  String get pathKicker => '微课程';
+  String get pathKicker => '课程';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1671,7 +1671,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathFreeTag => '免费';
 
   @override
-  String get pathStart => '开始这门微课程';
+  String get pathStart => '开始这门课程';
 
   @override
   String pathContinueAt(int n) {
@@ -1706,10 +1706,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notesEmpty => '还没有笔记。打开一张你收藏的卡片，写下你想记住的内容。';
 
   @override
-  String get pathUnlock => '解锁所有微课程';
+  String get pathUnlock => '解锁所有课程';
 
   @override
-  String get pathFreeLine => '每门微课程的前两张卡片免费。';
+  String get pathFreeLine => '每门课程的前两张卡片免费。';
 
   @override
   String pathNextPart(int n) {
@@ -2040,7 +2040,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aimOpen => '这个目标的全部内容';
 
   @override
-  String get aimPlus => '有了 Astute+：这方面的全部微课程完整开放，还有一位陪你练习的教练。';
+  String get aimPlus => '有了 Astute+：这方面的全部课程完整开放，还有一位陪你练习的教练。';
 
   @override
   String get aimNone => '选出你想看得更清楚的方面：每天都有为它准备的卡片。';
@@ -2228,7 +2228,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perkFiveShort => '每天，按你的水平。';
 
   @override
-  String get perkShelvesTitle => '每门微课程，每本书';
+  String get perkShelvesTitle => '每门课程，每本书';
 
   @override
   String get perkShelvesLine => '完整开放，每周上新。';
@@ -6128,23 +6128,23 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return '这门微课程还有$n张。';
+    return '这门课程还有$n张。';
   }
 
   @override
-  String get pathMoreLine => '每门微课程完整解锁，从最简单的卡片到最难的，每周还有一排新的微课程。';
+  String get pathMoreLine => '每门课程完整解锁，从最简单的卡片到最难的，每周还有一排新的课程。';
 
   @override
-  String get pathMoreGo => '读完整门微课程';
+  String get pathMoreGo => '读完整门课程';
 
   @override
-  String get paywallPathsTitle => '每门微课程，十张全看。';
+  String get paywallPathsTitle => '每门课程，十张全看。';
 
   @override
   String get paywallPathsMark => '十张全看。';
 
   @override
-  String get paywallPathsLine => '一个主题十张卡片，从最简单到最难。每周都有新的微课程，今天的五张也按你的水平来。';
+  String get paywallPathsLine => '一个主题十张卡片，从最简单到最难。每周都有新的课程，今天的五张也按你的水平来。';
 
   @override
   String get widgetAskTitle => '明天的第一张卡片，放在主屏幕上。';
@@ -6185,7 +6185,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => '微课程的下一张';
+  String get pathDoorNext => '课程的下一张';
 
   @override
   String get shareSendCard => '发送卡片';
@@ -6232,10 +6232,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get openTheCard => '打开卡片';
 
   @override
-  String get perkPathsTitle => '每门微课程，完整开放';
+  String get perkPathsTitle => '每门课程，完整开放';
 
   @override
-  String get perkPathsLine => '同一主题的十张卡片，从最简单到最难。每周都有新的微课程。';
+  String get perkPathsLine => '同一主题的十张卡片，从最简单到最难。每周都有新的课程。';
 
   @override
   String get journeyStrongest => '最擅长';
@@ -6995,7 +6995,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '每天五张属于你的卡片，每门微课程和每本书，还有你每周的数字。';
+  String get firstOfferPlusLine => '每天五张属于你的卡片，每门课程和每本书，还有你每周的数字。';
 
   @override
   String get firstOfferNotNow => '暂不';
@@ -8037,7 +8037,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnLine => '从十分钟到一小时：按你有的时间来选。';
 
   @override
-  String get learnMiniTitle => '微课程';
+  String get learnMiniTitle => '课程';
 
   @override
   String get learnMiniLine => '一个主题十张卡片，由易到难。';
@@ -8077,14 +8077,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnSeeAll => '查看全部';
 
   @override
-  String get learnMiniKicker => '微课程';
+  String get learnMiniKicker => '课程';
 
   @override
   String get learnCourseKicker => '这个主题的课程';
 
   @override
   String coverMiniLabel(int n) {
-    return '微课程 · $n 张卡片';
+    return '课程 · $n 张卡片';
   }
 
   @override

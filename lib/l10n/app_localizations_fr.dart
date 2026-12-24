@@ -1710,8 +1710,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n mini-cours · dix cartes chacun',
-      one: 'Un mini-cours · dix cartes',
+      other: '$n cours · dix cartes chacun',
+      one: 'Un cours · dix cartes',
     );
     return '$_temp0';
   }
@@ -1723,7 +1723,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get areaMoreCards => 'Plus de cartes pour ça';
 
   @override
-  String get pathKicker => 'Mini-cours';
+  String get pathKicker => 'Cours';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1749,7 +1749,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pathFreeTag => 'Offerte';
 
   @override
-  String get pathStart => 'Commencer le mini-cours';
+  String get pathStart => 'Commencer le cours';
 
   @override
   String pathContinueAt(int n) {
@@ -1785,11 +1785,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas encore de notes. Ouvre une carte que tu as gardée et écris ce que tu veux retenir.';
 
   @override
-  String get pathUnlock => 'Débloquer tous les mini-cours';
+  String get pathUnlock => 'Débloquer tous les cours';
 
   @override
   String get pathFreeLine =>
-      'Les deux premières cartes de chaque mini-cours sont offertes.';
+      'Les deux premières cartes de chaque cours sont offertes.';
 
   @override
   String pathNextPart(int n) {
@@ -2137,7 +2137,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Avec Astute+ : tous ses mini-cours en entier, et un coach qui y travaille avec toi.';
+      'Avec Astute+ : tous ses cours en entier, et un coach qui y travaille avec toi.';
 
   @override
   String get aimNone =>
@@ -2340,7 +2340,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get perkFiveShort => 'Chaque jour, à ton niveau.';
 
   @override
-  String get perkShelvesTitle => 'Chaque mini-cours et chaque livre';
+  String get perkShelvesTitle => 'Chaque cours et chaque livre';
 
   @override
   String get perkShelvesLine => 'En entier, et des nouveaux chaque semaine.';
@@ -6470,25 +6470,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'Encore $n dans ce mini-cours.';
+    return 'Encore $n dans ce cours.';
   }
 
   @override
   String get pathMoreLine =>
-      'Chaque mini-cours en entier, de la carte la plus facile à la plus difficile, et une nouvelle série chaque semaine.';
+      'Chaque cours en entier, de la carte la plus facile à la plus difficile, et une nouvelle série chaque semaine.';
 
   @override
-  String get pathMoreGo => 'Lire tout le mini-cours';
+  String get pathMoreGo => 'Lire tout le cours';
 
   @override
-  String get paywallPathsTitle => 'Chaque mini-cours, les dix cartes.';
+  String get paywallPathsTitle => 'Chaque cours, les dix cartes.';
 
   @override
   String get paywallPathsMark => 'les dix cartes.';
 
   @override
   String get paywallPathsLine =>
-      'Dix cartes sur un thème, de la plus facile à la plus difficile. De nouveaux mini-cours chaque semaine, et tes cinq du jour à ton niveau.';
+      'Dix cartes sur un thème, de la plus facile à la plus difficile. De nouveaux cours chaque semaine, et tes cinq du jour à ton niveau.';
 
   @override
   String get widgetAskTitle =>
@@ -6536,7 +6536,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Suite du mini-cours';
+  String get pathDoorNext => 'Suite du cours';
 
   @override
   String get shareSendCard => 'Envoyer la carte';
@@ -6585,11 +6585,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get openTheCard => 'Ouvrir la carte';
 
   @override
-  String get perkPathsTitle => 'Chaque mini-cours, en entier';
+  String get perkPathsTitle => 'Chaque cours, en entier';
 
   @override
   String get perkPathsLine =>
-      'Dix cartes sur un thème, de la plus facile à la plus difficile. De nouveaux mini-cours chaque semaine.';
+      'Dix cartes sur un thème, de la plus facile à la plus difficile. De nouveaux cours chaque semaine.';
 
   @override
   String get journeyStrongest => 'Point fort';
@@ -7396,7 +7396,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Cinq cartes à toi chaque jour, chaque mini-cours et chaque livre, et tes chiffres semaine après semaine.';
+      'Cinq cartes à toi chaque jour, chaque cours et chaque livre, et tes chiffres semaine après semaine.';
 
   @override
   String get firstOfferNotNow => 'Pas maintenant';
@@ -8516,7 +8516,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'De dix minutes à une heure : choisis selon le temps que tu as.';
 
   @override
-  String get learnMiniTitle => 'Mini-cours';
+  String get learnMiniTitle => 'Cours';
 
   @override
   String get learnMiniLine =>
@@ -8558,14 +8558,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get learnSeeAll => 'Tout voir';
 
   @override
-  String get learnMiniKicker => 'Mini-cours';
+  String get learnMiniKicker => 'Cours';
 
   @override
   String get learnCourseKicker => 'Un cours sur ce thème';
 
   @override
   String coverMiniLabel(int n) {
-    return 'Mini-cours · $n cartes';
+    return 'Cours · $n cartes';
   }
 
   @override
@@ -9057,7 +9057,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      'Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque mini-cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.';
+      'Tout ce qui est ci-dessus : cinq cartes à toi chaque jour, chaque cours et chaque livre en entier, tes derniers jours à rouvrir et tes progrès semaine après semaine.';
 
   @override
   String get paywallFaqRefundQ => 'Puis-je être remboursé ?';
@@ -9429,7 +9429,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coursesEmptyLine =>
-      'Des cours longs à lire et à écouter sont en cours d’écriture. Les mini-cours et les livres sont déjà là.';
+      'Des cours longs à lire et à écouter sont en cours d’écriture. Les cours et les livres sont déjà là.';
 
   @override
   String get lessonSources => 'Sources';

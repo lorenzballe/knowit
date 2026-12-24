@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../courses/course_box.dart';
+import '../courses/course_page.dart';
 import '../data/topics.dart';
 import '../analytics.dart';
 import '../data/genre_names.dart' show languageOf;
@@ -17,8 +18,7 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
-import '../widgets/quick_return.dart' show BackHeaderPage;
-import '../widgets/ui.dart' show BackCircle, ScreenView;
+import '../widgets/ui.dart' show ScreenView;
 import 'goal_progress.dart';
 import 'goal_run.dart';
 import 'goals.dart';
@@ -47,18 +47,10 @@ Set<int> firstRight(GoalPath goal) {
 
 /// One course with a goal, in the box every course comes in.
 class GoalTile extends StatelessWidget {
-  const GoalTile({
-    super.key,
-    required this.goal,
-    required this.onTap,
-    this.lead = false,
-  });
+  const GoalTile({super.key, required this.goal, required this.onTap});
 
   final GoalPath goal;
   final VoidCallback onTap;
-
-  /// The large one at the head of the page.
-  final bool lead;
 
   @override
   Widget build(BuildContext context) {
@@ -69,17 +61,15 @@ class GoalTile extends StatelessWidget {
     return CourseBox(
       title: goal.title(languageOf(l)),
       color: goal.color,
-      ink: goal.ink,
-      lead: lead,
+      seed: goal.id,
       shape: art == null ? 1 : art.size.width / art.size.height,
       object: art == null
-          ? SubjectObject(subject: kTopics[goal.topicKey]!.name, ink: goal.ink)
-          : GoalPicture(goal: goal),
-      foot: stand.begun
-          ? l.goalScore(count.done, count.of)
-          : l.nCards(
-              goal.steps.fold(0, (n, GoalStep s) => n + s.cards.length),
-            ),
+          ? SubjectObject(
+              subject: kTopics[goal.topicKey]!.name,
+              ink: Colors.white,
+            )
+          : GoalPicture(goal: goal, printed: true),
+      progress: stand.begun ? count.done / count.of : null,
       done: stand.reached,
       onTap: onTap,
     );
@@ -88,7 +78,15 @@ class GoalTile extends StatelessWidget {
 
 /// A goal's object, as large as the room it is given.
 class GoalPicture extends StatelessWidget {
-  const GoalPicture({super.key, required this.goal, this.art});
+  const GoalPicture({
+    super.key,
+    required this.goal,
+    this.art,
+    this.printed = false,
+  });
+
+  /// Printed on the course's cover: white, what was white on it dark.
+  final bool printed;
 
   final GoalPath goal;
 
@@ -99,13 +97,22 @@ class GoalPicture extends StatelessWidget {
   Widget build(BuildContext context) => ExcludeSemantics(
     child: CustomPaint(
       size: Size.infinite,
-      painter: _ArtPainter((art ?? goal.art)!, goal.ink, goal.color),
+      painter: _ArtPainter(
+        (art ?? goal.art)!,
+        printed ? Colors.white : goal.ink,
+        printed ? _dark : goal.color,
+        printed: printed,
+      ),
     ),
   );
 }
 
+const Color _dark = Color(0xFF10100C);
+
 class _ArtPainter extends CustomPainter {
-  const _ArtPainter(this.art, this.ink, this.ground);
+  const _ArtPainter(this.art, this.ink, this.ground, {this.printed = false});
+
+  final bool printed;
 
   final GoalArt art;
   final Color ink;
@@ -134,6 +141,8 @@ class _ArtPainter extends CustomPainter {
               ? ink
               : fill == Colors.transparent
               ? ground
+              : printed && fill.computeLuminance() > 0.8
+              ? _dark
               : fill,
       );
     }
@@ -329,7 +338,6 @@ class GoalScreen extends StatelessWidget {
 
   Widget _page(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
     final String lang = languageOf(l);
     final GoalStand stand = _progress.of(goal.id);
     final bool open = goalOpen(app, goal);
@@ -397,191 +405,65 @@ class GoalScreen extends StatelessWidget {
                   lang,
                 ) ??
                 '';
-      return _StepRow(
+      return CourseStep(
         key: ValueKey('goal-row-$at'),
         title: title,
         line: line,
-        goal: goal,
+        number: at,
+        icon: at == 0
+            ? Icons.question_mark_rounded
+            : at > last
+            ? Icons.schedule_rounded
+            : at == last
+            ? Icons.flag_rounded
+            : null,
+        color: goal.color,
+        ink: goal.ink,
         now: at > last ? due : at == next && !all,
         done: at > last ? stand.kept != null : done(at),
         locked: !open && at > 0 && at <= last,
+        first: at == 0,
+        last: at == last + 1,
         onTap: reach(at) ? () => go(at) : null,
       );
     }
 
-    return Column(
-      children: [
-        Expanded(
-          child: BackHeaderPage(
-            header: Row(
-              children: [
-                BackCircle(onPressed: () => Navigator.of(context).maybePop()),
-              ],
-            ),
-            builder: (context, top) => ListView(
-              padding: EdgeInsets.fromLTRB(20, top + 14, 20, 16),
-              children: [
-                Semantics(
-                  header: true,
-                  child: Text(
-                    goal.title(lang),
-                    style: AppText.display(
-                      size: 36,
-                      weight: FontWeight.w600,
-                      height: 1.05,
-                      spacing: -1.1,
-                      color: _readable(goal.color),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  goal.can(lang),
-                  style: AppText.body(size: 17, height: 1.35, color: p.ink),
-                ),
-                const SizedBox(height: 20),
-                for (int i = 0; i <= last + 1; i++) ...[
-                  if (i > 0) const SizedBox(height: 8),
-                  row(i),
-                ],
-              ],
-            ),
-          ),
-        ),
-        Padding(
-          padding: EdgeInsets.fromLTRB(
-            20,
-            8,
-            20,
-            MediaQuery.paddingOf(context).bottom + 12,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              ChunkyButton(
-                key: const ValueKey('goal-go'),
-                label: due
-                    ? l.goalLater
-                    : all
-                    ? l.goalReached
-                    : shut
-                    ? l.goalUnlock
-                    : next == 0
-                    ? l.goalStart
-                    : l.goalGoOn,
-                fill: goal.color,
-                ink: goal.ink,
-                height: 54,
-                onPressed: () => shut && next == last
-                    ? requirePlus(context, app, () => go(next), source: 'goal')
-                    : go(due ? last + 1 : next),
-              ),
-              if (!app.isPlus && open && !all) ...[
-                const SizedBox(height: 8),
-                Text(
-                  l.goalFreeLine,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(size: 13, color: p.inkMuted),
-                ),
-              ],
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// [color] as words on black: a deep one lifted until it reads.
-Color _readable(Color color) {
-  final HSLColor h = HSLColor.fromColor(color);
-  return color.computeLuminance() > 0.24
-      ? color
-      : h.withLightness(math.max(h.lightness, 0.74)).toColor();
-}
-
-class _StepRow extends StatelessWidget {
-  const _StepRow({
-    super.key,
-    required this.title,
-    required this.line,
-    required this.goal,
-    required this.now,
-    required this.done,
-    required this.locked,
-    required this.onTap,
-  });
-
-  final String title;
-  final String line;
-  final GoalPath goal;
-  final bool now;
-  final bool done;
-  final bool locked;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final Color ink = now ? goal.ink : p.ink;
-    return Semantics(
-      button: onTap != null,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 82),
-          padding: const EdgeInsets.fromLTRB(20, 13, 18, 14),
-          decoration: BoxDecoration(
-            color: now ? goal.color : p.surfaceRaised,
-            borderRadius: BorderRadius.circular(22),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppText.display(
-                        size: 23,
-                        weight: FontWeight.w600,
-                        height: 1.1,
-                        spacing: -0.5,
-                        color: ink,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      line,
-                      style: AppText.body(
-                        size: 14.5,
-                        height: 1.3,
-                        color: now ? ink : p.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              if (done)
-                Icon(
-                  Icons.check_circle_rounded,
-                  size: 28,
-                  color: now ? ink : _readable(goal.color),
-                )
-              else if (locked)
-                Icon(
-                  Icons.lock_rounded,
-                  size: 20,
-                  color: now ? ink : p.inkMuted,
-                ),
-            ],
-          ),
-        ),
+    final GoalArt? art = goal.art;
+    final ({int done, int of}) count = goalCount(goal);
+    return CoursePage(
+      title: goal.title(lang),
+      line: goal.can(lang),
+      color: goal.color,
+      seed: goal.id,
+      shape: art == null ? 1 : art.size.width / art.size.height,
+      object: art == null
+          ? SubjectObject(
+              subject: kTopics[goal.topicKey]!.name,
+              ink: Colors.white,
+            )
+          : GoalPicture(goal: goal, printed: true),
+      done: count.done,
+      of: count.of,
+      rows: [for (int i = 0; i <= last + 1; i++) row(i)],
+      action: ChunkyButton(
+        key: const ValueKey('goal-go'),
+        label: due
+            ? l.goalLater
+            : all
+            ? l.goalReached
+            : shut
+            ? l.goalUnlock
+            : next == 0
+            ? l.goalStart
+            : l.goalGoOn,
+        fill: goal.color,
+        ink: goal.ink,
+        height: 54,
+        onPressed: () => shut && next == last
+            ? requirePlus(context, app, () => go(next), source: 'goal')
+            : go(due ? last + 1 : next),
       ),
+      note: !app.isPlus && open && !all ? l.goalFreeLine : null,
     );
   }
 }

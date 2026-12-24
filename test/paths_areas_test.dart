@@ -161,17 +161,8 @@ void main() {
       final CardPath path = pathsOf(PillBank.live, today: day).first;
       await pump(tester, CardPathScreen(app: app, path: path));
       expect(tester.takeException(), isNull);
-      // On the trail the open cards carry their number, the rest a lock;
-      // the rows said FREE on each open one.
-      expect(
-        find.text(en.pathFreeTag.toUpperCase()),
-        CardPathScreen.kLook.value == 2
-            ? findsNothing
-            : findsNWidgets(kPathFree),
-      );
-      expect(find.byIcon(Icons.lock_outline_rounded), findsWidgets);
       // The way on stays at the foot, with what the free plan opens.
-      expect(find.text(en.pathStart), findsOneWidget);
+      expect(find.text(en.goalStart), findsOneWidget);
       expect(find.text(en.pathFreeLine), findsOneWidget);
       for (int i = 0; i < kPathLength; i++) {
         await tester.scrollUntilVisible(
@@ -181,6 +172,7 @@ void main() {
         );
         expect(find.byKey(ValueKey('path-card-$i')), findsOneWidget);
       }
+      expect(find.byIcon(Icons.lock_rounded), findsWidgets);
 
       await tester.tap(find.byKey(const ValueKey('path-go')));
       await settle(tester);
@@ -196,7 +188,12 @@ void main() {
       final CardPath path = pathsOf(PillBank.live, today: day).first;
       await pump(tester, CardPathScreen(app: app, path: path));
       final Finder locked = find.byKey(ValueKey('path-card-$kPathFree'));
-      await tester.ensureVisible(locked);
+      await tester.scrollUntilVisible(
+        locked,
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(locked);
       await settle(tester);
       expect(find.byType(PaywallScreen), findsOneWidget);
@@ -209,8 +206,8 @@ void main() {
       final (Genre g, String key) = deepTheme();
       final CardPath first = partsOf(g, key, PillBank.live).first;
       await pump(tester, CardPathScreen(app: app, path: first));
-      expect(find.byIcon(Icons.lock_outline_rounded), findsNothing);
-      expect(find.text(en.pathStart), findsOneWidget);
+      expect(find.byIcon(Icons.lock_rounded), findsNothing);
+      expect(find.text(en.goalStart), findsOneWidget);
       expect(find.text(en.pathPartOf(1, kPathParts)), findsOneWidget);
 
       await tester.runAsync(() async {
@@ -219,8 +216,8 @@ void main() {
         }
       });
       await settle(tester);
-      expect(find.text(en.pathContinueAt(4)), findsOneWidget);
-      expect(find.text(en.pathReadOf(3, kPathLength)), findsOneWidget);
+      expect(find.text(en.goalGoOn), findsOneWidget);
+      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3));
 
       await tester.runAsync(() async {
         for (final Pill p in first.cards) {

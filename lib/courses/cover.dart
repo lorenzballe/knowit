@@ -124,7 +124,16 @@ Color _shift(Color c, {double hue = 0, double light = 1, double sat = 1}) {
 /// Paints [spec]'s cover over [size]. Square for the lock screen and the
 /// small covers, portrait (taller than wide) for a cover on a shelf, which
 /// also gets a book's spine down its left edge.
-void paintCover(Canvas canvas, Size size, CoverSpec spec) {
+///
+/// [bare] is the cover alone, its lights, its pattern, its grain and its
+/// spine, for a page that sets the words and the object on it itself.
+void paintCover(
+  Canvas canvas,
+  Size size,
+  CoverSpec spec, {
+  bool bare = false,
+  double? spineWidth,
+}) {
   final double s = size.shortestSide;
   final Rect r = Offset.zero & size;
   final math.Random rnd = math.Random(_hash(spec.seed));
@@ -250,7 +259,7 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
   }
 
   // The motif: the subject's mark, large, running off an edge.
-  final Path? mark = _markOf(spec.subject);
+  final Path? mark = bare ? null : _markOf(spec.subject);
   if (mark != null) {
     final double k =
         s *
@@ -345,8 +354,8 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
   );
 
   // A book's spine: a shadowed fold down the left, a lit crease beside it.
-  if (tall) {
-    final double w = size.width * 0.06;
+  if (tall || (bare && spineWidth != null)) {
+    final double w = spineWidth ?? size.width * 0.06;
     final Rect spine = Rect.fromLTWH(0, 0, w, size.height);
     canvas.drawRect(
       spine,
@@ -369,7 +378,7 @@ void paintCover(Canvas canvas, Size size, CoverSpec spec) {
     );
   }
 
-  if (!small) {
+  if (!small && !bare) {
     final double pad = s * 0.075;
     final double left = tall ? size.width * 0.06 + pad * 0.9 : pad;
     final double room = size.width - left - pad;

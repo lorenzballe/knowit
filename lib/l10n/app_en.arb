@@ -1747,7 +1747,7 @@
  "@areaUsefulFor": {
   "description": "Over an area's page: the area of life its cards help with. Shown in capitals, before the area's name below it."
  },
- "areaPaths": "{n, plural, =1{One mini-course · ten cards} other{{n} mini-courses · ten cards each}}",
+ "areaPaths": "{n, plural, =1{One course · ten cards} other{{n} courses · ten cards each}}",
  "@areaPaths": {
   "description": "On an area's page, over its paths (ten cards on one theme). Shown in capitals.",
   "placeholders": {
@@ -1764,7 +1764,7 @@
  "@areaMoreCards": {
   "description": "On an area's page: title over more cards for that area."
  },
- "pathKicker": "Mini-course",
+ "pathKicker": "Course",
  "@pathKicker": {
   "description": "Over a path's own page: the word for a path (ten cards on one theme, easy to hard). Shown in capitals."
  },
@@ -1820,7 +1820,7 @@
  "@pathFreeTag": {
   "description": "A small tag on a card of a path that the free plan opens. One short word, shown in capitals."
  },
- "pathStart": "Start the mini-course",
+ "pathStart": "Start the course",
  "@pathStart": {
   "description": "Button on a path's page, nothing read yet."
  },
@@ -1869,11 +1869,11 @@
  "@notesEmpty": {
   "description": "The notes page before the reader has written any."
  },
- "pathUnlock": "Unlock every mini-course",
+ "pathUnlock": "Unlock every course",
  "@pathUnlock": {
   "description": "Button on a path's page on the free plan, its free cards read: opens Astute+."
  },
- "pathFreeLine": "The first two cards of every mini-course are free.",
+ "pathFreeLine": "The first two cards of every course are free.",
  "@pathFreeLine": {
   "description": "Under that button."
  },
@@ -2303,7 +2303,7 @@
  "@aimOpen": {
   "description": "Look B, Your journey: link under the reader's aim that opens its page (its paths, the moves it trains, more of its cards)."
  },
- "aimPlus": "With Astute+: every mini-course for it, whole, and a coach who works on it with you.",
+ "aimPlus": "With Astute+: every course for it, whole, and a coach who works on it with you.",
  "@aimPlus": {
   "description": "Look B, on the free plan, under the reader's aim on the profile beside a small Astute+ tag: what Astute+ adds for it. Opens the plans."
  },
@@ -2532,7 +2532,7 @@
  "@perkFiveShort": {
   "description": "Paywall feature line under perkOwnFiveTitle: one short line."
  },
- "perkShelvesTitle": "Every mini-course and every book",
+ "perkShelvesTitle": "Every course and every book",
  "@perkShelvesTitle": {
   "description": "Paywall feature: every path and every book in pills, whole (Astute+)."
  },
@@ -7189,7 +7189,7 @@
    }
   }
  },
- "pathMoreTitle": "{n} more in this mini-course.",
+ "pathMoreTitle": "{n} more in this course.",
  "@pathMoreTitle": {
   "description": "The card after a path's free cards, on the free plan: how many of the path's cards are left, read with Astute+.",
   "placeholders": {
@@ -7198,15 +7198,15 @@
    }
   }
  },
- "pathMoreLine": "Every mini-course whole, from the easiest card to the hardest, and a new row of them every week.",
+ "pathMoreLine": "Every course whole, from the easiest card to the hardest, and a new row of them every week.",
  "@pathMoreLine": {
   "description": "Under pathMoreTitle: what Astute+ gives of the paths."
  },
- "pathMoreGo": "Read the whole mini-course",
+ "pathMoreGo": "Read the whole course",
  "@pathMoreGo": {
   "description": "The button on the card after a path's free cards: opens the plans, then the rest of the path."
  },
- "paywallPathsTitle": "Every mini-course, all ten.",
+ "paywallPathsTitle": "Every course, all ten.",
  "@paywallPathsTitle": {
   "description": "The paywall's headline when it is opened from a path: every path, all ten cards."
  },
@@ -7214,7 +7214,7 @@
  "@paywallPathsMark": {
   "description": "The words of paywallPathsTitle painted in the lights: must be its exact ending, as written there."
  },
- "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of mini-courses every week, and your five of the day at your level.",
+ "paywallPathsLine": "Ten cards on one theme, from the easiest to the hardest. A new row of courses every week, and your five of the day at your level.",
  "@paywallPathsLine": {
   "description": "Under paywallPathsTitle."
  },
@@ -7274,7 +7274,7 @@
    }
   }
  },
- "pathDoorNext": "Next in the mini-course",
+ "pathDoorNext": "Next in the course",
  "@pathDoorNext": {
   "description": "Under a card read from Explore that belongs to a path, after the path's name and where the card sits in it (\"Physics · 4/10\"): the way on to the path's next card. Short."
  },
@@ -7331,11 +7331,11 @@
  "@openTheCard": {
   "description": "On a card in words opened from saved, liked or the archive: opens the card itself at full size, to turn over again."
  },
- "perkPathsTitle": "Every mini-course, whole",
+ "perkPathsTitle": "Every course, whole",
  "@perkPathsTitle": {
   "description": "A perk on the paywall: Astute+ opens every ten-card path whole (the free plan opens the first two cards of each)."
  },
- "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New mini-courses every week.",
+ "perkPathsLine": "Ten cards on one theme, from the easiest to the hardest. New courses every week.",
  "@perkPathsLine": {
   "description": "Under the paths perk on the paywall: what a path is."
  },
@@ -8258,7 +8258,7 @@
    }
   }
  },
- "firstOfferPlusLine": "Five cards of your own every day, every mini-course and book, and your numbers week by week.",
+ "firstOfferPlusLine": "Five cards of your own every day, every course and book, and your numbers week by week.",
  "@firstOfferPlusLine": {
   "description": "Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week."
  },
@@ -9462,7 +9462,7 @@
  "@learnTitle": {"description": "Explore, Learn section: learnTitle"},
  "learnLine": "From ten minutes to an hour: pick by the time you have.",
  "@learnLine": {"description": "Explore, Learn section: learnLine"},
- "learnMiniTitle": "Mini-courses",
+ "learnMiniTitle": "Courses",
  "@learnMiniTitle": {"description": "Explore, Learn section: learnMiniTitle"},
  "learnMiniLine": "One theme in ten cards, easy to hard.",
  "@learnMiniLine": {"description": "Explore, Learn section: learnMiniLine"},
@@ -9486,11 +9486,11 @@
  "@learnContinueCourse": {"description": "Explore, Learn section: learnContinueCourse"},
  "learnSeeAll": "See all",
  "@learnSeeAll": {"description": "Explore, Learn section: learnSeeAll"},
- "learnMiniKicker": "Mini-course",
+ "learnMiniKicker": "Course",
  "@learnMiniKicker": {"description": "Explore, Learn section: learnMiniKicker"},
  "learnCourseKicker": "A course on this theme",
  "@learnCourseKicker": {"description": "Explore, Learn section: learnCourseKicker"},
- "coverMiniLabel": "Mini-course · {n} cards",
+ "coverMiniLabel": "Course · {n} cards",
  "@coverMiniLabel": {"description": "Drawn cover corner label: coverMiniLabel", "placeholders": {"n": {"type": "int"}}},
  "coverCourseLabel": "Course",
  "@coverCourseLabel": {"description": "Drawn cover corner label: coverCourseLabel"},
@@ -9729,7 +9729,7 @@
  "@paywallFaqTitle": {"description": "Paywall: paywallFaqTitle"},
  "paywallFaqIncludeQ": "What does Astute+ include?",
  "@paywallFaqIncludeQ": {"description": "Paywall: paywallFaqIncludeQ"},
- "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every mini-course and book whole, your recent days to open again, and your progress week by week.",
+ "paywallFaqIncludeA": "Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.",
  "@paywallFaqIncludeA": {"description": "Paywall: paywallFaqIncludeA"},
  "paywallFaqRefundQ": "Can I get a refund?",
  "@paywallFaqRefundQ": {"description": "Paywall: paywallFaqRefundQ"},
@@ -9903,7 +9903,7 @@
  "@voiceTomorrowBody": {"description": "Voice sheet: line under voiceTomorrowTitle."},
  "coursesEmptyTitle": "Courses are on their way",
  "@coursesEmptyTitle": {"description": "Courses page, when no course is published yet: the title."},
- "coursesEmptyLine": "Long courses to read and listen to are being written. The mini-courses and the books are ready now.",
+ "coursesEmptyLine": "Long courses to read and listen to are being written. The courses and the books are ready now.",
  "@coursesEmptyLine": {"description": "Courses page, when no course is published yet: the line under coursesEmptyTitle."},
  "lessonSources": "Sources",
  "@lessonSources": {"description": "A lesson of a course: the small heading over its sources, at the end of the lesson."},

@@ -575,3 +575,7 @@ class _PathTile extends StatelessWidget {
     );
   }
 }
+
+/// What a theme's cover is made from: its theme and its level, so two of a
+/// subject differ.
+String courseSeed(CardPath path) => 'mini/${path.genre.id}/${path.part}';

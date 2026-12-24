@@ -1643,7 +1643,7 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '미니 코스 $n개 · 각 10장',
+      other: '코스 $n개 · 각 10장',
     );
     return '$_temp0';
   }
@@ -1655,7 +1655,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get areaMoreCards => '관련 카드 더 보기';
 
   @override
-  String get pathKicker => '미니 코스';
+  String get pathKicker => '코스';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1681,7 +1681,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pathFreeTag => '무료';
 
   @override
-  String get pathStart => '미니 코스 시작하기';
+  String get pathStart => '코스 시작하기';
 
   @override
   String pathContinueAt(int n) {
@@ -1716,10 +1716,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get notesEmpty => '아직 메모가 없어요. 저장한 카드를 열고 기억하고 싶은 것을 적어 보세요.';
 
   @override
-  String get pathUnlock => '모든 미니 코스 열기';
+  String get pathUnlock => '모든 코스 열기';
 
   @override
-  String get pathFreeLine => '모든 미니 코스의 처음 두 장은 무료예요.';
+  String get pathFreeLine => '모든 코스의 처음 두 장은 무료예요.';
 
   @override
   String pathNextPart(int n) {
@@ -2051,7 +2051,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get aimOpen => '이 목표를 위한 모든 것';
 
   @override
-  String get aimPlus => 'Astute+로: 이 주제의 모든 미니 코스를 끝까지, 그리고 함께 연습하는 코치.';
+  String get aimPlus => 'Astute+로: 이 주제의 모든 코스를 끝까지, 그리고 함께 연습하는 코치.';
 
   @override
   String get aimNone => '어디에서 더 날카로워지고 싶은지 고르세요. 매일 그것을 위한 카드가 있어요.';
@@ -2240,7 +2240,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get perkFiveShort => '매일, 당신의 수준으로.';
 
   @override
-  String get perkShelvesTitle => '모든 미니 코스와 모든 책';
+  String get perkShelvesTitle => '모든 코스와 모든 책';
 
   @override
   String get perkShelvesLine => '끝까지, 매주 새로운 것도.';
@@ -6152,25 +6152,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return '이 미니 코스에 $n장이 더 있어요.';
+    return '이 코스에 $n장이 더 있어요.';
   }
 
   @override
   String get pathMoreLine =>
-      '모든 미니 코스를 끝까지, 가장 쉬운 카드부터 가장 어려운 카드까지. 매주 새 미니 코스도 열려요.';
+      '모든 코스를 끝까지, 가장 쉬운 카드부터 가장 어려운 카드까지. 매주 새 코스도 열려요.';
 
   @override
-  String get pathMoreGo => '미니 코스 전체 읽기';
+  String get pathMoreGo => '코스 전체 읽기';
 
   @override
-  String get paywallPathsTitle => '모든 미니 코스, 열 장 전부.';
+  String get paywallPathsTitle => '모든 코스, 열 장 전부.';
 
   @override
   String get paywallPathsMark => '열 장 전부.';
 
   @override
   String get paywallPathsLine =>
-      '한 주제를 열 장으로, 가장 쉬운 것부터 가장 어려운 것까지. 매주 새 미니 코스, 그리고 오늘의 다섯 장은 당신의 수준에 맞게.';
+      '한 주제를 열 장으로, 가장 쉬운 것부터 가장 어려운 것까지. 매주 새 코스, 그리고 오늘의 다섯 장은 당신의 수준에 맞게.';
 
   @override
   String get widgetAskTitle => '내일의 첫 카드를 홈 화면에.';
@@ -6213,7 +6213,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => '미니 코스 다음 카드';
+  String get pathDoorNext => '코스 다음 카드';
 
   @override
   String get shareSendCard => '카드 보내기';
@@ -6260,10 +6260,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get openTheCard => '카드 열기';
 
   @override
-  String get perkPathsTitle => '모든 미니 코스를 끝까지';
+  String get perkPathsTitle => '모든 코스를 끝까지';
 
   @override
-  String get perkPathsLine => '한 주제의 카드 10장, 쉬운 것부터 어려운 것까지. 매주 새로운 미니 코스.';
+  String get perkPathsLine => '한 주제의 카드 10장, 쉬운 것부터 어려운 것까지. 매주 새로운 코스.';
 
   @override
   String get journeyStrongest => '강한 분야';
@@ -7025,7 +7025,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      '매일 나만의 카드 다섯 장, 모든 미니 코스와 모든 책, 그리고 매주 쌓이는 나의 숫자.';
+      '매일 나만의 카드 다섯 장, 모든 코스와 모든 책, 그리고 매주 쌓이는 나의 숫자.';
 
   @override
   String get firstOfferNotNow => '나중에';
@@ -8081,7 +8081,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnLine => '10분부터 한 시간까지, 가진 시간에 맞춰 골라 보세요.';
 
   @override
-  String get learnMiniTitle => '미니 코스';
+  String get learnMiniTitle => '코스';
 
   @override
   String get learnMiniLine => '한 주제를 카드 10장으로, 쉬운 것부터.';
@@ -8121,14 +8121,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get learnSeeAll => '모두 보기';
 
   @override
-  String get learnMiniKicker => '미니 코스';
+  String get learnMiniKicker => '코스';
 
   @override
   String get learnCourseKicker => '이 주제의 코스';
 
   @override
   String coverMiniLabel(int n) {
-    return '미니 코스 · 카드 $n장';
+    return '코스 · 카드 $n장';
   }
 
   @override
@@ -8570,7 +8570,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      '위의 모든 것: 매일 나만의 카드 5장, 모든 미니 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.';
+      '위의 모든 것: 매일 나만의 카드 5장, 모든 코스와 책 전체, 다시 열어 볼 수 있는 최근 기록, 그리고 주마다 보이는 성장.';
 
   @override
   String get paywallFaqRefundQ => '환불받을 수 있나요?';
@@ -8922,7 +8922,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get coursesEmptyLine =>
-      '읽고 들을 수 있는 긴 코스를 쓰고 있어요. 미니 코스와 책은 지금 바로 볼 수 있어요.';
+      '읽고 들을 수 있는 긴 코스를 쓰고 있어요. 코스와 책은 지금 바로 볼 수 있어요.';
 
   @override
   String get lessonSources => '출처';

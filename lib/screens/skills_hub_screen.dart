@@ -22,8 +22,7 @@ import '../analytics.dart';
 import '../courses/course_progress.dart';
 import '../courses/courses.dart';
 import '../courses/courses_screen.dart' show openCourse;
-import '../courses/cover.dart' show CoverSpec, ShelfCover;
-import '../courses/theme_course.dart' show miniCourseCover;
+import '../courses/course_box.dart' show CourseBox, SubjectObject;
 import '../data/books.dart';
 import '../data/genre_names.dart';
 import '../data/genres.dart' show Genre, genreById;
@@ -34,7 +33,7 @@ import '../data/skill_levels.dart';
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../data/themed_shelves.dart' show shelfHash;
-import '../data/topics.dart' show inkOn;
+import '../data/topics.dart' show inkOn, kTopics;
 import '../explore/blocks/core/books_block.dart'
     show BookCover, bookTitleOf, openBookPage, openLibrary;
 import '../explore/blocks/core/learn_block.dart' show openMiniCourses;
@@ -42,7 +41,7 @@ import '../explore/blocks/core/held.dart';
 import '../explore/blocks/core/learn_block.dart' show learnShelf;
 import '../explore/blocks/core/learn_for_block.dart'
     show coursesForSkill, pathsForSkill;
-import '../explore/blocks/core/paths_block.dart' show CardPath;
+import '../explore/blocks/core/paths_block.dart' show courseSeed, CardPath;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../remote/knobs.dart';
@@ -775,16 +774,18 @@ class _SkillScreenState extends State<SkillScreen> {
         if (o is Course)
           _Deeper(
             key: ValueKey('skill-course-${o.id}'),
-            cover: ShelfCover(spec: CoverSpec.of(o), width: _Deeper.width),
+            cover: _courseCover(o.title, o.color, o.id, o.subject.name),
             line: l.learnCourseDuration(o.lessons.length, o.minutes),
             onTap: () => openCourse(context, o),
           )
         else if (o is CardPath)
           _Deeper(
             key: ValueKey('skill-path-${o.genre.id}'),
-            cover: ShelfCover(
-              spec: miniCourseCover(context, o),
-              width: _Deeper.width,
+            cover: _courseCover(
+              l.themeOf(o.genre),
+              kTopics[o.topicKey]!.color,
+              courseSeed(o),
+              kTopics[o.topicKey]!.name,
             ),
             line: l.learnMiniDuration,
             onTap: () => CardPathScreen.open(context, app, o, from: 'skill'),
@@ -820,6 +821,21 @@ class _SkillScreenState extends State<SkillScreen> {
       ],
     ];
   }
+
+  /// A course as it is everywhere: its book (lib/courses/course_box.dart).
+  Widget _courseCover(String title, Color color, String seed, String subject) =>
+      SizedBox(
+        width: _Deeper.width,
+        height: _Deeper.width * 1.38,
+        child: CourseBox(
+          title: title,
+          color: color,
+          seed: seed,
+          shape: 1,
+          object: SubjectObject(subject: subject, ink: Colors.white),
+          onTap: () {},
+        ),
+      );
 
   Widget _shelf(List<Widget> all) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
@@ -1105,12 +1121,12 @@ class _SkillHead extends StatelessWidget {
         // Pulled down past its top, the page is still the colour.
         if (flat)
           Positioned(
-          left: 0,
-          right: 0,
-          top: -800,
-          height: 801,
-          child: ColoredBox(color: ground),
-        ),
+            left: 0,
+            right: 0,
+            top: -800,
+            height: 801,
+            child: ColoredBox(color: ground),
+          ),
         Container(
           key: const ValueKey('skill-head'),
           width: double.infinity,

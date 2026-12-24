@@ -1,17 +1,13 @@
 /// Which long course goes on from a mini-course (a ten-card theme,
-/// lib/explore/blocks/core/paths_block.dart): the course that names the
 /// theme, where there is one. A mini-course read through says "Continue
 /// with the course"; a theme without a real course says nothing.
 library;
 
 import 'package:flutter/material.dart';
 
-import '../data/genre_names.dart';
-import '../data/topics.dart';
-import '../explore/blocks/core/paths_block.dart' show CardPath;
 import '../l10n/l10n.dart';
 import '../theme.dart';
-import 'cover.dart';
+import 'course_box.dart' show CourseMini, SubjectObject;
 import 'courses.dart';
 import 'courses_screen.dart';
 
@@ -50,12 +46,13 @@ class ContinueWithCourse extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ShelfCover(
-                spec: CoverSpec.of(
-                  course,
-                  eyebrow: context.l10n.subjectName(course.subject.key),
+              CourseMini(
+                color: course.color,
+                seed: course.id,
+                object: SubjectObject(
+                  subject: course.subject.name,
+                  ink: Colors.white,
                 ),
-                width: 44,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -93,18 +90,4 @@ class ContinueWithCourse extends StatelessWidget {
       ),
     );
   }
-}
-
-/// What a mini-course's cover shows: its subject's colour and mark, its
-/// theme, placed from its theme and level, so two of a subject differ.
-CoverSpec miniCourseCover(BuildContext context, CardPath path) {
-  final l = context.l10n;
-  final TopicStyle style = kTopics[path.topicKey]!;
-  return CoverSpec(
-    color: style.color,
-    seed: 'mini/${path.genre.id}/${path.part}',
-    subject: style.name,
-    title: l.themeBreakableOf(path.genre),
-    eyebrow: l.subjectOf(style.name),
-  );
 }
