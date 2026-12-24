@@ -705,7 +705,7 @@ Fields: `title`, `subtitle`.
 ### `daily-card`
 
 One large card of the day (lib/explore/blocks/core/daily_card_block.dart),
-one of five by its `kind`:
+one of six by its `kind`:
 
 | `kind` | The card | Each item |
 |---|---|---|
@@ -714,6 +714,7 @@ one of five by its `kind`:
 | `side` | wide cards in a row (`daily.claims` of them a day), each a claim and a scale from Disagree to Agree, the middle too; once the reader has said where they stand, a page has the best case each way, the far one first, and a question to leave with | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
 | `hard` | a diamond that turns, and a hard question; opens its card | `card`, `question`, `note`, `colour` |
 | `story` | a painting or a photo; plays the card's story | `card`, `question`, `image`, `colour` |
+| `estimate` | cards in a row (`daily.guesses`), each a bar to pull to a guess; the answer is told on the card, and no page opens | `card` (where the figure is from), `question`, `value`, `line` (what is told with it), `low` (0), `high` (100), `step` (1), `unit`, `colour` |
 
 `look` gives a kind its shape: `card` (the default) one large card; `open`,
 for a number, no card at all, its dots lighting the black of the page; `row`,
@@ -734,7 +735,7 @@ language. Not on a subject's page.
 
 Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, and the words
 of its buttons and lines: `button`, `take`, `sourceWord`, `photoWord`,
-`hear`, `keep`, `move`, `kept`, `moved`.
+those of `side`, `lock`, `said` and `away` (with `{n}`), `exact`.
 
 ### `news-today`
 

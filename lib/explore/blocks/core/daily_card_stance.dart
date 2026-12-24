@@ -1,9 +1,9 @@
 /// Something to have a view on (daily_card_block.dart, the kind `side`):
 /// wide cards in a row, each a claim and a scale from one end to the other
 /// to stand anywhere on, the middle too. Once the reader has said, a page
-/// has the best that can be said each way, the far side first, and a
-/// question to leave with. The scale is there too: who moves after reading
-/// sees where they began.
+/// has the best that can be said each way, the far side first, each on its
+/// own colour, a question to leave with, and the scale again: who moves
+/// after reading sees where they began.
 library;
 
 import 'dart:math' as math;
@@ -49,6 +49,8 @@ typedef StanceWords = ({
   String ask,
   String next,
   String both,
+  String now,
+  String moved,
 });
 
 /// Where a reader stands, -1 against to 1 for: where they began, and now.
@@ -448,6 +450,29 @@ class _StancePageState extends State<StancePage> {
                   ),
                 ],
               ),
+              // What scrolls by goes dark under the clock and the way back.
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: safe.top + 74,
+                child: const IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.black,
+                          Color(0xE6000000),
+                          Color(0x00000000),
+                        ],
+                        stops: [0, .55, 1],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
               Positioned(
                 left: 16,
                 top: safe.top + 6,
@@ -512,78 +537,155 @@ class _StanceWholeState extends State<_StanceWhole> {
     final double? at = _finger ?? said?.at;
     final sides = widget.item.sides;
     final bool still = MediaQuery.disableAnimationsOf(context);
-    return Padding(
+    final Widget scale = _Scale(
+      key: const ValueKey('stance-scale'),
+      at: at,
+      first: said?.first,
+      no: no,
+      yes: yes,
+      says: (to) => words.places[_place(to.clamp(-1, 1))],
+      onMove: _move,
+      onSettle: _settle,
+    );
+    final Widget ends = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: _End(words.disagree, no, TextAlign.start)),
+        Expanded(child: _End(words.agree, yes, TextAlign.end)),
+      ],
+    );
+    final Widget claim = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 22),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: DailyTitle(widget.item.text('question')!, size: 40),
+    );
+    if (said == null) {
+      // A claim met here first: say where you stand, then hear both.
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          DailyTitle(widget.item.text('question')!, size: 36),
-          const SizedBox(height: 26),
-          _PlaceWord(at: at, words: words, no: no, yes: yes),
+          claim,
+          const SizedBox(height: 60),
+          Center(
+            child: _PlaceWord(at: at, words: words, no: no, yes: yes),
+          ),
           const SizedBox(height: 6),
-          _Scale(
-            key: const ValueKey('stance-scale'),
-            at: at,
-            first: said?.first,
-            no: no,
-            yes: yes,
-            says: (to) => words.places[_place(to.clamp(-1, 1))],
-            onMove: _move,
-            onSettle: _settle,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: Column(children: [scale, ends]),
           ),
-          Row(
-            children: [
-              Expanded(child: _End(words.disagree, no, TextAlign.start)),
-              Expanded(child: _End(words.agree, yes, TextAlign.end)),
-            ],
-          ),
-          if (said != null)
-            TweenAnimationBuilder<double>(
-              tween: Tween(begin: still ? 1 : 0, end: 1),
-              duration: const Duration(milliseconds: 620),
-              curve: Curves.easeOutCubic,
-              builder: (context, t, child) => Opacity(
-                opacity: t,
-                child: Transform.translate(
-                  offset: Offset(0, 18 * (1 - t)),
-                  child: child,
+        ],
+      );
+    }
+    final bool moved = _place(said.first) != _place(said.at);
+    // The far side first: it is the one worth hearing.
+    final List<int> order = said.first > 0 ? const [1, 0] : const [0, 1];
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: still ? 1 : 0, end: 1),
+      duration: const Duration(milliseconds: 620),
+      curve: Curves.easeOutCubic,
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 22 * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          claim,
+          const SizedBox(height: 16),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: Row(
+              children: [
+                Container(
+                  width: 12,
+                  height: 12,
+                  decoration: BoxDecoration(
+                    color: stanceTone(said.first, no, yes),
+                    shape: BoxShape.circle,
+                  ),
                 ),
-              ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    words.places[_place(said.first)],
+                    style: AppText.body(
+                      size: 18,
+                      weight: FontWeight.w600,
+                      color: stanceTone(said.first, no, yes),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 32),
+          for (final int i in order) ...[
+            _Case(
+              label: i == 0 ? words.before : words.against,
+              colour: i == 0 ? yes : no,
+              title: sides[i].title,
+              text: sides[i].text,
+            ),
+            const SizedBox(height: 10),
+          ],
+          if (widget.item.text('ask') case final String ask)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 46, 22, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 14),
-                  // The far side first: it is the one worth hearing.
-                  for (final int i
-                      in said.first > 0 ? const [1, 0] : const [0, 1])
-                    _Reason(
-                      label: i == 0 ? words.before : words.against,
-                      colour: i == 0 ? yes : no,
-                      title: sides[i].title,
-                      text: sides[i].text,
+                  Text(
+                    words.ask,
+                    style: AppText.body(
+                      size: 16,
+                      weight: FontWeight.w600,
+                      color: const Color(0x99FFFFFF),
                     ),
-                  if (widget.item.text('ask') case final String ask) ...[
-                    const SizedBox(height: 36),
-                    Text(
-                      words.ask,
-                      style: AppText.body(
-                        size: 14,
-                        weight: FontWeight.w600,
-                        color: const Color(0x99FFFFFF),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    DailyTitle(ask, size: 26),
-                  ],
-                  if (widget.onNext case final VoidCallback next) ...[
-                    const SizedBox(height: 32),
-                    DailyButton(
-                      words.next,
-                      key: const ValueKey('stance-next'),
-                      onTap: next,
-                    ),
-                  ],
+                  ),
+                  const SizedBox(height: 10),
+                  DailyTitle(ask, size: 34),
                 ],
+              ),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 52, 22, 0),
+            child: Column(
+              children: [
+                Text(
+                  moved && _finger == null ? words.moved : words.now,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(
+                    size: 16,
+                    weight: FontWeight.w600,
+                    color: const Color(0x99FFFFFF),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  words.places[_place(at!)],
+                  textAlign: TextAlign.center,
+                  style: AppText.display(
+                    size: 28,
+                    weight: FontWeight.w600,
+                    height: 1.1,
+                    color: stanceTone(at, no, yes),
+                  ),
+                ),
+                scale,
+                ends,
+              ],
+            ),
+          ),
+          if (widget.onNext case final VoidCallback next)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 44, 22, 0),
+              child: DailyButton(
+                words.next,
+                key: const ValueKey('stance-next'),
+                onTap: next,
               ),
             ),
         ],
@@ -614,8 +716,9 @@ class _End extends StatelessWidget {
   );
 }
 
-class _Reason extends StatelessWidget {
-  const _Reason({
+/// The best that can be said one way, on a page of that way's own colour.
+class _Case extends StatelessWidget {
+  const _Case({
     required this.label,
     required this.colour,
     required this.title,
@@ -625,26 +728,46 @@ class _Reason extends StatelessWidget {
   final String label, title, text;
   final Color colour;
 
+  static const Color _ink = Color(0xFF0A0A0C);
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 28),
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(horizontal: 10),
+    constraints: const BoxConstraints(minHeight: 340),
+    padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
+    decoration: BoxDecoration(
+      color: colour,
+      borderRadius: BorderRadius.circular(32),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          label,
-          style: AppText.body(size: 14, weight: FontWeight.w700, color: colour),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: AppText.body(
+                size: 16,
+                weight: FontWeight.w700,
+                color: _ink.withValues(alpha: .66),
+              ),
+            ),
+            const SizedBox(height: 12),
+            DailyTitle(title, size: 38, color: _ink),
+          ],
         ),
-        const SizedBox(height: 7),
-        DailyTitle(title, size: 24),
-        const SizedBox(height: 9),
-        Text(
-          text,
-          style: AppText.body(
-            size: 17,
-            weight: FontWeight.w400,
-            height: 1.5,
-            color: const Color(0xDBFFFFFF),
+        Padding(
+          padding: const EdgeInsets.only(top: 34),
+          child: Text(
+            text,
+            style: AppText.body(
+              size: 18,
+              weight: FontWeight.w500,
+              height: 1.42,
+              color: _ink,
+            ),
           ),
         ),
       ],

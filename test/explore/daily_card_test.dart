@@ -1,5 +1,5 @@
 // The large card of the day (lib/explore/blocks/core/daily_card_block.dart):
-// which item a day has, the five kinds from the document the app ships, on
+// which item a day has, the kinds from the document the app ships, on
 // a small phone and with large text, and taking a side.
 import 'dart:convert';
 import 'dart:io';
@@ -7,11 +7,13 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/daily_card_art.dart';
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_page.dart';
+import 'package:astuto/explore/blocks/core/daily_card_play.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/explore_block.dart';
@@ -39,6 +41,10 @@ ExploreSection _one(String kind, [int i = 0, String? look]) => sectionsOf([
     'items': [(_of(kind)['items']! as List)[i]],
   }..remove('audience'),
 ]).single;
+
+final Object? _shock = (_of('estimate')['items']! as List).firstWhere(
+  (i) => (i as Map)['card'] == 'life-boredom-1',
+);
 
 void main() {
   setUpAll(() async {
@@ -139,6 +145,7 @@ void main() {
           expect(
             find.byType(switch ((kind, look)) {
               ('side', _) => StanceRow,
+              ('estimate', _) => PlayRow,
               ('number', null) => NumberOpen,
               ('hard', null) => HardRow,
               ('story', null) => PosterRow,
@@ -165,12 +172,12 @@ void main() {
       ))
         i.pill!.id,
     ];
-    final List<String> one = row(DateTime(2027, 1, 1));
-    final List<String> two = row(DateTime(2027, 1, 3));
+    final List<String> one = row(DateTime(2027, 1, 3));
+    final List<String> two = row(DateTime(2027, 1, 10));
     expect(all, greaterThanOrEqualTo(8));
     expect(one, hasLength(4));
     expect({...one, ...two}, hasLength(8));
-    final List<String> after = row(DateTime(2027, 1, 1), {one.first});
+    final List<String> after = row(DateTime(2027, 1, 3), {one.first});
     expect(after, isNot(contains(one.first)));
     expect(after.first, one[1]);
   });
@@ -329,6 +336,47 @@ void main() {
     await show();
     await tester.pumpAndSettle();
     expect(find.text('I completely disagree'), findsOneWidget);
+  });
+
+  testWidgets('a guess is pulled, locked and told on its card, and kept', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    DailyPlayed.reset();
+    final app = await readyApp();
+    final CoreHost host = CoreHost(app);
+    final Map<Object?, Object?> item = _shock as Map;
+    Future<void> show() => pumpSections(
+      tester,
+      host,
+      [_one('estimate', (_of('estimate')['items']! as List).indexOf(_shock))],
+      size: const Size(390, 844),
+      calm: true,
+    );
+    await show();
+    expect(find.byKey(const ValueKey('guess-lock')), findsNothing);
+    expect(find.text(item['line']! as String), findsNothing);
+    final Rect bar = tester.getRect(find.byKey(const ValueKey('guess-bar')));
+    await tester.tapAt(Offset(bar.left + bar.width * .4, bar.center.dy));
+    await tester.pumpAndSettle();
+    expect(find.text('40%'), findsOneWidget);
+    expect(host.notes, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('guess-lock')));
+    await tester.pumpAndSettle();
+    expect(find.text('67%'), findsOneWidget);
+    expect(find.text('You said 40% · off by 27'), findsOneWidget);
+    expect(find.text(item['line']! as String), findsOneWidget);
+    expect(host.notes.single.$2, 'daily played');
+    // Told once: the bar no longer moves, and it is there on coming back.
+    await tester.tapAt(Offset(bar.left + bar.width * .9, bar.center.dy));
+    await tester.pumpAndSettle();
+    expect(find.text('67%'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    DailyPlayed.reset();
+    await show();
+    await tester.pumpAndSettle();
+    expect(find.text('You said 40% · off by 27'), findsOneWidget);
+    DailyPlayed.reset();
   });
 
   testWidgets('a person opens their story, on a small phone with large text '

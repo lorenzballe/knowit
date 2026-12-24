@@ -19,21 +19,25 @@ import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
 import 'package:astuto/widgets/subject_icon.dart' show CardMark;
 import 'package:astuto/widgets/explore/game_scenes.dart' show kVividChallenges;
-import 'package:astuto/explore/blocks/core/learn_for_block.dart' show kShelfMark, kShelfMarkSize, kSkillShelfWhole;
+import 'package:astuto/explore/blocks/core/learn_for_block.dart'
+    show kShelfMark, kShelfMarkSize, kSkillShelfWhole;
 import 'package:astuto/widgets/why_sheet.dart' show kWhyThumb;
 import 'package:astuto/screens/purchase_success_screen.dart'
     show kSuccessConfetti, kSuccessPace;
-import 'package:astuto/explore/blocks/core/books_block.dart' show kOneList, kWholeRows;
+import 'package:astuto/explore/blocks/core/books_block.dart'
+    show kOneList, kWholeRows;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
 import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
 import 'package:astuto/screens/journey_screen.dart';
-import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights, kFirstRunLines;
+import 'package:astuto/screens/personalize_screen.dart'
+    show FirstRunLights, kFirstRunLines;
 import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/courses/course_page.dart' show kCourseHead;
+import 'package:astuto/explore/blocks/core/daily_card_play.dart';
 import 'package:astuto/explore/blocks/core/hard_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -127,8 +131,8 @@ final List<Object> _declared = [
   SkillScreen.kAtToday,
   SkillScreen.kAtMoves,
   SkillScreen.kLineTall,
-    SkillScreen.kScoreSize,
-    JourneyScreen.kSubjects,
+  SkillScreen.kScoreSize,
+  JourneyScreen.kSubjects,
   SkillScreen.kPageHead,
   SkillScreen.kMarkWide,
   SkillScreen.kMarkLine,
@@ -149,6 +153,7 @@ final List<Object> _declared = [
   kCourseObject,
   kCourseSpine,
   kCourseHead,
+  kCourseLine,
   WebCardPage.retryEvery,
   WebCardPage.waits,
   kContinueCourses,
@@ -193,6 +198,8 @@ final List<Object> _declared = [
   kDailyDots,
   kDailyRow,
   kDailyClaims,
+  kDailyGuesses,
+  kDailyGuess,
   kDailyClaim,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,
