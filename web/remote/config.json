@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "4201e51d5e6e8f7d",
+ "hash": "aa35bde0ee538725",
  "app": {
   "gate": null,
   "flags": {
@@ -1418,19 +1418,19 @@
      "zh": "继续探索"
     },
     "subtitle": {
-     "en": "The same for everyone. Nothing here is picked for you.",
-     "it": "Uguale per tutti. Niente qui è scelto per te.",
-     "de": "Für alle gleich. Nichts hier ist für dich ausgesucht.",
-     "es": "Igual para todos. Nada aquí está elegido para ti.",
-     "fr": "Pareil pour tout le monde. Rien ici n'est choisi pour toi.",
-     "ja": "誰にとっても同じ。あなた向けに選んだものはありません。",
-     "ko": "누구에게나 똑같아요. 맞춤으로 고른 건 없어요.",
-     "nl": "Voor iedereen hetzelfde. Niets hier is voor jou gekozen.",
-     "pl": "Dla wszystkich to samo. Nic tu nie jest wybrane dla ciebie.",
-     "pt": "Igual para todos. Nada aqui foi escolhido para ti.",
-     "ru": "Для всех одинаково. Здесь ничего не подобрано под тебя.",
-     "tr": "Herkes için aynı. Burada hiçbir şey senin için seçilmedi.",
-     "zh": "人人看到的都一样，没有为你挑选。"
+     "en": "Something new from every subject.",
+     "it": "Qualcosa di nuovo da ogni materia.",
+     "de": "Etwas Neues aus jedem Fach.",
+     "es": "Algo nuevo de cada materia.",
+     "fr": "Du nouveau dans chaque matière.",
+     "ja": "あらゆる分野から、新しい発見を。",
+     "ko": "모든 분야의 새로운 이야기.",
+     "nl": "Iets nieuws uit elk vak.",
+     "pl": "Coś nowego z każdej dziedziny.",
+     "pt": "Algo novo de cada matéria.",
+     "ru": "Что-то новое из каждой темы.",
+     "tr": "Her konudan yeni bir şey.",
+     "zh": "每个主题，都有新发现。"
     }
    }
   ]

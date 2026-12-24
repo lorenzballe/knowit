@@ -6,6 +6,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/continue_block.dart'
+    show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
@@ -139,6 +141,8 @@ final List<Object> _declared = [
   kCourseWide,
   kCourseObject,
   WebCardPage.retryEvery,
+  WebCardPage.waits,
+  kContinueCourses,
   AppState.pagesDaysAhead,
   kSkillShelfWhole,
   TodayDoneView.kWordsAlign,

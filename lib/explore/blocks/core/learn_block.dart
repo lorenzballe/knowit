@@ -46,7 +46,7 @@ import '../../explore_block.dart';
 import 'books_block.dart'
     show BookCover, SubjectChips, openBookPage, openLibrary;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
-import 'continue_block.dart' show goalsUnderWay;
+import 'continue_block.dart' show goalsUnderWay, kContinueCourses;
 import 'layout.dart';
 import 'paths_block.dart';
 
@@ -518,7 +518,9 @@ List<Object> courseShelf(
   // On Explore the course under way stands in Continue, at the top of the
   // page: here its place goes to something new, and it waits after the best.
   final bool shelf = key == null && !every;
-  final Set<GoalPath> going = {if (shelf) ...goalsUnderWay().take(1)};
+  final Set<GoalPath> going = {
+    if (shelf) ...goalsUnderWay().take(kContinueCourses.value),
+  };
   final List<Object> out = [
     for (final GoalPath g in goals)
       if (!reached(g) && !going.contains(g)) g,

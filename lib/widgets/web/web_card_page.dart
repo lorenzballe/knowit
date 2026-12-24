@@ -91,6 +91,15 @@ class WebCardPage extends ChangeNotifier {
     max: 60,
   );
 
+  /// Whether a card says its drawing is coming or cannot be fetched, 1; at
+  /// 0 it stands with its question alone (`card.waits`).
+  static const RemoteNumber waits = RemoteNumber(
+    'card.waits',
+    fallback: 1,
+    min: 0,
+    max: 1,
+  );
+
   /// How long the wait is shown, at the least, when the reader asks again:
   /// with no signal the answer comes at once, and a tap must be seen.
   static const Duration tried = Duration(milliseconds: 700);

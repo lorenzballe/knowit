@@ -29,6 +29,7 @@ import '../../../data/pill_bank.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
 import '../../../remote/remote_screens.dart' show remoteText;
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
@@ -106,6 +107,15 @@ OpenedPath? parseOpenedPath(String raw) {
   if (part == null || at == null) return null;
   return (genre: parts[0], topicKey: parts[1], part: part, at: at);
 }
+
+/// How many courses under way stand in Continue (`continue.courses`); at
+/// none, they wait on the Courses shelf alone.
+const RemoteNumber kContinueCourses = RemoteNumber(
+  'continue.courses',
+  fallback: 1,
+  min: 0,
+  max: 3,
+);
 
 /// The courses with a goal under way, the latest begun first, and the ones
 /// reached whose check a week later is due.
@@ -198,7 +208,9 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
   }
   out.sort((a, b) => b.at.compareTo(a.at));
   return [
-    for (final GoalPath g in goalsUnderWay(subject: subject).take(1))
+    for (final GoalPath g in goalsUnderWay(
+      subject: subject,
+    ).take(kContinueCourses.value))
       Started.goal(g, read: goalCount(g).done),
     for (final Started s in out)
       if (subject == null || s.topic == subject) s,

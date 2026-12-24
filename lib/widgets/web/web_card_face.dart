@@ -172,7 +172,7 @@ class _WebCardFaceState extends State<WebCardFace> {
           WebCardPoster(
             pill: widget.pill,
             fallback: !live && !(page?.retrying ?? false),
-            wait: page == null
+            wait: page == null || WebCardPage.waits.value == 0
                 ? PosterWait.none
                 : page.retrying || (live && !drawn && !held)
                 ? PosterWait.loading
