@@ -604,8 +604,18 @@ void main() {
     await settle(tester);
     expect(tester.takeException(), isNull);
     expect(scrollNeeded(tester), greaterThan(0));
-    final source = find.textContaining(pill.source, findRichText: true);
-    expect(source, findsWidgets);
+    // The source as the foot names it, the year held to the word before it
+    // by a space that does not break: read as any space.
+    final Iterable<String> lines = find
+        .descendant(of: find.byType(PillCard), matching: find.byType(RichText))
+        .evaluate()
+        .map(
+          (e) => (e.widget as RichText).text.toPlainText().replaceAll(
+            '\u00A0',
+            ' ',
+          ),
+        );
+    expect(lines, contains(contains(pill.sourceShort)));
   });
 }
 
