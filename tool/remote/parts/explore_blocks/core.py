@@ -516,6 +516,10 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # One sentence worth keeping a day, checked where it was written
     # (lib/data/day_lines.dart): it picks its own.
     "line-of-day": shelf(),
+    # The cards readers get wrong most, each under the share who had it
+    # right (lib/explore/blocks/core/hard_block.dart): its own, from the
+    # answers counted; none until enough readers answered.
+    "hard": shelf(),
     "goal": shelf("withSkills"),
     # The themes inside the reader's subjects, a tile each
     # (lib/explore/blocks/core/inside_block.dart).

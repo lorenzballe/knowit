@@ -10170,4 +10170,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get goalKept => 'Es ist geblieben.';
+
+  @override
+  String get hardTitle => 'Die meisten liegen hier falsch';
+
+  @override
+  String get hardLine => 'Und du?';
+
+  @override
+  String get hardRight => 'lagen richtig';
 }

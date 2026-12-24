@@ -2332,5 +2332,8 @@
   "goalLater": "Une semaine plus tard",
   "goalLaterLine": "Pour voir si c’est resté",
   "goalKept": "C’est resté.",
-  "libraryBooks": "{n, plural, =1{1 livre} other{{n} livres}}"
+  "libraryBooks": "{n, plural, =1{1 livre} other{{n} livres}}",
+  "hardTitle": "La plupart se trompent",
+  "hardLine": "Et toi ?",
+  "hardRight": "ont trouvé"
 }

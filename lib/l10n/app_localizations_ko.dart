@@ -9677,4 +9677,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get goalKept => '몸에 남았어요.';
+
+  @override
+  String get hardTitle => '대부분이 틀려요';
+
+  @override
+  String get hardLine => '당신은요?';
+
+  @override
+  String get hardRight => '정답률';
 }

@@ -2332,5 +2332,8 @@
   "goalLater": "일주일 뒤",
   "goalLaterLine": "몸에 남았는지 확인해요",
   "goalKept": "몸에 남았어요.",
-  "libraryBooks": "{n, plural, other{책 {n}권}}"
+  "libraryBooks": "{n, plural, other{책 {n}권}}",
+  "hardTitle": "대부분이 틀려요",
+  "hardLine": "당신은요?",
+  "hardRight": "정답률"
 }

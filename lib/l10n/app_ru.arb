@@ -2332,5 +2332,8 @@
   "goalLater": "Через неделю",
   "goalLaterLine": "Проверим, что осталось",
   "goalKept": "Это осталось с тобой.",
-  "libraryBooks": "{n, plural, one{{n} книга} few{{n} книги} many{{n} книг} other{{n} книги}}"
+  "libraryBooks": "{n, plural, one{{n} книга} few{{n} книги} many{{n} книг} other{{n} книги}}",
+  "hardTitle": "Большинство ошибается",
+  "hardLine": "А вы?",
+  "hardRight": "ответили верно"
 }

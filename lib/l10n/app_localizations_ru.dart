@@ -10758,4 +10758,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get goalKept => 'Это осталось с тобой.';
+
+  @override
+  String get hardTitle => 'Большинство ошибается';
+
+  @override
+  String get hardLine => 'А вы?';
+
+  @override
+  String get hardRight => 'ответили верно';
 }

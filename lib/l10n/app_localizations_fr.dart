@@ -10199,4 +10199,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goalKept => 'C’est resté.';
+
+  @override
+  String get hardTitle => 'La plupart se trompent';
+
+  @override
+  String get hardLine => 'Et toi ?';
+
+  @override
+  String get hardRight => 'ont trouvé';
 }

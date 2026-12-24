@@ -10269,5 +10269,11 @@
   "goalKept": "It stayed with you.",
   "@goalKept": {"description": "Title when every rule of a course is still known a week later."},
   "libraryBooks": "{n, plural, =1{1 book} other{{n} books}}",
-  "@libraryBooks": {"description": "Under Library in Profile: how many books are the reader's.", "placeholders": {"n": {"type": "int"}}}
+  "@libraryBooks": {"description": "Under Library in Profile: how many books are the reader's.", "placeholders": {"n": {"type": "int"}}},
+  "hardTitle": "Most people get this wrong",
+  "@hardTitle": {"description": "Explore: the shelf of the cards readers get wrong most."},
+  "hardLine": "Do you?",
+  "@hardLine": {"description": "Under hardTitle: a dare to the reader."},
+  "hardRight": "got it right",
+  "@hardRight": {"description": "On a card of that shelf, right under a large percentage ('18%'): the share of readers who had it right."}
 }

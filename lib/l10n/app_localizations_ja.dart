@@ -9634,4 +9634,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get goalKept => '身についています。';
+
+  @override
+  String get hardTitle => 'ほとんどの人が間違える';
+
+  @override
+  String get hardLine => 'あなたは？';
+
+  @override
+  String get hardRight => 'が正解';
 }

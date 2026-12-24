@@ -2332,5 +2332,8 @@
   "goalLater": "Uma semana depois",
   "goalLaterLine": "Para ver se ficou contigo",
   "goalKept": "Ficou contigo.",
-  "libraryBooks": "{n, plural, =1{1 livro} other{{n} livros}}"
+  "libraryBooks": "{n, plural, =1{1 livro} other{{n} livros}}",
+  "hardTitle": "A maioria erra",
+  "hardLine": "E você?",
+  "hardRight": "acertaram"
 }

@@ -10202,4 +10202,13 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get goalKept => 'Ficou contigo.';
+
+  @override
+  String get hardTitle => 'A maioria erra';
+
+  @override
+  String get hardLine => 'E você?';
+
+  @override
+  String get hardRight => 'acertaram';
 }

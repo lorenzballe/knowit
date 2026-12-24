@@ -10149,4 +10149,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get goalKept => 'Se te ha quedado.';
+
+  @override
+  String get hardTitle => 'La mayoría se equivoca';
+
+  @override
+  String get hardLine => '¿Y tú?';
+
+  @override
+  String get hardRight => 'acertó';
 }
