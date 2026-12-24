@@ -1,7 +1,6 @@
 /// What the day's large card (daily_card_block.dart) is drawn with: its
 /// frame, its words and button, and the picture each kind has — a photo
-/// that breathes, a field of dots that lights up, a diamond that turns, two
-/// pictures in gold frames on two colours.
+/// that breathes, a field of dots that lights up, a diamond that turns.
 library;
 
 import 'dart:math' as math;
@@ -220,6 +219,42 @@ class DailyFrame extends StatelessWidget {
   }
 }
 
+/// The narrowest [text] goes on as few lines as it can: lines of a
+/// length, and never a last word left alone.
+double evenWidth(
+  BuildContext context,
+  String text,
+  TextStyle style,
+  double most,
+) {
+  if (!most.isFinite) return most;
+  final TextPainter p = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: DefaultTextStyle.of(context).style.merge(style),
+    ),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    locale: Localizations.maybeLocaleOf(context),
+  )..layout(maxWidth: most);
+  final int lines = p.computeLineMetrics().length;
+  double low = most / 2, high = lines > 1 ? most : p.width + 1;
+  if (lines > 1) {
+    while (high - low > 2) {
+      final double mid = (low + high) / 2;
+      p.layout(maxWidth: mid);
+      // A word broken in two would be a line more, never fewer.
+      if (p.computeLineMetrics().length <= lines && p.width <= mid) {
+        high = mid;
+      } else {
+        low = mid;
+      }
+    }
+  }
+  p.dispose();
+  return math.min(most, high + 1);
+}
+
 /// The card's headline, in the app's serif.
 class DailyTitle extends StatelessWidget {
   const DailyTitle(
@@ -252,43 +287,12 @@ class DailyTitle extends StatelessWidget {
           widthFactor: 1,
           heightFactor: 1,
           child: SizedBox(
-            width: _even(context, style, box.maxWidth),
+            width: evenWidth(context, text, style, box.maxWidth),
             child: Text(text, textAlign: align, style: style),
           ),
         ),
       ),
     );
-  }
-
-  /// The narrowest the headline goes on as few lines as it can: lines of a
-  /// length, and never a last word left alone.
-  double _even(BuildContext context, TextStyle style, double most) {
-    if (!most.isFinite) return most;
-    final TextPainter p = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: DefaultTextStyle.of(context).style.merge(style),
-      ),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      locale: Localizations.maybeLocaleOf(context),
-    )..layout(maxWidth: most);
-    final int lines = p.computeLineMetrics().length;
-    double low = most / 2, high = most;
-    if (lines > 1) {
-      while (high - low > 2) {
-        final double mid = (low + high) / 2;
-        p.layout(maxWidth: mid);
-        // A word broken in two would be a line more, never fewer.
-        if (p.computeLineMetrics().length <= lines && p.width <= mid) {
-          high = mid;
-        } else {
-          low = mid;
-        }
-      }
-    }
-    p.dispose();
-    return math.min(most, high + 1);
   }
 }
 
@@ -299,11 +303,15 @@ class DailyButton extends StatelessWidget {
     super.key,
     required this.onTap,
     this.quiet = false,
+    this.wide = 12,
   });
 
   final String label;
   final VoidCallback onTap;
   final bool quiet;
+
+  /// The room beside its word.
+  final double wide;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -315,7 +323,7 @@ class DailyButton extends StatelessWidget {
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 54),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: wide, vertical: 8),
         alignment: Alignment.center,
         decoration: BoxDecoration(
           color: quiet
@@ -347,11 +355,16 @@ class DailyPhoto extends StatelessWidget {
     required this.image,
     this.tag,
     this.moves = true,
+    this.focus = 0,
   });
 
   final String image;
   final String? tag;
   final bool moves;
+
+  /// Where across the picture to look when it is wider than its frame, -1 to
+  /// 1.
+  final double focus;
 
   @override
   Widget build(BuildContext context) {
@@ -359,7 +372,7 @@ class DailyPhoto extends StatelessWidget {
     final Widget picture = Image(
       image: dailyImage(image),
       fit: BoxFit.cover,
-      alignment: Alignment.topCenter,
+      alignment: Alignment(focus, -1),
       width: double.infinity,
       height: double.infinity,
       gaplessPlayback: true,
@@ -391,10 +404,13 @@ class DailyPhoto extends StatelessWidget {
 /// for every part of the whole, the part it speaks of lighting up from the
 /// middle.
 class NumberArt extends StatelessWidget {
-  const NumberArt({super.key, required this.item, this.tag});
+  const NumberArt({super.key, required this.item, this.tag, this.ground});
 
   final DailyItem item;
   final String? tag;
+
+  /// The colour of the dots not lit; white on a coloured card.
+  final Color? ground;
 
   @override
   Widget build(BuildContext context) {
@@ -443,6 +459,7 @@ class NumberArt extends StatelessWidget {
           t: t,
           colour: item.colour('accent', const Color(0xFFFFE600)),
           paced: pace > 0,
+          ground: ground ?? Colors.white,
         ),
       ),
     );
@@ -457,11 +474,12 @@ class DotsPainter extends CustomPainter {
     required this.t,
     required this.colour,
     this.paced = false,
+    this.ground = Colors.white,
   });
 
   final int count, lit;
   final double t;
-  final Color colour;
+  final Color colour, ground;
   final bool paced;
 
   static const double _golden = 2.399963229728653;
@@ -488,9 +506,7 @@ class DotsPainter extends CustomPainter {
           Offset(math.cos(i * _golden), math.sin(i * _golden)) *
               r *
               (.86 + .14 * here);
-      paint.color = Colors.white.withValues(
-        alpha: (.8 - .46 * i / count) * here,
-      );
+      paint.color = ground.withValues(alpha: (.9 - .5 * i / count) * here);
       canvas.drawCircle(at, dot * .82, paint);
       if (i >= lit) continue;
       final double from = lit <= 1 ? 0 : i / lit;
@@ -519,6 +535,7 @@ class GemArt extends StatelessWidget {
   const GemArt({super.key, required this.glow});
 
   final Color glow;
+
   static const int stills = 6;
 
   static AssetImage still(int i) =>
@@ -599,147 +616,4 @@ class _Flat extends GradientTransform {
       ..scaleByDouble(wide, 1, 1, 1)
       ..translateByDouble(-bounds.center.dx, 0, 0, 1);
   }
-}
-
-/// Two colours, meeting at [seam] of the width.
-class SeamPainter extends CustomPainter {
-  const SeamPainter(this.left, this.right, this.seam);
-
-  final Color left, right;
-  final double seam;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double x = size.width * seam;
-    canvas
-      ..drawRect(
-        Rect.fromLTRB(0, 0, size.width, size.height),
-        Paint()..color = right,
-      )
-      ..drawRect(Rect.fromLTRB(0, 0, x, size.height), Paint()..color = left);
-  }
-
-  @override
-  bool shouldRepaint(SeamPainter old) =>
-      old.seam != seam || old.left != left || old.right != right;
-}
-
-/// What a question is about: the same painting on either side, one in a
-/// gold frame across the two, or a thing cut out of its photo.
-class SideArt extends StatelessWidget {
-  const SideArt({super.key, required this.item, this.small = false});
-
-  final DailyItem item;
-  final bool small;
-
-  @override
-  Widget build(BuildContext context) {
-    final String? image = item.text('image');
-    if (image == null) return const SizedBox.shrink();
-    final Object? look = item.json['look'];
-    return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final double w = box.maxWidth;
-          if (look == 'cutout') {
-            return SizedBox(
-              height: small ? 170 : 238,
-              child: Image(
-                image: dailyImage(image),
-                fit: BoxFit.contain,
-                gaplessPlayback: true,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
-              ),
-            );
-          }
-          if (look != 'twin' || small) {
-            return GoldFrame(
-              image: image,
-              width: small ? 138 : math.min(224, w * .7),
-            );
-          }
-          final List<String?> under = [item.text('one'), item.text('two')];
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final int i in const [0, 1])
-                Expanded(
-                  child: Column(
-                    children: [
-                      GoldFrame(image: image, width: w / 2 - 20, tall: 1.34),
-                      if (under[i] case final String words) ...[
-                        const SizedBox(height: 12),
-                        Text(
-                          words,
-                          textAlign: TextAlign.center,
-                          style: AppText.body(
-                            size: 14,
-                            weight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// A painting in a gold frame, hung a little off the wall.
-class GoldFrame extends StatelessWidget {
-  const GoldFrame({
-    super.key,
-    required this.image,
-    required this.width,
-    this.tall = 1.2,
-  });
-
-  final String image;
-  final double width;
-
-  /// Its height, of its width.
-  final double tall;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    width: width,
-    height: width * tall,
-    padding: EdgeInsets.all(width * .045),
-    decoration: const BoxDecoration(
-      gradient: LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          Color(0xFFF3D58A),
-          Color(0xFFA8752A),
-          Color(0xFFE9C676),
-          Color(0xFF7D521A),
-          Color(0xFFD9B05E),
-        ],
-        stops: [0, .32, .52, .78, 1],
-      ),
-      boxShadow: [
-        BoxShadow(
-          color: Color(0x8C1E0014),
-          blurRadius: 30,
-          spreadRadius: -8,
-          offset: Offset(0, 20),
-        ),
-      ],
-    ),
-    child: ColoredBox(
-      color: const Color(0xFF1A120B),
-      child: Image(
-        image: dailyImage(image),
-        fit: BoxFit.cover,
-        gaplessPlayback: true,
-        errorBuilder: (_, _, _) => const SizedBox.expand(),
-      ),
-    ),
-  );
 }

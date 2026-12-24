@@ -605,7 +605,7 @@ void main() {
     );
     expect(
       find.text(
-        "Picked by Astute while the readers' list fills up",
+        'Good cards to start with.',
         skipOffstage: false,
       ),
       findsOneWidget,

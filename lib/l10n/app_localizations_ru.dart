@@ -3376,11 +3376,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => 'Стоит потратить время';
+  String get topPicksTitle => 'Выбор Astute';
 
   @override
-  String get topPicksLine =>
-      'Выбирает Astute, пока заполняется список читателей';
+  String get topPicksLine => 'Хорошие карточки для начала.';
 
   @override
   String get readMark => 'Прочитано';

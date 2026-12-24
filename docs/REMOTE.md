@@ -365,6 +365,10 @@ The knobs this build reads:
 | `daily.height` | number | 512 | 420 to 640 | How tall the large card of the day stands on Explore, in points; it grows with the reader's text | `kDailyHeight` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.title` | number | 30 | 24 to 40 | The size of its headline, in points | `kDailyTitle` (same file) |
 | `daily.motion` | number | 1 | 0 or 1 | Whether its pictures move: 0 stands them still | `kDailyMotion` (same file) |
+| `daily.poster` | number | 356 | 280 to 460 | How tall a poster of True stories stands, in points | `kDailyPoster` (lib/explore/blocks/core/daily_card_rows.dart) |
+| `daily.hard` | number | 264 | 210 to 380 | How tall a card of For the sharpest stands, in points | `kDailyHard` (same file) |
+| `daily.dots` | number | 288 | 200 to 360 | How tall the dots of One number stand, in points | `kDailyDots` (same file) |
+| `daily.row` | number | 4 | 2 to 10 | How many of its own cards a row of the day shows at a time | `kDailyRow` (same file) |
 | `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |

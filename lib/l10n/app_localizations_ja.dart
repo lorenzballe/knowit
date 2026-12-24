@@ -2913,10 +2913,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => '時間をかける価値のあるカード';
+  String get topPicksTitle => 'Astuteのおすすめ';
 
   @override
-  String get topPicksLine => '読者のランキングがそろうまで、Astuteが選んでいます';
+  String get topPicksLine => 'はじめの一枚に。';
 
   @override
   String get readMark => '既読';
