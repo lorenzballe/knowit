@@ -282,6 +282,7 @@ The knobs this build reads:
 | `goals.free` | number | 1 | 0 to 20 | how many paths with a goal a reader on the free plan goes through whole, the first ones they begin; of any other they answer the questions before | `kGoalsFree` (lib/goals/goals.dart) |
 | `goals.later` | number | 7 | 1 to 60 | how many days after a course is proven it asks once more | `kGoalsLater` (lib/goals/goals.dart) |
 | `goals.spine` | number | 11 | 0 to 24 | how wide a course's spine is, in points; 0 takes the book away and leaves a plain box | `kCourseSpine` (lib/courses/course_box.dart) |
+| `goals.line` | number | 12 | 8 to 30 | how thick the line of a course's drawing is, in tenths; 27 is the heavy line of before | `kCourseLine` (lib/courses/course_box.dart) |
 | `goals.head` | number | 412 | 280 to 520 | how tall the coloured head of a course's page is, status bar included, in points | `kCourseHead` (lib/courses/course_page.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
 | `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |

@@ -49,6 +49,15 @@ const RemoteNumber kCourseSpine = RemoteNumber(
   max: 24,
 );
 
+/// How thick the line of a course's drawing is, in tenths of a point of its
+/// 27-point grid (`goals.line`).
+const RemoteNumber kCourseLine = RemoteNumber(
+  'goals.line',
+  fallback: 12,
+  min: 8,
+  max: 30,
+);
+
 /// The cover of a course: the one its colour, its lights, its printed
 /// pattern and its grain make (lib/courses/cover.dart), with the spine and
 /// the fold at its side. What is on it is white.
@@ -318,7 +327,7 @@ class CourseMini extends StatelessWidget {
   );
 }
 
-/// A subject's mark as an object: heavy, whole, in one ink.
+/// A subject's mark as an object: a fine line, whole, in one ink.
 class SubjectObject extends StatelessWidget {
   const SubjectObject({super.key, required this.subject, required this.ink});
 
@@ -327,15 +336,18 @@ class SubjectObject extends StatelessWidget {
   final Color ink;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(size: Size.infinite, painter: _MarkPainter(subject, ink));
+  Widget build(BuildContext context) => CustomPaint(
+    size: Size.infinite,
+    painter: _MarkPainter(subject, ink, kCourseLine.value / 10),
+  );
 }
 
 class _MarkPainter extends CustomPainter {
-  const _MarkPainter(this.subject, this.ink);
+  const _MarkPainter(this.subject, this.ink, this.line);
 
   final String subject;
   final Color ink;
+  final double line;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -353,7 +365,7 @@ class _MarkPainter extends CustomPainter {
         Paint()
           ..color = ink
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.7
+          ..strokeWidth = line
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round,
       )
@@ -362,5 +374,5 @@ class _MarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_MarkPainter old) =>
-      old.subject != subject || old.ink != ink;
+      old.subject != subject || old.ink != ink || old.line != line;
 }
