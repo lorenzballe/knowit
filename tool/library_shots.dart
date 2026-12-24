@@ -85,7 +85,11 @@ void main() {
     final AppState empty = await readyApp();
     await shot(ReaderLibraryScreen(app: empty), 'library-empty');
     await shot(
-      BookShelfScreen(app: empty, shelf: BookShelf.myList),
+      ReaderLibraryScreen(
+        key: UniqueKey(),
+        app: empty,
+        shelf: BookShelf.myList,
+      ),
       'my-list-empty',
     );
 
@@ -103,9 +107,15 @@ void main() {
     }
     app.savedIds = [for (final p in PillBank.live.take(12)) p.id];
     app.likedIds = [for (final p in PillBank.live.skip(20).take(7)) p.id];
-    await shot(ReaderLibraryScreen(app: app), 'library');
-    await shot(BookShelfScreen(app: app, shelf: BookShelf.myList), 'my-list');
-    await shot(BookShelfScreen(app: app, shelf: BookShelf.started), 'started');
+    await shot(ReaderLibraryScreen(key: UniqueKey(), app: app), 'library');
+    await shot(
+      ReaderLibraryScreen(key: UniqueKey(), app: app, shelf: BookShelf.myList),
+      'my-list',
+    );
+    await shot(
+      ReaderLibraryScreen(key: UniqueKey(), app: app, shelf: BookShelf.started),
+      'started',
+    );
     await shot(BookScreen(app: app, book: all[4], weekly: null), 'book-page');
   });
 }

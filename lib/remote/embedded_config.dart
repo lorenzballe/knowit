@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "e57500981e6ba2b2",
+ "hash": "5870e1469d3ae233",
  "app": {
   "gate": null,
   "flags": {
@@ -424,11 +424,14 @@ const String kEmbeddedRemote = r'''
    },
    "sharpest": {
     "seeAll": false
+   },
+   "what-if": {
+    "off": true
    }
   },
   "rota": {
    "_": "The day's themed rows: order (a list of themed rows) and perDay (0 to 6). Empty: the app's thirteen, three a day. after: the id of the section the day's rows stand behind.",
-   "perDay": 1,
+   "perDay": 0,
    "after": "line-of-day"
   },
   "events": [],
@@ -597,6 +600,41 @@ const String kEmbeddedRemote = r'''
     "limit": 12
    },
    {
+    "id": "founders",
+    "block": "founders",
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
+   },
+   {
     "id": "hard",
     "block": "hard"
    },
@@ -633,47 +671,6 @@ const String kEmbeddedRemote = r'''
      "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
      "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
     }
-   },
-   {
-    "id": "founders",
-    "block": "founders",
-    "audience": {
-     "weekdays": [
-      2,
-      5
-     ]
-    },
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
    },
    {
     "id": "line-of-day",
@@ -1014,10 +1011,6 @@ const String kEmbeddedRemote = r'''
      ]
     },
     "replacedBy": "learn"
-   },
-   {
-    "id": "where-you-live",
-    "block": "where-you-live"
    },
    {
     "id": "plus-offer",

@@ -392,7 +392,7 @@ class ThemesTest(unittest.TestCase):
         self.assertEqual(
             {k: v for k, v in live["themes"].items() if not k.startswith("_")},
             {
-                **{k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask")},
+                **{k: {"off": True} for k in ("how-sure", "sixty", "true-false", "unmask", "what-if")},
                 "sharpest": {"seeAll": False},
             },
         )

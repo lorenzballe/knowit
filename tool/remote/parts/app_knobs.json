@@ -79,6 +79,7 @@
   "trial.giftDay": {"type": "count", "default": 7, "min": 2, "max": 30},
   "consent.offerDay": {"type": "count", "default": 2, "min": 2, "max": 30},
   "crowd.minAnswers": {"type": "count", "default": 30, "min": 10, "max": 100000},
+  "library.cover": {"type": "count", "default": 80, "min": 56, "max": 120},
   "hard.cards": {"type": "count", "default": 8, "min": 0, "max": 20},
   "hard.answers": {"type": "count", "default": 100, "min": 30, "max": 100000},
   "hard.share": {"type": "count", "default": 35, "min": 5, "max": 49},

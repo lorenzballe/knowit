@@ -375,6 +375,7 @@ The knobs this build reads:
 | `crowd.sides` | switch | on | — | the crowd on debates (Pick a side): which side readers took, never right or wrong | `CardCrowd.shows` |
 | `crowd.few` | switch | on | — | on a card fewer than the line have answered, "Too few answers yet to compare" and how many so far, behind the same line; off, such a card shows nothing at all | `CardCrowd.saysFew` |
 | `crowd.minAnswers` | number | 30 | 10 to 100000 | the answers a card needs, every reader's, before its breakdown is shown; under it the card says it is too few. Never under 10: the server publishes nothing but the count under its own floor (`CROWD_FLOOR`) | `CardCrowd.least` |
+| `library.cover` | number | 80 | 56 to 120 | how wide a book's cover stands on the reader's Library, in points | `ReaderLibraryScreen.kCover` (lib/screens/reader_library_screen.dart) |
 | `hard.cards` | number | 8 | 0 to 20 | how many cards "Most people get this wrong" holds on Explore; 0 takes it away | `kHardCards` (lib/explore/blocks/core/hard_block.dart) |
 | `hard.answers` | number | 100 | 30 to 100000 | the first answers, every reader's, a card needs to be on it | `kHardAnswers` (lib/explore/blocks/core/hard_block.dart) |
 | `hard.share` | number | 35 | 5 to 49 | the most readers, out of a hundred, who may have had it right | `kHardShare` (lib/explore/blocks/core/hard_block.dart) |
