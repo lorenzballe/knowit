@@ -190,8 +190,8 @@ def thumbs_index(name: str = "index.json") -> dict[str, str]:
 # The pictures' edition, bumped when the kit changes how every page is drawn, so every picture is
 # taken again (tool/cards/thumbs.cjs keeps the same) and the app and the site fetch the new ones
 # instead of keeping the old under the same name. 2: the source hidden under the question, a video
-# cited by its channel.
-PICTURES = "\n<!-- pictures 4 -->"
+# cited by its channel. 5: the shelf's fronts end their drawing higher, clear of Tap to flip.
+PICTURES = "\n<!-- pictures 5 -->"
 
 
 def picture_hash(html: str) -> str:

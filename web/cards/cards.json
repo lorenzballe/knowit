@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202612232011,
- "built": "2026-12-23T20:11:00Z",
+ "version": 202612241226,
+ "built": "2026-12-24T12:26:57Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -236617,7 +236617,8 @@
   "511": "thinking-4",
   "512": "thinking-z28",
   "513": "thinking-s1",
-  "514": "thinking-z19"
+  "514": "thinking-z19",
+  "515": "thinking-z7"
  },
  "commons": {
   "1": [
@@ -241271,6 +241272,15 @@
    "cinema-based-on-a-true-story-1",
    "thinking-book-thinking-in-bets-5",
    "space-book-cosmos-2"
+  ],
+  "515": [
+   "space-martian-weather-3",
+   "medicine-clean-water-2",
+   "science-risk-in-numbers-1",
+   "psychology-tiny-habits-3",
+   "economics-who-wins-from-trade-1",
+   "philosophy-determinism-4",
+   "maths-polls-3"
   ]
  }
 }
