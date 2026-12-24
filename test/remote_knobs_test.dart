@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
@@ -182,6 +183,9 @@ final List<Object> _declared = [
   NewsField.kScrim,
   NewsField.kLift,
   NewsStoryPicture.kHeight,
+  kDailyHeight,
+  kDailyTitle,
+  kDailyMotion,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,
   AppState.kPushAskFlag,

@@ -702,6 +702,31 @@ Fields: `title`, `subtitle`.
  "title": {"en": "Line of the day", "it": "La frase del giorno"}}
 ```
 
+### `daily-card`
+
+One large card of the day (lib/explore/blocks/core/daily_card_block.dart),
+one of five by its `kind`:
+
+| `kind` | The card | Each item |
+|---|---|---|
+| `person` | a photo in the person's colour; opens their story | `name`, `line`, `image`, `story` (paragraphs), `accent`, `take`, `source`, `url`, `credit` |
+| `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, and `pace`, seconds the lit ones take, for a figure that is a pace) or `image`, `story` |
+| `side` | two colours, a side each; taking one brings the other across with its best argument | `card`, `question`, `sides` (two: `label`, `title`, `text`; the first is the card's own answer, the second its counterpoint), `image`, `look` (`framed`, `twin` with `one` and `two` under them, `cutout`), `left`, `right` |
+| `hard` | a diamond that turns, and a hard question; opens its card | `card`, `question`, `note`, `colour` |
+| `story` | a painting or a photo; plays the card's story | `card`, `question`, `image`, `colour` |
+
+Which days it is met on is its `audience.weekdays`. Which item it shows is
+counted from the Monday of `start`: a new one each week with `"per":
+"week"`, else a new one each time a day of its comes round. After the last
+the first is back, so items added at the end are met in turn. An item whose
+card is gone is passed over. Pictures are files of web/cards/daily/, with
+who made them in its CREDITS.md. Words are for every language or per
+language. Not on a subject's page.
+
+Fields: `title`, `subtitle`, `kind`, `per`, `start`, `items`, and the words
+of its buttons and lines: `button`, `take`, `sourceWord`, `photoWord`,
+`hear`, `keep`, `move`, `kept`, `moved`.
+
 ### `news-today`
 
 The latest news, reasoned: the paper the server writes each morning
