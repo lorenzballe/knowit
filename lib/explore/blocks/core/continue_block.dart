@@ -1,6 +1,10 @@
-/// Continue: what the reader started and left — a path's part opened and
-/// read partway, a book stopped at one of its ideas — the latest first, each
-/// a tap from the card where they stopped.
+/// Continue: what the reader started and left — a course with a goal under
+/// way, a path's part opened and read partway, a book stopped at one of its
+/// ideas — each a tap from where they stopped. The course comes first, the
+/// latest begun; the rest follow, the latest first.
+///
+/// A course reached comes back once more, the day it asks what has stayed
+/// ([laterOn]).
 ///
 /// A path counts once the reader has opened it (AppState.pathsOpened) and
 /// read a card of it; a book once one of its ideas is read; either until it
@@ -16,6 +20,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
+import '../../../courses/course_box.dart' show SubjectObject;
 import '../../../courses/cover.dart' show ShelfCover;
 import '../../../courses/theme_course.dart' show miniCourseCover;
 import '../../../data/genre_names.dart';
@@ -24,33 +29,50 @@ import '../../../data/pill_bank.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/remote_screens.dart' show remoteText;
 import '../../../screens/card_path_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../state/reading_log.dart';
 import '../../../theme.dart';
+import '../../../widgets/fit_text.dart';
 import '../../explore_block.dart';
 import 'books_block.dart';
+import '../../../goals/goal_progress.dart';
+import '../../../goals/goals.dart';
+import '../../../goals/goals_screens.dart'
+    show GoalPicture, GoalScreen, goalCount;
 import 'layout.dart';
 import 'paths_block.dart';
 
-/// Something started and not finished: a part of a path, or a book.
+/// Something started and not finished: a course with a goal, a part of a
+/// path, or a book.
 class Started {
   const Started.path(
     CardPath this.path, {
     required this.read,
     required this.next,
     required this.at,
-  }) : book = null;
+  }) : book = null,
+       goal = null;
 
   const Started.book(
     CardBook this.book, {
     required this.read,
     required this.next,
     required this.at,
-  }) : path = null;
+  }) : path = null,
+       goal = null;
+
+  /// [read] and [next] count its stages (goalCount), not its cards.
+  const Started.goal(GoalPath this.goal, {required this.read})
+    : path = null,
+      book = null,
+      next = read,
+      at = 0;
 
   final CardPath? path;
   final CardBook? book;
+  final GoalPath? goal;
 
   /// How many of its cards are read, and where the first one not read is.
   final int read;
@@ -59,7 +81,14 @@ class Started {
   /// When it was last read or opened, in seconds since the epoch.
   final int at;
 
-  List<Pill> get cards => path?.cards ?? book!.cards;
+  List<Pill> get cards =>
+      path?.cards ??
+      book?.cards ??
+      [for (final GoalStep s in goal!.steps) ...s.cards];
+
+  /// How far it is read, of 1.
+  double get share =>
+      goal != null ? read / goalCount(goal!).of : read / cards.length;
 
   /// Its subject, by name.
   String get topic => cards.first.topic;
@@ -76,6 +105,24 @@ OpenedPath? parseOpenedPath(String raw) {
   final int? at = int.tryParse(parts[3]);
   if (part == null || at == null) return null;
   return (genre: parts[0], topicKey: parts[1], part: part, at: at);
+}
+
+/// The courses with a goal under way, the latest begun first, and the ones
+/// reached whose check a week later is due.
+List<GoalPath> goalsUnderWay({String? subject}) {
+  final DateTime now = DateTime.now();
+  final Map<String, GoalPath> all = {
+    for (final GoalPath g in kGoals)
+      if (subject == null || kTopics[g.topicKey]?.name == subject) g.id: g,
+  };
+  return [
+    for (final String id in GoalProgress.instance.begun.reversed)
+      if (all[id] case final GoalPath g)
+        if (GoalProgress.instance.of(id).reached
+            ? !(laterOn(g)?.isAfter(now) ?? true)
+            : true)
+          g,
+  ];
 }
 
 /// What [app]'s reader started and has not finished, the latest first,
@@ -151,6 +198,8 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
   }
   out.sort((a, b) => b.at.compareTo(a.at));
   return [
+    for (final GoalPath g in goalsUnderWay(subject: subject).take(1))
+      Started.goal(g, read: goalCount(g).done),
     for (final Started s in out)
       if (subject == null || s.topic == subject) s,
   ].take(limit).toList();
@@ -159,6 +208,10 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
 /// Whether the card [s] goes on with is past what the free plan opens.
 bool isLocked(AppState app, Started s, {String? weekly}) {
   if (app.isPlus) return false;
+  if (s.goal != null) {
+    return !goalOpen(app, s.goal!) &&
+        !GoalProgress.instance.of(s.goal!.id).reached;
+  }
   if (s.path != null) return s.next >= kPathFree;
   return s.book!.id != weekly && s.next >= kBookFree;
 }
@@ -169,11 +222,18 @@ Future<void> goOn(BuildContext context, AppState app, Started s) {
   final String? weekly = bookOfTheWeek(PillBank.live, app.today);
   final bool locked = isLocked(app, s, weekly: weekly);
   Analytics.capture('continue opened', {
-    'kind': s.path != null ? 'path' : 'book',
+    'kind': s.goal != null
+        ? 'goal'
+        : s.path != null
+        ? 'path'
+        : 'book',
     'read': s.read,
     'of': s.cards.length,
     'locked': locked,
   });
+  if (s.goal != null) {
+    return GoalScreen.open(context, app, s.goal!, from: 'continue');
+  }
   final CardPath? path = s.path;
   if (path != null) {
     return locked
@@ -198,6 +258,7 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
     ExploreHost host,
     ExploreSection section,
   ) {
+    GoalProgress.instance.load();
     final AppState app = host.app;
     final List<Started> started = startedOf(
       app,
@@ -248,6 +309,19 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
   }
 }
 
+/// What a course under way asks next: its next step, by name; the questions
+/// that prove it; or, once reached, the check a week later.
+String _nextOf(AppLocalizations l, GoalPath goal) {
+  final GoalStand stand = GoalProgress.instance.of(goal.id);
+  if (stand.reached) return '${l.goalLater} · ${l.goalLaterLine}';
+  for (int i = 0; i < goal.steps.length; i++) {
+    if (stand.steps.contains(i)) continue;
+    final String? name = remoteText(goal.steps[i].title, l.localeName);
+    return [l.goalStep(i + 1), ?name].join(' · ');
+  }
+  return '${l.goalProve} · ${l.goalProveLine}';
+}
+
 /// A thing started: its mark (the subject's, or the book's cover), its
 /// name, how far it is read, and the way on.
 class StartedTile extends StatelessWidget {
@@ -277,23 +351,33 @@ class StartedTile extends StatelessWidget {
     final Palette p = context.p;
     final CardPath? path = started.path;
     final CardBook? book = started.book;
+    final GoalPath? goal = started.goal;
     final TopicStyle style =
         kTopics[path?.topicKey ?? topicKeyForName(started.topic)] ??
         kTopics.values.first;
-    final String name = path != null ? l.themeOf(path.genre) : book!.book.title;
+    final String name = goal != null
+        ? goal.title(l.localeName)
+        : path != null
+        ? l.themeOf(path.genre)
+        : book!.book.title;
     // A part not begun is the next of one read whole: it says so.
     // Otherwise the line is the card the reader goes on with, by its place
     // and its question: what is next pulls harder than what is done, and
     // the bar above already says how far (prototype A3).
-    final String meta = path != null && started.read == 0
+    final String meta = goal != null
+        ? _nextOf(l, goal)
+        : path != null && started.read == 0
         ? l.pathNextPart(path.part)
         : '${started.next + 1}/${started.cards.length} · '
               '${started.cards[started.next].question}';
     final String read = [
       if (path != null && path.parts > 1) l.pathPartOf(path.part, path.parts),
-      l.pathReadOf(started.read, started.cards.length),
+      goal != null
+          ? l.goalScore(started.read, goalCount(goal).of)
+          : l.pathReadOf(started.read, started.cards.length),
     ].join(' · ');
-    final Color tint = p.isDark ? style.color : style.ink;
+    final Color own = goal?.color ?? style.color;
+    final Color tint = p.isDark ? own : style.ink;
     return Semantics(
       button: true,
       label: '${l.pathContinue}: $name, $read. $meta',
@@ -308,7 +392,23 @@ class StartedTile extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(12, 12, 14, 12),
             child: Row(
               children: [
-                if (book != null)
+                if (goal != null)
+                  Container(
+                    width: 48,
+                    height: 60,
+                    padding: const EdgeInsets.all(7),
+                    decoration: BoxDecoration(
+                      color: goal.color,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: goal.art == null
+                        ? SubjectObject(
+                            subject: kTopics[goal.topicKey]!.name,
+                            ink: goal.ink,
+                          )
+                        : GoalPicture(goal: goal),
+                  )
+                else if (book != null)
                   BookCover(book: book, width: 40)
                 else
                   ShelfCover(spec: miniCourseCover(context, path!), width: 40),
@@ -318,10 +418,13 @@ class StartedTile extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      // A name a touch too long is set smaller before it is
+                      // cut: the next tile's edge takes the room.
+                      FitText(
                         name,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        minSize: 13,
+                        ellipsis: true,
                         style: AppText.body(
                           size: 15,
                           weight: FontWeight.w700,
@@ -333,7 +436,7 @@ class StartedTile extends StatelessWidget {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(2),
                         child: LinearProgressIndicator(
-                          value: started.read / started.cards.length,
+                          value: started.share,
                           minHeight: 4,
                           color: tint,
                           backgroundColor: p.line,
@@ -359,13 +462,13 @@ class StartedTile extends StatelessWidget {
                   height: 34,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: locked ? p.ink.withValues(alpha: 0.08) : style.color,
+                    color: locked ? p.ink.withValues(alpha: 0.08) : own,
                     shape: BoxShape.circle,
                   ),
                   child: Icon(
                     locked ? Icons.lock_rounded : Icons.arrow_forward_rounded,
                     size: locked ? 15 : 18,
-                    color: locked ? p.inkMuted : style.ink,
+                    color: locked ? p.inkMuted : goal?.ink ?? style.ink,
                   ),
                 ),
               ],

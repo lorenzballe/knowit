@@ -48,6 +48,7 @@
   "skills.reading": {"default": false},
   "firstRun.lights": {"default": false},
   "skills.twoPages": {"default": true},
+  "challenge.fold": {"default": true},
   "weekGoal": {"default": true},
   "weekGoal.nudge": {"default": true},
   "less.hint": {"default": true},

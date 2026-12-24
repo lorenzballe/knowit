@@ -1120,47 +1120,47 @@ class BookScreen extends StatelessWidget {
                     onTap: () => _openAt(context, next == -1 ? 0 : next),
                   ),
                 ] else ...[
-                const SizedBox(height: 28),
-                Text(
-                  l.bookTheIdeas.toUpperCase(),
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w800,
-                    spacing: 1.3,
-                    color: p.ink.withValues(alpha: 0.5),
-                  ),
-                ),
-                // Under a summary, the cards are the short way in: their
-                // minutes, and the button that plays them.
-                if (summary != null) ...[
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 28),
                   Text(
-                    '${l.bookIdeas(book.cards.length)} · '
-                    '${l.bookMinutes(bookMinutes(book))}',
+                    l.bookTheIdeas.toUpperCase(),
                     style: AppText.body(
-                      size: 13,
-                      weight: FontWeight.w600,
-                      color: p.inkMuted,
+                      size: 12,
+                      weight: FontWeight.w800,
+                      spacing: 1.3,
+                      color: p.ink.withValues(alpha: 0.5),
                     ),
                   ),
-                  const SizedBox(height: 12),
-                  SheetTonal(
-                    key: const ValueKey('book-go'),
-                    label: go,
-                    onTap: () => _openAt(context, next == -1 ? 0 : next),
-                  ),
-                  const SizedBox(height: 6),
-                ],
-                const SizedBox(height: 8),
-                for (int i = 0; i < book.cards.length; i++)
-                  NumberedRow(
-                    key: ValueKey('book-idea-$i'),
-                    n: i + 1,
-                    question: book.cards[i].question,
-                    read: read[i],
-                    locked: !whole && i >= kBookFree,
-                    onTap: () => _openAt(context, i),
-                  ),
+                  // Under a summary, the cards are the short way in: their
+                  // minutes, and the button that plays them.
+                  if (summary != null) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      '${l.bookIdeas(book.cards.length)} · '
+                      '${l.bookMinutes(bookMinutes(book))}',
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w600,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    SheetTonal(
+                      key: const ValueKey('book-go'),
+                      label: go,
+                      onTap: () => _openAt(context, next == -1 ? 0 : next),
+                    ),
+                    const SizedBox(height: 6),
+                  ],
+                  const SizedBox(height: 8),
+                  for (int i = 0; i < book.cards.length; i++)
+                    NumberedRow(
+                      key: ValueKey('book-idea-$i'),
+                      n: i + 1,
+                      question: book.cards[i].question,
+                      read: read[i],
+                      locked: !whole && i >= kBookFree,
+                      onTap: () => _openAt(context, i),
+                    ),
                 ],
                 const SizedBox(height: 18),
                 Text(

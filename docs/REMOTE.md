@@ -218,6 +218,7 @@ The knobs this build reads:
 | `retention.improving` | switch | on | — | "You're answering better", said once, when the answers say so | `lib/retention/retention_live.dart` |
 | `retention.subjectUp` | switch | on | — | a subject's new title (Keen, Expert, Scholar, Master), as a screen of its own in the evening | `lib/retention/retention_live.dart` |
 | `retention.weekFullOnly` | switch | on | — | the week's page rises by itself for a full week alone; off, also the first time and when a day off is spent | `lib/retention/retention_live.dart` |
+| `challenge.fold` | switch | on | — | today's challenge, once played and come back to, is one short row a tap opens; off, its result stands whole all day | `FiveInline` (lib/explore/blocks/bets/challenge_play.dart) |
 | `weekGoal` | switch | on | — | the week's goal, the jollies and the week drawn in Journey and on the finished day; off, none of it is shown, earned or spent | `lib/retention/weekly_goal.dart` |
 | `skills.reading` | switch | off | — | the strong point and the blind spot stand under the scores in Your journey | `TrainingChapter.kReading` (lib/widgets/training.dart) |
 | `firstRun.lights` | switch | off | — | the subjects' and the skills' pages of the first run have the welcome's lights behind them, in the colours picked | `FirstRunLights.kEverywhere` (lib/screens/personalize_screen.dart) |

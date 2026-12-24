@@ -447,6 +447,16 @@ void main() {
     expect(find.byKey(const ValueKey('five-intro')), findsNothing);
     expect(find.byKey(const ValueKey('three-result')), findsOneWidget);
     expect(ids, [for (final p in DailyDeal.five(sunday)) p.id]);
+
+    // Come back to, it is one short row, and a tap opens it whole.
+    await tester.pumpWidget(const SizedBox());
+    await show(tester, host);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('five-short')), findsOneWidget);
+    expect(find.byKey(const ValueKey('three-result')), findsNothing);
+    await tapKey(tester, 'five-short');
+    await settle(tester);
+    expect(find.byKey(const ValueKey('three-result')), findsOneWidget);
   });
 
   testWidgets('played through: scored, kept, and sent once to be counted', (
@@ -709,6 +719,9 @@ void main() {
     await show(tester, host);
     expect(store.sent, hasLength(1));
     expect(ThreeDays.instance.counted(game), isTrue);
+    // From the short row, which a tap opens whole.
+    await tapKey(tester, 'five-short');
+    await settle(tester);
     expect(textOf(tester, 'three-crowd'), l.dailyFirst(1));
   });
 

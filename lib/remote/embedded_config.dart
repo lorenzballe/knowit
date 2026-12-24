@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "bd87c25a71e6701a",
+ "hash": "4201e51d5e6e8f7d",
  "app": {
   "gate": null,
   "flags": {
@@ -624,11 +624,11 @@ const String kEmbeddedRemote = r'''
      "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
      "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
      "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
-    },
-    "givesWay": [
-     2,
-     5
-    ]
+    }
+   },
+   {
+    "id": "top",
+    "block": "top"
    },
    {
     "id": "founders",
@@ -670,10 +670,6 @@ const String kEmbeddedRemote = r'''
      "zh": "他们公开推荐过的书，附上原话和说话的出处。"
     },
     "subjectPages": false
-   },
-   {
-    "id": "top",
-    "block": "top"
    },
    {
     "id": "line-of-day",

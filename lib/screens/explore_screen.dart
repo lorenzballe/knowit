@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../courses/course_catalog.dart';
+import '../goals/goal_progress.dart';
 import '../l10n/l10n.dart';
 
 import '../data/card_pages.dart';
@@ -612,6 +613,8 @@ class ExploreScreenState extends State<ExploreScreen>
         Remote.revision,
         // Courses published since the build: Learn's shelf has them at once.
         CourseCatalog.revision,
+        // A course begun is in Continue as the reader comes back to it.
+        GoalProgress.instance,
       ]),
       builder: (context, _) => _sections(
         context,

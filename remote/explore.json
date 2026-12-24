@@ -217,11 +217,11 @@
         "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
         "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
         "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
-      },
-      "givesWay": [
-        2,
-        5
-      ]
+      }
+    },
+    {
+      "id": "top",
+      "block": "top"
     },
     {
       "id": "founders",
@@ -263,10 +263,6 @@
         "zh": "他们公开推荐过的书，附上原话和说话的出处。"
       },
       "subjectPages": false
-    },
-    {
-      "id": "top",
-      "block": "top"
     },
     {
       "id": "line-of-day",

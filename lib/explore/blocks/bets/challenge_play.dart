@@ -546,7 +546,14 @@ class _Wash extends StatelessWidget {
 /// Today's challenge, played where it is, at the top of Explore: one card
 /// of one height that turns from the invitation into each question in its
 /// subject's colour, then into the result. Never a page of its own.
-class FiveInline extends StatelessWidget {
+///
+/// The result stands whole where the reader has just played. Come back to,
+/// it is one short row at the head of the page ([FiveShort]), so the day's
+/// first screen goes to what is still to do; a tap opens it whole again.
+class FiveInline extends StatefulWidget {
+  /// Whether a result come back to is the short row (`challenge.fold`).
+  static const RemoteFlag fold = RemoteFlag('challenge.fold', fallback: true);
+
   const FiveInline({
     super.key,
     required this.host,
@@ -560,8 +567,25 @@ class FiveInline extends StatelessWidget {
   final DailyGame game;
   final List<Pill> cards;
 
+  @override
+  State<FiveInline> createState() => _FiveInlineState();
+}
+
+class _FiveInlineState extends State<FiveInline> {
+  ExploreHost get host => widget.host;
+  BetSection get shelf => widget.shelf;
+  DailyGame get game => widget.game;
+  List<Pill> get cards => widget.cards;
+
   String get _atKey => 'daily:${game.id}:at';
   String get _openKey => 'daily:${game.id}:open';
+
+  /// The game whose result stands whole: just played here, or opened.
+  String? _whole;
+
+  /// Whether a play the server could not take was tried again, as the whole
+  /// result does when it opens.
+  bool _sent = false;
 
   @override
   Widget build(BuildContext context) {
@@ -576,7 +600,20 @@ class FiveInline extends StatelessWidget {
     final bool open = day.draft(_openKey) == true || answered > 0;
     final int step = at.clamp(0, n - 1);
     final Widget child;
-    if (done) {
+    if (done &&
+        _whole != game.id &&
+        FiveInline.fold.on(host.app.remoteContext(host.language))) {
+      if (!_sent) {
+        _sent = true;
+        sendDaily(game, cards);
+      }
+      child = FiveShort(
+        cards: cards,
+        bets: [for (final Bet? b in bets) b!],
+        of: game.max,
+        onOpen: () => setState(() => _whole = game.id),
+      );
+    } else if (done) {
       child = DailyResult(
         key: const ValueKey('three-result'),
         host: host,
@@ -610,7 +647,10 @@ class FiveInline extends StatelessWidget {
           bet: bets[step],
           ink: ink,
           bare: true,
-          onNext: () => day.keepDraft(_atKey, step + 1),
+          onNext: () {
+            _whole = game.id;
+            day.keepDraft(_atKey, step + 1);
+          },
         ),
       );
     }
@@ -630,6 +670,104 @@ class FiveInline extends StatelessWidget {
         ),
       ),
       child: child,
+    );
+  }
+}
+
+/// Today's challenge played, come back to: the score and the five, in one
+/// row. A tap opens the whole result.
+class FiveShort extends StatelessWidget {
+  const FiveShort({
+    super.key,
+    required this.cards,
+    required this.bets,
+    required this.of,
+    required this.onOpen,
+  });
+
+  final List<Pill> cards;
+  final List<Bet> bets;
+  final int of;
+  final VoidCallback onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final BetInk ink = threeInk(context);
+    final int total = bets.fold(
+      0,
+      (s, b) => s + ((b.facts['pts'] as num?)?.toInt() ?? 0),
+    );
+    return Semantics(
+      button: true,
+      label: '${l.fiveDone}. $total ${l.dailyOf(of)}',
+      excludeSemantics: true,
+      child: Material(
+        color: ink.ground,
+        borderRadius: BorderRadius.circular(26),
+        child: InkWell(
+          key: const ValueKey('five-short'),
+          borderRadius: BorderRadius.circular(26),
+          onTap: onOpen,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 14, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                BetKicker(l.fiveDone, color: ink.ink),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
+                          children: [
+                            Text(
+                              '$total',
+                              style: AppText.display(
+                                size: 34,
+                                weight: FontWeight.w600,
+                                height: 1.1,
+                                spacing: -1,
+                                color: ink.ink,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              l.dailyOf(of),
+                              style: AppText.body(
+                                size: 14,
+                                weight: FontWeight.w600,
+                                color: ink.sub,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    for (final (int i, Pill p) in cards.indexed)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: _Verdict(
+                          pill: p,
+                          bet: bets[i],
+                          delay: 0,
+                          size: 26,
+                        ),
+                      ),
+                    const SizedBox(width: 6),
+                    Icon(Icons.expand_more_rounded, size: 24, color: ink.ink),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

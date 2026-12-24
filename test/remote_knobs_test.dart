@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
@@ -237,6 +238,7 @@ final List<Object> _declared = [
   kWholeRows,
   MagicCard.kRim,
   WeekGoalKnobs.nudge,
+  FiveInline.fold,
   WeekGoalKnobs.days,
   WeekGoalKnobs.jollyMax,
   WeekGoalKnobs.nudgeHour,
