@@ -76,6 +76,11 @@ class Palette extends ThemeExtension<Palette> {
 
   bool get isDark => surface.computeLuminance() < 0.5;
 
+  /// A quiet panel on the page: a breath of light on the night black, clean
+  /// white on the day paper, where a breath of ink is only a grey smudge.
+  Color panel(double alpha) =>
+      isDark ? ink.withValues(alpha: alpha) : surfaceRaised;
+
   @override
   Palette copyWith({
     Color? surface,

@@ -20,6 +20,7 @@ import 'courses/lesson_page.dart' show courseReader;
 import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
+import 'data/topics.dart' show DayGround;
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
 import 'data/reader_profile.dart' show kMostLoved;
@@ -342,23 +343,26 @@ class _AstutoAppState extends State<AstutoApp> {
       // Above the navigator, so that nothing the app pushes is ever drawn
       // over the gate, and every screen's words are redrawn when a newer
       // document brings new ones.
-      builder: (context, child) => _PhoneFrame(
-        child: RemoteWordsScope(
-          child: GateKeeper(
-            app: _app,
-            // A book read aloud keeps a small player over every screen.
-            child: BookPlayerHost(
+      builder: (context, child) {
+        DayGround.on = !context.p.isDark;
+        return _PhoneFrame(
+          child: RemoteWordsScope(
+            child: GateKeeper(
               app: _app,
-              // And a lesson heard keeps its own, just above the tab bar on
-              // every tab, a tap from "Now playing" (lib/courses/).
-              child: VoicePlayerHost(
+              // A book read aloud keeps a small player over every screen.
+              child: BookPlayerHost(
                 app: _app,
-                child: child ?? const SizedBox.shrink(),
+                // And a lesson heard keeps its own, just above the tab bar on
+                // every tab, a tap from "Now playing" (lib/courses/).
+                child: VoicePlayerHost(
+                  app: _app,
+                  child: child ?? const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

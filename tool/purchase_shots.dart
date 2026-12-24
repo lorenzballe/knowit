@@ -35,7 +35,11 @@ void main() {
         MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: buildAstutoTheme(Brightness.dark),
+          theme: buildAstutoTheme(
+            Platform.environment['SHOTS_THEME'] == 'light'
+                ? Brightness.light
+                : Brightness.dark,
+          ),
           locale: locale,
           debugShowCheckedModeBanner: false,
           home: PurchaseSuccessScreen(

@@ -1769,6 +1769,17 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
+  // Thinking has no hue: by day it is graphite, never the paper's white.
+  _shoot('explore-thinking', (tester) async {
+    final _Roll roll = _Roll('explore-thinking');
+    await _openExplore(tester);
+    final Finder chip = _keyed('subject-Thinking-off');
+    await tester.tap(chip.first, warnIfMissed: false);
+    await _settle(tester, 20);
+    await _scrollTour(tester, roll, 'Esplora · Thinking');
+    debugDefaultTargetPlatformOverride = null;
+  });
+
   // Search, from Explore's lens: what it offers before a word is typed, a
   // word the bank answers, a word it does not, and a kind of card.
   _shoot('search', (tester) async {

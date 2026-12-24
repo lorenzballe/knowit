@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/topics.dart' show DayGround;
 import 'package:intl/intl.dart' show NumberFormat;
 
 import 'diagram.dart';
@@ -808,8 +809,14 @@ enum Difficulty {
 class Pill {
   final String id;
   final String topic;
-  final Color color;
-  final Color ink;
+  final Color _color;
+  final Color _ink;
+
+  /// The card's colour and what is written on it, as the ground the app is
+  /// on wants them ([DayGround]). A card drawn by its own page keeps the
+  /// colour its page is painted in.
+  Color get color => web != null ? _color : DayGround.colour(_color);
+  Color get ink => web != null ? _ink : DayGround.ink(_color, _ink);
   final Color tint;
   final String question;
   final String answer;
@@ -994,8 +1001,8 @@ class Pill {
   const Pill({
     required this.id,
     required this.topic,
-    required this.color,
-    required this.ink,
+    required Color color,
+    required Color ink,
     required this.tint,
     required this.question,
     required this.answer,
@@ -1045,7 +1052,8 @@ class Pill {
     this.expires = '',
     this.signal,
     this.score,
-  });
+  }) : _color = color,
+       _ink = ink;
 
   /// Whether a news card's last day ([expires]) is before [day].
   bool isExpiredOn(DateTime day) {

@@ -45,7 +45,7 @@ import '../../../data/founders.dart';
 import '../../../data/learn_for.dart';
 import '../../../data/skills.dart';
 import '../../../data/books.dart';
-import '../../../data/topics.dart' show kTopics, legibleOn;
+import '../../../data/topics.dart' show kThinkingInk, kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
 import '../../../remote/knobs.dart';
@@ -286,10 +286,14 @@ class WeekBook extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     final Color hue = book.first.color;
-    final Color ground = Color.alphaBlend(
-      hue.withValues(alpha: p.isDark ? 0.17 : 0.22),
-      p.surfaceRaised,
-    );
+    // Thinking has no hue by day: its graphite would only make the panel a
+    // grey slab, so the panel is white.
+    final Color ground = !p.isDark && hue == kThinkingInk
+        ? p.surfaceRaised
+        : Color.alphaBlend(
+            hue.withValues(alpha: p.isDark ? 0.17 : 0.22),
+            p.surfaceRaised,
+          );
     // The eyebrow in the subject's colour at night, where every hue reads
     // on the dark tint; on paper, in ink.
     final Color eyebrow = p.isDark ? hue : p.ink.withValues(alpha: 0.62);

@@ -78,7 +78,10 @@ class LaunchMark extends StatelessWidget {
 }
 
 class _Letter extends StatelessWidget {
-  const _Letter();
+  const _Letter({this.ink});
+
+  /// The A in another colour than its own cream, on a light ground.
+  final Color? ink;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +91,7 @@ class _Letter extends StatelessWidget {
       width: kLaunchSquare,
       height: kLaunchSquare,
       gaplessPlayback: true,
+      color: ink,
       filterQuality: FilterQuality.medium,
     );
   }
@@ -329,6 +333,8 @@ class LaunchFrame extends StatelessWidget {
     this.wheelScale = 1,
     this.wheelTurn = 0,
     this.solid = 1,
+    this.paper,
+    this.ink,
   });
 
   final double t;
@@ -336,6 +342,10 @@ class LaunchFrame extends StatelessWidget {
   /// How much of the black behind the A's own holes is there, which keeps
   /// the fan out of them: at 0 what passes under the A shows through it.
   final double solid;
+
+  /// By day: the light ground it stands on and the ink its A is cut in,
+  /// black and white the other way round. Without them, the night's.
+  final Color? paper, ink;
 
   /// Where the A comes to rest, from the middle, and at what size: the
   /// welcome's mark. Without one it goes up and away into the light.
@@ -398,7 +408,7 @@ class LaunchFrame extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (ground) const ColoredBox(color: Colors.black),
+        if (ground) ColoredBox(color: paper ?? Colors.black),
         Transform.translate(
           offset: shift * move,
           child: Opacity(
@@ -437,9 +447,10 @@ class LaunchFrame extends StatelessWidget {
                           width: kLaunchSquare,
                           height: kLaunchSquare,
                           gaplessPlayback: true,
+                          color: paper,
                         ),
                       ),
-                      const _Letter(),
+                      _Letter(ink: ink),
                     ],
                   ),
                 ),

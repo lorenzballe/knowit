@@ -894,7 +894,7 @@ class _CoachFrameState extends State<_CoachFrame>
       return Container(
         padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
-          color: p.ink.withValues(alpha: 0.06),
+          color: p.panel(0.06),
           borderRadius: BorderRadius.circular(22),
         ),
         child: widget.child,
@@ -905,7 +905,7 @@ class _CoachFrameState extends State<_CoachFrame>
         painter: _RainbowEdge(
           turn: _beat,
           still: _still,
-          fill: p.ink.withValues(alpha: 0.06),
+          fill: p.panel(0.06),
           dark: p.isDark,
         ),
         child: RepaintBoundary(
