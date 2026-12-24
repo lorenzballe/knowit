@@ -10089,4 +10089,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goalKept => 'It stayed with you.';
+
+  @override
+  String get hardTitle => 'Most people get this wrong';
+
+  @override
+  String get hardLine => 'Do you?';
+
+  @override
+  String get hardRight => 'got it right';
 }

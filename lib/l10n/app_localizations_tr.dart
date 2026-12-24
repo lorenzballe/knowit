@@ -9959,4 +9959,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get goalKept => 'Aklında kaldı.';
+
+  @override
+  String get hardTitle => 'Çoğu kişi yanılıyor';
+
+  @override
+  String get hardLine => 'Ya sen?';
+
+  @override
+  String get hardRight => 'doğru bildi';
 }

@@ -10152,4 +10152,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get goalKept => 'Het is blijven hangen.';
+
+  @override
+  String get hardTitle => 'De meesten hebben dit fout';
+
+  @override
+  String get hardLine => 'En jij?';
+
+  @override
+  String get hardRight => 'had het goed';
 }

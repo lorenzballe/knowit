@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "aa35bde0ee538725",
+ "hash": "e57500981e6ba2b2",
  "app": {
   "gate": null,
   "flags": {
@@ -551,6 +551,10 @@ const String kEmbeddedRemote = r'''
     "look": "row"
    },
    {
+    "id": "top",
+    "block": "top"
+   },
+   {
     "id": "learn-for-1",
     "block": "learn-for",
     "index": 0,
@@ -593,6 +597,10 @@ const String kEmbeddedRemote = r'''
     "limit": 12
    },
    {
+    "id": "hard",
+    "block": "hard"
+   },
+   {
     "id": "books",
     "block": "books",
     "title": {
@@ -625,10 +633,6 @@ const String kEmbeddedRemote = r'''
      "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
      "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
     }
-   },
-   {
-    "id": "top",
-    "block": "top"
    },
    {
     "id": "founders",

@@ -31,6 +31,7 @@ import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
+import 'package:astuto/explore/blocks/core/hard_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -137,6 +138,9 @@ final List<Object> _declared = [
   CardPathScreen.kStep,
   kGoalsFree,
   kGoalsLater,
+  kHardCards,
+  kHardAnswers,
+  kHardShare,
   kCourseTall,
   kCourseWide,
   kCourseObject,

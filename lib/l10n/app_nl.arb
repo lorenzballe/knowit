@@ -2332,5 +2332,8 @@
   "goalLater": "Een week later",
   "goalLaterLine": "Om te zien of het is blijven hangen",
   "goalKept": "Het is blijven hangen.",
-  "libraryBooks": "{n, plural, =1{1 boek} other{{n} boeken}}"
+  "libraryBooks": "{n, plural, =1{1 boek} other{{n} boeken}}",
+  "hardTitle": "De meesten hebben dit fout",
+  "hardLine": "En jij?",
+  "hardRight": "had het goed"
 }

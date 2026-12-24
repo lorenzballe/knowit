@@ -9645,4 +9645,13 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get goalKept => _words.text('goalKept') ?? _base.goalKept;
+
+  @override
+  String get hardTitle => _words.text('hardTitle') ?? _base.hardTitle;
+
+  @override
+  String get hardLine => _words.text('hardLine') ?? _base.hardLine;
+
+  @override
+  String get hardRight => _words.text('hardRight') ?? _base.hardRight;
 }

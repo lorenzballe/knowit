@@ -669,6 +669,20 @@ Fields: `title`, `subtitle`.
  "title": {"en": "What founders read", "it": "Cosa leggono i fondatori"}}
 ```
 
+### `hard`
+
+The cards readers get wrong most, each under the share of them who had it
+right (lib/explore/blocks/core/hard_block.dart), from the first answers the
+server counts. Never a card with two ways to answer, whose share would give
+it away. Not there until four cards have `hard.answers` answers and no more
+than `hard.share` in a hundred right; another deal every day.
+
+Fields: `title`, `subtitle`.
+
+```json
+{"id": "hard", "block": "hard"}
+```
+
 ### `line-of-day`
 
 One sentence worth keeping a day, the same for every reader

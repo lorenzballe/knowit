@@ -14108,6 +14108,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It stayed with you.'**
   String get goalKept;
+
+  /// Explore: the shelf of the cards readers get wrong most.
+  ///
+  /// In en, this message translates to:
+  /// **'Most people get this wrong'**
+  String get hardTitle;
+
+  /// Under hardTitle: a dare to the reader.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you?'**
+  String get hardLine;
+
+  /// On a card of that shelf, right under a large percentage ('18%'): the share of readers who had it right.
+  ///
+  /// In en, this message translates to:
+  /// **'got it right'**
+  String get hardRight;
 }
 
 class _AppLocalizationsDelegate

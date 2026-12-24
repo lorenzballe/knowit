@@ -2332,5 +2332,8 @@
   "goalLater": "1週間後",
   "goalLaterLine": "身についたか確かめよう",
   "goalKept": "身についています。",
-  "libraryBooks": "{n, plural, other{{n}冊}}"
+  "libraryBooks": "{n, plural, other{{n}冊}}",
+  "hardTitle": "ほとんどの人が間違える",
+  "hardLine": "あなたは？",
+  "hardRight": "が正解"
 }

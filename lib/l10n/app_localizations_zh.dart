@@ -9627,4 +9627,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get goalKept => '你记住了。';
+
+  @override
+  String get hardTitle => '大多数人都答错';
+
+  @override
+  String get hardLine => '你呢？';
+
+  @override
+  String get hardRight => '答对了';
 }

@@ -10794,4 +10794,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get goalKept => 'Zostało z tobą.';
+
+  @override
+  String get hardTitle => 'Większość się myli';
+
+  @override
+  String get hardLine => 'A ty?';
+
+  @override
+  String get hardRight => 'trafnych odpowiedzi';
 }

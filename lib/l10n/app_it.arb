@@ -2332,5 +2332,8 @@
   "goalLater": "Una settimana dopo",
   "goalLaterLine": "Per vedere se ti è rimasto",
   "goalKept": "Ti è rimasto.",
-  "libraryBooks": "{n, plural, =1{1 libro} other{{n} libri}}"
+  "libraryBooks": "{n, plural, =1{1 libro} other{{n} libri}}",
+  "hardTitle": "La maggior parte sbaglia",
+  "hardLine": "E tu?",
+  "hardRight": "ha risposto giusto"
 }

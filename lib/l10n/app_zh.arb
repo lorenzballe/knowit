@@ -2332,5 +2332,8 @@
   "goalLater": "一周之后",
   "goalLaterLine": "看看你还记得多少",
   "goalKept": "你记住了。",
-  "libraryBooks": "{n, plural, other{{n} 本书}}"
+  "libraryBooks": "{n, plural, other{{n} 本书}}",
+  "hardTitle": "大多数人都答错",
+  "hardLine": "你呢？",
+  "hardRight": "答对了"
 }

@@ -2332,5 +2332,8 @@
   "goalLater": "Bir hafta sonra",
   "goalLaterLine": "Aklında kalmış mı, görelim",
   "goalKept": "Aklında kaldı.",
-  "libraryBooks": "{n, plural, other{{n} kitap}}"
+  "libraryBooks": "{n, plural, other{{n} kitap}}",
+  "hardTitle": "Çoğu kişi yanılıyor",
+  "hardLine": "Ya sen?",
+  "hardRight": "doğru bildi"
 }
