@@ -247,6 +247,66 @@ Widget _flight(
   );
 }
 
+/// The same from a tile of its own, whose mark stands over the film: it goes
+/// as the film grows and is back before it lands. Outside the flight, it
+/// came back between two frames.
+Widget _tileFlight(
+  BuildContext flightContext,
+  Animation<double> animation,
+  HeroFlightDirection direction,
+  BuildContext fromContext,
+  BuildContext toContext,
+) {
+  final Hero hero = fromContext.widget as Hero;
+  final Widget film = _flight(
+    flightContext,
+    animation,
+    direction,
+    fromContext,
+    toContext,
+  );
+  return Stack(
+    fit: StackFit.expand,
+    children: [
+      film,
+      Positioned(
+        left: 14,
+        bottom: 14,
+        child: FadeTransition(
+          opacity: ReverseAnimation(
+            CurvedAnimation(parent: animation, curve: const Interval(0, .4)),
+          ),
+          child: _Clock((hero.child as _Frame).card),
+        ),
+      ),
+    ],
+  );
+}
+
+/// That it plays, and how long, on a tile's foot.
+class _Clock extends StatelessWidget {
+  const _Clock(this.card);
+
+  final VideoCard card;
+
+  @override
+  Widget build(BuildContext context) => _Chip(
+    children: [
+      const Icon(Icons.play_arrow_rounded, size: 17, color: Colors.white),
+      const SizedBox(width: 3),
+      Text(
+        filmClock(card.length),
+        style: AppText.label(
+          size: 12,
+          weight: FontWeight.w700,
+          spacing: 0.6,
+          color: Colors.white,
+        ),
+      ),
+    ],
+  );
+}
+
 /// A video card as Explore shows it: its first frame from a little above its
 /// head, at the size it is given, and a mark in its corner that it plays and
 /// how long.
@@ -283,32 +343,10 @@ class VideoCardTile extends StatelessWidget {
             Hero(
               tag: _heroOf(card),
               createRectTween: _straight,
-              flightShuttleBuilder: _flight,
+              flightShuttleBuilder: _tileFlight,
               child: _Frame(card: card, language: language),
             ),
-            Positioned(
-              left: 14,
-              bottom: 14,
-              child: _Chip(
-                children: [
-                  const Icon(
-                    Icons.play_arrow_rounded,
-                    size: 17,
-                    color: Colors.white,
-                  ),
-                  const SizedBox(width: 3),
-                  Text(
-                    clock,
-                    style: AppText.label(
-                      size: 12,
-                      weight: FontWeight.w700,
-                      spacing: 0.6,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            Positioned(left: 14, bottom: 14, child: _Clock(card)),
           ],
         ),
       ),

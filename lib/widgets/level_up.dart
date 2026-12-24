@@ -38,6 +38,7 @@ import '../utils/share_link.dart';
 import '../utils/share_origin.dart';
 import 'fit_text.dart';
 import 'glass_round.dart';
+import 'level_sun.dart';
 import 'skill_score.dart' show scoreBookOf, scoreNumber, scoreUp, signedNumber;
 import 'training.dart' show pickedSkills;
 import 'ui.dart' show PrimaryButton;
@@ -200,6 +201,9 @@ abstract final class _Beat {
   /// The ladder's new step filling.
   static const Interval step = Interval(0.52, 0.74, curve: Curves.easeOutCubic);
 
+  /// The light it throws as it lands.
+  static const Interval wave = Interval(0.58, 0.9, curve: Curves.easeOut);
+
   /// What got the reader there, then the way to send it.
   static const Interval line = Interval(0.66, 0.84, curve: Curves.easeOut);
   static const Interval foot = Interval(0.78, 0.96, curve: Curves.easeOut);
@@ -268,7 +272,6 @@ class _LevelUpScreenState extends State<LevelUpScreen>
   );
 
   Widget _page(BuildContext context) {
-    final Palette p = context.p;
     return Scaffold(
       key: const ValueKey('level-up'),
       backgroundColor: Colors.black,
@@ -278,13 +281,6 @@ class _LevelUpScreenState extends State<LevelUpScreen>
           final double t = _take.value;
           return Stack(
             children: [
-              Positioned.fill(
-                child: IgnorePointer(
-                  child: CustomPaint(
-                    painter: _Light(_Beat.light.transform(t), p.ink),
-                  ),
-                ),
-              ),
               SafeArea(
                 child: Column(
                   children: [
@@ -316,12 +312,16 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                             opacity: _Beat.line.transform(t),
                             child: _GainLine(moment: widget.moment),
                           ),
-                          const SizedBox(height: 26),
+                          const SizedBox(height: 28),
                           Opacity(
                             opacity: _Beat.foot.transform(t),
                             child: IgnorePointer(
                               ignoring: t < _Beat.foot.begin,
-                              child: _SharePill(onTap: _share),
+                              child: PrimaryButton(
+                                key: const ValueKey('level-up-share'),
+                                label: context.l10n.share,
+                                onPressed: _share,
+                              ),
                             ),
                           ),
                         ],
@@ -357,20 +357,63 @@ class _LevelUpScreenState extends State<LevelUpScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // The level is the light: a ring more round the sun, coming out as
+          // it lands and throwing its own (owner, 24 December 2026: every
+          // screen as fine as the first ones).
+          Opacity(
+            opacity: _Beat.scoreIn.transform(t),
+            child: Transform.scale(
+              scale: .86 + .14 * _Beat.light.transform(t),
+              child: LevelSun(
+                reached: m.level,
+                newest: Curves.easeOutBack.transform(_Beat.step.transform(t)),
+                light: _Beat.wave.transform(t),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      scoreNumber(context, counted),
+                      key: const ValueKey('level-up-score'),
+                      style:
+                          AppText.display(
+                            size: 54,
+                            weight: FontWeight.w600,
+                            height: 1,
+                            spacing: -1.6,
+                            color: LevelSun.ink,
+                          ).copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      l.scoreTitle,
+                      style: AppText.body(
+                        size: 13,
+                        weight: FontWeight.w700,
+                        color: LevelSun.ink,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 34),
           Opacity(
             opacity: _Beat.eyebrow.transform(t),
             child: Text(
               _caps(context, l.levelUpTitle),
               textAlign: TextAlign.center,
               style: AppText.label(
-                size: 11.5,
+                size: 12.5,
                 weight: FontWeight.w700,
                 spacing: 2.6,
-                color: p.inkMuted,
+                color: LevelSun.rings[(m.level - 1).clamp(0, 5)],
               ),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 10),
           Opacity(
             opacity: nameIn,
             child: Transform.translate(
@@ -381,64 +424,25 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                   blendMode: BlendMode.srcIn,
                   shaderCallback: (Rect r) =>
                       _lit(r, _Beat.sweep.transform(t), p.ink),
-                  child: Text(
-                    name,
-                    key: const ValueKey('level-up-name'),
-                    maxLines: 1,
-                    softWrap: false,
-                    style: AppText.display(
-                      size: 58,
-                      weight: FontWeight.w500,
-                      height: 1.08,
-                      spacing: -1.8,
-                      color: Colors.white,
+                  child: Padding(
+                    // Room for the tail of a g: the light cuts at its box.
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(
+                      name,
+                      key: const ValueKey('level-up-name'),
+                      maxLines: 1,
+                      softWrap: false,
+                      style: AppText.display(
+                        size: 60,
+                        weight: FontWeight.w600,
+                        height: 1.12,
+                        spacing: -2,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(height: 26),
-          Opacity(
-            opacity: _Beat.eyebrow.transform(t),
-            child: LevelSteps(
-              reached: m.level,
-              newest: _Beat.step.transform(t),
-              ink: p.ink,
-              step: 24,
-              gap: 7,
-            ),
-          ),
-          const SizedBox(height: 54),
-          Opacity(
-            opacity: _Beat.scoreIn.transform(t),
-            child: Column(
-              children: [
-                Text(
-                  scoreNumber(context, counted),
-                  key: const ValueKey('level-up-score'),
-                  style:
-                      AppText.display(
-                        size: 42,
-                        weight: FontWeight.w500,
-                        height: 1,
-                        spacing: -0.8,
-                        color: p.ink,
-                      ).copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                ),
-                const SizedBox(height: 9),
-                Text(
-                  _caps(context, l.scoreTitle),
-                  style: AppText.label(
-                    size: 10.5,
-                    weight: FontWeight.w700,
-                    spacing: 1.8,
-                    color: p.inkMuted,
-                  ),
-                ),
-              ],
             ),
           ),
         ],
@@ -459,39 +463,6 @@ Shader _lit(Rect rect, double s, Color ink) {
     colors: [ink, ink, Colors.white, unlit, unlit],
     stops: [0, c(at - half), c(at), c(at + half), 1],
   ).createShader(rect);
-}
-
-/// The light behind the name: a pool of the page's own ink, very faint,
-/// widening as it comes up.
-class _Light extends CustomPainter {
-  _Light(this.t, this.ink);
-
-  final double t;
-  final Color ink;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (t <= 0) return;
-    final Offset centre = Offset(size.width / 2, size.height * 0.4);
-    final double radius = size.width * (0.62 + 0.42 * t);
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = ui.Gradient.radial(
-          centre,
-          radius,
-          [
-            ink.withValues(alpha: 0.12 * t),
-            ink.withValues(alpha: 0.045 * t),
-            ink.withValues(alpha: 0),
-          ],
-          const [0, 0.45, 1],
-        ),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_Light old) => old.t != t || old.ink != ink;
 }
 
 /// The ladder past its first step, one short bar a level: lit up to the
@@ -666,53 +637,6 @@ class _Close extends StatelessWidget {
                 child: Icon(Icons.close_rounded, size: 18, color: p.inkMuted),
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// The way to send the level, small and last: the day's own button
-/// (ShareDay), its mark and the word.
-class _SharePill extends StatelessWidget {
-  const _SharePill({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final String label = context.l10n.share;
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        key: const ValueKey('level-up-share'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Container(
-          height: 40,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: p.lineStrong),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.ios_share_rounded, size: 16, color: p.ink),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: AppText.body(
-                  size: 13.5,
-                  weight: FontWeight.w600,
-                  color: p.ink,
-                ),
-              ),
-            ],
           ),
         ),
       ),
@@ -1162,10 +1086,7 @@ class LevelPicture extends StatelessWidget {
             gradient: RadialGradient(
               center: const Alignment(0, -0.25),
               radius: 0.95,
-              colors: [
-                Color.alphaBlend(_ink.withValues(alpha: 0.11), _ground),
-                _ground,
-              ],
+              colors: [const Color(0xFF1B0B2B), _ground],
             ),
           ),
           child: Padding(
@@ -1188,9 +1109,32 @@ class LevelPicture extends StatelessWidget {
                     Text(_caps(context, date), style: faint),
                   ],
                 ),
-                const Spacer(flex: 3),
-                Text(_caps(context, l.levelUpTitle), style: faint),
-                const SizedBox(height: 10),
+                const SizedBox(height: 14),
+                Expanded(
+                  child: Center(
+                    child: LevelSun(
+                      reached: moment.level,
+                      child: Text(
+                        scoreNumber(context, moment.score),
+                        style: AppText.display(
+                          size: 46,
+                          weight: FontWeight.w600,
+                          height: 1,
+                          spacing: -1.4,
+                          color: LevelSun.ink,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  _caps(context, l.levelUpTitle),
+                  style: faint.copyWith(
+                    color: LevelSun.rings[(moment.level - 1).clamp(0, 5)],
+                  ),
+                ),
+                const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
@@ -1206,42 +1150,7 @@ class LevelPicture extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: LevelSteps(
-                    reached: moment.level,
-                    ink: _ink,
-                    step: 22,
-                    gap: 6,
-                  ),
-                ),
-                const Spacer(flex: 2),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Text(
-                      scoreNumber(context, moment.score),
-                      style: AppText.display(
-                        size: 34,
-                        weight: FontWeight.w500,
-                        spacing: -0.6,
-                        color: _ink,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Flexible(
-                      child: Text(
-                        _caps(context, l.scoreTitle),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: faint,
-                      ),
-                    ),
-                  ],
-                ),
-                const Spacer(flex: 2),
+                const SizedBox(height: 14),
                 Container(height: 1, color: _ink.withValues(alpha: 0.14)),
                 const SizedBox(height: 12),
                 Row(

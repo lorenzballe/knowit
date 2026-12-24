@@ -135,6 +135,21 @@ class DailyFrame extends StatelessWidget {
   final double artShare;
   final bool middle;
 
+  /// The way a picture sinks into [sink], [from] as far down as it starts.
+  static Gradient sinking(Color sink, {double from = 0}) => LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      sink.withValues(alpha: 0),
+      sink.withValues(alpha: .8),
+      sink.withValues(alpha: .96),
+      sink,
+    ],
+    stops: [
+      for (final double s in const [0, .4, .62, .8]) from + s * (1 - from),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final double height = kDailyHeight.value.toDouble();
@@ -190,19 +205,7 @@ class DailyFrame extends StatelessWidget {
                 ),
                 decoration: sink == null
                     ? null
-                    : BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            sink.withValues(alpha: 0),
-                            sink.withValues(alpha: .8),
-                            sink.withValues(alpha: .96),
-                            sink,
-                          ],
-                          stops: const [0, .4, .62, .8],
-                        ),
-                      ),
+                    : BoxDecoration(gradient: sinking(sink)),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: middle
@@ -270,12 +273,14 @@ class DailyTitle extends StatelessWidget {
   final TextAlign align;
   final Color color;
 
+  static const double leading = 1.09;
+
   @override
   Widget build(BuildContext context) {
     final TextStyle style = AppText.display(
       size: size,
       weight: FontWeight.w600,
-      height: 1.09,
+      height: leading,
       spacing: -size * .027,
       color: color,
     );
@@ -349,6 +354,161 @@ class DailyButton extends StatelessWidget {
   );
 }
 
+/// The face of the person of the day, on the card and at the head of the
+/// page it opens. One grows into the other whole: the picture from the size
+/// it had, the words of one going as those of the other come. Flown alone,
+/// the picture passed over the words, which were gone until it landed (owner,
+/// 24 December 2026).
+class PersonFace extends StatelessWidget {
+  const PersonFace({
+    super.key,
+    required this.tag,
+    required this.image,
+    required this.tall,
+    required this.corners,
+    required this.sink,
+    required this.fade,
+    required this.words,
+    required this.type,
+    this.under = 0,
+    required this.child,
+  });
+
+  final String tag, image;
+
+  /// How tall the picture stands, from the top.
+  final double tall;
+  final double corners;
+
+  /// The colour the picture sinks into, and the way it does.
+  final Color sink;
+  final Gradient fade;
+
+  /// Its words, along the foot, [_pad] from the edges; the size of its
+  /// title, and how much stands under it.
+  final Widget words;
+  final double type, under;
+  final Widget child;
+
+  /// How near each card's breathing picture last stood, so it flies from
+  /// there and not from rest.
+  static final Map<String, double> near = {};
+  static const Alignment nearTo = Alignment(0, -.3);
+
+  @override
+  Widget build(BuildContext context) => Hero(
+    tag: tag,
+    createRectTween: (a, b) => RectTween(begin: a, end: b),
+    flightShuttleBuilder: _fly,
+    child: Material(type: MaterialType.transparency, child: child),
+  );
+
+  static const double _pad = 24;
+
+  /// How tall a title's line is laid at this size: in whole points, so not
+  /// quite as the sizes are to each other.
+  static double _line(double type) =>
+      (type * DailyTitle.leading).roundToDouble();
+
+  static PersonFace _of(BuildContext hero) =>
+      hero.findAncestorWidgetOfExactType<PersonFace>()!;
+
+  static Widget _fly(
+    BuildContext context,
+    Animation<double> route,
+    HeroFlightDirection way,
+    BuildContext from,
+    BuildContext to,
+  ) {
+    final bool push = way == HeroFlightDirection.push;
+    final PersonFace card = _of(push ? from : to), page = _of(push ? to : from);
+    double wide(BuildContext c) =>
+        (c.findRenderObject()! as RenderBox).size.width;
+    final double cardWide = wide(push ? from : to);
+    final double pageWide = wide(push ? to : from);
+    // The two titles lie on each other the whole way, line on line, both the
+    // size between theirs: one title that grows, never two.
+    Widget words(
+      PersonFace f,
+      double width,
+      double type,
+      double line,
+      double foot,
+      double shown,
+    ) => Positioned(
+      left: _pad,
+      bottom: foot - f.under * line / _line(f.type),
+      width: width - _pad * 2,
+      child: Opacity(
+        opacity: shown.clamp(0.0, 1.0),
+        child: Transform.scale(
+          scaleX: type / f.type,
+          scaleY: line / _line(f.type),
+          alignment: Alignment.bottomLeft,
+          child: f.words,
+        ),
+      ),
+    );
+    return Material(
+      type: MaterialType.transparency,
+      child: AnimatedBuilder(
+        animation: route,
+        builder: (context, _) {
+          final double t = route.value;
+          final double at = Curves.fastOutSlowIn.transform(t);
+          final double type = card.type + (page.type - card.type) * at;
+          final double line =
+              _line(card.type) + (_line(page.type) - _line(card.type)) * at;
+          final double foot =
+              _pad + card.under + (page.under - card.under) * at;
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(
+              card.corners + (page.corners - card.corners) * at,
+            ),
+            child: ColoredBox(
+              color: Color.lerp(card.sink, page.sink, at)!,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: card.tall + (page.tall - card.tall) * at,
+                    child: ClipRect(
+                      child: Transform.scale(
+                        scale: 1 + ((near[card.tag] ?? 1) - 1) * (1 - at),
+                        alignment: nearTo,
+                        child: DailyPhoto(image: card.image, moves: false),
+                      ),
+                    ),
+                  ),
+                  Opacity(
+                    opacity: 1 - at,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(gradient: card.fade),
+                    ),
+                  ),
+                  Opacity(
+                    opacity: at,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(gradient: page.fade),
+                    ),
+                  ),
+                  // The one going fades under the one come whole, so
+                  // neither is ever seen through.
+                  words(card, cardWide, type, line, foot, 1 - (t - .3) / .2),
+                  words(page, pageWide, type, line, foot, t / .3),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// A photo or a painting from the card's top, drawing slowly nearer and
 /// away again; the card's own colour until it comes, and if it does not.
 class DailyPhoto extends StatelessWidget {
@@ -387,16 +547,19 @@ class DailyPhoto extends StatelessWidget {
             ),
       errorBuilder: (_, _, _) => const SizedBox.expand(),
     );
-    final Widget held = tag == null ? picture : Hero(tag: tag!, child: picture);
-    if (!moves) return held;
+    if (!moves) return picture;
     return ClipRect(
       child: Living(
         period: const Duration(seconds: 26),
-        builder: (context, t) => Transform.scale(
-          scale: 1 + .06 * math.pow(math.sin(math.pi * t), 2),
-          alignment: const Alignment(0, -.3),
-          child: held,
-        ),
+        builder: (context, t) {
+          final double near = 1 + .06 * math.pow(math.sin(math.pi * t), 2);
+          if (tag case final String tag) PersonFace.near[tag] = near;
+          return Transform.scale(
+            scale: near,
+            alignment: PersonFace.nearTo,
+            child: picture,
+          );
+        },
       ),
     );
   }

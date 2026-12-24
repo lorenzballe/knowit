@@ -418,4 +418,82 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
+
+  testWidgets('the words of a person are there the whole way in and out', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final DailyItem item = dailyItemOf(
+      _one('person'),
+      DateTime(2026, 12, 28),
+      'en',
+    )!;
+    final String line = item.text('line')!;
+    final GlobalKey<NavigatorState> nav = GlobalKey();
+    final Widget words = DailyTitle(line, size: 30);
+    await tester.pumpWidget(
+      MaterialApp(
+        navigatorKey: nav,
+        home: Align(
+          child: SizedBox(
+            width: 350,
+            height: 560,
+            child: PersonFace(
+              tag: 't',
+              image: item.text('image')!,
+              tall: 470,
+              corners: 30,
+              sink: Colors.black,
+              fade: DailyFrame.sinking(Colors.black),
+              type: 30,
+              under: 76,
+              words: words,
+              child: words,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+    // The strongest the line is said anywhere, by what fades it.
+    double said() {
+      double most = 0;
+      for (final Element e in find.textContaining('She').evaluate()) {
+        double here = 1;
+        e.visitAncestorElements((a) {
+          final Widget w = a.widget;
+          if (w is Opacity) here *= w.opacity;
+          if (w is FadeTransition) here *= w.opacity.value;
+          return true;
+        });
+        most = here > most ? here : most;
+      }
+      return most;
+    }
+
+    expect(said(), 1);
+    Future<void> whole(String way) async {
+      for (int i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        expect(said(), greaterThan(.6), reason: '$way, frame $i');
+      }
+    }
+
+    nav.currentState!.push(
+      DailyCardPage.route(
+        item: item,
+        kind: 'person',
+        tag: 't',
+        takeTitle: 'What to take from it',
+        sourceWord: 'Source',
+        photoWord: 'Photo',
+      ),
+    );
+    await whole('in');
+    nav.currentState!.pop();
+    await whole('out');
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -107,15 +107,18 @@ class _LessHintOverState extends State<LessHintOver> {
         onPointerCancel: (_) => _hold(false),
         child: widget.child,
       ),
-      if (widget.hint case final Widget hint)
-        IgnorePointer(
-          ignoring: _held,
-          child: AnimatedOpacity(
-            opacity: _held ? 0 : 1,
-            duration: Duration(milliseconds: _held ? 110 : 260),
-            child: hint,
+      // It comes and goes softly: put away, it was gone between two frames.
+      IgnorePointer(
+        ignoring: _held || widget.hint == null,
+        child: AnimatedOpacity(
+          opacity: _held ? 0 : 1,
+          duration: Duration(milliseconds: _held ? 110 : 260),
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            child: widget.hint ?? const SizedBox.expand(),
           ),
         ),
+      ),
     ],
   );
 }

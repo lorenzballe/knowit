@@ -188,6 +188,9 @@ class LearnBlock extends ExploreBlock with SectionLayout {
 /// mini-course without one is followed by one of the other courses, so the
 /// two kinds alternate; what is left goes at the end.
 List<Object> learnShelf(List<CardPath> minis, List<Course> courses) {
+  // Ten cards of a theme are not a course: nowhere a course is offered,
+  // where there are courses to offer (kCourseDecks).
+  if (kCourseDecks.value == 0 && kCourses.isNotEmpty) minis = const [];
   final Set<String> used = {};
   final List<Course> rest = [...courses];
   final List<Object> out = [];
