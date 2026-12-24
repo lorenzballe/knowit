@@ -345,6 +345,10 @@ The knobs this build reads:
 | `books.grouped` | number | 1 | 0 to 1 | 1: All the books has the subjects alone as chips and lays the books in groups (For you, each chosen skill, More); 0: one grid, with For you and the skills as chips | `LibraryScreen.kGrouped` (lib/explore/blocks/core/books_block.dart) |
 | `done.warmBack` | number | 1 | 0 to 1 | 1: a finished day's card keeps its back ready behind the front, so it is there the moment the card turns; 0: the back is built only as it turns, as before | `TodayDoneView.kWarmBack` (lib/screens/today_done_view.dart) |
 | `three.letters` | number | 0 | 0 to 1 | 1: the answers of the day's challenge on its own page carry their letters (A, B, C) in a round mark; 0: the words alone | `BetButton.kLetters` (lib/explore/blocks/bets/parts.dart) |
+| `three.tile` | number | 56 | 46 to 72 | how tall each answer of the day's challenge stands, in points | `BetButton.kTile` (lib/explore/blocks/bets/parts.dart) |
+| `three.answer` | number | 16 | 14 to 20 | the largest its answers are set, in points | `BetButton.kAnswer` (lib/explore/blocks/bets/parts.dart) |
+| `three.question` | number | 30 | 22 to 40 | the largest its question is set, in points | `BetButton.kQuestion` (lib/explore/blocks/bets/parts.dart) |
+| `three.button` | number | 17 | 13 to 20 | the words of its button (Lock it in, Next), in points | `BetButton.kWords` (lib/explore/blocks/bets/parts.dart) |
 | `three.explain` | number | 0 | 0 to 1 | 1: the why is written under each answer of the day's challenge; 0: only the verdict and the points, the why told at the end (See the why) | `BetButton.kExplain` (lib/explore/blocks/bets/parts.dart) |
 | `game.endColour` | number | 1 | 0 to 1 | 1: the report at the end of a game stands on a card of the challenge's own colour; 0: the quiet grey panel | `ChallengeScreen.kEndColour` (lib/widgets/explore/challenge_screen.dart) |
 | `game.confettiFrom` | number | 60 | 0 to 101 | The share of a round got right, in hundredths, from which the end of a game throws confetti; 101: never | `ChallengeScreen.kConfettiFrom` (lib/widgets/explore/challenge_screen.dart) |

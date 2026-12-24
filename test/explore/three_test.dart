@@ -164,7 +164,14 @@ Future<List<String>> play(
         await settle(tester);
     }
     await tapKey(tester, 'three-lock-$id');
-    expect(find.byKey(ValueKey('three-points-$id')), findsOneWidget);
+    // Points are said when there are some; the verdict always.
+    final bool some =
+        ((BetsDay.instance.betOn(kDailyBet, id)!.facts['pts']! as num) > 0);
+    expect(
+      find.byKey(ValueKey('three-points-$id')),
+      some ? findsOneWidget : findsNothing,
+    );
+    expect(find.byKey(ValueKey('three-said-$id')), findsOneWidget);
     await tapKey(tester, 'three-next');
   }
   return ids;
@@ -768,11 +775,14 @@ void main() {
       expect(find.text(l.betsLockIn), findsOneWidget);
       await tapKey(tester, 'three-lock-$id');
       // The card's words quoted in the app's sentence.
+      expect(textOf(tester, 'three-said-$id'), l.verdictWrong);
+      // The right answer is lit under it, and heard whole; no points, no
+      // badge.
       expect(
-        textOf(tester, 'three-said-$id'),
-        l.dailyPickWrong(l.quoted(correctOption)),
+        find.bySemanticsLabel(l.dailyPickWrong(l.quoted(correctOption))),
+        findsOneWidget,
       );
-      expect(textOf(tester, 'three-points-$id'), l.threePoints(0));
+      expect(find.byKey(ValueKey('three-points-$id')), findsNothing);
       expect(
         find.bySemanticsLabel('$correctOption. ${l.betsRight}'),
         findsOneWidget,
