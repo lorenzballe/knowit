@@ -37,6 +37,7 @@ import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/courses/course_page.dart' show kCourseHead;
+import 'package:astuto/explore/blocks/core/daily_card_play.dart';
 import 'package:astuto/explore/blocks/core/hard_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -197,6 +198,8 @@ final List<Object> _declared = [
   kDailyDots,
   kDailyRow,
   kDailyClaims,
+  kDailyGuesses,
+  kDailyGuess,
   kDailyClaim,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,

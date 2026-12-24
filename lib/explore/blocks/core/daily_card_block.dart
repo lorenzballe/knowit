@@ -29,6 +29,7 @@ import '../../explore_block.dart';
 import '../bets/bet_host.dart';
 import 'daily_card_art.dart';
 import 'daily_card_page.dart';
+import 'daily_card_play.dart';
 import 'daily_card_rows.dart';
 import 'daily_card_stance.dart';
 import 'layout.dart';
@@ -58,7 +59,14 @@ const RemoteNumber kDailyMotion = RemoteNumber(
 );
 
 /// What the block draws.
-const Set<String> kDailyKinds = {'person', 'number', 'side', 'hard', 'story'};
+const Set<String> kDailyKinds = {
+  'person',
+  'number',
+  'side',
+  'hard',
+  'story',
+  'estimate',
+};
 
 /// Which of [count] things is shown on [today]: the week's, counted from
 /// the Monday of [start], or, a turn at a time, one for each day of
@@ -118,6 +126,14 @@ class DailyItem {
     _ => 0,
   };
 
+  /// What it is kept by, once played.
+  String get id => (json['card'] ?? text('question') ?? '').toString();
+
+  double? number(String field) => switch (json[field]) {
+    final num n => n.toDouble(),
+    _ => null,
+  };
+
   String? text(String field) => wordsOf(json[field], language);
   Color colour(String field, Color fallback) =>
       colourOf(json[field]) ?? fallback;
@@ -136,6 +152,11 @@ class DailyItem {
           story.isNotEmpty,
     'number' => pill != null && text('figure') != null && text('line') != null,
     'side' => pill != null && text('question') != null && sides.length == 2,
+    'estimate' =>
+      text('question') != null &&
+          text('line') != null &&
+          number('value') != null &&
+          (number('high') ?? 100) > (number('low') ?? 0),
     'hard' || 'story' => pill != null && text('question') != null,
     _ => false,
   };
@@ -280,6 +301,45 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
             ask: card._word('askWord', 'Ask yourself'),
             next: card._word('next', 'Next question'),
             both: card._word('both', 'See both sides'),
+            now: card._word('now', 'And now, where do you stand?'),
+            moved: card._word('moved', 'You changed your mind'),
+          ),
+        ),
+      );
+    }
+    if (kind == 'estimate') {
+      final List<DailyItem> items = dailyRowOf(
+        section,
+        host.app.today,
+        host.language,
+        count: kDailyGuesses.value,
+        isRead: (_) => false,
+      );
+      if (items.isEmpty) return null;
+      final DailyCard card = DailyCard(
+        host: host,
+        section: section,
+        item: items.first,
+      );
+      final GuessWords guessWords = (
+        slide: card._word('slide', 'Slide to your guess'),
+        lock: card._word('lock', 'Lock it in'),
+        said: card._word('said', 'You said {n}'),
+        away: card._word('away', 'off by {n}'),
+        exact: card._word('exact', 'Spot on'),
+      );
+      return SectionFrame(
+        title: section.title(host.language),
+        line: section.subtitle(host.language),
+        child: PlayRow(
+          height: kDailyGuess,
+          items: items,
+          itemBuilder: (item) => GuessCard(
+            key: ValueKey('guess-${item.id}'),
+            host: host,
+            section: section,
+            item: item,
+            words: guessWords,
           ),
         ),
       );

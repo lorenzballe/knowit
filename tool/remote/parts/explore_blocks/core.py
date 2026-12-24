@@ -191,15 +191,17 @@ def event(section: dict) -> list[str]:
 # The large card of the day (lib/explore/blocks/core/daily_card_block.dart).
 # What a mark of a figure can be (kDailyShapes, daily_card_art.dart).
 DAILY_SHAPES = {"person", "baby", "coin", "rocket", "food", "truck", "cake", "recycle", "bottle"}
-DAILY_KINDS = ("person", "number", "side", "hard", "story")
+DAILY_KINDS = ("person", "number", "side", "hard", "story", "estimate")
 DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "slide", "place1", "place2", "place3", "place4", "place5",
-               "agree", "disagree", "forWord", "againstWord", "askWord", "next", "both"}
+               "agree", "disagree", "forWord", "againstWord", "askWord", "next", "both", "now", "moved",
+               "lock", "said", "away", "exact"}
 DAILY_ITEM = {
     "person": ({"name", "line", "image", "story"}, {"accent", "take", "source", "url", "credit", "card"}),
     "number": ({"card", "figure", "line"}, {"lit", "colour", "accent", "dots", "image", "story", "take", "source", "url"}),
     "side": ({"card", "question", "sides"}, {"ask", "left", "right"}),
     "hard": ({"card", "question"}, {"note", "colour", "image", "focus"}),
     "story": ({"card", "question"}, {"image", "colour", "focus"}),
+    "estimate": ({"card", "question", "value", "line"}, {"low", "high", "step", "unit", "colour"}),
 }
 # Each kind as a card, or in a shape of its own (daily_card_rows.dart).
 DAILY_LOOKS = {"number": {"card", "open"}, "hard": {"card", "row"}, "story": {"card", "row"}}
@@ -224,7 +226,7 @@ def daily_card(section: dict) -> list[str]:
     if not isinstance(items, list) or not items:
         return problems + ["needs `items`, what it shows one after the other"]
     needs, may = DAILY_ITEM[kind]
-    said = {"name", "line", "figure", "question", "note", "lit", "take", "source", "credit", "ask"}
+    said = {"name", "line", "figure", "question", "note", "lit", "take", "source", "credit", "ask", "unit"}
     for i, item in enumerate(items):
         at = f"item {i + 1}"
         if not isinstance(item, dict):
@@ -264,6 +266,12 @@ def daily_card(section: dict) -> list[str]:
         focus = item.get("focus", 0)
         if not isinstance(focus, int) or isinstance(focus, bool) or not -100 <= focus <= 100:
             problems.append(f"{at}: `focus` is a whole number, -100 (left) to 100 (right)")
+        if kind == "estimate":
+            low, high, value, step = (item.get(k, d) for k, d in (("low", 0), ("high", 100), ("value", None), ("step", 1)))
+            if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (low, high, value, step)):
+                problems.append(f"{at}: `low`, `high`, `value` and `step` are numbers")
+            elif not low <= value <= high or low == high or step <= 0:
+                problems.append(f"{at}: `value` is between `low` and `high`, and `step` is above 0")
         if kind == "side":
             both = item.get("sides")
             if not isinstance(both, list) or len(both) != 2 or not all(

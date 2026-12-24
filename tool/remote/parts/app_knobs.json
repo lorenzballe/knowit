@@ -199,6 +199,8 @@
   "daily.dots": {"type": "count", "default": 288, "min": 200, "max": 360},
   "daily.row": {"type": "count", "default": 4, "min": 2, "max": 10},
   "daily.claims": {"type": "count", "default": 4, "min": 1, "max": 8},
+  "daily.guesses": {"type": "count", "default": 4, "min": 1, "max": 8},
+  "daily.guess": {"type": "count", "default": 332, "min": 310, "max": 440},
   "daily.claim": {"type": "count", "default": 302, "min": 264, "max": 400}
  },
  "experiments": {

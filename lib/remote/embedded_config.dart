@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "394ed07445298da5",
+ "hash": "9e06ee4e689b420e",
  "app": {
   "gate": null,
   "flags": {
@@ -656,8 +656,7 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      1,
-      6
+      4
      ]
     },
     "items": [
@@ -867,7 +866,7 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      2
+      1
      ]
     },
     "items": [
@@ -1193,6 +1192,36 @@ const String kEmbeddedRemote = r'''
      "ko": "다음 질문",
      "zh": "下一个问题"
     },
+    "now": {
+     "en": "And now, where do you stand?",
+     "it": "E adesso, dove stai?",
+     "de": "Und jetzt, wo stehst du?",
+     "es": "Y ahora, ¿qué piensas?",
+     "fr": "Et maintenant, qu’en penses-tu ?",
+     "pt": "E agora, o que achas?",
+     "nl": "En nu, waar sta je?",
+     "pl": "A teraz, co myślisz?",
+     "ru": "А теперь, как вы считаете?",
+     "tr": "Peki şimdi ne düşünüyorsun?",
+     "ja": "では、今はどう思う？",
+     "ko": "이제 어떻게 생각하나요?",
+     "zh": "现在你怎么看？"
+    },
+    "moved": {
+     "en": "You changed your mind",
+     "it": "Hai cambiato idea",
+     "de": "Du hast deine Meinung geändert",
+     "es": "Has cambiado de opinión",
+     "fr": "Tu as changé d’avis",
+     "pt": "Mudaste de ideias",
+     "nl": "Je bent van mening veranderd",
+     "pl": "Zmieniłeś zdanie",
+     "ru": "Вы изменили мнение",
+     "tr": "Fikrini değiştirdin",
+     "ja": "考えが変わりました",
+     "ko": "생각이 바뀌었어요",
+     "zh": "你改变了看法"
+    },
     "askWord": {
      "en": "Ask yourself",
      "it": "Chiediti",
@@ -1242,7 +1271,7 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      3
+      2
      ]
     },
     "items": [
@@ -1593,7 +1622,7 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      4
+      5
      ]
     },
     "items": [
@@ -1688,7 +1717,6 @@ const String kEmbeddedRemote = r'''
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      5,
       7
      ]
     },
@@ -1758,6 +1786,403 @@ const String kEmbeddedRemote = r'''
       "question": "In Rome, a slap cost 25 coins. Forever.",
       "image": "daily/s-slap.webp",
       "colour": "#0B0B0D"
+     }
+    ]
+   },
+   {
+    "id": "daily-estimate",
+    "block": "daily-card",
+    "kind": "estimate",
+    "slide": {
+     "en": "Slide to your guess",
+     "it": "Trascina fino alla tua stima",
+     "de": "Schieb bis zu deiner Schätzung",
+     "es": "Desliza hasta tu respuesta",
+     "fr": "Glisse jusqu’à ta réponse",
+     "pt": "Desliza até ao teu palpite",
+     "nl": "Schuif naar je gok",
+     "pl": "Przesuń do swojej odpowiedzi",
+     "ru": "Сдвиньте до своего ответа",
+     "tr": "Tahminine kadar kaydır",
+     "ja": "予想の位置までスライド",
+     "ko": "예상하는 곳까지 밀어 보세요",
+     "zh": "滑动到你的答案"
+    },
+    "lock": {
+     "en": "Lock it in",
+     "it": "Conferma",
+     "de": "Festlegen",
+     "es": "Confirmar",
+     "fr": "Valider",
+     "pt": "Confirmar",
+     "nl": "Vastzetten",
+     "pl": "Zatwierdź",
+     "ru": "Ответить",
+     "tr": "Onayla",
+     "ja": "決定",
+     "ko": "결정",
+     "zh": "确定"
+    },
+    "said": {
+     "en": "You said {n}",
+     "it": "Hai detto {n}",
+     "de": "Du sagtest {n}",
+     "es": "Dijiste {n}",
+     "fr": "Tu as dit {n}",
+     "pt": "Disseste {n}",
+     "nl": "Jij zei {n}",
+     "pl": "Twoja odpowiedź: {n}",
+     "ru": "Ваш ответ: {n}",
+     "tr": "Senin tahminin: {n}",
+     "ja": "あなたの予想：{n}",
+     "ko": "내 예상: {n}",
+     "zh": "你猜的是 {n}"
+    },
+    "away": {
+     "en": "off by {n}",
+     "it": "fuori di {n}",
+     "de": "{n} daneben",
+     "es": "fallaste por {n}",
+     "fr": "à {n} près",
+     "pt": "falhaste por {n}",
+     "nl": "{n} ernaast",
+     "pl": "różnica: {n}",
+     "ru": "разница: {n}",
+     "tr": "fark: {n}",
+     "ja": "{n}の差",
+     "ko": "{n} 차이",
+     "zh": "相差 {n}"
+    },
+    "exact": {
+     "en": "Spot on",
+     "it": "Centrato",
+     "de": "Volltreffer",
+     "es": "En el blanco",
+     "fr": "En plein dans le mille",
+     "pt": "Em cheio",
+     "nl": "Precies raak",
+     "pl": "W punkt",
+     "ru": "В точку",
+     "tr": "Tam isabet",
+     "ja": "ぴったり",
+     "ko": "정확해요",
+     "zh": "正中"
+    },
+    "start": "2026-12-28",
+    "title": {
+     "en": "Take a guess",
+     "it": "Prova a stimare",
+     "de": "Schätz mal",
+     "es": "Haz tu apuesta",
+     "fr": "À ton avis ?",
+     "pt": "Dá um palpite",
+     "nl": "Doe een gok",
+     "pl": "Zgadnij",
+     "ru": "Угадайте",
+     "tr": "Tahmin et",
+     "ja": "いくつだと思う？",
+     "ko": "맞혀 보세요",
+     "zh": "猜一猜"
+    },
+    "subtitle": {
+     "en": "Nobody knows these. How close can you get?",
+     "it": "Nessuno le sa. Quanto ci vai vicino?",
+     "de": "Das weiß keiner. Wie nah kommst du ran?",
+     "es": "Nadie los sabe. ¿Cuánto te acercas?",
+     "fr": "Personne ne les connaît. À quel point t’en approches-tu ?",
+     "pt": "Ninguém sabe. Quão perto chegas?",
+     "nl": "Niemand weet ze. Hoe dichtbij kom jij?",
+     "pl": "Nikt tego nie wie. Jak blisko trafisz?",
+     "ru": "Этого никто не знает. Насколько близко вы угадаете?",
+     "tr": "Bunları kimse bilmez. Ne kadar yaklaşırsın?",
+     "ja": "誰も知らない数字。どこまで近づける？",
+     "ko": "아무도 모르는 숫자. 얼마나 가까울까요?",
+     "zh": "没人知道答案。你能猜得多近？"
+    },
+    "subjectPages": false,
+    "audience": {
+     "weekdays": [
+      3,
+      6
+     ]
+    },
+    "items": [
+     {
+      "card": "art-museums-1",
+      "question": "How much of the British Museum’s collection is on display?",
+      "value": 1,
+      "line": "About 80,000 of 8 million objects. The rest sit in stores. Most of the museum is a storeroom.",
+      "colour": "#FFC400",
+      "unit": "%"
+     },
+     {
+      "card": "life-friendship-2",
+      "question": "How many hours together before someone new becomes a close friend?",
+      "value": 200,
+      "line": "Hours simply spent together. Jeffrey Hall followed people who had just moved to a new city.",
+      "colour": "#00B8A0",
+      "unit": "hours",
+      "high": 500,
+      "step": 5
+     },
+     {
+      "card": "life-boredom-1",
+      "question": "Alone for 15 minutes with nothing but a shock button, how many men pressed it?",
+      "value": 67,
+      "line": "And 25% of women. All had said they would pay to avoid that shock.",
+      "colour": "#E8391D",
+      "unit": "%"
+     },
+     {
+      "card": "life-starting-again-3",
+      "question": "The founders of the fastest-growing US start-ups: how old were they at the start?",
+      "value": 45,
+      "line": "US Census records on millions of founders. The young genius is the exception.",
+      "colour": "#2E55FF",
+      "unit": "years old",
+      "low": 18,
+      "high": 70
+     },
+     {
+      "card": "nature-coral-1",
+      "question": "How much of a wave’s energy does a coral reef take before it reaches shore?",
+      "value": 97,
+      "line": "The crest alone takes 86%. A healthy reef is a breakwater that repairs itself.",
+      "colour": "#00B8A0",
+      "unit": "%"
+     },
+     {
+      "card": "science-big-numbers-1",
+      "question": "A million seconds is 12 days. How long is a billion?",
+      "value": 32,
+      "line": "A thousand times longer. It is why millions and billions are so easy to confuse.",
+      "colour": "#FFC400",
+      "unit": "years",
+      "high": 100
+     },
+     {
+      "card": "economics-fine-print-1",
+      "question": "People signed up to a site. How many missed a clause giving away their first-born?",
+      "value": 98,
+      "line": "The site was fake. On average they spent 51 seconds on 7,900 words of terms.",
+      "colour": "#2E55FF",
+      "unit": "%"
+     },
+     {
+      "card": "maths-fermi-4",
+      "question": "How long does it take to count out loud to a million, 16 hours a day?",
+      "value": 89,
+      "line": "Jeremy Harper did it in 2007. The long counts near the end take most of the time.",
+      "colour": "#8A4DFF",
+      "unit": "days",
+      "high": 365
+     },
+     {
+      "card": "food-water-use-2",
+      "question": "Of the fresh water we pump, how much goes to farming?",
+      "value": 70,
+      "line": "Industry takes about 19%. All our towns and homes, about 12%.",
+      "colour": "#25B7FF",
+      "unit": "%"
+     },
+     {
+      "card": "music-music-and-memory-3",
+      "question": "The songs men still play most in their late thirties: how old were they when those came out?",
+      "value": 14,
+      "line": "Seth Stephens-Davidowitz found it in Spotify plays. Taste sets early.",
+      "colour": "#F25CC2",
+      "unit": "years old",
+      "low": 5,
+      "high": 38
+     },
+     {
+      "card": "cinema-destroyed-2",
+      "question": "How many American silent films survive complete, as first shot?",
+      "value": 14,
+      "line": "About 70% are lost entirely. We know that era from a small, lucky fraction.",
+      "colour": "#D9C9A3",
+      "unit": "%"
+     },
+     {
+      "card": "maths-projections-3",
+      "question": "On a flat map Greenland looks as big as Africa. How many would fit inside it?",
+      "value": 14,
+      "line": "The Mercator map stretches whatever lies near the poles.",
+      "colour": "#00C46A",
+      "unit": "Greenlands",
+      "low": 1,
+      "high": 40
+     },
+     {
+      "card": "pop_culture-forums-4",
+      "question": "In a large online community, how many people never post anything?",
+      "value": 90,
+      "line": "About 9% post now and then. The last 1% write most of what you read.",
+      "colour": "#8A4DFF",
+      "unit": "%"
+     },
+     {
+      "card": "medicine-detox-1",
+      "question": "How much blood plasma do your kidneys filter every day?",
+      "value": 180,
+      "line": "With no detox product at all. Two million tiny filters do it, and take almost all of it back.",
+      "colour": "#E32B2B",
+      "unit": "litres",
+      "high": 400,
+      "step": 5
+     },
+     {
+      "card": "human_body-neurons-2",
+      "question": "The cortex is 82% of your brain’s mass. How many of its neurons?",
+      "value": 19,
+      "line": "Some 16 billion of 86. Most sit in the small cerebellum, at the back.",
+      "colour": "#FF5C8A",
+      "unit": "%"
+     },
+     {
+      "card": "history-book-guns-germs-and-steel-1",
+      "question": "How many men did Pizarro have when he captured the emperor of the Incas?",
+      "value": 168,
+      "line": "Against an army of some 80,000. It was 1532.",
+      "colour": "#D9C9A3",
+      "unit": "men",
+      "high": 2000,
+      "step": 10
+     },
+     {
+      "card": "philosophy-stoic-tools-3",
+      "question": "Anxious people wrote down every worry for ten days. How many never came true?",
+      "value": 91,
+      "line": "And many that did went better than feared. Seneca had said as much.",
+      "colour": "#B6E34B",
+      "unit": "%"
+     },
+     {
+      "card": "psychology-first-impressions-2",
+      "question": "A recruiter opens your CV. How long before they have decided?",
+      "value": 7,
+      "line": "7.4 on average, measured by following their eyes. The first lines do the work.",
+      "colour": "#4FC3F7",
+      "unit": "seconds",
+      "high": 60
+     },
+     {
+      "card": "history-roads-1",
+      "question": "Of all known Roman roads, how much of the exact route is certain?",
+      "value": 3,
+      "line": "Of 299,171 km mapped in 2025, only 2.7%. Most of the map is an informed line.",
+      "colour": "#E8743B",
+      "unit": "%"
+     },
+     {
+      "card": "psychology-mnemonics-3",
+      "question": "He could repeat 7 digits. After 20 months of practice, how many?",
+      "value": 79,
+      "line": "He was a runner, and heard the digits as race times. Memory hangs on what you know.",
+      "colour": "#B6E34B",
+      "unit": "digits",
+      "low": 7,
+      "high": 150
+     },
+     {
+      "card": "pop_culture-influencers-1",
+      "question": "What share of YouTube views went to the top 3% of channels?",
+      "value": 85,
+      "line": "Between 2006 and 2016. Most channels drew almost none.",
+      "colour": "#E32B2B",
+      "unit": "%"
+     },
+     {
+      "card": "human_body-microbiome-6",
+      "question": "How much do all the bacteria in your body weigh?",
+      "value": 200,
+      "line": "Some 38 trillion of them, nearly all in the colon. The kilo or two you may have heard is a myth.",
+      "colour": "#1FA85A",
+      "unit": "grams",
+      "high": 3000,
+      "step": 50
+     },
+     {
+      "card": "sport-rest-days-2",
+      "question": "How much of an elite endurance athlete’s training is easy?",
+      "value": 80,
+      "line": "Easy enough to talk. The slow days let the body absorb the few hard ones.",
+      "colour": "#00C46A",
+      "unit": "%"
+     },
+     {
+      "card": "sport-ancient-5",
+      "question": "An Olympic win in ancient Athens was paid in cash. How many sheep would it buy?",
+      "value": 500,
+      "line": "500 drachmas, by Plutarch, at a drachma a sheep. Amateurs they were not.",
+      "colour": "#E8743B",
+      "unit": "sheep",
+      "high": 1000,
+      "step": 10
+     },
+     {
+      "card": "food-meat-2",
+      "question": "Livestock use 77% of the world’s farmland. What share of our calories do they give?",
+      "value": 18,
+      "line": "And 37% of our protein. Animals burn most of what they eat on staying warm and moving.",
+      "colour": "#FF9D2E",
+      "unit": "%"
+     },
+     {
+      "card": "medicine-scans-1",
+      "question": "20-year-olds with no back pain get a scan. How many show a worn disc?",
+      "value": 37,
+      "line": "By 80 it is 96%. A frightening report can describe almost any spine.",
+      "colour": "#4FC3F7",
+      "unit": "%"
+     },
+     {
+      "card": "economics-experts-forecasts-1",
+      "question": "Over 15 years, how many US stock-picking funds did worse than the market?",
+      "value": 90,
+      "line": "A few win each year, rarely the same ones. Fees eat the rest.",
+      "colour": "#1FA85A",
+      "unit": "%"
+     },
+     {
+      "card": "art-who-gets-in-museums-1",
+      "question": "In 18 major US art museums, how many of the artists are women?",
+      "value": 13,
+      "line": "About 10,000 artists were counted. A collection records who was bought, long ago.",
+      "colour": "#F25CC2",
+      "unit": "%"
+     },
+     {
+      "card": "life-time-1",
+      "question": "Students named the day they would finish their thesis. How many made it?",
+      "value": 30,
+      "line": "They guessed 34 days on average. It took them 56.",
+      "colour": "#FFD84A",
+      "unit": "%"
+     },
+     {
+      "card": "weird_facts-tallest-3",
+      "question": "How much of the Burj Khalifa is empty spire?",
+      "value": 29,
+      "line": "The top 244 metres hold no usable floor. They are there to win the record.",
+      "colour": "#4A57F2",
+      "unit": "%"
+     },
+     {
+      "card": "space-colours-of-stars-1",
+      "question": "Of the stars nearest to us, how many are dim red dwarfs?",
+      "value": 61,
+      "line": "And hardly one can be seen without a telescope. The night sky shows the rare, bright few.",
+      "colour": "#D4342F",
+      "unit": "%"
+     },
+     {
+      "card": "cinema-women-directors-1",
+      "question": "In the year of Barbie, how many directors of the top 100 US films were women?",
+      "value": 12,
+      "line": "14 out of 116. One huge hit filled the headlines, and it was one film.",
+      "colour": "#FF7AB8",
+      "unit": "%"
      }
     ]
    },

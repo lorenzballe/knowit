@@ -262,11 +262,13 @@ class DailyTitle extends StatelessWidget {
     super.key,
     required this.size,
     this.align = TextAlign.start,
+    this.color = Colors.white,
   });
 
   final String text;
   final double size;
   final TextAlign align;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +277,7 @@ class DailyTitle extends StatelessWidget {
       weight: FontWeight.w600,
       height: 1.09,
       spacing: -size * .027,
-      color: Colors.white,
+      color: color,
     );
     return LayoutBuilder(
       builder: (context, box) => SizedBox(

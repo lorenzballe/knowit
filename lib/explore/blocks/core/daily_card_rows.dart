@@ -480,7 +480,7 @@ List<DailyItem> dailyRowOf(
                   ? PillBank.byId(one['card']! as String)
                   : null,
             )
-            case final DailyItem item when item.pill != null && item.fits(kind))
+            case final DailyItem item when item.fits(kind))
           item,
   ];
   if (all.isEmpty) return all;
@@ -497,8 +497,8 @@ List<DailyItem> dailyRowOf(
     for (int i = 0; i < all.length; i++) all[(from + i) % all.length],
   ];
   return [
-    ...turned.where((i) => !isRead(i.pill!)),
-    ...turned.where((i) => isRead(i.pill!)),
+    ...turned.where((i) => i.pill == null || !isRead(i.pill!)),
+    ...turned.where((i) => i.pill != null && isRead(i.pill!)),
   ].take(most).toList();
 }
 
@@ -512,19 +512,32 @@ class DailyHeadline extends StatelessWidget {
     required this.max,
     required this.height,
     required this.low,
+    this.color = Colors.white,
+    this.plain = false,
   });
 
   final String text;
   final double min, max, height;
   final bool low;
+  final Color color;
 
-  TextStyle _style(double size) => AppText.display(
-    size: size,
-    weight: FontWeight.w600,
-    height: height,
-    spacing: -.027 * size,
-    color: Colors.white,
-  );
+  /// In the sans of running text rather than the serif of a headline.
+  final bool plain;
+
+  TextStyle _style(double size) => (plain
+      ? AppText.body(
+          size: size,
+          weight: FontWeight.w500,
+          height: height,
+          color: color,
+        )
+      : AppText.display(
+          size: size,
+          weight: FontWeight.w600,
+          height: height,
+          spacing: -.027 * size,
+          color: color,
+        ));
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -552,6 +565,8 @@ class DailyHeadline extends StatelessWidget {
         alignment: low
             ? AlignmentDirectional.bottomStart
             : AlignmentDirectional.topStart,
+        // Running text is as tall as it is, so what follows it is near.
+        heightFactor: plain ? 1 : null,
         child: SizedBox(
           width: evenWidth(context, text, style, box.maxWidth),
           child: Text(text, style: style, overflow: TextOverflow.fade),
