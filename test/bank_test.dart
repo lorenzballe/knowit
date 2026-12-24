@@ -53,7 +53,7 @@ Map<String, Object?> pick(String id) => {
 
 /// The pictures' edition, as tool/cards/bundle.py and tool/cards/thumbs.cjs
 /// keep it (PICTURES): bumped when the kit changes how every page is drawn.
-const String _pictures = '\n<!-- pictures 4 -->';
+const String _pictures = '\n<!-- pictures 5 -->';
 
 /// The ring's edition, as the same two keep it (RINGED): bumped when a hard
 /// card's look ringed changes, so its ringed pictures are taken again.

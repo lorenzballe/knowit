@@ -48,11 +48,16 @@ const SIZE = {width: 366, height: 606}, SCALE = 2.5;
 const SHELF = {width: 366, height: 566};
 // How low a poster's content goes: to the line of the app's Tap to flip, 57 of its 566 from the foot, no higher (the
 // owner, 23 December 2026: "il limite è il livello di tap to flip").
-const LOW = 'html.kit-preview body .card .foot.foot{min-height:19px!important;height:19px}';
+const low = tall => `html.kit-preview body .card .foot.foot{min-height:${tall}px!important;height:${tall}px}`;
+const LOW = low(19);
+// On the front the drawing stops higher, clear of Tap to flip (the owner, 24 December 2026: it nearly touched it).
+const LOW_FRONT = low(33);
+// Two whose drawing, given a little less room, sets itself out small: they keep the room they had.
+const ROOMY = new Set(['psychology-pupil-pick', 'science-snow-flips-friction']);
 const ORIGIN = 'https://card.astute/';
 // The pictures' edition, as tool/cards/bundle.py keeps it (PICTURES): bumped when the kit changes how
 // every page is drawn, so every picture is taken again under a new name.
-const PICTURES = '\n<!-- pictures 4 -->';
+const PICTURES = '\n<!-- pictures 5 -->';
 const hashOf = html => crypto.createHash('sha256').update(html + PICTURES, 'utf8').digest('hex').slice(0, 12);
 // The ring's edition, as tool/cards/bundle.py keeps it (RINGED): bumped when a hard card's look ringed changes (its
 // colours in lib/widgets/hard_ring.dart and tool/cards/hard_env.cjs, the kit's ring()), so every hard card's ringed
@@ -153,11 +158,11 @@ const POSTER = () => {
 };
 
 // The shelf's pictures: its front as a poster, its back as the page has it.
-async function shootShelf(browser, card, look = null) {
+async function shootShelf(browser, card, look = null, fronts = false) {
   const at = {size: SHELF, raw: RAW_SHELF, look};
   const css = await shoot(browser, card, {...at, poster: true});
   await shoot(browser, card, {...at, only: 'front', css});
-  await shoot(browser, card, {...at, only: 'back'});
+  if (!fronts) await shoot(browser, card, {...at, only: 'back'});
 }
 
 // Takes a page's front and back at [size] into [raw]: as it is, or, with [look] (one of LOOKS), a hard card ringed,
@@ -179,7 +184,7 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster
   if (size === SHELF) await page.addInitScript(c => {
     const put = () => { const el = document.createElement('style'); el.textContent = c; document.documentElement.appendChild(el); };
     if (document.documentElement) put(); else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); put(); } }).observe(document, {childList: true});
-  }, 'html.kit-preview .kit-flip{visibility:hidden!important}' + LOW + css);
+  }, 'html.kit-preview .kit-flip{visibility:hidden!important}' + ((poster || only === 'front') && !ROOMY.has(card.id) ? LOW_FRONT : LOW) + css);
   // A number keeps its unit on its line, whatever size the question is set at.
   if (size === SHELF) await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
     const q = document.querySelector('.card .q'); if (!q) return;
@@ -237,7 +242,9 @@ const taken = name => ['', 'large', 'poster'].every(d => fs.existsSync(path.join
   const ringed = fs.existsSync(RINGED_INDEX) ? JSON.parse(fs.readFileSync(RINGED_INDEX, 'utf8')) : {};
   const all = pages();
   // --shelf-only takes the shelf's pictures and nothing else: for pages whose others are current.
-  const shelfOnly = process.argv.includes('--shelf-only');
+  const shelfOnly = process.argv.includes('--shelf-only') || process.argv.includes('--shelf-fronts');
+  // --shelf-fronts takes the shelf's fronts alone;
+  const fronts = process.argv.includes('--shelf-fronts');
   const named = new Set(process.argv.slice(2).filter(a => !a.startsWith('--')));
   // --all-shelf with it takes every one again;
   const everyShelf = process.argv.includes('--all-shelf');
@@ -263,7 +270,7 @@ const taken = name => ['', 'large', 'poster'].every(d => fs.existsSync(path.join
       try {
         if (plain) {
           if (!shelfOnly) await shoot(browser, c);
-          await shootShelf(browser, c);
+          await shootShelf(browser, c, null, fronts);
           index[c.id] = hashOf(c.html); plainTaken = true;
         }
         if (ring) {
