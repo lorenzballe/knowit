@@ -3050,11 +3050,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => 'Ça vaut le détour';
+  String get topPicksTitle => 'La sélection d’Astute';
 
   @override
-  String get topPicksLine =>
-      'Choisies par Astute en attendant que la liste des lecteurs se remplisse';
+  String get topPicksLine => 'De bonnes cartes pour commencer.';
 
   @override
   String get readMark => 'Lue';

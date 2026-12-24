@@ -3012,11 +3012,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => 'Vaktine değer';
+  String get topPicksTitle => 'Astute’un seçtikleri';
 
   @override
-  String get topPicksLine =>
-      'Okurların listesi dolana kadar Astute\'un seçtikleri';
+  String get topPicksLine => 'Başlamak için iyi kartlar.';
 
   @override
   String get readMark => 'Okundu';

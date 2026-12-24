@@ -2924,10 +2924,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => '시간을 들일 만한 카드';
+  String get topPicksTitle => 'Astute의 추천';
 
   @override
-  String get topPicksLine => '독자 순위가 채워질 때까지 Astute가 골랐어요';
+  String get topPicksLine => '처음 읽기 좋은 카드.';
 
   @override
   String get readMark => '읽음';

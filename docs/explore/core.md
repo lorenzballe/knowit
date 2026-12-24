@@ -710,10 +710,19 @@ one of five by its `kind`:
 | `kind` | The card | Each item |
 |---|---|---|
 | `person` | a photo in the person's colour; opens their story | `name`, `line`, `image`, `story` (paragraphs), `accent`, `take`, `source`, `url`, `credit` |
-| `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, and `pace`, seconds the lit ones take, for a figure that is a pace) or `image`, `story` |
-| `side` | two colours, a side each; taking one brings the other across with its best argument | `card`, `question`, `sides` (two: `label`, `title`, `text`; the first is the card's own answer, the second its counterpoint), `image`, `look` (`framed`, `twin` with `one` and `two` under them, `cutout`), `left`, `right` |
+| `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, `pace`, seconds the lit ones take, for a figure that is a pace, and `shape` and `litShape`, what each mark is: person, baby, coin, rocket, food, truck, cake, recycle, bottle) or `image`, `story` |
+| `side` | wide cards in a row (`daily.claims` of them a day), each a claim and a scale from Disagree to Agree, the middle too; once the reader has said where they stand, a page has the best case each way, the far one first, and a question to leave with | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
 | `hard` | a diamond that turns, and a hard question; opens its card | `card`, `question`, `note`, `colour` |
 | `story` | a painting or a photo; plays the card's story | `card`, `question`, `image`, `colour` |
+
+`look` gives a kind its shape: `card` (the default) one large card; `open`,
+for a number, no card at all, its dots lighting the black of the page; `row`,
+for hard questions and stories, several to swipe: black cards edged in
+their subject's colour (one with an `image` has it behind), followed by the
+bank's hardest cards, and posters. A row shows
+`daily.row` items, the next ones each time, the ones not read first. A
+story's `focus` (-100 left to 100 right) is where to look in a picture wider
+than its poster.
 
 Which days it is met on is its `audience.weekdays`. Which item it shows is
 counted from the Monday of `start`: a new one each week with `"per":
@@ -723,7 +732,7 @@ card is gone is passed over. Pictures are files of web/cards/daily/, with
 who made them in its CREDITS.md. Words are for every language or per
 language. Not on a subject's page.
 
-Fields: `title`, `subtitle`, `kind`, `per`, `start`, `items`, and the words
+Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, and the words
 of its buttons and lines: `button`, `take`, `sourceWord`, `photoWord`,
 `hear`, `keep`, `move`, `kept`, `moved`.
 
@@ -796,7 +805,7 @@ that are the names their shelves have always been measured under.
 | `nothing-here` | "Nothing in Cinema yet", when today's shelf and the question from every subject have nothing for the reader. Not a shelf; no gap of its own | — |
 | `offline` | "You are offline", while Explore is the copy kept from the last time the phone had signal. Not a shelf; no gap of its own | — |
 | `today` | Today's shelf, the same for everyone and only today, at the big tile | `title`, `subtitle`, `limit` (8) |
-| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's picks stand in its place, "Worth your time · Picked by Astute while the readers' list fills up", in the same row at the same height, without the numbers. `title` and `subtitle` name the readers' list and are never put over the picks | `title`, `subtitle` |
+| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's picks stand in its place, "Astute’s picks · Picked by Astute while the readers' list fills up", in the same row at the same height, without the numbers. `title` and `subtitle` name the readers' list and are never put over the picks | `title`, `subtitle` |
 | `loved` | Loved since the start, not read yet: real readers' counts for good, held to the top list's numbers, and no shelf until they are met | `title`, `subtitle` |
 | `asking` | A question from every subject, as rows | `title`, `subtitle`, `limit` (6) |
 | `mine` | The reader's own subject: the one they pushed up, or read most of | `title`, `subtitle` |

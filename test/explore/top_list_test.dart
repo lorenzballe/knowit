@@ -80,9 +80,9 @@ void main() {
       await pumpSections(tester, host, top, size: const Size(390, 844));
 
       expect(_picks, findsOneWidget);
-      expect(find.text('Worth your time'), findsOneWidget);
+      expect(find.text('Astute’s picks'), findsOneWidget);
       expect(
-        find.text("Picked by Astute while the readers' list fills up"),
+        find.text('Good cards to start with.'),
         findsOneWidget,
       );
       expect(_readers, findsNothing);
@@ -134,7 +134,7 @@ void main() {
           },
         ]),
       );
-      expect(find.text('Worth your time'), findsOneWidget);
+      expect(find.text('Astute’s picks'), findsOneWidget);
       expect(find.text('What everyone is reading'), findsNothing);
       expect(find.text('Most loved this week'), findsNothing);
     });
@@ -157,11 +157,9 @@ void main() {
       await _counted(tester, {});
       final CoreHost host = CoreHost(await readyApp(), language: 'it');
       await pumpSections(tester, host, top, locale: const Locale('it'));
-      expect(find.text('Meritano il tuo tempo'), findsOneWidget);
+      expect(find.text('Scelte da Astute'), findsOneWidget);
       expect(
-        find.text(
-          'Scelte da Astute mentre si riempie la classifica dei lettori',
-        ),
+        find.text('Buone carte da cui partire.'),
         findsOneWidget,
       );
     });

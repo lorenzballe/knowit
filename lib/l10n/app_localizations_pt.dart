@@ -3065,11 +3065,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => 'Valem o teu tempo';
+  String get topPicksTitle => 'Escolhas da Astute';
 
   @override
-  String get topPicksLine =>
-      'Escolhidas pelo Astute enquanto a lista dos leitores se vai enchendo';
+  String get topPicksLine => 'Boas cartas para começar.';
 
   @override
   String get readMark => 'Lida';

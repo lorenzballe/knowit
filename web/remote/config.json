@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "9ad351536fa7c8e0",
+ "hash": "394ed07445298da5",
  "app": {
   "gate": null,
   "flags": {
@@ -781,6 +781,7 @@
     "id": "daily-number",
     "block": "daily-card",
     "kind": "number",
+    "look": "open",
     "take": {
      "en": "What to take from it",
      "it": "Cosa portarsi via",
@@ -868,7 +869,7 @@
       "card": "maths-big-numbers-4",
       "figure": "117 billion",
       "line": "people have ever been born.",
-      "lit": "8 billion are alive today.",
+      "lit": "Each is a billion. 8 are alive today.",
       "colour": "#2047F5",
       "accent": "#FFE600",
       "story": [
@@ -876,15 +877,16 @@
        "You may have heard that the living outnumber the dead. They are nowhere near it. The total is not larger still because for most of history few people lived, and most died young."
       ],
       "dots": {
-       "count": 1170,
-       "lit": 80
+       "count": 117,
+       "lit": 8,
+       "shape": "person"
       }
      },
      {
       "card": "maths-fermi-5",
       "figure": "250",
       "line": "babies are born every minute.",
-      "lit": "Stay a minute. Each dot is one.",
+      "lit": "Stay a minute and watch them arrive.",
       "colour": "#D0006F",
       "accent": "#FFE600",
       "story": [
@@ -894,14 +896,15 @@
       "dots": {
        "count": 250,
        "lit": 250,
-       "pace": 60
+       "pace": 60,
+       "shape": "baby"
       }
      },
      {
       "card": "science-recycling-claims-2",
       "figure": "9%",
       "line": "of the plastic thrown away up to 2015 was recycled.",
-      "lit": "9 pieces in every 100.",
+      "lit": "9 bottles in every 100.",
       "colour": "#00806B",
       "accent": "#FFE600",
       "story": [
@@ -910,14 +913,15 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 9
+       "lit": 9,
+       "shape": "bottle"
       }
      },
      {
       "card": "economics-book-the-psychology-of-money-1",
       "figure": "96%",
       "line": "of Warren Buffett’s wealth came after he turned 65.",
-      "lit": "He started as a child.",
+      "lit": "All the years before gave him the other 4%.",
       "colour": "#0A7A3C",
       "accent": "#FFE600",
       "story": [
@@ -926,14 +930,15 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 96
+       "lit": 96,
+       "shape": "coin"
       }
      },
      {
       "card": "space-cost-of-space-2",
       "figure": "0.4%",
       "line": "of the US federal budget goes to NASA.",
-      "lit": "4 dots in every 1,000.",
+      "lit": "1 dollar in every 250.",
       "colour": "#2A1A9E",
       "accent": "#FF7AD9",
       "story": [
@@ -941,8 +946,10 @@
        "At its peak, in 1966, in the race to the Moon, it was a little over 4 cents. Launches make the evening news, so it feels like far more."
       ],
       "dots": {
-       "count": 1000,
-       "lit": 4
+       "count": 250,
+       "lit": 1,
+       "shape": "coin",
+       "litShape": "rocket"
       }
      },
      {
@@ -962,7 +969,7 @@
       "card": "nature-carbon-footprint-1",
       "figure": "6%",
       "line": "of the emissions from food come from moving it.",
-      "lit": "6 dots in every 100.",
+      "lit": "6 parts in every 100.",
       "colour": "#C93A00",
       "accent": "#FFE600",
       "story": [
@@ -971,7 +978,9 @@
       ],
       "dots": {
        "count": 100,
-       "lit": 6
+       "lit": 6,
+       "shape": "food",
+       "litShape": "truck"
       }
      },
      {
@@ -987,7 +996,9 @@
       ],
       "dots": {
        "count": 253,
-       "lit": 1
+       "lit": 1,
+       "shape": "person",
+       "litShape": "cake"
       }
      }
     ]
@@ -996,96 +1007,216 @@
     "id": "daily-side",
     "block": "daily-card",
     "kind": "side",
-    "hear": {
-     "en": "Then hear the other side",
-     "it": "Poi senti l’altra parte",
-     "de": "Dann hör die andere Seite",
-     "es": "Luego escucha al otro lado",
-     "fr": "Puis écoute l’autre camp",
-     "pt": "Depois ouve o outro lado",
-     "nl": "Hoor daarna de andere kant",
-     "pl": "Potem posłuchaj drugiej strony",
-     "ru": "А потом выслушай другую сторону",
-     "tr": "Sonra diğer tarafı dinle",
-     "ja": "そのあと、反対側の声を",
-     "ko": "그다음 반대편 이야기를 들어보세요",
-     "zh": "再听听另一边"
+    "slide": {
+     "en": "Slide to where you stand",
+     "it": "Spostati dove stai tu",
+     "de": "Schieb dich dorthin, wo du stehst",
+     "es": "Desliza hasta tu postura",
+     "fr": "Glisse jusqu’à ta position",
+     "pt": "Desliza até à tua posição",
+     "nl": "Schuif naar waar jij staat",
+     "pl": "Przesuń tam, gdzie stoisz",
+     "ru": "Сдвиньте туда, где вы стоите",
+     "tr": "Durduğun yere kaydır",
+     "ja": "自分の立場までスライド",
+     "ko": "내 생각이 있는 곳으로 밀어보세요",
+     "zh": "滑到你的立场"
     },
-    "keep": {
-     "en": "I’m staying",
-     "it": "Resto qui",
-     "de": "Ich bleibe",
-     "es": "Me quedo",
-     "fr": "Je reste",
-     "pt": "Fico aqui",
-     "nl": "Ik blijf",
-     "pl": "Zostaję",
-     "ru": "Остаюсь",
-     "tr": "Kalıyorum",
-     "ja": "変えない",
-     "ko": "그대로예요",
-     "zh": "我不变"
+    "place1": {
+     "en": "I completely disagree",
+     "it": "Sono del tutto contrario",
+     "de": "Ich bin ganz dagegen",
+     "es": "Totalmente en contra",
+     "fr": "Pas du tout d’accord",
+     "pt": "Discordo totalmente",
+     "nl": "Helemaal oneens",
+     "pl": "Zupełnie się nie zgadzam",
+     "ru": "Совершенно не согласен",
+     "tr": "Hiç katılmıyorum",
+     "ja": "まったく反対",
+     "ko": "전혀 동의하지 않아요",
+     "zh": "完全不同意"
     },
-    "move": {
-     "en": "I’ve switched",
-     "it": "Ho cambiato",
-     "de": "Ich wechsle",
-     "es": "He cambiado",
-     "fr": "J’ai changé",
-     "pt": "Mudei",
-     "nl": "Ik wissel",
-     "pl": "Zmieniam",
-     "ru": "Перехожу",
-     "tr": "Değiştirdim",
-     "ja": "変えた",
-     "ko": "바꿨어요",
-     "zh": "我改了"
+    "place2": {
+     "en": "I mostly disagree",
+     "it": "Sono piuttosto contrario",
+     "de": "Ich bin eher dagegen",
+     "es": "Más bien en contra",
+     "fr": "Plutôt pas d’accord",
+     "pt": "Discordo em parte",
+     "nl": "Eerder oneens",
+     "pl": "Raczej się nie zgadzam",
+     "ru": "Скорее не согласен",
+     "tr": "Pek katılmıyorum",
+     "ja": "どちらかといえば反対",
+     "ko": "별로 동의하지 않아요",
+     "zh": "不太同意"
     },
-    "kept": {
-     "en": "You heard them out, and stayed.",
-     "it": "Li hai ascoltati, e sei rimasto della tua idea.",
-     "de": "Du hast zugehört und bist geblieben.",
-     "es": "Escuchaste, y te quedaste.",
-     "fr": "Tu as écouté, et tu restes.",
-     "pt": "Ouviste, e ficaste.",
-     "nl": "Je hebt geluisterd, en je blijft.",
-     "pl": "Wysłuchane. Zostajesz przy swoim.",
-     "ru": "Вы выслушали и остались при своём.",
-     "tr": "Dinledin ve kaldın.",
-     "ja": "聞いたうえで、変えなかった。",
-     "ko": "들어보고도 그대로네요.",
-     "zh": "你听完了，仍然坚持。"
+    "place3": {
+     "en": "I see both sides",
+     "it": "Vedo le ragioni di entrambi",
+     "de": "Ich verstehe beide Seiten",
+     "es": "Entiendo a los dos lados",
+     "fr": "Je comprends les deux",
+     "pt": "Entendo os dois lados",
+     "nl": "Ik begrijp beide kanten",
+     "pl": "Rozumiem obie strony",
+     "ru": "Понимаю обе стороны",
+     "tr": "İki tarafı da anlıyorum",
+     "ja": "どちらもわかる",
+     "ko": "양쪽 다 이해해요",
+     "zh": "两边都有道理"
     },
-    "moved": {
-     "en": "You changed your mind.",
-     "it": "Hai cambiato idea.",
-     "de": "Du hast deine Meinung geändert.",
-     "es": "Has cambiado de opinión.",
-     "fr": "Tu as changé d’avis.",
-     "pt": "Mudaste de ideias.",
-     "nl": "Je bent van mening veranderd.",
-     "pl": "Zmieniasz zdanie.",
-     "ru": "Вы передумали.",
-     "tr": "Fikrini değiştirdin.",
-     "ja": "考えが変わった。",
-     "ko": "생각이 바뀌었네요.",
-     "zh": "你改变了想法。"
+    "place4": {
+     "en": "I mostly agree",
+     "it": "Sono piuttosto d’accordo",
+     "de": "Ich stimme eher zu",
+     "es": "Más bien de acuerdo",
+     "fr": "Plutôt d’accord",
+     "pt": "Concordo em parte",
+     "nl": "Eerder eens",
+     "pl": "Raczej się zgadzam",
+     "ru": "Скорее согласен",
+     "tr": "Büyük ölçüde katılıyorum",
+     "ja": "どちらかといえば賛成",
+     "ko": "대체로 동의해요",
+     "zh": "比较同意"
+    },
+    "place5": {
+     "en": "I completely agree",
+     "it": "Sono del tutto d’accordo",
+     "de": "Ich stimme ganz zu",
+     "es": "Totalmente de acuerdo",
+     "fr": "Tout à fait d’accord",
+     "pt": "Concordo totalmente",
+     "nl": "Helemaal eens",
+     "pl": "Zupełnie się zgadzam",
+     "ru": "Полностью согласен",
+     "tr": "Tamamen katılıyorum",
+     "ja": "まったく賛成",
+     "ko": "완전히 동의해요",
+     "zh": "完全同意"
+    },
+    "agree": {
+     "en": "Agree",
+     "it": "D’accordo",
+     "de": "Dafür",
+     "es": "De acuerdo",
+     "fr": "D’accord",
+     "pt": "Concordo",
+     "nl": "Eens",
+     "pl": "Za",
+     "ru": "Согласен",
+     "tr": "Katılıyorum",
+     "ja": "賛成",
+     "ko": "동의",
+     "zh": "同意"
+    },
+    "disagree": {
+     "en": "Disagree",
+     "it": "Contrario",
+     "de": "Dagegen",
+     "es": "En contra",
+     "fr": "Pas d’accord",
+     "pt": "Discordo",
+     "nl": "Oneens",
+     "pl": "Przeciw",
+     "ru": "Не согласен",
+     "tr": "Katılmıyorum",
+     "ja": "反対",
+     "ko": "반대",
+     "zh": "不同意"
+    },
+    "forWord": {
+     "en": "The best case for",
+     "it": "La ragione migliore a favore",
+     "de": "Was dafür spricht",
+     "es": "El mejor argumento a favor",
+     "fr": "Le meilleur argument pour",
+     "pt": "O melhor argumento a favor",
+     "nl": "Het beste argument voor",
+     "pl": "Najlepszy argument za",
+     "ru": "Лучший довод за",
+     "tr": "En iyi savunma",
+     "ja": "賛成のいちばんの理由",
+     "ko": "가장 좋은 찬성 이유",
+     "zh": "最有力的支持理由"
+    },
+    "againstWord": {
+     "en": "The best case against",
+     "it": "La ragione migliore contro",
+     "de": "Was dagegen spricht",
+     "es": "El mejor argumento en contra",
+     "fr": "Le meilleur argument contre",
+     "pt": "O melhor argumento contra",
+     "nl": "Het beste argument tegen",
+     "pl": "Najlepszy argument przeciw",
+     "ru": "Лучший довод против",
+     "tr": "En iyi karşı görüş",
+     "ja": "反対のいちばんの理由",
+     "ko": "가장 좋은 반대 이유",
+     "zh": "最有力的反对理由"
+    },
+    "both": {
+     "en": "See both sides",
+     "it": "Guarda i due lati",
+     "de": "Beide Seiten ansehen",
+     "es": "Ver los dos lados",
+     "fr": "Voir les deux côtés",
+     "pt": "Ver os dois lados",
+     "nl": "Bekijk beide kanten",
+     "pl": "Zobacz obie strony",
+     "ru": "Обе стороны",
+     "tr": "İki tarafı da gör",
+     "ja": "両方の意見を見る",
+     "ko": "양쪽 보기",
+     "zh": "看看两边"
+    },
+    "next": {
+     "en": "Next question",
+     "it": "Prossima domanda",
+     "de": "Nächste Frage",
+     "es": "Siguiente pregunta",
+     "fr": "Question suivante",
+     "pt": "Próxima pergunta",
+     "nl": "Volgende vraag",
+     "pl": "Następne pytanie",
+     "ru": "Следующий вопрос",
+     "tr": "Sonraki soru",
+     "ja": "次の質問",
+     "ko": "다음 질문",
+     "zh": "下一个问题"
+    },
+    "askWord": {
+     "en": "Ask yourself",
+     "it": "Chiediti",
+     "de": "Frag dich",
+     "es": "Pregúntate",
+     "fr": "Demande-toi",
+     "pt": "Pergunta-te",
+     "nl": "Vraag jezelf",
+     "pl": "Zapytaj siebie",
+     "ru": "Спросите себя",
+     "tr": "Kendine sor",
+     "ja": "自分に聞いてみる",
+     "ko": "스스로에게 물어보세요",
+     "zh": "问问自己"
     },
     "start": "2026-12-28",
     "title": {
-     "en": "Pick a side",
-     "it": "Scegli da che parte stare",
-     "de": "Wähle eine Seite",
-     "es": "Elige un bando",
-     "fr": "Choisis ton camp",
-     "pt": "Escolhe um lado",
-     "nl": "Kies een kant",
-     "pl": "Wybierz stronę",
-     "ru": "Выберите сторону",
-     "tr": "Taraf seç",
-     "ja": "どちらにつく？",
-     "ko": "편을 고르세요",
-     "zh": "选一边"
+     "en": "Where do you stand?",
+     "it": "Tu da che parte stai?",
+     "de": "Wo stehst du?",
+     "es": "¿Tú qué piensas?",
+     "fr": "Et toi, qu’en penses-tu ?",
+     "pt": "E tu, o que achas?",
+     "nl": "Waar sta jij?",
+     "pl": "A ty co myślisz?",
+     "ru": "А вы как считаете?",
+     "tr": "Sen ne düşünüyorsun?",
+     "ja": "あなたはどう思う？",
+     "ko": "당신의 생각은?",
+     "zh": "你怎么看？"
     },
     "subtitle": {
      "en": "No right answer, only a better argument.",
@@ -1110,144 +1241,308 @@
     },
     "items": [
      {
-      "card": "art-motives-3",
-      "question": "One is a perfect fake. Is it worth less as art?",
-      "image": "daily/d-forgery.webp",
-      "look": "twin",
-      "left": "#DB0076",
-      "right": "#5B2BE0",
+      "card": "thinking-d1",
+      "question": "Nobody under 16 should be on social media.",
+      "ask": "What practical detail would really decide this for me?",
       "sides": [
        {
-        "label": "Worth less",
-        "title": "The forger solved nothing.",
-        "text": "Someone found that composition and that light for the first time. A forger only copies the answer. Admire the fake and you admire an invention its maker never made."
+        "label": "Agree",
+        "title": "No parent can fight it alone.",
+        "text": "It is hard to keep one child off the place where every classmate lives. A minimum age for everyone removes that trap at once, as with alcohol and gambling."
        },
        {
-        "label": "Worth the same",
-        "title": "The picture itself hasn’t changed.",
-        "text": "Van Meegeren’s fake Vermeer drew crowds in 1938. Nothing on the canvas moved when his name replaced Vermeer’s. The price fell because the market pays for names."
-       }
-      ],
-      "one": "The original",
-      "two": "A perfect fake"
-     },
-     {
-      "card": "space-why-go-1",
-      "question": "Should we go to Mars before we know if anything lives there?",
-      "image": "daily/d-mars.webp",
-      "look": "cutout",
-      "left": "#D13206",
-      "right": "#1C3FD8",
-      "sides": [
-       {
-        "label": "Go now",
-        "title": "People do in days what rovers do in years.",
-        "text": "Apollo 17’s crew drove 36 km in three days. Curiosity took about ten years to cover 30. Waiting for robots to settle it could take generations."
-       },
-       {
-        "label": "Wait",
-        "title": "We would bring our own life with us.",
-        "text": "Every person carries trillions of microbes, and no suit seals perfectly. If we then find life, it may be ours. A robot can be baked clean before launch. You can’t."
+        "label": "Disagree",
+        "title": "They will lie about their age.",
+        "text": "Then they are still there, less visible and less protected. Checking ages means more personal data from everyone. And the evidence of harm is still disputed."
        }
       ]
      },
      {
-      "card": "art-stolen-art-1",
-      "question": "Should museums give back what their armies took?",
-      "image": "daily/d-bronze.webp",
-      "look": "cutout",
-      "left": "#C8420A",
-      "right": "#0B6E8A",
+      "card": "thinking-d3",
+      "question": "People should be allowed to sell a kidney.",
+      "ask": "When is a choice really free?",
       "sides": [
        {
-        "label": "Give it back",
-        "title": "Nobody sold them.",
-        "text": "British troops took the Benin Bronzes when they sacked the city in 1897. A people can’t study its own past when most of it sits abroad."
+        "label": "Agree",
+        "title": "The donor is the only one not paid.",
+        "text": "People die waiting while healthy kidneys go undonated. We pay the surgeon, the nurses and the hospital. The one person forbidden to benefit is the one taking the risk."
        },
        {
-        "label": "Not so fast",
-        "title": "Give it back to whom?",
-        "text": "In 2023 a Nigerian decree handed returned bronzes to Benin’s traditional king, not to a public museum. Some lenders paused. Agree first on care, and on who gets to see them."
+        "label": "Disagree",
+        "title": "A price makes the poor the supply.",
+        "text": "If the offer is life-changing money, refusing stops being a free choice. The risk would land almost entirely on people with no other way out."
        }
       ]
      },
      {
-      "card": "history-the-fall-3",
-      "question": "Did Rome really fall?",
-      "image": "daily/d-rome.webp",
-      "look": "framed",
-      "left": "#B3261E",
-      "right": "#2B4EDB",
+      "card": "philosophy-past-and-future-selves-3",
+      "question": "A man of 94 should still be punished for what he did at 21.",
+      "ask": "Do I still hold someone to a version of themselves they left behind long ago?",
       "sides": [
        {
-        "label": "It fell",
-        "title": "Ask the people who lost their roofs.",
-        "text": "In Britain, coins, good pottery and tiled roofs vanished within a few generations. Living standards fell for centuries. That is more than a change of costume."
+        "label": "Agree",
+        "title": "The loss did not shrink with time.",
+        "text": "In 2015 a German court convicted Oskar Gröning, 94, once a bookkeeper at Auschwitz. If decades erase guilt, the reward goes to those who hide the longest."
        },
        {
-        "label": "It changed",
-        "title": "Much of it carried on.",
-        "text": "Gothic kings wrote codes of Roman law and kept Latin. Italy still had a Senate. And the richer eastern half lasted another thousand years."
+        "label": "Disagree",
+        "title": "He may no longer be the same man.",
+        "text": "Punishment is meant to protect, deter and reform. A frail man of 94 needs none of it. The philosopher Derek Parfit argued that over a lifetime, what ties us to a past self can thin almost to nothing."
        }
       ]
      },
      {
-      "card": "philosophy-animals-3",
-      "question": "A good life, a painless death. Is it wrong to eat it?",
-      "image": "daily/d-cows.webp",
-      "look": "framed",
-      "left": "#C2185B",
-      "right": "#1E7A3C",
+      "card": "economics-taxes-3",
+      "question": "The very rich should pay tax every year on what they own.",
+      "ask": "Do I judge a rule by what it is meant to achieve, or by what it does?",
       "sides": [
        {
-        "label": "It’s wrong",
-        "title": "Death takes every good day left.",
-        "text": "A pig can live fifteen years. Most are killed within one. A painless end removes the suffering, not the loss."
+        "label": "Agree",
+        "title": "The largest fortunes can grow untaxed.",
+        "text": "Most of that wealth is gains on assets, taxed only when they are sold, which may be never. A small yearly tax above a high threshold reaches them. Swiss cantons have done it for generations."
        },
        {
-        "label": "It’s fine",
-        "title": "What matters is the suffering.",
-        "text": "An animal with no plans loses none. If one happy life is followed by another that would not have existed, Peter Singer once argued, nothing is lost overall."
+        "label": "Disagree",
+        "title": "Most countries that tried it stopped.",
+        "text": "The OECD counted twelve members with a wealth tax in 1990, and four by 2017. Valuing firms, land and art every year is costly, and the rich can move."
        }
       ]
      },
      {
       "card": "philosophy-eternity-5",
-      "question": "Would living forever become unbearable?",
-      "image": "daily/d-eternity.webp",
-      "look": "framed",
-      "left": "#5B2BE0",
-      "right": "#B8500B",
+      "question": "Living forever would become unbearable.",
+      "ask": "Which of the things I love would I still love in a thousand years?",
       "sides": [
        {
-        "label": "Yes, in time",
-        "title": "You would run out of new.",
-        "text": "The philosopher Bernard Williams took Elina, a character kept at 42 for three centuries. Everything has already happened to her. Change enough to stay curious, and it’s no longer you."
+        "label": "Agree",
+        "title": "Everything would have happened to you.",
+        "text": "The philosopher Bernard Williams saw it like this: keep your character and you run out of new desires. Keep changing and it is no longer you who survives."
        },
        {
-        "label": "Never",
+        "label": "Disagree",
         "title": "The best things don’t wear out.",
-        "text": "A favourite song, dinner with friends, a walk by the sea. You want them again and again. An endless life could be made of returns like these."
+        "text": "A favourite song, a meal with friends, a walk by the sea: we want them again and again. An endless life could be made of such returns."
        }
       ]
      },
      {
-      "card": "space-signals-1",
-      "question": "Should we call out to the stars, or only listen?",
-      "image": "daily/d-signals.webp",
-      "look": "cutout",
-      "left": "#0077E6",
-      "right": "#D1007A",
+      "card": "philosophy-lying-3",
+      "question": "Misleading someone is not as bad as lying.",
+      "ask": "When I choose my words carefully, whom am I protecting?",
       "sides": [
        {
-        "label": "Call out",
-        "title": "If everyone only listens, nobody hears.",
-        "text": "Our radio already leaks into space, and our air gives life away to anyone who looks. Silence protects little. Contact has to start with someone."
+        "label": "Agree",
+        "title": "A lie breaks something more.",
+        "text": "When you state a thing, you vouch for it. That trust is what lets us rely on plain words. The careful speaker leaves you free to ask one more question."
        },
        {
-        "label": "Only listen",
-        "title": "You can’t take a message back.",
-        "text": "A beam aimed at one star is far louder than our leaks. No one knows the risk, and a handful of scientists should not decide for eight billion people."
+        "label": "Disagree",
+        "title": "They end up believing the same thing.",
+        "text": "And they were led there on purpose. A doctor who says the lungs look clear, and stays silent about the liver, has deceived as surely as a liar."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-confucius-3",
+      "question": "The law should make you look after your ageing parents.",
+      "ask": "What do I owe my parents, and is it a debt or something I give freely?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Love is not always enough.",
+        "text": "Care for the old falls on families everywhere, and some children drift away. China’s law has asked for visits since 2013. A duty with a name protects the parents nobody calls."
+       },
+       {
+        "label": "Disagree",
+        "title": "You can’t order someone to love.",
+        "text": "Favours you ask for create debts. A parent’s sacrifices were never asked for. A visit made under threat of a fine gives a parent company, not a child."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-trolley-problems-5",
+      "question": "A hijacked plane heading for a crowd should be shot down.",
+      "ask": "Does a life that is ending anyway still count in full?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "The people below have a right to live too.",
+        "text": "If the plane hits its target, the passengers die either way. A state that could stop it, and refuses, lets many more people die to keep its own hands clean."
+       },
+       {
+        "label": "Disagree",
+        "title": "You are never certain in time.",
+        "text": "Germany’s constitutional court struck down such a law in 2006: a life with minutes left is still protected. And on United 93, in 2001, the passengers fought back."
+       }
+      ]
+     },
+     {
+      "card": "thinking-d4",
+      "question": "We should bring extinct animals back.",
+      "ask": "Would I be more careless if I knew I could undo it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "We are the ones who wiped many out.",
+        "text": "Bringing back a lost species could repair the place that depended on it. And the same techniques could help animals that are still alive, but failing."
+       },
+       {
+        "label": "Disagree",
+        "title": "Save the ones still here.",
+        "text": "The money is limited, and living species need it now. An animal brought back would find a world that has moved on. And if extinction can be undone, who will fear it?"
+       }
+      ]
+     },
+     {
+      "card": "weird_facts-odd-fines-10",
+      "question": "The same speeding fine should cost a rich driver more.",
+      "ask": "Is fair the same amount, or the same weight?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "A flat fine is a price.",
+        "text": "The rich can ignore it and the poor can’t pay it. Tied to income, as Germany and Switzerland do with day-fines, one offence costs everyone the same share."
+       },
+       {
+        "label": "Disagree",
+        "title": "They did the same wrong.",
+        "text": "Two drivers, one limit, one offence: the bank balance should not set the penalty. And income is easy to hide for anyone paid in assets or cash."
+       }
+      ]
+     },
+     {
+      "card": "life-boundaries-3",
+      "question": "Parents should read their teenager’s messages.",
+      "ask": "Do I learn more by checking on people, or by being easy to talk to?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "You can’t help with what you can’t see.",
+        "text": "Bullying, strangers, pressure to share pictures: none of it shows from the kitchen. A parent who checks can find the trouble a child is too ashamed to mention."
+       },
+       {
+        "label": "Disagree",
+        "title": "Watch them, and they tell you less.",
+        "text": "Two researchers found that what parents know comes mostly from what their children choose to say, not from checking. Trust keeps that door open. Spying can close it."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-blame-3",
+      "question": "Nobody chooses who they are, so nobody deserves blame.",
+      "ask": "When I blame someone, do I want them to suffer, or the harm to stop?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "You can stop harm without hate.",
+        "text": "We quarantine the sick without thinking they deserve it. The philosopher Derk Pereboom says we can protect people, and still call a wrong a wrong, without making anyone suffer for its own sake."
+       },
+       {
+        "label": "Disagree",
+        "title": "Blame takes people seriously.",
+        "text": "It says that your act mattered, and that you can answer for it. To treat wrongdoers as patients to be managed takes away their dignity. And victims are owed more than an excuse."
+       }
+      ]
+     },
+     {
+      "card": "economics-four-day-week-5",
+      "question": "The law should give everyone a four-day week on full pay.",
+      "ask": "Would I back this if I were the one paying for it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Firms won’t dare go first.",
+        "text": "In a study of 141 organisations, burnout fell and health improved after hours were cut. Few bosses dare to do it alone. A law made forty hours normal once."
+       },
+       {
+        "label": "Disagree",
+        "title": "Someone still has to do Friday.",
+        "text": "A nurse can’t fit a week of shifts into four days. Covering the same hours takes 25% more staff, and hospitals would pay the bill. In that study, every firm had chosen to take part."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-duty-5",
+      "question": "Ignoring a stranger in danger should be a crime.",
+      "ask": "What help would I owe a stranger, and do I give it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "It asks only for what is decent.",
+        "text": "In France, someone who could safely help and does nothing risks up to five years in prison. That matters most on the day when everyone assumes someone else will act."
+       },
+       {
+        "label": "Disagree",
+        "title": "Where would it stop?",
+        "text": "Is the rich man who lets a beggar starve a criminal? Thomas Macaulay asked it in 1837. A law can forbid harm cleanly. Commanding help also punishes the frightened."
+       }
+      ]
+     },
+     {
+      "card": "art-stolen-art-1",
+      "question": "Museums should give back what armies took.",
+      "ask": "When I give something back, do I know who should really get it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Nobody sold them.",
+        "text": "British troops seized the Benin Bronzes when they sacked Benin City in 1897. By one French estimate, over 90% of sub-Saharan Africa’s heritage is held outside the continent."
+       },
+       {
+        "label": "Disagree",
+        "title": "Give them back to whom?",
+        "text": "In 2023 Nigeria gave ownership of its returned bronzes to a traditional king, not to a public museum, and some lenders paused. In a great museum, millions can see them side by side."
+       }
+      ]
+     },
+     {
+      "card": "philosophy-animals-3",
+      "question": "Eating an animal is wrong, even after a good life.",
+      "ask": "Do I judge the lives behind my food by how they ended, or by what they lost?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Death takes every good day left.",
+        "text": "A pig can live fifteen years. Most are killed within one. A painless end removes the suffering, not the loss."
+       },
+       {
+        "label": "Disagree",
+        "title": "What matters is the suffering.",
+        "text": "An animal with no plans loses none. Peter Singer once considered that if one happy life is followed by another that would not have existed, nothing is lost overall."
+       }
+      ]
+     },
+     {
+      "card": "thinking-d16",
+      "question": "An AI should be allowed to diagnose you without a doctor.",
+      "ask": "Where do I trust a smart tool alone?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "Sometimes there is no doctor.",
+        "text": "In some narrow tasks these systems already match specialists, at three in the morning, in places with no specialist at all. Waiting for a signature can cost more than it protects."
+       },
+       {
+        "label": "Disagree",
+        "title": "It doesn’t know what it doesn’t know.",
+        "text": "A doctor can catch the case the machine has never seen. The machine can’t tell you which case that is. And when it is wrong, who answers for it?"
+       }
+      ]
+     },
+     {
+      "card": "life-legacy-3",
+      "question": "Parents should leave their children as much money as they can.",
+      "ask": "What do I most want to hand on, and is money the best form of it?",
+      "sides": [
+       {
+        "label": "Agree",
+        "title": "It buys them choices.",
+        "text": "A home, a safer start, the freedom to take a risky job. Wealth handed on is a security that wages alone rarely build."
+       },
+       {
+        "label": "Disagree",
+        "title": "It can quiet ambition.",
+        "text": "In one American study, people who inherited over $150,000 were about four times as likely to stop working as those who inherited under $25,000. An education lasts longer than a cheque."
        }
       ]
      }
@@ -1257,6 +1552,7 @@
     "id": "daily-hard",
     "block": "daily-card",
     "kind": "hard",
+    "look": "row",
     "start": "2026-12-28",
     "title": {
      "en": "For the sharpest",
@@ -1274,34 +1570,19 @@
      "zh": "给最敏锐的人"
     },
     "subtitle": {
-     "en": "One hard question. Take your time.",
-     "it": "Una domanda difficile. Prenditi tempo.",
-     "de": "Eine schwere Frage. Lass dir Zeit.",
-     "es": "Una pregunta difícil. Tómate tu tiempo.",
-     "fr": "Une question difficile. Prends ton temps.",
-     "pt": "Uma pergunta difícil. Leva o teu tempo.",
-     "nl": "Eén lastige vraag. Neem de tijd.",
-     "pl": "Jedno trudne pytanie. Bez pośpiechu.",
-     "ru": "Один трудный вопрос. Не спешите.",
-     "tr": "Zor bir soru. Acele etme.",
-     "ja": "難問をひとつ。ゆっくりどうぞ。",
-     "ko": "어려운 질문 하나. 천천히 하세요.",
-     "zh": "一道难题，慢慢来。"
-    },
-    "button": {
-     "en": "Take it on",
-     "it": "Mettiti alla prova",
-     "de": "Annehmen",
-     "es": "Acepta el reto",
-     "fr": "Relever le défi",
-     "pt": "Aceita o desafio",
-     "nl": "Ga ervoor",
-     "pl": "Podejmij wyzwanie",
-     "ru": "Принять вызов",
-     "tr": "Meydan oku",
-     "ja": "挑戦する",
-     "ko": "도전하기",
-     "zh": "接受挑战"
+     "en": "The hard ones. Take your time.",
+     "it": "Quelle difficili. Prenditi tempo.",
+     "de": "Die schweren. Lass dir Zeit.",
+     "es": "Las difíciles. Tómate tu tiempo.",
+     "fr": "Les plus dures. Prends ton temps.",
+     "pt": "As difíceis. Leva o teu tempo.",
+     "nl": "De lastige. Neem de tijd.",
+     "pl": "Te trudne. Bez pośpiechu.",
+     "ru": "Самые трудные. Не спешите.",
+     "tr": "Zor olanlar. Acele etme.",
+     "ja": "難問ばかり。ゆっくりどうぞ。",
+     "ko": "어려운 카드들. 천천히 하세요.",
+     "zh": "都是难题，慢慢来。"
     },
     "subjectPages": false,
     "audience": {
@@ -1317,10 +1598,11 @@
       "colour": "#6E3AFF"
      },
      {
-      "card": "maths-risk-8",
-      "question": "Six toys, one hidden in each box. How many boxes to get them all?",
-      "note": "On average.",
-      "colour": "#E0007A"
+      "image": "daily/h-bread.webp",
+      "card": "food-crust-9",
+      "question": "How much of a baguette is crust?",
+      "note": "6 cm across, with 3 mm of crust.",
+      "colour": "#D9660B"
      },
      {
       "card": "sport-doping-2",
@@ -1335,28 +1617,29 @@
       "colour": "#00976E"
      },
      {
-      "card": "food-crust-9",
-      "question": "How much of a baguette is crust?",
-      "note": "6 cm across, with 3 mm of crust.",
-      "colour": "#D9660B"
-     },
-     {
-      "card": "science-risk-in-numbers-3",
-      "question": "What are the odds of a 100-year flood in the next 30 years?",
-      "note": "A 1-in-100 chance, every year.",
-      "colour": "#0083C9"
-     },
-     {
       "card": "thinking-n5",
       "question": "Start with €1 and double it daily. When do you pass a million?",
       "note": "Guess first, then work it out.",
       "colour": "#9B1FE8"
      },
      {
+      "image": "daily/h-space.webp",
       "card": "space-space-junk-2",
       "question": "How hard does a pea of metal hit at 10 km a second?",
       "note": "1.4 grams. Compare it with a one-tonne car.",
       "colour": "#C4123F"
+     },
+     {
+      "card": "science-risk-in-numbers-3",
+      "question": "A flood comes once in 100 years. What are the odds in the next 30?",
+      "note": "A 1-in-100 chance, every year.",
+      "colour": "#0083C9"
+     },
+     {
+      "card": "maths-risk-8",
+      "question": "Six toys, one hidden in each box. How many boxes to get them all?",
+      "note": "On average.",
+      "colour": "#E0007A"
      }
     ]
    },
@@ -1364,6 +1647,7 @@
     "id": "daily-story",
     "block": "daily-card",
     "kind": "story",
+    "look": "row",
     "start": "2026-12-28",
     "title": {
      "en": "True stories",
@@ -1395,21 +1679,6 @@
      "ko": "실제로 일어난 일.",
      "zh": "真正发生过的事。"
     },
-    "button": {
-     "en": "Read the story",
-     "it": "Leggi la storia",
-     "de": "Geschichte lesen",
-     "es": "Leer la historia",
-     "fr": "Lire l’histoire",
-     "pt": "Ler a história",
-     "nl": "Lees het verhaal",
-     "pl": "Przeczytaj historię",
-     "ru": "Читать историю",
-     "tr": "Hikâyeyi oku",
-     "ja": "物語を読む",
-     "ko": "이야기 읽기",
-     "zh": "阅读故事"
-    },
     "subjectPages": false,
     "audience": {
      "weekdays": [
@@ -1418,6 +1687,12 @@
      ]
     },
     "items": [
+     {
+      "card": "cinema-unfinished-6",
+      "question": "A great director was given unlimited money. There is no film.",
+      "image": "daily/s-inferno.webp",
+      "colour": "#160B05"
+     },
      {
       "card": "medicine-doctors-who-were-right-1",
       "question": "Lemons had beaten scurvy. Then it came back.",
@@ -1437,6 +1712,12 @@
       "colour": "#100A06"
      },
      {
+      "card": "life-big-choices-1",
+      "question": "20,000 people let a coin decide their lives.",
+      "image": "daily/s-coin.webp",
+      "colour": "#0B0D18"
+     },
+     {
       "card": "history-clothes-4",
       "question": "Merchants were banned from silk. So they hid it.",
       "image": "daily/s-silk.webp",
@@ -1447,6 +1728,18 @@
       "question": "They brought in a snail to eat a snail.",
       "image": "daily/s-tahiti.webp",
       "colour": "#08120F"
+     },
+     {
+      "card": "economics-corruption-2",
+      "question": "No one could fine a diplomat. Some still paid.",
+      "image": "daily/s-diplomats.webp",
+      "colour": "#0B0D14"
+     },
+     {
+      "card": "nature-pests-1",
+      "question": "The more they sprayed, the more pests came.",
+      "image": "daily/s-spray.webp",
+      "colour": "#0A0808"
      },
      {
       "card": "history-british-6",

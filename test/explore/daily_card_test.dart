@@ -12,6 +12,8 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/daily_card_art.dart';
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_page.dart';
+import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
+import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
@@ -30,9 +32,10 @@ Map<String, Object?> _of(String kind) =>
     _rows.singleWhere((s) => s['kind'] == kind);
 
 /// The row of [kind] with its item [i] only, on any day.
-ExploreSection _one(String kind, [int i = 0]) => sectionsOf([
+ExploreSection _one(String kind, [int i = 0, String? look]) => sectionsOf([
   {
     ..._of(kind),
+    'look': ?look,
     'items': [(_of(kind)['items']! as List)[i]],
   }..remove('audience'),
 ]).single;
@@ -119,24 +122,113 @@ void main() {
       final app = await readyApp(const {}, () => DateTime(2026, 12, 30));
       final int count = (_of(kind)['items']! as List).length;
       for (int i = 0; i < count; i++) {
-        for (final (Size size, double text) in [
-          (const Size(320, 568), 1.0),
-          if (i < 2) (const Size(375, 667), 2.0),
+        for (final (Size size, double text, String? look) in [
+          (const Size(320, 568), 1.0, null),
+          (const Size(320, 568), 1.0, 'card'),
+          if (i < 2) (const Size(375, 667), 2.0, null),
+          if (i < 2) (const Size(375, 667), 2.0, 'card'),
         ]) {
           await pumpSections(
             tester,
             CoreHost(app),
-            [_one(kind, i)],
+            [_one(kind, i, look)],
             size: size,
             text: text,
             calm: true,
           );
-          expect(find.byType(DailyCard), findsOneWidget);
+          expect(
+            find.byType(switch ((kind, look)) {
+              ('side', _) => StanceRow,
+              ('number', null) => NumberOpen,
+              ('hard', null) => HardRow,
+              ('story', null) => PosterRow,
+              _ => DailyCard,
+            }),
+            findsOneWidget,
+          );
           expect(tester.takeException(), isNull, reason: '$kind $i $size');
         }
       }
     });
   }
+
+  test('a row has the next ones each time, those not read first', () {
+    final ExploreSection story = sectionsOf([_of('story')]).single;
+    final int all = (_of('story')['items']! as List).length;
+    List<String> row(DateTime day, [Set<String> read = const {}]) => [
+      for (final DailyItem i in dailyRowOf(
+        story,
+        day,
+        'en',
+        count: 4,
+        isRead: (p) => read.contains(p.id),
+      ))
+        i.pill!.id,
+    ];
+    final List<String> one = row(DateTime(2027, 1, 1));
+    final List<String> two = row(DateTime(2027, 1, 3));
+    expect(all, greaterThanOrEqualTo(8));
+    expect(one, hasLength(4));
+    expect({...one, ...two}, hasLength(8));
+    final List<String> after = row(DateTime(2027, 1, 1), {one.first});
+    expect(after, isNot(contains(one.first)));
+    expect(after.first, one[1]);
+  });
+
+  testWidgets('hard cards open with the row beside them; a poster plays its '
+      'story', (tester) async {
+    final app = await readyApp(const {}, () => DateTime(2026, 12, 31));
+    final CoreHost host = CoreHost(app);
+    await pumpSections(
+      tester,
+      host,
+      [
+        sectionsOf([
+          {..._of('hard')}..remove('audience'),
+        ]).single,
+      ],
+      size: const Size(390, 844),
+      calm: true,
+    );
+    final Finder first = find.byType(HardCard).first;
+    final Pill hard = tester.widget<HardCard>(first).pill;
+    await tester.tap(first);
+    expect(host.opened.last, ('daily-hard', hard.id));
+    // The bank's own follow the day's.
+    final Set<Object?> own = {
+      for (final Object? i in _of('hard')['items']! as List)
+        (i! as Map)['card'],
+    };
+    await tester.drag(first, const Offset(-3000, 0));
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widgetList<HardCard>(find.byType(HardCard))
+          .where((c) => !own.contains(c.pill.id)),
+      isNotEmpty,
+    );
+
+    await tester.pumpWidget(const SizedBox());
+    final ExploreSection story = sectionsOf([
+      {..._of('story')}..remove('audience'),
+    ]).single;
+    await pumpSections(
+      tester,
+      host,
+      [story],
+      size: const Size(390, 844),
+      calm: true,
+    );
+    final DailyItem poster = dailyRowOf(
+      story,
+      app.today,
+      'en',
+      count: kDailyRow.value,
+      isRead: host.isRead,
+    ).first;
+    await tester.tap(find.byKey(ValueKey('daily-story-${poster.pill!.id}')));
+    expect(host.opened.last, ('daily-story', poster.pill!.id));
+  });
 
   testWidgets('its picture moves, and stands still for less motion', (
     tester,
@@ -166,34 +258,77 @@ void main() {
     expect(dots().t, 1);
   });
 
-  testWidgets('a side taken is kept, the other is heard, and the card opens '
-      'on it the next time', (tester) async {
+  testWidgets('claims stand in a row; a view said opens both sides, the far '
+      'one first, and the next claim; where they stood is kept', (
+    tester,
+  ) async {
     final app = await readyApp();
     final CoreHost host = CoreHost(app);
-    final ExploreSection row = _one('side');
-    final String id = ((_of('side')['items']! as List).first as Map)['card'];
+    final List<Object?> items = _of('side')['items']! as List;
+    final Map<Object?, Object?> item = items.first! as Map;
+    final String id = item['card']! as String;
+    final List<Object?> sides = item['sides']! as List;
+    final Finder forIt = find.text((sides[0]! as Map)['title']! as String);
+    final Finder against = find.text((sides[1]! as Map)['title']! as String);
+    final Finder scale = find.byKey(const ValueKey('stance-scale'));
+    Finder claim(int i) => find.text((items[i]! as Map)['question']! as String);
+    final ExploreSection row = sectionsOf([
+      {..._of('side'), 'audience': null, 'items': items.take(3).toList()},
+    ]).single;
     Future<void> show() => pumpSections(
       tester,
       host,
       [row],
-      size: const Size(390, 844),
+      size: const Size(390, 1500),
       calm: true,
     );
     await show();
-    await tester.tap(find.byKey(const ValueKey('side-0')));
+    host.pushScreen = tester
+        .state<NavigatorState>(find.byType(Navigator).first)
+        .push;
+    // The next one is seen to be there, and nothing is open yet.
+    expect(claim(0), findsOneWidget);
+    expect(claim(1), findsOneWidget);
+    expect(find.text('See both sides'), findsNothing);
+    final Rect at = tester.getRect(scale.first);
+    // Dragged all the way: the row stays where it is.
+    final double left = tester.getTopLeft(claim(0)).dx;
+    await tester.dragFrom(at.center, Offset(at.width / 2, 0));
     await tester.pumpAndSettle();
+    expect(tester.getTopLeft(claim(0)).dx, left);
     expect(host.leaned.single.$1, id);
     expect(host.leaned.single.$2, 0);
-    expect(find.text('The picture itself hasn’t changed.'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('side-move')));
-    await tester.pumpAndSettle();
-    expect(find.text('You changed your mind.'), findsOneWidget);
+    expect(find.text('I completely agree'), findsOneWidget);
 
-    await app.recordAnswer(id, '1', confidence: 50);
+    await tester.tap(find.text('See both sides'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getTopLeft(against).dy,
+      lessThan(tester.getTopLeft(forIt).dy),
+    );
+    // Moved after reading: noted, and not a second answer.
+    await tester.tapAt(tester.getCenter(scale));
+    await tester.pumpAndSettle();
+    expect(find.text('I see both sides'), findsOneWidget);
+    expect(host.leaned, hasLength(1));
+    expect(host.notes.last.$2, 'stance moved');
+    // The next claim is asked before its reasons are given.
+    await tester.tap(find.byKey(const ValueKey('stance-next')));
+    // The scale not touched yet keeps moving: no settling.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(claim(1), findsOneWidget);
+    expect(find.byKey(const ValueKey('stance-next')), findsNothing);
+    await tester.tapAt(tester.getCenter(scale));
+    await tester.pumpAndSettle();
+    expect(host.leaned, hasLength(2));
+    expect(find.byKey(const ValueKey('stance-next')), findsOneWidget);
+
+    await app.recordAnswer(id, '1', confidence: 90);
     await tester.pumpWidget(const SizedBox());
     await show();
     await tester.pumpAndSettle();
-    expect(find.text('The forger solved nothing.'), findsOneWidget);
+    expect(find.text('I completely disagree'), findsOneWidget);
   });
 
   testWidgets('a person opens their story, on a small phone with large text '

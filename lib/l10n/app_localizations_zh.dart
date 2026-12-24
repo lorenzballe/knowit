@@ -2910,10 +2910,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => '值得一看';
+  String get topPicksTitle => 'Astute 精选';
 
   @override
-  String get topPicksLine => '读者榜单形成之前，由 Astute 挑选';
+  String get topPicksLine => '适合从这里开始。';
 
   @override
   String get readMark => '已读';

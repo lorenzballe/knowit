@@ -11,11 +11,15 @@ people are the originals, cropped and tinted in one colour.
 - s-shuttle.webp: NASA 51F-S-157.
 - s-cholera.webp: Ephraim Bonus, Cleveland Museum of Art 1944.101.
 - s-india.webp: Cleveland Museum of Art 2018.152.
-- d-forgery.webp: Vincent van Gogh, Self-Portrait, Art Institute of Chicago.
-- d-rome.webp: Hubert Robert, The Old Temple, Art Institute of Chicago 57048.
-- d-cows.webp: Rosa Bonheur, Art Institute of Chicago 39542.
-- d-eternity.webp: Edwaert Collier, 1662, Art Institute of Chicago 258490.
-- d-bronze.webp: head from Benin, Cleveland Museum of Art 1938.6.
-- d-mars.webp: NASA PIA00003, shaded as a globe.
-- d-signals.webp: NASA, ESA, Hubble.
+- s-inferno.webp: J. M. W. Turner, The Burning of the Houses of Lords and
+  Commons, Cleveland Museum of Art 1942.647.
+- s-coin.webp: gold stater, Cleveland Museum of Art 1969.143, on a ground of
+  our own.
+- s-diplomats.webp: Gustave Caillebotte, Paris Street; Rainy Day, Art
+  Institute of Chicago 20684.
+- s-spray.webp: Ambrosius Bosschaert, Flowers in a Glass, Cleveland Museum of
+  Art 1960.108.
+- h-bread.webp: Still Life with Herring, Bread, and Cheese, Cleveland Museum
+  of Art 1980.254.2.
+- h-space.webp: the Sun from the Space Station, NASA iss063e052528.
 - n-moon.webp: NASA, Apollo 8.

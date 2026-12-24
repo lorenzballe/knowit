@@ -189,19 +189,24 @@ def event(section: dict) -> list[str]:
 
 
 # The large card of the day (lib/explore/blocks/core/daily_card_block.dart).
+# What a mark of a figure can be (kDailyShapes, daily_card_art.dart).
+DAILY_SHAPES = {"person", "baby", "coin", "rocket", "food", "truck", "cake", "recycle", "bottle"}
 DAILY_KINDS = ("person", "number", "side", "hard", "story")
-DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "hear", "keep", "move", "kept", "moved"}
+DAILY_WORDS = {"button", "take", "sourceWord", "photoWord", "slide", "place1", "place2", "place3", "place4", "place5",
+               "agree", "disagree", "forWord", "againstWord", "askWord", "next", "both"}
 DAILY_ITEM = {
     "person": ({"name", "line", "image", "story"}, {"accent", "take", "source", "url", "credit", "card"}),
     "number": ({"card", "figure", "line"}, {"lit", "colour", "accent", "dots", "image", "story", "take", "source", "url"}),
-    "side": ({"card", "question", "sides"}, {"image", "look", "left", "right", "one", "two"}),
-    "hard": ({"card", "question"}, {"note", "colour"}),
-    "story": ({"card", "question"}, {"image", "colour"}),
+    "side": ({"card", "question", "sides"}, {"ask", "left", "right"}),
+    "hard": ({"card", "question"}, {"note", "colour", "image", "focus"}),
+    "story": ({"card", "question"}, {"image", "colour", "focus"}),
 }
+# Each kind as a card, or in a shape of its own (daily_card_rows.dart).
+DAILY_LOOKS = {"number": {"card", "open"}, "hard": {"card", "row"}, "story": {"card", "row"}}
 
 
 def daily_card(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "per", "start", "items"})
+    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "look", "per", "start", "items"})
     problems += _words(section, "title", required=True)
     for field in sorted(DAILY_WORDS | {"subtitle"}):
         problems += _words(section, field)
@@ -209,6 +214,8 @@ def daily_card(section: dict) -> list[str]:
     if kind not in DAILY_KINDS:
         return problems + [f"`kind` is one of {', '.join(DAILY_KINDS)}"]
     problems += _choice(section, "per", {"week", "turn"}, "`week` or `turn`: how often the next item comes")
+    looks = DAILY_LOOKS.get(kind, {"card"})
+    problems += _choice(section, "look", looks, f"{' or '.join(sorted(looks))}, on a {kind}")
     if "start" in section:
         try:
             datetime.date.fromisoformat(section["start"])
@@ -217,7 +224,7 @@ def daily_card(section: dict) -> list[str]:
     if not isinstance(items, list) or not items:
         return problems + ["needs `items`, what it shows one after the other"]
     needs, may = DAILY_ITEM[kind]
-    said = {"name", "line", "figure", "question", "note", "lit", "take", "source", "credit", "one", "two"}
+    said = {"name", "line", "figure", "question", "note", "lit", "take", "source", "credit", "ask"}
     for i, item in enumerate(items):
         at = f"item {i + 1}"
         if not isinstance(item, dict):
@@ -245,12 +252,18 @@ def daily_card(section: dict) -> list[str]:
             for p in story:
                 problems += common.check_words(p, at, "story")
         dots = item.get("dots", {})
+        shapes = {k: dots[k] for k in ("shape", "litShape") if k in dots} if isinstance(dots, dict) else {}
+        if any(v not in DAILY_SHAPES for v in shapes.values()):
+            problems.append(f"{at}: a shape is one of {', '.join(sorted(DAILY_SHAPES))}")
+        if isinstance(dots, dict):
+            dots = {k: v for k, v in dots.items() if k not in shapes}
         if not isinstance(dots, dict) or set(dots) - {"count", "lit", "pace"} or not all(
             isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 1500 for v in dots.values()
         ):
             problems.append(f"{at}: `dots` is count, lit and pace, whole numbers up to 1500")
-        if item.get("look", "framed") not in ("framed", "twin", "cutout"):
-            problems.append(f"{at}: `look` is framed, twin or cutout")
+        focus = item.get("focus", 0)
+        if not isinstance(focus, int) or isinstance(focus, bool) or not -100 <= focus <= 100:
+            problems.append(f"{at}: `focus` is a whole number, -100 (left) to 100 (right)")
         if kind == "side":
             both = item.get("sides")
             if not isinstance(both, list) or len(both) != 2 or not all(

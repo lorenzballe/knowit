@@ -2,6 +2,10 @@
 /// to take a side on, a hard question or a true story, each a picture and a
 /// few words, one a day.
 ///
+/// No two days are drawn alike (the section's `look`): a person's portrait
+/// is a card, a claim has a scale to stand on (daily_card_stance.dart), a
+/// number stands alone on the page (`open`), hard cards and stories are a row to swipe (`row`).
+///
 /// Everything it says comes from the document (remote/explore.json): the
 /// section's `kind` says which of the five it draws, its `audience` which
 /// weekdays it is met on, and its `items` what it shows, one after the
@@ -25,6 +29,8 @@ import '../../explore_block.dart';
 import '../bets/bet_host.dart';
 import 'daily_card_art.dart';
 import 'daily_card_page.dart';
+import 'daily_card_rows.dart';
+import 'daily_card_stance.dart';
 import 'layout.dart';
 
 /// How tall the card stands, in points, on a phone at the usual text size.
@@ -56,7 +62,7 @@ const Set<String> kDailyKinds = {'person', 'number', 'side', 'hard', 'story'};
 
 /// Which of [count] things is shown on [today]: the week's, counted from
 /// the Monday of [start], or, a turn at a time, one for each day of
-/// [weekdays] that came round since. Never negative, so a phone whose clock
+/// [weekdays] that came round since; [step] on at each, for a row of them. Never negative, so a phone whose clock
 /// is before [start] still shows one.
 int dailyTurn(
   DateTime today, {
@@ -64,6 +70,7 @@ int dailyTurn(
   required int count,
   List<int> weekdays = const [],
   bool weekly = false,
+  int step = 1,
 }) {
   if (count <= 0) return 0;
   final DateTime day = DateTime.utc(today.year, today.month, today.day);
@@ -74,11 +81,11 @@ int dailyTurn(
   ).subtract(Duration(days: start.weekday - 1));
   final int days = day.difference(from).inDays;
   final int week = (days / 7).floor();
-  if (weekly) return week % count;
-  if (weekdays.isEmpty) return days % count;
+  if (weekly) return week * step % count;
+  if (weekdays.isEmpty) return days * step % count;
   final List<int> on = [...weekdays.toSet()]..sort();
   final int before = on.where((d) => d < day.weekday).length;
-  return (week * on.length + before) % count;
+  return (week * on.length + before) * step % count;
 }
 
 /// The weekdays an audience names, wherever in it they stand.
@@ -104,6 +111,12 @@ class DailyItem {
 
   /// The card of the bank it stands on, where it has one.
   final Pill? pill;
+
+  /// Where across its picture to look, -1 to 1.
+  double get focus => switch (json['focus']) {
+    final num at => at / 100,
+    _ => 0,
+  };
 
   String? text(String field) => wordsOf(json[field], language);
   Color colour(String field, Color fallback) =>
@@ -148,6 +161,11 @@ String? wordsOf(Object? raw, String language) {
   return own is String && own.isNotEmpty ? own : null;
 }
 
+/// The day [section]'s items are counted from.
+DateTime dailyStart(ExploreSection section) =>
+    DateTime.tryParse(section.get<String>('start') ?? '') ??
+    DateTime(2026, 12, 28);
+
 /// The day's item of [section], or null when it has none this build draws.
 DailyItem? dailyItemOf(
   ExploreSection section,
@@ -159,9 +177,7 @@ DailyItem? dailyItemOf(
   if (kind == null || raw == null || raw.isEmpty) return null;
   final int at = dailyTurn(
     today,
-    start:
-        DateTime.tryParse(section.get<String>('start') ?? '') ??
-        DateTime(2026, 12, 28),
+    start: dailyStart(section),
     count: raw.length,
     weekdays: weekdaysOf(section.audience),
     weekly: section.json['per'] == 'week',
@@ -196,8 +212,100 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
     ExploreHost host,
     ExploreSection section,
   ) {
+    final String? kind = section.get<String>('kind');
+    final String? look = section.get<String>('look');
+    if (look == 'row' && (kind == 'hard' || kind == 'story')) {
+      final List<DailyItem> items = dailyRowOf(
+        section,
+        host.app.today,
+        host.language,
+        count: kDailyRow.value,
+        isRead: host.isRead,
+      );
+      if (items.isEmpty) return null;
+      return SectionFrame(
+        title: section.title(host.language),
+        line: section.subtitle(host.language),
+        child: kind == 'hard'
+            ? HardRow(host: host, section: section, items: items)
+            : PosterRow(
+                host: host,
+                section: section,
+                items: items,
+                onOpen: (context, item) => DailyCard(
+                  host: host,
+                  section: section,
+                  item: item,
+                  beside: items,
+                )._open(context),
+              ),
+      );
+    }
+    if (kind == 'side') {
+      // The order is the day's, whatever has been answered: a claim never
+      // leaves from under the reader's finger.
+      final List<DailyItem> items = dailyRowOf(
+        section,
+        host.app.today,
+        host.language,
+        count: kDailyClaims.value,
+        isRead: (_) => false,
+      );
+      if (items.isEmpty) return null;
+      final DailyCard card = DailyCard(
+        host: host,
+        section: section,
+        item: items.first,
+      );
+      return SectionFrame(
+        title: section.title(host.language),
+        line: section.subtitle(host.language),
+        child: StanceRow(
+          host: host,
+          section: section,
+          items: items,
+          words: (
+            slide: card._word('slide', 'Slide to where you stand'),
+            places: [
+              card._word('place1', 'I completely disagree'),
+              card._word('place2', 'I mostly disagree'),
+              card._word('place3', 'I see both sides'),
+              card._word('place4', 'I mostly agree'),
+              card._word('place5', 'I completely agree'),
+            ],
+            agree: card._word('agree', 'Agree'),
+            disagree: card._word('disagree', 'Disagree'),
+            before: card._word('forWord', 'The best case for'),
+            against: card._word('againstWord', 'The best case against'),
+            ask: card._word('askWord', 'Ask yourself'),
+            next: card._word('next', 'Next question'),
+            both: card._word('both', 'See both sides'),
+          ),
+        ),
+      );
+    }
     final DailyItem? item = dailyItemOf(section, host.app.today, host.language);
     if (item == null) return null;
+    if (look == 'open' && kind == 'number') {
+      final DailyCard card = DailyCard(
+        host: host,
+        section: section,
+        item: item,
+      );
+      host.seen(section, item.pill!);
+      return SectionFrame(
+        title: section.title(host.language),
+        line: section.subtitle(host.language),
+        child: Builder(
+          builder: (context) => NumberOpen(
+            item: item,
+            tag: card._tag,
+            button: card._word('button', 'See why'),
+            onOpen: () => card._open(context),
+          ),
+        ),
+      );
+    }
     return SectionFrame(
       title: section.title(host.language),
       line: section.subtitle(host.language),
@@ -226,11 +334,15 @@ class DailyCard extends StatelessWidget {
     required this.host,
     required this.section,
     required this.item,
+    this.beside = const [],
   });
 
   final ExploreHost host;
   final ExploreSection section;
   final DailyItem item;
+
+  /// The rest of its row, a swipe away once it is open.
+  final List<DailyItem> beside;
 
   String get _kind => section.get<String>('kind')!;
 
@@ -267,36 +379,25 @@ class DailyCard extends StatelessWidget {
         final RenderObject? box = context.findRenderObject();
         host.playStory(
           section,
-          [pill],
+          _shelf(pill),
           pill,
           box is RenderBox && box.hasSize
               ? box.localToGlobal(Offset.zero) & box.size
               : null,
         );
       default:
-        host.open(section, [pill!], pill);
+        host.open(section, _shelf(pill!), pill);
     }
   }
+
+  List<Pill> _shelf(Pill pill) =>
+      beside.isEmpty ? [pill] : [for (final DailyItem i in beside) ?i.pill];
 
   String get _tag => 'daily-${section.id}';
 
   @override
   Widget build(BuildContext context) {
     if (item.pill case final Pill pill) host.seen(section, pill);
-    if (_kind == 'side') {
-      return SideCard(
-        host: host,
-        section: section,
-        item: item,
-        words: (
-          hear: _word('hear', 'Then hear the other side'),
-          keep: _word('keep', 'I’m staying'),
-          move: _word('move', 'I’ve switched'),
-          kept: _word('kept', 'You heard them out, and stayed.'),
-          moved: _word('moved', 'You changed your mind.'),
-        ),
-      );
-    }
     final String button = _word('button', 'Read');
     final Color accent = item.colour('accent', Colors.white);
     final double title = kDailyTitle.value.toDouble();
@@ -415,19 +516,26 @@ class _Figure extends StatelessWidget {
 /// What a figure counts, and under it, in the lit dots' colour, the part of
 /// it they are.
 class NumberLines extends StatelessWidget {
-  const NumberLines({super.key, required this.item});
+  const NumberLines({
+    super.key,
+    required this.item,
+    this.align = TextAlign.start,
+  });
 
   final DailyItem item;
+  final TextAlign align;
+
+  static TextStyle get style => AppText.body(
+    size: 18,
+    weight: FontWeight.w500,
+    height: 1.32,
+    color: Colors.white,
+  );
 
   @override
   Widget build(BuildContext context) {
-    final TextStyle style = AppText.body(
-      size: 18,
-      weight: FontWeight.w500,
-      height: 1.32,
-      color: Colors.white,
-    );
     return Text.rich(
+      textAlign: align,
       TextSpan(
         text: item.text('line'),
         children: [
@@ -443,259 +551,6 @@ class NumberLines extends StatelessWidget {
         ],
       ),
       style: style,
-    );
-  }
-}
-
-/// A question with no right answer: two colours, one for each side. The
-/// reader takes one, and the other comes across the card with the best that
-/// can be said for it; then they say whether it moved them.
-class SideCard extends StatefulWidget {
-  const SideCard({
-    super.key,
-    required this.host,
-    required this.section,
-    required this.item,
-    required this.words,
-  });
-
-  final ExploreHost host;
-  final ExploreSection section;
-  final DailyItem item;
-  final ({String hear, String keep, String move, String kept, String moved})
-  words;
-
-  @override
-  State<SideCard> createState() => _SideCardState();
-}
-
-class _SideCardState extends State<SideCard>
-    with SingleTickerProviderStateMixin {
-  /// The side taken, and once the other was heard, whether it moved them.
-  int? _side;
-  bool? _moved;
-
-  late final AnimationController _push = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 720),
-  );
-
-  @override
-  void initState() {
-    super.initState();
-    _recall();
-  }
-
-  @override
-  void didUpdateWidget(SideCard old) {
-    super.didUpdateWidget(old);
-    if (old.item.pill?.id != widget.item.pill?.id) _recall();
-  }
-
-  /// A side taken before is still taken: the card opens on what the other
-  /// side says.
-  void _recall() {
-    final int? given = int.tryParse(
-      widget.host.app.answerFor(widget.item.pill!.id)?.response ?? '',
-    );
-    _side = given == 0 || given == 1 ? given : null;
-    _moved = null;
-    _push.value = _side == null ? 0 : 1;
-  }
-
-  @override
-  void dispose() {
-    _push.dispose();
-    super.dispose();
-  }
-
-  void _take(int side) {
-    HapticFeedback.mediumImpact();
-    setState(() => _side = side);
-    widget.host.lean(widget.item.pill!, side, 50);
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _push.value = 1;
-    } else {
-      _push.forward(from: 0);
-    }
-  }
-
-  void _say(bool moved) {
-    HapticFeedback.lightImpact();
-    widget.host.note(widget.section, 'side heard', {
-      'pill_id': widget.item.pill!.id,
-      'side': _side,
-      'moved': moved,
-    });
-    setState(() => _moved = moved);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final List<Color> colours = [
-      widget.item.colour('left', const Color(0xFFFF00A8)),
-      widget.item.colour('right', const Color(0xFF6E3AFF)),
-    ];
-    final int? side = _side;
-    return AnimatedBuilder(
-      animation: _push,
-      builder: (context, _) {
-        final double t = Curves.easeInOutCubicEmphasized.transform(_push.value);
-        // Where the two colours meet, of the card's width: the middle, then
-        // a strip of the reader's own side left at its edge.
-        final double seam = side == null
-            ? .5
-            : side == 0
-            ? .5 - .41 * t
-            : .5 + .41 * t;
-        final bool heard = side != null && _push.value > .45;
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(30),
-          child: CustomPaint(
-            painter: SeamPainter(colours[0], colours[1], seam),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: kDailyHeight.value.toDouble(),
-              ),
-              child: Opacity(
-                opacity: side == null
-                    ? 1
-                    : (heard ? (_push.value - .45) / .55 : 1 - _push.value / .3)
-                          .clamp(0, 1),
-                child: heard ? _other(1 - side) : _ask(),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _ask() {
-    final DailyItem item = widget.item;
-    final sides = item.sides;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(14, 26, 14, 24),
-      child: Column(
-        // A short question leaves room: shared out, never left at the foot.
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: DailyTitle(
-              item.text('question')!,
-              size: kDailyTitle.value.toDouble(),
-              align: TextAlign.center,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            child: SideArt(item: item),
-          ),
-          Column(
-            children: [
-              Row(
-                children: [
-                  for (final int i in const [0, 1]) ...[
-                    if (i == 1) const SizedBox(width: 12),
-                    Expanded(
-                      child: DailyButton(
-                        sides[i].label,
-                        key: ValueKey('side-$i'),
-                        onTap: () => _take(i),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-              const SizedBox(height: 14),
-              Text(
-                widget.words.hear,
-                textAlign: TextAlign.center,
-                style: AppText.body(
-                  size: 14,
-                  weight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _other(int other) {
-    final said = widget.item.sides[other];
-    final bool? moved = _moved;
-    return LayoutBuilder(
-      builder: (context, box) {
-        final double strip = box.maxWidth * .09;
-        return Padding(
-          padding: EdgeInsets.fromLTRB(
-            24 + (other == 1 ? strip : 0),
-            28,
-            24 + (other == 0 ? strip : 0),
-            24,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(child: SideArt(item: widget.item, small: true)),
-              const SizedBox(height: 24),
-              DailyTitle(said.title, size: kDailyTitle.value - 1),
-              const SizedBox(height: 12),
-              Text(
-                said.text,
-                style: AppText.body(
-                  size: 16,
-                  weight: FontWeight.w500,
-                  height: 1.42,
-                  color: Colors.white,
-                ),
-              ),
-              const SizedBox(height: 24),
-              if (moved != null)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 54),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      moved ? widget.words.moved : widget.words.kept,
-                      style: AppText.body(
-                        size: 17,
-                        weight: FontWeight.w700,
-                        height: 1.3,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                )
-              else
-                Row(
-                  children: [
-                    Expanded(
-                      child: DailyButton(
-                        widget.words.keep,
-                        key: const ValueKey('side-keep'),
-                        quiet: true,
-                        onTap: () => _say(false),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: DailyButton(
-                        widget.words.move,
-                        key: const ValueKey('side-move'),
-                        onTap: () => _say(true),
-                      ),
-                    ),
-                  ],
-                ),
-            ],
-          ),
-        );
-      },
     );
   }
 }

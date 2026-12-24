@@ -3048,11 +3048,10 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get topPicksTitle => 'Je tijd waard';
+  String get topPicksTitle => 'De keuze van Astute';
 
   @override
-  String get topPicksLine =>
-      'Uitgekozen door Astute zolang de lijst van lezers nog groeit';
+  String get topPicksLine => 'Goede kaarten om mee te beginnen.';
 
   @override
   String get readMark => 'Gelezen';
