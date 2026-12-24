@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, one{{n} книга} few{{n} книги} many{{n} книг} other{{n} книги}}",
   "hardTitle": "Большинство ошибается",
   "hardLine": "А вы?",
-  "hardRight": "ответили верно"
+  "hardRight": "ответили верно",
+  "journeySaySure": "Уверенность в ответах",
+  "journeyAreRight": "Доля верных ответов"
 }

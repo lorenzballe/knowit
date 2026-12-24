@@ -10160,4 +10160,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get hardRight => 'had het goed';
+
+  @override
+  String get journeySaySure => 'Hoe zeker je zegt te zijn';
+
+  @override
+  String get journeyAreRight => 'Hoe vaak je gelijk hebt';
 }

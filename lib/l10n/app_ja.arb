@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, other{{n}冊}}",
   "hardTitle": "ほとんどの人が間違える",
   "hardLine": "あなたは？",
-  "hardRight": "が正解"
+  "hardRight": "が正解",
+  "journeySaySure": "答えたときの自信",
+  "journeyAreRight": "実際の正答率"
 }

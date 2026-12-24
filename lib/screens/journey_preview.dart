@@ -211,8 +211,6 @@ class _ClearCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
-    final Color ink = p.ink;
     final bool ready = clearFigureReady(app, figure);
     String? tag;
     String title;
@@ -306,13 +304,13 @@ class _ClearCard extends StatelessWidget {
         }
     }
 
-    return Container(
+    // On the colour of what it is about.
+    final Color ground = accent ?? const Color(0xFF2456F5);
+    final Color ink = inkOn(ground);
+    return ColourPanel(
       key: ValueKey('journey-clear-${figure.name}'),
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-      decoration: BoxDecoration(
-        color: ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
-      ),
+      colour: ground,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -322,7 +320,7 @@ class _ClearCard extends StatelessWidget {
               size: 12,
               weight: FontWeight.w800,
               spacing: 1.4,
-              color: ink.withValues(alpha: 0.5),
+              color: ink.withValues(alpha: 0.72),
             ),
           ),
           const SizedBox(height: 14),
@@ -334,7 +332,7 @@ class _ClearCard extends StatelessWidget {
                 size: 12,
                 weight: FontWeight.w700,
                 spacing: 1.2,
-                color: _green(context),
+                color: ink,
               ),
             ),
             const SizedBox(height: 6),
@@ -343,7 +341,7 @@ class _ClearCard extends StatelessWidget {
             title,
             key: const ValueKey('journey-clear-title'),
             style: AppText.display(
-              size: ready ? (tag != null ? 21 : 25) : 21,
+              size: ready ? (tag != null ? 23 : 28) : 23,
               weight: FontWeight.w600,
               height: 1.16,
               spacing: -0.6,
@@ -355,15 +353,15 @@ class _ClearCard extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(99),
               child: SizedBox(
-                height: 6,
+                height: 12,
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    ColoredBox(color: p.line),
+                    ColoredBox(color: ink.withValues(alpha: .18)),
                     FractionallySizedBox(
                       alignment: AlignmentDirectional.centerStart,
                       widthFactor: share.clamp(0.0, 1.0),
-                      child: ColoredBox(color: accent),
+                      child: ColoredBox(color: ink),
                     ),
                   ],
                 ),
@@ -376,9 +374,9 @@ class _ClearCard extends StatelessWidget {
               line,
               key: const ValueKey('journey-clear-line'),
               style: AppText.body(
-                size: 13.5,
+                size: 15,
                 height: 1.4,
-                color: ink.withValues(alpha: 0.62),
+                color: ink.withValues(alpha: 0.86),
               ),
             ),
           ],
@@ -421,7 +419,7 @@ class _PreviewDoor extends StatelessWidget {
                 child: Text(
                   context.l10n.journeyPreviewDoor,
                   style: AppText.body(
-                    size: 13,
+                    size: 15,
                     weight: FontWeight.w600,
                     height: 1.3,
                     color: link,

@@ -30,14 +30,15 @@ import 'mix_screen.dart' show kMixSubjects;
 import '../retention/retention_live.dart' show SubjectLevelRows, WeekGoalPanel;
 import 'subject_home_screen.dart';
 import 'progress_text.dart';
-import 'week_screen.dart';
-import 'path_screen.dart';
+import 'levels_screen.dart';
 import '../widgets/card_edge.dart';
+import '../widgets/colour_panel.dart';
 import '../widgets/count_since.dart';
 import '../widgets/premium.dart';
 import '../widgets/quick_return.dart';
 import '../widgets/area_marks.dart' show goalName;
 import '../widgets/learn_looks.dart';
+import '../widgets/level_sun.dart';
 import '../widgets/level_up.dart' show showLevelUpIfDue;
 import '../widgets/move_words.dart';
 import '../widgets/skill_score.dart' show scoreUp, signedNumber;
@@ -145,7 +146,7 @@ class JourneyScreen extends StatefulWidget {
   /// How many subjects stand in it before See all; 0 takes them away.
   static const RemoteNumber kSubjects = RemoteNumber(
     'journey.subjects',
-    fallback: 5,
+    fallback: 3,
     min: 0,
     max: 20,
   );
@@ -342,7 +343,18 @@ class _JourneyScreenState extends State<JourneyScreen> {
         title: l.storyChapterWeek,
         veil: veil,
         child: app.weekGoalOn && !whole
-            ? _Stack([_Headline(app: app), WeekGoalPanel(app: app)])
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // How often right when sure is told under How you reason,
+                  // over its own picture.
+                  if (storyHeadline(app).kind != StoryHeadlineKind.sure) ...[
+                    _Headline(app: app),
+                    const SizedBox(height: 16),
+                  ],
+                  WeekGoalPanel(app: app),
+                ],
+              )
             : _Headline(app: app),
       ),
       // The week's goal and its jollies (lib/retention/weekly_goal.dart).
@@ -1239,14 +1251,7 @@ class _InARowTile extends StatelessWidget {
       key: const ValueKey('journey-week'),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (routeContext) => WeekScreen(
-              app: app,
-              onBack: () => Navigator.of(routeContext).pop(),
-            ),
-          ),
-        ),
+        onTap: () => LevelsScreen.open(context, app),
         child: _Half(
           label: l.journeyInARow,
           fig: _Fig(
@@ -1323,12 +1328,13 @@ class _SubjectsTile extends StatelessWidget {
         : [for (final k in keys) then[kTopics[k]!.name] ?? 0];
     final int opened = values.where((v) => v > 0).length;
 
-    return _Box(
-      padding: const EdgeInsets.fromLTRB(0, 16, 0, 14),
+    // On the page itself: the wheel's own colours are its panel.
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
       child: Column(
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 4),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.baseline,
               textBaseline: TextBaseline.alphabetic,
@@ -1355,7 +1361,7 @@ class _SubjectsTile extends StatelessWidget {
           const SizedBox(height: 6),
           LayoutBuilder(
             builder: (context, box) {
-              final double k = 0.94 * math.min(1.0, box.maxWidth / 362);
+              final double k = 1.02 * math.min(1.0, box.maxWidth / 362);
               final double h = 300 * k + 2;
               return SizedBox(
                 key: const ValueKey('journey-radar'),
@@ -1432,6 +1438,7 @@ class _Radar extends StatelessWidget {
                   ghost: ghost,
                   most: most,
                   ink: context.p.ink,
+                  hues: [for (final k in keys) kTopics[k]!.color],
                 ),
               ),
             ),
@@ -1492,6 +1499,7 @@ class _RadarPainter extends CustomPainter {
     required this.ghost,
     required this.most,
     required this.ink,
+    required this.hues,
   });
 
   final int n;
@@ -1500,6 +1508,10 @@ class _RadarPainter extends CustomPainter {
   final List<int>? ghost;
   final int most;
   final Color ink;
+
+  /// The subjects' colours round the wheel: what the reader knows is filled
+  /// with them, each its own way.
+  final List<Color> hues;
 
   Path _shape(double Function(int) f) {
     final Path p = Path();
@@ -1542,7 +1554,19 @@ class _RadarPainter extends CustomPainter {
     }
     final Path shape = _shape((i) => math.sqrt(values[i] / most));
     canvas
-      ..drawPath(shape, Paint()..color = ink.withValues(alpha: 0.12))
+      ..drawPath(
+        shape,
+        Paint()
+          ..shader = SweepGradient(
+            transform: const GradientRotation(-math.pi / 2),
+            colors: [
+              for (final Color c in [...hues, hues.first])
+                c.withValues(alpha: .62),
+            ],
+          ).createShader(
+            Rect.fromCircle(center: at(0, 0), radius: size.shortestSide / 2),
+          ),
+      )
       ..drawPath(
         shape,
         Paint()

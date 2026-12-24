@@ -373,41 +373,61 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: short ? 0 : 10),
-          // Whose days, and how many: the eyebrow over the title.
-          Text(
-            _offerCaps(context, l.firstOfferDays(n.days)),
-            key: const ValueKey('first-offer-eyebrow'),
-            style: AppText.label(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 2.4,
-              color: p.inkMuted,
+          SizedBox(height: short ? 0 : 6),
+          // The days read, on one panel of full colour: how many, whose, and
+          // what they came to.
+          ColourPanel(
+            colour: week ? const Color(0xFF6E3AFF) : const Color(0xFF2456F5),
+            padding: EdgeInsets.fromLTRB(
+              20,
+              short ? 14 : 20,
+              20,
+              short ? 12 : 18,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  _offerCaps(context, l.firstOfferDays(n.days)),
+                  key: const ValueKey('first-offer-eyebrow'),
+                  style: AppText.label(
+                    size: 12.5,
+                    weight: FontWeight.w700,
+                    spacing: 1.6,
+                    color: Colors.white.withValues(alpha: .8),
+                  ),
+                ),
+                SizedBox(height: short ? 3 : 6),
+                // On one line as long as it can be, a size smaller where the
+                // language is long.
+                Semantics(
+                  header: true,
+                  child: FitText(
+                    week ? l.firstWeekTitle : l.firstMonthTitle,
+                    key: const ValueKey('first-offer-title'),
+                    maxLines: 1,
+                    minSize: 26,
+                    wholeWords: true,
+                    style: AppText.display(
+                      size: short ? 31 : 38,
+                      weight: FontWeight.w600,
+                      height: 1.06,
+                      spacing: -1.1,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                _OfferFigures(numbers: n, short: short),
+              ],
             ),
           ),
-          SizedBox(height: short ? 4 : 8),
-          // On one line as long as it can be, a size smaller where the
-          // language is long.
-          Semantics(
-            header: true,
-            child: FitText(
-              week ? l.firstWeekTitle : l.firstMonthTitle,
-              key: const ValueKey('first-offer-title'),
-              maxLines: 1,
-              minSize: 26,
-              wholeWords: true,
-              style: AppText.display(
-                size: short ? 31 : 38,
-                weight: FontWeight.w500,
-                height: 1.04,
-                spacing: -1.1,
-                color: p.ink,
-              ),
-            ),
-          ),
-          SizedBox(height: short ? 10 : 18),
-          _OfferFigures(numbers: n, week: week, short: short),
-          SizedBox(height: short ? 14 : 26),
+          // Left out on the smallest phones, where the trial's days would
+          // otherwise be scrolled out of sight.
+          if (n.best case final Pill best when !short) ...[
+            const SizedBox(height: 8),
+            _OfferBestCard(card: best, why: n.bestWhy!, week: week),
+          ],
+          SizedBox(height: short ? 14 : 22),
           // Then the offer, under a line of its own: the year's free days,
           // what they open, and the days they go by.
           _Headline(
@@ -557,14 +577,10 @@ typedef _OfferFigure = ({
 class _OfferFigures extends StatelessWidget {
   const _OfferFigures({
     required this.numbers,
-    required this.week,
     required this.short,
   });
 
   final FirstOfferNumbers numbers;
-
-  /// The week's page, or the month's: whose best card it is.
-  final bool week;
 
   /// A short phone: the figures a size smaller, the rows closer.
   final bool short;
@@ -572,7 +588,6 @@ class _OfferFigures extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final p = context.p;
     final String locale = Localizations.localeOf(context).toString();
     final FirstOfferNumbers n = numbers;
     final List<_OfferFigure> figures = [
@@ -607,45 +622,32 @@ class _OfferFigures extends StatelessWidget {
         word: false,
       ),
     ];
-    final BorderSide rule = BorderSide(color: p.line);
-    final EdgeInsets row = EdgeInsets.symmetric(vertical: short ? 7 : 11);
-    final Pill? best = n.best;
-    return Container(
+    return Column(
       key: const ValueKey('first-offer-figures'),
-      decoration: BoxDecoration(border: Border(bottom: rule)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (int i = 0; i < figures.length; i += 2)
-            Container(
-              decoration: BoxDecoration(border: Border(top: rule)),
-              padding: row,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (int i = 0; i < figures.length; i += 2)
+          Padding(
+            padding: EdgeInsets.only(top: short ? 9 : 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: _OfferFigureCell(figure: figures[i], short: short),
+                ),
+                if (i + 1 < figures.length) ...[
+                  const SizedBox(width: 16),
                   Expanded(
-                    child: _OfferFigureCell(figure: figures[i], short: short),
-                  ),
-                  if (i + 1 < figures.length) ...[
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: _OfferFigureCell(
-                        figure: figures[i + 1],
-                        short: short,
-                      ),
+                    child: _OfferFigureCell(
+                      figure: figures[i + 1],
+                      short: short,
                     ),
-                  ],
+                  ),
                 ],
-              ),
+              ],
             ),
-          if (best != null)
-            Container(
-              decoration: BoxDecoration(border: Border(top: rule)),
-              padding: row.copyWith(bottom: row.bottom + 2),
-              child: _OfferBestCard(card: best, why: n.bestWhy!, week: week),
-            ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
@@ -658,7 +660,6 @@ class _OfferFigureCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
     final _OfferFigure f = figure;
     return Column(
       key: ValueKey('first-offer-figure-${f.key}'),
@@ -672,33 +673,33 @@ class _OfferFigureCell extends StatelessWidget {
           minSize: f.word ? 16 : 18,
           wholeWords: true,
           style: AppText.display(
-            size: f.word ? (short ? 19 : 22) : (short ? 22 : 27),
-            weight: FontWeight.w500,
+            size: f.word ? (short ? 20 : 25) : (short ? 23 : 32),
+            weight: FontWeight.w600,
             height: 1.08,
             spacing: f.word ? -0.4 : -0.7,
-            color: p.ink,
+            color: Colors.white,
           ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: short ? 1 : 3),
         Text(
-          _offerCaps(context, f.label),
+          f.label,
           style: AppText.label(
-            size: 12,
-            weight: FontWeight.w700,
-            spacing: 1.6,
+            size: 14,
+            weight: FontWeight.w600,
+            spacing: 0,
             height: 1.25,
-            color: p.inkMuted,
+            color: Colors.white.withValues(alpha: .8),
           ),
         ),
         if (f.note case final String note)
           Padding(
-            padding: const EdgeInsets.only(top: 3),
+            padding: const EdgeInsets.only(top: 1),
             child: Text(
               note,
               style: AppText.body(
-                size: 12.5,
+                size: 13,
                 height: 1.3,
-                color: p.ink.withValues(alpha: 0.5),
+                color: Colors.white.withValues(alpha: .8),
               ),
             ),
           ),
@@ -723,67 +724,41 @@ class _OfferBestCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final p = context.p;
-    return Column(
+    final Color ink = card.ink;
+    return ColourPanel(
       key: const ValueKey('first-offer-best'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          _offerCaps(context, week ? l.firstWeekBest : l.firstMonthBest),
-          style: AppText.label(
-            size: 12,
-            weight: FontWeight.w700,
-            spacing: 1.6,
-            height: 1.25,
-            color: p.inkMuted,
+      colour: card.color,
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 15),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '${week ? l.firstWeekBest : l.firstMonthBest}  ·  '
+            '${l.firstOfferBestWhy(why.name)}',
+            key: const ValueKey('first-offer-best-why'),
+            style: AppText.body(
+              size: 13,
+              weight: FontWeight.w600,
+              height: 1.25,
+              color: ink.withValues(alpha: .8),
+            ),
           ),
-        ),
-        const SizedBox(height: 7),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // The card's own colour, as the week's questions stand beside
-            // theirs in Your journey.
-            ExcludeSemantics(
-              child: Container(
-                width: 3,
-                height: 36,
-                margin: const EdgeInsetsDirectional.only(end: 12, top: 2),
-                decoration: cardFace(context, card.color, radius: 2),
-              ),
+          const SizedBox(height: 5),
+          Text(
+            card.question,
+            key: const ValueKey('first-offer-best-question'),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppText.display(
+              size: 18,
+              weight: FontWeight.w600,
+              height: 1.18,
+              spacing: -.3,
+              color: ink,
             ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    card.question,
-                    key: const ValueKey('first-offer-best-question'),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.display(
-                      size: 16,
-                      weight: FontWeight.w500,
-                      height: 1.22,
-                      color: p.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    l.firstOfferBestWhy(why.name),
-                    key: const ValueKey('first-offer-best-why'),
-                    style: AppText.body(
-                      size: 12.5,
-                      height: 1.3,
-                      color: p.ink.withValues(alpha: 0.5),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ],
+          ),
+        ],
+      ),
     );
   }
 }

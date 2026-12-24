@@ -10154,4 +10154,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hardRight => 'ha risposto giusto';
+
+  @override
+  String get journeySaySure => 'La sicurezza che dichiari';
+
+  @override
+  String get journeyAreRight => 'Quanto spesso hai ragione';
 }

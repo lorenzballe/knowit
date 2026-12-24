@@ -10210,4 +10210,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get hardRight => 'acertaram';
+
+  @override
+  String get journeySaySure => 'A certeza que declaras';
+
+  @override
+  String get journeyAreRight => 'Quantas vezes acertas';
 }

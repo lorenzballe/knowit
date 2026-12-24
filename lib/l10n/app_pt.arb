@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, =1{1 livro} other{{n} livros}}",
   "hardTitle": "A maioria erra",
   "hardLine": "E você?",
-  "hardRight": "acertaram"
+  "hardRight": "acertaram",
+  "journeySaySure": "A certeza que declaras",
+  "journeyAreRight": "Quantas vezes acertas"
 }

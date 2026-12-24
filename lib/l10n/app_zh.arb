@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, other{{n} 本书}}",
   "hardTitle": "大多数人都答错",
   "hardLine": "你呢？",
-  "hardRight": "答对了"
+  "hardRight": "答对了",
+  "journeySaySure": "你说的把握",
+  "journeyAreRight": "实际答对率"
 }

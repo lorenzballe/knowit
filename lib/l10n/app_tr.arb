@@ -2335,5 +2335,7 @@
   "libraryBooks": "{n, plural, other{{n} kitap}}",
   "hardTitle": "Çoğu kişi yanılıyor",
   "hardLine": "Ya sen?",
-  "hardRight": "doğru bildi"
+  "hardRight": "doğru bildi",
+  "journeySaySure": "Ne kadar emin olduğun",
+  "journeyAreRight": "Ne sıklıkta haklı olduğun"
 }

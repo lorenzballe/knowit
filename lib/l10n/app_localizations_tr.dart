@@ -9967,4 +9967,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hardRight => 'doğru bildi';
+
+  @override
+  String get journeySaySure => 'Ne kadar emin olduğun';
+
+  @override
+  String get journeyAreRight => 'Ne sıklıkta haklı olduğun';
 }

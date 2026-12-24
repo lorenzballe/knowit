@@ -9654,4 +9654,12 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get hardRight => _words.text('hardRight') ?? _base.hardRight;
+
+  @override
+  String get journeySaySure =>
+      _words.text('journeySaySure') ?? _base.journeySaySure;
+
+  @override
+  String get journeyAreRight =>
+      _words.text('journeyAreRight') ?? _base.journeyAreRight;
 }

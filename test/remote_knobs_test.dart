@@ -31,7 +31,8 @@ import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart'
     show FirstRunLights, kFirstRunLines;
-import 'package:astuto/widgets/training.dart' show TrainingChapter;
+import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
@@ -136,6 +137,9 @@ final List<Object> _declared = [
   SkillScreen.kLineTall,
   SkillScreen.kScoreSize,
   JourneyScreen.kSubjects,
+  ScoreSun.kSize,
+  PillCard.kTitleGap,
+  TrainingChapter.kSkills,
   SkillScreen.kPageHead,
   SkillScreen.kMarkWide,
   SkillScreen.kMarkLine,

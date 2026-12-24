@@ -9636,4 +9636,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hardRight => '答对了';
+
+  @override
+  String get journeySaySure => '你说的把握';
+
+  @override
+  String get journeyAreRight => '实际答对率';
 }

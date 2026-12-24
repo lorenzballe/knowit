@@ -253,55 +253,242 @@ class _HowYouReason extends StatelessWidget {
     // reading of them, and under it how many more it takes to be measured.
     final EarlyReading? early = said == null ? app.earlyReading : null;
 
-    return _Box(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+    final StoryHeadline h = storyHeadline(app);
+    final bool surely = h.kind == StoryHeadlineKind.sure;
+    return _Stack([
+      _SurePanel(
+        sure: said?.sure,
+        right: said?.right,
+        early: early != null,
+        // What the two bars say, in words.
+        title: said != null
+            ? (said.sure.round() - said.right.round()).abs() <= 5
+                  ? l.confidenceMatchesAccuracy
+                  : said.sure > said.right
+                  ? l.overconfidentBy(said.sure.round() - said.right.round())
+                  : l.underconfidentBy(said.right.round() - said.sure.round())
+            : early != null
+            ? earlyReadingText(context, early)
+            : l.storySaidRightToGo(
+                math.max(1, kCalibrationFloor - app.calibratedAnswers),
+              ),
+        note: early != null
+            ? '${l.earlyReadingTag}  ·  '
+                  '${l.storySaidRightToGo(math.max(1, early.toGo))}'
+            : null,
+      ),
+      if (strong != null)
+        if (weak == null || weak.key == strong.key)
+          _SubjectSpot(label: l.journeyStrongest, subject: strong.key)
+        else
+          _Pair(
+            _SubjectSpot(label: l.journeyStrongest, subject: strong.key),
+            _SubjectSpot(label: l.journeyMostMissed, subject: weak.key),
+          ),
+      if (over != null || app.reactions.isNotEmpty || surely)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (surely)
+                _Line(
+                  key: const ValueKey('story-headline-sure'),
+                  icon: Icons.verified_outlined,
+                  text: l.storyHeadlineSure(h.n),
+                  note: switch (h.better) {
+                    true => l.storyBetter,
+                    false => l.storyWorse,
+                    null => null,
+                  },
+                ),
+              if (over != null)
+                _Locked(
+                  app: app,
+                  source: 'journey story overconfident',
+                  child: _Line(
+                    icon: Icons.warning_amber_rounded,
+                    text: l.storyOverconfident(subject(over.key), over.points),
+                  ),
+                ),
+              if (app.reactions.isNotEmpty)
+                _Line(
+                  icon: Icons.lightbulb_outline_rounded,
+                  text:
+                      '${l.journeyChangedMind}: ${reacted[Reaction.changed]}  ·  '
+                      '${l.journeyNewToYou}: ${reacted[Reaction.fresh]}',
+                ),
+            ],
+          ),
+        ),
+    ]);
+  }
+}
+
+/// How sure the reader says they are and how often they are right, one bar
+/// over the other so the gap between them is seen before it is read.
+class _SurePanel extends StatelessWidget {
+  const _SurePanel({
+    required this.title,
+    this.note,
+    this.sure,
+    this.right,
+    this.early = false,
+  });
+
+  final String title;
+  final String? note;
+
+  /// Out of a hundred; null until there are enough answers to say.
+  final num? sure, right;
+  final bool early;
+
+  static const Color _ground = Color(0xFF2456F5);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    Widget bar(String name, num value, Color colour) => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Text(
+                name,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w600,
+                  height: 1.25,
+                  color: Colors.white.withValues(alpha: .86),
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              _percent(context, value / 100),
+              style: AppText.display(
+                size: 26,
+                weight: FontWeight.w600,
+                height: 1,
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(9),
+          child: SizedBox(
+            height: 14,
+            child: ColoredBox(
+              color: Colors.black.withValues(alpha: .22),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: (value / 100).clamp(0.0, 1.0)),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 900),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, _) => FractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
+                  widthFactor: t,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colour,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+    final num? sure = this.sure, right = this.right;
+    return ColourPanel(
+      key: early ? const ValueKey('story-early') : null,
+      colour: _ground,
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Line(
-            key: early == null ? null : const ValueKey('story-early'),
-            icon: Icons.track_changes_rounded,
-            text: said != null
-                ? l.elided(
-                    l.storySaidRight(
-                      _percent(context, said.sure / 100),
-                      _percent(context, said.right / 100),
-                    ),
-                  )
-                : early != null
-                ? earlyReadingText(context, early)
-                : l.storySaidRightToGo(
-                    math.max(1, kCalibrationFloor - app.calibratedAnswers),
-                  ),
-            note: early == null
-                ? null
-                : '${l.earlyReadingTag}  ·  '
-                      '${l.storySaidRightToGo(math.max(1, early.toGo))}',
+          Text(
+            title,
+            style: AppText.display(
+              size: 25,
+              weight: FontWeight.w600,
+              height: 1.14,
+              spacing: -.6,
+              color: Colors.white,
+            ),
           ),
-          if (app.reactions.isNotEmpty)
-            _Line(
-              icon: Icons.lightbulb_outline_rounded,
-              text:
-                  '${l.journeyChangedMind}: ${reacted[Reaction.changed]}  ·  '
-                  '${l.journeyNewToYou}: ${reacted[Reaction.fresh]}',
-            ),
-          if (strong != null)
-            _Line(
-              icon: Icons.north_east_rounded,
-              text: weak == null || weak.key == strong.key
-                  ? '${l.journeyStrongest}: ${subject(strong.key)}'
-                  : '${l.journeyStrongest}: ${subject(strong.key)}  ·  '
-                        '${l.journeyMostMissed}: ${subject(weak.key)}',
-            ),
-          if (over != null)
-            _Locked(
-              app: app,
-              source: 'journey story overconfident',
-              child: _Line(
-                icon: Icons.warning_amber_rounded,
-                text: l.storyOverconfident(subject(over.key), over.points),
+          if (note case final String note) ...[
+            const SizedBox(height: 8),
+            Text(
+              note,
+              style: AppText.body(
+                size: 14.5,
+                weight: FontWeight.w600,
+                height: 1.35,
+                color: Colors.white.withValues(alpha: .86),
               ),
             ),
+          ],
+          if (sure != null && right != null) ...[
+            const SizedBox(height: 24),
+            bar(l.journeySaySure, sure, Colors.white),
+            const SizedBox(height: 18),
+            bar(l.journeyAreRight, right, LevelSun.disc),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// A subject named for what it is to the reader, in its own colour: the one
+/// they are strongest in, or the one they miss most.
+class _SubjectSpot extends StatelessWidget {
+  const _SubjectSpot({required this.label, required this.subject});
+
+  final String label;
+  final String subject;
+
+  @override
+  Widget build(BuildContext context) {
+    final TopicStyle t = kTopics[subject]!;
+    return ColourPanel(
+      colour: t.color,
+      light: const Alignment(-.62, -.7),
+      reach: .95,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SubjectIcon(subject: t.name, size: 32, ink: t.ink),
+          const SizedBox(height: 26),
+          Text(
+            label,
+            style: AppText.body(
+              size: 13.5,
+              weight: FontWeight.w600,
+              height: 1.2,
+              color: t.ink.withValues(alpha: .78),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            context.l10n.subjectName(subject),
+            style: AppText.display(
+              size: 21,
+              weight: FontWeight.w600,
+              height: 1.12,
+              spacing: -.4,
+              color: t.ink,
+            ),
+          ),
         ],
       ),
     );
@@ -323,7 +510,7 @@ class _Line extends StatelessWidget {
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: context.p.ink.withValues(alpha: 0.55)),
+        Icon(icon, size: 20, color: context.p.ink.withValues(alpha: 0.7)),
         const SizedBox(width: 12),
         Expanded(
           child: Column(
@@ -343,7 +530,7 @@ class _Line extends StatelessWidget {
                 Text(
                   note,
                   style: AppText.body(
-                    size: 12.5,
+                    size: 14,
                     weight: FontWeight.w500,
                     height: 1.35,
                     color: context.p.ink.withValues(alpha: 0.55),
@@ -856,8 +1043,9 @@ class _Practice extends StatelessWidget {
 
     final List<Widget> rows = [
       if (misses.isNotEmpty)
-        _PracticeRow(
+        _PracticeTile(
           key: const ValueKey('story-practice-misses'),
+          colour: const Color(0xFFF0347F),
           icon: Icons.replay_rounded,
           label: l.storyPracticeMisses(misses.length),
           onTap: () => _open(
@@ -868,8 +1056,9 @@ class _Practice extends StatelessWidget {
           ),
         ),
       if (changed.isNotEmpty)
-        _PracticeRow(
+        _PracticeTile(
           key: const ValueKey('story-practice-changed'),
+          colour: const Color(0xFF6E3AFF),
           icon: Icons.lightbulb_outline_rounded,
           label: l.storyPracticeChanged(changed.length),
           onTap: () => _open(
@@ -880,13 +1069,13 @@ class _Practice extends StatelessWidget {
           ),
         ),
       if (weak != null && fresh.isNotEmpty)
-        _PracticeRow(
+        _PracticeTile(
           key: const ValueKey('story-practice-blind'),
           icon: Icons.center_focus_strong_rounded,
           label: l.storyPracticeBlind(
             l.subjectOf(kTopics[weak.key]?.name ?? ''),
           ),
-          accent: kTopics[weak.key]?.color,
+          colour: kTopics[weak.key]?.color ?? const Color(0xFF2456F5),
           locked: !app.isPlus,
           onTap: () => requirePlus(
             context,
@@ -914,81 +1103,71 @@ class _Practice extends StatelessWidget {
         ),
       );
     }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < rows.length; i++) ...[
-          if (i > 0) const SizedBox(height: 8),
-          rows[i],
-        ],
-      ],
-    );
+    // Two side by side; an odd one out is first, the whole way across.
+    return _Stack([
+      if (rows.length.isOdd) rows.first,
+      for (var i = rows.length % 2; i < rows.length; i += 2)
+        _Pair(rows[i], rows[i + 1]),
+    ]);
   }
 }
 
-/// A deck to practise, a tap away.
-class _PracticeRow extends StatelessWidget {
-  const _PracticeRow({
+/// A deck to practise, a tap away: one full colour, its mark over its name.
+class _PracticeTile extends StatelessWidget {
+  const _PracticeTile({
     super.key,
     required this.icon,
     required this.label,
     required this.onTap,
-    this.accent,
+    required this.colour,
     this.locked = false,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
-  final Color? accent;
+  final Color colour;
   final bool locked;
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = context.p.ink;
+    final Color ink = inkOn(colour);
     return Semantics(
       button: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: _Box(
-          padding: const EdgeInsets.fromLTRB(16, 15, 14, 15),
-          child: Row(
-            children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  color: (accent ?? ink).withValues(
-                    alpha: accent == null ? 0.08 : 1,
-                  ),
-                  shape: BoxShape.circle,
+        child: ColourPanel(
+          colour: colour,
+          light: const Alignment(-.62, -.7),
+          reach: .95,
+          padding: const EdgeInsets.all(18),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 142),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Icon(icon, size: 34, color: ink),
+                    if (locked) Icon(Icons.lock_rounded, size: 18, color: ink),
+                  ],
                 ),
-                child: Icon(
-                  icon,
-                  size: 19,
-                  color: accent == null ? ink : inkOn(accent!),
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(
+                const SizedBox(height: 26),
+                Text(
                   label,
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    height: 1.3,
+                  style: AppText.display(
+                    size: 20,
+                    weight: FontWeight.w600,
+                    height: 1.14,
+                    spacing: -.4,
                     color: ink,
                   ),
                 ),
-              ),
-              PlusLock(locked: locked),
-              const SizedBox(width: 6),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: ink.withValues(alpha: 0.4),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -1038,14 +1217,7 @@ class _YourStory extends StatelessWidget {
       key: const ValueKey('journey-story'),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (routeContext) => PathScreen(
-              app: app,
-              onBack: () => Navigator.of(routeContext).pop(),
-            ),
-          ),
-        ),
+        onTap: () => LevelsScreen.open(context, app),
         child: _storyBox(context, steps, ink),
       ),
     );

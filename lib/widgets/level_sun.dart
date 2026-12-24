@@ -12,6 +12,7 @@ class LevelSun extends StatelessWidget {
     required this.reached,
     this.newest = 1,
     this.light = 1,
+    this.ground = Colors.black,
     this.child,
   });
 
@@ -23,6 +24,9 @@ class LevelSun extends StatelessWidget {
 
   /// How far the light it throws as it lands has gone, 0 to 1.
   final double light;
+
+  /// What the page is, for the rings still to come to sink into.
+  final Color ground;
 
   /// What stands on the disc.
   final Widget? child;
@@ -49,7 +53,7 @@ class LevelSun extends StatelessWidget {
   Widget build(BuildContext context) => AspectRatio(
     aspectRatio: 1,
     child: CustomPaint(
-      painter: _SunPainter(reached, newest, light),
+      painter: _SunPainter(reached, newest, light, ground),
       child: child == null
           ? null
           : FractionallySizedBox(
@@ -62,10 +66,11 @@ class LevelSun extends StatelessWidget {
 }
 
 class _SunPainter extends CustomPainter {
-  const _SunPainter(this.reached, this.newest, this.light);
+  const _SunPainter(this.reached, this.newest, this.light, this.ground);
 
   final int reached;
   final double newest, light;
+  final Color ground;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -79,7 +84,7 @@ class _SunPainter extends CustomPainter {
       canvas.drawCircle(
         c,
         radius(i),
-        Paint()..color = Color.lerp(hue, Colors.black, i.isEven ? .87 : .84)!,
+        Paint()..color = Color.lerp(hue, ground, i.isEven ? .87 : .84)!,
       );
     }
     // The light thrown as the new ring lands: a ring that widens and goes.
@@ -106,5 +111,8 @@ class _SunPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SunPainter old) =>
-      old.reached != reached || old.newest != newest || old.light != light;
+      old.ground != ground ||
+      old.reached != reached ||
+      old.newest != newest ||
+      old.light != light;
 }

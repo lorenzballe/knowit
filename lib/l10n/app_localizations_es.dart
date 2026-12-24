@@ -10157,4 +10157,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hardRight => 'acertó';
+
+  @override
+  String get journeySaySure => 'La seguridad que declaras';
+
+  @override
+  String get journeyAreRight => 'Las veces que aciertas';
 }

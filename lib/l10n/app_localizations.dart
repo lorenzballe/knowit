@@ -14126,6 +14126,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'got it right'**
   String get hardRight;
+
+  /// Your journey: over a bar with how sure the reader said they were, on average, as a percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'How sure you say you are'**
+  String get journeySaySure;
+
+  /// Your journey: under journeySaySure, over a bar with how often those answers were right.
+  ///
+  /// In en, this message translates to:
+  /// **'How often you are right'**
+  String get journeyAreRight;
 }
 
 class _AppLocalizationsDelegate

@@ -22,8 +22,7 @@ import '../data/learn_reading.dart' show SkillTally, skillTallies;
 import '../data/skill_scores.dart';
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
-import '../screens/skills_hub_screen.dart'
-    show SkillScreen, skillGround;
+import '../screens/skills_hub_screen.dart' show SkillScreen, skillGround;
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -31,7 +30,10 @@ import '../theme.dart';
 import 'card_edge.dart' show cardLift;
 import 'count_since.dart';
 import 'fit_text.dart';
-import 'level_up.dart' show LevelLine;
+import '../data/levels.dart' show LevelMemory, LevelStanding, ScoreLevel;
+import '../screens/levels_screen.dart' show LevelsScreen;
+import 'level_sun.dart';
+import 'level_up.dart' show levelStandingOf;
 import 'skill_score.dart';
 import 'skills_sheet.dart' show SkillsReading, showSkillsSheet;
 import 'ui.dart' show Eyebrow;
@@ -73,24 +75,6 @@ class SkillBadge extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The faint panel the training sits on, as the journey's tiles.
-class _Panel extends StatelessWidget {
-  const _Panel({required this.child, this.padding = const EdgeInsets.all(16)});
-
-  final Widget child;
-  final EdgeInsets padding;
-
-  @override
-  Widget build(BuildContext context) => Container(
-    padding: padding,
-    decoration: BoxDecoration(
-      color: context.p.ink.withValues(alpha: 0.06),
-      borderRadius: BorderRadius.circular(22),
-    ),
-    child: child,
-  );
 }
 
 /// The colour a skill's line is drawn in: its own, a shade darker on paper.
@@ -205,113 +189,6 @@ class _SkillRow extends StatelessWidget {
   }
 }
 
-/// A skill not picked, in the zone below: its badge, its name and its
-/// score, two to a row where every name keeps its words whole ([fitsIn]).
-class _SkillCell extends StatelessWidget {
-  const _SkillCell({required this.skill, required this.score});
-
-  final Skill skill;
-  final SkillScore score;
-
-  static const double _badge = 22;
-
-  /// The smallest the name is set, to keep a long word whole.
-  static const double _nameLeast = 10.5;
-
-  static TextStyle _name(Palette p) => AppText.body(
-    size: 12.5,
-    weight: FontWeight.w600,
-    height: 1.15,
-    color: p.ink,
-  );
-
-  static TextStyle _number(Palette p) => _figures(
-    AppText.body(
-      size: 12.5,
-      weight: FontWeight.w700,
-      color: p.ink.withValues(alpha: 0.55),
-    ),
-  );
-
-  /// Whether the cell keeps every word of its name whole in [width]: what
-  /// its badge, its gaps and its score take, the score's room kept for a
-  /// mark as long as the score under it, and what is left for the name's
-  /// widest word at the smallest size the name is set.
-  static bool fitsIn(
-    BuildContext context,
-    Skill skill,
-    SkillScore score,
-    double width,
-  ) {
-    final p = context.p;
-    final TextStyle ground = DefaultTextStyle.of(context).style;
-    final TextScaler scaler = MediaQuery.textScalerOf(context);
-    final TextDirection direction = Directionality.of(context);
-    double widthOf(String text, TextStyle style) {
-      final painter = TextPainter(
-        text: TextSpan(text: text, style: ground.merge(style)),
-        maxLines: 1,
-        textDirection: direction,
-        textScaler: scaler,
-      )..layout();
-      final double w = painter.width;
-      painter.dispose();
-      return w;
-    }
-
-    final String number = scoreNumber(context, score.now);
-    final double figures = math.max(
-      widthOf(number, _number(p)),
-      widthOf('+$number', SinceMark.styleIn(p.ink)),
-    );
-    return FitText.wordsFit(
-      context.l10n.skillName(skill.name),
-      ground.merge(_name(p).copyWith(fontSize: _nameLeast)),
-      scaler,
-      direction,
-      width - _badge - 8 - 6 - figures,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    return Row(
-      key: ValueKey('training-other-${skill.name}'),
-      children: [
-        SkillBadge(skill: skill, size: _badge),
-        const SizedBox(width: 8),
-        // Beside a score of three figures a name has little more than
-        // eighty points on a small phone, less than some of its words need
-        // ("wetenschapper"): set a size or two down until each word is
-        // whole, rather than cut or broken in the middle.
-        Expanded(
-          child: FitText(
-            context.l10n.skillName(skill.name),
-            maxLines: 2,
-            minSize: _nameLeast,
-            wholeWords: true,
-            style: _name(p),
-          ),
-        ),
-        const SizedBox(width: 6),
-        _counted(
-          'skill.${skill.name}',
-          score,
-          (context, number, mark) => Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(number, style: _number(p)),
-              ?mark,
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
 /// The first chapter of Your journey: the reader's Astute score, every
 /// answer's, set large, with its week and its month; under it, tight, each
 /// skill they picked with its own; the others in a zone of their own below,
@@ -340,6 +217,16 @@ class TrainingChapter extends StatelessWidget {
   static const RemoteFlag kReading = RemoteFlag(
     'skills.reading',
     fallback: false,
+  );
+
+  /// How many skills stand under the score at least: the reader's own, and
+  /// after them the ones they score highest in, up to this many. The rest
+  /// are behind See all.
+  static const RemoteNumber kSkills = RemoteNumber(
+    'journey.skills',
+    fallback: 3,
+    min: 1,
+    max: 12,
   );
 
   /// Whether the skills follow the score: false for the looks of What to
@@ -381,40 +268,24 @@ class TrainingChapter extends StatelessWidget {
     final List<Skill> others = [
       for (final Skill s in Skill.values)
         if (!picked.contains(s)) s,
+    ]..sort((a, b) => book.of(b).now.compareTo(book.of(a).now));
+    // The one number is every reader's, skills picked or not: the sun of the
+    // level it has reached, and how far the next one is.
+    final Widget score = ScoreSun(app: app, score: book.overall, label: label);
+    if (!skills) return score;
+    final List<Skill> shown = [
+      ...picked,
+      ...others.take(math.max(0, kSkills.value - picked.length)),
     ];
-    // The one number is every reader's, skills picked or not, and its line
-    // over the month; under it, the level it has reached and how far the
-    // next one is, on the panel's own ground (lib/widgets/level_up.dart).
-    final List<Widget> score = [
-      _Overall(score: book.overall, label: label),
-      if (book.overall.answers > 0) ...[
-        const SizedBox(height: 12),
-        ScoreSpark(values: book.overall.days, colour: p.ink, height: 40),
-      ],
-      const SizedBox(height: 16),
-      LevelLine(app: app, framed: false),
-    ];
-    if (!skills) {
-      return _Panel(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: score,
-        ),
-      );
-    }
     // The one number first; then the reader's own (picked in the first run,
     // changed with Edit at the chapter's head), each a box that opens its
     // record.
     final Widget top = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _Panel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: score,
-          ),
-        ),
-        for (final Skill s in picked) ...[
+        score,
+        const SizedBox(height: 18),
+        for (final Skill s in shown) ...[
           const SizedBox(height: 8),
           GestureDetector(
             key: ValueKey('training-skill-${s.name}'),
@@ -442,80 +313,31 @@ class TrainingChapter extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         top,
-        if (others.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () => openSkills(context, app, from: 'journey others'),
-            child: _Panel(
-              padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          _caps(context, l.trainingOthers),
-                          style: AppText.body(
-                            size: 12,
-                            weight: FontWeight.w700,
-                            spacing: 1.3,
-                            color: p.ink.withValues(alpha: 0.45),
-                          ),
-                        ),
-                      ),
-                      Icon(
-                        Icons.chevron_right_rounded,
-                        size: 20,
-                        color: p.ink.withValues(alpha: 0.6),
-                      ),
-                    ],
+        if (shown.length < Skill.values.length)
+          Semantics(
+            button: true,
+            child: GestureDetector(
+              key: const ValueKey('training-all'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => openSkills(context, app, from: 'journey others'),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 0),
+                child: Text(
+                  l.learnSeeAll,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(
+                    size: 15,
+                    weight: FontWeight.w600,
+                    color: p.ink,
                   ),
-                  const SizedBox(height: 12),
-                  LayoutBuilder(
-                    builder: (context, box) {
-                      const double gap = 14;
-                      // Two to a row; one where a column would be too
-                      // narrow for a name and its score: in German or
-                      // Russian on a small phone, where a word of a name
-                      // would not stay whole beside a score of three
-                      // figures.
-                      final double half = (box.maxWidth - gap) / 2;
-                      final bool two = others.every(
-                        (s) => _SkillCell.fitsIn(context, s, book.of(s), half),
-                      );
-                      final double width = two ? half : box.maxWidth;
-                      return Wrap(
-                        spacing: gap,
-                        runSpacing: 10,
-                        children: [
-                          for (final Skill s in others)
-                            SizedBox(
-                              width: width,
-                              child: GestureDetector(
-                                behavior: HitTestBehavior.opaque,
-                                onTap: () => SkillScreen.open(
-                                  context,
-                                  app,
-                                  s,
-                                  from: 'journey others',
-                                ),
-                                child: _SkillCell(skill: s, score: book.of(s)),
-                              ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
-                ],
+                ),
               ),
             ),
           ),
-        ],
         // Under the scores, in the owner's mix, the reading of the answers:
         // where the reader sees clearly, and their blind spot.
-        if (kReading.on(app.remoteHere) && DebugLooks.learnPicked == LearnLook.mix) ...[
+        if (kReading.on(app.remoteHere) &&
+            DebugLooks.learnPicked == LearnLook.mix) ...[
           const SizedBox(height: 8),
           SkillsReading(
             best: ranked.isEmpty ? null : ranked.first,
@@ -528,85 +350,162 @@ class TrainingChapter extends StatelessWidget {
   }
 }
 
-/// The Astute score at the head of Your training: its name, the number
-/// large, the mark of how far it went since the reader last looked at its
-/// shoulder, and how far it moved this week.
-class _Overall extends StatelessWidget {
-  const _Overall({required this.score, this.label = true});
+/// The Astute score at the head of Your training: the sun of the level the
+/// reader is on, one ring for every level reached, their number on its disc;
+/// under it the level's name, how far the next one is, and how the week
+/// went. A tap opens every level (lib/screens/levels_screen.dart).
+class ScoreSun extends StatefulWidget {
+  const ScoreSun({
+    super.key,
+    required this.app,
+    required this.score,
+    this.label = true,
+  });
 
+  final AppState app;
   final SkillScore score;
 
-  /// Whether its name stands over it.
+  /// Whether the number carries its name under it on the disc.
   final bool label;
+
+  /// How wide the sun stands, in points.
+  static const RemoteNumber kSize = RemoteNumber(
+    'journey.sun',
+    fallback: 286,
+    min: 180,
+    max: 350,
+  );
+
+  @override
+  State<ScoreSun> createState() => _ScoreSunState();
+}
+
+class _ScoreSunState extends State<ScoreSun> {
+  /// The highest level told, once read: until then, the score's own.
+  int? _told;
+
+  @override
+  void initState() {
+    super.initState();
+    LevelMemory.read().then((int? told) {
+      if (mounted && told != _told) setState(() => _told = told);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
-    return Column(
-      key: const ValueKey('training-score'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (label) ...[
-          Text(
-            _caps(context, context.l10n.scoreTitle),
-            style: AppText.body(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 1.3,
-              color: p.ink.withValues(alpha: 0.45),
-            ),
-          ),
-          const SizedBox(height: 6),
-        ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            _counted(
-              'score',
-              score,
-              (context, number, mark) => Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    number,
-                    style: _figures(
-                      AppText.display(
-                        size: 44,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        spacing: -1,
-                        color: p.ink,
-                      ),
+    final l = context.l10n;
+    final LevelStanding s = levelStandingOf(widget.app, _told);
+    final ScoreLevel? next = s.next;
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const ValueKey('training-score'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => LevelsScreen.open(context, widget.app),
+        child: _counted(
+          'score',
+          widget.score,
+          (context, number, mark) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: SizedBox.square(
+                  dimension: kSunSize(context),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(begin: still ? 1 : 0, end: 1),
+                    duration: still
+                        ? Duration.zero
+                        : const Duration(milliseconds: 900),
+                    curve: Curves.easeOutBack,
+                    builder: (context, t, child) => LevelSun(
+                      reached: s.reached,
+                      newest: t,
+                      ground: p.surface,
+                      child: child,
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          number,
+                          style: _figures(
+                            AppText.display(
+                              size: 50,
+                              weight: FontWeight.w600,
+                              height: 1,
+                              spacing: -1.4,
+                              color: LevelSun.ink,
+                            ),
+                          ),
+                        ),
+                        if (widget.label)
+                          Text(
+                            l.scoreTitle,
+                            style: AppText.body(
+                              size: 13,
+                              weight: FontWeight.w700,
+                              color: LevelSun.ink,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                  if (mark != null)
-                    Padding(
-                      padding: const EdgeInsets.only(left: 4, top: 1),
-                      child: mark,
-                    ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              FitText(
+                l.scoreLevel(s.level.id),
+                key: const ValueKey('level-line'),
+                maxLines: 1,
+                minSize: 24,
+                textAlign: TextAlign.center,
+                style: AppText.display(
+                  size: 40,
+                  weight: FontWeight.w600,
+                  height: 1.15,
+                  spacing: -1,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                next == null
+                    ? l.levelTop
+                    : s.answersShort > 0
+                    ? l.levelAnswersTo(s.answersShort, l.scoreLevel(next.id))
+                    : l.levelPointsTo(s.pointsShort!, l.scoreLevel(next.id)),
+                textAlign: TextAlign.center,
+                style: AppText.body(
+                  size: 16,
+                  weight: FontWeight.w500,
+                  height: 1.35,
+                  color: p.ink.withValues(alpha: .66),
+                ),
+              ),
+              const SizedBox(height: 3),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Flexible(child: ScoreWeek(score: widget.score, size: 14)),
+                  if (mark != null) ...[const SizedBox(width: 8), mark],
                 ],
               ),
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 4),
-                child: ScoreWeek(score: score, size: 13),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ],
+      ),
     );
   }
-}
 
-/// Capitals, with Turkish's dotted capital I.
-String _caps(BuildContext context, String text) =>
-    Localizations.localeOf(context).languageCode == 'tr'
-    ? text.replaceAll('i', 'İ').toUpperCase()
-    : text.toUpperCase();
+  /// The sun, never wider than the page.
+  static double kSunSize(BuildContext context) => math.min(
+    ScoreSun.kSize.value.toDouble(),
+    MediaQuery.sizeOf(context).width - 40,
+  );
+}
 
 /// The profile's training: under the subjects, which are coloured pills, not
 /// a second wall of pills but the skills picked, at most three, each with its

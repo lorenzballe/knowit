@@ -33,11 +33,13 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../data/news_paper.dart';
+import '../../data/topics.dart' show inkOn;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
 import '../../courses/mini_dock.dart' show voiceDockRoom;
 import '../../utils/share_text.dart';
+import '../colour_panel.dart';
 import '../press_scale.dart';
 import '../quick_return.dart';
 import '../segmented.dart';
@@ -377,7 +379,7 @@ class _StoryState extends State<_Story> {
           _Timeline(steps: s.context, color: desk.mark(context)),
         ],
         const _Gap(),
-        _Keep(move: pill.barMove, ask: pill.ask),
+        _Keep(move: pill.barMove, ask: pill.ask, colour: desk.color),
         if (s.sources.isNotEmpty) ...[
           const _Gap(),
           Row(
@@ -969,7 +971,14 @@ class _Then extends StatelessWidget {
 
 /// What to keep, and a question to ask yourself: how the cards end.
 class _Keep extends StatelessWidget {
-  const _Keep({required this.move, required this.ask});
+  const _Keep({
+    required this.move,
+    required this.ask,
+    required this.colour,
+  });
+
+  /// The desk's.
+  final Color colour;
 
   final String move;
   final String ask;
@@ -977,40 +986,45 @@ class _Keep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 20),
-      decoration: BoxDecoration(
-        color: p.surfaceRaised,
-        borderRadius: BorderRadius.circular(20),
+    final Color ink = inkOn(colour);
+    Widget label(String text) => Text(
+      text,
+      style: AppText.label(
+        size: 12.5,
+        weight: FontWeight.w700,
+        spacing: 1.4,
+        color: ink.withValues(alpha: .72),
       ),
+    );
+    return ColourPanel(
+      colour: colour,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Label(l.barMoveCaps),
+          label(l.barMoveCaps),
           const SizedBox(height: 10),
           Text(
             move,
             style: AppText.display(
-              size: 20,
-              weight: FontWeight.w500,
-              height: 1.3,
-              spacing: -0.2,
-              color: p.ink,
+              size: 25,
+              weight: FontWeight.w600,
+              height: 1.16,
+              spacing: -0.5,
+              color: ink,
             ),
           ),
           if (ask.isNotEmpty) ...[
-            const SizedBox(height: 18),
-            Container(height: 1, color: p.line),
-            const SizedBox(height: 16),
-            _Label(l.askYourselfCaps),
+            const SizedBox(height: 26),
+            label(l.askYourselfCaps),
             const SizedBox(height: 8),
             Text(
               ask,
               style: AppText.body(
-                size: 15.5,
-                height: 1.45,
-                color: p.ink.withValues(alpha: 0.8),
+                size: 16.5,
+                weight: FontWeight.w500,
+                height: 1.4,
+                color: ink,
               ),
             ),
           ],

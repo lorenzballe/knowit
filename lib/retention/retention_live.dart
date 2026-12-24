@@ -22,6 +22,7 @@ import '../screens/paywall_screen.dart' show trialOfferDue;
 import '../state/app_state.dart';
 import '../state/first_offers.dart' show firstOfferDue;
 import '../state/gift.dart' show lateGiftDue;
+import '../widgets/colour_panel.dart';
 import '../widgets/consent_card.dart' show ConsentCard;
 import '../widgets/first_day.dart' show isFirstDayDone;
 import '../theme.dart';
@@ -941,54 +942,101 @@ class WeekGoalPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = context.p;
+    final l = context.l10n;
     final WeekGoal w = app.weekGoal;
-    return Container(
+    const Color ground = Color(0xFF5A22E0);
+    final DateFormat narrow = DateFormat.E(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    // Seven small suns: the days kept shine, a day off is a cold one, the
+    // rest are still to rise.
+    Widget day(int i) {
+      final WeekDay d = w.days[i];
+      final bool done = d == WeekDay.done, today = d == WeekDay.today;
+      return Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: Container(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: done
+                    ? const Color(0xFFFFE07A)
+                    : d == WeekDay.jolly
+                    ? const Color(0xFFBFE4FF)
+                    : Colors.black.withValues(alpha: .24),
+                border: today
+                    ? Border.all(color: const Color(0xFFFFE07A), width: 2.5)
+                    : null,
+              ),
+              child: done || d == WeekDay.jolly
+                  ? Icon(
+                      done ? Icons.check_rounded : Icons.ac_unit_rounded,
+                      size: 21,
+                      color: const Color(0xFF2B0B70),
+                    )
+                  : null,
+            ),
+          ),
+          const SizedBox(height: 7),
+          Text(
+            _cap(narrow.format(w.start.add(Duration(days: i))))
+                .characters
+                .first,
+            style: AppText.body(
+              size: 13,
+              weight: today ? FontWeight.w800 : FontWeight.w600,
+              color: Colors.white.withValues(alpha: today ? 1 : .74),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return ColourPanel(
       key: const ValueKey('journey-week-goal'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
-      decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
-      ),
+      colour: ground,
+      padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Text(
+            _weekLine(context, w),
+            style: AppText.display(
+              size: 28,
+              weight: FontWeight.w600,
+              height: 1.1,
+              spacing: -.7,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 22),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _weekLine(context, w),
-                      style: AppText.display(
-                        size: 24,
-                        height: 1.1,
-                        spacing: -0.6,
-                        color: p.ink,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              fitRing(
-                64,
-                (w.count / w.goal).clamp(0.0, 1.0),
-                [p.ink, p.ink],
-                8,
-                p.line,
-                child: Text(
-                  '${w.count}/${w.goal}',
-                  style: AppText.display(size: 17, color: p.ink),
-                ),
-              ),
+              for (int i = 0; i < 7; i++) ...[
+                if (i > 0) const SizedBox(width: 7),
+                Expanded(child: day(i)),
+              ],
             ],
           ),
           const SizedBox(height: 18),
-          WeekCells(week: w, height: 40),
-          const SizedBox(height: 16),
-          _jollyLine(context, w),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: l.weekGoalJollies(w.jollies),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                TextSpan(text: l.weekGoalJollyHow),
+              ],
+            ),
+            style: AppText.body(
+              size: 14.5,
+              height: 1.4,
+              color: Colors.white.withValues(alpha: .84),
+            ),
+          ),
         ],
       ),
     );
@@ -1020,12 +1068,8 @@ class _SubjectLevelRowsState extends State<SubjectLevelRows> {
     final List<SubjectLevel> levels = _all || widget.first == null
         ? every
         : every.take(widget.first!).toList();
-    return Container(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
-      decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(22),
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Column(
         children: [
           for (int i = 0; i < levels.length; i++) ...[

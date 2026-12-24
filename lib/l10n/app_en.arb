@@ -10275,5 +10275,9 @@
   "hardLine": "Do you?",
   "@hardLine": {"description": "Under hardTitle: a dare to the reader."},
   "hardRight": "got it right",
-  "@hardRight": {"description": "On a card of that shelf, right under a large percentage ('18%'): the share of readers who had it right."}
+  "@hardRight": {"description": "On a card of that shelf, right under a large percentage ('18%'): the share of readers who had it right."},
+  "journeySaySure": "How sure you say you are",
+  "@journeySaySure": {"description": "Your journey: over a bar with how sure the reader said they were, on average, as a percentage."},
+  "journeyAreRight": "How often you are right",
+  "@journeyAreRight": {"description": "Your journey: under journeySaySure, over a bar with how often those answers were right."}
 }

@@ -10096,4 +10096,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hardRight => 'got it right';
+
+  @override
+  String get journeySaySure => 'How sure you say you are';
+
+  @override
+  String get journeyAreRight => 'How often you are right';
 }

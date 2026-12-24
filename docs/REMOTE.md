@@ -343,7 +343,10 @@ The knobs this build reads:
 | `skills.rowLook` | number | 2 | 0 to 2 | how a skill's card is drawn in Explore's row: 0 full colour, 1 a deep shade of it, 2 the page's own panel | `SkillsRowBlock.kLook` (lib/explore/blocks/core/skills_row_block.dart) |
 | `skills.lineTall` | number | 176 | 0 to 240 | how tall the month's line is under the score of a skill; 0 takes it away | `SkillScreen.kLineTall` (lib/screens/skills_hub_screen.dart) |
 | `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
-| `journey.subjects` | number | 5 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |
+| `journey.subjects` | number | 3 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |
+| `cards.titleGap` | number | 14 | 0 to 40 | the air between the subject's name and the question on a card's front, in points | `PillCard.kTitleGap` (lib/widgets/pill_card.dart) |
+| `journey.sun` | number | 286 | 180 to 350 | how wide the sun of the level stands at the head of Your journey, in points | `ScoreSun.kSize` (lib/widgets/training.dart) |
+| `journey.skills` | number | 3 | 1 to 12 | how many skills stand under it at least: the reader's own, then the ones they score highest in; the rest behind See all | `TrainingChapter.kSkills` (lib/widgets/training.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |
 | `list.tileTall` | number | 184 | 150 to 280 | how tall two cards side by side are on a See all of cards; a longer question grows its pair | `PillListScreen.kTall` (lib/screens/pill_list_screen.dart) |
 | `skills.atCards` | number | 2 | 0 to 9 | where the cards stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCards` (lib/screens/skills_hub_screen.dart) |

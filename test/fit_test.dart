@@ -18,6 +18,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/archive_screen.dart';
 import 'package:astuto/screens/comeback_screen.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
@@ -26,15 +27,14 @@ import 'package:astuto/screens/genres_screen.dart';
 import 'package:astuto/screens/how_screen.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
+import 'package:astuto/screens/levels_screen.dart';
 import 'package:astuto/screens/loves_screen.dart';
-import 'package:astuto/screens/path_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/pill_detail_screen.dart';
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/saved_screen.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/screens/topics_screen.dart';
-import 'package:astuto/screens/week_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart' show IntroLook;
 import 'package:astuto/sync/account.dart';
@@ -240,8 +240,7 @@ void main() {
       final screens = <String, Widget>{
         'journey': JourneyScreen(app: app, onBack: () {}),
         'journey-measured': JourneyScreen(app: measured, onBack: () {}),
-        'path': PathScreen(app: app, onBack: () {}),
-        'week': WeekScreen(app: app, onBack: () {}),
+        'levels': LevelsScreen(app: app),
         'paywall': PaywallScreen(app: app, source: 'audit'),
         'profile': ProfileScreen(
           app: app,
@@ -399,9 +398,27 @@ void main() {
     final Finder cells = find.byWidgetPredicate(
       (w) =>
           w.key is ValueKey<String> &&
-          (w.key! as ValueKey<String>).value.startsWith('training-other-'),
+          (w.key! as ValueKey<String>).value.startsWith('training-row-'),
       skipOffstage: false,
     );
+
+    // Every skill on the page, not only the few that stand there as built.
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'fit-skills',
+          'app': {
+            'flags': <String, Object?>{},
+            'tunables': {'journey.skills': 12},
+          },
+          'strings': <String, Object?>{},
+          'explore': null,
+          'looks': null,
+        }),
+      ),
+    );
+    addTearDown(Remote.reset);
 
     final findings = <String>[];
     var widest = 0;
@@ -410,17 +427,22 @@ void main() {
         host(locale, JourneyScreen(app: app, onBack: () {})),
       );
       await settle(tester);
-      expect(cells, findsWidgets, reason: '[$locale] no skills below');
+      expect(
+        cells,
+        findsNWidgets(Skill.values.length),
+        reason: '[$locale] not every skill',
+      );
       for (final Element cell in cells.evaluate()) {
-        final RenderParagraph name = tester.renderObject<RenderParagraph>(
-          find
-              .descendant(
-                of: find.byWidget(cell.widget),
-                matching: find.byType(RichText),
-                skipOffstage: false,
-              )
-              .first,
-        );
+        // The name: the first text longer than a mark drawn from a font.
+        final RenderParagraph name = find
+            .descendant(
+              of: find.byWidget(cell.widget),
+              matching: find.byType(RichText),
+              skipOffstage: false,
+            )
+            .evaluate()
+            .map((e) => e.renderObject! as RenderParagraph)
+            .firstWhere((r) => r.text.toPlainText().runes.length > 1);
         final String said = name.text.toPlainText();
         if (name.didExceedMaxLines) findings.add('[$locale] "$said": cut');
         for (final String word in said.split(RegExp(r'\s+'))) {
