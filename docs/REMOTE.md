@@ -281,16 +281,16 @@ The knobs this build reads:
 | `done.wordsAnswer` | number | 130 | 120 to 170 | the size of the answer on the back of a finished day's card in words, in tenths of a point on a card 324 across | `lib/screens/today_done_view.dart` |
 | `goals.free` | number | 1 | 0 to 20 | how many paths with a goal a reader on the free plan goes through whole, the first ones they begin; of any other they answer the questions before | `kGoalsFree` (lib/goals/goals.dart) |
 | `goals.later` | number | 7 | 1 to 60 | how many days after a course is proven it asks once more | `kGoalsLater` (lib/goals/goals.dart) |
-| `goals.tall` | number | 204 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
-| `goals.wide` | number | 86 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
-| `goals.object` | number | 46 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `goals.spine` | number | 11 | 0 to 24 | how wide a course's spine is, in points; 0 takes the book away and leaves a plain box | `kCourseSpine` (lib/courses/course_box.dart) |
+| `goals.head` | number | 412 | 280 to 520 | how tall the coloured head of a course's page is, status bar included, in points | `kCourseHead` (lib/courses/course_page.dart) |
+| `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
+| `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
+| `goals.object` | number | 48 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
 | `pages.daysAhead` | number | 3 | 0 to 7 | how many days after today have their cards' drawings put on the phone before they come | `AppState.pagesDaysAhead` (lib/state/app_state.dart) |
 | `skills.shelfWhole` | number | 0 | 0 to 1 | 0: a skill's shelf in Explore is its cards alone; 1: its books and courses under them too | `kSkillShelfWhole` (lib/explore/blocks/core/learn_for_block.dart) |
-| `path.look` | number | 2 | 1 to 2 | a course's page: 1, its cards as a list of rows; 2, as stations along a winding trail | `CardPathScreen.kLook` (lib/screens/card_path_screen.dart) |
-| `path.step` | number | 104 | 84 to 140 | the room a station takes on a course's trail, in points | `CardPathScreen.kStep` (lib/screens/card_path_screen.dart) |
 | `done.sideBand` | number | 4 | 0 to 30 | on a risen card of the finished day, the widest band of empty ground (points) the tall picture may leave either side of itself; past it the card shows the picture that fills it from side to side, with the spare room at its foot. 0: always the full-width picture; 30: the tall picture as before | `lib/screens/today_done_view.dart` |
 | `done.riseMs` | number | 260 | 0 to 1200 | how long the finished day's card takes to rise once the first heart lands, in milliseconds (0: at once) | `lib/screens/today_done_view.dart` |
 | `done.tallMost` | number | 125 | 100 to 125 | retired, builds before `done.cardTall`: how tall a finished day's card may stand over the shape its picture was taken at, in hundredths: 100, every card is filled by its picture and "tap to flip" is level with save and share on all of them; 125, a quarter taller where the phone has room, with empty ground under a drawn card's picture | builds before `TodayDoneView.kTallMost` (lib/screens/today_done_view.dart) |

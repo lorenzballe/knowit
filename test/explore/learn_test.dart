@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/courses/course_box.dart' show CourseBox;
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/theme_course.dart';
 import 'package:astuto/data/pill_bank.dart';
@@ -49,7 +50,9 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.text('Learn'), findsOneWidget);
     expect(find.byKey(const ValueKey('learn-shelf')), findsOneWidget);
-    expect(find.text('10 cards'), findsWidgets);
+    expect(find.byType(CourseBox), findsWidgets);
+    // A course is more than its cards: its cover never counts them.
+    expect(find.text('10 cards'), findsNothing);
     expect(
       find.byWidgetPredicate(
         (w) =>

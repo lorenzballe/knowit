@@ -20,9 +20,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
-import '../../../courses/course_box.dart' show SubjectObject;
-import '../../../courses/cover.dart' show ShelfCover;
-import '../../../courses/theme_course.dart' show miniCourseCover;
+import '../../../courses/course_box.dart' show CourseMini, SubjectObject;
 import '../../../data/genre_names.dart';
 import '../../../data/genres.dart';
 import '../../../data/pill_bank.dart';
@@ -405,25 +403,27 @@ class StartedTile extends StatelessWidget {
             child: Row(
               children: [
                 if (goal != null)
-                  Container(
-                    width: 48,
-                    height: 60,
-                    padding: const EdgeInsets.all(7),
-                    decoration: BoxDecoration(
-                      color: goal.color,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: goal.art == null
+                  CourseMini(
+                    color: goal.color,
+                    seed: goal.id,
+                    object: goal.art == null
                         ? SubjectObject(
                             subject: kTopics[goal.topicKey]!.name,
-                            ink: goal.ink,
+                            ink: Colors.white,
                           )
-                        : GoalPicture(goal: goal),
+                        : GoalPicture(goal: goal, printed: true),
                   )
                 else if (book != null)
                   BookCover(book: book, width: 40)
                 else
-                  ShelfCover(spec: miniCourseCover(context, path!), width: 40),
+                  CourseMini(
+                    color: kTopics[path!.topicKey]!.color,
+                    seed: courseSeed(path),
+                    object: SubjectObject(
+                      subject: kTopics[path.topicKey]!.name,
+                      ink: Colors.white,
+                    ),
+                  ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

@@ -1960,10 +1960,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n мини-курса · по десять карточек',
-      many: '$n мини-курсов · по десять карточек',
-      few: '$n мини-курса · по десять карточек',
-      one: '$n мини-курс · по десять карточек',
+      other: '$n курса · по десять карточек',
+      many: '$n курсов · по десять карточек',
+      few: '$n курса · по десять карточек',
+      one: '$n курс · по десять карточек',
     );
     return '$_temp0';
   }
@@ -1975,7 +1975,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get areaMoreCards => 'Ещё карточки на эту тему';
 
   @override
-  String get pathKicker => 'Мини-курс';
+  String get pathKicker => 'Курс';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -2001,7 +2001,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pathFreeTag => 'Бесплатно';
 
   @override
-  String get pathStart => 'Начать мини-курс';
+  String get pathStart => 'Начать курс';
 
   @override
   String pathContinueAt(int n) {
@@ -2037,11 +2037,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Заметок пока нет. Открой сохранённую карточку и запиши, что хочешь запомнить.';
 
   @override
-  String get pathUnlock => 'Открыть все мини-курсы';
+  String get pathUnlock => 'Открыть все курсы';
 
   @override
-  String get pathFreeLine =>
-      'Первые две карточки каждого мини-курса бесплатны.';
+  String get pathFreeLine => 'Первые две карточки каждого курса бесплатны.';
 
   @override
   String pathNextPart(int n) {
@@ -2412,7 +2411,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'С Astute+: все мини-курсы по этой теме целиком и тренер, который работает над этим с тобой.';
+      'С Astute+: все курсы по этой теме целиком и тренер, который работает над этим с тобой.';
 
   @override
   String get aimNone =>
@@ -2617,7 +2616,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get perkFiveShort => 'Каждый день, на твоём уровне.';
 
   @override
-  String get perkShelvesTitle => 'Каждый мини-курс и каждая книга';
+  String get perkShelvesTitle => 'Каждый курс и каждая книга';
 
   @override
   String get perkShelvesLine => 'Целиком, и новые каждую неделю.';
@@ -6925,25 +6924,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'Ещё $n в этом мини-курсе.';
+    return 'Ещё $n в этом курсе.';
   }
 
   @override
   String get pathMoreLine =>
-      'Каждый мини-курс целиком, от самой лёгкой карточки до самой трудной, и каждую неделю новые.';
+      'Каждый курс целиком, от самой лёгкой карточки до самой трудной, и каждую неделю новые.';
 
   @override
-  String get pathMoreGo => 'Читать весь мини-курс';
+  String get pathMoreGo => 'Читать весь курс';
 
   @override
-  String get paywallPathsTitle => 'Каждый мини-курс, все десять.';
+  String get paywallPathsTitle => 'Каждый курс, все десять.';
 
   @override
   String get paywallPathsMark => 'все десять.';
 
   @override
   String get paywallPathsLine =>
-      'Десять карточек на одну тему, от самой лёгкой до самой трудной. Новые мини-курсы каждую неделю и твои пять на сегодня — по твоему уровню.';
+      'Десять карточек на одну тему, от самой лёгкой до самой трудной. Новые курсы каждую неделю и твои пять на сегодня — по твоему уровню.';
 
   @override
   String get widgetAskTitle => 'Первая карточка завтра — на экране «Домой».';
@@ -6990,7 +6989,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Дальше в мини-курсе';
+  String get pathDoorNext => 'Дальше в курсе';
 
   @override
   String get shareSendCard => 'Отправить карточку';
@@ -7041,11 +7040,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openTheCard => 'Открыть карточку';
 
   @override
-  String get perkPathsTitle => 'Каждый мини-курс целиком';
+  String get perkPathsTitle => 'Каждый курс целиком';
 
   @override
   String get perkPathsLine =>
-      'Десять карточек на одну тему, от самой простой до самой сложной. Новые мини-курсы каждую неделю.';
+      'Десять карточек на одну тему, от самой простой до самой сложной. Новые курсы каждую неделю.';
 
   @override
   String get journeyStrongest => 'Сильнее всего';
@@ -7890,7 +7889,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Пять своих карточек каждый день, каждый мини-курс и каждая книга, а ещё твои цифры неделя за неделей.';
+      'Пять своих карточек каждый день, каждый курс и каждая книга, а ещё твои цифры неделя за неделей.';
 
   @override
   String get firstOfferNotNow => 'Не сейчас';
@@ -9050,7 +9049,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'От десяти минут до часа: выбирай по свободному времени.';
 
   @override
-  String get learnMiniTitle => 'Мини-курсы';
+  String get learnMiniTitle => 'Курсы';
 
   @override
   String get learnMiniLine =>
@@ -9092,14 +9091,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get learnSeeAll => 'Все';
 
   @override
-  String get learnMiniKicker => 'Мини-курс';
+  String get learnMiniKicker => 'Курс';
 
   @override
   String get learnCourseKicker => 'Курс на эту тему';
 
   @override
   String coverMiniLabel(int n) {
-    return 'Мини-курс · $n карт.';
+    return 'Курс · $n карт.';
   }
 
   @override
@@ -9602,7 +9601,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      'Всё, что выше: пять своих карточек каждый день, каждый мини-курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.';
+      'Всё, что выше: пять своих карточек каждый день, каждый курс и каждая книга целиком, ваши последние дни, чтобы открыть снова, и ваш прогресс неделя за неделей.';
 
   @override
   String get paywallFaqRefundQ => 'Можно ли вернуть деньги?';
@@ -9973,7 +9972,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get coursesEmptyLine =>
-      'Мы пишем длинные курсы, которые можно читать и слушать. Мини-курсы и книги уже ждут вас.';
+      'Мы пишем длинные курсы, которые можно читать и слушать. Курсы и книги уже ждут вас.';
 
   @override
   String get lessonSources => 'Источники';

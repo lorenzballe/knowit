@@ -2382,7 +2382,7 @@ abstract class AppLocalizations {
   /// On an area's page, over its paths (ten cards on one theme). Shown in capitals.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{One mini-course · ten cards} other{{n} mini-courses · ten cards each}}'**
+  /// **'{n, plural, =1{One course · ten cards} other{{n} courses · ten cards each}}'**
   String areaPaths(int n);
 
   /// On an area's page: title over the reasoning moves the area trains.
@@ -2400,7 +2400,7 @@ abstract class AppLocalizations {
   /// Over a path's own page: the word for a path (ten cards on one theme, easy to hard). Shown in capitals.
   ///
   /// In en, this message translates to:
-  /// **'Mini-course'**
+  /// **'Course'**
   String get pathKicker;
 
   /// In a path's head, in capitals: its subject, how many cards, about how many minutes.
@@ -2436,7 +2436,7 @@ abstract class AppLocalizations {
   /// Button on a path's page, nothing read yet.
   ///
   /// In en, this message translates to:
-  /// **'Start the mini-course'**
+  /// **'Start the course'**
   String get pathStart;
 
   /// Button on a path's page: go on from card n.
@@ -2502,13 +2502,13 @@ abstract class AppLocalizations {
   /// Button on a path's page on the free plan, its free cards read: opens Astute+.
   ///
   /// In en, this message translates to:
-  /// **'Unlock every mini-course'**
+  /// **'Unlock every course'**
   String get pathUnlock;
 
   /// Under that button.
   ///
   /// In en, this message translates to:
-  /// **'The first two cards of every mini-course are free.'**
+  /// **'The first two cards of every course are free.'**
   String get pathFreeLine;
 
   /// Button or row: the next part of the same theme, deeper.
@@ -2886,7 +2886,7 @@ abstract class AppLocalizations {
   /// Look B, on the free plan, under the reader's aim on the profile beside a small Astute+ tag: what Astute+ adds for it. Opens the plans.
   ///
   /// In en, this message translates to:
-  /// **'With Astute+: every mini-course for it, whole, and a coach who works on it with you.'**
+  /// **'With Astute+: every course for it, whole, and a coach who works on it with you.'**
   String get aimPlus;
 
   /// Look B: where the reader's aim stands when they have not picked one: what an aim does.
@@ -3150,7 +3150,7 @@ abstract class AppLocalizations {
   /// Paywall feature: every path and every book in pills, whole (Astute+).
   ///
   /// In en, this message translates to:
-  /// **'Every mini-course and every book'**
+  /// **'Every course and every book'**
   String get perkShelvesTitle;
 
   /// Paywall feature line under perkShelvesTitle: one short line.
@@ -8922,25 +8922,25 @@ abstract class AppLocalizations {
   /// The card after a path's free cards, on the free plan: how many of the path's cards are left, read with Astute+.
   ///
   /// In en, this message translates to:
-  /// **'{n} more in this mini-course.'**
+  /// **'{n} more in this course.'**
   String pathMoreTitle(int n);
 
   /// Under pathMoreTitle: what Astute+ gives of the paths.
   ///
   /// In en, this message translates to:
-  /// **'Every mini-course whole, from the easiest card to the hardest, and a new row of them every week.'**
+  /// **'Every course whole, from the easiest card to the hardest, and a new row of them every week.'**
   String get pathMoreLine;
 
   /// The button on the card after a path's free cards: opens the plans, then the rest of the path.
   ///
   /// In en, this message translates to:
-  /// **'Read the whole mini-course'**
+  /// **'Read the whole course'**
   String get pathMoreGo;
 
   /// The paywall's headline when it is opened from a path: every path, all ten cards.
   ///
   /// In en, this message translates to:
-  /// **'Every mini-course, all ten.'**
+  /// **'Every course, all ten.'**
   String get paywallPathsTitle;
 
   /// The words of paywallPathsTitle painted in the lights: must be its exact ending, as written there.
@@ -8952,7 +8952,7 @@ abstract class AppLocalizations {
   /// Under paywallPathsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. A new row of mini-courses every week, and your five of the day at your level.'**
+  /// **'Ten cards on one theme, from the easiest to the hardest. A new row of courses every week, and your five of the day at your level.'**
   String get paywallPathsLine;
 
   /// The sheet that shows how to put Astute's widget on the home screen, once, after the second finished day: its headline.
@@ -9030,7 +9030,7 @@ abstract class AppLocalizations {
   /// Under a card read from Explore that belongs to a path, after the path's name and where the card sits in it ("Physics · 4/10"): the way on to the path's next card. Short.
   ///
   /// In en, this message translates to:
-  /// **'Next in the mini-course'**
+  /// **'Next in the course'**
   String get pathDoorNext;
 
   /// A card's share sheet: the main button. Sends its question and the link to its page, where a friend answers it before seeing the answer.
@@ -9108,13 +9108,13 @@ abstract class AppLocalizations {
   /// A perk on the paywall: Astute+ opens every ten-card path whole (the free plan opens the first two cards of each).
   ///
   /// In en, this message translates to:
-  /// **'Every mini-course, whole'**
+  /// **'Every course, whole'**
   String get perkPathsTitle;
 
   /// Under the paths perk on the paywall: what a path is.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. New mini-courses every week.'**
+  /// **'Ten cards on one theme, from the easiest to the hardest. New courses every week.'**
   String get perkPathsLine;
 
   /// Your journey: the label over the subject the reader gets right most often (of those with six answers or more).
@@ -10122,7 +10122,7 @@ abstract class AppLocalizations {
   /// Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week.
   ///
   /// In en, this message translates to:
-  /// **'Five cards of your own every day, every mini-course and book, and your numbers week by week.'**
+  /// **'Five cards of your own every day, every course and book, and your numbers week by week.'**
   String get firstOfferPlusLine;
 
   /// The first week's and the first month's page: the button that closes it, for good; a button as plain as the one that starts the trial.
@@ -11694,7 +11694,7 @@ abstract class AppLocalizations {
   /// Explore, Learn section: learnMiniTitle
   ///
   /// In en, this message translates to:
-  /// **'Mini-courses'**
+  /// **'Courses'**
   String get learnMiniTitle;
 
   /// Explore, Learn section: learnMiniLine
@@ -11766,7 +11766,7 @@ abstract class AppLocalizations {
   /// Explore, Learn section: learnMiniKicker
   ///
   /// In en, this message translates to:
-  /// **'Mini-course'**
+  /// **'Course'**
   String get learnMiniKicker;
 
   /// Explore, Learn section: learnCourseKicker
@@ -11778,7 +11778,7 @@ abstract class AppLocalizations {
   /// Drawn cover corner label: coverMiniLabel
   ///
   /// In en, this message translates to:
-  /// **'Mini-course · {n} cards'**
+  /// **'Course · {n} cards'**
   String coverMiniLabel(int n);
 
   /// Drawn cover corner label: coverCourseLabel
@@ -12480,7 +12480,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallFaqIncludeA
   ///
   /// In en, this message translates to:
-  /// **'Everything listed above: five cards of your own every day, every mini-course and book whole, your recent days to open again, and your progress week by week.'**
+  /// **'Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.'**
   String get paywallFaqIncludeA;
 
   /// Paywall: paywallFaqRefundQ
@@ -13026,7 +13026,7 @@ abstract class AppLocalizations {
   /// Courses page, when no course is published yet: the line under coursesEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Long courses to read and listen to are being written. The mini-courses and the books are ready now.'**
+  /// **'Long courses to read and listen to are being written. The courses and the books are ready now.'**
   String get coursesEmptyLine;
 
   /// A lesson of a course: the small heading over its sources, at the end of the lesson.

@@ -27,10 +27,10 @@ import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart' show FirstRunLights, kFirstRunLines;
 import 'package:astuto/widgets/training.dart' show TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
-import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
+import 'package:astuto/courses/course_page.dart' show kCourseHead;
 import 'package:astuto/explore/blocks/core/hard_block.dart';
 import 'package:astuto/explore/blocks/core/inside_block.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -110,7 +110,6 @@ final List<Object> _declared = [
   JourneyScreen.kCoachRim,
   TodayDoneView.kFlipHeight,
   TodayDoneView.kFillMost,
-  CardPathScreen.kLook,
   SkillScreen.kPageCards,
   kBestWeight,
   kGoodWeight,
@@ -135,7 +134,6 @@ final List<Object> _declared = [
   SkillScreen.kAtBooks,
   SkillScreen.kAtCourses,
   SkillScreen.kAtCards,
-  CardPathScreen.kStep,
   kGoalsFree,
   kGoalsLater,
   kHardCards,
@@ -144,6 +142,8 @@ final List<Object> _declared = [
   kCourseTall,
   kCourseWide,
   kCourseObject,
+  kCourseSpine,
+  kCourseHead,
   WebCardPage.retryEvery,
   WebCardPage.waits,
   kContinueCourses,

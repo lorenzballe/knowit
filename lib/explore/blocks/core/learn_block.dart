@@ -410,13 +410,11 @@ class MiniCourseTile extends StatelessWidget {
     required this.path,
     required this.read,
     required this.onTap,
-    this.lead = false,
   });
 
   final CardPath path;
   final int read;
   final VoidCallback onTap;
-  final bool lead;
 
   @override
   Widget build(BuildContext context) {
@@ -427,13 +425,10 @@ class MiniCourseTile extends StatelessWidget {
       key: ValueKey('path-${path.genre.id}'),
       title: title,
       color: style.color,
-      ink: style.ink,
-      lead: lead,
+      seed: courseSeed(path),
       shape: 1,
-      object: SubjectObject(subject: style.name, ink: style.ink),
-      foot: path.part > 1
-          ? l.learnLevel(path.part)
-          : l.nCards(path.cards.length),
+      object: SubjectObject(subject: style.name, ink: Colors.white),
+      progress: read == 0 ? null : read / path.cards.length,
       done: read >= path.cards.length,
       label: [title, l.learnLevel(path.part), l.learnMiniDuration].join(', '),
       onTap: onTap,
@@ -453,19 +448,14 @@ class LearnCourseCard extends StatelessWidget {
     final l = context.l10n;
     final List<Lesson> all = course.lessons;
     final int done = CourseProgress.instance.doneIn(all.map((x) => x.id));
-    final Color ink = course.color.computeLuminance() > 0.34
-        ? const Color(0xFF10100C)
-        : Colors.white;
     return CourseBox(
       key: ValueKey('course-${course.id}'),
       title: course.title,
       color: course.color,
-      ink: ink,
+      seed: course.id,
       shape: 1,
-      object: SubjectObject(subject: course.subject.name, ink: ink),
-      foot: done == 0
-          ? l.bookMinutes(course.minutes)
-          : l.goalScore(done, all.length),
+      object: SubjectObject(subject: course.subject.name, ink: Colors.white),
+      progress: done == 0 ? null : done / all.length,
       done: done == all.length,
       label: [
         course.title,
@@ -545,7 +535,6 @@ Widget courseTile(
   AppState app,
   Object item, {
   required String from,
-  bool lead = false,
   void Function(String event, Map<String, Object?> what)? note,
 }) {
   switch (item) {
@@ -553,7 +542,6 @@ Widget courseTile(
       return GoalTile(
         key: ValueKey('goal-${g.id}'),
         goal: g,
-        lead: lead,
         onTap: () => GoalScreen.open(context, app, g, from: from),
       );
     case final Course c:
@@ -568,7 +556,6 @@ Widget courseTile(
       final CardPath path = item as CardPath;
       return MiniCourseTile(
         path: path,
-        lead: lead,
         read: path.cards.where((c) => app.seenIds.contains(c.id)).length,
         onTap: () {
           note?.call('mini-course opened', {
@@ -739,7 +726,7 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
               final int across = box.maxWidth >= 600 ? 4 : 2;
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
-              final int rows = (items.length - 1 + across - 1) ~/ across;
+              final int rows = (items.length + across - 1) ~/ across;
               final List<Widget> head = [
                 Text(
                   l.goalsTitle,
@@ -757,18 +744,6 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                     subjects: subjects,
                     picked: only,
                     onPick: (s) => setState(() => _picked = s),
-                  ),
-                if (items.isNotEmpty)
-                  SizedBox(
-                    height: 250 * scale,
-                    child: courseTile(
-                      context,
-                      app,
-                      items.first,
-                      from: 'learn all',
-                      lead: true,
-                      note: Analytics.capture,
-                    ),
                   ),
               ];
               return BackHeaderPage(
@@ -788,9 +763,9 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                   itemCount: rows + head.length,
                   itemBuilder: (context, at) {
                     if (at < head.length) return head[at];
-                    final int first = (at - head.length) * across + 1;
+                    final int first = (at - head.length) * across;
                     return Padding(
-                      padding: const EdgeInsets.only(top: gap),
+                      padding: const EdgeInsets.only(bottom: gap + 6),
                       child: SizedBox(
                         height: width * 100 / kCourseWide.value * scale,
                         child: Row(

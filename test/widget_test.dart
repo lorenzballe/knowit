@@ -2506,7 +2506,7 @@ void main() {
       'Your assistant',
       'A coach every week',
       'Five of your own cards',
-      'Every mini-course and every book',
+      'Every course and every book',
       'Watch the gap close',
     ]) {
       // In the list of what Astute+ gives, and in the table of free

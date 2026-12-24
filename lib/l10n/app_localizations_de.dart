@@ -1710,8 +1710,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n Minikurse · je zehn Karten',
-      one: 'Ein Minikurs · zehn Karten',
+      other: '$n Kurse · je zehn Karten',
+      one: 'Ein Kurs · zehn Karten',
     );
     return '$_temp0';
   }
@@ -1723,7 +1723,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get areaMoreCards => 'Mehr Karten dazu';
 
   @override
-  String get pathKicker => 'Minikurs';
+  String get pathKicker => 'Kurs';
 
   @override
   String pathMeta(String subject, int n, int minutes) {
@@ -1749,7 +1749,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pathFreeTag => 'Gratis';
 
   @override
-  String get pathStart => 'Minikurs starten';
+  String get pathStart => 'Kurs starten';
 
   @override
   String pathContinueAt(int n) {
@@ -1785,11 +1785,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Noch keine Notizen. Öffne eine gespeicherte Karte und schreib auf, was du dir merken willst.';
 
   @override
-  String get pathUnlock => 'Alle Minikurse freischalten';
+  String get pathUnlock => 'Alle Kurse freischalten';
 
   @override
-  String get pathFreeLine =>
-      'Die ersten zwei Karten jedes Minikurses sind gratis.';
+  String get pathFreeLine => 'Die ersten zwei Karten jedes Kurses sind gratis.';
 
   @override
   String pathNextPart(int n) {
@@ -2136,7 +2135,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Mit Astute+: jeder Minikurs dazu, ganz, und ein Coach, der mit dir daran arbeitet.';
+      'Mit Astute+: jeder Kurs dazu, ganz, und ein Coach, der mit dir daran arbeitet.';
 
   @override
   String get aimNone =>
@@ -2338,7 +2337,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get perkFiveShort => 'Jeden Tag, auf deinem Niveau.';
 
   @override
-  String get perkShelvesTitle => 'Jeder Minikurs und jedes Buch';
+  String get perkShelvesTitle => 'Jeder Kurs und jedes Buch';
 
   @override
   String get perkShelvesLine => 'Ganz, und jede Woche neue.';
@@ -6440,25 +6439,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String pathMoreTitle(int n) {
-    return 'Noch $n in diesem Minikurs.';
+    return 'Noch $n in diesem Kurs.';
   }
 
   @override
   String get pathMoreLine =>
-      'Jeder Minikurs ganz, von der leichtesten Karte bis zur schwersten, und jede Woche eine neue Reihe.';
+      'Jeder Kurs ganz, von der leichtesten Karte bis zur schwersten, und jede Woche eine neue Reihe.';
 
   @override
-  String get pathMoreGo => 'Den ganzen Minikurs lesen';
+  String get pathMoreGo => 'Den ganzen Kurs lesen';
 
   @override
-  String get paywallPathsTitle => 'Jeder Minikurs, alle zehn.';
+  String get paywallPathsTitle => 'Jeder Kurs, alle zehn.';
 
   @override
   String get paywallPathsMark => 'alle zehn.';
 
   @override
   String get paywallPathsLine =>
-      'Zehn Karten zu einem Thema, von der leichtesten bis zur schwersten. Jede Woche neue Minikurse und deine fünf des Tages auf deinem Niveau.';
+      'Zehn Karten zu einem Thema, von der leichtesten bis zur schwersten. Jede Woche neue Kurse und deine fünf des Tages auf deinem Niveau.';
 
   @override
   String get widgetAskTitle =>
@@ -6506,7 +6505,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get pathDoorNext => 'Weiter im Minikurs';
+  String get pathDoorNext => 'Weiter im Kurs';
 
   @override
   String get shareSendCard => 'Karte senden';
@@ -6555,11 +6554,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get openTheCard => 'Karte öffnen';
 
   @override
-  String get perkPathsTitle => 'Jeder Minikurs, ganz';
+  String get perkPathsTitle => 'Jeder Kurs, ganz';
 
   @override
   String get perkPathsLine =>
-      'Zehn Karten zu einem Thema, von der leichtesten zur schwersten. Jede Woche neue Minikurse.';
+      'Zehn Karten zu einem Thema, von der leichtesten zur schwersten. Jede Woche neue Kurse.';
 
   @override
   String get journeyStrongest => 'Am stärksten';
@@ -7363,7 +7362,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Jeden Tag fünf eigene Karten, jeder Minikurs und jedes Buch und deine Zahlen Woche für Woche.';
+      'Jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch und deine Zahlen Woche für Woche.';
 
   @override
   String get firstOfferNotNow => 'Nicht jetzt';
@@ -8489,7 +8488,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Von zehn Minuten bis zu einer Stunde: wähl nach deiner Zeit.';
 
   @override
-  String get learnMiniTitle => 'Minikurse';
+  String get learnMiniTitle => 'Kurse';
 
   @override
   String get learnMiniLine =>
@@ -8531,14 +8530,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get learnSeeAll => 'Alle ansehen';
 
   @override
-  String get learnMiniKicker => 'Minikurs';
+  String get learnMiniKicker => 'Kurs';
 
   @override
   String get learnCourseKicker => 'Ein Kurs zu diesem Thema';
 
   @override
   String coverMiniLabel(int n) {
-    return 'Minikurs · $n Karten';
+    return 'Kurs · $n Karten';
   }
 
   @override
@@ -9031,7 +9030,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      'Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Minikurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.';
+      'Alles oben Genannte: jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch vollständig, deine letzten Tage zum erneuten Öffnen und dein Fortschritt Woche für Woche.';
 
   @override
   String get paywallFaqRefundQ => 'Kann ich eine Erstattung bekommen?';
@@ -9401,7 +9400,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coursesEmptyLine =>
-      'Lange Kurse zum Lesen und Hören werden gerade geschrieben. Die Minikurse und die Bücher sind schon da.';
+      'Lange Kurse zum Lesen und Hören werden gerade geschrieben. Die Kurse und die Bücher sind schon da.';
 
   @override
   String get lessonSources => 'Quellen';

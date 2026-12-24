@@ -1,6 +1,8 @@
-/// The one box every course comes in, on Explore's shelf and on the page of
-/// all of them: its colour flat, its name large, one object, and one line
-/// saying how long it is, how far the reader got, or that it is done.
+/// The one book every course comes in, on Explore's shelf and on the page of
+/// all of them: a cover in its colour, flat, its name large, and one object.
+/// A spine and the edge of its pages set it apart from the cards, which are
+/// boxes; no number of cards on it, as a course is more than its cards
+/// (owner, 24 December 2026).
 ///
 /// Courses with a goal (lib/goals/), a theme in ten cards (paths_block.dart)
 /// and lessons to listen to (courses.dart) are one thing to a reader, so
@@ -11,13 +13,13 @@ import 'package:flutter/material.dart';
 
 import '../remote/knobs.dart';
 import '../theme.dart';
-import '../widgets/fit_text.dart';
-import 'cover.dart' show subjectMarkPath;
+import '../widgets/scaled_text.dart';
+import 'cover.dart' show CoverSpec, paintCover, subjectMarkPath;
 
 /// How tall a course stands on Explore's shelf, in points (`goals.tall`).
 const RemoteNumber kCourseTall = RemoteNumber(
   'goals.tall',
-  fallback: 204,
+  fallback: 238,
   min: 150,
   max: 320,
 );
@@ -25,7 +27,7 @@ const RemoteNumber kCourseTall = RemoteNumber(
 /// How wide it is, in hundredths of its height (`goals.wide`).
 const RemoteNumber kCourseWide = RemoteNumber(
   'goals.wide',
-  fallback: 86,
+  fallback: 74,
   min: 60,
   max: 140,
 );
@@ -33,10 +35,88 @@ const RemoteNumber kCourseWide = RemoteNumber(
 /// How much of its height its object takes, in hundredths (`goals.object`).
 const RemoteNumber kCourseObject = RemoteNumber(
   'goals.object',
-  fallback: 46,
+  fallback: 48,
   min: 25,
   max: 60,
 );
+
+/// How wide the spine is, in points; 0 takes the book away, spine and
+/// pages, and leaves the plain box (`goals.spine`).
+const RemoteNumber kCourseSpine = RemoteNumber(
+  'goals.spine',
+  fallback: 11,
+  min: 0,
+  max: 24,
+);
+
+/// The cover of a course: the one its colour, its lights, its printed
+/// pattern and its grain make (lib/courses/cover.dart), with the spine and
+/// the fold at its side. What is on it is white.
+class CourseCloth extends StatelessWidget {
+  const CourseCloth({
+    super.key,
+    required this.color,
+    required this.seed,
+    required this.child,
+    this.spine,
+  });
+
+  final Color color;
+
+  /// The course's id: its lights and its pattern are placed from it.
+  final String seed;
+  final Widget child;
+
+  /// How wide the spine is; null, [kCourseSpine].
+  final double? spine;
+
+  @override
+  Widget build(BuildContext context) {
+    final double wide = kCourseSpine.value <= 0
+        ? 0
+        : spine ?? kCourseSpine.value.toDouble();
+    return CustomPaint(
+      painter: _CoverPainter(color, seed, wide),
+      child: Padding(
+        padding: EdgeInsets.only(left: wide),
+        child: child,
+      ),
+    );
+  }
+}
+
+class _CoverPainter extends CustomPainter {
+  const _CoverPainter(this.color, this.seed, this.spine);
+
+  final Color color;
+  final String seed;
+  final double spine;
+
+  @override
+  void paint(Canvas canvas, Size size) => paintCover(
+    canvas,
+    size,
+    CoverSpec(color: color, seed: seed),
+    bare: true,
+    spineWidth: spine,
+  );
+
+  @override
+  bool shouldRepaint(_CoverPainter old) =>
+      old.color != color || old.seed != seed || old.spine != spine;
+}
+
+/// The shadow under what is printed on a cover.
+List<Shadow> coverShadow(double size) => [
+  Shadow(
+    color: Colors.black.withValues(alpha: 0.35),
+    blurRadius: size * 0.18,
+    offset: Offset(0, size * 0.04),
+  ),
+];
+
+/// The pages' paper, seen past the cover.
+const Color kCoursePaper = Color(0xFFF3EFE4);
 
 /// A course's size on a shelf, at the reader's text size.
 Size courseBoxSize(BuildContext context) {
@@ -50,33 +130,32 @@ class CourseBox extends StatelessWidget {
     super.key,
     required this.title,
     required this.color,
-    required this.ink,
+    required this.seed,
     required this.object,
     required this.shape,
-    required this.foot,
     required this.onTap,
+    this.progress,
     this.done = false,
-    this.lead = false,
     this.label,
   });
 
   final String title;
   final Color color;
-  final Color ink;
 
-  /// The object in its corner, and its width to its height.
+  /// The course's id, which its cover is made from.
+  final String seed;
+
+  /// The object on its cover, and its width to its height.
   final Widget object;
   final double shape;
 
-  /// How long it is, or how far the reader is.
-  final String foot;
+  /// How far the reader is, 0 to 1; null on a course not begun, whose cover
+  /// says nothing about it.
+  final double? progress;
   final VoidCallback onTap;
 
-  /// Finished: a tick in place of [foot].
+  /// Finished: a tick at the foot.
   final bool done;
-
-  /// The large one at the head of the page.
-  final bool lead;
 
   /// What a screen reader is told, where it is more than the name.
   final String? label;
@@ -84,67 +163,154 @@ class CourseBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
-    label: label ?? '$title, $foot',
+    label: label ?? title,
     excludeSemantics: true,
     child: GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(lead ? 28 : 24),
-        child: ColoredBox(
-          color: color,
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final double pad = lead ? 22 : 18;
-              final double tall = box.maxHeight * kCourseObject.value / 100;
-              return Stack(
-                children: [
-                  PositionedDirectional(
-                    end: lead ? 14 : 10,
-                    bottom: lead ? 2 : 0,
-                    height: tall,
-                    width: (tall * shape).clamp(
-                      0,
-                      box.maxWidth * (lead ? 0.6 : 0.5),
-                    ),
-                    child: object,
-                  ),
-                  Positioned(
-                    left: pad,
-                    right: pad,
-                    top: pad - 2,
-                    height: box.maxHeight - tall - pad,
-                    child: FitText(
-                      title,
-                      maxLines: lead ? 2 : 3,
-                      minSize: 14,
-                      wholeWords: true,
-                      style: AppText.display(
-                        size: lead ? 36 : 23,
-                        weight: FontWeight.w600,
-                        height: 1.05,
-                        spacing: lead ? -1 : -0.5,
-                        color: ink,
+      child: kCourseSpine.value <= 0
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: CourseCloth(color: color, seed: seed, child: _cover()),
+            )
+          : Stack(
+              children: [
+                const PositionedDirectional(
+                  start: 7,
+                  end: 0,
+                  top: 6,
+                  bottom: 0,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: kCoursePaper,
+                      borderRadius: BorderRadiusDirectional.only(
+                        topEnd: Radius.circular(13),
+                        bottomEnd: Radius.circular(13),
+                        bottomStart: Radius.circular(8),
                       ),
                     ),
                   ),
-                  PositionedDirectional(
-                    start: pad,
-                    bottom: pad - 2,
-                    child: done
-                        ? Icon(Icons.check_circle_rounded, size: 26, color: ink)
-                        : Text(
-                            foot,
-                            style: AppText.body(
-                              size: 14,
-                              weight: FontWeight.w700,
-                              color: ink,
-                            ),
-                          ),
+                ),
+                PositionedDirectional(
+                  start: 0,
+                  end: 5,
+                  top: 0,
+                  bottom: 7,
+                  child: ClipRRect(
+                    borderRadius: const BorderRadiusDirectional.horizontal(
+                      start: Radius.circular(7),
+                      end: Radius.circular(14),
+                    ),
+                    child: CourseCloth(
+                      color: color,
+                      seed: seed,
+                      child: _cover(),
+                    ),
                   ),
-                ],
-              );
-            },
+                ),
+              ],
+            ),
+    ),
+  );
+
+  Widget _cover() => LayoutBuilder(
+    builder: (context, box) {
+      const double pad = 15;
+      final double tall = box.maxHeight * kCourseObject.value / 100;
+      final double foot = progress != null && !done ? 22 : 0;
+      return Stack(
+        children: [
+          PositionedDirectional(
+            end: 11,
+            bottom: 11 + foot,
+            height: tall - foot,
+            width: ((tall - foot) * shape).clamp(0, box.maxWidth - 22),
+            child: object,
+          ),
+          Positioned(
+            left: pad,
+            right: pad - 5,
+            top: pad,
+            height: box.maxHeight - tall - pad - 16,
+            child: ScaledText(
+              text: title,
+              min: 12,
+              max: 24,
+              alignment: Alignment.topLeft,
+              styleFor: (size) => AppText.display(
+                size: size,
+                weight: FontWeight.w600,
+                height: 1.05,
+                spacing: -size / 40,
+                color: Colors.white,
+              ).copyWith(shadows: coverShadow(size)),
+            ),
+          ),
+          if (done)
+            PositionedDirectional(
+              start: pad - 2,
+              bottom: pad - 2,
+              child: Icon(
+                Icons.check_circle_rounded,
+                size: 28,
+                color: Colors.white,
+              ),
+            )
+          else if (progress case final double far?)
+            PositionedDirectional(
+              start: pad,
+              end: pad,
+              bottom: pad,
+              height: 5,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(3),
+                child: ColoredBox(
+                  color: Colors.white.withValues(alpha: 0.2),
+                  child: FractionallySizedBox(
+                    alignment: AlignmentDirectional.centerStart,
+                    widthFactor: far.clamp(0.04, 1),
+                    child: ColoredBox(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      );
+    },
+  );
+}
+
+/// The same book, small: beside a course's name in a row.
+class CourseMini extends StatelessWidget {
+  const CourseMini({
+    super.key,
+    required this.color,
+    required this.seed,
+    required this.object,
+    this.width = 46,
+  });
+
+  final Color color;
+  final String seed;
+  final Widget object;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      width: width,
+      height: width * 1.28,
+      child: ClipRRect(
+        borderRadius: const BorderRadiusDirectional.horizontal(
+          start: Radius.circular(4),
+          end: Radius.circular(8),
+        ),
+        child: CourseCloth(
+          color: color,
+          seed: seed,
+          spine: 5,
+          child: Center(
+            child: SizedBox.square(dimension: width * 0.68, child: object),
           ),
         ),
       ),
