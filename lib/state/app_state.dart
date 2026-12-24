@@ -2157,8 +2157,12 @@ class AppState extends ChangeNotifier {
           : DateTime.now().difference(upAt).inMilliseconds,
       ...read,
     });
+    // "Not for you?" is said over one card, and goes with it: it stood over
+    // every card after until its button was found, half of each covered.
+    final bool hinted = lessHintDue && pillsRead > 0;
     final bool firstTime = seenIds.add(card.id);
     todayIndex += 1;
+    if (hinted) unawaited(markLessHintSeen());
     pillsRead += 1;
     await _prefs.setInt(_kTodayIndex, todayIndex);
     await _prefs.setInt(_kPillsRead, pillsRead);

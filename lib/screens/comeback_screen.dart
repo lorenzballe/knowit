@@ -6,6 +6,7 @@ import '../data/topics.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/ui.dart';
+import 'personalize_screen.dart' show MorningScene;
 import '../books/player_room.dart' show PlayerAway;
 
 /// Shown once when a streak has lapsed: glad the reader is here, what the
@@ -81,19 +82,65 @@ class ComebackScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 11),
-              Text(
-                context.l10n.bestStreakStillRecord(app.bestStreak),
-                style: AppText.body(
-                  size: 15,
-                  height: 1.5,
-                  color: context.p.inkMuted,
+              if (app.bestStreak > 0)
+                Text(
+                  context.l10n.bestStreakStillRecord(app.bestStreak),
+                  style: AppText.body(
+                    size: 16,
+                    height: 1.45,
+                    color: context.p.inkMuted,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 24),
-              WeekStrip(
-                week: app.weekCompletion(),
-                onColor: context.p.inverse,
-                offColor: context.p.line,
+              const SizedBox(height: 22),
+              // A new morning, and the days nobody takes away standing in
+              // it. The empty week drawn here before was the lapse again.
+              SizedBox(
+                // Less of it on a short phone, so the way in needs no scroll.
+                height:
+                    (MediaQuery.sizeOf(context).height * .39 -
+                            (reminder ? 40 : 0))
+                        .clamp(150.0, 330.0),
+                width: double.infinity,
+                child: MorningScene(
+                  child: app.bestStreak == 0
+                      ? null
+                      : Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 22),
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '${app.bestStreak}',
+                                    key: const ValueKey('comeback-days'),
+                                    style: AppText.display(
+                                      size: 92,
+                                      weight: FontWeight.w600,
+                                      height: 1,
+                                      spacing: -3.4,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    context.l10n.profileInARowLabel(
+                                      app.bestStreak,
+                                    ),
+                                    style: AppText.body(
+                                      size: 17,
+                                      weight: FontWeight.w700,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                ),
               ),
               // What the lapse did not take, when there is any: five days
               // out of seven still keep a week, and those weeks are still
@@ -101,45 +148,32 @@ class ComebackScreen extends StatelessWidget {
               // got right, come back to see whether it stuck, is a better
               // reason to open the app than a broken counter is.
               if (kept) ...[
-                const SizedBox(height: 24),
-                PaperCard(
-                  padding: const EdgeInsets.all(20),
-                  radius: 22,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Eyebrow(context.l10n.comebackStillYours),
-                      if (app.keptWeeks > 0) ...[
-                        const SizedBox(height: 14),
-                        _KeptLine(
-                          color: context.p.link,
-                          text: context.l10n.nWeeksKept(app.keptWeeks),
-                        ),
-                      ],
-                      if (favourite != null) ...[
-                        SizedBox(height: app.keptWeeks > 0 ? 11 : 14),
-                        _KeptLine(
-                          color: context.p.link,
-                          text: context.l10n.stillMostKeptTopic(
-                            context.l10n.subjectOf(favourite),
-                          ),
-                        ),
-                      ],
-                      if (due > 0) ...[
-                        SizedBox(
-                          height: app.keptWeeks > 0 || favourite != null
-                              ? 11
-                              : 14,
-                        ),
-                        _KeptLine(
-                          color: context.p.ink,
-                          text: context.l10n.cardsDueBackToday(due),
-                        ),
-                      ],
-                    ],
+                const SizedBox(height: 22),
+                Eyebrow(context.l10n.comebackStillYours),
+                if (app.keptWeeks > 0)
+                  _KeptLine(
+                    icon: Icons.calendar_today_rounded,
+                    color: const Color(0xFFFFE600),
+                    text: context.l10n.nWeeksKept(app.keptWeeks),
                   ),
-                ),
+                if (favourite != null)
+                  _KeptLine(
+                    icon: Icons.bookmark_rounded,
+                    color: kTopics.values
+                        .firstWhere((s) => s.name == favourite)
+                        .color,
+                    text: context.l10n.stillMostKeptTopic(
+                      context.l10n.subjectOf(favourite),
+                    ),
+                  ),
+                if (due > 0)
+                  _KeptLine(
+                    icon: Icons.replay_rounded,
+                    color: const Color(0xFF00E5A0),
+                    text: context.l10n.cardsDueBackToday(due),
+                  ),
               ],
+              const SizedBox(height: 22),
               const Spacer(),
               PrimaryButton(
                 label: context.l10n.startAgainWithTodaysFive,
@@ -175,28 +209,44 @@ class ComebackScreen extends StatelessWidget {
 }
 
 class _KeptLine extends StatelessWidget {
+  const _KeptLine({
+    required this.icon,
+    required this.color,
+    required this.text,
+  });
+
+  final IconData icon;
   final Color color;
   final String text;
-  const _KeptLine({required this.color, required this.text});
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 12),
+    child: Row(
       children: [
-        TopicDot(color, size: 8),
+        Container(
+          width: 34,
+          height: 34,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          child: Icon(
+            icon,
+            size: 18,
+            color: color.computeLuminance() > .4 ? Colors.black : Colors.white,
+          ),
+        ),
         const SizedBox(width: 12),
         Expanded(
           child: Text(
             text,
             style: AppText.body(
-              size: 15,
-              weight: FontWeight.w500,
-              height: 1.4,
+              size: 16,
+              weight: FontWeight.w600,
+              height: 1.35,
               color: context.p.ink,
             ),
           ),
         ),
       ],
-    );
-  }
+    ),
+  );
 }

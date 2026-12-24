@@ -293,9 +293,7 @@ class WeekBook extends StatelessWidget {
     // The eyebrow in the subject's colour at night, where every hue reads
     // on the dark tint; on paper, in ink.
     final Color eyebrow = p.isDark ? hue : p.ink.withValues(alpha: 0.62);
-    final String meta =
-        '${l.bookIdeas(book.cards.length)} · '
-        '${l.bookMinutes(bookMinutes(book))}';
+    final String meta = bookLength(l, book);
     return Semantics(
       button: true,
       label: [
@@ -474,6 +472,17 @@ Future<void> openBook(
   );
 }
 
+/// How long [book] is, as its page says it: the minutes of its summary where
+/// it has one, else its cards and theirs. Its shelf said 6 minutes and its
+/// page 14.
+String bookLength(AppLocalizations l, CardBook book) =>
+    switch (PillBank.summaryOf(book.id)) {
+      final SummaryRef s => l.bookMinutes(s.minutes),
+      null =>
+        '${l.bookIdeas(book.cards.length)} · '
+            '${l.bookMinutes(bookMinutes(book))}',
+    };
+
 /// The name of the set of covers the site publishes, as this build was
 /// made: the `version` of web/cards/covers/SOURCES.json. The document's
 /// own (`books.coversVersion`, [RemoteBooks.coversVersion]) wins, so a
@@ -573,7 +582,9 @@ class BookCover extends StatelessWidget {
           frameBuilder: (context, child, frame, synchronous) => Stack(
             fit: StackFit.expand,
             children: [
-              if (frame == null && !synchronous) drawn,
+              // Under the picture until it stands whole: taken away as it
+              // began to come, the cover went black for a moment.
+              if (!synchronous) drawn,
               AnimatedOpacity(
                 opacity: frame == null ? 0 : 1,
                 duration: const Duration(milliseconds: 220),

@@ -13,6 +13,7 @@ import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/fanned.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
@@ -88,23 +89,12 @@ class NotesScreen extends StatelessWidget {
                                   child: Column(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Container(
-                                        width: 84,
-                                        height: 84,
-                                        decoration: BoxDecoration(
-                                          color: Color.alphaBlend(
-                                            p.ink.withValues(alpha: 0.08),
-                                            p.surface,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            24,
-                                          ),
-                                        ),
-                                        child: Icon(
-                                          Icons.edit_note_rounded,
-                                          size: 34,
-                                          color: p.inkFaint,
-                                        ),
+                                      Fanned.cards(
+                                        Icons.edit_rounded,
+                                        left: const Color(0xFFFF7A1A),
+                                        right: const Color(0xFFFF2D6B),
+                                        front: const Color(0xFFFFE600),
+                                        ink: const Color(0xFF17130A),
                                       ),
                                       const SizedBox(height: 22),
                                       Text(

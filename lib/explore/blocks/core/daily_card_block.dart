@@ -560,13 +560,10 @@ class DailyCard extends StatelessWidget {
       fade: DailyFrame.sinking(ground, from: .3),
       type: title,
       under: 22 + 54,
-      words: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: words,
-        ),
+      words: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: words,
       ),
       child: DailyFrame(
         ground: ground,

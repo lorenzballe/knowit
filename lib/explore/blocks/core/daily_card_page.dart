@@ -183,24 +183,22 @@ class DailyCardPage extends StatelessWidget {
       380,
       620,
     );
-    final Widget words = Padding(
-      padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            item.text('name')!,
-            style: AppText.body(
-              size: 16,
-              weight: FontWeight.w700,
-              color: Color.lerp(accent, Colors.white, .3),
-            ),
+    final Widget words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          item.text('name')!,
+          style: AppText.body(
+            // To the title as the card's name is to its own.
+            size: 18,
+            weight: FontWeight.w700,
+            color: Color.lerp(accent, Colors.white, .3),
           ),
-          const SizedBox(height: 8),
-          DailyTitle(item.text('line')!, size: 36),
-        ],
-      ),
+        ),
+        const SizedBox(height: 9.5),
+        DailyTitle(item.text('line')!, size: 36),
+      ],
     );
     const Gradient fade = LinearGradient(
       begin: Alignment.topCenter,
@@ -234,7 +232,10 @@ class DailyCardPage extends StatelessWidget {
             const Positioned.fill(
               child: DecoratedBox(decoration: BoxDecoration(gradient: fade)),
             ),
-            words,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 60, 24, 24),
+              child: words,
+            ),
           ],
         ),
       ),

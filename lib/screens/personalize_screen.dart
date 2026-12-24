@@ -1738,13 +1738,40 @@ const Map<ReminderMoment, Color> _skies = {
   ReminderMoment.evening: Color(0xFF160C5C),
 };
 
+/// The first run's morning, its sun coming up from behind the hills, for a
+/// reader who starts again (lib/screens/comeback_screen.dart).
+class MorningScene extends StatelessWidget {
+  const MorningScene({super.key, this.child});
+
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(30),
+    child: ColoredBox(
+      color: _skies[ReminderMoment.morning]!,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: _ms(context, 1500),
+        curve: Curves.easeOutCubic,
+        builder: (context, up, child) =>
+            CustomPaint(painter: _SkyPainter(0, up: up), child: child),
+        child: child,
+      ),
+    ),
+  );
+}
+
 /// What stands in the sky, [at] 0 in the morning, 1 at noon, 2 at night, all
 /// in flat shapes with clean edges: the sun coming up behind the hills in
 /// rings of light, then high among clouds, then a moon and its stars.
 class _SkyPainter extends CustomPainter {
-  const _SkyPainter(this.at);
+  const _SkyPainter(this.at, {this.up = 1});
 
   final double at;
+
+  /// How far the sun has come up from behind the hills, 0 to 1.
+  final double up;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1782,7 +1809,7 @@ class _SkyPainter extends CustomPainter {
     // night the moon stands where it went.
     final Offset c = Offset(
       w * (0.5 + 0.0 * dawn + 0.27 * night),
-      h * (0.27 * dawn + 0.19 * noon + 0.22 * night),
+      h * (0.27 * dawn + 0.19 * noon + 0.22 * night + .5 * (1 - up)),
     );
     final double r = w * (0.15 * dawn + 0.105 * noon + 0.1 * night);
     // Rings of light, each a flat colour of its own.
@@ -1881,7 +1908,8 @@ class _SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SkyPainter old) => old.at != at;
+  bool shouldRepaint(covariant _SkyPainter old) =>
+      old.at != at || old.up != up;
 }
 
 /// The notification on the scene, measured off the owner's own iPhone (iOS 26,

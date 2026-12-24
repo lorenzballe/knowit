@@ -273,12 +273,14 @@ class DailyTitle extends StatelessWidget {
   final TextAlign align;
   final Color color;
 
+  static const double leading = 1.09;
+
   @override
   Widget build(BuildContext context) {
     final TextStyle style = AppText.display(
       size: size,
       weight: FontWeight.w600,
-      height: 1.09,
+      height: leading,
       spacing: -size * .027,
       color: color,
     );
@@ -382,8 +384,8 @@ class PersonFace extends StatelessWidget {
   final Color sink;
   final Gradient fade;
 
-  /// Its words, with their own room round them, along the foot; the size of
-  /// its title, and how much stands under it.
+  /// Its words, along the foot, [_pad] from the edges; the size of its
+  /// title, and how much stands under it.
   final Widget words;
   final double type, under;
   final Widget child;
@@ -401,6 +403,13 @@ class PersonFace extends StatelessWidget {
     child: Material(type: MaterialType.transparency, child: child),
   );
 
+  static const double _pad = 24;
+
+  /// How tall a title's line is laid at this size: in whole points, so not
+  /// quite as the sizes are to each other.
+  static double _line(double type) =>
+      (type * DailyTitle.leading).roundToDouble();
+
   static PersonFace _of(BuildContext hero) =>
       hero.findAncestorWidgetOfExactType<PersonFace>()!;
 
@@ -417,23 +426,24 @@ class PersonFace extends StatelessWidget {
         (c.findRenderObject()! as RenderBox).size.width;
     final double cardWide = wide(push ? from : to);
     final double pageWide = wide(push ? to : from);
-    // The words of the two lie on each other the whole way, name on name:
-    // the button under one is as much lower as the other has gone, and both
-    // are the size between theirs.
+    // The two titles lie on each other the whole way, line on line, both the
+    // size between theirs: one title that grows, never two.
     Widget words(
       PersonFace f,
       double width,
-      double size,
-      double down,
+      double type,
+      double line,
+      double foot,
       double shown,
     ) => Positioned(
-      left: 0,
-      bottom: -down,
-      width: width,
+      left: _pad,
+      bottom: foot - f.under * line / _line(f.type),
+      width: width - _pad * 2,
       child: Opacity(
         opacity: shown.clamp(0.0, 1.0),
         child: Transform.scale(
-          scale: size,
+          scaleX: type / f.type,
+          scaleY: line / _line(f.type),
           alignment: Alignment.bottomLeft,
           child: f.words,
         ),
@@ -446,6 +456,11 @@ class PersonFace extends StatelessWidget {
         builder: (context, _) {
           final double t = route.value;
           final double at = Curves.fastOutSlowIn.transform(t);
+          final double type = card.type + (page.type - card.type) * at;
+          final double line =
+              _line(card.type) + (_line(page.type) - _line(card.type)) * at;
+          final double foot =
+              _pad + card.under + (page.under - card.under) * at;
           return ClipRRect(
             borderRadius: BorderRadius.circular(
               card.corners + (page.corners - card.corners) * at,
@@ -480,20 +495,10 @@ class PersonFace extends StatelessWidget {
                       decoration: BoxDecoration(gradient: page.fade),
                     ),
                   ),
-                  words(
-                    card,
-                    cardWide,
-                    1 + (page.type / card.type - 1) * at,
-                    (card.under * page.type / card.type) * at,
-                    1 - t / .35,
-                  ),
-                  words(
-                    page,
-                    pageWide,
-                    card.type / page.type * (1 - at) + at,
-                    -card.under * (1 - at),
-                    (t - .15) / .35,
-                  ),
+                  // The one going fades under the one come whole, so
+                  // neither is ever seen through.
+                  words(card, cardWide, type, line, foot, 1 - (t - .3) / .2),
+                  words(page, pageWide, type, line, foot, t / .3),
                 ],
               ),
             ),

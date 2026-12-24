@@ -799,8 +799,7 @@ class FounderPickCard extends StatelessWidget {
                             child: Text(
                               book.id == weekly && !app.isPlus
                                   ? l.bookFreeThisWeek
-                                  : '${l.bookIdeas(book.cards.length)} · '
-                                        '${l.bookMinutes(bookMinutes(book))}',
+                                  : bookLength(l, book),
                               style: AppText.body(
                                 size: 12,
                                 weight: FontWeight.w700,

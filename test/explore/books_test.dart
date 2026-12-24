@@ -311,7 +311,8 @@ void main() {
       'BOOK OF THE WEEK',
       books.first.book.badge,
       'Free this week',
-      '${books.first.cards.length} ideas · ${bookMinutes(books.first)} min',
+      // The minutes its own page says.
+      '${PillBank.summaryOf(books.first.id)!.minutes} min',
     ]) {
       expect(
         find.descendant(of: week, matching: find.text(words)),

@@ -8,7 +8,7 @@ import '../explore/blocks/core/books_block.dart'
     show
         BookCover,
         BookProgress,
-        bookMinutes,
+        bookLength,
         bookRead,
         openBook,
         openBookPage,
@@ -17,9 +17,9 @@ import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/fanned.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
-import '../widgets/sheet_actions.dart' show SheetTonal;
-import '../widgets/ui.dart' show BackCircle;
+import '../widgets/ui.dart' show BackCircle, PrimaryButton;
 import '../widgets/remote_message.dart';
 
 /// The reader's own shelves of books: the ones saved to read, the ones
@@ -336,7 +336,7 @@ class _BookRow extends StatelessWidget {
         ? l.libraryFinished
         : read > 0
         ? l.pathReadOf(read, of)
-        : '${l.bookIdeas(of)} · ${l.bookMinutes(bookMinutes(book))}';
+        : bookLength(l, book);
     final IconData? mark = done
         ? Icons.check_circle_rounded
         : BookCover.canListen(app, book)
@@ -419,7 +419,19 @@ class _BookRow extends StatelessWidget {
 
 /// Nothing here yet: one line, and the way to the books.
 List<Widget> _nothing(BuildContext context, AppState app, String line) => [
-  SizedBox(height: MediaQuery.sizeOf(context).height * 0.22),
+  SizedBox(height: MediaQuery.sizeOf(context).height * 0.12),
+  Center(
+    child: Fanned(
+      cards: [
+        for (final CardBook b in booksOf(
+          PillBank.live,
+          today: app.today,
+        ).take(3).toList().reversed)
+          BookCover(book: b, width: 104),
+      ],
+    ),
+  ),
+  const SizedBox(height: 18),
   Text(
     line,
     key: const ValueKey('library-empty'),
@@ -428,10 +440,10 @@ List<Widget> _nothing(BuildContext context, AppState app, String line) => [
   ),
   const SizedBox(height: 22),
   Center(
-    child: SheetTonal(
+    child: PrimaryButton(
       key: const ValueKey('library-browse'),
       label: context.l10n.libraryBrowseBooks,
-      onTap: () => openLibrary(
+      onPressed: () => openLibrary(
         context,
         app,
         weekly: bookOfTheWeek(PillBank.live, app.today),

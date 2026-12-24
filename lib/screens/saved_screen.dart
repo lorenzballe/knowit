@@ -8,6 +8,7 @@ import '../data/topics.dart';
 import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/fanned.dart';
 import '../widgets/card_edge.dart';
 import '../widgets/hard_ring.dart';
 import '../widgets/motion.dart';
@@ -439,7 +440,19 @@ class _EmptyState extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _FannedStack(liked: liked),
+              liked
+                  ? Fanned.cards(
+                      Icons.favorite_rounded,
+                      left: const Color(0xFFFF7A1A),
+                      right: const Color(0xFF9A2BC9),
+                      front: const Color(0xFFFF2D6B),
+                    )
+                  : Fanned.cards(
+                      Icons.bookmark_rounded,
+                      left: const Color(0xFF6E3AFF),
+                      right: const Color(0xFF00C48F),
+                      front: const Color(0xFF2456F5),
+                    ),
               const SizedBox(height: 24),
               Text(
                 liked
@@ -447,7 +460,7 @@ class _EmptyState extends StatelessWidget {
                     : context.l10n.keepTheOnesYoullUse,
                 textAlign: TextAlign.center,
                 style: AppText.display(
-                  size: 21,
+                  size: 26,
                   weight: FontWeight.w600,
                   height: 1.22,
                   spacing: -0.6,
@@ -461,8 +474,8 @@ class _EmptyState extends StatelessWidget {
                     : context.l10n.tapTheBookmarkLandsHere,
                 textAlign: TextAlign.center,
                 style: AppText.body(
-                  size: 14,
-                  height: 1.5,
+                  size: 16,
+                  height: 1.45,
                   color: context.p.inkMuted,
                 ),
               ),
@@ -475,79 +488,6 @@ class _EmptyState extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Three cards fanned, filled and without an outline: the empty shelf's
-/// picture, each a shade of the page's ink over the page, the front one
-/// the strongest, so it reads on the night paper and the day's alike.
-class _FannedStack extends StatelessWidget {
-  const _FannedStack({required this.liked});
-
-  final bool liked;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.p;
-    Widget card(double radius, Color fill, {Widget? child}) => DecoratedBox(
-      decoration: BoxDecoration(
-        color: fill,
-        borderRadius: BorderRadius.circular(radius),
-      ),
-      child: child,
-    );
-    return SizedBox(
-      width: 150,
-      height: 120,
-      child: Stack(
-        children: [
-          // Fanned to either side of the front one, so they show.
-          Positioned(
-            left: 6,
-            top: 14,
-            width: 96,
-            height: 82,
-            child: Transform.rotate(
-              angle: -0.2,
-              child: card(
-                20,
-                Color.alphaBlend(p.ink.withValues(alpha: 0.05), p.surface),
-              ),
-            ),
-          ),
-          Positioned(
-            right: 6,
-            top: 14,
-            width: 96,
-            height: 82,
-            child: Transform.rotate(
-              angle: 0.2,
-              child: card(
-                20,
-                Color.alphaBlend(p.ink.withValues(alpha: 0.08), p.surface),
-              ),
-            ),
-          ),
-          Positioned(
-            left: 25,
-            top: 26,
-            width: 100,
-            height: 88,
-            child: card(
-              22,
-              Color.alphaBlend(p.ink.withValues(alpha: 0.12), p.surface),
-              child: Center(
-                child: Icon(
-                  liked ? Icons.favorite_rounded : Icons.bookmark_rounded,
-                  size: 26,
-                  color: p.inkFaint,
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }
