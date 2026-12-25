@@ -146,7 +146,8 @@ class SkipCorner extends StatelessWidget {
                     // On a picture, a shadow: the intro's cards fall past this
                     // corner, and a word in half-white on a yellow card is not
                     // a word. On black the shadow is not there to see.
-                    shadows: color == null
+                    // On paper it would only be a smudge round the word.
+                    shadows: color == null || color!.computeLuminance() < .5
                         ? null
                         : const [
                             Shadow(color: Color(0xB3000000), blurRadius: 10),

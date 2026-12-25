@@ -31,6 +31,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../books/dock_foot.dart' show DockFootless;
 import '../../books/player_room.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
@@ -382,7 +383,10 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       _calm ? Duration.zero : Duration(milliseconds: ms);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      DockFootless(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) {
     final MediaQueryData m = MediaQuery.of(context);
     final ChallengeRoom room = ChallengeRoom(m.size, m.padding);
     final Palette p = context.p;

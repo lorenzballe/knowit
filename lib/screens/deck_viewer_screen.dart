@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../books/dock_foot.dart' show DockFootless;
 import '../remote/knobs.dart';
 import '../books/player_room.dart';
 import '../data/skill_levels.dart';
@@ -368,7 +369,10 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   double get _ring => _embedded ? kTodayHeadTop + kTodayHeadHeight : 44;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      DockFootless(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) {
     return PopScope(
       // Inside a tab, the system's back closes the viewer, not the app.
       canPop: !_embedded,

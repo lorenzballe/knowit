@@ -5,9 +5,9 @@ import '../widgets/fit_text.dart';
 
 import 'package:flutter/services.dart';
 
-import 'package:flutter_svg/flutter_svg.dart';
+import '../data/topics.dart' show inkOn;
 
-import '../data/subject_icons.dart';
+import '../widgets/subject_icon.dart';
 import '../theme.dart';
 
 /// One subject on the mix grid.
@@ -193,52 +193,30 @@ class MixTile extends StatelessWidget {
                           ),
                         ),
                       ),
-                      // inset:0 — the row has to fill the tile, or an
-                      // unpositioned Stack child takes only the height it needs
-                      // and the label rides at the top instead of the middle.
+                      // The name and the mark twice: in the colour's own ink
+                      // where the fill lies under them, white where it does
+                      // not. All white, they were lost on yellow and lime.
                       Positioned.fill(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 13),
-                          child: Row(
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(end: value / 100),
+                          duration: duration,
+                          curve: duration == settle
+                              ? Curves.easeOutCubic
+                              : Curves.linear,
+                          builder: (context, filled, _) => Stack(
+                            fit: StackFit.expand,
                             children: [
-                              // The subject's own mark, not a tick. Every
-                              // tile carried the same check, which told you a
-                              // tile was on and nothing about what it was.
-                              AnimatedOpacity(
-                                duration: const Duration(milliseconds: 150),
-                                opacity: live ? 0.92 : 0.34,
-                                child: SizedBox(
-                                  width: 17,
-                                  height: 17,
-                                  child: SvgPicture.string(
-                                    subjectIconSvg(subject.name),
-                                  ),
-                                ),
+                              ClipRect(
+                                clipper: _Part(filled, 1),
+                                child: _face(context, Colors.white, live),
                               ),
-                              const SizedBox(width: 9),
-                              Expanded(
-                                child: FitText(
-                                  context.l10n.subjectOf(subject.name),
-                                  maxLines: 1,
-                                  minSize: 10,
-                                  style: AppText.body(
-                                    size: 13.5,
-                                    weight: FontWeight.w700,
-                                    height: 1.1,
-                                    spacing: -0.3,
-                                    // Dark on a pale fill, but only once the
-                                    // fill is under it; a dimmed tile's label
-                                    // sits on black either way.
-                                    color:
-                                        (live &&
-                                                    kPaleSubjects.contains(
-                                                      subject.name,
-                                                    )
-                                                ? const Color(0xFF10100C)
-                                                : Colors.white)
-                                            .withValues(
-                                              alpha: live ? 0.95 : 0.3,
-                                            ),
+                              ClipRect(
+                                clipper: _Part(0, filled),
+                                child: ExcludeSemantics(
+                                  child: _face(
+                                    context,
+                                    inkOn(subject.color),
+                                    live,
                                   ),
                                 ),
                               ),
@@ -256,6 +234,50 @@ class MixTile extends StatelessWidget {
       },
     );
   }
+
+  /// The subject's own mark and its name, in [ink].
+  Widget _face(BuildContext context, Color ink, bool live) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 13),
+    child: Row(
+      children: [
+        AnimatedOpacity(
+          duration: const Duration(milliseconds: 150),
+          opacity: live ? 0.92 : 0.34,
+          child: SubjectIcon(subject: subject.name, size: 17, ink: ink),
+        ),
+        const SizedBox(width: 9),
+        Expanded(
+          child: FitText(
+            context.l10n.subjectOf(subject.name),
+            maxLines: 1,
+            minSize: 10,
+            style: AppText.body(
+              size: 13.5,
+              weight: FontWeight.w700,
+              height: 1.1,
+              spacing: -0.3,
+              color: ink.withValues(alpha: live ? 0.95 : 0.3),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The part of a tile from [from] to [to] of its width.
+class _Part extends CustomClipper<Rect> {
+  const _Part(this.from, this.to);
+
+  final double from;
+  final double to;
+
+  @override
+  Rect getClip(Size size) =>
+      Rect.fromLTRB(size.width * from, 0, size.width * to, size.height);
+
+  @override
+  bool shouldReclip(_Part old) => old.from != from || old.to != to;
 }
 
 /// Rises and settles as the grid fills in.

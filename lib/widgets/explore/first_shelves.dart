@@ -230,7 +230,7 @@ class CardRow extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(15),
         child: ColoredBox(
-          color: context.p.ink.withValues(alpha: 0.05),
+          color: context.p.panel(0.05),
           child: IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -268,7 +268,7 @@ class CardRow extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                pill.topic,
+                                context.l10n.subjectOf(pill.topic),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppText.body(

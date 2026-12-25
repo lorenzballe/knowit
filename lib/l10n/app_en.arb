@@ -10103,7 +10103,7 @@
   "@weekGoalTitle": {"description": "Weekly goal title: days counted this week. w is the count as a word key, zero to seven.", "placeholders": {"w": {"type": "String"}}},
   "weekGoalNeed": "{n, plural, =1{One more day and the week is full.} other{{n} more days and the week is full.}}",
   "@weekGoalNeed": {"description": "Weekly goal: days still needed.", "placeholders": {"n": {"type": "int"}}},
-  "weekGoalFull": "The week is full.",
+  "weekGoalFull": "Goal met for the week.",
   "@weekGoalFull": {"description": "Weekly goal: goal reached."},
   "weekGoalMissed": "This one won't fill now. Monday starts fresh.",
   "@weekGoalMissed": {"description": "Weekly goal: no longer reachable."},

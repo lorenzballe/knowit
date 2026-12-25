@@ -1338,7 +1338,7 @@ class _PickRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Material(
-        color: p.ink.withValues(alpha: 0.045),
+        color: p.panel(0.045),
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),

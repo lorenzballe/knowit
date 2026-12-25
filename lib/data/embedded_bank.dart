@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612250031,
- "built": "2026-12-25T00:31:47Z",
+ "version": 202612250834,
+ "built": "2026-12-25T08:34:08Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -40085,7 +40085,7 @@ const String kEmbeddedBank = r'''
    "kind": "pickOne",
    "difficulty": "hard",
    "principle": "reflection",
-   "question": "After wet harvests, some beers foam out of the bottle the moment it opens, though carbonation is normal. What is to blame?",
+   "question": "After wet harvests, some beers gush out of the bottle, though their fizz is normal. What is to blame?",
    "options": [
     "Fungal proteins from mouldy barley",
     "Yeast still fermenting in the bottle",
@@ -218283,12 +218283,8 @@ const String kEmbeddedBank = r'''
     "kit": 1,
     "touch": "taps",
     "label": "A cross-section of Apollo 13's oxygen tank showing a glowing stirrer fan. Tap the fan to start the chain of events that led to the tank's explosion, in order.",
-    "page": "pages/space-apollo13-tank-fire.html?v=c66ae1262b5a",
-    "bytes": 34447,
-    "thumbs": {
-     "front": "thumbs/space-apollo13-tank-fire-front.webp?v=147e05dbb86e",
-     "back": "thumbs/space-apollo13-tank-fire-back.webp?v=147e05dbb86e"
-    }
+    "page": "pages/space-apollo13-tank-fire.html?v=b26630db4fde",
+    "bytes": 34483
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=TSsregL8H2o&t=657s",
@@ -224716,7 +224712,7 @@ const String kEmbeddedBank = r'''
    "kind": "pickOne",
    "difficulty": "medium",
    "principle": "confirmation",
-   "question": "Orbital photos suggested Apollo 16's highland landing site was covered in volcanic lava. What did the crew's rocks show?",
+   "question": "Photos from orbit suggested Apollo 16's landing site was volcanic lava. What did the crew's rocks show?",
    "options": [
     "Rock shattered and welded by impacts",
     "Lava flows, as the photos suggested",
@@ -240732,7 +240728,7 @@ const String kEmbeddedBank = r'''
    "kind": "pickOne",
    "difficulty": "medium",
    "principle": "counterfactual",
-   "question": "Eleven university basketball players spent ten hours a night in bed for weeks and shot about 9% better. What follows?",
+   "question": "Eleven college basketball players spent ten hours a night in bed for weeks and shot 9% better. What follows?",
    "options": [
     "Extra sleep improves shooting by 9%",
     "Promising, but practice could explain it",

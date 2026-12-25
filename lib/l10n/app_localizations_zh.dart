@@ -9199,18 +9199,18 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String dayEndAll(String w, int n) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'three': 'You read all three.',
-      'four': 'You read all four.',
-      'five': 'You read all five.',
-      'six': 'You read all six.',
-      'other': 'You read all $n.',
+      'three': '三张都读完了。',
+      'four': '四张都读完了。',
+      'five': '五张都读完了。',
+      'six': '六张都读完了。',
+      'other': '$n张都读完了。',
     });
     return '$_temp0';
   }
 
   @override
   String dayEndSome(int read, int n) {
-    return '$read of $n cards read.';
+    return '已读$read张，共$n张。';
   }
 
   @override
@@ -9223,38 +9223,37 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more points in $subject',
-      one: 'One more point in $subject',
+      other: '$subject再得$n分',
     );
     return '$_temp0';
   }
 
   @override
   String dayEndNextTier(String tier) {
-    return 'and you\'re $tier.';
+    return '就能成为$tier。';
   }
 
   @override
   String dayEndNextLevel(int n) {
-    return 'and you reach level $n.';
+    return '就能升到$n级。';
   }
 
   @override
-  String get dayEndGo => 'See you tomorrow';
+  String get dayEndGo => '明天见';
 
   @override
-  String get improvingKickerFirst => 'Your first week';
+  String get improvingKickerFirst => '你的第一周';
 
   @override
-  String get improvingKicker => 'These last days';
+  String get improvingKicker => '最近几天';
 
   @override
   String improvingTitle(String subject) {
-    return 'You\'re answering better in $subject.';
+    return '你在$subject上答得更好了。';
   }
 
   @override
-  String get improvingTitleAll => 'You\'re answering better.';
+  String get improvingTitleAll => '你答得更好了。';
 
   @override
   String get improvingOutOf => 'out of 10';
@@ -9265,7 +9264,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get improvingCaption => 'right answers, these last days';
+  String get improvingCaption => '最近几天的正确回答';
 
   @override
   String get improvingToday => 'Today';
@@ -9304,17 +9303,16 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more days and the week is full.',
-      one: 'One more day and the week is full.',
+      other: '再有$n天，这周就完成了。',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalFull => 'The week is full.';
+  String get weekGoalFull => '本周目标已达成。';
 
   @override
-  String get weekGoalMissed => 'This one won\'t fill now. Monday starts fresh.';
+  String get weekGoalMissed => '这周已经无法完成。周一重新开始。';
 
   @override
   String get weekGoalToday => 'today';
@@ -9324,15 +9322,14 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n full weeks in a row',
-      one: 'One full week',
-      zero: 'No full week yet',
+      other: '连续$n个整周',
+      zero: '还没有完整的一周',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalRunNext => 'This one can be the next.';
+  String get weekGoalRunNext => '这周可以是下一个。';
 
   @override
   String weekGoalJollies(int n) {
@@ -9347,8 +9344,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get weekGoalJollyHow =>
-      'Each covers a missed day. You earn one every full week.';
+  String get weekGoalJollyHow => '每个可以补上错过的一天。每完成一整周就能得到一个。';
 
   @override
   String get weekGoalGo => 'Continue';
@@ -9358,17 +9354,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'From tomorrow, $n days to a full week',
-      one: 'One day to a full week',
+      other: '从明天起，还差$n天完成一整周',
+      one: '还差一天就完成一整周',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalNudgeBody => 'Tomorrow, five cards will do.';
+  String get weekGoalNudgeBody => '明天读五张卡片就够了。';
 
   @override
-  String get journeyChapterWeekGoal => 'The week\'s goal';
+  String get journeyChapterWeekGoal => '本周目标';
 
   @override
   String get journeyChapterLevels => 'Levels';

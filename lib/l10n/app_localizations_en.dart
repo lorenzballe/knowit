@@ -9766,7 +9766,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get weekGoalFull => 'The week is full.';
+  String get weekGoalFull => 'Goal met for the week.';
 
   @override
   String get weekGoalMissed => 'This one won\'t fill now. Monday starts fresh.';

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "version": 202612250031,
- "built": "2026-12-25T00:31:47Z",
+ "version": 202612250826,
+ "built": "2026-12-25T08:26:57Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -39164,7 +39164,7 @@
    "kind": "pickOne",
    "difficulty": "hard",
    "principle": "reflection",
-   "question": "After wet harvests, some beers foam out of the bottle the moment it opens, though carbonation is normal. What is to blame?",
+   "question": "After wet harvests, some beers gush out of the bottle, though their fizz is normal. What is to blame?",
    "options": [
     "Fungal proteins from mouldy barley",
     "Yeast still fermenting in the bottle",
@@ -193113,7 +193113,7 @@
    "kind": "pickOne",
    "difficulty": "medium",
    "principle": "confirmation",
-   "question": "Orbital photos suggested Apollo 16's highland landing site was covered in volcanic lava. What did the crew's rocks show?",
+   "question": "Photos from orbit suggested Apollo 16's landing site was volcanic lava. What did the crew's rocks show?",
    "options": [
     "Rock shattered and welded by impacts",
     "Lava flows, as the photos suggested",
@@ -208593,7 +208593,7 @@
    "kind": "pickOne",
    "difficulty": "medium",
    "principle": "counterfactual",
-   "question": "Eleven university basketball players spent ten hours a night in bed for weeks and shot about 9% better. What follows?",
+   "question": "Eleven college basketball players spent ten hours a night in bed for weeks and shot 9% better. What follows?",
    "options": [
     "Extra sleep improves shooting by 9%",
     "Promising, but practice could explain it",

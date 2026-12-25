@@ -265,7 +265,7 @@
     const t2B = box(cx2, cy2, r2 * 1.06), fanB = box(cx1, cy1, r1 * .38);
     const wireB = {L: wx - lw * 2.5, T: cy1 + r1 * .8, R: wx + lw * 2.5, B: H};
     E.L1 = lab('O₂ tank 1', () => [[cx1 - r1 * .92, cy1 - r1 - fs * .45, 0], [cx1 - r1 * 1.05, cy1 - r1 * .72, 0], [cx1 - r1 * .3, cy1 - r1 - fs * .45, .5], [6, fs * 1.2, 0]], () => [gaugeB, t2B]);
-    E.L3 = lab('Pressure', () => [[gx + gr * 1.25 + fs * .4, gy + fs * .35, 0], [gx, gy + gr * 1.25 + fs * 1.25, .5], [gx - gr * 1.25 - fs * .4, gy + fs * .35, 1], [gx, gy - gr * 1.25 - fs * .45, .5]], () => [gaugeB, t2B, fanB]);
+    E.L3 = lab('Pressure', () => [[gx, gy - gr * 1.25 - fs * .7, .5], [gx + gr * 1.25 + fs * .4, gy + fs * .35, 0], [gx, gy + gr * 1.25 + fs * 1.25, .5], [gx - gr * 1.25 - fs * .4, gy + fs * .35, 1], [gx, gy - gr * 1.25 - fs * .45, .5]], () => [gaugeB, t2B, fanB]);
     E.L2 = lab('O₂ tank 2', () => [[cx2, cy2 - r2 - fs * .55, .5], [cx2 + r2, cy2 - r2 - fs * .55, 1], [cx2 - r2 - fs * .4, cy2 + fs * .35, 1], [cx2, cy2 + r2 + fs * 1.3, .5]], () => [gaugeB]);
     E.L4 = lab('Fan cables', () => { const yb = (cy1 + r1 + H) / 2 + fs * .35; return [[wx - lw * 3 - fs * .5, yb, 1], [wx + lw * 3 + fs * .5, yb, 0], [wx - lw * 3 - fs * .5, cy1 + r1 * .72, 1], [wx + lw * 3 + fs * .5, cy1 + r1 * .95, 0]]; }, () => [gaugeB, t2B, wireB, step < 4 ? fanB : box(-99, -99, 0)]);
     E.hint = mk('g', {'pointer-events': 'none'}, world);

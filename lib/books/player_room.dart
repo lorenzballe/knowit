@@ -8,6 +8,8 @@ library;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/widgets.dart';
 
+import 'dock_foot.dart' show DockFootless;
+
 /// Where the small player may sit, as the screens say it: not while Today's
 /// deck is on the table, and not while a screen of cards is open, because
 /// nothing covers a card.
@@ -92,7 +94,7 @@ class _PlayerAwayState extends State<PlayerAway> {
   }
 
   @override
-  Widget build(BuildContext context) => widget.child;
+  Widget build(BuildContext context) => DockFootless(child: widget.child);
 }
 
 /// The app's routes, counted: [pages] full pages (the shell is the first),

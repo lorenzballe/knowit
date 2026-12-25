@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../books/dock_foot.dart' show DockFootless;
 import '../books/player_room.dart';
 import '../l10n/l10n.dart';
 
@@ -102,7 +103,10 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
       : Color.alphaBlend(pill.color.withValues(alpha: 0.10), context.p.surface);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      DockFootless(child: Builder(builder: _built));
+
+  Widget _built(BuildContext context) {
     return ScreenView(
       name: 'pill detail',
       child: Scaffold(

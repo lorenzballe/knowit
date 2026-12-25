@@ -9763,18 +9763,18 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String dayEndAll(String w, int n) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'three': 'You read all three.',
-      'four': 'You read all four.',
-      'five': 'You read all five.',
-      'six': 'You read all six.',
-      'other': 'You read all $n.',
+      'three': 'Tu as lu les trois.',
+      'four': 'Tu as lu les quatre.',
+      'five': 'Tu as lu les cinq.',
+      'six': 'Tu as lu les six.',
+      'other': 'Tu as lu les $n.',
     });
     return '$_temp0';
   }
 
   @override
   String dayEndSome(int read, int n) {
-    return '$read of $n cards read.';
+    return '$read cartes lues sur $n.';
   }
 
   @override
@@ -9787,38 +9787,38 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more points in $subject',
-      one: 'One more point in $subject',
+      other: 'Encore $n points en $subject',
+      one: 'Encore un point en $subject',
     );
     return '$_temp0';
   }
 
   @override
   String dayEndNextTier(String tier) {
-    return 'and you\'re $tier.';
+    return 'et tu deviens $tier.';
   }
 
   @override
   String dayEndNextLevel(int n) {
-    return 'and you reach level $n.';
+    return 'et tu passes au niveau $n.';
   }
 
   @override
-  String get dayEndGo => 'See you tomorrow';
+  String get dayEndGo => 'À demain';
 
   @override
-  String get improvingKickerFirst => 'Your first week';
+  String get improvingKickerFirst => 'Ta première semaine';
 
   @override
-  String get improvingKicker => 'These last days';
+  String get improvingKicker => 'Ces derniers jours';
 
   @override
   String improvingTitle(String subject) {
-    return 'You\'re answering better in $subject.';
+    return 'Tu réponds mieux en $subject.';
   }
 
   @override
-  String get improvingTitleAll => 'You\'re answering better.';
+  String get improvingTitleAll => 'Tu réponds mieux.';
 
   @override
   String get improvingOutOf => 'out of 10';
@@ -9829,7 +9829,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get improvingCaption => 'right answers, these last days';
+  String get improvingCaption => 'bonnes réponses, ces derniers jours';
 
   @override
   String get improvingToday => 'Today';
@@ -9868,17 +9868,18 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more days and the week is full.',
-      one: 'One more day and the week is full.',
+      other: 'Encore $n jours et la semaine est complète.',
+      one: 'Encore un jour et la semaine est complète.',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalFull => 'The week is full.';
+  String get weekGoalFull => 'Objectif de la semaine atteint.';
 
   @override
-  String get weekGoalMissed => 'This one won\'t fill now. Monday starts fresh.';
+  String get weekGoalMissed =>
+      'Celle-ci ne sera plus complète. On repart lundi.';
 
   @override
   String get weekGoalToday => 'today';
@@ -9888,15 +9889,15 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n full weeks in a row',
-      one: 'One full week',
-      zero: 'No full week yet',
+      other: '$n semaines complètes d’affilée',
+      one: 'Une semaine complète',
+      zero: 'Pas encore de semaine complète',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalRunNext => 'This one can be the next.';
+  String get weekGoalRunNext => 'Celle-ci peut être la prochaine.';
 
   @override
   String weekGoalJollies(int n) {
@@ -9912,7 +9913,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get weekGoalJollyHow =>
-      'Each covers a missed day. You earn one every full week.';
+      'Chacun couvre un jour manqué. Tu en gagnes un à chaque semaine complète.';
 
   @override
   String get weekGoalGo => 'Continue';
@@ -9922,17 +9923,17 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'From tomorrow, $n days to a full week',
-      one: 'One day to a full week',
+      other: 'Dès demain, $n jours pour une semaine complète',
+      one: 'Plus qu’un jour pour une semaine complète',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalNudgeBody => 'Tomorrow, five cards will do.';
+  String get weekGoalNudgeBody => 'Demain, cinq cartes suffisent.';
 
   @override
-  String get journeyChapterWeekGoal => 'The week\'s goal';
+  String get journeyChapterWeekGoal => 'L’objectif de la semaine';
 
   @override
   String get journeyChapterLevels => 'Levels';

@@ -2249,7 +2249,7 @@
   "weekGoalKicker": "Questa settimana",
   "weekGoalTitle": "{w, select, zero{Nessun giorno, per ora.} one{Un giorno su sette.} two{Due giorni su sette.} three{Tre giorni su sette.} four{Quattro giorni su sette.} five{Cinque giorni su sette.} six{Sei giorni su sette.} other{Sette giorni su sette.}}",
   "weekGoalNeed": "{n, plural, =1{Ancora un giorno e la settimana è piena.} other{Ancora {n} giorni e la settimana è piena.}}",
-  "weekGoalFull": "La settimana è piena.",
+  "weekGoalFull": "Obiettivo della settimana raggiunto.",
   "weekGoalMissed": "Questa non si riempie più. Lunedì si riparte.",
   "weekGoalToday": "oggi",
   "weekGoalRun": "{n, plural, =0{Nessuna settimana piena, per ora} =1{Una settimana piena} other{{n} settimane piene di fila}}",

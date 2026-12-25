@@ -36,6 +36,7 @@ import '../courses/voice_player_view.dart'
         showSleepTimer,
         speedLabel,
         voiceTime;
+import 'dock_foot.dart' show DockFoot;
 import '../data/books.dart';
 import '../data/pills_repository.dart' show dateKey;
 import '../explore/blocks/core/books_block.dart' show BookCover;
@@ -116,6 +117,8 @@ Future<void> _openPlus(BuildContext context, AppState app, BookPlayer player) =>
 /// can keep its last lines clear of it: none while nothing plays. A page
 /// that asks under the host is built again as a book starts and stops.
 double bookPlayerRoom(BuildContext context) {
+  // In the page's padding already (DockFoot).
+  if (DockFoot.given(context)) return 0;
   context.dependOnInheritedWidgetOfExactType<_Playing>();
   return (BookPlayer.current.value == null
           ? 0
