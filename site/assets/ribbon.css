@@ -44,9 +44,7 @@ html:not(.js) .river-many, .no-ribbon .river-many { color: var(--cream-50); }
 .five-when { font: 500 18px/1.35 var(--font-display) !important; font-variation-settings: 'opsz' 24; letter-spacing: -.005em !important; text-transform: none !important; color: var(--cream-70) !important; }
 .five-when .live-dot { display: none; }
 
-/* The soft lights between the cards of the first screen and those of the
+/* The soft lights, only where the cards are not: between the cards of the first screen and those of the
    last: under the words, and on a phone as wide as the page. */
 .section > .lights-soft ~ * { position: relative; }
 @media (max-width: 767px) { .section > .lights-soft .light { width: 165vw; } }
-/* Behind the phone the cards are the light. */
-.hero-glow { display: none; }
