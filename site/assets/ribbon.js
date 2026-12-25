@@ -1,6 +1,6 @@
 /* The ribbon of cards behind the page.
 
-   Eighteen of the app's cards ride one curve that belongs to the screen, not
+   Twenty cards, one for each subject, in its colour and with its mark, ride one curve that belongs to the screen, not
    to the page: scrolling moves them along it, scrolling back brings them
    back, and the curve itself changes shape from one section to the next.
    In the river (#river) the curve crosses the whole screen, then stops, and
@@ -15,25 +15,31 @@
   'use strict';
   const river = document.getElementById('river');
   if (!river) return;
-  const N = 18, PICKED = 5;
+  const N = 20, PICKED = 5;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pin = river.querySelector('.river-pin');
   const many = river.querySelector('.river-many');
   const five = river.querySelector('.river-five');
 
-  // Each card's own colour, there before its picture is.
-  const COLOURS = ['#2B5BFF', '#FFE700', '#FF00A8', '#00D451', '#FF3B30', '#C13BFE', '#FEB000', '#00E5A1', '#FF2D60', '#01A6FE', '#FF7B1A', '#E040FA', '#2B5BFF', '#A6FF00', '#FF3E7F', '#01D9D9', '#9B5CFE', '#0D9A6F'];
+  // The subjects, in an order where neighbours differ (tool/site/
+  // subjects_rows.py), each in its colour; 1 for a colour that takes dark ink.
+  const SUBJECTS = [
+    ['economics', '#FFE600', 1], ['weird-facts', '#E040FB'], ['food', '#FF7A1A', 1], ['cinema', '#6E3AFF'], ['science', '#00E5A0', 1],
+    ['medicine', '#FF3B30'], ['philosophy', '#4C6FFF'], ['history', '#FFB000', 1], ['music', '#C13AFF'], ['language', '#00D9D9', 1],
+    ['art', '#FF00A8'], ['sport', '#A6FF00', 1], ['psychology', '#9B5CFF'], ['life', '#FFC49B', 1], ['maths', '#0E9A70'],
+    ['technology', '#00A6FF', 1], ['human-body', '#FF2D5F'], ['nature', '#00D451', 1], ['space', '#2B5CFF'], ['pop-culture', '#FF3D7F'],
+  ];
   const layer = document.createElement('div');
   layer.className = 'ribbon' + (still ? ' still' : '');
   layer.setAttribute('aria-hidden', 'true');
   const cards = Array.from({ length: N }, (_, i) => {
     const el = document.createElement('div');
     el.className = 'rcard';
-    el.style.backgroundColor = COLOURS[i];
-    const img = new Image();
-    img.decoding = 'async'; img.alt = '';
-    img.src = '/assets/ribbon/' + String(i + 1).padStart(2, '0') + '.webp';
-    el.appendChild(img); layer.appendChild(el);
+    const [name, colour, dark] = SUBJECTS[i];
+    el.style.backgroundColor = colour;
+    el.style.setProperty('--ink', dark ? '16 16 12' : '255 255 255');
+    el.innerHTML = '<svg class="mark"><use href="#subject-' + name + '"/></svg>';
+    layer.appendChild(el);
     return el;
   });
   document.body.insertBefore(layer, document.body.firstChild);
@@ -47,20 +53,21 @@
   // A pose: the curve's four points in hundredths of the screen (w, h), the
   // cards' tilt and size at its start, middle and end, their width in
   // hundredths of the screen, how much of the night lies over them (d) and
-  // how much of the whole is there (o).
+  // how much of the whole is there (o); low, the marks at the cards' feet, for
+  // the arch, whose heads are under the menu.
   const WIDE = {
     hero: { p: [[122, 24], [36, 17], [36, 92], [122, 82]], r: [24, -7, -30], s: [.9, 1, .9], w: 12.5, d: 0, o: 1 },
     river: { p: [[-16, 78], [28, 6], [72, 150], [116, 48]], r: [-26, 16, -26], s: [1, 1.12, 1], w: 14, d: 0, o: 1 },
     right: { p: [[118, -20], [66, 10], [66, 90], [118, 120]], r: [28, -6, -30], s: [.9, 1, .9], w: 11, d: .5, o: 1 },
     left: { p: [[-18, -20], [34, 10], [34, 90], [-18, 120]], r: [-28, 6, 30], s: [.9, 1, .9], w: 11, d: .5, o: 1 },
-    arch: { p: [[-14, 122], [12, -30], [88, -34], [114, 122]], r: [-52, 0, 52], s: [1.05, .92, 1.05], w: 10.8, d: 0, o: 1 },
+    arch: { p: [[-14, 122], [12, -30], [88, -34], [114, 122]], r: [-52, 0, 52], s: [1.05, .92, 1.05], w: 10.8, d: 0, o: 1, low: 1 },
   };
   const TALL = {
     hero: { p: [[-40, 78], [20, 48], [80, 108], [140, 70]], r: [-16, 10, -16], s: [1, 1, 1], w: 31, d: 0, o: 1 },
-    river: { p: [[-40, 74], [20, 34], [80, 100], [140, 56]], r: [-18, 12, -18], s: [1, 1.1, 1], w: 38, d: 0, o: 1 },
+    river: { p: [[-95, 80], [10, 34], [90, 100], [195, 50]], r: [-18, 12, -18], s: [1, 1.1, 1], w: 38, d: 0, o: 1 },
     right: { p: [[150, 0], [105, 20], [105, 80], [150, 100]], r: [20, 0, -20], s: [1, 1, 1], w: 30, d: .6, o: 0 },
     left: { p: [[150, 0], [105, 20], [105, 80], [150, 100]], r: [20, 0, -20], s: [1, 1, 1], w: 30, d: .6, o: 0 },
-    arch: { p: [[-50, 60], [10, -14], [90, -14], [150, 60]], r: [-34, 0, 34], s: [1, .95, 1], w: 27, d: 0, o: 1 },
+    arch: { p: [[-80, 70], [6, -14], [94, -14], [180, 70]], r: [-34, 0, 34], s: [1, .95, 1], w: 27, d: 0, o: 1, low: 1 },
   };
   // Where on the page each pose is reached; `off` is the pose before it,
   // gone. Between two the curve goes from one to the other.
@@ -77,7 +84,7 @@
     if (tall) {
       // The cards pass behind the phone and never over the words above it.
       const c = topOf(stage) / vh * 100;
-      set.hero.p = [[-40, c + 22], [20, c + 4], [80, c + 36], [140, c + 18]];
+      set.hero.p = [[-95, c + 26], [10, c + 4], [90, c + 36], [195, c + 14]];
     }
     rTop = topOf(river); rLen = Math.max(1, river.offsetHeight - vh);
     stops = [];
@@ -93,7 +100,7 @@
     // The last is where the page ends, or as near as it can be scrolled.
     const last = stops[stops.length - 1];
     last.y = Math.min(last.y, document.documentElement.scrollHeight - innerHeight - 1);
-    slotW = tall ? Math.min(vw * .36, vh * .24) : Math.min(vw * .145, vh * .31);
+    slotW = tall ? Math.min(vw * .33, vh * .22) : Math.min(vw * .145, vh * .31);
     const base = widthOf(set.river.w);
     for (const c of cards) c.style.width = base.toFixed(1) + 'px';
     layer.dataset.base = base;
@@ -139,6 +146,7 @@
     if (shown < .005) return;
     const flow = flowAt(y) + drift * (1 - span(y, 0, rTop * .8));
     const base = +layer.dataset.base, w = mix(widthOf(A.w), widthOf(B.w), k), d = mix(A.d, B.d, k);
+    layer.style.setProperty('--low', mix(A.low || 0, B.low || 0, k).toFixed(3));
     const g = r > 0 && y < rTop + rLen + vh * 1.05 ? span(r, HOLD, .8) : 0;
     const lift = Math.min(0, rTop + rLen - y);           // the row leaves with the page
     for (let i = 0; i < N; i++) place[i] = (((i + flow) / N) % 1 + 1) % 1;
@@ -149,7 +157,7 @@
     for (let i = 0; i < N; i++) {
       const t = place[i], el = cards[i];
       const xs = [0, 1, 2, 3].map(j => mix(A.p[j][0], B.p[j][0], k)), ys = [0, 1, 2, 3].map(j => mix(A.p[j][1], B.p[j][1], k));
-      let x = cubic(xs, t) / 100 * vw, yy = cubic(ys, t) / 100 * vh;
+      let centred = 0, x = cubic(xs, t) / 100 * vw, yy = cubic(ys, t) / 100 * vh;
       let rot = mix(three(A.r, t), three(B.r, t), k), size = mix(three(A.s, t), three(B.s, t), k) * w / base, o = 1;
       if (g > 0) {
         const at = row.indexOf(i);
@@ -162,11 +170,13 @@
           yy = mix(yy, vh * (tall ? .56 : .62) + (tall ? Math.abs(m) * Math.abs(m) * 9 : 0), own);
           rot = mix(rot, tall ? m * 7 : 0, own);
           size = mix(size, slotW / base, own);
+          if (!tall) centred = own;                 // the mark goes to the middle
         } else { yy += span(g, 0, .8) * vh * 1.15; o = g > .98 ? 0 : 1; }
         yy += lift;
       }
       el.style.opacity = o.toFixed(3);
       el.style.zIndex = Math.round(t * 100) + (row && row.includes(i) ? 200 : 0);
+      el.style.setProperty('--m', centred.toFixed(3));
       el.style.setProperty('--shade', d.toFixed(3));
       el.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg) scale(${size.toFixed(4)})`;
     }
