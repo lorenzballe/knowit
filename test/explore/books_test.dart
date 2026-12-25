@@ -293,7 +293,7 @@ void main() {
   ]);
 
   testWidgets('on Explore the book of the week is set apart at the head, '
-      'free this week on the free plan, and the others follow in a row', (
+      'free this week on the free plan, and the others follow in two rows', (
     tester,
   ) async {
     final AppState app = await _app();

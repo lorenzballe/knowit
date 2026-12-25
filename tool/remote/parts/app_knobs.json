@@ -149,6 +149,7 @@
   "resume.days": {"type": "count", "default": 7, "min": 0, "max": 60},
   "dock.solid": {"type": "count", "default": 66, "min": 40, "max": 100},
   "books.shelfWidth": {"type": "count", "default": 136, "min": 104, "max": 180},
+  "books.shelfRows": {"type": "count", "default": 2, "min": 1, "max": 3},
   "founders.photo": {"type": "count", "default": 164, "min": 96, "max": 220},
   "books.weekDark": {"type": "count", "default": 58, "min": 45, "max": 85},
   "skills.pickedLook": {"type": "count", "default": 1, "min": 0, "max": 2},

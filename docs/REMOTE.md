@@ -306,6 +306,7 @@ The knobs this build reads:
 | `resume.days` | number | 7 | 0 to 60 | for how many days a book or lesson left halfway comes back over the tab bar (Explore and Profile) after the app is closed; 0 never | `kResumeDays` (lib/books/resume_kept.dart) |
 | `dock.solid` | number | 66 | 40 to 100 | how solid the small player's glass is, in hundredths; lower lets more of the page through | `kDockSolid` (lib/courses/mini_dock.dart) |
 | `books.shelfWidth` | number | 136 | 104 to 180 | how wide a book stands on Explore's shelf, in points; the words under it are the section's `lines` in `remote/explore.json` | `kBookShelfWidth` (lib/explore/blocks/core/books_block.dart) |
+| `books.shelfRows` | number | 2 | 1 to 3 | how many rows of books stand on Explore's shelf, one over another; a shelf of fewer than three to a row keeps to one | `kBookShelfRows` (lib/explore/blocks/core/books_block.dart) |
 | `founders.photo` | number | 164 | 96 to 220 | how tall a person's photo stands on their tile in What founders read, in points | `kFounderPhoto` (lib/explore/blocks/core/founders_block.dart) |
 | `books.weekDark` | number | 58 | 45 to 85 | how dark the book of the week's panel is made over its cover's colours, in hundredths | `kBookWeekDark` (lib/explore/blocks/core/books_block.dart) |
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |

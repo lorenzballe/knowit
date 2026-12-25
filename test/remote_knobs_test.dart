@@ -42,7 +42,7 @@ import 'package:astuto/widgets/pill_card.dart';
 import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
-    show LibraryScreen, kBookShelfWidth, kBookWeekDark;
+    show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
 import 'package:astuto/explore/blocks/core/founders_block.dart'
     show kFounderPhoto;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
@@ -202,6 +202,7 @@ final List<Object> _declared = [
   kFounderPhoto,
   kBookWeekDark,
   kBookShelfWidth,
+  kBookShelfRows,
   kDockSolid,
   kResumeDays,
   kCourseDecks,

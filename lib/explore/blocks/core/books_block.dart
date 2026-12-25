@@ -165,6 +165,68 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           if (library) context.l10n.libraryTitle,
           if (books.length > 3) context.l10n.booksSeeAll,
         ]);
+    // The books one row over another, moving as one shelf (`books.shelfRows`,
+    // the owner's, 25 December 2026): down, then along, so the first books
+    // are the first seen. A handful, on a subject's page, keeps to one row.
+    Widget shelf() {
+      final int rows = rest.length >= kBookShelfRows.value * 3
+          ? kBookShelfRows.value
+          : 1;
+      final bool larger = MediaQuery.textScalerOf(context).scale(10) > 10;
+      // A little over where the reader's type is larger: a title set a step
+      // smaller there keeps its lines a fraction taller.
+      final double tall =
+          _BookTile.heightOf(
+            context,
+            rest,
+            width,
+            // At a large text size a long title takes a third line however
+            // small it is set.
+            lines: MediaQuery.textScalerOf(context).scale(10) > 13 ? 3 : 2,
+            aboutOf: aboutOf,
+          ) +
+          (larger ? 10 : 0);
+      const double between = 14;
+      final boxes = _BookTile.boxesOf(context, rest, width, lines: 2);
+      Widget tile(CardBook b) => _BookTile(
+        book: b,
+        heard: BookCover.canListen(app, b),
+        width: width,
+        about: aboutOf(b),
+        boxes: boxes,
+        read: readOf(b),
+        weekly: false,
+        locked: !app.isPlus,
+        onTap: () => openBookPage(context, app, b, weekly: weekly),
+      );
+      return SizedBox(
+        height: tall * rows + between * (rows - 1),
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          itemCount: (rest.length / rows).ceil(),
+          separatorBuilder: (_, _) => const SizedBox(width: 12),
+          itemBuilder: (context, i) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (int r = 0; r < rows; r++)
+                if (i * rows + r < rest.length)
+                  Padding(
+                    padding: EdgeInsets.only(top: r == 0 ? 0 : between),
+                    child: SizedBox(
+                      height: tall,
+                      child: Align(
+                        alignment: Alignment.topLeft,
+                        child: tile(rest[i * rows + r]),
+                      ),
+                    ),
+                  ),
+            ],
+          ),
+        ),
+      );
+    }
+
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
@@ -196,42 +258,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
               ),
             ),
           if (week != null && rest.isNotEmpty) const SizedBox(height: 16),
-          if (rest.isNotEmpty)
-            SizedBox(
-              // A little over where the reader's type is larger: a title set
-              // a step smaller there keeps its lines a fraction taller.
-              height:
-                  _BookTile.heightOf(
-                    context,
-                    rest,
-                    width,
-                    // At a large text size a long title takes a third line
-                    // however small it is set.
-                    lines: MediaQuery.textScalerOf(context).scale(10) > 13
-                        ? 3
-                        : 2,
-                    aboutOf: aboutOf,
-                  ) +
-                  (MediaQuery.textScalerOf(context).scale(10) > 10 ? 10 : 0),
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                itemCount: rest.length,
-                separatorBuilder: (_, _) => const SizedBox(width: 12),
-                itemBuilder: (context, i) => _BookTile(
-                  book: rest[i],
-                  heard: BookCover.canListen(app, rest[i]),
-                  width: width,
-                  about: aboutOf(rest[i]),
-                  boxes: _BookTile.boxesOf(context, rest, width, lines: 2),
-                  read: readOf(rest[i]),
-                  weekly: false,
-                  locked: !app.isPlus,
-                  onTap: () =>
-                      openBookPage(context, app, rest[i], weekly: weekly),
-                ),
-              ),
-            ),
+          if (rest.isNotEmpty) shelf(),
         ],
       ),
     );
@@ -484,6 +511,15 @@ class _CoverLight extends StatelessWidget {
     ),
   );
 }
+
+/// How many rows of books stand on Explore's shelf, one over another
+/// (`books.shelfRows`); a shelf of fewer than three to a row keeps to one.
+const RemoteNumber kBookShelfRows = RemoteNumber(
+  'books.shelfRows',
+  fallback: 2,
+  min: 1,
+  max: 3,
+);
 
 /// How wide a book stands on Explore's shelf, in points
 /// (`books.shelfWidth`).
