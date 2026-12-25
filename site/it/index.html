@@ -17,7 +17,9 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/ribbon.css">
 <script src="/assets/main.js" defer></script>
+<script src="/assets/ribbon.js" defer></script>
 <meta name="apple-itunes-app" content="app-id=6806852300">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
@@ -80,31 +82,16 @@
 
 <!-- ── The first screen ─────────────────────────────────────────────── -->
 <section class="hero" id="hero">
-  <div class="lights lights-fade" aria-hidden="true"><div class="light y"></div><div class="light t"></div><div class="light v"></div></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker rise-in" style="--d:40ms"><span class="live-dot" aria-hidden="true"></span><span id="hero-kicker">Una nuova edizione ogni mattina</span></p>
+      <p class="hero-kicker rise-in" style="--d:40ms" id="hero-kicker">Una nuova edizione ogni mattina</p>
       <h1 class="hero-title" id="hero-title"><span class="w"><span style="--i:0">Cinque</span></span> <span class="w"><span style="--i:1">carte</span></span> <span class="w"><span style="--i:2">al</span></span> <span class="w"><span style="--i:3">giorno.</span></span><br><span class="w"><span style="--i:4">Un</span></span> <span class="w"><span style="--i:5">po’</span></span> <span class="w"><span style="--i:6">più</span></span> <span class="w"><span class="shimmer" style="--i:7">svegli.</span></span></h1>
       <p class="hero-lede rise-in" style="--d:560ms">Ogni mattina, in cinque carte, perché le cose sono come sono. Rispondi, di’ quanto sei sicuro, poi gira la carta. Scopri che cosa sai, e quanto puoi fidarti.</p>
       <div class="stores rise-in" style="--d:680ms"><!-- @stores --><a class="store store-app-store store-soon" href="/it/get#notify" aria-label="App Store: in arrivo. Fatti avvisare il giorno in cui c’è"><svg viewBox="0 0 119.66407 40" width="156" height="52" aria-hidden="true" focusable="false"><use href="#badge-app-store"/></svg><span class="soon" aria-hidden="true">In arrivo</span></a><a class="store store-google-play" href="https://play.google.com/store/apps/details?id=com.astuto.app" aria-label="Disponibile su Google Play"><svg viewBox="-0.11 0 239.17 70.87" width="175" height="52" aria-hidden="true" focusable="false"><use href="#badge-google-play"/></svg></a><!-- /@stores --></div>
       <p class="hero-where rise-in" style="--d:740ms"><!-- @where -->Gratis su Android · presto su iPhone<!-- /@where --> · Niente pubblicità</p>
       <div class="rise-in" style="--d:770ms"><!-- @iphone --><p class="hero-iphone"><a href="/it/get#notify">Hai un iPhone? Avvisami quando arriva</a><span class="sep" aria-hidden="true"> · </span><a href="/it/sfida">Prova la sfida di oggi nel browser</a></p><!-- /@iphone --></div>
-      <ul class="facts rise-in" style="--d:800ms" aria-label="Astute in numeri">
-        <li><b data-count="5" data-count-delay="700">5</b>carte al giorno</li>
-        <li><b data-count="2" data-count-delay="800">2</b>minuti</li>
-        <li><b data-count="20" data-count-delay="900">20</b>materie</li>
-        <li><b data-count="13" data-count-delay="1000">13</b>lingue</li>
-      </ul>
     </div>
     <div class="hero-stage"><div class="stage-inner">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="orbit" aria-hidden="true">
-        <div class="orb o1" style="--d:.35s"><div class="orb-bob" style="--bob:7.5s; --bd:-2s"><div class="orb-card"></div></div></div>
-        <div class="orb o2" style="--d:.5s"><div class="orb-bob" style="--bob:8s; --bd:-5s"><div class="orb-card"></div></div></div>
-        <div class="orb o3" style="--d:.25s"><div class="orb-bob" style="--bob:6.5s; --bd:-1s"><div class="orb-card"></div></div></div>
-        <div class="orb o4" style="--d:.45s"><div class="orb-bob" style="--bob:7s; --bd:-3.5s"><div class="orb-card"></div></div></div>
-      </div>
       <div class="hero-device">
         <div class="float">
           <i class="iphone-side back" aria-hidden="true"></i>
@@ -511,10 +498,19 @@
     })();
     </script>
   </div>
-  <a class="scroll-cue" href="#how" aria-hidden="true" tabindex="-1"><i></i>Scorri</a>
 </section>
 
 <!-- ── Today's challenge, live ──────────────────────────────────────── -->
+<!-- ── The river of cards ──────────────────────────────────────────────
+     The cards of the background (assets/ribbon.js) cross the screen, and
+     five of them stop: the day. -->
+<section class="river" id="river">
+  <div class="river-pin">
+    <h2 class="river-line river-many">Migliaia di domande.</h2>
+    <p class="river-line river-five">Cinque ogni mattina.</p>
+  </div>
+</section>
+
 <section class="five" id="today" hidden aria-labelledby="five-title">
   <div class="wrap row-head">
     <p class="five-when" data-reveal><span class="live-dot" aria-hidden="true"></span><span>La sfida di oggi</span><span class="sep" aria-hidden="true">·</span><span id="five-date"></span><span class="sep" aria-hidden="true">·</span><span id="five-next"></span></p>
@@ -533,7 +529,6 @@
 <!-- ── How a day works ──────────────────────────────────────────────── -->
 <section class="section ruled" id="how">
   <div class="wrap row-head">
-    <p class="eyebrow" data-reveal>Com’è fatta una giornata</p>
     <h2 class="h2" data-reveal style="--d:70ms">Cinque carte al giorno, due minuti.</h2>
     <p class="lede" data-reveal style="--d:140ms">Una nuova edizione ogni mattina. Ecco com’è fatta.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Carta precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Carta successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -640,7 +635,6 @@
 <section class="section sheet" id="calibration" aria-labelledby="calib-title">
   <div class="wrap calib">
     <div>
-      <p class="eyebrow" data-reveal>Calibrazione</p>
       <h2 class="h2" id="calib-title" data-reveal style="--d:70ms">Di’ quanto sei sicuro.</h2>
       <p class="lede" data-reveal style="--d:140ms">Indovinare una carta è metà del lavoro. L’altra metà è sapere quanto era probabile indovinarla.</p>
       <p class="sub" data-reveal style="--d:200ms">Ogni risposta porta un numero: sicuro al 50, 60, 70, 80 o 90 per cento. Settimana dopo settimana, Il tuo viaggio mette quanto ti dicevi sicuro accanto a quante volte ci hai preso. Il grafico è un esempio: trascina per leggerlo.</p>
@@ -708,7 +702,6 @@
 <section class="section" id="principles">
   <div class="wrap">
     <div class="narrow">
-      <p class="eyebrow" data-reveal>Principi, non curiosità</p>
       <h2 class="h2" data-reveal style="--d:70ms">Quello che sbagli torna, in un posto nuovo.</h2>
       <p class="lede" data-reveal style="--d:140ms">Una carta insegna una carta. Un principio insegna tutto quello che tocca.</p>
       <p class="sub" data-reveal style="--d:200ms">Sbagli il tasso di base in un ambulatorio e, settimane dopo, te lo ritrovi in mezzo a una folla. Tocca una carta per girarla.</p>
@@ -757,7 +750,6 @@
 <section class="section ruled" id="explore">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Esplora</p>
       <h2 class="h2" data-reveal style="--d:70ms">Quando le cinque sono finite.</h2>
       <p class="lede" data-reveal style="--d:140ms">La scheda centrale si legge come un giornale: in cima, ogni mattina, le stesse cose per tutti, file nuove ogni giorno, e quasi tutto gratis.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -782,7 +774,6 @@
 <section class="section ruled" id="learn">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Impara</p>
       <h2 class="h2" data-reveal style="--d:70ms">Libri e corsi, in base al tempo che hai.</h2>
       <p class="lede" data-reveal style="--d:140ms">Dieci carte su un tema quando hai dieci minuti, un libro intero quando ne hai quindici.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -805,7 +796,6 @@
 <section class="section ruled" id="journey">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Il tuo viaggio</p>
       <h2 class="h2" data-reveal style="--d:70ms">Un punteggio che parte da 0.</h2>
       <p class="lede" data-reveal style="--d:140ms">Ogni risposta muove il tuo punteggio Astute, e una carta difficile indovinata lo muove di più. Non c’è un tetto.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -828,7 +818,6 @@
 <!-- ── Subjects ─────────────────────────────────────────────────────── -->
 <section class="section ruled" id="subjects">
   <div class="wrap center">
-    <p class="eyebrow center" data-reveal>Materie</p>
     <h2 class="h2" data-reveal style="--d:70ms">Venti materie.</h2>
     <p class="lede" data-reveal style="--d:140ms">Scegli le tue all’inizio, e cambiale quando vuoi.</p>
   </div>
@@ -953,7 +942,6 @@
 <!-- ── Inside the app ───────────────────────────────────────────────── -->
 <section class="section ruled" id="inside">
   <div class="wrap row-head">
-    <p class="eyebrow" data-reveal>Dentro l’app</p>
     <h2 class="h2" data-reveal style="--d:70ms">L’app, schermata per schermata.</h2>
     <p class="lede" data-reveal style="--d:140ms">Una carta del giorno e la sua risposta, cosa c’è sotto, la giornata finita, le notizie, libri e corsi, il percorso in una materia e il tuo profilo.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Schermata precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Schermata successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -1007,7 +995,6 @@
 <section class="section ruled" id="widgets">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Widget</p>
       <h2 class="h2" data-reveal style="--d:70ms">Sulla schermata Home.</h2>
       <p class="lede" data-reveal style="--d:140ms">La carta di oggi sulla schermata Home, la serie su quella di blocco, e a che punto sei della giornata. Ogni carta, toccata, si apre nell’app.</p>
       <ul class="widget-list" data-reveal style="--d:200ms">
@@ -1031,7 +1018,6 @@
 <!-- ── The science ──────────────────────────────────────────────────── -->
 <section class="section sheet" id="science">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>La scienza</p>
     <h2 class="h2" data-reveal style="--d:70ms">Che cosa dicono le prove.</h2>
     <ol class="evidence" data-reveal-group>
       <li data-reveal style="--d:0ms">
@@ -1063,9 +1049,7 @@
 
 <!-- ── Astute+ ──────────────────────────────────────────────────────── -->
 <section class="section" id="pricing">
-  <div class="lights lights-soft" aria-hidden="true"><div class="light y" style="left:-18%; top:-14%"></div><div class="light t" style="right:-16%; top:4%"></div><div class="light v" style="left:28%; bottom:-40%"></div></div>
   <div class="wrap center rel">
-    <p class="eyebrow center" data-reveal>Prezzi</p>
     <h2 class="h2" data-reveal style="--d:70ms">Fai tue tutte e cinque.</h2>
     <p class="lede" data-reveal style="--d:140ms">Astute è gratis ogni mattina. Astute+ rende tua ogni carta e ti mostra come stai andando.</p>
     <div class="plans" data-reveal-group>
@@ -1117,7 +1101,6 @@
 <!-- ── Questions ────────────────────────────────────────────────────── -->
 <section class="section ruled" id="faq">
   <div class="wrap w-800">
-    <p class="eyebrow" data-reveal>Domande frequenti</p>
     <h2 class="h2" data-reveal style="--d:70ms">Domande.</h2>
     <div class="faq" data-reveal style="--d:140ms">
       <div class="faq-item open" data-faq-item>
@@ -1162,8 +1145,6 @@
 
 <!-- ── The last word ────────────────────────────────────────────────── -->
 <section class="section cta" id="download">
-  <div class="lights lights-top" aria-hidden="true"><div class="light y" style="left:-6%; top:-30%"></div><div class="light t" style="right:-6%; top:-10%"></div><div class="light v" style="left:30%; bottom:-50%"></div></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <h2 data-reveal style="--d:70ms">Due minuti.<br>Ogni mattina.</h2>
     <div class="get" data-reveal style="--d:140ms">

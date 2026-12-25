@@ -41,6 +41,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
@@ -69,6 +70,7 @@ import 'package:astuto/screens/mix_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/explore_play.dart';
 import 'package:astuto/state/journey_record.dart';
+import 'package:astuto/sync/book_audio_client.dart';
 import 'package:astuto/sync/daily_crowd.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/widgets/level_up.dart' show levelStandingOf;
@@ -86,6 +88,10 @@ import 'near_miss.dart';
 
 /// Where the pictures go: a folder per area under it.
 const String _dirGiven = String.fromEnvironment('TOUR_DIR');
+
+/// A book left halfway, by its id (TOUR_RESUME=atomic-habits): it comes back
+/// over the tab bar on Explore and the profile.
+const String _resume = String.fromEnvironment('TOUR_RESUME');
 final String _dir = _dirGiven.isEmpty ? 'shots/gallery/tour' : _dirGiven;
 
 /// The phone: an iPhone of 390 by 844 points, its notch and its home bar;
@@ -410,8 +416,13 @@ const Map<String, Object> _quiet = {
 /// The app opened on [prefs], on the phone, until it is at rest.
 Future<void> _open(WidgetTester tester, Map<String, Object> prefs) async {
   _hold(tester);
+  if (_resume.isNotEmpty) BookAudioClient.reachable = () => true;
   SharedPreferences.setMockInitialValues({
     ...prefs,
+    if (_resume.isNotEmpty) ...{
+      'knowit.resume': 'book|${DateTime.now().millisecondsSinceEpoch}|$_resume',
+      'knowit.summaries': '{"$_resume":{"p":2,"t":0.4,"r":[0,1]}}',
+    },
     if (_light) 'knowit.theme': 'light',
   });
   await tester.pumpWidget(const AstutoApp());
@@ -1282,6 +1293,15 @@ Map<String, Object> _threeWeeksIn({bool plus = false}) {
 void main() {
   setUpAll(() async {
     await loadFonts();
+    final File cup = File(
+      '${Platform.environment['HOME'] ?? '/root'}/.pub-cache/hosted/pub.dev/'
+      'cupertino_icons-1.0.9/assets/CupertinoIcons.ttf',
+    );
+    if (cup.existsSync()) {
+      final FontLoader l = FontLoader('packages/cupertino_icons/CupertinoIcons')
+        ..addFont(Future.value(ByteData.sublistView(cup.readAsBytesSync())));
+      await l.load();
+    }
     // Nothing asks the network: the bank and the document are the ones the
     // build carries, the document as the server last said it.
     PillBank.fetch = (url) async => null;

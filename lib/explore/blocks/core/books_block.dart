@@ -49,6 +49,7 @@ import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
 import '../../../remote/knobs.dart';
+import '../../../remote/remote_screens.dart' show remoteText;
 import '../../../legal.dart' show openLink;
 import '../../../models/book_summary.dart';
 import '../../../models/pill.dart';
@@ -124,7 +125,12 @@ class BooksBlock extends ExploreBlock with SectionLayout {
     }.toList();
     int readOf(CardBook b) =>
         b.cards.where((p) => app.seenIds.contains(p.id)).length;
-    const double width = _BookTile.rowWidth;
+    final double width = kBookShelfWidth.value.toDouble();
+    // What each book gives, in the document's own words (`lines`), two rows
+    // under its title in the place of the author, whom the cover names.
+    final Object? lines = section.json['lines'];
+    String? aboutOf(CardBook b) =>
+        lines is Map ? remoteText(lines[b.id], host.language, max: 90) : null;
     final String? title = section.title(host.language);
     final bool library = section.json['library'] == true;
     // Every book at once, on a page of its own: the library.
@@ -204,6 +210,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                     lines: MediaQuery.textScalerOf(context).scale(10) > 13
                         ? 3
                         : 2,
+                    aboutOf: aboutOf,
                   ) +
                   (MediaQuery.textScalerOf(context).scale(10) > 10 ? 10 : 0),
               child: ListView.separated(
@@ -215,6 +222,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                   book: rest[i],
                   heard: BookCover.canListen(app, rest[i]),
                   width: width,
+                  about: aboutOf(rest[i]),
                   boxes: _BookTile.boxesOf(context, rest, width, lines: 2),
                   read: readOf(rest[i]),
                   weekly: false,
@@ -476,6 +484,15 @@ class _CoverLight extends StatelessWidget {
     ),
   );
 }
+
+/// How wide a book stands on Explore's shelf, in points
+/// (`books.shelfWidth`).
+const RemoteNumber kBookShelfWidth = RemoteNumber(
+  'books.shelfWidth',
+  fallback: 136,
+  min: 104,
+  max: 180,
+);
 
 /// How dark the book of the week's panel is made over its cover's colours,
 /// in hundredths, for the words on it to read on any cover.
@@ -757,12 +774,16 @@ class _BookTile extends StatelessWidget {
     this.line = false,
     this.boxes,
     this.heard = false,
+    this.about,
   });
 
   /// Whether it can be heard ([BookCover.canListen]).
   final bool heard;
 
-  /// The tile's width in the row.
+  /// What the book gives, in a line or two; null shows the author.
+  final String? about;
+
+  /// The tile's width where none is given.
   static const double rowWidth = 116;
 
   /// The gap between the cover and its dashes.
@@ -785,6 +806,7 @@ class _BookTile extends StatelessWidget {
     double width, {
     String? marked,
     int lines = 3,
+    String? Function(CardBook)? aboutOf,
   }) {
     final Palette p = context.p;
     double line = 0, words = 0;
@@ -805,13 +827,17 @@ class _BookTile extends StatelessWidget {
               wordsHeight(context, b.book.title, _titleStyle(p), width),
               wordsHeight(context, 'A', _titleStyle(p), width) * lines,
             ) +
-            // On the shelf the author keeps to one line, as it is drawn.
-            wordsHeight(
-              context,
-              lines < 3 ? 'A' : b.book.author,
-              _authorStyle(p),
-              width,
-            ),
+            // On the shelf the author keeps to one line, as it is drawn;
+            // what the book gives, to two.
+            (aboutOf?.call(b) != null
+                ? _aboutGap +
+                      wordsHeight(context, 'A\nA', _aboutStyle(p), width)
+                : wordsHeight(
+                    context,
+                    lines < 3 ? 'A' : b.book.author,
+                    _authorStyle(p),
+                    width,
+                  )),
       );
     }
     return (line: line, words: words);
@@ -835,6 +861,11 @@ class _BookTile extends StatelessWidget {
   static TextStyle _authorStyle(Palette p) =>
       AppText.body(size: 12, height: 1.3, color: p.inkMuted);
 
+  static TextStyle _aboutStyle(Palette p) =>
+      AppText.body(size: 12.5, height: 1.3, color: p.inkMuted);
+
+  static const double _aboutGap = 3;
+
   /// How tall a row of [books] stands as tiles [width] wide, at the
   /// reader's text size: the cover, the dashes, the week's line and the
   /// tallest title and author together ([boxesOf]). A shorter tile's room
@@ -845,8 +876,16 @@ class _BookTile extends StatelessWidget {
     double width, {
     String? marked,
     int lines = 3,
+    String? Function(CardBook)? aboutOf,
   }) {
-    final boxes = boxesOf(context, books, width, marked: marked, lines: lines);
+    final boxes = boxesOf(
+      context,
+      books,
+      width,
+      marked: marked,
+      lines: lines,
+      aboutOf: aboutOf,
+    );
     final double most =
         width * 1.5 + _underCover + 3 + _underDashes + boxes.line + boxes.words;
     return (most + 6).ceilToDouble();
@@ -937,12 +976,21 @@ class _BookTile extends StatelessWidget {
                 wholeWords: true,
               ),
               // Never over the cover's own words.
-              Text(
-                book.book.author,
-                style: _authorStyle(p),
-                maxLines: line ? null : 1,
-                overflow: line ? null : TextOverflow.ellipsis,
-              ),
+              if (about != null) ...[
+                const SizedBox(height: _aboutGap),
+                Text(
+                  about!,
+                  style: _aboutStyle(p),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ] else
+                Text(
+                  book.book.author,
+                  style: _authorStyle(p),
+                  maxLines: line ? null : 1,
+                  overflow: line ? null : TextOverflow.ellipsis,
+                ),
             ],
           ),
         ),

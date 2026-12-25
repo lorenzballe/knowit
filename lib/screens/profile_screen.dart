@@ -13,6 +13,7 @@ import 'notes_screen.dart';
 import 'mix_screen.dart';
 import '../analytics.dart';
 import '../books/book_player_view.dart' show bookPlayerRoom;
+import '../books/resume_dock.dart' show resumeDockRoom;
 import '../books/sharpen_view.dart' show TakeawaysBox;
 import '../explore/blocks/core/books_block.dart' show bookTitleOf;
 import '../cloud.dart';
@@ -289,7 +290,8 @@ class ProfileScreen extends StatelessWidget {
             22,
             24 +
                 (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                bookPlayerRoom(context),
+                bookPlayerRoom(context) +
+                resumeDockRoom(context, app),
           ),
           children: [
             // The sections in the order the server gives them, or as built,

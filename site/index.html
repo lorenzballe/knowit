@@ -16,7 +16,9 @@
 <link rel="preload" href="/assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/landing.css">
+<link rel="stylesheet" href="/assets/ribbon.css">
 <script src="/assets/main.js" defer></script>
+<script src="/assets/ribbon.js" defer></script>
 <meta name="apple-itunes-app" content="app-id=6806852300">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
@@ -79,31 +81,16 @@
 
 <!-- ── The first screen ─────────────────────────────────────────────── -->
 <section class="hero" id="hero">
-  <div class="lights lights-fade" aria-hidden="true"><div class="light y"></div><div class="light t"></div><div class="light v"></div></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker rise-in" style="--d:40ms"><span class="live-dot" aria-hidden="true"></span><span id="hero-kicker">A new edition every morning</span></p>
+      <p class="hero-kicker rise-in" style="--d:40ms" id="hero-kicker">A new edition every morning</p>
       <h1 class="hero-title" id="hero-title"><span class="w"><span style="--i:0">Five</span></span> <span class="w"><span style="--i:1">cards</span></span> <span class="w"><span style="--i:2">a</span></span> <span class="w"><span style="--i:3">day.</span></span><br><span class="w"><span style="--i:4">A</span></span> <span class="w"><span style="--i:5">little</span></span> <span class="w"><span class="shimmer" style="--i:6">sharper.</span></span></h1>
       <p class="hero-lede rise-in" style="--d:560ms">Every morning, why things are the way they are, in five cards. Answer, say how sure you are, then turn the card over. You learn what you know, and how far to trust it.</p>
       <div class="stores rise-in" style="--d:680ms"><!-- @stores --><a class="store store-app-store store-soon" href="/get#notify" aria-label="App Store: coming soon. Be told the day it is there"><svg viewBox="0 0 119.66407 40" width="156" height="52" aria-hidden="true" focusable="false"><use href="#badge-app-store"/></svg><span class="soon" aria-hidden="true">Coming soon</span></a><a class="store store-google-play" href="https://play.google.com/store/apps/details?id=com.astuto.app" aria-label="Get it on Google Play"><svg viewBox="-0.11 0 239.17 70.87" width="175" height="52" aria-hidden="true" focusable="false"><use href="#badge-google-play"/></svg></a><!-- /@stores --></div>
       <p class="hero-where rise-in" style="--d:740ms"><!-- @where -->Free on Android · coming to iPhone<!-- /@where --> · No ads</p>
       <div class="rise-in" style="--d:770ms"><!-- @iphone --><p class="hero-iphone"><a href="/get#notify">On iPhone? Be told the day it’s there</a><span class="sep" aria-hidden="true"> · </span><a href="/sfida">Try today’s challenge in your browser</a></p><!-- /@iphone --></div>
-      <ul class="facts rise-in" style="--d:800ms" aria-label="Astute in numbers">
-        <li><b data-count="5" data-count-delay="700">5</b>cards a day</li>
-        <li><b data-count="2" data-count-delay="800">2</b>minutes</li>
-        <li><b data-count="20" data-count-delay="900">20</b>subjects</li>
-        <li><b data-count="13" data-count-delay="1000">13</b>languages</li>
-      </ul>
     </div>
     <div class="hero-stage"><div class="stage-inner">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="orbit" aria-hidden="true">
-        <div class="orb o1" style="--d:.35s"><div class="orb-bob" style="--bob:7.5s; --bd:-2s"><div class="orb-card"></div></div></div>
-        <div class="orb o2" style="--d:.5s"><div class="orb-bob" style="--bob:8s; --bd:-5s"><div class="orb-card"></div></div></div>
-        <div class="orb o3" style="--d:.25s"><div class="orb-bob" style="--bob:6.5s; --bd:-1s"><div class="orb-card"></div></div></div>
-        <div class="orb o4" style="--d:.45s"><div class="orb-bob" style="--bob:7s; --bd:-3.5s"><div class="orb-card"></div></div></div>
-      </div>
       <div class="hero-device">
         <div class="float">
           <i class="iphone-side back" aria-hidden="true"></i>
@@ -510,10 +497,19 @@
     })();
     </script>
   </div>
-  <a class="scroll-cue" href="#how" aria-hidden="true" tabindex="-1"><i></i>Scroll</a>
 </section>
 
 <!-- ── Today's challenge, live ──────────────────────────────────────── -->
+<!-- ── The river of cards ──────────────────────────────────────────────
+     The cards of the background (assets/ribbon.js) cross the screen, and
+     five of them stop: the day. -->
+<section class="river" id="river">
+  <div class="river-pin">
+    <h2 class="river-line river-many">Thousands of questions.</h2>
+    <p class="river-line river-five">Five of them, every morning.</p>
+  </div>
+</section>
+
 <section class="five" id="today" hidden aria-labelledby="five-title">
   <div class="wrap row-head">
     <p class="five-when" data-reveal><span class="live-dot" aria-hidden="true"></span><span>Today’s challenge</span><span class="sep" aria-hidden="true">·</span><span id="five-date"></span><span class="sep" aria-hidden="true">·</span><span id="five-next"></span></p>
@@ -532,7 +528,6 @@
 <!-- ── How a day works ──────────────────────────────────────────────── -->
 <section class="section ruled" id="how">
   <div class="wrap row-head">
-    <p class="eyebrow" data-reveal>How a day works</p>
     <h2 class="h2" data-reveal style="--d:70ms">Five cards a day, two minutes.</h2>
     <p class="lede" data-reveal style="--d:140ms">A new edition every morning. This is the shape of one.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Previous card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Next card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -639,7 +634,6 @@
 <section class="section sheet" id="calibration" aria-labelledby="calib-title">
   <div class="wrap calib">
     <div>
-      <p class="eyebrow" data-reveal>Calibration</p>
       <h2 class="h2" id="calib-title" data-reveal style="--d:70ms">Say how sure you are.</h2>
       <p class="lede" data-reveal style="--d:140ms">Getting a card right is half of it. The other half is knowing how likely you were to get it right.</p>
       <p class="sub" data-reveal style="--d:200ms">Every answer carries a number: 50, 60, 70, 80 or 90 per cent sure. Week by week, Your journey sets how sure you said you were beside how often you were right. The chart is an example; drag to read it.</p>
@@ -707,7 +701,6 @@
 <section class="section" id="principles">
   <div class="wrap">
     <div class="narrow">
-      <p class="eyebrow" data-reveal>Principles, not trivia</p>
       <h2 class="h2" data-reveal style="--d:70ms">What you got wrong comes back — somewhere new.</h2>
       <p class="lede" data-reveal style="--d:140ms">One card teaches a card. A principle teaches everything it touches.</p>
       <p class="sub" data-reveal style="--d:200ms">Miss the base rate in a clinic and, weeks later, it comes back in a crowd. Tap a card to flip it.</p>
@@ -756,7 +749,6 @@
 <section class="section ruled" id="explore">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Explore</p>
       <h2 class="h2" data-reveal style="--d:70ms">When the five are done.</h2>
       <p class="lede" data-reveal style="--d:140ms">The middle tab reads like a paper: the same top every morning for everyone, new rows every day, and most of it free.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -781,7 +773,6 @@
 <section class="section ruled" id="learn">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Learn</p>
       <h2 class="h2" data-reveal style="--d:70ms">Books and courses, by the time you have.</h2>
       <p class="lede" data-reveal style="--d:140ms">Ten cards on one theme when you have ten minutes, a whole book when you have fifteen.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -804,7 +795,6 @@
 <section class="section ruled" id="journey">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Your journey</p>
       <h2 class="h2" data-reveal style="--d:70ms">A score that starts at 0.</h2>
       <p class="lede" data-reveal style="--d:140ms">Every answer moves your Astute score, and a hard card got right moves it most. There is no top.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -827,7 +817,6 @@
 <!-- ── Subjects ─────────────────────────────────────────────────────── -->
 <section class="section ruled" id="subjects">
   <div class="wrap center">
-    <p class="eyebrow center" data-reveal>Subjects</p>
     <h2 class="h2" data-reveal style="--d:70ms">Twenty subjects.</h2>
     <p class="lede" data-reveal style="--d:140ms">Pick yours when you start, and change them whenever you like.</p>
   </div>
@@ -952,7 +941,6 @@
 <!-- ── Inside the app ───────────────────────────────────────────────── -->
 <section class="section ruled" id="inside">
   <div class="wrap row-head">
-    <p class="eyebrow" data-reveal>Inside</p>
     <h2 class="h2" data-reveal style="--d:70ms">The app, screen by screen.</h2>
     <p class="lede" data-reveal style="--d:140ms">A card of the day and its answer, what is under it, the finished day, the news, books and courses, a subject’s journey and your profile.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -1006,7 +994,6 @@
 <section class="section ruled" id="widgets">
   <div class="wrap split">
     <div>
-      <p class="eyebrow" data-reveal>Widgets</p>
       <h2 class="h2" data-reveal style="--d:70ms">On your home screen.</h2>
       <p class="lede" data-reveal style="--d:140ms">Today's card on your home screen, your streak on your lock screen, and how far through the day you are. Every card on them opens itself in the app.</p>
       <ul class="widget-list" data-reveal style="--d:200ms">
@@ -1030,7 +1017,6 @@
 <!-- ── The science ──────────────────────────────────────────────────── -->
 <section class="section sheet" id="science">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>The science</p>
     <h2 class="h2" data-reveal style="--d:70ms">What the evidence says.</h2>
     <ol class="evidence" data-reveal-group>
       <li data-reveal style="--d:0ms">
@@ -1062,9 +1048,7 @@
 
 <!-- ── Astute+ ──────────────────────────────────────────────────────── -->
 <section class="section" id="pricing">
-  <div class="lights lights-soft" aria-hidden="true"><div class="light y" style="left:-18%; top:-14%"></div><div class="light t" style="right:-16%; top:4%"></div><div class="light v" style="left:28%; bottom:-40%"></div></div>
   <div class="wrap center rel">
-    <p class="eyebrow center" data-reveal>Pricing</p>
     <h2 class="h2" data-reveal style="--d:70ms">Make all five yours.</h2>
     <p class="lede" data-reveal style="--d:140ms">Astute is free every morning. Astute+ makes every card yours and shows you how you are doing.</p>
     <div class="plans" data-reveal-group>
@@ -1116,7 +1100,6 @@
 <!-- ── Questions ────────────────────────────────────────────────────── -->
 <section class="section ruled" id="faq">
   <div class="wrap w-800">
-    <p class="eyebrow" data-reveal>FAQ</p>
     <h2 class="h2" data-reveal style="--d:70ms">Questions.</h2>
     <div class="faq" data-reveal style="--d:140ms">
       <div class="faq-item open" data-faq-item>
@@ -1161,8 +1144,6 @@
 
 <!-- ── The last word ────────────────────────────────────────────────── -->
 <section class="section cta" id="download">
-  <div class="lights lights-top" aria-hidden="true"><div class="light y" style="left:-6%; top:-30%"></div><div class="light t" style="right:-6%; top:-10%"></div><div class="light v" style="left:30%; bottom:-50%"></div></div>
-  <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <h2 data-reveal style="--d:70ms">Two minutes.<br>Every morning.</h2>
     <div class="get" data-reveal style="--d:140ms">

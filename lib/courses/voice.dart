@@ -25,6 +25,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../books/resume_kept.dart';
 import '../models/pill.dart';
 import '../models/scenes/news.dart' show NewsScene;
 import '../sync/voice_clip_client.dart';
@@ -219,6 +220,7 @@ class VoiceMemory extends ChangeNotifier {
   Future<void> finished(String lessonId) async {
     _positions.remove(lessonId);
     if (_last == lessonId) _last = null;
+    unawaited(ResumeKept.clear(ResumeKind.lesson, lessonId));
     notifyListeners();
     await _write();
   }
@@ -906,6 +908,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
     await _save(force: true);
     this.course = course;
     this.lesson = lesson;
+    unawaited(ResumeKept.keep(ResumeKind.lesson, lesson.id));
     await VoiceMemory.instance.load();
     return _load(
       lesson.id,
@@ -1237,6 +1240,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
 
   /// Stops and forgets what was loaded.
   Future<void> stop() async {
+    unawaited(ResumeKept.clear(ResumeKind.lesson));
     await _save(force: true);
     current = null;
     title = null;

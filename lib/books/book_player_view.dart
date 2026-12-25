@@ -51,6 +51,7 @@ import '../widgets/chunky.dart';
 import '../widgets/premium.dart';
 import 'book_player.dart';
 import 'player_room.dart';
+import 'resume_dock.dart';
 import '../widgets/screen_top.dart';
 
 export 'player_room.dart';
@@ -153,6 +154,7 @@ class BookPlayerHost extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         Positioned.fill(child: child),
+        Positioned.fill(child: ResumeDock(app: app)),
         ValueListenableBuilder<BookPlayer?>(
           valueListenable: BookPlayer.current,
           builder: (context, player, _) {

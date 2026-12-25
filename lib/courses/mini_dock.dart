@@ -15,10 +15,20 @@ import 'package:flutter/services.dart';
 import '../widgets/play_wait.dart';
 import '../books/player_room.dart' show BookPlayerRoom;
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/hand_glass.dart' show appleGlass;
 import '../books/dock_foot.dart' show DockFoot;
 import 'voice.dart';
+
+/// How solid the small player's glass is, in hundredths (`dock.solid`): the
+/// lower, the more of the page shows through it, blurred.
+const RemoteNumber kDockSolid = RemoteNumber(
+  'dock.solid',
+  fallback: 66,
+  min: 40,
+  max: 100,
+);
 
 /// Where the docked players sit and how much room they take.
 abstract final class MiniDock {
@@ -147,6 +157,10 @@ class MiniDockCapsule extends StatelessWidget {
         .scale(1)
         .clamp(1, 1.4);
     final double h = MiniDock.height * scale;
+    // Asked for high contrast, no page shows through.
+    final double solid = MediaQuery.highContrastOf(context)
+        ? 1
+        : kDockSolid.value / 100;
     final Color ink = p.ink;
     final Color secondary = dark
         ? Colors.white.withValues(alpha: 0.55)
@@ -274,7 +288,17 @@ class MiniDockCapsule extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: br,
                 child: BackdropFilter(
-                  filter: ui.ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                  // Blurred, and its colours a little richer, as Apple's
+                  // glass takes on what passes under it.
+                  filter: ui.ImageFilter.compose(
+                    outer: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                    inner: const ColorFilter.matrix(<double>[
+                      1.35, -0.25, -0.10, 0, 0, //
+                      -0.11, 1.21, -0.10, 0, 0, //
+                      -0.11, -0.25, 1.36, 0, 0, //
+                      0, 0, 0, 1, 0,
+                    ]),
+                  ),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: br,
@@ -283,12 +307,18 @@ class MiniDockCapsule extends StatelessWidget {
                         end: Alignment.bottomCenter,
                         colors: dark
                             ? [
-                                const Color(0xFF2C2C2E).withValues(alpha: 0.82),
-                                const Color(0xFF1C1C1E).withValues(alpha: 0.86),
+                                const Color(0xFF2C2C2E)
+                                    .withValues(alpha: solid),
+                                const Color(
+                                  0xFF1C1C1E,
+                                ).withValues(alpha: math.min(1, solid + 0.04)),
                               ]
                             : [
-                                Colors.white.withValues(alpha: 0.86),
-                                const Color(0xFFF6F6F8).withValues(alpha: 0.82),
+                                Colors.white.withValues(
+                                  alpha: math.min(1, solid + 0.04),
+                                ),
+                                const Color(0xFFF6F6F8)
+                                    .withValues(alpha: solid),
                               ],
                       ),
                     ),

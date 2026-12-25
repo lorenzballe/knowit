@@ -1,0 +1,37 @@
+/* The ribbon: the app's own cards, crossing the page behind it as it is
+   scrolled (ribbon.js), and the plain paper the page became when its glows,
+   dots and small capitals went (25 December 2026). */
+
+body { background: #101012; }
+main, .site-foot { position: relative; z-index: 1; }
+.site-foot { background: #101012; }
+.ribbon { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.ribbon.still { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
+.rcard { position: absolute; left: 0; top: 0; aspect-ratio: 458 / 758; border-radius: 8.5% / 5.1%; overflow: hidden; will-change: transform; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); background: #1c1c21; }
+.rcard img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rcard::after { content: ""; position: absolute; inset: 0; background: #101012; opacity: var(--shade, 0); }
+
+/* The first screen. */
+.hero { background: none; }
+.hero-kicker { display: block; height: auto; padding: 0; margin: 0 0 22px; border: 0; border-radius: 0; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; font: 500 18px/1.3 var(--font-display); font-variation-settings: 'opsz' 24; letter-spacing: -.005em; color: var(--cream-70); }
+.shimmer { background: none; color: inherit; -webkit-text-fill-color: currentColor; }
+.js .w > .shimmer { animation: word-in 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
+
+/* The river: the page holds still while the cards go by. */
+.river { position: relative; height: 380vh; }
+.river-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.river-line { position: absolute; left: 0; right: 0; top: 15%; margin: 0; padding-inline: var(--gutter); text-align: center; font: 500 clamp(40px, 6.4vw, 96px)/1 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.03em; color: var(--cream); text-wrap: balance; will-change: opacity, transform; }
+html:not(.js) .river, .no-ribbon .river { height: auto; }
+html:not(.js) .river-pin, .no-ribbon .river-pin { position: relative; height: auto; padding-block: clamp(72px, 9vw, 130px); }
+html:not(.js) .river-line, .no-ribbon .river-line { position: relative; top: auto; opacity: 1 !important; transform: none !important; }
+html:not(.js) .river-many, .no-ribbon .river-many { color: var(--cream-50); }
+
+/* Fewer lines between things: the space does it. */
+.ruled::before { display: none; }
+#download { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 767px) { .river { height: 320vh; } .river-line { top: 13%; } }
+
+/* Over the cards: the phone's buttons on their own ground, and the line under
+   them, which the cards would cross, kept for a screen reader. */
+.phone-controls { background: #1c1c21 !important; }
+.phone-note { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

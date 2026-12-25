@@ -18,6 +18,10 @@ abstract final class BookPlayerRoom {
   /// Today is the tab in front (main.dart says so).
   static final ValueNotifier<bool> todayDeck = ValueNotifier<bool>(false);
 
+  /// Whether Today is the tab in front: what was left halfway is offered on
+  /// the other two (lib/books/resume_dock.dart).
+  static final ValueNotifier<bool> today = ValueNotifier<bool>(true);
+
   /// How many screens of cards are open (the deck viewer, a card's page):
   /// each says so as it opens and closes.
   static final ValueNotifier<int> cards = ValueNotifier<int>(0);
@@ -40,6 +44,7 @@ abstract final class BookPlayerRoom {
   @visibleForTesting
   static void reset() {
     todayDeck.value = false;
+    today.value = true;
     cards.value = 0;
     footTaken.value = 0;
     routes._stack.clear();

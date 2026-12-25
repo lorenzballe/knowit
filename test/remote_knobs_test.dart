@@ -7,6 +7,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/screens/profile_screen.dart' show kProfileTopics;
+import 'package:astuto/books/resume_kept.dart' show kResumeDays;
+import 'package:astuto/courses/mini_dock.dart' show kDockSolid;
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
@@ -39,7 +41,7 @@ import 'package:astuto/widgets/pill_card.dart';
 import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
-    show LibraryScreen, kBookWeekDark;
+    show LibraryScreen, kBookShelfWidth, kBookWeekDark;
 import 'package:astuto/explore/blocks/core/founders_block.dart'
     show kFounderPhoto;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
@@ -198,6 +200,9 @@ final List<Object> _declared = [
   SkillRow.kPickedLight,
   kFounderPhoto,
   kBookWeekDark,
+  kBookShelfWidth,
+  kDockSolid,
+  kResumeDays,
   kCourseDecks,
   WebCardPage.retryEvery,
   WebCardPage.waits,

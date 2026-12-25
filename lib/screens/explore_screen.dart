@@ -57,6 +57,7 @@ import 'deck_viewer_screen.dart';
 import 'mix_screen.dart';
 import '../analytics.dart';
 import '../books/book_player_view.dart' show bookPlayerRoom;
+import '../books/resume_dock.dart' show resumeDockRoom;
 import '../measure/screens.dart';
 import '../measure/shelves.dart';
 import '../widgets/hand_glass.dart';
@@ -713,7 +714,8 @@ class ExploreScreenState extends State<ExploreScreen>
             bottom:
                 30 +
                 (barGlass ? MediaQuery.paddingOf(context).bottom : 0) +
-                bookPlayerRoom(context),
+                bookPlayerRoom(context) +
+                resumeDockRoom(context, widget.app),
           ),
           // A subject in view: the way into its own journey, among
           // the shelves after the first two, never over them (the
