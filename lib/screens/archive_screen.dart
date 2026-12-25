@@ -586,7 +586,7 @@ class _DayCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
-          color: context.p.ink.withValues(alpha: 0.05),
+          color: context.p.panel(0.05),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(

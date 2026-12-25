@@ -9206,18 +9206,18 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String dayEndAll(String w, int n) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'three': 'You read all three.',
-      'four': 'You read all four.',
-      'five': 'You read all five.',
-      'six': 'You read all six.',
-      'other': 'You read all $n.',
+      'three': '3枚すべて読みました。',
+      'four': '4枚すべて読みました。',
+      'five': '5枚すべて読みました。',
+      'six': '6枚すべて読みました。',
+      'other': '$n枚すべて読みました。',
     });
     return '$_temp0';
   }
 
   @override
   String dayEndSome(int read, int n) {
-    return '$read of $n cards read.';
+    return '$n枚中$read枚を読みました。';
   }
 
   @override
@@ -9230,38 +9230,37 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more points in $subject',
-      one: 'One more point in $subject',
+      other: '$subjectであと$nポイント',
     );
     return '$_temp0';
   }
 
   @override
   String dayEndNextTier(String tier) {
-    return 'and you\'re $tier.';
+    return '「$tier」になります。';
   }
 
   @override
   String dayEndNextLevel(int n) {
-    return 'and you reach level $n.';
+    return 'レベル$nに到達します。';
   }
 
   @override
-  String get dayEndGo => 'See you tomorrow';
+  String get dayEndGo => 'また明日';
 
   @override
-  String get improvingKickerFirst => 'Your first week';
+  String get improvingKickerFirst => '最初の1週間';
 
   @override
-  String get improvingKicker => 'These last days';
+  String get improvingKicker => 'ここ数日';
 
   @override
   String improvingTitle(String subject) {
-    return 'You\'re answering better in $subject.';
+    return '$subjectの正解が増えています。';
   }
 
   @override
-  String get improvingTitleAll => 'You\'re answering better.';
+  String get improvingTitleAll => '正解が増えています。';
 
   @override
   String get improvingOutOf => 'out of 10';
@@ -9272,7 +9271,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get improvingCaption => 'right answers, these last days';
+  String get improvingCaption => 'ここ数日の正解率';
 
   @override
   String get improvingToday => 'Today';
@@ -9311,17 +9310,16 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n more days and the week is full.',
-      one: 'One more day and the week is full.',
+      other: 'あと$n日で今週達成です。',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalFull => 'The week is full.';
+  String get weekGoalFull => '今週の目標を達成しました。';
 
   @override
-  String get weekGoalMissed => 'This one won\'t fill now. Monday starts fresh.';
+  String get weekGoalMissed => '今週はもう達成できません。月曜からまた始めましょう。';
 
   @override
   String get weekGoalToday => 'today';
@@ -9331,15 +9329,14 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n full weeks in a row',
-      one: 'One full week',
-      zero: 'No full week yet',
+      other: '$n週連続で達成',
+      zero: '達成した週はまだありません',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalRunNext => 'This one can be the next.';
+  String get weekGoalRunNext => '今週が次の達成になるかもしれません。';
 
   @override
   String weekGoalJollies(int n) {
@@ -9354,8 +9351,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get weekGoalJollyHow =>
-      'Each covers a missed day. You earn one every full week.';
+  String get weekGoalJollyHow => '1つにつき、休んだ1日を補えます。達成した週ごとに1つもらえます。';
 
   @override
   String get weekGoalGo => 'Continue';
@@ -9365,17 +9361,17 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'From tomorrow, $n days to a full week',
-      one: 'One day to a full week',
+      other: '明日から$n日で今週達成',
+      one: '今週の達成まであと1日',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalNudgeBody => 'Tomorrow, five cards will do.';
+  String get weekGoalNudgeBody => '明日は5枚で十分です。';
 
   @override
-  String get journeyChapterWeekGoal => 'The week\'s goal';
+  String get journeyChapterWeekGoal => '今週の目標';
 
   @override
   String get journeyChapterLevels => 'Levels';

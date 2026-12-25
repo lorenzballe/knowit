@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'books/dock_foot.dart' show DockedPageTransitionsBuilder;
 
 /// Every colour the chrome uses, named for its job rather than its value.
 ///
@@ -235,11 +235,11 @@ ThemeData buildAstutoTheme(Brightness brightness) {
       builders: <TargetPlatform, PageTransitionsBuilder>{
         // The web build should slide like the phone build, not fade like
         // desktop Chrome would by default.
-        TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
-        TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+        TargetPlatform.android: DockedPageTransitionsBuilder(),
+        TargetPlatform.iOS: DockedPageTransitionsBuilder(),
+        TargetPlatform.macOS: DockedPageTransitionsBuilder(),
+        TargetPlatform.windows: DockedPageTransitionsBuilder(),
+        TargetPlatform.linux: DockedPageTransitionsBuilder(),
       },
     ),
   );

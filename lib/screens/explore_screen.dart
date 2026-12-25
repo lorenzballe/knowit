@@ -22,6 +22,7 @@ import '../data/pill_bank.dart' show PillBank;
 import '../data/books.dart' show CardBook, booksOf;
 import '../data/skills.dart' show Skill;
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../widgets/foot_fade.dart';
 import '../widgets/training.dart' show pickedSkills;
 import 'skills_hub_screen.dart' show SkillScreen;
 import '../explore/daily_rows.dart';
@@ -590,7 +591,7 @@ class ExploreScreenState extends State<ExploreScreen>
             child: MediaQuery.removePadding(
               context: context,
               removeTop: true,
-              child: _found(context),
+              child: FootFade(child: _found(context)),
             ),
           ),
         ],
@@ -748,46 +749,26 @@ class ExploreScreenState extends State<ExploreScreen>
             height: 560,
             child: EventWash(tint: wash),
           ),
-        NotificationListener<ScrollNotification>(
-          onNotification: _headFollows,
-          child: ios
-              ? KeyedSubtree(
-                  key: const ValueKey('explore-refresh'),
-                  child: list,
-                )
-              : RefreshIndicator(
-                  key: const ValueKey('explore-refresh'),
-                  color: context.p.ink,
-                  backgroundColor: context.p.surfaceRaised,
-                  onRefresh: _reload,
-                  edgeOffset: top,
-                  child: list,
-                ),
-        ),
         // The shelves run under the tab bar rather than stopping short of
-        // it, so the last one has to say it is not the end: under a solid
-        // bar. Under glass they show through it, and say it themselves.
-        if (!barGlass)
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 40,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      context.p.surface.withValues(alpha: 0),
-                      context.p.surface,
-                    ],
+        // it, so the last one has to say it is not the end.
+        FootFade(
+          child: NotificationListener<ScrollNotification>(
+            onNotification: _headFollows,
+            child: ios
+                ? KeyedSubtree(
+                    key: const ValueKey('explore-refresh'),
+                    child: list,
+                  )
+                : RefreshIndicator(
+                    key: const ValueKey('explore-refresh'),
+                    color: context.p.ink,
+                    backgroundColor: context.p.surfaceRaised,
+                    onRefresh: _reload,
+                    edgeOffset: top,
+                    child: list,
                   ),
-                ),
-              ),
-            ),
           ),
+        ),
         // Under the status bar, where the cards run under the time and the
         // battery: they go soft and dissolve into the page towards the top
         // of the screen, strongest at its edge, as a list under a bar is

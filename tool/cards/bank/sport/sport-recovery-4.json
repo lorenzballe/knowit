@@ -6,7 +6,7 @@
   "kind": "pickOne",
   "difficulty": "medium",
   "principle": "counterfactual",
-  "question": "Eleven university basketball players spent ten hours a night in bed for weeks and shot about 9% better. What follows?",
+  "question": "Eleven college basketball players spent ten hours a night in bed for weeks and shot 9% better. What follows?",
   "options": [
     "Extra sleep improves shooting by 9%",
     "Promising, but practice could explain it",

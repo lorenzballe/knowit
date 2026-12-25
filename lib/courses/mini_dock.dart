@@ -17,6 +17,7 @@ import '../books/player_room.dart' show BookPlayerRoom;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/hand_glass.dart' show appleGlass;
+import '../books/dock_foot.dart' show DockFoot;
 import 'voice.dart';
 
 /// Where the docked players sit and how much room they take.
@@ -85,6 +86,8 @@ abstract final class MiniDock {
 /// The room the voice's capsule takes at the foot of a page: none while it
 /// is down. Pages that ask are built again as it comes and goes.
 double voiceDockRoom(BuildContext context) {
+  // In the page's padding already (DockFoot).
+  if (DockFoot.given(context)) return 0;
   context.dependOnInheritedWidgetOfExactType<VoiceDockScope>();
   return MiniDock.voiceShown.value
       ? MiniDock.heightOf(context) + MiniDock.gap

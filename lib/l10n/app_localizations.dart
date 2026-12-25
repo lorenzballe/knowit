@@ -13614,7 +13614,7 @@ abstract class AppLocalizations {
   /// Weekly goal: goal reached.
   ///
   /// In en, this message translates to:
-  /// **'The week is full.'**
+  /// **'Goal met for the week.'**
   String get weekGoalFull;
 
   /// Weekly goal: no longer reachable.

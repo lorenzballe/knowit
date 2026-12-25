@@ -81,6 +81,7 @@ import 'package:astuto/widgets/explore/challenge_screen.dart'
     show ChallengeScreen;
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
+import 'package:astuto/widgets/foot_fade.dart' show kFootFade;
 import 'package:astuto/widgets/reminder_ask.dart';
 
 int _docs = 0;
@@ -132,6 +133,7 @@ final List<Object> _declared = [
   kSuccessPace,
   kSuccessConfetti,
   kSuccessMarks,
+  kFootFade,
   kFirstRunLines,
   FirstRunLights.kQuestions,
   JourneyScreen.kWheel,

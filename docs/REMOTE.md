@@ -320,6 +320,7 @@ The knobs this build reads:
 | `sixth.pictureMost` | number | 210 | 84 to 280 | the most points tall the fan of five stands on the card after the fifth; less where the words need the room | `MagicCard.kPictureMost` (lib/widgets/magic_card.dart) |
 | `success.pace` | number | 140 | 60 to 300 | how fast the animation after a purchase runs, in hundredths of the pace it was drawn at; the confetti always falls at its own pace | `kSuccessPace` (lib/screens/purchase_success_screen.dart) |
 | `success.confetti` | number | 220 | 0 to 400 | how many pieces of confetti burst out of the circle after a purchase | `kSuccessConfetti` (lib/screens/purchase_success_screen.dart) |
+| `page.footFade` | number | 40 | 0 to 80 | how tall the fade over the tab bar is on Explore, its search and Profile, in points; 0 takes it away | `kFootFade` (lib/widgets/foot_fade.dart) |
 | `success.marks` | number | 21 | 0 to 30 | how large each subject's mark stands on its card in the animation after a purchase, in points; 0 leaves the cards bare | `kSuccessMarks` (lib/screens/purchase_success_screen.dart) |
 | `done.cardTall` | number | 111 | 100 to 125 | how tall a finished day's card may stand over 324 by 452, in hundredths: 111 is the shape its picture (thumbs/poster/) is taken at, so it is filled to the foot | `TodayDoneView.kTallMost` (lib/screens/today_done_view.dart) |
 | `done.sixthAlways` | number | 1 | 0 to 1 | 1: a finished day always ends on the sixth card, the rainbow one, with Astute+ or without | `TodayDoneView.kSixthAlways` (lib/screens/today_done_view.dart) |

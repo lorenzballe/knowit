@@ -26,6 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../widgets/play_wait.dart';
+import '../books/dock_foot.dart' show DockFoot;
 import '../books/book_player.dart' show BookPlayer;
 import '../books/player_room.dart';
 import '../theme.dart';
@@ -265,7 +266,8 @@ class VoicePlayerRoom extends StatelessWidget {
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
       child: SizedBox(
-        height: voiceMiniShown(VoicePlayer.instance)
+        height:
+            voiceMiniShown(VoicePlayer.instance) && !DockFoot.given(context)
             ? MiniVoicePlayer.height + 14
             : 0,
         width: double.infinity,

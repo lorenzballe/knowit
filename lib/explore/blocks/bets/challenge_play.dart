@@ -109,9 +109,11 @@ class FiveIntro extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Flexible(
+              // At the card's own right edge, over the end of the head.
+              Expanded(
                 child: Text(
                   date,
+                  textAlign: TextAlign.end,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: AppText.body(

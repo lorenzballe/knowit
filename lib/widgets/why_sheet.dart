@@ -269,7 +269,7 @@ class _Panel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: p.ink.withValues(alpha: p.isDark ? 0.08 : 0.05),
+        color: p.panel(0.08),
         borderRadius: BorderRadius.circular(24),
       ),
       child: child,

@@ -780,7 +780,7 @@ class _ListRow extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: context.p.ink.withValues(alpha: 0.05),
+        color: context.p.panel(0.05),
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
