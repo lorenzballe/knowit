@@ -573,7 +573,7 @@ void main() {
         {'choice': _appOf(tester).notifyTime},
       ]);
       expect(said.of('push permission answered'), [
-        {'granted': true},
+        {'granted': true, 'blocked': false},
       ]);
       // In the button's place, when it will come; the challenge stays.
       expect(_remind, findsNothing);
