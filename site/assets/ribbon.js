@@ -1,10 +1,11 @@
 /* The ribbon of cards behind the page.
 
-   Twenty cards, one for each subject, in its colour and with its mark, ride one curve that belongs to the screen, not
+   Twenty cards, one for each subject, in its colour and with its mark, in
+   the order of the rainbow, ride one curve that belongs to the screen, not
    to the page: scrolling moves them along it, scrolling back brings them
    back, and the curve itself changes shape from one section to the next.
    In the river (#river) the curve crosses the whole screen, then stops, and
-   the five cards nearest its middle step out and stand in a row.
+   five cards step out and stand in a row.
 
    Everything is worked out from the scroll alone (nothing is kept from one
    frame to the next but an easing towards where the scroll says to be), so
@@ -21,14 +22,17 @@
   const many = river.querySelector('.river-many');
   const five = river.querySelector('.river-five');
 
-  // The subjects, in an order where neighbours differ (tool/site/
-  // subjects_rows.py), each in its colour; 1 for a colour that takes dark ink.
+  // The subjects in the order of the rainbow, red to rose and round again,
+  // each in its colour; 1 for a colour that takes dark ink.
   const SUBJECTS = [
-    ['economics', '#FFE600', 1], ['weird-facts', '#E040FB'], ['food', '#FF7A1A', 1], ['cinema', '#6E3AFF'], ['science', '#00E5A0', 1],
-    ['medicine', '#FF3B30'], ['philosophy', '#4C6FFF'], ['history', '#FFB000', 1], ['music', '#C13AFF'], ['language', '#00D9D9', 1],
-    ['art', '#FF00A8'], ['sport', '#A6FF00', 1], ['psychology', '#9B5CFF'], ['life', '#FFC49B', 1], ['maths', '#0E9A70'],
-    ['technology', '#00A6FF', 1], ['human-body', '#FF2D5F'], ['nature', '#00D451', 1], ['space', '#2B5CFF'], ['pop-culture', '#FF3D7F'],
+    ['medicine', '#FF3B30'], ['food', '#FF7A1A', 1], ['life', '#FFC49B', 1], ['history', '#FFB000', 1],
+    ['economics', '#FFE600', 1], ['sport', '#A6FF00', 1], ['nature', '#00D451', 1], ['maths', '#0E9A70'],
+    ['science', '#00E5A0', 1], ['language', '#00D9D9', 1], ['technology', '#00A6FF', 1], ['philosophy', '#4C6FFF'],
+    ['space', '#2B5CFF'], ['cinema', '#6E3AFF'], ['psychology', '#9B5CFF'], ['music', '#C13AFF'],
+    ['weird-facts', '#E040FB'], ['art', '#FF00A8'], ['pop-culture', '#FF3D7F'], ['human-body', '#FF2D5F'],
   ];
+  // The day's five: one card in four, so that they are a rainbow too.
+  const FIVE = [0, 4, 8, 12, 16];
   const layer = document.createElement('div');
   layer.className = 'ribbon' + (still ? ' still' : '');
   layer.setAttribute('aria-hidden', 'true');
@@ -111,10 +115,13 @@
 
   // How far along the curve the cards have gone, in cards: with the scroll,
   // but at rest from when the five step out until they have left.
-  const HOLD = .5, RIVER = 9;
+  // By then
+  // the first card is a tenth of the way along (START + INTRO + RIVER = 22 of
+  // 20), so the five stand from red to violet on any screen.
+  const HOLD = .5, START = 10, INTRO = 3, RIVER = 9;
   function flowAt(y) {
     const start = rTop + rLen * HOLD, end = rTop + rLen + vh * 1.05;
-    let f = Math.min(y, rTop) / vh * 1.6;
+    let f = START + Math.min(y, rTop) / rTop * INTRO;
     if (y > rTop) f += (Math.min(y, start) - rTop) / (start - rTop) * RIVER;
     if (y > end) f += (y - end) / vh * 1.7;
     return f;
@@ -150,10 +157,7 @@
     const g = r > 0 && y < rTop + rLen + vh * 1.05 ? span(r, HOLD, .8) : 0;
     const lift = Math.min(0, rTop + rLen - y);           // the row leaves with the page
     for (let i = 0; i < N; i++) place[i] = (((i + flow) / N) % 1 + 1) % 1;
-    let row = null;
-    if (g > 0) {
-      row = Array.from(place.keys()).sort((m, n) => Math.abs(place[m] - .5) - Math.abs(place[n] - .5)).slice(0, PICKED).sort((m, n) => place[m] - place[n]);
-    }
+    const row = g > 0 ? FIVE : null;
     for (let i = 0; i < N; i++) {
       const t = place[i], el = cards[i];
       const xs = [0, 1, 2, 3].map(j => mix(A.p[j][0], B.p[j][0], k)), ys = [0, 1, 2, 3].map(j => mix(A.p[j][1], B.p[j][1], k));
