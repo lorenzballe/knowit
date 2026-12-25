@@ -162,6 +162,7 @@ class AppState extends ChangeNotifier {
   static const _kLovesSeeded = 'knowit.lovesSeeded';
   static const _kLessHintSeen = 'knowit.lessHintSeen';
   static const _kLessSignals = 'knowit.lessSignals';
+  static const _kUnderstoodOn = 'knowit.understoodOn';
   static const _kSuggestOn = 'knowit.suggestOn';
   static const _kSuggestSkip = 'knowit.suggestSkip';
   static const _kGenresMore = 'knowit.genresMore';
@@ -516,6 +517,9 @@ class AppState extends ChangeNotifier {
 
   /// The cards thrown down since "we got it" last showed, oldest first.
   List<String> lessSignals = [];
+
+  /// The day ([dateKey]) "we got it" last showed, or ''.
+  String understoodOn = '';
 
   /// The day ([dateKey]) the weekly suggestion last showed, or ''.
   String suggestOn = '';
@@ -1068,6 +1072,7 @@ class AppState extends ChangeNotifier {
     lovedTopics = _keptLoves(_prefs.getStringList(_kLoved) ?? const []);
     lessHintSeen = _prefs.getBool(_kLessHintSeen) ?? false;
     lessSignals = _prefs.getStringList(_kLessSignals) ?? [];
+    understoodOn = _prefs.getString(_kUnderstoodOn) ?? '';
     suggestOn = _prefs.getString(_kSuggestOn) ?? '';
     suggestSkip = (_prefs.getStringList(_kSuggestSkip) ?? []).toSet();
     genresMore = (_prefs.getStringList(_kGenresMore) ?? []).toSet();
@@ -3546,6 +3551,15 @@ class AppState extends ChangeNotifier {
     max: 12,
   );
 
+  /// Days "we got it" keeps quiet for once it has shown
+  /// (`less.understoodGapDays`).
+  static const RemoteNumber kUnderstoodGapDays = RemoteNumber(
+    'less.understoodGapDays',
+    fallback: 7,
+    min: 0,
+    max: 60,
+  );
+
   /// What "we got it" leaves of the subject's weight, in percent
   /// (`less.cutPct`).
   static const RemoteNumber kLessCutPct = RemoteNumber(
@@ -3622,12 +3636,18 @@ class AppState extends ChangeNotifier {
   /// The subject a card is in, by topic key.
   String? subjectOfCard(String pillId) => _subjectOf(pillId);
 
-  /// "We got it", when enough swipes down are in: the subject to deal less
-  /// of, the one that gains most, and the next week before and after.
-  ({String less, String more, Map<String, int> before, Map<String, int> after})?
-  get understood {
+  /// "Less of this?", when enough swipes down are in: the subject to deal
+  /// less of, about how many of its cards a month brings before and after,
+  /// and the subjects on the wheel. Null while nothing would change: a
+  /// screen that says less and shows the same number says nothing (owner,
+  /// 25 December 2026).
+  ({String less, int before, int after, List<String> wheel})? get understood {
     if (lessSignals.length < kUnderstoodAfter.value) return null;
     if (!kUnderstoodFlag.on(_here)) return null;
+    final DateTime? last = _dateOf(understoodOn);
+    if (last != null && daysBetween(last, today) < kUnderstoodGapDays.value) {
+      return null;
+    }
     final String? less = mostSaid([
       for (final id in lessSignals) ?_subjectOf(id),
     ]);
@@ -3635,19 +3655,16 @@ class AppState extends ChangeNotifier {
     final Map<String, double> now = leanedWeights.isEmpty
         ? {for (final k in pickedTopics) k: 1.0}
         : leanedWeights;
-    final Map<String, int> before = weekOf(now);
-    final Map<String, int> after = weekOf(cutTo(now, less, kLessCutPct.value));
+    final Map<String, int> was = shareOf(now, cards: kMonthCards);
+    final int before = was[less] ?? 0;
     // Never none: it is dealt less, still now and then.
-    if ((after[less] ?? 0) == 0 && (before[less] ?? 0) > 0) {
-      final String top = after.entries
-          .reduce((a, b) => a.value >= b.value ? a : b)
-          .key;
-      after[less] = 1;
-      after[top] = after[top]! - 1;
-    }
-    final String? more = mostGained(before, after, not: less);
-    if (more == null || !before.containsKey(less)) return null;
-    return (less: less, more: more, before: before, after: after);
+    final int after = math.max(
+      1,
+      shareOf(cutTo(now, less, kLessCutPct.value), cards: kMonthCards)[less] ??
+          0,
+    );
+    if (after >= before) return null;
+    return (less: less, before: before, after: after, wheel: was.keys.toList());
   }
 
   /// "We got it" answered: [keep] puts the cut on the wheel itself; either
@@ -3655,6 +3672,8 @@ class AppState extends ChangeNotifier {
   Future<void> answerUnderstood({required bool keep}) async {
     final String? less = understood?.less;
     lessSignals = [];
+    understoodOn = dateKey(today);
+    unawaited(_prefs.setString(_kUnderstoodOn, understoodOn));
     await _prefs.setStringList(_kLessSignals, lessSignals);
     if (keep && less != null) {
       final Map<String, double> base = topicWeights.isEmpty
@@ -5678,6 +5697,7 @@ class AppState extends ChangeNotifier {
     strandsOff = {};
     lovedTopics = const [];
     lessSignals = [];
+    understoodOn = '';
     suggestOn = '';
     suggestSkip = {};
     genresMore = {};

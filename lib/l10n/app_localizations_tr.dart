@@ -9723,25 +9723,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessToastWhen => 'Yarından itibaren';
 
   @override
-  String get understoodEyebrow => 'Anladık';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return 'Daha az $less, daha çok $more.';
+  String understoodLess(String subject) {
+    return 'Daha az $subject.';
   }
 
   @override
-  String get understoodLine => 'Gelecek haftan, kart kart.';
-
-  @override
-  String get understoodBefore => 'Şimdiye kadar';
-
-  @override
-  String get understoodAfter => 'Yarından itibaren';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject kaybolmuyor: arada bir yine göreceksin.';
+  String understoodMonth(int after, int before) {
+    return 'Yarından itibaren ayda $before yerine yaklaşık $after. Yerini diğer konuların alacak.';
   }
 
   @override
@@ -9774,16 +9762,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return 'Yarından itibaren daha çok $genre';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n $subject kartı',
-    );
-    return '$_temp0';
   }
 
   @override

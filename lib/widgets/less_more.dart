@@ -14,6 +14,8 @@ import '../data/genre_names.dart';
 import '../data/genres.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
+import '../screens/mix_screen.dart' show kMixSubjects;
 import '../screens/tune_screen.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -403,35 +405,58 @@ class LessToast extends StatelessWidget {
 
 // ── We got it ───────────────────────────────────────────────────────────
 
+/// How many subjects stand in the fan on "we got it" (`less.fanCards`).
+const RemoteNumber kLessFanCards = RemoteNumber(
+  'less.fanCards',
+  fallback: 9,
+  min: 3,
+  max: 15,
+);
+
+/// How large that fan's cards are, in percent (`less.fanPct`).
+const RemoteNumber kLessFanPct = RemoteNumber(
+  'less.fanPct',
+  fallback: 100,
+  min: 60,
+  max: 140,
+);
+
+/// Whether "we got it" is on its way in, up, or being answered: each drag's
+/// note may ask for it, and two at once left a second one under the first
+/// (owner, 25 December 2026).
+bool _understoodUp = false;
+
 /// Opens "we got it" over the app when enough drags are in. Answered or
 /// closed, the count starts again.
 Future<void> showUnderstood(BuildContext context, AppState app) async {
   final plan = app.understood;
-  if (plan == null) return;
-  final bool? kept = await Navigator.of(context).push<bool>(
-    PageRouteBuilder<bool>(
-      opaque: true,
-      transitionDuration: const Duration(milliseconds: 420),
-      reverseTransitionDuration: const Duration(milliseconds: 260),
-      pageBuilder: (_, _, _) => UnderstoodScreen(
-        less: plan.less,
-        more: plan.more,
-        before: plan.before,
-        after: plan.after,
-      ),
-      transitionsBuilder: (_, a, _, child) => FadeTransition(
-        opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
-        child: SlideTransition(
-          position: Tween(
-            begin: const Offset(0, 0.04),
-            end: Offset.zero,
-          ).animate(CurvedAnimation(parent: a, curve: Curves.easeOutCubic)),
+  if (plan == null || _understoodUp) return;
+  _understoodUp = true;
+  final bool? kept;
+  try {
+    // A later drag's note would lie over the page's buttons.
+    ScaffoldMessenger.maybeOf(context)?.clearSnackBars();
+    kept = await Navigator.of(context).push<bool>(
+      PageRouteBuilder<bool>(
+        opaque: true,
+        transitionDuration: const Duration(milliseconds: 420),
+        reverseTransitionDuration: const Duration(milliseconds: 260),
+        pageBuilder: (_, _, _) => UnderstoodScreen(
+          less: plan.less,
+          before: plan.before,
+          after: plan.after,
+          wheel: plan.wheel,
+        ),
+        transitionsBuilder: (_, a, _, child) => FadeTransition(
+          opacity: CurvedAnimation(parent: a, curve: Curves.easeOut),
           child: child,
         ),
       ),
-    ),
-  );
-  await app.answerUnderstood(keep: kept == true);
+    );
+    await app.answerUnderstood(keep: kept == true);
+  } finally {
+    _understoodUp = false;
+  }
   if (kept == false && context.mounted) {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -441,204 +466,89 @@ Future<void> showUnderstood(BuildContext context, AppState app) async {
   }
 }
 
-/// "We got it: less Sport, more History." Next week drawn as its cards, one
-/// small card per card, coloured by subject: until now above, from tomorrow
-/// below, so the change is seen rather than read.
+/// "Less Psychology." The reader's subjects as the welcome's fan of cards,
+/// the one thrown down in the middle: it sinks out of the row and goes dark
+/// while the others stay lit. Under the title, the one fact: how many a
+/// month from tomorrow, and how many until now.
 class UnderstoodScreen extends StatelessWidget {
   const UnderstoodScreen({
     super.key,
     required this.less,
-    required this.more,
     required this.before,
     required this.after,
+    required this.wheel,
   });
 
+  /// Topic key.
   final String less;
-  final String more;
-  final Map<String, int> before;
-  final Map<String, int> after;
+
+  /// About how many of its cards a month brings, until now and from tomorrow.
+  final int before;
+  final int after;
+
+  /// The subjects on the reader's wheel, by topic key.
+  final List<String> wheel;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
-    final String lessName = _subjectName(context, less);
-    final String moreName = _subjectName(context, more);
-    // The two subjects that change, each with its week before and after as
-    // a row of cards: the whole week as thirty-five squares hid the one
-    // that moved among the thirty-four that did not, and ran off the foot
-    // of the page (owner, 21 December 2026).
-    Widget week(String subject, int cards, int most, String text) => Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 108,
-            child: Text(
-              text,
-              style: AppText.body(
-                size: 14,
-                weight: FontWeight.w600,
-                color: p.inkMuted,
-              ),
-            ),
-          ),
-          Expanded(
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (int i = 0; i < most; i++)
-                  Container(
-                    width: 26,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: i < cards
-                          ? subjectColour(subject)
-                          : p.ink.withValues(alpha: 0.08),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Text('$cards', style: AppText.display(size: 22, color: p.ink)),
-        ],
-      ),
-    );
-    Widget change(String subject, String name) {
-      final int was = before[subject] ?? 0;
-      final int will = after[subject] ?? 0;
-      final int most = math.max(was, will);
-      return Container(
-        key: ValueKey('understood-$subject'),
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 18),
-        decoration: BoxDecoration(
-          color: p.ink.withValues(alpha: 0.05),
-          borderRadius: BorderRadius.circular(24),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              children: [
-                SubjectTile(subject: subject, size: 26),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    name,
-                    style: AppText.body(
-                      size: 17,
-                      weight: FontWeight.w700,
-                      color: p.ink,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            week(subject, was, most, l.understoodBefore),
-            week(subject, will, most, l.understoodAfter),
-          ],
-        ),
-      );
-    }
-
-    final Color lessTone = legibleOn(subjectColour(less), p.surface);
+    const EdgeInsets side = EdgeInsets.symmetric(horizontal: 24);
     return Scaffold(
       backgroundColor: p.surface,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Align(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 12),
+            Padding(
+              padding: side,
+              child: Align(
                 alignment: Alignment.centerLeft,
                 child: BackCircle(
                   onPressed: () => Navigator.of(context).pop(null),
                 ),
               ),
-              const SizedBox(height: 22),
-              Row(
-                children: [
-                  SubjectTile(subject: less, size: 28),
-                  const SizedBox(width: 10),
-                  Text(
-                    l.understoodEyebrow,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w600,
-                      color: p.inkMuted,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Text(
-                l.understoodTitle(lessName, moreName),
+            ),
+            const SizedBox(height: 26),
+            Padding(
+              padding: side,
+              child: Text(
+                l.understoodLess(_subjectName(context, less)),
+                key: const ValueKey('understood-title'),
                 style: AppText.display(
-                  size: 34,
-                  height: 1.06,
-                  spacing: -1,
+                  size: 42,
+                  height: 1.04,
+                  spacing: -1.3,
                   color: p.ink,
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                l.understoodLine,
-                style: AppText.body(size: 16, color: p.inkMuted),
+            ),
+            const SizedBox(height: 12),
+            Padding(
+              padding: side,
+              child: Text(
+                l.understoodMonth(after, before),
+                style: AppText.body(size: 17, height: 1.4, color: p.inkMuted),
               ),
-              const SizedBox(height: 22),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: const ClampingScrollPhysics(),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      change(less, lessName),
-                      const SizedBox(height: 12),
-                      change(more, moreName),
-                      const SizedBox(height: 16),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(top: 6),
-                            child: Container(
-                              width: 8,
-                              height: 8,
-                              decoration: BoxDecoration(
-                                color: lessTone,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              l.understoodStays(lessName),
-                              style: AppText.body(
-                                size: 14,
-                                height: 1.4,
-                                color: p.inkMuted,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+            ),
+            Expanded(
+              child: ExcludeSemantics(
+                child: _LessFan(less: less, wheel: wheel),
               ),
-              const SizedBox(height: 12),
-              PrimaryButton(
+            ),
+            Padding(
+              padding: side,
+              child: PrimaryButton(
                 key: const ValueKey('understood-ok'),
                 label: l.understoodOk,
                 onPressed: () => Navigator.of(context).pop(true),
               ),
-              const SizedBox(height: 6),
-              GestureDetector(
+            ),
+            const SizedBox(height: 6),
+            Semantics(
+              button: true,
+              child: GestureDetector(
                 key: const ValueKey('understood-mix'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => Navigator.of(context).pop(false),
@@ -655,7 +565,145 @@ class UnderstoodScreen extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The fan: the wheel's subjects in the rainbow's order, [less] in the
+/// middle. It opens from the middle, rests a moment whole, and then the
+/// middle card goes down and out. With less motion, as it ends.
+class _LessFan extends StatefulWidget {
+  const _LessFan({required this.less, required this.wheel});
+
+  final String less;
+  final List<String> wheel;
+
+  @override
+  State<_LessFan> createState() => _LessFanState();
+}
+
+class _LessFanState extends State<_LessFan>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2100),
+  )..forward();
+
+  /// The subjects shown, each with its place from the middle one.
+  late final List<({String key, int at})> _cards = _fan();
+
+  List<({String key, int at})> _fan() {
+    final List<String> ring = [
+      for (final s in kMixSubjects)
+        if (s.key == widget.less || widget.wheel.contains(s.key)) s.key,
+    ];
+    final int mid = ring.indexOf(widget.less);
+    if (mid < 0) return [(key: widget.less, at: 0)];
+    final int n = math.min(kLessFanCards.value, ring.length);
+    return [
+      for (int at = -((n - 1) ~/ 2); at <= n ~/ 2; at++)
+        (key: ring[(mid + at) % ring.length], at: at),
+    ];
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    return LayoutBuilder(
+      builder: (context, box) => AnimatedBuilder(
+        animation: _c,
+        builder: (context, _) {
+          final double t = still ? 1 : _c.value;
+          double part(double a, double b, Curve c) =>
+              c.transform(((t - a) / (b - a)).clamp(0.0, 1.0));
+          final double open = part(0, .42, Curves.easeOutCubic);
+          final double down = part(.55, .95, Curves.easeInOutCubic);
+          // The card's height: a good part of the room there is, and never
+          // so large that three cards fill a narrow phone.
+          final double h =
+              math.min(box.maxHeight * .5, box.maxWidth * .4) *
+              kLessFanPct.value /
+              100;
+          final double w = h * .72;
+          final double r = h * 2.7;
+          final double top = (box.maxHeight - h * 1.42) / 2;
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              for (final c in _cards)
+                _card(
+                  c.key,
+                  angle: c.at * 9.4 * open * math.pi / 180,
+                  // About the arc's own centre, far under the cards.
+                  centre: Offset(box.maxWidth / 2, top + h / 2 + r),
+                  radius: r - (c.at == 0 ? h * .42 * down : 0),
+                  size: Size(w, h),
+                  out: c.at == 0 ? down : 0,
+                ),
             ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _card(
+    String key, {
+    required double angle,
+    required Offset centre,
+    required double radius,
+    required Size size,
+    required double out,
+  }) {
+    final Palette p = context.p;
+    final Color hue = subjectColour(key);
+    final Color paper = Color.lerp(hue, p.surfaceRaised, out)!;
+    final Color ink = Color.lerp(
+      inkOn(hue),
+      legibleOn(hue, p.surfaceRaised),
+      out,
+    )!;
+    return Positioned(
+      left: centre.dx + math.sin(angle) * radius - size.width / 2,
+      top: centre.dy - math.cos(angle) * radius - size.height / 2,
+      width: size.width,
+      height: size.height,
+      child: Transform.rotate(
+        angle: angle,
+        child: Container(
+          key: ValueKey('understood-card-$key'),
+          alignment: Alignment.topLeft,
+          padding: EdgeInsets.all(size.width * .11),
+          decoration: BoxDecoration(
+            color: paper,
+            borderRadius: BorderRadius.circular(size.width * .13),
+            border: Border.all(
+              color: p.ink.withValues(alpha: .1 * out),
+              width: 1,
+            ),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x40000000),
+                blurRadius: 14,
+                offset: Offset(0, 5),
+              ),
+            ],
+          ),
+          child: SubjectIcon(
+            subject: kTopics[key]?.name ?? key,
+            size: size.width * .27,
+            ink: ink,
           ),
         ),
       ),

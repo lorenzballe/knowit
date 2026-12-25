@@ -9389,25 +9389,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessToastWhen => '明天起';
 
   @override
-  String get understoodEyebrow => '明白了';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return '少些$less，多些$more。';
+  String understoodLess(String subject) {
+    return '少一点$subject。';
   }
 
   @override
-  String get understoodLine => '你的下一周，一张一张。';
-
-  @override
-  String get understoodBefore => '到目前为止';
-
-  @override
-  String get understoodAfter => '明天起';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject不会消失：偶尔还会出现。';
+  String understoodMonth(int after, int before) {
+    return '从明天起，每月约$after张，而不是$before张。空出来的位置留给你的其他主题。';
   }
 
   @override
@@ -9440,16 +9428,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return '明天起多些$genre';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n张$subject',
-    );
-    return '$_temp0';
   }
 
   @override

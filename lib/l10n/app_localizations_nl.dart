@@ -9911,25 +9911,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get lessToastWhen => 'Vanaf morgen';
 
   @override
-  String get understoodEyebrow => 'Begrepen';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return 'Minder $less, meer $more.';
+  String understoodLess(String subject) {
+    return 'Minder $subject.';
   }
 
   @override
-  String get understoodLine => 'Je volgende week, kaart voor kaart.';
-
-  @override
-  String get understoodBefore => 'Tot nu';
-
-  @override
-  String get understoodAfter => 'Vanaf morgen';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject verdwijnt niet: af en toe zie je er nog een.';
+  String understoodMonth(int after, int before) {
+    return 'Vanaf morgen ongeveer $after per maand in plaats van $before. Je andere vakken krijgen de ruimte.';
   }
 
   @override
@@ -9963,17 +9951,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return 'Vanaf morgen meer $genre';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n kaarten over $subject',
-      one: '1 kaart over $subject',
-    );
-    return '$_temp0';
   }
 
   @override

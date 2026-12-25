@@ -17,6 +17,7 @@ import 'package:astuto/explore/blocks/core/continue_block.dart'
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
+import 'package:astuto/widgets/less_more.dart';
 import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
@@ -335,6 +336,9 @@ final List<Object> _declared = [
   AppState.kUnderstoodFlag,
   AppState.kUnderstoodAfter,
   AppState.kLessCutPct,
+  AppState.kUnderstoodGapDays,
+  kLessFanCards,
+  kLessFanPct,
   AppState.kSuggestFlag,
   AppState.kSuggestGapDays,
   AppState.kSuggestMinFinished,

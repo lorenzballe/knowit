@@ -13713,41 +13713,17 @@ abstract class AppLocalizations {
   /// **'From tomorrow'**
   String get lessToastWhen;
 
-  /// Eyebrow of the screen after a few cards were dragged down.
+  /// Title of the screen after a few cards of one subject were dragged down.
   ///
   /// In en, this message translates to:
-  /// **'We got it'**
-  String get understoodEyebrow;
+  /// **'Less {subject}.'**
+  String understoodLess(String subject);
 
-  /// Title of that screen. {less} is the subject dealt less, {more} the one that gains most.
+  /// Under it: about how many cards of that subject a month brings from tomorrow, and until now. Both are 1 or more.
   ///
   /// In en, this message translates to:
-  /// **'Less {less}, more {more}.'**
-  String understoodTitle(String less, String more);
-
-  /// Line under it, above a grid of next week's cards.
-  ///
-  /// In en, this message translates to:
-  /// **'Your next week, card by card.'**
-  String get understoodLine;
-
-  /// Label over the grid of the mix before the change.
-  ///
-  /// In en, this message translates to:
-  /// **'Until now'**
-  String get understoodBefore;
-
-  /// Label over the grid of the mix after the change.
-  ///
-  /// In en, this message translates to:
-  /// **'From tomorrow'**
-  String get understoodAfter;
-
-  /// Reassurance: the subject is still dealt, rarely.
-  ///
-  /// In en, this message translates to:
-  /// **'{subject} won’t vanish: you’ll still see one now and then.'**
-  String understoodStays(String subject);
+  /// **'From tomorrow, about {after} a month instead of {before}. Your other subjects fill the gap.'**
+  String understoodMonth(int after, int before);
 
   /// Button that keeps the change.
   ///
@@ -13790,12 +13766,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More {genre} from tomorrow'**
   String suggestDone(String genre);
-
-  /// Over each grid on the we-got-it screen: how many cards of the cut subject in a week.
-  ///
-  /// In en, this message translates to:
-  /// **'{n, plural, one{1 {subject} card} other{{n} {subject} cards}}'**
-  String understoodCountOf(int n, String subject);
 
   /// Title of the Skills page.
   ///
