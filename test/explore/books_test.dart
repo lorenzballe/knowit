@@ -379,8 +379,9 @@ void main() {
       titles.add(title.top);
     }
     expect(dashes.length, greaterThan(1));
-    expect(dashes.toSet(), hasLength(1), reason: '$dashes');
-    expect(titles.toSet(), hasLength(1), reason: '$titles');
+    // Two rows, one over the other (`books.shelfRows`), each level.
+    expect(dashes.toSet(), hasLength(2), reason: '$dashes');
+    expect(titles.toSet(), hasLength(2), reason: '$titles');
     // The row seen mixes a title on one line with one on two.
     expect(oneLine && twoLines, isTrue);
 
