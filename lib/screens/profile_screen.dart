@@ -57,6 +57,7 @@ import 'topics_screen.dart';
 import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
+import '../remote/knobs.dart';
 import '../remote/remote_screens.dart';
 import '../widgets/notif_preprompt.dart' show offerNotificationSettings;
 import '../widgets/profile_guide.dart';
@@ -480,58 +481,92 @@ class ProfileScreen extends StatelessWidget {
                             Wrap(
                               spacing: 8,
                               runSpacing: 8,
-                              // All of them, in the onboarding's own order — the ones in the
-                              // mix in their colour, the ones out of it dark. Showing only what
-                              // was chosen made this a list with nothing to compare against:
-                              // you could not see what you had turned off, or that there was
-                              // anything else to turn on.
-                              children: kMixSubjects.map((subject) {
-                                final bool live = app.pickedTopics.contains(
-                                  subject.key,
-                                );
-                                final Color ink = live
-                                    ? inkOn(subject.color)
-                                    : context.p.ink.withValues(alpha: 0.34);
-                                return Container(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    10,
-                                    9,
-                                    13,
-                                    9,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: live
-                                        ? subject.color
-                                        : context.p.inverse.withValues(
-                                            alpha: 0.06,
-                                          ),
-                                    borderRadius: BorderRadius.circular(999),
-                                  ),
-                                  // The subject's own mark before its name, as on the
-                                  // mix it was chosen on: the colour says which one at
-                                  // a glance, the mark says it to anyone who does not
-                                  // remember the colours.
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SubjectIcon(
-                                        subject: subject.name,
-                                        size: 14,
-                                        ink: ink,
+                              // The first of them, in the onboarding's own order, the
+                              // ones in the mix before the ones out of it (dark), and how
+                              // many more there are: all twenty were a wall of its own on
+                              // a long page, and the editor has every one.
+                              children: profileTopics(app.pickedTopics)
+                                  .map((subject) {
+                                    final bool live = app.pickedTopics.contains(
+                                      subject.key,
+                                    );
+                                    final Color ink = live
+                                        ? inkOn(subject.color)
+                                        : context.p.ink.withValues(alpha: 0.34);
+                                    return Container(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        10,
+                                        9,
+                                        13,
+                                        9,
                                       ),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                        context.l10n.subjectOf(subject.name),
-                                        style: AppText.body(
-                                          size: 12.5,
-                                          weight: FontWeight.w500,
-                                          color: ink,
+                                      decoration: BoxDecoration(
+                                        color: live
+                                            ? subject.color
+                                            : context.p.inverse.withValues(
+                                                alpha: 0.06,
+                                              ),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
                                         ),
                                       ),
-                                    ],
-                                  ),
-                                );
-                              }).toList(),
+                                      // The subject's own mark before its name, as on the
+                                      // mix it was chosen on: the colour says which one at
+                                      // a glance, the mark says it to anyone who does not
+                                      // remember the colours.
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          SubjectIcon(
+                                            subject: subject.name,
+                                            size: 14,
+                                            ink: ink,
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Text(
+                                            context.l10n.subjectOf(
+                                              subject.name,
+                                            ),
+                                            style: AppText.body(
+                                              size: 12.5,
+                                              weight: FontWeight.w500,
+                                              color: ink,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  })
+                                  .followedBy([
+                                    if (profileTopicsMore(app.pickedTopics)
+                                        case final int more when more > 0)
+                                      Container(
+                                        key: const ValueKey(
+                                          'profile-topics-more',
+                                        ),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 13,
+                                          vertical: 9,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: context.p.inverse.withValues(
+                                            alpha: 0.06,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            999,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          '+$more',
+                                          style: AppText.body(
+                                            size: 12.5,
+                                            weight: FontWeight.w600,
+                                            color: context.p.inkMuted,
+                                          ),
+                                        ),
+                                      ),
+                                  ])
+                                  .toList(),
                             ),
                           ],
                         ),
@@ -1127,6 +1162,33 @@ class ProfileScreen extends StatelessWidget {
   }
 }
 
+/// How many subjects Your topics shows on the profile, the rest counted in
+/// one last pill (`profile.topics`); 20 shows them all.
+const RemoteNumber kProfileTopics = RemoteNumber(
+  'profile.topics',
+  fallback: 8,
+  min: 3,
+  max: 20,
+);
+
+/// The subjects Your topics shows: those in the mix first.
+List<MixSubject> profileTopics(Iterable<String> picked) {
+  final List<MixSubject> all = [
+    for (final MixSubject s in kMixSubjects)
+      if (picked.contains(s.key)) s,
+    for (final MixSubject s in kMixSubjects)
+      if (!picked.contains(s.key)) s,
+  ];
+  // A pill counting one more is no shorter than that one.
+  return all.length <= kProfileTopics.value + 1
+      ? all
+      : all.sublist(0, kProfileTopics.value);
+}
+
+/// How many it leaves out.
+int profileTopicsMore(Iterable<String> picked) =>
+    kMixSubjects.length - profileTopics(picked).length;
+
 /// Invita un amico (lib/sync/invite.dart): "Invite a friend", which opens
 /// the sheet with the reader's code and sends it; and, for a new reader who
 /// has never held Astute+, "Have a code?" — or, once a code is taken, that
@@ -1242,9 +1304,7 @@ class _InviteBoxState extends State<_InviteBox> {
                     value: context.l10n.inviteRowLine,
                     onTap: () => showInviteSheet(context, app),
                   ),
-                if (!invite)
-                  const SizedBox.shrink()
-                else if (codeOpen)
+                if (invite && codeOpen)
                   ProfileRow(
                     key: const ValueKey('profile-invite-code'),
                     mark: ProfileMarks.ticket,
@@ -1256,7 +1316,7 @@ class _InviteBoxState extends State<_InviteBox> {
                       from: invites.held == null ? 'typed' : 'link',
                     ),
                   )
-                else if (accepted)
+                else if (invite && accepted)
                   ProfileRow(
                     key: const ValueKey('profile-invite-accepted'),
                     mark: ProfileMarks.ticket,

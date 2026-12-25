@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/screens/profile_screen.dart' show kProfileTopics;
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
@@ -49,6 +50,7 @@ import 'package:astuto/courses/course_page.dart' show kCourseHead;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
+        kProfileTopics,
         kCoursesTaste,
         kLessonHeading,
         kLessonRow,

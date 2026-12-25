@@ -42,7 +42,7 @@ How a card works
 Answer first. Then say how sure you are, from 50% to 90%. Then turn the card over: the answer, the reason, often the trap most people fall into, the one thing to keep, and the source it comes from.
 
 Cards you play
-More than 900 cards are drawn to be played. Drop a boulder into the sea, then half a mountain, and watch what reaches the far coast. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
+More than 800 cards are drawn to be played. Drop a boulder into the sea, then half a mountain, and watch what reaches the far coast. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
 
 What your "sure" is worth
 Every time you say how sure you are, Astute keeps count. Your profile shows how often you are right when you say 70%, 80% or 90%: where you know more than you think, and where you are sure and wrong.
@@ -96,7 +96,7 @@ Come funziona una carta
 Prima rispondi. Poi dici quanto sei sicuro, dal 50% al 90%. Poi giri la carta: la risposta, la spiegazione, spesso la trappola in cui cadono quasi tutti, la cosa da ricordare e la fonte da cui viene.
 
 Carte da giocare
-Più di 900 carte sono disegnate per essere giocate. Fai cadere in mare un masso, poi mezza montagna, e guarda cosa arriva sulla costa di fronte. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
+Più di 800 carte sono disegnate per essere giocate. Fai cadere in mare un masso, poi mezza montagna, e guarda cosa arriva sulla costa di fronte. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
 
 Quanto vale il tuo «sono sicuro»
 Ogni volta che dici quanto sei sicuro, Astute tiene il conto. Nel profilo vedi quante volte hai ragione quando dici 70%, 80% o 90%: dove ne sai più di quanto pensi, e dove sei sicuro e sbagli.
@@ -150,7 +150,7 @@ So funktioniert eine Karte
 Erst antwortest du. Dann sagst du, wie sicher du bist, von 50 % bis 90 %. Dann drehst du die Karte um: die Antwort, der Grund, oft die Falle, in die fast alle tappen, das eine, das du behalten solltest, und die Quelle, aus der es stammt.
 
 Karten zum Spielen
-Mehr als 900 Karten sind zum Spielen gezeichnet. Lass einen Felsbrocken ins Meer fallen, dann einen halben Berg, und sieh, was die Küste gegenüber erreicht. Zieh einen Strohhalm länger, bis die Luft das Wasser nicht mehr höher drücken kann. Miss das Feld eines MRT in Erden, zehnmal mehr bei jedem Tippen. Du verstehst es, weil du es selbst getan hast.
+Mehr als 800 Karten sind zum Spielen gezeichnet. Lass einen Felsbrocken ins Meer fallen, dann einen halben Berg, und sieh, was die Küste gegenüber erreicht. Zieh einen Strohhalm länger, bis die Luft das Wasser nicht mehr höher drücken kann. Miss das Feld eines MRT in Erden, zehnmal mehr bei jedem Tippen. Du verstehst es, weil du es selbst getan hast.
 
 Was dein „sicher“ wert ist
 Jedes Mal, wenn du sagst, wie sicher du bist, zählt Astute mit. Dein Profil zeigt, wie oft du richtig liegst, wenn du 70 %, 80 % oder 90 % sagst: wo du mehr weißt, als du denkst, und wo du dir sicher bist und dich irrst.
@@ -204,7 +204,7 @@ Cómo funciona una carta
 Primero respondes. Luego dices cómo de seguro estás, del 50 % al 90 %. Luego das la vuelta a la carta: la respuesta, la razón, a menudo la trampa en la que cae casi todo el mundo, lo que conviene recordar y la fuente de la que viene.
 
 Cartas para jugar
-Más de 900 cartas están dibujadas para jugarse. Deja caer al mar una roca, luego media montaña, y mira qué llega a la costa de enfrente. Alarga una pajita hasta que el aire ya no pueda subir el agua. Mide el campo de una resonancia magnética en Tierras, diez veces más con cada toque. Lo entiendes porque lo has hecho tú.
+Más de 800 cartas están dibujadas para jugarse. Deja caer al mar una roca, luego media montaña, y mira qué llega a la costa de enfrente. Alarga una pajita hasta que el aire ya no pueda subir el agua. Mide el campo de una resonancia magnética en Tierras, diez veces más con cada toque. Lo entiendes porque lo has hecho tú.
 
 Lo que vale tu «estoy seguro»
 Cada vez que dices cómo de seguro estás, Astute lleva la cuenta. Tu perfil muestra cuántas veces aciertas cuando dices 70 %, 80 % o 90 %: dónde sabes más de lo que crees, y dónde estás seguro y te equivocas.
@@ -258,7 +258,7 @@ Comment marche une carte
 D'abord tu réponds. Puis tu dis à quel point tu es sûr, de 50 % à 90 %. Puis tu retournes la carte : la réponse, la raison, souvent le piège où tombent presque tous, la chose à retenir et la source d'où elle vient.
 
 Des cartes à jouer
-Plus de 900 cartes sont dessinées pour être jouées. Fais tomber dans la mer un rocher, puis une demi-montagne, et regarde ce qui atteint la côte d'en face. Allonge une paille jusqu'à ce que l'air ne puisse plus pousser l'eau plus haut. Mesure le champ d'une IRM en Terres, dix fois plus à chaque toucher. Tu comprends parce que tu l'as fait.
+Plus de 800 cartes sont dessinées pour être jouées. Fais tomber dans la mer un rocher, puis une demi-montagne, et regarde ce qui atteint la côte d'en face. Allonge une paille jusqu'à ce que l'air ne puisse plus pousser l'eau plus haut. Mesure le champ d'une IRM en Terres, dix fois plus à chaque toucher. Tu comprends parce que tu l'as fait.
 
 Ce que vaut ton « je suis sûr »
 Chaque fois que tu dis à quel point tu es sûr, Astute compte. Ton profil montre combien de fois tu as raison quand tu dis 70 %, 80 % ou 90 % : là où tu en sais plus que tu ne crois, et là où tu es sûr et tu te trompes.
@@ -312,7 +312,7 @@ Como funciona uma carta
 Primeiro respondes. Depois dizes quão seguro estás, de 50% a 90%. Depois viras a carta: a resposta, a razão, muitas vezes a armadilha em que quase todos caem, a coisa a guardar e a fonte de onde vem.
 
 Cartas para jogar
-Mais de 900 cartas são desenhadas para serem jogadas. Deixa cair no mar uma rocha, depois meia montanha, e vê o que chega à costa em frente. Estica uma palhinha até o ar já não conseguir empurrar a água mais para cima. Mede o campo de uma ressonância magnética em Terras, dez vezes mais a cada toque. Percebes porque foste tu a fazê-lo.
+Mais de 800 cartas são desenhadas para serem jogadas. Deixa cair no mar uma rocha, depois meia montanha, e vê o que chega à costa em frente. Estica uma palhinha até o ar já não conseguir empurrar a água mais para cima. Mede o campo de uma ressonância magnética em Terras, dez vezes mais a cada toque. Percebes porque foste tu a fazê-lo.
 
 Quanto vale o teu «tenho a certeza»
 Sempre que dizes quão seguro estás, o Astute faz as contas. O teu perfil mostra quantas vezes acertas quando dizes 70%, 80% ou 90%: onde sabes mais do que pensas, e onde tens a certeza e erras.

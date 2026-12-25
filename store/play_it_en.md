@@ -67,7 +67,7 @@ How a card works
 Answer first. Then say how sure you are, from 50% to 90%. Then turn the card over: the answer, the reason, often the trap most people fall into, the one thing to keep, and the source it comes from.
 
 Cards you play
-More than 900 cards are drawn to be played. Drop a boulder into the sea, then half a mountain, and watch what reaches the far coast. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
+More than 800 cards are drawn to be played. Drop a boulder into the sea, then half a mountain, and watch what reaches the far coast. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
 
 What your "sure" is worth
 Every time you say how sure you are, Astute keeps count. Your profile shows how often you are right when you say 70%, 80% or 90%: where you know more than you think, and where you are sure and wrong.
@@ -115,7 +115,7 @@ Come funziona una carta
 Prima rispondi. Poi dici quanto sei sicuro, dal 50% al 90%. Poi giri la carta: la risposta, la spiegazione, spesso la trappola in cui cadono quasi tutti, la cosa da ricordare e la fonte da cui viene.
 
 Carte da giocare
-Più di 900 carte sono disegnate per essere giocate. Fai cadere in mare un masso, poi mezza montagna, e guarda cosa arriva sulla costa di fronte. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
+Più di 800 carte sono disegnate per essere giocate. Fai cadere in mare un masso, poi mezza montagna, e guarda cosa arriva sulla costa di fronte. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
 
 Quanto vale il tuo «sono sicuro»
 Ogni volta che dici quanto sei sicuro, Astute tiene il conto. Nel profilo vedi quante volte hai ragione quando dici 70%, 80% o 90%: dove ne sai più di quanto pensi, e dove sei sicuro e sbagli.

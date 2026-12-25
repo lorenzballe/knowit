@@ -59,8 +59,8 @@ class SubjectTile extends StatelessWidget {
 
 /// The deck with the hint over it while [hint] is there. The hint leaves the
 /// moment a finger lands on the card and comes back if the card is let go
-/// of untried: its veil stands still, and a card dragged under it showed
-/// where the veil ended (owner, 22 December 2026). The deck keeps its place
+/// of untried: it stands still while the card moves (owner, 22 December
+/// 2026). The deck keeps its place
 /// in the tree with or without a hint, so a card on its way down is not
 /// built again as the hint goes.
 class LessHintOver extends StatefulWidget {
@@ -123,10 +123,9 @@ class _LessHintOverState extends State<LessHintOver> {
   );
 }
 
-/// Laid over the deck on the hint's day: the gesture drawn, a fingertip
-/// travelling down the card and its trail, and two lines under it. It lets
-/// the card under it be dragged — trying it is the best way to learn it —
-/// and goes once it is tried or put away.
+/// On the card's foot on the hint's day: the gesture small, a fingertip
+/// going down, and two lines beside it. The question and its answers stay in
+/// sight and to be tapped; it goes once the drag is tried or it is put away.
 class LessHint extends StatefulWidget {
   const LessHint({super.key, required this.subject, required this.onDone});
 
@@ -155,70 +154,76 @@ class _LessHintState extends State<LessHint>
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        // A veil from the card's middle down, so the words stand on calm
-        // ground and the card's head stays readable.
-        IgnorePointer(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0.5, 0.76],
-                colors: [p.surface.withValues(alpha: 0), p.surface],
+    return Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 14),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: p.surfaceRaised,
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.16),
+                blurRadius: 24,
+                offset: const Offset(0, 8),
               ),
-            ),
+            ],
           ),
-        ),
-        IgnorePointer(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (context, _) =>
-                CustomPaint(painter: _Gesture(_c.value, p.ink, p.surface)),
-          ),
-        ),
-        Positioned(
-          left: 24,
-          right: 24,
-          bottom: 22,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          child: Row(
             children: [
-              Text(
-                l.lessHintTitle,
-                textAlign: TextAlign.center,
-                style: AppText.display(size: 28, spacing: -0.6, color: p.ink),
+              const SizedBox(width: 16),
+              ExcludeSemantics(
+                child: CustomPaint(
+                  size: const Size(36, 56),
+                  painter: _Gesture(_c, p.ink, p.surfaceRaised),
+                ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                l.lessHintBody(_subjectName(context, widget.subject)),
-                textAlign: TextAlign.center,
-                style: AppText.body(size: 16, height: 1.4, color: p.inkMuted),
-              ),
-              const SizedBox(height: 16),
-              GestureDetector(
-                key: const ValueKey('less-hint-ok'),
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  widget.onDone();
-                },
-                child: Container(
-                  height: 44,
-                  padding: const EdgeInsets.symmetric(horizontal: 22),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: p.ink.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(22),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l.lessHintTitle,
+                        style: AppText.display(
+                          size: 19,
+                          spacing: -0.3,
+                          color: p.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        l.lessHintBody(_subjectName(context, widget.subject)),
+                        style: AppText.body(
+                          size: 13.5,
+                          height: 1.35,
+                          color: p.inkMuted,
+                        ),
+                      ),
+                    ],
                   ),
-                  child: Text(
-                    l.lessHintOk,
-                    style: AppText.body(
-                      size: 15,
-                      weight: FontWeight.w700,
-                      color: p.ink,
+                ),
+              ),
+              Semantics(
+                button: true,
+                label: l.lessHintOk,
+                child: GestureDetector(
+                  key: const ValueKey('less-hint-ok'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    widget.onDone();
+                  },
+                  child: SizedBox.square(
+                    dimension: 52,
+                    child: Icon(
+                      Icons.close_rounded,
+                      size: 20,
+                      color: p.inkMuted,
                     ),
                   ),
                 ),
@@ -226,81 +231,71 @@ class _LessHintState extends State<LessHint>
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 }
 
-/// A fingertip pressed on the card's middle, drawn down a third of it, and
-/// lifted: its trail fading behind it.
+/// A fingertip pressed, drawn down and lifted, its trail fading behind it.
 class _Gesture extends CustomPainter {
-  _Gesture(this.t, this.ink, this.ground);
+  _Gesture(this.t, this.ink, this.ground) : super(repaint: t);
 
-  final double t;
+  final Animation<double> t;
   final Color ink;
   final Color ground;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double x = size.width / 2;
-    final double top = size.height * 0.44;
-    final double travel = size.height * 0.16;
+    const double r = 14;
+    final double x = size.width / 2, top = r + 1;
     // Press (0–.15), drag (.15–.7), lift and rest (.7–1).
-    final double press = (t / 0.15).clamp(0.0, 1.0);
+    final double press = (t.value / 0.15).clamp(0.0, 1.0);
     final double drag = Curves.easeInOutCubic.transform(
-      ((t - 0.15) / 0.55).clamp(0.0, 1.0),
+      ((t.value - 0.15) / 0.55).clamp(0.0, 1.0),
     );
-    final double lift = ((t - 0.7) / 0.15).clamp(0.0, 1.0);
-    final double alpha = press * (1 - lift);
+    final double alpha = press * (1 - ((t.value - 0.7) / 0.15).clamp(0.0, 1.0));
     if (alpha <= 0) return;
-    final double y = top + travel * drag;
-    // The trail.
+    final double y = top + (size.height - 2 * top) * drag;
     if (drag > 0) {
-      final Rect trail = Rect.fromLTRB(x - 5, top, x + 5, y);
+      final Rect trail = Rect.fromLTRB(x - 4, top, x + 4, y);
       canvas.drawRRect(
-        RRect.fromRectAndRadius(trail, const Radius.circular(5)),
+        RRect.fromRectAndRadius(trail, const Radius.circular(4)),
         Paint()
           ..shader = LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.white.withValues(alpha: 0),
-              Colors.white.withValues(alpha: 0.75 * alpha),
+              ink.withValues(alpha: 0),
+              ink.withValues(alpha: 0.35 * alpha),
             ],
           ).createShader(trail),
       );
     }
-    final double r = 23 - 3 * press + 3 * lift;
-    canvas.drawCircle(
-      Offset(x, y + 6),
-      r + 4,
-      Paint()
-        ..color = Colors.black.withValues(alpha: 0.22 * alpha)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
-    );
     canvas.drawCircle(
       Offset(x, y),
       r,
-      Paint()..color = Colors.white.withValues(alpha: 0.94 * alpha),
+      Paint()..color = ink.withValues(alpha: alpha),
     );
     // The arrow inside the fingertip.
     final Paint stroke = Paint()
-      ..color = const Color(0xFF10100C).withValues(alpha: alpha)
-      ..strokeWidth = 2.4
+      ..color = ground.withValues(alpha: alpha)
+      ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
-    canvas.drawLine(Offset(x, y - 7), Offset(x, y + 7), stroke);
     canvas.drawPath(
       Path()
-        ..moveTo(x - 6, y + 1.5)
-        ..lineTo(x, y + 7.5)
-        ..lineTo(x + 6, y + 1.5),
+        ..moveTo(x, y - 5)
+        ..lineTo(x, y + 5)
+        ..moveTo(x - 4, y + 1)
+        ..lineTo(x, y + 5)
+        ..lineTo(x + 4, y + 1),
       stroke,
     );
   }
 
   @override
-  bool shouldRepaint(_Gesture old) => old.t != t || old.ink != ink;
+  bool shouldRepaint(_Gesture old) => old.ink != ink || old.ground != ground;
 }
 
 // ── The note after a drag ───────────────────────────────────────────────

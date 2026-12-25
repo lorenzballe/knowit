@@ -526,13 +526,27 @@ class ProfileTraining extends StatelessWidget {
     final List<Skill> picked = pickedSkills(app);
     final ScoreBook book = scoreBookOf(app);
     final Widget inside = picked.isEmpty
-        ? Text(
-            l.trainingEmpty,
-            style: AppText.body(
-              size: 14,
-              height: 1.38,
-              color: p.ink.withValues(alpha: 0.72),
-            ),
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.trainingPick,
+                style: AppText.body(
+                  size: 15,
+                  weight: FontWeight.w600,
+                  color: p.ink,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                l.skillsPickLine,
+                style: AppText.body(
+                  size: 13.5,
+                  height: 1.35,
+                  color: p.inkMuted,
+                ),
+              ),
+            ],
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -561,7 +575,7 @@ class ProfileTraining extends StatelessWidget {
         l.trainingTitle,
         for (final Skill s in picked.take(shown))
           '${l.skillName(s.name)}, ${scoreNumber(context, book.of(s).now)}',
-        if (picked.isEmpty) l.trainingEmpty,
+        if (picked.isEmpty) ...[l.trainingPick, l.skillsPickLine],
       ].join('. '),
       hint: l.edit,
       excludeSemantics: true,
@@ -604,7 +618,7 @@ class ProfileTraining extends StatelessWidget {
                   Expanded(child: inside),
                   const SizedBox(width: 6),
                   Icon(
-                    Icons.expand_more_rounded,
+                    Icons.chevron_right_rounded,
                     size: 22,
                     color: p.ink.withValues(alpha: 0.4),
                   ),
