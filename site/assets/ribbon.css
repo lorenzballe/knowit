@@ -22,6 +22,8 @@ main, .site-foot { position: relative; z-index: 1; }
 .river { position: relative; height: 360vh; }
 .river-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .river-line { position: absolute; left: 0; right: 0; top: 15%; margin: 0; padding-inline: var(--gutter); text-align: center; font: 500 clamp(40px, 6.4vw, 96px)/1 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.03em; color: var(--cream); text-wrap: balance; will-change: opacity, transform; }
+/* The longer of the two lines, over two rows. */
+.river-many { font-size: clamp(36px, 5.2vw, 78px); }
 html:not(.js) .river, .no-ribbon .river { height: auto; }
 html:not(.js) .river-pin, .no-ribbon .river-pin { position: relative; height: auto; padding-block: clamp(72px, 9vw, 130px); }
 html:not(.js) .river-line, .no-ribbon .river-line { position: relative; top: auto; opacity: 1 !important; transform: none !important; }
