@@ -163,3 +163,13 @@ writing `five/days.json` (each day's five ids and its edition) and
 reader's own date and links each question to its card's page (`/c/<id>`).
 `test/web/todays_five_test.dart` checks what the script writes against the
 deal itself, date by date.
+
+# The landing page before the ribbon
+
+Until 25 December 2026 the first screen had the phone with four floating
+cards, and no cards behind the page. To go back to it, whole:
+
+    git checkout 04a986596 -- site tool/site
+    git rm site/assets/ribbon.css site/assets/ribbon.js
+
+then the checks above, and publish as usual.

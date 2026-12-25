@@ -31,8 +31,16 @@
     ['space', '#2B5CFF'], ['cinema', '#6E3AFF'], ['psychology', '#9B5CFF'], ['music', '#C13AFF'],
     ['weird-facts', '#E040FB'], ['art', '#FF00A8'], ['pop-culture', '#FF3D7F'], ['human-body', '#FF2D5F'],
   ];
-  // The day's five: one card in four, so that they are a rainbow too.
-  const FIVE = [0, 4, 8, 12, 16];
+  // The day's five, a rainbow too: once they stand apart each turns over to
+  // its question, one of the app's own.
+  const FIVE = [0, 4, 8, 12, 14];
+  const ASKED = {
+    0: ['Medicine', 'What does a cigarette filter actually stop?'],
+    4: ['Economics', 'Does foreign aid make poor countries grow faster?'],
+    8: ['Science', 'When a truck hits a car, which one pushes harder?'],
+    12: ['Space', 'Why does the Moon turn red during a lunar eclipse?'],
+    14: ['Psychology', 'Why does a downhill road appear to be uphill?'],
+  };
   const layer = document.createElement('div');
   layer.className = 'ribbon' + (still ? ' still' : '');
   layer.setAttribute('aria-hidden', 'true');
@@ -42,7 +50,16 @@
     const [name, colour, dark] = SUBJECTS[i];
     el.style.backgroundColor = colour;
     el.style.setProperty('--ink', dark ? '16 16 12' : '255 255 255');
-    el.innerHTML = '<svg class="mark"><use href="#subject-' + name + '"/></svg>';
+    const mark = '<svg class="mark"><use href="#subject-' + name + '"/></svg>';
+    el.innerHTML = '<div class="rfront">' + mark + '</div>';
+    if (ASKED[i]) {
+      const back = document.createElement('div');
+      back.className = 'rback';
+      back.innerHTML = mark + '<p class="rname"></p><p class="rq"></p>';
+      back.children[1].textContent = ASKED[i][0];
+      back.children[2].textContent = ASKED[i][1];
+      el.appendChild(back);
+    }
     layer.appendChild(el);
     return el;
   });
@@ -104,8 +121,10 @@
     // The last is where the page ends, or as near as it can be scrolled.
     const last = stops[stops.length - 1];
     last.y = Math.min(last.y, document.documentElement.scrollHeight - innerHeight - 1);
-    slotW = tall ? Math.min(vw * .33, vh * .22) : Math.min(vw * .145, vh * .31);
-    const base = widthOf(set.river.w);
+    slotW = tall ? Math.min(vw * .8, vh * .38, 340) : Math.min(vw * .168, vh * .36);
+    layer.classList.toggle('tall', tall);
+    // Laid out at the largest it is drawn, so that its words stay sharp.
+    const base = Math.max(slotW, widthOf(set.river.w));
     for (const c of cards) c.style.width = base.toFixed(1) + 'px';
     layer.dataset.base = base;
   }
@@ -113,12 +132,15 @@
   // On a wide screen of one column a card is no taller than half of it.
   const widthOf = w => Math.min(w / 100 * vw, vh * .3);
 
+  // One column: how much of a card the next one leaves in sight.
+  const stepOf = () => Math.min(slotW * .31, vh * .125);
+
   // How far along the curve the cards have gone, in cards: with the scroll,
   // but at rest from when the five step out until they have left.
   // By then
   // the first card is a tenth of the way along (START + INTRO + RIVER = 22 of
   // 20), so the five stand from red to violet on any screen.
-  const HOLD = .5, START = 10, INTRO = 3, RIVER = 9;
+  const HOLD = .42, START = 10, INTRO = 3, RIVER = 9;
   function flowAt(y) {
     const start = rTop + rLen * HOLD, end = rTop + rLen + vh * 1.05;
     let f = START + Math.min(y, rTop) / rTop * INTRO;
@@ -144,9 +166,9 @@
     layer.style.visibility = shown < .005 ? 'hidden' : 'visible';
     const r = still ? 0 : (y - rTop) / rLen;
     if (!still) {
-      const inMany = span(r, -.12, .06) * (1 - span(r, .36, .47)), inFive = span(r, .6, .74);
+      const inMany = span(r, -.12, .06) * (1 - span(r, .3, .4)), inFive = span(r, .5, .62);
       many.style.opacity = inMany.toFixed(3);
-      many.style.transform = `translate3d(0,${((1 - span(r, -.12, .06)) * 40 - span(r, .36, .47) * 40).toFixed(1)}px,0)`;
+      many.style.transform = `translate3d(0,${((1 - span(r, -.12, .06)) * 40 - span(r, .3, .4) * 40).toFixed(1)}px,0)`;
       five.style.opacity = inFive.toFixed(3);
       five.style.transform = `translate3d(0,${((1 - inFive) * 40).toFixed(1)}px,0)`;
     }
@@ -154,7 +176,7 @@
     const flow = flowAt(y) + drift * (1 - span(y, 0, rTop * .8));
     const base = +layer.dataset.base, w = mix(widthOf(A.w), widthOf(B.w), k), d = mix(A.d, B.d, k);
     layer.style.setProperty('--low', mix(A.low || 0, B.low || 0, k).toFixed(3));
-    const g = r > 0 && y < rTop + rLen + vh * 1.05 ? span(r, HOLD, .8) : 0;
+    const g = r > 0 && y < rTop + rLen + vh * 1.05 ? span(r, HOLD, .68) : 0;
     const lift = Math.min(0, rTop + rLen - y);           // the row leaves with the page
     for (let i = 0; i < N; i++) place[i] = (((i + flow) / N) % 1 + 1) % 1;
     const row = g > 0 ? FIVE : null;
@@ -162,19 +184,21 @@
       const t = place[i], el = cards[i];
       const xs = [0, 1, 2, 3].map(j => mix(A.p[j][0], B.p[j][0], k)), ys = [0, 1, 2, 3].map(j => mix(A.p[j][1], B.p[j][1], k));
       let centred = 0, x = cubic(xs, t) / 100 * vw, yy = cubic(ys, t) / 100 * vh;
-      let rot = mix(three(A.r, t), three(B.r, t), k), size = mix(three(A.s, t), three(B.s, t), k) * w / base, o = 1;
+      let rot = mix(three(A.r, t), three(B.r, t), k), size = mix(three(A.s, t), three(B.s, t), k) * w / base, o = 1, turn = 0;
       if (g > 0) {
         const at = row.indexOf(i);
         if (at >= 0) {
           const m = at - (PICKED - 1) / 2;
-          // Each a little after the one before it; on a phone a fan.
+          // Each a little after the one before it: held like a hand of cards;
+          // in one column, one under the other, each with its question clear.
           const own = ease(clamp(g * 1.4 - at * .1));
-          const gap = tall ? Math.min(slotW * .42, (vw - slotW - 84) / 4) : slotW * 1.12;
-          x = mix(x, vw / 2 + m * gap, own);
-          yy = mix(yy, vh * (tall ? .56 : .62) + (tall ? Math.abs(m) * Math.abs(m) * 9 : 0), own);
-          rot = mix(rot, tall ? m * 7 : 0, own);
+          const high = slotW * 758 / 458;
+          x = mix(x, vw / 2 + (tall ? 0 : m * slotW * 1.045), own);
+          yy = mix(yy, tall ? vh * .28 + high / 2 + at * stepOf() : vh * .6 + m * m * slotW * .055, own);
+          rot = mix(rot, tall ? 0 : m * 3.2, own);
           size = mix(size, slotW / base, own);
-          if (!tall) centred = own;                 // the mark goes to the middle
+          centred = own;                            // the mark goes to its place
+          turn = 180 * span(r, .68 + at * .035, .8 + at * .035);
         } else { yy += span(g, 0, .8) * vh * 1.15; o = g > .98 ? 0 : 1; }
         yy += lift;
       }
@@ -182,7 +206,11 @@
       el.style.zIndex = Math.round(t * 100) + (row && row.includes(i) ? 200 : 0);
       el.style.setProperty('--m', centred.toFixed(3));
       el.style.setProperty('--shade', d.toFixed(3));
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg) scale(${size.toFixed(4)})`;
+      const over = turn > 90;                       // past the edge, the other face
+      if (el.classList.contains('over') !== over) el.classList.toggle('over', over);
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${yy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${rot.toFixed(2)}deg) scale(${size.toFixed(4)})`
+        + (!tall && turn > 0 && turn < 180 ?     // one under the other, only the words come
+           ` perspective(1400px) rotateY(${(over ? turn - 180 : turn).toFixed(1)}deg)` : '');
     }
   }
 

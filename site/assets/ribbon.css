@@ -10,7 +10,7 @@ main, .site-foot { position: relative; z-index: 1; }
 .rcard { position: absolute; left: 0; top: 0; aspect-ratio: 458 / 758; border-radius: 8.5% / 5.1%; overflow: hidden; will-change: transform; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); background: #1c1c21; }
 /* The mark by the corner, where the card after it does not cover it; in the
    middle (--m) once the card stands alone. */
-.rcard .mark { position: absolute; left: calc(12% + 14% * var(--m, 0)); top: calc(7.5% + 28.1% * var(--m, 0) + 67% * var(--low, 0)); width: calc(30% + 18% * var(--m, 0)); height: auto; aspect-ratio: 1; stroke-width: 1.6; }
+.rfront .mark { position: absolute; left: calc(12% + 14% * var(--m, 0)); top: calc(7.5% + 28.1% * var(--m, 0) + 67% * var(--low, 0)); width: calc(30% + 18% * var(--m, 0)); height: auto; aspect-ratio: 1; stroke-width: 1.6; }
 .rcard::after { content: ""; position: absolute; inset: 0; background: #101012; opacity: var(--shade, 0); }
 
 /* The first screen. */
@@ -20,7 +20,7 @@ main, .site-foot { position: relative; z-index: 1; }
 .js .w > .shimmer { animation: word-in 1s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms + 80ms); }
 
 /* The river: the page holds still while the cards go by. */
-.river { position: relative; height: 380vh; }
+.river { position: relative; height: 460vh; }
 .river-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .river-line { position: absolute; left: 0; right: 0; top: 15%; margin: 0; padding-inline: var(--gutter); text-align: center; font: 500 clamp(40px, 6.4vw, 96px)/1 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.03em; color: var(--cream); text-wrap: balance; will-change: opacity, transform; }
 html:not(.js) .river, .no-ribbon .river { height: auto; }
@@ -31,10 +31,26 @@ html:not(.js) .river-many, .no-ribbon .river-many { color: var(--cream-50); }
 /* Fewer lines between things: the space does it. */
 .ruled::before { display: none; }
 #download { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
-@media (max-width: 767px) { .river { height: 320vh; } .river-line { top: 13%; } }
+@media (max-width: 767px) { .river { height: 400vh; } .river-line { top: 13%; } }
 
 /* Over the cards: the phone's buttons on their own ground, and the line under
    them, which the cards would cross, kept for a screen reader. */
 .phone-controls { background: #1c1c21 !important; }
 .phone-note { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 899px) { .rcard .mark { left: 9%; top: calc(6% + 74% * var(--low, 0)); width: 25%; } }
+/* One column: smaller, and small in its corner once the card has its place. */
+.tall .rfront .mark { left: calc(9% - 3% * var(--m, 0)); top: calc(6% + 74% * var(--low, 0) - 1.8% * var(--m, 0)); width: calc(25% - 11% * var(--m, 0)); }
+
+/* A card turned over: its subject and its question, set as the app sets them;
+   the mark large at the foot. */
+.rcard { container-type: inline-size; color: rgb(var(--ink)); }
+.rback { position: absolute; inset: 0; visibility: hidden; }
+.rcard.over .rback { visibility: visible; }
+.rcard.over .rfront { visibility: hidden; }
+.rback p { position: absolute; left: 9%; right: 7%; margin: 0; }
+.rname { top: 6%; font: 600 max(12px, 5.6cqw)/1.2 var(--font-text); opacity: .75; }
+.rq { top: 14.5%; font: 600 12cqw/1.05 var(--font-display); font-variation-settings: 'opsz' 40; letter-spacing: -.02em; text-wrap: balance; }
+.rback .mark { position: absolute; left: 8%; bottom: 6%; width: 34%; height: auto; aspect-ratio: 1; stroke-width: 1.3; }
+.tall .rback .mark { left: 6%; top: 4.2%; bottom: auto; width: 14%; stroke-width: 1.7; }
+.tall .rname { display: none; }
+.tall .rq { left: 25%; right: 5%; top: 3.8%; font-size: 6.7cqw; line-height: 1.1; text-wrap: pretty; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .45s var(--ease-out); }
+.tall .over .rq { opacity: 1; transform: none; }
