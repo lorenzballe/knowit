@@ -22,7 +22,7 @@
   const lang = () => (root.dataset.lang === 'it' || (!root.dataset.lang && root.lang === 'it') ? 'it' : 'en');
   const WORDS = {
     en: {
-      edition: n => 'Edition ' + n + ' · out this morning',
+      edition: (n, d) => 'No. ' + n + ' · ' + d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }),
       menu: 'Menu', closeMenu: 'Close the menu',
       pause: 'Pause the cards', play: 'Play the cards',
       date: 'en-GB',
@@ -37,7 +37,7 @@
       onPage: 'On this page',
     },
     it: {
-      edition: n => 'Edizione ' + n + ' · uscita stamattina',
+      edition: (n, d) => 'N. ' + n + ' · ' + d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }),
       menu: 'Menu', closeMenu: 'Chiudi il menu',
       pause: 'Ferma le carte', play: 'Fai scorrere le carte',
       date: 'it-IT',
@@ -207,7 +207,7 @@
   if (kicker) {
     const d = new Date();
     const edition = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 8, 1)) / 864e5) + 1;
-    if (edition > 0) kicker.textContent = word('edition')(edition);
+    if (edition > 0) kicker.textContent = word('edition')(edition, d);
   }
 
   // The nav frosts once the page has moved; a line along the top shows how
