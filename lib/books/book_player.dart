@@ -27,6 +27,7 @@ import '../data/books.dart';
 import '../listen/listen_audio.dart';
 import '../models/book_summary.dart';
 import '../sync/book_audio_client.dart';
+import 'resume_kept.dart';
 
 /// Where the sitting is.
 enum BookPlayerPhase {
@@ -92,6 +93,7 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
     final BookPlayer? before = current.value;
     if (before != null && !identical(before, player)) await before.stop();
     current.value = player;
+    unawaited(ResumeKept.keep(ResumeKind.book, player.book.id));
     await player.begin(at: at);
   }
 
@@ -343,6 +345,7 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
         'why': _why,
       });
     }
+    unawaited(ResumeKept.clear(ResumeKind.book, book.id));
     if (identical(current.value, this)) current.value = null;
     final StreamSubscription<ListenAudioState>? sub = _sub;
     _sub = null;
@@ -532,6 +535,7 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
   }
 
   void _finish() {
+    unawaited(ResumeKept.clear(ResumeKind.book, book.id));
     if (!_finished) {
       _finished = true;
       Analytics.capture('book audio finished', {

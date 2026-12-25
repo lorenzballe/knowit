@@ -171,7 +171,15 @@ def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict
 
 
 def books(section: dict) -> list[str]:
-    problems = shelf("library", "givesWay")(section)
+    problems = shelf("library", "givesWay", "lines")(section)
+    lines = section.get("lines", {})
+    if not isinstance(lines, dict):
+        problems.append("`lines` is what each book gives, by the book's id: {\"sapiens\": {\"en\": \"...\"}}")
+    else:
+        for book, words in lines.items():
+            said = words.values() if isinstance(words, dict) else [words]
+            if (isinstance(words, dict) and "en" not in words) or any(not isinstance(w, str) or not 1 <= len(w.strip()) <= 90 for w in said):
+                problems.append(f"`lines`: {book}: words in English at least, 1 to 90 characters")
     days = section.get("givesWay", [])
     if not isinstance(days, list) or any(type(d) is not int or not 1 <= d <= 7 for d in days):
         problems.append("`givesWay` is a list of weekdays, 1 (Monday) to 7")

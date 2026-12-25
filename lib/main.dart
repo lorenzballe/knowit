@@ -2471,6 +2471,7 @@ class _AstutoShellState extends State<AstutoShell>
   /// front, where it must not cover a card (lib/books/book_player_view.dart).
   void _sayDeck() {
     BookPlayerRoom.todayDeck.value = _tab == 0 && _deckOnTable;
+    BookPlayerRoom.today.value = _tab == 0;
     widget.onTab?.call(_tab);
   }
 

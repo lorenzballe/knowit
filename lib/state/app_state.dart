@@ -10,6 +10,7 @@ import 'package:intl/date_symbols.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../books/resume_kept.dart';
 import '../goals/goal_progress.dart';
 import '../courses/course_catalog.dart';
 import '../analytics.dart';
@@ -844,6 +845,7 @@ class AppState extends ChangeNotifier {
     Remote.who = () => _here;
     MessageLog.restore(_prefs);
     summaries.restore(_prefs);
+    ResumeKept.restore(_prefs);
     sharpen.restore(_prefs);
     today = _clock();
 
@@ -5634,6 +5636,7 @@ class AppState extends ChangeNotifier {
     unawaited(_prefs.remove(_kExploreDeal));
     revealedIds = {};
     summaries.forget();
+    unawaited(ResumeKept.clear());
     sharpen.forget();
     pushAsked = false;
     pushDeferrals = 0;
