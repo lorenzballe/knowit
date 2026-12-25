@@ -1,17 +1,21 @@
+import 'dart:async' show unawaited;
 import 'dart:math' as math;
+import 'dart:ui' as ui show Picture;
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart' show SvgStringLoader, vg;
 
+import '../data/subject_icons.dart' show subjectIconSvg;
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/launch_intro.dart'
     show LaunchFrame, kWheelGap, kWheelRadius, paintWheelArc;
 import '../widgets/ui.dart' show ScreenView;
-import 'mix_screen.dart' show kMixSubjects;
+import 'mix_screen.dart' show MixSubject, kMixSubjects;
 import '../books/player_room.dart' show PlayerAway;
 
 /// The screen after the store's purchase sheet closes: the app's own opening
@@ -88,6 +92,7 @@ class PurchaseSuccessScreen extends StatefulWidget {
     for (final String name in const ['launch-a', 'launch-hull']) {
       AssetImage('assets/brand/$name.png').resolve(ImageConfiguration.empty);
     }
+    await _Marks.load();
   }
 
   @override
@@ -113,6 +118,48 @@ const RemoteNumber kSuccessConfetti = RemoteNumber(
   min: 0,
   max: 400,
 );
+
+/// How large each subject's mark stands on its card in the circle, in points
+/// (`success.marks`); in the wave and the plus, where less of a card shows,
+/// three quarters of it. 0 leaves the cards bare.
+const RemoteNumber kSuccessMarks = RemoteNumber(
+  'success.marks',
+  fallback: 21,
+  min: 0,
+  max: 30,
+);
+
+/// The twenty subjects' marks, ready to be painted on the cards: the same
+/// marks, in the same inks, as on the cards of the welcome's ribbon.
+abstract final class _Marks {
+  /// The side of the grid the marks are drawn on.
+  static const double grid = 24;
+
+  /// Empty until loaded: the cards are bare meanwhile.
+  static List<ui.Picture> drawn = const [];
+  static Future<void>? _loading;
+
+  static Future<void> load() => _loading ??= _load();
+
+  static Future<void> _load() async {
+    drawn = await Future.wait([
+      for (final subject in kMixSubjects)
+        vg
+            .loadPicture(SvgStringLoader(_svg(subject)), null)
+            .then((info) => info.picture),
+    ]);
+  }
+
+  /// The mark as drawn on a card: dark on the pale colours, white on the
+  /// rest.
+  static String _svg(MixSubject subject) {
+    final String ink = subject.color.computeLuminance() > .45
+        ? '#2B2400'
+        : '#ffffff';
+    return subjectIconSvg(subject.name)
+        .replaceFirst(RegExp(r'stroke="#\w+"'), 'stroke="$ink"');
+  }
+}
 
 /// How long a wait for the store's confirmation may run, in the wall's
 /// seconds, before the screen says it is taking long and lets the reader go.
@@ -182,6 +229,7 @@ class _PurchaseSuccessScreenState extends State<PurchaseSuccessScreen>
   @override
   void initState() {
     super.initState();
+    unawaited(_Marks.load());
     final ValueListenable<bool?>? confirmed = widget.confirmed;
     if (confirmed == null || confirmed.value == true) {
       _from = 0;
@@ -903,6 +951,29 @@ class _CardsPainter extends CustomPainter {
     );
   }
 
+  /// Where on card [i] its mark stands, from the card's middle, and how
+  /// large: always in the part the next card leaves in sight. A card of the
+  /// wave shows its left edge, one of the plus's post its top, one of the
+  /// circle all but its right side.
+  (Offset, double) _mark(int i) {
+    final int slot = _slot(i);
+    final double into = Curves.easeInOut.transform(_span(t, 2.2, .6));
+    final double home = Curves.easeInOut.transform(
+      _span(t, 4.15 + .012 * slot, .6),
+    );
+    final double full = kSuccessMarks.value.toDouble();
+    const Offset wave = Offset(-18.5, 0);
+    final Offset plus = slot.isEven ? const Offset(0, -18.5) : wave;
+    return (
+      Offset.lerp(
+        Offset.lerp(wave, plus, into),
+        const Offset(-4.5, -12),
+        home,
+      )!,
+      full * (.72 + .28 * home),
+    );
+  }
+
   /// The thin wheel, as the welcome draws it: every arc's dark track, a
   /// light running round while the store is awaited, then each lit in turn.
   void _thin(Canvas canvas) {
@@ -965,6 +1036,15 @@ class _CardsPainter extends CustomPainter {
         Radius.circular(math.min(p.w * .24, p.h / 2)),
       );
       canvas.drawRRect(card, Paint()..color = kMixSubjects[i].color);
+      final double grown = _span(_off(i), .55, .45);
+      final (Offset at, double side) = _mark(i);
+      if (_Marks.drawn.isNotEmpty && grown > 0 && side > 0) {
+        final double k = side * grown / _Marks.grid;
+        canvas.translate(at.dx, at.dy);
+        canvas.scale(k);
+        canvas.translate(-_Marks.grid / 2, -_Marks.grid / 2);
+        canvas.drawPicture(_Marks.drawn[i]);
+      }
       canvas.restore();
     }
 

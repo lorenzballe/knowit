@@ -25,7 +25,7 @@ import 'package:astuto/explore/blocks/core/learn_for_block.dart'
     show kShelfMark, kShelfMarkSize, kSkillShelfWhole;
 import 'package:astuto/widgets/why_sheet.dart' show kWhyThumb;
 import 'package:astuto/screens/purchase_success_screen.dart'
-    show kSuccessConfetti, kSuccessPace;
+    show kSuccessConfetti, kSuccessMarks, kSuccessPace;
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show kOneList, kWholeRows;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
@@ -131,6 +131,7 @@ final List<Object> _declared = [
   MagicCard.kPictureMost,
   kSuccessPace,
   kSuccessConfetti,
+  kSuccessMarks,
   kFirstRunLines,
   FirstRunLights.kQuestions,
   JourneyScreen.kWheel,
