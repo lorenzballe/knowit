@@ -50,7 +50,6 @@ import 'package:astuto/courses/course_page.dart' show kCourseHead;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
-        kProfileTopics,
         kCoursesTaste,
         kLessonHeading,
         kLessonRow,
@@ -183,6 +182,7 @@ final List<Object> _declared = [
   kCourseHead,
   kCourseLine,
   kCoursesFree,
+  kProfileTopics,
   kCoursesTaste,
   kLessonScene,
   kLessonText,
