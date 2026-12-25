@@ -112,9 +112,8 @@
   // How far along the curve the cards have gone, in cards: with the scroll,
   // but at rest from when the five rise until they have left. By then the
   // seventh card is at the middle (START + INTRO + RIVER = 24 of 20). The
-  // first time the five are it and two to each side, two or three cards
-  // apart; every time after, any five of those on the screen, as every
-  // morning brings another five.
+  // five are drawn from all those on the screen, and drawn again each time
+  // the reader leaves them, as every morning brings another five.
   const HOLD = .5, START = 12, INTRO = 3, RIVER = 9;
   function flowAt(y) {
     const start = rTop + rLen * HOLD, end = rEnd;
@@ -132,12 +131,9 @@
   const cubic = (p, t) => { const u = 1 - t; return u * u * u * p[0] + 3 * u * u * t * p[1] + 3 * u * t * t * p[2] + t * t * t * p[3]; };
   const three = (v, t) => (t < .5 ? mix(v[0], v[1], ease(t * 2)) : mix(v[1], v[2], ease(t * 2 - 1)));
 
-  let lit = null, seen = false;
+  let lit = [], seen = false;
   function pick() {
-    const apart = tall ? 2 : 3;
-    if (!lit) { lit = [-2, -1, 0, 1, 2].map(k => 6 + k * apart); return; }
-    const pool = tall ? [2, 3, 4, 5, 6, 7, 8, 9, 10] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-    const before = lit.join();
+    const pool = Array.from({ length: tall ? 10 : 14 }, (_, i) => i + (tall ? 2 : 0)), before = lit.join();
     do {
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
       lit = pool.slice(0, 5).sort((a, b) => a - b);

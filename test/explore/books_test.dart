@@ -293,7 +293,7 @@ void main() {
   ]);
 
   testWidgets('on Explore the book of the week is set apart at the head, '
-      'free this week on the free plan, and the others follow in a row', (
+      'free this week on the free plan, and the others follow in two rows', (
     tester,
   ) async {
     final AppState app = await _app();
@@ -379,8 +379,9 @@ void main() {
       titles.add(title.top);
     }
     expect(dashes.length, greaterThan(1));
-    expect(dashes.toSet(), hasLength(1), reason: '$dashes');
-    expect(titles.toSet(), hasLength(1), reason: '$titles');
+    // Two rows, one over the other (`books.shelfRows`), each level.
+    expect(dashes.toSet(), hasLength(2), reason: '$dashes');
+    expect(titles.toSet(), hasLength(2), reason: '$titles');
     // The row seen mixes a title on one line with one on two.
     expect(oneLine && twoLines, isTrue);
 

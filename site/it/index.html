@@ -82,6 +82,8 @@
 
 <!-- ── The first screen ─────────────────────────────────────────────── -->
 <section class="hero" id="hero">
+  <div class="lights lights-fade" aria-hidden="true"><div class="light y"></div><div class="light t"></div><div class="light v"></div></div>
+  <div class="dots" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="hero-kicker rise-in" style="--d:40ms" id="hero-kicker">Una nuova edizione ogni mattina</p>
@@ -92,6 +94,7 @@
       <div class="rise-in" style="--d:770ms"><!-- @iphone --><p class="hero-iphone"><a href="/it/get#notify">Hai un iPhone? Avvisami quando arriva</a><span class="sep" aria-hidden="true"> · </span><a href="/it/sfida">Prova la sfida di oggi nel browser</a></p><!-- /@iphone --></div>
     </div>
     <div class="hero-stage"><div class="stage-inner">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-device">
         <div class="float">
           <i class="iphone-side back" aria-hidden="true"></i>
@@ -528,7 +531,9 @@
 
 <!-- ── How a day works ──────────────────────────────────────────────── -->
 <section class="section ruled" id="how">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light v" style="left:-24%; top:-10%; bottom:auto"></div><div class="light y" style="left:auto; right:-26%; top:auto; bottom:-30%"></div></div>
   <div class="wrap row-head">
+    <p class="eyebrow" data-reveal>Com’è fatta una giornata</p>
     <h2 class="h2" data-reveal style="--d:70ms">Cinque carte al giorno, due minuti.</h2>
     <p class="lede" data-reveal style="--d:140ms">Una nuova edizione ogni mattina. Ecco com’è fatta.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Carta precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Carta successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -635,6 +640,7 @@
 <section class="section sheet" id="calibration" aria-labelledby="calib-title">
   <div class="wrap calib">
     <div>
+      <p class="eyebrow" data-reveal>Calibrazione</p>
       <h2 class="h2" id="calib-title" data-reveal style="--d:70ms">Di’ quanto sei sicuro.</h2>
       <p class="lede" data-reveal style="--d:140ms">Indovinare una carta è metà del lavoro. L’altra metà è sapere quanto era probabile indovinarla.</p>
       <p class="sub" data-reveal style="--d:200ms">Ogni risposta porta un numero: sicuro al 50, 60, 70, 80 o 90 per cento. Settimana dopo settimana, Il tuo viaggio mette quanto ti dicevi sicuro accanto a quante volte ci hai preso. Il grafico è un esempio: trascina per leggerlo.</p>
@@ -702,6 +708,7 @@
 <section class="section" id="principles">
   <div class="wrap">
     <div class="narrow">
+      <p class="eyebrow" data-reveal>Principi, non curiosità</p>
       <h2 class="h2" data-reveal style="--d:70ms">Quello che sbagli torna, in un posto nuovo.</h2>
       <p class="lede" data-reveal style="--d:140ms">Una carta insegna una carta. Un principio insegna tutto quello che tocca.</p>
       <p class="sub" data-reveal style="--d:200ms">Sbagli il tasso di base in un ambulatorio e, settimane dopo, te lo ritrovi in mezzo a una folla. Tocca una carta per girarla.</p>
@@ -748,8 +755,10 @@
 
 <!-- ── Explore ──────────────────────────────────────────────────────── -->
 <section class="section ruled" id="explore">
-  <div class="wrap split">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light t" style="right:-20%; top:-6%"></div><div class="light v" style="left:-30%; bottom:-30%"></div></div>
+  <div class="wrap split rel">
     <div>
+      <p class="eyebrow" data-reveal>Esplora</p>
       <h2 class="h2" data-reveal style="--d:70ms">Quando le cinque sono finite.</h2>
       <p class="lede" data-reveal style="--d:140ms">La scheda centrale si legge come un giornale: in cima, ogni mattina, le stesse cose per tutti, file nuove ogni giorno, e quasi tutto gratis.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -772,8 +781,10 @@
 
 <!-- ── Learn ────────────────────────────────────────────────────────── -->
 <section class="section ruled" id="learn">
-  <div class="wrap split">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light y" style="left:-22%; top:-4%"></div><div class="light v" style="right:-30%; bottom:-34%; left:auto"></div></div>
+  <div class="wrap split rel">
     <div>
+      <p class="eyebrow" data-reveal>Impara</p>
       <h2 class="h2" data-reveal style="--d:70ms">Libri e corsi, in base al tempo che hai.</h2>
       <p class="lede" data-reveal style="--d:140ms">Dieci carte su un tema quando hai dieci minuti, un libro intero quando ne hai quindici.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -794,8 +805,10 @@
 
 <!-- ── Your journey ─────────────────────────────────────────────────── -->
 <section class="section ruled" id="journey">
-  <div class="wrap split">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light v" style="right:-18%; left:auto; top:-4%; bottom:auto"></div><div class="light t" style="left:-30%; right:auto; top:auto; bottom:-34%"></div></div>
+  <div class="wrap split rel">
     <div>
+      <p class="eyebrow" data-reveal>Il tuo viaggio</p>
       <h2 class="h2" data-reveal style="--d:70ms">Un punteggio che parte da 0.</h2>
       <p class="lede" data-reveal style="--d:140ms">Ogni risposta muove il tuo punteggio Astute, e una carta difficile indovinata lo muove di più. Non c’è un tetto.</p>
       <ul class="feature-list" data-reveal style="--d:200ms">
@@ -818,6 +831,7 @@
 <!-- ── Subjects ─────────────────────────────────────────────────────── -->
 <section class="section ruled" id="subjects">
   <div class="wrap center">
+    <p class="eyebrow center" data-reveal>Materie</p>
     <h2 class="h2" data-reveal style="--d:70ms">Venti materie.</h2>
     <p class="lede" data-reveal style="--d:140ms">Scegli le tue all’inizio, e cambiale quando vuoi.</p>
   </div>
@@ -941,7 +955,9 @@
 
 <!-- ── Inside the app ───────────────────────────────────────────────── -->
 <section class="section ruled" id="inside">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light t" style="right:-20%; top:-10%"></div><div class="light v" style="left:-26%; bottom:-34%"></div></div>
   <div class="wrap row-head">
+    <p class="eyebrow" data-reveal>Dentro l’app</p>
     <h2 class="h2" data-reveal style="--d:70ms">L’app, schermata per schermata.</h2>
     <p class="lede" data-reveal style="--d:140ms">Una carta del giorno e la sua risposta, cosa c’è sotto, la giornata finita, le notizie, libri e corsi, il percorso in una materia e il tuo profilo.</p>
     <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Schermata precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Schermata successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
@@ -995,6 +1011,7 @@
 <section class="section ruled" id="widgets">
   <div class="wrap split">
     <div>
+      <p class="eyebrow" data-reveal>Widget</p>
       <h2 class="h2" data-reveal style="--d:70ms">Sulla schermata Home.</h2>
       <p class="lede" data-reveal style="--d:140ms">La carta di oggi sulla schermata Home, la serie su quella di blocco, e a che punto sei della giornata. Ogni carta, toccata, si apre nell’app.</p>
       <ul class="widget-list" data-reveal style="--d:200ms">
@@ -1018,6 +1035,7 @@
 <!-- ── The science ──────────────────────────────────────────────────── -->
 <section class="section sheet" id="science">
   <div class="wrap">
+    <p class="eyebrow" data-reveal>La scienza</p>
     <h2 class="h2" data-reveal style="--d:70ms">Che cosa dicono le prove.</h2>
     <ol class="evidence" data-reveal-group>
       <li data-reveal style="--d:0ms">
@@ -1049,7 +1067,9 @@
 
 <!-- ── Astute+ ──────────────────────────────────────────────────────── -->
 <section class="section" id="pricing">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light y" style="left:-18%; top:-14%"></div><div class="light t" style="right:-16%; top:4%"></div><div class="light v" style="left:28%; bottom:-40%"></div></div>
   <div class="wrap center rel">
+    <p class="eyebrow center" data-reveal>Prezzi</p>
     <h2 class="h2" data-reveal style="--d:70ms">Fai tue tutte e cinque.</h2>
     <p class="lede" data-reveal style="--d:140ms">Astute è gratis ogni mattina. Astute+ rende tua ogni carta e ti mostra come stai andando.</p>
     <div class="plans" data-reveal-group>
@@ -1100,7 +1120,9 @@
 
 <!-- ── Questions ────────────────────────────────────────────────────── -->
 <section class="section ruled" id="faq">
+  <div class="lights lights-soft" aria-hidden="true"><div class="light v" style="left:auto; right:-24%; top:-6%; bottom:auto"></div></div>
   <div class="wrap w-800">
+    <p class="eyebrow" data-reveal>Domande frequenti</p>
     <h2 class="h2" data-reveal style="--d:70ms">Domande.</h2>
     <div class="faq" data-reveal style="--d:140ms">
       <div class="faq-item open" data-faq-item>
@@ -1145,6 +1167,8 @@
 
 <!-- ── The last word ────────────────────────────────────────────────── -->
 <section class="section cta" id="download">
+  <div class="lights lights-top" aria-hidden="true"><div class="light y" style="left:-6%; top:-30%"></div><div class="light t" style="right:-6%; top:-10%"></div><div class="light v" style="left:30%; bottom:-50%"></div></div>
+  <div class="dots" aria-hidden="true"></div>
   <div class="wrap">
     <h2 data-reveal style="--d:70ms">Due minuti.<br>Ogni mattina.</h2>
     <div class="get" data-reveal style="--d:140ms">
