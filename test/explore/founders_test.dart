@@ -89,6 +89,49 @@ void main() {
   setUpAll(loadFonts);
   final DateTime monday = DateTime(2026, 11, 16);
 
+  test('the server changes, adds, hides and orders the people', () {
+    final List<Founder> all = foundersFrom({
+      'people': [
+        {
+          'id': 'bill-gates',
+          'role': {'en': 'Started Microsoft', 'it': 'Ha fondato Microsoft'},
+          'photo': {
+            'file': 'people/gates-2.webp',
+            'author': 'A',
+            'licence': 'CC0',
+            'page': 'https://c.org',
+          },
+        },
+        {
+          'id': 'ada',
+          'name': 'Ada Lovelace',
+          'role': {'en': 'Wrote the first program'},
+          'picks': [
+            {'book': 'sapiens', 'where': 'X', 'year': 2000, 'url': 'https://x'},
+          ],
+        },
+        {'id': 'nameless'},
+      ],
+      'hide': ['tobi-lutke'],
+      'order': ['ada', 'warren-buffett', 'nobody'],
+    });
+    expect(all.take(2).map((f) => f.id), ['ada', 'warren-buffett']);
+    expect(all.length, kFounders.length);
+    expect(all.map((f) => f.id), isNot(contains('tobi-lutke')));
+    final Founder gates = all.firstWhere((f) => f.id == 'bill-gates');
+    expect(gates.name, 'Bill Gates');
+    expect(gates.picks, kFounders.first.picks);
+    expect(
+      '${gates.photoUrl}',
+      'https://astutetheapp.com/cards/people/gates-2.webp',
+    );
+    expect(
+      lookupAppLocalizations(const Locale('it')).roleOf(gates),
+      'Ha fondato Microsoft',
+    );
+    expect(foundersFrom(null), same(kFounders));
+  });
+
   test('every pick is of a book in pills, said in public, quoted as said, '
       'with the page where anyone can read it', () {
     final Set<String> books = {

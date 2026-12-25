@@ -10174,4 +10174,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Hoe vaak je gelijk hebt';
+
+  @override
+  String get newsAsk => 'Vraag iets over dit nieuws';
+
+  @override
+  String get newsAskMatters => 'Waarom doet het ertoe?';
+
+  @override
+  String get newsAskNext => 'Wat gebeurt er nu?';
+
+  @override
+  String get newsAskMe => 'Wat verandert er voor mij?';
+
+  @override
+  String get newsAskMore => 'Vraag nog iets…';
+
+  @override
+  String get newsAskNote => 'Geschreven door AI. Het kan fout zijn.';
 }

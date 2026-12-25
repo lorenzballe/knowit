@@ -307,17 +307,8 @@ class _TuneScreenState extends State<TuneScreen>
     if (mounted) Navigator.of(context).pop({...app.pickedTopics});
   }
 
-  /// The page's own theme: dark, whatever the phone's, as the onboarding's
-  /// bars and parts are. The tiles are drawn for black.
-  static final ThemeData _dark = buildAstutoTheme(Brightness.dark);
-
   @override
-  Widget build(BuildContext context) => Theme(
-    data: _dark,
-    child: Builder(builder: _page),
-  );
-
-  Widget _page(BuildContext context) {
+  Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
     final bool enough = _inMix >= _minTopics;

@@ -2339,5 +2339,11 @@
   "hardLine": "あなたは？",
   "hardRight": "が正解",
   "journeySaySure": "答えたときの自信",
-  "journeyAreRight": "実際の正答率"
+  "journeyAreRight": "実際の正答率",
+  "newsAsk": "このニュースについて質問",
+  "newsAskMatters": "なぜ重要？",
+  "newsAskNext": "これからどうなる？",
+  "newsAskMe": "自分にどう関係する？",
+  "newsAskMore": "続けて質問…",
+  "newsAskNote": "AIが書いた回答です。誤りもあり得ます。"
 }

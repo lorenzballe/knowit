@@ -9981,4 +9981,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Ne sıklıkta haklı olduğun';
+
+  @override
+  String get newsAsk => 'Bu haber hakkında sor';
+
+  @override
+  String get newsAskMatters => 'Neden önemli?';
+
+  @override
+  String get newsAskNext => 'Şimdi ne olacak?';
+
+  @override
+  String get newsAskMe => 'Benim için ne değişir?';
+
+  @override
+  String get newsAskMore => 'Başka bir şey sor…';
+
+  @override
+  String get newsAskNote => 'Yapay zekâ yazdı. Yanılabilir.';
 }

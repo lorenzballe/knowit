@@ -2339,5 +2339,11 @@
   "hardLine": "Ya sen?",
   "hardRight": "doğru bildi",
   "journeySaySure": "Ne kadar emin olduğun",
-  "journeyAreRight": "Ne sıklıkta haklı olduğun"
+  "journeyAreRight": "Ne sıklıkta haklı olduğun",
+  "newsAsk": "Bu haber hakkında sor",
+  "newsAskMatters": "Neden önemli?",
+  "newsAskNext": "Şimdi ne olacak?",
+  "newsAskMe": "Benim için ne değişir?",
+  "newsAskMore": "Başka bir şey sor…",
+  "newsAskNote": "Yapay zekâ yazdı. Yanılabilir."
 }

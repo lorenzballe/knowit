@@ -10787,4 +10787,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Доля верных ответов';
+
+  @override
+  String get newsAsk => 'Спроси об этой новости';
+
+  @override
+  String get newsAskMatters => 'Почему это важно?';
+
+  @override
+  String get newsAskNext => 'Что будет дальше?';
+
+  @override
+  String get newsAskMe => 'Что это меняет для меня?';
+
+  @override
+  String get newsAskMore => 'Спроси ещё…';
+
+  @override
+  String get newsAskNote => 'Написано ИИ. Он может ошибаться.';
 }

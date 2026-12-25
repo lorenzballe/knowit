@@ -727,7 +727,7 @@ class _CoachState extends State<_Coach> {
         key: const ValueKey('journey-coach-locked'),
         behavior: HitTestBehavior.opaque,
         onTap: () => requirePlus(context, app, () {}, source: 'journey coach'),
-        child: _CoachFrame(
+        child: CoachFrame(
           child: Row(
             children: [
               Expanded(child: Text(l.coachTeaser, style: line)),
@@ -740,7 +740,7 @@ class _CoachState extends State<_Coach> {
     }
     final String? kept = Coach.kept[_key];
     final AskResult? result = kept != null ? AskAnswer(kept) : _result;
-    return _CoachFrame(
+    return CoachFrame(
       key: const ValueKey('journey-coach'),
       child: switch ((_busy, result)) {
         (true, _) => Row(
@@ -839,16 +839,16 @@ class _CoachState extends State<_Coach> {
 /// round its rim (magic_card.dart); here they are a hairline, a little
 /// light off it and no more, and they take twelve seconds to go round.
 /// A phone that asked for less motion gets the outline standing still.
-class _CoachFrame extends StatefulWidget {
-  const _CoachFrame({super.key, required this.child});
+class CoachFrame extends StatefulWidget {
+  const CoachFrame({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<_CoachFrame> createState() => _CoachFrameState();
+  State<CoachFrame> createState() => CoachFrameState();
 }
 
-class _CoachFrameState extends State<_CoachFrame>
+class CoachFrameState extends State<CoachFrame>
     with SingleTickerProviderStateMixin {
   /// One turn of the colours.
   static const Duration _period = Duration(seconds: 12);
@@ -945,7 +945,7 @@ class _RainbowEdge extends CustomPainter {
       const Radius.circular(radius),
     );
     canvas.drawRRect(panel, Paint()..color = fill);
-    final double turn = still ? 0.08 : _CoachFrameState._turnNow;
+    final double turn = still ? 0.08 : CoachFrameState._turnNow;
     final Shader sweep = SweepGradient(
       colors: [...kSpectrum, kSpectrum.first],
       transform: GradientRotation(turn * 2 * math.pi),

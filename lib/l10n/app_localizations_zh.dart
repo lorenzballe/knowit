@@ -9644,4 +9644,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get journeyAreRight => '实际答对率';
+
+  @override
+  String get newsAsk => '就这条新闻提问';
+
+  @override
+  String get newsAskMatters => '为什么重要？';
+
+  @override
+  String get newsAskNext => '接下来会怎样？';
+
+  @override
+  String get newsAskMe => '对我有什么影响？';
+
+  @override
+  String get newsAskMore => '继续提问…';
+
+  @override
+  String get newsAskNote => '由 AI 撰写，可能有误。';
 }

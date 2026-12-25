@@ -2339,5 +2339,11 @@
   "hardLine": "당신은요?",
   "hardRight": "정답률",
   "journeySaySure": "답할 때의 확신",
-  "journeyAreRight": "실제 정답률"
+  "journeyAreRight": "실제 정답률",
+  "newsAsk": "이 뉴스에 대해 묻기",
+  "newsAskMatters": "왜 중요할까?",
+  "newsAskNext": "이제 어떻게 될까?",
+  "newsAskMe": "나에겐 뭐가 달라질까?",
+  "newsAskMore": "더 물어보기…",
+  "newsAskNote": "AI가 쓴 답변이에요. 틀릴 수 있어요."
 }

@@ -16,7 +16,8 @@
 /// - Two sides: when it is contested, each side in its own words, side by
 ///   side and alike. A story that is not has no such tab.
 ///
-/// Then, whichever is open: how we got here, the steps that led to the
+/// Then, whichever is open: a question of the reader's own, answered by
+/// Claude ([NewsAsk], Astute+); how we got here, the steps that led to the
 /// news, on a line of dots (none on a paper written before them); what to
 /// keep and a question to ask yourself, as the cards end; the reports it
 /// was made from, as chips, each opened in the browser; and, discreetly,
@@ -24,8 +25,8 @@
 ///
 /// The way back is part of the page, as Instagram's is: it goes up and away
 /// with the story, and comes straight back the moment the reader goes back
-/// up ([QuickReturn]). At the foot, in glass and always there, Listen and
-/// Share.
+/// up ([QuickReturn]). At the foot, in glass and always there, Ask,
+/// Listen and Share.
 library;
 
 import 'package:flutter/material.dart';
@@ -44,6 +45,7 @@ import '../press_scale.dart';
 import '../quick_return.dart';
 import '../segmented.dart';
 import '../ui.dart' show BackCircle;
+import 'news_ask.dart';
 import 'news_field.dart';
 import 'news_listen_mark.dart';
 import 'news_parts.dart';
@@ -201,7 +203,41 @@ class _Bar extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(width: 66),
+        // Ask on the one side, Share on the other, Listen between them; where
+        // the answers are off, as much empty room keeps it in the middle.
+        if (NewsAsk.on(context)) ...[
+          Semantics(
+            button: true,
+            label: l.newsAsk,
+            child: GestureDetector(
+              key: const ValueKey('news-ask'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => NewsAsk.open(context, pill),
+              child: PressScale(
+                live: true,
+                child: Container(
+                  height: 50,
+                  width: 56,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: dark
+                        ? Color.lerp(p.surface, p.ink, 0.16)
+                        : Color.lerp(p.surface, Colors.white, 0.85),
+                    borderRadius: BorderRadius.circular(25),
+                    boxShadow: lift(0.1),
+                  ),
+                  child: Icon(
+                    Icons.chat_bubble_outline_rounded,
+                    size: 20,
+                    color: p.ink,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+        ] else
+          const SizedBox(width: 66),
         Flexible(
           child: Semantics(
             button: true,
@@ -225,11 +261,7 @@ class _Bar extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      NewsListenMark(
-                        id: pill.id,
-                        size: 22,
-                        color: p.onInverse,
-                      ),
+                      NewsListenMark(id: pill.id, size: 22, color: p.onInverse),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
@@ -372,6 +404,7 @@ class _StoryState extends State<_Story> {
             },
           ),
         ),
+        if (NewsAsk.on(context)) ...[const _Gap(), NewsAskPanel(pill: pill)],
         if (s.context.isNotEmpty) ...[
           const _Gap(),
           _Label(l.newsHowWeGotHere),
@@ -408,11 +441,11 @@ class _StoryState extends State<_Story> {
               // An outlet once, however many of its reports were read.
               for (final (int i, NewsSource source) in s.sources.indexed)
                 if (s.sources.indexWhere((o) => o.outlet == source.outlet) == i)
-                _SourceChip(
-                  key: ValueKey('news-source-$i'),
-                  source: source,
-                  onTap: () => widget.openLink(source.link),
-                ),
+                  _SourceChip(
+                    key: ValueKey('news-source-$i'),
+                    source: source,
+                    onTap: () => widget.openLink(source.link),
+                  ),
             ],
           ),
         ],
@@ -971,11 +1004,7 @@ class _Then extends StatelessWidget {
 
 /// What to keep, and a question to ask yourself: how the cards end.
 class _Keep extends StatelessWidget {
-  const _Keep({
-    required this.move,
-    required this.ask,
-    required this.colour,
-  });
+  const _Keep({required this.move, required this.ask, required this.colour});
 
   /// The desk's.
   final Color colour;

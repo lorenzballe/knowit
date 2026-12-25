@@ -10191,4 +10191,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Wie oft du richtig liegst';
+
+  @override
+  String get newsAsk => 'Frag zu dieser Meldung';
+
+  @override
+  String get newsAskMatters => 'Warum ist das wichtig?';
+
+  @override
+  String get newsAskNext => 'Wie geht es weiter?';
+
+  @override
+  String get newsAskMe => 'Was ändert sich für mich?';
+
+  @override
+  String get newsAskMore => 'Frag weiter…';
+
+  @override
+  String get newsAskNote => 'Von KI aus dieser Meldung. Sie kann irren.';
 }

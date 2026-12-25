@@ -23,7 +23,15 @@
 /// A pick names a book by its id (lib/data/books.dart): the book is listed,
 /// and opened, while its cards are in the bank, and passed over while they
 /// are not, as is a person none of whose books are.
+///
+/// The people here are the build's own, and the floor. The remote document's
+/// part `people` (remote/people.json, docs/REMOTE.md) changes any of them,
+/// adds others, leaves some out and says their order: [founders] is what the
+/// app shows.
 library;
+
+import '../remote/remote.dart';
+import 'card_pages.dart' show kCardsBase;
 
 /// One person's recommendation of one book.
 class BookPick {
@@ -98,6 +106,8 @@ class Founder {
     required this.role,
     required this.picks,
     this.photo,
+    this.photoFile,
+    this.roles = const {},
   });
 
   /// Their name in a key or an event: "bill-gates".
@@ -117,6 +127,18 @@ class Founder {
   /// Their photo, or null where there is none yet.
   final FounderPhoto? photo;
 
+  /// Their photo on the site, under web/cards/: "people/ada-2.webp"; null,
+  /// the one the build carries.
+  final String? photoFile;
+
+  /// The site's address of [photoFile], or null.
+  Uri? get photoUrl =>
+      photoFile == null ? null : Uri.parse('$kCardsBase$photoFile');
+
+  /// [role] by language, where the server says it; empty for the build's
+  /// own, whose words are in the arb files.
+  final Map<String, String> roles;
+
   /// Where their photo is kept in the app.
   String get photoAsset => 'assets/founders/$id.webp';
 
@@ -133,7 +155,7 @@ class Founder {
   }
 }
 
-/// The people, in the order the row shows them.
+/// The build's people, in the order the row shows them.
 const List<Founder> kFounders = [
   Founder(
     id: 'bill-gates',
@@ -388,9 +410,94 @@ const List<Founder> kFounders = [
 const String _meeting = 'Berkshire Hathaway’s annual meeting';
 const String _meetingKey = 'berkshire_meeting';
 
+Object? _part;
+List<Founder> _people = kFounders;
+
+/// The people the app shows: the build's, as the server changes them. A
+/// person who cannot be read is left as the build has them, or left out.
+List<Founder> get founders {
+  final Object? part = Remote.config['people'];
+  if (identical(part, _part)) return _people;
+  _part = part;
+  return _people = foundersFrom(part);
+}
+
+/// [kFounders] as the remote document's part `people` changes them.
+List<Founder> foundersFrom(Object? part) {
+  if (part is! Map) return kFounders;
+  final Map<String, Founder> all = {for (final Founder f in kFounders) f.id: f};
+  final Object? people = part['people'];
+  if (people is List) {
+    for (final Object? raw in people) {
+      final Object? id = raw is Map ? raw['id'] : null;
+      if (raw is! Map || id is! String) continue;
+      final Founder? f = _founderFrom(raw, id, all[id]);
+      if (f != null) all[id] = f;
+    }
+  }
+  final Object? hide = part['hide'], order = part['order'];
+  if (hide is List) hide.forEach(all.remove);
+  return List.unmodifiable([
+    if (order is List)
+      for (final Object? id in order) ?all.remove(id),
+    ...all.values,
+  ]);
+}
+
+String? _said(Object? v) => v is String && v.trim().isNotEmpty ? v : null;
+
+Founder? _founderFrom(Map<Object?, Object?> raw, String id, Founder? old) {
+  final Object? role = raw['role'], photo = raw['photo'], picks = raw['picks'];
+  final Map<String, String> roles = {
+    if (role is Map)
+      for (final MapEntry(:key, :value) in role.entries)
+        if (key is String && _said(value) != null) key: value as String,
+  };
+  final String? name = _said(raw['name']) ?? old?.name;
+  final String? english = roles['en'] ?? old?.role;
+  final List<BookPick> books = picks is List
+      ? [for (final Object? k in picks) ?_pickFrom(k)]
+      : old?.picks ?? const [];
+  if (name == null || english == null || books.isEmpty) return null;
+  final String? file = photo is Map ? _said(photo['file']) : null;
+  final String? author = photo is Map ? _said(photo['author']) : null;
+  final String? licence = photo is Map ? _said(photo['licence']) : null;
+  final String? page = photo is Map ? _said(photo['page']) : null;
+  // A photo without its credit is not shown.
+  final bool credited =
+      file != null && author != null && licence != null && page != null;
+  return Founder(
+    id: id,
+    name: name,
+    role: english,
+    roles: roles.isEmpty ? old?.roles ?? const {} : roles,
+    picks: books,
+    photo: credited
+        ? FounderPhoto(author: author, licence: licence, page: page)
+        : old?.photo,
+    photoFile: credited ? file : old?.photoFile,
+  );
+}
+
+BookPick? _pickFrom(Object? raw) {
+  if (raw is! Map) return null;
+  final String? book = _said(raw['book']);
+  final String? where = _said(raw['where']);
+  final String? url = _said(raw['url']);
+  final Object? year = raw['year'];
+  if (book == null || where == null || url == null || year is! int) return null;
+  return BookPick(
+    book: book,
+    said: _said(raw['said']) ?? '',
+    where: where,
+    year: year,
+    url: url,
+  );
+}
+
 /// The person [id] names, or null.
 Founder? founderById(String id) {
-  for (final Founder f in kFounders) {
+  for (final Founder f in founders) {
     if (f.id == id) return f;
   }
   return null;
@@ -399,7 +506,7 @@ Founder? founderById(String id) {
 /// Who recommended the book [id], each with their pick, in the row's
 /// order; none for a book nobody here recommended.
 List<(Founder, BookPick)> picksOf(String id) => [
-  for (final Founder f in kFounders)
+  for (final Founder f in founders)
     for (final BookPick k in f.picks)
       if (k.book == id) (f, k),
 ];

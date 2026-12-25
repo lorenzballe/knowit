@@ -19,6 +19,7 @@ remote/                     the sources, reviewed like code
   onboarding.json           the first run's question steps and pages
   games.json                the challenges' games: order, on/off, words, picks
   notifications.json        the daily nudge's words by date, lapse messages on/off
+  people.json               What founders read: people, photos, books, order (null: as built)
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -204,6 +205,7 @@ The knobs this build reads:
 | `trial.reverse` | switch | off | — | the new reader's gift: where the first run would offer the trial, after its one card, Astute+ given for fourteen days, held on the phone, with no purchase, no card and nothing to cancel; one quiet line on the finished day's shelf in its last two days, the thirteenth's nudge saying it to a reader with the nudge on, and the morning after it, before the five, what the days came to and what goes back to free, then the paywall. Never to a reader with Astute+, one the store ever held it for, or a phone or an account that had a gift; a gift given is never taken back by the switch | `giftDue` (lib/state/gift.dart) |
 | `offer.firstWeek` | switch | off | — | the first week's page: after the five on the seventh day the five are finished (up to the tenth), a reader on the free plan who never had a trial sees what the week came to in their own numbers, and the year's free days under them; once, never on Astute+, never without the store's year with free days for this reader, never on a day with another full-screen moment (a level wins), never on the evening of the reminder sheet or the rating prompt | `firstOfferDue` (lib/state/first_offers.dart) |
 | `offer.firstMonth` | switch | off | — | its twin: after the five on a day 30 to 44 days after the install, with seven days of reading at least and two weeks at least after the week's page, "Your first month", with the month's numbers; the same rules | `firstOfferDue` (lib/state/first_offers.dart) |
+| `news.ask` | switch | off | — | Ask on a page of the news: the panel under the story, the button at its foot, and the conversation they open, Astute+'s (needs the server that answers about news; `cardAi` off takes it away too) | `NewsAsk.kOn` (lib/widgets/news/news_ask.dart) |
 | `cardAi` | switch | off | — | the answers by Claude, Astute+'s: the assistant in Go deeper and the weekly coach in Your journey (a free reader sees them locked); the developer tools have them on regardless | `cardAiOn` (lib/widgets/deeper_sheet.dart) |
 | `share.challenge` | switch | off | — | "Challenge a friend" on today's five: at the end of the five on Explore, in place of the score as squares, and under the finished day's share, a line and a link to `astutetheapp.com/sfida`, where a friend plays the same five in a browser and sees both scores (on in `remote/app.json`) | `AppState.shareChallengeOn` (lib/explore/blocks/bets/three.dart, lib/widgets/share_day.dart) |
 | `listen` | switch | off | — | Listen: the day's five read aloud by ElevenLabs (question, a pause to think, answer and why), from a quiet entry at the end of Today's header while the five are read; the first card of a day for everybody, the rest Astute+'s (`requirePlus`, source `listen`). Off in `remote/app.json` until the ElevenLabs key and a plan are in; a server without a key answers "not configured" and the app hides it then too (functions/src/listen.ts) | `AppState.listenOn` (lib/listen/listen_sheet.dart) |
@@ -297,6 +299,7 @@ The knobs this build reads:
 | `skills.disc` | number | 0 | 0 to 1 | whether a skill's mark in the list stands on a disc of its colour (1) or bare (0) | `SkillRow.kDisc` (lib/widgets/skills_sheet.dart) |
 | `skills.pickedLook` | number | 1 | 0 to 2 | a skill's row once picked: 0 one flat colour, 1 the row as it was, edged with its colour, 2 its two hues | `SkillRow.kPickedLook` (lib/widgets/skills_sheet.dart) |
 | `skills.pickedLight` | number | 16 | 0 to 100 | how much of its colour the edged row takes within, in hundredths | `SkillRow.kPickedLight` (lib/widgets/skills_sheet.dart) |
+| `profile.topics` | number | 8 | 3 to 20 | how many subjects Your topics shows in Profile, the rest counted in one last pill; 20 shows them all | `kProfileTopics` (lib/screens/profile_screen.dart) |
 | `founders.photo` | number | 164 | 96 to 220 | how tall a person's photo stands on their tile in What founders read, in points | `kFounderPhoto` (lib/explore/blocks/core/founders_block.dart) |
 | `books.weekDark` | number | 58 | 45 to 85 | how dark the book of the week's panel is made over its cover's colours, in hundredths | `kBookWeekDark` (lib/explore/blocks/core/books_block.dart) |
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
@@ -1342,3 +1345,13 @@ first format, still to be rewritten.
 The games are off Explore since 23 December 2026: the shelf's sections are
 kept in `remote/examples/explore-games.json`, to be put back in
 `remote/explore.json` as they are.
+
+## What founders read (`remote/people.json`)
+
+The people of Explore's row, their photo and the books they recommended. A
+person the build has is changed by naming their id and only what changes; a
+new one has a name, a role by language and at least one pick, with where they
+said it. `hide` leaves people out, `order` puts some first. A photo goes in
+`web/cards/people/`, free to use, with who took it, its licence and its page;
+**a new picture takes a new file name**, as phones keep the old one by name.
+Copy `remote/examples/people-changes.json`.

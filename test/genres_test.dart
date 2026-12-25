@@ -194,7 +194,7 @@ void main() {
       expect(find.text('Your mix'), findsNothing);
     });
 
-    testWidgets('it stays dark like the wheel, whatever the phone\'s theme', (
+    testWidgets('it takes the phone\'s theme, light or dark', (
       tester,
     ) async {
       final app = await _app({'history': 1.0});
@@ -213,7 +213,7 @@ void main() {
           matching: find.byType(Scaffold),
         ),
       );
-      expect(page.backgroundColor, Palette.dark.surface);
+      expect(page.backgroundColor, Palette.light.surface);
     });
   });
 

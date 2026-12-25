@@ -2339,5 +2339,11 @@
   "hardLine": "Et toi ?",
   "hardRight": "ont trouvé",
   "journeySaySure": "Ton assurance annoncée",
-  "journeyAreRight": "Tes bonnes réponses"
+  "journeyAreRight": "Tes bonnes réponses",
+  "newsAsk": "Pose une question sur cette info",
+  "newsAskMatters": "Pourquoi c’est important ?",
+  "newsAskNext": "Et maintenant ?",
+  "newsAskMe": "Qu’est-ce que ça change pour moi ?",
+  "newsAskMore": "Pose une autre question…",
+  "newsAskNote": "Écrit par l’IA. Elle peut se tromper."
 }

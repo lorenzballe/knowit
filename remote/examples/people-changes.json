@@ -1,0 +1,16 @@
+{
+  "people": [
+    {
+      "id": "naval-ravikant",
+      "role": {"en": "Co-founder of AngelList", "it": "Cofondatore di AngelList"},
+      "photo": {
+        "file": "people/naval-ravikant.jpg",
+        "author": "The photographer, as Wikimedia Commons names them",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/"
+      }
+    }
+  ],
+  "hide": ["marc-andreessen"],
+  "order": ["warren-buffett", "bill-gates"]
+}

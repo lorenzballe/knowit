@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612250834,
- "built": "2026-12-25T08:34:08Z",
+ "version": 202612250943,
+ "built": "2026-12-25T09:43:10Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -218284,7 +218284,11 @@ const String kEmbeddedBank = r'''
     "touch": "taps",
     "label": "A cross-section of Apollo 13's oxygen tank showing a glowing stirrer fan. Tap the fan to start the chain of events that led to the tank's explosion, in order.",
     "page": "pages/space-apollo13-tank-fire.html?v=b26630db4fde",
-    "bytes": 34483
+    "bytes": 34483,
+    "thumbs": {
+     "front": "thumbs/space-apollo13-tank-fire-front.webp?v=c59688e0ed88",
+     "back": "thumbs/space-apollo13-tank-fire-back.webp?v=c59688e0ed88"
+    }
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=TSsregL8H2o&t=657s",

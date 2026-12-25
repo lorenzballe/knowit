@@ -178,7 +178,11 @@ flutter:
 
   # The app mark ships in both themes; BrandMark picks between them.
   assets:
-    - assets/brand/
+    - assets/brand/mark-dark.png
+    - assets/brand/mark-light.png
+    - assets/brand/launch-a.png
+    - assets/brand/launch-hull.png
+    - assets/brand/google-g.png
     # The faces of What founders read, cropped square and small, from
     # Wikimedia Commons: who took each one, and its licence, are in the
     # CREDITS.md beside them (lib/data/founders.dart).

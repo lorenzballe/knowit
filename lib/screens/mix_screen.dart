@@ -93,6 +93,7 @@ class MixTile extends StatelessWidget {
     final bool live = value > kMixFloor;
     return LayoutBuilder(
       builder: (context, box) {
+        final Palette p = context.p;
         void at(Offset local) => onDragAt(subject, local.dx, box.maxWidth);
         // Only a sideways drag moves the bar to the finger. It used to
         // follow the finger from the moment it touched, so a reader tapping
@@ -133,15 +134,22 @@ class MixTile extends StatelessWidget {
                   // straight through a see-through fill, which washed the empty
                   // half of a turned-down tile in a dim version of its colour.
                   // The canvas leaves that half black.
-                  color: Color.alphaBlend(
-                    Colors.white.withValues(alpha: live ? 0.055 : 0.028),
-                    Colors.black,
-                  ),
+                  // On the day paper it is a clean white panel.
+                  color: p.isDark
+                      ? Color.alphaBlend(
+                          Colors.white.withValues(alpha: live ? 0.055 : 0.028),
+                          Colors.black,
+                        )
+                      : live
+                      ? p.surfaceRaised
+                      : Color.lerp(p.surface, p.surfaceRaised, 0.55),
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: live
                       ? [
                           BoxShadow(
-                            color: subject.color.withValues(alpha: 0.27),
+                            color: subject.color.withValues(
+                              alpha: p.isDark ? 0.27 : 0.14,
+                            ),
                             blurRadius: 22,
                           ),
                         ]
@@ -161,7 +169,11 @@ class MixTile extends StatelessWidget {
                         height: 1,
                         child: ColoredBox(
                           color: Colors.white.withValues(
-                            alpha: live ? 0.28 : 0.05,
+                            alpha: !p.isDark
+                                ? 0
+                                : live
+                                ? 0.28
+                                : 0.05,
                           ),
                         ),
                       ),
@@ -194,8 +206,8 @@ class MixTile extends StatelessWidget {
                         ),
                       ),
                       // The name and the mark twice: in the colour's own ink
-                      // where the fill lies under them, white where it does
-                      // not. All white, they were lost on yellow and lime.
+                      // where the fill lies under them, the page's where
+                      // it does not. All white, they were lost on yellow and lime.
                       Positioned.fill(
                         child: TweenAnimationBuilder<double>(
                           tween: Tween(end: value / 100),
@@ -208,7 +220,11 @@ class MixTile extends StatelessWidget {
                             children: [
                               ClipRect(
                                 clipper: _Part(filled, 1),
-                                child: _face(context, Colors.white, live),
+                                child: _face(
+                                  context,
+                                  p.isDark ? Colors.white : p.ink,
+                                  live,
+                                ),
                               ),
                               ClipRect(
                                 clipper: _Part(0, filled),

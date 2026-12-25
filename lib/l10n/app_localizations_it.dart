@@ -10167,4 +10167,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Quanto spesso hai ragione';
+
+  @override
+  String get newsAsk => 'Chiedi su questa notizia';
+
+  @override
+  String get newsAskMatters => 'Perché conta?';
+
+  @override
+  String get newsAskNext => 'Cosa succede adesso?';
+
+  @override
+  String get newsAskMe => 'Cosa cambia per me?';
+
+  @override
+  String get newsAskMore => 'Chiedi altro…';
+
+  @override
+  String get newsAskNote => 'Scritto dall’IA da questa notizia. Può sbagliare.';
 }

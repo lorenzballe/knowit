@@ -9670,4 +9670,23 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get journeyAreRight =>
       _words.text('journeyAreRight') ?? _base.journeyAreRight;
+
+  @override
+  String get newsAsk => _words.text('newsAsk') ?? _base.newsAsk;
+
+  @override
+  String get newsAskMatters =>
+      _words.text('newsAskMatters') ?? _base.newsAskMatters;
+
+  @override
+  String get newsAskNext => _words.text('newsAskNext') ?? _base.newsAskNext;
+
+  @override
+  String get newsAskMe => _words.text('newsAskMe') ?? _base.newsAskMe;
+
+  @override
+  String get newsAskMore => _words.text('newsAskMore') ?? _base.newsAskMore;
+
+  @override
+  String get newsAskNote => _words.text('newsAskNote') ?? _base.newsAskNote;
 }

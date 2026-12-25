@@ -2339,5 +2339,11 @@
   "hardLine": "Und du?",
   "hardRight": "lagen richtig",
   "journeySaySure": "Wie sicher du dir bist",
-  "journeyAreRight": "Wie oft du richtig liegst"
+  "journeyAreRight": "Wie oft du richtig liegst",
+  "newsAsk": "Frag zu dieser Meldung",
+  "newsAskMatters": "Warum ist das wichtig?",
+  "newsAskNext": "Wie geht es weiter?",
+  "newsAskMe": "Was ändert sich für mich?",
+  "newsAskMore": "Frag weiter…",
+  "newsAskNote": "Von KI aus dieser Meldung. Sie kann irren."
 }

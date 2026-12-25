@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:astuto/screens/profile_screen.dart' show kProfileTopics;
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
@@ -14,6 +15,7 @@ import 'package:astuto/explore/blocks/core/continue_block.dart'
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
+import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
@@ -180,6 +182,7 @@ final List<Object> _declared = [
   kCourseHead,
   kCourseLine,
   kCoursesFree,
+  kProfileTopics,
   kCoursesTaste,
   kLessonScene,
   kLessonText,
@@ -255,6 +258,7 @@ final List<Object> _declared = [
   AppState.kFirstWeekOfferFlag,
   AppState.kFirstMonthOfferFlag,
   AppState.kCardAiFlag,
+  NewsAsk.kOn,
   AppState.kShareChallengeFlag,
   AppState.kListenFlag,
   AppState.kBookAudioFlag,

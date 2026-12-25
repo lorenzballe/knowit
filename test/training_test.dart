@@ -181,7 +181,7 @@ void main() {
       final AppState app = await tester.runAsync(readyApp) as AppState;
       await show(tester, (_) => ProfileTraining(app: app));
       final l = lookupAppLocalizations(const Locale('en'));
-      expect(find.text(l.trainingEmpty), findsOneWidget);
+      expect(find.text(l.trainingPick), findsOneWidget);
       expect(find.byType(SkillBadge), findsNothing);
       expect(tester.takeException(), isNull);
     });
