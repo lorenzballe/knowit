@@ -28,6 +28,7 @@ library;
 export '../../../data/books.dart';
 
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
@@ -43,9 +44,8 @@ import '../../../books/summary_entry.dart';
 import '../../../data/book_areas.dart';
 import '../../../data/founders.dart';
 import '../../../data/learn_for.dart';
-import '../../../data/skills.dart';
 import '../../../data/books.dart';
-import '../../../data/topics.dart' show kThinkingInk, kTopics, legibleOn;
+import '../../../data/topics.dart' show kTopics, legibleOn;
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
 import '../../../remote/knobs.dart';
@@ -284,19 +284,9 @@ class WeekBook extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
-    final Color hue = book.first.color;
-    // Thinking has no hue by day: its graphite would only make the panel a
-    // grey slab, so the panel is white.
-    final Color ground = !p.isDark && hue == kThinkingInk
-        ? p.surfaceRaised
-        : Color.alphaBlend(
-            hue.withValues(alpha: p.isDark ? 0.17 : 0.22),
-            p.surfaceRaised,
-          );
-    // The eyebrow in the subject's colour at night, where every hue reads
-    // on the dark tint; on paper, in ink.
-    final Color eyebrow = p.isDark ? hue : p.ink.withValues(alpha: 0.62);
+    // Always at night: the panel is the cover itself, out of focus and
+    // darkened, so each week has the book's own colours.
+    const Color ink = Color(0xFFF7F3EA);
     final String meta = bookLength(l, book);
     return Semantics(
       button: true,
@@ -312,116 +302,189 @@ class WeekBook extends StatelessWidget {
         key: ValueKey('book-week-${book.id}'),
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          decoration: BoxDecoration(
-            color: ground,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Align(
-                  alignment: Alignment.topLeft,
-                  child: Stack(
-                    clipBehavior: Clip.none,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(24),
+          child: Stack(
+            children: [
+              Positioned.fill(child: _CoverLight(book: book)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      BookCover(book: book, width: cover, listenMark: heard),
-                      if (read >= book.cards.length)
-                        const Positioned(
-                          right: 6,
-                          top: 6,
-                          child: BookStateBadge(done: true),
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            BookCover(
+                              book: book,
+                              width: cover,
+                              listenMark: heard,
+                            ),
+                            if (read >= book.cards.length)
+                              const Positioned(
+                                right: 6,
+                                top: 6,
+                                child: BookStateBadge(done: true),
+                              ),
+                          ],
                         ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: cover * 1.5,
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l.bookOfTheWeek.toUpperCase(),
+                                style: AppText.label(
+                                  size: 12,
+                                  weight: FontWeight.w800,
+                                  spacing: 1.2,
+                                  height: 1.25,
+                                  color: ink.withValues(alpha: 0.78),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                book.book.title,
+                                style: AppText.display(
+                                  size: 22,
+                                  weight: FontWeight.w600,
+                                  height: 1.08,
+                                  spacing: -0.5,
+                                  color: ink,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                book.book.author,
+                                style: AppText.body(
+                                  size: 13.5,
+                                  height: 1.25,
+                                  color: ink.withValues(alpha: 0.78),
+                                ),
+                              ),
+                              const Spacer(),
+                              if (book.book.badge.isNotEmpty) ...[
+                                const SizedBox(height: 10),
+                                Text(
+                                  book.book.badge,
+                                  style: AppText.body(
+                                    size: 12.5,
+                                    height: 1.3,
+                                    color: ink.withValues(alpha: 0.84),
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 10),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 6,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  if (free)
+                                    _Chip(
+                                      text: l.bookFreeThisWeek,
+                                      ground: ink,
+                                      ink: const Color(0xFF111014),
+                                    ),
+                                  Text(
+                                    meta,
+                                    style: AppText.body(
+                                      size: 12.5,
+                                      weight: FontWeight.w700,
+                                      color: ink.withValues(alpha: 0.78),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 10),
+                              BookProgress(
+                                of: book.cards.length,
+                                read: read,
+                                ink: ink,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: cover * 1.5),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.bookOfTheWeek.toUpperCase(),
-                          style: AppText.label(
-                            size: 12,
-                            weight: FontWeight.w800,
-                            spacing: 1.2,
-                            height: 1.25,
-                            color: eyebrow,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          book.book.title,
-                          style: AppText.display(
-                            size: 22,
-                            weight: FontWeight.w600,
-                            height: 1.08,
-                            spacing: -0.5,
-                            color: p.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 5),
-                        Text(
-                          book.book.author,
-                          style: AppText.body(
-                            size: 13.5,
-                            height: 1.25,
-                            color: p.inkMuted,
-                          ),
-                        ),
-                        const Spacer(),
-                        if (book.book.badge.isNotEmpty) ...[
-                          const SizedBox(height: 10),
-                          Text(
-                            book.book.badge,
-                            style: AppText.body(
-                              size: 12.5,
-                              height: 1.3,
-                              color: p.ink.withValues(alpha: 0.72),
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 10),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 6,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            if (free)
-                              _Chip(
-                                text: l.bookFreeThisWeek,
-                                ground: p.inverse,
-                                ink: p.onInverse,
-                              ),
-                            Text(
-                              meta,
-                              style: AppText.body(
-                                size: 12.5,
-                                weight: FontWeight.w700,
-                                color: p.ink.withValues(alpha: 0.6),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 10),
-                        BookProgress(of: book.cards.length, read: read),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 }
+
+/// [book]'s cover far out of focus and darkened: a ground of its own colours
+/// for words in white. The subject's colour while the cover is not at hand.
+class _CoverLight extends StatelessWidget {
+  const _CoverLight({required this.book});
+
+  final CardBook book;
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: ColoredBox(
+      color: Color.lerp(book.first.color, Colors.black, 0.6)!,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          ImageFiltered(
+            imageFilter: ui.ImageFilter.blur(
+              sigmaX: 34,
+              sigmaY: 34,
+              tileMode: TileMode.mirror,
+            ),
+            child: Transform.scale(
+              scale: 1.25,
+              child: Image(
+                image: bookCoverImage(book.book),
+                fit: BoxFit.cover,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              ),
+            ),
+          ),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.black.withValues(alpha: kBookWeekDark.value / 100),
+                  Colors.black.withValues(
+                    alpha: (kBookWeekDark.value + 14).clamp(0, 100) / 100,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// How dark the book of the week's panel is made over its cover's colours,
+/// in hundredths, for the words on it to read on any cover.
+const RemoteNumber kBookWeekDark = RemoteNumber(
+  'books.weekDark',
+  fallback: 58,
+  min: 45,
+  max: 85,
+);
 
 /// The height [text] takes set in [style] (over the page's own) at most
 /// [width] wide, at the reader's text size: what a tile must hold to show
@@ -890,14 +953,22 @@ class _BookTile extends StatelessWidget {
 
 /// A dash for each idea, filled for the ones read.
 class BookProgress extends StatelessWidget {
-  const BookProgress({super.key, required this.of, required this.read});
+  const BookProgress({
+    super.key,
+    required this.of,
+    required this.read,
+    this.ink,
+  });
+
+  /// The dashes' colour, where they are not on the page.
+  final Color? ink;
 
   final int of;
   final int read;
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = context.p.ink;
+    final Color ink = this.ink ?? context.p.ink;
     return ExcludeSemantics(
       child: Row(
         children: [

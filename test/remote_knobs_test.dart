@@ -14,6 +14,7 @@ import 'package:astuto/explore/blocks/core/continue_block.dart'
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
+import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
@@ -35,9 +36,13 @@ import 'package:astuto/screens/personalize_screen.dart'
 import 'package:astuto/widgets/pill_card.dart';
 import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
-import 'package:astuto/explore/blocks/core/books_block.dart' show LibraryScreen;
+import 'package:astuto/explore/blocks/core/books_block.dart'
+    show LibraryScreen, kBookWeekDark;
+import 'package:astuto/explore/blocks/core/founders_block.dart'
+    show kFounderPhoto;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
+import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart' show kCourseDecks;
 import 'package:astuto/courses/course_page.dart' show kCourseHead;
 import 'package:astuto/courses/lesson_page.dart'
@@ -179,6 +184,14 @@ final List<Object> _declared = [
   kLessonHeading,
   kLessonRule,
   kLessonRow,
+  kStoryPicture,
+  kStoryPan,
+  SkillRow.kDisc,
+  SkillRow.kRing,
+  SkillRow.kPickedLook,
+  SkillRow.kPickedLight,
+  kFounderPhoto,
+  kBookWeekDark,
   kCourseDecks,
   WebCardPage.retryEvery,
   WebCardPage.waits,

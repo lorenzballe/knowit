@@ -233,6 +233,8 @@
   "placeDeniedNote": "Pas de souci. Tu peux l'activer quand tu veux dans Profil.",
   "placeServicesOff": "La localisation est désactivée sur ce téléphone. Active-la dans les réglages, puis réessaie.",
   "placeNotHere": "Cet appareil ne peut pas dire où tu es.",
+  "notifSettingsTitle": "Notifications désactivées pour Astute",
+  "notifSettingsBody": "Ton téléphone ne demande qu'une fois. Autorise les notifications dans les réglages et tes cinq arriveront chaque jour.",
   "placeSettingsTitle": "Localisation désactivée pour Astute",
   "placeSettingsBody": "Pour recevoir des cartes sur l'endroit où tu vis, autorise Astute à utiliser ta position dans les réglages. Seule ta ville est conservée.",
   "placeSettingsOpen": "Ouvrir les réglages",

@@ -68,7 +68,43 @@
       "glyph": "check",
       "line": "The airline. It paid him about 812 Canadian dollars."
     },
-    "why": "A company's website speaks for the company, whether a person or a program wrote the words."
+    "why": "A company's website speaks for the company, whether a person or a program wrote the words.",
+    "picture": {
+      "image": "stories/grandmother.webp",
+      "looks": [
+        [
+          0.75,
+          0.2,
+          1
+        ],
+        [
+          0.8,
+          0.12,
+          1.6
+        ],
+        [
+          0.15,
+          0.2,
+          1.2
+        ],
+        [
+          0.4,
+          0.1,
+          1.3
+        ],
+        [
+          0.7,
+          0.35,
+          1.2
+        ],
+        [
+          0.75,
+          0.2,
+          1
+        ]
+      ],
+      "credit": "James McNeill Whistler, Arrangement in Grey and Black No. 1 (Whistler's Mother), 1871. Musée d'Orsay"
+    }
   },
   "source": "Moffatt v. Air Canada, 2024 BCCRT 149",
   "source_kind": "primary_document",

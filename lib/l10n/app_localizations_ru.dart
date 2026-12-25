@@ -1272,6 +1272,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get placeNotHere => 'Это устройство не может определить, где ты.';
 
   @override
+  String get notifSettingsTitle => 'Уведомления для Astute выключены';
+
+  @override
+  String get notifSettingsBody =>
+      'Телефон спрашивает только один раз. Разреши уведомления в настройках, и твоя пятёрка будет приходить каждый день.';
+
+  @override
   String get placeSettingsTitle => 'Геолокация для Astute выключена';
 
   @override

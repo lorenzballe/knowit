@@ -64,7 +64,38 @@
       "glyph": "cross",
       "line": "His mummified body. The family kept drawing his pension."
     },
-    "why": "The register counted pensions paid, not people seen, so a payment passed for proof of life."
+    "why": "The register counted pensions paid, not people seen, so a payment passed for proof of life.",
+    "picture": {
+      "image": "stories/mist.webp",
+      "looks": [
+        [
+          0.42,
+          0.5,
+          1
+        ],
+        [
+          0.4,
+          0.6,
+          1.35
+        ],
+        [
+          0.9,
+          0.4,
+          1.1
+        ],
+        [
+          0.1,
+          0.3,
+          1.15
+        ],
+        [
+          0.05,
+          0.35,
+          1.5
+        ]
+      ],
+      "credit": "Utagawa Hiroshige, Mishima: Morning Mist, about 1833. Art Institute of Chicago"
+    }
   },
   "source": "Newman, bioRxiv, 2019",
   "source_kind": "paper",

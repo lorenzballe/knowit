@@ -68,7 +68,43 @@
       "glyph": "rise",
       "line": "The teens sent offended more: odds up by about two thirds."
     },
-    "why": "Teens at their worst calm down anyway. Only a group left alone shows how much."
+    "why": "Teens at their worst calm down anyway. Only a group left alone shows how much.",
+    "picture": {
+      "image": "stories/prison.webp",
+      "looks": [
+        [
+          0.5,
+          0.3,
+          1
+        ],
+        [
+          0.5,
+          0.65,
+          1.4
+        ],
+        [
+          0.7,
+          0.4,
+          1.4
+        ],
+        [
+          0.3,
+          0.2,
+          1.5
+        ],
+        [
+          0.5,
+          0.4,
+          1.2
+        ],
+        [
+          0.5,
+          0.3,
+          1
+        ]
+      ],
+      "credit": "Giovanni Battista Piranesi, The Giant Wheel, from Imaginary Prisons, 1761. Art Institute of Chicago"
+    }
   },
   "source": "Petrosino et al., Campbell Systematic Reviews, 2013",
   "source_kind": "paper",

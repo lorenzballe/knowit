@@ -64,7 +64,38 @@
       "glyph": "cross",
       "line": "Scurvy broke out, with lime juice on board."
     },
-    "why": "Nobody knew what in a lemon cured scurvy, so nobody could tell that limes held far less of it."
+    "why": "Nobody knew what in a lemon cured scurvy, so nobody could tell that limes held far less of it.",
+    "picture": {
+      "image": "stories/storm.webp",
+      "looks": [
+        [
+          0.2,
+          0.5,
+          1
+        ],
+        [
+          0.12,
+          0.6,
+          1.3
+        ],
+        [
+          0.6,
+          0.4,
+          1
+        ],
+        [
+          0.9,
+          0.5,
+          1.1
+        ],
+        [
+          0.7,
+          0.8,
+          1.3
+        ]
+      ],
+      "credit": "J. M. W. Turner, Fishing Boats with Hucksters Bargaining for Fish, 1838. Art Institute of Chicago"
+    }
   },
   "source": "Carpenter, History of Scurvy and Vitamin C, 1986",
   "source_kind": "book",

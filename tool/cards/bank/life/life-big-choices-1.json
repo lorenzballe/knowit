@@ -64,7 +64,38 @@
       "glyph": "rise",
       "line": "Those the coin pushed into a change were happier."
     },
-    "why": "On a close call, people weigh what they would lose by changing too heavily, so they stay too long."
+    "why": "On a close call, people weigh what they would lose by changing too heavily, so they stay too long.",
+    "picture": {
+      "image": "stories/stater.webp",
+      "looks": [
+        [
+          0.5,
+          0.35,
+          1
+        ],
+        [
+          0.5,
+          0.3,
+          1.35
+        ],
+        [
+          0.6,
+          0.5,
+          1.6
+        ],
+        [
+          0.5,
+          0.35,
+          1.15
+        ],
+        [
+          0.5,
+          0.35,
+          1
+        ]
+      ],
+      "credit": "Gold stater, Iron Age. Cleveland Museum of Art"
+    }
   },
   "source": "Levitt, Review of Economic Studies, 2021",
   "source_kind": "paper",

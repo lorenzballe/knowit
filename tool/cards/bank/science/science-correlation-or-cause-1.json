@@ -68,7 +68,43 @@
       "glyph": "cross",
       "line": "Slightly more heart disease on hormones, not less."
     },
-    "why": "The women who chose hormones were already healthier: richer, slimmer, more active."
+    "why": "The women who chose hormones were already healthier: richer, slimmer, more active.",
+    "picture": {
+      "image": "stories/toilette.webp",
+      "looks": [
+        [
+          0.45,
+          0.3,
+          1
+        ],
+        [
+          0.45,
+          0.2,
+          1.35
+        ],
+        [
+          0.2,
+          0.5,
+          1.1
+        ],
+        [
+          0.9,
+          0.4,
+          1
+        ],
+        [
+          0.42,
+          0.4,
+          1.15
+        ],
+        [
+          0.45,
+          0.3,
+          1
+        ]
+      ],
+      "credit": "Berthe Morisot, Woman at Her Toilette, 1875–80. Art Institute of Chicago"
+    }
   },
   "source": "Writing Group for the WHI, JAMA, 2002",
   "source_kind": "paper",

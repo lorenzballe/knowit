@@ -233,6 +233,8 @@
   "placeDeniedNote": "Não faz mal. Podes ligar quando quiseres no Perfil.",
   "placeServicesOff": "A localização está desligada neste telemóvel. Liga-a nas definições e tenta de novo.",
   "placeNotHere": "Este dispositivo não consegue dizer onde estás.",
+  "notifSettingsTitle": "Notificações desligadas para o Astute",
+  "notifSettingsBody": "O telemóvel só pergunta uma vez. Permite as notificações nas definições e as tuas cinco chegam todos os dias.",
   "placeSettingsTitle": "Localização desligada para o Astute",
   "placeSettingsBody": "Para receberes cartas sobre o sítio onde vives, permite que o Astute use a localização nas definições. Só guardamos a tua cidade.",
   "placeSettingsOpen": "Abrir definições",

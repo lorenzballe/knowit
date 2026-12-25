@@ -64,7 +64,38 @@
       "glyph": "rise",
       "line": "Over 100,000 cases and 36 deaths in a wave of epidemics."
     },
-    "why": "A disease you no longer see feels gone. It was only being held back."
+    "why": "A disease you no longer see feels gone. It was only being held back.",
+    "picture": {
+      "image": "stories/mother-child.webp",
+      "looks": [
+        [
+          0.5,
+          0.15,
+          1
+        ],
+        [
+          0.6,
+          0.1,
+          1.35
+        ],
+        [
+          0.25,
+          0.25,
+          1.4
+        ],
+        [
+          0.45,
+          0.2,
+          1.15
+        ],
+        [
+          0.5,
+          0.2,
+          1
+        ]
+      ],
+      "credit": "Gari Melchers, Mother and Child, about 1906. Art Institute of Chicago"
+    }
   },
   "source": "Baker, Vaccine, 2003",
   "source_kind": "paper",

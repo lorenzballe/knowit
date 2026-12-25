@@ -233,6 +233,8 @@
   "placeDeniedNote": "没关系。你随时可以在“我的”里开启。",
   "placeServicesOff": "这台手机的定位服务已关闭。请在设置中开启后再试。",
   "placeNotHere": "这台设备无法确定你的位置。",
+  "notifSettingsTitle": "Astute 的通知已关闭",
+  "notifSettingsBody": "手机只会询问一次。在设置中允许通知，你的五张卡片就会每天送达。",
   "placeSettingsTitle": "Astute 的定位权限已关闭",
   "placeSettingsBody": "要收到关于你住的地方的卡片，请在设置中允许 Astute 使用你的位置。只会保存你所在的城市。",
   "placeSettingsOpen": "打开设置",

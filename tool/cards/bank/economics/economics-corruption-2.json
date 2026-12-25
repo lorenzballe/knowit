@@ -69,7 +69,43 @@
       "glyph": "fall",
       "line": "They almost stopped, from every kind of country."
     },
-    "why": "Habits rule when breaking a rule is free. A real cost overrides them, for everyone."
+    "why": "Habits rule when breaking a rule is free. A real cost overrides them, for everyone.",
+    "picture": {
+      "image": "stories/new-york.webp",
+      "looks": [
+        [
+          0.6,
+          0.4,
+          1
+        ],
+        [
+          0.62,
+          0.45,
+          1.5
+        ],
+        [
+          0.95,
+          0.5,
+          1.4
+        ],
+        [
+          0.25,
+          0.4,
+          1.35
+        ],
+        [
+          0.6,
+          0.55,
+          1.25
+        ],
+        [
+          0.5,
+          0.3,
+          1
+        ]
+      ],
+      "credit": "Childe Hassam, New York Street, 1902. Art Institute of Chicago"
+    }
   },
   "source": "Fisman and Miguel, Journal of Political Economy, 2007",
   "source_kind": "paper",

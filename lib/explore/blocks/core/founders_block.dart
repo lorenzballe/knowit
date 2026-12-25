@@ -26,6 +26,7 @@ import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
 import '../../../data/founders.dart';
+import '../../../remote/knobs.dart';
 import '../../../data/pill_bank.dart';
 import '../../../l10n/l10n.dart';
 import '../../../legal.dart' show openLink;
@@ -332,7 +333,11 @@ class FounderTile extends StatelessWidget {
   final double height;
   final VoidCallback onTap;
 
-  static const double width = 150, face = 58;
+  static const double width = 164;
+
+  /// How far the words come up over the photo's foot, where it has gone
+  /// into the tile.
+  static const double _over = 26;
 
   static TextStyle _countStyle(Palette p) => AppText.label(
     size: 12,
@@ -361,6 +366,7 @@ class FounderTile extends StatelessWidget {
     final l = context.l10n;
     final Palette p = context.p;
     const double inner = width - 28;
+    final double face = kFounderPhoto.value.toDouble();
     double most = 196;
     for (final FounderShelf s in people) {
       final double count = wordsHeight(
@@ -371,9 +377,8 @@ class FounderTile extends StatelessWidget {
       );
       most = math.max(
         most,
-        14 +
-            face +
-            14 +
+        face -
+            _over +
             wordsHeight(context, s.founder.name, _nameStyle(p), inner) +
             6 +
             wordsHeight(context, l.roleOf(s.founder), _roleStyle(p), inner) +
@@ -403,49 +408,122 @@ class FounderTile extends StatelessWidget {
         child: Container(
           width: width,
           height: height,
-          padding: const EdgeInsets.all(14),
+          clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
             color: p.surfaceRaised,
             borderRadius: BorderRadius.circular(22),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
             children: [
-              FounderFace(founder: f, size: face),
-              const Spacer(),
-              Text(f.name, style: _nameStyle(p)),
-              const SizedBox(height: 6),
-              Text(l.roleOf(f), style: _roleStyle(p)),
-              const SizedBox(height: 12),
-              // How many books, over a step for each: the count never
-              // squeezed beside the face, in any language.
-              Text(l.founderBookCount(n).toUpperCase(), style: _countStyle(p)),
-              const SizedBox(height: 6),
-              // A step for each of their books, the ones read whole filled.
-              ExcludeSemantics(
-                child: Row(
-                  children: [
-                    for (int i = 0; i < n; i++) ...[
-                      if (i > 0) const SizedBox(width: 3),
-                      Expanded(
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: p.ink.withValues(
-                              alpha: i < read ? 0.85 : 0.16,
-                            ),
-                            borderRadius: BorderRadius.circular(2),
-                          ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: kFounderPhoto.value.toDouble(),
+                child: _FounderPortrait(founder: f),
+              ),
+              Positioned.fill(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Spacer(),
+                      Text(f.name, style: _nameStyle(p)),
+                      const SizedBox(height: 6),
+                      Text(l.roleOf(f), style: _roleStyle(p)),
+                      const SizedBox(height: 12),
+                      // How many books, over a step for each: the count never
+                      // squeezed beside the face, in any language.
+                      Text(
+                        l.founderBookCount(n).toUpperCase(),
+                        style: _countStyle(p),
+                      ),
+                      const SizedBox(height: 6),
+                      // A step for each of their books, the ones read whole filled.
+                      ExcludeSemantics(
+                        child: Row(
+                          children: [
+                            for (int i = 0; i < n; i++) ...[
+                              if (i > 0) const SizedBox(width: 3),
+                              Expanded(
+                                child: Container(
+                                  height: 4,
+                                  decoration: BoxDecoration(
+                                    color: p.ink.withValues(
+                                      alpha: i < read ? 0.85 : 0.16,
+                                    ),
+                                    borderRadius: BorderRadius.circular(2),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
                     ],
-                  ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// How tall a person's photo stands on their tile, in points.
+const RemoteNumber kFounderPhoto = RemoteNumber(
+  'founders.photo',
+  fallback: 164,
+  min: 96,
+  max: 220,
+);
+
+/// A person's photo across the head of their tile, its foot gone into the
+/// tile's own ground; their initials, large, where there is none.
+class _FounderPortrait extends StatelessWidget {
+  const _FounderPortrait({required this.founder});
+
+  final Founder founder;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final Widget initials = ColoredBox(
+      color: Color.alphaBlend(p.ink.withValues(alpha: 0.08), p.surfaceRaised),
+      child: Center(child: FounderMonogram(founder: founder, size: 44)),
+    );
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (founder.photo == null)
+          initials
+        else
+          Image.asset(
+            founder.photoAsset,
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -0.6),
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, _, _) => initials,
+          ),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              // Into white, a shorter fade: a long one would mist the face.
+              stops: p.isDark ? const [0.56, 0.84, 1] : const [0.76, 0.95, 1],
+              colors: [
+                p.surfaceRaised.withValues(alpha: 0),
+                p.surfaceRaised.withValues(alpha: 0.82),
+                p.surfaceRaised,
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -57,6 +57,7 @@ import 'tune_screen.dart';
 import '../widgets/hand_glass.dart';
 import '../widgets/invite_sheet.dart';
 import '../remote/remote_screens.dart';
+import '../widgets/notif_preprompt.dart' show offerNotificationSettings;
 import '../widgets/profile_guide.dart';
 import '../widgets/remote_message.dart';
 import '../widgets/sheet_actions.dart';
@@ -690,6 +691,12 @@ class ProfileScreen extends StatelessWidget {
                               onChanged: (v) async {
                                 await app.setNotifications(v);
                                 if (!context.mounted) return;
+                                if (v &&
+                                    remindersSupported &&
+                                    !app.remindersLive) {
+                                  await offerNotificationSettings(context);
+                                  return;
+                                }
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
@@ -702,8 +709,6 @@ class ProfileScreen extends StatelessWidget {
                                                 app.notifyTime,
                                               ),
                                             )
-                                          : remindersSupported
-                                          ? context.l10n.nudgeOnSystemSaidNo
                                           : context.l10n.nudgeOnNeedsPhone,
                                     ),
                                   ),

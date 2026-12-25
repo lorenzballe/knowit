@@ -15,8 +15,10 @@ import 'dart:ui' show FontFeature, ImageFilter;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../analytics.dart';
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
+import '../sync/place_finder.dart';
 import '../theme.dart';
 import 'brand_mark.dart';
 import 'reminder_ask.dart'
@@ -40,6 +42,25 @@ Future<String?> showNotifPrePrompt(BuildContext context, AppState app) {
     ),
     builder: (_) => NotifPrePrompt(app: app),
   );
+}
+
+/// The phone's settings, offered when the system will not put its question
+/// again: it asks once, and an answer given before stands. The reminders
+/// are armed as soon as the reader comes back with the permission given
+/// (AppState.refreshDailyReminder, at every return to the app).
+Future<void> offerNotificationSettings(BuildContext context) async {
+  final l = context.l10n;
+  Analytics.capture('notification settings offered');
+  final bool? open = await showConfirmDialog(
+    context,
+    dialogKey: const ValueKey('notif-settings'),
+    title: l.notifSettingsTitle,
+    body: l.notifSettingsBody,
+    confirm: l.placeSettingsOpen,
+    confirmKey: const ValueKey('notif-open-settings'),
+    cancel: l.reminderAskNotNow,
+  );
+  if (open == true) await PlaceFinder.instance.openSettings();
 }
 
 /// The sheet itself. Public so a test and the review shots can lay it out.

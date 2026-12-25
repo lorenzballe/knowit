@@ -64,7 +64,38 @@
       "glyph": "rise",
       "line": "The near-misses who stayed wrote more hit papers. More quit."
     },
-    "why": "A near miss pushed some to work harder, and sent the least determined away."
+    "why": "A near miss pushed some to work harder, and sent the least determined away.",
+    "picture": {
+      "image": "stories/forest.webp",
+      "looks": [
+        [
+          0.5,
+          0.4,
+          1
+        ],
+        [
+          0.55,
+          0.35,
+          1.5
+        ],
+        [
+          0.3,
+          0.6,
+          1.4
+        ],
+        [
+          0.6,
+          0.3,
+          1.2
+        ],
+        [
+          0.62,
+          0.45,
+          1.8
+        ]
+      ],
+      "credit": "Gustave Doré, Alpine Scene, 1865. Art Institute of Chicago"
+    }
   },
   "source": "Wang, Jones and Wang, Nature Communications, 2019",
   "source_kind": "paper",

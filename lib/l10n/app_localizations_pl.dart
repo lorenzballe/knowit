@@ -1293,6 +1293,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get placeNotHere => 'To urządzenie nie może określić, gdzie jesteś.';
 
   @override
+  String get notifSettingsTitle => 'Powiadomienia wyłączone dla Astute';
+
+  @override
+  String get notifSettingsBody =>
+      'Telefon pyta tylko raz. Zezwól na powiadomienia w ustawieniach, a twoja piątka przyjdzie codziennie.';
+
+  @override
   String get placeSettingsTitle => 'Lokalizacja wyłączona dla Astute';
 
   @override

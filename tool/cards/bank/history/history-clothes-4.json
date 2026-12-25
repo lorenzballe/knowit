@@ -64,7 +64,38 @@
       "glyph": "check",
       "line": "Sober stripes outside. Lavish silk linings within."
     },
-    "why": "The law could police what was seen, so the spending moved where it couldn't look."
+    "why": "The law could police what was seen, so the spending moved where it couldn't look.",
+    "picture": {
+      "image": "stories/kosode.webp",
+      "looks": [
+        [
+          0.5,
+          0.3,
+          1
+        ],
+        [
+          0.5,
+          0.25,
+          1.7
+        ],
+        [
+          0.2,
+          0.3,
+          1.7
+        ],
+        [
+          0.5,
+          0.4,
+          1.3
+        ],
+        [
+          0.5,
+          0.9,
+          1.6
+        ]
+      ],
+      "credit": "Kosode, Edo period. Art Institute of Chicago"
+    }
   },
   "source": "Shively, Harvard Journal of Asiatic Studies, 1964",
   "source_kind": "paper",

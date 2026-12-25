@@ -63,7 +63,38 @@
       "glyph": "rise",
       "line": "After four raises, their saving rate rose from 3.5% to 13.6%."
     },
-    "why": "The cost landed on a future self, and because it came out of raises, take-home pay never fell."
+    "why": "The cost landed on a future self, and because it came out of raises, take-home pay never fell.",
+    "picture": {
+      "image": "stories/gold-chain.webp",
+      "looks": [
+        [
+          0.5,
+          0.2,
+          1
+        ],
+        [
+          0.5,
+          0.12,
+          1.6
+        ],
+        [
+          0.4,
+          0.65,
+          1.7
+        ],
+        [
+          0.5,
+          0.1,
+          1.25
+        ],
+        [
+          0.45,
+          0.4,
+          1.15
+        ]
+      ],
+      "credit": "Rembrandt, Old Man with a Gold Chain, 1631. Art Institute of Chicago"
+    }
   },
   "source": "Thaler and Benartzi, Journal of Political Economy, 2004",
   "source_kind": "paper",

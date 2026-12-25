@@ -14,6 +14,10 @@ body text.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parents[3] / "web" / "cards"
+
 SCENES = (3, 5)
 OPTIONS = (2, 3)
 LINE_CHARS = 64     # three lines of display type on a 360 phone
@@ -63,6 +67,29 @@ def _beat(b, where: str, p: list[str]) -> None:
         p.append(f"{where}: unknown fields {sorted(extra)}")
 
 
+def _picture(v, p: list[str]) -> None:
+    """The painting or photograph the story is told over: a file of
+    web/cards/ or a whole https address, where each stop looks at it (x and
+    y from 0 to 1, zoom from 1 to 3) and who made it."""
+    if not isinstance(v, dict):
+        p.append("scene.picture: not an object {image, looks, credit}")
+        return
+    image = _text(v.get("image"), "scene.picture.image", 300, p)
+    if image and not image.startswith("https://") and not (SITE / image).is_file():
+        p.append(f"scene.picture.image: no file web/cards/{image}")
+    _text(v.get("credit"), "scene.picture.credit", 200, p)
+    looks = v.get("looks")
+    good = isinstance(looks, list) and looks and all(
+        isinstance(l, list) and len(l) == 3
+        and all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in l)
+        and 0 <= l[0] <= 1 and 0 <= l[1] <= 1 and 1 <= l[2] <= 3 for l in looks)
+    if not good:
+        p.append("scene.picture.looks: a list of [x 0-1, y 0-1, zoom 1-3], one for each stop")
+    extra = set(v) - {"image", "looks", "credit"}
+    if extra:
+        p.append(f"scene.picture: unknown fields {sorted(extra)}")
+
+
 def check(scene: dict) -> list[str]:
     p: list[str] = []
     scenes = scene.get("scenes")
@@ -106,7 +133,10 @@ def check(scene: dict) -> list[str]:
     if isinstance(outcome, dict) and isinstance(outcome.get("line"), str) and outcome.get("line") == scene.get("why"):
         p.append("scene.why: repeats the outcome; it should name the mechanism")
 
-    extra = set(scene) - {"type", "scenes", "ask", "options", "answer", "outcome", "why"}
+    if "picture" in scene:
+        _picture(scene["picture"], p)
+
+    extra = set(scene) - {"type", "scenes", "ask", "options", "answer", "outcome", "why", "picture"}
     if extra:
         p.append(f"scene: unknown fields {sorted(extra)}")
     return p

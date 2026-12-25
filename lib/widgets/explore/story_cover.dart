@@ -7,6 +7,7 @@ import '../../theme.dart';
 import '../subject_icon.dart';
 import 'parts.dart';
 import 'story_art.dart';
+import 'story_picture.dart';
 
 /// The front of a story dealt as one of Today's cards: a cover rather than
 /// a question. The story's first frame fills the top, still; under it the
@@ -14,21 +15,34 @@ import 'story_art.dart';
 /// how it is opened. A tap plays it full screen (lib/widgets/explore/
 /// story_player.dart), and the deck counts it read when it is played to
 /// its end.
-class StoryCover extends StatelessWidget {
+class StoryCover extends StatefulWidget {
   const StoryCover({super.key, required this.pill});
 
   final Pill pill;
 
   @override
+  State<StoryCover> createState() => _StoryCoverState();
+}
+
+class _StoryCoverState extends State<StoryCover> {
+  /// The picture could not be fetched: the first frame is drawn instead.
+  bool _lost = false;
+
+  @override
   Widget build(BuildContext context) {
-    final Pill p = pill;
+    final Pill p = widget.pill;
     final l = context.l10n;
     final StoryArt? art = storyCoverArt(p);
     final int frames = switch (p.scene) {
       final StoryScene s => s.stops,
       _ => 0,
     };
-    final Color ink = p.ink;
+    final StoryPicture? picture = switch (p.scene) {
+      final StoryScene s when !_lost => s.picture,
+      _ => null,
+    };
+    final Color ink = picture == null ? p.ink : kStoryInk;
+    final Color ground = picture == null ? p.color : kStoryGround;
     return Semantics(
       key: ValueKey('story-cover-${p.id}'),
       container: true,
@@ -39,11 +53,11 @@ class StoryCover extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(34),
         child: ColoredBox(
-          color: p.color,
+          color: ground,
           child: LayoutBuilder(
             builder: (context, box) {
               final bool short = box.maxHeight < 520;
-              return Column(
+              final Widget face = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
@@ -68,12 +82,12 @@ class StoryCover extends StatelessWidget {
                     ),
                   ),
                   Expanded(
-                    flex: short ? 5 : 6,
-                    child: art == null
+                    flex: short || picture != null ? 5 : 6,
+                    child: art == null || picture != null
                         ? const SizedBox.shrink()
                         : StoryArtView(
                             art: art,
-                            ground: p.color,
+                            ground: ground,
                             ink: ink,
                             still: true,
                           ),
@@ -101,7 +115,7 @@ class StoryCover extends StatelessWidget {
                                 size: 12,
                                 weight: FontWeight.w800,
                                 spacing: 1.3,
-                                color: p.color,
+                                color: ground,
                               ),
                             ),
                           ),
@@ -162,6 +176,22 @@ class StoryCover extends StatelessWidget {
                       ),
                     ),
                   ),
+                ],
+              );
+              if (picture == null) return face;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  StoryPictureView(
+                    picture: picture,
+                    stop: 0,
+                    still: true,
+                    height: box.maxHeight * 0.68,
+                    onFail: () {
+                      if (mounted) setState(() => _lost = true);
+                    },
+                  ),
+                  face,
                 ],
               );
             },

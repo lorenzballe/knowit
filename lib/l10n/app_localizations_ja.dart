@@ -1023,6 +1023,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get placeNotHere => 'この端末では現在地がわかりません。';
 
   @override
+  String get notifSettingsTitle => 'Astuteの通知がオフです';
+
+  @override
+  String get notifSettingsBody => 'スマートフォンが確認するのは一度だけです。設定で通知を許可すると、毎日5枚が届きます。';
+
+  @override
   String get placeSettingsTitle => 'Astuteの位置情報がオフです';
 
   @override

@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612242350,
- "built": "2026-12-24T23:50:38Z",
+ "version": 202612250031,
+ "built": "2026-12-25T00:31:47Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -21789,7 +21789,38 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "No film. His star left, he had a heart attack, it stopped."
     },
-    "why": "With no limit, nothing forced a choice, so the tests ran on until something else stopped them."
+    "why": "With no limit, nothing forced a choice, so the tests ran on until something else stopped them.",
+    "picture": {
+     "image": "stories/inferno.webp",
+     "looks": [
+      [
+       0.45,
+       0.4,
+       1
+      ],
+      [
+       0.55,
+       0.3,
+       1.35
+      ],
+      [
+       0.62,
+       0.5,
+       1.5
+      ],
+      [
+       0.35,
+       0.6,
+       1.2
+      ],
+      [
+       0.9,
+       0.4,
+       1.15
+      ]
+     ],
+     "credit": "J. M. W. Turner, The Burning of the Houses of Lords and Commons, 1835. Cleveland Museum of Art"
+    }
    },
    "source": "Bromberg and Medrea, L'Enfer d'Henri-Georges Clouzot",
    "source_kind": "primary_document",
@@ -28341,7 +28372,43 @@ const String kEmbeddedBank = r'''
      "glyph": "fall",
      "line": "They almost stopped, from every kind of country."
     },
-    "why": "Habits rule when breaking a rule is free. A real cost overrides them, for everyone."
+    "why": "Habits rule when breaking a rule is free. A real cost overrides them, for everyone.",
+    "picture": {
+     "image": "stories/new-york.webp",
+     "looks": [
+      [
+       0.6,
+       0.4,
+       1
+      ],
+      [
+       0.62,
+       0.45,
+       1.5
+      ],
+      [
+       0.95,
+       0.5,
+       1.4
+      ],
+      [
+       0.25,
+       0.4,
+       1.35
+      ],
+      [
+       0.6,
+       0.55,
+       1.25
+      ],
+      [
+       0.5,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Childe Hassam, New York Street, 1902. Art Institute of Chicago"
+    }
    },
    "source": "Fisman and Miguel, Journal of Political Economy, 2007",
    "source_kind": "paper",
@@ -35790,7 +35857,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "After four raises, their saving rate rose from 3.5% to 13.6%."
     },
-    "why": "The cost landed on a future self, and because it came out of raises, take-home pay never fell."
+    "why": "The cost landed on a future self, and because it came out of raises, take-home pay never fell.",
+    "picture": {
+     "image": "stories/gold-chain.webp",
+     "looks": [
+      [
+       0.5,
+       0.2,
+       1
+      ],
+      [
+       0.5,
+       0.12,
+       1.6
+      ],
+      [
+       0.4,
+       0.65,
+       1.7
+      ],
+      [
+       0.5,
+       0.1,
+       1.25
+      ],
+      [
+       0.45,
+       0.4,
+       1.15
+      ]
+     ],
+     "credit": "Rembrandt, Old Man with a Gold Chain, 1631. Art Institute of Chicago"
+    }
    },
    "source": "Thaler and Benartzi, Journal of Political Economy, 2004",
    "source_kind": "paper",
@@ -39119,7 +39217,38 @@ const String kEmbeddedBank = r'''
      "glyph": "check",
      "line": "About half the cut reached customers. Salons kept the rest."
     },
-    "why": "Customers didn't come more often when prices fell, so salons had little reason to cut further."
+    "why": "Customers didn't come more often when prices fell, so salons had little reason to cut further.",
+    "picture": {
+     "image": "stories/comb.webp",
+     "looks": [
+      [
+       0.5,
+       0.15,
+       1
+      ],
+      [
+       0.7,
+       0.12,
+       1.5
+      ],
+      [
+       0.3,
+       0.45,
+       1.6
+      ],
+      [
+       0.6,
+       0.2,
+       1.25
+      ],
+      [
+       0.5,
+       0.6,
+       1.15
+      ]
+     ],
+     "credit": "Kitagawa Utamaro, Woman Holding a Tortoise-shell Hair-comb, 1795. Art Institute of Chicago"
+    }
    },
    "source": "Kosonen, Journal of Public Economics, 2015",
    "source_kind": "paper",
@@ -53880,7 +54009,38 @@ const String kEmbeddedBank = r'''
      "glyph": "crowd",
      "line": "Petitions poured in from groups claiming a higher place."
     },
-    "why": "An official list turns a loose pecking order into a prize worth lobbying for."
+    "why": "An official list turns a loose pecking order into a prize worth lobbying for.",
+    "picture": {
+     "image": "stories/procession.webp",
+     "looks": [
+      [
+       0.45,
+       0.4,
+       1
+      ],
+      [
+       0.55,
+       0.3,
+       1.4
+      ],
+      [
+       0.15,
+       0.4,
+       1.4
+      ],
+      [
+       0.8,
+       0.6,
+       1.3
+      ],
+      [
+       0.5,
+       0.5,
+       1
+      ]
+     ],
+     "credit": "Kushala, Maharaja Balwant Singh of Ratlam in Procession, about 1825. Cleveland Museum of Art"
+    }
    },
    "source": "Dirks, Castes of Mind, 2001",
    "source_kind": "book",
@@ -54881,7 +55041,38 @@ const String kEmbeddedBank = r'''
      "glyph": "check",
      "line": "Sober stripes outside. Lavish silk linings within."
     },
-    "why": "The law could police what was seen, so the spending moved where it couldn't look."
+    "why": "The law could police what was seen, so the spending moved where it couldn't look.",
+    "picture": {
+     "image": "stories/kosode.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.25,
+       1.7
+      ],
+      [
+       0.2,
+       0.3,
+       1.7
+      ],
+      [
+       0.5,
+       0.4,
+       1.3
+      ],
+      [
+       0.5,
+       0.9,
+       1.6
+      ]
+     ],
+     "credit": "Kosode, Edo period. Art Institute of Chicago"
+    }
    },
    "source": "Shively, Harvard Journal of Asiatic Studies, 1964",
    "source_kind": "paper",
@@ -74622,7 +74813,38 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "His mummified body. The family kept drawing his pension."
     },
-    "why": "The register counted pensions paid, not people seen, so a payment passed for proof of life."
+    "why": "The register counted pensions paid, not people seen, so a payment passed for proof of life.",
+    "picture": {
+     "image": "stories/mist.webp",
+     "looks": [
+      [
+       0.42,
+       0.5,
+       1
+      ],
+      [
+       0.4,
+       0.6,
+       1.35
+      ],
+      [
+       0.9,
+       0.4,
+       1.1
+      ],
+      [
+       0.1,
+       0.3,
+       1.15
+      ],
+      [
+       0.05,
+       0.35,
+       1.5
+      ]
+     ],
+     "credit": "Utagawa Hiroshige, Mishima: Morning Mist, about 1833. Art Institute of Chicago"
+    }
    },
    "source": "Newman, bioRxiv, 2019",
    "source_kind": "paper",
@@ -91127,7 +91349,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "Those the coin pushed into a change were happier."
     },
-    "why": "On a close call, people weigh what they would lose by changing too heavily, so they stay too long."
+    "why": "On a close call, people weigh what they would lose by changing too heavily, so they stay too long.",
+    "picture": {
+     "image": "stories/stater.webp",
+     "looks": [
+      [
+       0.5,
+       0.35,
+       1
+      ],
+      [
+       0.5,
+       0.3,
+       1.35
+      ],
+      [
+       0.6,
+       0.5,
+       1.6
+      ],
+      [
+       0.5,
+       0.35,
+       1.15
+      ],
+      [
+       0.5,
+       0.35,
+       1
+      ]
+     ],
+     "credit": "Gold stater, Iron Age. Cleveland Museum of Art"
+    }
    },
    "source": "Levitt, Review of Economic Studies, 2021",
    "source_kind": "paper",
@@ -93960,7 +94213,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "The near-misses who stayed wrote more hit papers. More quit."
     },
-    "why": "A near miss pushed some to work harder, and sent the least determined away."
+    "why": "A near miss pushed some to work harder, and sent the least determined away.",
+    "picture": {
+     "image": "stories/forest.webp",
+     "looks": [
+      [
+       0.5,
+       0.4,
+       1
+      ],
+      [
+       0.55,
+       0.35,
+       1.5
+      ],
+      [
+       0.3,
+       0.6,
+       1.4
+      ],
+      [
+       0.6,
+       0.3,
+       1.2
+      ],
+      [
+       0.62,
+       0.45,
+       1.8
+      ]
+     ],
+     "credit": "Gustave Doré, Alpine Scene, 1865. Art Institute of Chicago"
+    }
    },
    "source": "Wang, Jones and Wang, Nature Communications, 2019",
    "source_kind": "paper",
@@ -98480,7 +98764,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "86% stay in, and most keep the 3% savings rate set for them."
     },
-    "why": "Every form has an answer for people who do nothing, and most people do nothing."
+    "why": "Every form has an answer for people who do nothing, and most people do nothing.",
+    "picture": {
+     "image": "stories/stacks.webp",
+     "looks": [
+      [
+       0.95,
+       0.5,
+       1
+      ],
+      [
+       0.8,
+       0.5,
+       1.15
+      ],
+      [
+       0.15,
+       0.5,
+       1
+      ],
+      [
+       0.5,
+       0.4,
+       1
+      ],
+      [
+       0.92,
+       0.5,
+       1.1
+      ]
+     ],
+     "credit": "Claude Monet, Stacks of Wheat (End of Summer), 1891. Art Institute of Chicago"
+    }
    },
    "source": "Madrian and Shea, Quarterly Journal of Economics, 2001",
    "source_kind": "paper",
@@ -111847,7 +112162,38 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "Scurvy broke out, with lime juice on board."
     },
-    "why": "Nobody knew what in a lemon cured scurvy, so nobody could tell that limes held far less of it."
+    "why": "Nobody knew what in a lemon cured scurvy, so nobody could tell that limes held far less of it.",
+    "picture": {
+     "image": "stories/storm.webp",
+     "looks": [
+      [
+       0.2,
+       0.5,
+       1
+      ],
+      [
+       0.12,
+       0.6,
+       1.3
+      ],
+      [
+       0.6,
+       0.4,
+       1
+      ],
+      [
+       0.9,
+       0.5,
+       1.1
+      ],
+      [
+       0.7,
+       0.8,
+       1.3
+      ]
+     ],
+     "credit": "J. M. W. Turner, Fishing Boats with Hucksters Bargaining for Fish, 1838. Art Institute of Chicago"
+    }
    },
    "source": "Carpenter, History of Scurvy and Vitamin C, 1986",
    "source_kind": "book",
@@ -112074,7 +112420,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "Over 100,000 cases and 36 deaths in a wave of epidemics."
     },
-    "why": "A disease you no longer see feels gone. It was only being held back."
+    "why": "A disease you no longer see feels gone. It was only being held back.",
+    "picture": {
+     "image": "stories/mother-child.webp",
+     "looks": [
+      [
+       0.5,
+       0.15,
+       1
+      ],
+      [
+       0.6,
+       0.1,
+       1.35
+      ],
+      [
+       0.25,
+       0.25,
+       1.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.15
+      ],
+      [
+       0.5,
+       0.2,
+       1
+      ]
+     ],
+     "credit": "Gari Melchers, Mother and Child, about 1906. Art Institute of Chicago"
+    }
    },
    "source": "Baker, Vaccine, 2003",
    "source_kind": "paper",
@@ -113415,7 +113792,38 @@ const String kEmbeddedBank = r'''
      "glyph": "check",
      "line": "Mild diarrhoea. He declares Koch refuted."
     },
-    "why": "One body is a sample of one: acid, dose or luck can spare a person and not a city."
+    "why": "One body is a sample of one: acid, dose or luck can spare a person and not a city.",
+    "picture": {
+     "image": "stories/physician.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.3,
+       1.5
+      ],
+      [
+       0.5,
+       0.75,
+       1.5
+      ],
+      [
+       0.5,
+       0.35,
+       1.2
+      ],
+      [
+       0.5,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Rembrandt, Ephraim Bonus, Jewish Physician, 1647. Cleveland Museum of Art"
+    }
    },
    "source": "Evans, Death in Hamburg, 1987",
    "source_kind": "book",
@@ -133261,7 +133669,38 @@ const String kEmbeddedBank = r'''
      "glyph": "fall",
      "line": "Labels cleared every sample. The dense collages died out."
     },
-    "why": "A price on each piece multiplies: one refusal among dozens kills the whole track."
+    "why": "A price on each piece multiplies: one refusal among dozens kills the whole track.",
+    "picture": {
+     "image": "stories/improvisation.webp",
+     "looks": [
+      [
+       0.6,
+       0.4,
+       1
+      ],
+      [
+       0.75,
+       0.3,
+       1.4
+      ],
+      [
+       0.2,
+       0.5,
+       1.4
+      ],
+      [
+       0.95,
+       0.9,
+       1.3
+      ],
+      [
+       0.4,
+       0.5,
+       1
+      ]
+     ],
+     "credit": "Vasily Kandinsky, Improvisation No. 30 (Cannons), 1913. Art Institute of Chicago"
+    }
    },
    "source": "McLeod & DiCola, Creative License, 2011",
    "source_kind": "book",
@@ -147188,7 +147627,43 @@ const String kEmbeddedBank = r'''
      "glyph": "fall",
      "line": "Outbreaks faded, spraying fell, and harvests held."
     },
-    "why": "The sprays killed the spiders that ate planthoppers, and the pest bred back first."
+    "why": "The sprays killed the spiders that ate planthoppers, and the pest bred back first.",
+    "picture": {
+     "image": "stories/flowers.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.4,
+       0.15,
+       1.4
+      ],
+      [
+       0.3,
+       0.95,
+       1.6
+      ],
+      [
+       0.7,
+       0.95,
+       1.7
+      ],
+      [
+       0.5,
+       0.4,
+       1.2
+      ],
+      [
+       0.5,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Ambrosius Bosschaert, Flowers in a Glass, 1606. Cleveland Museum of Art"
+    }
    },
    "source": "Matteson, Annual Review of Entomology, 2000",
    "source_kind": "paper",
@@ -148412,7 +148887,38 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "The native snails. About 55 of 61 kinds vanished from the wild."
     },
-    "why": "A predator eats what is easiest to catch, not what it was brought in to catch."
+    "why": "A predator eats what is easiest to catch, not what it was brought in to catch.",
+    "picture": {
+     "image": "stories/tahiti.webp",
+     "looks": [
+      [
+       0.6,
+       0.4,
+       1
+      ],
+      [
+       0.1,
+       0.4,
+       1.1
+      ],
+      [
+       0.5,
+       0.8,
+       1.35
+      ],
+      [
+       0.75,
+       0.3,
+       1.1
+      ],
+      [
+       0.35,
+       0.6,
+       1
+      ]
+     ],
+     "credit": "Paul Gauguin, Te burao (The Hibiscus Tree), 1892. Art Institute of Chicago"
+    }
    },
    "source": "Haponski et al., Evolutionary Applications, 2019",
    "source_kind": "paper",
@@ -171651,7 +172157,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "$1 million each, every episode: over 40 times the first deal."
     },
-    "why": "Alone, any one of them could be written out. Together they were the show, and were paid like it."
+    "why": "Alone, any one of them could be written out. Together they were the show, and were paid like it.",
+    "picture": {
+     "image": "stories/friends-table.webp",
+     "looks": [
+      [
+       0.4,
+       0.3,
+       1
+      ],
+      [
+       0.35,
+       0.35,
+       1.4
+      ],
+      [
+       0.6,
+       0.3,
+       1.4
+      ],
+      [
+       0.3,
+       0.3,
+       1.15
+      ],
+      [
+       0.42,
+       0.3,
+       1.1
+      ]
+     ],
+     "credit": "Henri de Toulouse-Lautrec, At the Moulin Rouge, 1892–95. Art Institute of Chicago"
+    }
    },
    "source": "Austerlitz, Generation Friends, 2019",
    "source_kind": "book",
@@ -187482,7 +188019,43 @@ const String kEmbeddedBank = r'''
      "glyph": "eye",
      "line": "Each group shifted its time towards the healthy heart."
     },
-    "why": "They wanted the good diagnosis, so they quietly produced it, then believed it."
+    "why": "They wanted the good diagnosis, so they quietly produced it, then believed it.",
+    "picture": {
+     "image": "stories/icebound.webp",
+     "looks": [
+      [
+       0.45,
+       0.4,
+       1
+      ],
+      [
+       0.4,
+       0.6,
+       1.4
+      ],
+      [
+       0.8,
+       0.3,
+       1.2
+      ],
+      [
+       0.2,
+       0.7,
+       1.3
+      ],
+      [
+       0.5,
+       0.45,
+       1.15
+      ],
+      [
+       0.5,
+       0.4,
+       1
+      ]
+     ],
+     "credit": "John Henry Twachtman, Icebound, about 1889. Art Institute of Chicago"
+    }
    },
    "source": "Quattrone & Tversky, JPSP, 1984",
    "source_kind": "paper",
@@ -196015,7 +196588,43 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "The teens sent offended more: odds up by about two thirds."
     },
-    "why": "Teens at their worst calm down anyway. Only a group left alone shows how much."
+    "why": "Teens at their worst calm down anyway. Only a group left alone shows how much.",
+    "picture": {
+     "image": "stories/prison.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.65,
+       1.4
+      ],
+      [
+       0.7,
+       0.4,
+       1.4
+      ],
+      [
+       0.3,
+       0.2,
+       1.5
+      ],
+      [
+       0.5,
+       0.4,
+       1.2
+      ],
+      [
+       0.5,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Giovanni Battista Piranesi, The Giant Wheel, from Imaginary Prisons, 1761. Art Institute of Chicago"
+    }
    },
    "source": "Petrosino et al., Campbell Systematic Reviews, 2013",
    "source_kind": "paper",
@@ -196595,7 +197204,43 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "Slightly more heart disease on hormones, not less."
     },
-    "why": "The women who chose hormones were already healthier: richer, slimmer, more active."
+    "why": "The women who chose hormones were already healthier: richer, slimmer, more active.",
+    "picture": {
+     "image": "stories/toilette.webp",
+     "looks": [
+      [
+       0.45,
+       0.3,
+       1
+      ],
+      [
+       0.45,
+       0.2,
+       1.35
+      ],
+      [
+       0.2,
+       0.5,
+       1.1
+      ],
+      [
+       0.9,
+       0.4,
+       1
+      ],
+      [
+       0.42,
+       0.4,
+       1.15
+      ],
+      [
+       0.45,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Berthe Morisot, Woman at Her Toilette, 1875–80. Art Institute of Chicago"
+    }
    },
    "source": "Writing Group for the WHI, JAMA, 2002",
    "source_kind": "paper",
@@ -227944,7 +228589,38 @@ const String kEmbeddedBank = r'''
      "glyph": "cross",
      "line": "They flew on. On a far colder morning, a seal failed."
     },
-    "why": "Each safe return was read as proof the risk was fine, so the line of acceptable kept moving."
+    "why": "Each safe return was read as proof the risk was fine, so the line of acceptable kept moving.",
+    "picture": {
+     "image": "stories/shuttle.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.8,
+       1.4
+      ],
+      [
+       0.45,
+       0.2,
+       1.3
+      ],
+      [
+       0.5,
+       0.5,
+       1.15
+      ],
+      [
+       0.5,
+       0.4,
+       1
+      ]
+     ],
+     "credit": "NASA, 51F-S-157"
+    }
    },
    "source": "Rogers Commission, 1986; Vaughan, 1996",
    "source_kind": "institution",
@@ -235618,7 +236294,43 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "Rider A gets 22% more red cells. Rider B, under 7%."
     },
-    "why": "A cap levels where riders finish, so the drug pays most to whoever starts lowest, not to the best."
+    "why": "A cap levels where riders finish, so the drug pays most to whoever starts lowest, not to the best.",
+    "picture": {
+     "image": "stories/cyclists.webp",
+     "looks": [
+      [
+       0.62,
+       0.4,
+       1
+      ],
+      [
+       0.75,
+       0.35,
+       1.2
+      ],
+      [
+       0.3,
+       0.3,
+       1.25
+      ],
+      [
+       0.6,
+       0.2,
+       1.3
+      ],
+      [
+       0.62,
+       0.5,
+       1.05
+      ],
+      [
+       0.62,
+       0.4,
+       1
+      ]
+     ],
+     "credit": "Charles A. Cox, poster for Bearings, about 1896. Library of Congress"
+    }
    },
    "source": "USADA, Reasoned Decision, 2012",
    "source_kind": "primary_document",
@@ -238993,7 +239705,38 @@ const String kEmbeddedBank = r'''
      "glyph": "rise",
      "line": "Clubs started paying for on-base skill. The bargain was gone."
     },
-    "why": "An edge lasts only while others can't see it, and a bestseller is the opposite of a secret."
+    "why": "An edge lasts only while others can't see it, and a bestseller is the opposite of a secret.",
+    "picture": {
+     "image": "stories/baseball.webp",
+     "looks": [
+      [
+       0.48,
+       0.5,
+       1
+      ],
+      [
+       0.4,
+       0.6,
+       1.35
+      ],
+      [
+       0.65,
+       0.6,
+       1.35
+      ],
+      [
+       0.5,
+       0.4,
+       1.1
+      ],
+      [
+       0.45,
+       0.5,
+       1
+      ]
+     ],
+     "credit": "Thomas Eakins, Baseball Players Practicing, 1875. RISD Museum"
+    }
    },
    "source": "Hakes & Sauer, Journal of Economic Perspectives, 2006",
    "source_kind": "paper",
@@ -246669,7 +247412,43 @@ const String kEmbeddedBank = r'''
      "glyph": "check",
      "line": "The airline. It paid him about 812 Canadian dollars."
     },
-    "why": "A company's website speaks for the company, whether a person or a program wrote the words."
+    "why": "A company's website speaks for the company, whether a person or a program wrote the words.",
+    "picture": {
+     "image": "stories/grandmother.webp",
+     "looks": [
+      [
+       0.75,
+       0.2,
+       1
+      ],
+      [
+       0.8,
+       0.12,
+       1.6
+      ],
+      [
+       0.15,
+       0.2,
+       1.2
+      ],
+      [
+       0.4,
+       0.1,
+       1.3
+      ],
+      [
+       0.7,
+       0.35,
+       1.2
+      ],
+      [
+       0.75,
+       0.2,
+       1
+      ]
+     ],
+     "credit": "James McNeill Whistler, Arrangement in Grey and Black No. 1 (Whistler's Mother), 1871. Musée d'Orsay"
+    }
    },
    "source": "Moffatt v. Air Canada, 2024 BCCRT 149",
    "source_kind": "primary_document",
@@ -272172,7 +272951,38 @@ const String kEmbeddedBank = r'''
      "glyph": "coin",
      "line": "He slapped free men, and the slave paid 25 asses each."
     },
-    "why": "A fixed fine is a price, and inflation turns the price into a bargain."
+    "why": "A fixed fine is a price, and inflation turns the price into a bargain.",
+    "picture": {
+     "image": "stories/hadrian.webp",
+     "looks": [
+      [
+       0.5,
+       0.3,
+       1
+      ],
+      [
+       0.5,
+       0.35,
+       1.5
+      ],
+      [
+       0.45,
+       0.1,
+       1.5
+      ],
+      [
+       0.55,
+       0.4,
+       1.2
+      ],
+      [
+       0.5,
+       0.3,
+       1
+      ]
+     ],
+     "credit": "Portrait head of the emperor Hadrian, 2nd century. Art Institute of Chicago"
+    }
    },
    "source": "Aulus Gellius, Attic Nights 20.1",
    "source_kind": "primary_document",
@@ -275795,7 +276605,8 @@ const String kEmbeddedBank = r'''
   "512": "thinking-z28",
   "513": "thinking-s1",
   "514": "thinking-z19",
-  "515": "thinking-z7"
+  "515": "thinking-z7",
+  "516": "thinking-h21"
  },
  "commons": {
   "1": [
@@ -280947,6 +281758,16 @@ const String kEmbeddedBank = r'''
    "economics-who-wins-from-trade-1",
    "philosophy-determinism-4",
    "maths-polls-3"
+  ],
+  "516": [
+   "science-mixing-cleaners-4",
+   "human_body-longevity-12",
+   "food-chilli-1",
+   "language-book-because-internet-4",
+   "nature-leaking-fracking-tank",
+   "cinema-destroyed-9",
+   "sport-choking-1",
+   "psychology-confirmation-1"
   ]
  },
  "summaries": {

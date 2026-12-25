@@ -27,6 +27,7 @@ import '../screens/mix_screen.dart' show FirstRunButton;
 import '../screens/personalize_screen.dart'
     show FirstRunHeader, FirstRunIn, FirstRunLights, kFirstRunLines;
 import 'balanced_text.dart';
+import '../remote/knobs.dart';
 import 'fit_text.dart';
 import 'quick_return.dart' show BackHeaderPage;
 import 'sheet_actions.dart' show SheetPrimary;
@@ -255,10 +256,12 @@ class SkillsSheet extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    stops: const [0, 0.45, 1],
+                    // Whole before the button ends: nothing of the row under
+                    // it shows below.
+                    stops: const [0, 0.5, 1],
                     colors: [
                       p.surface.withValues(alpha: 0),
-                      p.surface.withValues(alpha: 0.92),
+                      p.surface,
                       p.surface,
                     ],
                   ),
@@ -602,7 +605,42 @@ class SkillRow extends StatelessWidget {
   static TextStyle lineStyle(double size) =>
       AppText.body(size: size, height: 1.33);
 
-  static const Duration _turn = Duration(milliseconds: 200);
+  static const Duration _turn = Duration(milliseconds: 260);
+
+  /// How a row stands once picked: 0 one flat colour, 1 the row as it
+  /// was, edged with its colour and a breath of it within, 2 the skill's two hues.
+  static const RemoteNumber kPickedLook = RemoteNumber(
+    'skills.pickedLook',
+    fallback: 1,
+    min: 0,
+    max: 2,
+  );
+
+  /// How strong that breath is, in hundredths.
+  static const RemoteNumber kPickedLight = RemoteNumber(
+    'skills.pickedLight',
+    fallback: 16,
+    min: 0,
+    max: 100,
+  );
+
+  /// How much of the page's ink the empty place for its check shows, in
+  /// hundredths.
+  static const RemoteNumber kRing = RemoteNumber(
+    'skills.ring',
+    fallback: 0,
+    min: 0,
+    max: 30,
+  );
+
+  /// Whether its mark stands on a disc of its colour (1), or bare, in the
+  /// colour itself (0).
+  static const RemoteNumber kDisc = RemoteNumber(
+    'skills.disc',
+    fallback: 0,
+    min: 0,
+    max: 1,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -614,7 +652,11 @@ class SkillRow extends StatelessWidget {
     // whole too, never a tint of it.
     final Color full = skill.hues.first;
     final Color over = inkOn(full);
-    final Color ink = on ? over : p.ink;
+    final int look = kPickedLook.value;
+    // Lit rather than filled, the row keeps the page's ink.
+    final bool lit = on && look == 1;
+    final bool filled = on && !lit;
+    final Color ink = filled ? over : p.ink;
     final String name = l.skillName(skill.name);
     final String line = l.skillLine(skill.name);
     final Widget ring = AnimatedContainer(
@@ -624,8 +666,12 @@ class SkillRow extends StatelessWidget {
       height: _ring,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        // A disc, never a ring: faint until picked, then its colour.
-        color: on ? over : p.ink.withValues(alpha: p.isDark ? 0.12 : 0.08),
+        // Nothing until picked, then a disc of its colour.
+        color: filled
+            ? over
+            : lit
+            ? full
+            : p.ink.withValues(alpha: kRing.value / 100),
       ),
       child: AnimatedSwitcher(
         duration: _turn,
@@ -635,8 +681,8 @@ class SkillRow extends StatelessWidget {
             ? Icon(
                 Icons.check_rounded,
                 key: const ValueKey('on'),
-                size: 16,
-                color: full,
+                size: 17,
+                color: lit ? over : full,
               )
             : const SizedBox.shrink(key: ValueKey('off')),
       ),
@@ -658,20 +704,46 @@ class SkillRow extends StatelessWidget {
         ],
       ),
     );
+    final bool disc = kDisc.value == 1;
     final Widget badge = Container(
       width: _badge,
       height: _badge,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: on ? over.withValues(alpha: 0.16) : full,
+        color: !disc
+            ? null
+            : filled
+            ? over.withValues(alpha: 0.16)
+            : full,
       ),
       child: CustomPaint(
-        size: const Size.square(_badge * 0.55),
-        painter: SkillGlyph(skill, over),
+        size: Size.square(_badge * (disc ? 0.55 : 0.82)),
+        painter: SkillGlyph(
+          skill,
+          disc || filled
+              ? over
+              : p.isDark
+              ? full
+              : skill.onPaper,
+        ),
       ),
     );
-    final Color ground = on ? full : p.surfaceRaised;
+    final Color ground = p.surfaceRaised;
+    final double light = kPickedLight.value / 100;
+    // Always a gradient, so that picking one turns it on rather than swaps
+    // it: the row's own ground while it is not picked.
+    final List<Color> colours = !on
+        ? [ground, ground, ground]
+        : switch (look) {
+            0 => [full, full, full],
+            2 => [full, full, skill.hues.last],
+            _ => [
+              Color.alphaBlend(full.withValues(alpha: light), ground),
+              Color.alphaBlend(full.withValues(alpha: light * 0.5), ground),
+              Color.alphaBlend(full.withValues(alpha: light * 0.2), ground),
+            ],
+          };
     return Semantics(
       button: true,
       selected: on,
@@ -683,10 +755,19 @@ class SkillRow extends StatelessWidget {
         child: AnimatedContainer(
           duration: _turn,
           curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.all(inset),
+          padding: const EdgeInsets.all(inset - 1.6),
           decoration: BoxDecoration(
-            color: ground,
+            gradient: LinearGradient(
+              begin: AlignmentDirectional.centerStart,
+              end: AlignmentDirectional.centerEnd,
+              stops: const [0, 0.45, 1],
+              colors: colours,
+            ),
             borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: full.withValues(alpha: lit ? 1 : 0),
+              width: 1.6,
+            ),
             boxShadow: dark
                 ? null
                 : [

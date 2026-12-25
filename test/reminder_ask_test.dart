@@ -42,12 +42,21 @@ import 'package:astuto/widgets/reminder_ask.dart';
 class _Asker extends Push {
   int asked = 0;
 
+  /// Whether it was refused before: the system answers no at once, and
+  /// shows nothing.
+  bool refused = false;
+
   @override
   bool get canAsk => true;
 
   @override
   Future<String?> ask() async {
     asked++;
+    if (refused) {
+      allowed = false;
+      blocked = true;
+      return null;
+    }
     return 'token-a';
   }
 
@@ -436,13 +445,41 @@ void main() {
       ]);
       expect(said.of('push permission asked'), hasLength(1));
       expect(said.of('push permission answered'), [
-        {'granted': true},
+        {'granted': true, 'blocked': false},
       ]);
 
       // Asked is asked: the sheet does not come again.
       await _wait(tester);
       expect(_sheet, findsNothing);
       expect(asker.asked, 1);
+    });
+
+    testWidgets('refused before, so the phone shows nothing: the way to its '
+        'settings is offered', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        ..._installed(),
+        ..._todayRead(),
+        'knowit.lastCompletionDate': _key(DateTime.now()),
+        'knowit.completedDates': [
+          _key(_daysFromToday(-1)),
+          _key(DateTime.now()),
+        ],
+      });
+      asker.refused = true;
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _wait(tester);
+      await tester.tap(find.byKey(const ValueKey('reminder-yes')));
+      await _settle(tester);
+      expect(asker.asked, 1);
+      expect(find.text('Notifications are off for Astute'), findsOneWidget);
+      expect(find.text('Open Settings'), findsOneWidget);
+      if (Platform.environment['SHOT_OFF'] case final String out) {
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile(Uri.file(out)),
+        );
+      }
     });
 
     testWidgets('a time of the reader\'s own is shown, and kept', (

@@ -233,6 +233,8 @@
   "placeDeniedNote": "Sorun değil. İstediğin zaman Profil'den açabilirsin.",
   "placeServicesOff": "Bu telefonda konum kapalı. Ayarlar'dan aç ve yeniden dene.",
   "placeNotHere": "Bu cihaz nerede olduğunu söyleyemiyor.",
+  "notifSettingsTitle": "Astute için bildirimler kapalı",
+  "notifSettingsBody": "Telefonun yalnızca bir kez sorar. Ayarlardan bildirimlere izin ver, beş kartın her gün gelsin.",
   "placeSettingsTitle": "Astute için konum kapalı",
   "placeSettingsBody": "Yaşadığın yer hakkında kartlar almak için Ayarlar'da Astute'un konumunu kullanmasına izin ver. Yalnızca şehrin saklanır.",
   "placeSettingsOpen": "Ayarları aç",

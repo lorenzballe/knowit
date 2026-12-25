@@ -1021,6 +1021,14 @@
  "@placeNotHere": {
   "description": "A short message where nothing can say where the reader is: the web."
  },
+ "notifSettingsTitle": "Notifications are off for Astute",
+ "@notifSettingsTitle": {
+  "description": "Title of the dialog shown when the phone will not show its notification prompt again, because it was refused before."
+ },
+ "notifSettingsBody": "Your phone only asks once. Allow notifications in Settings and your five will be there every day.",
+ "@notifSettingsBody": {
+  "description": "The body of that dialog; its button is placeSettingsOpen."
+ },
  "placeSettingsTitle": "Location is off for Astute",
  "@placeSettingsTitle": {
   "description": "Title of the dialog shown when the system will no longer ask for the location itself: the reader can only allow it in the phone's settings."

@@ -21,6 +21,7 @@ import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/story_art.dart';
+import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/widgets/explore/story_player.dart';
 
 Future<void> _loadFonts() async {
@@ -129,6 +130,25 @@ void main() {
     expect(kStoryFrames.keys.where((k) => !ids.contains(k)), isEmpty);
   });
 
+  test('every story is told over a painting the site carries', () {
+    for (final Pill p in _stories) {
+      final StoryPicture? pic = (p.scene! as StoryScene).picture;
+      expect(pic, isNotNull, reason: p.id);
+      expect(pic!.credit, isNotEmpty, reason: p.id);
+      expect(
+        File('web/cards/${pic.image}').existsSync(),
+        isTrue,
+        reason: '${p.id}: ${pic.image}',
+      );
+    }
+  });
+
+  test('a painting written wrong is no painting, never a fault', () {
+    for (final Object? raw in [null, 3, 'x', <String, Object?>{}, {'image': 4}]) {
+      expect(StoryPicture.parse(raw), isNull, reason: '$raw');
+    }
+  });
+
   test('every glyph draws a scene of its own', () {
     for (final StoryGlyph g in StoryGlyph.values) {
       expect(fallbackArt(g).items, isNotEmpty, reason: g.name);
@@ -144,8 +164,11 @@ void main() {
         await tester.pumpWidget(_host(StoryPlayer(pill: p)));
         await _play(tester, p, (stop) async {
           expect(tester.takeException(), isNull, reason: '${p.id} @$stop');
-          expect(find.byType(StoryArtView), findsOneWidget,
-              reason: '${p.id} @$stop has no drawing');
+          // Its painting, or its drawing where there is none.
+          final int seen =
+              find.byType(StoryArtView).evaluate().length +
+              find.byType(StoryPictureView).evaluate().length;
+          expect(seen, 1, reason: '${p.id} @$stop shows nothing');
         });
       }
     });

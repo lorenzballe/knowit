@@ -1070,6 +1070,13 @@ class AppLocalizationsNl extends AppLocalizations {
   String get placeNotHere => 'Dit apparaat kan niet zeggen waar je bent.';
 
   @override
+  String get notifSettingsTitle => 'Meldingen staan uit voor Astute';
+
+  @override
+  String get notifSettingsBody =>
+      'Je telefoon vraagt het maar één keer. Sta meldingen toe in de instellingen en je vijf komen elke dag.';
+
+  @override
   String get placeSettingsTitle => 'Locatie staat uit voor Astute';
 
   @override

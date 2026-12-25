@@ -19,6 +19,7 @@ import '../theme.dart';
 import 'explore/parts.dart' show upper;
 import 'explore/story_art.dart';
 import 'explore/story_cover.dart';
+import 'explore/story_picture.dart';
 import 'subject_icon.dart';
 import 'video_card.dart' show VideoCardHero, filmClock, kFilmAspect, kTileCut;
 
@@ -68,11 +69,22 @@ class _Cover extends StatelessWidget {
     // A video card of the app's own: its first frame is the cover, with its
     // head, its question and its drawing already in it.
     final bool poster = film != null && videoCardOf(p) != null;
-    final Color ground = poster ? Color(film.ground) : p.color;
+    // A story told over a painting has it for its cover too.
+    final StoryPicture? picture = switch (p.scene) {
+      final StoryScene s when how.mode == CardPresent.story => s.picture,
+      _ => null,
+    };
+    final Color ground = poster
+        ? Color(film.ground)
+        : picture != null
+        ? kStoryGround
+        : p.color;
     final bool lightGround =
         ThemeData.estimateBrightnessForColor(ground) == Brightness.light;
     final Color ink = poster
         ? (lightGround ? const Color(0xFF10100C) : Colors.white)
+        : picture != null
+        ? kStoryInk
         : p.ink;
     final String kind =
         TodayPresent.wordIn(how.kicker, language) ??
@@ -139,7 +151,7 @@ class _Cover extends StatelessWidget {
                   box: box.biggest,
                 );
               }
-              return Column(
+              final Widget face = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Padding(
@@ -168,7 +180,9 @@ class _Cover extends StatelessWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        if (art != null)
+                        if (picture != null)
+                          const SizedBox.shrink()
+                        else if (art != null)
                           StoryArtView(
                             art: art,
                             ground: ground,
@@ -234,6 +248,19 @@ class _Cover extends StatelessWidget {
                       ),
                     ),
                   ),
+                ],
+              );
+              if (picture == null) return face;
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  StoryPictureView(
+                    picture: picture,
+                    stop: 0,
+                    still: true,
+                    height: box.maxHeight * 0.72,
+                  ),
+                  face,
                 ],
               );
             },

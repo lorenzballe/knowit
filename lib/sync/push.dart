@@ -36,17 +36,38 @@ class Push {
   /// The address to send to, once there is one.
   String? token;
 
+  /// Whether the last [ask] found the reader willing: null before it has
+  /// answered. Apart from the token, which a phone that agreed may still
+  /// fail to hand over — offline, or before Apple's servers have replied.
+  bool? allowed;
+
+  /// Whether the last [ask] could not show the system's prompt at all: the
+  /// phone puts it once, and this one had been refused before. Only its
+  /// settings can change it then.
+  bool blocked = false;
+
+  /// An answer that comes back quicker than this was given by no hand.
+  static const Duration _byHand = Duration(milliseconds: 500);
+
+  static bool _yes(NotificationSettings s) =>
+      s.authorizationStatus == AuthorizationStatus.authorized ||
+      s.authorizationStatus == AuthorizationStatus.provisional;
+
   /// Asks, once. Returns the token if the reader agreed and one came back.
   ///
   /// Never throws: a phone that will not hand over a token is a reader who
   /// gets no notifications, not an app that breaks.
   Future<String?> ask() async {
     final FirebaseMessaging? messaging = _messaging;
+    allowed = null;
+    blocked = false;
     if (messaging == null) return null;
     try {
+      final Stopwatch taken = Stopwatch()..start();
       final NotificationSettings settings = await messaging.requestPermission();
-      if (settings.authorizationStatus != AuthorizationStatus.authorized &&
-          settings.authorizationStatus != AuthorizationStatus.provisional) {
+      allowed = _yes(settings);
+      if (!allowed!) {
+        blocked = taken.elapsed < _byHand;
         return null;
       }
       return token = await messaging.getToken();
@@ -65,10 +86,7 @@ class Push {
     try {
       final NotificationSettings settings = await messaging
           .getNotificationSettings();
-      if (settings.authorizationStatus != AuthorizationStatus.authorized &&
-          settings.authorizationStatus != AuthorizationStatus.provisional) {
-        return null;
-      }
+      if (!_yes(settings)) return null;
       return token = await messaging.getToken();
     } catch (error) {
       debugPrint('Could not refresh the notification token: $error');

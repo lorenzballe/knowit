@@ -74,10 +74,12 @@ import 'state/personal_answers.dart';
 import 'widgets/news/news_story_page.dart';
 import 'store_links.dart';
 import 'widgets/reminder_ask.dart';
-import 'widgets/notif_preprompt.dart' show showNotifPrePrompt;
+import 'widgets/notif_preprompt.dart'
+    show offerNotificationSettings, showNotifPrePrompt;
 import 'widgets/profile_guide.dart' show GuideCue;
 import 'widgets/profile_tip.dart' show showProfileTip;
 import 'widgets/sign_in_sheet.dart';
+import 'widgets/ui.dart' show clockTime;
 import 'widgets/skills_sheet.dart' show SkillsSheet;
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
@@ -834,7 +836,10 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// it shows nothing and only settles that it was asked. [onAnswer] hears
   /// whether the reader said yes the moment the system says, before the
   /// reminders are armed for it.
-  Future<void> _askForPush({ValueChanged<bool>? onAnswer}) async {
+  Future<void> _askForPush({
+    ValueChanged<bool>? onAnswer,
+    bool afterSheet = false,
+  }) async {
     if (_askingForPush) return;
     _askingForPush = true;
     _pushAskedThisSession = true;
@@ -842,9 +847,41 @@ class _AstutoRootState extends State<AstutoRoot> {
     Analytics.capture('push permission asked');
     final String? token = await _push.ask();
     if (!mounted) return;
-    Analytics.capture('push permission answered', {'granted': token != null});
-    onAnswer?.call(token != null);
-    await _app.notedPushAnswer(token: token);
+    bool granted = _push.allowed ?? token != null;
+    // No answer at all: the messaging service failed before the phone was
+    // asked. The reminders are the phone's own, so it is asked directly.
+    if (_push.allowed == null && token == null && _push.canAsk) {
+      granted = await _app.askSystemToNotify();
+      if (!mounted) return;
+    }
+    Analytics.capture('push permission answered', {
+      'granted': granted,
+      'blocked': _push.blocked,
+    });
+    onAnswer?.call(granted);
+    // A notification centre slow to answer must not hold back what the
+    // reader is told.
+    final Future<void> noted = _app.notedPushAnswer(token: token);
+    // Refused before, so the phone showed nothing: said, with the way to
+    // its settings, never left as a button that does nothing.
+    if (mounted && _push.blocked) {
+      await offerNotificationSettings(context);
+    } else if (mounted && granted && afterSheet) {
+      // Allowed: said, or a phone that had said yes before would show
+      // nothing at all.
+      ScaffoldMessenger.maybeOf(context)
+        ?..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              context.l10n.nudgeOnEveryDayAt(
+                clockTime(context, _app.notifyTime),
+              ),
+            ),
+          ),
+        );
+    }
+    await noted;
     _askingForPush = false;
     _considerProfileTip();
   }
@@ -898,7 +935,10 @@ class _AstutoRootState extends State<AstutoRoot> {
     // armed for it: a screen waiting on the answer has nothing to wait for.
     final Completer<bool> granted = Completer<bool>();
     unawaited(
-      _askForPush(onAnswer: granted.complete).whenComplete(() {
+      _askForPush(
+        onAnswer: granted.complete,
+        afterSheet: from == null,
+      ).whenComplete(() {
         if (!granted.isCompleted) granted.complete(false);
       }),
     );
@@ -946,6 +986,8 @@ class _AstutoRootState extends State<AstutoRoot> {
   String? _reminderAskReason() {
     if (_stage != _Stage.shell || !_onTop || !_canOfferReminder) return null;
     if (_app.pushAsked || !_app.notificationsOn) return null;
+    // Nothing to ask of a phone that already lets the reminders through.
+    if (_app.notificationsAllowed) return null;
     // Not over the place sheet, nor in the sitting it was put in; nor over
     // the update sheet, nor in its sitting.
     if (_askingForPlace || _placeAskedThisSitting) return null;
