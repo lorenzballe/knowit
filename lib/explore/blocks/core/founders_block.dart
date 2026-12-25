@@ -36,6 +36,7 @@ import '../../../theme.dart';
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
+import '../../../widgets/web/cached_thumb.dart' show CachedThumb;
 import '../../explore_block.dart';
 import 'books_block.dart';
 import 'layout.dart';
@@ -53,7 +54,7 @@ class FounderShelf {
       books.where((b) => b.$2.cards.every((c) => seen.contains(c.id))).length;
 }
 
-/// The people of [kFounders] with a book in pills in [bank], in the row's
+/// The people of [founders] with a book in pills in [bank], in the row's
 /// order, each with those books; a book not in the bank is passed over, and
 /// so is a person with none.
 List<FounderShelf> foundersOf(List<Pill> bank, {required DateTime today}) {
@@ -61,7 +62,7 @@ List<FounderShelf> foundersOf(List<Pill> bank, {required DateTime today}) {
     for (final CardBook b in booksOf(bank, today: today)) b.id: b,
   };
   final List<FounderShelf> out = [];
-  for (final Founder f in kFounders) {
+  for (final Founder f in founders) {
     final List<(BookPick, CardBook)> theirs = [
       for (final BookPick k in f.picks)
         if (books[k.book] case final CardBook b) (k, b),
@@ -80,7 +81,7 @@ class SubjectPick {
   final List<(Founder, BookPick)> picks;
 }
 
-/// The books of [subject] (a subject's name) that the people of [kFounders]
+/// The books of [subject] (a subject's name) that the people of [founders]
 /// recommended, in the books' weekly turn, each with who recommended it:
 /// those who said something of it first, in the row's order.
 List<SubjectPick> subjectPicksOf(
@@ -221,6 +222,43 @@ class FounderMonogram extends StatelessWidget {
   );
 }
 
+/// A person's photo, filling its room: the site's where the server names
+/// one ([Founder.photoUrl]), kept on the phone once fetched; the build's
+/// otherwise, and while the site's cannot be had; [initials] where neither
+/// is there.
+class _FounderImage extends StatelessWidget {
+  const _FounderImage({
+    required this.founder,
+    required this.initials,
+    this.alignment = Alignment.center,
+    this.width,
+  });
+
+  final Founder founder;
+  final Widget initials;
+  final Alignment alignment;
+
+  /// How wide it is decoded, in pixels; null, its own size.
+  final int? width;
+
+  Widget _show(ImageProvider image, Widget Function() missing) => Image(
+    image: ResizeImage.resizeIfNeeded(width, null, image),
+    width: double.infinity,
+    height: double.infinity,
+    fit: BoxFit.cover,
+    alignment: alignment,
+    filterQuality: FilterQuality.medium,
+    errorBuilder: (_, _, _) => missing(),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    Widget own() => _show(AssetImage(founder.photoAsset), () => initials);
+    final Uri? url = founder.photoUrl;
+    return url == null ? own() : _show(CachedThumb(url), own);
+  }
+}
+
 /// A person's face, round: their photo, kept in the app
 /// ([Founder.photoAsset]), decoded no larger than it is shown; the
 /// initials of their name in its place while there is none. Left out of
@@ -261,14 +299,11 @@ class FounderFace extends StatelessWidget {
                   ),
                 ),
                 child: ClipOval(
-                  child: Image.asset(
-                    founder.photoAsset,
-                    width: size,
-                    height: size,
-                    fit: BoxFit.cover,
-                    cacheWidth: (size * MediaQuery.devicePixelRatioOf(context))
+                  child: _FounderImage(
+                    founder: founder,
+                    initials: initials,
+                    width: (size * MediaQuery.devicePixelRatioOf(context))
                         .ceil(),
-                    errorBuilder: (_, _, _) => initials,
                   ),
                 ),
               ),
@@ -501,12 +536,10 @@ class _FounderPortrait extends StatelessWidget {
         if (founder.photo == null)
           initials
         else
-          Image.asset(
-            founder.photoAsset,
-            fit: BoxFit.cover,
+          _FounderImage(
+            founder: founder,
+            initials: initials,
             alignment: const Alignment(0, -0.6),
-            filterQuality: FilterQuality.medium,
-            errorBuilder: (_, _, _) => initials,
           ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -533,7 +566,9 @@ class _FounderPortrait extends StatelessWidget {
 /// English, which is what a language without words for them says.
 extension FounderWords on AppLocalizations {
   /// What [f] built, in a few words: "Cofondatore di Microsoft".
-  String roleOf(Founder f) => founderRole(f.id.replaceAll('-', '_'), f.role);
+  String roleOf(Founder f) => f.roles.isEmpty
+      ? founderRole(f.id.replaceAll('-', '_'), f.role)
+      : f.roles[localeName.split('_').first] ?? f.role;
 
   /// Where [k] was said: "l’assemblea annuale di Berkshire Hathaway".
   String whereOf(BookPick k) {

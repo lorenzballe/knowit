@@ -19,6 +19,7 @@ remote/                     the sources, reviewed like code
   onboarding.json           the first run's question steps and pages
   games.json                the challenges' games: order, on/off, words, picks
   notifications.json        the daily nudge's words by date, lapse messages on/off
+  people.json               What founders read: people, photos, books, order (null: as built)
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -1343,3 +1344,13 @@ first format, still to be rewritten.
 The games are off Explore since 23 December 2026: the shelf's sections are
 kept in `remote/examples/explore-games.json`, to be put back in
 `remote/explore.json` as they are.
+
+## What founders read (`remote/people.json`)
+
+The people of Explore's row, their photo and the books they recommended. A
+person the build has is changed by naming their id and only what changes; a
+new one has a name, a role by language and at least one pick, with where they
+said it. `hide` leaves people out, `order` puts some first. A photo goes in
+`web/cards/people/`, free to use, with who took it, its licence and its page;
+**a new picture takes a new file name**, as phones keep the old one by name.
+Copy `remote/examples/people-changes.json`.
