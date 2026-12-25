@@ -87,7 +87,9 @@ void main() {
     final Set<String> read = {
       for (int i = 0; i < first.length; i += 3) first[i],
     };
-    final _ReaderHost other = _ReaderHost(await readyApp(), read: read);
+    final app = await readyApp();
+    app.seenIds = {...read};
+    final _ReaderHost other = _ReaderHost(app, read: read);
     final List<Pill> theirs = _laid(tester, other, 120);
     expect(theirs.where((p) => read.contains(p.id)), isEmpty);
     final Set<String> mine = {

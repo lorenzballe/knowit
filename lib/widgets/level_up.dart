@@ -1,5 +1,5 @@
 /// A level of the Astute score reached (lib/data/levels.dart), told once, on
-/// a screen of its own, black, whatever the app's theme: the level's name in
+/// a screen of its own, black by night and paper by day: the level's name in
 /// the app's display face, the score counting up to where it now stands, and
 /// one line on what got the reader there. A light comes up behind the name
 /// and passes once across it, and the phone gives one firm tap as it lands.
@@ -27,6 +27,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' show DateFormat;
 
 import '../data/levels.dart';
+import '../data/topics.dart' show legibleOn;
 import '../data/pills_repository.dart' show dateKey;
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
@@ -141,8 +142,6 @@ String _caps(BuildContext context, String text) =>
     : text.toUpperCase();
 
 /// The theme the screen is drawn in, whatever the app's: it is always night.
-final ThemeData _night = buildAstutoTheme(Brightness.dark);
-
 /// The screen.
 class LevelUpScreen extends StatefulWidget {
   const LevelUpScreen({super.key, required this.moment});
@@ -263,18 +262,17 @@ class _LevelUpScreenState extends State<LevelUpScreen>
   }
 
   @override
-  Widget build(BuildContext context) => Theme(
-    data: _night,
-    child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
-      child: Builder(builder: _page),
-    ),
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+    value: context.p.isDark
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark,
+    child: _page(context),
   );
 
   Widget _page(BuildContext context) {
     return Scaffold(
       key: const ValueKey('level-up'),
-      backgroundColor: Colors.black,
+      backgroundColor: context.p.surface,
       body: AnimatedBuilder(
         animation: _take,
         builder: (context, _) {
@@ -342,6 +340,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
     final Palette p = context.p;
     final l = context.l10n;
     final LevelMoment m = widget.moment;
+    final Color ring = LevelSun.rings[(m.level - 1).clamp(0, 5)];
     final String name = l.scoreLevel(kScoreLevels[m.level].id);
     final double nameIn = _Beat.nameIn.transform(t);
     final int counted = (m.from + (m.score - m.from) * _Beat.count.transform(t))
@@ -366,6 +365,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
               scale: .86 + .14 * _Beat.light.transform(t),
               child: LevelSun(
                 reached: m.level,
+                ground: p.surface,
                 newest: Curves.easeOutBack.transform(_Beat.step.transform(t)),
                 light: _Beat.wave.transform(t),
                 child: Column(
@@ -409,7 +409,7 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                 size: 12.5,
                 weight: FontWeight.w700,
                 spacing: 2.6,
-                color: LevelSun.rings[(m.level - 1).clamp(0, 5)],
+                color: legibleOn(ring, p.surface, min: 4.5),
               ),
             ),
           ),
@@ -422,8 +422,13 @@ class _LevelUpScreenState extends State<LevelUpScreen>
                 fit: BoxFit.scaleDown,
                 child: ShaderMask(
                   blendMode: BlendMode.srcIn,
-                  shaderCallback: (Rect r) =>
-                      _lit(r, _Beat.sweep.transform(t), p.ink),
+                  shaderCallback: (Rect r) => _lit(
+                    r,
+                    _Beat.sweep.transform(t),
+                    p.ink,
+                    // White on black; by day the ring's own light.
+                    p.isDark ? Colors.white : ring,
+                  ),
                   child: Padding(
                     // Room for the tail of a g: the light cuts at its box.
                     padding: const EdgeInsets.only(bottom: 12),
@@ -454,13 +459,13 @@ class _LevelUpScreenState extends State<LevelUpScreen>
 /// The name as the light has reached it, [s] of the way across: lit behind
 /// the light, brightest under it, unlit ahead of it. Lit all through once it
 /// has passed.
-Shader _lit(Rect rect, double s, Color ink) {
+Shader _lit(Rect rect, double s, Color ink, Color light) {
   const double half = 0.22;
   final double at = -half + (1 + 2 * half) * s;
   double c(double v) => v.clamp(0.0, 1.0);
   final Color unlit = ink.withValues(alpha: 0.16);
   return LinearGradient(
-    colors: [ink, ink, Colors.white, unlit, unlit],
+    colors: [ink, ink, light, unlit, unlit],
     stops: [0, c(at - half), c(at), c(at + half), 1],
   ).createShader(rect);
 }

@@ -121,7 +121,9 @@ class AreaScreen extends StatelessWidget {
             child: _Washed(
               hue: hue,
               child: ListView(
-                padding: const EdgeInsets.only(bottom: 130),
+                padding: EdgeInsets.only(
+                  bottom: MediaQuery.paddingOf(context).bottom + 10 + 56 + 12,
+                ),
                 children: [
                   Padding(
                     padding: EdgeInsets.fromLTRB(20, top + 8 + 44 + 18, 20, 0),

@@ -66,6 +66,34 @@ void main() {
     });
   });
 
+  group('a card read keeps its place', () {
+    test('until the page is pulled: not when read, nor when the app is '
+        'opened again', () async {
+      final AppState app = await readyApp();
+      final DateTime monday = DateTime(2026, 10, 19, 9);
+      final ExploreSection few = _section({
+        'query': {'unread': true, 'limit': 12},
+      });
+      final ExploreShelves shelves = shelvesFor(app, on: monday);
+      final List<String> dealt = _ids(shelves.cardsFor(few));
+      await app.markReadElsewhere(dealt.first);
+      shelves.begin();
+      expect(_ids(shelves.cardsFor(few)), dealt);
+      // The app closed and opened: other shelves, the same page.
+      final ExploreShelves again = shelvesFor(app, on: monday);
+      expect(_ids(again.cardsFor(few)), dealt);
+      again.nextRound();
+      again.begin();
+      expect(_ids(again.cardsFor(few)), isNot(contains(dealt.first)));
+      // Tomorrow deals it out too.
+      final ExploreShelves next = shelvesFor(
+        app,
+        on: monday.add(const Duration(days: 1)),
+      );
+      expect(_ids(next.cardsFor(few)), isNot(contains(dealt.first)));
+    });
+  });
+
   group('for you, picked on the phone', () {
     test('nothing until there is a taste to lean on', () async {
       final AppState app = await readyApp();

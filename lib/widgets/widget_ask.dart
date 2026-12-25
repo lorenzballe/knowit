@@ -11,6 +11,8 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../utils/home_widget.dart';
+import '../remote/knobs.dart';
+import 'give_column.dart';
 import 'scaled_text.dart';
 import 'subject_icon.dart';
 import 'sheet_actions.dart';
@@ -88,6 +90,15 @@ class WidgetAsk extends StatelessWidget {
     this.streak = 2,
   });
 
+  /// How tall the phone is drawn at most, in points (`widgetAsk.phone`); on
+  /// a screen without the room it gives way, so the sheet stands whole.
+  static const RemoteNumber kPhone = RemoteNumber(
+    'widgetAsk.phone',
+    fallback: 328,
+    min: 160,
+    max: 420,
+  );
+
   /// The reader's days in a row, as the streak's widget will say them.
   final int streak;
 
@@ -115,21 +126,24 @@ class WidgetAsk extends StatelessWidget {
             l.widgetAskStepAndroidAdd,
             l.widgetAskStepAndroidPick,
           ];
+    // Under the clock, never behind it.
+    final Size screen = MediaQuery.sizeOf(context);
+    final double foot = MediaQuery.viewPaddingOf(context).bottom + 10;
+    final double top = MediaQueryData.fromView(View.of(context)).padding.top;
+    final double room = screen.height - top - 10 - 14 - foot;
     return Container(
       key: const ValueKey('widget-ask'),
       decoration: BoxDecoration(
         color: p.surface,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 18,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      clipBehavior: Clip.antiAlias,
+      padding: EdgeInsets.fromLTRB(22, 14, 22, foot),
+      child: GiveColumn(
+        height: room,
+        least: math.min(116, kPhone.value.toDouble()),
+        most: kPhone.value.toDouble(),
+        above: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Center(
@@ -142,7 +156,7 @@ class WidgetAsk extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
             Text(
               l.widgetAskTitle,
               style: AppText.display(
@@ -159,7 +173,12 @@ class WidgetAsk extends StatelessWidget {
               style: AppText.body(size: 15, height: 1.4, color: p.inkMuted),
             ),
             const SizedBox(height: 18),
-            _WidgetPreview(card: card, streak: streak),
+          ],
+        ),
+        picture: _WidgetPreview(card: card, streak: streak),
+        below: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
             const SizedBox(height: 8),
             if (!canPin) ...[
               for (int i = 0; i < steps.length; i++) ...[
@@ -290,53 +309,63 @@ class _WidgetPreview extends StatelessWidget {
     final Palette p = context.p;
     final Color glow = _colours(card).$1;
     return ExcludeSemantics(
-      child: SizedBox(
+      child: LayoutBuilder(
         key: const ValueKey('widget-ask-preview'),
-        height: _shown,
-        width: double.infinity,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          clipBehavior: Clip.none,
-          children: [
-            Positioned(
-              left: -22,
-              right: -22,
-              top: -56,
-              bottom: -56,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: RadialGradient(
-                    radius: 0.54,
-                    colors: [
-                      glow.withValues(alpha: p.isDark ? 0.34 : 0.42),
-                      glow.withValues(alpha: 0),
-                    ],
+        builder: (context, box) {
+          // The phone is drawn whole and then made as small as the room it
+          // is given asks; under two thirds it is cut lower instead.
+          final double shown = box.maxHeight;
+          final double k = (shown / _shown).clamp(0.66, 1.2);
+          return Stack(
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: -22,
+                right: -22,
+                top: -56,
+                bottom: -56,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      radius: 0.54,
+                      colors: [
+                        glow.withValues(alpha: p.isDark ? 0.34 : 0.42),
+                        glow.withValues(alpha: 0),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            ShaderMask(
-              blendMode: BlendMode.dstIn,
-              shaderCallback: (r) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: [0.9, 1],
-                colors: [Colors.white, Color(0x00FFFFFF)],
-              ).createShader(r),
-              child: ClipRect(
-                child: SizedBox(
-                  width: _phone,
-                  height: _shown,
-                  child: OverflowBox(
-                    alignment: Alignment.topCenter,
-                    maxHeight: 600,
-                    child: _phoneOf(context, glow),
+              ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0.9, 1],
+                  colors: [Colors.white, Color(0x00FFFFFF)],
+                ).createShader(r),
+                child: ClipRect(
+                  child: SizedBox(
+                    width: _phone * k,
+                    height: shown,
+                    child: OverflowBox(
+                      alignment: Alignment.topCenter,
+                      minWidth: _phone,
+                      maxWidth: _phone,
+                      maxHeight: 600,
+                      child: Transform.scale(
+                        scale: k,
+                        alignment: Alignment.topCenter,
+                        child: _phoneOf(context, glow),
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
-        ),
+            ],
+          );
+        },
       ),
     );
   }

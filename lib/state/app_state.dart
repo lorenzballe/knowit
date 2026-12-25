@@ -173,6 +173,7 @@ class AppState extends ChangeNotifier {
   static const _kName = 'knowit.name';
   static const _kPlus = 'knowit.plus';
   static const _kSeenIds = 'knowit.seenIds';
+  static const _kExploreDeal = 'knowit.exploreDeal';
   static const _kRevealedIds = 'knowit.revealedIds';
   static const _kDeckIds = 'knowit.todayDeckIds';
 
@@ -4395,6 +4396,25 @@ class AppState extends ChangeNotifier {
     _ => ThemeMode.dark,
   };
 
+  /// The day Explore was last dealt on, how many times it was pulled since,
+  /// and the cards read by then: what the page is held to until it is dealt
+  /// again (ExploreShelves). Null before the first deal.
+  ({String day, int round, Set<String> read})? get exploreDeal {
+    if (!ready) return null;
+    final List<String>? kept = _prefs.getStringList(_kExploreDeal);
+    if (kept == null || kept.length < 2) return null;
+    return (
+      day: kept[0],
+      round: int.tryParse(kept[1]) ?? 0,
+      read: kept.skip(2).toSet(),
+    );
+  }
+
+  void keepExploreDeal(String day, int round, Set<String> read) {
+    if (!ready) return;
+    unawaited(_prefs.setStringList(_kExploreDeal, [day, '$round', ...read]));
+  }
+
   Future<void> setThemeMode(ThemeMode mode) async {
     themeMode = mode;
     await _prefs.setString(_kTheme, mode.name);
@@ -5599,6 +5619,7 @@ class AppState extends ChangeNotifier {
     themeMode = ThemeMode.dark;
     MusicSound.load(_prefs);
     seenIds = {};
+    unawaited(_prefs.remove(_kExploreDeal));
     revealedIds = {};
     summaries.forget();
     sharpen.forget();

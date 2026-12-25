@@ -32,25 +32,97 @@ class LessonSource {
   final String? url;
 }
 
-/// The question a lesson asks half way.
+/// Something that stands between a lesson's paragraphs
+/// (lib/courses/lesson_stops.dart draws them).
 @immutable
-class LessonAsk {
+sealed class LessonStop {
+  const LessonStop(this.after);
+
+  /// How many paragraphs stand before it.
+  final int after;
+}
+
+/// A question, two to four answers and why.
+class LessonAsk extends LessonStop {
   const LessonAsk({
-    required this.after,
+    required int after,
     required this.question,
     required this.options,
     required this.answer,
     required this.why,
-  });
+  }) : super(after);
 
-  /// How many paragraphs stand before it.
-  final int after;
   final String question;
   final List<String> options;
 
   /// The right one, from 0.
   final int answer;
   final String why;
+}
+
+/// A whole number to guess on a line from [min] to [max].
+class LessonGuess extends LessonStop {
+  const LessonGuess({
+    required int after,
+    required this.question,
+    required this.min,
+    required this.max,
+    required this.step,
+    required this.answer,
+    required this.unit,
+    required this.why,
+  }) : super(after);
+
+  final String question;
+  final int min, max, step, answer;
+
+  /// How the number is written, `{n}` standing for it: `€{n}`, `{n}%`.
+  final String unit;
+  final String why;
+}
+
+/// A drawing or a picture, with a line under it where it needs one.
+class LessonDrawing extends LessonStop {
+  const LessonDrawing({
+    required int after,
+    required this.art,
+    required this.shape,
+    this.line,
+  }) : super(after);
+
+  /// As [Lesson.art].
+  final String art;
+
+  /// Its width to its height.
+  final double shape;
+  final String? line;
+}
+
+/// A figure as large as the page, and what it is.
+class LessonFigure extends LessonStop {
+  const LessonFigure({
+    required int after,
+    required this.big,
+    required this.line,
+  }) : super(after);
+
+  final String big, line;
+}
+
+/// Somebody's own words.
+class LessonQuote extends LessonStop {
+  const LessonQuote({required int after, required this.text, this.by})
+    : super(after);
+
+  final String text;
+  final String? by;
+}
+
+/// A card of the app, by its id.
+class LessonCard extends LessonStop {
+  const LessonCard({required int after, required this.card}) : super(after);
+
+  final String card;
 }
 
 /// One lesson.
@@ -65,6 +137,7 @@ class Lesson {
     this.sources = const [],
     this.heads = const {},
     this.ask,
+    this.stops = const [],
     this.rule,
     this.art,
   });
@@ -81,10 +154,15 @@ class Lesson {
   final Map<int, String> heads;
   final LessonAsk? ask;
 
+  /// Everything between its paragraphs, [ask] first, each after as many as
+  /// it says.
+  final List<LessonStop> stops;
+
   /// What it leaves, in a line.
   final String? rule;
 
-  /// Its scene, an SVG.
+  /// Its scene: an SVG as text, or the path of a picture published with the
+  /// cards.
   final String? art;
 
   /// Everything the voice reads.
@@ -110,6 +188,8 @@ class Course {
     required this.parts,
     this.themes = const [],
     this.end,
+    this.cover,
+    this.colour,
   });
 
   final String id;
@@ -125,9 +205,15 @@ class Course {
   /// What the reader can do once it is read.
   final String? end;
 
+  /// The drawing on its cover, as [Lesson.art]; null, its subject's mark.
+  final String? cover;
+
+  /// Its own colour; null, its subject's.
+  final Color? colour;
+
   List<Lesson> get lessons => [for (final p in parts) ...p.lessons];
   int get minutes => lessons.fold(0, (s, l) => s + l.minutes);
-  Color get color => subject.color;
+  Color get color => colour ?? subject.color;
 }
 
 /// Every course, subject by subject, in the subjects' own order: the

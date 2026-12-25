@@ -56,6 +56,30 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(len(subjects), 20)
         self.assertEqual(subjects[0], "economics")
 
+    def test_what_stands_between_the_paragraphs(self):
+        good = [
+            {"kind": "ask", "after": 0, "q": "Which?", "options": ["A", "B"], "answer": 1, "why": "B."},
+            {"kind": "guess", "after": 1, "q": "How much?", "min": 0, "max": 100, "step": 5, "answer": 45, "unit": "{n}%", "why": "So."},
+            {"kind": "art", "after": 1, "art": '<svg viewBox="0 0 1 1"></svg>', "shape": 1.5, "line": "A coin."},
+            {"kind": "figure", "after": 2, "big": "45%", "line": "of them."},
+            {"kind": "quote", "after": 2, "text": "Money talks.", "by": "Somebody"},
+            {"kind": "card", "after": 2, "card": "maths-logarithms-7"},
+        ]
+        doc = course(cover='<svg viewBox="0 0 1 1"></svg>', color="#3A0CA3")
+        doc["parts"][0]["lessons"][0]["stops"] = good
+        self.assertEqual(problems(doc), [])
+        self.assertEqual(bundle.published(doc)["parts"][0]["lessons"][0]["stops"], good)
+        for i, wrong in [
+            (0, {"answer": 2}), (0, {"after": 3}), (0, {"colour": "red"}), (0, {"kind": "poll"}),
+            (1, {"answer": 101}), (1, {"answer": 44}), (1, {"unit": "%"}),
+            (2, {"art": "courses/not-there.webp"}), (2, {"shape": 9}),
+            (3, {"line": " "}), (5, {"card": "no-such-card"}),
+        ]:
+            with self.subTest(wrong=wrong):
+                bad = copy.deepcopy(doc)
+                bad["parts"][0]["lessons"][0]["stops"][i].update(wrong)
+                self.assertNotEqual(problems(bad), [])
+
     def test_what_is_wrong_is_named(self):
         cases = {
             "subject": course(subject="astrology"),

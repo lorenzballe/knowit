@@ -287,6 +287,10 @@ The knobs this build reads:
 | `courses.free` | number | 1 | 0 to 20 | how many courses a reader on the free plan reads whole, the first ones they begin | `kCoursesFree` (lib/courses/lesson_page.dart) |
 | `courses.taste` | number | 1 | 0 to 20 | how many lessons of every other course are open on the free plan | `kCoursesTaste` (lib/courses/lesson_page.dart) |
 | `courses.scene` | number | 430 | 240 to 560 | how tall the scene at the top of a lesson is, status bar included, in points | `kLessonScene` (lib/courses/lesson_page.dart) |
+| `courses.title` | number | 40 | 28 to 52 | the size of a lesson's name at its head, in points | `kLessonTitle` (lib/courses/lesson_page.dart) |
+| `courses.heading` | number | 27 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
+| `courses.rule` | number | 35 | 24 to 48 | the size of the line a lesson leaves, in points | `kLessonRule` (lib/courses/lesson_page.dart) |
+| `courses.row` | number | 104 | 72 to 140 | how wide a lesson's scene is in its course's contents, in points | `kLessonRow` (lib/courses/lesson_page.dart) |
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
 | `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
@@ -345,6 +349,7 @@ The knobs this build reads:
 | `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
 | `journey.subjects` | number | 3 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |
 | `cards.titleGap` | number | 14 | 0 to 40 | the air between the subject's name and the question on a card's front, in points | `PillCard.kTitleGap` (lib/widgets/pill_card.dart) |
+| `widgetAsk.phone` | number | 328 | 160 to 420 | how tall the phone is drawn at most on the sheet that offers the widget, in points; where there is no room it gives way so the sheet never scrolls | `WidgetAsk.kPhone` (lib/widgets/widget_ask.dart) |
 | `journey.sun` | number | 286 | 180 to 350 | how wide the sun of the level stands at the head of Your journey, in points | `ScoreSun.kSize` (lib/widgets/training.dart) |
 | `journey.skills` | number | 3 | 1 to 12 | how many skills stand under it at least: the reader's own, then the ones they score highest in; the rest behind See all | `TrainingChapter.kSkills` (lib/widgets/training.dart) |
 | `skills.blindAnswers` | number | 4 | 2 to 20 | the answers a move needs before it can be called the blind spot | `SkillScreen.kBlindAnswers` (lib/screens/skills_hub_screen.dart) |

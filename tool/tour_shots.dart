@@ -82,6 +82,7 @@ import 'package:astuto/widgets/web/page_messages.dart';
 import 'package:astuto/widgets/web/web_surface.dart';
 
 import '../test/explore/core_harness.dart' show loadFonts;
+import 'near_miss.dart';
 
 /// Where the pictures go: a folder per area under it.
 const String _dirGiven = String.fromEnvironment('TOUR_DIR');
@@ -251,6 +252,7 @@ class _Roll {
       find.byType(MaterialApp).first,
       matchesGoldenFile('$_dir/$area/$name.png'),
     );
+    noteNearMiss(File('$_dir/near.txt'), '$area/$name');
     _writeText(tester, area, name);
     _lastShot = '$area/$name';
     _captions['$name.png'] = {

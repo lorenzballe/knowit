@@ -50,6 +50,19 @@
       {
        "title": "William Poundstone, Priceless: The Myth of Fair Value (2010)"
       }
+     ],
+     "stops": [
+      {
+       "kind": "guess",
+       "after": 1,
+       "q": "People watch a wheel stop at 65, then guess what share of the UN is African countries. What do they say, on average?",
+       "min": 0,
+       "max": 100,
+       "step": 5,
+       "answer": 45,
+       "unit": "{n}%",
+       "why": "Others watched the wheel stop at 10. They said 25%."
+      }
      ]
     },
     {

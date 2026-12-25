@@ -64,14 +64,30 @@ PLACEHOLDER = re.compile(
     re.IGNORECASE,
 )
 
-COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end"}
+COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "color"}
 PART_KEYS = {"title", "lessons"}
-LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art"}
+LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art", "stops"}
 ASK_KEYS = {"after", "q", "options", "answer", "why"}
 
 #: The largest a lesson's scene may be, in characters of SVG.
 MOST_ART = 20000
 SOURCE_KEYS = {"title", "url"}
+
+#: What can stand between a lesson's paragraphs (lib/courses/lesson_stops.dart):
+#: what each kind must have, and what it may.
+STOPS = {
+    "ask": ({"q", "options", "answer", "why"}, set()),
+    "guess": ({"q", "min", "max", "answer", "why"}, {"step", "unit"}),
+    "art": ({"art"}, {"shape", "line"}),
+    "figure": ({"big", "line"}, set()),
+    "quote": ({"text"}, {"by"}),
+    "card": ({"card"}, set()),
+}
+#: Where a picture named by its path is published (web/cards/courses/).
+PICTURES = ROOT / "web" / "cards"
+PICTURE = re.compile(r"^courses/[a-z0-9-]+\.webp$")
+MOST_PICTURE = 400_000
+CARDS = ROOT / "tool" / "cards" / "bank"
 
 
 def subjects() -> list[str]:
@@ -128,6 +144,10 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
         bad("draft: true or false")
     if "end" in doc and not _text(doc["end"]):
         bad("end: what the reader can do now, in a line")
+    if "cover" in doc:
+        out.extend(f"{name}: {m}" for m in check_art(doc["cover"], "cover"))
+    if "color" in doc and not (isinstance(doc["color"], str) and re.match(r"^#[0-9A-Fa-f]{6}$", doc["color"])):
+        bad("color: like #3A0CA3")
     parts = doc.get("parts")
     if not isinstance(parts, list) or not parts:
         bad("parts: at least one part")
@@ -204,28 +224,101 @@ def check_page(lesson: dict, paras: int) -> list[str]:
         out.append("heads: each is over a paragraph there is, and not over the first")
     if "rule" in lesson and not _text(lesson["rule"]):
         out.append("rule: a line")
-    ask = lesson.get("ask")
-    if ask is not None:
+    if (ask := lesson.get("ask")) is not None:
         if not isinstance(ask, dict) or set(ask) != ASK_KEYS:
             out.append(f"ask: an object with {', '.join(sorted(ASK_KEYS))}")
         else:
-            options = ask["options"]
-            if not isinstance(options, list) or not 2 <= len(options) <= 4 or not all(_text(o) for o in options):
-                out.append("ask: two to four options")
-            elif not isinstance(ask["answer"], int) or not 0 <= ask["answer"] < len(options):
-                out.append("ask: answer is the right option's place, from 0")
+            out.extend(check_ask(ask, "ask"))
             if not isinstance(ask["after"], int) or not 1 <= ask["after"] <= paras:
                 out.append("ask: after is how many paragraphs stand before it")
-            if not _text(ask["q"]) or not _text(ask["why"]):
-                out.append("ask: q and why are lines of text")
-    art = lesson.get("art")
-    if art is not None:
-        if not isinstance(art, str) or not art.startswith("<svg ") or not art.endswith("</svg>"):
-            out.append("art: an SVG, as text")
-        elif len(art) > MOST_ART:
-            out.append(f"art: {len(art)} characters, more than {MOST_ART}")
-        elif re.search(r"<script|<image|<foreignObject|href|url\(|'{3}", art):
-            out.append("art: plain shapes only")
+    if "art" in lesson:
+        out.extend(check_art(lesson["art"], "art"))
+    stops = lesson.get("stops", [])
+    if not isinstance(stops, list):
+        return out + ["stops: a list"]
+    for si, stop in enumerate(stops, 1):
+        out.extend(check_stop(stop, f"stop {si}", paras))
+    return out
+
+
+def check_ask(ask: dict, where: str) -> list[str]:
+    out: list[str] = []
+    options = ask["options"]
+    if not isinstance(options, list) or not 2 <= len(options) <= 4 or not all(_text(o) for o in options):
+        out.append(f"{where}: two to four options")
+    elif not _whole(ask["answer"]) or not 0 <= ask["answer"] < len(options):
+        out.append(f"{where}: answer is the right option's place, from 0")
+    if not _text(ask["q"]) or not _text(ask["why"]):
+        out.append(f"{where}: q and why are lines of text")
+    return out
+
+
+def _whole(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def check_art(art: object, where: str) -> list[str]:
+    """A drawing: an SVG as text, or the path of a picture published with
+    the cards."""
+    if isinstance(art, str) and PICTURE.match(art):
+        path = PICTURES / art
+        if not path.exists():
+            return [f"{where}: web/cards/{art} is not there"]
+        if path.stat().st_size > MOST_PICTURE:
+            return [f"{where}: web/cards/{art} is larger than {MOST_PICTURE} bytes"]
+        return []
+    if not isinstance(art, str) or not art.startswith("<svg ") or not art.endswith("</svg>"):
+        return [f"{where}: an SVG, as text, or a picture, courses/<name>.webp"]
+    if len(art) > MOST_ART:
+        return [f"{where}: {len(art)} characters, more than {MOST_ART}"]
+    if re.search(r"<script|<image|<foreignObject|href|url\(|'{3}", art):
+        return [f"{where}: plain shapes only"]
+    return []
+
+
+def check_stop(stop: object, where: str, paras: int) -> list[str]:
+    if not isinstance(stop, dict) or stop.get("kind") not in STOPS:
+        return [f"{where}: an object whose kind is one of {', '.join(STOPS)}"]
+    kind = stop["kind"]
+    must, may = STOPS[kind]
+    given = set(stop) - {"kind", "after"}
+    if must - given or given - must - may:
+        return [f"{where} ({kind}): it has {', '.join(sorted(must))}" + (f", and may have {', '.join(sorted(may))}" if may else "")]
+    out: list[str] = []
+    if not _whole(stop.get("after")) or not 0 <= stop["after"] <= paras:
+        out.append(f"{where}: after is how many paragraphs stand before it, from 0 to {paras}")
+    if kind == "ask":
+        out.extend(check_ask(stop, where))
+    elif kind == "guess":
+        if not _text(stop["q"]) or not _text(stop["why"]):
+            out.append(f"{where}: q and why are lines of text")
+        numbers = [stop["min"], stop["answer"], stop["max"], stop.get("step", 1)]
+        if not all(_whole(n) for n in numbers):
+            out.append(f"{where}: min, max, answer and step are whole numbers")
+        elif not (stop["min"] < stop["max"] and stop["min"] <= stop["answer"] <= stop["max"] and numbers[3] >= 1):
+            out.append(f"{where}: the answer is between min and max")
+        elif (stop["answer"] - stop["min"]) % numbers[3]:
+            out.append(f"{where}: a step that lands on the answer")
+        if "unit" in stop and (not _text(stop["unit"]) or "{n}" not in stop["unit"]):
+            out.append(f"{where}: unit says where the number goes, like €{{n}}")
+    elif kind == "art":
+        out.extend(check_art(stop["art"], where))
+        shape = stop.get("shape", 1)
+        if not isinstance(shape, (int, float)) or isinstance(shape, bool) or not 0.4 <= shape <= 4:
+            out.append(f"{where}: shape is its width to its height, from 0.4 to 4")
+        if "line" in stop and not _text(stop["line"]):
+            out.append(f"{where}: line")
+    elif kind == "card":
+        card = stop["card"]
+        found = list(CARDS.glob(f"*/{card}.json")) if isinstance(card, str) and re.match(r"^[a-z0-9_-]+$", card) else []
+        if not found:
+            out.append(f"{where}: there is no card {card!r}")
+        elif json.loads(found[0].read_text(encoding="utf-8")).get("disabled"):
+            out.append(f"{where}: card {card!r} is retired")
+    else:
+        for key in sorted(given):
+            if not _text(stop[key]):
+                out.append(f"{where}: {key} is a line of text")
     return out
 
 
@@ -266,7 +359,7 @@ def published(c: dict) -> dict:
         "subject": c["subject"],
         "title": c["title"],
         "line": c["line"],
-        **({"end": c["end"]} if "end" in c else {}),
+        **{k: c[k] for k in ("end", "cover", "color") if k in c},
         "themes": list(c.get("themes", [])),
         "parts": [
             {
@@ -281,7 +374,7 @@ def published(c: dict) -> dict:
                         "sources": [
                             {k: s[k] for k in ("title", "url") if k in s} for s in l["sources"]
                         ],
-                        **{k: l[k] for k in ("heads", "ask", "rule", "art") if k in l},
+                        **{k: l[k] for k in ("heads", "ask", "rule", "art", "stops") if k in l},
                     }
                     for l in p["lessons"]
                 ],

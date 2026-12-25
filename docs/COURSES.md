@@ -77,6 +77,8 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
    | `end` | optional: what the reader can do once it is read, large on the last page |
+   | `cover` | optional: the drawing on its cover and its page's head, as `art`; without it, the subject's mark |
+   | `color` | optional: its own colour, `"#3A0CA3"`; without it, the subject's |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
    | `draft` | optional: `true` keeps the course out of the published document while it is written and reviewed |
    | `parts[].title` | the part's name; each part has at least one lesson |
@@ -87,8 +89,24 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `lessons[].heads` | optional headings, by the paragraph each stands over, from 0: `{"2": "Why it works"}`; not read aloud |
    | `lessons[].ask` | optional question half way: `{"after": 4, "q": …, "options": [2 to 4], "answer": 1 (from 0), "why": …}` |
    | `lessons[].rule` | optional: the one line the lesson leaves, large at its foot and on the last page |
-   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, plain shapes, no gradients or links); the object stands between 100 and 340 from the top |
+   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, plain shapes, no gradients or links); the object stands between 100 and 340 from the top. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
+   | `lessons[].stops` | optional: everything else that stands between the paragraphs, as many as wanted, see below |
    | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }` (`url` optional); shown at the end of the lesson |
+
+   **Between the paragraphs** (`stops`): a list, each with `after` (how many
+   paragraphs stand before it, from 0) and a `kind`. None is read aloud.
+
+   | `kind` | What it is | Fields |
+   |---|---|---|
+   | `ask` | a question, judged at once | `q`, `options` (2 to 4), `answer` (from 0), `why` |
+   | `guess` | a number to guess on a line | `q`, `min`, `max`, `answer`, `why`; may have `step` (1) and `unit` (`"€{n}"`, `"{n}%"`) |
+   | `art` | a drawing or a picture | `art` (as the lesson's); may have `shape` (width to height, 1) and `line` under it |
+   | `figure` | a number as large as the page | `big`, `line` |
+   | `quote` | somebody's own words | `text`; may have `by` |
+   | `card` | a card of the app, opened over the lesson | `card`, its id |
+
+   A check halfway or at the end is a lesson with one paragraph and several
+   `ask`. A build older than a kind passes over it.
 
    Stand-in words (`sample lesson`, `placeholder`, `lorem ipsum`, `TODO`…)
    are refused: only real lessons are published.

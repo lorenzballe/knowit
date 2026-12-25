@@ -7,7 +7,6 @@ library;
 import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../analytics.dart';
 import '../data/topics.dart';
@@ -22,6 +21,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'course_progress.dart';
 import 'courses.dart';
+import 'lesson_stops.dart';
 import 'voice.dart';
 
 /// How many courses a reader on the free plan reads whole, the first ones
@@ -57,6 +57,34 @@ const RemoteNumber kLessonText = RemoteNumber(
   fallback: 19,
   min: 16,
   max: 24,
+);
+
+/// The size of a lesson's name at its head (`courses.title`), of the names
+/// of its parts (`courses.heading`), of the line it leaves (`courses.rule`),
+/// and how wide its scene is in the course's contents (`courses.row`).
+const RemoteNumber kLessonTitle = RemoteNumber(
+  'courses.title',
+  fallback: 40,
+  min: 28,
+  max: 52,
+);
+const RemoteNumber kLessonHeading = RemoteNumber(
+  'courses.heading',
+  fallback: 27,
+  min: 20,
+  max: 36,
+);
+const RemoteNumber kLessonRule = RemoteNumber(
+  'courses.rule',
+  fallback: 35,
+  min: 24,
+  max: 48,
+);
+const RemoteNumber kLessonRow = RemoteNumber(
+  'courses.row',
+  fallback: 104,
+  min: 72,
+  max: 140,
 );
 
 /// Who is reading, for the courses' pages, which are opened from places that
@@ -111,8 +139,9 @@ void openLesson(
 }
 
 /// The ink that reads on [course]'s colour.
-Color courseInk(Course course) =>
-    kTopics[course.subject.key]?.ink ?? Colors.black;
+Color courseInk(Course course) => course.colour != null
+    ? inkOn(course.color)
+    : kTopics[course.subject.key]?.ink ?? Colors.black;
 
 /// A lesson's scene, filling the room it is given; its course's colour
 /// where it has none, or one that cannot be drawn.
@@ -139,15 +168,7 @@ class LessonArt extends StatelessWidget {
     final String? art = lesson.art;
     if (art == null) return plain;
     return ExcludeSemantics(
-      child: SvgPicture.string(
-        art,
-        fit: BoxFit.cover,
-        alignment: alignment,
-        width: double.infinity,
-        height: double.infinity,
-        placeholderBuilder: (_) => plain,
-        errorBuilder: (_, _, _) => plain,
-      ),
+      child: CourseArt(art, plain: plain, alignment: alignment),
     );
   }
 }
@@ -187,8 +208,8 @@ class LessonRow extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(20),
                 child: SizedBox(
-                  width: 104,
-                  height: 104,
+                  width: kLessonRow.value.toDouble(),
+                  height: kLessonRow.value.toDouble(),
                   child: LessonArt(course: course, lesson: lesson),
                 ),
               ),
@@ -306,6 +327,23 @@ class _ReadingPageState extends State<ReadingPage> {
     }
   }
 
+  /// What stands after [n] of its paragraphs; whatever is said to stand
+  /// further on than there are, after the last.
+  List<Widget> _stops(int n) => [
+    for (final (int at, LessonStop s) in lesson.stops.indexed)
+      if (s.after == n || (n == lesson.paragraphs.length && s.after > n)) ...[
+        const SizedBox(height: 14),
+        StopView(
+          key: ValueKey('${lesson.id}-stop-$at'),
+          course: course,
+          lesson: lesson,
+          stop: s,
+          at: at,
+        ),
+        const SizedBox(height: 32),
+      ],
+  ];
+
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
@@ -321,7 +359,6 @@ class _ReadingPageState extends State<ReadingPage> {
       height: 1.58,
       color: p.ink.withValues(alpha: 0.86),
     );
-    final LessonAsk? ask = lesson.ask;
     return ScreenView(
       name: 'lesson',
       child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -374,7 +411,7 @@ class _ReadingPageState extends State<ReadingPage> {
                           child: Text(
                             lesson.title,
                             style: AppText.display(
-                              size: 40,
+                              size: kLessonTitle.value.toDouble(),
                               weight: FontWeight.w600,
                               height: 1.04,
                               spacing: -1.3,
@@ -383,6 +420,7 @@ class _ReadingPageState extends State<ReadingPage> {
                           ),
                         ),
                         const SizedBox(height: 22),
+                        ..._stops(0),
                         for (final (int i, String said)
                             in lesson.paragraphs.indexed) ...[
                           if (lesson.heads[i] case final String head) ...[
@@ -392,7 +430,7 @@ class _ReadingPageState extends State<ReadingPage> {
                               child: Text(
                                 head,
                                 style: AppText.display(
-                                  size: 27,
+                                  size: kLessonHeading.value.toDouble(),
                                   weight: FontWeight.w600,
                                   height: 1.12,
                                   spacing: -0.7,
@@ -416,11 +454,7 @@ class _ReadingPageState extends State<ReadingPage> {
                                 : prose,
                           ),
                           const SizedBox(height: 18),
-                          if (ask != null && ask.after == i + 1) ...[
-                            const SizedBox(height: 14),
-                            _Ask(course: course, ask: ask),
-                            const SizedBox(height: 14),
-                          ],
+                          ..._stops(i + 1),
                         ],
                       ],
                     ),
@@ -701,143 +735,6 @@ class _Listen extends StatelessWidget {
   }
 }
 
-/// The question half way, on the course's colour: judged at once, and
-/// explained.
-class _Ask extends StatefulWidget {
-  const _Ask({required this.course, required this.ask});
-
-  final Course course;
-  final LessonAsk ask;
-
-  @override
-  State<_Ask> createState() => _AskState();
-}
-
-class _AskState extends State<_Ask> {
-  int? _said;
-
-  void _say(int i) {
-    i == widget.ask.answer
-        ? HapticFeedback.mediumImpact()
-        : HapticFeedback.lightImpact();
-    setState(() => _said = i);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final Color color = widget.course.color;
-    final Color ink = courseInk(widget.course);
-    final Color ground = ink.computeLuminance() > 0.5
-        ? Colors.white
-        : const Color(0xFF10100C);
-    final Color on = ink.computeLuminance() > 0.5
-        ? const Color(0xFF10100C)
-        : Colors.white;
-    final int? said = _said;
-    final Duration time = MediaQuery.disableAnimationsOf(context)
-        ? const Duration(milliseconds: 1)
-        : const Duration(milliseconds: 280);
-    Widget option(int i) {
-      final bool right = said != null && i == widget.ask.answer;
-      final bool wrong = said == i && !right;
-      final bool rest = said != null && !right && !wrong;
-      return Semantics(
-        button: said == null,
-        selected: said == i,
-        child: GestureDetector(
-          key: ValueKey('lesson-ask-$i'),
-          onTap: said == null ? () => _say(i) : null,
-          child: AnimatedContainer(
-            duration: time,
-            constraints: const BoxConstraints(minHeight: 58),
-            padding: const EdgeInsets.fromLTRB(18, 13, 14, 13),
-            decoration: BoxDecoration(
-              color: rest || wrong ? ink.withValues(alpha: 0.12) : ground,
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    widget.ask.options[i],
-                    style: AppText.body(
-                      size: 17,
-                      weight: FontWeight.w600,
-                      height: 1.25,
-                      color: rest
-                          ? ink.withValues(alpha: 0.6)
-                          : wrong
-                          ? ink
-                          : on,
-                    ),
-                  ),
-                ),
-                if (right || wrong) ...[
-                  const SizedBox(width: 10),
-                  Icon(
-                    right ? Icons.check_rounded : Icons.close_rounded,
-                    size: 22,
-                    color: wrong ? ink : on,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      key: const ValueKey('lesson-ask'),
-      padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            widget.ask.question,
-            style: AppText.display(
-              size: 24,
-              weight: FontWeight.w600,
-              height: 1.18,
-              spacing: -0.5,
-              color: ink,
-            ),
-          ),
-          const SizedBox(height: 20),
-          for (int i = 0; i < widget.ask.options.length; i++) ...[
-            if (i > 0) const SizedBox(height: 8),
-            option(i),
-          ],
-          AnimatedSize(
-            duration: time,
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: said == null
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: const EdgeInsets.only(top: 18),
-                    child: Text(
-                      widget.ask.why,
-                      key: const ValueKey('lesson-why'),
-                      style: AppText.body(
-                        size: 17,
-                        weight: FontWeight.w500,
-                        height: 1.45,
-                        color: ink,
-                      ),
-                    ),
-                  ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 /// What the lesson leaves, as large as it goes.
 class _Rule extends StatelessWidget {
   const _Rule({required this.course, required this.rule});
@@ -864,7 +761,7 @@ class _Rule extends StatelessWidget {
           rule,
           key: const ValueKey('lesson-rule'),
           style: AppText.display(
-            size: 35,
+            size: kLessonRule.value.toDouble(),
             weight: FontWeight.w600,
             height: 1.08,
             spacing: -1.1,

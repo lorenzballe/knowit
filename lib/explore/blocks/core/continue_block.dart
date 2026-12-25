@@ -19,6 +19,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../courses/lesson_stops.dart' show CourseObject;
 import '../../../analytics.dart';
 import '../../../courses/course_box.dart' show CourseMini, SubjectObject;
 import '../../../data/genre_names.dart';
@@ -460,10 +461,7 @@ class StartedTile extends StatelessWidget {
                   CourseMini(
                     color: course.color,
                     seed: course.id,
-                    object: SubjectObject(
-                      subject: course.subject.name,
-                      ink: Colors.white,
-                    ),
+                    object: CourseObject(course: course),
                   )
                 else if (goal != null)
                   CourseMini(

@@ -16,6 +16,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../theme.dart';
 import '../screens/mix_screen.dart' show kMixSubjects;
 
 /// The square the A is laid in, in points: the launch screen's own.
@@ -64,15 +65,35 @@ void paintWheelArc(
   );
 }
 
-/// The A on black, exactly as the phone's launch screen draws it.
+/// The A on black, exactly as the phone's launch screen draws it. The
+/// phone draws its screen before it can know the theme picked in the app,
+/// so it is black for everyone; for a reader on the light theme the black
+/// turns to paper and the A to ink as soon as the app stands, and the day
+/// comes up on the ground it has.
 class LaunchMark extends StatelessWidget {
   const LaunchMark({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const ColoredBox(
-      color: Colors.black,
-      child: Center(child: _Letter()),
+    final Palette p = context.p;
+    if (p.isDark) {
+      return const ColoredBox(
+        color: Colors.black,
+        child: Center(child: _Letter()),
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 260),
+      curve: Curves.easeOut,
+      builder: (context, t, _) => ColoredBox(
+        color: Color.lerp(Colors.black, p.surface, t)!,
+        child: Center(
+          child: _Letter(ink: Color.lerp(const Color(0xFFF4F1EA), p.ink, t)),
+        ),
+      ),
     );
   }
 }

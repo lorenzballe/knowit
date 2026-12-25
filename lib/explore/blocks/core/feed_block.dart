@@ -746,8 +746,10 @@ FeedDeal _dealFor(
   Set<String> cover,
 ) => FeedDeal(
   pool,
+  // Read when the page was dealt, not by now: a card read keeps its place
+  // even when the feed is laid again on the way back up the page.
   skip: (p) =>
-      host.isRead(p) ||
+      !ExploreShelves.of(host).unread(p) ||
       !reachesReader(p, host.app.place) ||
       cover.contains(p.id),
   seed: feedSeed(host, section),

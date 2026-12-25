@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612241226,
- "built": "2026-12-24T12:26:57Z",
+ "version": 202612242350,
+ "built": "2026-12-24T23:50:38Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -141130,6 +141130,7 @@ const String kEmbeddedBank = r'''
    "abstraction": "concrete",
    "shelf_life": "evergreen",
    "mature": false,
+   "disabled": true,
    "language": "en",
    "figure": "none",
    "web": {
@@ -209719,6 +209720,7 @@ const String kEmbeddedBank = r'''
    "abstraction": "concrete",
    "shelf_life": "evergreen",
    "mature": false,
+   "disabled": true,
    "language": "en",
    "figure": "none",
    "web": {
@@ -249943,6 +249945,7 @@ const String kEmbeddedBank = r'''
    "abstraction": "concrete",
    "shelf_life": "evergreen",
    "mature": false,
+   "disabled": true,
    "language": "en",
    "figure": "none",
    "web": {

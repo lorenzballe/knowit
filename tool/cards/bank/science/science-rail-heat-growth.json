@@ -24,6 +24,7 @@
   "abstraction": "concrete",
   "shelf_life": "evergreen",
   "mature": false,
+  "disabled": true,
   "language": "en",
   "figure": "none",
   "web": {
