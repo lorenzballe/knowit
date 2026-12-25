@@ -69,9 +69,9 @@ if key=='maths':
 def nd(x):return t.nodes.new('ShaderNode'+x)
 m=bpy.data.materials.new('floor');m.use_nodes=True;t=m.node_tree;b=t.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(.004,.004,.005,1);b.inputs['Roughness'].default_value=.42;b.inputs['Specular IOR Level'].default_value=.3
 if key!='space':bpy.ops.mesh.primitive_plane_add(size=60);bpy.context.object.data.materials.append(m)
-m=bpy.data.materials.new('glow');m.use_nodes=True;t=m.node_tree;L=t.links.new;tc=nd('TexCoord');mp=nd('Mapping');mp.inputs['Location'].default_value=(0,0,0);ln=nd('VectorMath');ln.operation='LENGTH';mr=nd('MapRange');mr.interpolation_type='SMOOTHERSTEP';mr.inputs[1].default_value=0;mr.inputs[2].default_value=1;mr.inputs[3].default_value=1;mr.inputs[4].default_value=0;pw=nd('Math');pw.operation='POWER';pw.inputs[1].default_value=2.7;GL=nd('Math');GL.operation='MULTIPLY';em=nd('Emission');em.inputs[0].default_value=(*bg,1)
+m=bpy.data.materials.new('glow');m.use_nodes=True;t=m.node_tree;L=t.links.new;tc=nd('TexCoord');mp=nd('Mapping');mp.inputs['Location'].default_value=(0,0,0);ln=nd('VectorMath');ln.operation='LENGTH';mr=nd('MapRange');mr.interpolation_type='LINEAR';mr.inputs[1].default_value=0;mr.inputs[2].default_value=1;mr.inputs[3].default_value=1;mr.inputs[4].default_value=0;pw=nd('Math');pw.operation='POWER';pw.inputs[1].default_value=2.8;GL=nd('Math');GL.operation='MULTIPLY';em=nd('Emission');em.inputs[0].default_value=(*bg,1)
 L(tc.outputs['Object'],ln.inputs[0]);L(ln.outputs['Value'],mr.inputs[0]);L(mr.outputs[0],pw.inputs[0]);L(pw.outputs[0],GL.inputs[0]);L(GL.outputs[0],em.inputs[1]);L(em.outputs[0],t.nodes['Material Output'].inputs[0])
-bpy.ops.mesh.primitive_circle_add(radius=9,vertices=96,fill_type='NGON');gl=bpy.context.object;gl.data.materials.append(m);gl.scale=(5.6,4.4,1);gl.rotation_euler=(math.pi/2,0,0);gl.location=(.3,6.5,2.2);gl.visible_diffuse=False;gl.visible_shadow=False
+bpy.ops.mesh.primitive_circle_add(radius=9,vertices=96,fill_type='NGON');gl=bpy.context.object;gl.data.materials.append(m);gl.scale=(6.2,4.3,1);gl.rotation_euler=(math.pi/2,0,0);gl.location=(.9,6.5,2.9);gl.visible_diffuse=False;gl.visible_shadow=False
 w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;t=w.node_tree;L=t.links.new;env=nd('TexEnvironment');env.image=bpy.data.images.load(f"{H}/h/{e('HDR','studio_small_09')}.hdr");tc=nd('TexCoord');mp=nd('Mapping');mp.inputs['Rotation'].default_value=(0,0,math.radians(float(e('HR','120'))));b1=t.nodes['Background'];b1.inputs[1].default_value=0 if key=='space' else float(e('HS','.16'));b2=nd('Background');b2.inputs[0].default_value=(0,0,0,1);lp=nd('LightPath');mx=nd('MixShader')
 L(tc.outputs['Generated'],mp.inputs[0]);L(mp.outputs[0],env.inputs[0]);L(env.outputs[0],b1.inputs[0]);mm=nd('Math');mm.operation='MAXIMUM';L(lp.outputs['Is Camera Ray'],mm.inputs[0]);L(lp.outputs['Is Transmission Ray'],mm.inputs[1]);L(mm.outputs[0],mx.inputs[0]);L(b1.outputs[0],mx.inputs[1]);L(b2.outputs[0],mx.inputs[2]);L(mx.outputs[0],t.nodes['World Output'].inputs[0])
 aim=Vector((0,0,mid if key!='maths' else mid-.1))
@@ -89,7 +89,7 @@ cam=bpy.data.cameras.new('c');cam.lens=85;cam.shift_x={'weird_facts':-.13,'natur
 fo=link(bpy.data.objects.new('f',None));fo.location=aim+Vector((0,-size*.22,0)) if key not in('maths',) else Vector((-1,-1.4,mid));cam.dof.use_dof=key!='space';cam.dof.focus_object=fo;cam.dof.aperture_fstop=float(e('FST','.45'))
 B0={}
 E_=lambda u:1-(1-u)**3
-GV=float(e('GLOW','.34'));SP=float(e('SPIN','70')) if key!='space' else 26
+GV=float(e('GLOW','.6'));SP=float(e('SPIN','70')) if key!='space' else 26
 for f in range(-1,N+1):
     x=max(0,f)/30;T=(N-1)/30;arr=math.exp(-x*9.5);lv=max(0,x-(T-.13))/.13;ang=a1+(a0-a1)*(1-x/T)-SP*arr+SP*.45*lv*lv
     if key=='maths':ang=a1+(a0-a1)*(1-x/T)-16*arr+8*lv*lv
