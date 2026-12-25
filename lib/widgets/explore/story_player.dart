@@ -14,6 +14,7 @@ import '../../models/pill.dart';
 import '../../theme.dart';
 import '../../data/story_art.dart';
 import 'story_art.dart';
+import 'story_picture.dart';
 import '../subject_icon.dart';
 import 'parts.dart';
 import '../glass_round.dart';
@@ -148,6 +149,33 @@ class _StoryPlayerState extends State<StoryPlayer>
   late final Pill _pill = widget.pill;
 
   /// The story written to be played, when the card has one.
+  /// The painting or photograph the story is told over, until it turns out
+  /// that it cannot be fetched: the story's drawings then take its place.
+  StoryPicture? get _picture => _pictureLost ? null : _scene?.picture;
+  bool _pictureLost = false;
+
+  /// The page and the words on it: the card's own colours, or the dark page
+  /// a picture is shown on.
+  Color get _ground => _picture == null ? _pill.color : kStoryGround;
+  Color get _ink => _picture == null ? _pill.ink : kStoryInk;
+
+  /// Where the words of the stop on show start, down from the top of the
+  /// screen, for the picture to be dark by there.
+  final GlobalKey _page = GlobalKey();
+  final GlobalKey _words = GlobalKey();
+  double? _wordsTop;
+
+  void _measure() {
+    if (!mounted || _picture == null) return;
+    final RenderObject? words = _words.currentContext?.findRenderObject();
+    final RenderObject? page = _page.currentContext?.findRenderObject();
+    if (words is! RenderBox || page is! RenderBox || !words.hasSize) return;
+    final double top = words.localToGlobal(Offset.zero, ancestor: page).dy;
+    if (_wordsTop == null || (top - _wordsTop!).abs() > 1) {
+      setState(() => _wordsTop = top);
+    }
+  }
+
   late final StoryScene? _scene = switch (_pill.scene) {
     final StoryScene s => s,
     _ => null,
@@ -482,10 +510,9 @@ class _StoryPlayerState extends State<StoryPlayer>
 
   @override
   Widget build(BuildContext context) {
-    final Pill p = _pill;
     final Animation<double> route = _route ?? kAlwaysCompleteAnimation;
     // Dark ink means a light card, and dark icons in the status bar over it.
-    final SystemUiOverlayStyle bar = p.ink.computeLuminance() < 0.5
+    final SystemUiOverlayStyle bar = _ink.computeLuminance() < 0.5
         ? SystemUiOverlayStyle.dark
         : SystemUiOverlayStyle.light;
     return ScreenView(
@@ -590,13 +617,35 @@ class _StoryPlayerState extends State<StoryPlayer>
     final bool calm = MediaQuery.disableAnimationsOf(context);
     final Duration fade = Duration(milliseconds: calm ? 0 : 220);
 
+    final StoryPicture? picture = _picture;
+    if (picture != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+    }
+
     // A Material under the words, so they are set as the app sets them and
     // not in the debug underline a page with none gets.
     return Material(
       key: const ValueKey('story-player'),
-      color: p.color,
+      color: _ground,
       child: Stack(
+        key: _page,
         children: [
+          if (picture != null)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: StoryPictureView(
+                  key: const ValueKey('story-picture'),
+                  picture: picture,
+                  stop: _at,
+                  wordsTop: _wordsTop,
+                  dim: _atEnd ? 0.74 : 0,
+                  still: calm,
+                  onFail: () {
+                    if (mounted) setState(() => _pictureLost = true);
+                  },
+                ),
+              ),
+            ),
           // A story told in the card's words has no drawings of its own:
           // its subject's mark, large, in a darker tone of its colour, turns
           // a little at every beat.
@@ -614,7 +663,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                       subject: p.topic,
                       size: screen.width * 0.95,
                       stroke: 2.2,
-                      ink: shade(p.color, 0.86),
+                      ink: shade(_ground, 0.86),
                     ),
                   ),
                 ),
@@ -625,7 +674,7 @@ class _StoryPlayerState extends State<StoryPlayer>
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(height: pad.top + 10),
-                _Bars(count: _beats.length, at: _at, clock: _clock, ink: p.ink),
+                _Bars(count: _beats.length, at: _at, clock: _clock, ink: _ink),
                 AnimatedOpacity(
                   opacity: _holding ? 0 : 1,
                   duration: fade,
@@ -710,7 +759,7 @@ class _StoryPlayerState extends State<StoryPlayer>
       child: Row(
         children: [
           ExcludeSemantics(
-            child: CardMark(pill: p, size: 16, ink: p.ink),
+            child: CardMark(pill: p, size: 16, ink: _ink),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -719,7 +768,7 @@ class _StoryPlayerState extends State<StoryPlayer>
               style: AppText.label(
                 size: 12,
                 spacing: 1.4,
-                color: p.ink.withValues(alpha: 0.72),
+                color: _ink.withValues(alpha: 0.72),
               ),
             ),
           ),
@@ -742,7 +791,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                 child: SizedBox(
                   width: 48,
                   height: 48,
-                  child: Icon(Icons.close_rounded, size: 24, color: p.ink),
+                  child: Icon(Icons.close_rounded, size: 24, color: _ink),
                 ),
               ),
             ),
@@ -779,8 +828,10 @@ class _StoryPlayerState extends State<StoryPlayer>
         scene: s,
         stop: (beat as _Staged).stop,
         pick: _pick,
-        ink: p.ink,
-        ground: p.color,
+        ink: _ink,
+        ground: _ground,
+        pictured: _picture != null,
+        wordsKey: _words,
         calm: calm,
         onPick: _choose,
         onNext: _next,
@@ -811,7 +862,7 @@ class _StoryPlayerState extends State<StoryPlayer>
           key: ValueKey<int>(shown),
           text: (beat as _Told).text,
           hook: shown == 0,
-          ink: p.ink,
+          ink: _ink,
           label: '${l.sceneNOfM(shown + 1, _beats.length)}. ${beat.text}',
           hint: l.storyTapOn,
           onNext: _next,
@@ -846,7 +897,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                       size: 13,
                       weight: FontWeight.w600,
                       height: 1.3,
-                      color: p.ink.withValues(alpha: 0.62),
+                      color: _ink.withValues(alpha: 0.62),
                     ),
                   ),
                 ),
@@ -885,7 +936,7 @@ class _StoryPlayerState extends State<StoryPlayer>
                         size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.6,
-                        color: p.ink.withValues(alpha: 0.66),
+                        color: _ink.withValues(alpha: 0.66),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -896,9 +947,22 @@ class _StoryPlayerState extends State<StoryPlayer>
                         text: line,
                         min: 20,
                         max: 34,
-                        styleFor: (size) => _display(size, p.ink),
+                        styleFor: (size) => _display(size, _ink),
                       ),
                     ),
+                  // Whose picture it was, once the story is over.
+                  if (_picture case final StoryPicture shown
+                      when shown.credit.isNotEmpty) ...[
+                    const SizedBox(height: 22),
+                    Text(
+                      shown.credit,
+                      style: AppText.body(
+                        size: 12,
+                        height: 1.4,
+                        color: _ink.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -921,8 +985,8 @@ class _StoryPlayerState extends State<StoryPlayer>
                       label: widget.saved ? l.storySaved : l.storySave,
                       said: widget.saved ? l.removeFromSaved : l.saveThisPill,
                       selected: widget.saved,
-                      ink: p.ink,
-                      ground: p.color,
+                      ink: _ink,
+                      ground: _ground,
                       onTap: widget.onSave == null
                           ? null
                           : () {
@@ -935,8 +999,8 @@ class _StoryPlayerState extends State<StoryPlayer>
                       icon: Icons.ios_share_rounded,
                       label: l.storyShare,
                       said: l.shareThisPill,
-                      ink: p.ink,
-                      ground: p.color,
+                      ink: _ink,
+                      ground: _ground,
                       onTap: widget.onShare,
                     );
                     final double half = (box.maxWidth - 10) / 2;
@@ -968,8 +1032,8 @@ class _StoryPlayerState extends State<StoryPlayer>
                   key: const ValueKey('story-open-card'),
                   icon: Icons.arrow_forward_rounded,
                   label: l.storyOpenCard,
-                  ink: p.ink,
-                  ground: p.color,
+                  ink: _ink,
+                  ground: _ground,
                   filled: true,
                   onTap: widget.onOpenCard == null ? null : _openCard,
                 ),
@@ -1342,11 +1406,19 @@ class _StagedBeat extends StatelessWidget {
     required this.pick,
     required this.ink,
     required this.ground,
+    required this.pictured,
+    required this.wordsKey,
     required this.calm,
     required this.onPick,
     required this.onNext,
     this.onBack,
   });
+
+  /// Whether a picture stands behind the words: no drawing then.
+  final bool pictured;
+
+  /// Put on the words, for the picture to know where they start.
+  final Key wordsKey;
 
   final String id;
   final StoryScene scene;
@@ -1486,6 +1558,7 @@ class _StagedBeat extends StatelessWidget {
         if (art < 90) art = 0;
 
         final Widget words_ = Padding(
+          key: wordsKey,
           padding: const EdgeInsets.fromLTRB(_side, 0, _side, 0),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1584,7 +1657,7 @@ class _StagedBeat extends StatelessWidget {
             // The drawing takes what the words leave; too little to read,
             // it is left out.
             Expanded(
-              child: art == 0
+              child: art == 0 || pictured
                   ? const SizedBox.shrink()
                   : LayoutBuilder(
                       builder: (context, room) => room.maxHeight < 90
@@ -1598,7 +1671,18 @@ class _StagedBeat extends StatelessWidget {
                             ),
                     ),
             ),
-            words_,
+            if (pictured && !calm)
+              TweenAnimationBuilder<double>(
+                key: ValueKey('story-words-$stop'),
+                tween: Tween<double>(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 460),
+                curve: Curves.easeOut,
+                builder: (context, t, child) =>
+                    Opacity(opacity: t, child: child),
+                child: words_,
+              )
+            else
+              words_,
           ],
         );
 

@@ -63,7 +63,38 @@
       "glyph": "cross",
       "line": "The native snails. About 55 of 61 kinds vanished from the wild."
     },
-    "why": "A predator eats what is easiest to catch, not what it was brought in to catch."
+    "why": "A predator eats what is easiest to catch, not what it was brought in to catch.",
+    "picture": {
+      "image": "stories/tahiti.webp",
+      "looks": [
+        [
+          0.6,
+          0.4,
+          1
+        ],
+        [
+          0.1,
+          0.4,
+          1.1
+        ],
+        [
+          0.5,
+          0.8,
+          1.35
+        ],
+        [
+          0.75,
+          0.3,
+          1.1
+        ],
+        [
+          0.35,
+          0.6,
+          1
+        ]
+      ],
+      "credit": "Paul Gauguin, Te burao (The Hibiscus Tree), 1892. Art Institute of Chicago"
+    }
   },
   "source": "Haponski et al., Evolutionary Applications, 2019",
   "source_kind": "paper",

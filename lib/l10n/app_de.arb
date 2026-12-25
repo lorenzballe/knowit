@@ -233,6 +233,8 @@
   "placeDeniedNote": "Kein Problem. Du kannst es jederzeit im Profil einschalten.",
   "placeServicesOff": "Die Ortungsdienste sind auf diesem Telefon aus. Schalte sie in den Einstellungen ein und versuch es noch einmal.",
   "placeNotHere": "Dieses Gerät kann nicht sagen, wo du bist.",
+  "notifSettingsTitle": "Mitteilungen für Astute ausgeschaltet",
+  "notifSettingsBody": "Dein Handy fragt nur einmal. Erlaube Mitteilungen in den Einstellungen, dann kommen deine fünf jeden Tag.",
   "placeSettingsTitle": "Standort für Astute ausgeschaltet",
   "placeSettingsBody": "Für Karten über deinen Wohnort erlaube Astute in den Einstellungen, deinen Standort zu verwenden. Gespeichert wird nur deine Stadt.",
   "placeSettingsOpen": "Einstellungen öffnen",

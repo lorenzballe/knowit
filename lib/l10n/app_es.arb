@@ -233,6 +233,8 @@
   "placeDeniedNote": "No pasa nada. Puedes activarlo en Perfil cuando quieras.",
   "placeServicesOff": "La ubicación está desactivada en este teléfono. Actívala en los ajustes y vuelve a intentarlo.",
   "placeNotHere": "Este dispositivo no puede decir dónde estás.",
+  "notifSettingsTitle": "Las notificaciones están desactivadas para Astute",
+  "notifSettingsBody": "El teléfono solo pregunta una vez. Permite las notificaciones en Ajustes y tus cinco llegarán cada día.",
   "placeSettingsTitle": "La ubicación está desactivada para Astute",
   "placeSettingsBody": "Para recibir tarjetas sobre el lugar donde vives, permite que Astute use tu ubicación en los ajustes. Solo se guarda tu ciudad.",
   "placeSettingsOpen": "Abrir ajustes",

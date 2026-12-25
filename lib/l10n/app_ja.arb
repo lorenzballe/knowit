@@ -233,6 +233,8 @@
   "placeDeniedNote": "大丈夫です。プロフィールからいつでもオンにできます。",
   "placeServicesOff": "この端末の位置情報サービスがオフです。設定でオンにしてから、もう一度お試しください。",
   "placeNotHere": "この端末では現在地がわかりません。",
+  "notifSettingsTitle": "Astuteの通知がオフです",
+  "notifSettingsBody": "スマートフォンが確認するのは一度だけです。設定で通知を許可すると、毎日5枚が届きます。",
   "placeSettingsTitle": "Astuteの位置情報がオフです",
   "placeSettingsBody": "住んでいる場所のカードを受け取るには、設定でAstuteに位置情報の使用を許可してください。保存するのは都市名だけです。",
   "placeSettingsOpen": "設定を開く",

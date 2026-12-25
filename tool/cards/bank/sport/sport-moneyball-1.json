@@ -63,7 +63,38 @@
       "glyph": "rise",
       "line": "Clubs started paying for on-base skill. The bargain was gone."
     },
-    "why": "An edge lasts only while others can't see it, and a bestseller is the opposite of a secret."
+    "why": "An edge lasts only while others can't see it, and a bestseller is the opposite of a secret.",
+    "picture": {
+      "image": "stories/baseball.webp",
+      "looks": [
+        [
+          0.48,
+          0.5,
+          1
+        ],
+        [
+          0.4,
+          0.6,
+          1.35
+        ],
+        [
+          0.65,
+          0.6,
+          1.35
+        ],
+        [
+          0.5,
+          0.4,
+          1.1
+        ],
+        [
+          0.45,
+          0.5,
+          1
+        ]
+      ],
+      "credit": "Thomas Eakins, Baseball Players Practicing, 1875. RISD Museum"
+    }
   },
   "source": "Hakes & Sauer, Journal of Economic Perspectives, 2006",
   "source_kind": "paper",

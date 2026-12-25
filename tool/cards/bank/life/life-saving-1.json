@@ -64,7 +64,38 @@
       "glyph": "rise",
       "line": "86% stay in, and most keep the 3% savings rate set for them."
     },
-    "why": "Every form has an answer for people who do nothing, and most people do nothing."
+    "why": "Every form has an answer for people who do nothing, and most people do nothing.",
+    "picture": {
+      "image": "stories/stacks.webp",
+      "looks": [
+        [
+          0.95,
+          0.5,
+          1
+        ],
+        [
+          0.8,
+          0.5,
+          1.15
+        ],
+        [
+          0.15,
+          0.5,
+          1
+        ],
+        [
+          0.5,
+          0.4,
+          1
+        ],
+        [
+          0.92,
+          0.5,
+          1.1
+        ]
+      ],
+      "credit": "Claude Monet, Stacks of Wheat (End of Summer), 1891. Art Institute of Chicago"
+    }
   },
   "source": "Madrian and Shea, Quarterly Journal of Economics, 2001",
   "source_kind": "paper",

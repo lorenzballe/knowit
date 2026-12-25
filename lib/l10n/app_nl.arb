@@ -233,6 +233,8 @@
   "placeDeniedNote": "Geen probleem. Je kunt het altijd aanzetten in Profiel.",
   "placeServicesOff": "Locatie staat uit op deze telefoon. Zet het aan in de instellingen en probeer het opnieuw.",
   "placeNotHere": "Dit apparaat kan niet zeggen waar je bent.",
+  "notifSettingsTitle": "Meldingen staan uit voor Astute",
+  "notifSettingsBody": "Je telefoon vraagt het maar één keer. Sta meldingen toe in de instellingen en je vijf komen elke dag.",
   "placeSettingsTitle": "Locatie staat uit voor Astute",
   "placeSettingsBody": "Sta Astute in de instellingen toe je locatie te gebruiken, voor kaarten over de plek waar je woont. Alleen je stad wordt bewaard.",
   "placeSettingsOpen": "Open instellingen",

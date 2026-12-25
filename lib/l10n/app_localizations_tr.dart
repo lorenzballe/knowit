@@ -1053,6 +1053,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get placeNotHere => 'Bu cihaz nerede olduğunu söyleyemiyor.';
 
   @override
+  String get notifSettingsTitle => 'Astute için bildirimler kapalı';
+
+  @override
+  String get notifSettingsBody =>
+      'Telefonun yalnızca bir kez sorar. Ayarlardan bildirimlere izin ver, beş kartın her gün gelsin.';
+
+  @override
   String get placeSettingsTitle => 'Astute için konum kapalı';
 
   @override

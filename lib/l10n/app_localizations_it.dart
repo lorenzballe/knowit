@@ -1070,6 +1070,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get placeNotHere => 'Questo dispositivo non può dire dove sei.';
 
   @override
+  String get notifSettingsTitle => 'Le notifiche sono disattivate per Astute';
+
+  @override
+  String get notifSettingsBody =>
+      'Il telefono lo chiede una volta sola. Consenti le notifiche in Impostazioni e le tue cinque arriveranno ogni giorno.';
+
+  @override
   String get placeSettingsTitle => 'La posizione è disattivata per Astute';
 
   @override

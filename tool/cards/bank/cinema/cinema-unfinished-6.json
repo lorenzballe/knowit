@@ -63,7 +63,38 @@
       "glyph": "cross",
       "line": "No film. His star left, he had a heart attack, it stopped."
     },
-    "why": "With no limit, nothing forced a choice, so the tests ran on until something else stopped them."
+    "why": "With no limit, nothing forced a choice, so the tests ran on until something else stopped them.",
+    "picture": {
+      "image": "stories/inferno.webp",
+      "looks": [
+        [
+          0.45,
+          0.4,
+          1
+        ],
+        [
+          0.55,
+          0.3,
+          1.35
+        ],
+        [
+          0.62,
+          0.5,
+          1.5
+        ],
+        [
+          0.35,
+          0.6,
+          1.2
+        ],
+        [
+          0.9,
+          0.4,
+          1.15
+        ]
+      ],
+      "credit": "J. M. W. Turner, The Burning of the Houses of Lords and Commons, 1835. Cleveland Museum of Art"
+    }
   },
   "source": "Bromberg and Medrea, L'Enfer d'Henri-Georges Clouzot",
   "source_kind": "primary_document",

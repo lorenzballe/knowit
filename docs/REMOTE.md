@@ -291,6 +291,14 @@ The knobs this build reads:
 | `courses.heading` | number | 27 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
 | `courses.rule` | number | 35 | 24 to 48 | the size of the line a lesson leaves, in points | `kLessonRule` (lib/courses/lesson_page.dart) |
 | `courses.row` | number | 104 | 72 to 140 | how wide a lesson's scene is in its course's contents, in points | `kLessonRow` (lib/courses/lesson_page.dart) |
+| `story.picture` | number | 68 | 45 to 100 | how much of the screen a story's painting takes, in hundredths of its height | `kStoryPicture` (lib/widgets/explore/story_picture.dart) |
+| `story.pan` | number | 5200 | 0 to 12000 | how long the look takes to move over a story's painting at a new stop, in milliseconds | `kStoryPan` (lib/widgets/explore/story_picture.dart) |
+| `skills.ring` | number | 0 | 0 to 30 | how much the empty place for a skill's check shows, in hundredths of ink | `SkillRow.kRing` (lib/widgets/skills_sheet.dart) |
+| `skills.disc` | number | 0 | 0 to 1 | whether a skill's mark in the list stands on a disc of its colour (1) or bare (0) | `SkillRow.kDisc` (lib/widgets/skills_sheet.dart) |
+| `skills.pickedLook` | number | 1 | 0 to 2 | a skill's row once picked: 0 one flat colour, 1 the row as it was, edged with its colour, 2 its two hues | `SkillRow.kPickedLook` (lib/widgets/skills_sheet.dart) |
+| `skills.pickedLight` | number | 16 | 0 to 100 | how much of its colour the edged row takes within, in hundredths | `SkillRow.kPickedLight` (lib/widgets/skills_sheet.dart) |
+| `founders.photo` | number | 164 | 96 to 220 | how tall a person's photo stands on their tile in What founders read, in points | `kFounderPhoto` (lib/explore/blocks/core/founders_block.dart) |
+| `books.weekDark` | number | 58 | 45 to 85 | how dark the book of the week's panel is made over its cover's colours, in hundredths | `kBookWeekDark` (lib/explore/blocks/core/books_block.dart) |
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
 | `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |

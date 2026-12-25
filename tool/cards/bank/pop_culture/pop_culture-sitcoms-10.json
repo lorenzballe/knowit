@@ -63,7 +63,38 @@
       "glyph": "rise",
       "line": "$1 million each, every episode: over 40 times the first deal."
     },
-    "why": "Alone, any one of them could be written out. Together they were the show, and were paid like it."
+    "why": "Alone, any one of them could be written out. Together they were the show, and were paid like it.",
+    "picture": {
+      "image": "stories/friends-table.webp",
+      "looks": [
+        [
+          0.4,
+          0.3,
+          1
+        ],
+        [
+          0.35,
+          0.35,
+          1.4
+        ],
+        [
+          0.6,
+          0.3,
+          1.4
+        ],
+        [
+          0.3,
+          0.3,
+          1.15
+        ],
+        [
+          0.42,
+          0.3,
+          1.1
+        ]
+      ],
+      "credit": "Henri de Toulouse-Lautrec, At the Moulin Rouge, 1892–95. Art Institute of Chicago"
+    }
   },
   "source": "Austerlitz, Generation Friends, 2019",
   "source_kind": "book",

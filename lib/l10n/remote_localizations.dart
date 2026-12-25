@@ -969,6 +969,14 @@ class RemoteLocalizations extends AppLocalizations {
   String get placeNotHere => _words.text('placeNotHere') ?? _base.placeNotHere;
 
   @override
+  String get notifSettingsTitle =>
+      _words.text('notifSettingsTitle') ?? _base.notifSettingsTitle;
+
+  @override
+  String get notifSettingsBody =>
+      _words.text('notifSettingsBody') ?? _base.notifSettingsBody;
+
+  @override
   String get placeSettingsTitle =>
       _words.text('placeSettingsTitle') ?? _base.placeSettingsTitle;
 

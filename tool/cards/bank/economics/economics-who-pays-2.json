@@ -64,7 +64,38 @@
       "glyph": "check",
       "line": "About half the cut reached customers. Salons kept the rest."
     },
-    "why": "Customers didn't come more often when prices fell, so salons had little reason to cut further."
+    "why": "Customers didn't come more often when prices fell, so salons had little reason to cut further.",
+    "picture": {
+      "image": "stories/comb.webp",
+      "looks": [
+        [
+          0.5,
+          0.15,
+          1
+        ],
+        [
+          0.7,
+          0.12,
+          1.5
+        ],
+        [
+          0.3,
+          0.45,
+          1.6
+        ],
+        [
+          0.6,
+          0.2,
+          1.25
+        ],
+        [
+          0.5,
+          0.6,
+          1.15
+        ]
+      ],
+      "credit": "Kitagawa Utamaro, Woman Holding a Tortoise-shell Hair-comb, 1795. Art Institute of Chicago"
+    }
   },
   "source": "Kosonen, Journal of Public Economics, 2015",
   "source_kind": "paper",

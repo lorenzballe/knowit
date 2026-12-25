@@ -233,6 +233,8 @@
   "placeDeniedNote": "Nie ma sprawy. Możesz to włączyć w Profilu, kiedy zechcesz.",
   "placeServicesOff": "Lokalizacja jest wyłączona w tym telefonie. Włącz ją w ustawieniach i spróbuj ponownie.",
   "placeNotHere": "To urządzenie nie może określić, gdzie jesteś.",
+  "notifSettingsTitle": "Powiadomienia wyłączone dla Astute",
+  "notifSettingsBody": "Telefon pyta tylko raz. Zezwól na powiadomienia w ustawieniach, a twoja piątka przyjdzie codziennie.",
   "placeSettingsTitle": "Lokalizacja wyłączona dla Astute",
   "placeSettingsBody": "Aby dostawać karty o miejscu, w którym mieszkasz, zezwól w ustawieniach, by Astute używało lokalizacji. Zapisujemy tylko twoje miasto.",
   "placeSettingsOpen": "Otwórz ustawienia",

@@ -1027,6 +1027,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get placeNotHere => '이 기기에서는 위치를 알 수 없어요.';
 
   @override
+  String get notifSettingsTitle => 'Astute 알림이 꺼져 있어요';
+
+  @override
+  String get notifSettingsBody =>
+      '휴대폰은 한 번만 물어봐요. 설정에서 알림을 허용하면 매일 다섯 장이 도착해요.';
+
+  @override
   String get placeSettingsTitle => 'Astute의 위치 접근이 꺼져 있어요';
 
   @override

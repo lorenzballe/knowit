@@ -4575,6 +4575,18 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Puts the phone's own question about notifications, with nothing of the
+  /// messaging service in between. False when it says no or cannot answer.
+  Future<bool> askSystemToNotify() async {
+    try {
+      final bool allowed = await _askPermission();
+      _noteAllowed(allowed);
+      return allowed;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Notes what the system says about notifying this reader, and tells the
   /// screens when it moved: the profile's line about a trial's last days is
   /// for a reader it will not let the app reach.

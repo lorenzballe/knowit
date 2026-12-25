@@ -1515,6 +1515,18 @@ abstract class AppLocalizations {
   /// **'This device can’t say where you are.'**
   String get placeNotHere;
 
+  /// Title of the dialog shown when the phone will not show its notification prompt again, because it was refused before.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Astute'**
+  String get notifSettingsTitle;
+
+  /// The body of that dialog; its button is placeSettingsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone only asks once. Allow notifications in Settings and your five will be there every day.'**
+  String get notifSettingsBody;
+
   /// Title of the dialog shown when the system will no longer ask for the location itself: the reader can only allow it in the phone's settings.
   ///
   /// In en, this message translates to:

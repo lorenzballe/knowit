@@ -275,7 +275,7 @@ void main() {
     final Finder gates = find.byKey(const ValueKey('founder-bill-gates'));
     expect(gates, findsOneWidget);
     expect(
-      find.descendant(of: gates, matching: find.byType(FounderFace)),
+      find.descendant(of: gates, matching: find.byType(Image)),
       findsOneWidget,
     );
     for (final String words in [

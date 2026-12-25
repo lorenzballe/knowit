@@ -1018,6 +1018,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get placeNotHere => '这台设备无法确定你的位置。';
 
   @override
+  String get notifSettingsTitle => 'Astute 的通知已关闭';
+
+  @override
+  String get notifSettingsBody => '手机只会询问一次。在设置中允许通知，你的五张卡片就会每天送达。';
+
+  @override
   String get placeSettingsTitle => 'Astute 的定位权限已关闭';
 
   @override

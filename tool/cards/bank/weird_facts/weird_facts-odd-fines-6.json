@@ -64,7 +64,38 @@
       "glyph": "coin",
       "line": "He slapped free men, and the slave paid 25 asses each."
     },
-    "why": "A fixed fine is a price, and inflation turns the price into a bargain."
+    "why": "A fixed fine is a price, and inflation turns the price into a bargain.",
+    "picture": {
+      "image": "stories/hadrian.webp",
+      "looks": [
+        [
+          0.5,
+          0.3,
+          1
+        ],
+        [
+          0.5,
+          0.35,
+          1.5
+        ],
+        [
+          0.45,
+          0.1,
+          1.5
+        ],
+        [
+          0.55,
+          0.4,
+          1.2
+        ],
+        [
+          0.5,
+          0.3,
+          1
+        ]
+      ],
+      "credit": "Portrait head of the emperor Hadrian, 2nd century. Art Institute of Chicago"
+    }
   },
   "source": "Aulus Gellius, Attic Nights 20.1",
   "source_kind": "primary_document",

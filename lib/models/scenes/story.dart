@@ -101,6 +101,52 @@ class StoryBeat {
   const StoryBeat(this.line, this.fact, this.glyph);
 }
 
+/// Where the story's picture is looked at: a point of it, 0 to 1 across and
+/// down, and how close.
+class StoryLook {
+  const StoryLook(this.x, this.y, this.zoom);
+  final double x;
+  final double y;
+  final double zoom;
+}
+
+/// A painting or a photograph behind a story, full width, looked at from a
+/// new place at each stop. It comes with the card, so the server can change
+/// it: `{"image": "stories/x.webp", "looks": [[0.5, 0.4, 1.2], …],
+/// "credit": "…"}`. Without one, or when it cannot be fetched, the story is
+/// drawn as it always was (lib/data/story_art.dart).
+class StoryPicture {
+  const StoryPicture(this.image, this.looks, this.credit);
+
+  /// Under `web/cards/`, or a whole https address.
+  final String image;
+  final List<StoryLook> looks;
+  final String credit;
+
+  /// Where stop [n] looks: the last place given, once they run out.
+  StoryLook look(int n) => looks.isEmpty
+      ? const StoryLook(0.5, 0.4, 1)
+      : looks[n.clamp(0, looks.length - 1)];
+
+  /// A picture that is not written right is no picture: the drawings stand.
+  static StoryPicture? parse(Object? raw) {
+    if (raw is! Map) return null;
+    final Object? image = raw['image'];
+    if (image is! String || image.trim().isEmpty) return null;
+    final Object? looks = raw['looks'];
+    return StoryPicture(image.trim(), [
+      if (looks is List)
+        for (final Object? l in looks)
+          if (l is List && l.length == 3 && l.every((v) => v is num))
+            StoryLook(
+              (l[0] as num).toDouble().clamp(0, 1),
+              (l[1] as num).toDouble().clamp(0, 1),
+              (l[2] as num).toDouble().clamp(1, 3),
+            ),
+    ], raw['credit'] is String ? (raw['credit']! as String).trim() : '');
+  }
+}
+
 /// What happens next?
 class StoryScene extends Scene {
   /// The story up to the stop, in order.
@@ -121,6 +167,9 @@ class StoryScene extends Scene {
   /// The mechanism, in one line.
   final String why;
 
+  /// The painting or photograph it is told over, if it has one.
+  final StoryPicture? picture;
+
   const StoryScene(
     super.raw, {
     required this.scenes,
@@ -129,6 +178,7 @@ class StoryScene extends Scene {
     required this.answer,
     required this.outcome,
     required this.why,
+    this.picture,
   });
 
   static const minScenes = 3;
@@ -200,6 +250,7 @@ class StoryScene extends Scene {
       answer: answer,
       outcome: beat(raw['outcome'], 'outcome'),
       why: text(raw['why'], 'why'),
+      picture: StoryPicture.parse(raw['picture']),
     );
   }
 

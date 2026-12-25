@@ -64,7 +64,38 @@
       "glyph": "check",
       "line": "Mild diarrhoea. He declares Koch refuted."
     },
-    "why": "One body is a sample of one: acid, dose or luck can spare a person and not a city."
+    "why": "One body is a sample of one: acid, dose or luck can spare a person and not a city.",
+    "picture": {
+      "image": "stories/physician.webp",
+      "looks": [
+        [
+          0.5,
+          0.3,
+          1
+        ],
+        [
+          0.5,
+          0.3,
+          1.5
+        ],
+        [
+          0.5,
+          0.75,
+          1.5
+        ],
+        [
+          0.5,
+          0.35,
+          1.2
+        ],
+        [
+          0.5,
+          0.3,
+          1
+        ]
+      ],
+      "credit": "Rembrandt, Ephraim Bonus, Jewish Physician, 1647. Cleveland Museum of Art"
+    }
   },
   "source": "Evans, Death in Hamburg, 1987",
   "source_kind": "book",
