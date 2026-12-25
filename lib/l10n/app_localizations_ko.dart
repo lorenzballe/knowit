@@ -9695,4 +9695,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journeyAreRight => '실제 정답률';
+
+  @override
+  String get newsAsk => '이 뉴스에 대해 묻기';
+
+  @override
+  String get newsAskMatters => '왜 중요할까?';
+
+  @override
+  String get newsAskNext => '이제 어떻게 될까?';
+
+  @override
+  String get newsAskMe => '나에겐 뭐가 달라질까?';
+
+  @override
+  String get newsAskMore => '더 물어보기…';
+
+  @override
+  String get newsAskNote => 'AI가 쓴 답변이에요. 틀릴 수 있어요.';
 }

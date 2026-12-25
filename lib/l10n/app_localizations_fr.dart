@@ -10221,4 +10221,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Tes bonnes réponses';
+
+  @override
+  String get newsAsk => 'Pose une question sur cette info';
+
+  @override
+  String get newsAskMatters => 'Pourquoi c’est important ?';
+
+  @override
+  String get newsAskNext => 'Et maintenant ?';
+
+  @override
+  String get newsAskMe => 'Qu’est-ce que ça change pour moi ?';
+
+  @override
+  String get newsAskMore => 'Pose une autre question…';
+
+  @override
+  String get newsAskNote => 'Écrit par l’IA. Elle peut se tromper.';
 }

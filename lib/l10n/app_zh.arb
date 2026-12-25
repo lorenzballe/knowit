@@ -2339,5 +2339,11 @@
   "hardLine": "你呢？",
   "hardRight": "答对了",
   "journeySaySure": "你说的把握",
-  "journeyAreRight": "实际答对率"
+  "journeyAreRight": "实际答对率",
+  "newsAsk": "就这条新闻提问",
+  "newsAskMatters": "为什么重要？",
+  "newsAskNext": "接下来会怎样？",
+  "newsAskMe": "对我有什么影响？",
+  "newsAskMore": "继续提问…",
+  "newsAskNote": "由 AI 撰写，可能有误。"
 }

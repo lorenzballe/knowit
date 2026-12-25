@@ -10823,4 +10823,22 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get journeyAreRight => 'Jak często masz rację';
+
+  @override
+  String get newsAsk => 'Zapytaj o tę wiadomość';
+
+  @override
+  String get newsAskMatters => 'Dlaczego to ważne?';
+
+  @override
+  String get newsAskNext => 'Co dalej?';
+
+  @override
+  String get newsAskMe => 'Co to zmienia dla mnie?';
+
+  @override
+  String get newsAskMore => 'Zapytaj o coś jeszcze…';
+
+  @override
+  String get newsAskNote => 'Napisane przez AI. Może się mylić.';
 }

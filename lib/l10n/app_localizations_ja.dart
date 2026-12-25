@@ -9651,4 +9651,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get journeyAreRight => '実際の正答率';
+
+  @override
+  String get newsAsk => 'このニュースについて質問';
+
+  @override
+  String get newsAskMatters => 'なぜ重要？';
+
+  @override
+  String get newsAskNext => 'これからどうなる？';
+
+  @override
+  String get newsAskMe => '自分にどう関係する？';
+
+  @override
+  String get newsAskMore => '続けて質問…';
+
+  @override
+  String get newsAskNote => 'AIが書いた回答です。誤りもあり得ます。';
 }

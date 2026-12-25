@@ -2339,5 +2339,11 @@
   "hardLine": "А вы?",
   "hardRight": "ответили верно",
   "journeySaySure": "Уверенность в ответах",
-  "journeyAreRight": "Доля верных ответов"
+  "journeyAreRight": "Доля верных ответов",
+  "newsAsk": "Спроси об этой новости",
+  "newsAskMatters": "Почему это важно?",
+  "newsAskNext": "Что будет дальше?",
+  "newsAskMe": "Что это меняет для меня?",
+  "newsAskMore": "Спроси ещё…",
+  "newsAskNote": "Написано ИИ. Он может ошибаться."
 }

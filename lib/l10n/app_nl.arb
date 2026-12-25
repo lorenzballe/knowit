@@ -2339,5 +2339,11 @@
   "hardLine": "En jij?",
   "hardRight": "had het goed",
   "journeySaySure": "Hoe zeker je zegt te zijn",
-  "journeyAreRight": "Hoe vaak je gelijk hebt"
+  "journeyAreRight": "Hoe vaak je gelijk hebt",
+  "newsAsk": "Vraag iets over dit nieuws",
+  "newsAskMatters": "Waarom doet het ertoe?",
+  "newsAskNext": "Wat gebeurt er nu?",
+  "newsAskMe": "Wat verandert er voor mij?",
+  "newsAskMore": "Vraag nog iets…",
+  "newsAskNote": "Geschreven door AI. Het kan fout zijn."
 }

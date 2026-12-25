@@ -2339,5 +2339,11 @@
   "hardLine": "E você?",
   "hardRight": "acertaram",
   "journeySaySure": "A certeza que declaras",
-  "journeyAreRight": "Quantas vezes acertas"
+  "journeyAreRight": "Quantas vezes acertas",
+  "newsAsk": "Pergunta sobre esta notícia",
+  "newsAskMatters": "Porque é que importa?",
+  "newsAskNext": "O que se segue?",
+  "newsAskMe": "O que muda para mim?",
+  "newsAskMore": "Pergunta outra coisa…",
+  "newsAskNote": "Escrito por IA. Pode errar."
 }

@@ -10287,5 +10287,17 @@
   "journeySaySure": "How sure you say you are",
   "@journeySaySure": {"description": "Your journey: over a bar with how sure the reader said they were, on average, as a percentage."},
   "journeyAreRight": "How often you are right",
-  "@journeyAreRight": {"description": "Your journey: under journeySaySure, over a bar with how often those answers were right."}
+  "@journeyAreRight": {"description": "Your journey: under journeySaySure, over a bar with how often those answers were right."},
+  "newsAsk": "Ask about this story",
+  "@newsAsk": {"description": "Explore's news: title of the box, and of the sheet, where a reader asks the AI about a story."},
+  "newsAskMatters": "Why does it matter?",
+  "@newsAskMatters": {"description": "Explore's news: a question the reader can tap to ask the AI about a story."},
+  "newsAskNext": "What happens next?",
+  "@newsAskNext": {"description": "Explore's news: a question the reader can tap: what could happen next in this story."},
+  "newsAskMe": "What changes for me?",
+  "@newsAskMe": {"description": "Explore's news: a question the reader can tap: what the story could change in their daily life."},
+  "newsAskMore": "Ask something else…",
+  "@newsAskMore": {"description": "Explore's news: placeholder of the box after a first answer."},
+  "newsAskNote": "Written by AI from this story. It can be wrong.",
+  "@newsAskNote": {"description": "Explore's news: small line at the foot of the conversation."}
 }

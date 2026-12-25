@@ -14150,6 +14150,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How often you are right'**
   String get journeyAreRight;
+
+  /// Explore's news: title of the box, and of the sheet, where a reader asks the AI about a story.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this story'**
+  String get newsAsk;
+
+  /// Explore's news: a question the reader can tap to ask the AI about a story.
+  ///
+  /// In en, this message translates to:
+  /// **'Why does it matter?'**
+  String get newsAskMatters;
+
+  /// Explore's news: a question the reader can tap: what could happen next in this story.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens next?'**
+  String get newsAskNext;
+
+  /// Explore's news: a question the reader can tap: what the story could change in their daily life.
+  ///
+  /// In en, this message translates to:
+  /// **'What changes for me?'**
+  String get newsAskMe;
+
+  /// Explore's news: placeholder of the box after a first answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask something else…'**
+  String get newsAskMore;
+
+  /// Explore's news: small line at the foot of the conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by AI from this story. It can be wrong.'**
+  String get newsAskNote;
 }
 
 class _AppLocalizationsDelegate

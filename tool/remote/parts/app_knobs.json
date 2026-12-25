@@ -10,6 +10,7 @@
   "offer.firstWeek": {"default": false},
   "offer.firstMonth": {"default": false},
   "cardAi": {"default": false},
+  "news.ask": {"default": false},
   "share.challenge": {"default": false},
   "listen": {"default": false},
   "bookAudio": {"default": false},

@@ -139,17 +139,8 @@ class _GenresScreenState extends State<GenresScreen> {
     });
   }
 
-  /// The page's own theme: dark, whatever the phone's, as the mix's bars
-  /// and parts are wherever they are shown: the colours are drawn for black.
-  static final ThemeData _dark = buildAstutoTheme(Brightness.dark);
-
   @override
-  Widget build(BuildContext context) => Theme(
-    data: _dark,
-    child: Builder(builder: _page),
-  );
-
-  Widget _page(BuildContext context) {
+  Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
 
@@ -374,7 +365,9 @@ class GenreSubject extends StatelessWidget {
                       ? null
                       : [
                           BoxShadow(
-                            color: style.color.withValues(alpha: 0.6),
+                            color: style.color.withValues(
+                              alpha: p.isDark ? 0.6 : 0.22,
+                            ),
                             blurRadius: 26,
                             spreadRadius: -3,
                           ),

@@ -146,7 +146,42 @@ typedef AskCall = Future<AskResult> Function(
   required String language,
 });
 
+/// How a story of the news is asked about: the reader's words, or one of the
+/// questions the page offers ([preset], which the server asks in its own
+/// words, once for every reader), and what was said before.
+typedef StoryAskCall = Future<AskResult> Function(
+  String story,
+  String text, {
+  String? preset,
+  List<(String question, String answer)> before,
+  required String language,
+});
+
 abstract final class CardAsk {
+  /// How the app asks about a story of the news. Tests replace it.
+  static StoryAskCall story = _story;
+
+  static Future<AskResult> _story(
+    String story,
+    String text, {
+    String? preset,
+    List<(String, String)> before = const [],
+    required String language,
+  }) => _ask(
+    story,
+    AskMode.ask,
+    text: text,
+    language: language,
+    again: true,
+    more: {
+      'preset': ?preset,
+      if (before.isNotEmpty)
+        'before': [
+          for (final (String q, String a) in before) {'q': q, 'a': a},
+        ],
+    },
+  );
+
   /// How the app asks: the callable function. Tests replace it.
   static AskCall call = _callable;
 
@@ -166,6 +201,7 @@ abstract final class CardAsk {
     required String text,
     required String language,
     required bool again,
+    Map<String, Object> more = const {},
   }) async {
     try {
       final result =
@@ -181,6 +217,7 @@ abstract final class CardAsk {
                 'mode': mode.name,
                 'text': text,
                 'lang': language,
+                ...more,
               });
       return read(result.data);
     } on FirebaseFunctionsException catch (e) {
@@ -191,7 +228,14 @@ abstract final class CardAsk {
           again &&
           Trace.instance.plus &&
           await Trace.instance.sayPresence()) {
-        return _ask(card, mode, text: text, language: language, again: false);
+        return _ask(
+          card,
+          mode,
+          text: text,
+          language: language,
+          again: false,
+          more: more,
+        );
       }
       return AskNone(switch (e.code) {
         'resource-exhausted' => AskWhyNot.tomorrow,

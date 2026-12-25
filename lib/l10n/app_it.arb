@@ -2339,5 +2339,11 @@
   "hardLine": "E tu?",
   "hardRight": "ha risposto giusto",
   "journeySaySure": "La sicurezza che dichiari",
-  "journeyAreRight": "Quanto spesso hai ragione"
+  "journeyAreRight": "Quanto spesso hai ragione",
+  "newsAsk": "Chiedi su questa notizia",
+  "newsAskMatters": "Perché conta?",
+  "newsAskNext": "Cosa succede adesso?",
+  "newsAskMe": "Cosa cambia per me?",
+  "newsAskMore": "Chiedi altro…",
+  "newsAskNote": "Scritto dall’IA da questa notizia. Può sbagliare."
 }

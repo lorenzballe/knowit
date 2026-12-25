@@ -100,8 +100,8 @@ import { onDocumentDeleted } from 'firebase-functions/v2/firestore';
 import { logger } from 'firebase-functions';
 
 import { type Headers, Window, callerAddress, firestoreSalts, memorySalts, type Where, whereFrom } from './address.js';
-import { ALL_PER_DAY, MODEL, SHARED, answer as answerAsk, askWorst, cacheKey, readAsk } from './ask.js';
-import { Bank, currentBank, dateKey, localDate, parseDate, shiftDate } from './bank.js';
+import { ALL_PER_DAY, MODEL, answer as answerAsk, askWorst, cacheKey, readAsk, sharedAsk } from './ask.js';
+import { Bank, type Card, currentBank, dateKey, localDate, parseDate, shiftDate } from './bank.js';
 import { BOOK_MODEL_ID, type BookShelf, firestoreBookLedger, hearBook, readBookAsk, siteLibrary, storageBookShelf } from './books.js';
 import { type NewsStory, type VoicePlan, currentLessons, hearVoice, makeAhead as makeVoiceAhead, readVoiceAsk } from './voice.js';
 import { BudgetSpent, type Spent, firestoreLedger, spendDay, withinBudget, type Usage } from './budget.js';
@@ -314,11 +314,12 @@ export const askCard = onCall(
     const where = await whereOf(request.rawRequest, day);
     const plan = await planFor(uid, where, k, nowMs);
     if (plan === 'free') throw new HttpsError('permission-denied', 'Astute+ only.');
-    const card = (await dealingBank()).byId.get(ask.card);
+    // A card of the bank, or a story of the last week's news.
+    const card = (await dealingBank()).byId.get(ask.card) ?? ((await newsStories()).get(ask.card) as unknown as Card | undefined);
     if (!card) throw new HttpsError('not-found', 'No such card.');
     // An answer every reader would get alike, asked before: given again, at
     // no cost and outside the day's counts.
-    const kept = SHARED.includes(ask.mode) ? db.collection('askCache').doc(cacheKey(card, ask)) : null;
+    const kept = sharedAsk(ask) ? db.collection('askCache').doc(cacheKey(card, ask)) : null;
     if (kept) {
       const before = (await kept.get()).get('text');
       if (typeof before === 'string' && before) {
