@@ -720,6 +720,10 @@ void main() {
           )
           .first,
     );
+    // Whole on the screen, not only its edge: how far down it is changes with
+    // the day.
+    await tester.ensureVisible(find.byKey(const ValueKey('search-kind-quiz')));
+    await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('search-kind-quiz')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('search-kind-list-quiz')), findsOneWidget);
