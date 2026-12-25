@@ -29,8 +29,6 @@ html:not(.js) .river-pin, .no-ribbon .river-pin { position: relative; height: au
 html:not(.js) .river-line, .no-ribbon .river-line { position: relative; top: auto; opacity: 1 !important; transform: none !important; }
 html:not(.js) .river-many, .no-ribbon .river-many { color: var(--cream-50); }
 
-/* Fewer lines between things: the space does it. */
-.ruled::before { display: none; }
 #download { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 @media (max-width: 767px) { .river { height: 320vh; } .river-line { top: 13%; } }
 
@@ -45,3 +43,10 @@ html:not(.js) .river-many, .no-ribbon .river-many { color: var(--cream-50); }
 /* The challenge's day, set as the first screen's. */
 .five-when { font: 500 18px/1.35 var(--font-display) !important; font-variation-settings: 'opsz' 24; letter-spacing: -.005em !important; text-transform: none !important; color: var(--cream-70) !important; }
 .five-when .live-dot { display: none; }
+
+/* The soft lights between the cards of the first screen and those of the
+   last: under the words, and on a phone as wide as the page. */
+.section > .lights-soft ~ * { position: relative; }
+@media (max-width: 767px) { .section > .lights-soft .light { width: 165vw; } }
+/* Behind the phone the cards are the light. */
+.hero-glow { display: none; }
