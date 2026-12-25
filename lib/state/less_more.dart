@@ -36,9 +36,12 @@ Map<String, double> cutTo(
         : e.value,
 };
 
-/// A week of [cards] cards shared out by [weights], largest remainder, over
+/// A month's cards, at five a day.
+const int kMonthCards = 150;
+
+/// [cards] cards shared out by [weights], largest remainder, over
 /// the subjects on the wheel (Thinking is in every week and on no wheel).
-Map<String, int> weekOf(Map<String, double> weights, {int cards = 35}) {
+Map<String, int> shareOf(Map<String, double> weights, {required int cards}) {
   final Map<String, double> w = {
     for (final e in weights.entries)
       if (e.key != 'thinking' && e.value > 0 && kTopics.containsKey(e.key))
@@ -60,26 +63,6 @@ Map<String, int> weekOf(Map<String, double> weights, {int cards = 35}) {
     out[rest[i].key] = out[rest[i].key]! + 1;
   }
   return out;
-}
-
-/// The subject that gains most from [before] to [after], other than [not]:
-/// the "more" of "less X, more Y". Ties go to the larger week.
-String? mostGained(
-  Map<String, int> before,
-  Map<String, int> after, {
-  required String not,
-}) {
-  String? best;
-  int gain = -1 << 30;
-  for (final e in after.entries) {
-    if (e.key == not) continue;
-    final int g = e.value - (before[e.key] ?? 0);
-    if (best == null || g > gain || (g == gain && e.value > after[best]!)) {
-      best = e.key;
-      gain = g;
-    }
-  }
-  return best;
 }
 
 /// The genre (by [Genre.id]) of each card id, as [genreOf] knows it.

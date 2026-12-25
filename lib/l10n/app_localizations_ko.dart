@@ -9440,25 +9440,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessToastWhen => '내일부터';
 
   @override
-  String get understoodEyebrow => '알겠어요';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return '$less은 줄이고, $more은 늘려요.';
+  String understoodLess(String subject) {
+    return '$subject 줄이기.';
   }
 
   @override
-  String get understoodLine => '다음 주를 카드 한 장씩.';
-
-  @override
-  String get understoodBefore => '지금까지';
-
-  @override
-  String get understoodAfter => '내일부터';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject이 사라지진 않아요. 가끔은 보게 될 거예요.';
+  String understoodMonth(int after, int before) {
+    return '내일부터 한 달에 $before장 대신 약 $after장. 빈자리는 다른 주제가 채워요.';
   }
 
   @override
@@ -9491,16 +9479,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return '내일부터 $genre이 늘어요';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$subject $n장',
-    );
-    return '$_temp0';
   }
 
   @override

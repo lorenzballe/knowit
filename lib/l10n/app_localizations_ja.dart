@@ -9396,25 +9396,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessToastWhen => '明日から';
 
   @override
-  String get understoodEyebrow => '了解しました';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return '$lessを減らし、$moreを増やします。';
+  String understoodLess(String subject) {
+    return '$subjectを少なめに。';
   }
 
   @override
-  String get understoodLine => '来週のカードを一枚ずつ。';
-
-  @override
-  String get understoodBefore => 'これまで';
-
-  @override
-  String get understoodAfter => '明日から';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subjectは消えません。ときどき出てきます。';
+  String understoodMonth(int after, int before) {
+    return '明日から、月に$before枚ではなく約$after枚に。空いた分はほかの分野に回ります。';
   }
 
   @override
@@ -9447,16 +9435,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return '明日から$genreが増えます';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$subject $n枚',
-    );
-    return '$_temp0';
   }
 
   @override

@@ -269,6 +269,9 @@ The knobs this build reads:
 | `less.hintDay` | number | 2 | 1 to 30 | the day of the install, counted from 1, the swipe-down hint shows on or after | `lib/state/app_state.dart` |
 | `less.understoodAfter` | number | 3 | 2 to 12 | how many swipes down bring "we got it" | `lib/state/app_state.dart` |
 | `less.cutPct` | number | 50 | 10 to 90 | what "we got it" leaves of the subject's weight, in percent | `lib/state/app_state.dart` |
+| `less.understoodGapDays` | number | 7 | 0 to 60 | days "we got it" keeps quiet for once it has shown | `lib/state/app_state.dart` |
+| `less.fanCards` | number | 9 | 3 to 15 | how many subjects stand in the fan on "we got it" | `lib/widgets/less_more.dart` |
+| `less.fanPct` | number | 100 | 60 to 140 | how large that fan's cards are, in percent | `lib/widgets/less_more.dart` |
 | `suggest.gapDays` | number | 7 | 3 to 60 | days between two weekly suggestions | `lib/state/app_state.dart` |
 | `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
 | `suggest.leanPct` | number | 30 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (30 is about four likes) | `lib/state/app_state.dart` |

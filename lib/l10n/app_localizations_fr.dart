@@ -9958,25 +9958,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessToastWhen => 'Dès demain';
 
   @override
-  String get understoodEyebrow => 'C’est noté';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return 'Moins de $less, plus de $more.';
+  String understoodLess(String subject) {
+    return 'Moins de $subject.';
   }
 
   @override
-  String get understoodLine => 'Votre semaine prochaine, carte par carte.';
-
-  @override
-  String get understoodBefore => 'Jusqu’ici';
-
-  @override
-  String get understoodAfter => 'Dès demain';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject ne disparaît pas : vous en verrez une de temps en temps.';
+  String understoodMonth(int after, int before) {
+    return 'Dès demain, environ $after par mois au lieu de $before. Tes autres matières prennent la place.';
   }
 
   @override
@@ -10010,17 +9998,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return 'Plus de $genre dès demain';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n cartes $subject',
-      one: '1 carte $subject',
-    );
-    return '$_temp0';
   }
 
   @override

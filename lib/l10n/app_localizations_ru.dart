@@ -10522,25 +10522,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessToastWhen => 'С завтра';
 
   @override
-  String get understoodEyebrow => 'Мы поняли';
-
-  @override
-  String understoodTitle(String less, String more) {
-    return 'Меньше: $less, больше: $more.';
+  String understoodLess(String subject) {
+    return 'Меньше: $subject.';
   }
 
   @override
-  String get understoodLine => 'Ваша следующая неделя, карточка за карточкой.';
-
-  @override
-  String get understoodBefore => 'До сих пор';
-
-  @override
-  String get understoodAfter => 'С завтра';
-
-  @override
-  String understoodStays(String subject) {
-    return '$subject не исчезнет: иногда будет попадаться.';
+  String understoodMonth(int after, int before) {
+    return 'С завтрашнего дня примерно $after в месяц вместо $before. Место займут остальные темы.';
   }
 
   @override
@@ -10576,19 +10564,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String suggestDone(String genre) {
     return 'С завтра больше: $genre';
-  }
-
-  @override
-  String understoodCountOf(int n, String subject) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n карточки: $subject',
-      many: '$n карточек: $subject',
-      few: '$n карточки: $subject',
-      one: '$n карточка: $subject',
-    );
-    return '$_temp0';
   }
 
   @override

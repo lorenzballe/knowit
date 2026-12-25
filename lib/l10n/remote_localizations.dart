@@ -9398,33 +9398,17 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('lessToastWhen') ?? _base.lessToastWhen;
 
   @override
-  String get understoodEyebrow =>
-      _words.text('understoodEyebrow') ?? _base.understoodEyebrow;
+  String understoodLess(String subject) =>
+      _words.format('understoodLess', localeName, {'subject': subject}) ??
+      _base.understoodLess(subject);
 
   @override
-  String understoodTitle(String less, String more) =>
-      _words.format('understoodTitle', localeName, {
-        'less': less,
-        'more': more,
+  String understoodMonth(int after, int before) =>
+      _words.format('understoodMonth', localeName, {
+        'after': after,
+        'before': before,
       }) ??
-      _base.understoodTitle(less, more);
-
-  @override
-  String get understoodLine =>
-      _words.text('understoodLine') ?? _base.understoodLine;
-
-  @override
-  String get understoodBefore =>
-      _words.text('understoodBefore') ?? _base.understoodBefore;
-
-  @override
-  String get understoodAfter =>
-      _words.text('understoodAfter') ?? _base.understoodAfter;
-
-  @override
-  String understoodStays(String subject) =>
-      _words.format('understoodStays', localeName, {'subject': subject}) ??
-      _base.understoodStays(subject);
+      _base.understoodMonth(after, before);
 
   @override
   String get understoodOk => _words.text('understoodOk') ?? _base.understoodOk;
@@ -9454,14 +9438,6 @@ class RemoteLocalizations extends AppLocalizations {
   String suggestDone(String genre) =>
       _words.format('suggestDone', localeName, {'genre': genre}) ??
       _base.suggestDone(genre);
-
-  @override
-  String understoodCountOf(int n, String subject) =>
-      _words.format('understoodCountOf', localeName, {
-        'n': n,
-        'subject': subject,
-      }) ??
-      _base.understoodCountOf(n, subject);
 
   @override
   String get skillsHubTitle =>
