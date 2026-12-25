@@ -5,7 +5,7 @@
 body { background: #101012; }
 main, .site-foot { position: relative; z-index: 1; }
 .site-foot { background: #101012; }
-.ribbon { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
+.ribbon { position: fixed; opacity: 0; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
 .ribbon.still { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; }
 .rcard { position: absolute; left: 0; top: 0; aspect-ratio: 458 / 758; border-radius: 8.5% / 5.1%; overflow: hidden; will-change: transform; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .7); background: #1c1c21; }
 /* The mark by the corner, where the card after it does not cover it. */
