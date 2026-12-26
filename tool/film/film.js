@@ -37,7 +37,7 @@ const keys=(...k)=>t=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)i
 const show=(e,o)=>e.style.opacity=o,tr=(e,s)=>e.style.transform=s;
 // words typed by hand, with the cursor after them
 function typed(p,txt,x,y,size,a,b,end,css='',cur='#fff'){const chars=[...txt];const d=el(p,'',`${x===null?'left:0;width:1920px;text-align:center;':`left:${x}px;`}top:${y}px;font-size:${size}px;${css}`,'h');
-  tick(a,end,t=>{const n=Math.round(part(t,a,b)*chars.length);let s='',em=false;chars.forEach((c,i)=>{if(c==='*'){em=!em;s+=em?'<i>':'</i>';return}if(c==='|'){s+='<br>';return}if(i===n)s+='<b class="cu"></b>';s+=i<n?c:`<span style="opacity:0">${c}</span>`});if(n>=chars.length)s+='<b class="cu"></b>';d.innerHTML=s;const c=d.querySelector('.cu');c.style.background=cur;c.style.opacity=t>b+.1&&Math.floor((t-b)*2)%2?0:1});return d}
+  tick(a,end,t=>{const n=Math.round(part(t,a,b)*chars.length);let s='',em=false;chars.forEach((c,i)=>{if(i===n)s+='<b class="cu"></b>';if(c==='*'){em=!em;s+=em?'<i>':'</i>';return}if(c==='|'){s+='<br>';return}s+=i<n?c:`<span style="opacity:0">${c}</span>`});if(n>=chars.length)s+='<b class="cu"></b>';d.innerHTML=s;const c=d.querySelector('.cu');c.style.background=cur;c.style.opacity=t>b+.1&&Math.floor((t-b)*2)%2?0:1});return d}
 
 /* ═══ 1 · an hour of scrolling, all in grey ═══ */
 const s1=scene(0,8);
@@ -156,7 +156,7 @@ const s7=scene(61.8,69);
 /* ═══ 8 · twenty subjects: the drawings, as big as the screen ═══ */
 // id, subject, question, first frame, frames a second, top and bottom of the drawing on the card, zoom, x
 const SH=[
- ['space-corona-outshone','Space','What can you only see|when the Sun goes *dark?*',64,30,.24,.76],
+ ['space-corona-outshone','Space','What can you only see|when the Sun goes *dark?*',70,26,.24,.76],
  ['new-language','Language','Which animal hides|in the letter *A?*',[[0,64],[.3,82],[1.05,262],[1.25,276]],0,.235,.80],
  ['science-zero-g-smoke','Science','What shape is a flame|in *space?*',[[0,69],[.2,76],[.9,112],[1.25,150]],0,.30,.80],
  ['new-pop','Pop culture','Why did records|get *louder?*',[[0,80],[1.05,262],[1.25,270]],0,.235,.725],
@@ -173,7 +173,7 @@ const SH=[
  ['medicine-eclipse-blind-spot','Medicine','',56,30,.23,.575],
  ['psychology-stranger-distance','Psychology','',[[0,76],[.4,106],[.5,111]],0,.215,.69],
  ['weird_facts-air-holds-you-up','Weird facts','',69,60,.20,.71],
- ['philosophy-zeno-4','Philosophy','',[[0,292],[.5,402]],0,.25,.70],
+ ['philosophy-zeno-4','Philosophy','',[[0,292],[.5,402]],0,.25,.69],
  ['sport-ancient-2','Sport','',78,40,.30,.74],
  ['life-jerks-dont-climb','Life','',[[0,72],[.5,128]],0,.172,.502]];
 const s8=scene(69,71);
@@ -184,6 +184,8 @@ SH.forEach(([id,sub,q,f0,rate,y0,y1,sw],i)=>{const long=!!q,d=long?1.25:.5,a=T0,
  const box=el(s,'','position:absolute;left:0;top:0;width:1920px;height:1080px');
  const c=clip(box,id,a,b+.0001,rate?t=>f0+(t-a)*rate:t=>keys(...f0)(t-a),`left:${cx-w/2}px;top:${540-(y0+y1)/2*h}px;width:${w}px;height:${h}px;clip-path:inset(${y0*100}% 0 ${100-y1*100}% 0)`);
  if(sw){const[F,b0,b1,h2]=sw,w2=h2*366/606,set=(y,z,hh,ww)=>{c.style.left=cx-ww/2+'px';c.style.width=ww+'px';c.style.height=hh+'px';c.style.top=540-(y+z)/2*hh+'px';c.style.clipPath=`inset(${y*100}% 0 ${100-z*100}% 0)`};const mm=keys(...f0);tick(a,b+.0001,t=>Math.round(mm(t-a))>=F?set(b0,b1,h2,w2):set(y0,y1,h,w))}
+ // the Sun's glow reaches the card's edge: let it fade there
+ if(id==='space-corona-outshone'){const M='linear-gradient(90deg,transparent,#000 7%,#000 78%,transparent),linear-gradient(180deg,transparent 24%,#000 29%,#000 64%,transparent 76%)';c.style.maskImage=M;c.style.maskComposite='intersect'}
  const dir=i%2?1:-1;tick(a,b+.0001,t=>{const u=part(t,a,b),e=E.out(part(t,a,a+.55));tr(box,`translate(${(1-e)*240*dir}px,${(1-e)*0}px) scale(${lerp(1.12,1,e)+.05*u})`)});
  const lab=el(s,`${icon(sub,long?46:120,ink,2).replace('class="ic"','style="position:static"')}<span>${sub}</span>`,`position:absolute;left:120px;top:${long?300:430}px;display:flex;${long?'gap:18px;align-items:center;font:600 40px Figtree':'flex-direction:column;gap:26px;font:600 116px Fraunces;letter-spacing:-.03em'};color:${ink}`);
  tick(a,b+.0001,t=>{const e=E.out(part(t,a,a+.4));tr(lab,`translateX(${(1-e)*-90}px)`);show(lab,Math.min(1,e*1.3))});
