@@ -16,15 +16,15 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from posters import COLOURS, COVERS, LESSONS  # noqa: E402
+from posters import COLOURS, COVERS, LESSONS, drawn  # noqa: E402
 
 
 def main() -> int:
     ask = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ask.add_argument("--out", type=pathlib.Path)
     out = ask.parse_args().out
-    lessons = {f"{c}-{k}": v(COLOURS[c]).svg() for c, of in LESSONS.items() for k, v in of.items()}
-    fronts = {k: v(COLOURS[k]).svg() for k, v in COVERS.items()}
+    lessons = {f"{c}-{k}": drawn(c, v) for c, of in LESSONS.items() for k, v in of.items()}
+    fronts = {k: drawn(k, v) for k, v in COVERS.items()}
     if out:
         out.mkdir(parents=True, exist_ok=True)
         for k, v in {**lessons, **{f"{k}-cover": v for k, v in fronts.items()}}.items():

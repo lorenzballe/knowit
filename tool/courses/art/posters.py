@@ -1,31 +1,40 @@
-"""The courses' pictures: one idea a lesson, said with geometry alone.
+"""The courses' pictures: the lesson's own thing, cut out in flat inks.
 
-No objects, no scenes, no faces: circles, bars, lines, in the course's one
-colour, black and paper, as a poster or the cover of an essay is (owner,
-26 December 2026: the drawn objects, however finished, "look like toys, little
-drawings for children"). Each shape is the lesson's own thing, to measure
-where it can be: the hypnogram, the half-life, the Ebbinghaus circles, the
-parallax. The grounds take turns down a course: colour, black, paper, colour.
+The course's colour, its own dark, paper and one warm light; the shaded side dark,
+clean edges, true proportions. Nothing cute, no faces, no gradients; and never
+a shape alone that does not say what the lesson is about (owner, 26 December
+2026: "halfway": things that belong to the subject, but stylised, very sharp,
+very high contrast). The grounds take turns down a course.
 
-A lesson's picture is 390 by 430; what matters stands between 100 and 340
-from the top, and inside the middle square its row shows. A cover's is 240
-square, with no ground (the cover's own colour is behind it).
+A lesson's picture is 390 by 430; what matters stands between 90 and 340 from
+the top, and inside the middle square its row shows. A cover's is 240 square,
+with no ground (the cover's own colour is behind it).
 """
 
 import math
 import random
 
-K, P = "#0B0B0D", "#F6F1E4"
+K, P, A = "#0B0B0D", "#F6F1E4", "#FFC94A"
 
 # The course's one colour: white is read on every one of them.
-COLOURS = {
-    "body-sleep": "#D11B45",
-    "economics-money-grows": "#087A45",
-    "economics-price-tricks": "#D8400C",
-    "maths-read-numbers": "#0F5BE0",
-    "psychology-decide-better": "#7B2CE0",
-    "space-how-we-know": "#2B1FA8",
+#: A course's inks: its own colour, the dark of the same hue (never black: black
+#: beside red looked like a horror poster), the warm light.
+INKS = {
+    "body-sleep": ("#E23B52", "#3B1140", "#FFC94A"),
+    "economics-money-grows": ("#0A8A50", "#06392C", "#FFD04A"),
+    "economics-price-tricks": ("#E2480F", "#4A1238", "#FFC94A"),
+    "maths-read-numbers": ("#1463EC", "#0A1F5E", "#FFD04A"),
+    "psychology-decide-better": ("#7B34E0", "#2A0D5C", "#FFB84D"),
+    "space-how-we-know": ("#3B2FC9", "#130D4A", "#FFD04A"),
 }
+COLOURS = {k: v[0] for k, v in INKS.items()}
+
+
+def drawn(course, make):
+    """[make]'s picture in [course]'s inks."""
+    global K, A
+    colour, K, A = INKS[course]
+    return make(colour).svg()
 
 
 def n(v):
@@ -65,286 +74,453 @@ class Sheet:
 
 # Sleep -----------------------------------------------------------------------
 def twoforces(c):
-    """The pressure to sleep that builds all day, and the clock's own wave."""
+    """What makes you sleepy: the day running out."""
     a = Sheet(c)
-    for i in range(16):
-        h = 22 + 208 * (1 - math.exp(-i / 7)) / (1 - math.exp(-15 / 7))
-        a.rect(27 + i * 21, 336 - h, 11, h, K)
-    a.line([(x, 218 - 66 * math.sin((x - 20) / 350 * 2 * math.pi)) for x in range(0, 391, 5)], P, 11)
+    a.path("M118 340H272L390 430H236Z", K)
+    glass = "M126 108H264C264 172 214 190 207 222C214 254 264 272 264 336H126C126 272 176 254 183 222C176 190 126 172 126 108Z"
+    a.path(glass, P)
+    a.path("M137 142H253C244 172 212 188 204 214H186C178 188 146 172 137 142Z", A)
+    a.rect(192.5, 210, 5, 110, A)
+    a.path("M128 332C132 306 168 298 195 270C222 298 258 306 262 332Z", A)
+    for y in (88, 332):
+        a.rect(106, y, 178, 22, K)
+        a.rect(106, y, 60, 22, P)
     return a
 
 
 def caffeine(c):
-    """Half, and half again, and it is still there: each disc half the area."""
-    a = Sheet(K)
-    r = 124
-    for i in range(6):
-        a.disc(195, 346 - r, r, [P, c, K][i % 3])
-        r /= math.sqrt(2)
+    """The coffee that stays: a cup, and the night in it."""
+    a = Sheet(c)
+    a.poly([(98, 310), (292, 130), (592, 430), (218, 430)], K)
+    a.disc(195, 220, 132, P)
+    a.ring(195, 220, 101, c, 4)
+    # The cup's own shadow on the saucer, then the cup.
+    a.disc(207, 232, 82, c)
+    a.path("M246 158L279 125A17 17 0 0 1 303 149L270 182Z", P)
+    a.path("M262 160L284 138A6 6 0 0 1 292 146L270 168Z", c)
+    a.disc(195, 220, 82, P)
+    a.disc(195, 220, 70, K)
+    a.path("M214 178A44 44 0 1 0 236 236A36 36 0 1 1 214 178Z", A)
     return a
 
 
 def light(c):
-    """One light, and everything turned to it."""
-    a = Sheet(P)
-    for i in range(36):
-        t = math.radians(i * 10)
-        u = math.radians(i * 10 + 4.2)
-        k = 330
-        a.poly([(195 + math.cos(t) * 96, 222 + math.sin(t) * 96), (195 + math.cos(t) * k, 222 + math.sin(t) * k), (195 + math.cos(u) * k, 222 + math.sin(u) * k), (195 + math.cos(u) * 96, 222 + math.sin(u) * 96)], K)
-    a.disc(195, 222, 78, c)
+    """The light that sets you: morning, through a window."""
+    a = Sheet(K)
+    a.rect(84, 66, 174, 210, P)
+    a.add(f'<clipPath id="w"><rect x="84" y="66" width="174" height="210"/></clipPath><g clip-path="url(#w)">')
+    a.disc(206, 214, 58, c)
+    a.path("M84 240C130 214 170 250 258 226V276H84Z", K)
+    a.add("</g>")
+    a.rect(167, 66, 9, 210, K)
+    a.rect(84, 162, 174, 9, K)
+    a.rect(72, 276, 198, 12, P)
+    # What it throws on the floor.
+    f = lambda x, y: (x + (y - 318) * .95, y)  # noqa: E731
+    for x0, x1 in ((112, 194), (204, 286)):
+        for y0, y1 in ((318, 354), (362, 430)):
+            a.poly([f(x0, y0), f(x1, y0), f(x1 + 6, y1), f(x0 + 6, y1)], A)
     return a
 
 
 def stages(c):
-    """A night, as a sleep laboratory draws it: awake at the top, deep at the
-    foot, and the dreams longer towards morning."""
+    """What the night is for: a bed, from above, the lamp still on one side."""
     a = Sheet(c)
-    night = [(0, 1.4), (2, 2.4), (3, 5), (2, 2.4), (1, 2), (2, 3), (3, 4), (2, 2), (1, 3.4), (2, 5), (1, 4.4), (2, 3), (1, 6), (0, 1.4)]
-    k = 390 / sum(w for _, w in night)
-    x, line, dreams = 0, [], []
-    for d, w in night:
-        y = 112 + d * 74
-        line += [(x, y), (x + w * k, y)]
-        if d == 1:
-            dreams.append((x, y, w * k))
-        x += w * k
-    a.line(line, K, 12)
-    for x, y, w in dreams:
-        a.rect(x - 6, y - 21, w + 12, 42, P)
+    a.rect(77, 58, 262, 372, K)
+    a.rect(51, 58, 262, 372, P)
+    for x in (68, 190):
+        a.path(f"M{x + 12} 78H{x + 94}Q{x + 108} 78 {x + 106} 92Q{x + 100} 116 {x + 106} 142Q{x + 108} 156 {x + 94} 156H{x + 12}Q{x - 2} 156 {x} 142Q{x + 6} 116 {x} 92Q{x - 2} 78 {x + 12} 78Z", K)
+        a.path(f"M{x + 10} 74H{x + 88}Q{x + 102} 74 {x + 100} 88Q{x + 94} 110 {x + 100} 134Q{x + 102} 148 {x + 88} 148H{x + 10}Q{x - 4} 148 {x - 2} 134Q{x + 4} 110 {x - 2} 88Q{x - 4} 74 {x + 10} 74Z", A if x > 100 else P)
+        a.add(f'<path d="M{x + 10} 74H{x + 88}Q{x + 102} 74 {x + 100} 88Q{x + 94} 110 {x + 100} 134Q{x + 102} 148 {x + 88} 148H{x + 10}Q{x - 4} 148 {x - 2} 134Q{x + 4} 110 {x - 2} 88Q{x - 4} 74 {x + 10} 74Z" fill="none" stroke="{K}" stroke-width="3"/>')
+    # The cover, one corner thrown back.
+    a.path("M51 210H200L313 318V430H51Z", K)
+    a.path("M200 210V270Q200 318 248 318H313Z", c)
+    a.rect(309, 318, 4, 112, P)
     return a
 
 
 # How money grows --------------------------------------------------------------
+def coins(a, x, foot, r, n_, top, side, line):
+    """A pile of [n_] coins, its light on the left."""
+    q, t = r * .3, r * .34
+    y = foot - n_ * t
+    a.path(f"M{n(x - r)} {n(y)}V{n(foot)}A{n(r)} {n(q)} 0 0 0 {n(x + r)} {n(foot)}V{n(y)}Z", side)
+    for i in range(1, n_):
+        yy = y + i * t
+        a.add(f'<path d="M{n(x - r)} {n(yy)}A{n(r)} {n(q)} 0 0 0 {n(x + r)} {n(yy)}" fill="none" stroke="{line}" stroke-width="3"/>')
+    a.add(f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(q)}" fill="{top}"/>')
+    return y
+
+
 def compound(c):
-    """The same step, every time a third larger."""
+    """The patience of money: the same coin, left alone."""
     a = Sheet(c)
-    for i in range(9):
-        r = 430 / 1.34 ** i
-        a.path(f"M0 340V{n(340 - r)}A{n(r)} {n(r)} 0 0 1 {n(r)} 340Z", [K, c, P, c][i % 4])
+    for i, k in enumerate((1, 3, 6, 13)):
+        coins(a, 58 + i * 92, 330, 38, k, A, K, c)
     return a
 
 
 def inflation(c):
-    """The same money, a little less of it every year."""
+    """The money that melts."""
     a = Sheet(K)
-    y = 88.0
-    for i in range(12):
-        t = 26 * .8 ** i
-        a.rect(75, y, 240, t, c if i == 0 else P)
-        y += t + 11
+    a.add(f'<ellipse cx="195" cy="366" rx="112" ry="15" fill="{c}"/>')
+    # What has already run off it, each drip round at its end.
+    for x, y, w in ((128, 288, 22), (162, 326, 26), (199, 300, 22), (233, 352, 26), (262, 276, 18)):
+        a.rect(x - w / 2, 190, w, y - 190, A)
+        a.disc(x, y, w / 2, A)
+    a.disc(195, 186, 108, A)
+    a.ring(195, 186, 90, K, 5)
+    a.add(f'<path d="M232 150A50 50 0 1 0 232 222M132 174H204M132 199H198" fill="none" stroke="{K}" stroke-width="15"/>')
     return a
 
 
 def fees(c):
-    """Two lines from one place, seven per cent and five: what is between
-    them is what the fees took."""
+    """The leak you don't see."""
     a = Sheet(P)
-    f = lambda rate, x: 336 - 26 * (math.exp(rate * x / 390 * 40) - 1) * .62  # noqa: E731
-    xs = range(0, 391, 6)
-    hi, lo = [(x, f(.0677, x)) for x in xs], [(x, f(.0488, x)) for x in xs]
-    a.poly(hi + lo[::-1], c)
-    a.poly(lo + [(390, 430), (0, 430)], K)
+    # The tap.
+    a.rect(0, 150, 60, 74, K)
+    a.rect(60, 134, 20, 106, K)
+    a.path("M80 156H226Q292 156 292 222V262H228V232Q228 218 214 218H80Z", K)
+    a.rect(218, 256, 84, 18, K)
+    a.rect(140, 112, 22, 46, K)
+    a.path("M94 90H208A12 12 0 0 1 208 114H94A12 12 0 0 1 94 90Z", K)
+    a.rect(80, 168, 134, 9, P)
+    # What it loses.
+    for y, r in ((312, 24), (386, 24)):
+        a.disc(260, y, r, A)
+        a.ring(260, y, r - 7, K, 3)
     return a
 
 
 def risk(c):
-    """Many small sails: one goes down, the fleet does not."""
+    """Many small boats: one is down, the fleet is not."""
     a = Sheet(c)
-    for r in range(5):
-        for q in range(6):
-            x, y = 33 + q * 56, 88 + r * 56
-            if (r, q) == (2, 3):
-                a.poly([(x, y), (x + 44, y), (x, y + 44)], P)
-            else:
-                a.poly([(x, y + 44), (x + 44, y + 44), (x + 44, y)], K)
+    for r in range(3):
+        for q in range(4):
+            x, y = 52 + q * 95, 158 + r * 98
+            if (r, q) == (1, 2):
+                a.add(f'<g transform="rotate(118 {x} {y - 30})">')
+            a.path(f"M{x - 3} {y - 76}V{y - 8}H{x - 32}Q{x - 10} {y - 40} {x - 3} {y - 76}Z", K)
+            a.path(f"M{x + 3} {y - 70}V{y - 8}H{x + 30}Q{x + 22} {y - 40} {x + 3} {y - 70}Z", P)
+            a.path(f"M{x - 38} {y - 2}H{x + 38}L{x + 26} {y + 14}H{x - 26}Z", A if (r, q) == (1, 2) else K)
+            if (r, q) == (1, 2):
+                a.add("</g>")
     return a
 
 
 # Price tricks ------------------------------------------------------------------
+def bottle(a, x, foot, k, body, shade, label):
+    """A wine bottle, [k] its size, its shadow side on the right."""
+    p = lambda u, v: f"{n(x + u * k)} {n(foot + v * k)}"  # noqa: E731
+    a.path(f"M{p(-30, 0)}V{n(foot - 112 * k)}C{p(-30, -146)} {p(-11, -146)} {p(-11, -176)}V{n(foot - 226 * k)}H{n(x + 11 * k)}V{n(foot - 176 * k)}C{p(11, -146)} {p(30, -146)} {p(30, -112)}V{n(foot)}Z", body)
+    a.path(f"M{p(8, 0)}V{n(foot - 226 * k)}H{n(x + 11 * k)}V{n(foot - 176 * k)}C{p(11, -146)} {p(30, -146)} {p(30, -112)}V{n(foot)}Z", shade)
+    a.rect(x - 30 * k, foot - 84 * k, 60 * k, 52 * k, label)
+
+
 def anchor(c):
-    """The two in the middle are the same size (Ebbinghaus)."""
+    """The number you see first: the bottle that makes the others cheap."""
     a = Sheet(c)
-    for cx, k, r, d in ((112, 6, 34, 74), (298, 8, 10, 42)):
-        for i in range(k):
-            t = math.radians(i * 360 / k + 30)
-            a.disc(cx + math.cos(t) * d, 222 + math.sin(t) * d, r, K)
-        a.disc(cx, 222, 25, P)
+    a.rect(0, 344, 390, 86, K)
+    bottle(a, 78, 344, .78, K, K, P)
+    bottle(a, 312, 344, .78, K, K, P)
+    bottle(a, 195, 344, 1.16, P, K, A)
+    a.rect(195 - 22, 344 - 66, 44, 6, K)
+    a.rect(195 - 22, 344 - 53, 26, 6, K)
     return a
 
 
 def scarce(c):
-    """Only two left."""
+    """Only two left: a rail, and what still hangs on it."""
     a = Sheet(K)
-    for r in range(4):
-        for q in range(4):
-            x, y = 195 + (q - 1.5) * 68, 222 + (r - 1.5) * 68
-            if (r, q) in ((1, 2), (2, 1)):
-                a.disc(x, y, 27, c)
-            else:
-                a.ring(x, y, 25.5, P, 3)
+    a.rect(0, 112, 390, 9, P)
+    for i in range(6):
+        x = 38 + i * 63
+        a.add(f'<path d="M{x - 2} 104A9 9 0 1 1 {x + 7} 122V136" fill="none" stroke="{P}" stroke-width="4"/>')
+        if i in (2, 3):
+            continue
+        a.add(f'<path d="M{x + 7} 136L{x + 40} 164H{x - 26}Z" fill="none" stroke="{P}" stroke-width="4"/>')
+    for x, k in ((171, c), (234, A)):
+        a.path(f"M{x - 15} 134Q{x} 150 {x + 15} 134L{x + 52} 152L{x + 66} 206L{x + 42} 214L{x + 36} 194V330H{x - 36}V194L{x - 42} 214L{x - 66} 206L{x - 52} 152Z", k)
+        if k == A:
+            a.line([(x - 37, 330), (x - 37, 194), (x - 43, 214), (x - 67, 206)], K, 5)
     return a
 
 
 def free(c):
-    """Nought: the figure that makes us stop counting."""
+    """The most expensive word: a present, on a hook."""
     a = Sheet(P)
-    a.add(f'<ellipse cx="195" cy="222" rx="112" ry="142" fill="{K}"/>')
-    a.add(f'<ellipse cx="195" cy="222" rx="58" ry="92" fill="{c}"/>')
+    a.rect(224, 0, 4, 98, K)
+    a.ring(226, 108, 11, K, 7)
+    a.add(f'<path d="M226 118V300A56 56 0 0 1 114 300V276" fill="none" stroke="{K}" stroke-width="15"/>')
+    a.path("M106.500 300V232L152 286L121.500 276V300Z", K)
+    a.rect(160, 188, 132, 104, c)
+    a.rect(226, 188, 66, 104, K)
+    a.rect(150, 164, 152, 32, c)
+    a.rect(226, 164, 76, 32, K)
+    a.rect(214, 164, 24, 128, A)
+    a.path("M226 164C196 170 158 160 166 138C176 116 214 134 226 164Z", c)
+    a.path("M226 164C256 170 294 160 286 138C276 116 238 134 226 164Z", K)
     return a
 
 
 def realcost(c):
-    """What it costs, and what it costs in the end."""
+    """What it costs in the end: the part under the water."""
     a = Sheet(c)
-    a.rect(0, 172, 390, 258, K)
-    a.poly([(160, 166), (230, 166), (195, 106)], P)
-    a.poly([(48, 178), (342, 178), (195, 430)], P)
+    a.disc(92, 128, 28, A)
+    a.rect(0, 182, 390, 248, K)
+    a.poly([(140, 182), (160, 138), (182, 122), (200, 92), (222, 112), (238, 150), (262, 182)], P)
+    a.poly([(200, 92), (222, 112), (238, 150), (262, 182), (214, 182), (206, 146)], K)
+    a.poly([(82, 190), (318, 190), (334, 232), (304, 290), (282, 318), (250, 374), (204, 418), (160, 362), (124, 330), (96, 276), (62, 236)], P)
+    a.poly([(226, 190), (318, 190), (334, 232), (304, 290), (282, 318), (250, 374), (204, 418), (222, 322), (196, 262)], c)
     return a
 
 
 # Numbers -------------------------------------------------------------------------
+def person(a, x, y, k, col):
+    """A figure, as a statistics office draws one; (x, y) its feet."""
+    a.disc(x, y - 58 * k, 8.5 * k, col)
+    a.path(f"M{n(x - 13 * k)} {n(y - 38 * k)}Q{n(x - 13 * k)} {n(y - 46 * k)} {n(x - 5 * k)} {n(y - 46 * k)}H{n(x + 5 * k)}Q{n(x + 13 * k)} {n(y - 46 * k)} {n(x + 13 * k)} {n(y - 38 * k)}V{n(y - 18 * k)}H{n(x + 8 * k)}V{n(y)}H{n(x - 8 * k)}V{n(y - 18 * k)}H{n(x - 13 * k)}Z", col)
+
+
 def double(c):
-    """Twice the risk: one in two hundred and four, or two."""
+    """Twice the risk of what: two, where there was one."""
     a = Sheet(c)
-    for r in range(17):
-        for q in range(16):
-            x, y = 22.5 + q * 23, 34 + r * 23
-            if (r, q) in ((8, 7), (8, 8)):
-                a.disc(x, y, 11, P)
-            else:
-                a.disc(x, y, 4, K)
+    for r in range(6):
+        for q in range(10):
+            person(a, 24 + q * 38, 72 + r * 70, .92, A if (r, q) in ((2, 4), (2, 5)) else K)
     return a
 
 
 def average(c):
-    """The average, and nobody standing at it."""
+    """Nobody is average: the street, and the tower that moves its mean."""
     a = Sheet(K)
-    hs = [96, 62, 208, 80, 232, 54, 190, 74, 88, 246]
-    m = sum(hs) / len(hs)
-    for i, h in enumerate(hs):
-        a.rect(30 + i * 34, 340 - h, 24, h, P)
-    a.rect(0, 340 - m - 4, 390, 8, c)
+    a.rect(232, 60, 104, 280, P)
+    a.rect(288, 60, 48, 280, c)
+    for r in range(12):
+        for q in range(3):
+            a.rect(243 + q * 14, 74 + r * 21, 8, 12, K)
+        for q in range(3):
+            a.rect(296 + q * 13, 74 + r * 21, 7, 12, K)
+    for x in (22, 90, 158):
+        a.poly([(x - 5, 292), (x + 26, 262), (x + 57, 292)], c)
+        a.rect(x, 292, 52, 48, P)
+        a.rect(x + 9, 304, 12, 12, K)
+        a.rect(x + 32, 312, 12, 28, K)
+    a.rect(0, 340, 390, 6, P)
+    for x in range(4, 232, 20):
+        a.rect(x, 204, 12, 5, A)
     return a
 
 
 def baserate(c):
-    """All of these tested positive. One of them is ill."""
+    """The test says yes."""
     a = Sheet(P)
-    for r in range(8):
-        for q in range(7):
-            x = 6 + q * 63 + (31.5 if r % 2 else 0)
-            y = 4 + r * 54.6 + 36
-            a.disc(x, y, 26, c if (r, q) == (3, 2) else K)
+    a.add('<g transform="rotate(24 195 222)">')
+    a.path("M160 60H262Q276 60 276 74V398Q276 412 262 412H160Q146 412 146 398V74Q146 60 160 60Z", K)
+    a.path("M130 44H232Q246 44 246 58V382Q246 396 232 396H130Q116 396 116 382V58Q116 44 130 44Z", c)
+    a.path("M164 96H198Q210 96 210 108V226Q210 238 198 238H164Q152 238 152 226V108Q152 96 164 96Z", P)
+    a.rect(152, 134, 58, 10, K)
+    a.rect(152, 182, 58, 10, K)
+    a.disc(181, 316, 26, A)
+    a.disc(181, 316, 14, K)
+    a.add("</g>")
     return a
 
 
 def cause(c):
-    """Two things that rise together, and the one that moves both."""
+    """Ice cream and sharks: one summer behind both."""
     a = Sheet(c)
-    f = lambda x: -58 * math.exp(-((x - 195) / 78) ** 2)  # noqa: E731
-    for y, k in ((262, P), (318, K)):
-        pts = [(x, y + f(x)) for x in range(0, 391, 5)]
-        a.poly(pts + [(x, yy + 26) for x, yy in pts[::-1]], k)
-    a.disc(195, 128, 38, P)
+    a.disc(262, 104, 38, A)
+    a.path("M206 336C216 256 258 198 332 174C316 228 320 284 346 336Z", K)
+    a.path("M0 336Q24 324 48 336T96 336T144 336T192 336T240 336T288 336T336 336T384 336T432 336V430H0Z", K)
+    for x, y, w in ((196, 352, 72), (284, 352, 62), (232, 368, 90)):
+        a.rect(x, y, w, 5, P)
+    a.poly([(58, 194), (170, 194), (114, 322)], K)
+    a.line([(86, 194), (128, 290)], c, 4)
+    a.line([(114, 194), (142, 258)], c, 4)
+    a.line([(142, 194), (100, 290)], c, 4)
+    a.line([(114, 194), (86, 258)], c, 4)
+    a.path("M50 194A64 64 0 0 1 178 194Q170 212 158 198Q146 216 132 198Q120 218 104 198Q90 216 76 198Q62 212 50 194Z", P)
+    a.path("M150 146A64 64 0 0 1 178 194Q170 212 158 198Q152 206 146 206Q164 178 150 146Z", K)
     return a
 
 
 # Deciding --------------------------------------------------------------------------
 def sunk(c):
-    """Going down, a little further each time."""
-    a = Sheet(c)
-    a.rect(0, 222, 390, 208, K)
-    for i in range(4):
-        x, y, r = 57 + i * 92, 222 + (-30, -6, 20, 50)[i], 38
-        a.disc(x, y, r, P)
-    # What is under is under.
-    a.rect(0, 222, 390, 208, K)
-    for i in range(4):
-        x, y, r = 57 + i * 92, 222 + (-30, -6, 20, 50)[i], 38
-        a.ring(x, y, r - 1.5, P, 3) if i == 3 else None
-        if i < 3 and y + r > 222:
-            d = y - 222
-            w = math.sqrt(r * r - d * d)
-            a.add(f'<path d="M{n(x - w + 1)} 222A{r - 1.5} {r - 1.5} 0 {1 if d > 0 else 0} 0 {n(x + w - 1)} 222" fill="none" stroke="{P}" stroke-width="3"/>')
+    """The film you don't like: everybody has gone, and one stays."""
+    a = Sheet(K)
+    a.poly([(52, 70), (338, 70), (338, 226), (52, 226)], P)
+    a.poly([(52, 226), (338, 226), (430, 430), (-40, 430)], c)
+    def seat(x, y, w, col, foot=None):
+        foot = foot or y + w
+        a.path(f"M{n(x - w / 2)} {n(foot)}V{n(y + w * .2)}Q{n(x - w / 2)} {n(y)} {n(x - w * .3)} {n(y)}H{n(x + w * .3)}Q{n(x + w / 2)} {n(y)} {n(x + w / 2)} {n(y + w * .2)}V{n(foot)}Z", col)
+    for i in range(7):
+        seat(42 + i * 51, 248, 42, K)
+    a.disc(195, 262, 25, A)
+    a.path("M150 330Q150 288 195 288T240 330Z", A)
+    for i in range(5):
+        seat(15 + i * 90, 316, 76, K, 430)
+    for i in range(5):
+        if i != 2:
+            x = 15 + i * 90
+            a.path(f"M{x - 28} 326H{x + 28}V332H{x - 28}Z", c)
+    a.path("M167 326H223V332H167Z", P)
     return a
 
 
 def outside(c):
-    """Every plan, and the day it was meant to end."""
-    a = Sheet(K)
-    for i, w in enumerate((262, 214, 330, 236, 300, 390)):
-        y = 98 + i * 42
-        a.rect(0, y, 168, 28, P)
-        a.rect(168, y, w - 168, 28, c)
+    """It will take longer: the Sydney Opera House, ten years late."""
+    a = Sheet(c)
+    a.disc(300, 214, 64, A)
+    # The crane that stayed.
+    a.rect(330, 96, 7, 240, K)
+    a.rect(232, 108, 150, 7, K)
+    a.line([(333, 88), (240, 110)], K, 3)
+    a.line([(333, 88), (376, 110)], K, 3)
+    a.rect(262, 112, 3, 34, K)
+    a.rect(254, 146, 19, 15, K)
+    for x, w, h in ((34, 122, 206), (128, 98, 160), (206, 74, 116), (262, 50, 76)):
+        y = 316
+        a.path(f"M{x} {y}C{x + w * .06} {n(y - h * .56)} {n(x + w * .42)} {n(y - h * .9)} {x + w} {y - h}C{n(x + w * .8)} {n(y - h * .6)} {n(x + w * .78)} {n(y - h * .3)} {n(x + w * .84)} {y}Z", P)
+        a.path(f"M{x + w} {y - h}C{n(x + w * .8)} {n(y - h * .6)} {n(x + w * .78)} {n(y - h * .3)} {n(x + w * .84)} {y}H{n(x + w * 1.1)}C{n(x + w * .98)} {n(y - h * .4)} {n(x + w * .94)} {n(y - h * .7)} {x + w} {y - h}Z", K)
+    a.rect(14, 316, 330, 14, P)
+    a.rect(0, 330, 390, 100, K)
+    for x, y, w in ((40, 350, 96), (152, 350, 60), (236, 350, 70), (64, 368, 50), (130, 368, 84)):
+        a.rect(x, y, w, 5, P)
     return a
 
 
 def doors(c):
-    """One you can come back through, one you cannot."""
-    a = Sheet(P)
-    for x in (45, 213):
-        a.path(f"M{x} 328V168A66 66 0 0 1 {x + 132} 168V328Z", K)
-    a.path("M45 328V168A66 66 0 0 1 111 102L150 146V368Z", c)
+    """Two kinds of doors: one is open behind you, one is not."""
+    a = Sheet(K)
+    a.poly([(52, 330), (168, 330), (250, 430), (6, 430)], A)
+    a.rect(52, 92, 116, 238, A)
+    a.poly([(52, 92), (104, 116), (104, 366), (52, 330)], c)
+    a.disc(94, 238, 5, P)
+    a.rect(222, 92, 116, 238, c)
+    a.disc(280, 204, 13, K)
+    a.poly([(275, 208), (285, 208), (291, 244), (269, 244)], K)
     return a
 
 
 def luck(c):
-    """Well aimed, and off."""
+    """A good choice that went badly: well thrown."""
     a = Sheet(c)
-    for i, r in enumerate((132, 104, 76, 48, 20)):
-        a.disc(182, 226, r, K if i % 2 == 0 else c)
-    a.disc(300, 132, 17, P)
+    def die(x, y, s, turn, faces, lit):
+        """A cube, seen from above one corner; [s] its edge."""
+        u, v, w = (.866 * s, .5 * s), (-.866 * s, .5 * s), (0, s)
+        a.add(f'<g transform="rotate({turn} {x} {y})">')
+        q = lambda o, i, j, e, g: (o[0] + i * e[0] + j * g[0], o[1] + i * e[1] + j * g[1])  # noqa: E731
+        o = (x, y)
+        for (e, g), col, dot, spots in zip(((u, (-u[0], -u[1])), (u, w), (v, w)), (lit, K, K), (K, P, P), faces):
+            if col == lit:
+                top = (x, y - s)
+                a.poly([top, (x + u[0], y - s + u[1]), (x, y), (x + v[0], y - s + v[1])], col)
+                e, g, o1 = u, v, top
+            else:
+                o1 = o
+                a.poly([o, (x + e[0], y - e[1]), (x + e[0], y - e[1] + s), (x, y + s)], col)
+                e = (e[0], -e[1])
+            for i, j in spots:
+                cx, cy = q(o1, i, j, e, g)
+                m = f'matrix({e[0] / s:.3f} {e[1] / s:.3f} {g[0] / s:.3f} {g[1] / s:.3f} {n(cx)} {n(cy)})'
+                a.add(f'<circle r="{n(s * .1)}" fill="{dot}" transform="{m}"/>')
+        a.line([(x, y), (x, y + s)], c, 4)
+        a.add("</g>")
+    one, five, three = [(.5, .5)], [(.25, .25), (.75, .25), (.5, .5), (.25, .75), (.75, .75)], [(.25, .25), (.5, .5), (.75, .75)]
+    two, four = [(.27, .27), (.73, .73)], [(.27, .27), (.73, .27), (.27, .73), (.73, .73)]
+    die(142, 210, 98, -9, (one, five, three), P)
+    die(300, 284, 62, 14, (one, two, four), A)
     return a
 
 
 # The universe -------------------------------------------------------------------------
 def oldlight(c):
-    """Light that left long ago, still arriving."""
+    """You are looking at the past: one old star, and who is looking."""
     a = Sheet(c)
-    for i in range(11):
-        a.ring(312, 128, 34 + i * 33, P if i == 7 else K, 13 if i == 7 else 9)
-    a.disc(312, 128, 15, P)
+    rnd = random.Random(5)
+    for _ in range(46):
+        a.disc(rnd.uniform(6, 384), rnd.uniform(6, 250), rnd.choice((1.6, 2, 2.8)), P)
+    a.disc(298, 78, 13, A)
+    a.path("M0 344Q90 314 195 322T390 306V430H0Z", K)
+    a.rect(96, 256, 176, 76, K)
+    a.path("M88 256A96 96 0 0 1 280 256Z", K)
+    a.path("M88 256A96 96 0 0 1 150 171Q118 206 116 256Z", P)
+    # Its slit, open on the star.
+    a.poly([(298, 78), (236, 252), (170, 252)], A)
+    a.rect(80, 252, 208, 11, P)
+    a.rect(172, 290, 26, 42, c)
     return a
 
 
 def ladder(c):
-    """Six months apart, the star has moved: that angle is the ruler."""
+    """A ruler for the stars: one rung, and then the next."""
     a = Sheet(K)
-    a.poly([(73, 330), (317, 330), (195, 104)], c)
-    a.add(f'<ellipse cx="195" cy="330" rx="122" ry="30" fill="{K}"/>')
-    a.add(f'<ellipse cx="195" cy="330" rx="122" ry="30" fill="none" stroke="{P}" stroke-width="3"/>')
-    a.line([(73, 330), (238, 24)], P, 3)
-    a.line([(317, 330), (152, 24)], P, 3)
-    for x, y, r in ((73, 330, 10), (317, 330, 10), (195, 104, 15)):
-        a.disc(x, y, r, P)
+    a.disc(272, 138, 96, P)
+    a.path("M272 42A96 96 0 0 1 272 234A128 128 0 0 0 272 42Z", c)
+    for x, y, r in ((236, 96, 13), (214, 142, 8), (262, 166, 12), (236, 194, 6)):
+        a.disc(x, y, r, c)
+    p0, p1, q0, q1 = (44, 430), (126, 430), (186, 168), (206, 196)
+    at = lambda u, v, t: (u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t)  # noqa: E731
+    for u, v in ((p0, q0), (p1, q1)):
+        a.poly([(u[0] - 5, u[1]), (u[0] + 5, u[1]), (v[0] + 2.5, v[1]), (v[0] - 2.5, v[1])], A)
+    for i in range(10):
+        t = 1 - (1 - (i + .3) / 10) ** 1.3
+        a.line([at(p0, q0, t), at(p1, q1, t)], A, 9 - 5 * t)
     return a
 
 
 def stars(c):
-    """Four become one, and what goes missing is the light."""
-    a = Sheet(P)
-    for i in range(4):
-        a.disc(70, 140 + i * 62, 27, K)
-    a.disc(238, 233, 112, c)
+    """What burns in the Sun: its edge, seen the one time it can be."""
+    a = Sheet(c)
+    rnd = random.Random(3)
+    pts, m = [], 40
+    for i in range(m):
+        t = 2 * math.pi * i / m
+        far = 132 + rnd.uniform(4, 46) + 26 * abs(math.cos(t * 1.5 + .4))
+        pts.append((t, far))
+    d = ""
+    for i, (t, far) in enumerate(pts):
+        u = t + math.pi / m
+        lean = .07
+        x, y = 195 + math.cos(t + lean) * far, 222 + math.sin(t + lean) * far
+        x0, y0 = 195 + math.cos(t - math.pi / m) * 118, 222 + math.sin(t - math.pi / m) * 118
+        x1, y1 = 195 + math.cos(u) * 118, 222 + math.sin(u) * 118
+        k = 126
+        qx, qy = 195 + math.cos(t - .02) * k, 222 + math.sin(t - .02) * k
+        rx, ry = 195 + math.cos(t + .07) * k, 222 + math.sin(t + .07) * k
+        d += (f"M{n(x0)} {n(y0)}" if i == 0 else "") + f"Q{n(qx)} {n(qy)} {n(x)} {n(y)}Q{n(rx)} {n(ry)} {n(x1)} {n(y1)}"
+    a.path(d + "Z", A)
+    a.disc(195, 222, 104, K)
     return a
 
 
 def bigbang(c):
-    """The oldest light there is, in patches, a little warmer or colder."""
-    a = Sheet(c)
-    rnd = random.Random(4)
-    waves = [(rnd.uniform(.03, .062), rnd.uniform(0, 6.28), rnd.uniform(0, 6.28)) for _ in range(9)]
-    pts = []
-    for r in range(24):
-        for q in range(22):
-            x, y = 8 + q * 17.8, 10 + r * 17.8
-            v = sum(math.sin((x * math.cos(t) + y * math.sin(t)) * k + p) for k, t, p in waves) / 9
-            pts.append((x, y, v))
-    m = sorted(v for _, _, v in pts)
-    for x, y, v in pts:
-        u = m.index(v) / len(m)
-        a.disc(x, y, 1.2 + 7 * u, P if u > .86 else K)
+    """The noise that wouldn't go away: the first light, in an old set."""
+    a = Sheet(P)
+    a.line([(186, 128), (118, 48)], K, 6)
+    a.line([(204, 128), (290, 62)], K, 6)
+    a.disc(118, 48, 8, K)
+    a.disc(290, 62, 8, K)
+    a.path("M160 130A35 26 0 0 1 230 130Z", K)
+    a.poly([(86, 318), (110, 318), (92, 362), (80, 362)], K)
+    a.poly([(304, 318), (280, 318), (298, 362), (310, 362)], K)
+    a.path("M58 126H332Q352 126 352 146V306Q352 326 332 326H58Q38 326 38 306V146Q38 126 58 126Z", K)
+    a.path("M76 148H246Q262 148 262 164V288Q262 304 246 304H76Q60 304 60 288V164Q60 148 76 148Z", c)
+    rnd = random.Random(8)
+    for r in range(17):
+        x, y = 68, 155 + r * 8.6
+        while x < 252:
+            w = rnd.choice((4, 7, 11, 16))
+            if rnd.random() < .56:
+                a.rect(x, y, min(w, 254 - x), 5, P if rnd.random() < .7 else K)
+            x += w + 3
+    a.disc(306, 178, 21, A)
+    a.rect(303, 160, 6, 19, K)
+    a.disc(306, 232, 21, A)
+    a.poly([(306, 232), (322, 220), (325, 225), (309, 236)], K)
+    for i in range(4):
+        a.rect(286, 270 + i * 9, 40, 4, P)
     return a
 
 
@@ -358,50 +534,76 @@ LESSONS = {
 }
 
 
-# The covers: an object of the same kind, alone ------------------------------------------
+# The covers: one thing, alone ------------------------------------------
 def c_sleep(c):
+    """The moon, and the cloud before it."""
     a = Sheet(w=240, h=240)
-    a.disc(120, 120, 112, P)
-    a.disc(156, 96, 80, K)
+    a.path("M150 10A98 98 0 1 0 222 150A84 84 0 0 1 150 10Z", A)
+    a.path("M40 232A32 32 0 0 1 44 168A46 46 0 0 1 126 150A38 38 0 0 1 188 172A30 30 0 0 1 196 232Z", K)
     return a
 
 
 def c_money(c):
+    """What was left alone, growing."""
     a = Sheet(w=240, h=240)
-    for i, r in enumerate((232, 164, 116, 82, 58)):
-        a.path(f"M4 236V{n(236 - r)}A{r} {r} 0 0 1 {n(4 + r)} 236Z", (P, K)[i % 2])
+    y = coins(a, 120, 214, 76, 3, A, K, c)
+    a.path(f"M114 {n(y + 4)}V70H126V{n(y + 4)}Z", K)
+    a.path("M118 112C60 116 24 84 22 40C76 40 114 66 118 112Z", K)
+    a.path("M122 84C122 34 160 4 218 6C220 58 184 92 122 84Z", P)
+    a.path("M122 84C146 62 180 36 218 6C220 58 184 92 122 84Z", K)
     return a
 
 
 def c_price(c):
-    """The old price, struck out, and the one it makes look small."""
+    """The tag."""
     a = Sheet(w=240, h=240)
-    a.rect(4, 4, 108, 232, K)
-    a.rect(128, 116, 108, 120, P)
-    a.line([(4, 236), (112, 4)], P, 12)
+    a.add('<g transform="translate(16 14) scale(.88) rotate(18 120 120)">')
+    a.path("M78 56L136 6L194 56V234H78Z", K)
+    a.path("M60 56L118 6L176 56V234H60Z", A)
+    a.disc(118, 58, 11, K)
+    a.line([(82, 196), (154, 116)], K, 11)
+    a.ring(90, 126, 13, K, 9)
+    a.ring(146, 186, 13, K, 9)
+    a.add("</g>")
     return a
 
 
 def c_numbers(c):
+    """A glass, over one of them."""
     a = Sheet(w=240, h=240)
-    for i, h in enumerate((96, 176, 62, 232, 128)):
-        a.rect(4 + i * 48, 236 - h, 38, h, P if i == 3 else K)
+    for i, h in enumerate((70, 118, 160, 96)):
+        a.rect(20 + i * 54, 236 - h, 40, h, K)
+    a.disc(148, 84, 80, P)
+    a.add(f'<clipPath id="g"><circle cx="148" cy="84" r="64"/></clipPath><g clip-path="url(#g)">')
+    a.disc(148, 84, 64, c)
+    a.rect(118, 48, 62, 120, A)
+    a.add("</g>")
+    a.line([(92, 142), (22, 214)], P, 22)
     return a
 
 
 def c_decide(c):
+    """The post, and its two ways."""
     a = Sheet(w=240, h=240)
-    a.path("M100 236V120A46 46 0 0 0 54 74H4V34H54A86 86 0 0 1 140 120V236Z", K)
-    a.path("M100 236V120A86 86 0 0 1 186 34H236V74H186A46 46 0 0 0 140 120V236Z", P)
+    a.rect(112, 4, 16, 232, K)
+    a.poly([(30, 28), (190, 28), (228, 60), (190, 92), (30, 92)], A)
+    a.poly([(210, 110), (50, 110), (12, 142), (50, 174), (210, 174)], K)
+    a.path("M58 54H150V44L176 60L150 76V66H58Z", K)
+    a.path("M182 136H90V126L64 142L90 158V148H182Z", P)
     return a
 
 
 def c_space(c):
+    """A planet, and its rings."""
     a = Sheet(w=240, h=240)
-    for r in (112, 84, 56):
-        a.ring(120, 120, r, K, 12)
-    a.disc(120, 120, 28, P)
-    a.disc(120 + 112 * math.cos(-.8), 120 + 112 * math.sin(-.8), 15, P)
+    a.add('<g transform="rotate(-20 120 120)">')
+    a.add(f'<ellipse cx="120" cy="120" rx="112" ry="32" fill="none" stroke="{A}" stroke-width="12"/>')
+    a.disc(120, 120, 76, P)
+    a.path("M120 44A76 76 0 0 1 120 196A124 124 0 0 0 120 44Z", K)
+    a.add('<clipPath id="s"><circle cx="120" cy="120" r="77"/></clipPath>')
+    a.add(f'<path clip-path="url(#s)" d="M8 120A112 32 0 0 0 232 120" fill="none" stroke="{c}" stroke-width="28"/>')
+    a.add(f'<path d="M8 120A112 32 0 0 0 232 120" fill="none" stroke="{A}" stroke-width="12"/>')
+    a.add("</g>")
     return a
 
 

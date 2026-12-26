@@ -95,12 +95,14 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }` (`url` optional); shown at the end of the lesson |
 
    **The pictures** are made by `tool/courses/art/posters.py`, one function a
-   lesson and one a cover: geometry alone, in the course's one colour, black
-   and paper, no objects, scenes or faces, no gradients (owner, 26 December
-   2026: drawn objects "look like toys"). Each shape is the lesson's own idea,
-   to measure where it can be: the hypnogram, the half-life, the Ebbinghaus
-   circles. `python3 tool/courses/art/draw.py` writes them into the courses'
-   files, then `bundle.py`; to see them in the app, `tool/course_art_shots.dart`.
+   lesson and one a cover: the lesson's own thing (the cup, the bed, the tap
+   that leaks), cut out in flat inks: the course's colour, the dark of the same
+   hue (black beside red looked like horror), paper, one warm yellow. Clean
+   edges, true proportions, the shaded side dark; no gradients,
+   no faces, nothing cute (owner, 26 December 2026: soft objects "look like
+   toys", shapes alone "have nothing to do with it"; he wants the halfway).
+   `python3 tool/courses/art/draw.py` writes them into the courses' files, then
+   `bundle.py`; to see them in the app, `tool/course_art_shots.dart`.
 
    **Between the paragraphs** (`stops`): a list, each with `after` (how many
    paragraphs stand before it, from 0) and a `kind`. None is read aloud.
