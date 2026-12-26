@@ -95,12 +95,12 @@ def outside():
 def doors():
     """Two kinds of doors: one you can come back through, one you can't."""
     a = Art()
-    a.sky("#2B49D9", "#1D2FA8", "#141C78")
+    a.sky("#2E62D9")
     a.rect(0, 340, 390, 90, a.lin("#101660", "#080B3C"))
     a.rect(0, 336, 390, 7, "#4867F2")
     # The one that opens both ways.
     a.glow(122, 226, 190, "#FFD58A", .8)
-    a.rect(58, 116, 128, 226, a.lin("#FFFFFF", "#C4D0FF", a=0), 5)
+    a.rect(58, 116, 128, 226, "#FBF1DC", 5)
     c = a.clip('<rect x="68" y="126" width="108" height="216"/>')
     a.open(clip=c)
     a.rect(68, 126, 108, 216, a.lin("#6FD2FF", "#D9F5FF", "#FFF2C4"))
@@ -162,7 +162,7 @@ def _die(a, s, faces):
 def luck():
     """A good choice that went badly: well thrown, badly fallen."""
     a = Art()
-    a.rect(0, 0, 390, 430, a.lin("#1FBF86", "#0B8A66", "#04523F", a=68))
+    a.sky("#1F8A5B")
     a.glow(120, 96, 260, "#A8FFD0", .5)
     # The rail of the table.
     a.path("M0 0H390V56Q195 92 0 56Z", a.lin("#8A4322", "#4C1D10"))
@@ -197,7 +197,7 @@ def oldlight():
     """You are looking at the past: an open dome, and a light that left
     before there was anyone."""
     a = Art()
-    a.sky("#070A33", "#1A1C6B", "#5433A8", "#E0668F")
+    a.sky("#1B1740")
     a.open("rotate(-38 195 150)")
     a.ell(195, 130, 330, 62, a.rad(("#B9A0FF", .55, 0), ("#7D5CF0", .28, .5), ("#7D5CF0", 0, 1)))
     a.ell(195, 128, 260, 26, a.rad(("#FFE3F2", .6, 0), ("#FFB8DD", .2, .55), ("#FFB8DD", 0, 1)))
@@ -210,9 +210,9 @@ def oldlight():
     a.glow(254, 78, 60, "#FFE9B0", .9)
     a.star4(254, 78, 24, "#FFFFFF")
     a.circ(254, 78, 5.5, "#FFFFFF")
-    a.path("M0 326Q70 290 150 306T300 298T390 280V430H0Z", a.lin("#4A2A8C", "#25145E"))
+    a.path("M0 326Q70 290 150 306T300 298T390 280V430H0Z", "#6B2150")
     # The dome.
-    a.rect(116, 268, 158, 76, a.lin("#F2EDFF", "#B5A3E8", "#5D479F", a=0))
+    a.rect(116, 268, 158, 76, a.lin("#FBF1DC", "#BDAEEA", a=0))
     a.rect(116, 268, 158, 9, "#3D2A80", 0, .4)
     a.path("M108 270A87 87 0 0 1 282 270Z", a.lin("#FFFFFF", "#D3C7FA", "#7A64C4", a=20))
     c = a.clip('<path d="M108 270A87 87 0 0 1 282 270Z"/>')
@@ -241,7 +241,7 @@ def oldlight():
 def ladder():
     """A ruler for the stars: rung after rung, each held by the last."""
     a = Art()
-    a.sky("#0B0F4A", "#2A2399", "#6A3FD0", "#B05CE0")
+    a.sky("#33308C")
     a.stars(80, 13, 0, 320, keep=[(262, 128, 78)])
     a.glow(262, 126, 190, "#FFE9B8", .75)
     a.circ(262, 126, 62, a.lin("#FFFFFF", "#FFF0C6", "#F0C070", a=50))
@@ -275,7 +275,7 @@ def ladder():
 def stars():
     """What burns in the Sun, seen through to its heart."""
     a = Art()
-    a.sky("#1A0620", "#4A0C2E", "#7A1730")
+    a.sky("#1B1740")
     a.stars(70, 5, 0, 430, color="#FFD9B0")
     cx, cy, r = 195, 226, 118
     a.glow(cx, cy, 250, "#FF6A1F", .95)
@@ -317,7 +317,7 @@ def bigbang():
     """The noise that wouldn't go away: the first light of all, in the snow
     of an old set, and one of the pigeons they blamed for it."""
     a = Art()
-    a.sky("#160A3E", "#2F1568", "#5A2391")
+    a.sky("#33308C")
     a.glow(182, 236, 250, "#FF7FA8", .6)
     a.rect(0, 352, 390, 78, a.lin("#3A1656", "#160626"))
     a.rect(0, 352, 390, 5, "#8E4AA8", 0, .8)

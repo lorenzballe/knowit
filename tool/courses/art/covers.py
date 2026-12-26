@@ -1,6 +1,7 @@
 """What each course has on its cover: one object, large, lit from the upper
 left, on a cover whose cloth is the course's colour (lib/courses/cover.dart).
-A square of 240, the object filling it: it stands in the corner of a book."""
+A square of 240, the object filling it: it stands in the corner of a book,
+on the ground GROUNDS gives it: the field, the disc behind it, the foot."""
 
 import math
 
@@ -16,9 +17,9 @@ def sleep():
     a.path("M96 148Q104 153 110 146", stroke="#A85F1E", stroke_width=5, stroke_linecap="round")
     a.cloud(150, 220, 2, a.lin("#FFFFFF", "#D3DCFF", "#94A5EA"))
     a.cloud(66, 226, 1.15, a.lin("#FFFFFF", "#BFCBFA"))
-    a.star4(196, 58, 24, a.lin("#FFFFFF", "#FFD873"))
-    a.star4(160, 92, 11, "#FFFFFF")
-    a.star4(226, 100, 8, "#FFFFFF", .9)
+    a.circ(196, 52, 6, "#FFD873")
+    a.circ(168, 96, 3.5, "#FFFFFF")
+    a.circ(224, 100, 3.5, "#FFFFFF")
     return a
 
 
@@ -51,16 +52,15 @@ def prices():
     a.path("M96 46C70 6 16 14 22 52C26 78 60 74 88 60", stroke=a.lin("#FFFFFF", "#D9C9B8", a=0), stroke_width=6, stroke_linecap="round")
     a.open("rotate(14 124 130)")
     tag = "M60 74L112 22Q120 14 128 22L180 74Q186 80 186 90V204Q186 218 172 218H68Q54 218 54 204V90Q54 80 60 74Z"
-    a.path(tag, "#7A0D33", 1, transform="translate(8 7)")
-    a.path(tag, a.lin("#FF92B2", "#FF3D74", "#C4124E", a=50))
+    a.path(tag, "#EE7B30", 1, transform="translate(8 7)")
+    a.path(tag, "#F8BC2C")
     a.path("M60 74L112 22Q120 14 128 22L134 28L70 100V212Q54 216 54 204V90Q54 80 60 74Z", "#FFFFFF", .22)
-    a.circ(120, 56, 13, "#8E0F3C")
-    a.circ(121.5, 58, 10.5, "#4A0620")
+    a.circ(120, 56, 13, "#1B1740")
     a.circ(120, 56, 13, "none", 1, stroke="#FFE3EC", stroke_width=4)
     # The old price, struck out; the new one, large.
-    a.rect(86, 97, 68, 15, "#FFD3E0", 6.5, .75)
-    a.path("M74 104.5H166", stroke="#FFFFFF", stroke_width=5, stroke_linecap="round")
-    a.path("M148 145A29 29 0 1 0 148 190M86 160H128M86 175H124", stroke="#FFFFFF", stroke_width=12, stroke_linecap="round")
+    a.rect(86, 97, 68, 15, "#FBF1DC", 6.5)
+    a.path("M74 104.5H166", stroke="#1B1740", stroke_width=5, stroke_linecap="round")
+    a.path("M148 145A29 29 0 1 0 148 190M86 160H128M86 175H124", stroke="#1B1740", stroke_width=12, stroke_linecap="round")
     a.close()
     return a
 
@@ -100,7 +100,7 @@ def decide():
         a.path(d, edge, 1, transform="translate(0 8)")
         a.path(d, a.lin(*c, a=62))
         y = 66 if k == 1 else 140
-        a.path(f"M{74 if k == 1 else 168} {y}H{170 if k == 1 else 72}M{154 if k == 1 else 88} {y - 13}L{170 if k == 1 else 72} {y}L{154 if k == 1 else 88} {y + 13}", stroke="#FFFFFF", stroke_width=9, stroke_linecap="round", stroke_linejoin="round", o=.95)
+        a.path(f"M{74 if k == 1 else 168} {y}H{170 if k == 1 else 72}M{154 if k == 1 else 88} {y - 13}L{170 if k == 1 else 72} {y}L{154 if k == 1 else 88} {y + 13}", stroke="#1B1740", stroke_width=9, stroke_linecap="round", stroke_linejoin="round")
     return a
 
 
@@ -122,7 +122,7 @@ def space():
     a.path("M8 124A112 32 0 0 0 232 124", stroke=front, stroke_width=17)
     a.path("M20 124A100 26 0 0 0 220 124", stroke="#C25A5C", stroke_width=4, o=.45)
     a.close()
-    a.star4(44, 40, 20, "#FFFFFF")
+    a.circ(44, 44, 5, "#FFD873")
     a.star4(206, 196, 13, "#FFFFFF")
     a.star4(196, 34, 9, "#FFFFFF", .9)
     a.circ(30, 200, 11, a.lin("#FFFFFF", "#A8BCFF", a=50))
@@ -136,4 +136,14 @@ COVERS = {
     "maths-read-numbers": numbers,
     "psychology-decide-better": decide,
     "space-how-we-know": space,
+}
+
+# Every one an ink of the press (press.py).
+GROUNDS = {
+    "body-sleep": ("indigo", "blue", "ink"),
+    "economics-money-grows": ("leaf", "sea", "ink"),
+    "economics-price-tricks": ("plum", "red", "ink"),
+    "maths-read-numbers": ("blue", "indigo", "ink"),
+    "psychology-decide-better": ("red", "plum", "ink"),
+    "space-how-we-know": ("ink", "indigo", "plum"),
 }

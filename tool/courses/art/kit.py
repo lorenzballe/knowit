@@ -10,6 +10,8 @@ one place, and every shape is lit from there. No text, no outlines, no rings.
 import math
 import random
 
+from press import press
+
 W, H = 390, 430
 
 
@@ -100,7 +102,7 @@ class Art:
 
     # ── Light and ground ─────────────────────────────────────────────────
     def sky(self, *stops):
-        return self.rect(0, 0, self.w, self.h, self.lin(*stops))
+        return self.rect(0, 0, self.w, self.h, self.lin(*stops) if len(stops) > 1 else stops[0])
 
     def glow(self, x, y, r, color, a=0.7, mid=0.35):
         """Light falling off all round, with no edge."""
@@ -123,6 +125,10 @@ class Art:
         return self
 
     def star4(self, x, y, r, color="#FFFFFF", o=1):
+        """A star: a point of light, not a sparkle; four-pointed only when it
+        is the one the drawing is about."""
+        if r < 24:
+            return self.circ(x, y, max(1.6, r * .3), color, o)
         k = r * 0.13
         self.path(f"M{f(x)} {f(y - r)}Q{f(x + k)} {f(y - k)} {f(x + r)} {f(y)}Q{f(x + k)} {f(y + k)} {f(x)} {f(y + r)}"
                   f"Q{f(x - k)} {f(y + k)} {f(x - r)} {f(y)}Q{f(x - k)} {f(y - k)} {f(x)} {f(y - r)}Z", color, o)
@@ -162,5 +168,9 @@ class Art:
         return self.close()
 
     def svg(self):
+        return press(self.drawn())
+
+    def drawn(self):
+        """As it was drawn, before the press."""
         d = f"<defs>{''.join(self.defs)}</defs>" if self.defs else ""
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}">{d}{"".join(self.body)}</svg>')

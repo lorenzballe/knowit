@@ -92,11 +92,14 @@ export function commonOfEdition(bank: Bank, edition: number): Card[] {
 
 // ── The reader's own ─────────────────────────────────────────────────────
 
-/** How much the reader's taste favours a card: one plus the sum of their lean on its traits, held between a fifth and three times. */
+/** The most, and one over the least, a taste moves one card against another. */
+export const MOST_LEAN = 500;
+
+/** How much the reader's taste favours a card: e to the sum of their liking for its traits (taste.ts). */
 export function leanOf(card: Card, taste: Record<string, number>): number {
   let lean = 0;
   for (const t of traitsOf(card)) lean += taste[t] ?? 0;
-  return Math.max(0.2, Math.min(3, 1 + lean));
+  return Math.max(1 / MOST_LEAN, Math.min(MOST_LEAN, Math.exp(lean)));
 }
 
 /** How well a card suits the reader's level on its subject, pitched a notch above. */
@@ -177,12 +180,12 @@ export function cardWeights(cards: Card[], day: number | undefined): (c: Card) =
 }
 
 /**
- * How often one of the day's reads is an explorer: a card from a strand
- * the reader has never met, dealt on level alone with the taste set aside.
- * About every other day. A taste that only ever confirms itself narrows
- * to nothing, and the trace can only learn from what it was shown: this
- * is where the evidence for a new liking comes from, and the answer to
- * "will they like it?" is written into the trace the next morning.
+ * How often one of an Astute+ day's reads is an explorer: a card from a
+ * strand the reader has never met, dealt on level and on how good it is,
+ * a dislike still counting against it and a liking not for it. About every
+ * other day. A taste that only ever confirms itself narrows to nothing. On
+ * the free plan the three cards at random do the exploring, and the two
+ * chosen for the reader are chosen.
  */
 export const EXPLORER_SHARE = 0.5;
 
@@ -296,7 +299,8 @@ export function dealOwn(bank: Bank, profile: Profile, weights: Record<string, nu
   const explorer: Card[] = [];
   if (o.explore && wantReads > 0) {
     const never = ordered.slice(0, 2).flat().filter((c) => !asks(c) && !picked.includes(c) && c.strand && !profile.met.has(c.id) && !strands.has(c.strand) && !profile.metStrands.has(c.strand));
-    const byFit = never.map((c) => ({ c, k: -Math.log(Math.max(1e-12, next())) / Math.max(1e-6, (weights[c.topic] ?? 1) * fit(c, profile.levels[c.topic])) })).sort((a, b) => a.k - b.k);
+    const drawing = cardWeights(never, o.day);
+    const byFit = never.map((c) => ({ c, k: -Math.log(Math.max(1e-12, next())) / Math.max(1e-6, (weights[c.topic] ?? 1) * fit(c, profile.levels[c.topic]) * Math.min(1, leanOf(c, profile.taste)) * drawing(c) * worth(c)) })).sort((a, b) => a.k - b.k);
     if (byFit.length) {
       explorer.push(byFit[0].c);
       picked.push(byFit[0].c);
@@ -427,12 +431,14 @@ export function dealRandom(bank: Bank, profile: Profile, o: RandomOptions): Card
   // Inside a tier, the exponential race on the mix alone — and inside a
   // subject a good card ahead of the others, which is the card, not the reader.
   const even = Object.keys(profile.mix).length === 0;
+  // At random, but not at what they keep throwing down: a dislike counts here, a liking does not.
+  const unwanted = (c: Card): number => Math.min(1, leanOf(c, profile.taste), (profile.weights[c.topic] ?? 1) / (profile.mix[c.topic] || 1));
   const tiers: { key: number; c: Card }[][] = Array.from({ length: 8 }, () => []);
   const tierCards: Card[][] = Array.from({ length: 8 }, () => []);
   for (const c of pool) tierCards[tierOf(c)].push(c);
   const drawing = tierCards.map((cards) => cardWeights(cards, o.day));
   for (const c of pool) {
-    const w = (even ? 1 : profile.mix[c.topic] ?? 0) * drawing[tierOf(c)](c) * worth(c);
+    const w = (even ? 1 : profile.mix[c.topic] ?? 0) * unwanted(c) * drawing[tierOf(c)](c) * worth(c);
     const u = Math.max(1e-12, Math.min(1, next()));
     tiers[tierOf(c)].push({ key: -Math.log(u) / (w <= 0 ? 1e-6 : w), c });
   }
@@ -552,7 +558,7 @@ export function dealDay(bank: Bank, profile: Profile, date: string, uid: string)
   const { cards: rest, explorer } = dealOwn(bank, profile, weights, {
     seed: `${uid}:${date}`,
     date,
-    explore: !whole && explorerDay(uid, date),
+    explore: whole && explorerDay(uid, date),
     count: Math.max(0, ownSlots - reviews.length),
     asking: Math.max(0, ownAsks - reviews.length),
     exclude: taken,

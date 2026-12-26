@@ -25,7 +25,7 @@ def anchor():
     """The number you see first: one dear bottle, and what it does to the
     other two."""
     a = Art()
-    a.sky("#2A0F7A", "#4A1FB0", "#6E33D6")
+    a.sky("#33308C")
     a.glow(195, 190, 220, "#FFB14A", .7)
     a.poly([(150, 0), (240, 0), (330, 346), (60, 346)], a.lin(("#FFE3A6", .34), ("#FFE3A6", 0)))
     a.rect(0, 340, 390, 90, a.lin("#1F0A63", "#12053F"))
@@ -49,8 +49,8 @@ def anchor():
 def scarce():
     """Only one left, and a glass over it."""
     a = Art()
-    a.sky("#06304A", "#0B5876", "#1287A0")
-    a.poly([(160, 0), (230, 0), (330, 350), (60, 350)], a.lin(("#D8FBFF", .5), ("#D8FBFF", .04)))
+    a.sky("#0E5C66")
+    a.poly([(160, 0), (230, 0), (330, 350), (60, 350)], "#1F8A5B")
     a.glow(195, 230, 170, "#BFF6FF", .5)
     a.rect(0, 344, 390, 86, a.lin("#07364C", "#041F30"))
     a.shade(195, 366, 142, 17, "#01090F", .85)
@@ -69,12 +69,11 @@ def scarce():
            a.lin("#FFC3D8", "#FF7FAE", "#F0528D", a=50))
     a.path("M146 256Q178 240 216 234Q188 246 160 262Q148 268 146 256Z", "#FFFFFF", .6)
     a.circ(205, 224, 17, a.rad(("#FF9A9A", 1, 0), ("#F0213F", 1, .5), ("#8E0626", 1, 1), cx=.35, cy=.3, r=.8))
-    a.path("M205 210Q206 186 226 178", stroke=a.lin("#7BD66A", "#1F8A4C"), stroke_width=4, stroke_linecap="round")
+    a.path("M205 210Q206 186 226 178", stroke="#FBF1DC", stroke_width=4, stroke_linecap="round")
     a.ell(199, 217, 4.4, 3, "#FFFFFF", .85)
     # The glass.
     dome = "M92 344V212A103 103 0 0 1 298 212V344"
-    a.path(dome + "Q195 366 92 344Z", a.lin(("#FFFFFF", .3), ("#FFFFFF", .06), ("#FFFFFF", .2), a=0))
-    a.path(dome, stroke=a.lin(("#FFFFFF", .95), ("#BFF6FF", .45), ("#FFFFFF", .85), a=0), stroke_width=4, stroke_linecap="round")
+    a.path(dome, stroke="#8FC7EE", stroke_width=5, stroke_linecap="round")
     a.path("M110 316V214A86 86 0 0 1 152 141", stroke="#FFFFFF", stroke_width=9, stroke_linecap="round", o=.6)
     a.path("M280 314V258", stroke="#FFFFFF", stroke_width=5, stroke_linecap="round", o=.4)
     a.rect(188, 96, 14, 16, a.lin("#FFE3A8", "#C98A3A", a=0), 3)
@@ -96,13 +95,11 @@ def free():
     a = Art()
     a.rect(0, 0, 390, 112, a.lin("#FFD9A8", "#FFB08A"))
     a.circ(306, 70, 24, a.lin("#FFFFFF", "#FFE59A"))
-    a.sea(96, a.lin("#2FD3C0", "#0FA3A6", "#08637E", "#053F5E"), 6, 3)
-    a.sea(96, "#C9FFF2", 6, 3, foot=101, o=.7)
-    for x, w, q in [(40, 46, 80), (150, 60, 60), (276, 44, 100)]:
-        a.poly([(x, 106), (x + w, 106), (x + w + q, 430), (x + q - 60, 430)], a.lin(("#D9FFF2", .26), ("#D9FFF2", 0)))
+    a.sea(96, "#0E5C66", 6, 3)
+    a.sea(96, "#A9DDB8", 6, 3, foot=104)
     a.path("M0 372Q90 344 190 374T390 358V430H0Z", a.lin("#06435F", "#032B42"))
     for x, h in [(34, 60), (50, 42), (346, 66), (362, 44)]:
-        a.line(f"M{x} 396q-9 -{h // 4} 0 -{h // 2}t0 -{h // 2}", a.lin("#1FB38A", "#0B6B62"), 7)
+        a.line(f"M{x} 396q-9 -{h // 4} 0 -{h // 2}t0 -{h // 2}", "#1F8A5B", 7)
     a.line("M196 0V150", "#FFFFFF", 2.4, .85)
     # The hook, behind its bait and out from under it.
     steel = a.lin("#FFFFFF", "#B9D3E0", "#6F93A8", a=0)
@@ -136,9 +133,7 @@ def realcost():
     a.glow(292, 104, 170, "#FFF8D9", .95)
     a.circ(292, 104, 25, a.lin("#FFFFFF", "#FFF0BE"))
     a.cloud(78, 112, .62, "#FFFFFF", .55)
-    a.rect(0, 172, 390, 258, a.lin("#2F9BF2", "#1359C9", "#0A2E8E", "#061A5C"))
-    for x, w, q in [(20, 50, -10), (338, 50, 30)]:
-        a.poly([(x, 174), (x + w, 174), (x + w + q + 30, 420), (x + q - 40, 420)], a.lin(("#CFEBFF", .24), ("#CFEBFF", 0)))
+    a.rect(0, 172, 390, 258, "#33308C")
     # Above.
     a.poly([(142, 172), (158, 122), (178, 108), (196, 74), (214, 88), (232, 128), (250, 144), (260, 172)], a.lin("#FFFFFF", "#DCEBFF"))
     a.poly([(196, 74), (190, 112), (204, 138), (196, 172), (142, 172), (158, 122), (178, 108)], a.lin("#BFD8FF", "#8FB4F2"))
@@ -146,12 +141,12 @@ def realcost():
     a.poly([(178, 108), (190, 112), (176, 146), (158, 172), (142, 172), (158, 122)], "#FFFFFF", .35)
     # Below.
     out = [(92, 172), (308, 172), (326, 214), (300, 268), (276, 296), (252, 350), (206, 396), (168, 344), (132, 316), (104, 262), (76, 222)]
-    a.poly(out, a.lin("#A9DCFF", "#4C9BF5", "#1C55C4", box=(190, 172, 200, 396)))
-    a.poly([(92, 172), (182, 172), (150, 240), (168, 344), (132, 316), (104, 262), (76, 222)], a.lin("#6FB6FA", "#1F5BCB"), .85)
+    a.poly(out, "#8FC7EE")
+    a.poly([(92, 172), (182, 172), (150, 240), (168, 344), (132, 316), (104, 262), (76, 222)], "#2E62D9")
     a.poly([(182, 172), (260, 172), (236, 232), (150, 240)], "#E3F5FF", .55)
     a.poly([(260, 172), (308, 172), (326, 214), (300, 268), (236, 232)], "#C4E7FF", .5)
-    a.poly([(236, 232), (300, 268), (276, 296), (252, 350), (214, 300)], a.lin("#7FC0FA", "#2C6FDA"), .7)
-    a.poly([(214, 300), (252, 350), (206, 396), (168, 344)], "#0F3FA8", .55)
+    a.poly([(236, 232), (300, 268), (276, 296), (252, 350), (214, 300)], "#BDAEEA")
+    a.poly([(214, 300), (252, 350), (206, 396), (168, 344)], "#2E62D9")
     a.rect(0, 170, 390, 4, "#FFFFFF", 0, .85)
     a.rect(84, 174, 232, 7, "#FFFFFF", 3.5, .35)
     for x, y, w in [(22, 206, 40), (338, 196, 34), (30, 276, 26), (336, 318, 32)]:
@@ -211,7 +206,7 @@ def average():
         a.rect(x, 346 - h, w, h, a.lin("#C95A94", "#8E3F92"), 0, .6)
     # The average.
     for x in range(8, 390, 21):
-        a.rect(x, 226, 12, 4.4, "#FFFFFF", 2.2)
+        a.rect(x, 226, 12, 5, "#DB3D3B", 2.2)
     # The one tower.
     a.rect(238, 104, 34, 244, a.lin("#4A3FC0", "#2A1F86"))
     a.rect(272, 104, 58, 244, a.lin("#2A1D7C", "#160D52"))
@@ -241,18 +236,15 @@ def average():
 def baserate():
     """The test says yes: many turn up red, one of them is."""
     a = Art()
-    a.rect(0, 0, 390, 430, a.lin("#2C6FB0", "#1A4480", "#0E2A5C", a=62))
+    a.sky("#1B1740")
     a.glow(90, 70, 260, "#8FD0FF", .4)
     rnd = random.Random(3)
-    cool = [("#6FA6DC", "#2F62A6"), ("#5C93CF", "#27559A"), ("#7DB4E6", "#3A70B4")]
-    warm = ("#FFC98A", "#F0862E")
-    hot = ("#FF7A7A", "#D9123F")
-    fills = {}
+    cool = ["#2E62D9"]
+    warm = "#F8BC2C"
+    hot = "#DB3D3B"
+    shade = {"#2E62D9": "#33308C", warm: "#EE7B30", hot: "#6B2150"}
 
     def umbrella(x, y, r, c, turn):
-        if c not in fills:
-            fills[c] = a.lin(*c, a=62)
-        a.circ(x + r * .2, y + r * .26, r * .96, "#071B40", .36)
         a.open(f"translate({f(x)} {f(y)}) rotate({turn})")
         p = [(math.cos(math.radians(k * 45)) * r, math.sin(math.radians(k * 45)) * r) for k in range(8)]
         d = f"M{f(p[0][0])} {f(p[0][1])}"
@@ -260,14 +252,10 @@ def baserate():
             u, v = p[k], p[(k + 1) % 8]
             m = ((u[0] + v[0]) / 2 * .93, (u[1] + v[1]) / 2 * .93)
             d += f"Q{f(m[0])} {f(m[1])} {f(v[0])} {f(v[1])}"
-        a.path(d + "Z", fills[c])
-        for k in (0, 1, 2, 7) if turn % 90 < 45 else (0, 1, 2, 3):
-            u, v = p[k], p[(k + 1) % 8]
-            if k % 2 == 0:
-                a.poly([(0, 0), u, v], "#000000", .13)
-        for k in (4, 5):
-            u, v = p[k], p[(k + 1) % 8]
-            a.poly([(0, 0), (u[0] * .97, u[1] * .97), (v[0] * .97, v[1] * .97)], "#FFFFFF", .2 if k == 4 else .32)
+        a.path(d + "Z", c)
+        for k in range(0, 8, 2):
+            u, v = p[k], p[k + 1]
+            a.poly([(0, 0), u, v], shade[c])
         a.circ(0, 0, r * .09, "#FFFFFF", .95)
         a.close()
 
@@ -282,6 +270,7 @@ def baserate():
             continue
         umbrella(x + rnd.uniform(-4, 4), y + rnd.uniform(-4, 4), 31, warm if (row, col) in yes else rnd.choice(cool), rnd.randrange(0, 45, 5))
     a.glow(181, 210, 100, "#FFE3C4", .75)
+    a.circ(181, 208, 50, "#1B1740")
     umbrella(181, 208, 47, hot, 12)
     return a
 

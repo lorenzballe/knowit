@@ -253,6 +253,7 @@ The knobs this build reads:
 | `deal.best` | number | 12 | 1 to 60 | how many times more one of the best cards (`"pick": 2` in the bank) is dealt than any other of its subject, every day; 1 deals them alike | `kBestWeight` (lib/data/pills_repository.dart) |
 | `deal.good` | number | 6 | 1 to 60 | the same for a good card (`"pick": 1`) | `kGoodWeight` (lib/data/pills_repository.dart) |
 | `deal.drawn` | number | 3 | 1 to 10 | how many times more a picked card with a drawing is dealt than a picked one of words alone, past the first week | `kDrawnWeight` (lib/data/pills_repository.dart) |
+| `deal.taste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves their own cards, where the phone deals them: 0 learns nothing, higher follows the taste more closely and varies less | `kTastePower` (lib/data/pills_repository.dart); set `deal.serverTaste` with it |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
 | `push.times` | three times | 08:30, 12:30, 19:00 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the reminder sheet offers, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/widgets/reminder_ask.dart` |
@@ -277,7 +278,7 @@ The knobs this build reads:
 | `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
 | `paywall.showTall` | number | 164 | 110 to 260 | how tall that hand is, in points (six tenths of it on a short phone) | `kPaywallShowTall` |
 | `paywall.showPoints` | number | 3 | 0 to 4 | how many of the things Astute+ gives are named under the headline | `kPaywallShowPoints` |
-| `suggest.leanPct` | number | 30 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (30 is about four likes) | `lib/state/app_state.dart` |
+| `suggest.leanPct` | number | 100 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (100 is about a like) | `lib/state/app_state.dart` |
 | `loves.seedPct` | number | 50 | 10 to 100 | what the first run's loves leave of every other subject on the wheel, in percent (50 is twice as much for the loved) | `lib/state/app_state.dart` |
 | `done.rise` | number | 18 | 0 to 40 | the most the finished day's cards rise under the status bar, in points: higher is a taller card (on a phone with an island past about 20 it meets the island) | `lib/screens/today_done_view.dart` |
 | `done.riseOverHint` | number | 12 | 0 to 30 | how much more they rise in the first days, over the faded "hold a card" line's empty room | `lib/screens/today_done_view.dart` |
@@ -509,6 +510,7 @@ paid for.
 | `voice.plusPerDay` | number | 60 | 0 to 2000 | the same on Astute+ |
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
+| `deal.serverTaste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves the cards the server deals them (functions/src/taste.ts): 0 learns nothing; set it with the phone's `deal.taste` |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 

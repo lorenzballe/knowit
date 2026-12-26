@@ -122,8 +122,8 @@ class ReaderProfile {
   /// genre left whole inside a subject that was pruned. A like moves a
   /// trait by 0.08, so a hand-picked strand starts where about four likes
   /// would have put it.
-  static const double pickedStrand = 0.3;
-  static const double keptGenre = 0.1;
+  static const double pickedStrand = 0.9;
+  static const double keptGenre = 0.3;
 
   /// How hard the first days lean to the top of the mix: the weights are
   /// raised to this power on the reader's first, second and third day.

@@ -189,6 +189,7 @@ class Course {
     this.themes = const [],
     this.end,
     this.cover,
+    this.ground,
     this.colour,
   });
 
@@ -208,6 +209,10 @@ class Course {
   /// The drawing on its cover, as [Lesson.art]; null, its subject's mark.
   final String? cover;
 
+  /// The printed ground its cover stands on: the field, the disc behind the
+  /// object, the foot (lib/courses/course_print.dart); null, the cloth.
+  final List<Color>? ground;
+
   /// Its own colour; null, its subject's.
   final Color? colour;
 
@@ -219,6 +224,14 @@ class Course {
 /// Every course, subject by subject, in the subjects' own order: the
 /// newest the phone holds (CourseCatalog). Empty until one is published.
 List<Course> get kCourses => CourseCatalog.courses;
+
+/// The course [id], or null.
+Course? courseById(String id) {
+  for (final Course c in kCourses) {
+    if (c.id == id) return c;
+  }
+  return null;
+}
 
 /// The courses of subject [key].
 List<Course> coursesOf(String key) => [

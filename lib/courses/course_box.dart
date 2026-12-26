@@ -14,6 +14,8 @@ import 'package:flutter/material.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/scaled_text.dart';
+import 'course_print.dart';
+import 'courses.dart' show Course, courseById;
 import 'cover.dart' show CoverSpec, paintCover, subjectMarkPath;
 
 /// How tall a course stands on Explore's shelf, in points (`goals.tall`).
@@ -84,8 +86,13 @@ class CourseCloth extends StatelessWidget {
     final double wide = kCourseSpine.value <= 0
         ? 0
         : spine ?? kCourseSpine.value.toDouble();
+    // A course whose object is printed stands it on its own ground.
+    final Course? course = courseById(seed);
+    final List<Color>? ground = course?.ground;
     return CustomPaint(
-      painter: _CoverPainter(color, seed, wide),
+      painter: ground == null
+          ? _CoverPainter(color, seed, wide)
+          : GroundPainter(ground, wide),
       child: Padding(
         padding: EdgeInsets.only(left: wide),
         child: child,

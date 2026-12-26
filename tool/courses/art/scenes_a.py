@@ -10,7 +10,7 @@ def twoforces():
     """What makes you sleepy: a day running down through a glass, and the
     night filling up under it."""
     a = Art()
-    a.sky("#160B4A", "#2B1480", "#4A1FA8")
+    a.sky("#33308C")
     a.stars(46, 4, 0, 330, keep=[(195, 215, 135)])
     a.glow(195, 215, 210, "#8E5BFF", .75)
     a.path("M0 372Q195 340 390 372V430H0Z", a.lin("#1D0E5C", "#12083E"))
@@ -49,18 +49,18 @@ def twoforces():
 def caffeine():
     """The coffee that stays: the night, still lying in the cup."""
     a = Art()
-    a.rect(0, 0, 390, 430, a.lin("#D9622B", "#A83A17", "#7A230D", a=62))
+    a.sky("#EE7B30")
     a.glow(120, 90, 270, "#FFB070", .55)
     # The shadow, long, as late light throws it.
-    a.path("M95 292A128 128 0 0 0 286 312L390 430H214Z", a.lin(("#3D0E04", .55), ("#3D0E04", 0), a=48))
-    a.circ(195, 222, 134, a.lin("#FFFFFF", "#F2E2D3", "#D6B9A3", a=52))
-    a.circ(195, 222, 118, a.lin("#DCC2AE", "#FFFDF9", a=52))
-    a.circ(204, 235, 92, "#8A5A3E", .28)
+    a.path("M95 292A128 128 0 0 0 286 312L390 430H214Z", "#8C4A2B")
+    a.circ(195, 222, 134, "#FBF1DC")
+    a.circ(195, 222, 118, "#F6D3A0")
+    a.circ(206, 238, 92, "#EE7B30")
     # Its handle, then its rim and the coffee.
     a.open("rotate(-38 195 222)")
-    a.path("M276 203H303A19 19 0 0 1 303 241H276", stroke=a.lin("#FFFFFF", "#DCC6B6"), stroke_width=13, stroke_linecap="round")
+    a.path("M276 203H303A19 19 0 0 1 303 241H276", stroke="#FBF1DC", stroke_width=13, stroke_linecap="round")
     a.close()
-    a.circ(195, 222, 90, a.lin("#FFFFFF", "#F0E0D2", "#CDB09B", a=52))
+    a.circ(195, 222, 90, "#FBF1DC")
     a.circ(195, 222, 79, a.lin("#1B0803", "#4A1D0D", a=60))
     c = a.clip('<circle cx="195" cy="222" r="76"/>')
     a.open(clip=c)
@@ -125,7 +125,7 @@ def light():
 def stages():
     """What the night is for: a bed, over all the depth of it."""
     a = Art()
-    a.sky("#0A1147", "#1B2C8F", "#3F62D6")
+    a.sky("#1B1740")
     a.stars(44, 9, 0, 170, keep=[(278, 104, 58)])
     a.glow(278, 104, 150, "#BFD0FF", .6)
     a.circ(278, 104, 39, a.lin("#FFFFFF", "#FFEFC4", "#F2CF92", a=60))
@@ -193,7 +193,7 @@ def _tree(a, x, y, s, seed):
 def compound():
     """The patience of money: the same tree, left alone."""
     a = Art()
-    a.sky("#FF8A3C", "#FFB84A", "#FFE08A")
+    a.sky("#F8BC2C")
     a.glow(112, 236, 260, "#FFF7C7", .9)
     a.circ(112, 236, 34, a.lin("#FFFFFF", "#FFF0AE"))
     a.cloud(88, 126, .7, "#FFFFFF", .5)
@@ -212,7 +212,7 @@ def compound():
 def inflation():
     """The money that melts."""
     a = Art()
-    a.rect(0, 0, 390, 430, a.lin("#FF6B8B", "#F43F74", "#C81E63", a=75))
+    a.sky("#F4A0A8")
     a.glow(150, 130, 260, "#FFC0B8", .75)
     a.shade(198, 372, 110, 16, "#5A0632", .55)
     a.ell(196, 368, 84, 13, a.lin("#FFD84A", "#F59A0B"))
@@ -239,7 +239,7 @@ def inflation():
 def fees():
     """The leak you don't see."""
     a = Art()
-    a.rect(0, 0, 390, 430, a.lin("#5B2BD6", "#3D14A6", "#250A70", a=75))
+    a.sky("#2E62D9")
     a.glow(130, 120, 250, "#A98BFF", .65)
     a.path("M0 352H390V430H0Z", a.lin("#2A0C7C", "#17064C"))
     a.shade(186, 358, 104, 14, "#08021F", .8)

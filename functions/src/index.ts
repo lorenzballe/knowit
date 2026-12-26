@@ -132,7 +132,7 @@ import {
 import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from './tts.js';
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
-import type { Presence } from './profile.js';
+import { type Presence, setTastePower } from './profile.js';
 import { setQuality } from './deal.js';
 import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneLapsed, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
 import { currentQuality, currentWithheld, runScorecard, withheld } from './scorecard.js';
@@ -147,8 +147,9 @@ const db = getFirestore();
 let dealing: { bank: Bank; ids: ReadonlySet<string>; out: Bank } | null = null;
 
 async function dealingBank(): Promise<Bank> {
-  const [bank, ids, quality] = await Promise.all([currentBank(), currentWithheld(db), currentQuality(db)]);
+  const [bank, ids, quality, tuned] = await Promise.all([currentBank(), currentWithheld(db), currentQuality(db), knobs()]);
   setQuality(quality);
+  setTastePower(tuned.number('deal.serverTaste'));
   if (!dealing || dealing.bank !== bank || dealing.ids !== ids) dealing = { bank, ids, out: withheld(bank, ids) };
   return dealing.out;
 }

@@ -77,6 +77,7 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
    | `end` | optional: what the reader can do once it is read, large on the last page |
+   | `ground` | optional: three colours, the printed ground its cover stands on: the field, the disc behind the drawing, the foot. Without it, the cloth of its colour |
    | `cover` | optional: the object on its cover and its page's head, as `art` but square, with no ground; without it, the subject's mark |
    | `color` | optional: its own colour, `"#3A0CA3"`; without it, the subject's |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
@@ -97,7 +98,10 @@ tool/courses/src/<id>.json          one file per course (you write these)
    what comes back), `scenes_*.py` (one function a lesson) and `covers.py`.
    `python3 tool/courses/art/draw.py` writes them into the courses' files,
    then `bundle.py`; to see them in the app, `tool/course_art_shots.dart`.
-   One light a scene, one idea a lesson, nothing generic behind it.
+   One idea a lesson, nothing generic behind it. Every drawing then goes
+   through `press.py`: sixteen inks and no others, flat, a clean edge between
+   light and shadow, no gradients, glows or veils (owner, 26 December 2026:
+   very defined, much contrast).
 
    **Between the paragraphs** (`stops`): a list, each with `after` (how many
    paragraphs stand before it, from 0) and a `kind`. None is read aloud.

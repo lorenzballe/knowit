@@ -69,6 +69,15 @@ const RemoteNumber kDrawnWeight = RemoteNumber(
   max: 10,
 );
 
+/// How far a reader's liking moves the draw (`deal.taste`): 0 learns
+/// nothing. The server has the same number as `deal.serverTaste`.
+const RemoteNumber kTastePower = RemoteNumber(
+  'deal.taste',
+  fallback: 12,
+  min: 0,
+  max: 30,
+);
+
 /// The reader's first days, counted by the days finished before them: the
 /// first impression.
 const int kShowcaseDays = 7;
@@ -347,6 +356,10 @@ List<Pill> pillsAtRandom(
   Set<String> strandsOff = const {},
   Set<String> exclude = const {},
 
+  /// What the reader has shown they like and do not: at random, but not at
+  /// what they keep throwing down. A dislike counts here, a liking does not.
+  Map<String, double> taste = const {},
+
   /// Subjects and strands the day already holds, by the name a card
   /// carries and by strand id.
   Set<String> topicsDealt = const {},
@@ -424,6 +437,7 @@ List<Pill> pillsAtRandom(
   for (final p in pool) {
     final double w =
         (mixByName[p.topic] ?? (weights.isEmpty ? 1.0 : 0.0)) *
+        math.min(1, leanOf(p, taste)) *
         drawing[tierOf(p)](p);
     final double u = rng.nextDouble().clamp(1e-12, 1.0);
     tiers[tierOf(p)].add((-math.log(u) / (w <= 0 ? 1e-6 : w), p));
@@ -635,21 +649,22 @@ List<Pill> _weightedOrder(
   return [for (final entry in keyed) entry.$2];
 }
 
-/// How much the reader's taste favours a card: one plus the sum of their
-/// lean on each of its traits, held between a fifth and three times.
+/// The most a taste moves one card against another, and one over the least.
+const double kMostLean = 500;
+
+/// How much the reader's taste favours a card: e to the sum of their liking
+/// for each of its traits ([learnTaste]), within [kMostLean] either way.
 ///
-/// A like on a card moves every one of its traits a little, so a card that
-/// shares the genre, the hook and the mood of three liked cards comes up
-/// well ahead of one that shares nothing, and a card like the ones thrown
-/// down drops back — without ever being taken out of the pool, which is
-/// what the mix is for.
+/// One like and a card that shares its genre is several times likelier than
+/// it was; a card like the ones thrown down drops far back — without ever
+/// being taken out of the pool, which is what the mix is for.
 double leanOf(Pill pill, Map<String, double> taste) {
   if (taste.isEmpty) return 1;
   var lean = 0.0;
   for (final trait in pill.traits) {
     lean += taste[trait] ?? 0;
   }
-  return (1 + lean).clamp(0.2, 3.0);
+  return math.exp(lean).clamp(1 / kMostLean, kMostLean);
 }
 
 /// How well a card suits what the reader knows of its subject.

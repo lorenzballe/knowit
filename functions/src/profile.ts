@@ -24,6 +24,7 @@
 import { Bank, Card, GENRES, TOPICS, Genre, genreOf, graded, asks, isPlaceCard, traitsOf } from './bank.js';
 import { Place, cardPlaceFromJson, placeFit, placeFromJson } from './place.js';
 import { seedOf } from './rng.js';
+import { learnTaste } from './taste.js';
 
 /** An answer as the phone backs it up (lib/models/pill.dart, Answer.toJson). */
 export interface AnswerJson { r: string; c?: number; w?: string; s?: number; d?: string }
@@ -85,7 +86,7 @@ export type Shape = 'untold' | 'specialist' | 'generalist' | 'curious';
 export interface Profile {
   /** The reader's level on each subject: 0 curious, 1 some, 2 solid. */
   levels: Record<string, number>;
-  /** The lean on every trait, in the currency a like moves it by. */
+  /** The lean on every trait: a card is dealt e to their sum times as often (leanOf). */
   taste: Record<string, number>;
   /** The mix as the dealer uses it, leaned by likes and throws. */
   weights: Record<string, number>;
@@ -124,8 +125,8 @@ const GENERALIST_AT = 12;
 export const MOST_LOVED = 3;
 /** How much more a subject the reader loves is dealt (the phone's kLoveLean). */
 export const LOVE_LEAN = 2.0;
-export const PICKED_STRAND = 0.3;
-export const KEPT_GENRE = 0.1;
+export const PICKED_STRAND = 0.9;
+export const KEPT_GENRE = 0.3;
 export const FOCUS = [3.0, 2.0, 1.5];
 export const HOOKS: Record<string, number> = {
   psychology: 1.0, space: 1.0, human_body: 0.95, weird_facts: 0.95, history: 0.9, science: 0.85,
@@ -229,37 +230,20 @@ export function weightsOn(reading: Pick<Reading, 'shape'>, day: number, weights:
 
 const LEVEL_SAMPLE = 8;
 const LEVEL_FLOOR = 4;
-export const LEAN = 0.15;
-export const TASTE_LEAN = 0.08;
 
 /** A subject's level from its last eight judgements, once there are four. */
+/** How far a liking moves the draw: a card liked by one point is dealt e to this times as often. */
+export const TASTE_POWER = 12;
+let power: number = TASTE_POWER;
+/** The power as the remote document has it (`deal.serverTaste`, knobs.ts); 0 learns nothing. */
+export function setTastePower(to: number): void {
+  power = to;
+}
+
 /** What each gesture kept in the backup is worth (lib/data/score.dart). */
 export const LIKED_POINTS = 2;
 export const SAVED_POINTS = 2;
 export const THROWN_POINTS = -2;
-
-/** How much each kind of trait moves the draw, the subject being 1. */
-export const TRAIT_WEIGHT: Record<string, number> = { genre: 0.6, strand: 0.6, hook: 0.5, mood: 0.5, era: 0.3, region: 0.3, numeracy: 0.3, abstraction: 0.3 };
-
-/**
- * The points for and against one trait, and the gestures behind them. Its
- * liking is (for + 2) / (for + against + 4), a half while nothing is known;
- * it is believed n / (n + 8); the lean is the two together, from -1 to 1.
- */
-export class Tally {
-  good = 0;
-  bad = 0;
-  n = 0;
-  add(points: number): void {
-    if (points >= 0) this.good += points;
-    else this.bad -= points;
-    this.n++;
-  }
-  get lean(): number {
-    const liking = (this.good + 2) / (this.good + this.bad + 4);
-    return (liking * 2 - 1) * (this.n / (this.n + 8));
-  }
-}
 
 export function measuredLevels(judgements: JudgementJson[], bank: Bank, start: Record<string, number>): Record<string, number> {
   const out = { ...start };
@@ -282,44 +266,21 @@ export function measuredLevels(judgements: JudgementJson[], bank: Bank, start: R
 
 // ── The trace, read ──────────────────────────────────────────────────────
 
-/** How much each gesture moves the traits of its card, in the like's currency. */
-const MOVES: Record<string, number> = {
-  flip: 0.01,
-  like: TASTE_LEAN,
-  unlike: -TASTE_LEAN,
-  skip: -TASTE_LEAN,
-  unskip: TASTE_LEAN,
-  save: 0.05,
-  unsave: -0.05,
-  said: 0.05,
-  share: 0.05,
-  open: 0.03,
-  xo: 0.03,
-  read: 0.02,
-};
-
-/** Older than this, a gesture counts half. */
-const RECENT_MS = 14 * 86_400_000;
-
-/** A card that held the reader this many times the median is a card that took; this fraction, one they threw on. */
-const LONG = 2.0;
-const SHORT = 0.35;
-const DWELL_LONG = 0.02;
-const DWELL_SHORT = -0.03;
-/** Shown on a shelf and never opened that day: a small vote against its kind. */
-const UNOPENED = -0.01;
-
-/** Never more than this, either way, on one trait: a hundred likes should not make one strand the whole deck. */
-const CLAMP = 0.6;
-
 /** Under this many timed cards, "long" and "short" mean nothing yet: the median of three is a coin. */
 const DWELL_FLOOR = 5;
+/** A card that held the reader this many times their median took; a read passed over in this fraction did not. */
+const HELD = 1.6;
+const PASSED = 0.55;
 
 /** A card looked at within the last week: its strand is met again later, not tomorrow. */
 export const RECENT_STRAND_DAYS = 7;
 
+/** What a card's gestures in the trace say, in the backup's points (LIKED_POINTS and the rest). */
+const TRACE_POINTS: Record<string, number> = { said: 1, share: 2, open: 1, xo: 1 };
+
 export interface TraceReading {
-  taste: Record<string, number>;
+  /** What the trace says of each card met, 0 for one met in silence: what the taste is learned from (taste.ts). */
+  points: Map<string, number>;
   events: number;
   days: number;
   medianMs: number;
@@ -330,16 +291,6 @@ export interface TraceReading {
 }
 
 export function readTrace(days: Map<string, Event[]>, bank: Bank, now: number): TraceReading {
-  const taste: Record<string, number> = {};
-  const nudge = (id: string | undefined, by: number, at: number) => {
-    const card = id ? bank.byId.get(id) : undefined;
-    if (!card || by === 0) return;
-    const weight = now - at > RECENT_MS ? 0.5 : 1;
-    for (const trait of traitsOf(card)) {
-      taste[trait] = (taste[trait] ?? 0) + by * weight;
-    }
-  };
-
   const all: Event[] = [];
   for (const list of days.values()) all.push(...list);
   all.sort((a, b) => a.t - b.t);
@@ -359,32 +310,26 @@ export function readTrace(days: Map<string, Event[]>, bank: Bank, now: number): 
     if ((e.e === 'view' || e.e === 'next' || e.e === 'open' || e.e === 'read') && e.t >= weekAgo && card.strand) recentStrands.add(card.strand);
   }
 
-  const opened = new Set<string>();
+  // The trace card by card: how each was held and what was done with it,
+  // and the last word where a like or a throw was taken back.
+  const points = new Map<string, number>();
+  const verdict = new Map<string, number>();
   for (const e of all) {
-    if ((e.e === 'open' || e.e === 'xo') && e.c) opened.add(`${dayOf(e.t)}:${e.c}`);
-  }
-
-  for (const e of all) {
-    const move = MOVES[e.e];
-    if (move !== undefined) nudge(e.c, move, e.t);
-    if (e.e === 'next' && typeof e.ms === 'number' && medianMs > 0 && e.c) {
-      const card = bank.byId.get(e.c);
-      if (!card) continue;
-      if (e.ms >= medianMs * LONG) nudge(e.c, DWELL_LONG, e.t);
-      // A question answered takes longer by nature; only a card that tells
-      // can be thrown on too fast to have been read.
-      else if (!asks(card) && e.ms <= medianMs * SHORT) nudge(e.c, DWELL_SHORT, e.t);
+    if (!e.c || !bank.byId.has(e.c)) continue;
+    const add = (by: number) => points.set(e.c as string, Math.max(-1, Math.min(2, (points.get(e.c as string) ?? 0) + by)));
+    if (e.e === 'view' || e.e === 'next' || e.e === 'read') add(0);
+    if (TRACE_POINTS[e.e]) add(TRACE_POINTS[e.e]);
+    if (e.e === 'next' && typeof e.ms === 'number' && medianMs > 0) {
+      const card = bank.byId.get(e.c) as Card;
+      if (e.ms >= medianMs * HELD) add(1);
+      else if (!asks(card) && e.ms <= medianMs * PASSED) add(-1);
     }
-    if (e.e === 'seen' && e.c && !opened.has(`${dayOf(e.t)}:${e.c}`)) nudge(e.c, UNOPENED, e.t);
+    if (e.e === 'like' || e.e === 'save') verdict.set(e.c, LIKED_POINTS);
+    if (e.e === 'skip') verdict.set(e.c, THROWN_POINTS);
+    if (e.e === 'unlike' || e.e === 'unskip' || e.e === 'unsave') verdict.set(e.c, 0);
   }
-  for (const k of Object.keys(taste)) {
-    taste[k] = Math.max(-CLAMP, Math.min(CLAMP, taste[k]));
-  }
-  return { taste, events: all.length, days: days.size, medianMs, recentStrands, met };
-}
-
-function dayOf(t: number): string {
-  return new Date(t).toISOString().slice(0, 10);
+  for (const [id, v] of verdict) if (v !== 0) points.set(id, v);
+  return { points, events: all.length, days: days.size, medianMs, recentStrands, met };
 }
 
 // ── The whole ────────────────────────────────────────────────────────────
@@ -394,50 +339,40 @@ export function buildProfile(snapshot: Snapshot, activity: Map<string, Event[]>,
   const genresOff = new Set(snapshot.genresOff ?? []);
   const strandsOff = new Set(snapshot.strandsOff ?? []);
   const reading = readOnboarding(weightsSaid, genresOff, strandsOff, snapshot.lovedTopics ?? []);
-  // What every gesture kept in the backup came to, card by card.
+  // What the reader did with every card they met: the cards seen, in
+  // silence unless the trace or the backup says otherwise.
+  const traced = readTrace(activity, bank, now);
   const points = new Map<string, number>();
+  for (const id of snapshot.seenIds ?? []) points.set(id, 0);
+  const say = (id: string, by: number) => {
+    const had = points.get(id) ?? 0;
+    points.delete(id); // To the end: the latest gestures are the ones kept.
+    points.set(id, had + by);
+  };
+  for (const [id, by] of traced.points) if (by !== 0 || !points.has(id)) say(id, by);
   const gesture = (ids: string[] | undefined, by: number) => {
-    for (const id of ids ?? []) points.set(id, (points.get(id) ?? 0) + by);
+    for (const id of new Set(ids ?? [])) if (Math.abs(points.get(id) ?? 0) < 2 || Math.sign(points.get(id) as number) !== Math.sign(by)) say(id, by);
   };
   gesture(snapshot.likedIds, LIKED_POINTS);
   gesture(snapshot.savedIds, SAVED_POINTS);
   gesture(snapshot.dislikedIds, THROWN_POINTS);
+  const learned = learnTaste(points, bank, power);
 
-  // The mix, leaned by each subject's liking as far as it is believed
-  // (AppState.leanedWeights).
-  const bySubject = new Map<string, Tally>();
-  const byTrait = new Map<string, Tally>();
-  const tallyIn = (into: Map<string, Tally>, key: string, pts: number) => {
-    let t = into.get(key);
-    if (!t) into.set(key, (t = new Tally()));
-    t.add(pts);
-  };
-  for (const [id, pts] of points) {
-    const card = bank.byId.get(id);
-    if (!card) continue;
-    tallyIn(bySubject, card.topic, pts);
-    for (const trait of traitsOf(card)) tallyIn(byTrait, trait, pts);
-  }
-  const lean: Record<string, number> = {};
-  for (const [k, t] of bySubject) lean[k] = t.lean;
+  // The mix, leaned by each subject's liking (AppState.leanedWeights).
   const base = Object.keys(weightsSaid).length === 0 ? Object.fromEntries(TOPICS.map((t) => [t, 1])) : weightsSaid;
   // And a subject the reader loves twice, unless the wheel already says so
   // (Snapshot.lovesSeeded).
   const loves = snapshot.lovesSeeded === true ? [] : lovesIn(snapshot.lovedTopics ?? [], weightsSaid);
   const weights: Record<string, number> = {};
   for (const [k, v] of Object.entries(base)) {
-    weights[k] = Math.max(0.05, Math.min(3, v * (1 + (lean[k] ?? 0)) * (loves.includes(k) ? LOVE_LEAN : 1)));
+    weights[k] = Math.max(0.02, Math.min(6, v * Math.exp(learned[`topic:${k}`] ?? 0) * (loves.includes(k) ? LOVE_LEAN : 1)));
   }
 
-  // The taste: the onboarding's hand-picked strands, what was held and
-  // thrown down, and then the trace on top.
+  // The taste: the onboarding's hand-picked strands, and what was learned on top.
   const taste: Record<string, number> = { ...reading.lean };
-  for (const [trait, t] of byTrait) {
-    const by = t.lean * (TRAIT_WEIGHT[trait.split(':')[0]] ?? 0.3);
-    if (by !== 0) taste[trait] = (taste[trait] ?? 0) + by;
+  for (const [trait, by] of Object.entries(learned)) {
+    if (!trait.startsWith('topic:')) taste[trait] = (taste[trait] ?? 0) + by;
   }
-  const traced = readTrace(activity, bank, now);
-  for (const [k, v] of Object.entries(traced.taste)) taste[k] = (taste[k] ?? 0) + v;
 
   // The level: measured where there is something to measure, the reading's
   // start elsewhere, and what the reader said underneath both.

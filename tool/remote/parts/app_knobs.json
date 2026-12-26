@@ -64,6 +64,7 @@
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
   "deal.good": {"type": "count", "default": 6, "min": 1, "max": 60},
   "deal.drawn": {"type": "count", "default": 3, "min": 1, "max": 10},
+  "deal.taste": {"type": "count", "default": 12, "min": 0, "max": 30},
   "push.askGapDays": {"type": "count", "default": 3, "min": 1, "max": 30},
   "push.deferralsAllowed": {"type": "count", "default": 3, "min": 1, "max": 10},
   "push.times": {
@@ -104,7 +105,7 @@
   "suggest.minFinished": {"type": "count", "default": 3, "min": 1, "max": 20},
   "paywall.showTall": {"type": "count", "default": 164, "min": 110, "max": 260},
   "paywall.showPoints": {"type": "count", "default": 3, "min": 0, "max": 4},
-  "suggest.leanPct": {"type": "count", "default": 30, "min": 5, "max": 200},
+  "suggest.leanPct": {"type": "count", "default": 100, "min": 5, "max": 200},
   "loves.seedPct": {"type": "count", "default": 50, "min": 10, "max": 100},
   "done.rise": {"type": "count", "default": 18, "min": 0, "max": 40},
   "done.riseOverHint": {"type": "count", "default": 12, "min": 0, "max": 30},

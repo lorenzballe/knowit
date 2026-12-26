@@ -6,46 +6,70 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/score.dart';
+import 'package:astuto/data/topics.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/state/reading_log.dart';
 
+const Map<String, double> _parity = {
+  'space-landing-sites-3': 2,
+  'sport-streaks-2': -2,
+  'economics-anchoring-6': 0,
+  'technology-charging-4': 1,
+  'thinking-h2': 0,
+  'medicine-symptoms-9': 2,
+  'language-spin-2': -1,
+};
+const Map<String, double> _parityTaste = {
+  'topic:economics': -0.075170206,
+  'genre:economics.pricing_tricks': -0.105238288,
+  'era:recent': 0.024510449,
+  'hook:practical': -0.030068082,
+  'mood:practical': -0.145618057,
+  'topic:thinking': -0.067914318,
+  'era:timeless': -0.091803921,
+  'hook:number': -0.310856056,
+  'mood:wonder': -0.027165727,
+  'topic:space': 1.755022330,
+  'genre:space.the_moon': 2.457031261,
+  'era:twentieth': 0.125495581,
+  'hook:puzzle': -0.227319553,
+  'topic:sport': -2.323321211,
+};
+
 void main() {
-  group('A tally', () {
-    test('is a half, and believed not at all, with nothing in it', () {
-      final t = Tally();
-      expect(t.liking, 0.5);
-      expect(t.lean, 0);
+  final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+  Map<String, double> learn(Map<String, double> points, [double power = 12]) =>
+      learnTaste(
+        points,
+        PillBank.byId,
+        topicKey: (p) => keyOf[p.topic],
+        power: power,
+      );
+
+  group('The taste learned', () {
+    final Pill one = PillBank.live.firstWhere((p) => p.traits.length > 6);
+
+    test('a like counts at once, what it is about before how it is told', () {
+      final t = learn({one.id: 2});
+      expect(t['genre:${one.genre}'], greaterThan(0.8));
+      expect(t['genre:${one.genre}']!, greaterThan(t['hook:${one.hook}']!));
+      final back = learn({one.id: -2});
+      expect(
+        back['genre:${one.genre}'],
+        closeTo(-t['genre:${one.genre}']!, 1e-9),
+      );
     });
 
-    test('one tap moves it a little, many a lot, never all the way', () {
-      final one = Tally()..add(kLikedPoints);
-      final many = Tally();
-      for (var i = 0; i < 40; i++) {
-        many.add(kLikedPoints);
-      }
-      expect(one.lean, greaterThan(0));
-      expect(one.lean, lessThan(0.05));
-      expect(many.lean, greaterThan(0.75));
-      expect(many.lean, lessThan(1));
+    test('nothing from silence alone, nor with the power at nothing', () {
+      expect(learn({one.id: 0}), isEmpty);
+      expect(learn({one.id: 2}, 0), isEmpty);
     });
 
-    test('for and against cancel out', () {
-      final t = Tally()
-        ..add(kLikedPoints)
-        ..add(kThrownPoints);
-      expect(t.lean, 0);
+    test('the sums are the server\'s, to the last digits', () {
+      // The same reader as in functions/src/deal.test.ts.
+      final t = learn(_parity);
+      _parityTaste.forEach((k, v) => expect(t[k], closeTo(v, 1e-6), reason: k));
     });
-  });
-
-  test('the subjects lean as their cards were met', () {
-    final leans = subjectLeans({
-      'a': 2,
-      'b': 2,
-      'c': -2,
-    }, (id) => id == 'c' ? 'maths' : 'art');
-    expect(leans['art'], greaterThan(0));
-    expect(leans['maths'], lessThan(0));
-    expect(leans['art']!.abs(), greaterThan(leans['maths']!.abs()));
   });
 
   group('The day in roles', () {

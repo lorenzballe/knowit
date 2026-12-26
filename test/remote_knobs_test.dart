@@ -150,6 +150,7 @@ final List<Object> _declared = [
   kBestWeight,
   kGoodWeight,
   kDrawnWeight,
+  kTastePower,
   SkillsRowBlock.kTall,
   SkillsRowBlock.kLook,
   SkillScreen.kDayCards,

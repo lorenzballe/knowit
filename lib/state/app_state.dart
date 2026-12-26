@@ -1480,8 +1480,7 @@ class AppState extends ChangeNotifier {
   /// leaned by what the reader held and threw down, with a card that came
   /// due for review. On the free plan they are dealt at the level the
   /// onboarding was read as (a notch above, see [ReaderProfile]), leaned
-  /// only by the strands picked by hand, from the subjects and strands
-  /// they kept on — the mix is everybody's — and what came due waits after
+  /// by their taste too, from the subjects and strands they kept on — the mix is everybody's — and what came due waits after
   /// the day instead; what is not their own is dealt at random, from the
   /// mix as they set it and nothing else. On both, the first three days
   /// lean to the top of the mix, and a reader who has said where they live
@@ -1506,7 +1505,7 @@ class AppState extends ChangeNotifier {
     // as it ships, the lean is the reader's alone.
     final Map<String, double> lean = withFocusLean(
       this,
-      plus ? profile.tasteWith(taste) : profile.lean,
+      profile.tasteWith(taste),
     );
     final List<Pill> due = plus ? reviews : const [];
     final Map<String, int> levels = plus
@@ -2629,13 +2628,15 @@ class AppState extends ChangeNotifier {
   /// (lib/data/score.dart): a like, a save, a throw down, and a card held
   /// or passed over where the reads are learned from.
   Map<String, double> get _gesturePoints {
-    final Map<String, double> out = readPoints(
-      readingLog,
-      today.millisecondsSinceEpoch ~/ 1000,
-    );
+    // Every card met, in silence until something below speaks for it: the
+    // ones that did go to the end, where the latest are kept.
+    final Map<String, double> out = {for (final id in seenIds) id: 0};
+    void say(String id, double points) =>
+        out[id] = (out.remove(id) ?? 0) + points;
+    readPoints(readingLog, today.millisecondsSinceEpoch ~/ 1000).forEach(say);
     void add(Iterable<String> ids, double points) {
       for (final String id in ids) {
-        out[id] = (out[id] ?? 0) + points;
+        say(id, points);
       }
     }
 
@@ -2645,57 +2646,68 @@ class AppState extends ChangeNotifier {
     return out;
   }
 
-  /// The mix leaned by what the reader liked, saved, threw down, held and
-  /// skipped: each subject by its liking, as far as it is believed.
-  Map<String, double> get _leanedByReading {
+  /// What was learned of the reader, worked out again only when a gesture,
+  /// the bank or the power moved.
+  Map<String, double> get _learned {
     final Map<String, double> points = _gesturePoints;
-    if (points.isEmpty) return topicWeights;
-    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
-    final Map<String, double> lean = subjectLeans(
-      points,
-      (id) => keyOf[PillBank.byId(id)?.topic],
+    final double power = kTastePower.value.toDouble();
+    final int key = Object.hash(
+      power,
+      PillBank.version,
+      Object.hashAll(points.keys),
+      Object.hashAll(points.values),
     );
+    if (_learnedKey == key) return _learnedTaste;
+    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+    _learnedKey = key;
+    return _learnedTaste = Map.unmodifiable(
+      learnTaste(
+        points,
+        PillBank.byId,
+        topicKey: (p) => keyOf[p.topic],
+        power: power,
+      ),
+    );
+  }
+
+  int? _learnedKey;
+  Map<String, double> _learnedTaste = const {};
+
+  /// The mix leaned by each subject's liking, as it was learned.
+  Map<String, double> get _leanedByReading {
+    final Map<String, double> learned = _learned;
+    if (learned.isEmpty) return topicWeights;
     final base = topicWeights.isEmpty
         ? {for (final key in kTopicOrder) key: 1.0}
         : topicWeights;
     return {
       for (final e in base.entries)
-        e.key: (e.value * (1 + (lean[e.key] ?? 0))).clamp(0.05, 3.0),
+        e.key: (e.value * math.exp(learned['topic:${e.key}'] ?? 0)).clamp(
+          0.02,
+          6.0,
+        ),
     };
   }
 
-  /// How much one like, or one throw, moves its subject's weight.
-  static const double kLean = 0.15;
-
-  /// How much a card held, or passed over, moves its subject and its traits
-  /// (ReadingLog.signals): a third of a like's, as a read says less than a
-  /// like does.
-  static const double kReadLean = kLean / 3;
-
   /// How much more a subject of the reader's goal is dealt.
   static const double kGoalLean = 1.5;
-
-  /// How much one like, or one throw, moves each of a card's traits. A card
-  /// carries about eight, so a card sharing everything with a liked one
-  /// comes out at roughly kLean more than the like did for its subject.
-  static const double kTasteLean = 0.08;
 
   /// The reader's lean on every tag value, from what they held and what
   /// they threw down: `genre:space.the_moon` to a signed amount, and the
   /// same for the strand, the era, the hook, the mood and the rest. The
   /// dealer reads it through [leanOf]; nothing here ever leaves the phone.
   Map<String, double> get taste {
-    final Map<String, double> points = _gesturePoints;
-    if (points.isEmpty && genresMore.isEmpty) return const {};
-    return tasteFrom(
-      points,
-      PillBank.byId,
-      also: {
-        // What the weekly suggestion was told yes to.
-        for (final String g in genresMore)
-          'genre:$g': kSuggestLeanKnob.value / 100,
-      },
-    );
+    final Map<String, double> learned = _learned;
+    if (learned.isEmpty && genresMore.isEmpty) return const {};
+    final Map<String, double> out = {
+      for (final e in learned.entries)
+        if (!e.key.startsWith('topic:')) e.key: e.value,
+    };
+    // What the weekly suggestion was told yes to.
+    for (final String g in genresMore) {
+      out['genre:$g'] = (out['genre:$g'] ?? 0) + kSuggestLeanKnob.value / 100;
+    }
+    return out;
   }
 
   /// The reader's level in each subject as the day is dealt at it: measured
@@ -3593,10 +3605,10 @@ class AppState extends ChangeNotifier {
   );
 
   /// How much a genre told yes to leans its cards, in hundredths of a taste
-  /// lean (`suggest.leanPct`): 30 is about four likes on the genre.
+  /// lean (`suggest.leanPct`): 100 is about a like on the genre.
   static const RemoteNumber kSuggestLeanKnob = RemoteNumber(
     'suggest.leanPct',
-    fallback: 30,
+    fallback: 100,
     min: 5,
     max: 200,
   );

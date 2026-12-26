@@ -17,6 +17,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import covers  # noqa: E402
+from press import INKS  # noqa: E402
 import scenes_a  # noqa: E402
 import scenes_b  # noqa: E402
 import scenes_c  # noqa: E402
@@ -40,6 +41,7 @@ def main() -> int:
         doc = json.loads(path.read_text())
         if doc["id"] in fronts:
             doc["cover"] = fronts[doc["id"]]
+            doc["ground"] = [INKS[k] for k in covers.GROUNDS[doc["id"]]]
             left.discard(doc["id"])
         for part in doc["parts"]:
             for lesson in part["lessons"]:
