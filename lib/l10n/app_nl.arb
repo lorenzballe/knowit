@@ -248,6 +248,8 @@
   "lovesTitle": "Kies de drie waar je van houdt",
   "lovesLine": "Je kunt ze altijd wijzigen in Profiel.",
   "lovesCount": "{n, plural, =0{Tik er tot drie aan} other{{n} van 3}}",
+  "skipsTitle": "Liever iets overslaan?",
+  "skipsFull": "Hooguit {n}: tik er een aan om hem terug te zetten.",
   "lovesFull": "Hooguit drie: tik er een aan om het los te laten.",
   "lovesProfileTitle": "Vakken waar je van houdt",
   "lovesProfileNone": "Nog geen. Kies er tot drie, dan komen ze vaker langs.",

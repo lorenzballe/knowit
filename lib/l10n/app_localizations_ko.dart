@@ -1104,6 +1104,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => '빼고 싶은 주제가 있나요?';
+
+  @override
+  String skipsFull(int n) {
+    return '최대 $n개예요. 탭하면 되돌려요.';
+  }
+
+  @override
   String get lovesFull => '최대 세 가지예요. 하나를 탭해서 빼 주세요.';
 
   @override

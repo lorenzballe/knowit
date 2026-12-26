@@ -36,6 +36,7 @@ import 'measure/session.dart';
 import 'models/pill.dart';
 import 'screens/intro_screen.dart';
 import 'screens/loves_screen.dart';
+import 'screens/mix_screen.dart' show MixSubject, kMixSubjects;
 import 'screens/profile_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/first_card_screen.dart';
@@ -439,6 +440,7 @@ enum _Stage {
   intro,
   personalize,
   loves,
+  skips,
   skills,
   firstCard,
   pairs,
@@ -455,6 +457,7 @@ enum _Stage {
     _Stage.intro => 'intro',
     _Stage.personalize => 'onboarding personalize',
     _Stage.loves => 'onboarding loves',
+    _Stage.skips => 'onboarding skips',
     _Stage.skills => 'onboarding skills',
     _Stage.firstCard => 'onboarding first card',
     _Stage.pairs => 'onboarding pairs',
@@ -1667,6 +1670,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     after,
     lovesOn: _app.lovesAsked,
     skillsOn: _app.skillsAsked,
+    skipsOn: _app.skipsAsked,
   );
 
   Future<void> _askStep(String? after) async {
@@ -1676,6 +1680,8 @@ class _AstutoRootState extends State<AstutoRoot> {
         _go(_Stage.personalize);
       case 'loves':
         _go(_Stage.loves);
+      case 'skips':
+        _go(_Stage.skips);
       case 'skills':
         _go(_Stage.skills);
       default:
@@ -1879,7 +1885,11 @@ class _AstutoRootState extends State<AstutoRoot> {
           onDone: _afterPersonalize,
           after: _contact
               ? 0
-              : [_app.lovesAsked, _app.skillsAsked].where((on) => on).length,
+              : [
+                  _app.lovesAsked,
+                  _app.skipsAsked,
+                  _app.skillsAsked,
+                ].where((on) => on).length,
         );
 
       case _Stage.loves:
@@ -1895,7 +1905,40 @@ class _AstutoRootState extends State<AstutoRoot> {
           page: _contact ? 0 : OnboardingRemote.pagesFor().length,
           count: _contact
               ? 1
-              : OnboardingRemote.pagesFor().length + (_app.skillsAsked ? 2 : 1),
+              : OnboardingRemote.pagesFor().length +
+                    1 +
+                    (_app.skipsAsked ? 1 : 0) +
+                    (_app.skillsAsked ? 1 : 0),
+        );
+
+      // What the reader would rather not have: the same subjects, but those
+      // just loved.
+      case _Stage.skips:
+        return LovesScreen(
+          key: const ValueKey('skips'),
+          skips: AppState.kSkipsMost.value,
+          offered: {
+            for (final MixSubject s in kMixSubjects)
+              if (!_app.lovedTopics.contains(s.key)) s.key,
+          },
+          initial: _app.skippedFirst,
+          onDone: (out) async {
+            await _app.setSkips(out);
+            await _askStep('skips');
+          },
+          onSkip: () async {
+            await _app.setSkips(const [], by: 'skip');
+            await _askStep('skips');
+          },
+          last: _nextStep('skips') == null,
+          lights: FirstRunLights.kEverywhere.on(_app.remoteHere),
+          page:
+              OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
+          count:
+              OnboardingRemote.pagesFor().length +
+              (_app.lovesAsked ? 1 : 0) +
+              1 +
+              (_app.skillsAsked ? 1 : 0),
         );
 
       // What the reader wants to get better at: the profile's own list.
@@ -1903,8 +1946,15 @@ class _AstutoRootState extends State<AstutoRoot> {
         return SkillsSheet.firstRun(
           app: _app,
           last: _nextStep('skills') == null,
-          page: OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
-          onBack: _app.lovesAsked ? () => _go(_Stage.loves) : null,
+          page:
+              OnboardingRemote.pagesFor().length +
+              (_app.lovesAsked ? 1 : 0) +
+              (_app.skipsAsked ? 1 : 0),
+          onBack: _app.skipsAsked
+              ? () => _go(_Stage.skips)
+              : _app.lovesAsked
+              ? () => _go(_Stage.loves)
+              : null,
           onDone: () => unawaited(_askStep('skills')),
         );
 

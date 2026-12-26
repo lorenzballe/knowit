@@ -248,6 +248,8 @@
   "lovesTitle": "좋아하는 세 가지를 골라요",
   "lovesLine": "프로필에서 언제든 바꿀 수 있어요.",
   "lovesCount": "{n, plural, =0{세 가지까지 탭하세요} other{{n} / 3}}",
+  "skipsTitle": "빼고 싶은 주제가 있나요?",
+  "skipsFull": "최대 {n}개예요. 탭하면 되돌려요.",
   "lovesFull": "최대 세 가지예요. 하나를 탭해서 빼 주세요.",
   "lovesProfileTitle": "좋아하는 주제",
   "lovesProfileNone": "아직 없어요. 세 가지까지 고르면 더 자주 나와요.",

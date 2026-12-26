@@ -1099,6 +1099,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => '避けたいテーマは？';
+
+  @override
+  String skipsFull(int n) {
+    return '最大$n個。タップで元に戻せます。';
+  }
+
+  @override
   String get lovesFull => '3つまでです。どれかをタップして外してください。';
 
   @override

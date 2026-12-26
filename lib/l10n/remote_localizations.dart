@@ -1033,6 +1033,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.format('lovesCount', localeName, {'n': n}) ?? _base.lovesCount(n);
 
   @override
+  String get skipsTitle => _words.text('skipsTitle') ?? _base.skipsTitle;
+
+  @override
+  String skipsFull(int n) =>
+      _words.format('skipsFull', localeName, {'n': n}) ?? _base.skipsFull(n);
+
+  @override
   String get lovesFull => _words.text('lovesFull') ?? _base.lovesFull;
 
   @override

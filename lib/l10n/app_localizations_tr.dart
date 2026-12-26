@@ -1130,6 +1130,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Atlamak istediğin var mı?';
+
+  @override
+  String skipsFull(int n) {
+    return 'En fazla $n: geri almak için birine dokun.';
+  }
+
+  @override
   String get lovesFull => 'En fazla üç: birini bırakmak için ona dokun.';
 
   @override

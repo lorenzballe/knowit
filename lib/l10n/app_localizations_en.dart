@@ -1143,6 +1143,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Any you’d rather skip?';
+
+  @override
+  String skipsFull(int n) {
+    return '$n at most: tap one to put it back.';
+  }
+
+  @override
   String get lovesFull => 'Three at most: tap one to let it go.';
 
   @override

@@ -3959,6 +3959,63 @@ class AppState extends ChangeNotifier {
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
 
+  /// The question after the loves (`firstRun.skips`): the subjects the
+  /// reader would rather not have, or none (Skip). Knowing them lifts the
+  /// first week's cards more than any other answer does
+  /// (functions/tools/taste_sim.mjs, 26 December 2026).
+  static const RemoteFlag kSkipsFlag = RemoteFlag(
+    'firstRun.skips',
+    fallback: false,
+  );
+
+  /// The most subjects the first run lets a reader skip.
+  static const RemoteNumber kSkipsMost = RemoteNumber(
+    'firstRun.skipsMost',
+    fallback: 5,
+    min: 1,
+    max: 10,
+  );
+
+  /// Whether the first run asks what the reader would rather skip.
+  bool get skipsAsked => kSkipsFlag.on(_here);
+
+  /// What was skipped in this first run, with the weight each had: put back
+  /// when the reader returns to the question and answers it again.
+  Map<String, double> _skipped = {};
+
+  /// The subjects skipped in this first run, by key.
+  List<String> get skippedFirst => List.unmodifiable(_skipped.keys);
+
+  /// Takes [keys] out of the reader's mix, as Your mix does, where they can
+  /// be put back any time; a subject loved is never one of them.
+  Future<void> setSkips(List<String> keys, {String by = 'continue'}) async {
+    final Map<String, double> base = {
+      ...topicWeights.isEmpty
+          ? {
+              for (final String k in pickedTopics)
+                if (k != 'thinking') k: 1.0,
+            }
+          : topicWeights,
+      ..._skipped,
+    };
+    final Set<String> out = {
+      for (final String k in keys)
+        if (base.containsKey(k) && !lovedTopics.contains(k)) k,
+    };
+    Analytics.capture('skips set', {
+      'count': out.length,
+      'skipped': out.join(','),
+      'by': by,
+    });
+    if (out.isEmpty && _skipped.isEmpty) return;
+    if (out.length >= base.length) return;
+    _skipped = {for (final String k in out) k: base[k]!};
+    await setTopicMix({
+      for (final e in base.entries)
+        if (!out.contains(e.key)) e.key: e.value,
+    });
+  }
+
   /// The first run's last question (`firstRun.skills`): what the reader
   /// wants to get better at, as many as they like or none (Skip), the same
   /// list the profile has (lib/widgets/skills_sheet.dart). On as built.
@@ -5456,6 +5513,10 @@ class AppState extends ChangeNotifier {
   }) async {
     final List<String> before = lovedTopics;
     lovedTopics = _keptLoves(keys);
+    // Skipped a moment ago, and now loved: back in the mix.
+    if (lovedTopics.any(_skipped.containsKey)) {
+      await setSkips(_skipped.keys.toList(), by: 'loved');
+    }
     await _prefs.setStringList(_kLoved, lovedTopics);
     await _seedLoves(lovedTopics, before: before);
     // How many, and which: the names decide what the bank writes next, as

@@ -248,6 +248,8 @@
   "lovesTitle": "选出你最爱的三个",
   "lovesLine": "随时可以在“我的”里更改。",
   "lovesCount": "{n, plural, =0{最多点选三个} other{已选 {n} / 3}}",
+  "skipsTitle": "有想跳过的吗？",
+  "skipsFull": "最多 {n} 个：点一下可恢复。",
   "lovesFull": "最多三个：点一下已选的就能取消。",
   "lovesProfileTitle": "你最爱的主题",
   "lovesProfileNone": "还没有。最多选三个，它们会更常出现。",

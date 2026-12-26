@@ -1361,6 +1361,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Что лучше пропустить?';
+
+  @override
+  String skipsFull(int n) {
+    return 'Не больше $n: нажмите, чтобы вернуть.';
+  }
+
+  @override
   String get lovesFull => 'Не больше трёх: коснись одной, чтобы убрать её.';
 
   @override

@@ -6,11 +6,12 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "a5a169518268cd48",
+ "hash": "1366b1b075d9a766",
  "app": {
   "gate": null,
   "flags": {
    "trial.firstRun": true,
+   "firstRun.skips": true,
    "trial.late": true,
    "offer.firstWeek": true,
    "offer.firstMonth": true,
@@ -3337,7 +3338,13 @@ const String kEmbeddedRemote = r'''
  "messages": null,
  "profile": null,
  "paywall": null,
- "onboarding": null,
+ "onboarding": {
+  "personalize": [
+   "why",
+   "when",
+   "goal"
+  ]
+ },
  "games": null,
  "notifications": null,
  "goals": {

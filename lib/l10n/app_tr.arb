@@ -248,6 +248,8 @@
   "lovesTitle": "Sevdiğin üç konuyu seç",
   "lovesLine": "Profil'den istediğin zaman değiştirebilirsin.",
   "lovesCount": "{n, plural, =0{En fazla üçüne dokun} other{{n} / 3}}",
+  "skipsTitle": "Atlamak istediğin var mı?",
+  "skipsFull": "En fazla {n}: geri almak için birine dokun.",
   "lovesFull": "En fazla üç: birini bırakmak için ona dokun.",
   "lovesProfileTitle": "Sevdiğin konular",
   "lovesProfileNone": "Henüz yok. En fazla üç tane seç, daha sık karşına çıksınlar.",

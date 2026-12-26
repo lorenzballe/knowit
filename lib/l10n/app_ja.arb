@@ -248,6 +248,8 @@
   "lovesTitle": "好きな3つを選んで",
   "lovesLine": "プロフィールでいつでも変えられます。",
   "lovesCount": "{n, plural, =0{3つまでタップ} other{{n} / 3}}",
+  "skipsTitle": "避けたいテーマは？",
+  "skipsFull": "最大{n}個。タップで元に戻せます。",
   "lovesFull": "3つまでです。どれかをタップして外してください。",
   "lovesProfileTitle": "好きな分野",
   "lovesProfileNone": "まだありません。3つまで選ぶと、よく出てくるようになります。",

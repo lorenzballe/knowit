@@ -1147,6 +1147,14 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Liever iets overslaan?';
+
+  @override
+  String skipsFull(int n) {
+    return 'Hooguit $n: tik er een aan om hem terug te zetten.';
+  }
+
+  @override
   String get lovesFull => 'Hooguit drie: tik er een aan om het los te laten.';
 
   @override

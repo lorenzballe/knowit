@@ -2,6 +2,7 @@
  "gate": null,
  "flags": {
   "trial.firstRun": true,
+  "firstRun.skips": true,
   "trial.late": true,
   "offer.firstWeek": true,
   "offer.firstMonth": true,

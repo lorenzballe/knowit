@@ -248,6 +248,8 @@
   "lovesTitle": "Elige los tres que te encantan",
   "lovesLine": "Puedes cambiarlos cuando quieras en Perfil.",
   "lovesCount": "{n, plural, =0{Toca hasta tres} other{{n} de 3}}",
+  "skipsTitle": "¿Alguno que prefieras saltarte?",
+  "skipsFull": "{n} como mucho: toca uno para recuperarlo.",
   "lovesFull": "Tres como mucho: toca uno para quitarlo.",
   "lovesProfileTitle": "Temas que te encantan",
   "lovesProfileNone": "Ninguno todavía. Elige hasta tres y saldrán más a menudo.",

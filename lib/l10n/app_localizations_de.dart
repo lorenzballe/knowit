@@ -1149,6 +1149,14 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Willst du etwas auslassen?';
+
+  @override
+  String skipsFull(int n) {
+    return 'Höchstens $n: Tippe eins an, um es zurückzuholen.';
+  }
+
+  @override
   String get lovesFull => 'Höchstens drei: Tippe eins an, um es loszulassen.';
 
   @override

@@ -248,6 +248,8 @@
   "lovesTitle": "Wybierz trzy ulubione",
   "lovesLine": "Zmienisz je w każdej chwili w Profilu.",
   "lovesCount": "{n, plural, =0{Stuknij najwyżej trzy} other{{n} z 3}}",
+  "skipsTitle": "Chcesz coś pominąć?",
+  "skipsFull": "Najwyżej {n}: dotknij, aby przywrócić.",
   "lovesFull": "Najwyżej trzy: stuknij jeden, żeby go odznaczyć.",
   "lovesProfileTitle": "Ulubione tematy",
   "lovesProfileNone": "Jeszcze żadnych. Wybierz do trzech, a będą wracać częściej.",

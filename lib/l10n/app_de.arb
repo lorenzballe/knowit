@@ -248,6 +248,8 @@
   "lovesTitle": "Wähl die drei, die du liebst",
   "lovesLine": "Du kannst sie jederzeit im Profil ändern.",
   "lovesCount": "{n, plural, =0{Tippe bis zu drei an} other{{n} von 3}}",
+  "skipsTitle": "Willst du etwas auslassen?",
+  "skipsFull": "Höchstens {n}: Tippe eins an, um es zurückzuholen.",
   "lovesFull": "Höchstens drei: Tippe eins an, um es loszulassen.",
   "lovesProfileTitle": "Fächer, die du liebst",
   "lovesProfileNone": "Noch keine. Wähl bis zu drei, dann kommen sie öfter.",

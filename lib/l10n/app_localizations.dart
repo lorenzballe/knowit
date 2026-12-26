@@ -1605,6 +1605,18 @@ abstract class AppLocalizations {
   /// **'{n, plural, =0{Tap up to three} other{{n} of 3}}'**
   String lovesCount(int n);
 
+  /// The first run, after lovesTitle: the title over the subjects left, asking which the reader would rather not have. One line; it can be skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Any you’d rather skip?'**
+  String get skipsTitle;
+
+  /// On the skips step, in place of its title for a moment when one too many is tapped. One line.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} at most: tap one to put it back.'**
+  String skipsFull(int n);
+
   /// On the loves step, said for a moment in place of lovesCount when a fourth subject is tapped. One line.
   ///
   /// In en, this message translates to:

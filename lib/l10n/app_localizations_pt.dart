@@ -1158,6 +1158,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Quer pular algum?';
+
+  @override
+  String skipsFull(int n) {
+    return 'No máximo $n: toque em um para trazê-lo de volta.';
+  }
+
+  @override
   String get lovesFull => 'No máximo três: toca num para o tirar.';
 
   @override

@@ -248,6 +248,8 @@
   "lovesTitle": "Scegli le tre che ami",
   "lovesLine": "Puoi cambiarle quando vuoi nel Profilo.",
   "lovesCount": "{n, plural, =0{Toccane fino a tre} other{{n} su 3}}",
+  "skipsTitle": "C’è qualcosa che salteresti?",
+  "skipsFull": "Al massimo {n}: toccane uno per rimetterlo.",
   "lovesFull": "Al massimo tre: toccane una per lasciarla.",
   "lovesProfileTitle": "Materie che ami",
   "lovesProfileNone": "Nessuna per ora. Scegline fino a tre e le ritroverai più spesso.",

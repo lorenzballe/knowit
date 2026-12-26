@@ -212,6 +212,7 @@ The knobs this build reads:
 | `bookAudio` | switch | off | — | Books read aloud: a book's summary ("Read in 15 minutes" on its page, which needs no switch) heard from the same page by ElevenLabs, a part a clip, played on with the screen locked and kept by a small player over every screen; the week's free book and the first part of any book for everybody, the rest Astute+'s (`requirePlus`, source `book audio`). Off: reading works and listening is hidden. Off in `remote/app.json` until the ElevenLabs key and a plan are in; a server without a key answers "not configured" and the app hides listening then too (functions/src/books.ts) | `AppState.bookAudioOn` (lib/books/summary_entry.dart) |
 | `invite` | switch | off | — | Invita un amico: in the profile, "Invite a friend" (a link with the reader's code, through the share sheet, to `astutetheapp.com/invito`) and "Have a code?" for a new reader; a week of Astute+ for each of the two once the friend has finished a first day (functions/src/invite.ts). Off in `remote/app.json` until RevenueCat's key is in place; even on, nothing shows while the server answers "not configured" | `AppState.inviteOn` (lib/screens/profile_screen.dart, lib/widgets/invite_sheet.dart) |
 | `firstRun.loves` | switch | on | — | the first run's one question, asked in the positive: after the welcome, up to three subjects the reader loves, or none (Skip); their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the welcome to the day. Your mix is no longer asked in the first run: it is in Profile's fine-tuning | `AppState.lovesAsked` (lib/main.dart) |
+| `firstRun.skips` | switch | off | — | the first run's question after the loves: which subjects the reader would rather not have, up to `firstRun.skipsMost`, or none (Skip); they leave Your mix, where they can be put back. Its place is the step `skips` of `remote/onboarding.json` | `AppState.skipsAsked` (lib/main.dart) |
 | `firstRun.skills` | switch | on | — | the first run's last question: which skills to train, as many as the reader likes or none (Skip), the same list Profile has; off, it is not asked. Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
 | `paywall.show` | switch | on | — | the paywall's first screen shows what it sells: a hand of the reader's cards, a course and books, the door's own headline (or `paywall.json`'s), three things Astute+ gives, the plans lined rather than filled; off, the opening before it ("Sharper by" the month) | `kPaywallShowFlag` (lib/screens/paywall_show.dart) |
@@ -318,6 +319,7 @@ The knobs this build reads:
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
 | `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
 | `goals.object` | number | 48 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `firstRun.skipsMost` | number | 5 | 1 to 10 | the most subjects the first run lets a reader skip | `AppState.kSkipsMost` (lib/state/app_state.dart) |
 | `courses.object` | number | 52 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
@@ -1134,7 +1136,7 @@ what the store does not sell.
 
 #### `onboarding` — the first run's questions
 
-`{"steps": ["personalize", "loves"], "personalize": ["why", "time", "when", "goal"]}`.
+`{"steps": ["personalize", "loves", "skips", "skills"], "personalize": ["why", "when", "goal"]}`.
 `steps` orders the question steps (an empty list goes straight from the
 welcome to the day); `personalize` picks and orders the pages of the few
 questions. The welcome is always first; the gift and the trial stay the

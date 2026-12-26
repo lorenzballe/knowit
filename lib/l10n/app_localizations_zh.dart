@@ -1094,6 +1094,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => '有想跳过的吗？';
+
+  @override
+  String skipsFull(int n) {
+    return '最多 $n 个：点一下可恢复。';
+  }
+
+  @override
   String get lovesFull => '最多三个：点一下已选的就能取消。';
 
   @override
