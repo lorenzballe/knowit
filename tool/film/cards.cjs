@@ -34,8 +34,8 @@
 const path = require('path'), fs = require('fs'), os = require('os'), {execFileSync} = require('child_process');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
-const ROOT = require('path').join(__dirname, '../..');
-const BANK = path.join(ROOT, 'tool/cards/bank');
+const ROOT = path.join(__dirname, '../..');
+const BANK = process.env.BANK || path.join(ROOT, 'tool/cards/bank');
 const KIT = path.join(ROOT, 'docs/cards/kit');
 const vendor = path.join(KIT, 'vendor');
 const executablePath = fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined;
@@ -47,7 +47,7 @@ const ORIGIN = 'https://card.astute/';
 // The frame, and the card in it: the card on Today on a 402-wide phone (card_check.cjs, "medium"), recorded
 // at two and a half times its size and shown 800 across, high enough that the apps' own buttons and captions
 // at the foot of the screen leave its answer clear.
-const FRAME = {w: 1080, h: 1920}, CARD = {w: 366, h: 606}, SCALE = 2.5, SHOWN = 800, TOP = 170;
+const FRAME = {w: 1080, h: 1920}, CARD = {w: 366, h: 606}, SCALE = +(process.env.SC||2.5), SHOWN = 800, TOP = 170;
 // How long each beat holds, in seconds, and the fade between two.
 // The question holds one second for each of three, two, one; the last beat is the question again, to loop.
 const BEAT = {count: 1, question: 3, why: 3.6, close: 3.2, again: 0.9, fade: 0.35}, FPS = 30, LEAST = 20.5;
@@ -228,12 +228,6 @@ async function film(browser, dir, card, v) {
       return send.call(this, ev);
     };
   });
-  // The card's corners, as the app rounds them, on the night paper of the frame around it.
-  await page.addInitScript(night => addEventListener('DOMContentLoaded', () => {
-    const f = document.createElement('div');
-    f.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:2147483646;border-radius:34px;box-shadow:0 0 0 40px ${night}`;
-    document.documentElement.appendChild(f);
-  }), NIGHT);
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', r => {
     const url = r.request().url();
@@ -249,11 +243,30 @@ async function film(browser, dir, card, v) {
   for (let t = 0; t < 100 && !heard.some(m => m.t === 'ready'); t++) { await page.clock.runFor(50); await page.waitForTimeout(10); }
   if (!heard.some(m => m.t === 'ready')) throw new Error('the card never said it was ready');
   let n = 0;
-  const frame = async () => { await page.clock.runFor(1000 / FPS); await page.screenshot({path: path.join(dir, `f${String(n++).padStart(5, '0')}.png`)}); };
+  const frame = async () => { await page.clock.runFor(1000 / FPS); await page.screenshot({path: path.join(dir, `f${String(n++).padStart(5, '0')}.jpg`), type:'jpeg', quality:93}); };
   const hold = async seconds => { for (let i = Math.round(seconds * FPS); i > 0; i--) await frame(); };
   // Its entrance, then a moment to read the question on it.
   await hold(2.3);
   const playAt = n;
+  if (process.env.HAND) {
+    // A real finger: it presses, drags and taps with the browser's own pointer, a frame at a time.
+    await page.evaluate(() => { const r = document.createElement('div'); r.id = '__f'; r.style.cssText = 'position:fixed;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.38);box-shadow:0 0 0 2px rgba(255,255,255,.95),0 6px 18px rgba(0,0,0,.3);pointer-events:none;z-index:2147483647;opacity:0'; document.documentElement.appendChild(r); });
+    const at = (x, y, o, k) => page.evaluate(([x, y, o, k]) => { const f = document.getElementById('__f'); f.style.opacity = o; f.style.transform = `translate(${x}px,${y}px) scale(${k})`; }, [x, y, o, k]);
+    const mid = q => page.evaluate(q => { const b = document.querySelector(q).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2]; }, q);
+    const io = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+    const [hx, hy] = await mid('.hint'); const marks = {};
+    const go = async (n, f) => { for (let i = 1; i <= n; i++) { const [x, y, o, k] = f(i / n); await at(x, y, o, k); await page.mouse.move(x, y); await frame(); } };
+    marks.in = n; await go(16, u => [hx + 90 * (1 - io(u)), hy + 160 * (1 - io(u)), Math.min(1, u * 2), 1.15]);
+    marks.press = n; await page.mouse.down(); await go(5, u => [hx, hy, 1, 1.15 - .25 * u]);
+    const dy = 70;
+    await go(26, u => [hx, hy + dy * 1.7 * io(u), 1, .9]); await go(6, () => [hx, hy + dy * 1.7, 1, .9]); await go(20, u => [hx, hy + dy * (1.7 - .7 * io(u)), 1, .9]); await go(8, () => [hx, hy + dy, 1, .9]);
+    await page.mouse.up(); marks.up = n; await go(5, u => [hx, hy + dy, 1, .9 + .25 * u]);
+    const [cx, cy] = await mid('#sure [data-v="80"]');
+    await go(20, u => [hx + (cx - hx) * io(u), hy + dy + (cy - hy - dy) * io(u), 1, 1.15]);
+    marks.tap = n; await go(4, u => [cx, cy, 1, 1.15 - .3 * u]); await page.mouse.down(); await page.mouse.up(); await go(10, u => [cx, cy, 1 - u, .85 + .5 * u]);
+    fs.writeFileSync(path.join(dir, 'marks.json'), JSON.stringify(marks));
+    await hold(.5);
+  } else {
   await page.evaluate(() => { const f = typeof Kit !== 'undefined' && Kit.play && Kit.play[document.querySelector('.card')?.id]; window.__played = f ? 'playing' : 'none'; if (f) Promise.resolve(f()).then(() => { window.__played = 'done'; }, e => { window.__played = 'failed: ' + e; }); });
   for (let i = 0; i < 60 * FPS; i++) {
     const state = await page.evaluate(() => window.__played);
@@ -261,10 +274,11 @@ async function film(browser, dir, card, v) {
     if (state !== 'playing') { if (state !== 'done') throw new Error(state); break; }
     await frame();
   }
+  }
   // Its end coming to rest, then the answer held long enough to be read: longer after a quick gesture, so
   // that no video runs under twenty seconds.
-  await hold(3.2 + 2.2);
-  const least = Math.ceil((LEAST - BEAT.question - BEAT.why - BEAT.close - BEAT.again + 4 * BEAT.fade) * FPS);
+  await hold(.5);
+  const least = process.env.SHORT?0:Math.ceil((LEAST - BEAT.question - BEAT.why - BEAT.close - BEAT.again + 4 * BEAT.fade) * FPS);
   while (n < least) await frame();
   await page.close();
   if (errors.length) console.log(`  the page said: ${errors.join(' | ')}`);
@@ -379,7 +393,7 @@ async function carousel(browser, work, frames, r, v, dir) {
   const b=await pw.chromium.launch({executablePath});
   for(const id of ids){ try{
     const card=find(id); const topic=card.meta.topic; const app=appWords('en');
-    const dir=`${__dirname}/clips/${id}`; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
+    const dir=`${__dirname}/clips/${process.env.PRE||''}${id}`; fs.rmSync(dir,{recursive:true,force:true}); fs.mkdirSync(dir,{recursive:true});
     const r=await film(b,dir,card,{app,topic,cardLang:'en',subject:subjectIn(app,topic)});
     fs.writeFileSync(dir+'/meta.json',JSON.stringify({...r,q:card.meta.question,topic,colour:colourOf(topic)}));
     console.log(id,JSON.stringify(r));

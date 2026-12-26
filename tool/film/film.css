@@ -25,3 +25,9 @@ svg{position:absolute;overflow:visible}
 .ph .gr{position:absolute;inset:0;border-radius:74px;background:linear-gradient(118deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.035) 19%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 72%,rgba(255,255,255,.04) 100%)}
 
 .h .w:not(:last-child){margin-right:.24em}
+.h i{font-style:normal}
+.cu{display:inline-block;width:.05em;height:.95em;margin:0 -.05em 0 0;vertical-align:-.14em;border-radius:3px;position:relative;left:.06em}
+.an .f{position:absolute;inset:0;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Figtree}
+.an .f svg{position:static;margin-bottom:16px}.an b{font:600 46px Fraunces;letter-spacing:-.03em}.an small{font-size:24px;font-weight:600;opacity:.75}
+
+.h{word-spacing:.02em}
