@@ -84,35 +84,39 @@ void main() {
       );
     }
 
-    for (final (int i, String n) in ['why', 'time', 'when', 'goal'].indexed) {
+    for (final (int i, String n) in ['why', 'when', 'goal'].indexed) {
       await take(
         '${i + 1}-$n',
-        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 2),
+        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 3),
       );
     }
     // The answers as they are being picked, before the page turns.
     for (final (int i, String key, String n) in const [
       (0, 'personal-why-curiosity', 'why-picked'),
-      (1, 'personal-minutes-10', 'time-picked'),
-      (2, 'personal-when-morning', 'when-morning'),
-      (2, 'personal-when-lunch', 'when-lunch'),
-      (3, 'personal-goal-30', 'goal-30'),
-      (3, 'personal-goal-3', 'goal-3'),
+      (1, 'personal-when-morning', 'when-morning'),
+      (1, 'personal-when-lunch', 'when-lunch'),
+      (2, 'personal-goal-30', 'goal-30'),
+      (2, 'personal-goal-3', 'goal-3'),
     ]) {
       await take(
         '${i + 1}-$n',
-        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 2),
+        PersonalizeScreen(app: app, onDone: () {}, startAt: i, after: 3),
         tap: key,
       );
     }
-    LovesScreen loves(List<String> picked) => LovesScreen(
+    LovesScreen loves(List<String> picked, {int skips = 0}) => LovesScreen(
       initial: picked,
+      skips: skips,
       onDone: (_) {},
       onSkip: () {},
       last: false,
+      page: skips > 0 ? 4 : 3,
+      count: 6,
     );
-    await take('5-loves', loves(const []));
-    await take('5-loves-picked', loves(const ['space', 'history']));
+    await take('4-loves', loves(const []));
+    await take('4-loves-picked', loves(const ['space', 'history']));
+    await take('5-skips', loves(const [], skips: 5));
+    await take('5-skips-picked', loves(const ['sport', 'maths'], skips: 5));
     await take('6-skills', SkillsSheet.firstRun(app: app, onDone: () {}, onBack: () {}));
     app.setSkills(['money', 'focus', 'critical']);
     await take('6-skills-picked', SkillsSheet.firstRun(app: app, onDone: () {}, onBack: () {}));
