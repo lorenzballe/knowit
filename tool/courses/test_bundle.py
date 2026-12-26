@@ -51,6 +51,11 @@ class CheckTest(unittest.TestCase):
     def test_a_good_course_passes(self):
         self.assertEqual(problems(course()), [])
 
+    def test_a_drawing_has_its_own_gradients_and_nothing_from_outside(self):
+        art = '<svg viewBox="0 0 1 1"><rect fill="{}"/></svg>'
+        self.assertEqual(bundle.check_art(art.format("url(#g0)"), "art"), [])
+        self.assertTrue(bundle.check_art(art.format("url(https://example.org/a.svg)"), "art"))
+
     def test_the_app_subjects_are_read(self):
         subjects = bundle.subjects()
         self.assertEqual(len(subjects), 20)

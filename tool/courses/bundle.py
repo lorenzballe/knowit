@@ -70,7 +70,7 @@ LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads
 ASK_KEYS = {"after", "q", "options", "answer", "why"}
 
 #: The largest a lesson's scene may be, in characters of SVG.
-MOST_ART = 20000
+MOST_ART = 36000
 SOURCE_KEYS = {"title", "url"}
 
 #: What can stand between a lesson's paragraphs (lib/courses/lesson_stops.dart):
@@ -271,7 +271,7 @@ def check_art(art: object, where: str) -> list[str]:
         return [f"{where}: an SVG, as text, or a picture, courses/<name>.webp"]
     if len(art) > MOST_ART:
         return [f"{where}: {len(art)} characters, more than {MOST_ART}"]
-    if re.search(r"<script|<image|<foreignObject|href|url\(|'{3}", art):
+    if re.search(r"<script|<image|<foreignObject|href|url\((?!#[a-z0-9]+\))|'{3}", art):
         return [f"{where}: plain shapes only"]
     return []
 

@@ -77,7 +77,7 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
    | `end` | optional: what the reader can do once it is read, large on the last page |
-   | `cover` | optional: the drawing on its cover and its page's head, as `art`; without it, the subject's mark |
+   | `cover` | optional: the object on its cover and its page's head, as `art` but square, with no ground; without it, the subject's mark |
    | `color` | optional: its own colour, `"#3A0CA3"`; without it, the subject's |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
    | `draft` | optional: `true` keeps the course out of the published document while it is written and reviewed |
@@ -89,9 +89,15 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `lessons[].heads` | optional headings, by the paragraph each stands over, from 0: `{"2": "Why it works"}`; not read aloud |
    | `lessons[].ask` | optional question half way: `{"after": 4, "q": …, "options": [2 to 4], "answer": 1 (from 0), "why": …}` |
    | `lessons[].rule` | optional: the one line the lesson leaves, large at its foot and on the last page |
-   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, plain shapes, no gradients or links); the object stands between 100 and 340 from the top. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
+   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, shapes and gradients of its own, no filters or links; drawn by `tool/courses/art/`); the object stands between 100 and 340 from the top. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
    | `lessons[].stops` | optional: everything else that stands between the paragraphs, as many as wanted, see below |
    | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }` (`url` optional); shown at the end of the lesson |
+
+   **The drawings** are made by `tool/courses/art/`: `kit.py` (light, shapes,
+   what comes back), `scenes_*.py` (one function a lesson) and `covers.py`.
+   `python3 tool/courses/art/draw.py` writes them into the courses' files,
+   then `bundle.py`; to see them in the app, `tool/course_art_shots.dart`.
+   One light a scene, one idea a lesson, nothing generic behind it.
 
    **Between the paragraphs** (`stops`): a list, each with `after` (how many
    paragraphs stand before it, from 0) and a `kind`. None is read aloud.
