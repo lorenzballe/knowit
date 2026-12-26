@@ -189,7 +189,7 @@ class Course {
     this.themes = const [],
     this.end,
     this.cover,
-    this.ground,
+    this.flat = false,
     this.colour,
   });
 
@@ -209,9 +209,9 @@ class Course {
   /// The drawing on its cover, as [Lesson.art]; null, its subject's mark.
   final String? cover;
 
-  /// The printed ground its cover stands on: the field, the disc behind the
-  /// object, the foot (lib/courses/course_print.dart); null, the cloth.
-  final List<Color>? ground;
+  /// A cover of its one colour, flat, as a poster; else the cloth, with its
+  /// lights and its pattern.
+  final bool flat;
 
   /// Its own colour; null, its subject's.
   final Color? colour;

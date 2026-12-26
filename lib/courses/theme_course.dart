@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 
 import 'lesson_stops.dart' show CourseObject;
+import '../data/topics.dart' show legibleOn;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import 'course_box.dart' show CourseMini;
@@ -63,7 +64,7 @@ class ContinueWithCourse extends StatelessWidget {
                         size: 12,
                         weight: FontWeight.w700,
                         spacing: 1.1,
-                        color: course.color,
+                        color: legibleOn(course.color, context.p.surface),
                       ),
                     ),
                     const SizedBox(height: 3),

@@ -133,16 +133,9 @@ Course? courseFromJson(Object? raw) {
         : const [],
     end: _text(raw['end']),
     cover: _text(raw['cover']),
-    ground: _ground(raw['ground']),
+    flat: raw['flat'] == true,
     colour: _colour(raw['color']),
   );
-}
-
-/// Three colours, or null.
-List<Color>? _ground(Object? v) {
-  if (v is! List || v.length != 3) return null;
-  final List<Color> out = [for (final Object? c in v) ?_colour(c)];
-  return out.length == 3 ? out : null;
 }
 
 /// `#RRGGBB`, or null.

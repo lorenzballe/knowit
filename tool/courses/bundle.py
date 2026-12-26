@@ -64,7 +64,7 @@ PLACEHOLDER = re.compile(
     re.IGNORECASE,
 )
 
-COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "ground", "color"}
+COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "flat", "color"}
 PART_KEYS = {"title", "lessons"}
 LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art", "stops"}
 ASK_KEYS = {"after", "q", "options", "answer", "why"}
@@ -146,11 +146,8 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
         bad("end: what the reader can do now, in a line")
     if "cover" in doc:
         out.extend(f"{name}: {m}" for m in check_art(doc["cover"], "cover"))
-    if "ground" in doc and not (
-        isinstance(doc["ground"], list) and len(doc["ground"]) == 3
-        and all(isinstance(c, str) and re.match(r"^#[0-9A-Fa-f]{6}$", c) for c in doc["ground"])
-    ):
-        bad("ground: three colours like #3A0CA3, the field, the disc, the foot")
+    if "flat" in doc and not isinstance(doc["flat"], bool):
+        bad("flat: true or false")
     if "color" in doc and not (isinstance(doc["color"], str) and re.match(r"^#[0-9A-Fa-f]{6}$", doc["color"])):
         bad("color: like #3A0CA3")
     parts = doc.get("parts")
@@ -364,7 +361,7 @@ def published(c: dict) -> dict:
         "subject": c["subject"],
         "title": c["title"],
         "line": c["line"],
-        **{k: c[k] for k in ("end", "cover", "ground", "color") if k in c},
+        **{k: c[k] for k in ("end", "cover", "flat", "color") if k in c},
         "themes": list(c.get("themes", [])),
         "parts": [
             {

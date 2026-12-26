@@ -14,8 +14,7 @@ import 'package:flutter/material.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/scaled_text.dart';
-import 'course_print.dart';
-import 'courses.dart' show Course, courseById;
+import 'courses.dart' show courseById;
 import 'cover.dart' show CoverSpec, paintCover, subjectMarkPath;
 
 /// How tall a course stands on Explore's shelf, in points (`goals.tall`).
@@ -86,19 +85,39 @@ class CourseCloth extends StatelessWidget {
     final double wide = kCourseSpine.value <= 0
         ? 0
         : spine ?? kCourseSpine.value.toDouble();
-    // A course whose object is printed stands it on its own ground.
-    final Course? course = courseById(seed);
-    final List<Color>? ground = course?.ground;
     return CustomPaint(
-      painter: ground == null
-          ? _CoverPainter(color, seed, wide)
-          : GroundPainter(ground, wide),
+      painter: courseById(seed)?.flat ?? false
+          ? _FlatPainter(color, wide)
+          : _CoverPainter(color, seed, wide),
       child: Padding(
         padding: EdgeInsets.only(left: wide),
         child: child,
       ),
     );
   }
+}
+
+/// One colour, and the spine's shade at its side.
+class _FlatPainter extends CustomPainter {
+  const _FlatPainter(this.color, this.spine);
+
+  final Color color;
+  final double spine;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = color);
+    if (spine > 0) {
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, spine, size.height),
+        Paint()..color = const Color(0x2E000000),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FlatPainter old) =>
+      old.color != color || old.spine != spine;
 }
 
 class _CoverPainter extends CustomPainter {
