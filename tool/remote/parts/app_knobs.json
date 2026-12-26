@@ -139,6 +139,7 @@
   "goals.tall": {"type": "count", "default": 238, "min": 150, "max": 320},
   "goals.wide": {"type": "count", "default": 74, "min": 60, "max": 140},
   "goals.object": {"type": "count", "default": 48, "min": 25, "max": 60},
+  "courses.object": {"type": "count", "default": 52, "min": 30, "max": 65},
   "goals.spine": {"type": "count", "default": 11, "min": 0, "max": 24},
   "goals.line": {"type": "count", "default": 12, "min": 8, "max": 30},
   "courses.free": {"type": "count", "default": 1, "min": 0, "max": 20},

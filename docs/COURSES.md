@@ -98,7 +98,8 @@ tool/courses/src/<id>.json          one file per course (you write these)
    lesson and one a cover: the lesson's own thing (the cup, the bed, the tap
    that leaks), cut out in flat inks: the course's colour, the dark of the same
    hue (black beside red looked like horror), paper, one warm yellow. Clean
-   edges, true proportions, the shaded side dark; no gradients,
+   edges, true proportions, the shaded side dark, and fine regular detail (the
+   milled edge of a coin, a bar code) so it looks engineered; no gradients,
    no faces, nothing cute (owner, 26 December 2026: soft objects "look like
    toys", shapes alone "have nothing to do with it"; he wants the halfway).
    `python3 tool/courses/art/draw.py` writes them into the courses' files, then

@@ -85,22 +85,34 @@ def twoforces(c):
     for y in (88, 332):
         a.rect(106, y, 178, 22, K)
         a.rect(106, y, 60, 22, P)
+    a.add(f'<path d="M136 120C140 166 176 186 190 208M136 324C139 290 160 268 178 252" fill="none" stroke="{c}" stroke-width="2.4"/>')
+    for y in (96, 340):
+        a.line([(112, y + 3), (278, y + 3)], c, 1.8)
+    for x, y in ((180, 300), (195, 292), (210, 300), (166, 314), (195, 310), (224, 314)):
+        a.disc(x, y, 1.8, K)
     return a
 
 
 def caffeine(c):
     """The coffee that stays: a cup, and the night in it."""
     a = Sheet(c)
-    a.poly([(98, 310), (292, 130), (592, 430), (218, 430)], K)
+    # The shadow: the saucer's own width, straight down the light.
+    a.poly([(288.3, 126.7), (101.7, 313.3), (301.7, 513.3), (488.3, 326.7)], K)
     a.disc(195, 220, 132, P)
-    a.ring(195, 220, 101, c, 4)
-    # The cup's own shadow on the saucer, then the cup.
-    a.disc(207, 232, 82, c)
-    a.path("M246 158L279 125A17 17 0 0 1 303 149L270 182Z", P)
-    a.path("M262 160L284 138A6 6 0 0 1 292 146L270 168Z", c)
+    a.ring(195, 220, 124, c, 2)
+    a.ring(195, 220, 98, c, 2)
+    a.add('<g transform="rotate(-45 195 220)">')
+    # The cup's shadow, one even crescent; then the handle and the cup.
+    a.disc(195, 234, 82, c)
+    a.path("M268 206H312A14 14 0 0 1 312 234H268Z", P)
+    a.path("M268 214.5H309A5.5 5.5 0 0 1 309 225.5H268Z", K)
+    a.add("</g>")
     a.disc(195, 220, 82, P)
+    a.ring(195, 220, 77, c, 1.6)
     a.disc(195, 220, 70, K)
-    a.path("M214 178A44 44 0 1 0 236 236A36 36 0 1 1 214 178Z", A)
+    a.path("M214 178A44 44 0 1 0 237 233A36 36 0 1 1 214 178Z", A)
+    for x, y in ((222, 196), (236, 214), (216, 216)):
+        a.disc(x, y, 2.2, P)
     return a
 
 
@@ -120,6 +132,14 @@ def light(c):
     for x0, x1 in ((112, 194), (204, 286)):
         for y0, y1 in ((318, 354), (362, 430)):
             a.poly([f(x0, y0), f(x1, y0), f(x1 + 6, y1), f(x0 + 6, y1)], A)
+    for x0, x1, y in ((92, 250, 226), (92, 250, 240), (92, 250, 254)):
+        a.line([(x0, y + 8), (x1, y + 8)], c, 1.6)
+    a.rect(80, 62, 182, 4, P)
+    a.rect(76, 280, 190, 2, K)
+    for x in (96, 109, 122):
+        a.line([(x, 74), (x, 156)], c, 1.4)
+    for x in (220, 233, 246):
+        a.line([(x, 74), (x, 156)], c, 1.4)
     return a
 
 
@@ -136,19 +156,36 @@ def stages(c):
     a.path("M51 210H200L313 318V430H51Z", K)
     a.path("M200 210V270Q200 318 248 318H313Z", c)
     a.rect(309, 318, 4, 112, P)
+    # The quilting, one even net over the cover.
+    a.add('<clipPath id="q"><path d="M51 210H200V270Q200 318 248 318H309V430H51Z"/></clipPath><g clip-path="url(#q)">')
+    for k in range(-10, 16):
+        a.line([(51 + k * 26, 210), (51 + k * 26 + 220, 430)], c, 1.2)
+        a.line([(51 + k * 26 + 220, 210), (51 + k * 26, 430)], c, 1.2)
+    a.add("</g>")
+    a.line([(51, 200), (196, 200)], K, 1.6)
+    a.line([(206, 214), (306, 312)], P, 1.6)
     return a
 
 
 # How money grows --------------------------------------------------------------
 def coins(a, x, foot, r, n_, top, side, line):
-    """A pile of [n_] coins, its light on the left."""
+    """A pile of [n_] coins, struck: a milled edge, a raised rim on the face."""
     q, t = r * .3, r * .34
     y = foot - n_ * t
     a.path(f"M{n(x - r)} {n(y)}V{n(foot)}A{n(r)} {n(q)} 0 0 0 {n(x + r)} {n(foot)}V{n(y)}Z", side)
+    # The milling, closer together towards the sides, as on a cylinder.
+    mill = ""
+    for i in range(n_):
+        for k in range(1, 16):
+            u = math.pi * k / 16
+            mx, my = x - r * math.cos(u), y + i * t + q * math.sin(u)
+            mill += f"M{n(mx)} {n(my + t * .3)}V{n(my + t * .82)}"
+    a.add(f'<path d="{mill}" fill="none" stroke="{line}" stroke-width="{n(max(1, r * .022))}"/>')
     for i in range(1, n_):
         yy = y + i * t
-        a.add(f'<path d="M{n(x - r)} {n(yy)}A{n(r)} {n(q)} 0 0 0 {n(x + r)} {n(yy)}" fill="none" stroke="{line}" stroke-width="3"/>')
+        a.add(f'<path d="M{n(x - r)} {n(yy)}A{n(r)} {n(q)} 0 0 0 {n(x + r)} {n(yy)}" fill="none" stroke="{line}" stroke-width="{n(max(2, r * .045))}"/>')
     a.add(f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r)}" ry="{n(q)}" fill="{top}"/>')
+    a.add(f'<ellipse cx="{n(x)}" cy="{n(y)}" rx="{n(r * .8)}" ry="{n(q * .76)}" fill="none" stroke="{side}" stroke-width="{n(max(1.2, r * .028))}"/>')
     return y
 
 
@@ -169,7 +206,9 @@ def inflation(c):
         a.rect(x - w / 2, 190, w, y - 190, A)
         a.disc(x, y, w / 2, A)
     a.disc(195, 186, 108, A)
-    a.ring(195, 186, 90, K, 5)
+    a.ring(195, 186, 88, K, 4)
+    mill = "".join(f"M{n(195 + 95 * math.cos(u))} {n(186 + 95 * math.sin(u))}L{n(195 + 103 * math.cos(u))} {n(186 + 103 * math.sin(u))}" for u in (2 * math.pi * k / 90 for k in range(90)))
+    a.add(f'<path d="{mill}" fill="none" stroke="{K}" stroke-width="2"/>')
     a.add(f'<path d="M232 150A50 50 0 1 0 232 222M132 174H204M132 199H198" fill="none" stroke="{K}" stroke-width="15"/>')
     return a
 
@@ -189,6 +228,17 @@ def fees(c):
     for y, r in ((312, 24), (386, 24)):
         a.disc(260, y, r, A)
         a.ring(260, y, r - 7, K, 3)
+    for x in (96, 206):
+        a.line([(x, 97), (x, 107)], P, 2.4)
+    for x in range(108, 200, 10):
+        a.line([(x, 97), (x, 107)], P, 1.4)
+    a.line([(70, 140), (70, 234)], P, 2)
+    for y in (262, 268):
+        a.line([(222, y), (298, y)], P, 1.4)
+    for x in (12, 24, 36, 48):
+        a.line([(x, 150), (x, 224)], P, 1.4)
+    for y in (312, 386):
+        a.add(f'<path d="M268 {y - 7}A10 10 0 1 0 268 {y + 7}M252 {y - 3}H264M252 {y + 3}H263" fill="none" stroke="{K}" stroke-width="2.4"/>')
     return a
 
 
@@ -205,6 +255,13 @@ def risk(c):
             a.path(f"M{x - 38} {y - 2}H{x + 38}L{x + 26} {y + 14}H{x - 26}Z", A if (r, q) == (1, 2) else K)
             if (r, q) == (1, 2):
                 a.add("</g>")
+    for r in range(3):
+        y = 158 + r * 98 + 21
+        for q in range(4):
+            x = 52 + q * 95
+            a.line([(x - 40, y), (x - 8, y)], P, 1.6)
+            a.line([(x + 2, y), (x + 40, y)], P, 1.6)
+            a.line([(x - 22, y + 6), (x + 18, y + 6)], P, 1.6)
     return a
 
 
@@ -226,6 +283,16 @@ def anchor(c):
     bottle(a, 195, 344, 1.16, P, K, A)
     a.rect(195 - 22, 344 - 66, 44, 6, K)
     a.rect(195 - 22, 344 - 53, 26, 6, K)
+    for x, k in ((78, .78), (312, .78), (195, 1.16)):
+        a.rect(x - 11 * k, 344 - 226 * k, 22 * k, 30 * k, A if k > 1 else P)
+        for m in (4, 9):
+            a.rect(x - 11 * k, 344 - (196 + m) * k, 22 * k, 1.4, K)
+    for x in (78, 312):
+        a.rect(x - 15, 292, 30, 3, K)
+        a.rect(x - 9, 300, 18, 2, K)
+    a.add(f'<path d="M173 240C174 214 186 206 190 176" fill="none" stroke="{c}" stroke-width="2"/>')
+    for y in (356, 362):
+        a.line([(0, y), (390, y)], c, 1.4)
     return a
 
 
@@ -243,6 +310,16 @@ def scarce(c):
         a.path(f"M{x - 15} 134Q{x} 150 {x + 15} 134L{x + 52} 152L{x + 66} 206L{x + 42} 214L{x + 36} 194V330H{x - 36}V194L{x - 42} 214L{x - 66} 206L{x - 52} 152Z", k)
         if k == A:
             a.line([(x - 37, 330), (x - 37, 194), (x - 43, 214), (x - 67, 206)], K, 5)
+    for x, k in ((234, K),):
+        a.add(f'<path d="M{x - 15} 141Q{x} 157 {x + 15} 141" fill="none" stroke="{k}" stroke-width="1.8"/>')
+        a.line([(x - 36, 322), (x + 36, 322)], k, 1.6)
+        a.line([(x - 49, 208), (x - 63, 201)], k, 1.6)
+        a.line([(x + 41, 206), (x + 63, 199)], k, 1.6)
+        a.line([(x - 36, 194), (x - 33, 166)], k, 1.6)
+        a.line([(x + 36, 194), (x + 33, 166)], k, 1.6)
+    a.line([(135, 322), (194, 322)], K, 1.6)
+    a.line([(108, 201), (124, 208)], K, 1.6)
+    a.rect(0, 114, 390, 1.6, K)
     return a
 
 
@@ -260,6 +337,13 @@ def free(c):
     a.rect(214, 164, 24, 128, A)
     a.path("M226 164C196 170 158 160 166 138C176 116 214 134 226 164Z", c)
     a.path("M226 164C256 170 294 160 286 138C276 116 238 134 226 164Z", K)
+    for x in (172, 184, 196, 208):
+        a.line([(x, 200), (x, 288)], K, 1.4)
+    for x in (246, 258, 270, 282):
+        a.line([(x, 200), (x, 288)], c, 1.4)
+    a.line([(218, 164), (218, 292)], c, 1.4)
+    a.line([(234, 164), (234, 292)], c, 1.4)
+    a.add(f'<path d="M218 158C200 160 176 152 178 142M234 158C252 160 276 152 274 142" fill="none" stroke="{P}" stroke-width="2"/>')
     return a
 
 
@@ -272,6 +356,14 @@ def realcost(c):
     a.poly([(200, 92), (222, 112), (238, 150), (262, 182), (214, 182), (206, 146)], K)
     a.poly([(82, 190), (318, 190), (334, 232), (304, 290), (282, 318), (250, 374), (204, 418), (160, 362), (124, 330), (96, 276), (62, 236)], P)
     a.poly([(226, 190), (318, 190), (334, 232), (304, 290), (282, 318), (250, 374), (204, 418), (222, 322), (196, 262)], c)
+    for x0, y0, x1, y1 in ((196, 262, 82, 190), (196, 262, 62, 236), (222, 322, 124, 330), (196, 262, 124, 330), (222, 322, 160, 362)):
+        a.line([(x0, y0), (x1, y1)], K, 1.5)
+    for x0, y0, x1, y1 in ((196, 262, 334, 232), (196, 262, 304, 290), (222, 322, 304, 290), (222, 322, 250, 374)):
+        a.line([(x0, y0), (x1, y1)], K, 1.5)
+    a.line([(200, 92), (172, 156), (140, 182)], K, 1.5)
+    a.line([(172, 156), (190, 182)], K, 1.5)
+    for x0, x1, y in ((18, 52, 204), (12, 40, 214), (346, 380, 204), (352, 374, 214), (24, 46, 224)):
+        a.line([(x0, y), (x1, y)], P, 1.8)
     return a
 
 
@@ -309,6 +401,13 @@ def average(c):
     a.rect(0, 340, 390, 6, P)
     for x in range(4, 232, 20):
         a.rect(x, 204, 12, 5, A)
+    for x in (22, 90, 158):
+        for m in (1, 2):
+            a.line([(x - 5 + m * 10, 292 - m * 0), (x + 26, 262 + m * 9), (x + 57 - m * 10, 292)], K, 1.3)
+        a.line([(x, 298), (x + 52, 298)], K, 1.4)
+    a.rect(244, 48, 80, 12, P)
+    a.rect(282, 22, 3, 26, P)
+    a.rect(262, 322, 20, 18, K)
     return a
 
 
@@ -323,6 +422,14 @@ def baserate(c):
     a.rect(152, 182, 58, 10, K)
     a.disc(181, 316, 26, A)
     a.disc(181, 316, 14, K)
+    a.add("</g>")
+    a.add('<g transform="rotate(24 195 222)">')
+    a.add(f'<rect x="122" y="50" width="118" height="340" rx="9" fill="none" stroke="{P}" stroke-width="1.8"/>')
+    for y in range(110, 232, 8):
+        a.line([(216, y), (222, y)], P, 1.6)
+    a.ring(181, 316, 20, K, 1.6)
+    for x in (160, 170, 180, 190, 200):
+        a.line([(x, 64), (x, 78)], P, 2)
     a.add("</g>")
     return a
 
@@ -342,6 +449,9 @@ def cause(c):
     a.line([(114, 194), (86, 258)], c, 4)
     a.path("M50 194A64 64 0 0 1 178 194Q170 212 158 198Q146 216 132 198Q120 218 104 198Q90 216 76 198Q62 212 50 194Z", P)
     a.path("M150 146A64 64 0 0 1 178 194Q170 212 158 198Q152 206 146 206Q164 178 150 146Z", K)
+    for x, y in ((92, 160), (108, 148), (126, 156), (80, 178), (102, 176), (124, 180), (142, 172)):
+        a.line([(x, y), (x + 7, y - 4)], c, 2.6)
+    a.ring(262, 104, 46, A, 1.8)
     return a
 
 
@@ -351,6 +461,10 @@ def sunk(c):
     a = Sheet(K)
     a.poly([(52, 70), (338, 70), (338, 226), (52, 226)], P)
     a.poly([(52, 226), (338, 226), (430, 430), (-40, 430)], c)
+    for k in (1, 2, 3):
+        a.add(f'<rect x="{52 + k * 8}" y="{70 + k * 8}" width="{286 - k * 16}" height="{156 - k * 16}" fill="none" stroke="{c}" stroke-width="1.4"/>')
+    a.disc(195, 148, 34, c)
+    a.poly([(185, 130), (185, 166), (214, 148)], P)
     def seat(x, y, w, col, foot=None):
         foot = foot or y + w
         a.path(f"M{n(x - w / 2)} {n(foot)}V{n(y + w * .2)}Q{n(x - w / 2)} {n(y)} {n(x - w * .3)} {n(y)}H{n(x + w * .3)}Q{n(x + w / 2)} {n(y)} {n(x + w / 2)} {n(y + w * .2)}V{n(foot)}Z", col)
@@ -383,6 +497,12 @@ def outside(c):
         y = 316
         a.path(f"M{x} {y}C{x + w * .06} {n(y - h * .56)} {n(x + w * .42)} {n(y - h * .9)} {x + w} {y - h}C{n(x + w * .8)} {n(y - h * .6)} {n(x + w * .78)} {n(y - h * .3)} {n(x + w * .84)} {y}Z", P)
         a.path(f"M{x + w} {y - h}C{n(x + w * .8)} {n(y - h * .6)} {n(x + w * .78)} {n(y - h * .3)} {n(x + w * .84)} {y}H{n(x + w * 1.1)}C{n(x + w * .98)} {n(y - h * .4)} {n(x + w * .94)} {n(y - h * .7)} {x + w} {y - h}Z", K)
+    # The shells' ribs, fanning from the foot as the real ones do.
+    for x, w, h in ((34, 122, 206), (128, 98, 160), (206, 74, 116), (262, 50, 76)):
+        d = ""
+        for m in (.2, .4, .6, .8):
+            d += f"M{n(x + w * .84 * m)} 316C{n(x + w * (.06 + .72 * m))} {n(316 - h * (.56 - .26 * m))} {n(x + w * (.42 + .38 * m))} {n(316 - h * (.9 - .3 * m))} {x + w} {316 - h}"
+        a.add(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{n(max(1.1, w * .016))}"/>')
     a.rect(14, 316, 330, 14, P)
     a.rect(0, 330, 390, 100, K)
     for x, y, w in ((40, 350, 96), (152, 350, 60), (236, 350, 70), (64, 368, 50), (130, 368, 84)):
@@ -400,6 +520,12 @@ def doors(c):
     a.rect(222, 92, 116, 238, c)
     a.disc(280, 204, 13, K)
     a.poly([(275, 208), (285, 208), (291, 244), (269, 244)], K)
+    a.add(f'<path d="M236 108H324V160H236ZM236 256H324V314H236Z" fill="none" stroke="{K}" stroke-width="1.8"/>')
+    a.add(f'<path d="M62 116L95 130V204L62 196ZM62 216L88 222V338L62 322Z" fill="none" stroke="{K}" stroke-width="1.8"/>')
+    for x, y0, y1 in ((46, 86, 330), (174, 86, 330), (216, 86, 330), (344, 86, 330)):
+        a.line([(x, y0), (x, y1)], c, 1.8)
+    a.line([(46, 86), (174, 86)], c, 1.8)
+    a.line([(216, 86), (344, 86)], c, 1.8)
     return a
 
 
@@ -450,6 +576,11 @@ def oldlight(c):
     a.poly([(298, 78), (236, 252), (170, 252)], A)
     a.rect(80, 252, 208, 11, P)
     a.rect(172, 290, 26, 42, c)
+    for x in (118, 140, 162, 206, 228, 250):
+        a.line([(x, 270), (x, 326)], c, 1.4)
+    a.add(f'<path d="M116 250Q120 214 146 182M130 250Q132 222 148 196" fill="none" stroke="{c}" stroke-width="1.5"/>')
+    a.line([(80, 257.5), (288, 257.5)], K, 1.4)
+    a.add(f'<circle cx="298" cy="78" r="21" fill="none" stroke="{A}" stroke-width="1.6"/>')
     return a
 
 
@@ -467,6 +598,8 @@ def ladder(c):
     for i in range(10):
         t = 1 - (1 - (i + .3) / 10) ** 1.3
         a.line([at(p0, q0, t), at(p1, q1, t)], A, 9 - 5 * t)
+    for x, y, r in ((236, 96, 13), (214, 142, 8), (262, 166, 12), (236, 194, 6)):
+        a.ring(x, y, r + 4, c, 1.5)
     return a
 
 
@@ -521,6 +654,7 @@ def bigbang(c):
     a.poly([(306, 232), (322, 220), (325, 225), (309, 236)], K)
     for i in range(4):
         a.rect(286, 270 + i * 9, 40, 4, P)
+    a.add(f'<rect x="44" y="132" width="302" height="188" rx="15" fill="none" stroke="{A}" stroke-width="1.6"/>')
     return a
 
 
@@ -538,32 +672,54 @@ LESSONS = {
 def c_sleep(c):
     """The moon, and the cloud before it."""
     a = Sheet(w=240, h=240)
-    a.path("M150 10A98 98 0 1 0 222 150A84 84 0 0 1 150 10Z", A)
-    a.path("M40 232A32 32 0 0 1 44 168A46 46 0 0 1 126 150A38 38 0 0 1 188 172A30 30 0 0 1 196 232Z", K)
+    a.path("M146 6A100 100 0 1 0 226 146A86 86 0 0 1 146 6Z", A)
+    for x, y, r in ((66, 78, 9), (92, 120, 6), (54, 114, 4), (88, 52, 4.5)):
+        a.ring(x, y, r, K, 2)
+    for x, y, r in ((190, 40, 7), (216, 82, 4.5), (168, 84, 3.5)):
+        a.path(f"M{x} {y - r * 2}Q{x} {y} {x + r * 2} {y}Q{x} {y} {x} {y + r * 2}Q{x} {y} {x - r * 2} {y}Q{x} {y} {x} {y - r * 2}Z", P)
+    a.path("M40 236A32 32 0 0 1 44 172A46 46 0 0 1 126 154A38 38 0 0 1 188 176A30 30 0 0 1 196 236Z", K)
+    for x0, x1, y in ((34, 122, 206), (136, 196, 206), (62, 176, 219)):
+        a.line([(x0, y), (x1, y)], P, 2.4)
     return a
 
 
 def c_money(c):
     """What was left alone, growing."""
     a = Sheet(w=240, h=240)
-    y = coins(a, 120, 214, 76, 3, A, K, c)
-    a.path(f"M114 {n(y + 4)}V70H126V{n(y + 4)}Z", K)
-    a.path("M118 112C60 116 24 84 22 40C76 40 114 66 118 112Z", K)
-    a.path("M122 84C122 34 160 4 218 6C220 58 184 92 122 84Z", P)
-    a.path("M122 84C146 62 180 36 218 6C220 58 184 92 122 84Z", K)
+    y = coins(a, 120, 214, 80, 3, A, K, c)
+    a.path(f"M115 {n(y + 4)}V84H125V{n(y + 4)}Z", K)
+    a.path("M119 116C60 120 22 88 18 40C76 38 116 66 119 116Z", K)
+    a.path("M121 88C122 36 160 4 222 4C224 58 184 96 121 88Z", P)
+    a.path("M121 88C146 64 184 36 222 4C224 58 184 96 121 88Z", K)
+    # The veins, on both leaves, all at one angle.
+    a.line([(119, 116), (40, 56)], c, 2)
+    for t in (.3, .5, .7):
+        x0, y0 = 119 - 79 * t, 116 - 60 * t
+        a.line([(x0, y0), (x0 - 2, y0 - 26 * (1.1 - t))], c, 1.6)
+        a.line([(x0, y0), (x0 - 27 * (1.1 - t), y0 + 6)], c, 1.6)
+    for t in (.3, .5, .7):
+        x0, y0 = 121 + 101 * t, 88 - 84 * t
+        a.line([(x0, y0), (x0 + 1, y0 - 26 * (1.1 - t))], K, 1.6)
+        a.line([(x0, y0), (x0 + 28 * (1.1 - t), y0 + 3)], c, 1.6)
     return a
 
 
 def c_price(c):
-    """The tag."""
+    """The tag, and its code."""
     a = Sheet(w=240, h=240)
-    a.add('<g transform="translate(16 14) scale(.88) rotate(18 120 120)">')
-    a.path("M78 56L136 6L194 56V234H78Z", K)
+    a.add('<g transform="translate(17 15) scale(.86) rotate(18 120 120)">')
+    a.path("M80 58L138 8L196 58V236H80Z", K)
     a.path("M60 56L118 6L176 56V234H60Z", A)
-    a.disc(118, 58, 11, K)
-    a.line([(82, 196), (154, 116)], K, 11)
-    a.ring(90, 126, 13, K, 9)
-    a.ring(146, 186, 13, K, 9)
+    a.add(f'<path d="M69 60.5L118 18L167 60.5V225H69Z" fill="none" stroke="{K}" stroke-width="1.8"/>')
+    a.disc(118, 48, 13, K)
+    a.disc(118, 48, 7, c)
+    a.line([(90, 160), (146, 92)], K, 9)
+    a.ring(93, 104, 12, K, 7.5)
+    a.ring(143, 148, 12, K, 7.5)
+    x = 80
+    for i, w in enumerate((3, 1.5, 5, 2, 1.5, 4, 2, 6, 1.5, 3, 2, 5, 1.5, 3)):
+        a.rect(x, 180, w, 34, K)
+        x += w + 2.55
     a.add("</g>")
     return a
 
@@ -571,39 +727,62 @@ def c_price(c):
 def c_numbers(c):
     """A glass, over one of them."""
     a = Sheet(w=240, h=240)
-    for i, h in enumerate((70, 118, 160, 96)):
-        a.rect(20 + i * 54, 236 - h, 40, h, K)
-    a.disc(148, 84, 80, P)
-    a.add(f'<clipPath id="g"><circle cx="148" cy="84" r="64"/></clipPath><g clip-path="url(#g)">')
-    a.disc(148, 84, 64, c)
-    a.rect(118, 48, 62, 120, A)
+    for i, h in enumerate((62, 104, 150, 88)):
+        a.rect(16 + i * 56, 230 - h, 40, h, K)
+        for k in range(1, int(h // 14) + 1):
+            a.rect(16 + i * 56, 230 - k * 14, 40, 1.6, c)
+    a.rect(8, 230, 224, 4, P)
+    a.line([(90, 146), (20, 216)], P, 22)
+    a.line([(72, 164), (30, 206)], K, 3)
+    a.disc(148, 86, 82, P)
+    a.ring(148, 86, 77, K, 2)
+    a.add('<clipPath id="g"><circle cx="148" cy="86" r="66"/></clipPath><g clip-path="url(#g)">')
+    a.disc(148, 86, 66, c)
+    a.rect(118, 56, 62, 120, A)
+    for k in range(1, 5):
+        a.rect(118, 56 + k * 22, 62, 2.4, K)
     a.add("</g>")
-    a.line([(92, 142), (22, 214)], P, 22)
+    a.add(f'<path d="M98 72A52 52 0 0 1 132 37" fill="none" stroke="{P}" stroke-width="5" stroke-linecap="round"/>')
     return a
 
 
 def c_decide(c):
     """The post, and its two ways."""
     a = Sheet(w=240, h=240)
-    a.rect(112, 4, 16, 232, K)
-    a.poly([(30, 28), (190, 28), (228, 60), (190, 92), (30, 92)], A)
-    a.poly([(210, 110), (50, 110), (12, 142), (50, 174), (210, 174)], K)
-    a.path("M58 54H150V44L176 60L150 76V66H58Z", K)
-    a.path("M182 136H90V126L64 142L90 158V148H182Z", P)
+    a.rect(111, 6, 18, 228, K)
+    a.rect(111, 6, 6, 228, P)
+    a.rect(103, 0, 34, 8, K)
+    a.rect(84, 230, 72, 6, K)
+    a.poly([(26, 26), (190, 26), (230, 62), (190, 98), (26, 98)], A)
+    a.poly([(214, 112), (50, 112), (10, 148), (50, 184), (214, 184)], K)
+    a.add(f'<path d="M33 33H187.3L219.5 62L187.3 91H33Z" fill="none" stroke="{K}" stroke-width="2"/>')
+    a.add(f'<path d="M207 119H52.7L20.5 148L52.7 177H207Z" fill="none" stroke="{P}" stroke-width="2"/>')
+    a.path("M56 57H150V46L176 62L150 78V67H56Z", K)
+    a.path("M184 143H90V132L64 148L90 164V153H184Z", P)
+    for x, y, k in ((44, 62, K), (196, 148, P)):
+        a.disc(x, y, 3.2, k)
     return a
 
 
 def c_space(c):
-    """A planet, and its rings."""
+    """Saturn: its bands, and the gap in its rings."""
     a = Sheet(w=240, h=240)
     a.add('<g transform="rotate(-20 120 120)">')
-    a.add(f'<ellipse cx="120" cy="120" rx="112" ry="32" fill="none" stroke="{A}" stroke-width="12"/>')
-    a.disc(120, 120, 76, P)
-    a.path("M120 44A76 76 0 0 1 120 196A124 124 0 0 0 120 44Z", K)
-    a.add('<clipPath id="s"><circle cx="120" cy="120" r="77"/></clipPath>')
-    a.add(f'<path clip-path="url(#s)" d="M8 120A112 32 0 0 0 232 120" fill="none" stroke="{c}" stroke-width="28"/>')
-    a.add(f'<path d="M8 120A112 32 0 0 0 232 120" fill="none" stroke="{A}" stroke-width="12"/>')
+    ring = lambda k, w: f'fill="none" stroke="{k}" stroke-width="{w}"'  # noqa: E731
+    for r, q, w in ((116, 33, 5), (103, 28, 11)):
+        a.add(f'<ellipse cx="120" cy="120" rx="{r}" ry="{q}" {ring(A, w)}/>')
+    a.disc(120, 120, 74, P)
+    a.add('<clipPath id="s"><circle cx="120" cy="120" r="74.5"/></clipPath><g clip-path="url(#s)">')
+    for y, h, q in ((70, 7, 9), (86, 3, 11), (98, 10, 13), (150, 8, 17), (168, 3, 14)):
+        a.add(f'<path d="M40 {y}Q120 {y + q * 2} 200 {y}" {ring(c, h)}/>')
+    a.path("M120 46A74 74 0 0 1 120 194A122 122 0 0 0 120 46Z", K)
+    a.add(f'<path d="M12 120A108 30 0 0 0 228 120" {ring(c, 26)}/>')
     a.add("</g>")
+    for r, q, w in ((116, 33, 5), (103, 28, 11)):
+        a.add(f'<path d="M{120 - r} 120A{r} {q} 0 0 0 {120 + r} 120" {ring(A, w)}/>')
+    a.add("</g>")
+    for x, y in ((28, 40), (206, 200), (56, 212), (196, 26)):
+        a.disc(x, y, 2.6, P)
     return a
 
 

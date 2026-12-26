@@ -22,6 +22,15 @@ const RemoteNumber kCourseHead = RemoteNumber(
   max: 520,
 );
 
+/// How much of the cover's free height its object takes on the course's own
+/// page, in hundredths (`courses.object`).
+const RemoteNumber kCoursePageObject = RemoteNumber(
+  'courses.object',
+  fallback: 52,
+  min: 30,
+  max: 65,
+);
+
 class CoursePage extends StatefulWidget {
   const CoursePage({
     super.key,
@@ -179,7 +188,7 @@ class _CoursePageState extends State<CoursePage> {
       child: LayoutBuilder(
         builder: (context, box) {
           final double room = box.maxHeight - under;
-          final double object = room * 0.42;
+          final double object = room * kCoursePageObject.value / 100;
           final double wide = (object * widget.shape)
               .clamp(0, box.maxWidth * 0.58)
               .toDouble();
