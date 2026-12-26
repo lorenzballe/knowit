@@ -275,12 +275,15 @@ void main() {
         DateFormat.MMMM('en')
             .format(DateTime.now().add(const Duration(days: 56)));
 
-    testWidgets('the outcome with its month, painted, on every door', (
-      tester,
-    ) async {
-      for (final String source in const ['see the plans', 'journey']) {
+    testWidgets('shows what it sells: the hand, the door\'s words, three '
+        'things it gives', (tester) async {
+      for (final (String source, String title) in const [
+        ('see the plans', 'Be the one nobody fools.'),
+        ('sixth card', 'All five, yours.'),
+        ('paths', 'Every course, whole'),
+      ]) {
         await open(tester, source);
-        expect(find.text('Sharper by ${month()}'), findsOneWidget);
+        expect(find.text(title), findsOneWidget);
         expect(
           find.descendant(
             of: find.byKey(const ValueKey('paywall-headline')),
@@ -288,27 +291,49 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(find.byKey(const ValueKey('paywall-finish')), findsOneWidget);
-        expect(find.textContaining('Finish your path by'), findsOneWidget);
+        expect(find.byKey(const ValueKey('paywall-show')), findsOneWidget);
+        final Finder points = find.byKey(const ValueKey('paywall-points'));
+        expect(
+          find.descendant(
+            of: points,
+            matching: find.text('Every course and every book'),
+          ),
+          findsOneWidget,
+        );
+        // Both plans on the first screen, over the button.
+        expect(
+          tester
+              .getBottomLeft(find.byKey(const ValueKey('paywall-plan-month')))
+              .dy,
+          lessThan(
+            tester.getTopLeft(find.byKey(const ValueKey('paywall-cancel'))).dy,
+          ),
+        );
       }
     });
 
-    testWidgets('the plan: the reader\'s subjects, or five cards a day', (
+    testWidgets('switched off by the server: the month, the plan, its end', (
       tester,
     ) async {
-      await open(tester, 'see the plans');
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'paywall-show-off',
+            'app': {
+              'flags': {'cardAi': true, 'paywall.show': false},
+            },
+            'strings': <String, Object?>{},
+            'explore': null,
+            'looks': null,
+          }),
+        ),
+      );
+      await open(tester, 'journey');
+      expect(find.text('Sharper by ${month()}'), findsOneWidget);
+      expect(find.byKey(const ValueKey('paywall-finish')), findsOneWidget);
+      expect(find.byKey(const ValueKey('paywall-show')), findsNothing);
       expect(line(tester), 'Your plan: 5 cards a day, at your level');
-      await open(
-        tester,
-        'see the plans',
-        prefs: {
-          'knowit.topicWeights': jsonEncode({'psychology': 3, 'economics': 2}),
-        },
-      );
-      expect(
-        line(tester),
-        'Your plan: Psychology and Economics · 5 cards a day',
-      );
     });
 
     testWidgets('the year first and picked, with its free days and saving', (

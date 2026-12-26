@@ -75,6 +75,7 @@ import 'package:astuto/screens/pill_list_screen.dart';
 import 'package:astuto/screens/reader_library_screen.dart'
     show ReaderLibraryScreen;
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
+import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
@@ -282,6 +283,9 @@ final List<Object> _declared = [
   AppState.kSkillsAskFlag,
   AppState.kContactFlag,
   AppState.kPartsOfferFlag,
+  kPaywallShowFlag,
+  kPaywallShowTall,
+  kPaywallShowPoints,
   AppState.kWidgetAskFlag,
   AppState.kComebackFlag,
   AppState.kPushAskGapKnob,

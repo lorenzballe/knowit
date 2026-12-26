@@ -13,6 +13,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:intl/intl.dart' show DateFormat, NumberFormat;
 
+import '../explore/blocks/core/books_block.dart' show BookCover;
+import '../remote/knobs.dart';
 import '../remote/remote_screens.dart';
 import '../analytics.dart';
 import '../l10n/l10n.dart';
@@ -20,6 +22,10 @@ import '../legal.dart';
 
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../courses/course_box.dart' show CourseBox;
+import '../courses/courses.dart' show Course, kCourses;
+import '../courses/lesson_stops.dart' show CourseObject;
+import '../data/books.dart' show CardBook, booksOf;
 import '../data/goals.dart' show Goal;
 import '../data/paywall_reviews.dart';
 import '../data/levels.dart' show LevelMemory;
@@ -55,6 +61,7 @@ import '../widgets/fit_text.dart';
 import '../widgets/ambient.dart';
 import '../widgets/motion.dart';
 import '../widgets/sheet_actions.dart';
+import '../widgets/subject_icon.dart' show SubjectIcon;
 import '../widgets/ui.dart' show ScreenView;
 import 'purchase_success_screen.dart';
 import '../widgets/glass_round.dart';
@@ -67,6 +74,7 @@ part 'trial_offer.dart';
 part 'first_offer.dart';
 part 'gift_pages.dart';
 part 'paywall_looks.dart';
+part 'paywall_show.dart';
 
 /// What Astute+ costs, in cents, so the saving can be worked out rather than
 /// asserted. A hardcoded "save 37%" is a number that quietly stops being true
@@ -1133,48 +1141,53 @@ class _PaywallScreenState extends State<PaywallScreen> {
     // where they leaned towards some, and the day the path ends.
     final String? subjects = _subjectsSaid(l, leaningSubjects(widget.app));
     final String month = DateFormat.MMMM(locale).format(target);
-    final List<Widget> opener = [
-      SizedBox(height: short ? 4 : 10),
-      _Headline(
-        key: const ValueKey('paywall-headline'),
-        text: l.paywallHeroTitle(month),
-        mark: month,
-        size: short
-            ? 36
-            : MediaQuery.sizeOf(context).height >= 860
-            ? 46
-            : 42,
-      ),
-      Padding(
-        padding: EdgeInsets.only(top: short ? 8 : 12),
-        child: FitText(
-          subjects == null
-              ? l.paywallHeroPlanPlain
-              : l.paywallHeroPlan(subjects),
-          key: const ValueKey('paywall-line'),
-          maxLines: 2,
-          minSize: 12.5,
-          style: AppText.body(
-            size: short ? 14 : 15.5,
-            weight: FontWeight.w500,
-            height: 1.35,
-            color: p.ink.withValues(alpha: 0.66),
-          ),
-        ),
-      ),
-      Padding(
-        padding: EdgeInsets.only(top: short ? 14 : 20),
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: _FinishPill(
-            key: const ValueKey('paywall-finish'),
-            text: l.paywallFinishBy(
-              formatDay(DateFormat.MMMMd(locale), target),
+    final bool show = kPaywallShowFlag.on(
+      widget.app.remoteContext(l.localeName),
+    );
+    final List<Widget> opener = show
+        ? _showOpener(l, short: short)
+        : [
+            SizedBox(height: short ? 4 : 10),
+            _Headline(
+              key: const ValueKey('paywall-headline'),
+              text: l.paywallHeroTitle(month),
+              mark: month,
+              size: short
+                  ? 36
+                  : MediaQuery.sizeOf(context).height >= 860
+                  ? 46
+                  : 42,
             ),
-          ),
-        ),
-      ),
-    ];
+            Padding(
+              padding: EdgeInsets.only(top: short ? 8 : 12),
+              child: FitText(
+                subjects == null
+                    ? l.paywallHeroPlanPlain
+                    : l.paywallHeroPlan(subjects),
+                key: const ValueKey('paywall-line'),
+                maxLines: 2,
+                minSize: 12.5,
+                style: AppText.body(
+                  size: short ? 14 : 15.5,
+                  weight: FontWeight.w500,
+                  height: 1.35,
+                  color: p.ink.withValues(alpha: 0.66),
+                ),
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.only(top: short ? 14 : 20),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: _FinishPill(
+                  key: const ValueKey('paywall-finish'),
+                  text: l.paywallFinishBy(
+                    formatDay(DateFormat.MMMMd(locale), target),
+                  ),
+                ),
+              ),
+            ),
+          ];
 
     final _Offer offer = _offer;
     final bool canBuy = offer == _Offer.plans || offer == _Offer.preview;
@@ -1325,7 +1338,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
                                 // no empty band: what follows peeks in
                                 // under the plans.
                                 ...opener,
-                                SizedBox(height: short ? 14 : 20),
+                                SizedBox(
+                                  height: (show ? 6 : 0) + (short ? 12 : 18),
+                                ),
                                 plans,
                                 _MoreBelow(short: short),
                                 ...below,
@@ -1388,6 +1403,66 @@ class _PaywallScreenState extends State<PaywallScreen> {
     );
   }
 
+  /// The first screen's opening where it shows what it sells
+  /// (lib/screens/paywall_show.dart): the hand, the door's words — the
+  /// server's where it gives some — and the things named.
+  List<Widget> _showOpener(AppLocalizations l, {required bool short}) {
+    final made = _madeFor(l, _variant, widget.app);
+    final built = _variant == PaywallVariant.paths
+        ? _wholeCourses(l)
+        : (title: made.title, mark: made.mark);
+    final remote = PaywallRemote.headline(widget.source, l.localeName);
+    final List<String> leaning = leaningSubjects(widget.app);
+    final List<_Feature> points = _pointsOf(l, _variant, ai: _ai);
+    final double tall = kPaywallShowTall.value * (short ? 0.62 : 1);
+    return [
+      SizedBox(height: short ? 0 : 6),
+      // To the screen's edges, past the page's own margins.
+      LayoutBuilder(
+        builder: (context, box) => SizedBox(
+          height: tall,
+          child: OverflowBox(
+            maxWidth: box.maxWidth + 44,
+            child: _ShowHand(
+              key: const ValueKey('paywall-show'),
+              tall: tall,
+              cards: _handCards ??= _previewCards(
+                context,
+                subjects: [
+                  ...leaning,
+                  for (final String k in _stripOrder)
+                    if (!leaning.contains(k)) k,
+                ],
+                tile: const Size(128, 160),
+                count: 3,
+              ),
+            ),
+          ),
+        ),
+      ),
+      SizedBox(height: short ? 12 : 22),
+      _Headline(
+        key: const ValueKey('paywall-headline'),
+        text: remote?.title ?? built.title,
+        mark: remote == null ? built.mark : remote.mark ?? '',
+        size: short ? 30 : 36,
+      ),
+      if (points.isNotEmpty)
+        Padding(
+          padding: EdgeInsets.only(top: short ? 8 : 14),
+          child: _ShowPoints(
+            key: const ValueKey('paywall-points'),
+            points: points,
+            short: short,
+          ),
+        ),
+    ];
+  }
+
+  /// The hand's cards, picked once: measuring the bank's questions is not
+  /// for every frame.
+  List<Pill>? _handCards;
+
   /// The weeks a path to sharper takes: the headline's month and the
   /// pill's day are this many days from today.
   static const int _pathDays = 56;
@@ -1406,6 +1481,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final String locale = Localizations.localeOf(context).toString();
     final List<Plan> sale = _plansOnSale;
     final Plan shown = _shown;
+    final bool lined = kPaywallShowFlag.on(
+      widget.app.remoteContext(l.localeName),
+    );
     // The rows grow with the reader's text only so far: past that a name
     // would break a letter a line beside its price.
     return MediaQuery.withClampedTextScaling(
@@ -1421,6 +1499,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             if (i > 0) const SizedBox(height: 10),
             if (plan == Plan.year)
               _PlanRow(
+                lined: lined,
                 key: const ValueKey('paywall-plan-year'),
                 label: l.planYearly,
                 sub: switch (_freeDays(Plan.year)) {
@@ -1440,6 +1519,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               )
             else
               _PlanRow(
+                lined: lined,
                 key: const ValueKey('paywall-plan-month'),
                 label: l.planMonthly,
                 sub: switch (_freeDays(Plan.month)) {
@@ -3828,6 +3908,7 @@ class _PlanRow extends StatelessWidget {
     required this.onTap,
     this.under,
     this.chip,
+    this.lined = false,
   });
 
   final String label;
@@ -3837,6 +3918,30 @@ class _PlanRow extends StatelessWidget {
   final String? chip;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Drawn by the line round it ([_PlanLine]) rather than filled.
+  final bool lined;
+
+  Widget _chip(Palette p) {
+    final Color accent = _accent(p);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+      decoration: BoxDecoration(
+        color: accent,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        chip!,
+        style: AppText.label(
+          size: 12,
+          weight: FontWeight.w800,
+          spacing: 0.8,
+          height: 1,
+          color: _onAccent(p),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -3851,124 +3956,129 @@ class _PlanRow extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeOut,
-            padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
-            decoration: BoxDecoration(
-              color: selected
-                  ? accent.withValues(alpha: dark ? 0.17 : 0.12)
-                  : p.ink.withValues(alpha: dark ? 0.07 : 0.045),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Row(
-              children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  child: selected
-                      ? const _AccentCheck(key: ValueKey(true), size: 24)
-                      : Container(
-                          key: const ValueKey(false),
-                          width: 24,
-                          height: 24,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: p.ink.withValues(alpha: 0.1),
-                          ),
-                        ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              CustomPaint(
+                painter: lined
+                    ? _PlanLine(
+                        colours: dark ? _perkHues : _perkHuesOnPaper,
+                        quiet: p.ink.withValues(alpha: 0.16),
+                        on: selected,
+                      )
+                    : null,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOut,
+                  padding: const EdgeInsets.fromLTRB(14, 13, 16, 13),
+                  decoration: BoxDecoration(
+                    color: lined
+                        ? null
+                        : selected
+                        ? accent.withValues(alpha: dark ? 0.17 : 0.12)
+                        : p.ink.withValues(alpha: dark ? 0.07 : 0.045),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Row(
                     children: [
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
+                      AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: selected
+                            ? const _AccentCheck(key: ValueKey(true), size: 24)
+                            : Container(
+                                key: const ValueKey(false),
+                                width: 24,
+                                height: 24,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: p.ink.withValues(alpha: 0.1),
+                                ),
+                              ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                Text(
+                                  label,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: AppText.body(
+                                    size: 16.5,
+                                    weight: FontWeight.w700,
+                                    height: 1.15,
+                                    color: p.ink,
+                                  ),
+                                ),
+                                if (chip != null && !lined) _chip(p),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            FitText(
+                              sub,
+                              maxLines: 1,
+                              minSize: 10,
+                              style: AppText.body(
+                                size: 13,
+                                weight: selected
+                                    ? FontWeight.w600
+                                    : FontWeight.w500,
+                                height: 1.25,
+                                color: selected
+                                    ? Color.lerp(
+                                        accent,
+                                        p.ink,
+                                        dark ? 0.15 : 0.25,
+                                      )!
+                                    : p.ink.withValues(alpha: 0.55),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(
-                            label,
+                            price,
                             maxLines: 1,
-                            softWrap: false,
                             style: AppText.body(
-                              size: 16.5,
+                              size: 16,
                               weight: FontWeight.w700,
                               height: 1.15,
                               color: p.ink,
                             ),
                           ),
-                          if (chip != null)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: accent,
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                chip!,
-                                style: AppText.label(
-                                  size: 12,
-                                  weight: FontWeight.w800,
-                                  spacing: 0.8,
-                                  height: 1,
-                                  color: _onAccent(p),
-                                ),
+                          if (under != null) ...[
+                            const SizedBox(height: 3),
+                            Text(
+                              under!,
+                              maxLines: 1,
+                              style: AppText.body(
+                                size: 12.5,
+                                weight: FontWeight.w500,
+                                height: 1.25,
+                                color: p.ink.withValues(alpha: 0.55),
                               ),
                             ),
+                          ],
                         ],
-                      ),
-                      const SizedBox(height: 3),
-                      FitText(
-                        sub,
-                        maxLines: 1,
-                        minSize: 10,
-                        style: AppText.body(
-                          size: 13,
-                          weight: selected ? FontWeight.w600 : FontWeight.w500,
-                          height: 1.25,
-                          color: selected
-                              ? Color.lerp(accent, p.ink, dark ? 0.15 : 0.25)!
-                              : p.ink.withValues(alpha: 0.55),
-                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(width: 10),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      price,
-                      maxLines: 1,
-                      style: AppText.body(
-                        size: 16,
-                        weight: FontWeight.w700,
-                        height: 1.15,
-                        color: p.ink,
-                      ),
-                    ),
-                    if (under != null) ...[
-                      const SizedBox(height: 3),
-                      Text(
-                        under!,
-                        maxLines: 1,
-                        style: AppText.body(
-                          size: 12.5,
-                          weight: FontWeight.w500,
-                          height: 1.25,
-                          color: p.ink.withValues(alpha: 0.55),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
+              ),
+              // Standing on the line, so the name and the price have the row.
+              if (chip != null && lined)
+                PositionedDirectional(end: 16, top: -10, child: _chip(p)),
+            ],
           ),
         ),
       ),
