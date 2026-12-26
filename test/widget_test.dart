@@ -2515,8 +2515,8 @@ void main() {
       'Watch the gap close',
     ]) {
       // In the list of what Astute+ gives, and in the table of free
-      // against Astute+.
-      expect(find.text(perk), findsNWidgets(2), reason: perk);
+      // against Astute+; the first screen names some of them too.
+      expect(find.text(perk), findsAtLeastNWidgets(2), reason: perk);
     }
     // And nothing it no longer delivers.
     expect(find.textContaining('extra'), findsNothing);
