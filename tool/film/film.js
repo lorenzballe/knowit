@@ -157,7 +157,7 @@ const s7=scene(61.8,69);
 // id, subject, question, first frame, frames a second, top and bottom of the drawing on the card, zoom, x
 const SH=[
  ['space-corona-outshone','Space','What can you only see|when the Sun goes *dark?*',70,26,.24,.76],
- ['new-language','Language','Which animal hides|in the letter *A?*',[[0,64],[.3,82],[1.05,262],[1.25,276]],0,.235,.80],
+ ['new-language','Language','Which animal hides|in the letter *A?*',[[0,64],[.3,82],[1.05,260],[1.25,266]],0,.235,.80],
  ['science-zero-g-smoke','Science','What shape is a flame|in *space?*',[[0,69],[.2,76],[.9,112],[1.25,150]],0,.30,.80],
  ['new-pop','Pop culture','Why did records|get *louder?*',[[0,80],[1.05,262],[1.25,270]],0,.235,.725],
  ['new-nature','Nature','How high can|a wave *climb?*',[[0,84],[1.05,266],[1.25,278]],0,.225,.80],
