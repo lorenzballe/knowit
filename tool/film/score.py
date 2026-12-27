@@ -1,7 +1,7 @@
 # The film's score: written here, note by note, on the picture's own 120 BPM.
 import numpy as np, subprocess, sys
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;D=108;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1]
+SR=48000;D=71;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1]
 def bus():return np.zeros((N+SR*8,2))
 dry,wet,bassb,drum,fx=bus(),bus(),bus(),bus(),bus()
 f=lambda m:440*2**((m-69)/12)
@@ -43,6 +43,7 @@ BM=[[59,62,66,69],[55,59,62,66]];side=np.ones(N+SR*8)
 def k(t,g=1):
     put(drum,K,t,.85*g);i=int(t*SR);n=int(.3*SR);side[i:i+n]=np.minimum(side[i:i+n],1-.62*g*np.exp(-np.arange(n)/SR*11))
 def groove(a,b,lv,cut0,cut1,arp=True,four=True):
+    lv*=1.3
     n=int(round((b-a)*2))
     for i in range(n):
         t=a+i*.5;c=(i//4)%4
@@ -57,92 +58,82 @@ def groove(a,b,lv,cut0,cut1,arp=True,four=True):
 PEN=[74,76,78,81,83,86,88,90]
 def drone(m,a,b,g):
     t=T(b-a);put(bassb,(np.sin(2*np.pi*f(m)*t)+.4*np.sin(2*np.pi*f(m+12)*t)*(1+.3*np.sin(np.pi*t)))*env(len(t),.4,.5)*.2,a,g)
-# 0-7.45  an hour goes by: a clock that runs away
-drone(35,0.3,7.45,.8);k(.5,.5);put(wet,bell(71),.5,.4);put(wet,bell(66),1.75,.3)
-t=1.
-while t<7.4:
-    p=part=max(0,(t-2.6)/4.8);put(drum,hat(.03),t,.3+.5*p,.6*np.sin(t*9));put(wet,pluck([59,62,64,66,69,71,74][int(t*13)%7]+(12 if p>.4 else 0),.3,2+2*p),t,.05+.2*p,.8*np.sin(t*5));t+=.5 if p<.08 else .25 if p<.35 else .125 if p<.7 else .0625
-for i in range(9):k(3+i*.5,.3+.07*i)
-for i in range(4):put(wet,pad(BM[i%2],1.25,420*1.75**i),2.6+i*1.2,.4)
-put(fx,riser(4.8),2.62,1.1)
-# 8-15.7  a question, a cursor, and nothing to say
+def hook(a,b,g=1,o=0):
+    # the tune: the same five notes over four chords, so that it can be hummed
+    MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83]];n=0;t=a
+    while t<b-.01:
+        for q,m in zip((0,.375,.75,1.25,1.5),MEL[n%4]):
+            if t+q<b:put(wet,pluck(m+o,.8,2.6),t+q,.42*g,.15);put(wet,bell(m+12+o,1.2),t+q,.16*g,-.2)
+        t+=2;n+=1
+def hit(t,b=26,n=(50,57,62,66,69,73),g=1.,cut=3600,d=1.8):
+    k(t);put(drum,C,t,.7*g);put(bassb,bass(b+12 if b<30 else b,min(d,1.4)),t,.8*g);put(wet,pad(n,d,cut),t,.55*g)
+def fall(t,n=20,dt=.018,g=.2,up=1):
+    for i in range(n):put(wet,pluck(PEN[(i if up>0 else n-i)%8]+12*((i if up>0 else n-i)//8%2),.5),t+i*dt,g,(i/n*2-1)*.8*up)
+# 0-8  a phone lights up, and an hour runs away
+drone(35,0.1,7.4,.8);put(fx,riser(.95),.05,.5);k(1.,.8);put(wet,bell(78),1.,.4);put(wet,pad([47,59,62,66],2.4,900),1.,.5)
+for i,t in enumerate((1.75,2.375,2.875,3.25)):k(t,.5);put(wet,pluck([74,76,78,81][i],.5,2.4),t,.4)
+for i in range(4):put(drum,hat(.05),1.5+i*.5,.4,.3*(-1)**i)
+hit(3.5,35,(59,62,66,71),.9,2200,2)
+groove(3.5,6,.85,1500,3600);put(fx,riser(2.4),3.6,1.1)
+for i in range(40):put(wet,pluck([59,62,64,66,69,71,74][i*3%7]+12,.3,2+i/20),3.6+2.4*(i/40)**.8,.12+.1*i/40,.8*np.sin(i))
+hit(6.,31,(55,62,66,71,74),1.,3400,1.5);groove(6,7.4,.8,3000,1200)
+for i in range(14):put(wet,pluck(88-i*2,.4),7.38+i*.04,.2,np.sin(i*2))
+# 8-15.5  a question, a cursor, and nothing to say
 put(wet,pad([47,59,62,66],2.2,650),8.1,.55);put(wet,bell(74),8.1,.35);put(wet,bell(71),8.6,.3)
 for t in(9.4,10.45,11.5):put(wet,pluck(83,.5,.8),t,.22);k(t,.25)
-put(wet,pad([43,55,62,66],2.3,800),13.,.5);put(wet,pad([45,57,61,64],1.4,1300),14.5,.55);put(fx,riser(3.2),16.2,1.)
-# 15.8-19.4  twenty colours open
-k(15.8,.6);put(bassb,bass(31,1.2),15.8,.6);put(wet,pad([43,55,62,66,71],1.6,1700),15.8,.65);put(wet,pad([45,57,64,69,73],1.8,2400),17.5,.7)
-for i in range(20):put(wet,pluck(PEN[i%8]+(12 if i>11 else 0),.6),15.85+i*.055,.22,np.sin(i));put(wet,pluck(PEN[(i*3)%8],.5),17.2+i*.06,.17,np.cos(i))
-for i in range(6):k(17.5+i*.25 if i<4 else 18.5+(i-4)*.25,.4+.06*i)
-# 19.5  Astute
-put(wet,pad([50,57,62,66,69,73],3,3600),19.5,1.);put(wet,bell(86,3),19.5,.5);groove(19.5,22.5,1.,2200,3400)
-# 22.5-34.9  the puzzle: light, then sure of itself, then not
-for i in range(6):put(bassb,bass([38,38,33,35,35,31][i],.35),22.5+i,.5)
-for i in range(12):put(drum,hat(.03),22.5+i*.5,.35,.3*(-1)**i)
-for i in range(3):put(wet,bell([74,78,81][i]),24.2+i*.25,.45,(i-1)*.4)
-for i in range(8):put(wet,pluck(81 if i%4 else 86,.3,1.),26.8+i*.25,.2+.02*i)
-put(wet,pad([50,57,62,66],2.2,700),26.5,.4)
-groove(29,33.5,.72,1200,2600,arp=False)
-for t,m in((30.48,78),(31.23,81),(31.98,86)):put(wet,bell(m),t,.5);put(wet,bell(m+4),t+.05,.3)
-drone(29,33.5,34.8,.9);put(wet,pad([41,53,56,60],1.1,900),33.5,.7);put(wet,bell(80),33.9,.4)
-k(35.,1.);put(bassb,bass(31,1.8),35.,.8);put(wet,pad([43,55,62,66,71],1.9,3000),35.,.9)
-for i in range(3):put(wet,bell([74,78,83][i]),35.35+i*.13,.5,(i-1)*.4)
-put(wet,pad([45,57,61,64,69],2.2,2200),37.1,.8);put(bassb,bass(33,2),37.1,.6);put(wet,bell(81),37.2,.4)
-for i in range(8):put(drum,hat(.04),35.5+i*.5,.4,.3*(-1)**i)
-# 39.5-43.5  what it is for
-put(wet,pad([47,59,62,66],1,800),39.5,.6)
-for t,b,c in((40.5,35,[59,62,66,71]),(41.25,31,[55,62,67,71]),(42.,33,[57,61,64,69,76])):k(t);put(drum,C,t,.5);put(bassb,bass(b,.6),t,.8);put(wet,pad(c,.7,2800),t,.95)
-put(fx,riser(1.4),42.1,.9)
-# 43.5-61.8  the card
-k(43.5);put(wet,pad([50,57,62,66,69],1.8,1500),43.5,.7);put(wet,bell(78),43.6,.4);groove(45.5,53,.86,1500,2600,arp=False);groove(53,61.5,.95,2200,3600)
-for i in range(16):put(wet,pluck(62+i,.25,1.5),46.4+i*.09,.12)
-for i in range(7):put(wet,pluck(77-i,.25,1.5),48.0+i*.1,.1)
-put(wet,bell(66),51.35,.5);put(wet,bell(63),51.45,.35);[put(wet,bell(PEN[i*2]),53.2+i*.08,.4) for i in range(4)]
-# 61.8-71  sure is not right
-for i in range(4):put(wet,pad(BM[i%2],1.75,[900,1000,1500,2000][i]),61.9+i*1.8,.6);put(bassb,bass([35,31][i%2],1.6),61.9+i*1.8,.45)
-for i in range(10):put(wet,pluck(PEN[i%8],.4),61.95+i*.06,.25,(i-5)*.15)
-for i in range(3):put(wet,bell([68,65,62][i],1.2),64.6+i*.28,.5);k(64.6+i*.28,.55)
-put(wet,bell(86),66.4,.45);put(wet,bell(90),66.9,.3)
-for i in range(14):put(drum,hat(.03),62+i*.5,.35,.3*(-1)**i)
-k(69.);put(wet,pad([55,62,66,71],1.7,2600),69.,.8);put(bassb,bass(31,1.5),69.,.7);put(fx,riser(1.9),69.,1.1)
-for i in range(8):k(70+i*.125,.3+.06*i)
-# 71-91.5  everything
-groove(71,81,1.05,2800,4600);groove(81,87,1.15,4200,6000);groove(87,91.3,1.2,5200,6000)
-cuts=[71+i*1.25 for i in range(8)]+[81+i*.5 for i in range(12)]
-for i,t in enumerate(cuts):put(wet,bell(PEN[[0,2,3,1,4,2,3,5,4,3,5,6,4,5,3,4,5,6,7,5][i]]),t,.5,.4*(-1)**i)
-for i in range(24):put(wet,pluck(PEN[(i*5)%8]+12*(i%2),.6),87.1+i*.05,.14,np.sin(i*2))
-# 91.5-98.2  the phone
-groove(91.5,98,.85,1700,2800)
-for i in range(3):put(wet,bell(PEN[2+i*2]),91.55+i*2.25,.4)
-# 98.25-108  the same question, answered; and the name
-put(wet,pad([47,59,62,66],1.2,650),98.3,.55);put(wet,bell(74),98.3,.35);put(wet,pad([43,55,62,66,71],2.4,1500),99.6,.5);put(fx,riser(1.6),101.2,.8)
-put(wet,bell(81),101.65,.45);put(wet,bell(86),101.8,.4)
-k(103);put(wet,pad([50,57,62,66,69,73],2.4,3000),103,.85);put(bassb,bass(38,2.2),103,.7)
-for i in range(20):put(wet,pluck(PEN[i%8]+(12 if i>11 else 0),.6),102.85+i*.05,.2,np.sin(i))
-put(wet,pad([43,55,62,66,71],1.4,2200),104.75,.6);put(bassb,bass(31,1.3),104.75,.55);put(wet,pad([50,57,62,66,69],2,1800),106.1,.65);put(bassb,bass(38,2),106.1,.55)
-for t,m in[(103,86),(104.75,83),(106.1,90)]:put(wet,bell(m,3),t,.45)
+put(wet,pad([43,55,62,66],2.1,800),12.6,.5);put(wet,pad([45,57,61,64],1.4,1300),14.1,.55);put(fx,riser(2.1),13.8,1.1)
+# 15.85-23.5  the line opens, every colour, and the name
+hit(15.85,31,(43,55,62,66,71),.9,2600,1.2);fall(15.9,20,.026,.24);k(16.5,.7);k(16.75,.7);fall(16.95,20,.028,.24,-1);put(fx,riser(1.5),16.0,.9)
+hit(17.5,26,(50,57,62,66,69,73),1.,3800,2);put(wet,bell(86,3),17.8,.5);groove(17.5,23.5,1.,2600,4200);hook(17.5,23.5,.9)
+for i in range(5):put(wet,bell(PEN[i+1]),20.7+i*.08,.4,(i-2)*.35)
+# 23.5-29.5  four verbs, four pages of colour
+groove(23.5,29.5,1.05,2200,4600,arp=False)
+for i,(t,b,n) in enumerate(((23.5,35,(59,62,66,71)),(25,31,(55,62,67,71)),(26.5,33,(57,61,64,69)),(28,38,(62,66,69,74)))):
+    put(drum,C,t,.6);put(wet,pad(n,.8,4200),t,.7)
+    for j in range(3):put(wet,bell(n[j]+12,1.4),t+.1+j*.125,.36,(j-1)*.4)
+put(wet,bell(66),27.,.4);put(wet,bell(65),27.05,.3)
+for j in range(4):put(wet,bell(PEN[j*2]),28.5+j*.08,.42)
+# 29.5-35.5  what it is for
+groove(29.5,30.1,.9,900,1800);k(30.125,1.);put(wet,pad([47,59,62,66],.9,900),30.1,.7)
+hit(31,35,(59,62,66,71),1.,1200,1.2);put(fx,riser(.7),31,.6);put(wet,bell(83),31.7,.5)
+hit(32.25,31,(55,62,67,71),1.,3000,1.2);k(33.,.7);hit(33.5,33,(57,61,64,69,76),.9,3400,.45)
+hit(33.95,26,(50,57,62,66,69,73),1.05,4600,1.5);fall(33.95,16,.03,.2);put(fx,riser(.9),34.6,1.)
+for i in range(6):k(34.75+i*.125,.35+.08*i)
+# 35.5-54  everything
+groove(35.5,43.5,1.05,2800,4600);groove(43.5,49.5,1.15,4200,6000);hook(35.5,43.5,.9);hook(43.5,49.5,1.,0)
+cuts=[35.5+i for i in range(8)]+[43.5+i*.5 for i in range(12)]
+for i,t in enumerate(cuts):put(wet,bell(PEN[[0,2,3,1,4,2,3,5,4,3,5,6,4,5,3,4,5,6,7,5][i]]),t,.45,.4*(-1)**i)
+hit(49.5,26,(50,57,62,66,69,73),1.1,5000,2);groove(49.5,54,1.2,5200,6000);hook(49.5,54,1.05,0);fall(50.2,24,.09,.12)
+# 54-60.75  the phone, three pages
+groove(54,60.75,.9,2000,3400)
+for i in range(3):put(drum,C,54+i*2.25,.5);[put(wet,bell(PEN[(2+i+j*2)%8]+12*((2+i+j*2)//8)),54.05+i*2.25+j*.09,.35) for j in range(3)]
+# 60.75-71  the same question, answered; and the name
+put(wet,pad([47,59,62,66],1.2,650),60.95,.55);put(wet,bell(74),60.95,.35);put(wet,pad([43,55,62,66,71],2.3,1500),61.9,.5);put(fx,riser(2.2),62.7,1.)
+put(wet,bell(81),63.7,.45);put(wet,bell(86),63.85,.4);fall(64.4,20,.018,.2)
+hit(65,26,(50,57,62,66,69,73),1.1,4200,2);fall(65.1,20,.05,.2);hook(65,69,.8);hit(67,31,(43,55,62,66,71),.8,2600,1.6)
+for t in(65.5,66,66.5,67.5,68):k(t,.7);put(drum,C,t,.35)
+hit(69,26,(50,57,62,66,69),.7,2000,2);put(wet,bell(90,3),69,.45)
 # sounds on the things that move
 def load(n):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{SFX}/{n}.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2).astype(float);x=x/max(1e-6,abs(x).max());i=np.argmax(abs(x).max(1)>.03);return x[i:]
 S={n:load(n) for n in['whoosh','whoosh-short','pop','click','click-soft','key-press','impact-bass-1','impact-bass-2','sparkle']}
 def s(n,t,g):put(fx,S[n],t,g)
-for i in range(38):s('key-press',12.4+(i+1)*2.1/39,.26+.1*(i%3==0))
-for i in range(46):s('key-press',99.4+(i+1)*1.9/47,.24+.1*(i%3==0))
-s('impact-bass-1',19.5,.9);s('whoosh',19.0,.6);s('sparkle',19.6,.3);s('impact-bass-2',35.,.7);s('impact-bass-1',71.,.7);s('impact-bass-2',87.,.8);s('impact-bass-2',103.,.6);s('sparkle',103.1,.3)
-for t in(23.8,28.8,34.85,39.45,43.45,45.4,48.95,51.3,55.05,57.25,59.55,61.6,66.3,86.95,91.4,93.7,95.95,98.2):s('whoosh-short',t,.34)
-for t in[*cuts,40.45,41.2,41.95]:s('whoosh-short',t-.05,.22)
-for i in range(3):s('pop',24.2+i*.25,.4)
-for t in(30.45,31.2,31.95,33.85):s('pop',t,.35)
-s('click-soft',46.35,.5);s('click',50.8,.7);s('whoosh',52.4,.45)
-for i in range(3):s('click',64.6+i*.28,.6)
-s('pop',104.75,.35)
+for i in range(38):s('key-press',12.4+(i+1)*1.9/39,.26+.1*(i%3==0))
+for i in range(27):s('key-press',61.9+(i+1)*1.45/28,.26+.1*(i%3==0))
+s('impact-bass-1',1.,.5);s('impact-bass-2',3.5,.6);s('impact-bass-1',6.,.7);s('impact-bass-1',17.5,.9);s('whoosh',15.6,.6);s('sparkle',17.8,.35);s('impact-bass-2',31,.6);s('impact-bass-1',33.95,.8);s('sparkle',34.,.35);s('impact-bass-1',35.5,.7);s('impact-bass-2',49.5,.9);s('impact-bass-2',65,.8);s('sparkle',65.2,.35);s('whoosh',7.35,.6)
+for t in(1.7,2.33,2.83,3.2,3.45,5.95,16.9,20.3,23.2,24.95,26.45,27.95,29.2,30.95,32.2,33.5,35.2,49.4,53.7,56.2,58.45,60.45,64.4,65.0):s('whoosh-short',t,.36)
+for t in cuts:s('whoosh-short',t-.08,.2)
+for i in range(5):s('pop',20.75+i*.07,.35)
+for t in(24.3,25.45,25.7,26.,28.45):s('click',t,.55)
+s('pop',67.05,.4);s('click-soft',33.62,.5)
 # room, pump, mix
 t=T(2.4);ir=rng.standard_normal((len(t),2))*np.exp(-t*2.8)[:,None];ir=hp(lp(ir,6500),260);ir/=np.sqrt((ir**2).sum(0))
 rv=np.stack([fftconvolve(wet[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)
 m=hp((wet+.42*rv)*side[:,None],110)+bassb*side[:,None]*.9+drum+.16*np.stack([fftconvolve(drum[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)*.4+fx*.7
 # true silence where the picture holds its breath
 g=np.ones(len(m))
-for a,b,l in[(7.46,8.02,0),(12.0,12.3,.05),(19.36,19.48,0),(34.72,34.98,.03),(70.8,70.97,.05),(91.36,91.49,.1)]:g[int(a*SR):int(b*SR)]=l
-g=np.convolve(g,np.ones(480)/480,'same');g[int(105.9*SR):N]*=np.linspace(1,0,N-int(105.9*SR))**1.5;m=(m*g[:,None])[:N]
+for a,b,l in[(7.86,8.06,0),(12.0,12.3,.05),(15.52,15.8,.25),(30.02,30.1,0),(60.72,60.93,.05),(64.92,64.99,.1)]:g[int(a*SR):int(b*SR)]=l
+g=np.convolve(g,np.ones(480)/480,'same');g[int(69.2*SR):N]*=np.linspace(1,0,N-int(69.2*SR))**1.5;m=(m*g[:,None])[:N]
 m=np.tanh(m/np.percentile(abs(m),99.7)*.9)*.8
 m.astype(np.float32).tofile('score.f32')
 subprocess.run('ffmpeg -loglevel error -y -f f32le -ar 48000 -ac 2 -i score.f32 -af loudnorm=I=-15:TP=-1.2:LRA=14:linear=true -ar 48000 score.wav',shell=True,check=True)
