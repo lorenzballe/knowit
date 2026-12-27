@@ -1,6 +1,6 @@
 gsap.registerPlugin(CustomEase,DrawSVGPlugin,MotionPathPlugin);
 CustomEase.create('snap','M0,0 C0.16,1 0.3,1 1,1');CustomEase.create('glide','M0,0 C0.2,0 0,1 1,1');
-const DUR=69,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
+const DUR=73,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
 const SUB=[['economics','Economics','#FFE600',1],['sport','Sport','#A6FF00',1],['nature','Nature','#00D451',1],['science','Science','#00E5A0',1],['maths','Maths','#0E9A70',0],['language','Language','#00D9D9',1],['technology','Technology','#00A6FF',1],['space','Space','#2B5CFF',0],['philosophy','Philosophy','#4C6FFF',0],['cinema','Cinema','#6E3AFF',0],['psychology','Psychology','#9B5CFF',0],['music','Music','#C13AFF',0],['weird_facts','Weird facts','#E040FB',0],['art','Art','#FF00A8',0],['pop_culture','Pop culture','#FF3D7F',0],['human_body','Human body','#FF2D5F',0],['medicine','Medicine','#FF3B30',0],['food','Food','#FF7A1A',1],['history','History','#FFB000',1],['life','Life','#FFC49B',1]];
 const INK='#10100c',CREAM='#F2F1EC';
 const icon=(name,size,col,sw=1.9,css='')=>`<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" style="${css}"><path d="${ICONS[name]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -32,7 +32,7 @@ function phone(p,w){let pl='';for(let i=1;i<12;i++)pl+=`<div class="pl" style="t
 function aura(s,a,b,cols,x=960,y=560,w=1500,h=1000,o=.42){const g=el(s,'',`position:absolute;left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px`);s.prepend(g);const n=cols.length;tick(a,b,t=>{const u=part(t,a,b)*(n-1),i=Math.min(n-2,Math.floor(u)),m=n>1?gsap.utils.interpolate(cols[i],cols[i+1],u-i):cols[0];const p=E.out(part(t,a,a+.8));g.style.background=`radial-gradient(closest-side,${m},transparent)`;g.style.opacity=o*p*(.9+.1*Math.sin(t*3));g.style.transform=`translate(${Math.sin(t*.8)*70}px,${Math.cos(t*.7)*40}px) scale(${.7+.3*p})`})}
 // ── a real card, filmed frame by frame. map(t) says which frame shows
 function clip(p,id,a,b,map,css,w=1281,h=2121){const d=el(p,`<canvas width="${w}" height="${h}"></canvas>`,css,'card');clips.push({c:d.firstChild,g:d.firstChild.getContext('2d'),id:'h_'+id,a,b,map,w,h,last:-1});return d}
-async function frame(id,n){const u=`clips/${id}/f${String(n).padStart(5,'0')}.jpg`;if(cache.has(u))return cache.get(u);const i=new Image();i.src=u;await i.decode();cache.set(u,i);if(cache.size>90)cache.delete(cache.keys().next().value);return i}
+async function frame(id,n){const u=`clips/${id}/f${String(n).padStart(5,'0')}.jpg`;if(cache.has(u))return cache.get(u);const i=new Image();i.src=u;await i.decode();if(id[0]==='x')return i;cache.set(u,i);if(cache.size>90)cache.delete(cache.keys().next().value);return i}
 const keys=(...k)=>t=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return lerp(k[i-1][1],k[i][1],(t-k[i-1][0])/(k[i][0]-k[i-1][0]));return k[k.length-1][1]};
 const show=(e,o)=>e.style.opacity=o,tr=(e,s)=>e.style.transform=s;
 // words typed by hand, with the cursor after them
@@ -84,10 +84,38 @@ const rc=new Map();async function rframe(id,n){const u=`r/${id}/${String(n+1).pa
 /* ═══ 2 · the question that has no answer ═══ */
 const s2=scene(8,15.5);
 {const a=H(s2,'Name one thing|you learned.',null,230,150);inn(a,8.1,{s:.1});tl.to(a,{opacity:0,y:-30,duration:.3,ease:'power2.in'},12.0);
- // the one thing that comes to mind, in another hand, and nothing after it
- const TX='There was a cat',an=el(s2,'','position:absolute;left:0;width:1920px;top:640px;text-align:center;font:italic 400 150px/1.1 Instrument;letter-spacing:-.01em;color:#a8a59d');
- tick(8,15.5,t=>{const n=Math.round(part(t,9.7,10.5)*TX.length),dt=t<10.7?0:t<10.95?1:t<11.2?2:3;an.innerHTML=TX.slice(0,n)+'...'.slice(0,dt)+`<span style="opacity:0">${'...'.slice(dt)}</span>`;show(an,1-part(t,12.0,12.3));tr(an,`translateY(${-30*E.in(part(t,12.0,12.3))}px)`)});
+ // the one thing that comes to mind, in somebody's own hand, and nothing after it
+ const an=el(s2,'<span>There was a cat</span><b>.</b><b>.</b><b>.</b>','position:absolute;left:0;width:1920px;top:655px;text-align:center;font:400 132px/1.4 Pen;color:#d8d4ca;white-space:nowrap'),aw=an.firstChild,ad=[...an.querySelectorAll('b')];aw.style.cssText='display:inline-block;padding:0 14px';ad.forEach(d=>d.style.cssText='font-weight:400;padding-left:10px');
+ tick(8,15.5,t=>{aw.style.clipPath=`inset(-20% ${100-100*part(t,9.6,10.65)}% -20% 0)`;ad.forEach((d,i)=>show(d,t>=10.85+i*.25?1:0));show(an,1-part(t,12.0,12.3));tr(an,`translateY(${-30*E.in(part(t,12.0,12.3))}px)`)});
  const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,12.45,14.1,15.5);tick(8,15.5,t=>show(b,t<12.4?0:1-part(t,15.28,15.48)))}
+
+// A tree made of light: grown branch by branch, then given back to the air it came from.
+const Tree=(()=>{const r=rnd(11),g=()=>{let u=0;for(let i=0;i<4;i++)u+=r();return(u-2)*.87};const P=[];
+ const V=(x,y,z)=>[x,y,z],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(...a),nor=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+ const tips=[];(function grow(p,d,L,w,t,k){const n=9;let q=p,dir=d;for(let i=0;i<n;i++){dir=nor(add(dir,[g()*.16,g()*.10+.035,g()*.16]));const q2=add(q,dir,L/n),m=Math.max(5,Math.round((k<2?900:k<4?170:k<6?46:15)*L*Math.sqrt(w)*2.2));for(let j=0;j<m;j++){const u=r(),a=r()*6.283,ww=w*(1-.32*(i+u)/n),s=Math.cos(a)*ww,c=Math.sin(a)*ww,b=add(q,add(q2,q,-1),u);P.push([b[0]+s,b[1],b[2]+c,t+(i+u)/n*L*.21,.42+.7*r(),0,k])}q=q2}
+   const te=t+L*.21;if(k>=5)tips.push([q,te]);if(k>=7)return;const kids=k<1?4:k<5?3:2,off=r()*6.283;for(let i=0;i<kids;i++){const a=off+i/kids*6.283+g()*.35,sp=k<1?.62:.55+.2*r(),nd=nor([dir[0]*(1-sp*.4)+Math.cos(a)*sp,dir[1]*(1-sp*.4)+.10,dir[2]*(1-sp*.4)+Math.sin(a)*sp]);grow(q,nd,L*(.70+.12*r()),w*.60,te,k+1)}})([0,0,0],[0,1,0],1.25,.125,0,0);
+ // roots
+ for(let i=0;i<9;i++){let a=i/9*6.283+g()*.3,q=[0,.03,0];for(let j=0;j<46;j++){a+=g()*.13;const st=.032;q=[q[0]+Math.cos(a)*st,q[1]-.006-.012*r(),q[2]+Math.sin(a)*st];for(let e=0;e<8;e++)P.push([q[0]+g()*.018*(1-j/50),q[1]+g()*.014,q[2]+g()*.018,.02+j*.006,.25+.45*r(),0,1])}}
+ const nl=Math.min(62000/tips.length,40);for(const [q,t] of tips)for(let j=0;j<nl;j++){const s=.085+.12*r();P.push([q[0]+g()*s*1.25,q[1]+g()*s,q[2]+g()*s*1.25,t+.02+.22*r(),.28+.8*r()*r(),1,8])}
+ let ym=0,tm=0;for(const p of P){ym=Math.max(ym,p[1]);tm=Math.max(tm,p[3])}
+ const N=P.length,F=new Float32Array(N*12);P.forEach((p,i)=>{const o=i*12;F[o]=p[0]/ym;F[o+1]=p[1]/ym;F[o+2]=p[2]/ym;F[o+3]=p[3]/tm;F[o+4]=p[4];F[o+5]=p[5];F[o+6]=r();F[o+7]=r();F[o+8]=g();F[o+9]=g();F[o+10]=g();F[o+11]=p[6]});
+ const WW=1920,HH=1080,B=new Float32Array(WW*HH*3),c=document.createElement('canvas');c.width=WW;c.height=HH;const x=c.getContext('2d'),im=x.createImageData(WW,HH),D=im.data;for(let i=3;i<D.length;i+=4)D[i]=255;
+ const lin=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));const TW=SUB.map(s=>lin(s[2]));
+ function draw(s){B.fill(0);const {grow,air,ring,rot,cx,cy,H,lum,hue}=s,cr=Math.cos(rot),sr=Math.sin(rot);
+  for(let i=0;i<N;i++){const o=i*12;const b=F[o+3]*.93,gr=(grow-b)/.07;if(gr<=0)continue;const k=Math.min(1,gr),e=1-(1-k)**3,s1=F[o+6],s2=F[o+7];let X=F[o],Y=F[o+1],Z=F[o+2];
+   // comes in from the air around it, settles where it belongs
+   const fr=(1-e)*.5;X+=F[o+8]*fr;Y+=F[o+9]*fr*.6;Z+=F[o+10]*fr;
+   if(air>0){const dl=.45*(1-Y)*.6+s1*.28,a=Math.max(0,Math.min(1,(air-dl)/(1-.55))),q=a*a*(3-2*a)*1.0,sw=3.2*q*(.4+s2),d=q*(1.1+1.5*s1);const ax=X+F[o+8]*d+.35*q*Math.sin(Y*7+s1*6+air*4),az=Z+F[o+10]*d;X=ax*Math.cos(sw*.35)-az*Math.sin(sw*.35);Z=ax*Math.sin(sw*.35)+az*Math.cos(sw*.35);Y+=F[o+9]*d*.55+q*.34*s2}
+   const xr=X*cr-Z*sr,zr=X*sr+Z*cr,pz=1/(1+zr*.26);let sx=cx+xr*H*pz,sy=cy-(Y-.5)*H*pz+zr*H*.05;let I=F[o+4]*lum*k*(.55+.75*Math.max(0,.5-zr*.55));
+   let R,G,Bl;if(F[o+5]){R=.62;G=1;Bl=.60}else{R=1;G=.86;Bl=.62}if(air>0){const w=Math.min(1,air*1.4);R+=(.75-R)*w;G+=(.95-G)*w;Bl+=(1-Bl)*w}
+   if(ring>0){const n=Math.floor(s1*20),u=Math.max(0,Math.min(1,(ring*1.35-s2*.35)));const q=1-(1-u)**3,a=-Math.PI/2+(n+.5+(s2-.5)*.74)/20*2*Math.PI+s.spin+(1-q)*2.2,rr=s.RR+F[o+9]*5+(1-q)*F[o+8]*200;sx+=(960+Math.cos(a)*rr-sx)*q;sy+=(540+Math.sin(a)*rr-sy)*q;const T=TW[n];R+=(T[0]*1.6-R)*q;G+=(T[1]*1.6-G)*q;Bl+=(T[2]*1.6-Bl)*q;I*=1-.45*q}
+   else if(hue>0){const T=TW[Math.floor(s1*20)];R+=(T[0]*1.5-R)*hue;G+=(T[1]*1.5-G)*hue;Bl+=(T[2]*1.5-Bl)*hue}
+   const xi=Math.floor(sx),yi=Math.floor(sy);if(xi<1||yi<1||xi>=WW-2||yi>=HH-2)continue;const fx=sx-xi,fy=sy-yi;
+   for(let m=0;m<4;m++){const wx=m&1?fx:1-fx,wy=m>>1?fy:1-fy,w=wx*wy*I,z=((yi+(m>>1))*WW+xi+(m&1))*3;B[z]+=R*w;B[z+1]+=G*w;B[z+2]+=Bl*w}}
+  for(let i=0,j=0;i<B.length;i+=3,j+=4){const a=B[i],b=B[i+1],d=B[i+2];if(a+b+d===0){D[j]=D[j+1]=D[j+2]=0;continue}D[j]=255*Math.pow(1-Math.exp(-a),.4545);D[j+1]=255*Math.pow(1-Math.exp(-b),.4545);D[j+2]=255*Math.pow(1-Math.exp(-d),.4545)}x.putImageData(im,0,0);return c}
+ return{N,draw}})();
+function treeLayer(p){const d=el(p,'<canvas width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>','position:absolute;inset:0'),g=d.firstChild.getContext('2d');const s1=document.createElement('canvas');s1.width=480;s1.height=270;const sg=s1.getContext('2d');const st={grow:0,air:0,ring:0,rot:0,cx:1330,cy:545,H:960,lum:.5,hue:0,spin:0,RR:285,a:1};
+ return{d,st,put(){const c=Tree.draw(st);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.filter='none';g.drawImage(c,0,0);sg.filter='blur(3px)';sg.globalCompositeOperation='copy';sg.drawImage(c,0,0,480,270);g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.imageSmoothingQuality='high';g.drawImage(s1,0,0,1920,1080);sg.filter='blur(14px)';sg.drawImage(c,0,0,480,270);g.globalAlpha=.5;g.drawImage(s1,0,0,1920,1080);d.style.opacity=st.a}}}
 
 const LEN={"space-hundred-billion-galaxies": 285, "space-red-moon-eclipse": 250, "food-shark-fin-soup": 223, "life-permanent-time-choice": 244, "human_body-dream-switch": 282, "medicine-eclipse-blind-spot": 260, "technology-yellow-button-anomaly": 273, "food-estimated-weight-mark": 247, "new-cinema": 400, "economics-gulf-idle-fleet": 195, "new-art": 429, "economics-resource-curse-flask": 158, "new-pop": 400, "weird_facts-air-holds-you-up": 264, "science-knotted-molecule": 247, "new-music": 414, "weird_facts-covered-ferris-wheel": 116, "history-franklin-cannon-shutters": 214, "science-glass-fused-rock": 206, "nature-nacre-two-components": 194, "science-blue-aerogel": 202, "psychology-stroop-other-way": 264, "economics-hormuz-oil-cut": 117, "maths-collatz-peak": 331, "technology-sky-airspace-blocks": 211, "new-language": 400, "space-frozen-horizon-light": 178, "space-corona-outshone": 262, "language-lost-scripts-3": 247, "science-zero-g-smoke": 160, "life-jerks-dont-climb": 286, "music-piano-1": 316, "cinema-cgi-7": 250, "space-bones-in-orbit": 368, "nature-longest-straw": 184, "maths-mercator-russia": 239, "new-nature": 400, "history-atmosphere-fusion-fire": 183, "psychology-stranger-distance": 155, "art-florence-5": 231, "human_body-radiation-breaks-dna": 286, "pop_culture-denim-6": 291, "philosophy-zeno-4": 523, "sport-ancient-2": 244, "technology-eshima-rigid-frame": 217, "new-huh": 325, "nature-mariana-trench-depth": 188, "maths-knot-tricolorability": 220, "life-48-hour-shelter": 263, "technology-centrifugal-clutch": 186, "weird_facts-skin-of-aerogel": 214};
 const WALL=["economics", "economics", "economics", "economics", "sport", "sport", "nature", "nature", "science", "science", "science", "science", "science", "science", "science", "science", "maths", "maths", "maths", "maths", "language", "language", "technology", "technology", "technology", "technology", "space", "space", "space", "space", "space", "space", "space", "space", "philosophy", "cinema", "cinema", "psychology", "psychology", "psychology", "music", "music", "weird_facts", "weird_facts", "weird_facts", "art", "art", "pop_culture", "pop_culture", "human_body", "human_body", "human_body", "human_body", "medicine", "medicine", "medicine", "medicine", "food", "food", "history", "history", "history", "life", "life", "thinking", "thinking", "thinking", "thinking", "thinking", "thinking"];
@@ -114,7 +142,7 @@ const s7=scene(38,46);
  const U=t=>lerp(-1.1,18.9,.5*part(t,38,46)+.5*gsap.parseEase('sine.inOut')(part(t,38,46)));const at=i=>{let a=38,b=46;for(let k=0;k<30;k++){const m=(a+b)/2;U(m)<i?a=m:b=m}return a};
  const cs=TW.map((x,i)=>{const a=at(i);return clip(g,x[0],a-1.2,a+1.2,mapOf([x[0],x[1]],a-.75),'left:-214px;top:-354px;width:428px;height:708px;border-radius:44px;backface-visibility:hidden')});
  tick(38,46,t=>{const u=U(t),e=E.out(part(t,38,38.8));cs.forEach((d,i)=>{const q=i-u;if(Math.abs(q)>3.2){d.style.display='none';return}d.style.display='block';tr(d,`translateZ(${1500+lerp(-500,0,e)}px) rotateY(${-q*17.7}deg) translateZ(-1500px) scale(.98)`)});show(O,e)});
- const q1=H(s7,'*Five* questions a day.',null,872,130);inn(q1,38.5,{s:.07});tl.to(q1,{opacity:0,y:-30,duration:.22},41.9);const q2=H(s7,'New ones *tomorrow.*',null,872,130);inn(q2,42.15,{s:.07});tl.to(q2,{opacity:0,y:-30,duration:.22},45.4)}
+ const q1=H(s7,'*Five* cards a day.',null,872,130);inn(q1,38.5,{s:.07});tl.to(q1,{opacity:0,y:-30,duration:.22},41.9);const q2=H(s7,'New ones *tomorrow.*',null,872,130);inn(q2,42.15,{s:.07});tl.to(q2,{opacity:0,y:-30,duration:.22},45.4)}
 
 })(...moved(-16.5));
 ((tick,scene,inn,out,tl,clip,small)=>{
@@ -122,32 +150,33 @@ const s7=scene(38,46);
 const s8=scene(46,52);
 {const O=el(s8,'','position:absolute;inset:0;perspective:2000px;overflow:hidden'),g=el(O,'','position:absolute;left:960px;top:540px;width:0;height:0;transform-style:preserve-3d');
  const W=196,HH=325,AN=6.1,R=2000,row=[[],[]];
- for(let i=0;i<70;i++)row[i%2].push(el(g,`<img src="a/x/${String(i).padStart(3,'0')}.jpg" style="display:block;width:${W}px;height:${HH}px">`,`position:absolute;left:${-W/2}px;top:${-HH/2}px;border-radius:22px;overflow:hidden;backface-visibility:hidden`));
+ const DB=[["000", null], ["h02", "#FFE600"], ["001", null], ["002", null], ["h01", "#FFE600"], ["003", null], ["004", null], ["005", null], ["006", null], ["007", null], ["008", null], ["h24", "#00E093"], ["009", null], ["010", null], ["011", null], ["h26", "#00E093"], ["012", null], ["013", null], ["014", null], ["h32", "#00E093"], ["015", null], ["016", null], ["h13", "#0FA06E"], ["017", null], ["018", null], ["019", null], ["020", null], ["021", null], ["022", null], ["h41", "#00A3FF"], ["023", null], ["024", null], ["h43", "#00A3FF"], ["025", null], ["026", null], ["h40", "#5B84FF"], ["027", null], ["028", null], ["029", null], ["030", null], ["031", null], ["032", null], ["033", null], ["034", null], ["035", null], ["h00", "#8B5CFF"], ["036", null], ["037", null], ["038", null], ["039", null], ["040", null], ["041", null], ["042", null], ["043", null], ["044", null], ["045", null], ["046", null], ["047", null], ["048", null], ["049", null], ["050", null], ["051", null], ["052", null], ["053", null], ["h19", "#FF3B30"], ["054", null], ["055", null], ["056", null], ["057", null], ["058", null], ["059", null], ["h04", "#FFB400"], ["060", null], ["061", null], ["062", null], ["063", null], ["064", null], ["065", null], ["066", null], ["067", null], ["068", null], ["069", null]];DB.forEach(([f,c],i)=>row[i%2].push(el(g,`<img src="a/x/${f}.jpg" style="display:block;width:${W}px;height:${HH}px">${c?`<u style="position:absolute;inset:0;border:5px solid ${c};border-radius:22px"></u>`:''}`,`position:absolute;left:${-W/2}px;top:${-HH/2}px;border-radius:22px;overflow:hidden;backface-visibility:hidden`)));
  tick(46,52,t=>{const e=E.out(part(t,46,46.9)),x=E.in(part(t,51.4,51.95)),u=t-46;row.forEach((c,k)=>{const s=k?1:-1,o=k?25-u*2.1-(1-e)*6:9+u*2.1+(1-e)*6;c.forEach((d,i)=>{const q=i-o;if(Math.abs(q)>8.8){d.style.display='none';return}d.style.display='block';tr(d,`translateY(${s*(352+(1-e)*420+x*520)}px) translateZ(${R}px) rotateY(${-q*AN}deg) translateZ(${-R}px)`)})})});
  const a=H(s8,'Twenty subjects.|*One* sharp mind.',null,398,136);inn(a,46.75,{s:.12});tl.to(a,{opacity:0,duration:.25},51.45)}
 
 
 })(...moved(-16.5));
-/* ═══ 6 · one question, played to the end ═══ */
-const s6=scene(35.5,54);
-{const BL='#5B84FF',YE='#FFC21A',RE='#FF4B3E',GR='#1FD68F',fmt=n=>Math.round(n).toLocaleString('en-US');
- const span=(d,a,b)=>{d.style.display='none';tick(35.5,54,t=>d.style.display=t>=a&&t<b?'block':'none')};
- // the question, and a guess
- const A=el(s6,'','position:absolute;inset:0');span(A,35.5,39.7);
- const cd=clip(A,'space-hundred-billion-galaxies',35.4,39.7,keys([35.5,70],[36.3,76],[38.4,124],[39.6,150]),'left:1130px;top:38px;width:606px;height:1004px;border-radius:58px');
- const qa=H(A,'How many|galaxies|are there?',170,200,180);inn(qa,35.75,{s:.08});
- const nn=el(A,'',`left:170px;top:815px;font-size:112px;color:${BL};font-variant-numeric:tabular-nums`,'h');
- tick(35.5,39.7,t=>{const u=part(t,36.3,38.4),x=E.in(part(t,39.2,39.6));nn.textContent=fmt(Math.pow(10,6*u*u*(3-2*u)));show(nn,part(t,36.1,36.4));tr(cd,`translateY(${(1-E.out(part(t,35.5,36.3)))*1080}px)`);tr(A,`translateX(${-x*2000}px)`)});
- // how sure are you?
- const B=el(s6,'','position:absolute;inset:0');span(B,39.4,43);
- const qb=H(B,'How *sure* are you?',null,290,170);inn(qb,39.65,{s:.08});tl.to(qb,{opacity:0,y:-60,duration:.3,ease:'power2.in'},41.65);
- const P=[50,60,70,80,90].map((v,i)=>el(B,v+'%',`left:${150+i*330}px;top:600px;width:300px;height:150px;border-radius:75px;background:#1b1b1d;color:#F2F1EC;font-size:80px;line-height:142px;text-align:center`,'h'));
- const fg=el(B,'','position:absolute;left:-44px;top:-44px;width:88px;height:88px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.85);box-sizing:border-box');
- const big=el(B,'80% sure.',`left:0;width:1920px;text-align:center;top:360px;font-size:330px;color:${YE}`,'h');
- tick(39.4,43,t=>{const x=keys([40,1960],[40.75,630],[41.05,960],[41.4,1290],[43,1290])(t),e=E.io(part(t,40,40.7)),hit=part(t,41.5,41.62),g=E.io(part(t,41.75,42.2));
-  P.forEach((d,i)=>{const k=E.out(part(t,39.95+i*.06,40.5+i*.06)),near=Math.max(0,1-Math.abs(x-(300+i*330))/190),on=i===3?hit:0;d.style.background=on?YE:`rgb(${27+near*36},${27+near*36},${29+near*36})`;d.style.color=on?'#10100c':'#F2F1EC';show(d,k*(i===3?1-part(t,41.95,42.1):1-hit));tr(d,`translateY(${(1-k)*120}px) scale(${(1+near*.05)*(i===3?(1-.08*Math.sin(Math.PI*part(t,41.45,41.7)))*lerp(1,1.9,g):1)}) translate(${i===3?-g*170:0}px,${i===3?-g*70:0}px)`)});
-  tr(fg,`translate(${x}px,${lerp(1000,690,e)}px) scale(${1-.22*Math.sin(Math.PI*part(t,41.4,41.7))})`);show(fg,part(t,40,40.2)*(1-part(t,41.7,41.85)));
-  show(big,part(t,41.95,42.1)*(1-part(t,42.8,42.98)));tr(big,`scale(${lerp(.78,1,E.out(part(t,41.95,42.5)))})`)});
+/* ═══ 6 · two questions, seen from inside the card ═══ */
+const s6=scene(35.5,56.5);
+{const YE='#FFC21A',RE='#FF4B3E',GR='#00D451',fmt=n=>Math.round(n).toLocaleString('en-US');
+ const span=(d,a,b)=>{d.style.display='none';tick(35.5,56.5,t=>d.style.display=t>=a&&t<b?'block':'none')};
+ const ss=x=>x*x*x*(x*(6*x-15)+10);
+ // a camera on a card: at each time, the point of the card it looks at (x, y, the card being 366 wide), how large, where on the screen, and how it is turned
+ const cam=(d,K)=>t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(part(t,a[0],b[0])),v=a.map((x,j)=>lerp(x,b[j],u)),w=Math.sin(t*1.3)*.9,z=Math.cos(t*1.05)*.7;tr(d,`translate3d(${960+v[4]}px,${540+v[5]}px,0) rotateX(${v[6]+z}deg) rotateY(${v[7]+w}deg) rotateZ(${v[8]}deg) scale(${v[3]/2.5}) translate(${-v[1]*2.5}px,${-v[2]*2.5}px)`)};
+ const xcard=(p,id,a,b,map,r)=>{const d=el(p,'<canvas width="1830" height="3030" style="width:915px;height:1515px;display:block"></canvas>',`position:absolute;left:0;top:0;width:915px;height:1515px;transform-origin:0 0;border-radius:${r}px;overflow:hidden`,'card'),c=d.firstChild;clips.push({c,g:c.getContext('2d'),id:'x_'+id,a,b,map,w:1830,h:3030,last:-1});return d};
+ const finger=d=>el(d,'','position:absolute;left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.34);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 5px 25px rgba(0,0,0,.25)');
+ const sm=x=>x*x*(3-2*x);
+ // how many galaxies
+ const A=el(s6,'','position:absolute;inset:0;perspective:2200px;overflow:hidden');span(A,35.5,42.15);
+ const nA=keys([35.5,68],[37.95,70],[40,130],[40.3,137],[40.8,152],[41,164],[41.6,172],[42.15,190]),ca=xcard(A,'space-hundred-billion-galaxies',35.5,42.15,nA,60),fa=finger(ca);
+ const cA=cam(ca,[[35.5,183,303,1.6,500,1150,18,-30,8],[36.4,183,303,1.66,480,0,5,-17,3],[37.3,183,303,1.7,470,0,4,-14,2.5],[38.1,92,318,4.5,0,40,12,14,-3],[40,165,330,4.5,0,40,10,-7,1],[40.65,188,440,5.3,0,0,20,-10,2],[41.55,186,446,5.25,0,0,15,-4,1],[42.15,183,235,15,0,0,0,0,0]]);
+ const on=el(ca,'80%','position:absolute;left:543.5px;top:1107.8px;width:143.7px;height:94.4px;border-radius:48px;background:#fff;color:#2B5CFF;font:800 34px/94.4px Figtree;text-align:center;box-sizing:border-box');tick(35.5,42.15,t=>{const p=part(t,41,41.1);show(on,p);tr(on,`scale(${1-.07*Math.sin(Math.PI*part(t,40.92,41.25))})`)});
+ const qa=H(A,'How many|galaxies|are there?',170,300,170);inn(qa,35.75,{s:.08});tl.to(qa,{x:-1100,opacity:0,duration:.5,ease:'power3.in'},37.35);
+ const bk=el(s6,'','position:absolute;inset:0;background:#000;opacity:0');
+ tick(35.5,56.5,t=>{show(bk,t<43?part(t,41.8,42.1):0)});
+ tick(35.5,42.15,t=>{cA(t);const p=sm(part(nA(t),70,130));tr(fa,`translate(${(43+118*p)*2.5}px,${384*2.5}px) scale(${1-.15*part(t,37.8,37.95)+.2*part(t,40,40.2)})`);show(fa,part(t,37.4,37.8)*(1-part(t,40,40.25)))});
+((tick,scene,inn,out,tl,clip,small)=>{
+ const span=(d,a,b)=>{d.style.display='none';tick(36.5,57.5,t=>d.style.display=t>=a&&t<b?'block':'none')};
  // the answer: the camera goes back until all of them are in
  const C=el(s6,'<canvas width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>','position:absolute;inset:0');span(C,43,47);const cx=C.firstChild.getContext('2d'),rr=rnd(21),ST=[...Array(5200)].map(()=>{const a=rr()*6.2832,q=Math.sqrt(rr());return[Math.cos(a)*q,Math.sin(a)*q,Math.pow(rr(),.55),rr(),rr()]});
  const ca=el(C,'You said','left:0;width:1920px;text-align:center;top:310px;font-size:72px;color:#c9c8c3','h'),cn=el(C,'','left:0;width:1920px;text-align:center;top:415px;font-size:215px;color:#fff;font-variant-numeric:tabular-nums','h');
@@ -156,27 +185,38 @@ const s6=scene(35.5,54);
   cn.textContent=fmt(Math.pow(10,6+5*u));ca.textContent=t<43.6?'You said':t<45?'':'There are about';show(C,part(t,43,43.2)*(1-part(t,46.75,46.98)));tr(cn,`scale(${1+.06*Math.sin(Math.PI*part(t,45,45.3))})`)});
  // what that says about you
  const D=el(s6,'','position:absolute;inset:0');span(D,47,50.1);const d1=H(D,'You were *80%* *sure.*',null,330,172),d2=H(D,'And *100,000* *times* *off.*',null,550,172);d1.querySelectorAll('.k').forEach(e=>e.style.color=YE);d2.querySelectorAll('.k').forEach(e=>e.style.color=RE);inn(d1,47.05,{s:.08});inn(d2,48.1,{s:.1});tl.to([d1,d2],{opacity:0,y:-40,duration:.28,ease:'power2.in'},49.75);
- // sure against right, and the gap between the two
- const G=el(s6,'','position:absolute;inset:0');span(G,50,54);const g1=H(G,'Astute shows you *the* *gap.*',null,150,130),g2=H(G,'*You* close it.',null,150,130);g1.querySelectorAll('.k').forEach(e=>e.style.color=RE);inn(g1,50.05,{s:.07});tl.to(g1,{opacity:0,y:-30,duration:.22},51.85);inn(g2,52.1,{s:.09});
- const bar=(y,l,c)=>{const tk=el(G,l,`position:absolute;left:210px;top:${y}px;font:600 44px/1 Figtree;color:#c9c8c3`),bg=el(G,'',`position:absolute;left:210px;top:${y+66}px;width:1500px;height:132px;border-radius:66px;background:#19191b`),f=el(G,'',`position:absolute;left:210px;top:${y+66}px;height:132px;border-radius:66px;background:${c}`),n=el(G,'',`left:0;top:${y+80}px;font-size:92px;color:#10100c;width:260px;text-align:right`,'h');return v=>{f.style.width=v*15+'px';n.style.left=210+v*15-300+'px';n.textContent=Math.round(v)+'%'}};
- const b1=bar(410,'How sure you were',YE),b2=bar(690,'How often you were right',GR),gp=el(G,'','position:absolute;top:476px;height:412px;border-left:4px dashed;border-right:4px dashed;box-sizing:border-box');
- tick(50,54,t=>{const e=E.out(part(t,50.25,51.1)),c=E.io(part(t,52.1,53.1)),s=lerp(80,70,c)*e,r=lerp(52,70,c)*E.out(part(t,50.45,51.3));b1(Math.max(18,s));b2(Math.max(18,r));gp.style.left=210+r*15+'px';gp.style.width=Math.max(0,(s-r)*15)+'px';gp.style.borderColor=RE;show(gp,part(t,51.2,51.45)*(1-part(t,52.9,53.1)));show(G,part(t,50,50.25)*(1-part(t,53.7,53.95)))})}
+})(...moved(-1));
+ // what a tree is made of: it grows out of a seed, and goes back to the air it came from
+ const T=el(s6,'','position:absolute;inset:0');span(T,48.4,56.5);const TR=treeLayer(T);Object.assign(TR.st,{cx:1405,cy:545,H:900,lum:.36});
+ const qt=H(T,'Where does|a tree’s mass|come from?',170,300,160);inn(qt,49.1,{s:.1});tl.to(qt,{opacity:0,y:-40,duration:.25,ease:'power2.in'},51.3);
+ const g1=H(T,'“The soil.”',170,360,170),g2=el(T,'90% sure',`left:170px;top:610px;font:800 74px/140px Figtree;color:#10100c;background:${YE};border-radius:70px;padding:0 58px;position:absolute;white-space:nowrap`);inn(g1,51.55,{s:.1});tick(48.4,56.5,t=>{const p=part(t,52.25,52.5);show(g2,p*(1-part(t,53.4,53.6)));tr(g2,`scale(${lerp(.7,1,E.out(p))})`)});tl.to(g1,{opacity:0,duration:.2},53.4);
+ const r1=H(T,'It’s 95%',170,300,150),r2=H(T,'*air.*',160,440,400);r2.querySelectorAll('.k').forEach(e=>e.style.color='#9FE8FF');inn(r1,53.75,{s:.1});inn(r2,54.1,{s:.1});tl.to([r1,r2],{opacity:0,y:-40,duration:.3,ease:'power2.in'},56.1);
+ tick(48.4,56.5,t=>{const s=TR.st;s.grow=Math.pow(part(t,48.5,51.6),.8);s.air=.98*ss(part(t,53.5,56.6))+0;s.rot=1.2+(t-48.5)*.16;s.a=1-part(t,56.2,56.48);TR.put()})}
+
+/* ═══ 7 · sure, and right: the size of each word is the size of the thing ═══ */
+const s11=scene(56.5,63);
+{const YE='#FFC21A',GR='#1FD68F',RE='#FF4B3E',big=(w,y,c)=>{const d=el(s11,w,`left:830px;top:${y}px;font-size:420px;line-height:420px;color:${c};transform-origin:0 78%;white-space:nowrap`,'h');return d};
+ const w1=big('sure.',70,YE),w2=big('right.',510,GR);
+ const a1=H(s11,'You felt this',170,345,96),a2=H(s11,'You were this',170,785,96);inn(a1,56.6,{s:.07});inn(a2,57.95,{s:.07});tl.to([a1,a2],{opacity:0,x:-60,duration:.25,ease:'power2.in'},59.4);
+ const h1=H(s11,'Astute shows|you *the* *gap.*',170,430,96),h2=H(s11,'*You*|close it.',170,400,130);h1.querySelectorAll('.k').forEach(e=>e.style.color=RE);inn(h1,59.55,{s:.07});tl.to(h1,{opacity:0,x:-60,duration:.25,ease:'power2.in'},60.8);inn(h2,61.02,{s:.08});
+ const G=keys([58.5,.2],[60.98,.2],[61.0,.2]);
+ tick(56.5,63,t=>{const s=E.out(part(t,57.05,57.7)),x=E.in(part(t,62.65,62.98));tr(w1,`translateX(${x*1300}px) scale(${lerp(.2,1,s)})`);show(w1,part(t,57.05,57.15));
+  const g=.2+.27*E.out(part(t,61,61.4))+.26*E.out(part(t,61.5,61.9))+.27*E.out(part(t,62,62.4));tr(w2,`translateX(${x*1300}px) scale(${g*lerp(.6,1,E.out(part(t,58.45,58.75)))})`);show(w2,part(t,58.45,58.55));show(s11,1-part(t,62.8,62.98))})}
 
 ((tick,scene,inn,out,tl,clip,small)=>{
 /* ═══ 9 · tomorrow: the same phone, the same swipe ═══ */
-const s9=scene(52,61);
-{const A=H(s9,'Tomorrow,',170,470,112),B=H(s9,'open *this.*',1250,470,112);inn(A,52.15);inn(B,53.45,{s:.12});tl.to([A,B],{opacity:0,duration:.25},57.2);
+const s9=scene(52,56);
+{const A=H(s9,'Next time,',170,470,112),B=H(s9,'open *this.*',1250,470,112);inn(A,52.15);inn(B,53.45,{s:.12});tl.to([A,B],{opacity:0,duration:.25},55.8);
  const ph=el(s9,'','position:absolute;left:744px;top:60px;width:432px;height:960px');
- const scr=el(ph,'','position:absolute;left:10px;top:10px;width:412px;height:940px;border-radius:58px;overflow:hidden;background:#000');const SC=['day-done','explore','news','journey','level'],C=['#00D451','#F2F1EC','#2B5CFF','#8b8980','#8b8980'];const im=SC.map((n,i)=>el(scr,`<img src="a/app-${n}.webp" style="position:absolute;left:0;top:14px;width:412px;height:auto">`,`position:absolute;left:0;top:${i*940}px;width:412px;height:940px;background:#000`));
+ const scr=el(ph,'','position:absolute;left:10px;top:10px;width:412px;height:940px;border-radius:58px;overflow:hidden;background:#000');const SC=['day-done'],C=['#00D451','#F2F1EC','#2B5CFF','#8b8980','#8b8980'];const im=SC.map((n,i)=>el(scr,`<img src="a/app-${n}.webp" style="position:absolute;left:0;top:14px;width:412px;height:auto">`,`position:absolute;left:0;top:${i*940}px;width:412px;height:940px;background:#000`));
  small(im[0],'nature-longest-straw',52,56,t=>keys([0,72],[.35,84],[1.3,148])(t-53.45),'left:25px;top:87px;width:362px;height:548px;border-radius:26px;overflow:hidden').firstChild.style.cssText='width:362px;height:599px';
  el(ph,`<svg width="432" height="960"><rect x="4" y="4" width="424" height="952" rx="66" fill="none" stroke="#2c2c2e" stroke-width="8" class="b"/><rect x="4" y="4" width="424" height="952" rx="66" fill="none" stroke="#fff" stroke-width="5" class="l" style="filter:drop-shadow(0 0 14px #fff)"/><rect x="153" y="24" width="126" height="36" rx="18" fill="#000"/></svg>`,'position:absolute;inset:0');const L=ph.querySelector('.l'),Bz=ph.querySelector('.b');
- const sw=[54.5,55.25,56,56.625];
- tick(52,61,t=>{const k=50*E.io(part(t,52.5,53.4));tl.set(L,{drawSVG:`${50-k}% ${50+k}%`});const on=E.o3(part(t,53.38,53.6)),off=E.in(part(t,57.15,57.55));let p=0;sw.forEach(a=>p+=E.glide(part(t,a-.08,a+.46)));show(L,(1-part(t,53.4,53.9))*(t<52.5?0:1));show(Bz,on);show(scr,on);im.forEach(d=>tr(d,`translateY(${-p*940}px)`));tr(ph,`translateY(${off*-1150}px) scale(${lerp(.95,1,E.out(part(t,53.3,54)))})`)});
- const ck=el(s9,'','left:0;width:1920px;text-align:center;top:300px;font-size:270px;font-variant-numeric:tabular-nums;color:#fff','h');tick(52,61,t=>{ck.textContent=t<57.95?'9:04':t<58.3?'9:05':'9:06';show(ck,E.o3(part(t,57.4,57.75))*(1-part(t,60.55,60.8)));tr(ck,`scale(${lerp(.9,1,E.out(part(t,57.4,58.2)))})`)});
- const m=H(s9,'Two minutes went by.',null,640,76,'color:#a5a39a');inn(m,58.35,{s:.06});const n=H(s9,'This time, you were *thinking.*',null,740,76,'color:#fff');inn(n,59.1,{s:.06});tl.to([m,n],{opacity:0,duration:.25},60.55)}
+ const sw=[];
+ tick(52,61,t=>{const k=50*E.io(part(t,52.5,53.4));tl.set(L,{drawSVG:`${50-k}% ${50+k}%`});const on=E.o3(part(t,53.38,53.6)),off=E.in(part(t,55.6,55.98));let p=0;sw.forEach(a=>p+=E.glide(part(t,a-.08,a+.46)));show(L,(1-part(t,53.4,53.9))*(t<52.5?0:1));show(Bz,on);show(scr,on);im.forEach(d=>tr(d,`translateY(${-p*940}px)`));tr(ph,`translateY(${off*-1150}px) scale(${lerp(.95,1,E.out(part(t,53.3,54)))})`)});
+}
 
 
-})(...moved(2));
+})(...moved(11));
 ((tick,scene,inn,out,tl,clip,small)=>{
 /* ═══ 10 · the name ═══ */
 const s10=scene(61,DUR+1);
@@ -185,7 +225,7 @@ const s10=scene(61,DUR+1);
  const g=el(s10,'<svg width="38" height="42" viewBox="0 0 38 42" style="position:static"><path d="M3 2.5v37L22 21z" fill="#00D2FF"/><path d="M3 2.5L22 21l6-6z" fill="#00F076"/><path d="M3 39.5L22 21l6 6z" fill="#FF3A44"/><path d="M28 15l7 4.3c1.4.9 1.4 2.5 0 3.4L28 27l-6-6z" fill="#FFD500"/></svg><span>Free on Google Play</span>','position:absolute;left:750px;top:922px;width:420px;height:90px;gap:18px;background:#F2F1EC;color:#10100c;font-size:34px','pill');tl.fromTo(g,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.7,ease:'snap'},63.2);
  const k=el(s10,'','position:absolute;inset:0;background:#000;z-index:99');tick(61,DUR+1,t=>show(k,part(t,66.3,66.95)))}
 
-})(...moved(2));
+})(...moved(6));
 
 /* ═══ grain, and the clock ═══ */
 {const c=document.createElement('canvas');c.id='grain';c.width=1200;c.height=750;const g=c.getContext('2d'),d=g.createImageData(1200,750),r=rnd(1);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);film.appendChild(c)}
@@ -193,4 +233,4 @@ window.DUR=DUR;
 window.seek=async t=>{const wait=[];tl.seek(Math.min(t,DUR-.001),false);for(const [d,a,b] of scenes)d.style.display=t>=a&&t<b?'block':'none';for(const k of ticks){const [a,b,f]=k,w=t<a?-1:t<b?0:1;if(w&&k.at===w)continue;k.at=w;const r=f(w<0?a:w?b-1e-4:t);if(r)wait.push(r)}
   const fr=Math.floor(t*30+.001);document.getElementById('grain').style.transform=`translate(${(fr*97)%200-100}px,${(fr*61)%200-100}px)`;
   await Promise.all(wait);await Promise.all(clips.map(async c=>{if(t<c.a||t>=c.b)return;const n=Math.round(c.map(t));if(c.last===n)return;c.g.imageSmoothingQuality='high';c.g.drawImage(await frame(c.src?c.src(t):c.id,n),0,0,c.w,c.h);c.last=n}))};
-window.ready=Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('600 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
+window.ready=Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('40px Pen'),document.fonts.load('600 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
