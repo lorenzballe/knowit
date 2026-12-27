@@ -1,6 +1,6 @@
 gsap.registerPlugin(CustomEase,DrawSVGPlugin,MotionPathPlugin);
 CustomEase.create('snap','M0,0 C0.16,1 0.3,1 1,1');CustomEase.create('glide','M0,0 C0.2,0 0,1 1,1');
-const DUR=73,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
+const DUR=85,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
 const SUB=[['economics','Economics','#FFE600',1],['sport','Sport','#A6FF00',1],['nature','Nature','#00D451',1],['science','Science','#00E5A0',1],['maths','Maths','#0E9A70',0],['language','Language','#00D9D9',1],['technology','Technology','#00A6FF',1],['space','Space','#2B5CFF',0],['philosophy','Philosophy','#4C6FFF',0],['cinema','Cinema','#6E3AFF',0],['psychology','Psychology','#9B5CFF',0],['music','Music','#C13AFF',0],['weird_facts','Weird facts','#E040FB',0],['art','Art','#FF00A8',0],['pop_culture','Pop culture','#FF3D7F',0],['human_body','Human body','#FF2D5F',0],['medicine','Medicine','#FF3B30',0],['food','Food','#FF7A1A',1],['history','History','#FFB000',1],['life','Life','#FFC49B',1]];
 const INK='#10100c',CREAM='#F2F1EC';
 const icon=(name,size,col,sw=1.9,css='')=>`<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" style="${css}"><path d="${ICONS[name]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -85,8 +85,8 @@ const rc=new Map();async function rframe(id,n){const u=`r/${id}/${String(n+1).pa
 const s2=scene(8,15.5);
 {const a=H(s2,'Name one thing|you learned.',null,230,150);inn(a,8.1,{s:.1});tl.to(a,{opacity:0,y:-30,duration:.3,ease:'power2.in'},12.0);
  // the one thing that comes to mind, in somebody's own hand, and nothing after it
- const an=el(s2,'<span>There was a cat</span><b>.</b><b>.</b><b>.</b>','position:absolute;left:0;width:1920px;top:655px;text-align:center;font:400 132px/1.4 Pen;color:#d8d4ca;white-space:nowrap'),aw=an.firstChild,ad=[...an.querySelectorAll('b')];aw.style.cssText='display:inline-block;padding:0 14px';ad.forEach(d=>d.style.cssText='font-weight:400;padding-left:10px');
- tick(8,15.5,t=>{aw.style.clipPath=`inset(-20% ${100-100*part(t,9.6,10.65)}% -20% 0)`;ad.forEach((d,i)=>show(d,t>=10.85+i*.25?1:0));show(an,1-part(t,12.0,12.3));tr(an,`translateY(${-30*E.in(part(t,12.0,12.3))}px)`)});
+ const an=el(s2,'<span>There was a cat</span><b>.</b><b>.</b><b>.</b>','position:absolute;left:0;width:1920px;top:640px;text-align:center;font:400 104px/1.9 Pen;color:#e6e2d8;white-space:nowrap'),aw=an.firstChild,ad=[...an.querySelectorAll('b')];aw.style.cssText='display:inline-block;padding:0 14px';ad.forEach(d=>d.style.cssText='font-weight:400;padding-left:10px');
+ tick(8,15.5,t=>{aw.style.clipPath=`inset(-20% ${101-103*part(t,9.6,10.65)}% -20% -2%)`;ad.forEach((d,i)=>show(d,t>=10.85+i*.25?1:0));show(an,1-part(t,12.0,12.3));tr(an,`translateY(${-30*E.in(part(t,12.0,12.3))}px)`)});
  const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,12.45,14.1,15.5);tick(8,15.5,t=>show(b,t<12.4?0:1-part(t,15.28,15.48)))}
 
 // A tree made of light: grown branch by branch, then given back to the air it came from.
@@ -156,76 +156,61 @@ const s8=scene(46,52);
 
 
 })(...moved(-16.5));
-/* ═══ 6 · two questions, seen from inside the card ═══ */
-const s6=scene(35.5,56.5);
-{const YE='#FFC21A',RE='#FF4B3E',GR='#00D451',fmt=n=>Math.round(n).toLocaleString('en-US');
- const span=(d,a,b)=>{d.style.display='none';tick(35.5,56.5,t=>d.style.display=t>=a&&t<b?'block':'none')};
- const ss=x=>x*x*x*(x*(6*x-15)+10);
- // a camera on a card: at each time, the point of the card it looks at (x, y, the card being 366 wide), how large, where on the screen, and how it is turned
- const cam=(d,K)=>t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(part(t,a[0],b[0])),v=a.map((x,j)=>lerp(x,b[j],u)),w=Math.sin(t*1.3)*.9,z=Math.cos(t*1.05)*.7;tr(d,`translate3d(${960+v[4]}px,${540+v[5]}px,0) rotateX(${v[6]+z}deg) rotateY(${v[7]+w}deg) rotateZ(${v[8]}deg) scale(${v[3]/2.5}) translate(${-v[1]*2.5}px,${-v[2]*2.5}px)`)};
- const xcard=(p,id,a,b,map,r)=>{const d=el(p,'<canvas width="1830" height="3030" style="width:915px;height:1515px;display:block"></canvas>',`position:absolute;left:0;top:0;width:915px;height:1515px;transform-origin:0 0;border-radius:${r}px;overflow:hidden`,'card'),c=d.firstChild;clips.push({c,g:c.getContext('2d'),id:'x_'+id,a,b,map,w:1830,h:3030,last:-1});return d};
- const finger=d=>el(d,'','position:absolute;left:-55px;top:-55px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.34);box-shadow:0 0 0 6px rgba(255,255,255,.9),0 5px 25px rgba(0,0,0,.25)');
- const sm=x=>x*x*(3-2*x);
- // how many galaxies
- const A=el(s6,'','position:absolute;inset:0;perspective:2200px;overflow:hidden');span(A,35.5,42.15);
- const nA=keys([35.5,68],[37.95,70],[40,130],[40.3,137],[40.8,152],[41,164],[41.6,172],[42.15,190]),ca=xcard(A,'space-hundred-billion-galaxies',35.5,42.15,nA,60),fa=finger(ca);
- const cA=cam(ca,[[35.5,183,303,1.6,500,1150,18,-30,8],[36.4,183,303,1.66,480,0,5,-17,3],[37.3,183,303,1.7,470,0,4,-14,2.5],[38.1,92,318,4.5,0,40,12,14,-3],[40,165,330,4.5,0,40,10,-7,1],[40.65,188,440,5.3,0,0,20,-10,2],[41.55,186,446,5.25,0,0,15,-4,1],[42.15,183,235,15,0,0,0,0,0]]);
- const on=el(ca,'80%','position:absolute;left:543.5px;top:1107.8px;width:143.7px;height:94.4px;border-radius:48px;background:#fff;color:#2B5CFF;font:800 34px/94.4px Figtree;text-align:center;box-sizing:border-box');tick(35.5,42.15,t=>{const p=part(t,41,41.1);show(on,p);tr(on,`scale(${1-.07*Math.sin(Math.PI*part(t,40.92,41.25))})`)});
- const qa=H(A,'How many|galaxies|are there?',170,300,170);inn(qa,35.75,{s:.08});tl.to(qa,{x:-1100,opacity:0,duration:.5,ease:'power3.in'},37.35);
- const bk=el(s6,'','position:absolute;inset:0;background:#000;opacity:0');
- tick(35.5,56.5,t=>{show(bk,t<43?part(t,41.8,42.1):0)});
- tick(35.5,42.15,t=>{cA(t);const p=sm(part(nA(t),70,130));tr(fa,`translate(${(43+118*p)*2.5}px,${384*2.5}px) scale(${1-.15*part(t,37.8,37.95)+.2*part(t,40,40.2)})`);show(fa,part(t,37.4,37.8)*(1-part(t,40,40.25)))});
-((tick,scene,inn,out,tl,clip,small)=>{
- const span=(d,a,b)=>{d.style.display='none';tick(36.5,57.5,t=>d.style.display=t>=a&&t<b?'block':'none')};
- // the answer: the camera goes back until all of them are in
- const C=el(s6,'<canvas width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>','position:absolute;inset:0');span(C,43,47);const cx=C.firstChild.getContext('2d'),rr=rnd(21),ST=[...Array(5200)].map(()=>{const a=rr()*6.2832,q=Math.sqrt(rr());return[Math.cos(a)*q,Math.sin(a)*q,Math.pow(rr(),.55),rr(),rr()]});
- const ca=el(C,'You said','left:0;width:1920px;text-align:center;top:310px;font-size:72px;color:#c9c8c3','h'),cn=el(C,'','left:0;width:1920px;text-align:center;top:415px;font-size:215px;color:#fff;font-variant-numeric:tabular-nums','h');
- const cm=H(C,'*100,000* times more.',null,690,96);cm.querySelector('.k').style.color=RE;inn(cm,45.45,{s:.08});
- tick(43,47,t=>{const u=E.io(part(t,43.55,45.05)),z=.12+.88*u;cx.clearRect(0,0,1920,1080);for(const [x,y,b,s,c] of ST){if(z<b)continue;const k=Math.exp(-(z-b)*1.15)*1500*(1-.12*part(t,45,47)),X=960+x*k,Y=540+y*k;if(X<-9||X>1929||Y<-9||Y>1089)continue;const d=Math.hypot((X-960)/900,(Y-545)/230),q=(.5+s*s*2.2)*(1.5-z*.5);cx.globalAlpha=Math.min(1,(z-b)*14)*(.3+.6*s)*cl(d*d*.75-.32);cx.fillStyle=c<.55?'#fff':c<.85?'#8FAAFF':'#FFD98A';cx.beginPath();cx.ellipse(X,Y,q*1.5,q*.85,c*6,0,7);cx.fill()}
-  cn.textContent=fmt(Math.pow(10,6+5*u));ca.textContent=t<43.6?'You said':t<45?'':'There are about';show(C,part(t,43,43.2)*(1-part(t,46.75,46.98)));tr(cn,`scale(${1+.06*Math.sin(Math.PI*part(t,45,45.3))})`)});
- // what that says about you
- const D=el(s6,'','position:absolute;inset:0');span(D,47,50.1);const d1=H(D,'You were *80%* *sure.*',null,330,172),d2=H(D,'And *100,000* *times* *off.*',null,550,172);d1.querySelectorAll('.k').forEach(e=>e.style.color=YE);d2.querySelectorAll('.k').forEach(e=>e.style.color=RE);inn(d1,47.05,{s:.08});inn(d2,48.1,{s:.1});tl.to([d1,d2],{opacity:0,y:-40,duration:.28,ease:'power2.in'},49.75);
-})(...moved(-1));
- // what a tree is made of: it grows out of a seed, and goes back to the air it came from
- const T=el(s6,'','position:absolute;inset:0');span(T,48.4,56.5);const TR=treeLayer(T);Object.assign(TR.st,{cx:1405,cy:545,H:900,lum:.36});
- const qt=H(T,'Where does|a tree’s mass|come from?',170,300,160);inn(qt,49.1,{s:.1});tl.to(qt,{opacity:0,y:-40,duration:.25,ease:'power2.in'},51.3);
- const g1=H(T,'“The soil.”',170,360,170),g2=el(T,'90% sure',`left:170px;top:610px;font:800 74px/140px Figtree;color:#10100c;background:${YE};border-radius:70px;padding:0 58px;position:absolute;white-space:nowrap`);inn(g1,51.55,{s:.1});tick(48.4,56.5,t=>{const p=part(t,52.25,52.5);show(g2,p*(1-part(t,53.4,53.6)));tr(g2,`scale(${lerp(.7,1,E.out(p))})`)});tl.to(g1,{opacity:0,duration:.2},53.4);
- const r1=H(T,'It’s 95%',170,300,150),r2=H(T,'*air.*',160,440,400);r2.querySelectorAll('.k').forEach(e=>e.style.color='#9FE8FF');inn(r1,53.75,{s:.1});inn(r2,54.1,{s:.1});tl.to([r1,r2],{opacity:0,y:-40,duration:.3,ease:'power2.in'},56.1);
- tick(48.4,56.5,t=>{const s=TR.st;s.grow=Math.pow(part(t,48.5,51.6),.8);s.air=.98*ss(part(t,53.5,56.6))+0;s.rot=1.2+(t-48.5)*.16;s.a=1-part(t,56.2,56.48);TR.put()})}
+/* ═══ 6 · the tree: a thing everybody is sure of ═══ */
+const s6=scene(35.5,59);
+{const O=35.5,TR=treeLayer(s6),st=TR.st;Object.assign(st,{cx:1330,cy:545,H:930,lum:.4});
+ const sd=el(s6,'','position:absolute;left:1325px;top:-55px;width:10px;height:10px;border-radius:50%;background:#fff6dc');
+ tl.fromTo(sd,{y:-60},{y:1045,duration:.8,ease:'power2.in'},O+.05).to(sd,{opacity:0,duration:.15},O+.85);
+ tl.to(st,{grow:1,duration:3.6,ease:'power1.inOut'},O+.85).to(st,{rot:1.5,duration:16,ease:'none'},O);
+ const t1=H(s6,'A seed|becomes a tree.',150,400,130);inn(t1,O+.9);out(t1,O+3.1);
+ const t2=H(s6,'Where does|most of its mass|come from?',150,330,122);inn(t2,O+3.5);out(t2,O+5.7);
+ tl.to(st,{cx:960,lum:.09,H:1500,cy:470,duration:.9,ease:'glide'},O+5.75);
+ const t3=H(s6,'The soil.',null,350,290,'line-height:1.2');inn(t3,O+6.1,{y:200});
+ const t3b=H(s6,'Obviously.',null,725,72,'color:#b3afa5');inn(t3b,O+7);out(t3b,O+8);
+ tl.to(t3,{y:-245,scale:.42,duration:.7,ease:'glide'},O+8.05);
+ const t4=H(s6,'How sure are you?',null,395,170,'line-height:1.2');inn(t4,O+8.3);
+ const pc='width:244px;height:132px;top:700px;font:800 54px Figtree;',pills=[50,60,70,80,90].map((n,i)=>{const d=el(s6,n+'%',`left:${302+i*268}px;${pc}background:#262626;color:${CREAM}`,'pill');tl.fromTo(d,{y:160,opacity:0,scale:.6},{y:0,opacity:1,scale:1,duration:.6,ease:'back.out(1.5)'},O+8.7+i*.07);return d});
+ const sel=el(s6,'90%',`left:${302+4*268}px;${pc}background:${CREAM};color:${INK}`,'pill');tl.fromTo(sel,{opacity:0,scale:.92},{opacity:1,scale:1,duration:.16},O+9.98);
+ const fg=el(s6,'','position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:0 0 0 4px rgba(255,255,255,.9)');
+ tick(35.5,59,t=>{const u=t-O,e=E.io(part(u,9.2,9.9));tr(fg,`translate(${lerp(1900,1496,e)}px,${lerp(1180,772,e)}px) scale(${1-.22*Math.sin(Math.PI*part(u,9.85,10.2))})`);show(fg,part(u,9.2,9.4)*(1-part(u,10.2,10.45)))});
+ out(t4,O+10.75);tl.to(t3,{opacity:0,duration:.25},O+10.75);tl.to([...pills,sel],{opacity:0,y:60,duration:.3,stagger:.02},O+10.75);
+ tl.to(st,{cx:1350,cy:535,H:930,lum:.42,duration:.9,ease:'glide'},O+11);
+ const hw=H(s6,'95% of its|dry mass was never|in the ground.',120,330,116);inn(hw,O+11.9,{d:.6});out(hw,O+14.2);
+ tl.to(st,{air:1,duration:3.7,ease:'power1.in'},O+12).to(st,{H:1250,cx:1150,duration:3.7,ease:'power2.in'},O+12);
+ tl.to(st,{lum:.2,duration:.6},O+15.4);
+ const ar=H(s6,'It was the air.',null,400,230,'line-height:1.2');inn(ar,O+15.4,{s:.09});out(ar,O+17.4);
+ const u1=H(s6,'You weren’t just wrong.',null,395,130,'line-height:1.2');inn(u1,O+17.8,{s:.06});dim(u1,O+18.9);
+ const u2=H(s6,'You were *sure.*',null,555,170,'line-height:1.2');inn(u2,O+19,{s:.14});out(u1,O+20.7);out(u2,O+20.75);
+ const we=H(s6,'What else|are you sure about?',null,370,160);inn(we,O+21.2,{s:.09});out(we,O+23.2);
+ tl.to(st,{a:0,duration:.4},O+23.05);
+ tick(35.5,59,()=>TR.put())}
 
-/* ═══ 7 · sure, and right: the size of each word is the size of the thing ═══ */
-const s11=scene(56.5,63);
-{const YE='#FFC21A',GR='#1FD68F',RE='#FF4B3E',big=(w,y,c)=>{const d=el(s11,w,`left:830px;top:${y}px;font-size:420px;line-height:420px;color:${c};transform-origin:0 78%;white-space:nowrap`,'h');return d};
- const w1=big('sure.',70,YE),w2=big('right.',510,GR);
- const a1=H(s11,'You felt this',170,345,96),a2=H(s11,'You were this',170,785,96);inn(a1,56.6,{s:.07});inn(a2,57.95,{s:.07});tl.to([a1,a2],{opacity:0,x:-60,duration:.25,ease:'power2.in'},59.4);
- const h1=H(s11,'Astute shows|you *the* *gap.*',170,430,96),h2=H(s11,'*You*|close it.',170,400,130);h1.querySelectorAll('.k').forEach(e=>e.style.color=RE);inn(h1,59.55,{s:.07});tl.to(h1,{opacity:0,x:-60,duration:.25,ease:'power2.in'},60.8);inn(h2,61.02,{s:.08});
- const G=keys([58.5,.2],[60.98,.2],[61.0,.2]);
- tick(56.5,63,t=>{const s=E.out(part(t,57.05,57.7)),x=E.in(part(t,62.65,62.98));tr(w1,`translateX(${x*1300}px) scale(${lerp(.2,1,s)})`);show(w1,part(t,57.05,57.15));
-  const g=.2+.27*E.out(part(t,61,61.4))+.26*E.out(part(t,61.5,61.9))+.27*E.out(part(t,62,62.4));tr(w2,`translateX(${x*1300}px) scale(${g*lerp(.6,1,E.out(part(t,58.45,58.75)))})`);show(w2,part(t,58.45,58.55));show(s11,1-part(t,62.8,62.98))})}
+/* ═══ 7 · four questions and what they come to, seen from inside the card ═══ */
+const s7b=scene(58.7,73.4);
+{const ss=x=>x*x*x*(x*(6*x-15)+10),A=el(s7b,'','position:absolute;inset:0;perspective:2200px;overflow:hidden');
+ // a camera on a card: at each time, the point of the card it looks at (x, y, the card being 366 wide), how large, how far off the screen's middle it is, and how it is turned
+ const cam=(d,K)=>t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(part(t,a[0],b[0])),v=a.map((x,j)=>lerp(x,b[j],u)),w=Math.sin(t*1.3)*.8,z=Math.cos(t*1.05)*.6;tr(d,`translate3d(${960+v[4]}px,${540+v[5]}px,0) rotateX(${v[6]+z}deg) rotateY(${v[7]+w}deg) rotateZ(${v[8]}deg) scale(${v[3]/2.5}) translate(${-v[1]*2.5}px,${-v[2]*2.5}px)`)};
+ // each: the card, its frames, the height of the middle of its question, the middle of its drawing, and how close to look at it
+ [['nature-longest-straw',[[0,70],[1.0,74],[1.6,90],[2.3,140],[2.8,164],[3.7,184]],62,225,2.3,'Past 10 metres,|no human can|drink from it.',124],['medicine-eclipse-blind-spot',[[0,16],[1.2,24],[1.75,70],[1.95,92],[3.7,184]],58,200,2.5,'Six seconds.|Damaged for life.',118],['life-jerks-dont-climb',[[0,62],[1.3,72],[1.6,86],[3.7,205]],62,225,2.5,'It’s a tie.|Jerks gain|nothing.',150],['thinking-one-word',[[0,3],[1.1,12],[2.2,44],[3.0,100]],58,215,2.5,'Memory is rebuilt,|not replayed.',102]].forEach(([id,fr,yq,yd,S,ans,z],i)=>{
+  const a=59+i*3.5,b=a+3.5,dir=i%2?-1:1,d=el(A,'<canvas width="1830" height="3030" style="width:915px;height:1515px;display:block"></canvas>','position:absolute;left:0;top:0;width:915px;height:1515px;transform-origin:0 0;border-radius:60px;overflow:hidden','card'),c=d.firstChild;
+  clips.push({c,g:c.getContext('2d'),id:'x_'+id,a:a-.3,b:b+.3,map:t=>keys(...fr)(t-a),w:1830,h:3030,last:-1});
+  const go=cam(d,[[a-.3,175,yq+60,4.6,0,1700,20,dir*16,dir*-7],[a+.3,180,yq+22,4.7,0,0,5,dir*7,dir*-1.6],[a+1.15,184,yq+26,4.7,0,0,5,dir*4,dir*-1],[a+1.85,183,yd,S,470,0,6,-13,1.6],[b-.3,183,yd,S*1.05,460,0,4,-9,1],[b+.3,183,yd,S*1.05,460,-1800,-16,-16,6]]);
+  const h=H(s7b,ans,120,0,z);h.style.top=540-ans.split('|').length*z*.53+'px';inn(h,a+1.75,{s:.09});out(h,b-.35);
+  d.style.display='none';tick(58.7,73.4,t=>{const on=t>=a-.3&&t<b+.3;d.style.display=on?'block':'none';if(on)go(t)})})}
 
-((tick,scene,inn,out,tl,clip,small)=>{
-/* ═══ 9 · tomorrow: the same phone, the same swipe ═══ */
-const s9=scene(52,56);
-{const A=H(s9,'Next time,',170,470,112),B=H(s9,'open *this.*',1250,470,112);inn(A,52.15);inn(B,53.45,{s:.12});tl.to([A,B],{opacity:0,duration:.25},55.8);
- const ph=el(s9,'','position:absolute;left:744px;top:60px;width:432px;height:960px');
- const scr=el(ph,'','position:absolute;left:10px;top:10px;width:412px;height:940px;border-radius:58px;overflow:hidden;background:#000');const SC=['day-done'],C=['#00D451','#F2F1EC','#2B5CFF','#8b8980','#8b8980'];const im=SC.map((n,i)=>el(scr,`<img src="a/app-${n}.webp" style="position:absolute;left:0;top:14px;width:412px;height:auto">`,`position:absolute;left:0;top:${i*940}px;width:412px;height:940px;background:#000`));
- small(im[0],'nature-longest-straw',52,56,t=>keys([0,72],[.35,84],[1.3,148])(t-53.45),'left:25px;top:87px;width:362px;height:548px;border-radius:26px;overflow:hidden').firstChild.style.cssText='width:362px;height:599px';
- el(ph,`<svg width="432" height="960"><rect x="4" y="4" width="424" height="952" rx="66" fill="none" stroke="#2c2c2e" stroke-width="8" class="b"/><rect x="4" y="4" width="424" height="952" rx="66" fill="none" stroke="#fff" stroke-width="5" class="l" style="filter:drop-shadow(0 0 14px #fff)"/><rect x="153" y="24" width="126" height="36" rx="18" fill="#000"/></svg>`,'position:absolute;inset:0');const L=ph.querySelector('.l'),Bz=ph.querySelector('.b');
- const sw=[];
- tick(52,61,t=>{const k=50*E.io(part(t,52.5,53.4));tl.set(L,{drawSVG:`${50-k}% ${50+k}%`});const on=E.o3(part(t,53.38,53.6)),off=E.in(part(t,55.6,55.98));let p=0;sw.forEach(a=>p+=E.glide(part(t,a-.08,a+.46)));show(L,(1-part(t,53.4,53.9))*(t<52.5?0:1));show(Bz,on);show(scr,on);im.forEach(d=>tr(d,`translateY(${-p*940}px)`));tr(ph,`translateY(${off*-1150}px) scale(${lerp(.95,1,E.out(part(t,53.3,54)))})`)});
-}
+/* ═══ 8 · the question of the beginning, asked again: this time there is an answer ═══ */
+const s8b=scene(73,77.2);
+{const h=H(s8b,'Name one thing|you learned.',null,230,150);inn(h,73.25);const an=el(s8b,'Trees are mostly made of air.','position:absolute;left:0;width:1920px;top:640px;text-align:center;font:400 96px/1.9 Pen;color:#e6e2d8;white-space:nowrap');
+ tick(73,77.2,t=>{an.style.clipPath=`inset(-20% ${91-86*part(t,74.4,75.9)}% -20% 0)`;show(an,t<74.4?0:1-part(t,76.8,77.05))});out(h,76.75)}
 
-
-})(...moved(11));
-((tick,scene,inn,out,tl,clip,small)=>{
-/* ═══ 10 · the name ═══ */
-const s10=scene(61,DUR+1);
-{const w=wheel(s10);tick(61,DUR+1,t=>{Object.assign(w.st,{open:part(t,61,62.2),ring:part(t,61.9,63.1),spin:.22*Math.max(0,t-62.3),s:1.8,R:212,A:part(t,61,61.3)});w.d.style.top='340px';w.put()});
- const n=H(s10,'Astute',null,585,180);inn(n,61.9);const l=H(s10,'Don’t just be sure. *Be* *astute.*',null,800,56,'color:#c9c8c3');inn(l,62.6,{s:.05});
- const g=el(s10,'<svg width="38" height="42" viewBox="0 0 38 42" style="position:static"><path d="M3 2.5v37L22 21z" fill="#00D2FF"/><path d="M3 2.5L22 21l6-6z" fill="#00F076"/><path d="M3 39.5L22 21l6 6z" fill="#FF3A44"/><path d="M28 15l7 4.3c1.4.9 1.4 2.5 0 3.4L28 27l-6-6z" fill="#FFD500"/></svg><span>Free on Google Play</span>','position:absolute;left:750px;top:922px;width:420px;height:90px;gap:18px;background:#F2F1EC;color:#10100c;font-size:34px','pill');tl.fromTo(g,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.7,ease:'snap'},63.2);
- const k=el(s10,'','position:absolute;inset:0;background:#000;z-index:99');tick(61,DUR+1,t=>show(k,part(t,66.3,66.95)))}
-
-})(...moved(6));
+/* ═══ 9 · the dust of the tree gathers, and is the app's mark ═══ */
+const s9=scene(77,DUR+1);
+{const T2=treeLayer(s9),q=T2.st;Object.assign(q,{grow:1.2,air:1,rot:2.6,cx:960,cy:540,H:1250,lum:.3,a:0,RR:212});tl.to(q,{a:1,duration:.35},77.05).to(q,{ring:1,duration:1.75,ease:'power2.inOut'},77.15).to(q,{lum:.5,duration:1.2},77.6).to(q,{a:0,duration:.45},79);
+ tick(77,79.6,t=>{q.spin=.22*(t-77);T2.put()});
+ const w=wheel(s9);tick(77,DUR+1,t=>{Object.assign(w.st,{open:1,ring:1,spin:.22*(t-77),s:1.8,R:212,A:part(t,79,79.4),a:part(t,78.85,79.15)});w.d.style.top=lerp(540,340,E.io(part(t,79.3,80.2)))+'px';w.put()});
+ const n=H(s9,'Astute',null,585,180);inn(n,79.7);const l=H(s9,'Don’t just be sure. Be astute.',null,800,60,'color:#e6e2d8');inn(l,80.6,{s:.06});
+ const g=el(s9,'<svg width="38" height="42" viewBox="0 0 38 42" style="position:static"><path d="M3 2.5v37L22 21z" fill="#00D2FF"/><path d="M3 2.5L22 21l6-6z" fill="#00F076"/><path d="M3 39.5L22 21l6 6z" fill="#FF3A44"/><path d="M28 15l7 4.3c1.4.9 1.4 2.5 0 3.4L28 27l-6-6z" fill="#FFD500"/></svg><span>Free on Google Play</span>','position:absolute;left:750px;top:922px;width:420px;height:90px;gap:18px;background:#F2F1EC;color:#10100c;font-size:34px','pill');tl.fromTo(g,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.7,ease:'snap'},81.6);
+ const k=el(s9,'','position:absolute;inset:0;background:#000;z-index:99');tick(77,DUR+1,t=>show(k,part(t,84.2,84.9)))}
 
 /* ═══ grain, and the clock ═══ */
 {const c=document.createElement('canvas');c.id='grain';c.width=1200;c.height=750;const g=c.getContext('2d'),d=g.createImageData(1200,750),r=rnd(1);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);film.appendChild(c)}

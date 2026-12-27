@@ -1,6 +1,6 @@
 # The launch film
 
-73 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+85 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
@@ -12,12 +12,12 @@
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects>` |
 | `wall.py` | the 70 cards of the wall, only those the owner kept, in the order of the colour wheel (`a/x/`, `wall.json`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 73` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 85` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
 | `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
 
 Work in a folder outside the project holding `clips/` (JPEG frames in `h_<id>`, and the same at 520x861 in `s_<id>` for the scenes with many cards), `r/` and `a/` (GSAP with
-its plugins, the fonts (Fraunces, Figtree, Cedarville Cursive, all open licence), the site's `sprite.svg`, the launch A, the store screenshots and
+its plugins, the fonts (Fraunces, Figtree, Homemade Apple, all open licence), the site's `sprite.svg`, the launch A, the store screenshots and
 `x/`, the stills `wall.py` picks). Render in pieces, join them, then add `score.wav`.
 
 Only cards the owner chose are shown. The six in `new_cards/` (Art, Cinema, Music,
@@ -26,4 +26,4 @@ the film goes out.
 
 What the film says must stay true: every question comes from a card of the app, and the only store named is Google Play.
 
-The hard cards of the double row are the ringed pictures in `web/cards/thumbs/large` (`hard.py`). The galaxy card seen from inside is filmed five times its size: `SHORT=1 SC=5 PRE=x_ node cards6.cjs space-hundred-billion-galaxies`, with `pointerdown` taken out of the events that draw a finger.
+The hard cards of the double row are the ringed pictures in `web/cards/thumbs/large` (`hard.py`). The four cards seen from inside (straw, eclipse, jerks, one word) are filmed five times their size: `SHORT=1 SC=5 PRE=x_ node cards6.cjs <id>`, with `pointerdown` taken out of the events that draw a finger.
