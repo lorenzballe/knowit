@@ -56,88 +56,71 @@ def groove(a,b,lv,cut0,cut1,arp=True,four=True):
             if arp:
                 q=CH[c];m=q[[0,2,1,3,2,0,3,1][(i*4+j)%8]]+12;put(wet,pluck(m,.6,1.4+1.4*i/n),t+j*.125,.17*lv,.5*(-1)**(i+j))
 PEN=[74,76,78,81,83,86,88,90]
-def drone(m,a,b,g):
-    t=T(b-a);put(bassb,(np.sin(2*np.pi*f(m)*t)+.4*np.sin(2*np.pi*f(m+12)*t)*(1+.3*np.sin(np.pi*t)))*env(len(t),.4,.5)*.2,a,g)
-def hook(a,b,g=1,o=0):
-    # the tune: the same five notes over four chords, so that it can be hummed
-    MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83]];n=0;t=a
-    while t<b-.01:
-        for q,m in zip((0,.375,.75,1.25,1.5),MEL[n%4]):
-            if t+q<b:put(wet,pluck(m+o,.8,2.6),t+q,.42*g,.15);put(wet,bell(m+12+o,1.2),t+q,.16*g,-.2)
-        t+=2;n+=1
-def hit(t,b=26,n=(50,57,62,66,69,73),g=1.,cut=3600,d=1.8):
-    k(t);put(drum,C,t,.7*g);put(bassb,bass(b+12 if b<30 else b,min(d,1.4)),t,.8*g);put(wet,pad(n,d,cut),t,.55*g)
-def fall(t,n=20,dt=.018,g=.2,up=1):
-    for i in range(n):put(wet,pluck(PEN[(i if up>0 else n-i)%8]+12*((i if up>0 else n-i)//8%2),.5),t+i*dt,g,(i/n*2-1)*.8*up)
-# 0-8  a phone lights up, and an hour runs away
-drone(35,0.1,7.4,.8);put(fx,riser(.95),.05,.5);k(1.,.8);put(wet,bell(78),1.,.4);put(wet,pad([47,59,62,66],2.4,900),1.,.5)
-for i,t in enumerate((1.75,2.375,2.875,3.25)):k(t,.5);put(wet,pluck([74,76,78,81][i],.5,2.4),t,.4)
-for i in range(4):put(drum,hat(.05),1.5+i*.5,.4,.3*(-1)**i)
-hit(3.5,35,(59,62,66,71),.9,2200,2)
-groove(3.5,6,.85,1500,3600);put(fx,riser(2.4),3.6,1.1)
-for i in range(40):put(wet,pluck([59,62,64,66,69,71,74][i*3%7]+12,.3,2+i/20),3.6+2.4*(i/40)**.8,.12+.1*i/40,.8*np.sin(i))
-hit(6.,31,(55,62,66,71,74),1.,3400,1.5);groove(6,7.4,.8,3000,1200)
-for i in range(14):put(wet,pluck(88-i*2,.4),7.38+i*.04,.2,np.sin(i*2))
-# 8-15.5  a question, a cursor, and nothing to say
-put(wet,pad([47,59,62,66],2.2,650),8.1,.55);put(wet,bell(74),8.1,.35);put(wet,bell(71),8.6,.3)
-for t in(9.4,):put(wet,pluck(83,.5,.8),t,.22);k(t,.25)
-put(wet,pad([43,55,62,66],2.1,800),12.6,.5);put(wet,pad([45,57,61,64],1.4,1300),14.1,.55);put(fx,riser(2.1),13.8,1.1)
-# 15.5-21.5  twenty cards open like a hand, and the name
-hit(15.5,31,(43,55,62,66,71),.9,2600,1.2);fall(15.65,20,.07,.24);k(16.5,.7);put(fx,riser(1.4),15.55,.9)
-hit(17,26,(50,57,62,66,69,73),1.,3800,2);put(wet,bell(86,3),17.3,.5);groove(17,21.5,1.,2600,4200);hook(17,21.5,.9)
-# 21.5-26.5  five a day: five columns, five notes, every half second
-groove(21.5,26.5,1.05,2400,4600,arp=False)
-for i in range(8):
-    for j in range(5):put(wet,bell(PEN[(i+j)%8]+(12 if i+j>7 else 0),1.1),22+i*.5+j*.045,.3,(j-2)*.35)
-# 26.5-33  four verbs
-groove(26.5,32.5,1.,2200,4600,arp=False)
-for i,(t,b,n) in enumerate(((26.5,35,(59,62,66,71)),(28.125,31,(55,62,67,71)),(29.75,33,(57,61,64,69)),(31.375,38,(62,66,69,74)))):
-    put(drum,C,t,.6);put(wet,pad(n,.8,4200),t,.7)
-    for j in range(3):put(wet,bell(n[j]+12,1.4),t+.1+j*.125,.36,(j-1)*.4)
-put(wet,bell(66),30.55,.4);put(wet,bell(65),30.6,.3)
-for j in range(4):put(wet,bell(PEN[j*2]),32.2+j*.08,.42)
-# 33-38  what it is for
-hit(33,35,(59,62,66,71),1.,1200,1.2);put(fx,riser(.7),33,.6);put(wet,bell(83),33.75,.5)
-hit(34.5,31,(55,62,67,71),1.,3000,1.2);k(35.,.7);k(35.5,.7);hit(36,33,(57,61,64,69,76),.9,3400,.5)
-hit(36.6,26,(50,57,62,66,69,73),1.05,4600,1.4);fall(36.6,16,.03,.2);put(fx,riser(.9),37.1,1.)
-for i in range(6):k(37.25+i*.125,.35+.08*i)
-# 38-52  the ribbon, then everything at once
-groove(38,46,1.05,2800,5200);hook(38,46,1.)
-for i in range(20):put(wet,bell(PEN[[0,2,3,1,4,2,3,5,4,3,5,6,4,5,3,4,5,6,7,5][i]]),38.4+i*.37,.34,.4*(-1)**i)
-hit(46,26,(50,57,62,66,69,73),1.1,5000,2);groove(46,51.5,1.2,5200,6000);hook(46,51.5,1.05);fall(48.3,32,.03,.15);hit(49.5,31,(55,62,67,71,74),1.,5000,1.8)
-# 52-61  tomorrow: the opening again, in a brighter key
-put(wet,pad([43,55,62,66,71],2.2,1200),52,.6);put(fx,riser(1.),52.45,.6);k(53.4,.9);put(wet,bell(78),53.4,.45);put(wet,bell(83),53.5,.35)
-groove(53.5,57,.85,1800,3400)
-for i,t in enumerate((54.5,55.25,56,56.625)):put(wet,bell([74,78,81,86][i]),t,.5);put(wet,pluck([74,78,81,86][i],.5,2.4),t,.4)
-put(wet,pad([47,59,62,66],2.2,1100),57.4,.55)
-for t in(57.95,58.3):put(wet,pluck(83,.5,.8),t,.3);k(t,.35)
-put(wet,pad([43,55,62,66,71],1.7,1700),59.1,.6);put(wet,bell(81),59.1,.4);put(wet,bell(86),59.8,.35);put(fx,riser(1.6),59.4,1.)
-# 61-67  the name
-hit(61,26,(50,57,62,66,69,73),1.1,4200,2);fall(61.1,20,.05,.2);hook(61,65,.8);hit(63,31,(43,55,62,66,71),.8,2600,1.6)
-for t in(61.5,62,62.5,63.5,64):k(t,.7);put(drum,C,t,.35)
-hit(65,26,(50,57,62,66,69),.7,2000,2);put(wet,bell(90,3),65,.45)
+# one piece from the first second to the last: the same four chords and the same tune all the way,
+# and a table that says how much of each part is heard. 17 s, the name, is where the first chord falls.
+def at(tab,t):
+    x=[p for p,_ in tab];y=[v for _,v in tab];return float(np.interp(t,x,y))
+LV=dict(
+ pad  =[(0,.55),(3,.6),(3.5,.75),(7,.8),(8,.8),(15,.8),(17,.95),(33,.9),(38,1),(52,.9),(57,.85),(61,1),(65,.9)],
+ cut  =[(0,700),(3.4,1100),(3.5,1900),(7,3000),(8,1100),(12,1000),(16.9,2800),(17,3000),(26.5,3800),(33,1800),(37.5,3600),(38,4200),(51,5200),(53,1700),(57,1500),(60.8,3200),(61,4200),(66,2200)],
+ bass =[(0,.35),(3.4,.35),(3.5,.85),(7,.85),(8,.4),(12.4,.4),(15.5,.6),(17,1),(33,.95),(34,.7),(37.9,.8),(38,1.05),(51.9,1.05),(53.4,.5),(57,.6),(60.9,.6),(61,1),(65,.8)],
+ kick =[(0,.0),(.9,.0),(1,.5),(3.4,.5),(3.5,.85),(7.4,.85),(8,.42),(15.4,.42),(15.5,.6),(16.4,.7),(17,1),(33,1),(33.1,.7),(37.9,.8),(38,1.05),(51.9,1.05),(52,.5),(60.9,.6),(61,1),(64.9,1),(65.1,0)],
+ clap =[(0,0),(3.4,0),(3.5,.55),(7.4,.6),(7.9,0),(15.4,0),(17,.8),(33,.8),(33.1,.4),(37.9,.5),(38,.9),(51.9,.9),(52,0),(60.9,.1),(61,.75),(64.9,.75),(65,0)],
+ hat  =[(0,.12),(3.4,.25),(3.5,.7),(7.4,.7),(8,.16),(12.4,.22),(16.9,.75),(17,.85),(33,.9),(33.1,.4),(37.9,.9),(38,1.05),(51.9,1.05),(52,.3),(60.9,.6),(61,.85),(64.9,.8),(65,0)],
+ arp  =[(0,.0),(1.5,.5),(3.4,.7),(3.5,.8),(7.4,.9),(8,.35),(12.4,.4),(16.9,1),(17,.75),(26.4,.8),(26.5,1),(33,.9),(33.1,.5),(37.9,1),(38,.7),(51.9,.8),(52,.5),(60.9,.9),(61,.7),(65,.35),(67,0)],
+ tune =[(0,0),(2.9,0),(3,.55),(7.4,.6),(8,.5),(15.4,.55),(15.5,.4),(17,1),(26.4,1),(26.5,.35),(32.9,.35),(33,.6),(37.9,.6),(38,1.1),(51.9,1.15),(52,.6),(60.9,.7),(61,1),(65,.6),(67,0)])
+MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83]]
+t=-1
+while t<67:                                            # bars of two seconds: ... 15, 17, 19 ...
+    n=int(round((t-17)/2));c=n%4;u=max(t,0)
+    put(wet,pad(CH[c],min(t+2-u,67-u),at(LV['cut'],u+.02)),u,.42*at(LV['pad'],u+.02))
+    for q,m in zip((0,.375,.75,1.25,1.5),MEL[c]):
+        g=at(LV['tune'],t+q+.01)
+        if t+q>=0 and g>.02:put(wet,pluck(m,.9,2.4),t+q,.4*g,.15);put(wet,bell(m+12,1.3),t+q,.15*g,-.2)
+    for i in range(16):
+        x=t+i*.125
+        if x<0 or x>=66:continue
+        L=lambda k_:at(LV[k_],x+.01)
+        if i%4==0 and L('kick')>.02 and (L('kick')>.65 or i%8==0):k(x,L('kick'))
+        if i%8==4 and L('clap')>.02:put(drum,C,x,.95*L('clap'))
+        put(drum,hat(.09 if i%4==2 else .035),x,(.85 if i%4==2 else .4)*L('hat'),.25*(-1)**i)
+        if L('bass')>.6 and i%4!=1 or i%8==0:put(bassb,bass(BS[c],.2 if i%4 else .11) if L('bass')>.6 else bass(BS[c],.9),x,.52*(1 if i%4 else .62)*L('bass'))
+        g=L('arp')
+        if g>.02:put(wet,pluck(CH[c][[0,2,1,3,2,0,3,1][i%8]]+12,.6,1.4+at(LV['cut'],x)/4000),x,.2*g,.5*(-1)**i)
+    t+=2
+# breaths before the three places where it opens
+for a,d in((2.4,1.1),(15.2,1.8),(36.9,1.1),(59.6,1.4)):put(fx,riser(d),a,.8)
+for a in(3.5,17,38,61):put(drum,C,a,.5);put(fx,hp(rng.standard_normal((SR*2,2)),5000)*np.exp(-T(2)*2.6)[:,None]*.16,a,1)
+# the picture's own notes, always from the chord that is sounding
+def note(t,i,g=.4,pan=0):c=CH[int(np.floor((t-17)/2))%4];put(wet,bell(c[i%4]+12*(1+i//4),1.6),t,g,pan)
+for i,x in enumerate((1.75,2.375,2.875,3.25)):note(x,i+1,.35)
+for i in range(20):note(15.65+i*.065,i%8,.16,(i/10-1)*.8)
+note(17.3,7,.45)
+for x in(21.6,23,24,25):[note(x+j*.06,j+2,.26,(j-2)*.35) for j in range(5)]
+for x in(26.5,28.125,29.75,31.375):[note(x+j*.09,j+3,.3,(j-1)*.4) for j in range(3)]
+for x in(33.75,34.5,36.6):note(x,6,.4)
+for i in range(20):note(38.4+i*.37,2+i%6,.2,.4*(-1)**i)
+for j in range(6):note(46.2+j*.07,j+2,.24,(j-2.5)*.3)
+for i,x in enumerate((53.4,54.5,55.25,56,56.625)):note(x,i+2,.34)
+note(57.95,5,.3);note(58.3,6,.3);[note(61.05+j*.06,j%8,.2,(j/6-1)*.7) for j in range(12)];note(63.2,6,.35);note(65,7,.4)
 # sounds on the things that move
 def load(n):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{SFX}/{n}.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2).astype(float);x=x/max(1e-6,abs(x).max());i=np.argmax(abs(x).max(1)>.03);return x[i:]
 S={n:load(n) for n in['whoosh','whoosh-short','pop','click','click-soft','key-press','impact-bass-1','impact-bass-2','sparkle']}
 def s(n,t,g):put(fx,S[n],t,g)
-for i in range(38):s('key-press',12.45+(i+1)*1.65/39,.26+.1*(i%3==0))
-for i in range(16):s('key-press',9.9+i*.75/16,.24)
-for i in range(8):s('key-press',11.1+i*.036,.18)
-s('impact-bass-1',1.,.5);s('impact-bass-2',3.5,.6);s('impact-bass-1',6.,.7);s('whoosh',15.5,.7);s('impact-bass-1',17,.9);s('sparkle',17.3,.3);s('impact-bass-2',33,.6);s('impact-bass-1',36.6,.8);s('impact-bass-1',38,.7);s('impact-bass-2',46,.9);s('whoosh',46.2,.5);s('impact-bass-2',61,.8);s('sparkle',61.9,.35);s('impact-bass-1',53.4,.6)
-for t in(1.7,2.33,2.83,3.2,3.45,20.95,21.45,26.2,26.45,28.05,29.65,31.3,32.65,34.45,35.6,36.4,37.85,51.5,54.45,55.2,55.95,56.55,57.2,60.6):s('whoosh-short',t,.36)
-for i in range(8):s('whoosh-short',21.93+i*.5,.16)
-for i in range(22):s('click-soft',6.4+.05*i,.1+.12*(i%3==0))
-for t in(28.8,29.05,29.35,30.3,57.95,58.3):s('click',t,.5)
-s('pop',63.25,.4)
+for i in range(38):s('key-press',12.45+(i+1)*1.65/39,.15+.05*(i%3==0))
+for i in range(16):s('key-press',9.9+i*.75/16,.14)
+for i in range(8):s('key-press',11.1+i*.036,.1)
+for x,g in((1.,.4),(3.5,.45),(17,.7),(38,.5),(61,.6),(53.4,.35)):s('impact-bass-1',x,g)
+for x,g in((15.5,.5),(21.4,.35),(46.05,.35)):s('whoosh',x,g)
+for x in(1.7,2.33,2.83,3.2,22.93,23.93,24.93,28.05,29.65,31.3,34.45,35.6,36.4,54.45,55.2,55.95,56.55,57.2):s('whoosh-short',x,.22)
+for x in(28.8,29.05,29.35,30.3,57.95,58.3):s('click-soft',x,.4)
+s('sparkle',17.3,.16);s('pop',63.25,.25)
 # room, pump, mix
 t=T(2.4);ir=rng.standard_normal((len(t),2))*np.exp(-t*2.8)[:,None];ir=hp(lp(ir,6500),260);ir/=np.sqrt((ir**2).sum(0))
 rv=np.stack([fftconvolve(wet[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)
 m=hp((wet+.42*rv)*side[:,None],110)+bassb*side[:,None]*.9+drum+.16*np.stack([fftconvolve(drum[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)*.4+fx*.7
-# true silence where the picture holds its breath
-g=np.ones(len(m))
-for a,b,l in[(7.86,8.06,0),(12.1,12.35,.05),(15.4,15.48,.1),(60.9,60.98,.1)]:g[int(a*SR):int(b*SR)]=l
-g=np.convolve(g,np.ones(480)/480,'same');g[int(65.2*SR):N]*=np.linspace(1,0,N-int(65.2*SR))**1.5;m=(m*g[:,None])[:N]
+g=np.ones(len(m));g[int(65.2*SR):N]*=np.linspace(1,0,N-int(65.2*SR))**1.5;m=(m*g[:,None])[:N]
 m=np.tanh(m/np.percentile(abs(m),99.7)*.9)*.8
 m.astype(np.float32).tofile('score.f32')
 subprocess.run('ffmpeg -loglevel error -y -f f32le -ar 48000 -ac 2 -i score.f32 -af loudnorm=I=-15:TP=-1.2:LRA=14:linear=true -ar 48000 score.wav',shell=True,check=True)
