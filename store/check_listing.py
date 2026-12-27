@@ -24,6 +24,9 @@ German, Spanish, French and Portuguese are held to the same limits and
 rules, every figure they say to one of the app's, and each has to say the
 cards are in English.
 
+store/plans.md, the two plans' names, descriptions and benefits, is held to
+the same rules and to the limits of the fields it is pasted into.
+
 Last, store/play_it_en.md, the page the Play Console is filled from, has to
 carry every Google Play field word for word; and every store picture in
 store/google-play/ and store/app-store/ has to be the size its store asks
@@ -43,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LISTING = HERE / "listing.md"
 PLAY_PAGE = HERE / "play_it_en.md"
+PLANS = HERE / "plans.md"
 
 # Heading (as written, before any parenthesis) to its limit, per language.
 # What's New is held to Google Play's 500, the shorter of the two stores'.
@@ -56,6 +60,11 @@ LIMITS = {
            "Descrizione breve": 80, "Descrizione": 4000, "Novità": 500},
     **{lang: dict(_ENGLISH_HEADS) for lang in OTHERS.values()},
 }
+# The two plans, as each store takes them: App Store Connect a display name
+# and a description for each plan, the Play Console a name and up to four
+# benefits for the subscription.
+PLAN_LIMITS = {"Yearly name": 30, "Monthly name": 30, "Plan description": 45, "Name": 55,
+               **{f"Benefit {n}": 40 for n in range(1, 5)}}
 NAME = {"en": ("App name", "Subtitle", "Keywords"), "it": ("Nome dell'app", "Sottotitolo", "Parole chiave"),
         **{lang: ("App name", "Subtitle", "Keywords") for lang in OTHERS.values()}}
 # What Google Play shows: the title, the short description and the description.
@@ -390,6 +399,23 @@ def play_page(all_fields: dict[str, dict[str, str]], page: str) -> list[str]:
     return found
 
 
+def plans(text: str, facts: dict[str, object]) -> list[str]:
+    """The two plans' words, in every language of the listing."""
+    found = []
+    all_fields = fields(text)
+    for lang in LIMITS:
+        got = all_fields.get(lang, {})
+        for head, limit in PLAN_LIMITS.items():
+            value = got.get(head)
+            if not value:
+                found.append(f"[{lang}] {head}: missing")
+            elif len(value) > limit:
+                found.append(f"[{lang}] {head}: {len(value)} characters, the limit is {limit}")
+            elif "\n" in value:
+                found.append(f"[{lang}] {head}: more than one line")
+    return [f"store/plans.md: {p}" for p in found + features(all_fields, facts)]
+
+
 def problems(text: str, facts: dict[str, object] | None = None, page: str | None = None) -> list[str]:
     facts = facts or app_facts()
     all_fields = fields(text)
@@ -471,6 +497,7 @@ def main() -> int:
     text = LISTING.read_text(encoding="utf-8")
     facts = app_facts()
     found = problems(text, facts, PLAY_PAGE.read_text(encoding="utf-8") if PLAY_PAGE.exists() else "")
+    found += plans(PLANS.read_text(encoding="utf-8"), facts)
     found += images()
     for p in found:
         print(p)
@@ -482,6 +509,7 @@ def main() -> int:
               f"{facts['cards']} cards ({facts['drawn']} drawn); off: "
               f"{', '.join(n for n, on in facts['flags'].items() if not on) or 'nothing'}")
         print("store listing: within the limits, and every number the app's own")
+        print("the plans' words: within the limits, in", len(LIMITS), "languages")
         count = sum(1 for p in HERE.glob("*-*/**/*") if p.suffix in (".jpg", ".png"))
         print(f"store pictures: {count}, each the size its store asks for")
     return 1 if found else 0

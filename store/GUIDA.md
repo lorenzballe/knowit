@@ -122,6 +122,8 @@ ricontrolla misure e testi.
 6. **Abbonamenti:** Astute+ mensile e annuale «Pronti per l'invio» e
    allegati alla versione; l'offerta di 14 giorni gratis solo
    sull'annuale (la scheda la promette).
+   Nomi, descrizioni e vantaggi dei due piani, nelle sei lingue, sono in
+   `store/plans.md`.
 7. **Aggiungi per la revisione.**
 
 ## Google Play: Sicurezza dei dati
