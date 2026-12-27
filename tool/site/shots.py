@@ -46,11 +46,12 @@ SHOTS = {
     'share-day': ('share-day', (720, 900)),
 }
 # And the welcome, from tool/welcome_shots.dart (LOOKS=mix, the look that
-# ships) taken into the same folder: its first scene. The one where the
-# reader picked their mix is gone from the app: its picture is kept. The phone is a little narrower, so each is cut to
-# the site's shape before it is made smaller.
+# ships) taken into the same folder: its first scene, and the one of the
+# twenty subjects. The phone is a little narrower, so each is cut to the
+# site's shape before it is made smaller.
 WELCOME = {
     '0': 'app-welcome',
+    '1': 'app-mix',
 }
 
 
