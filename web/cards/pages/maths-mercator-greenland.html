@@ -70,12 +70,14 @@ function draw() {
   [-20, 0, 20, 40, 60, 80].forEach(la => {
     x.globalAlpha = la === 0 ? .55 : .18; x.lineWidth = la === 0 ? 2 : 1;
     x.beginPath(); x.moveTo(0, Y(la)); x.lineTo(W, Y(la)); x.stroke();
-    if (la > -20) { x.globalAlpha = .7; x.fillStyle = ink; x.fillText(la === 0 ? 'Equator 0°' : la + '°N', 4, Y(la) - 3); }
+    // a parallel too near the Arctic Circle or the equator to be named clearly goes unnamed
+    const near = la === 60 ? Y(60) - Y(66.5) < fs * 1.35 : la === 20 && Y(0) - Y(20) < fs * 1.2;
+    if (la > -20 && !near) { x.globalAlpha = 1; x.fillStyle = ink; x.fillText(la === 0 ? 'Equator 0°' : la + '°N', 4, Y(la) - 3); }
   });
   // Arctic Circle
   x.globalAlpha = .5; x.setLineDash([5, 4]); x.lineWidth = 1.4;
   x.beginPath(); x.moveTo(0, Y(66.5)); x.lineTo(W, Y(66.5)); x.stroke(); x.setLineDash([]);
-  x.globalAlpha = .75; x.fillText('Arctic Circle', 4, Y(66.5) - 3);
+  x.globalAlpha = 1; x.fillText('Arctic Circle', 4, Y(66.5) - 3);
   // ghost at home
   if (st.c < HOME - 1) {
     const h = proj(HOME); x.globalAlpha = .45; x.setLineDash([6, 5]); x.lineWidth = 1.6;

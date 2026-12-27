@@ -24,7 +24,7 @@
       <button id="go">Faster · 30 km/h</button>
       <div id="why" class="gone">
         <p class="big">Like being thrown off a car roof at 150 km/h</p>
-        <p class="body">That is Valentino Rossi’s own picture of a big crash: motorway, 150 km/h, roof open, you in riding leathers, and someone throws you out. Your body leaves at the car’s speed, and only the road can stop it.</p>
+        <p class="body">That is Valentino Rossi’s own picture: motorway, roof open, and someone throws you out in your leathers. Only the road can stop you.</p>
       </div>
     </div>
     <p class="say" id="say">Tap to speed up the car, 30 km/h at a time.</p>
@@ -38,6 +38,8 @@ const svg = Kit.$('sv'), go = Kit.$('go');
 const S = {speed: 0, shown: 0, phase: 'drive', open: false};
 const G = {};
 let off = 0;
+// The wind runs behind the words, never through them.
+const HALO = 'fill:var(--k);stroke:var(--c);stroke-width:6;stroke-linejoin:round;paint-order:stroke;';
 const el = (t, a, p) => Kit.mk(t, a, p || svg);
 
 function road() {
@@ -130,8 +132,8 @@ function draw() {
   const arc = `M${sx - R},${sy} A${R},${R} 0 0 1 ${sx + R},${sy}`;
   el('path', {d: arc, style: `fill:none;stroke:var(--k);stroke-opacity:.18;stroke-width:${R * .16};stroke-linecap:round`});
   G.arc = el('path', {d: arc, pathLength: 100, style: `fill:none;stroke:var(--k);stroke-width:${R * .16};stroke-linecap:round;stroke-dasharray:100 100`});
-  G.num = el('text', {x: sx, y: sy - R * .1, 'text-anchor': 'middle', 'font-size': Math.max(R * .6, 16), style: 'fill:var(--k);font-family:var(--mono);font-weight:700'});
-  const u = el('text', {x: sx, y: sy + Math.max(R * .38, 16), 'text-anchor': 'middle', 'font-size': Math.max(f * .75, 12), style: 'fill:var(--k);font-family:var(--body);font-weight:700'});
+  G.num = el('text', {x: sx, y: sy - R * .1, 'text-anchor': 'middle', 'font-size': Math.max(R * .6, 16), style: HALO + 'font-family:var(--mono);font-weight:700'});
+  const u = el('text', {x: sx, y: sy + Math.max(R * .38, 16), 'text-anchor': 'middle', 'font-size': Math.max(f * .75, 12), style: HALO + 'font-family:var(--body);font-weight:700'});
   u.textContent = 'km/h';
   G.sx = sx; G.sy = sy; G.R = R;
 
@@ -139,9 +141,9 @@ function draw() {
   if (S.phase === 'done') {
     el('path', {d: `M${hx},${roofY} Q${hx - L * .12},${H * .02} ${hx - L * .24},${gy - hr} L0,${gy - hr}`, style: `fill:none;stroke:var(--k);stroke-width:${Math.max(2, f * .14)};stroke-dasharray:${f * .5} ${f * .4}`});
     const fs = Math.max(f * .85, 12);
-    const t1 = el('text', {x: W * .04, y: H * .08 + fs, 'font-size': fs, style: 'fill:var(--k);font-family:var(--body);font-weight:800'});
+    const t1 = el('text', {x: W * .04, y: H * .08 + fs, 'font-size': fs, style: HALO + 'font-family:var(--body);font-weight:800'});
     t1.textContent = 'you, thrown out';
-    const t2 = el('text', {x: W * .04, y: H * .08 + fs * 2.4, 'font-size': fs, style: 'fill:var(--k);font-family:var(--body);font-weight:800'});
+    const t2 = el('text', {x: W * .04, y: H * .08 + fs * 2.4, 'font-size': fs, style: HALO + 'font-family:var(--body);font-weight:800'});
     t2.textContent = 'at 150 km/h';
   }
 }

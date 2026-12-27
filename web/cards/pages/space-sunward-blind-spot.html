@@ -27,9 +27,9 @@
 .answered .q{font-size:max(2.5cqh,15px)}
 @keyframes pulse{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
 .hint{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
-@container (max-height:520px){.answered .in{gap:1.3cqh}}
+@container (max-height:520px){.answered .in{gap:1.3cqh}.answered .q{display:none}}
 #sky text{font-family:var(--body),Figtree,sans-serif;font-weight:600}
-#sky .daysky{fill:color-mix(in srgb,#ffd45c 34%,var(--c))}
+#sky .daysky{fill:color-mix(in srgb,#ffd45c 20%,var(--c))}
 #sky .nightsky{fill:color-mix(in srgb,#08102e 52%,var(--c))}
 #sky .sun{fill:#ffd45c}
 #sky .ray{stroke:#ffd45c;stroke-width:2.2;stroke-linecap:round;fill:none}
@@ -61,7 +61,7 @@
     irIn: '<b>From space there is no daytime sky:</b> NEO Surveyor can look as close as 45° to the Sun. And in infrared a rock glows with its own heat, however dark: many reflect only 3% of sunlight.',
     irOut: '<b>Still too close to the Sun,</b> even for NEO Surveyor. Drag it a little farther out.'
   };
-  const HEAT = '#ff8a3d', HEATTXT = '#ffe0c4';
+  const HEAT = '#ff8a3d', HEATTXT = '#fff3e6';
   const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const elong = () => Math.abs(wrap(th - SUN)) / D;               // 0 = in front of the Sun, 180 = opposite
   const zone = e => e >= 110 ? 'night' : e >= 65 ? 'dusk' : 'glare';
@@ -75,7 +75,7 @@
   function draw() {
     svg.innerHTML = '';
     const {W, H} = Kit.fitSvg(svg), m = Math.min(W, H);
-    const fs = Math.max(11, Math.min(13.5, m * .046));
+    const fs = Math.max(12, Math.min(13.5, m * .046));
     const E = {x: W * .44, y: H * .6}, R = Math.min(W * .33, H * .34), rE = Math.max(8, m * .045), a = Math.max(6.5, m * .034);
     const ri = Math.min(W * .16, H * .2), I = {x: W - ri - 10, y: 12 + fs * 1.3 + ri};
     G = {W, H, E, R, rE, a, ri, I, fs};
@@ -84,17 +84,18 @@
     const zones = Kit.mk('g', {}, svg), Rz = R + a * 2.2;
     Kit.mk('path', {d: `M${E.x},${E.y - Rz} A${Rz},${Rz} 0 0 1 ${E.x},${E.y + Rz} Z`, class: 'nightsky'}, zones);
     Kit.mk('path', {d: `M${E.x},${E.y - Rz} A${Rz},${Rz} 0 0 0 ${E.x},${E.y + Rz} Z`, class: 'daysky'}, zones);
-    txt(E.x - R * .58, E.y + R * .62, 'day sky', {'font-size': fs, 'text-anchor': 'middle', fill: '#fff6d6'}, zones);
-    txt(E.x + R * .58, E.y + R * .62, 'night sky', {'font-size': fs, 'text-anchor': 'middle'}, zones);
+    const sky = Math.max(R * .45, fs * 2.7);
+    txt(E.x - sky, E.y + R * .6, 'day sky', {'font-size': fs, 'text-anchor': 'middle'}, zones);
+    txt(E.x + sky, E.y + R * .6, 'night sky', {'font-size': fs, 'text-anchor': 'middle'}, zones);
     // The Sun itself, half off the edge, and its light travelling right.
     { const sr = m * .15, sx = -m * .05, h = Math.sqrt(sr * sr - sx * sx); Kit.mk('path', {d: `M0,${E.y - h} A${sr},${sr} 0 0 1 0,${E.y + h} Z`, class: 'sun'}, svg);
       const x0 = sr + sx + m * .035, len = m * .07;
       for (const dy of [-.55, 0, .55]) { const y = E.y + dy * h, x1 = x0 - Math.abs(dy) * m * .03;
         Kit.mk('path', {d: `M${x1},${y} h${len} m-${len * .32},-${len * .22} l${len * .32},${len * .22} l-${len * .32},${len * .22}`, class: 'ray'}, svg); } }
-    txt(m * .03, E.y - m * .15 - fs * .6, 'Sun', {'font-size': fs, fill: '#ffe08a'}, svg);
+    txt(m * .03, E.y - m * .15 - fs * .6, 'Sun', {'font-size': fs, fill: '#fff1bd'}, svg);
     // NEO Surveyor's two wedges, 45 to 120 degrees from the Sun, shown in infrared.
     const neo = Kit.mk('g', {opacity: ir ? 1 : 0}, svg); G.neo = neo;
-    for (const sg2 of [1, -1]) Kit.mk('path', {d: wedge(E.x, E.y, R + a * 2.2, SUN + sg2 * 45 * D, SUN + sg2 * 120 * D).replace(/A([^ ]+) 0 0 1/, sg2 > 0 ? 'A$1 0 0 1' : 'A$1 0 0 0'), fill: HEAT, 'fill-opacity': .4, stroke: HEAT, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, neo);
+    for (const sg2 of [1, -1]) Kit.mk('path', {d: wedge(E.x, E.y, R + a * 2.2, SUN + sg2 * 45 * D, SUN + sg2 * 120 * D).replace(/A([^ ]+) 0 0 1/, sg2 > 0 ? 'A$1 0 0 1' : 'A$1 0 0 0'), fill: HEAT, 'fill-opacity': .3, stroke: HEAT, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, neo);
     const ra = R * .42;
     Kit.mk('path', {d: `M${E.x - ra},${E.y} A${ra},${ra} 0 0 1 ${E.x + ra * Math.cos(SUN + 45 * D)},${E.y + ra * Math.sin(SUN + 45 * D)}`, fill: 'none', stroke: HEATTXT, 'stroke-width': 1.8, 'stroke-linecap': 'round'}, neo);
     txt(E.x - ra - fs * .35, E.y - ra * .42, '45°', {'font-size': fs, 'text-anchor': 'end', fill: HEATTXT}, neo);

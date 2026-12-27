@@ -66,9 +66,9 @@ Kit.onShow.card = () => {
   mk('rect', {x: R0 + W * .02, y: Y(.29) - 3, width: W - R0 - W * .02, height: 4, fill: '#5c9a4f'});
   // labels
   const lab = (x, y, s, a, size, w, fill) => { const t = mk('text', {x, y, 'text-anchor': a, fill: fill || 'var(--k)', style: `font:${w || 700} ${size}px var(--body)`}); t.textContent = s; return t; };
-  lab(W * .03, Y(.25), 'ENGLAND', 'start', fs * .85, 800);
-  lab(W * .97, Y(.26), 'FRANCE', 'end', fs * .85, 800);
-  if (Y(.45) - sea > fs * 1.05) lab(W / 2, Y(.405), 'THE CHANNEL', 'middle', Math.max(fs * .8, 10), 700, '#ffffff');
+  lab(W * .03, Y(.25), 'ENGLAND', 'start', Math.max(12, fs * .85), 800);
+  lab(W * .97, Y(.26), 'FRANCE', 'end', Math.max(12, fs * .85), 800);
+  if (Y(.45) - sea > fs * 1.05) lab(W / 2, Y(.405), 'THE CHANNEL', 'middle', Math.max(fs * .8, 12), 700, '#ffffff');
   // tunnel ghost
   const pts = []; for (let i = 0; i <= 80; i++) { const x = x0 + (x1 - x0) * i / 80; pts.push([x, yT(x)]); }
   mk('polyline', {points: pts.map(q => q.join(',')).join(' '), fill: 'none', stroke: '#7a6a4c', 'stroke-width': Math.max(H * .012, 3), 'stroke-dasharray': '5 6', 'stroke-linecap': 'round'});
@@ -79,11 +79,11 @@ Kit.onShow.card = () => {
   [0, 10, 20, 30, 39].forEach(k => {
     const x = L0 + (R0 - L0) * k / 39;
     mk('line', {x1: x, y1: ys - 5, x2: x, y2: ys + 5, stroke: 'var(--k)', 'stroke-width': 2});
-    if (k !== 30) lab(x, ys + fs * 1.25, k === 39 ? '39 km' : String(k), k === 39 ? 'end' : k === 0 ? 'start' : 'middle', Math.max(fs * .75, 10), 700);
+    if (k !== 30) lab(x, ys + fs * 1.25, k === 39 ? '39 km' : String(k), k === 39 ? 'end' : k === 0 ? 'start' : 'middle', Math.max(fs * .75, 12), 700);
   });
   // readout
   G.read = lab(W / 2, tight ? top : top * .4, '', 'middle', fs * 1.7, 800);
-  if (!tight) G.sub = lab(W / 2, top * .4 + fs * 1.4, 'dug under the sea', 'middle', Math.max(fs * .8, 10), 600, 'var(--muted)');
+  if (!tight) G.sub = lab(W / 2, top * .4 + fs * 1.4, 'dug under the sea', 'middle', Math.max(fs * .8, 12), 600, 'color-mix(in srgb,var(--k) 82%,transparent)');
   // drill
   G.drill = mk('g', {});
   const r = Math.max(H * .035, 11);

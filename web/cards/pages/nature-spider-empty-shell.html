@@ -108,7 +108,7 @@ function draw(){
   Kit.mk('ellipse', {cx:0, cy:sR*1.5, rx:sR*1.05, ry:sR*1.25, fill:ink}, spi);
   gsap.set(sp, {x:cx, y:cy});
   // label
-  const lab = Kit.mk('text', {x:Math.min(fx, W - fs*5.2), y:Math.min(fy + s*1.3 + fs, H - fs*0.4), 'text-anchor':'middle', fill:ink, opacity:0, style:`font:700 ${fs}px var(--body)`}, svg);
+  const lab = Kit.mk('text', {x:Math.min(fx, W - fs*5.2), y:Math.min(fy + s*1.3 + fs, H - fs*0.4), 'text-anchor':'middle', fill:ink, opacity:0, style:`font:700 ${fs}px var(--body);paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round`}, svg);
   lab.textContent = 'empty exoskeleton';
   G = {sp, spi, silk, lvl, lab, fill, cx, cy, fx, fy, s, sR};
   if (done) {

@@ -125,7 +125,7 @@ Kit.onShow.card = () => {
   Kit.mk('circle', {cx: dx + dw * .78, cy: road - dh * .48, r: Math.max(1.5, dw * .07), fill: BG}, svg);
   const sw = Math.max(fs * 2.9, dw * 1.4);
   Kit.mk('rect', {x: dx + dw / 2 - sw / 2, y: road - dh - fs * 1.9, width: sw, height: fs * 1.5, rx: 3, fill: EXITGREEN}, svg);
-  Kit.mk('text', {x: dx + dw / 2, y: road - dh - fs * .8, 'text-anchor': 'middle', 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs, fill: BG}, svg).textContent = 'Exit';
+  Kit.mk('text', {x: dx + dw / 2, y: road - dh - fs * .8, 'text-anchor': 'middle', 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs, fill: '#fff'}, svg).textContent = 'Exit';
   const cw = W * .13, ch = cw * .55;
   const cars = CARS.map(() => car(svg, cw, ch, INK));
   // crashed car, tipped over, with a flat flame on top

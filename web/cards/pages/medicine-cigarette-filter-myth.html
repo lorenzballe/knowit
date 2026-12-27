@@ -118,7 +118,7 @@ function draw(){
     const ay = cy+r+fs*1.4;
     Kit.mk('line', {x1:TIP*W, y1:ay, x2:(M0-.02)*W, y2:ay, style:'stroke:var(--k);stroke-width:1.4;opacity:.7'}, svg);
     Kit.mk('path', {d:`M${(M0-.02)*W-6},${ay-4} L${(M0-.02)*W},${ay} L${(M0-.02)*W-6},${ay+4}`, style:'fill:none;stroke:var(--k);stroke-width:1.4;opacity:.7'}, svg);
-    const st = Kit.mk('text', {x:TIP*W, y:ay+fs*1.35, style:`font:600 ${fs}px var(--body);fill:var(--k);opacity:.8`}, svg); st.textContent = 'smoke drawn in';
+    const st = Kit.mk('text', {x:TIP*W, y:ay+fs*1.35, style:`font:600 ${fs}px var(--body);fill:var(--k);opacity:1`}, svg); st.textContent = 'smoke drawn in';
   } else {
     // What became of each part, each row led by the mark its part is drawn with.
     const y0 = cy+1.6*r+fs*.8+gap;

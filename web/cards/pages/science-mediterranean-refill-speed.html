@@ -27,7 +27,7 @@
       <div id="why" class="gone"><p class="big">1 to 2 centuries</p><p class="body">When Gibraltar reopened at the start of the Pliocene, the ocean stood far above the dry basin floor. It crashed in as waterfalls bigger than any on Earth today and filled the whole sea in about a hundred years: an instant in geology.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Guess how long the fill took, then watch Gibraltar open.</p>
+    <p class="say" id="say">Guess, then watch Gibraltar open.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The Mediterranean refilled in a geological instant: one or two centuries.</div>
     <div class="foot"><span class="src">Source · Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)</span></div>
   </div>
@@ -67,7 +67,7 @@ function build() {
   // Labels
   const lab = (x, y, s, a, fill, size, weight) => { const t = mk('text', {x, y, 'text-anchor': a, fill, 'font-size': size, 'font-family': 'var(--body)', 'font-weight': weight || 800}); t.textContent = s; return t; };
   lab(.12 * W, .48 * H, 'ATLANTIC', 'middle', '#fff', fs);
-  E.gib = lab(.27 * W, .13 * H, 'GIBRALTAR', 'middle', 'var(--k)', fs);
+  E.gib = lab(.27 * W, Math.max(.13 * H, fs * .85), 'GIBRALTAR', 'middle', 'var(--k)', fs);
   E.basin = lab(.62 * W, .68 * H, 'DRY BASIN', 'middle', 'var(--k)', fs);
   E.year = lab(.96 * W, .1 * H + fs * 1.4, '', 'end', 'var(--k)', fs * 1.7, 900);
   E.year.setAttribute('font-family', 'var(--display)');
@@ -87,9 +87,11 @@ function placeLabels() {
   const {W, H, fs} = G;
   let sz = fs * 1.7, by = .68 * H;
   const setYear = s => {
+    // Full, the sea's surface is at a third of the height: the two lines go up as far as they must to stand over it.
+    const top = Math.max(0, Math.min(.1 * H, S.done ? .335 * H - 9 - s * .82 - fs * 1.9 : H));
     E.year.setAttribute('font-size', s);
-    E.year.setAttribute('y', .1 * H + s * .82);
-    E.sub.setAttribute('y', .1 * H + s * .82 + fs * 1.6);
+    E.year.setAttribute('y', top + s * .82);
+    E.sub.setAttribute('y', top + s * .82 + fs * 1.6);
   };
   setYear(sz);
   E.basin.setAttribute('y', by);

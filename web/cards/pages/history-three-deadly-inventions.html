@@ -38,7 +38,7 @@
 <script>
 // Flat colours with one meaning each: a blue and green globe; the harm red (the rope, the words); lead's haze grey;
 // the ozone layer a pale blue ring; wood, cream and a teal blanket for the bed; the pump petrol red.
-const INK = 'var(--k)', RED = 'var(--red)', SEA ='#2f7fe0', LAND = '#3fa35a', HAZE = '#6e6a66', OZONE = '#bfe3ff', CREAM = '#fff8ea',
+const INK = 'var(--k)', RED = 'var(--red)', RED_T = 'color-mix(in srgb,var(--red) 80%,var(--k))', SEA ='#2f7fe0', LAND = '#3fa35a', HAZE = '#6e6a66', OZONE = '#bfe3ff', CREAM = '#fff8ea',
   WOOD = '#9a6236', SKIN = '#f1c9a3', HAIR = '#3a2c25', BLANKET = '#2a8f86', PUMP = '#d8452f';
 const KEYS = ['lead', 'freon', 'lift'];
 const NAME = {lead: 'Leaded gas', freon: 'Freon', lift: 'Pulley bed lift'};
@@ -209,8 +209,8 @@ function build() {
     // the answer: each side named with what it did
     const L = mk('g', {}, root), R = mk('g', {}, root);
     const lines = (g, x, anchor, rows) => rows.forEach(([txt, col, wt], i) => { const t = mk('text', {x, y: fs * 1.05 + i * fs * 1.28, 'text-anchor': anchor, fill: col, 'font-family': 'var(--body)', 'font-weight': wt, 'font-size': fs}, g); t.textContent = txt; });
-    lines(L, 2, 'start', [['Harmed millions', RED, 800], ['lead in the air:', INK, 600], ['lower IQ, more crime', INK, 600], ['a hole in the ozone', INK, 600]]);
-    lines(R, W - 2, 'end', [['Killed only him', RED, 800], ['strangled by', INK, 600], ['its ropes', INK, 600]]);
+    lines(L, 2, 'start', [['Harmed millions', RED_T, 800], ['lead in the air:', INK, 600], ['lower IQ, more crime', INK, 600], ['a hole in the ozone', INK, 600]]);
+    lines(R, W - 2, 'end', [['Killed only him', RED_T, 800], ['strangled by', INK, 600], ['its ropes', INK, 600]]);
     // the two inventions that went round the world, standing at its foot either side of the torn pole
     // (too small to read on a small phone, they stay out: the words beside the world name them)
     const s2 = Math.min(r * .66, gh * .4), fy = Math.min(gyc + r * .3, y0 + gh - s2 * .52);
@@ -252,7 +252,7 @@ function swap(k) {
 function after() {
   if (!cur() && !asked) {
     asked = true; sure.on();
-    say.innerHTML = 'Happy with that? Tap a badge to move it, <b>then say how sure you are.</b>';
+    if (sure.asks) say.innerHTML = 'Happy with that? Tap a badge to move it, <b>then say how sure you are.</b>';
   }
 }
 

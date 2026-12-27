@@ -56,7 +56,7 @@ function render() {
   G.gl.textContent = st.g > .05 ? 'Street sinks ↓' : 'Street';
   const flood = wy < yP - 1;
   G.status.textContent = flood ? 'FLOOD' : 'Street dry';
-  G.status.style.fill = flood ? '#c0392b' : 'var(--k)';
+  G.status.style.fill = flood ? 'color-mix(in srgb,#c0392b 64%,var(--k))' : 'var(--k)';
 }
 
 Kit.onShow.card = () => {
@@ -84,7 +84,7 @@ Kit.onShow.card = () => {
   const gnd = m('g', {});
   m('rect', {x: bx, y: yP0, width: W - bx, height: H, style: 'fill:#b9a483;stroke:var(--k);stroke-width:2'}, gnd);
   const gl = m('text', {x: bx + pad * .6, y: yP0 + fs * 1.3, style: `font:700 ${fs}px var(--body);fill:#2b2216`}, gnd);
-  const tlab = m('text', {x: pad, y: y0, 'dominant-baseline': 'middle', style: `font:700 ${fs}px var(--body);fill:#fff;opacity:0`});
+  const tlab = m('text', {x: pad, y: y0, 'dominant-baseline': 'middle', style: `font:700 ${fs}px var(--body);fill:#10100c;opacity:0`});
   tlab.textContent = 'Moon + Sun tide';
   const slab = m('text', {x: pad, y: y0, 'dominant-baseline': 'middle', style: `font:700 ${fs}px var(--body);fill:${tight ? 'var(--k)' : '#fff'};opacity:0`});
   slab.textContent = 'Wind + low pressure';

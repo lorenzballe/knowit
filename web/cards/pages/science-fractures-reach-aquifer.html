@@ -68,7 +68,7 @@ function draw(grow){
   const ground = mk('g', {'clip-path':'url(#gclip)'});
   // layers
   mk('rect', {x:0, y:sy, width:W, height:a0 - sy, fill:'#7a5a3c'}, ground);
-  mk('rect', {x:0, y:a0, width:W, height:a1 - a0, fill:'#2f86d3'}, ground);
+  mk('rect', {x:0, y:a0, width:W, height:a1 - a0, fill:'#2674bd'}, ground);
   const rb = ['#d8c6a6', '#c4b08e', '#d0bd9b', '#b9a582'];
   const bh = (s0 - a1) / rb.length;
   rb.forEach((c, i) => mk('rect', {x:0, y:a1 + i * bh, width:W, height:bh + 1, fill:c}, ground));
@@ -124,10 +124,10 @@ function draw(grow){
   const drop = mk('circle', {cx:hx + .035 * W, cy:sy - hh * .45, r:Math.max(3, W * .01), fill:done ? FLUID : '#2f86d3'});
   mk('line', {x1:0, x2:W, y1:sy, y2:sy, stroke:k, 'stroke-width':2});
   // labels
-  const lab = (t, y, c, w) => { const e = mk('text', {x:.15 * W, y, fill:c, 'font-family':'var(--body)', 'font-weight':w || 700, 'font-size':fs, 'dominant-baseline':'middle'}); e.textContent = t; return e; };
-  lab('AQUIFER · drinking water', (a0 + a1) / 2, '#ffffff');
+  const lab = (t, y, c, bg) => { const e = mk('text', {x:.15 * W, y, fill:c, style:bg ? `paint-order:stroke;stroke:${bg};stroke-width:4px;stroke-linejoin:round` : '', 'font-family':'var(--body)', 'font-weight':700, 'font-size':fs, 'dominant-baseline':'middle'}); e.textContent = t; return e; };
+  lab('AQUIFER · drinking water', (a0 + a1) / 2, '#ffffff', '#2674bd');
   lab('ROCK LAYERS', a1 + bh * 1.5, '#3a2e22');
-  lab('SHALE · gas inside', s0 + .78 * (s1 - s0), '#ffffff');
+  lab('SHALE · gas inside', s0 + .78 * (s1 - s0), '#ffffff', '#3f3a36');
   const tl = mk('text', {x:rx + rw + 6, y:sy - rh * .55, fill:k, 'font-family':'var(--body)', 'font-weight':700, 'font-size':fs, 'dominant-baseline':'middle'}); tl.textContent = 'gas well';
   apply(st.f);
   if (lvl > 0 && !Kit.calm) {

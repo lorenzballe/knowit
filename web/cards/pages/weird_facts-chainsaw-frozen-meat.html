@@ -12,6 +12,8 @@
 #why .body{overflow-wrap:anywhere}
 .tool{cursor:grab}
 .tool.drag{cursor:grabbing}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="weird_facts" data-kind="Drag · try it">
   <div class="in">
@@ -100,7 +102,7 @@ function draw(){
   mk('circle', {cx:tx + tr, cy:fb*1.05, r:tr, fill:'#2f7fe0', stroke:'#2b3a4a', 'stroke-width':1.4}, svg);
   mk('rect', {x:tx + tr*.75, y:fb*.75, width:tr*.5, height:fb*.3, fill:'#2f7fe0'}, svg);
   const t1 = mk('text', {x:tx + tr*2.8, y:fb*1.05, style:`font:800 ${fb}px var(--display);fill:var(--k)`}, svg); t1.textContent = 'down to −63°C';
-  const t2 = mk('text', {x:tx, y:fb*1.2 + fs*1.5, style:`font:600 ${fs}px var(--body);fill:var(--k);opacity:.7`}, svg); t2.textContent = 'Yakutsk · outdoor market';
+  const t2 = mk('text', {x:tx, y:fb*1.2 + fs*1.5, style:`font:600 ${fs}px var(--body);fill:var(--k)`}, svg); t2.textContent = 'Yakutsk · outdoor market';
   // counter + icicles
   mk('rect', {x:W*.03, y:g.cy, width:W*.94, height:H*.035, rx:3, style:'fill:var(--k)', opacity:.85}, svg);
   for (let i = 0; i < 9; i++){
@@ -194,7 +196,7 @@ function act(t){
   const spin = gsap.to(chain, {attr:{'stroke-dashoffset':-.104*s*10}, duration:.25, ease:'none', repeat:-1});
   const tl = gsap.timeline({onComplete:() => {
     spin.kill(); Kit.haptic('success'); done = true;
-    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     home(t, () => { busy = false; requestAnimationFrame(() => { if (Kit.$('pic').getBoundingClientRect().width) checkSize(); }); });
   }});
   tl.to(t, {x:g.cutX, y:g.by - reach - 2, r:90, k, duration:Kit.calm ? .05 : .5, ease:'power2.out', onUpdate:() => place(t)});

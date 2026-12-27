@@ -295,7 +295,7 @@ const Turn = {
       Kit.mk('path', {d: `M${a0 + 6},${y3 - 4} L${a0},${y3} L${a0 + 6},${y3 + 4} M${a1 - 6},${y3 - 4} L${a1},${y3} L${a1 - 6},${y3 + 4}`, fill: 'none', stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, ag);
     }
     Kit.mk('circle', {cx: px, cy: y3, r, fill: GUESS, stroke: INK, 'stroke-width': 2}, gg);
-    txt(gg, g, px, y3 - r - 6, 'your guess', {'text-anchor': 'middle', 'font-weight': 700, _lo: 0});
+    txt(gg, g, px, y3 - r - 6, 'your guess', {'data-you': '', 'text-anchor': 'middle', 'font-weight': 700, _lo: 0});
 
     if (!anim) return;
     const tl = gsap.timeline();

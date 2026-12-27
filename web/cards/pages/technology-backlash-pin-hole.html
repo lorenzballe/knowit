@@ -37,13 +37,14 @@
 #opts{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
 .opt{font:700 max(1.85cqh,13px)/1.15 var(--body);color:var(--k);background:transparent;border:0;box-shadow:inset 0 0 0 1.5px var(--k);border-radius:1.6cqh;padding:1.1cqh 1.4cqw;cursor:pointer;text-align:center}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
-.opt:disabled{color:color-mix(in srgb,var(--k) 40%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 40%,transparent);cursor:default}
+.opt:disabled{color:color-mix(in srgb,var(--k) 66%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 40%,transparent);cursor:default}
 .opt.on:disabled{background:var(--k);color:var(--c);box-shadow:none}
 
 .lk{width:.8em;height:.95em;vertical-align:-.1em;margin-right:.35em}
 /* the front has no source under it: its last line keeps clear of the save and share in the corner */
 .front .say{margin-right:calc(var(--kit-corner-w, 0px) + 8px);min-height:calc(var(--kit-corner-h, 0px) + 2px)}
 .back .say{margin:0}
+@container (max-height:520px){.back .big{font-size:21px}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Hold, let go · pick one">
   <div class="in">
@@ -64,7 +65,8 @@
       <section class="face back" aria-hidden="true">
         <p class="big">It waits, then follows.</p>
         <div class="stagebox" id="stage2"><svg id="pic2" role="img" aria-label="Handle and pointer position over time. While the handle pushes, the two lines are one. When it pulls back, the pointer line stays flat for a while, then follows, but now it no longer matches the handle."></svg></div>
-        <p class="say">A hinge is a pin in a hole, with some give. When the motion reverses, the pointer waits before it follows, so it no longer matches the handle. That delay is backlash, a classic source of error in traditional mechanisms. Parts that bend instead of pivoting don’t suffer from it.</p>
+        <p class="say">A hinge is a pin in a hole, with some give. When the motion reverses, the pin crosses that give before it pulls the pointer. The delay is called backlash. Parts that bend instead of pivoting have none.</p>
+        <div class="keep"><b>WHAT TO KEEP</b> A loose joint answers late every time you turn back.</div>
         <div class="foot"><span class="src">Source · Howell, Compliant Mechanisms (Wiley, 2001).</span></div>
       </section>
     </div>

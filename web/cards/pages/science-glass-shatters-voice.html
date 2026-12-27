@@ -11,6 +11,8 @@
 #why .big{margin:0}
 #why .body{margin:0;font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:break-word}
 .say,.q,.keep{overflow-wrap:break-word}
+/* On a small phone, broken, the question steps aside: its answer stands in its place, and the glass keeps its room. */
+@container (max-height:520px){.in:has(#why:not(.gone))>.q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Tap · watch it break">
   <div class="in">
@@ -50,7 +52,9 @@ function draw() {
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(12, f);
-  const y0 = H * .34, yb = H * .95, gh = yb - y0;
+  // Broken, what is left of the glass stands clear of the words over it: its jagged rim is .19 of the way down.
+  const yb = H * .95, said = broken ? Kit.$('why').offsetHeight + fs * .8 : 0;
+  const y0 = Math.max(H * .34, (said - yb * .193) / .807), gh = yb - y0;
   const bh = gh * .46, R = Math.min(W * .21, bh * .78), cx = W * .44;
   G = {W, H, fs, y0, yb, bh, R, cx};
   const ink = 'var(--k)';

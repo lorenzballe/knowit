@@ -47,7 +47,7 @@
 .face .q,.face .body,.face .say,.face .keep{overflow-wrap:break-word}
 /* Cold's blue and hot's rust, their edges and their words, lit up on a hard card ringed (env.hard) on the night
    ground. */
-.card{--cold-edge:#1f62b8;--cold-ink:#17468a;--hot-edge:#c4471d;--hot-ink:#a8340f}
+.card{--cold-edge:#1f62b8;--cold-ink:#17468a;--hot-edge:#c4471d;--hot-ink:#93300f}
 .kit-hard[data-theme=dark] .card{--cold-edge:#4f93ff;--cold-ink:#7db5ff;--hot-edge:#ff6a3d;--hot-ink:#ff8a5c}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
@@ -178,7 +178,9 @@ const Turn = {
     const tap = faucet(svg, G);
     const hit = Kit.mk('circle', {cx: tap.ll, cy: 0, r: Math.max(22, G.p * 1.6), fill: '#000', 'fill-opacity': 0, 'data-temp': 1, tabindex: 0, role: 'button', 'aria-label': 'Switch the tap between cold and hot'}, tap.lever);
     hit.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setTemp(1 - temp); } });
-    const pct = txt(svg, G.bx - G.p * 1.7, G.hy + fs * 1.9, '', {'text-anchor': 'end', 'font-weight': 700});
+    // the opening is written beside the tap; with no height for it there, beside the basin, under the counter
+    const low = G.hy + fs * 1.9 > G.cy - 4;
+    const pct = txt(svg, low ? G.cx + G.bw + 10 : G.bx - G.p * 1.7, low ? G.cy + fs * 1.2 : G.hy + fs * 1.9, '', {'text-anchor': low ? 'start' : 'end', 'font-weight': 700});
     const tl = txt(svg, 0, 0, '', {'text-anchor': 'middle', 'font-weight': 800, 'data-temp': 1});
     F = {G, stream, lever: tap.lever, knob: tap.knob, ll: tap.ll, pct, tl, W};
     renderFront();

@@ -233,7 +233,7 @@ const RUS = {"box":[[0,0],[2000,1984]],"land":"M1639 2024 1640 2016 1611 1953 16
     };
     G.ua = put('UKRAINE TODAY', RUS.anchors.ukraine, {}, true);
     G.ru = put('RUSSIA TODAY', RUS.anchors.russia, {}, false);
-    G.by = put('BELARUS', RUS.anchors.belarus, {size: fs * .85, weight: 700}, false);
+    G.by = put('BELARUS', RUS.anchors.belarus, {size: Math.max(12, fs * .85), weight: 700}, false);
     if (G.by) G.by.setAttribute('opacity', .75);
 
     // The line of the centuries, with its two ends named beside it.

@@ -101,7 +101,7 @@
     } else {
       G.left = txt(svg, lx, fs * 2.2, 'IR · MANCHESTER 2004', {fill: '#10100c', opacity: .75, 'font-weight': 600});
       Kit.mk('circle', {cx: lx + fs * .28, cy: fs * 3.3, r: fs * .28, fill: '#b5124a', class: 'blink'}, svg);
-      txt(svg, lx + fs * .9, fs * 3.65, 'REC', {fill: '#b5124a', 'font-weight': 600});
+      txt(svg, lx + fs * .9, fs * 3.65, 'REC', {fill: 'color-mix(in srgb,#b5124a 86%,var(--k))', 'font-weight': 600});
       G.hudL = txt(svg, W - lx, fs * 2.2, '', {'text-anchor': 'end', fill: '#10100c'});
       G.hudP = txt(svg, W - lx, fs * 3.65, '', {'text-anchor': 'end', fill: '#10100c', opacity: .75, 'font-weight': 600});
     }

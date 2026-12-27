@@ -37,6 +37,7 @@
 .back .foot{min-height:44px;padding-right:96px}
 .q,.big,.body,.say,.keep,.src{overflow-wrap:break-word}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Pick one · how sure">
   <div class="in">
@@ -226,7 +227,8 @@ const Turn = {
       labels(g, gl, [
         // the old tip, named once, right beside itself: no long leader
         {t: 'before', x: A.x + w * .2, y: A.y - w * 1.1, a: 'end', dir: -1},
-        {t: 'goes back inside', x: Tp.x - w * .6, y: Tp.y - w * 1.9, a: 'end', dir: -1,
+        // over the head of who pulls, where it would reach that far back
+        {t: 'goes back inside', x: Tp.x - w * .6, y: Tp.x - w * .6 - g.fs * 7.6 < hx + w * .6 ? Math.min(Tp.y - w * 1.9, by - w * 2.3 - g.fs * .7) : Tp.y - w * 1.9, a: 'end', dir: -1,
           from: [Tp.x + (Tp.tx * .38 + Tp.nx * up * .38) * w, Tp.y + (Tp.ty * .38 + Tp.ny * up * .38) * w]}
       ]);
       gl.setAttribute('opacity', o.lab);

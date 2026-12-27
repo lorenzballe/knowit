@@ -15,6 +15,8 @@
 #why{font:500 max(1.95cqh,13px)/1.35 var(--body);margin:0;overflow-wrap:break-word}
 #why b{color:var(--k)}
 .say b{color:var(--k)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Tap to heat · pyrometer">
   <div class="in">
@@ -76,7 +78,7 @@
   // Pick which decade numbers to print so that no two label boxes touch.
   function labelSet() {
     const box = d => {
-      const [x, y] = P(R * .6, d), hw = LABELS[d].length * .64 * fs / 2 + 3, hh = fs * .62 + 2;
+      const [x, y] = P(R * (R < 92 ? .52 : .6), d), hw = LABELS[d].length * .64 * fs / 2 + 3, hh = fs * .62 + 2;
       return {x0: x - hw, x1: x + hw, y0: y - hh, y1: y + hh};
     };
     const fits = ds => {
@@ -127,10 +129,12 @@
     const lab = E.labels = Kit.mk('g', {'font-family': 'var(--body), sans-serif', 'font-size': fs, 'font-weight': 600, 'text-anchor': 'middle'}, dial);
     let show = labelSet();
     if (thin) show = show.filter(d => d % 2 === 0).length ? show.filter(d => d % 2 === 0) : show;
+    if (done) show = show.filter(d => d < 8);   // the needle lies on it and the big number says it
     show.forEach(d => {
-      const [x, y] = P(R * .6, d);
+      const [x, y] = P(R * (R < 92 ? .52 : .6), d);   // a small dial keeps its numbers off the band
       const t = txt(lab, x, y + fs * .36, LABELS[d], {class: 'lb'});
-      t.setAttribute('style', d === 8 ? `fill:${FIRE}` : 'fill:var(--k)');
+      if (d === 8) E.last = t;
+      t.setAttribute('style', d === 8 ? `fill:color-mix(in srgb,${FIRE} 64%,var(--k))` : 'fill:var(--k)');
     });
 
     // The Sun's mark on the scale: a small flat sun where the yellow stretch begins.
@@ -145,7 +149,7 @@
 
     // Stop pin past 100M (under the readout, never on top of it).
     const [px, py] = P(R * .8, 8.38);
-    Kit.mk('circle', {cx: px, cy: py, r: Math.max(2.5, R * .024), style: 'fill:var(--k)'}, dial);
+    E.pin = Kit.mk('circle', {cx: px, cy: py, r: Math.max(2.5, R * .024), style: 'fill:var(--k)', opacity: done ? 0 : 1}, dial);
 
     // The temperature, printed large on the face: no box around it.
     const rs = Math.max(14, Math.min(fs * 1.9, R * .13)), wh = rs * 1.2;
@@ -179,7 +183,7 @@
     Kit.mk('circle', {cx: gx, cy: ty, r: gr, fill: SUN}, E.sunGlyph);
     E.sunG = [gx, ty];
     E.fx = Kit.mk('g', {'pointer-events': 'none'}, svg);
-    if (done) { E.glow.setAttribute('opacity', 1); E.sun.setAttribute('opacity', .55); }
+    if (done) { E.glow.setAttribute('opacity', 1); E.sun.setAttribute('opacity', .75); }
 
     upd(val.v);
   }
@@ -217,14 +221,16 @@
 
   function finale() {
     done = true;
+    if (E.last) E.last.remove();                // needle and reading take their places
+    if (E.pin) E.pin.setAttribute('opacity', 0);
     const cr = R * .1, star = starD(cr);
-    const end = () => { Kit.hide('say'); Kit.show('why'); Kit.show('keep'); };
+    const end = () => { Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); };
     if (Kit.calm) {
       val.v = 8; upd(8);
       E.core.setAttribute('d', star); E.coreGlow.setAttribute('d', star);
       E.core.setAttribute('fill', BURST);
       E.coreGlow.setAttribute('opacity', 1);
-      E.glow.setAttribute('opacity', 1); E.sun.setAttribute('opacity', .55);
+      E.glow.setAttribute('opacity', 1); E.sun.setAttribute('opacity', .75);
       end(); return;
     }
     const slam = () => {
@@ -237,7 +243,7 @@
       gsap.to(core, {attr: {fill: BURST}, duration: .3, ease: 'power2.out'});
       cg.setAttribute('opacity', 1);
       gsap.to(E.glow, {attr: {opacity: 1}, duration: .5, ease: 'power2.out'});
-      gsap.to(E.sun, {attr: {opacity: .55}, duration: 1, ease: 'power2.out'});
+      gsap.to(E.sun, {attr: {opacity: .75}, duration: 1, ease: 'power2.out'});
       gsap.fromTo(E.dial, {x: -R * .025}, {x: 0, duration: .7, ease: 'elastic.out(1.2,.2)'});
       gsap.fromTo(E.read, {attr: {fill: FIRE}}, {attr: {fill: INK}, duration: 1.2, ease: 'power2.out'});
       sparks(cr);

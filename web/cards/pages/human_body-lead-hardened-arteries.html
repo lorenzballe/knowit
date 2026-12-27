@@ -13,6 +13,8 @@
 #stage{display:flex;flex:1;min-height:0}
 #pic{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize;overflow:hidden}
 .say b{font-weight:800}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="human_body" data-kind="Drag the lead · watch the artery">
   <div class="in">
@@ -119,7 +121,7 @@
 
     // ---------- top plane: how much the wall stretches with each beat ----------
     if (!tagMode) {
-      txt(G.top, m, titleY, 'Wall stretch per beat', {'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: .75});
+      txt(G.top, m, titleY, 'Wall stretch per beat', {'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: 1});
       E.status = txt(G.top, W - m, titleY, 'Soft', {'text-anchor': 'end', 'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 800, fill: RED});
       mk('line', {x1: m, x2: W - m, y1: traceBase, y2: traceBase, stroke: INK, 'stroke-opacity': .2, 'stroke-width': 1.2, 'stroke-linecap': 'round'}, G.top);
       E.trace = mk('polyline', {fill: 'none', stroke: RED, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, G.top);
@@ -165,8 +167,8 @@
     E.trackLine = mk('line', {x1: G.tx0, x2: G.tx1, y1: trackY, y2: trackY, stroke: TINT(18), 'stroke-width': 5, 'stroke-linecap': 'round'}, G.track);
     E.trackFill = mk('line', {x1: G.tx0, y1: trackY, y2: trackY, stroke: LEAD, 'stroke-width': 5, 'stroke-linecap': 'round'}, G.track);
     if (showLabels) {
-      txt(G.track, m, tlY, 'no lead', {'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: .75});
-      txt(G.track, W - m, tlY, 'lots of lead', {'text-anchor': 'end', 'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: .75});
+      txt(G.track, m, tlY, 'no lead', {'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: 1});
+      txt(G.track, W - m, tlY, 'lots of lead', {'text-anchor': 'end', 'font-family': 'var(--body)', 'font-size': ls, 'font-weight': 700, fill: INK, opacity: 1});
     }
     E.knobPos = mk('g', {}, G.track);
     E.knob = mk('g', {}, E.knobPos);
@@ -316,7 +318,7 @@
     if (S.revealed) return;
     S.revealed = true; Kit.haptic('success');
     say.innerHTML = '<b>Lead hardens the arteries</b>, and stiff arteries mean more heart disease. A 2018 study blamed lead for about 250,000 US heart deaths a year. Most of that lead came from leaded gasoline.';
-    Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.show('keep');
     // Let the card settle at its new height first, then rebuild for the tags and drop them.
     setTimeout(() => {
       S.tagsShown = true; S.animTags = !Kit.calm;

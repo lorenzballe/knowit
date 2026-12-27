@@ -68,7 +68,7 @@ function build(){
     lab('Trapped water', (yA+yB)/2 - lh/2, true);
     lab('under pressure', (yA+yB)/2 + lh/2, true);
   } else {
-    lab('Trapped water under pressure', (yA+yB)/2, true);
+    lab('Trapped water', (yA+yB)/2, true);
   }
   lab('Watertight layer', (yB+H)/2, true);
   // ruler
@@ -76,13 +76,13 @@ function build(){
   NS('line', {x1:rx, x2:rx, y1:yG, y2:yA, stroke:'rgba(255,255,255,.85)', 'stroke-width':1.5, 'stroke-dasharray':'3 3'}, svg);
   [[0, yG], [50, (yG+yA)/2], [100, yA]].forEach(([m, y]) => {
     NS('line', {x1:rx-5, x2:rx+5, y1:y, y2:y, stroke:'#fff', 'stroke-width':2}, svg);
-    const e = NS('text', {x:rx+8, y, class:'lab', 'font-size':fs, fill:'#fff', stroke:'rgba(0,0,0,.5)', 'stroke-width':3, 'dominant-baseline':'middle', 'font-family':'var(--mono)'}, svg);
+    const e = NS('text', {x:rx+8, y, class:'lab', 'font-size':fs, fill:'#fff', stroke:'#2b2116', 'stroke-width':4.5, 'stroke-linejoin':'round', 'dominant-baseline':'middle', 'font-family':'var(--mono)'}, svg);
     e.textContent = m + ' m';
   });
   // pressure arrows
   g.arrows = [];
   const L = Math.min((yB - yA) * .45, 26);
-  [.08, .3, .45, .75, .92].forEach(fx => {
+  [.36, .3, .5, .75, .72].forEach(fx => {
     const a = NS('g', {}, svg); a._x = W * fx;
     NS('path', {d:`M0 ${L} L0 0 M-5 7 L0 0 L5 7`, fill:'none', stroke:'#ffd84a', 'stroke-width':2.6, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, a);
     g.arrows.push(a);

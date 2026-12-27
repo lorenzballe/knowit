@@ -15,7 +15,7 @@
 .opt{font:700 max(2cqh,14px)/1.15 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.05cqh 4cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 .lbl{font-family:var(--body);font-weight:700;fill:var(--k)}
-.mono{font-family:var(--mono);font-weight:700}
+.atom{font-family:var(--mono);font-weight:700;fill:color-mix(in srgb,#8a3fb8 66%,var(--k))}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Pick one · how sure">
   <div class="in">
@@ -24,9 +24,9 @@
     <div class="stagebox" id="stage">
       <div id="pic"><svg id="sv"></svg></div>
       <div id="opts">
-        <button class="opt" data-i="0">Spines would block the sunlight it needs</button>
-        <button class="opt" data-i="1">Its defense is chemical instead: mescaline</button>
-        <button class="opt" data-i="2">Without spines it can grow much bigger</button>
+        <button class="opt" data-i="0">Spines would block its sunlight</button>
+        <button class="opt" data-i="1">Its defense is chemical: mescaline</button>
+        <button class="opt" data-i="2">Without spines it grows bigger</button>
       </div>
       <div id="why" class="gone"><p class="body"><b>Chemistry instead of thorns.</b> With no spines, peyote has to protect itself another way: it makes mescaline. That substance gives the plant its very bitter taste and its psychoactive effects, and both are weapons against animals that would eat it.</p></div>
     </div>
@@ -169,17 +169,17 @@ function draw() {
     const [x, y] = v(i), a = (-90 + 60 * i) * Math.PI / 180;
     const x2 = x + Math.cos(a) * r * 0.55, y2 = y + Math.sin(a) * r * 0.55;
     R.bonds.push(Kit.mk('line', {x1: x, y1: y, x2, y2, style: ms}, M));
-    if (pl.letters) txt(M, x2 + Math.cos(a) * ofs * 0.5, y2 + Math.sin(a) * ofs * 0.5, 'O', ofs, 'middle', `fill:${PURPLE}`).classList.add('mono');
+    if (pl.letters) txt(M, x2 + Math.cos(a) * ofs * 0.5, y2 + Math.sin(a) * ofs * 0.5, 'O', ofs, 'middle').classList.add('atom');
   }
   const [cx0, cy0] = v(2);
   const b = r * 0.85;
   const p1 = [cx0 + b * 0.87, cy0 + b * 0.5], p2 = [p1[0] + b * 0.87, p1[1] - b * 0.5];
   R.bonds.push(Kit.mk('path', {d: `M${cx0},${cy0}L${p1}L${p2}`, style: ms}, M));
-  if (pl.letters) txt(M, p2[0] + 2, p2[1], 'NH₂', ofs, 'start', `fill:${PURPLE}`).classList.add('mono');
+  if (pl.letters) txt(M, p2[0] + 2, p2[1], 'NH₂', ofs, 'start').classList.add('atom');
   R.bonds.forEach(e => { const L2 = e.getTotalLength ? e.getTotalLength() : 100; e.style.strokeDasharray = L2; e.style.strokeDashoffset = done ? 0 : L2; });
   M.style.opacity = done ? 1 : 0;
   M.style.display = done ? '' : 'none';
-  R.q = txt(sv, (ub[0] + ub[2]) / 2, (ub[1] + ub[3]) / 2, '?', Math.min(fs * 2.4, (ub[3] - ub[1]) * 0.75), 'middle', 'font-family:var(--display);opacity:.55');
+  R.q = txt(sv, showB ? (ub[0] + ub[2]) / 2 : xr + fs * 4, (ub[1] + ub[3]) / 2, '?', Math.min(fs * 2.4, (ub[3] - ub[1]) * 0.75), 'middle', 'font-family:var(--display);opacity:.55');
   if (done) { R.q.style.opacity = 0; R.q.style.display = 'none'; gh.style.opacity = 0; }
 
   // ---- energy bars

@@ -13,6 +13,8 @@
 #why .body{font:500 max(1.9cqh,13px)/1.35 var(--body);margin:0;overflow-wrap:anywhere}
 .opt{font:700 max(2.1cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.4cqh 4cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Pick one · how sure">
   <div class="in">
@@ -31,7 +33,7 @@
       </div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Pick Franklin's idea, then say how sure you are.</p>
+    <p class="say" id="say">Pick the idea you think was Franklin's.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Franklin's "daylight saving" was a joke about late risers, not about clocks.</div>
     <div class="foot"><span class="src">Source · Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022).</span></div>
   </div>
@@ -40,7 +42,7 @@
 <script>
 const RIGHT = 1;
 let pick = -1, done = false;
-const RED = '#c8372d', SUN = '#f2a900';
+const RED = '#c8372d', INKED = 'color-mix(in srgb,#c8372d 66%,var(--k))', SUN = '#f2a900';
 
 function draw(){
   const svg = Kit.$('pic');
@@ -93,14 +95,14 @@ function draw(){
   Kit.mk('polygon', {points: `${mx},${my-bh*.6} ${mx+bh*1.6},${my-bh*1.1} ${mx+bh*1.1},${my} ${mx+bh*1.8},${my+bh*.9} ${mx},${my+bh*.6}`, fill: SUN}, flash);
   Kit.mk('circle', {cx: wcx, cy: wcy, r: wr, fill: 'var(--c)', stroke: 'var(--k)', 'stroke-width': Math.max(2, wr*.3)}, svg);
   Kit.mk('circle', {cx: wcx, cy: wcy, r: wr*.2, fill: 'var(--k)'}, svg);
-  const boom = Kit.mk('text', {id: 'boom', x: W * .3, y: ground - wr*2 - bl*.45 - fs*.4, 'text-anchor': 'middle', fill: RED, opacity: 0, style: `font:800 ${fs*1.35}px var(--display)`}, svg);
+  const boom = Kit.mk('text', {id: 'boom', x: W * .3, y: ground - wr*2 - bl*.45 - fs*.4, 'text-anchor': 'middle', fill: INKED, opacity: 0, style: `font:800 ${fs*1.35}px var(--display)`}, svg);
   boom.textContent = 'BOOM!';
   // stamp
   const sx = x0 + hw/2, sy = y0 + hh*.46, sw = hw*.92, sh = fs*2.3;
   const stamp = Kit.mk('g', {id: 'stamp', opacity: 0}, svg);
   const inner = Kit.mk('g', {transform: `rotate(-10 ${sx} ${sy})`}, stamp);
   Kit.mk('rect', {x: sx - sw/2, y: sy - sh/2, width: sw, height: sh, rx: sh*.2, fill: 'var(--c)', stroke: RED, 'stroke-width': Math.max(2.5, fs*.22)}, inner);
-  const st = Kit.mk('text', {x: sx, y: sy + fs*.36, 'text-anchor': 'middle', fill: RED, style: `font:800 ${Math.max(13, Math.min(fs, sw/9))}px var(--mono)`}, inner);
+  const st = Kit.mk('text', {x: sx, y: sy + fs*.36, 'text-anchor': 'middle', fill: INKED, style: `font:800 ${Math.max(13, Math.min(fs, sw/9))}px var(--mono)`}, inner);
   st.textContent = 'TAX ON SHUTTERS';
   if (done) finalState();
 }
@@ -129,7 +131,7 @@ function reveal(){
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const ok = pick === RIGHT, said = Kit.$('opts').children[pick].textContent;
   Kit.answer({choice: said, correct: ok, sure: pct});
-  Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
+  Kit.$('card').classList.add('told'); Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, ok ? 'Cannons and shutters: right' : 'Not that one: it was cannons and shutters');
   Kit.show('keep');
   Kit.haptic(ok ? 'success' : 'light');

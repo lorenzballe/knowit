@@ -119,7 +119,8 @@ gsap.registerPlugin(MotionPathPlugin);
     readout = label(gL, cx + hw * .42, yOf(0) + fs * .35, '', {'font-weight': 800});
     if (!touched) {
       hint = Kit.mk('g', {class: 'hint'}, gL);
-      const ay = yOf(0) + EV * PX * .26;
+      // over the name where there is room for both, under it where the mountain is drawn low
+      const nameY = EV * PX * .55, ay = yOf(0) + (nameY - fs > EV * PX * .26 + fs * 1.4 + 4 ? EV * PX * .26 : nameY + fs * .55);
       Kit.mk('path', {d: `M${cx - hw * .1},${ay} v${fs * 1.4} m-5,-6 l5,6 l5,-6`, stroke: CREAM, 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, hint);
     }
     surface(svg);

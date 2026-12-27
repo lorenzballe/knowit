@@ -82,8 +82,9 @@ Kit.onShow.card = () => {
   const {W, H} = Kit.fitSvg(svg);
   const f = Math.max(12, Math.min(W*.042, H*.055));
   // vertical budget, from the bottom up
-  const axisY = H - .35*f;
-  const regY = axisY - 1.6*f;
+  // In a low box (a small phone, once answered) the axis's own line goes: the scene needs its room.
+  const low = H < 185, axisY = H - .35*f;
+  const regY = low ? axisY : axisY - 1.6*f;
   const trY = regY - 1.75*f;
   const winY = trY - 1.7*f;
   const pB = winY - 1.4*f;        // scene bottom
@@ -99,9 +100,10 @@ Kit.onShow.card = () => {
   Kit.mk('feGaussianBlur', {stdDeviation: f*.2, result: 'b'}, gl);
   const m = Kit.mk('feMerge', {}, gl); Kit.mk('feMergeNode', {in: 'b'}, m); Kit.mk('feMergeNode', {in: 'SourceGraphic'}, m);
 
-  const by = (pB + 1.6*f) / 2 + .2*f;
+  const ly = pB - .6*f, sTop = 2*f, sBot = ly - 1.15*f;     // the names' line; the scene stands between
+  const by = (sTop + sBot) / 2;
   const sx = W*.1, gL = W*.42, gR = W*.6, scrX = W*.9;
-  const gH = Math.min(pB*.5, W*.4);
+  const gH = Math.max(18, Math.min(pB*.5, W*.4, (sBot - sTop) / 1.2));
 
   // lamp
   Kit.mk('circle', {cx: sx, cy: by, r: f*.9, fill: 'rgba(16,16,12,.18)', stroke: '#10100c', 'stroke-width': 2}, svg);
@@ -119,7 +121,6 @@ Kit.onShow.card = () => {
   const spot = Kit.mk('circle', {cx: scrX, cy: by, r: f*.7, filter: 'url(#glow)'}, svg);
 
   const read = t(W/2, 1.45*f, '', {fs: f*1.05});
-  const ly = pB - .6*f;
   t(sx, ly, 'lamp', {}).style.fill = ink;
   t((gL+gR)/2, ly, 'glass', {}).style.fill = ink;
   t(scrX, ly, 'screen', {}).style.fill = ink;
@@ -130,7 +131,7 @@ Kit.onShow.card = () => {
   const xv = x0 + VIS*(x1-x0);
   t((x0 + xv)/2, regY, 'VISIBLE', {}).style.fill = ink;
   t((xv + x1)/2, regY, 'ULTRAVIOLET', {}).style.fill = ink;
-  const ax = t(W/2, axisY, 'lower frequency  →  higher frequency', {fs: f*.9}); ax.style.fill = ink; ax.style.opacity = .7;
+  if (!low) { const ax = t(W/2, axisY, 'lower frequency  →  higher frequency', {fs: f*.9}); ax.style.fill = ink; ax.style.opacity = .7; }
 
   // the pass window, revealed at the end
   const win = Kit.mk('g', {}, svg);

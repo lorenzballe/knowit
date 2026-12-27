@@ -10,9 +10,11 @@
 #ctrl{display:flex;align-items:center;gap:3cqw}
 #go{font:700 max(2.3cqh,15px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 6cqw;cursor:pointer}
 #go:disabled{opacity:.5}
-#cnt{font:600 max(1.8cqh,12px)/1.2 var(--mono);color:var(--muted)}
+#cnt{font:600 max(1.8cqh,12px)/1.2 var(--mono);color:color-mix(in srgb,var(--k) 82%,transparent)}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body)}
+/* A small phone: the headline on one line, so the mountain keeps its room and its names stay readable. */
+@container (max-height:520px){#why .big{font-size:20px;line-height:1.15}}
 .mt{fill:color-mix(in srgb,var(--k) 72%,var(--c));stroke:var(--k);stroke-width:2;stroke-linejoin:round}
 .ghost{fill:none;stroke:var(--k);stroke-width:2;stroke-dasharray:6 6;opacity:.55}
 .lay{stroke:var(--k);stroke-width:1.5;stroke-linejoin:round}
@@ -21,7 +23,7 @@
 .mag{fill:#ff6a2b}
 .ground{stroke:var(--k);stroke-width:2.5}
 .lbl{font-family:var(--body);font-weight:700;fill:var(--k);paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round}
-.lbl.h{fill:#d8461a}
+.lbl.h{fill:color-mix(in srgb,#d8461a 54%,var(--k))}
 .ash{fill:color-mix(in srgb,var(--k) 45%,var(--c))}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Build it · volcano">

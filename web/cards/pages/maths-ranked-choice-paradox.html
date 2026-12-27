@@ -16,6 +16,8 @@
 .opt i{width:max(1.4cqh,10px);height:max(1.4cqh,10px);border-radius:50%;flex:none}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="maths" data-kind="Pick one · how sure">
   <div class="in">
@@ -82,12 +84,12 @@ function panel(y, titleH, x0, bw, bh, gap, title, r1, r2, show2, res, win, fs, s
   }
   const y1 = y + titleH, y2 = y1 + bh + gap;
   for (const [yy, lab] of [[y1,'1st'],[y2,'2nd']])
-    Kit.mk('text', {x: 0, y: yy + bh/2, 'dominant-baseline':'central', style:`fill:var(--k);opacity:.7;font:700 ${sm}px var(--body)`}, svg).textContent = lab;
+    Kit.mk('text', {x: 0, y: yy + bh/2, 'dominant-baseline':'central', style:`fill:var(--k);font:700 ${sm}px var(--body)`}, svg).textContent = lab;
   bar(x0, y1, bw, bh, r1, fs, sm);
   if (show2) bar(x0, y2, bw, bh, r2, fs, sm);
   else {
     Kit.mk('rect', {x: x0, y: y2, width: bw - 1.5, height: bh, rx: Math.min(bh*.18, 6), style:'fill:color-mix(in srgb,var(--k) 10%,transparent);stroke:color-mix(in srgb,var(--k) 35%,transparent);stroke-dasharray:4 4'}, svg);
-    Kit.mk('text', {x: x0 + bw/2, y: y2 + bh/2, 'text-anchor':'middle', 'dominant-baseline':'central', style:`fill:var(--k);font:800 ${fs*1.2}px var(--display)`}, svg).textContent = '?';
+    Kit.mk('text', {x: x0 + bw * .4, y: y2 + bh/2, 'text-anchor':'middle', 'dominant-baseline':'central', style:`fill:var(--k);font:800 ${fs*1.2}px var(--display)`}, svg).textContent = '?';
   }
   const mx = x0 + bw/2;
   Kit.mk('line', {x1: mx, x2: mx, y1: y1 - sm*.35, y2: y2 + bh + sm*.35, style:'stroke:var(--k);stroke-width:2;stroke-dasharray:5 4;opacity:.75'}, svg);
@@ -121,6 +123,7 @@ function reveal(){
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const ok = pick === RIGHT, said = Kit.$('opts').children[pick].textContent;
   Kit.answer({choice: said, correct: ok, sure: pct});
+  Kit.$('card').classList.add('told');
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
   Kit.show('keep');

@@ -12,6 +12,8 @@
 #read.bad{background:var(--k);color:var(--c)}
 #why{font:600 max(1.85cqh,13px)/1.35 var(--body);color:var(--k);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="medicine" data-kind="Drag · dose">
   <div class="in">
@@ -59,7 +61,7 @@ function draw(){
   Kit.mk('line', {x1: X(LIM), x2: X(LIM), y1: yTop - fs * .3, y2: yBot, style: 'stroke:var(--k)', 'stroke-width': Math.max(1.5, fs * .1), 'stroke-dasharray': `${fs * .4} ${fs * .3}`}, svg);
   Kit.mk('text', {x: X(LIM) + fs * .35, y: yTop + fs * .7, 'font-size': fs}, svg).textContent = 'Legal limit';
   Kit.mk('text', {x: x0 + fs * .35, y: yTop + fs * .7, 'font-size': fs}, svg).textContent = 'harm ↑';
-  Kit.mk('text', {x: x0 + fs * .35, y: yBot - fs * .6, 'font-size': fs * .95}, svg).textContent = 'Deodorants';
+  Kit.mk('text', {x: x0 + fs * .35, y: yBot - fs * 1.15, 'font-size': fs * .95}, svg).textContent = 'Deodorants';
   // axes
   Kit.mk('line', {x1: x0, x2: x1, y1: yBot, y2: yBot, style: 'stroke:var(--k)', 'stroke-width': Math.max(2, fs * .14)}, svg);
   Kit.mk('text', {x: x1, y: yBot + fs * 1.9, 'font-size': fs, 'text-anchor': 'end'}, svg).textContent = 'amount →';
@@ -98,7 +100,7 @@ function tFrom(e){ const r = G.svg.getBoundingClientRect(); return (e.clientX - 
 function finish(){
   if (done) return; done = true;
   Kit.haptic('success');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   const back = {t: S.t};
   if (Kit.calm) setT(0.15);
   else gsap.to(back, {t: 0.15, duration: 1.1, ease: 'power2.inOut', delay: .3, onUpdate: () => { S.t = back.t; paint(); }});

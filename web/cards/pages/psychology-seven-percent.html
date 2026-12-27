@@ -20,7 +20,7 @@
 .voice,.face{display:flex;align-items:center;gap:1.6cqw;transition:opacity .45s}
 .voice svg{width:12cqw;height:4.6cqh;display:block;overflow:visible}
 .face svg{width:5.8cqh;height:5.8cqh;display:block;flex:none}
-.voice i,.face i{font:600 max(1.5cqh,11.5px)/1.12 var(--body);font-style:normal;opacity:.88;width:min-content}
+.voice i,.face i{font:600 max(1.5cqh,12px)/1.12 var(--body);font-style:normal;width:min-content}
 .cap{font:600 max(1.6cqh,12px)/1.3 var(--body);margin:0}
 .cap b{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.9em;margin-right:.45em;opacity:.8}
 .lose{opacity:.32}
@@ -132,14 +132,14 @@
     }
     // The hole says what the chart is about: what it is famous for, then what it really measured.
     // The two lines sit as one block in the middle, the small one clear of the big one's descent.
-    const small = Math.max(11, r0 * .21);
+    const small = Math.max(12, r0 * .21);
     const centre = (big, sub, scale) => {
       const g = Kit.mk('g', {}, svg);
       const top = txt(cx, cy, big, {'font-family': 'Fraunces', 'font-weight': 800, 'font-size': Math.max(18, r0 * .6) * scale, 'text-anchor': 'middle'}, g);
       fit(top, r0 * 1.6);
       const bs = +top.getAttribute('font-size'), yb = cy - (bs * 1.3 + small * 1.2) / 2 + bs * .95;
       top.setAttribute('y', yb);
-      txt(cx, yb + bs * .32 + small * 1.02, sub, {'font-family': 'Figtree', 'font-weight': 600, 'font-size': small, 'text-anchor': 'middle', opacity: .85}, g);
+      txt(cx, yb + bs * .32 + small * 1.02, sub, {'font-family': 'Figtree', 'font-weight': 600, 'font-size': small, 'text-anchor': 'middle'}, g);
       return g;
     };
     const hole = honest ? centre('feelings', 'only', .72) : centre('93%', 'non-verbal', 1);
@@ -152,7 +152,7 @@
       const sw = Math.max(5, fsLab * .42), tx = x0 + sw * 2 + 7, ly = y + fsNum * 1.22 + fsLab * .95;
       Kit.mk('circle', {cx: x0 + sw, cy: y + fsNum * .55, r: sw, fill: INK, 'fill-opacity': s.op, stroke: INK, 'stroke-width': s.op < 1 ? 1.2 : 0}, legend);
       txt(tx, y + fsNum * .9, s.v + '%', {'font-family': 'Fraunces', 'font-weight': 800, 'font-size': fsNum}, legend);
-      const lab = {'font-family': 'Figtree', 'font-weight': 600, 'font-size': fsLab, opacity: .88};
+      const lab = {'font-family': 'Figtree', 'font-weight': 600, 'font-size': fsLab};
       const now = txt(tx, ly, honest ? s.real : s.name, lab, legend);
       fit(now, W - tx - 2);
       if (swap) {
@@ -262,7 +262,7 @@
           const at = .9 + i * .45;
           tl.to(w.strike, {attr: {x2: w.x2}, duration: .3, ease: 'power2.out'}, at);
           tl.to([w.was, w.strike], {opacity: 0, y: -5, duration: .3}, at + .45);
-          tl.fromTo(w.now, {opacity: 0, y: 6}, {opacity: .88, y: 0, duration: .35, ease: 'power2.out'}, at + .55);
+          tl.fromTo(w.now, {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .35, ease: 'power2.out'}, at + .55);
         });
         const at = .9 + swaps.length * .45 + .2;
         tl.to(holeWas, {opacity: 0, duration: .3}, at);

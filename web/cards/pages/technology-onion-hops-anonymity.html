@@ -12,6 +12,8 @@
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);overflow-wrap:break-word}
 #pk{cursor:grab}
 #pk:active{cursor:grabbing}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Drag · watch">
   <div class="in">
@@ -30,11 +32,11 @@
 <script src="kit/astute-card.js"></script>
 <script>
 let done = false, running = false, G = null, tl = null, pulse = null;
-const RED = '#e5484d';
+const RED = '#e5484d', REDT = `color-mix(in srgb,${RED} 34%,var(--k))`;
 const ink = p => `color-mix(in srgb,var(--k) ${p}%,transparent)`;
 const tint = p => `color-mix(in srgb,var(--k) ${p}%,var(--c))`;
 
-function finishText(){ Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }
+function finishText(){ Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }
 
 // a flat onion bulb of half-width R, centred on 0,0, with a pointed top
 function onionPath(R){
@@ -102,21 +104,22 @@ function draw(){
       tx.textContent = n.t;
     }
     if (n.note) {
-      const right = n.x < W / 2, nx = i === 4 ? n.x + bw/2 + 8 : (right ? n.x + mw/2 + 8 : n.x - mw/2 - 8);
-      const nt = Kit.mk('text', {x: nx, y: n.y, 'text-anchor': (i === 4 || right) ? 'start' : 'end', 'dominant-baseline': 'central',
-        style: `font:600 ${fs}px var(--body);fill:${i === 4 ? RED : 'var(--k)'};paint-order:stroke;stroke:var(--c);stroke-width:4px;opacity:0`}, svg);
+      // what each relay knows is written over it, on the side the links leave free
+      const left = n.x < W / 2, nx = i === 4 ? n.x + bw/2 + 8 : left ? Math.max(4, n.x - fs * 3.4) : W - 3;
+      const nt = Kit.mk('text', {x: nx, y: i === 4 ? n.y : n.y - mh/2 - fs * .85, 'text-anchor': i === 4 || left ? 'start' : 'end', 'dominant-baseline': 'central',
+        style: `font:600 ${fs}px var(--body);fill:${i === 4 ? REDT : 'var(--k)'};paint-order:stroke;stroke:var(--c);stroke-width:4px;opacity:0`}, svg);
       nt.textContent = n.note; notes[i] = nt;
     }
     return g;
   });
   // the hidden-source mark beside you
   const qm = Kit.mk('text', {x: N[0].x + bw/2 + 8, y: N[0].y, 'dominant-baseline': 'central',
-    style: `font:700 ${fs}px var(--body);fill:${RED};opacity:0`}, svg);
+    style: `font:700 ${fs}px var(--body);fill:${REDT};opacity:0;paint-order:stroke;stroke:var(--c);stroke-width:4px`}, svg);
   qm.textContent = 'trace lost: ?';
   // The stop mark sits on the 2→3 link when the notes leave it room, and beside relay 3 when they do not.
   const tightQ = H * .2 < fs * 3.4;
   const stop = Kit.mk('text', {x: tightQ ? N[3].x + mw/2 + Math.max(12, r*.8) : (N[3].x + N[2].x)/2, y: tightQ ? N[3].y : (N[3].y + N[2].y)/2, 'text-anchor': 'middle', 'dominant-baseline': 'central',
-    style: `font:900 ${Math.max(18, r*1.1)}px var(--display);fill:${RED};paint-order:stroke;stroke:var(--c);stroke-width:5px;opacity:0`}, svg);
+    style: `font:900 ${Math.max(18, r*1.1)}px var(--display);fill:${REDT};paint-order:stroke;stroke:var(--c);stroke-width:5px;opacity:0`}, svg);
   stop.textContent = '?';
   // where to drop it on relay 1
   const ring = Kit.mk('circle', {cx: N[1].x, cy: N[1].y, r: r * 1.6, style: `fill:none;stroke:var(--k);stroke-width:2;stroke-dasharray:5 5;opacity:0`}, svg);
@@ -156,7 +159,7 @@ function draw(){
     .to(notes[4], {opacity: 1, duration: .3})
     .to(trace, {opacity: 1, duration: .45})
     .to(stop, {opacity: 1, scale: 1, duration: .35, transformOrigin: '50% 50%'})
-    .to(els[0], {opacity: .25, duration: .5}, '<')
+    .to(els[0].querySelectorAll('circle,path,text'), {opacity: .5, duration: .5}, '<')     // the ink fades, its plate stays: no link shows through
     .to(qm, {opacity: 1, duration: .3}, '<.2');
 
   if (done) { tl.progress(1); return; }

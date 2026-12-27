@@ -219,16 +219,19 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster
     await settle(page, 3200, 9000);
     // What speaks of the answer played (the kit's verdict line, and any line or label YOU finds) is hidden, its room
     // kept, before the picture.
+    // A sentence of the reader's own in the midst of others is marked by its page (data-you): the others close up on it,
+    // and a drawing given the room it leaves draws itself again, so the labels are looked at after that.
+    const marked = await page.evaluate(() => { const own = [...document.querySelectorAll('.card [data-you]')].filter(el => el.getClientRects().length); own.forEach(el => { el.style.display = 'none'; }); return own.length; });
+    if (marked) await settle(page, 1200, 6000);
     await page.evaluate(() => {
       const YOU = window.__notMine, SHAPE = /^(line|rect|circle|ellipse|path|polygon)$/;
-      document.querySelectorAll('.grade').forEach(el => { el.style.visibility = 'hidden'; });
-      // A sentence of the reader's own in the midst of others is marked by its page (data-you): the others close up on it.
       document.querySelectorAll('.card [data-you]').forEach(el => { el.style.display = 'none'; });
+      document.querySelectorAll('.grade').forEach(el => { el.style.visibility = 'hidden'; });
       // And a tag that turned into the verdict ("NOT QUITE") says again what it said.
       const tag = document.querySelector('.card .label .tag'); if (tag && window.__tag && tag.textContent !== window.__tag) tag.textContent = window.__tag;
       for (const el of document.querySelectorAll('.card *')) {
         // The question, the tag and the line to keep speak to every reader ("a choice you were already making").
-        if (el.closest('.keep, .q, .tag')) continue;
+        if (el.closest('.keep, .q, .tag, [data-you]')) continue;
         const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
         // So does a paragraph that comes to "your guess" further on; what it says of this answer, its page marks.
         const at = own.search(YOU); if (at < 0 || (at > 0 && own.length > 60)) continue;

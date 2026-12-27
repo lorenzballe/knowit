@@ -324,7 +324,7 @@
     mk('path', {d, fill: INK, transform: 'translate(3,3)'}, inn);
     mk('path', {d, fill: SUN, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round'}, inn);
     const F = Math.max(12, r * .68);
-    const t = text(inn, 0, F * .36, 'Ir!', {'text-anchor': 'middle', 'font-size': F, fill: RED, class: 'disp'});
+    const t = text(inn, 0, F * .36, 'Ir!', {'text-anchor': 'middle', 'font-size': F, fill: CLAY, class: 'disp'});
     blocks.push({x: cx - r, y: cy - r, w: r * 2, h: r * 2});
     if (anim && !Kit.calm) gsap.from(inn, {scale: 0, rotation: -40, transformOrigin: '50% 50%', duration: .7, ease: 'elastic.out(1,.45)'});
     return t;

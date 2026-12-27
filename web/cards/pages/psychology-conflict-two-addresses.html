@@ -24,7 +24,7 @@
 #pic2 text.pill{fill:var(--c);font-weight:800}
 .front .say{flex:none;margin:12px 0 0}
 #commit{align-self:flex-start;flex:none;margin-top:16px;font:700 max(2.1cqh,14px)/1.2 var(--body);background:#fff;color:var(--c);border:0;opacity:1;transition:background-color .25s,color .25s}
-#commit:disabled{opacity:1;background:rgba(255,255,255,.35);color:rgba(255,255,255,.7)}
+#commit:disabled{opacity:1;background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);color:var(--k)}
 /* The back's foot keeps the corner for the app's two buttons itself (the kit's .foot), so the
    face's own reserve under it was the same room twice: on a small phone the drawing gave it up. */
 .turn>.back{padding-bottom:0}
@@ -40,6 +40,7 @@
   .back .keep{padding-top:9px;padding-bottom:9px}
 }
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="psychology" data-kind="Take a side · point of view">
   <div class="in">
@@ -156,8 +157,8 @@ const Turn = {
       const ay = GY + 11, d = fs * 1.05, hh = fs * .38;
       Kit.mk('path', {d: `M${x - d},${ay} H${x + d} M${x - d + hh},${ay - hh} L${x - d},${ay} L${x - d + hh},${ay + hh} M${x + d - hh},${ay - hh} L${x + d},${ay} L${x + d - hh},${ay + hh}`, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .85}, L);
     }
-    F.lSay.setAttribute('opacity', S.touched && p > .5 ? .6 : 1);
-    F.lPut.setAttribute('opacity', S.touched && p < .5 ? .6 : 1);
+    F.lSay.setAttribute('opacity', S.touched && p > .5 ? .86 : 1);
+    F.lPut.setAttribute('opacity', S.touched && p < .5 ? .86 : 1);
   }
   function setP(v) { S.p = clamp(0, 1, v); paintFront(); }
 
@@ -204,6 +205,8 @@ const Turn = {
     const k = zi(S.p), side = k < 2 ? 'A' : k > 2 ? 'B' : 'AB';
     const rowA = Kit.mk('g', {opacity: side === 'B' ? .6 : 1}, svg);
     const rowB = Kit.mk('g', {opacity: side === 'A' ? .6 : 1}, svg);
+    // the row that is not yours steps back in its drawing; its words stay as clear as the others
+    const words = Kit.mk('g', {}, svg);
     const clip = (id, x0, w0) => { const cp = Kit.mk('clipPath', {id}, svg); return Kit.mk('rect', {x: x0, y: -4, width: w0, height: H + 8}, cp); };
     const tag = Math.round(W) + '' + Math.round(H);
     const line = (g, d, extra = {}) => Kit.mk('path', Object.assign({d, fill: 'none', stroke: 'currentColor', 'stroke-width': sw, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, extra), g);
@@ -224,8 +227,8 @@ const Turn = {
     Kit.mk('path', {d: `M${bx1},${yA} L${c0},${yA - cH} L${bx2},${yA} Z`, fill: 'rgba(255,255,255,.2)'}, gA);
     line(gA, `M0,${yA} L${bx1},${yA} L${c0},${yA - cH} L${bx2},${yA} L${xe},${yA}`);
     line(gC, `M${xd},${yA - hs} L${xe},${yA - hs}`, {'stroke-dasharray': `${sw * 2.6} ${sw * 2.2}`});
-    const costL = text(rowA, xe, Math.max(fs * .9, yA - hs - sw / 2 - fs * .4), 'or a cost that stays', fs, {'text-anchor': 'end'});
-    const capA = text(rowA, 0, yA + capY, "say no: one hard talk, then it's over", fs);
+    const costL = text(words, xe, Math.max(fs * .9, yA - hs - sw / 2 - fs * .4), 'or a cost that stays', fs, {'text-anchor': 'end'});
+    const capA = text(words, 0, yA + capY, "say no: one hard talk, then it's over", fs);
 
     // row B: you and the mirror, then the yes that comes back
     const iB = Kit.mk('g', {}, rowB);
@@ -240,7 +243,7 @@ const Turn = {
     dB += ` L${xe},${yB}`;
     Kit.mk('path', {d: fB, fill: 'rgba(255,255,255,.2)'}, gB);
     line(gB, dB);
-    const capB = text(rowB, 0, yB + capY, 'put up with it: paid every time', fs);
+    const capB = text(words, 0, yB + capY, 'put up with it: paid every time', fs);
 
     // the reader's answer, on their own row
     function mark(row, cap) {

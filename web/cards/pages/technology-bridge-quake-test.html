@@ -16,139 +16,151 @@
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Pick one · how sure">
   <div class="in">
-    <div class="label"><svg></svg><span class="t"></span><span class="tag">SEISMIC TEST</span></div>
-    <h2 class="q">A 6.8 earthquake hit this bridge while it was being built. What happened?</h2>
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">KOBE, 1995</span></div>
+    <h2 class="q">In 1995 an earthquake hit Japan’s Akashi Bridge, half built. What did it do?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pic" aria-label="A suspension bridge under construction on a timeline, with the 1995 quake marked"></svg>
+      <svg id="pic" aria-label="The Akashi Kaikyo Bridge in January 1995: two towers and their cables over the sea, the deck still to be hung"></svg>
       <div id="opts">
-        <button class="opt" data-i="0">It collapsed</button>
-        <button class="opt" data-i="1">Badly damaged</button>
-        <button class="opt" data-i="2">It survived</button>
+        <button class="opt" data-i="0">Felled a tower</button>
+        <button class="opt" data-i="1">Cracked it</button>
+        <button class="opt" data-i="2">Made it longer</button>
       </div>
-      <div id="why" class="gone"><p class="body"><b>It survived.</b> A real quake, the hardest test it could get, showed the bridge can endure strong seismic shaking.</p></div>
+      <div id="why" class="gone"><p class="body"><b>It made it longer.</b> The towers held, but the ground had moved: they stood a metre further apart. The deck was not hung yet, so its length was changed.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Guess its fate, then say how sure you are.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A 6.8 quake struck the bridge mid-construction, and it stood.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021).</span></div>
+    <p class="say" id="say">Pick one, then say how sure you are.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The longest bridge of its time owes its last metre to an earthquake.</div>
+    <div class="foot"><span class="src">Source · Honshu-Shikoku Bridge Expressway Co.</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const RIGHT = 2, HOT = '#d64933';
-let pick = -1, done = false, R = {};
+// The picture: the Akashi Kaikyo Bridge as it stood in January 1995, its two towers up and its cables hung, the deck
+// only a dashed line. The quake shakes it, the ground on the right slides away and takes its tower along (drawn many
+// times larger than the metre it was), and the deck is then hung over the longer span. Drawn at its real size.
+const RIGHT = 2, HOT = '#c22f1c', PAPER = '#fff8ea';
+let pick = -1, done = false, R = {}, now = {shift: 0, deck: 0};
 const S = Kit.$('pic');
 const st = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(';');
 const ink = (p) => p === 100 ? 'var(--k)' : `color-mix(in srgb,var(--k) ${p}%,transparent)`;
 
 function txt(s, attrs, sty, parent) { const t = Kit.mk('text', attrs, parent); t.setAttribute('style', sty); t.textContent = s; return t; }
+function put(tag, attrs, sty, parent) { const e = Kit.mk(tag, attrs, parent); e.setAttribute('style', sty); return e; }
+
+function bridge() {
+  const {W, H, fs, deckY, seaY, top, sag, xL} = R, g = R.br;
+  g.innerHTML = '';
+  const dx = now.shift * R.dx, xR = R.xR + dx, xm = (xL + xR) / 2, c = 2 * sag - top, aL = W * .07, aR = W * .93 + dx;
+  const line = Math.max(1.8, fs * .17), dh = fs * .42;
+  // the shores
+  put('rect', {x: 0, y: deckY + dh, width: W * .1, height: H - deckY - dh}, st({fill: ink(100)}), g);
+  put('rect', {x: W * .9 + dx, y: deckY + dh, width: Math.max(0, W * .1 - dx), height: H - deckY - dh}, st({fill: ink(100)}), g);
+  // the cables
+  const cable = (d) => put('path', {d}, st({fill: 'none', stroke: ink(100), 'stroke-width': line, 'stroke-linecap': 'round'}), g);
+  cable(`M ${aL} ${deckY + dh / 2} Q ${(aL + xL) / 2 + fs * .4} ${(deckY + top) / 2 + fs} ${xL} ${top}`);
+  cable(`M ${aR} ${deckY + dh / 2} Q ${(aR + xR) / 2 - fs * .4} ${(deckY + top) / 2 + fs} ${xR} ${top}`);
+  cable(`M ${xL} ${top} Q ${xm} ${c} ${xR} ${top}`);
+  // the deck, hung from the towers to the middle: a dashed line where it is still to come
+  const segs = 14, sw = (xR - xL) / segs, hung = now.deck * (segs / 2 + 1);
+  const ends = Math.min(1, hung);
+  for (const [a, b] of [[aL, xL], [xR, aR]]) {
+    if (ends >= 1) put('rect', {x: a, y: deckY, width: b - a, height: dh}, st({fill: ink(100)}), g);
+    else put('line', {x1: a, y1: deckY + dh / 2, x2: b, y2: deckY + dh / 2}, st({stroke: ink(60), 'stroke-width': line * .8, 'stroke-dasharray': `${fs * .3} ${fs * .3}`}), g);
+  }
+  for (let i = 0; i < segs; i++) {
+    const at = Math.min(i, segs - 1 - i) + 1, x = xL + i * sw;
+    if (hung - 1 >= at - .5) {
+      put('rect', {x: x - .3, y: deckY, width: sw + .6, height: dh}, st({fill: ink(100)}), g);
+      if (i) { const t = i / segs, y = (1 - t) * (1 - t) * top + 2 * t * (1 - t) * c + t * t * top; put('line', {x1: x, y1: y, x2: x, y2: deckY}, st({stroke: ink(100), 'stroke-width': Math.max(1, fs * .08)}), g); }
+    } else put('line', {x1: x, y1: deckY + dh / 2, x2: x + sw, y2: deckY + dh / 2}, st({stroke: ink(60), 'stroke-width': line * .8, 'stroke-dasharray': `${fs * .3} ${fs * .3}`}), g);
+  }
+  // the towers: two legs and their crossed braces
+  R.towers = [];
+  for (const x of [xL, xR]) {
+    const t = Kit.mk('g', {}, g), w = fs * 1.25, leg = fs * .3, y0 = top - fs * .35, y1 = seaY + fs * .45;
+    for (const k of [-1, 1]) put('rect', {x: x + k * w / 2 - leg / 2, y: y0, width: leg, height: y1 - y0}, st({fill: ink(100)}), t);
+    const n = Math.max(3, Math.round((deckY - y0) / (w * 1.05))), h = (deckY - y0) / n;
+    let d = '';
+    for (let i = 0; i < n; i++) d += `M ${x - w / 2} ${y0 + i * h} L ${x + w / 2} ${y0 + (i + 1) * h} M ${x + w / 2} ${y0 + i * h} L ${x - w / 2} ${y0 + (i + 1) * h}`;
+    put('path', {d}, st({fill: 'none', stroke: ink(100), 'stroke-width': Math.max(1.2, fs * .11)}), t);
+    put('rect', {x: x - w * .75, y: y1 - fs * .1, width: w * 1.5, height: fs * .55, rx: 2}, st({fill: ink(100)}), t);
+    t.dataset.ox = x; t.dataset.oy = y1;
+    R.towers.push(t);
+  }
+  if (R.arrow) {
+    const a = xL + fs * 1.15, b = xR - fs * 1.15, y = R.arrowY, h = fs * .35;
+    R.arrow.setAttribute('d', `M ${a} ${y} H ${b} M ${a + h} ${y - h} L ${a} ${y} L ${a + h} ${y + h} M ${b - h} ${y - h} L ${b} ${y} L ${b - h} ${y + h}`);
+  }
+}
+/** The span's last metre: a nought as it was drawn on paper, a one in white as it was built. */
+function last(built) { R.last.textContent = built ? '1' : '0'; R.last.setAttribute('style', st({fill: built ? PAPER : ink(100)})); }
 
 let seen = '';
 function draw() {
   const {W, H, f} = Kit.fitSvg(S);
   seen = `${Math.round(W)}x${Math.round(H)}`;
   S.innerHTML = '';
-  const fs = Math.max(f, 12);
-  R = {fs, W, H};
-  const compact = H < fs * 14;
-  // timeline
-  const x0 = W * .06, x1 = W * .94, xm = W * .5, ty = Math.max(fs * 1.7, H * .1);
-  const tl = Kit.mk('g', {}, S);
-  // In a low box the two words sit at the ends of the line, level with it, so the bridge keeps the height.
-  const lab = compact ? ty + fs * .36 : ty + fs * 1.6;
-  const b1 = txt('being built', {x: x0, y: lab}, st({font: `600 ${fs}px var(--body)`, fill: ink(70)}), tl);
-  const b2 = txt('finished', {x: x1, y: lab, 'text-anchor': 'end'}, st({font: `600 ${fs}px var(--body)`, fill: ink(45)}), tl);
-  let a0 = x0, a1 = x1;
-  if (compact) { try { a0 = x0 + b1.getComputedTextLength() + fs * .7; a1 = x1 - b2.getComputedTextLength() - fs * .7; } catch (_) { a0 = x0 + fs * 6.5; a1 = x1 - fs * 5; } }
-  const l1 = Kit.mk('line', {x1: a0, y1: ty, x2: xm, y2: ty}, tl); l1.setAttribute('style', st({stroke: ink(100), 'stroke-width': fs * .28, 'stroke-linecap': 'round'}));
-  const l2 = Kit.mk('line', {x1: xm, y1: ty, x2: a1, y2: ty}, tl); l2.setAttribute('style', st({stroke: ink(35), 'stroke-width': fs * .2, 'stroke-dasharray': `${fs * .4} ${fs * .4}`, 'stroke-linecap': 'round'}));
-  R.year = txt('1995', {x: xm, y: ty - fs * .9, 'text-anchor': 'middle'}, st({font: `800 ${fs * 1.05}px var(--body)`, fill: ink(100)}), tl);
-  R.dot = Kit.mk('circle', {cx: xm, cy: ty, r: fs * .5}, tl); R.dot.setAttribute('style', st({fill: 'var(--c)', stroke: ink(100), 'stroke-width': fs * .2}));
-  R.ring = Kit.mk('circle', {cx: xm, cy: ty, r: fs * .5}, tl); R.ring.setAttribute('style', st({fill: 'none', stroke: HOT, 'stroke-width': fs * .15, opacity: 0}));
+  const fs = Math.max(f, 12), compact = H < fs * 13;
+  R = {fs, W, H, compact};
+  // the years
+  const x0 = W * .02, x1 = W * .98, xq = W * .5, ty = fs * 1.1, tl = Kit.mk('g', {}, S);
+  const word = (s, a) => txt(s, a, st({font: `700 ${fs}px var(--body)`, fill: ink(100)}), tl);
+  const b1 = word('1988, begun', {x: x0, y: ty}), b2 = word('1998, open', {x: x1, y: ty, 'text-anchor': 'end'});
+  let a0 = x0 + fs * 6.3, a1 = x1 - fs * 5.8;
+  try { a0 = x0 + b1.getComputedTextLength() + fs * .6; a1 = x1 - b2.getComputedTextLength() - fs * .6; } catch (_) { /* measured another day */ }
+  const ly = ty - fs * .34, xd = a0 + (a1 - a0) * .67;
+  put('line', {x1: a0, y1: ly, x2: xd, y2: ly}, st({stroke: ink(100), 'stroke-width': fs * .22, 'stroke-linecap': 'round'}), tl);
+  put('line', {x1: xd, y1: ly, x2: a1, y2: ly}, st({stroke: ink(60), 'stroke-width': fs * .18, 'stroke-dasharray': `${fs * .3} ${fs * .3}`}), tl);
+  R.dot = put('circle', {cx: xd, cy: ly, r: fs * .42}, st({fill: done ? HOT : 'var(--c)', stroke: ink(100), 'stroke-width': fs * .2}), tl);
+  R.ring = put('circle', {cx: xd, cy: ly, r: fs * .42}, st({fill: 'none', stroke: HOT, 'stroke-width': fs * .15, opacity: 0}), tl);
+  txt('1995', {x: xd, y: ty + fs * 1.25, 'text-anchor': 'middle'}, st({font: `800 ${fs}px var(--body)`, fill: ink(100)}), tl);
 
-  // scene
-  const seaY = H * .82, deckY = H * .66, xL = W * .24, xR = W * .76;
-  const top = Math.min(Math.max(ty + fs * (compact ? 1.5 : 3.4), H * .3), deckY - fs), sag = deckY - fs * .7, c = 2 * sag - top;
-  const sea = Kit.mk('rect', {x: 0, y: seaY, width: W, height: Math.max(0, H - seaY)}, S); sea.setAttribute('style', st({fill: ink(10)}));
-  R.seismo = Kit.mk('path', {}, S);
-  let d = `M ${W * .04} ${(seaY + H) / 2}`;
-  const n = 46;
+  // the bridge
+  const seaY = H * .84, deckY = H * .7;
+  R.xL = W * .25; R.xR = W * .72; R.dx = Math.max(fs * 1.3, W * .045);
+  R.seaY = seaY; R.deckY = deckY;
+  R.top = Math.min(Math.max(ty + fs * 2.4, H * .22), deckY - fs * 2.4); R.sag = deckY - fs * .9;
+  put('rect', {x: 0, y: seaY, width: W, height: Math.max(0, H - seaY)}, st({fill: ink(16)}), S);
+  const mid = (seaY + H) / 2, n = 56;
+  let d = `M ${W * .1} ${mid}`;
   for (let i = 1; i <= n; i++) {
-    const t = i / n, x = W * .04 + t * W * .92;
-    const env = Math.exp(-Math.pow((t - .3) / .18, 2)) * (H - seaY) * .38;
-    d += ` L ${x} ${(seaY + H) / 2 + (i % 2 ? -1 : 1) * env * (.6 + .4 * Math.abs(Math.sin(i * 1.7)))}`;
+    const t = i / n, env = Math.exp(-Math.pow((t - .42) / .2, 2)) * (H - seaY) * .42;
+    d += ` L ${W * .1 + t * W * .8} ${mid + (i % 2 ? -1 : 1) * env * (.55 + .45 * Math.abs(Math.sin(i * 1.7)))}`;
   }
-  R.seismo.setAttribute('d', d);
-  R.seismo.setAttribute('style', st({fill: 'none', stroke: HOT, 'stroke-width': Math.max(1.5, fs * .14), 'stroke-linejoin': 'round'}));
+  R.seismo = put('path', {d}, st({fill: 'none', stroke: PAPER, 'stroke-width': Math.max(1.6, fs * .15), 'stroke-linejoin': 'round'}), S);
   const len = R.seismo.getTotalLength();
-  R.len = len;
   R.seismo.style.strokeDasharray = len; R.seismo.style.strokeDashoffset = done ? 0 : len;
-
-  const br = Kit.mk('g', {}, S); R.br = br;
-  for (const [a, b] of [[0, W * .08], [W * .92, W]]) {
-    const r = Kit.mk('rect', {x: a, y: deckY + fs * .35, width: b - a, height: Math.max(0, H - deckY)}, br); r.setAttribute('style', st({fill: ink(28)}));
-  }
-  const cab = st({fill: 'none', stroke: ink(100), 'stroke-width': Math.max(1.5, fs * .16)});
-  const p = (dd) => { const e = Kit.mk('path', {d: dd}, br); e.setAttribute('style', cab); };
-  p(`M ${W * .07} ${deckY} Q ${(W * .07 + xL) / 2} ${(deckY + top) / 2 + fs} ${xL} ${top}`);
-  p(`M ${W * .93} ${deckY} Q ${(W * .93 + xR) / 2} ${(deckY + top) / 2 + fs} ${xR} ${top}`);
-  p(`M ${xL} ${top} Q ${xm} ${c} ${xR} ${top}`);
-  for (let i = 1; i < 12; i++) {
-    const t = i / 12, x = xL + (xR - xL) * t, y = (1 - t) * (1 - t) * top + 2 * t * (1 - t) * c + t * t * top;
-    const h = Kit.mk('line', {x1: x, y1: y, x2: x, y2: deckY}, br); h.setAttribute('style', st({stroke: ink(55), 'stroke-width': Math.max(1, fs * .07)}));
-  }
-  // deck: main span partly placed (under construction)
-  const dh = fs * .38, segs = 12, sw = (xR - xL) / segs;
-  for (let i = 0; i < segs; i++) {
-    const r = Kit.mk('rect', {x: xL + i * sw + 1, y: deckY, width: Math.max(0, sw - 2), height: dh, rx: 1}, br);
-    const missing = i === 5 || i === 6;
-    r.setAttribute('style', missing ? st({fill: 'none', stroke: ink(45), 'stroke-width': 1, 'stroke-dasharray': '3 3'}) : st({fill: ink(100)}));
-  }
-  for (const [a, b] of [[W * .07, xL], [xR, W * .93]]) {
-    const r = Kit.mk('rect', {x: a, y: deckY, width: b - a, height: dh}, br); r.setAttribute('style', st({fill: ink(100)}));
-  }
-  R.towers = [];
-  for (const x of [xL, xR]) {
-    const g = Kit.mk('g', {}, br);
-    const tw = fs * .55;
-    const r = Kit.mk('rect', {x: x - tw / 2, y: top - fs * .3, width: tw, height: Math.max(0, seaY - top + fs * .3 + fs * .4), rx: 2}, g); r.setAttribute('style', st({fill: ink(100)}));
-    const cb = Kit.mk('rect', {x: x - tw, y: top + (deckY - top) * .35, width: tw * 2, height: fs * .25}, g); cb.setAttribute('style', st({fill: ink(100)}));
-    const ft = Kit.mk('rect', {x: x - tw, y: seaY, width: tw * 2, height: fs * .6}, g); ft.setAttribute('style', st({fill: ink(60)}));
-    g.dataset.ox = x; g.dataset.oy = seaY;
-    R.towers.push(g);
-  }
-  // magnitude label in the sky between towers
-  const my = ty + fs * 1.6 + Math.max(fs * 1.5, (sag - ty - fs * 1.6) * .35);
-  R.mag = Kit.mk('g', {}, S);
-  txt('MAGNITUDE', {x: xm, y: my, 'text-anchor': 'middle'}, st({font: `700 ${fs * .9}px var(--body)`, fill: HOT, 'letter-spacing': '.08em'}), R.mag);
-  R.num = txt(done ? '6.8' : '0.0', {x: xm, y: my + fs * 3.2, 'text-anchor': 'middle'}, st({font: `800 ${fs * 2.5}px var(--display)`, fill: HOT}), R.mag);
-  R.mag.style.opacity = done ? 1 : 0;
-  if (compact) R.mag.setAttribute('display', 'none');
-  // "still standing" between deck and sea
-  R.ok = txt('STILL STANDING ✓', {x: xm, y: (deckY + dh + seaY) / 2 + fs * .4, 'text-anchor': 'middle'}, st({font: `800 ${fs * 1.05}px var(--body)`, fill: ink(100), 'letter-spacing': '.06em'}), S);
-  R.ok.style.opacity = done ? 1 : 0;
-  if (compact) R.ok.setAttribute('display', 'none');
-  if (done) { R.dot.style.fill = HOT; R.dot.style.stroke = HOT; }
+  R.br = Kit.mk('g', {}, S);
+  // the span, an arrow from tower to tower and its metres, the last one in white: said once it has changed
+  const xm = (R.xL + R.xR + R.dx) / 2, big = compact ? fs * 1.55 : fs * 1.95, my = R.top + fs * (compact ? .3 : .6);
+  R.span = Kit.mk('g', {}, S);
+  R.arrow = put('path', {}, st({fill: 'none', stroke: ink(100), 'stroke-width': fs * .13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}), R.span);
+  R.num = txt('1,99', {x: xm, y: my + big * .98, 'text-anchor': 'middle'}, st({font: `800 ${big}px var(--display)`, fill: ink(100), stroke: 'var(--c)', 'stroke-width': fs * .5, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}), R.span);
+  R.last = Kit.mk('tspan', {}, R.num);
+  R.unit = Kit.mk('tspan', {}, R.num); R.unit.textContent = ' m';
+  R.arrowY = my;
+  last(done);
+  R.span.style.opacity = done ? 1 : 0;
+  bridge();
 }
 
 function quake() {
   done = true;
-  if (Kit.calm || !window.gsap) { draw(); return; }
-  const fs = R.fs, tl = gsap.timeline();
-  tl.to(R.dot, {attr: {r: fs * .7}, duration: .2, yoyo: true, repeat: 1})
-    .set(R.dot, {style: `fill:${HOT};stroke:${HOT};stroke-width:${fs * .2}`}, '<.2')
-    .fromTo(R.ring, {attr: {r: fs * .5}, opacity: 1}, {attr: {r: fs * 2.2}, opacity: 0, duration: .8}, '<');
-  tl.to(R.seismo, {strokeDashoffset: 0, duration: 1.6, ease: 'none'}, .3);
-  tl.to(R.mag, {opacity: 1, duration: .3}, .3);
-  const o = {v: 0};
-  tl.to(o, {v: 6.8, duration: 1.1, ease: 'power2.out', onUpdate: () => { R.num.textContent = o.v.toFixed(1); }}, .3);
+  if (Kit.calm || !window.gsap) { now = {shift: 1, deck: 1}; draw(); return; }
+  now = {shift: 0, deck: 0}; draw();
+  R.span.style.opacity = 0; last(false); bridge();
+  const fs = R.fs, len = R.seismo.getTotalLength(), tl = gsap.timeline();
+  R.seismo.style.strokeDashoffset = len;
+  tl.fromTo(R.ring, {attr: {r: fs * .42}, opacity: 1}, {attr: {r: fs * 2.2}, opacity: 0, duration: .8}, 0);
+  tl.to(R.seismo, {strokeDashoffset: 0, duration: 1.5, ease: 'none'}, .1);
+  tl.to(R.span, {opacity: 1, duration: .3}, .1);
   const amps = [1, -1, .9, -.85, .7, -.6, .45, -.3, .18, -.08, 0];
-  const kx = amps.map(a => ({x: a * fs * .55, duration: .12, ease: 'sine.inOut'}));
-  tl.to(R.br, {keyframes: kx}, .45);
-  R.towers.forEach(g => {
-    tl.to(g, {keyframes: amps.map(a => ({rotation: a * 2.2, duration: .12, ease: 'sine.inOut'})), svgOrigin: `${g.dataset.ox} ${g.dataset.oy}`}, .45);
-  });
-  tl.fromTo(R.ok, {opacity: 0, y: fs * .5}, {opacity: 1, y: 0, duration: .45, ease: 'back.out(2)', onStart: () => Kit.haptic('success')}, '>-.05');
+  tl.to(R.br, {keyframes: amps.map(a => ({x: a * fs * .5, duration: .12, ease: 'sine.inOut'}))}, .2);
+  R.towers.forEach(g => tl.to(g, {keyframes: amps.map(a => ({rotation: a * 1.8, duration: .12, ease: 'sine.inOut'})), svgOrigin: `${g.dataset.ox} ${g.dataset.oy}`}, .2));
+  tl.to(now, {shift: 1, duration: .7, ease: 'power3.inOut', onUpdate: bridge, onStart: () => Kit.haptic('selection')}, 1.55);
+  tl.add(() => { last(true); Kit.haptic('success'); }, 2.1);
+  tl.fromTo(R.num, {scale: 1}, {scale: 1.12, duration: .16, yoyo: true, repeat: 1, transformOrigin: '50% 60%', ease: 'power2.out'}, 2.1);
+  tl.to(now, {deck: 1, duration: 1.1, ease: 'none', onUpdate: bridge}, 2.5);
 }
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
@@ -173,7 +185,7 @@ Kit.play.card = async () => {
   Kit.$('opts').children[2].click();
   await new Promise(r => setTimeout(r, 100));
   Kit.$('sure').querySelector('[data-v="80"]').click();
-  await new Promise(r => setTimeout(r, 3200));
+  await new Promise(r => setTimeout(r, 4300));
 };
 new ResizeObserver(() => { const b = S.getBoundingClientRect(); if (b.height > 1 && `${Math.round(b.width)}x${Math.round(b.height)}` !== seen) draw(); }).observe(S);
 Kit.single();

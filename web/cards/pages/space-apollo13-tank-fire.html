@@ -114,7 +114,7 @@
   function lab(text, cands, obs) {
     const g = mk('g', {}, E.lg);
     const r = mk('rect', {x: 0, y: 0, width: 1, height: 1, fill: 'none', stroke: 'none'}, g);
-    const t = mk('text', {x: 0, y: 0, fill: K, 'font-size': fs, 'font-weight': 600, style: 'font-family:var(--body)'}, g);
+    const t = mk('text', {x: 0, y: 0, fill: K, 'font-size': fs, 'font-weight': 700, stroke: 'var(--c)', 'stroke-width': 5, 'stroke-linejoin': 'round', 'paint-order': 'stroke', style: 'font-family:var(--body)'}, g);
     const o = {g, r, t, text, cands, obs}; labels.push(o); return o;
   }
   function layout() {

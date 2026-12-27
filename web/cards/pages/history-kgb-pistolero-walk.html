@@ -29,7 +29,7 @@
       <button class="go" id="go">DRAW!</button>
     </div>
     <p class="say" id="say">Watch them walk. Tap DRAW! at any moment: who gets the pistol out first?</p>
-    <p class="gone" id="why">It comes from the KGB training manual; Putin learned it in Cold War Dresden, East Germany. The stiff right arm never leaves the holster's side, so the pistol comes out as fast as possible.</p>
+    <p class="gone" id="why">It comes from the KGB training manual, and Putin served in Cold War Dresden. The stiff right arm never leaves the holster, so the pistol is out at once.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The stiff right arm is a gun hand kept parked by the holster.</div>
     <div class="foot"><span class="src">Source · Geopop, “Perché Putin cammina come un pistolero? La vita di Vladimir tra risse, servizi segreti e politica” (YouTube, 2023).</span></div>
   </div>
@@ -50,7 +50,7 @@ function build() {
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(f * 0.85, 12), pw = W / 2;
   const groundY = H - 2.3 * fs;
-  const u = Math.max(4, Math.min((groundY - 2.9 * fs) / 8.4, pw / 5.2));
+  const u = Math.max(4, Math.min((groundY - 2.2 * fs) / 8.4, pw / 5.2));
   S = {W, H, fs, u, groundY, men: [], grounds: []};
   Kit.mk('line', {x1: pw, y1: .3 * fs, x2: pw, y2: H - .3 * fs, class: 'ink', 'stroke-width': 1.5, opacity: .25}, svg);
   for (let i = 0; i < 2; i++) {
@@ -156,7 +156,7 @@ function finish() {
     S.men[win].res.textContent = S.men[win].lastRes = '1ST OUT ✓';
     S.men[1 - win].res.textContent = S.men[1 - win].lastRes = '2ND OUT';
     S.men[win].res.classList.add('win'); S.lastWin = win;
-    Kit.$('say').textContent = 'His swinging hand was far from the gun. The stiff one never is. Try another moment.';
+    Kit.$('say').textContent = 'The swinging hand was too far from the gun.';
   }
   Kit.haptic('success');
   if (tries === 1) { Kit.show('why'); Kit.show('keep');

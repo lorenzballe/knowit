@@ -1,0 +1,218 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: a world sounds bigger than a country until it is laid over one. Pluto is about half as wide as the USA.
+     The gesture is the guess: the reader sizes Pluto over the map, with the slider or by pulling the planet itself, and then it takes its real size.
+     From the loved prototype "Scale comparison" of 19 December 2026: the same map, the same Pluto, the same slider and the same words.
+     Scale: the map is Natural Earth 1:50m, Albers equal-area, 1 unit = 6.371 km, so the 48 states are 721.4 units = 4,596 km from side to side and Pluto (2,377 km, NASA) is 0.517 of that.
+     Pluto too big for the room draws the map back instead of being cut: both always show whole. -->
+<title>Pluto over the USA</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.in{--side:7.5cqw}
+.kit-app .in{--side:28px}
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .say{font-size:max(2.35cqh,13.5px)}
+.kit-app .card .keep{text-wrap:balance}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em}
+.stagebox{margin-inline:calc(var(--side) * -1);touch-action:none;cursor:grab}
+.stagebox[data-drag=off]{touch-action:auto;cursor:auto}
+#map{overflow:visible;font-family:var(--body)}
+#map text{font-weight:800}
+#head{font-size:max(4.7cqh,24px);line-height:1.08;letter-spacing:-.015em}
+
+.guess{display:flex;flex-direction:column;gap:max(1.2cqh,7px)}
+.gline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 max(2.35cqh,13.5px)/1.2 var(--body)}
+.gline b{font:900 max(3.7cqh,22px)/1 var(--display);letter-spacing:-.01em;color:#f3d9b5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slide{position:relative;height:44px;display:flex;align-items:center;touch-action:none}
+.slide input{-webkit-appearance:none;appearance:none;width:100%;height:100%;background:transparent;cursor:grab;margin:0;touch-action:none}
+.slide input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:#ffffff33}
+.slide input::-moz-range-track{height:8px;border-radius:9px;background:#ffffff33}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;border-radius:50%;background:#f3d9b5;border:3px solid #10100c;margin-top:-14px}
+.slide input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#f3d9b5;border:3px solid #10100c}
+#go{align-self:flex-start;min-height:44px;padding-block:0;white-space:nowrap}
+.sure .sb{min-height:44px;padding-block:0}
+
+/* The foot belongs to the answer: until then its row, beside the save and share, is the button's. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .guess.ask{margin-bottom:-11px}
+/* Asked how sure, the levels take the slider's place and the question the words' beside the guess: nothing moves. */
+.guess.how{padding-bottom:calc(max(1.2cqh,7px) + 33px)}
+.guess.how .sq{display:none}
+@media (max-height:500px){
+  #head{font-size:19px}
+  .slide{height:40px}
+  .guess.how{padding-bottom:36px}
+  .kit-app .card .keep{padding:9px 14px;line-height:1.35}
+  .kit-app .card .keep b{display:inline;margin:0 .7em 0 0;white-space:nowrap}
+}
+</style>
+<article class="card" id="card" data-topic="space" data-kind="Scale comparison" style="--c:#0f1530;--k:#ffffff;--edge:#28336f">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">DRAG TO SIZE</span></div>
+    <h2 class="q" id="q">Pluto was a planet until 2006. How wide is it, next to the USA?</h2>
+    <p class="big gone" id="head">About half as wide as the USA</p>
+    <div class="stagebox" id="stage" data-drag><svg class="full" id="map" role="img" aria-label="Pluto drawn over a map of the United States"></svg></div>
+    <div class="guess ask" id="guess">
+      <div class="gline"><span id="lead">Your Pluto is</span><b id="val">0.85× the USA</b></div>
+      <div class="slide" id="slide"><input type="range" data-drag id="size" min="0.2" max="2" step="0.01" value="0.85" aria-label="Pluto's width compared with the USA"></div>
+      <button class="btn" id="go">Show the real size</button>
+      <div class="sure gone" id="sure"></div>
+    </div>
+    <p class="say gone" id="say">Pluto is smaller than our Moon, too.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>To feel how big a world is, lay it over a map you know.</div>
+    <div class="foot"><span class="src">Source · NASA, Pluto: Facts; Natural Earth map</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  // The 48 states: Natural Earth 1:50m (public domain), Albers equal-area conic, 1 unit = 6.371 km.
+  const US = 'M268.3,-140L306.5,-149.5L306.8,-153L307.5,-154.8L309.9,-155L311.2,-156.7L312.7,-155.7L313.2,-158.4L314.4,-159.2L313.7,-161.2L316.1,-165.2L316.8,-168.5L316,-171L315.8,-174.4L317,-178.2L316.4,-182.9L321.6,-198L324,-198L324.8,-195.5L326.3,-194.8L327.6,-195L329.2,-196.4L333.7,-199.4L335.6,-198.7L339.9,-196.5L345.9,-177.8L347.2,-173.6L349.8,-173L351.8,-173.3L351.7,-170.9L353,-169.5L353,-167.6L355.5,-166.2L356,-167.2L357.6,-167.1L359.1,-164.3L359.3,-162.5L361.1,-162L359.4,-158.6L357.3,-158.4L355.3,-156.8L354.6,-155.1L352.3,-154.6L352.1,-152.3L350.7,-150.6L349.4,-152.2L347.4,-151.9L346.6,-150.5L345.4,-151.3L345.2,-148.9L345.6,-146.8L344.4,-147.4L341.9,-147.2L342.6,-149.3L341.5,-149.2L341.3,-151.2L339.7,-148.3L340.1,-146.8L339.7,-143.5L340,-142.2L338.7,-139.8L337.2,-139.6L335.5,-137.3L334.7,-138.6L334.4,-136.6L333.5,-138.5L333.2,-135.8L332.2,-136.6L332.7,-134.2L331.7,-134.8L330.6,-133.9L330.4,-135.1L328.2,-132.9L327.6,-130.9L328.6,-130.4L326.1,-124.6L325.6,-120.6L324.7,-119.2L324.7,-114.8L326.6,-112.4L328.3,-112L325.9,-110.1L324.3,-105.6L328.5,-104.9L330.9,-102.1L330.7,-101.1L332.3,-100.7L333.3,-98.5L336.4,-98L339.6,-100.6L337.3,-103.7L335.3,-104.3L337.1,-104.5L339.2,-103L341,-98.3L335.5,-95.9L332.8,-93.4L331.8,-96.4L331.4,-96.3L328.8,-92.6L326.6,-90.9L325.5,-93.4L325.7,-95.4L324.4,-93.9L322.4,-95.4L323.1,-93.9L322.7,-92.5L323.3,-89.4L322.6,-87.9L319.8,-86.3L317.7,-85.9L313.7,-84L312.3,-84L311.1,-83L306.4,-81.7L305.4,-81.8L304.4,-80.3L302.6,-79.1L298.1,-75.2L294.1,-69.4L294.3,-74.9L293.4,-76.2L294.2,-72.4L293.6,-69.4L291.6,-66.2L292,-63.6L295.2,-64.2L296.2,-62.2L296.3,-57.6L296.8,-52.6L296.2,-56.1L295.7,-55L295.8,-51.3L294.5,-47.5L293.5,-47.5L293.9,-44.7L292,-42.5L290.6,-36.9L288.7,-35.6L288.7,-39.1L285.4,-39.5L282,-41.1L279.2,-43.2L278.8,-45.1L279.4,-48.7L282.6,-50.8L280.4,-50.2L278.9,-48.4L277.8,-45.6L278.6,-42.9L281.5,-39.9L282.4,-36.7L286.2,-32.7L287.6,-32.2L287.7,-29.6L289.3,-27.7L289.4,-25.2L288.5,-25.3L288.7,-23L287.9,-22.6L286.8,-19.2L285.2,-11L285.6,-9.8L283.1,-6.8L282.5,-1.8L281.2,-3.5L281.4,-10L282.9,-13.9L283.2,-16.4L280.6,-16.1L280.9,-18.3L278.8,-19.3L279.3,-21.1L278.6,-22.6L276.8,-20.9L274.4,-21.8L272.8,-23.9L272.8,-25.8L276.2,-26.6L272,-28.7L271.5,-29.4L273.1,-30.4L271.9,-31.8L270.8,-30.9L270.7,-32.7L272.4,-32.8L272.6,-35.2L271.7,-33.9L271,-36.1L272.5,-39.6L275,-40.3L273.3,-40.5L274.6,-42.6L273.3,-42.2L273.2,-43.6L271.9,-42.9L271.9,-40.6L270,-38.2L269,-39.5L268.5,-36.2L266.3,-36.5L269,-33.5L267.2,-33L268.5,-31.1L268.6,-27.5L269.9,-24L271.9,-21.5L269.3,-22.1L267.2,-24.9L268.3,-22.2L272.1,-19.7L273.6,-16.7L271.8,-17.9L267.3,-18.6L265.5,-20.5L265.6,-18.7L263.6,-21.1L260.6,-19.8L260.3,-22.2L262.2,-26.8L259.6,-23.1L259.6,-19.4L260.9,-18.7L263.3,-19.4L265.7,-17.1L270.8,-16.3L272.2,-15L275.3,-13.6L275.1,-9.6L273.1,-9.3L267.5,-13.2L265.6,-15.2L263.1,-16L266,-14.2L269.6,-10.9L273.4,-8.4L276,-7.9L275.3,-7L276.7,-6.7L277.3,-4.4L275.3,-4.5L275.7,-3L273.8,-2.8L270.1,-5.5L272.8,-2.8L277.2,-0.6L278.1,1L276.8,2.3L271.9,-0.7L267.4,-1.6L264.1,-1.2L267.7,-0.8L268.9,-0.3L272.5,0L273.5,2L277.2,4.1L279,2.5L282.5,2.5L284.9,6.6L288.3,13.6L292.3,19.1L292.1,19.2L287.4,13.1L285.2,8.2L284.1,6.8L284.2,10.1L286.7,13.3L287.9,15.8L286.8,14.9L282.8,13.9L283.3,16.2L281.4,15.8L282.3,16.9L280.1,17.1L279.2,19.2L278.1,19.6L275.2,18.1L276.1,21.1L281.1,20.1L283,19L285,19L285.8,23.8L286.8,23.1L286.5,20L288,18.5L289.3,19.3L290.2,21.6L290.2,23.7L286.7,29.2L285.8,29.9L281.3,30.1L280.3,28.3L279.2,28.1L279.1,29.5L277.7,30.2L273.3,29.4L274.4,30.4L280.1,31.5L281.4,32.3L280.5,36.1L278.7,37.9L277.5,37.9L274.1,35.9L277.2,38.6L279.4,38.7L283.2,37L284.7,37.7L283.1,40.8L280.6,41.8L280.4,42.7L274.8,43.8L273.5,45.7L271.9,45.9L270.8,44.2L272,47.6L267.6,52.8L266.5,55.4L266.3,59.3L265.1,55.4L265.5,58.4L265.1,60L259.6,60.9L257.3,62.1L254,65.4L250.8,71.7L250.5,74.6L249,73.6L250.2,75.7L247.9,78.7L245.6,79.8L245.5,81.5L243.2,84L241.2,84L242.1,85.3L240.5,87.5L237.7,88.7L236,90.4L232.9,90.3L232,90.8L234.6,92L234.6,93.2L233,94.6L232.2,92.8L231.4,94L229.8,92.3L230.1,93.8L232,96.1L230,98.2L229.4,101.3L226.8,102.9L227.7,103.9L226.1,106.1L226.7,107.7L225.6,109.1L226.9,109L225.5,112.1L224.3,112.6L225.9,113.9L225,115.7L223.8,115.4L223.5,121.2L225.1,125.1L227.2,131.4L230.4,139.3L233.6,144.7L237.8,151.3L245,160L244.5,161.2L245.1,165.4L247.7,169.9L247,169.4L244.6,165.5L243.7,159.6L242.8,162.9L241.9,160.9L242.2,158.8L240.9,158.1L240.6,156.4L239.5,156.1L241.9,162.4L244,165.6L253.2,181.2L255.1,183.1L257.1,187.6L257.9,191.6L258.1,199.3L258.7,204.4L258,203.7L256.6,208.5L256.4,213.6L254.8,215.6L251,217.5L249,217.5L245.2,218.8L244,217.4L244.9,215.7L247.2,216.9L246.7,215.5L244.5,214.9L242.1,211.5L239.9,209.2L239.3,207.6L236,207L233.4,205.8L231.5,203.3L229.9,198.5L228.3,197.7L229.9,194.1L228,196.7L226.9,196.8L225.9,194.3L225.6,191.1L226.3,189.8L223.8,190.6L224,192.2L222.2,192L219.4,189.1L215.8,183.6L214.1,182.1L215.2,181.5L218.1,175.6L217.2,174.6L216.1,175.2L215.1,173.9L213.6,174L215,175.4L214.4,178.2L213.2,178.5L211.3,176.4L211.8,169.5L212.5,165L211.7,158L209.5,155.5L200.7,149.6L193.5,142.2L187.9,139.8L184,141L183.3,143.9L180.8,144.3L177.3,146.9L169.6,149.4L168.8,149.3L167.9,146.8L169.3,148.4L168.7,146.1L163.4,142.4L164.2,139.4L162.2,140.4L162.2,141.7L155.6,139.5L151.3,138.8L154.4,137.9L156.2,138.2L154,136.8L151.2,137.1L147.9,139L140.2,140.9L143.3,139L142.9,136.6L141.9,137.9L140.4,137.4L140.3,138.9L139,141L136.2,142.1L136.4,140.3L134,142.8L128.3,143.8L131.5,142.5L129.2,139.9L129.1,138L127.5,135.8L126.2,141.6L122.9,141.8L117.8,142.5L114.6,141.7L109.9,143.5L108.4,143.4L106.7,145.7L104.6,146.8L99,145.3L97.5,144L94.8,143.7L92.3,148L96,149.8L98.6,149L102.4,146.8L103.5,147.7L101.4,149.8L102.6,151.1L104.9,151.2L106.2,148.6L107.6,148.7L108.6,152.6L106,153.6L103.3,156.5L104.1,157.8L106.7,159.7L110.8,160.9L114.5,162.9L112.6,166.4L111.3,165.3L109.3,167.2L109.5,165.6L108,163.6L105.2,161.9L102.5,161.5L101.1,159.4L96.7,158.3L98.4,160.1L98,164.5L96.4,165.9L94.9,163.3L93.6,162.7L90.5,163.3L89.3,165.5L88.1,165.9L84.2,165L79.8,163.6L81.9,163L80.3,160.6L80.2,158.7L79,159.7L76.2,159.1L73.6,155.9L71.3,155.9L70.2,154.5L68.3,155.2L66.7,157L67.9,158.4L64.9,159.6L58.6,159.1L54.3,157.2L50.9,156.2L43,156.5L41,157.4L40.1,155.9L41.8,154.1L40.7,152.9L39.2,155.8L40.1,158L36.9,158.4L27.1,163L30.4,160.7L26.6,160.7L27.4,158.8L27.2,157.2L25.8,157.2L24.9,158.5L22.9,158.1L23.4,161L25,163.8L21.2,167.4L21.1,169L19.2,171L10.4,176.7L4.5,179.3L7.9,176.8L6.3,177L2.3,176.4L1.2,177.5L-0.7,175.3L-1.7,175.4L0,179.3L1.6,179.8L-0.6,181.4L-2.3,181.8L-3.8,180.4L-4.4,183.9L-5.7,185L-6.3,183.8L-7.6,184.9L-9.8,185.2L-9.5,186.6L-7.9,186.1L-8.5,187.9L-10,189.8L-13.2,189.9L-14.1,190.5L-11.9,193.4L-13.4,197.8L-14.4,199.3L-15.7,199.6L-19.4,197L-18.3,200L-15.1,200.9L-15,202.9L-16.3,205.5L-14.9,210.3L-14.5,213.9L-11.1,221.2L-10.1,221.3L-10,223.1L-12.2,223.4L-13.4,224.6L-17,222.6L-20.4,221.5L-24.8,221L-27.9,220.1L-29.4,218.9L-34.4,217.1L-35.5,216L-39.4,214.9L-40.8,214L-42.6,208.5L-43.6,206.3L-45.7,203.6L-45.6,201.2L-46.6,198.3L-46.4,194.7L-50.2,191.4L-52.1,188.9L-53.7,185.7L-58.1,180.6L-58.5,177.6L-61.6,171.8L-63,167.5L-64.4,165.4L-68.1,161.4L-68.5,160.3L-72.3,157.1L-73.3,155.2L-76.1,153.8L-78.9,154.1L-85.1,153L-86.6,152.1L-88.5,153.1L-92,153.8L-93.9,155.5L-95.7,158.9L-96.8,162.8L-99,164.1L-100.1,165.6L-102.7,166.2L-108.6,162.1L-115.1,158.4L-116.6,156.6L-119.2,154.8L-120.6,152.8L-122.8,147.1L-122.6,144.6L-124.4,138.9L-126.2,135.3L-130.3,132.1L-133.6,128.7L-137.6,123.7L-140.4,120.7L-142.1,119.5L-143.6,117.7L-144.6,115.2L-146,113.5L-171.8,110.2L-172.9,118L-214.4,112.1L-265.8,81.8L-263.5,78.5L-269.3,78L-298.5,74.4L-298.2,72.3L-299.7,71.8L-298.8,67L-299,64L-300.4,60.2L-303.9,55L-305.9,53.1L-307.3,50.9L-309.7,49.7L-310.3,50.4L-311.8,49.4L-311.1,47.5L-312,44.4L-316.5,43.2L-320.5,40.6L-321.6,39.4L-321.6,37.7L-325.6,33.8L-329.1,33L-331.6,31.4L-337.5,29.7L-339.3,27.3L-337.9,23.4L-337.9,21L-336.8,18.9L-337.5,17.3L-339.3,15.8L-338.6,13.2L-340.4,10.6L-341.3,8L-343,6.3L-343.3,4.1L-345.9,-3.2L-347.9,-7L-347.3,-11.2L-344.9,-13.5L-344.5,-15.6L-345.1,-17.3L-348.6,-19.3L-350.6,-23.8L-350,-26.7L-350.4,-29.9L-349.5,-33.8L-347.7,-33.6L-348.1,-31.3L-346.2,-27.9L-345.1,-27.2L-345.8,-32.1L-346.5,-33.3L-346.9,-36.5L-344.3,-37.2L-337.7,-35.3L-336.3,-35.8L-339.7,-36.6L-341.4,-38L-343.3,-37.5L-346.1,-39.7L-347.4,-39.4L-348.3,-36.8L-348.5,-34.8L-349.3,-34.8L-353.5,-40.2L-354.7,-39.3L-353.3,-43.3L-354,-47.6L-355.8,-49.7L-356.9,-52.6L-359.3,-57.6L-358.5,-61.1L-358.5,-65.8L-356.7,-69.8L-356.8,-74.3L-358.4,-79.2L-360.4,-82.6L-359.7,-86.8L-357.4,-90.2L-356.3,-91L-354.3,-94L-353.3,-97.1L-351.3,-100.7L-350.7,-104.9L-351.4,-108.2L-350,-111.3L-351,-114.2L-350.5,-118.8L-349.3,-122.1L-349.8,-126.5L-347.7,-129.5L-344.7,-134.6L-343.6,-135.6L-340.5,-139.8L-338.4,-145.8L-336.6,-150.3L-335.5,-151.7L-333.9,-157.6L-329.4,-167.6L-328.3,-170.5L-327.3,-175.1L-325.7,-180L-325,-180.6L-322.3,-179.7L-320.3,-179.9L-319.3,-178.4L-318,-178.3L-319.4,-180.5L-321.8,-181.7L-324.4,-182L-326.4,-182.7L-325.6,-184.2L-324.4,-188.1L-324.2,-184.9L-322.4,-188.4L-324.1,-190.5L-323.9,-192.6L-320.3,-193.3L-323,-195.5L-323.7,-194.2L-323.1,-198.6L-323.4,-202.3L-322.9,-206.7L-323.1,-209.1L-324.4,-211.6L-324,-216L-323,-218.2L-322.9,-219.8L-317.6,-215.7L-315.8,-213.8L-308.4,-210.7L-306.3,-210.6L-305.5,-209.2L-303.6,-208.8L-302.4,-209.3L-302.6,-207.1L-302.3,-204.6L-304.3,-202.7L-304.6,-203.7L-308.4,-200.4L-309.8,-198.8L-309.3,-198L-307.5,-200.4L-304.3,-201.9L-300.7,-204.9L-301.3,-202.3L-302.7,-201.7L-303.4,-196.4L-304.2,-194.6L-305.6,-195.4L-306.7,-193.9L-306.9,-196.1L-308.1,-195.6L-310.1,-193.5L-307.6,-192.9L-306.5,-191.9L-305.5,-192.2L-303.9,-194.2L-301.3,-195.1L-300.3,-199.1L-300.6,-200L-299.6,-202.8L-297,-205.4L-298.2,-208.8L-298.2,-207.2L-299.2,-208.3L-299.1,-210L-297.6,-210.2L-298,-212.3L-299.6,-214.4L-297.5,-214.5L-296.8,-218.9L-298,-219.3L-298.4,-223.5L-139.9,-204.4L17.8,-180.1L17.8,-186.5L20.3,-186.2L21.3,-185.5L21.9,-180.3L24.1,-175.8L30.7,-174.5L33.2,-173.6L34.9,-172.3L37.7,-173L38.7,-174L43.1,-174L46.3,-172.7L49,-171.1L50.1,-168.5L52.9,-169.6L54.9,-169.1L56.7,-167.3L60.8,-165.1L62.3,-165.2L64.3,-166.1L66.3,-167.7L68.6,-168L69.9,-166.4L74.8,-166.6L77.5,-167.1L78.8,-165.4L85.1,-165.4L87.2,-166L94.6,-170.8L97.3,-171.7L100,-170.6L121.4,-160.6L141,-151.6L142.7,-147.2L145.7,-144.4L147.5,-145.6L149.9,-146.5L150.8,-146.2L150.6,-144.8L151.9,-141.1L153.5,-138.8L154.3,-138.7L157.8,-139.9L159.8,-138L158.7,-134.8L169.7,-129.8L172.5,-128.4L174.8,-121.1L182,-98.4L179.9,-89.2L179.7,-83.3L179.2,-81.2L175.8,-76.4L173.4,-74.6L172.8,-71.7L173.3,-68.8L175,-66.5L179.7,-64.4L183,-64.9L196.4,-76.4L209,-81.2L222.9,-91.4L224.1,-93.5L221.6,-96.6L221.1,-99.5L219.2,-102.6L224.2,-106.3L227.5,-107L247.7,-110.9L250.6,-119.2L253.5,-124.2L256.4,-126.8L257.1,-128.5L260.9,-134.2L263.1,-136.9L266.5,-139.6ZM311.9,-78L312.1,-76.7L314.6,-79.3L316.2,-80.3L316.9,-79.8L319.3,-81.2L314.5,-77L304.6,-70.1L303.7,-70.1L299.4,-67.9L295.9,-66.6L297,-67.7L295.9,-68L294.4,-66.4L294,-67.3L295.3,-70.4L298.7,-73.5L301.1,-74.5L302.4,-74.5L304.4,-75.6L310.4,-77.7L313,-80.8L314.2,-81.6ZM349.4,-149.3L348,-148.7L348.3,-147.4L346.9,-147.8L346.6,-149L347.4,-151ZM335.4,-91.3L332.1,-89.5L333,-91.9ZM342.5,-91.2L339.3,-90.7L341.2,-92L341.1,-93.2ZM294.9,30L294.6,24.1L294.9,24.2L295.3,29.2ZM256.6,216.9L254,220.6L255.5,216.9L258,213ZM72,160.3L71.4,160.5L68.6,158.5L70.6,157.9L72.3,158.8ZM-7.6,189.4L-5.8,185.7L-4.9,186.2ZM-3.7,185.1L-3.6,184.3L0.1,182L1.7,181.9ZM-13,199.8L-13.3,199.3L-12.1,196L-9.4,191.6L-8.3,190.8L-11.3,195.7ZM-10.4,219.6L-10.6,220.4L-11.9,216.6L-13.9,208.1L-13.9,203.3L-13.5,201.6L-13.1,208.5ZM-314.7,65.3L-316.4,64.7L-317.4,61.3ZM-333.9,40.7L-335.6,40.3L-336.3,38.4L-333.8,38.8L-332.8,40.1ZM-330.9,38.6L-326.8,41L-330.4,40.8L-331.4,40ZM-312.4,55.7L-312,57.2L-314.1,56.6L-314.9,53.5ZM-299.9,-218.2L-301.5,-217.2L-302.4,-218.1L-301,-219.2ZM-300,-208.9L-298.5,-205.4L-299.3,-204.4L-300.6,-206.2L-300.5,-208.6L-301.6,-210.9L-299.3,-212.8L-299,-211.1L-301.1,-210.5ZM287.8,-16.2L287.2,-15.8L288.5,-19.7L289.3,-23.9L289.3,-21.8ZM253.6,179.9L252.2,178.4L249.7,174.1L248.1,170.7Z';
+  const [L, T, R, B] = [-360.35, -223.5, 361.05, 224.59], UW = R - L, UH = B - T, MX = (L + R) / 2, MY = (T + B) / 2;
+  const USA = UW * 6.371, PLUTO = 2377, TRUE = PLUTO / USA, NEAR = .1;
+  const LOW = UH * .02;                                   // Pluto sits a touch under the map's middle
+  const $ = Kit.$, svg = $('map'), stage = $('stage'), input = $('size');
+  const S = {r: .85, k: 1, x: 0, y: 0};                   // Pluto's width in USAs; the map's scale and middle, in pixels
+  let W = 0, H = 0, ended = false, locked = false, landed = false, guess = .85;
+  const mk = Kit.mk, still = () => Kit.calm || typeof gsap === 'undefined';
+
+  // ---------- the drawing: the map, Pluto on it, the country's outline over both ----------
+  const land = mk('g', {}, svg), planet = mk('g', {}, svg), over = mk('g', {}, svg), marks = mk('g', {}, svg);
+  const FIXED = {'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round'};
+  mk('path', {d: US, fill: '#2B5CFF', stroke: '#ffffff', 'stroke-width': 2, ...FIXED}, land);
+  mk('path', {d: US, fill: 'none', stroke: '#ffffff', 'stroke-width': 2.2, 'stroke-dasharray': '6 5', opacity: .9, ...FIXED}, over);
+  // Pluto in a 200-unit square: the pale heart (Tombaugh Regio), the dark band along its equator, a darker limb.
+  mk('circle', {r: 100}, mk('clipPath', {id: 'disc'}, planet));
+  mk('circle', {r: 100, fill: '#e6c9a3'}, planet);
+  const skin = mk('g', {'clip-path': 'url(#disc)'}, planet);
+  mk('path', {d: 'M-100 -40C-70 -52 -40 -44 -12 -54C14 -62 40 -50 62 -58C80 -64 92 -56 100 -50L100 -110L-100 -110Z', fill: '#c99868'}, skin);
+  mk('path', {d: 'M-99 6C-84 -6 -58 -2 -36 10C-18 20 -8 36 -16 52C-42 50 -70 44 -94 32C-98 24 -100 14 -99 6Z', fill: '#7d3f27'}, skin);
+  mk('path', {d: 'M60 52C66 46 76 48 76 56C76 62 66 64 60 60Z M80 36C86 32 94 34 93 42C92 47 84 48 80 44Z M40 64C46 60 54 62 52 70C50 74 42 74 40 70Z', fill: '#7d3f27'}, skin);
+  const across = mk('line', {x1: 0, x2: 0, y1: 0, y2: 0, stroke: '#10100c', 'stroke-width': 2.4, opacity: 0, ...FIXED}, skin);
+  mk('path', {d: 'M26 50C10 36 -6 24 -2 4C2 -14 22 -14 30 -2C38 -16 60 -12 62 6C64 26 44 38 26 50Z', fill: '#fbf2e4'}, skin);
+  mk('path', {d: 'M60 -80A100 100 0 0 1 60 80A118 118 0 0 0 60 -80Z', fill: '#10100c', opacity: .16}, skin);
+  mk('circle', {r: 100, fill: 'none', stroke: '#10100c', 'stroke-width': 3, ...FIXED}, planet);
+
+  // Where the map stands for a Pluto [r] USAs wide: as wide as the card, or drawn back until both show whole.
+  const small = () => Math.max(13, Math.min(15.5, W / 25)), tight = () => H < 200;
+  const above = () => tight() ? small() + 6 : small() + 18;    // the room the country's measure takes above the map
+  function aim(r, end) {
+    const head = end ? above() : 0, room = H - head - 4, d = r * UW;
+    const top = Math.min(-UH / 2, LOW - d / 2), bottom = Math.max(UH / 2, LOW + d / 2), tall = bottom - top;
+    const k = Math.min((W - 14) / Math.max(UW, d), room / tall);
+    return {k, x: W / 2, y: head + 2 + (room - tall * k) / 2 - top * k};
+  }
+  function place() {
+    const at = `translate(${S.x - MX * S.k},${S.y - MY * S.k}) scale(${S.k})`;
+    land.setAttribute('transform', at); over.setAttribute('transform', at);
+    planet.setAttribute('transform', `translate(${S.x},${S.y + LOW * S.k}) scale(${S.r * UW * S.k / 200})`);
+  }
+  const times = r => r.toFixed(2).replace(/0$/, '') + '×';
+  function size(r, by) {
+    r = Math.round(Math.max(.2, Math.min(2, r)) * 100) / 100;
+    if (by && Math.floor(r * 10) !== Math.floor(S.r * 10)) Kit.haptic('selection');   // felt under the finger only
+    S.r = r; Object.assign(S, aim(r)); place();
+    $('val').textContent = times(r) + ' the USA';
+    if (by !== 'slider') input.value = r;
+  }
+
+  // ---------- the guess: the slider, or a pull on the planet itself ----------
+  input.addEventListener('input', () => { if (!locked) { nudge && nudge.kill(); size(+input.value, 'slider'); } });
+  let pull = null, nudge = null;
+  const far = e => { const b = svg.getBoundingClientRect(); return Math.max(36, Math.hypot(e.clientX - b.left - S.x, e.clientY - b.top - S.y - LOW * S.k)); };
+  stage.addEventListener('pointerdown', e => { if (locked) return; nudge && nudge.kill(); pull = {id: e.pointerId, d: far(e), r: S.r}; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+  stage.addEventListener('pointermove', e => { if (pull && e.pointerId === pull.id && !locked) size(pull.r * far(e) / pull.d, 'pull'); });
+  const drop = () => { pull = null; };
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+
+  const sure = Kit.sure($('sure'), 'How sure are you?', pct => reveal(pct));
+  $('go').addEventListener('click', () => {
+    if (locked) return;
+    locked = true; guess = S.r; nudge && nudge.kill(); Kit.haptic('medium');
+    stage.dataset.drag = input.dataset.drag = 'off';
+    if (sure.asks) { Kit.hide('slide'); Kit.hide('go'); $('guess').className = 'guess how'; $('lead').textContent = 'How sure are you?'; Kit.show('sure'); }
+    sure.on();
+  });
+
+  // ---------- the real size ----------
+  function reveal(pct) {
+    if (ended) return;
+    ended = true;
+    const ok = Math.abs(guess - TRUE) <= NEAR, inn = document.querySelector('.in').getBoundingClientRect(), was = svg.getBoundingClientRect(), qb = $('q').getBoundingClientRect();
+    Kit.answer({choice: times(guess) + ' the USA', correct: ok, sure: pct});
+    sure.grade(ok, pct, (ok ? 'Right, at ' : guess > TRUE ? 'Too big, at ' : 'Too small, at ') + times(guess));
+    // The answer's rows take their places at once, out of sight, so the drawing moves only once, to where it stays.
+    $('guess').className = 'guess'; $('guess').querySelector('.gline').classList.add('gone'); Kit.hide('slide'); Kit.hide('go');
+    $('sure').classList.remove('gone');
+    const rows = ['head', 'guess', 'say', 'keep'].map($); rows.forEach(e => e.classList.remove('gone'));
+    const foot = document.querySelector('.foot'), q = $('q');
+    if (still()) q.classList.add('gone');
+    else {
+      Object.assign(q.style, {position: 'absolute', left: qb.left - inn.left + 'px', top: qb.top - inn.top + 'px', width: qb.width + 'px'});
+      gsap.to(q, {opacity: 0, duration: .35, onComplete: () => q.classList.add('gone')});
+      gsap.killTweensOf(rows); gsap.set([...rows, foot], {opacity: 0});
+    }
+    fit();
+    const now = svg.getBoundingClientRect(), from = {r: S.r, k: S.k, x: S.x + was.left - now.left, y: S.y + was.top - now.top}, o = {t: 0};
+    const step = () => {
+      const to = aim(TRUE, true), t = o.t;
+      S.r = from.r + (TRUE - from.r) * t; S.k = from.k + (to.k - from.k) * t; S.x = from.x + (to.x - from.x) * t; S.y = from.y + (to.y - from.y) * t; place();
+    };
+    const land = () => { landed = true; S.r = TRUE; Object.assign(S, aim(TRUE, true)); place(); measures(true); $('tag').textContent = 'TRUE SCALE'; };
+    if (still()) { land(); return; }
+    step();
+    gsap.timeline()
+      .to(o, {t: 1, duration: 1.2, ease: 'power3.inOut', onUpdate: step, onComplete: land})
+      .fromTo(rows[0], {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .5, ease: 'power2.out'}, .85)
+      .fromTo([rows[1], rows[2], rows[3], foot], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .5, stagger: .09, ease: 'power2.out'}, 1.4);
+  }
+
+  // The two widths, once Pluto has its own: the country's over the map, Pluto's across it, passing behind the heart.
+  function measures(anim) {
+    marks.innerHTML = '';
+    const f = small(), y = S.y - UH / 2 * S.k - 9, l = S.x - UW / 2 * S.k, r = S.x + UW / 2 * S.k, w = {'stroke': '#ffffff', 'stroke-width': 2.4, 'stroke-linecap': 'round'};
+    const text = (x, y, t, fill, host = marks) => { const e = mk('text', {x, y, 'text-anchor': 'middle', fill, 'font-size': f}, host); e.textContent = t; return e; };
+    // Its words over the line; on a short card inside it, the line parted round them.
+    const t1 = text(S.x, y - 9, tight() ? 'USA · about 4,600 km' : 'USA, coast to coast · about 4,600 km', '#ffffff');
+    const gap = tight() ? t1.getComputedTextLength() / 2 + 8 : 0; if (gap) t1.setAttribute('y', y + f * .36);
+    const bar = [[l, S.x - gap], [S.x + gap, r]].map(([x1, x2]) => mk('line', {x1, x2, y1: y, y2: y, ...w}, marks));
+    const ends = [l, r].map(x => mk('line', {x1: x, x2: x, y1: y - 6, y2: y + 6, ...w}, marks));
+    // Pluto's words above its own line, on one line where the disc is wide enough there, else on two.
+    const d = TRUE * UW * S.k, py = S.y + LOW * S.k, base = py - Math.max(8, d * .09), t2 = mk('g', {}, marks);
+    const one = text(S.x, base, 'Pluto · 2,377 km', '#10100c', t2), wide = 2 * Math.sqrt(Math.max(0, (d / 2) ** 2 - (py - base + f * .75) ** 2));
+    if (one.getComputedTextLength() > wide - 22) { one.remove(); text(S.x, base - f * 1.12, 'Pluto', '#10100c', t2); text(S.x, base, '2,377 km', '#10100c', t2); }
+    across.setAttribute('opacity', 1); across.setAttribute('x1', -99); across.setAttribute('x2', 99);
+    if (!anim || still()) return;
+    gsap.from(bar[0], {attr: {x1: S.x - gap}, duration: .6, ease: 'power3.out'}); gsap.from(bar[1], {attr: {x2: S.x + gap}, duration: .6, ease: 'power3.out'});
+    gsap.from(ends[0], {attr: {x1: S.x, x2: S.x}, duration: .6, ease: 'power3.out'}); gsap.from(ends[1], {attr: {x1: S.x, x2: S.x}, duration: .6, ease: 'power3.out'});
+    gsap.from(across, {attr: {x1: 0, x2: 0}, duration: .6, ease: 'power3.out', delay: .2});
+    gsap.from(t1, {opacity: 0, duration: .4, delay: .15}); gsap.from(t2, {opacity: 0, duration: .4, delay: .35});
+  }
+
+  function fit() { const f = Kit.fitSvg(svg); W = f.W; H = f.H; }
+  Kit.onShow.card = () => {
+    fit();
+    if (ended && !landed) return;                         // on its way: each step aims at the room there is
+    Object.assign(S, aim(S.r, ended)); place();
+    if (ended) measures(false);
+  };
+  // The planet and the thumb come up to size together: it is the slider that sizes it.
+  Kit.onEnter.card = () => {
+    if (still() || locked) return;
+    const o = {r: .25}; size(.25);
+    nudge = gsap.to(o, {r: .85, duration: 1.2, delay: .2, ease: 'power3.inOut', onUpdate: () => size(o.r)});
+  };
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    nudge && nudge.kill();
+    input.value = 1.4; input.dispatchEvent(new Event('input'));
+    await wait(200); $('go').click(); await wait(300);
+    if (sure.asks) document.querySelector('#sure [data-v="70"]').click();
+    await wait(Kit.calm ? 300 : 3000);
+  };
+})();
+Kit.single();
+</script>
+</html>

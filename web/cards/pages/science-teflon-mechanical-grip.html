@@ -37,7 +37,7 @@
 <script>
 const RIGHT = 1;
 const STEEL = '#8b95a1', HOT = '#cf7a45', TEF = '#f6f3ec';
-const INK = '#10100c', SEL = '#0b4fd6';
+const INK = '#10100c', SEL = '#0c49c2';
 let pick = -1, phase = 0, tl = null, P = [];
 const say = t => { Kit.$('say').textContent = t; };
 
@@ -89,7 +89,7 @@ function build(svg, i, x0, pw, H, fs, rough){
   const font = `font-family:var(--body);font-weight:700;font-size:${fs}px`;
   const lab = Kit.mk('text', {x: x0 + pw / 2, y: fs * 1.5, 'text-anchor': 'middle', fill: INK, style: font + ';letter-spacing:.04em'}, g);
   lab.textContent = rough ? 'SANDBLASTED' : 'SMOOTH';
-  const res = Kit.mk('text', {x: x0 + pw / 2, y: H - fs * .8, 'text-anchor': 'middle', fill: rough ? '#05683f' : '#b3141f', style: font, opacity: 0}, g);
+  const res = Kit.mk('text', {x: x0 + pw / 2, y: H - fs * .8, 'text-anchor': 'middle', fill: INK, style: font, opacity: 0}, g);
   res.textContent = rough ? 'Locked in ✓' : 'Slides off ✗';
   return {coat, metal, film, parts, wet, blade, res, lab, pw, yc, by: H, contact: cx0 - (x0 + 2 + bw), rough, rise: yc + r};
 }

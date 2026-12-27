@@ -18,6 +18,8 @@
 #why{flex:none}
 #why .body{font:500 max(1.85cqh,13px)/1.3 var(--body);margin:0}
 .lbl{font-family:var(--body);font-weight:700}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Flip · compare">
   <div class="in">
@@ -72,7 +74,7 @@ function draw() {
   for (let x = cx + R; x >= cx - R - 0.1; x -= W / 160) di += ` L${x},${rock(x)}`;
   Kit.mk('path', {d: di + ' Z', fill: '#eef7ff', stroke: '#9cc6e8', 'stroke-width': Math.max(W * 0.004, 1.5)}, svg);
   // labels
-  Kit.mk('text', {x: cx, y: rock(cx) - thick(cx) * k * 0.28, 'text-anchor': 'middle', 'font-size': fs, fill: '#5b86ad', class: 'lbl'}, svg).textContent = 'ICE';
+  Kit.mk('text', {x: cx, y: rock(cx) - thick(cx) * k * 0.28, 'text-anchor': 'middle', 'font-size': fs, fill: '#3d6a92', class: 'lbl'}, svg).textContent = 'ICE';
   Kit.mk('text', {x: W * 0.03, y: y0 + fs * 1.4, 'font-size': fs, fill: '#dfeefc', class: 'lbl'}, svg).textContent = 'sea';
   // little houses on the bare coasts
   [G.xs.coast, W - G.xs.coast].forEach(hx => {
@@ -128,7 +130,7 @@ Kit.$('sw').addEventListener('click', e => {
   seen.add(mode);
   if (seen.size === 2 && !done) {
     done = true; Kit.haptic('success');
-    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   }
 });
 
@@ -141,7 +143,7 @@ Kit.play.card = async () => {
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
 // Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole.
-{ let seen = ''; const el = Kit.$('svg'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < 100) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; }).observe(el); }
+{ let seen = ''; const el = Kit.$('svg'); new ResizeObserver(() => requestAnimationFrame(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < 100) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; })).observe(el); }
 Kit.single();
 </script>
 </html>

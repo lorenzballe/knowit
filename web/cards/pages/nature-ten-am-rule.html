@@ -167,7 +167,7 @@
     const g = giant || escaped;
     if (g && g.t0 >= from) {
       const x = X(g.t0), y = Y(g.size), side = x < right * .5, cap = yy => Math.min(Math.max(yy, top + fs * .4), bot - 4);
-      const e = txt(side ? x + bw + 4 : x - bw - 4, cap(y + fs * .8), `${g.size.toLocaleString('en-US')} trees`, {fill: RED, 'font-weight': 800, 'text-anchor': side ? 'start' : 'end'});
+      const e = txt(side ? x + bw + 4 : x - bw - 4, cap(y + fs * .8), `${g.size.toLocaleString('en-US')} trees`, {style: `fill:color-mix(in srgb,${RED} 62%,var(--k))`, 'font-weight': 800, 'text-anchor': side ? 'start' : 'end'});
       // never on the legend: below it, still inside the log
       if (labels.some(o => hit(e.getBBox(), o.getBBox()))) e.setAttribute('y', cap(top + fs * 2.1));
       labels.push(e);

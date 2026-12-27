@@ -13,6 +13,8 @@
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.8cqh,13px)/1.33 var(--body);margin:0;overflow-wrap:break-word}
 .answered .q{font-size:max(2.3cqh,15px)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Drag to aim · launch the crowd">
   <div class="in">
@@ -41,6 +43,8 @@
   let KR = [16, 16, 12], CR = [255, 176, 0], INK = '#10100c';
   const hexRGB = s => { s = (s || '').trim(); if (/^#[0-9a-f]{3}$/i.test(s)) s = '#' + s.slice(1).split('').map(h => h + h).join(''); return /^#[0-9a-f]{6}$/i.test(s) ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)) : null; };
   const mix = n => { const t = Math.max(0, Math.min(100, n)) / 100; return `rgb(${KR.map((v, i) => Math.round(v * t + CR[i] * (1 - t))).join(',')})`; };
+  // The red of the number: the dots' red, taken towards the ink so that it reads on the card's colour.
+  const REDINK = () => `rgb(${ACC.map((v, i) => Math.round(v * .78 + KR[i] * .22)).join(',')})`;
   let CC = [];
   const makeCC = () => { CC = []; for (let k = 0; k <= 10; k++) { const t = k / 10; CC.push(`rgb(${ACC.map((v, i) => Math.round(v + (CR[i] - v) * t)).join(',')})`); } };
   makeCC();
@@ -158,7 +162,7 @@
       const room = W - 2 * pad;
       if (x.measureText(L).width + rw + fs * 2.6 > room) L = revealed ? 'Walled City' : 'Your guess';
       x.fillStyle = INK; x.textAlign = 'left'; x.fillText(L, pad, labY);
-      x.textAlign = 'right'; x.fillStyle = revealed ? mix(60) : INK; x.fillText(R, W - pad, labY);
+      x.textAlign = 'right'; x.fillStyle = revealed ? mix(76) : INK; x.fillText(R, W - pad, labY);
       if (rdot) redDot(W - pad - rw - fs * .6, labY - fs * .34);
     } else {
       x.font = numFont();
@@ -166,11 +170,11 @@
       const room = W - 2 * pad - nw - fs;
       if (x.measureText(L).width > room) L = revealed ? 'Walled City' : 'Your guess';
       x.fillStyle = INK; x.textAlign = 'right'; x.fillText(L, W - pad, labY);
-      x.fillStyle = revealed ? mix(60) : INK; x.fillText(R, W - pad, labY + fs * 1.3);
+      x.fillStyle = revealed ? mix(76) : INK; x.fillText(R, W - pad, labY + fs * 1.3);
       if (rdot) redDot(W - pad - rw - fs * .6, labY + fs * 1.3 - fs * .34);
     }
     x.save(); x.translate(pad, numY); x.scale(pop, pop);
-    x.font = numFont(); x.textAlign = 'left'; x.fillStyle = revealed ? RED : INK;
+    x.font = numFont(); x.textAlign = 'left'; x.fillStyle = revealed ? REDINK() : INK;
     x.fillText(fmt(Math.round(disp / 100) * 100), 0, 0); x.restore();
     x.fillStyle = INK; x.fillRect(pad, ruleY, W - 2 * pad, 2);
 
@@ -225,7 +229,7 @@
   let asked = false;
   const end = () => {
     if (!dragging) return; dragging = false;
-    if (!asked) { asked = true; sure.on(); say.innerHTML = 'Keep dragging if you like. <b>Then say how sure you are.</b>'; }
+    if (!asked) { asked = true; sure.on(); if (sure.asks) say.innerHTML = 'Keep dragging if you like. <b>Then say how sure you are.</b>'; }
   };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
 
@@ -250,7 +254,7 @@
     Kit.answer({choice: `${fmt(guess)} people`, correct: ok, sure: pct});
     Kit.hide('say'); Kit.show('why'); card.classList.add('answered');
     sure.grade(ok, pct, `${fmt(guess)}: ${ok ? 'close' : 'off'}`);
-    Kit.show('keep'); reveal();
+    Kit.$('card').classList.add('told'); Kit.show('keep'); reveal();
   });
 
   Kit.onShow.card = layout;

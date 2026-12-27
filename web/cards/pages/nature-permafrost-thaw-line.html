@@ -36,7 +36,7 @@
 (() => {
   const svg = Kit.$('pic'), say = Kit.$('say'), card = Kit.$('card'), stage = Kit.$('stage');
   let INK = '#2a241c';
-  const PAPER = '#f3ecdc', RED = '#c2441d', REDK = '#85371d';
+  const PAPER = '#f3ecdc', RED = '#c2441d', REDK = '#77321b';
   const ICE = '#d5e6ea', ICED = '#4f7c92', MUD = '#c4937c';
   const tint = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
   const TMIN = 18, TMAX = 40, LO = 20, HI = 38, TIP = .5;
@@ -138,7 +138,7 @@
 
     // ---------- ground labels ----------
     G.lx = colW + fs * .6;
-    G.thawLbl = txt(svg, G.lx, GY, 'thaw line ▾', {fill: REDK});
+    G.thawLbl = txt(svg, G.lx, GY, 'thaw line ▾', {fill: '#4d1c0c'});
     G.frz = txt(svg, G.lx, H - fs * .7, 'frozen all year', {fill: '#24495b'});
 
     // ---------- the summer thermometer, standing on the card ----------

@@ -29,7 +29,7 @@
       <svg id="pic" role="img" aria-label="A block of layered rock cut by two faults. The blocks to the right have slid down. Drag them back up until the layers line up."></svg>
     </div>
     <p class="say" id="say">Two faults broke this rock and dropped it. <b>Drag each sunken block up</b> until its glowing layers meet the ones beside it.</p>
-    <p class="body gone" id="why">Faults break the layers and shift them, so their first shape is lost. Undoing each fault's throw, like a puzzle, brings back the undeformed state, and the clinoforms building out to the left become plain to see.</p>
+    <p class="body gone" id="why">Undo each fault's throw, like a puzzle, and the first shape comes back: slanted layers, called clinoforms, that built out to the left.</p>
     <button class="btn gone" id="flip">See it as it is today</button>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Undo the deformation first, and the original layers become easy to read.</div>
     <div class="foot"><span class="src">Source · Geopop, “Costruzione di sezioni geologiche - video-corso” (YouTube, 2019)</span></div>
@@ -115,7 +115,8 @@
     const m = Math.max(10, W * .04);
 
     // --- sizes: sign first, then the block that fits around it ---
-    const fs2 = Math.max(12, Math.min(14, H * .04));
+    const low = H < 200;   // a small phone, once the answer is in: the line under the sign steps aside, the words below say it
+    const fs2 = low ? 0 : Math.max(12, Math.min(14, H * .04));
     let sfs = Math.max(13, Math.min(W * .068, 26, H * .08));
     const extraW = (PRESENT[0] + PRESENT[1] + 2 * MAXX) * SL + .02;
     let bw = (W - 2 * m) / (1 + DX + extraW);
@@ -152,7 +153,7 @@
       t.textContent = word[i]; letters.push(t);
     }
     const sub = Kit.mk('text', {x: cx, y: sy + fs2 * 1.55, 'text-anchor': 'middle', 'font-size': fs2, style: `font-family:var(--body);font-weight:600;fill:var(--k)`}, sign);
-    sub.textContent = '← clinoforms build out to the left';
+    sub.textContent = low ? '' : '← clinoforms build out to the left';
 
     // The three blocks: top face, front face with flat beds clipped inside, outline, fault line, handle.
     const tops = [0, F[0][0], F[1][0], 1], bots = [0, F[0][1], F[1][1], 1];

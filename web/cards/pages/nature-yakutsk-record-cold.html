@@ -130,7 +130,7 @@ function draw(){
     const yy = y(T);
     mk('line', {x1: cx - tw / 2 + 2, x2: cx - tw / 2 + tw * .3, y1: yy, y2: yy, stroke: INK, 'stroke-width': 1.5, 'stroke-linecap': 'round'});
     if (T % step === 0){
-      const t = mk('text', {x: cx - tw / 2 - 8, y: yy, 'text-anchor': 'end', 'dominant-baseline': 'central', fill: LINE, 'font-size': f, style: 'font-family:var(--body);font-weight:600'});
+      const t = mk('text', {x: cx - tw / 2 - 8, y: yy, 'text-anchor': 'end', 'dominant-baseline': 'central', fill: LINE, 'font-size': f, style: 'font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round'});
       t.textContent = fmt(T) + '°';
     }
   }
@@ -139,10 +139,10 @@ function draw(){
   const merc = mk('rect', {x: cx - mw / 2, width: mw, rx: mw / 2, fill: '#e2402f'});
   // guess marker (shown after reveal)
   const gline = mk('line', {x1: cx - tw * .9, x2: cx + tw * 1.2, stroke: GUESS, 'stroke-width': 2.5, 'stroke-dasharray': '5 4', 'stroke-linecap': 'round', opacity: 0});
-  const glab = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: GUESS, 'font-size': f, opacity: 0, style: 'font-family:var(--body);font-weight:700'});
+  const glab = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: GUESS, 'font-size': f, opacity: 0, style: 'font-family:var(--body);font-weight:700;paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round'});
   // the reading
-  const big = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: LINE, 'font-size': f * 2.1, style: 'font-family:var(--display);font-weight:800'});
-  const small = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: LINE, 'font-size': f, style: 'font-family:var(--body);font-weight:600'});
+  const big = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: LINE, 'font-size': f * 2.1, style: 'font-family:var(--display);font-weight:800;paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round'});
+  const small = mk('text', {x: cx + tw * 1.4, 'dominant-baseline': 'central', fill: LINE, 'font-size': f, style: 'font-family:var(--body);font-weight:600;paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round'});
   const arrow = mk('path', {fill: LINE});
   const flakes = [];
   G = {W, H, f, cx, tw, by, top, bot, y, merc, mw, gline, glab, big, small, arrow, frost, flakes};

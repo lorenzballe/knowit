@@ -17,6 +17,8 @@
 #hold.on{transform:scale(.97)}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.35 var(--body);overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="human_body" data-kind="Hold · simulation">
   <div class="in">
@@ -108,7 +110,7 @@ function draw() {
     }
   }
   // the letters of one strand
-  const lab = Kit.mk('text', {x: m, y: stripY - f * .6, style: `font:600 ${f * .9}px var(--body);fill:var(--k);opacity:.75`}, g);
+  const lab = Kit.mk('text', {x: m, y: stripY - f * .6, style: `font:600 ${Math.max(12, f * .9)}px var(--body);fill:var(--k)`}, g);
   lab.textContent = 'DNA letters, one strand';
   for (let i = 0; i < N; i++) {
     const x = xs[i], mt = mutated[i];
@@ -175,7 +177,7 @@ function stopHold() {
 function finish() {
   if (done) return; done = true; stopHold();
   setTimeout(() => {
-    Kit.hide('hold'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('hold'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     Kit.haptic('success');
   }, 500);
 }

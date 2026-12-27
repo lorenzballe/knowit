@@ -14,7 +14,8 @@
 #stage{flex:1;min-height:0;display:flex;flex-direction:column}
 #alps{display:block;width:100%;flex:1;min-height:0;touch-action:none;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 #why{font:500 max(1.9cqh,12.5px)/1.34 var(--body);margin:0}
-@container (max-height:520px){#why{display:none}}
+/* On a small phone, once answered, the question steps aside and the why has its place. */
+@container (max-height:520px){.in:has(#why:not(.gone))>.q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Guess · drag">
   <div class="in">
@@ -179,7 +180,7 @@ const alps = Kit.$('alps');
 function kmFrom(e) { const b = alps.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * G.W; return Math.max(.1, Math.min(KM, (x - G.X(0)) / (G.X(KM) - G.X(0)) * KM)); }
 alps.addEventListener('pointerdown', e => { if (revealed || !G) return; dragging = true; try { alps.setPointerCapture(e.pointerId); } catch (_) {} guess = kmFrom(e); drawRods(); Kit.haptic('selection'); });
 alps.addEventListener('pointermove', e => { if (!dragging || revealed) return; const was = guess == null ? '' : fmt(guess); guess = kmFrom(e); if (fmt(guess) !== was && Math.round(guess) % 5 === 0) Kit.haptic('selection'); drawRods(); });
-const end = () => { if (!dragging) return; dragging = false; if (guess != null && !revealed) { sure.on(); Kit.$('say').textContent = `${fmt(guess)} km of core, end to end. How sure are you?`; } };
+const end = () => { if (!dragging) return; dragging = false; if (guess != null && !revealed) { sure.on(); if (sure.asks) Kit.$('say').textContent = `${fmt(guess)} km of core, end to end. How sure are you?`; } };
 alps.addEventListener('pointerup', end); alps.addEventListener('pointercancel', end);
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {

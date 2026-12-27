@@ -81,7 +81,7 @@ function build(){
   mk('polygon',{points:`${dx0},${dTop0} ${dx1},${dTop1} ${dx1},${dB1} ${dx0},${dB0}`,fill:'#6b5440',stroke:'#2a1f17','stroke-width':2});
   const fs=Math.max(12,f*.7);
   const ex=(dx0+dx1)/2, ey=(dTop0+dTop1)/2-fs*.9;
-  mk('rect',{x:ex-fs*1.6,y:ey-fs*.75,width:fs*3.2,height:fs*1.3,rx:3,fill:'#1f9d55'});
+  mk('rect',{x:ex-fs*1.6,y:ey-fs*.75,width:fs*3.2,height:fs*1.3,rx:3,fill:'#147a42'});
   mk('text',{x:ex,y:ey+fs*.15,'text-anchor':'middle','dominant-baseline':'middle',fill:'#fff','font-size':fs,'font-weight':800,'font-family':'var(--body)'}).textContent='EXIT';
   // curtain on left wall
   const cx0=W*.06,cx1=W*.16;
@@ -108,7 +108,7 @@ function build(){
   });
   const over = mk('rect',{x:0,y:0,width:W,height:H,fill:'url(#ovr)',opacity:0});
   // stopwatch
-  const r=Math.min(W,H)*.14, wx=r+W*.04, wy=r+H*.05;
+  const r=Math.max(21,Math.min(W,H)*.14), wx=r+W*.04, wy=Math.max(r*1.45,r+H*.05);   // never too small for its number
   mk('circle',{cx:wx,cy:wy,r:r*1.12,fill:'#ffffff'});
   mk('rect',{x:wx-r*.18,y:wy-r*1.42,width:r*.36,height:r*.24,rx:2,fill:'#ffffff'});
   const C=2*Math.PI*r*.88;

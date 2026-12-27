@@ -9,7 +9,7 @@
 #pic{flex:1;min-height:0;width:100%;display:block}
 #ctl{display:flex;flex-direction:column;gap:.8cqh}
 #ctlrow{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;font:700 max(1.9cqh,13px)/1.2 var(--body);color:var(--k)}
-#ctlrow .st{font:700 max(1.7cqh,12px)/1.2 var(--mono);color:var(--muted)}
+#ctlrow .st{font:700 max(1.7cqh,12px)/1.2 var(--mono);color:var(--k)}
 #vaso{-webkit-appearance:none;appearance:none;width:100%;height:max(1.2cqh,8px);border-radius:99px;background:color-mix(in srgb,var(--k) 15%,transparent);outline:none;margin:.6cqh 0}
 #vaso::-webkit-slider-thumb{-webkit-appearance:none;width:max(4cqh,28px);height:max(4cqh,28px);border-radius:50%;background:var(--k);border:.4cqh solid var(--c);box-shadow:0 .3cqh 1cqh rgba(0,0,0,.25);cursor:grab}
 #vaso::-moz-range-thumb{width:max(4cqh,28px);height:max(4cqh,28px);border-radius:50%;background:var(--k);border:.4cqh solid var(--c);cursor:grab}
@@ -59,7 +59,7 @@ function build(){
     const sx = cx + ux*R*1.05, sy = cy + uy*R*ay*1.05;
     const L = R*.22, px = -uy, py = ux;
     const pts = [[0,0],[.35,.18],[.45,-.12],[.8,.1],[1,0]].map(([t,o]) => [sx + ux*L*t + px*L*o, sy + uy*L*t + py*L*o]);
-    Kit.mk('path', {d: 'M' + pts.map(p => p.join(',')).join('L'), fill: 'none', stroke: '#e5383b', 'stroke-width': Math.max(3, R*.03), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g.pain);
+    Kit.mk('path', {d: 'M' + pts.map(p => p.join(',')).join('L'), fill: 'none', stroke: 'var(--k)', 'stroke-width': Math.max(3, R*.03), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g.pain);
   });
   // skull
   Kit.mk('ellipse', {cx, cy, rx: R, ry: R*ay, fill: '#f6f1e7', stroke: 'var(--k)', 'stroke-width': Math.max(4, R*.05)}, svg);
@@ -70,8 +70,8 @@ function build(){
   g.fold = Kit.mk('path', {fill: 'none', stroke: '#b4485f', 'stroke-width': Math.max(1.5, R*.015), 'stroke-linecap': 'round', opacity: .7}, svg);
   // labels: top-right and bottom-left, far apart
   const lx1 = cx + R*.55, ly1 = cy - R*ay - 1.1*fs;
-  g.l1 = Kit.mk('text', {x: lx1, y: ly1, 'font-size': fs, fill: '#1f7fc4', 'text-anchor': 'middle'}, svg); g.l1.textContent = 'fluid cushion';
-  Kit.mk('line', {x1: lx1, y1: ly1 + .35*fs, x2: cx + R*.5, y2: cy - R*ay*.82, stroke: '#1f7fc4', 'stroke-width': 1.5}, svg);
+  g.l1 = Kit.mk('text', {x: lx1, y: ly1, 'font-size': fs, fill: 'var(--k)', 'text-anchor': 'middle'}, svg); g.l1.textContent = 'fluid cushion';
+  Kit.mk('line', {x1: lx1, y1: ly1 + .35*fs, x2: cx + R*.5, y2: cy - R*ay*.82, stroke: 'var(--k)', 'stroke-width': 1.5}, svg);
   const lx2 = cx - R*.5, ly2 = cy + R*ay + 1.9*fs;
   g.l2 = Kit.mk('text', {x: lx2, y: ly2, 'font-size': fs, 'text-anchor': 'middle'}, svg); g.l2.textContent = 'pain-sensitive membranes';
   Kit.mk('line', {x1: lx2, y1: ly2 - fs, x2: cx - R*.45, y2: cy + R*ay*.86, stroke: 'var(--k)', 'stroke-width': 1.5, opacity: .6}, svg);
@@ -86,7 +86,6 @@ function update(){
   const {cx, cy, R, ay} = G, t = 1 - v;   // t: dryness
   const s = lerp(.82, .66, t);
   G.fluid.setAttribute('fill-opacity', lerp(.75, .08, t));
-  G.l1.setAttribute('opacity', lerp(1, .35, t));
   // brain outline
   let d = '';
   for (let i = 0; i <= 120; i++){
@@ -106,7 +105,7 @@ function update(){
     p.setAttribute('d', `M${x1},${y1} Q${mx - sn*sag},${my + c*sag} ${x2},${y2}`);
     p.setAttribute('stroke', col); p.setAttribute('stroke-width', w);
   });
-  G.l2.setAttribute('fill', col);
+  G.l2.setAttribute('fill', 'var(--k)');
   G.painOuter.setAttribute('opacity', Math.max(0, (t - .45)/.55));
   Kit.$('pct').textContent = Math.round(v*100) + '%';
   Kit.$('st').textContent = v > .7 ? 'water kept in' : v > .3 ? 'water lost, body drying' : 'dehydrated: fluid pulled from the brain';

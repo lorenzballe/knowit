@@ -115,7 +115,7 @@ Kit.onShow.card = () => {
   // hint arrow
   const hint = mk('g', {opacity: S.orbit ? 0 : .7}, svg);
   const hx = (sStartX + orbitX) / 2 + r * 1.4;
-  mk('path', {d: `M${hx},${sy - r * 1.3} L${hx},${orbitY + r * .4}`, stroke: 'var(--k)', 'stroke-width': 2.5, 'stroke-dasharray': '4 6', 'stroke-linecap': 'round', fill: 'none'}, hint);
+  mk('path', {d: `M${hx},${sy - r - fs * 2} L${hx},${orbitY + r * .4}`, stroke: 'var(--k)', 'stroke-width': 2.5, 'stroke-dasharray': '4 6', 'stroke-linecap': 'round', fill: 'none'}, hint);
   mk('path', {d: `M${hx - 7},${orbitY + r * .4 + 9} L${hx},${orbitY + r * .4} L${hx + 7},${orbitY + r * .4 + 9}`, stroke: 'var(--k)', 'stroke-width': 2.5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, hint);
 
   // satellite clock
@@ -188,12 +188,12 @@ function render() {
   G.sig.setAttribute('opacity', vis ? 1 : 0);
 
   if (S.fixed) {
-    G.stepLab.textContent = 'In step ✓'; G.stepLab.setAttribute('fill', GREEN); G.stepLab.setAttribute('opacity', 1);
+    G.satLab.textContent = 'Satellite: in step ✓';
     sat.ring.setAttribute('opacity', 1); sat.hand.setAttribute('stroke', 'var(--c)');
     G.fixDot.setAttribute('fill', GREEN);
     G.sig.setAttribute('stroke', GREEN);
   } else if (S.orbit && S.gap > 4) {
-    G.stepLab.textContent = 'Out of step'; G.stepLab.setAttribute('opacity', 1);
+    G.satLab.textContent = 'Satellite: out of step';
   }
 }
 

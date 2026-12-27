@@ -217,7 +217,7 @@ let pick = -1, revealed = false;
     if (h < G.fs * 4.2) return g;
     const th = clamp(h * .19, G.fs * 1.5, G.fs * 2.1), ty = y0 + h - th;
     const bar = mk('rect', {x: f1(x0), y: f1(ty), width: f1(w), height: f1(th), fill: F4}, g);
-    const t = words(g, x0 + w / 2, ty + th / 2 + G.fs * .34, 'His first job: the New York docks', {font: SERIF, weight: 700, fill: SCREEN, max: w - G.fs, min: 10});
+    const t = words(g, x0 + w / 2, ty + th / 2 + G.fs * .34, 'His first job: the New York docks', {font: SERIF, weight: 700, fill: SCREEN, max: w - G.fs, min: 12});
     if (t.getComputedTextLength() > w - G.fs * .6) t.textContent = 'His first job: the docks';
     // and where even that does not fit, no title: the answer under the drawing says it
     if (t.getComputedTextLength() > w - G.fs * .4) { t.remove(); bar.remove(); }
