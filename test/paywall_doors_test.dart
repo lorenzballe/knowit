@@ -301,7 +301,7 @@ void main() {
           'Every course, whole.',
           [
             'An AI assistant that explains every card',
-            'Books in 15 minutes, and every course',
+            'Every book, in 15 minutes',
           ],
         ),
       ]) {
@@ -347,6 +347,8 @@ void main() {
         // book's door the books.
         ('card ai panel', [books, five]),
         ('book audio', [ask, five]),
+        // A course's door has said the courses: the books alone.
+        ('lesson', [ask, 'Every book, in 15 minutes']),
       ]) {
         await open(tester, source);
         final Finder points = find.byKey(const ValueKey('paywall-points'));

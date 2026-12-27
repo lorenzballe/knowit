@@ -107,6 +107,19 @@ List<_Feature> _pointsOf(
     for (final _Feature f in _features(l, variant, ai: ai, listen: listen))
       f.glyph.name: f,
   };
+  // A course's door has just said the courses: of the shelf that holds them
+  // and the books, the books' own words, on one line.
+  if (all[_Glyph.books.name] case final _Feature shelf
+      when variant == PaywallVariant.paths) {
+    all[shelf.glyph.name] = (
+      glyph: shelf.glyph,
+      title: l.paywallBooksTitle
+          .replaceFirst(RegExp(r'(?<=[、，])\n'), '')
+          .replaceFirst('\n', ' ')
+          .replaceFirst(RegExp(r'[.。]$'), ''),
+      sub: shelf.sub,
+    );
+  }
   final List<String> asked = PaywallRemote.points();
   return [
     for (final String name in asked.isEmpty ? _kShowOrder : asked)
