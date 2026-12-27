@@ -163,7 +163,7 @@ void main() {
         // The first day keeps its line.
         expect(
           it.storyHeadlineRead(5),
-          '5 carte lette. Il percorso comincia qui.',
+          '5 carte lette. Il viaggio comincia qui.',
         );
       });
 

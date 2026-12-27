@@ -17,6 +17,7 @@ import 'package:astuto/analytics.dart';
 import 'package:astuto/courses/course_page.dart';
 import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/courses/courses.dart';
+import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart' show dateKey;
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/remote/remote.dart';
@@ -62,6 +63,18 @@ Future<AppState> _evening(int evening, [Map<String, Object> more = const {}]) =>
       1,
       prefs: {'knowit.sixthEvening': '${dateKey(_day(1))}|$evening', ...more},
     );
+
+/// Seven days in a row, the five of the seventh read tonight: tomorrow has
+/// one more card of the reader's own.
+final Map<String, Object> _weekKept = {
+  'knowit.todayDate': dateKey(_day(1)),
+  'knowit.todayDeckIds': [for (final p in PillBank.live.take(5)) p.id],
+  'knowit.todayIndex': 5,
+  'knowit.streak': 7,
+  'knowit.bestStreak': 7,
+  'knowit.lastCompletionDate': dateKey(_day(1)),
+  'knowit.completedDates': [for (int i = -5; i <= 1; i++) dateKey(_day(i))],
+};
 
 int _docs = 0;
 
@@ -367,6 +380,28 @@ void main() {
       ]);
     });
 
+    testWidgets('the evening a week is kept says what it earned, whatever '
+        'the card is about', (tester) async {
+      for (final int evening in const [1, 2, 3, 7]) {
+        for (final (Map<String, Object> days, Matcher told) in [
+          (_weekKept, findsOneWidget),
+          (const <String, Object>{}, findsNothing),
+        ]) {
+          final AppState app = (await tester.runAsync(
+            () => _evening(evening, days),
+          ))!;
+          await tester.pumpWidget(const SizedBox());
+          await tester.pumpWidget(_card(app));
+          await tester.pump();
+          expect(
+            find.text(_en.weekKeptThreeOwn),
+            told,
+            reason: 'evening $evening',
+          );
+        }
+      }
+    });
+
     testWidgets('the server\'s number: every evening at seven, never at '
         'nought', (tester) async {
       final AppState app = (await tester.runAsync(() => _evening(2)))!;
@@ -413,9 +448,15 @@ void main() {
       testWidgets('each face in a ${box.width.round()} by '
           '${box.height.round()} card, the text at $text, in every '
           'language', (tester) async {
-        for (final int evening in const [2, 3, 7]) {
+        for (final (int evening, bool week) in const [
+          (2, false),
+          (3, false),
+          (7, false),
+          (2, true),
+          (7, true),
+        ]) {
           final AppState app = (await tester.runAsync(
-            () => _evening(evening),
+            () => _evening(evening, week ? _weekKept : const {}),
           ))!;
           for (final Locale locale in AppLocalizations.supportedLocales) {
             await tester.pumpWidget(const SizedBox());
@@ -423,7 +464,9 @@ void main() {
               _card(app, size: box, locale: locale, text: text),
             );
             await tester.pump();
-            final String where = '${locale.languageCode}, evening $evening';
+            final String where =
+                '${locale.languageCode}, evening $evening'
+                '${week ? ', a week kept' : ''}';
             expect(tester.takeException(), isNull, reason: where);
             final Rect card = tester.getRect(find.byType(MagicCard));
             final AppLocalizations l = lookupAppLocalizations(locale);

@@ -22,6 +22,7 @@ import '../data/pill_bank.dart';
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
+import '../screens/today_done_view.dart' show weekNoteOf;
 import '../state/app_state.dart';
 import '../state/sixth_line.dart';
 import 'magic_card.dart';
@@ -114,6 +115,7 @@ class SixthInviteCard extends StatelessWidget {
       key: const ValueKey('sixth-course'),
       eyebrow: l.tabExplore,
       rim: MagicCard.kRim.on(app.remoteHere),
+      note: weekNoteOf(context, app),
       headline: headline,
       headlineSize: going != null || begun.isNotEmpty ? 34 : 40,
       headlineLines: 3,
@@ -163,6 +165,7 @@ class SixthInviteCard extends StatelessWidget {
       key: const ValueKey('sixth-book'),
       eyebrow: l.tabExplore,
       rim: MagicCard.kRim.on(app.remoteHere),
+      note: weekNoteOf(context, app),
       headline: l.nudgeBookTitle,
       line: l.nudgeBookBody(
         week.book.title,
@@ -209,6 +212,7 @@ MagicCard sixthMoreCard(
     key: const ValueKey('sixth-more'),
     eyebrow: app.isPlus ? l.plusNameCaps : l.tabExplore,
     rim: MagicCard.kRim.on(app.remoteHere),
+    note: weekNoteOf(context, app),
     headline: l.sixthMore,
     line: l.sixthMoreLine,
     picture: DayFive(random: 0, own: [...app.lovedTopics, ...app.pickedTopics]),

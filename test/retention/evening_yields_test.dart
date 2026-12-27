@@ -37,6 +37,9 @@ Map<String, Object> _finished(int days, {bool pushAsked = true}) => {
   'knowit.widgetAsked': true,
   'knowit.locationPermission': 'denied',
   'knowit.partsOffer': _key(-1),
+  // What the reader wants to learn, asked on the fourth evening, was asked
+  // on another.
+  'knowit.skillsAskedOn': _key(-1),
 };
 
 Future<void> _wait(WidgetTester tester) async {
@@ -78,6 +81,18 @@ void main() {
     await tester.pumpWidget(const AstutoApp());
     await _wait(tester);
     expect(find.byType(DayEndScreen), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('the evening What you want to learn is due: the day\'s end '
+      'waits', (tester) async {
+    SharedPreferences.setMockInitialValues(
+      _finished(4)..remove('knowit.skillsAskedOn'),
+    );
+    await tester.pumpWidget(const AstutoApp());
+    await _wait(tester);
+    expect(find.byType(TodayDoneView), findsOneWidget);
+    expect(find.byType(DayEndScreen), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 
