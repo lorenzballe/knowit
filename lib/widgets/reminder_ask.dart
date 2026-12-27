@@ -18,30 +18,15 @@ import 'package:flutter/services.dart';
 import '../data/pills_repository.dart' show dateKey;
 import '../data/topics.dart' show inkOn, kSpectrum;
 import '../l10n/l10n.dart';
-import '../remote/knobs.dart';
 import '../state/app_state.dart';
+import '../state/reminder_times.dart';
 import '../theme.dart';
 import 'brand_mark.dart';
 import 'fit_text.dart';
 import 'sheet_actions.dart';
 import 'time_sheet.dart';
 
-/// The times the sheet offers, in the order a day runs: before the first
-/// coffee, at lunch, and the evening, when most days are read.
-const List<String> kReminderTimes = ['08:30', '12:30', '19:00'];
-
-/// The three, as the server may move them (`push.times`): each within the
-/// part of the day its word names — the morning before eleven, lunchtime
-/// before three, the evening from five to eleven — so "Morning" never
-/// stands beside a time in the afternoon.
-const RemoteTimes kReminderTimesKnob = RemoteTimes(
-  'push.times',
-  fallback: kReminderTimes,
-  windows: [('05:00', '11:00'), ('11:00', '15:00'), ('17:00', '23:00')],
-);
-
-/// The times the sheet offers now: [kReminderTimes], or the server's.
-List<String> reminderTimes() => kReminderTimesKnob.value;
+export '../state/reminder_times.dart';
 
 /// The reminder that suits a reader who starts reading [minute] minutes
 /// after midnight, as "HH:mm": one of the three, when it falls in the hour

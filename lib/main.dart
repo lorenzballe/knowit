@@ -20,7 +20,7 @@ import 'courses/lesson_page.dart' show courseReader;
 import 'courses/mini_dock.dart' show MiniDock;
 import 'courses/voice_player_view.dart' show VoicePlayerHost;
 import 'cloud.dart';
-import 'data/topics.dart' show DayGround;
+import 'data/topics.dart' show DayGround, kTopicOrder;
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
 import 'data/reader_profile.dart' show kMostLoved;
@@ -79,13 +79,13 @@ import 'widgets/reminder_ask.dart';
 import 'widgets/notif_preprompt.dart'
     show offerNotificationSettings, showNotifPrePrompt;
 import 'widgets/profile_guide.dart' show GuideCue;
-import 'widgets/profile_tip.dart' show showProfileTip;
+import 'widgets/profile_tip.dart' show kProfileTipDay, showProfileTip;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/ui.dart' show clockTime;
 import 'widgets/skills_sheet.dart' show SkillsSheet;
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
-import 'widgets/first_day.dart' show FirstDayHost;
+import 'widgets/first_day.dart' show FirstDayHost, kFirstDayAskAgain;
 import 'widgets/invite_sheet.dart';
 import 'widgets/tab_zoom.dart';
 import 'widgets/learn_looks.dart' show AimScreen, learnAsksAim;
@@ -1011,13 +1011,16 @@ class _AstutoRootState extends State<AstutoRoot> {
     // day's moment, and asked from there or passed over, the reminder is
     // not asked twice in an evening. It comes back on a day finished later,
     // as the sheet always does (AppState.shouldAskForPush).
-    // The first day is the exception: if the celebration closed with the
-    // question unanswered there, it comes once it has gone.
+    // The server can have the first day the exception ([kFirstDayAskAgain]):
+    // the celebration closed with the question unanswered there, it comes
+    // once it has gone.
     if (_app.shouldAskForPush &&
         _app.dayClosed &&
         !_deckOnTable &&
         _shellTab == 0 &&
-        (!_app.celebratedToday || _app.completedDates.length == 1)) {
+        (!_app.celebratedToday ||
+            (_app.completedDates.length == 1 &&
+                kFirstDayAskAgain.on(_app.remoteContext(_language))))) {
       return 'day done';
     }
     return null;
@@ -1049,16 +1052,17 @@ class _AstutoRootState extends State<AstutoRoot> {
   }
 
   /// Whether the tip pointing at Profile is due now: once ever, on Today,
-  /// the first day (or a later one, if it never had the chance) finished
-  /// and at rest — the celebration gone, the card after the fifth thrown —
+  /// the fourth day ([kProfileTipDay]; or a later one, if it never had the
+  /// chance) finished and at rest — the celebration gone, the card after the fifth thrown —
   /// and after the reminder's sheet and the system's prompt, never over
   /// them or anything else pushed over the tabs.
   bool _profileTipDue() {
     if (!_app.ready || _stage != _Stage.shell || !_onTop) return false;
     if (!_app.dayClosed) _sawDayOpen = true;
-    // Once ever, after a day's five read in this sitting: the first day for
+    // Once ever, after a day's five read in this sitting: the fourth day for
     // a new reader, the next finished day for one who came before the tip.
     if (_app.profileTipShown || !_sawDayOpen) return false;
+    if (_app.completedDates.length < kProfileTipDay.value) return false;
     // The second finished day is where the city's question asks: the tip
     // never takes its place.
     if (_app.completedDates.length == 2) return false;
@@ -1096,7 +1100,14 @@ class _AstutoRootState extends State<AstutoRoot> {
       if (!mounted) return;
       final bool open = await showProfileTip(
         context,
-        subjects: _app.pickedTopics.toList(),
+        // Theirs in the order they gave them: "Make it yours" over three
+        // subjects nobody had named was not.
+        subjects: [
+          ..._app.lovedTopics,
+          for (final String k in kTopicOrder)
+            if (_app.pickedTopics.contains(k) && !_app.lovedTopics.contains(k))
+              k,
+        ],
         skills: _app.skills,
         time: _app.notifyTime,
       );
@@ -1377,6 +1388,11 @@ class _AstutoRootState extends State<AstutoRoot> {
           from != _Stage.intro;
       _stage = stage;
     });
+    // The first run's own pages, counted once on our server as the pages of
+    // the few questions are (PersonalizeScreen).
+    if (stage case _Stage.loves || _Stage.skips || _Stage.skills) {
+      unawaited(_app.sawFirstRunPage(stage.name));
+    }
     // The sheets wait for the tabs: arriving on them, each is asked whether
     // this is its moment.
     _considerReminderAsk();
@@ -1932,8 +1948,7 @@ class _AstutoRootState extends State<AstutoRoot> {
           },
           last: _nextStep('skips') == null,
           lights: FirstRunLights.kEverywhere.on(_app.remoteHere),
-          page:
-              OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
+          page: OnboardingRemote.pagesFor().length + (_app.lovesAsked ? 1 : 0),
           count:
               OnboardingRemote.pagesFor().length +
               (_app.lovesAsked ? 1 : 0) +

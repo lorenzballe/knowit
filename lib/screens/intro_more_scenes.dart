@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
+import '../state/reminder_times.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/ambient.dart';
@@ -527,7 +528,7 @@ class IntroTomorrow extends StatelessWidget {
             kIntroBandWidth,
           );
     final String time = MaterialLocalizations.of(context).formatTimeOfDay(
-      const TimeOfDay(hour: 8, minute: 30),
+      _morning(),
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
     // Two points to spare: the words' own lines round a little over the
@@ -617,6 +618,12 @@ class IntroTomorrow extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// The hour the morning's notification comes at (reminder_times.dart).
+  static TimeOfDay _morning() {
+    final List<String> at = reminderTimes().first.split(':');
+    return TimeOfDay(hour: int.parse(at.first), minute: int.parse(at.last));
   }
 
   /// The morning's notification, as the lock screen shows it.

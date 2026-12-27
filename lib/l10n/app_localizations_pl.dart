@@ -1452,7 +1452,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get introFiveLine =>
-      'Dwadzieścia tematów. Każda karta zadaje pytanie, a wiele ma rysunek.';
+      'Odpowiadasz, mówisz, jak bardzo jesteś pewien, i sprawdzasz, czy miałeś rację.';
 
   @override
   String get introSureTitle => 'Oceń swoją pewność';
@@ -1466,7 +1466,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get introSourceLine =>
-      'Karty są pisane z pomocą AI, a potem sprawdzane.';
+      'Karty są pisane z pomocą AI. Oto jak je sprawdzamy.';
 
   @override
   String get tagline =>
@@ -1479,7 +1479,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get continueWithGoogle => 'Kontynuuj z Google';
 
   @override
-  String get startReading => 'Zacznij czytać';
+  String get startReading => 'Zacznij';
 
   @override
   String get haveAnAccount => 'Masz już konto?';
@@ -1677,21 +1677,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallRecordLine =>
-      'Codziennie określasz swoją pewność. Astute+ pokazuje, czy luka między pewnością a trafnością się zmniejsza, i ruchy, które wciąż ci umykają.';
+      'Twoja pewność a to, jak często masz rację, tydzień po tygodniu.';
 
   @override
   String paywallRecordOver(int sure, int right) {
-    return 'Deklarujesz $sure% pewności, a masz rację w $right% przypadków. Astute+ pokazuje, czy ta luka się zmniejsza, i ruchy, które wciąż ci umykają.';
+    return 'Mówisz, że masz $sure% pewności. Racja: $right%. Astute+ pokazuje, czy różnica maleje.';
   }
 
   @override
   String paywallRecordUnder(int sure, int right) {
-    return 'Deklarujesz $sure% pewności, a masz rację w $right% przypadków: wiesz więcej, niż myślisz. Astute+ pokazuje, czy ta luka się zmniejsza.';
+    return 'Mówisz, że masz $sure% pewności. Racja: $right%. Wiesz więcej, niż myślisz.';
   }
 
   @override
   String paywallRecordEven(int sure, int right) {
-    return 'Deklarujesz $sure% pewności, a masz rację w $right% przypadków: prawie po równo. Astute+ pokazuje, czy tak zostanie, i ruchy, które wciąż ci umykają.';
+    return 'Mówisz, że masz $sure% pewności. Racja: $right%, prawie równo. Astute+ pokazuje, czy tak zostanie.';
   }
 
   @override
@@ -1702,17 +1702,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallOutcomeLine =>
-      'Pięć kart dziennie na twoim poziomie. Te, w których się mylisz, wracają, aż zostaną w głowie. I widzisz, jak się zmieniasz, tydzień po tygodniu.';
+      'Pięć wybranych dla ciebie. Te z błędem wracają.';
 
   @override
   String get paywallFiveTitle => 'Wszystkie pięć, twoje.';
 
   @override
   String get paywallFiveMark => 'twoje.';
-
-  @override
-  String get paywallFiveLine =>
-      'Za darmo dwie z pięciu są dla ciebie, po tygodniu z rzędu trzy. Astute+ wybiera całą piątkę z twoich wątków, na twoim poziomie, i przywraca twoje błędy.';
 
   @override
   String get paywallReadTitle => 'Twoje karty, dzień po dniu.';
@@ -1722,43 +1718,41 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallReadLine =>
-      'Ostatnie dni czytania, od najnowszego. Dotknij dnia, żeby otworzyć jego pięć kart, i karty, żeby przeczytać ją znowu.';
+      'Za darmo ostatnie siedem dni. Z Astute+ wszystkie.';
 
   @override
-  String get perkGapTitle => 'Patrz, jak luka maleje';
+  String get perkGapTitle => 'Różnica, tydzień po tygodniu';
 
   @override
   String get perkGapLine =>
       'Twoja podróż, tydzień po tygodniu: jak pewnie kontra jak trafnie, i ruchy, które wciąż ci umykają.';
 
   @override
-  String get perkOwnFiveTitle => 'Pięć własnych kart';
+  String get perkOwnFiveTitle => 'Wszystkie pięć wybrane dla ciebie';
 
   @override
   String get perkOwnFiveLine =>
       'Codziennie, na twoim poziomie, a te, w których się mylisz, wracają.';
 
   @override
-  String get perkReadTitle => 'Przeczytane karty';
+  String get perkReadTitle => 'Każdy przeczytany dzień';
 
   @override
   String get perkReadLine =>
       'Twoje ostatnie dni, każdy z pięcioma kartami, gotowe do ponownego otwarcia.';
 
   @override
-  String get perkAskTitle => 'Twój asystent';
+  String get perkAskTitle => 'Asystent AI do każdej karty, po polsku';
 
   @override
-  String get perkAskLine => 'Wyjaśnia każdą kartę i cię sprawdza.';
+  String get perkAskLine => 'Potem sprawdza cię na nowym przykładzie.';
 
   @override
-  String get perkCoachTitle => 'Trener co tydzień';
+  String get perkCoachTitle => 'Notatka o tobie, co tydzień';
 
   @override
-  String get perkCoachLine => 'Gdzie się mylisz i co ćwiczyć dalej.';
-
-  @override
-  String get perkNew => 'NOWOŚĆ';
+  String get perkCoachLine =>
+      'Ty prosisz, AI pisze: gdzie się mylisz i co ćwiczyć.';
 
   @override
   String get threeTitle => 'Dzisiejsza trójka';
@@ -2445,7 +2439,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Z Astute+: wszystkie kursy w całości i trener, który pracuje nad tym z tobą.';
+      'Z Astute+: wszystkie kursy na ten temat i co tydzień notatka o tym, gdzie się mylisz.';
 
   @override
   String get aimNone =>
@@ -2648,19 +2642,20 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get perkFiveShort => 'Codziennie, na twoim poziomie.';
+  String get perkFiveShort => 'Na twoim poziomie, a te z błędem wracają.';
 
   @override
-  String get perkShelvesTitle => 'Każdy kurs i każda książka';
+  String get perkShelvesTitle => 'Książki w 15 minut i wszystkie kursy';
 
   @override
-  String get perkShelvesLine => 'W całości, i nowe co tydzień.';
+  String get perkShelvesLine =>
+      'Wszystkie otwarte. Książek możesz też słuchać.';
 
   @override
-  String get perkGapShort => 'Jak pewny jesteś, a jak często masz rację.';
+  String get perkGapShort => 'Twoja pewność a to, jak często masz rację.';
 
   @override
-  String get perkReadShort => 'Każdy przeczytany dzień, do ponownego otwarcia.';
+  String get perkReadShort => 'Do otwarcia, kiedy zechcesz.';
 
   @override
   String get trialToday => 'Dziś · cały Astute+, za darmo';
@@ -6975,14 +6970,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pathMoreGo => 'Czytaj cały kurs';
 
   @override
-  String get paywallPathsTitle => 'Każdy kurs, wszystkie dziesięć.';
+  String get paywallPathsTitle => 'Każdy kurs, w całości.';
 
   @override
-  String get paywallPathsMark => 'wszystkie dziesięć.';
+  String get paywallPathsMark => 'w całości.';
 
   @override
   String get paywallPathsLine =>
-      'Dziesięć kart na jeden temat, od najłatwiejszej do najtrudniejszej. Co tydzień nowe kursy i twoje pięć na dziś na twoim poziomie.';
+      'Pierwszy kurs jest za darmo, cały. Z Astute+ wszystkie.';
 
   @override
   String get widgetAskTitle => 'Pierwsza karta jutra na ekranie głównym.';
@@ -7083,7 +7078,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get perkPathsLine =>
-      'Dziesięć kart na jeden temat, od najłatwiejszej do najtrudniejszej. Nowe kursy co tydzień.';
+      'Pierwszy kurs jest za darmo, cały. Z Astute+ wszystkie.';
 
   @override
   String get journeyStrongest => 'Najmocniejsza';
@@ -7154,11 +7149,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get journeyChapterHabits => 'Twoje nawyki';
 
   @override
-  String get journeyChapterCoach => 'Twój coach';
+  String get journeyChapterCoach => 'Notatka o tobie';
 
   @override
   String get coachTeaser =>
-      'Co tydzień notatka od coacha o tym, jak rozumujesz: co poszło dobrze, na jaką pułapkę uważać i czego spróbować dalej.';
+      'Jak rozumujesz w tym tygodniu, opisane przez AI, gdy o to poprosisz: co poszło dobrze, na jaką pułapkę uważać i czego spróbować dalej.';
 
   @override
   String get coachRead => 'Przeczytaj notatkę z tego tygodnia';
@@ -8262,7 +8257,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get firstDayOpensTomorrow => 'jutro na początek';
+  String get firstDayOpensTomorrow => 'jutro';
 
   @override
   String get firstDaySeeYou => 'Do jutra';
@@ -8735,19 +8730,19 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get introNotifyLine => 'Twoja piątka jest gotowa. Dzień 1.';
+  String get introNotifyLine => 'Twoja piątka jest gotowa.';
 
   @override
   String get introOneOfFive => '1 Z 5';
 
   @override
-  String get introDayOne => 'DZIEŃ 1';
+  String get introDayOne => 'DZIEŃ 2';
 
   @override
   String get introTapTomorrow => 'DOTKNIJ JUTRO, BY SIĘ DOWIEDZIEĆ';
 
   @override
-  String get introDayOneTomorrow => 'DZIEŃ 1 · JUTRO';
+  String get introDayOneTomorrow => 'DZIEŃ 1 · DZIŚ';
 
   @override
   String get introDaySevenStreak => 'DZIEŃ 7 · PIERWSZA SERIA';
@@ -8811,8 +8806,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get personalWhyTitle => 'Dlaczego chcesz się uczyć?';
 
   @override
-  String get personalWhyLine =>
-      'Wybierz jedno. Dopasujemy do tego twoje karty.';
+  String get personalWhyLine => 'Wybierz to, co najlepiej do ciebie pasuje.';
 
   @override
   String get personalWhyWork => 'Do pracy';
@@ -8881,7 +8875,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get personalGoalUnit => 'dni z rzędu';
 
   @override
-  String get personalGoalPopular => 'Popularne';
+  String get personalGoalPopular => 'Polecane';
 
   @override
   String personalGoalCommit(int days) {
@@ -8896,24 +8890,24 @@ class AppLocalizationsPl extends AppLocalizations {
       'Wystarczy, by sprawdzić, czy to dla ciebie.';
 
   @override
-  String get personalGoalMeaning7 => 'Rodzi się nawyk';
+  String get personalGoalMeaning7 => 'Cały tydzień';
 
   @override
-  String get personalGoalMeaning7Line => 'W tydzień nawyk zapuszcza korzenie.';
+  String get personalGoalMeaning7Line => 'Siedem dni, trzydzieści pięć kart.';
 
   @override
-  String get personalGoalMeaning14 => 'Zostaje na dłużej';
+  String get personalGoalMeaning14 => 'Całe dwa tygodnie';
 
   @override
   String get personalGoalMeaning14Line =>
-      'Dwa tygodnie i zatęsknisz w dzień przerwy.';
+      'Czternaście dni, siedemdziesiąt kart.';
 
   @override
-  String get personalGoalMeaning30 => 'Część ciebie';
+  String get personalGoalMeaning30 => 'Cały miesiąc';
 
   @override
   String get personalGoalMeaning30Line =>
-      'Po miesiącu to po prostu to, co robisz.';
+      'Trzydzieści dni, sto pięćdziesiąt kart.';
 
   @override
   String personalGoalCards(int count) {
@@ -8929,22 +8923,22 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get paywallWhyWorkTitle => 'Bystrzejszy w pracy, każdego dnia.';
+  String get paywallWhyWorkTitle => 'W pracy\nnikt cię nie nabierze.';
 
   @override
-  String get paywallWhyWorkMark => 'Bystrzejszy';
+  String get paywallWhyWorkMark => 'nabierze.';
 
   @override
-  String get paywallWhyCuriousTitle => 'Karm swoją ciekawość, każdego dnia.';
+  String get paywallWhyCuriousTitle => 'Ciekawość tak,\nnaiwność nie.';
 
   @override
-  String get paywallWhyCuriousMark => 'ciekawość,';
+  String get paywallWhyCuriousMark => 'Ciekawość tak,';
 
   @override
-  String get paywallWhyImpressTitle => 'Zawsze miej najlepszą historię.';
+  String get paywallWhyImpressTitle => 'Najlepsza historia.\nI to prawdziwa.';
 
   @override
-  String get paywallWhyImpressMark => 'najlepszą historię.';
+  String get paywallWhyImpressMark => 'prawdziwa.';
 
   @override
   String streakGoalKept(int goal) {
@@ -8970,7 +8964,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get notifPreTitle => 'Jedna karta dziennie, punktualnie';
+  String get notifPreTitle => 'Twoja piątka, punktualnie';
 
   @override
   String get notifPreLine =>
@@ -9619,30 +9613,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get paywallGetTitle => 'Co dostajesz';
 
   @override
-  String get paywallCostTitle => 'Ile to kosztuje';
-
-  @override
-  String paywallCostPerDay(String price) {
-    return '$price dziennie';
-  }
-
-  @override
-  String get paywallCostPlusNote =>
-      'Pięć nowych kart każdego dnia, przez cały rok';
-
-  @override
-  String get paywallCostCoffee => 'Kawa';
-
-  @override
-  String get paywallCostCoffeeNote => 'Znika w dziesięć minut';
-
-  @override
-  String get paywallCostBook => 'Książka';
-
-  @override
-  String get paywallCostBookNote => 'Jeden temat, przeczytany raz';
-
-  @override
   String get paywallFaqTitle => 'Pytania';
 
   @override
@@ -9650,14 +9620,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      'Wszystko powyżej: pięć własnych kart każdego dnia, każdy kurs i każda książka w całości, ostatnie dni do ponownego otwarcia i twoje postępy tydzień po tygodniu.';
+      'Wszystkie pięć kart wybranych dla ciebie. Asystent AI, który wyjaśnia je po polsku. Wszystkie kursy. Książki, każda w 15 minut, do czytania lub słuchania. Co tydzień notatka o tym, gdzie się mylisz. Karty są na razie po angielsku.';
 
   @override
   String get paywallFaqRefundQ => 'Czy mogę dostać zwrot?';
 
   @override
   String get paywallFaqRefundA =>
-      'Płatności idą przez App Store lub Google Play, więc zwroty też: poproś Apple lub Google, które decydują według własnych zasad. Sami nie możemy zwrócić pieniędzy za zakup.';
+      'Na iPhonie decyduje Apple: poproś tam. Na Androidzie poproś Google albo napisz do nas.';
 
   @override
   String get paywallFaqForgetQ => 'A jeśli zapomnę anulować?';
@@ -9720,7 +9690,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallTlStartLine =>
-      'Startuje plan. Anuluj wcześniej i nic nie płać';
+      'Zaczyna się plan, chyba że anulujesz co najmniej 24 godziny wcześniej';
 
   @override
   String paywallHeroTitle(String month) {
@@ -9742,19 +9712,11 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String paywallYearTrial(int days) {
-    return '$days dni za darmo';
-  }
-
-  @override
-  String get paywallBilledYearly => 'płatne raz w roku';
-
-  @override
   String get paywallBilledMonthly => 'płatne co miesiąc';
 
   @override
   String paywallCancelBefore(String date) {
-    return 'Anuluj przed $date i nic nie płacisz';
+    return 'Anuluj 24 godziny przed $date i nie płać';
   }
 
   @override
@@ -10149,11 +10111,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get renewCancelIos =>
-      'Odnawia się automatycznie. Anuluj w dowolnej chwili w Ustawieniach.';
+      'Odnawia się sama. Anuluj, kiedy chcesz, w Ustawieniach.';
 
   @override
   String get renewCancelAndroid =>
-      'Odnawia się automatycznie. Anuluj w dowolnej chwili w Google Play.';
+      'Odnawia się sama. Anuluj, kiedy chcesz, w Google Play.';
 
   @override
   String learnForShelf(String skill) {
@@ -10749,7 +10711,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get goalUnlock => 'Odblokuj wszystkie kursy';
 
   @override
-  String get goalFreeLine => 'Pierwszy kurs jest za darmo.';
+  String get goalFreeLine =>
+      'Pierwszy kurs, który zaczniesz, jest w całości za darmo.';
 
   @override
   String goalScore(int n, int m) {
@@ -10824,4 +10787,82 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get newsAskNote => 'Napisane przez AI. Może się mylić.';
+
+  @override
+  String lessonUpNext(int n, int total) {
+    return 'Dalej · Lekcja $n z $total';
+  }
+
+  @override
+  String firstDayOfGoal(String n, String goal) {
+    return '$n z $goal';
+  }
+
+  @override
+  String get aiWordsTitle => 'Możemy wysłać to do Claude?';
+
+  @override
+  String get aiWordsBody =>
+      'To, co piszesz, trafia do Claude, AI firmy Anthropic, bez twojego imienia. Do notatki tygodnia trafiają też twoje liczby z tygodnia. Zmienisz to w każdej chwili w Profilu.';
+
+  @override
+  String get aiWordsYes => 'Tak, wyślij';
+
+  @override
+  String get aiWordsRow => 'Pytania do AI';
+
+  @override
+  String get aiWordsRowLine =>
+      'To, co piszesz do asystenta, i twoje liczby do notatki tygodnia trafiają do Claude, AI firmy Anthropic. Nigdy twoje imię.';
+
+  @override
+  String get perkListenTitle => 'Słuchaj zamiast czytać';
+
+  @override
+  String get perkListenLine =>
+      'Pięć kart dnia i książki, czytane po angielsku, także przy zablokowanym ekranie.';
+
+  @override
+  String paywallFiveDiff(int n) {
+    return 'Za darmo dobieramy dla ciebie $n z 5. Z Astute+ wszystkie 5.';
+  }
+
+  @override
+  String get paywallListenTitle => 'Słuchaj wszystkich pięciu,\ncodziennie.';
+
+  @override
+  String get paywallListenMark => 'wszystkich pięciu,';
+
+  @override
+  String get paywallListenLine =>
+      'Za darmo pierwsza karta dnia. Z Astute+ wszystkie pięć i książki.';
+
+  @override
+  String get paywallAskTitle => 'Każda karta,\nwyjaśniona.';
+
+  @override
+  String get paywallAskMark => 'wyjaśniona.';
+
+  @override
+  String get paywallAskLine =>
+      'Odpowiada AI: prostymi słowami, z obu stron albo na twoje pytanie.';
+
+  @override
+  String get paywallBooksTitle => 'Każda książka,\nw 15 minut.';
+
+  @override
+  String get paywallBooksMark => '15 minut.';
+
+  @override
+  String get paywallBooksLine =>
+      'Za darmo książka tygodnia. Z Astute+ wszystkie, do czytania lub słuchania.';
+
+  @override
+  String get restoreShort => 'Przywróć';
+
+  @override
+  String get termsShort => 'Warunki';
+
+  @override
+  String get privacyShort => 'Prywatność';
 }

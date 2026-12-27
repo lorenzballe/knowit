@@ -691,6 +691,10 @@ class _CoachState extends State<_Coach> {
 
   Future<void> _ask() async {
     if (_busy) return;
+    // The week's numbers are the reader's own: they go to Claude only after
+    // a yes, asked the first time.
+    if (!await mayAskClaude(context, from: 'week')) return;
+    if (!mounted || _busy) return;
     final String language = Localizations.localeOf(context).languageCode;
     final Map<String, Object?> stats = coachStats(context, widget.app);
     final String key = _key;

@@ -215,7 +215,7 @@ The knobs this build reads:
 | `firstRun.skips` | switch | off | — | the first run's question after the loves: which subjects the reader would rather not have, up to `firstRun.skipsMost`, or none (Skip); they leave Your mix, where they can be put back. Its place is the step `skips` of `remote/onboarding.json` | `AppState.skipsAsked` (lib/main.dart) |
 | `firstRun.skills` | switch | on | — | the first run's last question: which skills to train, as many as the reader likes or none (Skip), the same list Profile has; off, it is not asked. Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
-| `paywall.show` | switch | on | — | the paywall's first screen shows what it sells: a hand of the reader's cards, a course and books, the door's own headline (or `paywall.json`'s), three things Astute+ gives, the plans lined rather than filled; off, the opening before it ("Sharper by" the month) | `kPaywallShowFlag` (lib/screens/paywall_show.dart) |
+| `paywall.show` | switch | on | — | the paywall's first screen shows what it sells and stands whole on every phone: a hand of three, a card to read between a course and a book (`paywall.json`'s `cards`, `courses` and `books`), the door's own headline and the line that says the difference (or `paywall.json`'s), two things Astute+ gives (`points`), the plans lined rather than filled; off, the opening before it ("Sharper by" the month) | `kPaywallShowFlag` (lib/screens/paywall_show.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
 | `retention.cardLevel` | switch | off | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
 | `retention.dayEnd` | switch | on | — | the day's end in rings, once each finished day | `lib/retention/retention_live.dart` |
@@ -257,7 +257,11 @@ The knobs this build reads:
 | `deal.taste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves their own cards, where the phone deals them: 0 learns nothing, higher follows the taste more closely and varies less | `kTastePower` (lib/data/pills_repository.dart); set `deal.serverTaste` with it |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
-| `push.times` | three times | 08:30, 12:30, 19:00 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the reminder sheet offers, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/widgets/reminder_ask.dart` |
+| `push.times` | three times | 08:00, 12:30, 20:30 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the first run's "When do you usually read?" and the reminder sheet offer, and the first of them on the welcome's notification, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/state/reminder_times.dart` |
+| `firstDay.askAgain` | switch | off | — | a reader who closed the end of their first day without answering its "Remind me tomorrow" is asked once more, on the reminder sheet, the same evening; off, on the next finished day | `kFirstDayAskAgain` (lib/widgets/first_day.dart) |
+| `firstDay.ring` | number | 168 | 100 to 200 | the end of the first day: how wide the day's ring is at most, on a phone with the room | `kFirstDayRing` |
+| `firstDay.card` | number | 196 | 0 to 320 | the end of the first day: how much of tomorrow's first card shows, at most, on a card 346 wide; 0 shows none | `kFirstDayCard` |
+| `profileTip.day` | number | 4 | 1 to 60 | the finished day "Make it yours" (what Profile holds) comes on | `kProfileTipDay` (lib/widgets/profile_tip.dart) |
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
@@ -277,8 +281,9 @@ The knobs this build reads:
 | `less.fanPct` | number | 100 | 60 to 140 | how large that fan's cards are, in percent | `lib/widgets/less_more.dart` |
 | `suggest.gapDays` | number | 7 | 3 to 60 | days between two weekly suggestions | `lib/state/app_state.dart` |
 | `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
-| `paywall.showTall` | number | 164 | 110 to 260 | how tall that hand is, in points (six tenths of it on a short phone) | `kPaywallShowTall` |
-| `paywall.showPoints` | number | 3 | 0 to 4 | how many of the things Astute+ gives are named under the headline | `kPaywallShowPoints` |
+| `paywall.showTall` | number | 208 | 110 to 280 | the tallest that hand may be, in points; it takes the room the words and the plans leave it, and steps aside where there is none | `kPaywallShowTall` |
+| `paywall.showThings` | number | 3 | 1 to 5 | how many things the hand holds: the card alone, then a course and a book beside it, then one more of each running off the screen | `kPaywallShowThings` |
+| `paywall.showPoints` | number | 2 | 0 to 4 | how many of the things Astute+ gives are named under the headline, never the one it says already | `kPaywallShowPoints` |
 | `suggest.leanPct` | number | 100 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (100 is about a like) | `lib/state/app_state.dart` |
 | `loves.seedPct` | number | 50 | 10 to 100 | what the first run's loves leave of every other subject on the wheel, in percent (50 is twice as much for the loved) | `lib/state/app_state.dart` |
 | `done.rise` | number | 18 | 0 to 40 | the most the finished day's cards rise under the status bar, in points: higher is a taller card (on a phone with an island past about 20 it meets the island) | `lib/screens/today_done_view.dart` |
@@ -301,6 +306,10 @@ The knobs this build reads:
 | `courses.heading` | number | 27 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
 | `courses.rule` | number | 35 | 24 to 48 | the size of the line a lesson leaves, in points | `kLessonRule` (lib/courses/lesson_page.dart) |
 | `courses.row` | number | 104 | 72 to 140 | how wide a lesson's scene is in its course's contents, in points | `kLessonRow` (lib/courses/lesson_page.dart) |
+| `courses.round` | number | 26 | 0 to 60 | how round the lower corners of the scene at the top of a lesson are, in points | `kLessonRound` (lib/courses/lesson_page.dart) |
+| `courses.fog` | number | 0 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
+| `courses.next` | number | 340 | 160 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points | `kLessonNext` (lib/courses/lesson_page.dart) |
+| `courses.filters` | number | 12 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
 | `story.picture` | number | 68 | 45 to 100 | how much of the screen a story's painting takes, in hundredths of its height | `kStoryPicture` (lib/widgets/explore/story_picture.dart) |
 | `story.pan` | number | 5200 | 0 to 12000 | how long the look takes to move over a story's painting at a new stop, in milliseconds | `kStoryPan` (lib/widgets/explore/story_picture.dart) |
 | `skills.ring` | number | 0 | 0 to 30 | how much the empty place for a skill's check shows, in hundredths of ink | `SkillRow.kRing` (lib/widgets/skills_sheet.dart) |
@@ -317,10 +326,10 @@ The knobs this build reads:
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
 | `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
-| `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
-| `goals.object` | number | 48 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `goals.wide` | number | 67 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
+| `goals.object` | number | 54 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
 | `firstRun.skipsMost` | number | 5 | 1 to 10 | the most subjects the first run lets a reader skip | `AppState.kSkipsMost` (lib/state/app_state.dart) |
-| `courses.object` | number | 52 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
+| `courses.object` | number | 60 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
@@ -438,8 +447,8 @@ The knobs this build reads:
 Changing them from the server:
 
 - no rating prompt on Android builds up to 9: `"flags": {"review.ask": {"on": false, "audience": {"platforms": ["android"], "maxBuild": 9}}}`;
-- ask about reminders again two days after a "Not now", at 07:45 rather than 08:30:
-  `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "19:00"]}`;
+- ask about reminders again two days after a "Not now", at 07:45 rather than 08:00:
+  `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "20:30"]}`;
 - the first run's free trial for half of new readers on iPhone:
   `"flags": {"trial.firstRun": {"on": true, "audience": {"platforms": ["ios"], "rollout": 50}}}`;
 - the new reader's gift for a fifth of new readers on Android, as a test:
@@ -1122,8 +1131,12 @@ always stays last. Heads that take other words: `appearance`, `topics`,
 
 `look` (`a`–`d`, the paywall's built looks), `plan` (`year` or `month`
 picked as it opens), `offering` (a RevenueCat offering's identifier, else
-the dashboard's current one), and `headlines` by door: the `source` the
-paywall was opened from (`journey`, `explore end`, `book summary`,
+the dashboard's current one), `points` (what is named under the headline,
+in order: `ask`, `books`, `five`, `listen`, `coach`, `gap`, `read`; the
+first `paywall.showPoints` of them), `cards`, `courses` and `books` (the ids
+the hand over the headline is dealt from, one of each a day, in place of the
+build's own lists; a card there asks 60 characters at most, for it is read
+whole), and `headlines` by door: the `source` the paywall was opened from (`journey`, `explore end`, `book summary`,
 `sixth card`, `first run`, `see the plans`, `message`, …) or `*` for every
 door. A headline has `title` (80), `mark` (the painted word, which must be
 in the title) and `line` (220).

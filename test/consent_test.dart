@@ -172,7 +172,7 @@ void main() {
       // there is a yes, and there is none.
       await tester.tapAt(const Offset(200, 200));
       await _settle(tester);
-      await tester.tap(find.text('Start reading'));
+      await tester.tap(find.text('Start'));
       await _settle(tester);
       // The few questions after the welcome, passed over.
       if (find

@@ -12,7 +12,7 @@ import '../widgets/scaled_text.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
 import 'course_box.dart'
-    show CourseCloth, coverShadow, kCoursePaper, kCourseSpine;
+    show CourseCloth, coursePaper, coverShadow, kCourseSpine;
 
 /// How tall the head is, the status bar's room included (`goals.head`).
 const RemoteNumber kCourseHead = RemoteNumber(
@@ -26,7 +26,7 @@ const RemoteNumber kCourseHead = RemoteNumber(
 /// page, in hundredths (`courses.object`).
 const RemoteNumber kCoursePageObject = RemoteNumber(
   'courses.object',
-  fallback: 52,
+  fallback: 60,
   min: 30,
   max: 65,
 );
@@ -219,7 +219,7 @@ class _CoursePageState extends State<CoursePage> {
                       height: 1.04,
                       spacing: -size / 30,
                       color: ink,
-                    ).copyWith(shadows: coverShadow(size)),
+                    ).copyWith(shadows: coverShadow(widget.seed, size)),
                   ),
                 ),
               ),
@@ -278,15 +278,15 @@ class _CoursePageState extends State<CoursePage> {
     // The pages under the cover, as on the shelf.
     return Stack(
       children: [
-        const PositionedDirectional(
+        PositionedDirectional(
           start: 9,
           end: 0,
           top: 0,
           bottom: 0,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              color: kCoursePaper,
-              borderRadius: BorderRadiusDirectional.only(
+              color: coursePaper(context),
+              borderRadius: const BorderRadiusDirectional.only(
                 bottomStart: Radius.circular(14),
                 bottomEnd: round,
               ),

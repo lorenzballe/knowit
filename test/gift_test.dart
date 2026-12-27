@@ -189,7 +189,7 @@ Future<AppState> _throughTheOnboarding(
   SharedPreferences.setMockInitialValues({...prefs});
   await tester.pumpWidget(const AstutoApp());
   await _settle(tester);
-  await tester.tap(find.text('Start reading'));
+  await tester.tap(find.text('Start'));
   await _settle(tester);
   // The few questions after the welcome, passed over.
   if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {

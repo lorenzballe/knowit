@@ -48,14 +48,18 @@ import 'package:astuto/explore/blocks/core/founders_block.dart'
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
-import 'package:astuto/explore/blocks/core/learn_block.dart' show kCourseDecks;
+import 'package:astuto/explore/blocks/core/learn_block.dart'
+    show kCourseDecks, kCoursesFilters;
 import 'package:astuto/courses/course_page.dart'
     show kCourseHead, kCoursePageObject;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
         kCoursesTaste,
+        kLessonFog,
         kLessonHeading,
+        kLessonNext,
+        kLessonRound,
         kLessonRow,
         kLessonRule,
         kLessonScene,
@@ -89,6 +93,9 @@ import 'package:astuto/widgets/explore/challenge_screen.dart'
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/foot_fade.dart' show kFootFade;
+import 'package:astuto/widgets/first_day.dart'
+    show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing;
+import 'package:astuto/widgets/profile_tip.dart' show kProfileTipDay;
 import 'package:astuto/widgets/reminder_ask.dart';
 
 int _docs = 0;
@@ -198,6 +205,10 @@ final List<Object> _declared = [
   kLessonHeading,
   kLessonRule,
   kLessonRow,
+  kLessonRound,
+  kLessonFog,
+  kLessonNext,
+  kCoursesFilters,
   kStoryPicture,
   kStoryPan,
   SkillRow.kDisc,
@@ -290,12 +301,17 @@ final List<Object> _declared = [
   AppState.kPartsOfferFlag,
   kPaywallShowFlag,
   kPaywallShowTall,
+  kPaywallShowThings,
   kPaywallShowPoints,
   AppState.kWidgetAskFlag,
   AppState.kComebackFlag,
   AppState.kPushAskGapKnob,
   AppState.kPushDeferralsKnob,
   kReminderTimesKnob,
+  kFirstDayAskAgain,
+  kFirstDayRing,
+  kFirstDayCard,
+  kProfileTipDay,
   AppState.kPlaceFirstAskKnob,
   AppState.kPlaceLastAskKnob,
   AppState.kReviewStreakKnob,

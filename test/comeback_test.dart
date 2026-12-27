@@ -108,12 +108,12 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final Finder move = find.text('Move my reminder to 7:00 PM');
+      final Finder move = find.text('Move my reminder to 8:30 PM');
       expect(move, findsOneWidget);
       await tester.tap(move);
       await tester.pumpAndSettle();
-      expect(app.notifyTime, '19:00');
-      expect(find.text('Daily nudge moved to 7:00 PM.'), findsOneWidget);
+      expect(app.notifyTime, '20:30');
+      expect(find.text('Daily nudge moved to 8:30 PM.'), findsOneWidget);
     });
   });
 }

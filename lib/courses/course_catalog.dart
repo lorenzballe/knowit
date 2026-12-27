@@ -264,6 +264,7 @@ Lesson? lessonFromJson(Object? raw) {
     ]),
     rule: _text(raw['rule']),
     art: _text(raw['art']),
+    hook: _text(raw['hook']),
     id: id,
     title: title,
     kind: kind,

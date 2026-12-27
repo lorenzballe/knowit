@@ -151,18 +151,21 @@ Three events are trace-only and never reach PostHog: `card flipped`,
 `card shown` (a card a shelf of Explore put on screen) and `explore
 scrolled` (how far down Explore went, in tenths).
 
-**Neither: the first run's steps.** Five steps of a new phone are counted
+**Neither: the first run's steps.** Thirteen steps of a new phone are counted
 on our own server, the way Today's five counts its crowd, and not through
 `Analytics` at all (`lib/measure/first_steps.dart`, `functions/src/
 steps.ts`): `first_open`, `intro_done` **new** (the welcome left for the
 first run's question, by Start reading or by a sign-in: with the two either
-side of it, a phone lost is lost on the welcome or on the question),
-`first_run_done` (the first run's questions answered), `first_day_done` (a
-first day's five read) and `next_day` (the app opened the day after the
-first open). Each is one plain POST to
+side of it, a phone lost is lost on the welcome or on the question), the
+pages of the first run's questions as each comes up **new, 27 December
+2026** (`page_why`, `page_time`, `page_when`, `page_goal`, `page_loves`,
+`page_skips`, `page_skills`: which page, never the answer),
+`first_run_done` (the first run's questions answered), `card_turned`
+**new** (a first card turned over), `first_day_done` (a first day's five
+read) and `next_day` (the app opened the day after the first open). Each is one plain POST to
 `countStep` with the step and the reader's date and nothing else — no
 account, no token, no id of the phone — and the server adds one to that
-day's total in `steps/{day}` (allow-listed, so a sixth name is refused; the
+day's total in `steps/{day}` (allow-listed, so any other name is refused; the
 rules let no app read or write it). Each is sent once per phone, kept in
 `knowit.firstSteps` across a sign-out, and only from a phone new to the app
 that a store installed (`install_channel` `app_store` or `play`: no

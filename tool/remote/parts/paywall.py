@@ -1,7 +1,10 @@
 """The paywall from the server (remote/paywall.json): its look, the plan it
-opens on, the RevenueCat offering it sells from, and its headline by door.
+opens on, the RevenueCat offering it sells from, what its first screen shows
+and names, and its headline by door.
 
     {"look": "c", "plan": "year", "offering": "winter",
+     "points": ["ask", "books"],
+     "cards": ["nature-2"], "courses": ["body-sleep"], "books": ["quiet"],
      "headlines": {"*": {"title": {"en": "Know more by spring"},
                          "mark": {"en": "spring"},
                          "line": {"en": "Every card, every day."}},
@@ -12,16 +15,25 @@ through RevenueCat, and words that disagree with the store are refused. The
 renewal terms under the button (Apple's 3.1.2) are the build's own words
 and have no key here. `look` is one of the four the build carries
 (PaywallRemote.looks); a door is the `source` the paywall is opened with
-(`*` for every door a headline does not name). Layouts by audience as
-everywhere.
+(`*` for every door a headline does not name). `points` are the things named
+under the headline (PaywallRemote.things), in order; `cards`, `courses` and
+`books` are what the hand over it is dealt from, one of each a day, in place
+of the build's own lists: a card stands at the middle and is read whole, so
+its question is short. Layouts by audience as everywhere.
 """
 from __future__ import annotations
 
 import re
 
 from parts import kit
+from parts.explore import bank
+from parts.messages import books, courses
 
-KEYS = ("look", "plan", "offering", "headlines")
+KEYS = ("look", "plan", "offering", "points", "cards", "courses", "books", "headlines")
+# The most a card at the middle of the hand can ask and still be read there,
+# in its five short lines, and the most ids a list takes.
+QUESTION = 60
+MOST = 40
 HEAD_KEYS = ("title", "mark", "line")
 LIMITS = {"title": 80, "mark": 40, "line": 220}
 
@@ -40,6 +52,44 @@ _MONEY = re.compile(
 )
 
 
+def _ids(value, where: str, known, what: str) -> list[str]:
+    """A list of ids, each one of [known], none twice."""
+    if not isinstance(value, list) or not value or not all(isinstance(v, str) for v in value):
+        return [f"{where}: is a list of ids, at least one"]
+    problems = [f"{where}: {v!r} is not {what} the app has" for v in value if v not in known]
+    if len(set(value)) != len(value):
+        problems.append(f"{where}: names one twice")
+    if len(value) > MOST:
+        problems.append(f"{where}: names {len(value)}; {MOST} is the most")
+    return problems
+
+
+def _hand(layout: dict, where: str) -> list[str]:
+    """What the first screen shows and names."""
+    problems = []
+    if "points" in layout:
+        problems += kit.name_list(layout["points"], kit.at(where, "points"), kit.screens("things"), empty_ok=False)
+    if "cards" in layout:
+        w = kit.at(where, "cards")
+        cards = bank()
+        problems += _ids(layout["cards"], w, cards, "a card")
+        for cid in layout["cards"] if isinstance(layout["cards"], list) else []:
+            card = cards.get(cid) if isinstance(cid, str) else None
+            if card is None:
+                continue
+            if card["disabled"]:
+                problems.append(f"{w}: {cid!r} is retired")
+            if card["place"]:
+                problems.append(f"{w}: {cid!r} is about a place, for the readers near it only")
+            if len(card["question"]) > QUESTION:
+                problems.append(f"{w}: {cid!r} asks {len(card['question'])} characters; the card in the hand reads {QUESTION}")
+    if "courses" in layout:
+        problems += _ids(layout["courses"], kit.at(where, "courses"), courses(), "a course")
+    if "books" in layout:
+        problems += _ids(layout["books"], kit.at(where, "books"), books(), "a book")
+    return problems
+
+
 def _layout(layout: dict, where: str) -> list[str]:
     problems = [f"{kit.at(where, k)}: is not a key of the paywall's part ({', '.join(KEYS)}): prices, trials and terms are the store's" for k in layout if k not in KEYS]
     look = layout.get("look")
@@ -51,6 +101,7 @@ def _layout(layout: dict, where: str) -> list[str]:
     offering = layout.get("offering")
     if offering is not None and (not isinstance(offering, str) or not re.match(r"^[A-Za-z0-9_.\-]{1,64}$", offering)):
         problems.append(f"{kit.at(where, 'offering')}: is a RevenueCat offering's identifier, like \"winter\"")
+    problems += _hand(layout, where)
     heads = layout.get("headlines")
     if heads is not None:
         if not isinstance(heads, dict) or not heads:

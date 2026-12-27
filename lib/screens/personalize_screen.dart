@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -110,12 +111,9 @@ extension _Look on BuildContext {
   Color ink([double a = 1]) => p.ink.withValues(alpha: a);
 }
 
-/// Cards a day for the minutes picked: said back on the goal.
-int _cardsADay(int minutes) => minutes <= 2
-    ? 1
-    : minutes <= 5
-    ? 3
-    : 5;
+/// What the day's five take, said on the goal where the reader was not asked
+/// for how long: what the welcome and the store say.
+const int _kFiveTake = 2;
 
 class _PersonalizeScreenState extends State<PersonalizeScreen> {
   /// The pages asked, in order: the four as built, or the ones the server
@@ -137,6 +135,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
       _forward = true;
       _page++;
     });
+    unawaited(widget.app.sawFirstRunPage(_step));
   }
 
   bool _forward = true;
@@ -146,6 +145,12 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
   int _goal = kDefaultStreakGoal;
   Timer? _next;
   bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(widget.app.sawFirstRunPage(_step));
+  }
 
   @override
   void dispose() {
@@ -291,11 +296,7 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
             l.personalWhyCuriosity,
             l.personalWhyCuriosityLine,
           ),
-          (
-            LearnWhy.impress,
-            l.personalWhyImpress,
-            l.personalWhyImpressLine,
-          ),
+          (LearnWhy.impress, l.personalWhyImpress, l.personalWhyImpressLine),
         ];
         return _Question(
           title: l.personalWhyTitle,
@@ -303,7 +304,8 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
           optionMin: 112,
           optionMax: 176,
           options: [
-            for (final (int i, (LearnWhy w, String t, String s)) in whys.indexed)
+            for (final (int i, (LearnWhy w, String t, String s))
+                in whys.indexed)
               _WhyCard(
                 key: ValueKey('personal-why-${w.name}'),
                 why: w,
@@ -325,8 +327,8 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
         ];
         final Widget dial = _TimeDial(
           minutes: shownMinutes,
-          colour:
-              kTopics[lengths.firstWhere((e) => e.$1 == shownMinutes).$2]!.color,
+          colour: kTopics[lengths.firstWhere((e) => e.$1 == shownMinutes).$2]!
+              .color,
           title: l.personalMinutes(shownMinutes),
           line: switch (shownMinutes) {
             2 => l.personalTime2Line,
@@ -369,7 +371,10 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-              FirstRunIn(delay: const Duration(milliseconds: 170), child: picks),
+              FirstRunIn(
+                delay: const Duration(milliseconds: 170),
+                child: picks,
+              ),
             ],
           ),
           options: [
@@ -426,7 +431,10 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-              FirstRunIn(delay: const Duration(milliseconds: 170), child: choices),
+              FirstRunIn(
+                delay: const Duration(milliseconds: 170),
+                child: choices,
+              ),
             ],
           ),
           options: [
@@ -434,13 +442,16 @@ class _PersonalizeScreenState extends State<PersonalizeScreen> {
               delay: const Duration(milliseconds: 80),
               child: SizedBox(height: 250, child: scene),
             ),
-            FirstRunIn(delay: const Duration(milliseconds: 170), child: choices),
+            FirstRunIn(
+              delay: const Duration(milliseconds: 170),
+              child: choices,
+            ),
           ],
         );
       default:
         return _Goal(
           goal: _goal,
-          minutes: _minutes ?? 5,
+          minutes: _minutes ?? _kFiveTake,
           onPick: (g) {
             if (g == _goal) return;
             // The biggest goal lands harder: the pick is a promise.
@@ -926,15 +937,15 @@ class _LiftState extends State<_Lift> {
           duration: _ms(context, 360),
           curve: _spring,
           child: AnimatedScale(
-              scale: scale,
-              duration: _ms(context, _down ? 90 : 360),
-              curve: _spring,
-              child: AnimatedOpacity(
-                opacity: widget.dimmed ? 0.5 : 1,
-                duration: _ms(context, 260),
-                child: widget.child,
-              ),
+            scale: scale,
+            duration: _ms(context, _down ? 90 : 360),
+            curve: _spring,
+            child: AnimatedOpacity(
+              opacity: widget.dimmed ? 0.5 : 1,
+              duration: _ms(context, 260),
+              child: widget.child,
             ),
+          ),
         ),
       ),
     );
@@ -1043,50 +1054,51 @@ class _WhyCardState extends State<_WhyCard>
         fit: StackFit.passthrough,
         children: [
           CustomPaint(
-        painter: _WhyPainter(
-          widget.why,
-          CurvedAnimation(
-            parent: _drawn,
-            curve: Interval(wait, 1, curve: Curves.easeOutCubic),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 20, 20, 22),
-          child: Row(
-            children: [
-              Expanded(
-                flex: 58,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      widget.title,
-                      maxLines: 2,
-                      style: AppText.display(
-                        size: 32,
-                        weight: FontWeight.w600,
-                        height: 1.02,
-                        spacing: -1.1,
-                        color: ink,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    BalancedText(widget.line,
-                      style: AppText.body(
-                        size: 15,
-                        height: 1.35,
-                        color: ink.withValues(alpha: 0.76),
-                      ),
-                    ),
-                  ],
-                ),
+            painter: _WhyPainter(
+              widget.why,
+              CurvedAnimation(
+                parent: _drawn,
+                curve: Interval(wait, 1, curve: Curves.easeOutCubic),
               ),
-              const Spacer(flex: 42),
-            ],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 20, 20, 22),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 58,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          widget.title,
+                          maxLines: 2,
+                          style: AppText.display(
+                            size: 32,
+                            weight: FontWeight.w600,
+                            height: 1.02,
+                            spacing: -1.1,
+                            color: ink,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        BalancedText(
+                          widget.line,
+                          style: AppText.body(
+                            size: 15,
+                            height: 1.35,
+                            color: ink.withValues(alpha: 0.76),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(flex: 42),
+                ],
+              ),
+            ),
           ),
-        ),
-      ),
           // In the corner, off the drawing.
           Positioned(
             top: 14,
@@ -1119,9 +1131,7 @@ class _Tick extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: ink,
-        boxShadow: const [
-          BoxShadow(color: Color(0x40000000), blurRadius: 16),
-        ],
+        boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 16)],
       ),
       child: CustomPaint(painter: _CheckPainter(ground)),
     ),
@@ -1159,8 +1169,14 @@ class _WhyPainter extends CustomPainter {
         canvas.drawCircle(sun, h * 0.46, fill(0xFF4C83FF));
         canvas.drawCircle(sun, h * 0.33, fill(0xFF7CA6FF));
         canvas.drawCircle(sun, h * 0.2, fill(0xFFFFE27A));
-        void tower(double x, double wide, double tall, int c, int i,
-            {bool lit = false}) {
+        void tower(
+          double x,
+          double wide,
+          double tall,
+          int c,
+          int i, {
+          bool lit = false,
+        }) {
           final double top = h * tall * part(i, 4);
           final Rect r = Rect.fromLTWH(w * x, h - top, w * wide, top + 1);
           canvas.drawRRect(
@@ -1177,7 +1193,9 @@ class _WhyPainter extends CustomPainter {
             for (int k = 0; k < 3; k++) {
               canvas.drawRect(
                 Rect.fromLTWH(r.left + cell * (1 + 2 * k), y, cell, cell * 1.1),
-                fill((k + (y / cell).round()) % 4 == 0 ? 0xFF2350C8 : 0xFFFFD84A),
+                fill(
+                  (k + (y / cell).round()) % 4 == 0 ? 0xFF2350C8 : 0xFFFFD84A,
+                ),
               );
             }
           }
@@ -1197,7 +1215,11 @@ class _WhyPainter extends CustomPainter {
           Rect.fromLTWH(w * 0.791 - 1, tip - h * 0.1, 2, h * 0.1),
           fill(0xFF071C66),
         );
-        canvas.drawCircle(Offset(w * 0.791, tip - h * 0.1), 3, fill(0xFFFFD84A));
+        canvas.drawCircle(
+          Offset(w * 0.791, tip - h * 0.1),
+          3,
+          fill(0xFFFFD84A),
+        );
       case LearnWhy.curiosity:
         final Offset c = Offset(w * 0.8, h * 0.5);
         final double u = h * 0.0098 * (0.6 + 0.4 * part(0, 2));
@@ -1240,7 +1262,9 @@ class _WhyPainter extends CustomPainter {
         final math.Random rnd = math.Random(5);
         for (int i = 0; i < 26; i++) {
           canvas.drawCircle(
-            c + Offset(rnd.nextDouble() * 50 - 25, rnd.nextDouble() * 82 - 42) * u,
+            c +
+                Offset(rnd.nextDouble() * 50 - 25, rnd.nextDouble() * 82 - 42) *
+                    u,
             (0.5 + rnd.nextDouble()) * 0.8,
             fill(0xFFFFFFFF),
           );
@@ -1277,12 +1301,13 @@ class _WhyPainter extends CustomPainter {
         );
         ring(true);
         canvas.drawPath(
-          Path()
-            ..addOval(Rect.fromCenter(
+          Path()..addOval(
+            Rect.fromCenter(
               center: c + Offset(0, 46) * u,
               width: 70 * u,
               height: 36 * u,
-            )),
+            ),
+          ),
           fill(0xFF2FD6A3),
         );
         canvas.restore();
@@ -1292,7 +1317,10 @@ class _WhyPainter extends CustomPainter {
         final double near = part(0, 2);
         void glass(double side) {
           canvas.save();
-          canvas.translate(meet.dx + side * (h * 0.035 + (1 - near) * 40), meet.dy);
+          canvas.translate(
+            meet.dx + side * (h * 0.035 + (1 - near) * 40),
+            meet.dy,
+          );
           canvas.rotate(side * 0.2);
           canvas.scale(side * h / 176, h / 176);
           // The bowl, its wine, its stem and its foot, from the rim down.
@@ -1413,16 +1441,15 @@ class _TimeDial extends StatelessWidget {
                 tween: Tween<double>(begin: 0, end: minutes.toDouble()),
                 duration: _ms(context, 900),
                 curve: Curves.easeOutCubic,
-                builder: (context, at, child) =>
-                    TweenAnimationBuilder<Color?>(
-                      tween: ColorTween(end: colour),
-                      duration: turn,
-                      builder: (context, c, child) => CustomPaint(
-                        painter: _DialPainter(at, c ?? colour, context.ink()),
-                        child: child,
-                      ),
-                      child: child,
-                    ),
+                builder: (context, at, child) => TweenAnimationBuilder<Color?>(
+                  tween: ColorTween(end: colour),
+                  duration: turn,
+                  builder: (context, c, child) => CustomPaint(
+                    painter: _DialPainter(at, c ?? colour, context.ink()),
+                    child: child,
+                  ),
+                  child: child,
+                ),
                 child: Padding(
                   padding: EdgeInsets.all(d * 0.17),
                   child: Column(
@@ -1472,7 +1499,9 @@ class _TimeDial extends StatelessWidget {
                         height: 46,
                         child: AnimatedSwitcher(
                           duration: turn,
-                          child: BalancedText(line, key: ValueKey(line),
+                          child: BalancedText(
+                            line,
+                            key: ValueKey(line),
                             textAlign: TextAlign.center,
                             style: AppText.body(
                               size: 16,
@@ -1615,10 +1644,7 @@ class _TimeChoice extends StatelessWidget {
 /// paper, as a card's colour is; the glass is the colour seen through,
 /// never a white slab.
 class _NudgeScene extends StatelessWidget {
-  const _NudgeScene({
-    required this.moment,
-    required this.time,
-  });
+  const _NudgeScene({required this.moment, required this.time});
 
   final ReminderMoment moment;
   final String time;
@@ -1662,9 +1688,8 @@ class _NudgeScene extends StatelessWidget {
                     tween: Tween(end: _sky),
                     duration: _ms(context, 700),
                     curve: Curves.easeInOutCubic,
-                    builder: (context, at, _) => CustomPaint(
-                      painter: _SkyPainter(at),
-                    ),
+                    builder: (context, at, _) =>
+                        CustomPaint(painter: _SkyPainter(at)),
                   ),
                 ),
                 Padding(
@@ -1754,8 +1779,10 @@ class MorningScene extends StatelessWidget {
         tween: Tween(begin: 0, end: 1),
         duration: _ms(context, 1500),
         curve: Curves.easeOutCubic,
-        builder: (context, up, child) =>
-            CustomPaint(painter: _SkyPainter(0, up: up), child: child),
+        builder: (context, up, child) => CustomPaint(
+          painter: _SkyPainter(0, up: up),
+          child: child,
+        ),
         child: child,
       ),
     ),
@@ -1908,8 +1935,7 @@ class _SkyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SkyPainter old) =>
-      old.at != at || old.up != up;
+  bool shouldRepaint(covariant _SkyPainter old) => old.at != at || old.up != up;
 }
 
 /// The notification on the scene, measured off the owner's own iPhone (iOS 26,
@@ -1940,14 +1966,14 @@ class _GlassNote extends StatelessWidget {
             child: CustomPaint(
               foregroundPainter: const _GlassRim(9.5),
               child: ClipRSuperellipse(
-              borderRadius: BorderRadius.circular(9.5),
-              child: Image.asset(
-                'assets/brand/mark-light.png',
-                width: 38,
-                height: 38,
-                fit: BoxFit.cover,
-                filterQuality: FilterQuality.medium,
-              ),
+                borderRadius: BorderRadius.circular(9.5),
+                child: Image.asset(
+                  'assets/brand/mark-light.png',
+                  width: 38,
+                  height: 38,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.medium,
+                ),
               ),
             ),
           ),
@@ -2149,7 +2175,7 @@ class _Goal extends StatelessWidget {
         Expanded(
           child: FirstRunIn(
             delay: const Duration(milliseconds: 80),
-            child: _GoalStage(goal: goal, cardsADay: _cardsADay(minutes)),
+            child: _GoalStage(goal: goal),
           ),
         ),
         SizedBox(height: small ? 16 : 22),
@@ -2200,10 +2226,9 @@ Color _goalHeat(int days) => _heat(0.2 + 0.8 * _reach(days.toDouble()));
 }
 
 class _GoalStage extends StatefulWidget {
-  const _GoalStage({required this.goal, required this.cardsADay});
+  const _GoalStage({required this.goal});
 
   final int goal;
-  final int cardsADay;
 
   @override
   State<_GoalStage> createState() => _GoalStageState();
@@ -2614,9 +2639,7 @@ class _GoalPicker extends StatelessWidget {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(22),
-                      color: dark
-                          ? _panel
-                          : Colors.white,
+                      color: dark ? _panel : Colors.white,
                       boxShadow: dark
                           ? null
                           : [
@@ -2998,7 +3021,8 @@ class FirstRunIn extends StatefulWidget {
   State<FirstRunIn> createState() => _FirstRunInState();
 }
 
-class _FirstRunInState extends State<FirstRunIn> with SingleTickerProviderStateMixin {
+class _FirstRunInState extends State<FirstRunIn>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 520),

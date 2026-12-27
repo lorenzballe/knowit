@@ -140,6 +140,7 @@ class Lesson {
     this.stops = const [],
     this.rule,
     this.art,
+    this.hook,
   });
 
   final String id;
@@ -164,6 +165,14 @@ class Lesson {
   /// Its scene: an SVG as text, or the path of a picture published with the
   /// cards.
   final String? art;
+
+  /// The line that makes a reader want it, under its name at the foot of
+  /// the lesson before.
+  final String? hook;
+
+  /// Whether it only asks about the lessons before it: nothing to hear.
+  bool get check =>
+      paragraphs.length < 2 && stops.whereType<LessonAsk>().length > 1;
 
   /// Everything the voice reads.
   String get script => [title, ...paragraphs].join('\n\n');

@@ -28,7 +28,7 @@ const RemoteNumber kCourseTall = RemoteNumber(
 /// How wide it is, in hundredths of its height (`goals.wide`).
 const RemoteNumber kCourseWide = RemoteNumber(
   'goals.wide',
-  fallback: 74,
+  fallback: 67,
   min: 60,
   max: 140,
 );
@@ -36,7 +36,7 @@ const RemoteNumber kCourseWide = RemoteNumber(
 /// How much of its height its object takes, in hundredths (`goals.object`).
 const RemoteNumber kCourseObject = RemoteNumber(
   'goals.object',
-  fallback: 48,
+  fallback: 54,
   min: 25,
   max: 60,
 );
@@ -86,7 +86,7 @@ class CourseCloth extends StatelessWidget {
         ? 0
         : spine ?? kCourseSpine.value.toDouble();
     return CustomPaint(
-      painter: courseById(seed)?.flat ?? false
+      painter: courseFlat(seed)
           ? _FlatPainter(color, wide)
           : _CoverPainter(color, seed, wide),
       child: Padding(
@@ -96,6 +96,9 @@ class CourseCloth extends StatelessWidget {
     );
   }
 }
+
+/// Whether the course [seed] is one flat colour, as a poster.
+bool courseFlat(String seed) => courseById(seed)?.flat ?? false;
 
 /// One colour, and the spine's shade at its side.
 class _FlatPainter extends CustomPainter {
@@ -141,17 +144,21 @@ class _CoverPainter extends CustomPainter {
       old.color != color || old.seed != seed || old.spine != spine;
 }
 
-/// The shadow under what is printed on a cover.
-List<Shadow> coverShadow(double size) => [
-  Shadow(
-    color: Colors.black.withValues(alpha: 0.35),
-    blurRadius: size * 0.18,
-    offset: Offset(0, size * 0.04),
-  ),
-];
+/// The shadow under what is printed on [seed]'s cover: none on a flat one.
+List<Shadow>? coverShadow(String seed, double size) => courseFlat(seed)
+    ? null
+    : [
+        Shadow(
+          color: Colors.black.withValues(alpha: 0.35),
+          blurRadius: size * 0.18,
+          offset: Offset(0, size * 0.04),
+        ),
+      ];
 
-/// The pages' paper, seen past the cover.
-const Color kCoursePaper = Color(0xFFF3EFE4);
+/// The pages' paper, seen past the cover: a deeper one on a light page,
+/// where the pale one could not be seen.
+Color coursePaper(BuildContext context) =>
+    context.p.isDark ? const Color(0xFFF3EFE4) : const Color(0xFFE6DCC2);
 
 /// A course's size on a shelf, at the reader's text size.
 Size courseBoxSize(BuildContext context) {
@@ -210,15 +217,15 @@ class CourseBox extends StatelessWidget {
             )
           : Stack(
               children: [
-                const PositionedDirectional(
+                PositionedDirectional(
                   start: 7,
                   end: 0,
                   top: 6,
                   bottom: 0,
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: kCoursePaper,
-                      borderRadius: BorderRadiusDirectional.only(
+                      color: coursePaper(context),
+                      borderRadius: const BorderRadiusDirectional.only(
                         topEnd: Radius.circular(13),
                         bottomEnd: Radius.circular(13),
                         bottomStart: Radius.circular(8),
@@ -278,17 +285,25 @@ class CourseBox extends StatelessWidget {
                 height: 1.05,
                 spacing: -size / 40,
                 color: Colors.white,
-              ).copyWith(shadows: coverShadow(size)),
+              ).copyWith(shadows: coverShadow(seed, size)),
             ),
           ),
           if (done)
+            // Its tick stands on a disc of the cover's colour, clear of a
+            // drawing that reaches this corner.
             PositionedDirectional(
-              start: pad - 2,
-              bottom: pad - 2,
-              child: Icon(
-                Icons.check_circle_rounded,
-                size: 28,
-                color: Colors.white,
+              start: pad - 6,
+              bottom: pad - 6,
+              child: Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                child: const Icon(
+                  Icons.check_circle_rounded,
+                  size: 28,
+                  color: Colors.white,
+                ),
               ),
             )
           else if (progress case final double far?)

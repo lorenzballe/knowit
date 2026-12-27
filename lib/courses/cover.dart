@@ -17,6 +17,7 @@ import 'package:path_parsing/path_parsing.dart';
 import '../data/subject_icons.dart' show kSubjectIcons;
 import '../theme.dart';
 import 'courses.dart';
+import 'lesson_stops.dart' show CourseObject;
 
 /// What a cover shows.
 @immutable
@@ -658,7 +659,11 @@ class _CornerLabel extends StatelessWidget {
   }
 }
 
+/// How much of a square cover a flat course's drawing takes.
+const double kSquareObject = 0.7;
+
 /// A course's cover as a widget: [size] wide, square, with a hairline edge.
+/// A flat course has its colour and its own drawing, as its book does.
 class CourseCover extends StatelessWidget {
   const CourseCover({
     super.key,
@@ -673,16 +678,29 @@ class CourseCover extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BorderRadius br = BorderRadius.circular(radius ?? size * 0.12);
+    final Course? course = courseById(spec.seed);
     return SizedBox(
       width: size,
       height: size,
       child: ClipRRect(
         borderRadius: br,
         child: RepaintBoundary(
-          child: CustomPaint(
-            size: Size.square(size),
-            painter: _CoverPainter(spec),
-          ),
+          child: course != null && course.flat
+              ? ColoredBox(
+                  color: course.color,
+                  child: Center(
+                    child: SizedBox.square(
+                      dimension: size * kSquareObject,
+                      child: ExcludeSemantics(
+                        child: CourseObject(course: course),
+                      ),
+                    ),
+                  ),
+                )
+              : CustomPaint(
+                  size: Size.square(size),
+                  painter: _CoverPainter(spec),
+                ),
         ),
       ),
     );

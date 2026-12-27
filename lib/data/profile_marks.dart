@@ -84,6 +84,11 @@ abstract final class ProfileMarks {
       'M7 3h7l4.5 4.5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z '
       'M14 3v4.5h4.5 M8.5 12.5h7 M8.5 16h5';
 
+  /// What is written to the assistant: a speech bubble with two lines in it.
+  static const String bubble =
+      'M6 4h12a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 18 16h-6.5L7 20v-4H6'
+      'a2.5 2.5 0 0 1-2.5-2.5v-7A2.5 2.5 0 0 1 6 4z M8 8.5h8 M8 12h5';
+
   /// Inviting a friend: a letter, its flap folded down.
   static const String letter =
       'M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5'

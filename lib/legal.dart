@@ -73,7 +73,7 @@ const Map<String, String> kPlacePolicyAnchors = {
 String placePolicyUrl(String language) =>
     '$kPrivacyUrl#${kPlacePolicyAnchors[language] ?? kPlacePolicyAnchors['en']}';
 
-/// What the privacy policy says about the first run's five steps, counted
+/// What the privacy policy says about the first run's steps, counted
 /// on the server with nothing about the reader (lib/measure/
 /// first_steps.dart), word for word as site/privacy.html prints it, in both
 /// of its languages: the app's own copy. test/legal_test.dart holds the
@@ -81,10 +81,11 @@ String placePolicyUrl(String language) =>
 const Map<String, String> kFirstStepsPolicy = {
   'en':
       'The first run, counted without knowing who. To know whether the '
-      'start of the app works, our server counts five steps: opening the '
-      'app for the first time, going past the welcome screen, finishing '
-      'the first questions, finishing a first day, and coming back the '
-      'day after the first open. For '
+      'start of the app works, our server counts a few steps: opening the '
+      'app for the first time, going past the welcome screen, each page of '
+      'the first questions as it comes up (which page, never your answer), '
+      'finishing those questions, turning over a first card, finishing a '
+      'first day, and coming back the day after the first open. For '
       'each one, the phone sends our server the name of the step and the '
       'date, and nothing else: not your account, not an identifier of '
       'the phone. The server adds one to that day’s total for that step, '
@@ -103,10 +104,12 @@ const Map<String, String> kFirstStepsPolicy = {
       'or Google Play sends them.',
   'it':
       'I primi passi, contati senza sapere di chi. Per sapere se '
-      'l’inizio dell’app funziona, il nostro server conta cinque passi: '
+      'l’inizio dell’app funziona, il nostro server conta alcuni passi: '
       'aprire l’app la prima volta, superare la schermata di benvenuto, '
-      'finire le prime domande, finire una prima giornata e tornare il '
-      'giorno dopo la prima apertura. Per '
+      'ogni pagina delle prime domande quando compare (quale pagina, mai '
+      'la tua risposta), finire quelle domande, girare una prima carta, '
+      'finire una prima giornata e tornare il giorno dopo la prima '
+      'apertura. Per '
       'ciascuno il telefono invia al nostro server il nome del passo e '
       'la data, e nient’altro: né il tuo account, né un identificativo '
       'del telefono. Il server aggiunge uno al totale di quel giorno per '
@@ -136,6 +139,18 @@ const Map<String, String> kFirstStepsPolicyAnchors = {
 /// where the policy has one, and in English otherwise.
 String firstStepsPolicyUrl(String language) =>
     '$kPrivacyUrl#${kFirstStepsPolicyAnchors[language] ?? kFirstStepsPolicyAnchors['en']}';
+
+/// Where each language's paragraph about the assistant and the week's note
+/// sits on the page.
+const Map<String, String> kAiPolicyAnchors = {
+  'en': 'assistant',
+  'it': 'assistente',
+};
+
+/// The policy's paragraph about what goes to Claude, in the app's language
+/// where the policy has one, and in English otherwise.
+String aiPolicyUrl(String language) =>
+    '$kPrivacyUrl#${kAiPolicyAnchors[language] ?? kAiPolicyAnchors['en']}';
 
 /// Opens a page in the phone's own browser sheet, and says nothing if it
 /// cannot: a link that does not open is not worth an error over a paywall.

@@ -23,6 +23,7 @@ import '../../screens/journey_screen.dart' show CoachFrame;
 import '../../state/app_state.dart';
 import '../../sync/card_ask.dart';
 import '../../theme.dart';
+import '../ai_words_sheet.dart';
 import '../deeper/pieces.dart' show DeeperTyping;
 import '../deeper_sheet.dart' show cardAiOn;
 import '../premium.dart';
@@ -244,8 +245,12 @@ class _NewsAskSheetState extends State<NewsAskSheet> {
   Future<void> _send(String words, {NewsQuestion? preset}) async {
     final String text = words.trim();
     if (_busy || (preset == null && text.length < 3)) return;
-    await requirePlus(context, widget.app, () {
+    await requirePlus(context, widget.app, () async {
       if (!mounted) return;
+      // A question of the reader's own goes to Claude only after a yes; on a
+      // no it stays in the box. The ones offered are the app's words.
+      if (preset == null && !await mayAskClaude(context, from: 'news')) return;
+      if (!mounted || _busy) return;
       final _Turn turn = _Turn(text, preset);
       setState(() => _turns.add(turn));
       if (preset == null) _box.clear();

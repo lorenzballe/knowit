@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import '../models/pill.dart';
+import 'first_steps.dart';
 import 'session.dart';
 
 /// How one card was read, to the millisecond: from the moment it stood on
@@ -52,7 +55,12 @@ class CardRead {
   void turned({required bool toBack}) {
     if (_ended || toBack == _onBack) return;
     _flips++;
-    if (toBack) _msToFlip ??= msOn;
+    if (toBack) {
+      _msToFlip ??= msOn;
+      // The first card a new phone turns over, counted once with nothing
+      // about whose, nor which card (first_steps.dart).
+      unawaited(FirstSteps.instance.note(FirstStep.cardTurned, DateTime.now()));
+    }
     _onBack = toBack;
     if (toBack) {
       _front.stop();

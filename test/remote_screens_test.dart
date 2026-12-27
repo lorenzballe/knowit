@@ -191,6 +191,23 @@ void main() {
       expect(j.line, isNull);
     });
 
+    test('what the first screen shows and names, by the server', () {
+      expect(PaywallRemote.points(), isEmpty);
+      expect(PaywallRemote.cards(), isEmpty);
+      _take({
+        'paywall': {
+          'points': ['books', 'a thing no build has', 'ask', 'books', 3],
+          'cards': ['nature-2', 'nature-2', 'economics-4'],
+          'courses': ['body-sleep'],
+          'books': 'quiet',
+        },
+      });
+      expect(PaywallRemote.points(), ['books', 'ask']);
+      expect(PaywallRemote.cards(), ['nature-2', 'economics-4']);
+      expect(PaywallRemote.courses(), ['body-sleep']);
+      expect(PaywallRemote.books(), isEmpty);
+    });
+
     test('as built wherever the build cannot take it', () {
       expect(DebugLooks.paywallPicked, DebugLooks.paywallShips);
       _take({

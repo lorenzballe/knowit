@@ -64,6 +64,15 @@ void main() {
     }
   });
 
+  testWidgets('a word that fits is never broken for it', (tester) async {
+    // "aaaaaaaa/a bbbbbb" is evener than "aaaaaaaaa/bbbbbb", and two lines
+    // too: the longest word keeps its line.
+    await tester.pumpWidget(_in(120, 'aaaaaaaaa bbbbbb'));
+    final Size set = _set(tester);
+    expect(set.height, 20);
+    expect(set.width, inInclusiveRange(90, 91));
+  });
+
   testWidgets('the reader\'s text size is counted in', (tester) async {
     // At twice the size, 24 characters take 48 of 44 across: still two
     // lines, broken evenly.

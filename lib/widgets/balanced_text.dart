@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 /// of room rather than one that was set. So the text keeps the number of
 /// lines it needs at the full width and takes the narrowest width that still
 /// holds it in that many: the same lines, broken evenly. One line stays one
-/// line, and nothing ever takes a line more than it would have.
+/// line, and nothing ever takes a line more than it would have. A word that
+/// fits the width is never broken for it: "PUNTEGGI / O ASTUTE" is evener
+/// than "PUNTEGGIO / ASTUTE", and two lines still.
 class BalancedText extends StatelessWidget {
   const BalancedText(
     this.text, {
@@ -47,9 +49,12 @@ class BalancedText extends StatelessWidget {
           painter.dispose();
           return plain;
         }
-        // The narrowest width that keeps the count, to within half a pixel.
+        // The narrowest width that keeps the count, to within half a pixel,
+        // and no narrower than the longest word.
+        final double word = painter.minIntrinsicWidth;
         double fits = width;
         double fails = width / lines - 1;
+        if (word > fails) fails = word < width ? word - 0.25 : width;
         while (fits - fails > 0.5) {
           final double mid = (fits + fails) / 2;
           if (linesAt(mid) <= lines) {

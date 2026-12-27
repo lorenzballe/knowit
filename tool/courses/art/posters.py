@@ -43,7 +43,7 @@ def n(v):
 
 class Sheet:
     def __init__(self, ground=None, w=390, h=430):
-        self.w, self.h, self.out = w, h, []
+        self.w, self.h, self.ground, self.out = w, h, ground, []
         if ground:
             self.rect(0, 0, w, h, ground)
 
@@ -215,7 +215,7 @@ def inflation(c):
 
 def fees(c):
     """The leak you don't see."""
-    a = Sheet(P)
+    a = Sheet(A)
     # The tap.
     a.rect(0, 150, 60, 74, K)
     a.rect(60, 134, 20, 106, K)
@@ -224,10 +224,11 @@ def fees(c):
     a.rect(140, 112, 22, 46, K)
     a.path("M94 90H208A12 12 0 0 1 208 114H94A12 12 0 0 1 94 90Z", K)
     a.rect(80, 168, 134, 9, P)
-    # What it loses.
+    # What it loses: paper, with an edge, or it would melt into the ground.
     for y, r in ((312, 24), (386, 24)):
-        a.disc(260, y, r, A)
-        a.ring(260, y, r - 7, K, 3)
+        a.disc(260, y, r, K)
+        a.disc(260, y, r - 3, P)
+        a.ring(260, y, r - 7.5, K, 2)
     for x in (96, 206):
         a.line([(x, 97), (x, 107)], P, 2.4)
     for x in range(108, 200, 10):
@@ -325,7 +326,7 @@ def scarce(c):
 
 def free(c):
     """The most expensive word: a present, on a hook."""
-    a = Sheet(P)
+    a = Sheet(A)
     a.rect(224, 0, 4, 98, K)
     a.ring(226, 108, 11, K, 7)
     a.add(f'<path d="M226 118V300A56 56 0 0 1 114 300V276" fill="none" stroke="{K}" stroke-width="15"/>')
@@ -334,15 +335,18 @@ def free(c):
     a.rect(226, 188, 66, 104, K)
     a.rect(150, 164, 152, 32, c)
     a.rect(226, 164, 76, 32, K)
-    a.rect(214, 164, 24, 128, A)
+    a.rect(214, 164, 24, 128, P)
+    # The orange side's edge: orange alone is too near the yellow.
+    a.add(f'<path d="M238 165.5H151.5V194.5H214M161.5 194.5V290.5H238" fill="none" stroke="{K}" stroke-width="3"/>')
     a.path("M226 164C196 170 158 160 166 138C176 116 214 134 226 164Z", c)
+    a.add(f'<path d="M226 164C196 170 158 160 166 138C176 116 214 134 226 164Z" fill="none" stroke="{K}" stroke-width="3"/>')
     a.path("M226 164C256 170 294 160 286 138C276 116 238 134 226 164Z", K)
     for x in (172, 184, 196, 208):
         a.line([(x, 200), (x, 288)], K, 1.4)
     for x in (246, 258, 270, 282):
         a.line([(x, 200), (x, 288)], c, 1.4)
-    a.line([(218, 164), (218, 292)], c, 1.4)
-    a.line([(234, 164), (234, 292)], c, 1.4)
+    a.line([(218, 167), (218, 289)], c, 1.4)
+    a.line([(234, 167), (234, 289)], c, 1.4)
     a.add(f'<path d="M218 158C200 160 176 152 178 142M234 158C252 160 276 152 274 142" fill="none" stroke="{P}" stroke-width="2"/>')
     return a
 
@@ -413,7 +417,7 @@ def average(c):
 
 def baserate(c):
     """The test says yes."""
-    a = Sheet(P)
+    a = Sheet(A)
     a.add('<g transform="rotate(24 195 222)">')
     a.path("M160 60H262Q276 60 276 74V398Q276 412 262 412H160Q146 412 146 398V74Q146 60 160 60Z", K)
     a.path("M130 44H232Q246 44 246 58V382Q246 396 232 396H130Q116 396 116 382V58Q116 44 130 44Z", c)
@@ -630,7 +634,7 @@ def stars(c):
 
 def bigbang(c):
     """The noise that wouldn't go away: the first light, in an old set."""
-    a = Sheet(P)
+    a = Sheet(A)
     a.line([(186, 128), (118, 48)], K, 6)
     a.line([(204, 128), (290, 62)], K, 6)
     a.disc(118, 48, 8, K)
@@ -658,13 +662,165 @@ def bigbang(c):
     return a
 
 
+# The Check: the whole course at once ------------------------------------------------
+# Its four scenes on one sheet, each brought down to about half with its own
+# ground, so that the grounds take turns here too. What carries the idea keeps
+# clear of the way back (over the first quarter: 20 to 64 from the side, down to
+# 111) and of the phone's island (across the two at the top, down to 48); the
+# card at the foot of the lesson before cuts 26 off the top and off the foot.
+def four(*quarters):
+    """For each quarter a scene, how large it is, and the point of the scene
+    that stands at a point of the quarter; then the strips laid under it, in the
+    scene's own measures, dark or light: where its sea goes on below the sheet,
+    where two shapes that only touch would part once they are smaller."""
+    def make(c):
+        a, inks = Sheet(), {"dark": K, "light": A}
+        for i, (scene, k, x, y, at_x, at_y, *under) in enumerate(quarters):
+            left, top, one = i % 2 * 195, i // 2 * 215, scene(c)
+            # A little under the next one, or the page would show between the two
+            # once scaled. The phone takes its clock's colour from the first.
+            a.rect(left, top, 195 + 4 * (left == 0), 215 + 4 * (top == 0), one.ground)
+            a.add(f'<clipPath id="p{i}"><rect x="{left}" y="{top}" width="195" height="215"/></clipPath><g clip-path="url(#p{i})">')
+            a.add(f'<g transform="translate({n(left + at_x - x * k)} {n(top + at_y - y * k)}) scale({k})">')
+            for *strip, ink in under:
+                a.rect(*strip, inks[ink])
+            a.out += one.out[1:]
+            a.add("</g></g>")
+        return a
+    return make
+
+
 LESSONS = {
-    "body-sleep": {"twoforces": twoforces, "caffeine": caffeine, "light": light, "stages": stages},
-    "economics-money-grows": {"compound": compound, "inflation": inflation, "fees": fees, "risk": risk},
-    "economics-price-tricks": {"anchor": anchor, "scarce": scarce, "free": free, "realcost": realcost},
-    "maths-read-numbers": {"double": double, "average": average, "baserate": baserate, "cause": cause},
-    "psychology-decide-better": {"sunk": sunk, "outside": outside, "doors": doors, "luck": luck},
-    "space-how-we-know": {"oldlight": oldlight, "ladder": ladder, "stars": stars, "bigbang": bigbang},
+    "body-sleep": {
+        "twoforces": twoforces, "caffeine": caffeine, "light": light, "stages": stages,
+        "check": four((twoforces, .57, 106, 88, 78, 52), (light, .56, 171, 62, 87, 52),
+                      (stages, .77, 51, 58, -.5, -2), (caffeine, .62, 195, 220, 95, 104)),
+    },
+    "economics-money-grows": {
+        "compound": compound, "inflation": inflation, "fees": fees, "risk": risk,
+        "check": four((compound, .7, 372, 330, 187, 192), (inflation, .52, 195, 186, 92, 103),
+                      (fees, .62, 302, 90, 178, 9), (risk, .68, 242, 231.5, 97.5, 107.5)),
+    },
+    "economics-price-tricks": {
+        "anchor": anchor, "scarce": scarce, "free": free, "realcost": realcost,
+        "check": four((scarce, .62, 202, 104, 125, 57), (anchor, .54, 195, 344, 97.5, 204),
+                      (realcost, .52, 198, 62, 97.5, 0, (0, 420, 390, 60, "dark")), (free, .58, 204, 364, 98, 186)),
+    },
+    "maths-read-numbers": {
+        "double": double, "average": average, "baserate": baserate, "cause": cause,
+        "check": four((average, .56, 336, 340, 187, 186), (double, .82, 195, 181, 97.5, 107.5),
+                      (cause, .56, 198, 66, 97.5, 12), (baserate, .5, 197, 222, 97.5, 107.5)),
+    },
+    "psychology-decide-better": {
+        "sunk": sunk, "outside": outside, "doors": doors, "luck": luck,
+        "check": four((outside, .5, 382, 330, 191, 207), (doors, .56, 195, 330, 97.5, 191, (52, 320, 116, 20, "light")),
+                      (sunk, .56, 195, 46, 97.5, 0), (luck, .57, 204.5, 228, 97.5, 103)),
+    },
+    "space-how-we-know": {
+        "oldlight": oldlight, "ladder": ladder, "stars": stars, "bigbang": bigbang,
+        "check": four((oldlight, .56, 184, 332, 102.8, 204), (ladder, .6, 272, 138, 124, 107),
+                      (bigbang, .56, 195, 200, 97.5, 96), (stars, .56, 195, 222, 97.5, 107.5)),
+    },
+}
+
+
+# What a drawing explains ---------------------------------------------------------
+# A drawing between the paragraphs is as wide as their words on a phone, 342: a
+# unit is a point. Two grounds, the facts in paper, the point of it in yellow;
+# nothing is written in it, its words are the stop's `line`.
+def night(c):
+    """The line of one night, eleven to seven: deep early, dreams late."""
+    a = Sheet(K, 342, 240)
+    awake, light, low, deep = 48, 61, 212, 180
+    at = lambda minute: 30 + 282 * minute / 480  # noqa: E731
+    a.rect(0, deep, 342, 240 - deep, c)
+    hours = "".join(f"M{n(at(t))} {awake - 9}V{awake}" for t in range(0, 481, 60))
+    a.add(f'<path d="M30 {awake}H312{hours}" fill="none" stroke="{c}" stroke-width="1.6"/>')
+    # Five journeys: the minute it goes down, the one it is up again and the
+    # dreams begin, the one they end; how far down it went. About an hour and a
+    # half below the line of deep sleep, all of it early; as much of dreams.
+    line, dreams, y = f"M0 {awake}H30", "", awake
+    for t0, t1, t2, far in ((0, 85, 92, 1), (92, 170, 185, .93), (185, 261, 283, .6), (283, 353, 382, .44), (382, 445, 480, .33)):
+        x0, x1, bottom = at(t0), at(t1), light + (low - light) * far
+        x, u = (x0 + x1) / 2, (x1 - x0) / 2 * .36
+        line += f"C{n(x0 + u)} {n(y)} {n(x0)} {n(bottom)} {n(x)} {n(bottom)}S{n(x1 - u)} {light} {n(x1)} {light}H{n(at(t2))}"
+        dreams += f"M{n(x1)} {light}H{n(at(t2))}"
+        y = light
+    a.add(f'<path d="{line}C321 {light} 317 {awake} 326 {awake}H342" fill="none" stroke="{P}" stroke-width="6"/>')
+    a.add(f'<path d="{dreams}" fill="none" stroke="{A}" stroke-width="6"/>')
+    return a
+
+
+def thousand(c):
+    """A thousand people take the test; below, those who are told yes."""
+    a = Sheet(K, 342, 305)
+    across, down, step = 40, 25, 306 / 39
+    # The one who is ill, then fifty who are not, each far from the others.
+    rnd, yes = random.Random(9), [(27, 11)]
+    while len(yes) < 51:
+        some = [(rnd.randrange(across), rnd.randrange(down)) for _ in range(26)]
+        yes.append(max(some, key=lambda q: min(math.dist(q, p) for p in yes)))
+    at = lambda q: (18 + q[0] * step, 18 + q[1] * step)  # noqa: E731
+    # A dot is a line with round ends and no length: a thousand circles would
+    # be three times the drawing.
+    no = [at((x, y)) for y in range(down) for x in range(across) if (x, y) not in yes]
+    a.add(f'<path d="{"".join(f"M{n(x)} {n(y)}h.1" for x, y in no)}" fill="none" stroke="{c}" stroke-width="4.2" stroke-linecap="round"/>')
+    for q in yes[1:]:
+        a.disc(*at(q), 3.1, P)
+    a.disc(*at(yes[0]), 4, A)
+    a.rect(0, 224.5, 342, 80.5, c)
+    for i in range(51):
+        a.disc(21.5 + i % 17 * 299 / 16, 246 + i // 17 * 299 / 16, 5.6, A if i == 28 else P)
+    return a
+
+
+def parallax(c):
+    """The near star, looked at in January and in July: it seems to jump."""
+    a = Sheet(c, 342, 344)
+    a.rect(0, 0, 342, 118, K)
+    star, sun, sky = (192, 150), (171, 284), 56
+    earths = (51, 284), (291, 284)
+    # Where each line of sight meets the far stars.
+    seen = [(x + (star[0] - x) * (y - sky) / (y - star[1]), sky) for x, y in earths]
+    rnd, far = random.Random(21), []
+    while len(far) < 21:
+        q = rnd.uniform(14, 328), rnd.uniform(15, 105)
+        free = min(math.dist(q, s) for s in seen) > 19 and all(math.dist(q, s) > 24 for s in far)
+        for s in seen:
+            k = (q[1] - star[1]) / (s[1] - star[1])
+            free = free and abs(q[0] - star[0] - (s[0] - star[0]) * k) > 11
+        if free and not (abs(q[0] - 171) > 145 and q[1] < 26):
+            far.append(q)
+    for i, q in enumerate(far):
+        a.disc(*q, (1.4, 1.8, 2.3, 3)[i % 4], P)
+    a.add(f'<ellipse cx="171" cy="284" rx="120" ry="33" fill="none" stroke="{K}" stroke-width="2.4"/>')
+    a.disc(*sun, 27, A)
+    beyond = ""
+    for earth, s in zip(earths, seen):
+        a.line([earth, star], P, 2.4)
+        # Past the star there is nothing: dashes, to where it seems to be.
+        way = math.dist(star, s)
+        u, v = (s[0] - star[0]) / way, (s[1] - star[1]) / way
+        many = round((way - 30) / 14)
+        long = (way - 30) / (many - .44)
+        for i in range(many):
+            g, e = 17 + i * long, 17 + (i + .56) * long
+            beyond += f"M{n(star[0] + u * g)} {n(star[1] + v * g)}L{n(star[0] + u * e)} {n(star[1] + v * e)}"
+    a.add(f'<path d="{beyond}" fill="none" stroke="{P}" stroke-width="2.4"/>')
+    a.disc(*star, 11, A)
+    for s in seen:
+        a.ring(*s, 9.7, A, 2.6)
+    # The Earth, its day towards the Sun.
+    for (x, y), night_side in zip(earths, (0, 1)):
+        a.disc(x, y, 13, P)
+        a.path(f"M{x} {y - 13}A13 13 0 0 {night_side} {x} {y + 13}Z", K)
+    return a
+
+
+EXPLAINS = {
+    "body-sleep": {"stages": night},
+    "maths-read-numbers": {"baserate": thousand},
+    "space-how-we-know": {"ladder": parallax},
 }
 
 

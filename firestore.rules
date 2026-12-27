@@ -285,7 +285,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // The first run's four steps across every phone (functions/src/
+    // The first run's steps across every phone (functions/src/
     // steps.ts): a total per step per day, sent with nothing that says
     // whose it was and kept with nothing beside the numbers. Counted only by
     // the server, read by no phone.

@@ -12,6 +12,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/courses/courses.dart';
@@ -86,6 +87,11 @@ void main() {
     ('pro', Size(390, 844), EdgeInsets.only(top: 59, bottom: 34)),
     ('max', Size(440, 956), EdgeInsets.only(top: 62, bottom: 34)),
   ];
+  // The small ones: the first SE, and a common small Android.
+  const small = <(String, Size, EdgeInsets)>[
+    ('old', Size(320, 568), EdgeInsets.only(top: 20)),
+    ('droid', Size(360, 640), EdgeInsets.only(top: 24)),
+  ];
 
   Future<void> shoot(
     WidgetTester tester,
@@ -96,6 +102,7 @@ void main() {
     Map<String, Object> prefs = const {},
     Locale locale = const Locale('en'),
     int frames = 30,
+    double text = 1,
   }) async {
     final view = tester.view;
     view.physicalSize = phone.$2 * 3;
@@ -105,6 +112,8 @@ void main() {
       bottom: phone.$3.bottom * 3,
     );
     view.viewPadding = view.padding;
+    // The shadows as a phone draws them, not a test's flat ones.
+    debugDisableShadows = false;
     final AppState app = await readyApp({'knowit.plus': false, ...prefs});
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(
@@ -114,6 +123,12 @@ void main() {
         theme: buildAstutoTheme(brightness),
         locale: locale,
         debugShowCheckedModeBanner: false,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(text)),
+          child: child!,
+        ),
         home: PaywallScreen(app: app, source: source),
       ),
     );
@@ -129,6 +144,7 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('$_out/$name-${phone.$1}.png'),
     );
+    debugDisableShadows = true;
   }
 
   testWidgets('every door, on the three phones', (tester) async {
@@ -171,5 +187,106 @@ void main() {
       phone: pro,
       brightness: Brightness.light,
     );
+  });
+
+  // Every other door, and every language at its own length.
+  testWidgets('the doors of the voice, the assistant and the books', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    for (final (String name, String source) in const [
+      ('a-listen', 'listen'),
+      ('b-ask', 'card ai simply'),
+      ('c-books', 'book summary'),
+    ]) {
+      await shoot(tester, name, source: source, phone: phones[1]);
+      await shoot(
+        tester,
+        '$name-it',
+        source: source,
+        phone: phones[1],
+        locale: const Locale('it'),
+      );
+    }
+  });
+
+  testWidgets('the longest languages', (tester) async {
+    addTearDown(tester.view.reset);
+    for (final String code in const ['de', 'fr', 'pl', 'ru', 'ja', 'es']) {
+      await shoot(
+        tester,
+        'l-$code',
+        source: 'see the plans',
+        phone: phones[1],
+        locale: Locale(code),
+      );
+      await shoot(
+        tester,
+        'r-$code',
+        source: 'journey',
+        phone: phones[0],
+        locale: Locale(code),
+        prefs: _judged(12, sure: 80, right: 7),
+      );
+    }
+  });
+
+  testWidgets('the smallest phones, and a reader who reads large', (
+    tester,
+  ) async {
+    addTearDown(tester.view.reset);
+    for (final phone in small) {
+      for (final String code in const ['en', 'de']) {
+        await shoot(
+          tester,
+          's-$code',
+          source: 'see the plans',
+          phone: phone,
+          locale: Locale(code),
+        );
+      }
+    }
+    for (final double text in const [1.3, 1.6]) {
+      await shoot(
+        tester,
+        't${(text * 100).round()}',
+        source: 'see the plans',
+        phone: phones[1],
+        text: text,
+      );
+    }
+  });
+
+  // What a reader who scrolls finds, a screen at a time.
+  testWidgets('the rest of the page', (tester) async {
+    addTearDown(tester.view.reset);
+    for (final (String code, Brightness light) in const [
+      ('en', Brightness.dark),
+      ('it', Brightness.dark),
+      ('en', Brightness.light),
+    ]) {
+      final String name = 'z-$code${light == Brightness.light ? '-paper' : ''}';
+      await shoot(
+        tester,
+        '$name-0',
+        source: 'see the plans',
+        phone: phones[1],
+        locale: Locale(code),
+        brightness: light,
+      );
+      debugDisableShadows = false;
+      for (int i = 1; i < 5; i++) {
+        await tester.drag(
+          find.byKey(const ValueKey('paywall-scroll')),
+          const Offset(0, -470),
+        );
+        await _settle(tester, 14);
+        await expectLater(
+          find.byType(MaterialApp),
+          matchesGoldenFile('$_out/$name-$i.png'),
+        );
+      }
+      debugDisableShadows = true;
+    }
   });
 }

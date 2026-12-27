@@ -4,6 +4,7 @@ and messages.json (tool/remote/parts/)."""
 from __future__ import annotations
 
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -94,6 +95,33 @@ class PaywallTest(unittest.TestCase):
 
     def test_a_look_the_build_has_not_got(self):
         self.assertTrue(_said(paywall.check({"look": "z", "plan": "week"}), "is one of the paywall's looks"))
+
+    def test_what_the_first_screen_shows_and_names(self):
+        self.assertEqual(paywall.check({"points": ["books", "ask"], "cards": ["economics-4", "nature-2"],
+                                        "courses": ["body-sleep"], "books": ["quiet"]}), [])
+        p = paywall.check({"points": ["ask", "price"], "cards": ["economics-4", "no-such-card"],
+                           "courses": ["cooking"], "books": []})
+        self.assertTrue(_said(p, "points: 'price' is not one of"), p)
+        self.assertTrue(_said(p, "'no-such-card' is not a card the app has"), p)
+        self.assertTrue(_said(p, "'cooking' is not a course the app has"), p)
+        self.assertTrue(_said(p, "books: is a list of ids, at least one"), p)
+
+    def test_a_card_in_the_hand_is_live_and_short(self):
+        retired = next(cid for cid, c in sorted(bank().items()) if c["disabled"])
+        long = next(cid for cid, c in sorted(bank().items())
+                    if len(c["question"]) > paywall.QUESTION and not c["disabled"] and not c["place"])
+        p = paywall.check({"cards": [retired, long]})
+        self.assertTrue(_said(p, f"{retired!r} is retired"), p)
+        self.assertTrue(_said(p, f"{long!r} asks"), p)
+
+    def test_the_build_s_own_hand_would_pass_too(self):
+        text = (kit.ROOT / "lib" / "screens" / "paywall_show.dart").read_text(encoding="utf-8")
+        named = {}
+        for key, name in (("cards", "kPaywallShowCards"), ("books", "kPaywallShowBooks")):
+            start = text.index(f"const List<String> {name} = [")
+            named[key] = re.findall(r"'([^']+)'", text[start:text.index("];", start)])
+        self.assertEqual(len(named["cards"]), 20)
+        self.assertEqual(paywall.check(named), [])
 
 
 class OnboardingTest(unittest.TestCase):

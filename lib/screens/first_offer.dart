@@ -505,27 +505,12 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
       const _RenewalTerms(key: ValueKey('first-offer-terms')),
       // What Apple asks for beside a subscription: a way back to what was
       // already paid for, the terms and the privacy policy.
-      Padding(
-        padding: EdgeInsets.only(top: short ? 8 : 12),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            _SmallLink(
-              l.restorePurchases,
-              key: const ValueKey('first-offer-restore'),
-              onTap: _restore,
-              link: false,
-            ),
-            _SmallLink.dot(context),
-            _SmallLink(
-              l.termsOfUse,
-              onTap: () => openLink(termsUrlFor(defaultTargetPlatform)),
-            ),
-            _SmallLink.dot(context),
-            _SmallLink(l.privacyPolicy, onTap: () => openLink(kPrivacyUrl)),
-          ],
-        ),
+      _FootLinks(
+        short: short,
+        restoreKey: const ValueKey('first-offer-restore'),
+        onRestore: _restore,
+        onTerms: () => openLink(termsUrlFor(defaultTargetPlatform)),
+        onPrivacy: () => openLink(kPrivacyUrl),
       ),
     ];
 
@@ -575,10 +560,7 @@ typedef _OfferFigure = ({
 /// the app cannot say yet is left out rather than drawn as a dash, and the
 /// last of an odd count has its row to itself.
 class _OfferFigures extends StatelessWidget {
-  const _OfferFigures({
-    required this.numbers,
-    required this.short,
-  });
+  const _OfferFigures({required this.numbers, required this.short});
 
   final FirstOfferNumbers numbers;
 

@@ -76,7 +76,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
 
     // A card in the hand before a single question.
@@ -141,7 +141,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     final Rect deck = tester.getRect(find.byType(PillCardStack));
     await tester.flingFrom(

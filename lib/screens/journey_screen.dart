@@ -21,6 +21,7 @@ import '../state/progress.dart';
 import '../theme.dart';
 import '../sync/card_ask.dart';
 import '../sync/coach.dart';
+import '../widgets/ai_words_sheet.dart';
 import '../widgets/deeper_sheet.dart' show cardAiOn;
 import '../widgets/share_day.dart';
 import '../widgets/subject_icon.dart';

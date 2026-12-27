@@ -275,12 +275,33 @@ void main() {
         DateFormat.MMMM('en')
             .format(DateTime.now().add(const Duration(days: 56)));
 
-    testWidgets('shows what it sells: the hand, the door\'s words, three '
+    testWidgets('shows what it sells: the hand, the door\'s words, two '
         'things it gives', (tester) async {
-      for (final (String source, String title) in const [
-        ('see the plans', 'Be the one nobody fools.'),
-        ('sixth card', 'All five, yours.'),
-        ('paths', 'Every course, whole'),
+      for (final (String source, String title, List<String> said) in const [
+        (
+          'see the plans',
+          'Be the one nobody fools.',
+          [
+            'An AI assistant that explains every card',
+            'Books in 15 minutes, and every course',
+          ],
+        ),
+        (
+          'sixth card',
+          'All five, yours.',
+          [
+            'An AI assistant that explains every card',
+            'Books in 15 minutes, and every course',
+          ],
+        ),
+        (
+          'paths',
+          'Every course, whole.',
+          [
+            'An AI assistant that explains every card',
+            'Books in 15 minutes, and every course',
+          ],
+        ),
       ]) {
         await open(tester, source);
         expect(find.text(title), findsOneWidget);
@@ -293,13 +314,13 @@ void main() {
         );
         expect(find.byKey(const ValueKey('paywall-show')), findsOneWidget);
         final Finder points = find.byKey(const ValueKey('paywall-points'));
-        expect(
-          find.descendant(
-            of: points,
-            matching: find.text('Every course and every book'),
-          ),
-          findsOneWidget,
-        );
+        for (final String words in said) {
+          expect(
+            find.descendant(of: points, matching: find.text(words)),
+            findsOneWidget,
+            reason: '$source $words',
+          );
+        }
         // Both plans on the first screen, over the button.
         expect(
           tester

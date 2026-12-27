@@ -18,6 +18,7 @@ import 'dart:ui' as ui;
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'cover.dart';
@@ -190,7 +191,8 @@ class _VoiceHandler extends BaseAudioHandler with SeekHandler {
 }
 
 /// The lock screen's artwork: the course's cover (lib/courses/cover.dart),
-/// drawn once per course and kept as a PNG.
+/// drawn once per course and kept as a PNG. A flat course's is its colour
+/// and its own drawing, as everywhere else.
 abstract final class VoiceArtworkFile {
   static final Map<String, Future<Uri?>> _made = {};
 
@@ -215,6 +217,29 @@ abstract final class VoiceArtworkFile {
   static Future<ByteData?> renderArtwork(CoverSpec spec, int size) async {
     final ui.PictureRecorder rec = ui.PictureRecorder();
     final Canvas canvas = Canvas(rec);
+    final Course? course = courseById(spec.seed);
+    final String? art = course?.cover;
+    if (course != null && course.flat && (art?.startsWith('<svg') ?? false)) {
+      final PictureInfo drawing = await vg.loadPicture(
+        SvgStringLoader(art!),
+        null,
+      );
+      final double k = size * kSquareObject / drawing.size.longestSide;
+      canvas
+        ..drawRect(
+          Offset.zero & Size.square(size.toDouble()),
+          Paint()..color = course.color,
+        )
+        ..translate(
+          (size - drawing.size.width * k) / 2,
+          (size - drawing.size.height * k) / 2,
+        )
+        ..scale(k)
+        ..drawPicture(drawing.picture);
+      final ui.Image flat = await rec.endRecording().toImage(size, size);
+      drawing.picture.dispose();
+      return flat.toByteData(format: ui.ImageByteFormat.png);
+    }
     paintCover(canvas, Size.square(size.toDouble()), spec);
     final ui.Image img = await rec.endRecording().toImage(size, size);
     return img.toByteData(format: ui.ImageByteFormat.png);

@@ -5,6 +5,7 @@ import '../analytics.dart';
 import '../data/goals.dart';
 import '../screens/mix_screen.dart' show kMixSubjects;
 import 'app_state.dart';
+import 'reminder_times.dart';
 
 /// Why the reader wants to learn: the first run's first question.
 enum LearnWhy { work, curiosity, impress }
@@ -44,11 +45,12 @@ class PersonalAnswers {
   bool get answered => goal != null;
 
   /// The reminder time [when] stands for.
-  static String timeOf(ReadWhen when) => switch (when) {
-    ReadWhen.morning => '08:00',
-    ReadWhen.lunch => '12:30',
-    ReadWhen.evening => '20:30',
-  };
+  static String timeOf(ReadWhen when) =>
+      reminderTimes()[switch (when) {
+        ReadWhen.morning => 0,
+        ReadWhen.lunch => 1,
+        ReadWhen.evening => 2,
+      }];
 
   /// The areas of life (lib/data/goals.dart) each reason stands for, while
   /// the reader has picked none of their own (AppState.aims): learning for

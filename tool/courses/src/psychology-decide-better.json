@@ -18,7 +18,6 @@
      "title": "The film you don’t like",
      "kind": "read",
      "minutes": 2,
-     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#2A0D5C\"/><path d=\"M52 70L338 70L338 226L52 226Z\" fill=\"#F6F1E4\"/><path d=\"M52 226L338 226L430 430L-40 430Z\" fill=\"#7B34E0\"/><rect x=\"60\" y=\"78\" width=\"270\" height=\"140\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"68\" y=\"86\" width=\"254\" height=\"124\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"76\" y=\"94\" width=\"238\" height=\"108\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><circle cx=\"195\" cy=\"148\" r=\"34\" fill=\"#7B34E0\"/><path d=\"M185 130L185 166L214 148Z\" fill=\"#F6F1E4\"/><path d=\"M21 290V256.4Q21 248 29.4 248H54.6Q63 248 63 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M72 290V256.4Q72 248 80.4 248H105.6Q114 248 114 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M123 290V256.4Q123 248 131.4 248H156.6Q165 248 165 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M174 290V256.4Q174 248 182.4 248H207.6Q216 248 216 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M225 290V256.4Q225 248 233.4 248H258.6Q267 248 267 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M276 290V256.4Q276 248 284.4 248H309.6Q318 248 318 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M327 290V256.4Q327 248 335.4 248H360.6Q369 248 369 256.4V290Z\" fill=\"#2A0D5C\"/><circle cx=\"195\" cy=\"262\" r=\"25\" fill=\"#FFB84D\"/><path d=\"M150 330Q150 288 195 288T240 330Z\" fill=\"#FFB84D\"/><path d=\"M-23 430V331.2Q-23 316 -7.8 316H37.8Q53 316 53 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M67 430V331.2Q67 316 82.2 316H127.8Q143 316 143 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M157 430V331.2Q157 316 172.2 316H217.8Q233 316 233 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M247 430V331.2Q247 316 262.2 316H307.8Q323 316 323 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M337 430V331.2Q337 316 352.2 316H397.8Q413 316 413 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M-13 326H43V332H-13Z\" fill=\"#7B34E0\"/><path d=\"M77 326H133V332H77Z\" fill=\"#7B34E0\"/><path d=\"M257 326H313V332H257Z\" fill=\"#7B34E0\"/><path d=\"M347 326H403V332H347Z\" fill=\"#7B34E0\"/><path d=\"M167 326H223V332H167Z\" fill=\"#F6F1E4\"/></svg>",
      "paragraphs": [
       "You have paid for the ticket, and after forty minutes you know the film is bad. You stay. Leaving would mean wasting the money. But the money is gone whether you stay or not. The only thing still in your hands is the next hour and a half, and you are about to throw that in as well.",
       "In the 1980s a theatre in Ohio helped two psychologists run a quiet experiment. People who came to buy a season ticket were charged different prices at random: some paid in full, others were given a discount. Everyone had the same seats for the same plays. In the first months, those who had paid full price went more often. They went for the sake of the money.",
@@ -35,26 +34,28 @@
       "after": 4,
       "q": "You have two non-refundable trips on the same weekend: one cost €100, the other €50, and you would enjoy the €50 one more. Which do you take?",
       "options": [
-       "The €100 one, to waste less",
        "The €50 one",
+       "The €100 one, to waste less",
        "Neither"
       ],
-      "answer": 1,
+      "answer": 0,
       "why": "The €150 is spent in every case. All that is left to choose is the better weekend. When people were asked this in a study, more than half picked the expensive one."
      },
      "rule": "Decide on what is ahead. What is spent is spent.",
      "sources": [
       {
-       "title": "Arkes & Blumer, The Psychology of Sunk Cost (1985)"
+       "title": "Arkes & Blumer, The Psychology of Sunk Cost (1985)",
+       "url": "https://ideas.repec.org/a/eee/jobhdp/v35y1985i1p124-140.html"
       }
-     ]
+     ],
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#2A0D5C\"/><path d=\"M52 70L338 70L338 226L52 226Z\" fill=\"#F6F1E4\"/><path d=\"M52 226L338 226L430 430L-40 430Z\" fill=\"#7B34E0\"/><rect x=\"60\" y=\"78\" width=\"270\" height=\"140\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"68\" y=\"86\" width=\"254\" height=\"124\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"76\" y=\"94\" width=\"238\" height=\"108\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><circle cx=\"195\" cy=\"148\" r=\"34\" fill=\"#7B34E0\"/><path d=\"M185 130L185 166L214 148Z\" fill=\"#F6F1E4\"/><path d=\"M21 290V256.4Q21 248 29.4 248H54.6Q63 248 63 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M72 290V256.4Q72 248 80.4 248H105.6Q114 248 114 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M123 290V256.4Q123 248 131.4 248H156.6Q165 248 165 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M174 290V256.4Q174 248 182.4 248H207.6Q216 248 216 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M225 290V256.4Q225 248 233.4 248H258.6Q267 248 267 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M276 290V256.4Q276 248 284.4 248H309.6Q318 248 318 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M327 290V256.4Q327 248 335.4 248H360.6Q369 248 369 256.4V290Z\" fill=\"#2A0D5C\"/><circle cx=\"195\" cy=\"262\" r=\"25\" fill=\"#FFB84D\"/><path d=\"M150 330Q150 288 195 288T240 330Z\" fill=\"#FFB84D\"/><path d=\"M-23 430V331.2Q-23 316 -7.8 316H37.8Q53 316 53 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M67 430V331.2Q67 316 82.2 316H127.8Q143 316 143 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M157 430V331.2Q157 316 172.2 316H217.8Q233 316 233 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M247 430V331.2Q247 316 262.2 316H307.8Q323 316 323 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M337 430V331.2Q337 316 352.2 316H397.8Q413 316 413 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M-13 326H43V332H-13Z\" fill=\"#7B34E0\"/><path d=\"M77 326H133V332H77Z\" fill=\"#7B34E0\"/><path d=\"M257 326H313V332H257Z\" fill=\"#7B34E0\"/><path d=\"M347 326H403V332H347Z\" fill=\"#7B34E0\"/><path d=\"M167 326H223V332H167Z\" fill=\"#F6F1E4\"/></svg>"
     },
     {
      "id": "psychology-decide-better-outside",
      "title": "It will take longer",
+     "hook": "The Sydney Opera House opened ten years late. The people in charge weren’t fools.",
      "kind": "read",
      "minutes": 2,
-     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#7B34E0\"/><circle cx=\"300\" cy=\"214\" r=\"64\" fill=\"#FFB84D\"/><rect x=\"330\" y=\"96\" width=\"7\" height=\"240\" fill=\"#2A0D5C\"/><rect x=\"232\" y=\"108\" width=\"150\" height=\"7\" fill=\"#2A0D5C\"/><path d=\"M333 88L240 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><path d=\"M333 88L376 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><rect x=\"262\" y=\"112\" width=\"3\" height=\"34\" fill=\"#2A0D5C\"/><rect x=\"254\" y=\"146\" width=\"19\" height=\"15\" fill=\"#2A0D5C\"/><path d=\"M34 316C41.32 200.6 85.2 130.6 156 110C131.6 192.4 129.2 254.2 136.5 316Z\" fill=\"#F6F1E4\"/><path d=\"M156 110C131.6 192.4 129.2 254.2 136.5 316H168.2C153.6 233.6 148.7 171.8 156 110Z\" fill=\"#2A0D5C\"/><path d=\"M128 316C133.88 226.4 169.2 172 226 156C206.4 220 204.4 268 210.3 316Z\" fill=\"#F6F1E4\"/><path d=\"M226 156C206.4 220 204.4 268 210.3 316H235.8C224 252 220.1 204 226 156Z\" fill=\"#2A0D5C\"/><path d=\"M206 316C210.44 251 237.1 211.6 280 200C265.2 246.4 263.7 281.2 268.2 316Z\" fill=\"#F6F1E4\"/><path d=\"M280 200C265.2 246.4 263.7 281.2 268.2 316H287.4C278.5 269.6 275.6 234.8 280 200Z\" fill=\"#2A0D5C\"/><path d=\"M262 316C265.0 273.4 283 247.6 312 240C302 270.4 301 293.2 304 316Z\" fill=\"#F6F1E4\"/><path d=\"M312 240C302 270.4 301 293.2 304 316H317C311 285.6 309 262.8 312 240Z\" fill=\"#2A0D5C\"/><path d=\"M54.5 316C58.9 211.4 94.5 143 156 110M75 316C76.5 222.1 103.8 155.3 156 110M95.5 316C94 232.8 113.1 167.7 156 110M116 316C111.6 243.5 122.3 180 156 110\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"2\"/><path d=\"M144.5 316C148 234.7 176.6 181.6 226 156M160.9 316C162.1 243 184.1 191.2 226 156M177.4 316C176.2 251.4 191.5 200.8 226 156M193.9 316C190.3 259.7 199 210.4 226 156\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.6\"/><path d=\"M218.4 316C221.1 257.1 242.7 218.6 280 200M230.9 316C231.8 263.1 248.3 225.5 280 200M243.3 316C242.4 269.1 254 232.5 280 200M255.7 316C253.1 275.2 259.6 239.4 280 200\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.2\"/><path d=\"M270.4 316C272.2 277.4 286.8 252.2 312 240M278.8 316C279.4 281.3 290.6 256.7 312 240M287.2 316C286.6 285.3 294.4 261.3 312 240M295.6 316C293.8 289.2 298.2 265.8 312 240\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"316\" width=\"330\" height=\"14\" fill=\"#F6F1E4\"/><rect x=\"0\" y=\"330\" width=\"390\" height=\"100\" fill=\"#2A0D5C\"/><rect x=\"40\" y=\"350\" width=\"96\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"152\" y=\"350\" width=\"60\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"236\" y=\"350\" width=\"70\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"64\" y=\"368\" width=\"50\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"130\" y=\"368\" width=\"84\" height=\"5\" fill=\"#F6F1E4\"/></svg>",
      "paragraphs": [
       "In 1957 the plan for the Sydney Opera House said it would open in 1963 and cost 7 million Australian dollars. It opened in 1973 and cost 102 million. The people in charge weren’t fools. They had made the mistake that almost everybody makes, on a larger scale.",
       "Some years ago researchers asked students when they would finish their thesis. On average they said 34 days. Then they were asked to imagine that everything went as badly as it possibly could, and they said 49. It took them 56. Even their nightmare was optimistic.",
@@ -73,27 +74,41 @@
       "options": [
        "Ask him to list every step",
        "Add a day or two for safety",
-       "Ask his last five clients how long theirs took"
+       "Ask his last five clients"
       ],
       "answer": 2,
       "why": "A detailed list makes the plan more convincing without making it more accurate. The last five kitchens already include all the surprises."
      },
+     "stops": [
+      {
+       "kind": "guess",
+       "after": 1,
+       "q": "Students were asked how long their thesis would take. On average they said 34 days. How long did it take?",
+       "min": 0,
+       "max": 200,
+       "answer": 56,
+       "unit": "{n} days",
+       "why": "Only three in ten had finished by the day they had named themselves."
+      }
+     ],
      "rule": "Look at how long it took the others.",
      "sources": [
       {
        "title": "Buehler, Griffin & Ross, Exploring the Planning Fallacy (1994)"
       },
       {
-       "title": "Daniel Kahneman, Thinking, Fast and Slow (2011)"
+       "title": "Daniel Kahneman, Thinking, Fast and Slow (2011)",
+       "url": "https://www.penguin.co.uk/books/56314/thinking-fast-and-slow-by-kahneman-daniel/9780141033570"
       }
-     ]
+     ],
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#7B34E0\"/><circle cx=\"300\" cy=\"214\" r=\"64\" fill=\"#FFB84D\"/><rect x=\"330\" y=\"96\" width=\"7\" height=\"240\" fill=\"#2A0D5C\"/><rect x=\"232\" y=\"108\" width=\"150\" height=\"7\" fill=\"#2A0D5C\"/><path d=\"M333 88L240 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><path d=\"M333 88L376 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><rect x=\"262\" y=\"112\" width=\"3\" height=\"34\" fill=\"#2A0D5C\"/><rect x=\"254\" y=\"146\" width=\"19\" height=\"15\" fill=\"#2A0D5C\"/><path d=\"M34 316C41.32 200.6 85.2 130.6 156 110C131.6 192.4 129.2 254.2 136.5 316Z\" fill=\"#F6F1E4\"/><path d=\"M156 110C131.6 192.4 129.2 254.2 136.5 316H168.2C153.6 233.6 148.7 171.8 156 110Z\" fill=\"#2A0D5C\"/><path d=\"M128 316C133.88 226.4 169.2 172 226 156C206.4 220 204.4 268 210.3 316Z\" fill=\"#F6F1E4\"/><path d=\"M226 156C206.4 220 204.4 268 210.3 316H235.8C224 252 220.1 204 226 156Z\" fill=\"#2A0D5C\"/><path d=\"M206 316C210.44 251 237.1 211.6 280 200C265.2 246.4 263.7 281.2 268.2 316Z\" fill=\"#F6F1E4\"/><path d=\"M280 200C265.2 246.4 263.7 281.2 268.2 316H287.4C278.5 269.6 275.6 234.8 280 200Z\" fill=\"#2A0D5C\"/><path d=\"M262 316C265.0 273.4 283 247.6 312 240C302 270.4 301 293.2 304 316Z\" fill=\"#F6F1E4\"/><path d=\"M312 240C302 270.4 301 293.2 304 316H317C311 285.6 309 262.8 312 240Z\" fill=\"#2A0D5C\"/><path d=\"M54.5 316C58.9 211.4 94.5 143 156 110M75 316C76.5 222.1 103.8 155.3 156 110M95.5 316C94 232.8 113.1 167.7 156 110M116 316C111.6 243.5 122.3 180 156 110\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"2\"/><path d=\"M144.5 316C148 234.7 176.6 181.6 226 156M160.9 316C162.1 243 184.1 191.2 226 156M177.4 316C176.2 251.4 191.5 200.8 226 156M193.9 316C190.3 259.7 199 210.4 226 156\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.6\"/><path d=\"M218.4 316C221.1 257.1 242.7 218.6 280 200M230.9 316C231.8 263.1 248.3 225.5 280 200M243.3 316C242.4 269.1 254 232.5 280 200M255.7 316C253.1 275.2 259.6 239.4 280 200\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.2\"/><path d=\"M270.4 316C272.2 277.4 286.8 252.2 312 240M278.8 316C279.4 281.3 290.6 256.7 312 240M287.2 316C286.6 285.3 294.4 261.3 312 240M295.6 316C293.8 289.2 298.2 265.8 312 240\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"316\" width=\"330\" height=\"14\" fill=\"#F6F1E4\"/><rect x=\"0\" y=\"330\" width=\"390\" height=\"100\" fill=\"#2A0D5C\"/><rect x=\"40\" y=\"350\" width=\"96\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"152\" y=\"350\" width=\"60\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"236\" y=\"350\" width=\"70\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"64\" y=\"368\" width=\"50\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"130\" y=\"368\" width=\"84\" height=\"5\" fill=\"#F6F1E4\"/></svg>"
     },
     {
      "id": "psychology-decide-better-doors",
      "title": "Two kinds of doors",
+     "hook": "People who couldn’t decide let a coin do it. Six months later, who was happier?",
      "kind": "read",
      "minutes": 2,
-     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#2A0D5C\"/><path d=\"M52 330L168 330L250 430L6 430Z\" fill=\"#FFB84D\"/><rect x=\"52\" y=\"92\" width=\"116\" height=\"238\" fill=\"#FFB84D\"/><path d=\"M52 92L104 116L104 366L52 330Z\" fill=\"#7B34E0\"/><circle cx=\"94\" cy=\"238\" r=\"5\" fill=\"#F6F1E4\"/><rect x=\"222\" y=\"92\" width=\"116\" height=\"238\" fill=\"#7B34E0\"/><circle cx=\"280\" cy=\"204\" r=\"13\" fill=\"#2A0D5C\"/><path d=\"M275 208L285 208L291 244L269 244Z\" fill=\"#2A0D5C\"/><path d=\"M236 108H324V160H236ZM236 256H324V314H236Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M62 116L95 130V204L62 196ZM62 216L88 222V338L62 322Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M46 86L46 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M174 86L174 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L216 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M344 86L344 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M46 86L174 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L344 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/></svg>",
      "paragraphs": [
       "Jeff Bezos once told his shareholders that there are two kinds of decision. Some are doors that open only one way: once you are through you can’t come back, so they should be made slowly and carefully. Most are doors that open both ways. You go in, look around, and if you don’t like it you walk out again. His worry was that large companies treat all doors as if they were the first kind.",
       "People do it too. We compare forty sofas for a month, read reviews for a €20 lamp, and leave a message unanswered for days because we can’t find the perfect words. Each choice feels as if it could go wrong for ever, and almost none of them could.",
@@ -111,7 +126,7 @@
       "q": "Which of these is truly a door that opens only one way?",
       "options": [
        "Trying a new job in the same city",
-       "Selling the family house to pay for a business",
+       "Selling the family house",
        "Moving to another flat with a one-year lease"
       ],
       "answer": 1,
@@ -120,23 +135,26 @@
      "rule": "Can you undo it? Then decide today.",
      "sources": [
       {
-       "title": "Jeff Bezos, Letter to Amazon shareholders (2015)"
+       "title": "Jeff Bezos, Letter to Amazon shareholders (2015)",
+       "url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm"
       },
       {
-       "title": "Steven Levitt, Heads or Tails, Review of Economic Studies (2021)"
+       "title": "Steven Levitt, Heads or Tails, Review of Economic Studies (2021)",
+       "url": "https://academic.oup.com/restud/article/88/1/378/5834495"
       }
-     ]
+     ],
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#2A0D5C\"/><path d=\"M52 330L168 330L250 430L6 430Z\" fill=\"#FFB84D\"/><rect x=\"52\" y=\"92\" width=\"116\" height=\"238\" fill=\"#FFB84D\"/><path d=\"M52 92L104 116L104 366L52 330Z\" fill=\"#7B34E0\"/><circle cx=\"94\" cy=\"238\" r=\"5\" fill=\"#F6F1E4\"/><rect x=\"222\" y=\"92\" width=\"116\" height=\"238\" fill=\"#7B34E0\"/><circle cx=\"280\" cy=\"204\" r=\"13\" fill=\"#2A0D5C\"/><path d=\"M275 208L285 208L291 244L269 244Z\" fill=\"#2A0D5C\"/><path d=\"M236 108H324V160H236ZM236 256H324V314H236Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M62 116L95 130V204L62 196ZM62 216L88 222V338L62 322Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M46 86L46 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M174 86L174 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L216 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M344 86L344 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M46 86L174 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L344 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/></svg>"
     },
     {
      "id": "psychology-decide-better-luck",
      "title": "A good choice that went badly",
+     "hook": "It was named the worst decision in the history of the game. It may have been a good one.",
      "kind": "read",
      "minutes": 2,
-     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#7B34E0\"/><g transform=\"rotate(-9 142 210)\"><path d=\"M142 112L226.9 161L142 210L57.1 161Z\" fill=\"#F6F1E4\"/><circle r=\"9.8\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 142 161)\"/><path d=\"M142 210L226.9 161L226.9 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 197.8)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 184.4 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 271.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 246.8)\"/><path d=\"M142 210L57.1 161L57.1 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 120.8 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 99.6 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 78.3 246.8)\"/><path d=\"M142 210L142 308\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g><g transform=\"rotate(14 300 284)\"><path d=\"M300 222L353.7 253L300 284L246.3 253Z\" fill=\"#FFB84D\"/><circle r=\"6.2\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 300 253)\"/><path d=\"M300 284L353.7 253L353.7 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 314.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 339.2 306.6)\"/><path d=\"M300 284L246.3 253L246.3 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 278.1)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 320.9)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 306.6)\"/><path d=\"M300 284L300 346\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g></svg>",
      "paragraphs": [
       "In the last seconds of the 2015 Super Bowl, Seattle was one yard from winning. Everyone expected them to run with the ball. The coach called a pass, it was intercepted, and they lost. By the next morning it had been named the worst decision in the history of the game. Yet passes from that position are very rarely intercepted. If it had been caught, the same newspapers would have called him brave.",
       "We judge decisions by how they turn out, because the result is what we can see. But a result is made of two things, the choice and luck. A man who drives home drunk and arrives safely has made a terrible decision. A woman who puts on her seat belt and still has an accident has made a good one.",
-      "In one study people read about a surgeon who decided on a risky operation. Half were told that the patient lived, and the others that the patient died. Everything the surgeon knew was the same, and yet those who read about a death thought the decision was worse. They were blaming the doctor for something nobody could have known.",
+      "In one study people read about a doctor who decided on a risky operation. They read the story twice. In one version the patient lived, in the other the patient died. Everything the doctor knew was the same, and yet they judged the decision worse when the patient died. They were blaming the doctor for something nobody could have known.",
       "When you do it to yourself, you learn the wrong things. You repeat a reckless choice because it went well once. You give up a sound one because it failed the first time. Over the years that costs more than any single mistake.",
       "Memory won’t help you here. As soon as you know how something ended, you feel that you knew it all along. The remedy is a few lines written before you find out: what I am choosing, why, and how likely I think it is to go well.",
       "After some months, read them again. You will find good choices that ended badly and poor ones that luck has covered. Nobody gets to choose the result. You can choose how you decide, and over many decisions the results follow."
@@ -150,21 +168,85 @@
       "q": "You turned down a job after thinking it through carefully. A year later that company is a great success. Was it a bad decision?",
       "options": [
        "Yes, the facts have proved it",
-       "It depends on what you could have known then",
-       "No, decisions are never wrong"
+       "No, decisions are never wrong",
+       "Only if the signs were there"
       ],
-      "answer": 1,
+      "answer": 2,
       "why": "If the signs were there and you missed them, there is something to learn. If they weren’t, you made a good choice and had bad luck."
      },
      "rule": "Judge the choice by what you knew, not by how it ended.",
      "sources": [
       {
-       "title": "Baron & Hershey, Outcome Bias in Decision Evaluation (1988)"
+       "title": "Baron & Hershey, Outcome Bias in Decision Evaluation (1988)",
+       "url": "https://pubmed.ncbi.nlm.nih.gov/3367280/"
       },
       {
-       "title": "Annie Duke, Thinking in Bets (2018)"
+       "title": "Annie Duke, Thinking in Bets (2018)",
+       "url": "https://www.penguinrandomhouse.com/books/552885/thinking-in-bets-by-annie-duke/"
       }
-     ]
+     ],
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"390\" height=\"430\" fill=\"#7B34E0\"/><g transform=\"rotate(-9 142 210)\"><path d=\"M142 112L226.9 161L142 210L57.1 161Z\" fill=\"#F6F1E4\"/><circle r=\"9.8\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 142 161)\"/><path d=\"M142 210L226.9 161L226.9 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 197.8)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 184.4 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 271.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 246.8)\"/><path d=\"M142 210L57.1 161L57.1 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 120.8 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 99.6 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 78.3 246.8)\"/><path d=\"M142 210L142 308\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g><g transform=\"rotate(14 300 284)\"><path d=\"M300 222L353.7 253L300 284L246.3 253Z\" fill=\"#FFB84D\"/><circle r=\"6.2\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 300 253)\"/><path d=\"M300 284L353.7 253L353.7 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 314.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 339.2 306.6)\"/><path d=\"M300 284L246.3 253L246.3 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 278.1)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 320.9)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 306.6)\"/><path d=\"M300 284L300 346\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g></svg>"
+    },
+    {
+     "id": "psychology-decide-better-check",
+     "title": "Check",
+     "hook": "The forecast said rain and the day stayed dry. Was the umbrella a mistake?",
+     "kind": "read",
+     "minutes": 2,
+     "paragraphs": [
+      "A pair of shoes, a drive to the airport, a tin of paint, an umbrella. Small choices are where a habit is made."
+     ],
+     "stops": [
+      {
+       "kind": "ask",
+       "after": 1,
+       "q": "The shoes cost €180 and hurt every time you wear them. What do you lose by giving them away?",
+       "options": [
+        "€180",
+        "The chance to get your money’s worth",
+        "A pair of shoes that hurt"
+       ],
+       "answer": 2,
+       "why": "The €180 went at the till, and wearing them doesn’t bring it back. It only adds the blisters."
+      },
+      {
+       "kind": "ask",
+       "after": 1,
+       "q": "The map says 40 minutes to the airport. The last three times it took you 55, 65 and 60. How long do you allow?",
+       "options": [
+        "40 minutes, the road looks clear",
+        "At least an hour",
+        "45, to be on the safe side"
+       ],
+       "answer": 1,
+       "why": "“The road looks clear” is a story about today. The other three numbers are what happened, with the rain, the roadworks and the petrol stop already counted."
+      },
+      {
+       "kind": "ask",
+       "after": 1,
+       "q": "You have been choosing between two greens for the bedroom for three weeks. What would help most?",
+       "options": [
+        "Painting one wall today",
+        "Asking for more samples",
+        "Waiting until you feel sure"
+       ],
+       "answer": 0,
+       "why": "Paint is a door that opens both ways: an afternoon and a second tin undo it. One green wall will tell you more than twenty samples."
+      },
+      {
+       "kind": "ask",
+       "after": 1,
+       "q": "The forecast gave a 70 per cent chance of rain. You carried an umbrella all day and it stayed dry. Tomorrow the forecast is the same. What do you do?",
+       "options": [
+        "Leave it at home this time",
+        "Take it again",
+        "Stop trusting forecasts"
+       ],
+       "answer": 1,
+       "why": "It was a good choice on a lucky day. Of ten days like this, three stay dry. Learn from those three and the other seven will soak you."
+      }
+     ],
+     "art": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 390 430\"><rect x=\"0\" y=\"0\" width=\"199\" height=\"219\" fill=\"#7B34E0\"/><clipPath id=\"p0\"><rect x=\"0\" y=\"0\" width=\"195\" height=\"215\"/></clipPath><g clip-path=\"url(#p0)\"><g transform=\"translate(0 42) scale(0.5)\"><circle cx=\"300\" cy=\"214\" r=\"64\" fill=\"#FFB84D\"/><rect x=\"330\" y=\"96\" width=\"7\" height=\"240\" fill=\"#2A0D5C\"/><rect x=\"232\" y=\"108\" width=\"150\" height=\"7\" fill=\"#2A0D5C\"/><path d=\"M333 88L240 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><path d=\"M333 88L376 110\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"3\"/><rect x=\"262\" y=\"112\" width=\"3\" height=\"34\" fill=\"#2A0D5C\"/><rect x=\"254\" y=\"146\" width=\"19\" height=\"15\" fill=\"#2A0D5C\"/><path d=\"M34 316C41.32 200.6 85.2 130.6 156 110C131.6 192.4 129.2 254.2 136.5 316Z\" fill=\"#F6F1E4\"/><path d=\"M156 110C131.6 192.4 129.2 254.2 136.5 316H168.2C153.6 233.6 148.7 171.8 156 110Z\" fill=\"#2A0D5C\"/><path d=\"M128 316C133.88 226.4 169.2 172 226 156C206.4 220 204.4 268 210.3 316Z\" fill=\"#F6F1E4\"/><path d=\"M226 156C206.4 220 204.4 268 210.3 316H235.8C224 252 220.1 204 226 156Z\" fill=\"#2A0D5C\"/><path d=\"M206 316C210.44 251 237.1 211.6 280 200C265.2 246.4 263.7 281.2 268.2 316Z\" fill=\"#F6F1E4\"/><path d=\"M280 200C265.2 246.4 263.7 281.2 268.2 316H287.4C278.5 269.6 275.6 234.8 280 200Z\" fill=\"#2A0D5C\"/><path d=\"M262 316C265.0 273.4 283 247.6 312 240C302 270.4 301 293.2 304 316Z\" fill=\"#F6F1E4\"/><path d=\"M312 240C302 270.4 301 293.2 304 316H317C311 285.6 309 262.8 312 240Z\" fill=\"#2A0D5C\"/><path d=\"M54.5 316C58.9 211.4 94.5 143 156 110M75 316C76.5 222.1 103.8 155.3 156 110M95.5 316C94 232.8 113.1 167.7 156 110M116 316C111.6 243.5 122.3 180 156 110\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"2\"/><path d=\"M144.5 316C148 234.7 176.6 181.6 226 156M160.9 316C162.1 243 184.1 191.2 226 156M177.4 316C176.2 251.4 191.5 200.8 226 156M193.9 316C190.3 259.7 199 210.4 226 156\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.6\"/><path d=\"M218.4 316C221.1 257.1 242.7 218.6 280 200M230.9 316C231.8 263.1 248.3 225.5 280 200M243.3 316C242.4 269.1 254 232.5 280 200M255.7 316C253.1 275.2 259.6 239.4 280 200\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.2\"/><path d=\"M270.4 316C272.2 277.4 286.8 252.2 312 240M278.8 316C279.4 281.3 290.6 256.7 312 240M287.2 316C286.6 285.3 294.4 261.3 312 240M295.6 316C293.8 289.2 298.2 265.8 312 240\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.1\"/><rect x=\"14\" y=\"316\" width=\"330\" height=\"14\" fill=\"#F6F1E4\"/><rect x=\"0\" y=\"330\" width=\"390\" height=\"100\" fill=\"#2A0D5C\"/><rect x=\"40\" y=\"350\" width=\"96\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"152\" y=\"350\" width=\"60\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"236\" y=\"350\" width=\"70\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"64\" y=\"368\" width=\"50\" height=\"5\" fill=\"#F6F1E4\"/><rect x=\"130\" y=\"368\" width=\"84\" height=\"5\" fill=\"#F6F1E4\"/></g></g><rect x=\"195\" y=\"0\" width=\"195\" height=\"219\" fill=\"#2A0D5C\"/><clipPath id=\"p1\"><rect x=\"195\" y=\"0\" width=\"195\" height=\"215\"/></clipPath><g clip-path=\"url(#p1)\"><g transform=\"translate(183.3 6.2) scale(0.56)\"><rect x=\"52\" y=\"320\" width=\"116\" height=\"20\" fill=\"#FFB84D\"/><path d=\"M52 330L168 330L250 430L6 430Z\" fill=\"#FFB84D\"/><rect x=\"52\" y=\"92\" width=\"116\" height=\"238\" fill=\"#FFB84D\"/><path d=\"M52 92L104 116L104 366L52 330Z\" fill=\"#7B34E0\"/><circle cx=\"94\" cy=\"238\" r=\"5\" fill=\"#F6F1E4\"/><rect x=\"222\" y=\"92\" width=\"116\" height=\"238\" fill=\"#7B34E0\"/><circle cx=\"280\" cy=\"204\" r=\"13\" fill=\"#2A0D5C\"/><path d=\"M275 208L285 208L291 244L269 244Z\" fill=\"#2A0D5C\"/><path d=\"M236 108H324V160H236ZM236 256H324V314H236Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M62 116L95 130V204L62 196ZM62 216L88 222V338L62 322Z\" fill=\"none\" stroke=\"#2A0D5C\" stroke-width=\"1.8\"/><path d=\"M46 86L46 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M174 86L174 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L216 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M344 86L344 330\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M46 86L174 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/><path d=\"M216 86L344 86\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.8\"/></g></g><rect x=\"0\" y=\"215\" width=\"199\" height=\"215\" fill=\"#2A0D5C\"/><clipPath id=\"p2\"><rect x=\"0\" y=\"215\" width=\"195\" height=\"215\"/></clipPath><g clip-path=\"url(#p2)\"><g transform=\"translate(-11.7 189.2) scale(0.56)\"><path d=\"M52 70L338 70L338 226L52 226Z\" fill=\"#F6F1E4\"/><path d=\"M52 226L338 226L430 430L-40 430Z\" fill=\"#7B34E0\"/><rect x=\"60\" y=\"78\" width=\"270\" height=\"140\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"68\" y=\"86\" width=\"254\" height=\"124\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><rect x=\"76\" y=\"94\" width=\"238\" height=\"108\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"1.4\"/><circle cx=\"195\" cy=\"148\" r=\"34\" fill=\"#7B34E0\"/><path d=\"M185 130L185 166L214 148Z\" fill=\"#F6F1E4\"/><path d=\"M21 290V256.4Q21 248 29.4 248H54.6Q63 248 63 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M72 290V256.4Q72 248 80.4 248H105.6Q114 248 114 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M123 290V256.4Q123 248 131.4 248H156.6Q165 248 165 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M174 290V256.4Q174 248 182.4 248H207.6Q216 248 216 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M225 290V256.4Q225 248 233.4 248H258.6Q267 248 267 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M276 290V256.4Q276 248 284.4 248H309.6Q318 248 318 256.4V290Z\" fill=\"#2A0D5C\"/><path d=\"M327 290V256.4Q327 248 335.4 248H360.6Q369 248 369 256.4V290Z\" fill=\"#2A0D5C\"/><circle cx=\"195\" cy=\"262\" r=\"25\" fill=\"#FFB84D\"/><path d=\"M150 330Q150 288 195 288T240 330Z\" fill=\"#FFB84D\"/><path d=\"M-23 430V331.2Q-23 316 -7.8 316H37.8Q53 316 53 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M67 430V331.2Q67 316 82.2 316H127.8Q143 316 143 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M157 430V331.2Q157 316 172.2 316H217.8Q233 316 233 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M247 430V331.2Q247 316 262.2 316H307.8Q323 316 323 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M337 430V331.2Q337 316 352.2 316H397.8Q413 316 413 331.2V430Z\" fill=\"#2A0D5C\"/><path d=\"M-13 326H43V332H-13Z\" fill=\"#7B34E0\"/><path d=\"M77 326H133V332H77Z\" fill=\"#7B34E0\"/><path d=\"M257 326H313V332H257Z\" fill=\"#7B34E0\"/><path d=\"M347 326H403V332H347Z\" fill=\"#7B34E0\"/><path d=\"M167 326H223V332H167Z\" fill=\"#F6F1E4\"/></g></g><rect x=\"195\" y=\"215\" width=\"195\" height=\"215\" fill=\"#7B34E0\"/><clipPath id=\"p3\"><rect x=\"195\" y=\"215\" width=\"195\" height=\"215\"/></clipPath><g clip-path=\"url(#p3)\"><g transform=\"translate(175.9 188) scale(0.57)\"><g transform=\"rotate(-9 142 210)\"><path d=\"M142 112L226.9 161L142 210L57.1 161Z\" fill=\"#F6F1E4\"/><circle r=\"9.8\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 142 161)\"/><path d=\"M142 210L226.9 161L226.9 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 197.8)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 184.4 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 163.2 271.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 205.7 246.8)\"/><path d=\"M142 210L57.1 161L57.1 259L142 308Z\" fill=\"#2A0D5C\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 120.8 222.2)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 99.6 234.5)\"/><circle r=\"9.8\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 78.3 246.8)\"/><path d=\"M142 210L142 308\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g><g transform=\"rotate(14 300 284)\"><path d=\"M300 222L353.7 253L300 284L246.3 253Z\" fill=\"#FFB84D\"/><circle r=\"6.2\" fill=\"#2A0D5C\" transform=\"matrix(0.866 0.500 -0.866 0.500 300 253)\"/><path d=\"M300 284L353.7 253L353.7 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 314.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(0.866 -0.500 0.000 1.000 339.2 306.6)\"/><path d=\"M300 284L246.3 253L246.3 315L300 346Z\" fill=\"#2A0D5C\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 292.4)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 278.1)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 285.5 320.9)\"/><circle r=\"6.2\" fill=\"#F6F1E4\" transform=\"matrix(-0.866 -0.500 0.000 1.000 260.8 306.6)\"/><path d=\"M300 284L300 346\" fill=\"none\" stroke=\"#7B34E0\" stroke-width=\"4\"/></g></g></g></svg>"
     }
    ]
   }

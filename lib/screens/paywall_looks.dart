@@ -420,7 +420,6 @@ class _PlainFeatures extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, _Feature f, List<Pill>? mine) {
-    final l = context.l10n;
     final p = context.p;
     final List<Color> hues = p.isDark
         ? _FeatureList._night
@@ -429,42 +428,14 @@ class _PlainFeatures extends StatelessWidget {
     final Widget words = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            Text(
-              f.title,
-              style: AppText.body(
-                size: 15,
-                weight: FontWeight.w700,
-                height: 1.22,
-                color: p.ink,
-              ),
-            ),
-            if (f.fresh)
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 2.5,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6),
-                  border: Border.all(color: hue.withValues(alpha: 0.7)),
-                ),
-                child: Text(
-                  l.perkNew,
-                  style: AppText.label(
-                    size: 9,
-                    weight: FontWeight.w800,
-                    spacing: 1,
-                    height: 1.1,
-                    color: hue,
-                  ),
-                ),
-              ),
-          ],
+        Text(
+          f.title,
+          style: AppText.body(
+            size: 15,
+            weight: FontWeight.w700,
+            height: 1.22,
+            color: p.ink,
+          ),
         ),
         const SizedBox(height: 2),
         Text(
@@ -743,9 +714,7 @@ class _CheckLines extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.only(
-                  top: math.max(0, (line - _check) / 2),
-                ),
+                padding: EdgeInsets.only(top: math.max(0, (line - _check) / 2)),
                 child: ExcludeSemantics(
                   child: Icon(
                     Icons.check_circle_rounded,

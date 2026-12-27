@@ -77,20 +77,17 @@ class _GiftScreenState extends State<GiftScreen> {
         glyph: _Glyph.five,
         title: l.perkOwnFiveTitle,
         sub: l.perkOwnFiveLine,
-        fresh: false,
       ),
       if (ai)
         (
           glyph: _Glyph.ask,
           title: l.perkAskTitle,
           sub: l.perkAskLine,
-          fresh: false,
         ),
       (
         glyph: _Glyph.books,
         title: l.perkShelvesTitle,
         sub: l.perkShelvesLine,
-        fresh: false,
       ),
     ];
 

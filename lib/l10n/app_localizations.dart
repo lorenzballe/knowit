@@ -1692,7 +1692,7 @@ abstract class AppLocalizations {
   /// Under introFiveTitle: twenty subjects, a question on every card, and many cards drawn — most of a first week's, about one in four after it, so say many, never most. Two lines on a phone.
   ///
   /// In en, this message translates to:
-  /// **'Twenty subjects. Each card asks you a question, and many are drawn.'**
+  /// **'Answer, say how sure you are, find out if you were right.'**
   String get introFiveLine;
 
   /// The welcome's second scene, under a card asking how sure, with ninety chosen and ten answers turned over: the reader says how sure they are. Two lines at most; no full stop.
@@ -1716,7 +1716,7 @@ abstract class AppLocalizations {
   /// Under introSourceTitle, the honest line: the cards are written with AI and then checked; How we write the cards (howPillsAreWritten) says how, a tap away under it. Promise no more than that.
   ///
   /// In en, this message translates to:
-  /// **'The cards are written with AI, then checked.'**
+  /// **'The cards are written with AI. Here is how we check them.'**
   String get introSourceLine;
 
   /// No description provided for @tagline.
@@ -1740,7 +1740,7 @@ abstract class AppLocalizations {
   /// The intro's one button, and the last step's of the first run: into the app with no account.
   ///
   /// In en, this message translates to:
-  /// **'Start reading'**
+  /// **'Start'**
   String get startReading;
 
   /// The quiet line under Start reading, before the words that sign in.
@@ -2010,25 +2010,25 @@ abstract class AppLocalizations {
   /// Under the paywall's headline when it was opened from the journey, for a reader without enough answers yet to have their own numbers.
   ///
   /// In en, this message translates to:
-  /// **'Every day you say how sure you are. Astute+ shows whether the gap between sure and right is closing, and the moves you keep missing.'**
+  /// **'How sure you are against how right you are, week by week.'**
   String get paywallRecordLine;
 
   /// Under the paywall's headline, for a reader more sure than right. {sure} is how sure they say they are on average, {right} how often they are right, both in percent.
   ///
   /// In en, this message translates to:
-  /// **'You say {sure}% sure and you\'re right {right}% of the time. Astute+ shows whether that gap is closing, and the moves you keep missing.'**
+  /// **'You say {sure}% sure. You’re right {right}% of the time. Astute+ shows if the gap closes.'**
   String paywallRecordOver(int sure, int right);
 
   /// Under the paywall's headline, for a reader more often right than sure. {sure} is how sure they say they are on average, {right} how often they are right, both in percent.
   ///
   /// In en, this message translates to:
-  /// **'You say {sure}% sure and you\'re right {right}% of the time: you know more than you think. Astute+ shows whether that gap is closing.'**
+  /// **'You say {sure}% sure. You’re right {right}% of the time: you know more than you think.'**
   String paywallRecordUnder(int sure, int right);
 
   /// Under the paywall's headline, for a reader whose confidence is within five points of how often they are right. {sure} and {right} in percent.
   ///
   /// In en, this message translates to:
-  /// **'You say {sure}% sure and you\'re right {right}% of the time: a close match. Astute+ shows whether it holds, and the moves you keep missing.'**
+  /// **'You say {sure}% sure. You’re right {right}% of the time: a close match. Astute+ shows if it holds.'**
   String paywallRecordEven(int sure, int right);
 
   /// No description provided for @paywallOutcomeTitle.
@@ -2046,7 +2046,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallOutcomeLine.
   ///
   /// In en, this message translates to:
-  /// **'Five cards a day at your level. The ones you miss come back until they stick. And you see yourself change, week by week.'**
+  /// **'Five chosen for you. The ones you miss come back.'**
   String get paywallOutcomeLine;
 
   /// No description provided for @paywallFiveTitle.
@@ -2061,16 +2061,10 @@ abstract class AppLocalizations {
   /// **'yours.'**
   String get paywallFiveMark;
 
-  /// No description provided for @paywallFiveLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Free days pick two of the five for you, three after a week in a row. Astute+ picks all five from your strands, at your level, and brings back the ones you miss.'**
-  String get paywallFiveLine;
-
   /// No description provided for @paywallReadTitle.
   ///
   /// In en, this message translates to:
-  /// **'What you\'ve read, day by day.'**
+  /// **'What you’ve read, day by day.'**
   String get paywallReadTitle;
 
   /// The part of paywallReadTitle painted in the gradient: the words for 'day by day', exactly as they are written there.
@@ -2082,13 +2076,13 @@ abstract class AppLocalizations {
   /// Under the paywall's headline when it was opened from the archive, which lists the days the reader finished, newest first.
   ///
   /// In en, this message translates to:
-  /// **'The days you\'ve read lately, newest first. Tap one to open its five cards, and a card to read it again.'**
+  /// **'Free, the last seven days. With Astute+, all of them.'**
   String get paywallReadLine;
 
   /// No description provided for @perkGapTitle.
   ///
   /// In en, this message translates to:
-  /// **'Watch the gap close'**
+  /// **'The gap, week by week'**
   String get perkGapTitle;
 
   /// No description provided for @perkGapLine.
@@ -2100,7 +2094,7 @@ abstract class AppLocalizations {
   /// No description provided for @perkOwnFiveTitle.
   ///
   /// In en, this message translates to:
-  /// **'Five of your own cards'**
+  /// **'All five chosen for you'**
   String get perkOwnFiveTitle;
 
   /// No description provided for @perkOwnFiveLine.
@@ -2112,7 +2106,7 @@ abstract class AppLocalizations {
   /// No description provided for @perkReadTitle.
   ///
   /// In en, this message translates to:
-  /// **'What you\'ve read'**
+  /// **'Every day you’ve read'**
   String get perkReadTitle;
 
   /// No description provided for @perkReadLine.
@@ -2124,32 +2118,26 @@ abstract class AppLocalizations {
   /// Paywall feature: the assistant on every card (Astute+).
   ///
   /// In en, this message translates to:
-  /// **'Your assistant'**
+  /// **'An AI assistant that explains every card'**
   String get perkAskTitle;
 
   /// Paywall feature line under perkAskTitle.
   ///
   /// In en, this message translates to:
-  /// **'Explains any card, then tests you on it.'**
+  /// **'Then it tests you on a new case.'**
   String get perkAskLine;
 
   /// Paywall feature: the weekly AI coach (Astute+).
   ///
   /// In en, this message translates to:
-  /// **'A coach every week'**
+  /// **'A note on you, every week'**
   String get perkCoachTitle;
 
   /// Paywall feature line under perkCoachTitle.
   ///
   /// In en, this message translates to:
-  /// **'Where you slip, and what to practise next.'**
+  /// **'You ask, the AI writes it: where you slip, what to practise.'**
   String get perkCoachLine;
-
-  /// Small tag beside a paywall feature that is new. Short, in capitals where the language has them.
-  ///
-  /// In en, this message translates to:
-  /// **'NEW'**
-  String get perkNew;
 
   /// Today's three: three questions of one subject at the top of its page in Explore, the same for everyone that day. A name, short.
   ///
@@ -2910,7 +2898,7 @@ abstract class AppLocalizations {
   /// Look B, on the free plan, under the reader's aim on the profile beside a small Astute+ tag: what Astute+ adds for it. Opens the plans.
   ///
   /// In en, this message translates to:
-  /// **'With Astute+: every course for it, whole, and a coach who works on it with you.'**
+  /// **'With Astute+: every course for it, and a weekly note on where you slip.'**
   String get aimPlus;
 
   /// Look B: where the reader's aim stands when they have not picked one: what an aim does.
@@ -3168,31 +3156,31 @@ abstract class AppLocalizations {
   /// Paywall feature line under perkOwnFiveTitle: one short line.
   ///
   /// In en, this message translates to:
-  /// **'Every day, at your level.'**
+  /// **'At your level, and the ones you miss come back.'**
   String get perkFiveShort;
 
   /// Paywall feature: every path and every book in pills, whole (Astute+).
   ///
   /// In en, this message translates to:
-  /// **'Every course and every book'**
+  /// **'Books in 15 minutes, and every course'**
   String get perkShelvesTitle;
 
   /// Paywall feature line under perkShelvesTitle: one short line.
   ///
   /// In en, this message translates to:
-  /// **'Whole, with new ones every week.'**
+  /// **'All open. The books, to listen to as well.'**
   String get perkShelvesLine;
 
   /// Paywall feature line under perkGapTitle: one short line.
   ///
   /// In en, this message translates to:
-  /// **'How sure against how right, week by week.'**
+  /// **'How sure you are against how right you are.'**
   String get perkGapShort;
 
   /// Paywall feature line under perkReadTitle: one short line.
   ///
   /// In en, this message translates to:
-  /// **'Every day you read, to open again.'**
+  /// **'To open again whenever you like.'**
   String get perkReadShort;
 
   /// First step of the trial timeline under the paywall's button.
@@ -8964,19 +8952,19 @@ abstract class AppLocalizations {
   /// The paywall's headline when it is opened from a path: every path, all ten cards.
   ///
   /// In en, this message translates to:
-  /// **'Every course, all ten.'**
+  /// **'Every course, whole.'**
   String get paywallPathsTitle;
 
   /// The words of paywallPathsTitle painted in the lights: must be its exact ending, as written there.
   ///
   /// In en, this message translates to:
-  /// **'all ten.'**
+  /// **'whole.'**
   String get paywallPathsMark;
 
   /// Under paywallPathsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. A new row of courses every week, and your five of the day at your level.'**
+  /// **'Your first course is free, all of it. With Astute+, every one.'**
   String get paywallPathsLine;
 
   /// The sheet that shows how to put Astute's widget on the home screen, once, after the second finished day: its headline.
@@ -9138,7 +9126,7 @@ abstract class AppLocalizations {
   /// Under the paths perk on the paywall: what a path is.
   ///
   /// In en, this message translates to:
-  /// **'Ten cards on one theme, from the easiest to the hardest. New courses every week.'**
+  /// **'Your first course is free, all of it. With Astute+, every one.'**
   String get perkPathsLine;
 
   /// Your journey: the label over the subject the reader gets right most often (of those with six answers or more).
@@ -9240,13 +9228,13 @@ abstract class AppLocalizations {
   /// A chapter of Your journey, in small capitals, on Astute+ with the answers by Claude: the coach's note on the week.
   ///
   /// In en, this message translates to:
-  /// **'Your coach'**
+  /// **'A note on you'**
   String get journeyChapterCoach;
 
   /// Your journey, the coach's chapter: what the note is, before it is asked for, and behind the lock on the free plan.
   ///
   /// In en, this message translates to:
-  /// **'Every week, a note from your coach on how you reason: what went well, the trap to watch, what to try next.'**
+  /// **'How you reason this week, written by AI when you ask: what went well, the trap to watch, what to try next.'**
   String get coachTeaser;
 
   /// Your journey, the coach's chapter: the button that asks for this week's note.
@@ -10650,7 +10638,7 @@ abstract class AppLocalizations {
   /// That screen, between hairlines beside the streak: in small capitals under the name of a subject (Space, Psychology…) set large in its own colour with its mark, the subject tomorrow's first card is of. Read with the name over it as one thing ("Space — opens tomorrow"), so it must not need to agree with the subject's gender or number: "tomorrow's first" where a verb would have to. A few words, on one line where it can be.
   ///
   /// In en, this message translates to:
-  /// **'opens tomorrow'**
+  /// **'tomorrow'**
   String get firstDayOpensTomorrow;
 
   /// The first day's end: a quiet way out under the buttons when no reminder is offered; closes the screen. Short.
@@ -11058,7 +11046,7 @@ abstract class AppLocalizations {
   /// No description provided for @introTopicsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Twenty topics'**
+  /// **'Twenty subjects'**
   String get introTopicsTitle;
 
   /// No description provided for @introMixTitle.
@@ -11070,7 +11058,7 @@ abstract class AppLocalizations {
   /// No description provided for @introMixLine.
   ///
   /// In en, this message translates to:
-  /// **'Turn a topic down to see less of it, or off for good.'**
+  /// **'Turn a subject down to see less of it, or off for good.'**
   String get introMixLine;
 
   /// No description provided for @introThirtyTitle.
@@ -11094,7 +11082,7 @@ abstract class AppLocalizations {
   /// The line of the notification drawn in the intro's last scene.
   ///
   /// In en, this message translates to:
-  /// **'Your five are ready. Day 1.'**
+  /// **'Your five are ready.'**
   String get introNotifyLine;
 
   /// On the card drawn in the intro's last scene, after the subject: the first of the day's five. Capitals where the script has them.
@@ -11106,7 +11094,7 @@ abstract class AppLocalizations {
   /// The day on the card drawn in the intro's last scene. Capitals where the script has them.
   ///
   /// In en, this message translates to:
-  /// **'DAY 1'**
+  /// **'DAY 2'**
   String get introDayOne;
 
   /// The foot of the card drawn in the intro's last scene: its answer opens tomorrow. Capitals where the script has them.
@@ -11118,7 +11106,7 @@ abstract class AppLocalizations {
   /// Under the fourteen days in the intro's last scene, at the left: day one is tomorrow.
   ///
   /// In en, this message translates to:
-  /// **'DAY 1 · TOMORROW'**
+  /// **'DAY 1 · TODAY'**
   String get introDayOneTomorrow;
 
   /// Under the fourteen days in the intro's last scene, at the right: the seventh day is the first streak.
@@ -11241,10 +11229,10 @@ abstract class AppLocalizations {
   /// **'Why do you want to learn?'**
   String get personalWhyTitle;
 
-  /// Under the first-run question Why do you want to learn?
+  /// Under the first run's question 'Why do you want to learn?'. The answer leans the subjects a little: never promise more than that.
   ///
   /// In en, this message translates to:
-  /// **'Pick one. We\'ll shape your cards around it.'**
+  /// **'Pick the one that sounds most like you.'**
   String get personalWhyLine;
 
   /// First-run personalization and card back: see lib/state/personal_answers.dart.
@@ -11325,7 +11313,7 @@ abstract class AppLocalizations {
   /// **'When do you usually read?'**
   String get personalWhenTitle;
 
-  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  /// Under the first run's 'When do you usually read?': the reminder comes then.
   ///
   /// In en, this message translates to:
   /// **'We\'ll nudge you then. You can change it any time.'**
@@ -11367,10 +11355,10 @@ abstract class AppLocalizations {
   /// **'days in a row'**
   String get personalGoalUnit;
 
-  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  /// On the seven-day goal in the first run: the one the app advises. Not a count of what readers picked: never 'Popular'.
   ///
   /// In en, this message translates to:
-  /// **'Popular'**
+  /// **'Recommended'**
   String get personalGoalPopular;
 
   /// The button that sets the streak goal. {days} is 3, 7, 14 or 30.
@@ -11391,40 +11379,40 @@ abstract class AppLocalizations {
   /// **'Enough to see if it\'s for you.'**
   String get personalGoalMeaning3Line;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: seven days, plainly what they are.
   ///
   /// In en, this message translates to:
-  /// **'The habit starts'**
+  /// **'One full week'**
   String get personalGoalMeaning7;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: the days and the cards they add up to, five a day.
   ///
   /// In en, this message translates to:
-  /// **'A week is where a habit takes root.'**
+  /// **'Seven days, thirty-five cards.'**
   String get personalGoalMeaning7Line;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: fourteen days, plainly what they are.
   ///
   /// In en, this message translates to:
-  /// **'It sticks'**
+  /// **'Two full weeks'**
   String get personalGoalMeaning14;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: the days and the cards they add up to, five a day.
   ///
   /// In en, this message translates to:
-  /// **'Two weeks, and you\'ll miss it on a day off.'**
+  /// **'Fourteen days, seventy cards.'**
   String get personalGoalMeaning14Line;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: thirty days, plainly what they are.
   ///
   /// In en, this message translates to:
-  /// **'Part of you'**
+  /// **'One full month'**
   String get personalGoalMeaning30;
 
-  /// First-run streak goal: what this many days means, in plain words.
+  /// First-run streak goal: the days and the cards they add up to, five a day.
   ///
   /// In en, this message translates to:
-  /// **'A month in, it\'s simply what you do.'**
+  /// **'Thirty days, a hundred and fifty cards.'**
   String get personalGoalMeaning30Line;
 
   /// Under the streak goal in the first run: what the goal adds up to. {count} is the days times the cards a day.
@@ -11433,40 +11421,40 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 new thing you\'ll know} other{{count} new things you\'ll know}}'**
   String personalGoalCards(int count);
 
-  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  /// The purchase page's headline for a reader who said they learn for work. The line break is chosen: two short lines.
   ///
   /// In en, this message translates to:
-  /// **'Get sharper at work, every day.'**
+  /// **'At work,\nnobody fools you.'**
   String get paywallWhyWorkTitle;
 
-  /// The part of paywallWhyWorkTitle painted in the gradient, exactly as written there.
+  /// The painted part of paywallWhyWorkTitle, exactly as it stands there.
   ///
   /// In en, this message translates to:
-  /// **'sharper'**
+  /// **'fools'**
   String get paywallWhyWorkMark;
 
-  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  /// The purchase page's headline for a reader who said they learn out of curiosity. The line break is chosen: two short lines.
   ///
   /// In en, this message translates to:
-  /// **'Feed your curiosity, every day.'**
+  /// **'Curious,\nand hard to fool.'**
   String get paywallWhyCuriousTitle;
 
-  /// The part of paywallWhyCuriousTitle painted in the gradient, exactly as written there.
+  /// The painted part of paywallWhyCuriousTitle, exactly as it stands there.
   ///
   /// In en, this message translates to:
-  /// **'curiosity,'**
+  /// **'fool.'**
   String get paywallWhyCuriousMark;
 
-  /// First-run personalization and card back: see lib/state/personal_answers.dart.
+  /// The purchase page's headline for a reader who said they learn to have good stories to tell. The line break is chosen: two short lines.
   ///
   /// In en, this message translates to:
-  /// **'Always have the best story.'**
+  /// **'The best story.\nAnd it’s true.'**
   String get paywallWhyImpressTitle;
 
-  /// The part of paywallWhyImpressTitle painted in the gradient, exactly as written there.
+  /// The painted part of paywallWhyImpressTitle, exactly as it stands there.
   ///
   /// In en, this message translates to:
-  /// **'best story.'**
+  /// **'true.'**
   String get paywallWhyImpressMark;
 
   /// On the streak's moment when the streak reaches the reader's goal. {goal} is the number of days.
@@ -11499,7 +11487,7 @@ abstract class AppLocalizations {
   /// **'Less {subject}'**
   String lessOfSubject(String subject);
 
-  /// Heading of the screen before the system notification prompt, after the first day's five cards.
+  /// The reminder sheet's title: the day's five, at the hour picked. Never one card a day: there are five.
   ///
   /// In en, this message translates to:
   /// **'Your five, right on time'**
@@ -12438,7 +12426,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallRemindNote
   ///
   /// In en, this message translates to:
-  /// **'We\'ll remind you 2 days before your trial ends'**
+  /// **'We’ll remind you 2 days before your trial ends'**
   String get paywallRemindNote;
 
   /// Paywall: paywallGetTitle
@@ -12446,48 +12434,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What you get'**
   String get paywallGetTitle;
-
-  /// Paywall: paywallCostTitle
-  ///
-  /// In en, this message translates to:
-  /// **'What it costs'**
-  String get paywallCostTitle;
-
-  /// Paywall: paywallCostPerDay
-  ///
-  /// In en, this message translates to:
-  /// **'{price} a day'**
-  String paywallCostPerDay(String price);
-
-  /// Paywall: paywallCostPlusNote
-  ///
-  /// In en, this message translates to:
-  /// **'Five new cards every day, all year'**
-  String get paywallCostPlusNote;
-
-  /// Paywall: paywallCostCoffee
-  ///
-  /// In en, this message translates to:
-  /// **'A coffee'**
-  String get paywallCostCoffee;
-
-  /// Paywall: paywallCostCoffeeNote
-  ///
-  /// In en, this message translates to:
-  /// **'Gone in ten minutes'**
-  String get paywallCostCoffeeNote;
-
-  /// Paywall: paywallCostBook
-  ///
-  /// In en, this message translates to:
-  /// **'A book'**
-  String get paywallCostBook;
-
-  /// Paywall: paywallCostBookNote
-  ///
-  /// In en, this message translates to:
-  /// **'One subject, read once'**
-  String get paywallCostBookNote;
 
   /// Paywall: paywallFaqTitle
   ///
@@ -12501,10 +12447,10 @@ abstract class AppLocalizations {
   /// **'What does Astute+ include?'**
   String get paywallFaqIncludeQ;
 
-  /// Paywall: paywallFaqIncludeA
+  /// The answer to paywallFaqIncludeQ. Everything Astute+ gives, in short sentences. The cards themselves are in English for now, whatever the app's language.
   ///
   /// In en, this message translates to:
-  /// **'Everything listed above: five cards of your own every day, every course and book whole, your recent days to open again, and your progress week by week.'**
+  /// **'All five cards chosen for you. An AI assistant that explains any card, then tests you. Every course. The books in 15 minutes each, to read or listen to. A weekly note on where you slip.'**
   String get paywallFaqIncludeA;
 
   /// Paywall: paywallFaqRefundQ
@@ -12513,10 +12459,10 @@ abstract class AppLocalizations {
   /// **'Can I get a refund?'**
   String get paywallFaqRefundQ;
 
-  /// Paywall: paywallFaqRefundA
+  /// The answer to paywallFaqRefundQ. Apple alone decides on an iPhone; on Android Google does, and we can refund too.
   ///
   /// In en, this message translates to:
-  /// **'Payments go through the App Store or Google Play, so refunds do too: ask Apple or Google, who decide under their own policies. We can\'t refund a purchase ourselves.'**
+  /// **'On iPhone, ask Apple: it decides. On Android, ask Google, or write to us.'**
   String get paywallFaqRefundA;
 
   /// Paywall: paywallFaqForgetQ
@@ -12528,7 +12474,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallFaqForgetA
   ///
   /// In en, this message translates to:
-  /// **'If your phone lets Astute send notifications, we remind you two days before a free trial ends. If you\'re charged anyway, you can still ask Apple or Google for a refund.'**
+  /// **'If your phone lets Astute send notifications, we remind you two days before a free trial ends. If you’re charged anyway, you can still ask Apple or Google for a refund.'**
   String get paywallFaqForgetA;
 
   /// Paywall: paywallFaqCancelQ
@@ -12540,7 +12486,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallFaqCancelA
   ///
   /// In en, this message translates to:
-  /// **'Any time, in your store\'s subscriptions: on iPhone in Settings, under your name, then Subscriptions; on Android in the Play Store, under Payments & subscriptions. Or from Manage subscription in your Profile.'**
+  /// **'Any time, in your store’s subscriptions: on iPhone in Settings, under your name, then Subscriptions; on Android in the Play Store, under Payments & subscriptions. Or from Manage subscription in your Profile.'**
   String get paywallFaqCancelA;
 
   /// Paywall: paywallFaqBeginnerQ
@@ -12564,7 +12510,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallFaqMissA
   ///
   /// In en, this message translates to:
-  /// **'Nothing is lost. The days you read stay there to open again, and tomorrow\'s cards are waiting. There\'s nothing to catch up on.'**
+  /// **'Nothing is lost. The days you read stay there to open again, and tomorrow’s cards are waiting. There’s nothing to catch up on.'**
   String get paywallFaqMissA;
 
   /// No description provided for @paywallReviewsTitle.
@@ -12624,7 +12570,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTlStartLine.
   ///
   /// In en, this message translates to:
-  /// **'Your plan starts. Cancel before and pay nothing'**
+  /// **'Your plan starts, unless you cancelled at least 24 hours before'**
   String get paywallTlStartLine;
 
   /// Paywall headline: the reader is sharper by a month eight weeks from today. month is the month's name, painted.
@@ -12651,28 +12597,16 @@ abstract class AppLocalizations {
   /// **'Finish your path by {date}'**
   String paywallFinishBy(String date);
 
-  /// Paywall yearly plan row, under its name: the free trial's length.
-  ///
-  /// In en, this message translates to:
-  /// **'{days}-day free trial'**
-  String paywallYearTrial(int days);
-
-  /// Paywall yearly plan row without a trial.
-  ///
-  /// In en, this message translates to:
-  /// **'billed once a year'**
-  String get paywallBilledYearly;
-
   /// Paywall monthly plan row, under its name.
   ///
   /// In en, this message translates to:
   /// **'billed every month'**
   String get paywallBilledMonthly;
 
-  /// Over the paywall button: cancel before the trial's last day.
+  /// Beside a tick, over the button, during a free trial: {date} is the day the plan starts; Apple asks for the cancellation at least 24 hours before it.
   ///
   /// In en, this message translates to:
-  /// **'Cancel before {date} and pay nothing'**
+  /// **'Cancel 24 hours before {date}, pay nothing'**
   String paywallCancelBefore(String date);
 
   /// Paywall button with a free trial; price is zero in the store's currency.
@@ -12714,7 +12648,7 @@ abstract class AppLocalizations {
   /// Paywall comparison row: the free book of the week, on both plans.
   ///
   /// In en, this message translates to:
-  /// **'This week\'s book'**
+  /// **'This week’s book'**
   String get paywallCompareWeekly;
 
   /// Reader's Library (Profile and Explore books): libraryTitle
@@ -14019,10 +13953,10 @@ abstract class AppLocalizations {
   /// **'Unlock every course'**
   String get goalUnlock;
 
-  /// Under goalUnlock
+  /// Under the button that opens a course, on the free plan: the first one the reader begins is theirs whole.
   ///
   /// In en, this message translates to:
-  /// **'Your first course is free.'**
+  /// **'The first course you start is free, all of it.'**
   String get goalFreeLine;
 
   /// Right answers out of asked
@@ -14168,6 +14102,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Written by AI from this story. It can be wrong.'**
   String get newsAskNote;
+
+  /// At the foot of a lesson, under the picture of the one after it: where that one is in the course.
+  ///
+  /// In en, this message translates to:
+  /// **'Next · Lesson {n} of {total}'**
+  String lessonUpNext(int n, int total);
+
+  /// The end of the first day, in the streak's orange beside the flame: the day in a row this is, of the days the reader set out to do. The words after it say 'days in a row' (profileInARowLabel). A fraction where the language would bend the noun after 'of'.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {goal}'**
+  String firstDayOfGoal(String n, String goal);
+
+  /// The question asked the first time something of the reader's own would go to Claude, Anthropic's AI: words they wrote to the assistant, or their week's numbers for the week's note. Answered yes or no.
+  ///
+  /// In en, this message translates to:
+  /// **'OK to send it to Claude?'**
+  String get aiWordsTitle;
+
+  /// Under aiWordsTitle: who reads it, that the name never goes, what else the yes covers, and where the answer is changed (Profile, tabProfile's word).
+  ///
+  /// In en, this message translates to:
+  /// **'What you write goes to Claude, Anthropic’s AI, without your name. For the weekly note, your week’s numbers do too. Change your mind any time, in Profile.'**
+  String get aiWordsBody;
+
+  /// The yes to aiWordsTitle. The no is consentNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, send it'**
+  String get aiWordsYes;
+
+  /// Profile, About: the switch that keeps the answer to aiWordsTitle. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions to AI'**
+  String get aiWordsRow;
+
+  /// Under aiWordsRow, in Profile: what goes, to whom, and that the name never does.
+  ///
+  /// In en, this message translates to:
+  /// **'What you write to the assistant, and your week’s numbers for the weekly note, go to Claude, Anthropic’s AI. Never your name.'**
+  String get aiWordsRowLine;
+
+  /// Astute+: the day's five cards and the books read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen instead of reading'**
+  String get perkListenTitle;
+
+  /// Under perkListenTitle. The voice reads in English, and goes on with the phone's screen locked.
+  ///
+  /// In en, this message translates to:
+  /// **'The day’s five and the books, read aloud in English, even with the screen locked.'**
+  String get perkListenLine;
+
+  /// Under paywallFiveTitle, for a reader who reached for the card after the fifth: {n} is how many of the day's five are chosen for them on the free plan (two), and with Astute+ all five are.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, {n} of the 5 are chosen for you. With Astute+, all 5.'**
+  String paywallFiveDiff(int n);
+
+  /// Paywall headline for a reader who tapped to hear a card: all five of the day read aloud. The line break stands where the headline turns; keep it, and keep each half short.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to all five,\nevery day.'**
+  String get paywallListenTitle;
+
+  /// The painted part of paywallListenTitle, exactly as it stands there.
+  ///
+  /// In en, this message translates to:
+  /// **'all five,'**
+  String get paywallListenMark;
+
+  /// Under paywallListenTitle: the first card of the day is read aloud free, all five and the books with Astute+.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, the first of the day. With Astute+, all five, and the books.'**
+  String get paywallListenLine;
+
+  /// Paywall headline for a reader who tapped an answer by the assistant. The line break stands where the headline turns; keep it, and keep each half short.
+  ///
+  /// In en, this message translates to:
+  /// **'Have any card\nexplained.'**
+  String get paywallAskTitle;
+
+  /// The painted part of paywallAskTitle, exactly as it stands there.
+  ///
+  /// In en, this message translates to:
+  /// **'explained.'**
+  String get paywallAskMark;
+
+  /// Under paywallAskTitle: it is an AI, and the ways it answers (put simply, both sides, the reader's own question).
+  ///
+  /// In en, this message translates to:
+  /// **'An AI answers: put simply, from both sides, or your own question.'**
+  String get paywallAskLine;
+
+  /// Paywall headline for a reader who came from a book. The line break stands where the headline turns; keep it, and keep each half short.
+  ///
+  /// In en, this message translates to:
+  /// **'Every book,\nin 15 minutes.'**
+  String get paywallBooksTitle;
+
+  /// The painted part of paywallBooksTitle, exactly as it stands there.
+  ///
+  /// In en, this message translates to:
+  /// **'15 minutes.'**
+  String get paywallBooksMark;
+
+  /// Under paywallBooksTitle: one book a week is free, all of them with Astute+.
+  ///
+  /// In en, this message translates to:
+  /// **'Free, this week’s book. With Astute+, all of them, to read or listen to.'**
+  String get paywallBooksLine;
+
+  /// The smallest link at the foot of the paywall, beside Terms and Privacy: brings back a purchase already made. One word where the language allows.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreShort;
+
+  /// The smallest link at the foot of the paywall: the terms of use. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get termsShort;
+
+  /// The smallest link at the foot of the paywall: the privacy policy. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyShort;
 }
 
 class _AppLocalizationsDelegate

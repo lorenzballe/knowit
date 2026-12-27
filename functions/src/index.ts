@@ -40,10 +40,11 @@
 //   words. The first card of a day for everyone, the rest for Astute+.
 // - `listenAhead` (twice a day, 03:35 and 18:35 UTC): the next days' cards
 //   of the readers who listen, made before they ask, so playing is instant.
-// - `countStep` (HTTPS POST): one of the first run's five steps — a first
-//   open, the welcome left for the first run's question, the first run
-//   finished, a first day finished, a return the next day — added to that
-//   day's total (steps.ts). Sent with nothing that says
+// - `countStep` (HTTPS POST): one of the first run's steps — a first
+//   open, the welcome left for the first run's questions, each page of
+//   those come up, the first run finished, a first card turned over, a
+//   first day finished, a return the next day — added to that day's total
+//   (steps.ts). Sent with nothing that says
 //   who, not even the account, and kept as a number per step per day.
 // - `voiceClip` (callable): a story of the news, a desk's stories, the
 //   week's briefing or a lesson of a course read aloud (Google Cloud
@@ -557,7 +558,7 @@ export const playDaily = onCall({ enforceAppCheck: false, maxInstances: 10 }, as
 // adding to the totals from a visitor's browser. Nobody signs in to send it,
 // so one connection is held to so many steps an hour, counted in the
 // instance's memory under a hash of its address with a salt that never
-// leaves it (address.ts): a phone sends five steps in its life, and a script
+// leaves it (address.ts): a phone sends a dozen steps in its life, and a script
 // sending thousands is stopped without anything being written down.
 const stepSalts = memorySalts();
 const stepWindow = new Window(STEPS_PER_ADDRESS_HOUR);

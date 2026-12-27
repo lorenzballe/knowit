@@ -1,4 +1,4 @@
-// The first run's five steps, counted on our own server with nothing that
+// The first run's steps, counted on our own server with nothing that
 // says whose (lib/measure/first_steps.dart, functions/src/steps.ts): each
 // once per phone, only on a phone new to the app, only from a phone the
 // stores installed, and sent as the step and the day and nothing else.
@@ -11,10 +11,14 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/analytics.dart';
-import 'package:astuto/data/daily.dart' show resetCalendar;
+import 'package:astuto/data/daily.dart' show dealDay, resetCalendar;
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/legal.dart';
+import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/measure/card_read.dart';
 import 'package:astuto/measure/first_steps.dart';
+import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote_screens.dart';
 import 'package:astuto/state/app_state.dart';
 
 Future<AppState> _launch(DateTime Function() clock) async {
@@ -62,7 +66,7 @@ void main() {
 
   List<String> sent() => [for (final (s, d) in sink.sent) '${s.wire} $d'];
 
-  test('a new phone counts its five steps, each once, on the day each was '
+  test('a new phone counts its steps, each once, on the day each was '
       'taken', () async {
     DateTime now = DateTime(2026, 11, 28, 9);
     SharedPreferences.setMockInitialValues({});
@@ -79,13 +83,32 @@ void main() {
     // lands on the same question — is one step.
     await app.passedIntro();
     await app.passedIntro();
+    // The pages of the questions as they come up, one gone back to counted
+    // once, and a name that is no page not at all.
+    for (final String page in const [
+      'why',
+      'when',
+      'why',
+      'when',
+      'goal',
+      'loves',
+      'mirror',
+    ]) {
+      await app.sawFirstRunPage(page);
+    }
     await app.setLoved(const ['space', 'history', 'science']);
     await app.completeOnboarding();
+    // Seen again later, from the developer tools: not a page of a first run.
+    await app.sawFirstRunPage('skills');
     await _finish(app);
     await _land();
     expect(sent(), [
       'first_open 2026-11-28',
       'intro_done 2026-11-28',
+      'page_why 2026-11-28',
+      'page_when 2026-11-28',
+      'page_goal 2026-11-28',
+      'page_loves 2026-11-28',
       'first_run_done 2026-11-28',
       'first_day_done 2026-11-28',
     ]);
@@ -100,6 +123,10 @@ void main() {
     expect(sent(), [
       'first_open 2026-11-28',
       'intro_done 2026-11-28',
+      'page_why 2026-11-28',
+      'page_when 2026-11-28',
+      'page_goal 2026-11-28',
+      'page_loves 2026-11-28',
       'first_run_done 2026-11-28',
       'first_day_done 2026-11-28',
       'next_day 2026-11-29',
@@ -110,7 +137,35 @@ void main() {
     now = DateTime(2026, 11, 30, 8);
     await _launch(() => now);
     await _land();
-    expect(sink.sent, hasLength(5));
+    expect(sink.sent, hasLength(9));
+  });
+
+  test('the first card turned over is counted once, and not on a phone that '
+      'had the app before', () async {
+    final String day = dateKey(DateTime.now());
+    SharedPreferences.setMockInitialValues({});
+    await _launch(DateTime.now);
+    await _land();
+    final Pill card = dealDay(date: DateTime.now()).cards.first;
+    CardRead(card)
+      ..turned(toBack: true)
+      ..turned(toBack: false)
+      ..turned(toBack: true);
+    CardRead(card).turned(toBack: true);
+    await _land();
+    expect(sent(), ['first_open $day', 'card_turned $day']);
+
+    SharedPreferences.setMockInitialValues({
+      'knowit.onboarded': true,
+      'knowit.installedOn': '2026-11-20',
+    });
+    sink.sent.clear();
+    FirstSteps.instance = FirstSteps()..sink = sink;
+    await _launch(DateTime.now);
+    await _land();
+    CardRead(card).turned(toBack: true);
+    await _land();
+    expect(sink.sent, isEmpty);
   });
 
   test('a return two days after the first open is not the next day', () async {
@@ -273,17 +328,32 @@ void main() {
     expect(await offline.send(FirstStep.firstOpen, '2026-11-28'), isFalse);
   });
 
-  test('the names are the server\'s five, and the privacy policy\'s', () {
+  test('the names are the server\'s, and the privacy policy\'s', () {
     final List<String> wire = [for (final s in FirstStep.values) s.wire];
     expect(wire, [
       'first_open',
       'intro_done',
+      'page_why',
+      'page_time',
+      'page_when',
+      'page_goal',
+      'page_loves',
+      'page_skips',
+      'page_skills',
       'first_run_done',
+      'card_turned',
       'first_day_done',
       'next_day',
     ]);
-    // The server's allow-list, read off its source: the same five, in the
-    // same order.
+    // A page for every question the server can order, and no other.
+    for (final String page in [
+      ...OnboardingRemote.pages,
+      ...OnboardingRemote.steps.skip(1),
+    ]) {
+      expect(FirstStep.ofPage(page)?.wire, 'page_$page');
+    }
+    // The server's allow-list, read off its source: the same, in the same
+    // order.
     final String server = File('functions/src/steps.ts').readAsStringSync();
     final RegExpMatch? list = RegExp(r'export const STEPS = \[([^\]]*)\]')
         .firstMatch(server);
@@ -292,15 +362,19 @@ void main() {
       RegExp(r"'([a-z_]+)'").allMatches(list!.group(1)!).map((m) => m[1]),
       wire,
     );
-    // And the policy names five, the welcome among them, sent as the step
-    // and the date alone.
-    expect(kFirstStepsPolicy['en'], contains('counts five steps'));
+    // And the policy names them, the welcome and the pages among them, sent
+    // as the step and the date alone.
     expect(kFirstStepsPolicy['en'], contains('going past the welcome screen'));
+    expect(
+      kFirstStepsPolicy['en'],
+      contains('each page of the first questions as it comes up'),
+    );
+    expect(kFirstStepsPolicy['en'], contains('turning over a first card'));
     expect(
       kFirstStepsPolicy['en'],
       contains('the name of the step and the date, and nothing else'),
     );
-    expect(kFirstStepsPolicy['it'], contains('conta cinque passi'));
+    expect(kFirstStepsPolicy['it'], contains('girare una prima carta'));
     expect(
       kFirstStepsPolicy['it'],
       contains('superare la schermata di benvenuto'),

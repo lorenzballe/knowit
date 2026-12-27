@@ -23,6 +23,7 @@ import '../courses/course_progress.dart';
 import '../courses/courses.dart';
 import '../courses/courses_screen.dart' show openCourse;
 import '../courses/course_box.dart' show CourseBox, SubjectObject;
+import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/books.dart';
 import '../data/genre_names.dart';
 import '../data/genres.dart' show Genre, genreById;
@@ -774,7 +775,12 @@ class _SkillScreenState extends State<SkillScreen> {
         if (o is Course)
           _Deeper(
             key: ValueKey('skill-course-${o.id}'),
-            cover: _courseCover(o.title, o.color, o.id, o.subject.name),
+            cover: _courseCover(
+              o.title,
+              o.color,
+              o.id,
+              CourseObject(course: o),
+            ),
             line: l.learnCourseDuration(o.lessons.length, o.minutes),
             onTap: () => openCourse(context, o),
           )
@@ -785,7 +791,10 @@ class _SkillScreenState extends State<SkillScreen> {
               l.themeOf(o.genre),
               kTopics[o.topicKey]!.color,
               courseSeed(o),
-              kTopics[o.topicKey]!.name,
+              SubjectObject(
+                subject: kTopics[o.topicKey]!.name,
+                ink: Colors.white,
+              ),
             ),
             line: l.learnMiniDuration,
             onTap: () => CardPathScreen.open(context, app, o, from: 'skill'),
@@ -823,7 +832,7 @@ class _SkillScreenState extends State<SkillScreen> {
   }
 
   /// A course as it is everywhere: its book (lib/courses/course_box.dart).
-  Widget _courseCover(String title, Color color, String seed, String subject) =>
+  Widget _courseCover(String title, Color color, String seed, Widget object) =>
       SizedBox(
         width: _Deeper.width,
         height: _Deeper.width * 1.38,
@@ -832,7 +841,7 @@ class _SkillScreenState extends State<SkillScreen> {
           color: color,
           seed: seed,
           shape: 1,
-          object: SubjectObject(subject: subject, ink: Colors.white),
+          object: object,
           onTap: () {},
         ),
       );

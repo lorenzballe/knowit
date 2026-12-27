@@ -294,8 +294,9 @@ void main() {
 
   group('on the first day', () {
     testWidgets('the five are read and the day celebrated: the question is '
-        'offered there, and if passed over, comes once the card after them '
-        'is thrown', (tester) async {
+        'offered there, and if passed over, not put again that evening', (
+      tester,
+    ) async {
       SharedPreferences.setMockInitialValues(_installed());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
@@ -314,16 +315,13 @@ void main() {
       expect(_appOf(tester).dayClosed, isTrue);
       expect(find.byType(PillCardStack), findsNothing);
       await _wait(tester, seconds: 6);
-      // Passed over there, the question comes on its own; the system is
-      // still not asked until the reader says "Turn on".
-      expect(_sheet, findsOneWidget);
-      expect(find.text('Your five, right on time'), findsOneWidget);
+      // Passed over there: the evening has asked its two things, the
+      // reminder and the card after the fifth. The sheet is still due, and
+      // comes with the next finished day.
+      expect(_sheet, findsNothing);
       expect(asker.asked, 0);
       expect(_appOf(tester).shouldOfferAccount, isFalse);
-      await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
-      await _settle(tester);
-      expect(_appOf(tester).shouldAskForPush, isFalse);
-      expect(asker.asked, 0);
+      expect(_appOf(tester).shouldAskForPush, isTrue);
     });
   });
 
@@ -429,7 +427,7 @@ void main() {
 
       // The notification at the head of the sheet comes at the time the
       // reminder is already set to; it can be moved in Profile.
-      expect(_previewTime(tester), '8:30 AM');
+      expect(_previewTime(tester), '8:00 AM');
 
       await tester.tap(find.byKey(const ValueKey('reminder-yes')));
       await _settle(tester);
@@ -437,11 +435,11 @@ void main() {
       expect(_sheet, findsNothing);
       expect(asker.asked, 1);
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('knowit.notifyHour'), '08:30');
+      expect(prefs.getString('knowit.notifyHour'), '08:00');
       expect(prefs.getBool('knowit.pushAsked'), isTrue);
       expect(prefs.getStringList('knowit.pushTokens'), ['token-a']);
       expect(said.of('push preprompt answered'), [
-        {'choice': '08:30'},
+        {'choice': '08:00'},
       ]);
       expect(said.of('push permission asked'), hasLength(1));
       expect(said.of('push permission answered'), [
@@ -514,11 +512,11 @@ void main() {
   group('the time it starts on', () {
     test('just before the reader would open the app anyway', () {
       for (final (String reads, String at) in [
-        ('19:40', '19:00'),
-        ('18:50', '19:00'),
-        ('20:00', '19:00'),
-        ('08:20', '08:30'),
-        ('08:45', '08:30'),
+        ('21:10', '20:30'),
+        ('20:20', '20:30'),
+        ('21:30', '20:30'),
+        ('07:50', '08:00'),
+        ('08:45', '08:00'),
         ('08:00', '08:00'),
         ('07:10', '07:00'),
         ('12:40', '12:30'),
@@ -625,16 +623,16 @@ void main() {
       final AppState app = _bare(
         prefs: {
           'knowit.readStarts':
-              '{"${_key(_daysFromToday(-1))}":1170,"${_key(DateTime.now())}":1185}',
+              '{"${_key(_daysFromToday(-1))}":1260,"${_key(DateTime.now())}":1275}',
         },
       ).app;
       await app.init();
       await open(tester, app);
-      expect(chosen(tester, 'reminder-at-19:00'), isTrue);
-      expect(chosen(tester, 'reminder-at-08:30'), isFalse);
+      expect(chosen(tester, 'reminder-at-20:30'), isTrue);
+      expect(chosen(tester, 'reminder-at-08:00'), isFalse);
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('reminder-at-19:00')),
+          of: find.byKey(const ValueKey('reminder-at-20:30')),
           matching: find.text('When you usually read'),
         ),
         findsOneWidget,
@@ -711,7 +709,7 @@ void main() {
       final t = _bare(prefs: {'knowit.pushAsked': true});
       await t.app.init();
       await open(tester, t.app);
-      expect(find.text('Every day at 8:30 AM'), findsOneWidget);
+      expect(find.text('Every day at 8:00 AM'), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('nudge-time')));
       await _settle(tester);
@@ -1142,7 +1140,7 @@ void main() {
       );
       // No card read yet, so nothing to go by: the default time.
       expect(said.of('push preprompt shown'), [
-        {'reason': 'trial', 'starts_on': '08:30', 'from_habit': false},
+        {'reason': 'trial', 'starts_on': '08:00', 'from_habit': false},
       ]);
 
       await tester.tap(find.byKey(const ValueKey('reminder-yes')));
@@ -1380,7 +1378,7 @@ void main() {
       final AppState app = _bare(
         prefs: {
           'knowit.readStarts':
-              '{"${_key(_daysFromToday(-1))}":1170,"${_key(DateTime.now())}":1185}',
+              '{"${_key(_daysFromToday(-1))}":1260,"${_key(DateTime.now())}":1275}',
         },
       ).app;
       await app.init();
@@ -1399,9 +1397,9 @@ void main() {
           .text;
 
       // Started on the evening the reader reads at: the notification is
-      // the nudge, at 7 PM, with the question it will carry.
-      expect(_previewTime(tester), '7:00 PM');
-      expect(every(), 'EVERY DAY AT 7:00 PM');
+      // the nudge, at half past eight, with the question it will carry.
+      expect(_previewTime(tester), '8:30 PM');
+      expect(every(), 'EVERY DAY AT 8:30 PM');
       expect(preview().moment, ReminderMoment.evening);
       expect(
         find.descendant(
@@ -1410,17 +1408,17 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(question(), app.leadOn(app.firstNudgeAt('19:00')).question);
+      expect(question(), app.leadOn(app.firstNudgeAt('20:30')).question);
       expect(find.text('Astute'), findsOneWidget);
 
-      // The morning picked: at once, the notification comes at 8:30 on
+      // The morning picked: at once, the notification comes at eight on
       // the morning's ground.
-      await tester.tap(find.byKey(const ValueKey('reminder-at-08:30')));
+      await tester.tap(find.byKey(const ValueKey('reminder-at-08:00')));
       await tester.pump();
-      expect(_previewTime(tester), '8:30 AM');
-      expect(every(), 'EVERY DAY AT 8:30 AM');
+      expect(_previewTime(tester), '8:00 AM');
+      expect(every(), 'EVERY DAY AT 8:00 AM');
       expect(preview().moment, ReminderMoment.morning);
-      expect(question(), app.leadOn(app.firstNudgeAt('08:30')).question);
+      expect(question(), app.leadOn(app.firstNudgeAt('08:00')).question);
       await _settle(tester);
 
       // Lunchtime, and back to the evening.
@@ -1428,9 +1426,9 @@ void main() {
       await tester.pump();
       expect(_previewTime(tester), '12:30 PM');
       expect(preview().moment, ReminderMoment.lunch);
-      await tester.tap(find.byKey(const ValueKey('reminder-at-19:00')));
+      await tester.tap(find.byKey(const ValueKey('reminder-at-20:30')));
       await tester.pump();
-      expect(_previewTime(tester), '7:00 PM');
+      expect(_previewTime(tester), '8:30 PM');
       expect(preview().moment, ReminderMoment.evening);
 
       // A time of the reader's own, picked on the phone's clock.
@@ -1464,12 +1462,12 @@ void main() {
         await _show(tester, app);
         // The icon a rounded square, as on an iPhone.
         expect(circles(), findsNothing);
-        expect(_previewTime(tester), '8:30 AM');
+        expect(_previewTime(tester), '8:00 AM');
         debugDefaultTargetPlatformOverride = TargetPlatform.android;
         await _show(tester, app);
         // Cut to a circle, as Android does.
         expect(circles(), findsOneWidget);
-        expect(_previewTime(tester), '8:30 AM');
+        expect(_previewTime(tester), '8:00 AM');
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
@@ -1520,9 +1518,9 @@ void main() {
       final AppState app = _bare(prefs: {'knowit.notifyHour': '07:15'}).app;
       await app.init();
       const Map<String, ReminderMoment> tiles = {
-        'reminder-at-08:30': ReminderMoment.morning,
+        'reminder-at-08:00': ReminderMoment.morning,
         'reminder-at-12:30': ReminderMoment.lunch,
-        'reminder-at-19:00': ReminderMoment.evening,
+        'reminder-at-20:30': ReminderMoment.evening,
         'reminder-at-own': ReminderMoment.other,
       };
       for (final bool paper in [false, true]) {
@@ -1533,9 +1531,9 @@ void main() {
         // first, as it is the time set.
         for (final String pick in [
           'reminder-at-own',
-          'reminder-at-08:30',
+          'reminder-at-08:00',
           'reminder-at-12:30',
-          'reminder-at-19:00',
+          'reminder-at-20:30',
         ]) {
           if (pick != 'reminder-at-own') {
             await tester.tap(find.byKey(ValueKey(pick)));
@@ -1630,24 +1628,24 @@ void main() {
       await _show(tester, app);
       // Side by side: the morning beside lunchtime, the evening beside
       // the reader's own, the two rows one over the other.
-      expect(at('reminder-at-08:30').top, at('reminder-at-12:30').top);
+      expect(at('reminder-at-08:00').top, at('reminder-at-12:30').top);
       expect(
-        at('reminder-at-08:30').right,
+        at('reminder-at-08:00').right,
         lessThan(at('reminder-at-12:30').left),
       );
-      expect(at('reminder-at-19:00').top, at('reminder-at-own').top);
+      expect(at('reminder-at-20:30').top, at('reminder-at-own').top);
       expect(
-        at('reminder-at-19:00').top,
-        greaterThan(at('reminder-at-08:30').bottom),
+        at('reminder-at-20:30').top,
+        greaterThan(at('reminder-at-08:00').bottom),
       );
       // A phone too narrow for two at the text asked for: one under
       // another, each across the sheet.
       await _show(tester, app, size: const Size(250, 1400), text: 2);
       final List<Rect> four = [
         for (final String key in [
-          'reminder-at-08:30',
+          'reminder-at-08:00',
           'reminder-at-12:30',
-          'reminder-at-19:00',
+          'reminder-at-20:30',
           'reminder-at-own',
         ])
           at(key),
@@ -1671,7 +1669,7 @@ void main() {
     final AppState habit = _bare(
       prefs: {
         'knowit.readStarts':
-            '{"${_key(_daysFromToday(-1))}":1170,"${_key(DateTime.now())}":1185}',
+            '{"${_key(_daysFromToday(-1))}":1260,"${_key(DateTime.now())}":1275}',
       },
     ).app;
     await habit.init();

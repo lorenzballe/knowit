@@ -177,7 +177,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('profile-skills-critical')));
     await tester.pump(const Duration(seconds: 2));
     expect(app.skills, ['critical']);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     expect(on, 2);
     expect(tester.takeException(), isNull);
   });

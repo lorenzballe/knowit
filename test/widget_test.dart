@@ -467,11 +467,11 @@ void main() {
     expect(find.text('Five cards a day'), findsOneWidget);
     expect(
       find.text(
-        'Twenty subjects. Each card asks you a question, and many are drawn.',
+        'Answer, say how sure you are, find out if you were right.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Start reading'), findsOneWidget);
+    expect(find.text('Start'), findsOneWidget);
     // Nothing asked before a single card: not an account, not usage data.
     expect(find.byKey(const ValueKey('consent-yes')), findsNothing);
     expect(find.text('Skip'), findsNothing);
@@ -484,7 +484,7 @@ void main() {
     await _settle(tester);
 
     // The one button there is: no account, nothing asked, nothing to fail.
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -1444,11 +1444,13 @@ void main() {
       expect(data['question'], next.question);
       expect(data['streak'], 7);
       expect(data['done'], isFalse);
-      // The reminder still quotes the first question of the reader's own
-      // day; the widget shows the card the deck does.
+      // The reminder quotes the card the morning opens on, the one the
+      // widget shows then.
       final Pill lead = app.leadOn(DateTime.now());
-      expect(lead.asksSomething, isTrue);
-      expect(app.ownIdsToday, contains(lead.id));
+      expect(
+        lead.id,
+        app.todaysDeck.firstWhere((p) => !p.isAboutAPlace).id,
+      );
 
       // The card's own colour and ink, so the widget draws it the way the
       // app does — as "#RRGGBB", which is all Swift and Kotlin need to read.
@@ -2375,7 +2377,7 @@ void main() {
 
     // One: the welcome, with its one button and no Skip beside it.
     expect(find.text('Skip'), findsNothing);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2410,7 +2412,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': false});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2460,7 +2462,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': false});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2623,12 +2625,12 @@ void main() {
     await _openProfile(tester);
     // The time as the phone writes one, as the reminder sheet does.
     await tester.scrollUntilVisible(
-      find.text('Every day at 8:30 AM'),
+      find.text('Every day at 8:00 AM'),
       200,
       scrollable: _profileList,
     );
     await _settle(tester);
-    expect(find.text('Every day at 8:30 AM'), findsOneWidget);
+    expect(find.text('Every day at 8:00 AM'), findsOneWidget);
 
     // Named rather than found by type: the settings carry a second switch of
     // the same kind — the one over anonymous usage — and "the only switch on
@@ -5773,7 +5775,7 @@ void main() {
       await _settle(tester);
 
       // The intro, not the tab shell.
-      expect(find.text('Start reading'), findsOneWidget);
+      expect(find.text('Start'), findsOneWidget);
       expect(find.byKey(const ValueKey('tab-Today')), findsNothing);
 
       final prefs = await SharedPreferences.getInstance();
@@ -5863,7 +5865,7 @@ void main() {
 
     const List<String> titles = [
       'Five cards a day',
-      'Twenty topics',
+      'Twenty subjects',
       'Say how sure you are',
       'Every card names its source',
       'Two minutes a day',
@@ -5892,7 +5894,7 @@ void main() {
 
       // And the buttons are still on screen with the home indicator taking
       // its share of the bottom.
-      final apple = tester.getRect(find.text('Start reading'));
+      final apple = tester.getRect(find.text('Start'));
       expect(apple.bottom, lessThanOrEqualTo(screen.height - insets.bottom));
     });
 
@@ -5972,10 +5974,10 @@ void main() {
       const copy = [
         (
           'Five cards a day',
-          'Twenty subjects. Each card asks you a question, and many are drawn.',
+          'Answer, say how sure you are, find out if you were right.',
         ),
         (
-          'Twenty topics',
+          'Twenty subjects',
           'Turn a topic down to see less of it, or off for good.',
         ),
         (
@@ -5984,7 +5986,7 @@ void main() {
         ),
         (
           'Every card names its source',
-          'The cards are written with AI, then checked.',
+          'The cards are written with AI. Here is how we check them.',
         ),
         (
           'Two minutes a day',
@@ -6055,7 +6057,7 @@ void main() {
       final Rect apple = tester.getRect(
         find
             .ancestor(
-              of: find.text('Start reading'),
+              of: find.text('Start'),
               matching: find.byType(Container),
             )
             .first,
@@ -6111,7 +6113,7 @@ void main() {
         expect(band.top, greaterThanOrEqualTo(20));
         final Rect title = tester.getRect(find.text('Five cards a day'));
         expect(title.top, greaterThanOrEqualTo(band.bottom));
-        final Rect apple = tester.getRect(find.text('Start reading'));
+        final Rect apple = tester.getRect(find.text('Start'));
         expect(apple.bottom, lessThanOrEqualTo(small.height));
         // The drawing is fitted to the shallower band: the name on its
         // middle line, and the name and the five cards whole inside it.

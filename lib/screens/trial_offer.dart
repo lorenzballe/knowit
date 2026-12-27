@@ -245,24 +245,9 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
     // book whole. Said as the paywall says them, without its "new": to a
     // reader on their first day, all of it is.
     final List<_Feature> perks = [
-      (
-        glyph: _Glyph.five,
-        title: l.perkOwnFiveTitle,
-        sub: l.perkOwnFiveLine,
-        fresh: false,
-      ),
-      (
-        glyph: _Glyph.ask,
-        title: l.perkAskTitle,
-        sub: l.perkAskLine,
-        fresh: false,
-      ),
-      (
-        glyph: _Glyph.books,
-        title: l.perkShelvesTitle,
-        sub: l.perkShelvesLine,
-        fresh: false,
-      ),
+      (glyph: _Glyph.five, title: l.perkOwnFiveTitle, sub: l.perkOwnFiveLine),
+      (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
+      (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
     ];
 
     final Widget body = Padding(
@@ -337,27 +322,12 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
       const _RenewalTerms(key: ValueKey('trial-offer-terms')),
       // What Apple asks for beside a subscription: a way back to what was
       // already paid for, the terms and the privacy policy.
-      Padding(
-        padding: EdgeInsets.only(top: short ? 8 : 12),
-        child: Wrap(
-          alignment: WrapAlignment.center,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            _SmallLink(
-              l.restorePurchases,
-              key: const ValueKey('trial-offer-restore'),
-              onTap: _restore,
-              link: false,
-            ),
-            _SmallLink.dot(context),
-            _SmallLink(
-              l.termsOfUse,
-              onTap: () => openLink(termsUrlFor(defaultTargetPlatform)),
-            ),
-            _SmallLink.dot(context),
-            _SmallLink(l.privacyPolicy, onTap: () => openLink(kPrivacyUrl)),
-          ],
-        ),
+      _FootLinks(
+        short: short,
+        restoreKey: const ValueKey('trial-offer-restore'),
+        onRestore: _restore,
+        onTerms: () => openLink(termsUrlFor(defaultTargetPlatform)),
+        onPrivacy: () => openLink(kPrivacyUrl),
       ),
     ];
 

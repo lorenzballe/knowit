@@ -81,14 +81,14 @@ class VoiceNotice {
 Lesson? nextLessonOf(Course course, Lesson lesson) {
   final List<Lesson> all = course.lessons;
   final int i = all.indexWhere((l) => l.id == lesson.id);
-  return i < 0 || i + 1 >= all.length ? null : all[i + 1];
+  return i < 0 ? null : all.skip(i + 1).where((l) => !l.check).firstOrNull;
 }
 
 /// The lessons still to come after [lesson] in [course].
 List<Lesson> upNextOf(Course course, Lesson lesson) {
   final List<Lesson> all = course.lessons;
   final int i = all.indexWhere((l) => l.id == lesson.id);
-  return i < 0 ? all : all.sublist(i + 1);
+  return [...all.skip(i + 1).where((l) => !l.check)];
 }
 
 /// Where to start a lesson the reader stopped at [saved] in, of [length]:
