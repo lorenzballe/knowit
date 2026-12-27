@@ -387,7 +387,12 @@ void main() {
       expect(find.byType(LovesScreen), findsOneWidget);
       expect(
         [for (final (s, _) in sink.sent) s],
-        [FirstStep.firstOpen, FirstStep.introDone],
+        [
+          FirstStep.firstOpen,
+          FirstStep.introDone,
+          FirstStep.pageWhy,
+          FirstStep.pageLoves,
+        ],
       );
     });
   });

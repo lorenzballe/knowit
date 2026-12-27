@@ -1308,7 +1308,7 @@ requestAnimationFrame) are held until its card is on top.
 **The bridge.** One JSON message at a time each way
 (`docs/cards/kit/astute-bridge.js`, `lib/widgets/web/page_messages.dart`).
 The page says `ready`, `answer`, `flip`, `tap` (a tap the page did not use:
-the card turns over, as a native one does), `done`, `haptic`, `open`,
+nothing turns, a page being the whole card, back and all), `done`, `haptic`, `open`,
 `zones` (where it wants the finger), `pan` (web build only: a drag that is
 not its own) and `error`. The app says `env` (dark, language, less motion,
 sound, touch, platform, size, the corner to leave, the subject, the line and
