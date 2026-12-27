@@ -12,7 +12,7 @@
 | `vendor/` | Copie locali delle librerie, per provare le pagine senza rete |
 | `../../../tool/cards/card_check.cjs` | **Il controllore della grafica** (vedi sotto) |
 
-**Sui telefoni piccoli** (carta alta meno di 500 punti), quando la risposta lascia al disegno meno di 130 punti il kit toglie la domanda, già letta e già risposta (`kit-told` in `astute-card.js`), e il disegno prende il suo posto. La pagina non deve contare sulla domanda ancora visibile alla fine.
+**Sui telefoni piccoli** (carta alta meno di 500 punti), quando la risposta lascia al disegno meno di 130 punti il kit prima avvicina le righe (`kit-tight`) e poi, se non basta, toglie la domanda, già letta e già risposta (`kit-told` in `astute-card.js`), e il disegno prende il suo posto. La pagina non deve contare sulla domanda ancora visibile alla fine.
 
 ## Le librerie
 
@@ -75,7 +75,7 @@ node tool/cards/card_check.cjs <pagina.html> [cartella-screenshot]
 
 - Fotografa ogni carta su **tre telefoni** (piccolo, medio, grande).
 - Se la pagina registra `Kit.play[id]`, la **gioca fino in fondo** e la rifotografa: molti difetti compaiono solo dopo (etichette che si sovrappongono a un grafico appena disegnato).
-- Segnala: colonna che trabocca, elementi fuori dalla carta, **scritte che si sovrappongono** nei disegni, grandi spazi vuoti, errori del codice, e **un disegno rimpicciolito o schiacciato** quando arriva la risposta (fatto per una misura e mostrato a un'altra: va ridisegnato quando il suo spazio cambia).
+- Segnala: colonna che trabocca, elementi fuori dalla carta, **scritte che si sovrappongono** nei disegni, **scritte tagliate dal bordo** del loro disegno, scritte dentro un canvas che si coprono o restano tagliate, grandi spazi vuoti, errori del codice, e **un disegno rimpicciolito o schiacciato** quando arriva la risposta (fatto per una misura e mostrato a un'altra: va ridisegnato quando il suo spazio cambia).
 
 Il controllore **non basta da solo**. Dopo che dice "clear", **si guardano gli screenshot uno per uno**, come li vedrebbe il lettore: allineamenti, scritte storte o troppo piccole, spazi vuoti, cose brutte. Poi passa al critico (vedi `CRITERI.md`).
 

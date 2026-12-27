@@ -17,6 +17,10 @@
 // corner, no text may be set too small to read, the page may not scroll, and nothing may be asked of
 // the network: the kit and its fonts are served from docs/cards/kit, and any other request fails.
 //
+// Words are held to three rules wherever they are drawn, in an svg, on a canvas or on the page: none cut at the
+// edge of what holds it, none on top of another, none covered. A canvas keeps no trace of the words written on it, so
+// a recorder set in the page before its own script lists them (recordWords), emptied each time the canvas is wiped.
+//
 // Its photographs carry the app's corners and the save and share, to be looked at as a reader would.
 // With BARE=1 they are the page alone, as the app's own camera wants them to set inside its frame.
 //
@@ -53,6 +57,33 @@ const source = fs.readFileSync(file, 'utf8');
 
 if (/Kit\.single\(\)/.test(source)) single().catch(e => { console.error(e); process.exit(1); });
 else deck().catch(e => { console.error(e); process.exit(1); });
+
+// Runs in the page before its own script: the words on each canvas as it now stands, with where their ink falls
+// (window.__canvasWords: canvas -> [{t, a, l, r, u, d}] in the canvas's own pixels, a how strongly they are inked).
+function recordWords() {
+  const P = CanvasRenderingContext2D.prototype, rec = window.__canvasWords = new Map();
+  const of = c => { if (!rec.has(c)) rec.set(c, []); return rec.get(c); };
+  for (const side of ['width', 'height']) {
+    const d = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
+    Object.defineProperty(HTMLCanvasElement.prototype, side, {...d, set(v) { rec.set(this, []); d.set.call(this, v); }});
+  }
+  const bounds = (m, x0, y0, x1, y1) => { const X = [], Y = []; for (const [x, y] of [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]) { X.push(m.a * x + m.c * y + m.e); Y.push(m.b * x + m.d * y + m.f); } return {l: Math.min(...X), r: Math.max(...X), u: Math.min(...Y), d: Math.max(...Y)}; };
+  for (const f of ['clearRect', 'fillRect']) {
+    const was = P[f];
+    P[f] = function (x, y, w, h) { const b = bounds(this.getTransform(), x, y, x + w, y + h), c = this.canvas; if (b.l <= 2 && b.u <= 2 && b.r >= c.width - 2 && b.d >= c.height - 2) rec.set(c, []); return was.call(this, x, y, w, h); };
+  }
+  const strength = (ctx, style) => { const m = /rgba\(([^)]+)\)/.exec(typeof style === 'string' ? style : ''); return ctx.globalAlpha * (m ? parseFloat(m[1].split(',')[3]) : 1); };
+  for (const [f, ink] of [['fillText', 'fillStyle'], ['strokeText', 'strokeStyle']]) {
+    const was = P[f];
+    P[f] = function (t, x, y, ...rest) {
+      try {
+        const m = this.measureText(t), list = of(this.canvas); if (list.length > 400) list.shift();
+        list.push({t: String(t).trim(), a: strength(this, this[ink]), ...bounds(this.getTransform(), x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent)});
+      } catch {}
+      return was.call(this, t, x, y, ...rest);
+    };
+  }
+}
 
 // What every check looks for on the card in front: the column, the spills, the overlaps, the bands.
 function inspect() {
@@ -102,6 +133,33 @@ function inspect() {
         if (b.width < 2 && b.height < 2 || !(b.bottom > sb.bottom + 4 || b.top < sb.top - 4 || b.left < sb.left - 4 || b.right > sb.right + 4)) continue;
         const w = words.find(w => { const I = meet(b, w.b); return I.r - I.l > 4 && I.b - I.t > 4 && !(I.t >= sb.top - 4 && I.b <= sb.bottom + 4 && I.l >= sb.left - 4 && I.r <= sb.right + 4) && both(I, g, w.el); });
         if (w) { issues.push(`the drawing spills over the words: "${w.t}"`); break spill; } } }
+    // The words on the canvases as they now stand, once each: an outline and its filling are one word.
+    const drawn = [];
+    for (const [c, list] of window.__canvasWords || []) {
+      if (!inn.contains(c) || !seen(c)) continue; const r = c.getBoundingClientRect(); if (r.width < 20 || r.height < 20) continue;
+      const kx = r.width / c.width, ky = r.height / c.height;
+      for (const w of list) { if (!w.t || w.a < .35) continue; const b = {left: r.left + w.l * kx, right: r.left + w.r * kx, top: r.top + w.u * ky, bottom: r.top + w.d * ky}; b.width = b.right - b.left; b.height = b.bottom - b.top;
+        if (b.height < 4 || drawn.some(o => o.el === c && o.t === w.t && Math.abs(o.b.left - b.left) < 6 && Math.abs(o.b.top - b.top) < 6)) continue; drawn.push({el: c, t: w.t, b}); } }
+    // Words cut at the edge of what holds them: the canvas they are written on, the svg or the box that hides what
+    // passes its edge. Measured on the ink, not on the line's box: a line's box may pass the edge and its letters not.
+    const ruler = document.createElement('canvas').getContext('2d');
+    const inkOf = (el, b) => { const st = getComputedStyle(el), m = el.getScreenCTM && el.getScreenCTM(), fs = parseFloat(st.fontSize) * (m ? Math.hypot(m.a, m.b) : 1), slack = {left: b.left, right: b.right, top: b.top + fs * .22, bottom: b.bottom - fs * .22};
+      if (m && Math.abs(m.b) > .01) return {left: b.left + fs * .2, right: b.right - fs * .2, top: b.top + fs * .2, bottom: b.bottom - fs * .2};
+      ruler.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; const q = ruler.measureText(el.textContent.trim()), cell = q.fontBoundingBoxAscent + q.fontBoundingBoxDescent, k = fs / parseFloat(st.fontSize);
+      if (!cell || Math.abs(b.height - cell * k) > cell * k * .25) return slack;
+      return {left: b.left, right: b.right, top: b.top + (q.fontBoundingBoxAscent - q.actualBoundingBoxAscent) * k, bottom: b.bottom - (q.fontBoundingBoxDescent - q.actualBoundingBoxDescent) * k}; };
+    const frameOf = el => { let f = {left: -1e6, right: 1e6, top: -1e6, bottom: 1e6}; for (let a = el.parentElement; a && a !== inn; a = a.parentElement) { if (a instanceof SVGElement && a.tagName !== 'svg') continue; const st = getComputedStyle(a); if (st.overflowX === 'visible' && st.overflowY === 'visible') continue; const r = a.getBoundingClientRect(); f = {left: Math.max(f.left, r.left), right: Math.min(f.right, r.right), top: Math.max(f.top, r.top), bottom: Math.min(f.bottom, r.bottom)}; } return f; };
+    const cut = (i, f) => { if (i.bottom <= f.top || i.top >= f.bottom || i.right <= f.left || i.left >= f.right) return ''; const h = i.bottom - i.top, by = {top: f.top - i.top, bottom: i.bottom - f.bottom, left: f.left - i.left, right: i.right - f.right};
+      const side = Object.keys(by).find(k => by[k] > (k === 'top' || k === 'bottom' ? Math.max(1.5, h * .15) : 2.5)); return side ? `${Math.round(by[side])}px at the ${side}` : ''; };
+    const cuts = [];
+    for (const w of drawn) { const c = cut(w.b, w.el.getBoundingClientRect()); if (c) cuts.push(`"${w.t.slice(0, 24)}" (${c})`); }
+    for (const m of marks) { if (m.el.closest('[clip-path],[mask]')) continue; const c = cut(inkOf(m.el, m.b), frameOf(m.el)); if (c) cuts.push(`"${m.t}" (${c})`); }
+    for (const w of words) { const c = cut(inkOf(w.el, w.b), frameOf(w.el)); if (c) cuts.push(`"${w.t}" (${c})`); }
+    if (cuts.length) issues.push(`words cut at the edge: ${[...new Set(cuts)].slice(0, 4).join(', ')}`);
+    // Words written on a canvas over one another, or under words set over the canvas.
+    const crossed = (A, B) => { const wv = Math.min(A.right, B.right) - Math.max(A.left, B.left), hv = Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top); return wv > 3 && hv > .3 * Math.min(A.height, B.height) && hv > 2; };
+    ink: for (let a = 0; a < drawn.length; a++) for (let c = a + 1; c < drawn.length; c++) { const A = drawn[a], B = drawn[c]; if (A.t.length < 2 && B.t.length < 2) continue; if (A.el === B.el && crossed(A.b, B.b)) { issues.push(`words on the canvas overlap: "${A.t.slice(0, 24)}" / "${B.t.slice(0, 24)}"`); break ink; } }
+    under: for (const w of drawn) for (const m of [...marks, ...words]) if (crossed(w.b, m.b) && !solid(m.el) && both(meet(w.b, m.b), w.el, m.el)) { issues.push(`words on the canvas under others: "${w.t.slice(0, 24)}" / "${m.t}"`); break under; }
     pe.remove();
   }
   const kids = inn ? [...inn.children].filter(k => !k.classList.contains('gone') && getComputedStyle(k).display !== 'none') : [];
@@ -138,6 +196,7 @@ async function deck() {
     // Fonts come from the system if installed.
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, r => r.abort());
     const errors = []; page.on('pageerror', e => errors.push(e.message));
+    await page.addInitScript(recordWords);
     await page.goto('file://' + file); await page.waitForTimeout(1500);
     const n = await page.locator('.card').count();
     for (let i = 0; i < n; i++) {
@@ -209,6 +268,7 @@ async function single() {
       // PREVIEW=1: the card as its picture is taken (tool/cards/thumbs.cjs): no Go deeper, Tap to flip at the foot.
       ...(process.env.PREVIEW ? {preview: true, flip: 'TAP TO FLIP'} : {}),
       ...(hard ? {hard} : {})};
+    await page.addInitScript(recordWords);
     await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });

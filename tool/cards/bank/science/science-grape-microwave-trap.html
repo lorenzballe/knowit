@@ -146,7 +146,7 @@ function draw(t) {
     X.fillStyle = TINT(.85); X.fillRect(x0 + b * 2 - 1, mag.y - b * .12, b * .24, b * .24);
     X.fillStyle = AMBER; disc(x0 + b * 2.28, mag.y, b * .15);
     X.restore();
-    label('magnetron', R < 36 ? Math.max(30, Math.min(mag.x, cx - 2 * R - 33)) : mag.x, mag.y - b * .5 - 7, 'center', m * .85);
+    label('magnetron', Math.max(fs * 2.6 + 2, R < 36 ? Math.min(mag.x, cx - 2 * R - 33) : mag.x), mag.y - b * .5 - 7, 'center', m * .85);
 
     // the wave: a squiggle travelling from the antenna to the left grape
     const Ex = x0 + b * 2.45, Ey = mag.y, Lx = cx - R;
