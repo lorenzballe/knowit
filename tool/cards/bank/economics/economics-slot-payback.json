@@ -6,9 +6,10 @@
   "kind": "page",
   "difficulty": "hard",
   "principle": "none",
-  "question": "Italians bet €33.5 billion on slots in 2022. How much came back?",
-  "answer": "Italians bet €33.5 billion on slots in 2022. On average, every euro put into a slot comes back as about 75 cents.",
-  "move": "On average, every euro put into a slot comes back as about 75 cents.",
+  "question": "Italians bet €33.8 billion on slots in 2022. How much came back?",
+  "answer": "€25.1 billion: about 74 cents of every euro staked. The machines kept €8.7 billion, and almost two thirds of that, €5.6 billion, went to the state in tax. Wins are often staked again, so the same euro can lose its quarter several times in one evening.",
+  "move": "The longer you play a losing game, the surer its average becomes.",
+  "why": "The figures are the Italian state's own, from the agency that licenses the machines: in 2022 there were 256,252 slot machines and 54,701 video lottery terminals. Stakes are counted each time money is played, wins included, so what players actually lost is the €8.7 billion.",
   "keywords": [
     "slot machines",
     "italy",
@@ -29,10 +30,13 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A column chart with an empty column that the reader drags up to guess how much of the €33.5 billion Italians bet on slots in 2022 was won back by players. The answer reveals that about 75 cents of each euro comes back.",
+    "label": "A hand-drawn chart with two columns: the €33.8 billion Italians bet on slots in 2022, and an empty one the reader drags up to guess how much came back. Then coins fly from the first column to the second and stop at €25.1 billion, 74.3 per cent, with €8.7 billion kept.",
     "graded": false
   },
-  "source": "Geopop, “Slot machine, la tecnologia che c'è dietro e i meccanismi che ci spingono a continuare a giocare” (YouTube, 2024)",
-  "reference": "https://www.youtube.com/watch?v=5x3OF3zIuAc",
-  "written": "2026-11-04"
+  "source": "Italian Customs and Monopolies Agency, Libro Blu 2022",
+  "source_kind": "statistics",
+  "reference": "https://www.adm.gov.it/portale/documents/20182/151943740/Libro+blu+2022+-+Appendice.pdf",
+  "quote": "Apparecchi 18.871,18 18.215,86 33.814,61 14.046,03 13.495,49 25.139,67 4.825,15 4.720,37 8.674,95",
+  "written": "2026-11-04",
+  "checked": "2026-12-27"
 }

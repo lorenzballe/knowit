@@ -129,11 +129,11 @@ function build() {
   const {W, H} = Kit.fitSvg(svg);
   G = null;
   if (W < 100 || H < 60) return;
-  const fs = clamp(Math.min(W * .04, H * .06), 10.5, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
+  const fs = clamp(Math.min(W * .04, H * .06), 12, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
   const done = S.done[0] && S.done[1];
   const gap = Math.max(10, W * .05), cw = (W - gap) / 2;
   // What each is and what it did, under it, once both are dosed (the buttons name them till then).
-  const capH = done ? fs * 2.5 : 0;
+  const capH = done ? fs * 2.7 : 0;
   // Two ways to set a column, and the one with the bigger brain wins: the brain over its plant, or the plant beside it.
   const sTall = Math.min(cw * .96, (H - capH - Math.max(H * .32, fs * 4.5)) / .8);
   const sWide = Math.min(cw * .64, (H - capH - 2) / .8);
@@ -168,8 +168,8 @@ function build() {
     (i ? peyote : coca)(plant, px, pb, ph, k);
     G.lanes.push({x0: bx + .02 * s, x1: bx + .98 * s, yb: by + BOT * s, yt: by, area, core, edge, g, px, py: pb - ph * .55, bx, by, cx: cx0 + cw / 2});
     if (done) {
-      txt(svg, cx0 + cw / 2, H - k - fs * 1.35, D.name, fs, {'text-anchor': 'middle', 'font-weight': 800});
-      txt(svg, cx0 + cw / 2, H - k - fs * .2, D.status, fs * .92, {'text-anchor': 'middle', 'font-weight': 600});
+      txt(svg, cx0 + cw / 2, H - k - fs * 1.55, D.name, fs, {'text-anchor': 'middle', 'font-weight': 800});
+      txt(svg, cx0 + cw / 2, H - k - fs * .2, D.status, fs, {'text-anchor': 'middle', 'font-weight': 600});
     }
   });
   // The want-more line, across both brains at the same height, and its name over the second, haloed in its pink.

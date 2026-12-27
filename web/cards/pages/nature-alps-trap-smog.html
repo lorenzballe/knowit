@@ -98,8 +98,8 @@ Kit.onShow.card = () => {
   E.alpsTop = AT() * .3 + f * .85;
   // the Apennines' name under them, in the ground, where the wind sweeping south never crosses it
   T(W - 4, gy + f * 2.75, 'Apennines', 'end');
-  T(6, gy + f * 1.35, 'NORTH', 'start', 'opacity:.7');
-  T(W - 4, gy + f * 1.35, 'SOUTH', 'end', 'opacity:.7');
+  T(6, gy + f * 1.35, 'NORTH', 'start', 'opacity:0.8');
+  T(W - 4, gy + f * 1.35, 'SOUTH', 'end', 'opacity:0.8');
   T(mx, gy + f * 1.35, 'Milan', 'middle');
   T(.58 * W, gy + f * 2.75, 'Po Valley', 'middle', 'font-style:italic;opacity:.75');
   render();
@@ -111,7 +111,7 @@ function render() {
   E.ghost.setAttribute('opacity', Math.min(1, Math.max(0, (1 - S.alps) * 1.6)));
   const inside = Math.min(...E.alpsSpan.map(alpsH)) >= E.alpsTop + 2;
   E.alpsT.style.fill = inside ? 'var(--c)' : 'var(--k)';
-  E.alpsT.setAttribute('opacity', inside ? 1 : .6);
+  E.alpsT.setAttribute('opacity', inside ? 1 : .8);
   E.alpsT.setAttribute('y', inside ? gy - AT() * .3 : gy - AT() - f * .45);
   E.wind.setAttribute('opacity', S.wind);
   const L = windL(), ext = windExt();

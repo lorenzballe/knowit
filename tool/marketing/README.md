@@ -21,7 +21,7 @@ Once, on a computer with this repository: Node, Playwright with Chromium,
 and ffmpeg (all already there in a Claude session).
 
 ```sh
-node tool/marketing/card_video.cjs nature-half-mountain-tsunami --lang it --out ~/Videos/astute --frames
+node tool/marketing/card_video.cjs space-point-nemo --lang it --out ~/Videos/astute --frames
 ```
 
 - The first word is the card's id: the name of its file in

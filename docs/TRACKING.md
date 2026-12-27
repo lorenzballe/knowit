@@ -151,18 +151,21 @@ Three events are trace-only and never reach PostHog: `card flipped`,
 `card shown` (a card a shelf of Explore put on screen) and `explore
 scrolled` (how far down Explore went, in tenths).
 
-**Neither: the first run's steps.** Five steps of a new phone are counted
+**Neither: the first run's steps.** Thirteen steps of a new phone are counted
 on our own server, the way Today's five counts its crowd, and not through
 `Analytics` at all (`lib/measure/first_steps.dart`, `functions/src/
 steps.ts`): `first_open`, `intro_done` **new** (the welcome left for the
 first run's question, by Start reading or by a sign-in: with the two either
-side of it, a phone lost is lost on the welcome or on the question),
-`first_run_done` (the first run's questions answered), `first_day_done` (a
-first day's five read) and `next_day` (the app opened the day after the
-first open). Each is one plain POST to
+side of it, a phone lost is lost on the welcome or on the question), the
+pages of the first run's questions as each comes up **new, 27 December
+2026** (`page_why`, `page_time`, `page_when`, `page_goal`, `page_loves`,
+`page_skips`, `page_skills`: which page, never the answer),
+`first_run_done` (the first run's questions answered), `card_turned`
+**new** (a first card turned over), `first_day_done` (a first day's five
+read) and `next_day` (the app opened the day after the first open). Each is one plain POST to
 `countStep` with the step and the reader's date and nothing else — no
 account, no token, no id of the phone — and the server adds one to that
-day's total in `steps/{day}` (allow-listed, so a sixth name is refused; the
+day's total in `steps/{day}` (allow-listed, so any other name is refused; the
 rules let no app read or write it). Each is sent once per phone, kept in
 `knowit.firstSteps` across a sign-out, and only from a phone new to the app
 that a store installed (`install_channel` `app_store` or `play`: no
@@ -470,7 +473,7 @@ is in its card facts.
 
 | Event | When | Properties | Where |
 | --- | --- | --- | --- |
-| `paywall shown`, `paywall plan selected`, `paywall link opened`, `paywall closed` | the paywall, by the door that opened it (`sixth card`, `journey`, `archive`, `paths`, `see the plans`, `manage plan`, `gift` — the plan's row in the gift's days, `gift end` — the morning after it, `explore end` — the end of Explore's flow, `explore offer` — the Astute+ card on Explore, the locked features' own; no longer `onboarding`) | `source`, `variant`, `has_number`, `plan_shown`, `store_answered`, `store` (`ready`, `asking`, `unreachable`), `plan`, `from`, `link`, `left_by` (`close`, `back`, `bought`, `pending`, `review access`, `unlocked without a store` in a debug build), `ms_open`, `plan_changes`, `is_plus` | P |
+| `paywall shown`, `paywall plan selected`, `paywall link opened`, `paywall closed` | the paywall, by the door that opened it (`sixth card`, `journey`, `archive`, `paths`, `see the plans`, `manage plan`, `gift` — the plan's row in the gift's days, `gift end` — the morning after it, `explore end` — the end of Explore's flow, `explore offer` — the Astute+ card on Explore, the locked features' own: `course`, `lesson`, `goal`, `listen`, `book`, `book summary`, `book audio`, `deeper why`, `deeper views`, `card ai …`, `news ask`; no longer `onboarding`). `variant` is what the first screen opens on: `A` the record, `B` the outcome, `C` the five, `D` the days read, `E` the courses, `F` listening, `G` the assistant, `H` the books | `source`, `variant`, `has_number`, `plan_shown`, `store_answered`, `store` (`ready`, `asking`, `unreachable`), `plan`, `from`, `link`, `left_by` (`close`, `back`, `bought`, `pending`, `review access`, `unlocked without a store` in a debug build), `ms_open`, `plan_changes`, `is_plus` | P |
 | `purchase started`, `purchase ended`, `purchase success shown`, `purchases restored` | buying; `source` is the paywall's door, or `first week` / `first month` for a trial started from those pages | `source`, `plan`, `has_package`, `outcome` (`bought`, `cancelled`, `pending`, `failed`; for a restore `restored`, `nothing`, `unreachable`), `product`, `price`, `currency`, `trial`, `found` | P |
 | `first offer shown` **new** | the first week's page or the first month's rises, once each per phone, after the five | `source` (`first week`, `first month`), `days_read`, `cards_read`, `streak_days`, `has_sure` (the right-when-sure figure was said), `has_strongest`, `best_card` (`said`, `liked`, `saved`, `changed`, absent with none), `trial_days` (the store's free days), `remind` (the reminder before the charge was promised) | P |
 | `first offer closed` **new** | that page goes | `source`, `left_by` (`not now`, `back`, `trial`, `pending`, `restored`, `plus already`, `no offer`), `ms_open`, `is_plus` | P |
@@ -509,6 +512,7 @@ is in its card facts.
 | `music sound switched` | the music cards' sound, off until turned on: Profile's switch, or Turn on after a card's Listen | `on`, `from` (`profile`, `card`) | P |
 | `usage sharing switched` | the reader's switch | `on` | P |
 | `usage sharing answered` | the first event after a yes: the card on the finished day's shelf (a no sends nothing). `intro` and `sheet` are older builds' | `on`, `from` (`shelf`) | P |
+| `ai words answered` **new** | whether what is the reader's own may go to Claude (words written to the assistant, the week's numbers): asked once, the first time any would go, and changed on Profile. Never the words | `on`, `from` (`card`, `news`, `week`, `profile`) | P |
 | `legal page opened` | the privacy policy or the terms, from the intro's small print or Profile's About box (the paywall's own links send `paywall link opened`) | `page` (`privacy`, `terms`), `from` (`intro`, `profile`) | P |
 | `signed out` | | `streak_days`, `days_completed`, `pills_read` | P |
 | `account deletion asked`, `…cancelled`, `…started`, `…ended` | deleting the account | `signed_in`, `is_plus`, `account`, `outcome`, `error` | P |

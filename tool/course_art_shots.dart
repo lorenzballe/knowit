@@ -19,7 +19,7 @@ import 'package:astuto/theme.dart';
 
 const String out = String.fromEnvironment('OUT', defaultValue: 'shots');
 const bool light = bool.fromEnvironment('LIGHT');
-const double ratio = 2;
+const double ratio = 3;
 
 void main() {
   setUpAll(() async {

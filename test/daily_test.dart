@@ -490,14 +490,17 @@ void main() {
     test('the taste leans the draw without emptying the pool', () {
       final moon = PillBank.byId('space-t1')!;
       expect(leanOf(moon, const {}), 1);
-      expect(leanOf(moon, const {'genre:space.the_moon': 0.5}), 1.5);
+      expect(
+        leanOf(moon, const {'genre:space.the_moon': 0.5}),
+        closeTo(1.6487, 1e-4),
+      );
       expect(
         leanOf(moon, const {'hook:puzzle': 0.5}),
         1,
         reason: 'not its trait',
       );
-      expect(leanOf(moon, const {'genre:space.the_moon': -5}), 0.2);
-      expect(leanOf(moon, const {'strand:$tides': 5}), 3);
+      expect(leanOf(moon, const {'genre:space.the_moon': -9}), 1 / kMostLean);
+      expect(leanOf(moon, const {'strand:$tides': 9}), kMostLean);
 
       int moonDays(Map<String, double> taste) {
         var n = 0;

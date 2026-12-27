@@ -22,7 +22,7 @@
 <article class="card" id="card" data-topic="science" data-kind="Drag the zoom · depth squeezes">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">DRAG THE ZOOM</span></div>
-    <h2 class="q">Why do zoomed photos make this bridge look so steep?</h2>
+    <h2 class="q">Why do zoomed photos make Japan’s Eshima Bridge look so steep?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic" data-drag role="img" aria-label="Above, a side view of the bridge with a camera and its angle of view. Below, the camera's viewfinder showing the bridge in perspective. A zoom ring from 0.5× to 5× at the bottom."></svg>
     </div>
@@ -174,7 +174,7 @@
     // heading row: what you see, and the one number that matters
     const rtA = 'Top / foot distance ', rv = ratio.toFixed(2), pw = tw(rtA + rv) + fs * .7, px = W - fs * .6 - pw;
     if (fs * .7 + tw('Side view') + fs < px) o.push(T(fs * .7, fs * 1.25, 'Side view', `style="fill:${M(65)}"`));
-    o.push(T(px + fs * .35, fs * 1.3, `${rtA}<tspan font-weight="700" style="fill:${SUN}">${rv}</tspan>`, `style="fill:${K}"`));
+    o.push(T(px + fs * .35, fs * 1.3, `${rtA}<tspan font-weight="700" style="fill:${SUN2}">${rv}</tspan>`, `style="fill:${K};stroke:var(--c);stroke-width:4;stroke-linejoin:round;paint-order:stroke"`));
 
     // ---------------- VIEWFINDER (the photo) ----------------
     const {vx0, vx1, vy0, vy1} = G, vw = vx1 - vx0, vh = vy1 - vy0;
@@ -275,7 +275,7 @@
     const ang = `${Math.round(2 * half * 180 / Math.PI)}° view`, aw = tw(ang);
     if (zx + zw + fs * .8 + tw(rl) + fs * 1.4 > vx1) rl = `Top car ${pct}% of foot`;
     const rw = tw(rl), rx0 = vx1 - fs * .8 - rw;
-    o.push(T(rx0, yb, rl.replace(`${pct}%`, `<tspan font-weight="700" style="fill:${SUN}">${pct}%</tspan>`), `font-weight="600" style="fill:${K}"`));
+    o.push(T(rx0, yb, rl.replace(`${pct}%`, `<tspan font-weight="800" style="fill:${K}">${pct}%</tspan>`), `font-weight="600" style="fill:${K}"`));
     boxes.push([rx0, yb - fs * .95, rx0 + rw, yb + fs * .3]);
     if (zx + zw + fs * .5 + aw + fs * .8 < rx0) { o.push(T(zx + zw + fs * .5, yb, ang, `style="fill:${M(72)}"`)); boxes.push([zx + zw + fs * .5, yb - fs * .9, zx + zw + fs * .5 + aw, yb + fs * .25]); }
     // car labels, placed where they collide with nothing
@@ -306,7 +306,7 @@
       const cx = Math.min(cxHi, Math.max(Math.min(cxLo, cxHi), ex(112)));
       const s = 1.35 - .35 * fx.stamp;
       o.push(`<g opacity="${n(Math.min(1, fx.stamp))}" transform="translate(${n(cx)},${n(cy)}) rotate(-3) scale(${s.toFixed(3)})">
-        ${RC(-sw / 2, -sh / 2, sw, sh, `rx="2" ${sty(SUN)}`)}
+        ${RC(-sw / 2, -sh / 2, sw, sh, `rx="2" ${sty(SUN2)}`)}
         <text x="0" y="${n(fs * .36)}" font-size="${n(fs)}" font-weight="800" text-anchor="middle" style="fill:${CC}">${sTxt}</text></g>`);
     }
 
@@ -317,7 +317,7 @@
     for (const z of MAJ) {
       const x = tp(z), on = zm >= z - .02;
       o.push(L(x, ty - fs * .4, x, ty + fs * .4, `${sty(0, on ? SUN : M(60), 1.6)} stroke-linecap="round"`));
-      o.push(T(x, ty - fs * .9, `${z}×`, `text-anchor="middle" font-weight="700" style="fill:${on ? SUN : K}"`));
+      o.push(T(x, ty - fs * .9, `${z}×`, `text-anchor="middle" font-weight="700" style="fill:${on ? SUN2 : K}"`));
     }
     if (!C) {
       o.push(T(tx0 - fs * 1.2, ty + fs * 1.65, 'Wide', `style="fill:${M(62)}"`));

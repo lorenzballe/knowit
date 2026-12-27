@@ -149,7 +149,7 @@ function paintFace() {
 function box(x, X, Y, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
 // The name in a pill, its letters spaced one by one.
 function pill(x, label, at, y) {
-  const {fs, ph} = L, sp = fs * .82 * .1; x.font = `800 ${fs * .82}px Figtree, sans-serif`;
+  const {fs, ph} = L, sp = fs * .82 * .1; x.font = `800 ${Math.max(12, fs * .82)}px Figtree, sans-serif`;
   const ws = [...label].map(ch => x.measureText(ch).width), w = ws.reduce((a, b) => a + b, 0) + sp * (label.length - 1) + fs * 1.3;
   x.fillStyle = INK; box(x, at, y, w, ph, ph / 2); x.fill();
   x.fillStyle = getComputedStyle(Kit.$('card')).getPropertyValue('--c').trim() || '#00A6FF';

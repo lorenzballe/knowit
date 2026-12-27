@@ -16,6 +16,8 @@
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font:800 max(2.8cqh,17px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.35 var(--body);margin:0;overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Hold · simulate">
   <div class="in">
@@ -111,7 +113,7 @@ function draw() {
       const u = (t * .45 + i / 4) % 1, yy = (.60 - u * .32) * H;
       x.globalAlpha = P.p * (1 - u * .6);
       x.beginPath(); x.moveTo(.52 * W - cw, yy + cw * .7); x.lineTo(.52 * W, yy); x.lineTo(.52 * W + cw, yy + cw * .7); x.stroke();
-      const xr = (.82 - u * .26) * W, xl = (.16 + u * .26) * W, y2 = .77 * H;
+      const xr = (.82 - u * .26) * W, xl = (.16 + u * .26) * W, y2 = Math.min(.92 * H - cw - 4, Math.max(.77 * H, .62 * H + f * 1.85 + cw));      // under the passage's name
       x.globalAlpha = P.p * .8;
       x.beginPath(); x.moveTo(xr + cw * .7, y2 - cw); x.lineTo(xr, y2); x.lineTo(xr + cw * .7, y2 + cw); x.stroke();
       x.beginPath(); x.moveTo(xl - cw * .7, y2 - cw); x.lineTo(xl, y2); x.lineTo(xl - cw * .7, y2 + cw); x.stroke();
@@ -135,13 +137,20 @@ function draw() {
   x.fillStyle = '#fff'; x.textAlign = 'right'; x.fillText('ROAD TUNNEL', .94 * W, .04 * H + f * 1.2);
   x.fillStyle = ink; x.textAlign = 'left'; x.fillText('ESCAPE PASSAGE', .13 * W, .62 * H + f * 1.2);
   const mid = .51 * H, sf = Math.max(12, f * .9);
-  x.font = `700 ${sf}px sans-serif`; x.fillStyle = ink; x.globalAlpha = .7;
+  const BF = getComputedStyle(cv).getPropertyValue('--body') || 'sans-serif';
+  if (.22 * H < f * 2.9) {           // a shallow gap between the two tunnels (a small phone): one line each side
+    x.font = `800 ${f}px ${BF}`; x.textAlign = 'left'; x.fillStyle = P.p > .5 ? '#0f3a20' : ink;
+    x.fillText(P.p > .5 ? 'higher pressure' : 'equal pressure', .03 * W, mid);
+    x.textAlign = 'right'; x.fillStyle = q > .95 ? '#0f3a20' : '#5a1f17'; x.fillText(q > .95 ? 'clean air' : `air ${Math.round((1 - q) * 100)}% smoky`, .97 * W, mid);
+    return;
+  }
+  x.font = `700 ${sf}px ${BF}`; x.fillStyle = ink; x.globalAlpha = .86;
   x.fillText('PRESSURE', .03 * W, mid - sf * .8);
   x.textAlign = 'right'; x.fillText('AIR INSIDE', .97 * W, mid - sf * .8);
-  x.globalAlpha = 1; x.font = `800 ${f}px sans-serif`;
-  x.fillStyle = P.p > .5 ? '#14864a' : ink; x.textAlign = 'left';
+  x.globalAlpha = 1; x.font = `800 ${f}px ${BF}`;
+  x.fillStyle = P.p > .5 ? '#0f3a20' : ink; x.textAlign = 'left';
   x.fillText(P.p > .5 ? 'higher inside' : 'equal', .03 * W, mid + f * .8);
-  x.fillStyle = q > .95 ? '#14864a' : '#c0392b'; x.textAlign = 'right';
+  x.fillStyle = q > .95 ? '#0f3a20' : '#5a1f17'; x.textAlign = 'right';
   x.fillText(q > .95 ? 'clean' : `smoky ${Math.round((1 - q) * 100)}%`, .97 * W, mid + f * .8);
 }
 
@@ -162,7 +171,7 @@ function release() { if (done || !holding) return; holding = false; btn.classLis
 function finish() {
   if (done) return; done = true; holding = false;
   gsap.to(P, {p: 1, duration: .4, overwrite: true});
-  Kit.hide('ctrl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
+  Kit.$('card').classList.add('told'); Kit.hide('ctrl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
   if (!Kit.calm) gsap.from('#why', {opacity: 0, y: 8, duration: .45, ease: 'power3.out'});
 }
 btn.addEventListener('pointerdown', press);

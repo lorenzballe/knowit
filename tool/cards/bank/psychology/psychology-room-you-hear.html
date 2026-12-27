@@ -131,7 +131,7 @@
     }
     // The walls.
     mk('rect', {x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 3, fill: 'none', stroke: INK, 'stroke-width': 2.6}, g);
-    if (R.cap) txt(lining === 'wedges' ? 'the same hall, lined with foam' : lining === 'curtains' ? 'the same hall, with curtains' : 'a stone hall, as big as a church', x0 + 2, y0 - fs * .55, {'font-size': fs, opacity: .85}, g);
+    if (R.cap) txt(lining === 'wedges' ? 'the same hall, lined with foam' : lining === 'curtains' ? 'the same hall, with curtains' : 'a stone hall, as big as a church', x0 + 2, y0 - fs * .55, {'font-size': fs}, g);
     // The listener, clapping.
     const p = mk('g', {fill: INK}, g), hr = ph * .13;
     mk('circle', {cx: px, cy: foot - ph + hr, r: hr}, p);
@@ -139,7 +139,7 @@
     mk('path', {d: `M${px - ph * .1} ${foot - ph * .66} L${px - ph * .02} ${foot - ph * .58} M${px + ph * .1} ${foot - ph * .66} L${px + ph * .02} ${foot - ph * .58}`, stroke: INK, 'stroke-width': Math.max(2, ph * .06), 'stroke-linecap': 'round', fill: 'none'}, p);
     // The room you hear.
     R.box = mk('rect', {fill: 'none', stroke: GOLD, 'stroke-width': 2.4, 'stroke-dasharray': '6 5', rx: 4, opacity: 0}, g);
-    R.boxLabel = txt('the room you hear', px, foot - ph * 1.5, {fill: GOLD, 'font-weight': 800, 'text-anchor': 'middle', opacity: 0}, g);
+    R.boxLabel = txt('the room you hear', px, foot - ph * 1.5, {fill: INK, 'font-weight': 800, 'text-anchor': 'middle', opacity: 0}, g);
   }
   // The dashed box: s = 1 is the hall itself; s = 0 hugs the listener.
   function placeBox(s) {

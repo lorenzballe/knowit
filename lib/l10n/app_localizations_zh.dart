@@ -1094,6 +1094,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => '有想跳过的吗？';
+
+  @override
+  String skipsFull(int n) {
+    return '最多 $n 个：点一下可恢复。';
+  }
+
+  @override
   String get lovesFull => '最多三个：点一下已选的就能取消。';
 
   @override
@@ -1136,7 +1144,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get introFiveTitle => '每天五张卡片';
 
   @override
-  String get introFiveLine => '二十个主题。每张卡片都向你提一个问题，很多还配有插图。';
+  String get introFiveLine => '回答，说说你有多确定，看看你对不对。';
 
   @override
   String get introSureTitle => '说出你有几分把握';
@@ -1148,7 +1156,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get introSourceTitle => '每张卡片都注明出处';
 
   @override
-  String get introSourceLine => '卡片用 AI 写成，再经核对。';
+  String get introSourceLine => '卡片用 AI 写成。我们这样核对。';
 
   @override
   String get tagline => '弄懂事物背后的“为什么”，也看清自己知道的能信几分';
@@ -1160,7 +1168,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get continueWithGoogle => '使用 Google 继续';
 
   @override
-  String get startReading => '开始阅读';
+  String get startReading => '开始';
 
   @override
   String get haveAnAccount => '已有账号？';
@@ -1343,22 +1351,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallRecordMark => '真正';
 
   @override
-  String get paywallRecordLine =>
-      '每天你都会说出自己有多确定。Astute+ 会告诉你，确定与答对之间的差距是否在缩小，以及你一再错过的招。';
+  String get paywallRecordLine => '你有多确定，又答对了多少，每周可见。';
 
   @override
   String paywallRecordOver(int sure, int right) {
-    return '你说有 $sure% 的把握，实际答对 $right%。Astute+ 会告诉你这个差距是否在缩小，以及你一再错过的招。';
+    return '你说有 $sure% 的把握，答对了 $right%。Astute+ 让你看到差距有没有缩小。';
   }
 
   @override
   String paywallRecordUnder(int sure, int right) {
-    return '你说有 $sure% 的把握，实际答对 $right%：你知道的比你以为的多。Astute+ 会告诉你这个差距是否在缩小。';
+    return '你说有 $sure% 的把握，答对了 $right%。你懂的比你以为的多。';
   }
 
   @override
   String paywallRecordEven(int sure, int right) {
-    return '你说有 $sure% 的把握，实际答对 $right%：几乎一致。Astute+ 会告诉你能否保持，以及你一再错过的招。';
+    return '你说有 $sure% 的把握，答对了 $right%，几乎一致。Astute+ 让你看到能不能保持。';
   }
 
   @override
@@ -1368,7 +1375,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallOutcomeMark => '骗不了';
 
   @override
-  String get paywallOutcomeLine => '每天五张，匹配你的水平。答错的会一再回来，直到你记住。你还会看到自己一周一周地变化。';
+  String get paywallOutcomeLine => '为你挑选的五张。答错的会再出现。';
 
   @override
   String get paywallFiveTitle => '五张，全是你的。';
@@ -1377,50 +1384,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallFiveMark => '你的。';
 
   @override
-  String get paywallFiveLine =>
-      '免费版的五张里有两张为你挑选，连续一周后的第二天是三张。Astute+ 从你的分支、按你的水平挑选全部五张，还会把答错的带回来。';
-
-  @override
   String get paywallReadTitle => '你读过的，按天回看。';
 
   @override
   String get paywallReadMark => '按天回看。';
 
   @override
-  String get paywallReadLine => '你最近读过的日子，最新的在前。点按某一天打开那天的五张卡片，点按卡片即可重读。';
+  String get paywallReadLine => '免费版可看最近七天。Astute+ 全部可看。';
 
   @override
-  String get perkGapTitle => '看着差距缩小';
+  String get perkGapTitle => '差距，每周可见';
 
   @override
   String get perkGapLine => '你的旅程，一周一周：有多确定，对了多少，以及你一再错过的招。';
 
   @override
-  String get perkOwnFiveTitle => '五张属于你的卡片';
+  String get perkOwnFiveTitle => '五张全部为你挑选';
 
   @override
   String get perkOwnFiveLine => '每天按你的水平挑选，答错的会回来。';
 
   @override
-  String get perkReadTitle => '你读过的';
+  String get perkReadTitle => '你读过的每一天';
 
   @override
   String get perkReadLine => '你最近的每一天，各带五张卡片，可随时重新打开。';
 
   @override
-  String get perkAskTitle => '你的助手';
+  String get perkAskTitle => 'AI 助手，用中文讲解每张卡片';
 
   @override
-  String get perkAskLine => '讲解每张卡片，再考考你。';
+  String get perkAskLine => '然后用新的例子考考你。';
 
   @override
-  String get perkCoachTitle => '每周教练';
+  String get perkCoachTitle => '每周一篇，写给你的小结';
 
   @override
-  String get perkCoachLine => '你在哪里出错，接下来练什么。';
-
-  @override
-  String get perkNew => '新';
+  String get perkCoachLine => '你来要，AI 来写：哪里容易错，该练什么。';
 
   @override
   String get threeTitle => '今日三题';
@@ -2046,7 +2046,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get aimOpen => '这个目标的全部内容';
 
   @override
-  String get aimPlus => '有了 Astute+：这方面的全部课程完整开放，还有一位陪你练习的教练。';
+  String get aimPlus => '有了 Astute+：这方面的全部课程，还有每周一篇小结，告诉你哪里容易出错。';
 
   @override
   String get aimNone => '选出你想看得更清楚的方面：每天都有为它准备的卡片。';
@@ -2231,19 +2231,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get perkFiveShort => '每天，按你的水平。';
+  String get perkFiveShort => '贴合你的水平，答错的会再出现。';
 
   @override
-  String get perkShelvesTitle => '每门课程，每本书';
+  String get perkShelvesTitle => '15 分钟读一本书，还有全部课程';
 
   @override
-  String get perkShelvesLine => '完整开放，每周上新。';
+  String get perkShelvesLine => '全部开放。书还可以听。';
 
   @override
-  String get perkGapShort => '有多确定，对了多少，每周对比。';
+  String get perkGapShort => '你有多确定，又答对了多少。';
 
   @override
-  String get perkReadShort => '读过的每一天，随时重温。';
+  String get perkReadShort => '想看随时再打开。';
 
   @override
   String get trialToday => '今天 · 免费使用全部 Astute+';
@@ -6144,13 +6144,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathMoreGo => '读完整门课程';
 
   @override
-  String get paywallPathsTitle => '每门课程，十张全看。';
+  String get paywallPathsTitle => '每门课程，完整开放。';
 
   @override
-  String get paywallPathsMark => '十张全看。';
+  String get paywallPathsMark => '完整开放。';
 
   @override
-  String get paywallPathsLine => '一个主题十张卡片，从最简单到最难。每周都有新的课程，今天的五张也按你的水平来。';
+  String get paywallPathsLine => '第一门课程全部免费。Astute+ 开放所有课程。';
 
   @override
   String get widgetAskTitle => '明天的第一张卡片，放在主屏幕上。';
@@ -6241,7 +6241,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get perkPathsTitle => '每门课程，完整开放';
 
   @override
-  String get perkPathsLine => '同一主题的十张卡片，从最简单到最难。每周都有新的课程。';
+  String get perkPathsLine => '第一门课程全部免费。Astute+ 开放所有课程。';
 
   @override
   String get journeyStrongest => '最擅长';
@@ -6308,10 +6308,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journeyChapterHabits => '你的习惯';
 
   @override
-  String get journeyChapterCoach => '你的教练';
+  String get journeyChapterCoach => '写给你的小结';
 
   @override
-  String get coachTeaser => '每周，教练会就你的思考方式写一段话：哪里做得好，要留意的陷阱，接下来试试什么。';
+  String get coachTeaser => '你这一周的思考方式，你想要时由 AI 来写：哪里做得好，要留意的陷阱，接下来试试什么。';
 
   @override
   String get coachRead => '阅读本周的话';
@@ -7309,7 +7309,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstDayOpensTomorrow => '明天的第一张';
+  String get firstDayOpensTomorrow => '明天';
 
   @override
   String get firstDaySeeYou => '明天见';
@@ -7699,19 +7699,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get introNotifyLine => '今天的五张已就绪。第 1 天。';
+  String get introNotifyLine => '今天的五张已就绪。';
 
   @override
   String get introOneOfFive => '1 / 5';
 
   @override
-  String get introDayOne => '第 1 天';
+  String get introDayOne => '第 2 天';
 
   @override
   String get introTapTomorrow => '明天点按揭晓';
 
   @override
-  String get introDayOneTomorrow => '第 1 天 · 明天';
+  String get introDayOneTomorrow => '第 1 天 · 今天';
 
   @override
   String get introDaySevenStreak => '第 7 天 · 第一段连续记录';
@@ -7774,7 +7774,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalWhyTitle => '你为什么想学习？';
 
   @override
-  String get personalWhyLine => '选一个。我们会据此为你挑选卡片。';
+  String get personalWhyLine => '选一个最像你的。';
 
   @override
   String get personalWhyWork => '为了工作';
@@ -7841,7 +7841,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalGoalUnit => '连续天数';
 
   @override
-  String get personalGoalPopular => '热门';
+  String get personalGoalPopular => '推荐';
 
   @override
   String personalGoalCommit(int days) {
@@ -7855,22 +7855,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get personalGoalMeaning3Line => '足够让你知道它是否适合你。';
 
   @override
-  String get personalGoalMeaning7 => '习惯开始了';
+  String get personalGoalMeaning7 => '整整一周';
 
   @override
-  String get personalGoalMeaning7Line => '一周时间，习惯就会扎根。';
+  String get personalGoalMeaning7Line => '七天，三十五张卡片。';
 
   @override
-  String get personalGoalMeaning14 => '坚持下来';
+  String get personalGoalMeaning14 => '整整两周';
 
   @override
-  String get personalGoalMeaning14Line => '两周后，休息一天你都会想念它。';
+  String get personalGoalMeaning14Line => '十四天，七十张卡片。';
 
   @override
-  String get personalGoalMeaning30 => '成为你的一部分';
+  String get personalGoalMeaning30 => '整整一个月';
 
   @override
-  String get personalGoalMeaning30Line => '一个月后，这就是你的日常。';
+  String get personalGoalMeaning30Line => '三十天，一百五十张卡片。';
 
   @override
   String personalGoalCards(int count) {
@@ -7883,22 +7883,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get paywallWhyWorkTitle => '每天，在工作上更敏锐。';
+  String get paywallWhyWorkTitle => '在工作中，\n谁也骗不了你。';
 
   @override
-  String get paywallWhyWorkMark => '更敏锐';
+  String get paywallWhyWorkMark => '骗不了你。';
 
   @override
-  String get paywallWhyCuriousTitle => '每天，满足你的好奇心。';
+  String get paywallWhyCuriousTitle => '保持好奇，\n不被忽悠。';
 
   @override
-  String get paywallWhyCuriousMark => '好奇心';
+  String get paywallWhyCuriousMark => '保持好奇，';
 
   @override
-  String get paywallWhyImpressTitle => '永远有最好的故事。';
+  String get paywallWhyImpressTitle => '最好的故事，\n而且是真的。';
 
   @override
-  String get paywallWhyImpressMark => '最好的故事';
+  String get paywallWhyImpressMark => '真的。';
 
   @override
   String streakGoalKept(int goal) {
@@ -7924,7 +7924,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get notifPreTitle => '每天一张卡片，准时送达';
+  String get notifPreTitle => '你的五张，准时送达';
 
   @override
   String get notifPreLine => '每天只有一条通知，带来等你的问题。可在“个人资料”中更改时间。';
@@ -8501,29 +8501,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallGetTitle => '你将获得';
 
   @override
-  String get paywallCostTitle => '费用';
-
-  @override
-  String paywallCostPerDay(String price) {
-    return '每天$price';
-  }
-
-  @override
-  String get paywallCostPlusNote => '全年每天5张新卡片';
-
-  @override
-  String get paywallCostCoffee => '一杯咖啡';
-
-  @override
-  String get paywallCostCoffeeNote => '十分钟就喝完';
-
-  @override
-  String get paywallCostBook => '一本书';
-
-  @override
-  String get paywallCostBookNote => '一个主题，读一遍';
-
-  @override
   String get paywallFaqTitle => '常见问题';
 
   @override
@@ -8531,14 +8508,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      '上面列出的全部：每天5张属于你的卡片、完整的每门迷你课程和每本书、可以重新打开的最近几天，以及每周的进步。';
+      '五张卡片全部为你挑选。AI 助手用中文讲解。全部课程。每本 15 分钟的书，可读可听。每周一篇小结，告诉你哪里容易出错。卡片目前为英文。';
 
   @override
   String get paywallFaqRefundQ => '可以退款吗？';
 
   @override
   String get paywallFaqRefundA =>
-      '付款通过App Store或Google Play进行，退款也一样：请向Apple或Google申请，由他们按各自的政策决定。我们无法直接退款。';
+      '在 iPhone 上由 Apple 决定，请向 Apple 申请。在 Android 上，可向 Google 申请，或写信给我们。';
 
   @override
   String get paywallFaqForgetQ => '忘记取消怎么办？';
@@ -8598,7 +8575,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallTlAlmostLine => '试用即将结束';
 
   @override
-  String get paywallTlStartLine => '订阅开始。在此之前取消即可免费';
+  String get paywallTlStartLine => '如果没有提前至少 24 小时取消，订阅即开始';
 
   @override
   String paywallHeroTitle(String month) {
@@ -8619,19 +8596,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String paywallYearTrial(int days) {
-    return '$days 天免费试用';
-  }
-
-  @override
-  String get paywallBilledYearly => '每年扣费一次';
-
-  @override
   String get paywallBilledMonthly => '每月扣费';
 
   @override
   String paywallCancelBefore(String date) {
-    return '在$date前取消，不收取任何费用';
+    return '在$date前 24 小时取消，不收费';
   }
 
   @override
@@ -9565,7 +9534,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get goalUnlock => '解锁所有课程';
 
   @override
-  String get goalFreeLine => '第一门课程免费。';
+  String get goalFreeLine => '你开始的第一门课程，全部免费。';
 
   @override
   String goalScore(int n, int m) {
@@ -9640,4 +9609,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get newsAskNote => '由 AI 撰写，可能有误。';
+
+  @override
+  String lessonUpNext(int n, int total) {
+    return '接下来 · 第 $n 课，共 $total 课';
+  }
+
+  @override
+  String firstDayOfGoal(String n, String goal) {
+    return '$n / $goal';
+  }
+
+  @override
+  String get aiWordsTitle => '可以发给 Claude 吗？';
+
+  @override
+  String get aiWordsBody =>
+      '你写的内容会发给 Anthropic 的 AI“Claude”，不带你的名字。写每周小结时，也会发送你这一周的数据。随时可以在“我的”里更改。';
+
+  @override
+  String get aiWordsYes => '可以，发送';
+
+  @override
+  String get aiWordsRow => '向 AI 提问';
+
+  @override
+  String get aiWordsRowLine =>
+      '你写给助手的内容，以及每周小结用到的数据，会发给 Anthropic 的 AI“Claude”。绝不包含你的名字。';
+
+  @override
+  String get perkListenTitle => '不想读，就听';
+
+  @override
+  String get perkListenLine => '当天的五张和书籍，英文朗读，锁屏也能听。';
+
+  @override
+  String paywallFiveDiff(int n) {
+    return '免费版 5 张里有 $n 张为你挑选。Astute+ 5 张全是。';
+  }
+
+  @override
+  String get paywallListenTitle => '五张都能听，\n每一天。';
+
+  @override
+  String get paywallListenMark => '五张都能听，';
+
+  @override
+  String get paywallListenLine => '免费版可听当天第一张。Astute+ 五张全听，还有书。';
+
+  @override
+  String get paywallAskTitle => '每张卡片，\n都有讲解。';
+
+  @override
+  String get paywallAskMark => '都有讲解。';
+
+  @override
+  String get paywallAskLine => '由 AI 回答：讲得简单，讲正反两面，也回答你的问题。';
+
+  @override
+  String get paywallBooksTitle => '每本书，\n15 分钟。';
+
+  @override
+  String get paywallBooksMark => '15 分钟。';
+
+  @override
+  String get paywallBooksLine => '免费版可读本周的书。Astute+ 全部开放，可读可听。';
+
+  @override
+  String get restoreShort => '恢复购买';
+
+  @override
+  String get termsShort => '条款';
+
+  @override
+  String get privacyShort => '隐私';
 }

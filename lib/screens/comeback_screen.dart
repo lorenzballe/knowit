@@ -4,6 +4,7 @@ import '../l10n/l10n.dart';
 
 import '../data/topics.dart';
 import '../state/app_state.dart';
+import '../state/reminder_times.dart';
 import '../theme.dart';
 import '../widgets/ui.dart';
 import 'personalize_screen.dart' show MorningScene;
@@ -57,7 +58,11 @@ class ComebackScreen extends StatelessWidget {
     // reader the system will not let the app reach has no reminder, and a
     // button that moves it says otherwise.
     final bool reminder = app.notificationsOn && app.notificationsAllowed;
-    final String other = app.notifyTime == '19:00' ? '08:30' : '19:00';
+    // The evening, or the morning where the evening is theirs already.
+    final List<String> times = reminderTimes();
+    final String other = app.notifyTime == times.last
+        ? times.first
+        : times.last;
 
     return Scaffold(
       backgroundColor: context.p.surface,

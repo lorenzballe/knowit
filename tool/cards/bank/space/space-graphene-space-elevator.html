@@ -13,6 +13,8 @@
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Hold · watch">
   <div class="in">
@@ -65,7 +67,7 @@ function draw() {
   mk('path', {d: `M0 ${oy.toFixed(1)} A${ro.toFixed(1)} ${ro.toFixed(1)} 0 0 1 ${W} ${oy.toFixed(1)}`, fill: 'none', style: `stroke:${tint(55)}`, 'stroke-width': lw, 'stroke-dasharray': `${lw * 3} ${lw * 4}`, 'stroke-linecap': 'round'});
 
   // Earth: a flat cap of ocean with two hand-drawn landmasses
-  mk('path', {d: cap(R), style: `fill:${tint(22)}`});
+  mk('path', {d: cap(R), style: 'fill:color-mix(in srgb,var(--c) 72%,#08113d)'});
   const blob = (x0, w, h) => {
     const y0 = surf(x0) + h * 0.9;
     return `M${x0 - w} ${y0}` +
@@ -80,7 +82,8 @@ function draw() {
   // ground anchor where the cable is tied
   const aw = Math.max(W * 0.05, 16);
   mk('path', {d: `M${cx - aw} ${topY + aw * .55} L${cx - aw * .35} ${topY - 1} L${cx + aw * .35} ${topY - 1} L${cx + aw} ${topY + aw * .55}Z`, style: `fill:${INK}`});
-  const et = mk('text', {x: cx, y: H - fs * 0.6, 'text-anchor': 'middle', style: `fill:${INK}`, 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs}); et.textContent = 'Earth';
+  const low = H - fs * 1.7 < topY + aw * .55;      // no room under the anchor: Earth's name stands beside it
+  const et = mk('text', {x: low ? cx + aw + fs * .5 : cx, y: low ? topY + fs * 1.15 : H - fs * 0.6, 'text-anchor': low ? 'start' : 'middle', style: `fill:${INK}`, 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs}); et.textContent = 'Earth';
 
   // cable: a ribbon of graphene hexagons
   const cg = mk('g', {id: 'cable'});
@@ -108,9 +111,9 @@ function draw() {
   const st = mk('text', {x: cx, y: satY - satH * .6 - fs * 0.7, 'text-anchor': 'middle', style: `fill:${INK}`, 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs}); st.textContent = 'Satellite in orbit';
 
   // fuel (left)
-  const fx = Math.max(f * 0.7, 10), fy = H * 0.46;
+  const fx = Math.max(f * 0.7, 10), fy = Math.max(H * 0.46, ecy - Math.sqrt(ro * ro - (cx - fx) * (cx - fx)) + fs * 1.35);   // always clear of the orbit above it
   const f1 = mk('text', {x: fx, y: fy, style: `fill:${INK}`, 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs}); f1.textContent = 'Fuel burned';
-  const f2 = mk('text', {id: 'fuel', x: fx, y: fy + fs * 3, style: `fill:${INK}`, 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': fs * 2.1}); f2.textContent = '0 g';
+  const f2 = mk('text', {id: 'fuel', x: fx, y: fy + fs * Math.min(3, Math.max(2, (H - fy - 4) / fs)), style: `fill:${INK}`, 'font-family': 'var(--display)', 'font-weight': 800, 'font-size': fs * 2.1}); f2.textContent = '0 g';
 
   // platform: a small cabin clamped to the cable
   const plw = Math.max(W * 0.13, 40), plh = Math.max(W * 0.05, 16);
@@ -138,7 +141,7 @@ function finish() {
   gsap.ticker.remove(tick);
   Kit.haptic('success');
   Kit.$('hold').classList.remove('down');
-  Kit.hide('ctl'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('ctl'); Kit.show('why'); Kit.show('keep');
   if (E.glow) { if (Kit.calm) E.glow.setAttribute('opacity', .45); else gsap.fromTo(E.glow, {attr: {opacity: 0}}, {attr: {opacity: .45}, duration: .6, yoyo: true, repeat: 1, onComplete: () => E.glow.setAttribute('opacity', .45)}); }
   if (!Kit.calm) gsap.from('#why, #keep', {opacity: 0, y: 8, stagger: .1, duration: .45, ease: 'power3.out'});
 }

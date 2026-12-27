@@ -15,6 +15,8 @@
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display)}
 #why .body{font:500 max(1.85cqh,13px)/1.3 var(--body);overflow-wrap:break-word}
 .q,.say,.keep{overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Tap · compare">
   <div class="in">
@@ -52,7 +54,10 @@ function draw(){
   const fs = Math.max(f, 13), fs2 = Math.max(f * .82, 12);
   const pad = Math.max(W * .035, 8), pw = (W - 3 * pad) / 2;
   const tY = fs * 1.05, sY = tY + Math.max(fs2 * 1.35, fs * 1.3);
-  const y0 = sY + fs * .7, ph = H - y0 - fs2 * 2.1;
+  let y0 = sY + fs * .7, ph = H - y0 - fs2 * 2.1;
+  // The broken halves swing apart: they keep clear of the words above and below.
+  const room = broken ? Math.min(ph * .16, ph * .07 + pw * .035 + 3) : 0;
+  y0 += room; ph -= 2 * room;
   if (ph < 40 || pw < 40) return;
   S = {pw, ph};
   const defs = mk('defs', {}, svg);
@@ -122,11 +127,11 @@ function draw(){
   if (broken){ gsap.set(S.top, splitTop()); gsap.set(S.bot, splitBot()); }
 
   // Labels
-  const txt = (x, y, s, size, w, muted) => { const t = mk('text', {x, y, 'text-anchor': 'middle', style: `font:${w} ${size}px var(--body);fill:var(--k);${muted ? 'opacity:.62' : ''}`}, svg); t.textContent = s; return t; };
+  const txt = (x, y, s, size, w, muted) => { const t = mk('text', {x, y, 'text-anchor': 'middle', style: `font:${w} ${size}px var(--body);fill:var(--k);${muted ? 'opacity:.74' : ''}`}, svg); t.textContent = s; return t; };
   const cxL = pad + pw / 2, cxR = 2 * pad + pw * 1.5;
   txt(cxL, tY, "Today's steel", fs, 800); txt(cxR, tY, "Titanic's steel", fs, 800);
   txt(cxL, sY, 'little sulfur', fs2, 600, true); txt(cxR, sY, 'rich in sulfur', fs2, 600, true);
-  const stY = y0 + ph + fs2 * 1.45;
+  const stY = y0 + ph + room + fs2 * 1.45;
   S.stL = txt(cxL, stY, statusL(), fs2, 700); S.stR = txt(cxR, stY, statusR(), fs2, 700);
 }
 const splitTop = () => ({x: -S.pw * .03, y: -S.ph * .07, rotation: -4, svgOrigin: `${S.pw / 2} ${S.ph / 2}`});
@@ -151,7 +156,7 @@ function breakIt(){
   const d = Kit.calm ? 0 : .7;
   gsap.to(S.top, {...splitTop(), duration: d, ease: 'power3.out'});
   gsap.to(S.bot, {...splitBot(), duration: d, ease: 'power3.out'});
-  setTimeout(() => { Kit.hide('hit'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }, Kit.calm ? 0 : 1000);
+  setTimeout(() => { Kit.$('card').classList.add('told'); Kit.hide('hit'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }, Kit.calm ? 0 : 1000);
 }
 btn.addEventListener('click', hit);
 svg.addEventListener('click', hit);

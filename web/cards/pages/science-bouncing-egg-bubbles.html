@@ -171,9 +171,9 @@
     L.notes = mk('g', {opacity: dropped ? 1 : 0}, svg);
     const ly = floorY - ery * 1.3, lx = cx - erx * 1.15 - fs * .5;
     mk('path', {d: `M${lx + fs * .3},${ly + fs * .55}L${cx - erx * .7},${floorY - ery * 1.05}`, stroke: AMBER, 'stroke-width': 1.2, fill: 'none'}, L.notes);
-    text(L.notes, lx, ly, 'membrane', {'text-anchor': 'end', fill: AMBER});
+    text(L.notes, lx, ly, 'membrane', {'text-anchor': 'end', fill: `color-mix(in srgb,${AMBER} 76%,var(--k))`});
     text(L.notes, lx, ly + fs * 1.35, '+ CO₂ bubbles', {'text-anchor': 'end', fill: 'var(--k)'});
-    text(L.notes, cx + erx * 1.15 + fs * .5, floorY - ery * .9, 'boing!', {'font-size': fs * 1.5, fill: AMBER}, 'var(--hand)');
+    text(L.notes, cx + erx * 1.15 + fs * .5, floorY - ery * .9, 'boing!', {'font-size': fs * 1.5, fill: `color-mix(in srgb,${AMBER} 76%,var(--k))`}, 'var(--hand)');
 
     if (dropped) {
       gsap.set(L.mv, {y: D});

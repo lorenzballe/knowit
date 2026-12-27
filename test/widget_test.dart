@@ -467,11 +467,11 @@ void main() {
     expect(find.text('Five cards a day'), findsOneWidget);
     expect(
       find.text(
-        'Twenty subjects. Each card asks you a question, and many are drawn.',
+        'Answer, say how sure you are, find out if you were right.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Start reading'), findsOneWidget);
+    expect(find.text('Start'), findsOneWidget);
     // Nothing asked before a single card: not an account, not usage data.
     expect(find.byKey(const ValueKey('consent-yes')), findsNothing);
     expect(find.text('Skip'), findsNothing);
@@ -484,7 +484,7 @@ void main() {
     await _settle(tester);
 
     // The one button there is: no account, nothing asked, nothing to fail.
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -1265,7 +1265,7 @@ void main() {
       expect(t.armed, hasLength(1));
       final plan = t.armed.single;
       expect(plan, isNotEmpty);
-      expect((plan.first.when.hour, plan.first.when.minute), (8, 30));
+      expect((plan.first.when.hour, plan.first.when.minute), (8, 0));
       expect(t.app.remindersLive, isTrue);
     });
 
@@ -1444,11 +1444,13 @@ void main() {
       expect(data['question'], next.question);
       expect(data['streak'], 7);
       expect(data['done'], isFalse);
-      // The reminder still quotes the first question of the reader's own
-      // day; the widget shows the card the deck does.
+      // The reminder quotes the card the morning opens on, the one the
+      // widget shows then.
       final Pill lead = app.leadOn(DateTime.now());
-      expect(lead.asksSomething, isTrue);
-      expect(app.ownIdsToday, contains(lead.id));
+      expect(
+        lead.id,
+        app.todaysDeck.firstWhere((p) => !p.isAboutAPlace).id,
+      );
 
       // The card's own colour and ink, so the widget draws it the way the
       // app does — as "#RRGGBB", which is all Swift and Kotlin need to read.
@@ -2375,7 +2377,7 @@ void main() {
 
     // One: the welcome, with its one button and no Skip beside it.
     expect(find.text('Skip'), findsNothing);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2410,7 +2412,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': false});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2460,7 +2462,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'knowit.onboarded': false});
     await tester.pumpWidget(const AstutoApp());
     await _settle(tester);
-    await tester.tap(find.text('Start reading'));
+    await tester.tap(find.text('Start'));
     await _settle(tester);
     // The few questions after the welcome, passed over.
     if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -2475,8 +2477,8 @@ void main() {
 
   testWidgets('the paywall sells only what it delivers', (tester) async {
     // The answers by Claude on, as the document the app ships with has
-    // them (remote/app.json): the assistant and the coach are sold only
-    // then (paywall_doors_test.dart switches them off).
+    // them (remote/app.json): the assistant and the week's note are sold
+    // only then (paywall_doors_test.dart switches them off).
     Remote.adopt(
       RemoteConfig.parse(
         jsonEncode({
@@ -2502,21 +2504,21 @@ void main() {
     await _settle(tester);
 
     // Everything Astute+ is, each with its line. Each has to exist before
-    // it may be sold — the assistant and the coach are the card's and the
-    // journey's, the day is dealt by the state, the journey and the archive
+    // it may be sold — the assistant and the week's note are the card's and
+    // the journey's, the day is dealt by the state, the journey and the archive
     // are screens — so naming them here is a promise this test holds the
     // paywall to.
     expect(_paywallHeadline, findsOneWidget);
     for (final perk in const [
-      'Your assistant',
-      'A coach every week',
-      'Five of your own cards',
-      'Every course and every book',
-      'Watch the gap close',
+      'An AI assistant that explains every card',
+      'A note on you, every week',
+      'All five chosen for you',
+      'Books in 15 minutes, and every course',
+      'The gap, week by week',
     ]) {
       // In the list of what Astute+ gives, and in the table of free
-      // against Astute+.
-      expect(find.text(perk), findsNWidgets(2), reason: perk);
+      // against Astute+; the first screen names some of them too.
+      expect(find.text(perk), findsAtLeastNWidgets(2), reason: perk);
     }
     // And nothing it no longer delivers.
     expect(find.textContaining('extra'), findsNothing);
@@ -2537,15 +2539,16 @@ void main() {
     await tester.tap(find.text('See the plans'));
     await _settle(tester);
 
-    // Yearly leads and is preselected: its row says the two weeks free,
-    // and the call to action what starting costs today, nothing. Over it
-    // the day to cancel by, and under it the links. A debug build with no
-    // store shows the plans as sold; a store build shows only the store's
-    // (paywall_doors_test).
-    expect(find.text('14-day free trial'), findsOneWidget);
+    // Yearly leads and is preselected: its row says what it comes to a
+    // month, and the call to action the two weeks free, once on the whole
+    // screen. Over it the day to cancel by, and under it the links. A debug
+    // build with no store shows the plans as sold; a store build shows only
+    // the store's (paywall_doors_test).
+    expect(find.text('€3,74 a month'), findsOneWidget);
+    expect(find.text('14-day free trial'), findsNothing);
     expect(find.text('€44,99/yr'), findsOneWidget);
     expect(find.text('Try 14 days free, then €44,99/yr'), findsOneWidget);
-    expect(find.textContaining('and pay nothing'), findsWidgets);
+    expect(find.textContaining(', pay nothing'), findsWidgets);
     expect(find.textContaining('Today · all of Astute+'), findsNothing);
 
     // The saving is worked out from the two prices rather than asserted.
@@ -2573,8 +2576,11 @@ void main() {
     // Apple refuses a subscription without both beside it (3.1.2): the
     // terms of use and the privacy policy, as links that open — Apple's
     // licence on an iPhone, the site's own terms everywhere else.
-    expect(find.text('Terms of Use'), findsOneWidget);
-    expect(find.text('Privacy Policy'), findsOneWidget);
+    // One word each on the screen, the whole name to a screen reader.
+    expect(find.text('Terms'), findsOneWidget);
+    expect(find.text('Privacy'), findsOneWidget);
+    expect(find.bySemanticsLabel('Terms of Use'), findsOneWidget);
+    expect(find.bySemanticsLabel('Privacy Policy'), findsOneWidget);
     expect(
       termsUrlFor(TargetPlatform.iOS),
       startsWith('https://www.apple.com/legal/'),
@@ -2583,15 +2589,16 @@ void main() {
     expect(kPrivacyUrl, 'https://astutetheapp.com/privacy');
     // And the way back to a plan already paid for, which needs nothing
     // from the store's offer and so is always there.
-    expect(find.text('Restore purchases'), findsOneWidget);
+    expect(find.text('Restore'), findsOneWidget);
+    expect(find.bySemanticsLabel('Restore purchases'), findsOneWidget);
     // The way to buy and the way back are on the screen as it opens:
     // only the features above them scroll, on a phone too short for them.
     final double screen =
         tester.view.physicalSize.height / tester.view.devicePixelRatio;
     for (final Finder f in [
       find.byKey(const ValueKey('paywall-buy')),
-      find.text('Restore purchases'),
-      find.text('Privacy Policy'),
+      find.text('Restore'),
+      find.text('Privacy'),
     ]) {
       expect(tester.getBottomLeft(f).dy, lessThanOrEqualTo(screen));
     }
@@ -2623,12 +2630,12 @@ void main() {
     await _openProfile(tester);
     // The time as the phone writes one, as the reminder sheet does.
     await tester.scrollUntilVisible(
-      find.text('Every day at 8:30 AM'),
+      find.text('Every day at 8:00 AM'),
       200,
       scrollable: _profileList,
     );
     await _settle(tester);
-    expect(find.text('Every day at 8:30 AM'), findsOneWidget);
+    expect(find.text('Every day at 8:00 AM'), findsOneWidget);
 
     // Named rather than found by type: the settings carry a second switch of
     // the same kind — the one over anonymous usage — and "the only switch on
@@ -5773,7 +5780,7 @@ void main() {
       await _settle(tester);
 
       // The intro, not the tab shell.
-      expect(find.text('Start reading'), findsOneWidget);
+      expect(find.text('Start'), findsOneWidget);
       expect(find.byKey(const ValueKey('tab-Today')), findsNothing);
 
       final prefs = await SharedPreferences.getInstance();
@@ -5863,7 +5870,7 @@ void main() {
 
     const List<String> titles = [
       'Five cards a day',
-      'Twenty topics',
+      'Twenty subjects',
       'Say how sure you are',
       'Every card names its source',
       'Two minutes a day',
@@ -5892,7 +5899,7 @@ void main() {
 
       // And the buttons are still on screen with the home indicator taking
       // its share of the bottom.
-      final apple = tester.getRect(find.text('Start reading'));
+      final apple = tester.getRect(find.text('Start'));
       expect(apple.bottom, lessThanOrEqualTo(screen.height - insets.bottom));
     });
 
@@ -5972,11 +5979,11 @@ void main() {
       const copy = [
         (
           'Five cards a day',
-          'Twenty subjects. Each card asks you a question, and many are drawn.',
+          'Answer, say how sure you are, find out if you were right.',
         ),
         (
-          'Twenty topics',
-          'Turn a topic down to see less of it, or off for good.',
+          'Twenty subjects',
+          'Turn a subject down to see less of it, or off for good.',
         ),
         (
           'Say how sure you are',
@@ -5984,7 +5991,7 @@ void main() {
         ),
         (
           'Every card names its source',
-          'The cards are written with AI, then checked.',
+          'The cards are written with AI. Here is how we check them.',
         ),
         (
           'Two minutes a day',
@@ -6055,7 +6062,7 @@ void main() {
       final Rect apple = tester.getRect(
         find
             .ancestor(
-              of: find.text('Start reading'),
+              of: find.text('Start'),
               matching: find.byType(Container),
             )
             .first,
@@ -6111,7 +6118,7 @@ void main() {
         expect(band.top, greaterThanOrEqualTo(20));
         final Rect title = tester.getRect(find.text('Five cards a day'));
         expect(title.top, greaterThanOrEqualTo(band.bottom));
-        final Rect apple = tester.getRect(find.text('Start reading'));
+        final Rect apple = tester.getRect(find.text('Start'));
         expect(apple.bottom, lessThanOrEqualTo(small.height));
         // The drawing is fitted to the shallower band: the name on its
         // middle line, and the name and the five cards whole inside it.

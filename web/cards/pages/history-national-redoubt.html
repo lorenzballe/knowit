@@ -21,7 +21,7 @@
 .turn>.face.away{visibility:hidden}
 .face.away .sayrow,.face.away .foot{transform:scaleX(-1)}
 
-.face{gap:1.2cqh}
+.face{gap:max(1.2cqh,8px)}
 .face .q{margin:0;box-sizing:border-box}
 .stagebox{flex:1;min-height:0;display:flex}
 #pic,#pic2{flex:1 1 auto;min-width:0;width:100%;height:100%;display:block}
@@ -30,9 +30,11 @@
 .front .sayrow{flex:0 0 auto;min-height:46px;padding-right:104px;box-sizing:border-box}
 .front .say{display:block;margin:0;padding:0;overflow-wrap:anywhere}
 .back .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
-.back .body b{color:#c8102e;font-weight:800}
+.back .body b{color:color-mix(in srgb,#c8102e 74%,var(--k));font-weight:800}
 .back .foot{flex:0 0 auto;min-height:46px;padding-right:104px;box-sizing:border-box}
 .back .src{display:block;overflow-wrap:anywhere}
+/* A small phone: the map keeps its room; what the profile already says is not said twice. */
+@container (max-height:520px){.back .more{display:none}.back .keep{padding:9px 16px}.back .keep b{display:inline;margin:0 6px 0 0}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Draw the line · how sure">
   <div class="in">
@@ -45,10 +47,10 @@
         <div class="sayrow"><p class="say" id="say">Draw the line on the map with your finger. Then say how sure you are.</p></div>
       </section>
       <section class="face back away" aria-hidden="true">
-        <h2 class="q" id="q2">Not there: it sat back from the border, high in the mountains.</h2>
+        <h2 class="q" id="q2">Not there: set back from the border, in the mountains.</h2>
         <div class="stagebox" id="stage2"><svg id="pic2" role="img" aria-label="The same map: your line dashed, and the National Redoubt in red, set back from the border inside the mountains."></svg></div>
         <svg id="cut" role="img" aria-label="Cross-section: an attacker in the lowland on the left, and a defender on a mountain top on the right, higher than the attacker. Reaching him is too costly."></svg>
-        <p class="body">Switzerland massively expanded an older line set back from its borders, up in the mountains: <b>the National Redoubt</b>. Standing higher than the enemy is an advantage.</p>
+        <p class="body">Switzerland massively expanded an older line set back from its borders, up in the mountains: <b>the National Redoubt</b>.<span class="more"> Standing higher than the enemy is an advantage.</span></p>
         <div class="keep"><b>WHAT TO KEEP</b> You don't have to beat an attacker, only make the attack not worth its price.</div>
         <div class="foot"><span class="src">Source · Geopop, “Perché la Svizzera è neutrale? Capiamo i motivi storici e geopolitici della sua imparzialità” (YouTube, 2023).</span></div>
       </section>
@@ -68,8 +70,8 @@ const Turn = {
 (() => {
   const card = Kit.$('card'), svg = Kit.$('pic'), svg2 = Kit.$('pic2'), cut = Kit.$('cut');
   const RED = '#c8102e', LAND = '#ffd77a', OCHRE = '#e0a23f', TINT = '#f6b5a9', PINK = '#ea8f84';
-  const V_NO = 'Not there: it sat back from the border, high in the mountains.';
-  const V_OK = 'Yes: it sat back from the border, high in the mountains.';
+  const V_NO = 'Not there: set back from the border, in the mountains.';
+  const V_OK = 'Yes: set back from the border, in the mountains.';
   // Switzerland, simplified (lon, lat).
   const CH = [[5.96,46.14],[6.12,46.42],[6.06,46.6],[6.43,46.92],[6.7,47.08],[6.95,47.25],[6.98,47.45],[7.2,47.49],[7.45,47.45],[7.59,47.58],[7.95,47.55],[8.2,47.6],[8.45,47.57],[8.6,47.8],[8.85,47.7],[8.75,47.65],[9.2,47.66],[9.55,47.53],[9.65,47.38],[9.53,47.27],[9.48,47.05],[9.87,46.95],[10.15,46.85],[10.47,46.87],[10.45,46.55],[10.25,46.62],[10.1,46.23],[9.95,46.38],[9.7,46.3],[9.45,46.48],[9.28,46.5],[9.25,46.22],[9.0,46.0],[9.02,45.82],[8.85,45.95],[8.72,46.1],[8.45,46.25],[8.4,46.45],[8.1,46.25],[7.85,45.93],[7.55,45.98],[7.05,45.9],[6.8,46.13],[6.85,46.4],[6.5,46.4],[6.25,46.3],[6.1,46.25]];
   // Relief: the Alps in the south, the Jura along the north-west. The plateau between stays open.
@@ -145,14 +147,14 @@ const Turn = {
     return {g};
   }
 
-  // Lock the two headlines to the same height so the bodies start level.
+  // Lock the two headlines to the same height so the bodies start level; a small phone gives the spare line to the map.
   function layout() {
     const q1 = Kit.$('q1'), q2 = Kit.$('q2');
     q1.style.minHeight = q2.style.minHeight = '';
     const now = q2.textContent; let h = q1.offsetHeight;
     for (const t of [V_NO, V_OK]) { q2.textContent = t; h = Math.max(h, q2.offsetHeight); }
     q2.textContent = now;
-    q1.style.minHeight = q2.style.minHeight = h + 'px';
+    q1.style.minHeight = h + 'px'; q2.style.minHeight = Kit.$('card').clientHeight <= 524 ? '' : h + 'px';
   }
 
   // ---------- front ----------
@@ -259,7 +261,7 @@ const Turn = {
     const line = Kit.mk('path', {d: rdD, fill: 'none', stroke: RED, 'stroke-width': 2, 'stroke-linejoin': 'round'}, L);
 
     // The reader's line, dashed, named once at its western end.
-    const you = Kit.mk('g', {}, L), dim = Kit.mk('g', {}, L);
+    const you = Kit.mk('g', {'data-you': ''}, L), dim = Kit.mk('g', {}, L);
     const pts = units.map(([u, v]) => [F.ox + u * F.s, F.oy + v * F.s]);
     if (pts.length) {
       Kit.mk('polyline', {points: pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), fill: 'none', stroke: k, 'stroke-width': 2.5, 'stroke-dasharray': '6 5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, you);
@@ -267,9 +269,15 @@ const Turn = {
       const e = txt(you, west[0], Math.min(F.H - 3, west[1] + F.fs * 1.3), 'your line', F.fs);
       const w = e.getComputedTextLength();
       e.setAttribute('x', Math.max(3, Math.min(F.W - 3 - w, west[0])));
-      // If the label would sit on the red edge, lift it above the line instead.
-      const bb = e.getBBox(), corners = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]];
-      if (corners.some(p => inPoly(p, rd))) e.setAttribute('y', Math.max(F.fs, west[1] - F.fs * .6));
+      // If the label would sit on the red edge or on the line itself, set it outside the map, level with
+      // the line's western end; with no room there, above the line.
+      const bb = e.getBBox(), mm = 3, corners = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height], [bb.x + bb.width / 2, bb.y + bb.height]];
+      const struck = pts.some(p => p[0] > bb.x - mm && p[0] < bb.x + bb.width + mm && p[1] > bb.y && p[1] < bb.y + bb.height);
+      if (struck || corners.some(p => inPoly(p, rd))) {
+        const ch = CH.map(p => F.P(...p)), edge = ch.filter(p => Math.abs(p[1] - west[1]) < F.fs * 1.2).reduce((m, p) => Math.min(m, p[0]), west[0]);
+        if (edge - 7 - w >= 3) { e.setAttribute('x', edge - 7 - w); e.setAttribute('y', Math.min(F.H - 3, west[1] + F.fs * .35)); }
+        else { const over = pts.filter(p => p[0] < bb.x + bb.width + mm).reduce((m, p) => Math.min(m, p[1]), west[1]); e.setAttribute('y', Math.max(F.fs, over - F.fs * .5)); }
+      }
       // How far it sat from the heights: a plain dimension from the middle of the line to the Redoubt.
       const mid = pts[pts.length >> 1];
       if (!lastOk && !inPoly(mid, rd)) {

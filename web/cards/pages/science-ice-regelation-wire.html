@@ -75,7 +75,7 @@ function draw() {
   const tStyle = {'font-size': fs, 'font-family': 'var(--body)', 'font-weight': 700, fill: '#0b3550', 'text-anchor': 'middle'};
   const tMelt = Kit.mk('text', {...tStyle, x: bx + bw / 2}, svg); tMelt.textContent = 'melts under the wire';
   const tFreeze = Kit.mk('text', {...tStyle, x: bx + bw / 2}, svg); tFreeze.textContent = 'freezes again above';
-  const tDone = Kit.mk('text', {...tStyle, x: bx + bw / 2, y: top + bh / 2, 'font-size': fs * 1.15}, svg); tDone.textContent = 'still one block';
+  const tDone = Kit.mk('text', {...tStyle, x: bx + bw / 2, y: top + bh / 2, 'dominant-baseline': 'central', 'font-size': fs * 1.15}, svg); tDone.textContent = 'still one block';
   const fitText = t => { const w = t.getComputedTextLength ? t.getComputedTextLength() : 0; if (w > bw - 10) t.setAttribute('font-size', fs * (bw - 10) / w); };
   [tMelt, tFreeze].forEach(fitText);
   G = {top, bh, bx, bw, lx, rx, L, H, fs, scar, bs, film, wire, b1, b2, tMelt, tFreeze, tDone};

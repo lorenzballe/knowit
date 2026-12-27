@@ -16,6 +16,7 @@
 #hold{flex:none;position:relative;overflow:hidden;align-self:stretch;margin:.4cqh 0 0;font:800 max(2.1cqh,14px)/1 var(--body);color:#f8f3e9;background:#1b1a17;border:0;border-radius:99px;padding:max(1.5cqh,11px) 5cqw;display:flex;align-items:center;justify-content:center;gap:2.6cqw;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s cubic-bezier(.3,1.6,.5,1)}
 #hold .fill{position:absolute;inset:0;background:#4a0b1f;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .5s cubic-bezier(.2,.9,.3,1)}
 #hold span{position:relative}
+#hold+.say{margin-top:max(1cqh,7px)}
 #hold .dot{flex:none;width:max(1.4cqh,10px);height:max(1.4cqh,10px);border-radius:50%;background:#ff5a3c;animation:beat 1.3s ease-in-out infinite}
 @keyframes beat{50%{opacity:.45}}
 .kit-calm #hold .dot{animation:none}
@@ -42,7 +43,7 @@
   gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
   const svg = Kit.$('pic'), hold = Kit.$('hold'), say = Kit.$('say');
   // flat palette: white ink on the card colour, one dark red for acetaldehyde, navy for DNA, green for repair
-  const C = {ink: '#ffffff', mut: 'rgba(255,255,255,.88)', grid: 'rgba(255,255,255,.45)', eth: 'rgba(255,255,255,.85)', ace: '#4a0b1f', dna: '#14233a', dna2: '#f3e6d8', fix: '#064d36', gold: '#f5c542', dk: '#3a0618',
+  const C = {ink: '#ffffff', mut: '#ffffff', grid: 'rgba(255,255,255,.45)', eth: 'rgba(255,255,255,.85)', ace: '#4a0b1f', dna: '#14233a', dna2: '#f3e6d8', fix: '#064d36', gold: '#f5c542', dk: '#3a0618',
     liver: '#7b3f2f', liverDk: '#4f241b', bile: '#8aa04f', wine: '#f2c75c', cream: '#fbeed6'};
   const NEED = 5;
   const st = {conv: 0, breaks: 0, claim: 0, done: false, red: false, hitOnce: false, wowT: -1e9};
@@ -186,7 +187,7 @@
     G.cB = T(L.labs, xT, L1, 'DNA breaks · 0', {a: 'end', fill: C.ace, w: 700, free: true});
     if (rows === 2) {
       Kit.mk('circle', {cx: xI, cy: L1 - f * .35, r: f * .28, fill: C.ace}, L.labs);
-      G.cR = T(L.labs, xT, L2, 'repairs · 0', {a: 'end', fill: C.fix, w: 700, free: true});
+      G.cR = T(L.labs, xT, L2, 'repairs · 0', {a: 'end', fill: '#02301f', w: 700, free: true});
     }
     G.fixX = xI; G.fixY = (rows === 2 ? L2 : L1) - f * .35;
     G.fix = Kit.mk('g', {}, L.fixl);

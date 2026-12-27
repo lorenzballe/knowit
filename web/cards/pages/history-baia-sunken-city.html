@@ -31,7 +31,7 @@
 <script src="kit/astute-card.js"></script>
 <script>
 const MAX = 8.3;                                  // metres the coast sinks: the Roman floor goes from +0.3 m to −8 m
-const INK = '#10100c', SEA = '#2f7fe0', MAGMA = '#ff5a1f', CORE = '#ffc83d', STONE = '#fffbf0', SKIN = '#f2c29b', ROCK = ['#f6d892', '#ecbb6a', '#d99a50'];
+const INK = '#10100c', SEA = '#2872d0', MAGMA = '#ff5a1f', CORE = '#ffc83d', STONE = '#fffbf0', SKIN = '#f2c29b', ROCK = ['#f6d892', '#ecbb6a', '#d99a50'];
 const MSG = {
   walls: 'House walls: the outlines of the homes are so clear you can see them from Google Maps.',
   mosaic: 'Mosaics: the decorated floors of Roman rooms, still lying on the seabed.',
@@ -48,7 +48,7 @@ function build() {
   pulses.forEach(t => t.kill()); pulses = [];
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(10.5, f * .8), big = Math.max(20, f * 1.75);
+  const fs = Math.max(12, f * .8), big = Math.max(20, f * 1.75);
   // What the picture shows, in metres: the sky over the city while it can still be dry, only a strip of
   // it once the city is under (the view goes down with it); under the sunken floor, a band of volcanic ground.
   const top = done ? 1.1 : 4.3, ground = 2.4;
@@ -86,7 +86,7 @@ function build() {
 
   // Life over the ruins, once they are deep.
   const life = Kit.mk('g', {opacity: 0}, world);
-  swimmer(life, W * .52, Y(-3.4), Math.min(W * .12, 2 * ppm));
+  swimmer(life, W * .43, Y(-3.4), Math.min(W * .12, 2 * ppm));
   fish(life, W * .1, Y(-3.1), Math.max(7, .55 * ppm)); fish(life, W * .18, Y(-3.8), Math.max(6, .45 * ppm));
 
   // The depth pole, standing in the sea: a band a metre, numbers every two.
@@ -94,8 +94,9 @@ function build() {
   Kit.mk('rect', {x: pole - pw / 2, y: Y(1), width: pw, height: Y(-MAX - 1) - Y(1), fill: STONE, stroke: INK, 'stroke-width': 2}, pg);
   for (let d = 0; d < 8; d += 2) Kit.mk('rect', {x: pole - pw / 2, y: Y(-d) , width: pw, height: ppm, fill: INK}, pg);
   const nums = [0, 2, 4, 6, 8].map(d => {
-    const t = Kit.mk('text', {x: pole + pw / 2 + 5, y: Y(-d) + fs * .36, 'font-size': fs, 'font-weight': 700, fill: '#fff', 'font-family': 'var(--body)'}, pg);
-    t.textContent = d === 8 ? '8 m' : String(d); return {t, d};
+    const t = Kit.mk('text', {x: pole + pw / 2 + 5, y: Y(-d) + fs * (d ? .36 : 1.15), 'font-size': fs, 'font-weight': 700, fill: '#fff', 'font-family': 'var(--body)'}, pg);
+    // on a short drawing the 2 would sit on the 0: left out there
+    t.textContent = d === 8 ? '8 m' : d === 2 && 2 * ppm < fs * 2.2 ? '' : String(d); return {t, d};
   });
   const band = Kit.mk('g', {opacity: 0}, pg);
   Kit.mk('path', {d: `M${pole + pw / 2 + 3},${Y(-5)} h5 V${Y(-8)} h-5`, fill: 'none', stroke: '#fff', 'stroke-width': 2.5, 'stroke-linejoin': 'round'}, band);

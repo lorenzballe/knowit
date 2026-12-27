@@ -11,7 +11,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { countStep, readStep, totalsOf, type Taken } from './steps.js';
+import { STEPS, countStep, readStep, totalsOf, type Taken } from './steps.js';
 
 const up = !!process.env.FIRESTORE_EMULATOR_HOST;
 
@@ -41,7 +41,14 @@ test('every step adds one to its own day, and the day holds numbers and nothing 
   await countStep(db, taken('first_open', '2026-11-27'));
 
   const today = await db.collection('steps').doc('2026-11-28').get();
-  assert.deepEqual(totalsOf(today.data()), { first_open: 3, intro_done: 3, first_run_done: 2, first_day_done: 1, next_day: 1 });
+  assert.deepEqual(totalsOf(today.data()), {
+    ...Object.fromEntries(STEPS.map((s) => [s, 0])),
+    first_open: 3,
+    intro_done: 3,
+    first_run_done: 2,
+    first_day_done: 1,
+    next_day: 1,
+  });
   assert.deepEqual(Object.keys(today.data() ?? {}).sort(), ['first_day_done', 'first_open', 'first_run_done', 'intro_done', 'next_day']);
 
   const yesterday = await db.collection('steps').doc('2026-11-27').get();

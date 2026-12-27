@@ -32,7 +32,7 @@
 .chip .n{flex:none;width:max(3.2cqh,22px);height:max(3.2cqh,22px);border-radius:50%;display:grid;place-items:center;font:700 max(1.6cqh,12px)/1 var(--body);color:#1b1f33;box-shadow:inset 0 0 0 .2cqh rgba(27,31,51,.35);border:0}
 .chip .short{display:none}
 .chip.on .n{background:#1b1f33;color:#fffaf0;box-shadow:none}
-.chip.ok .n{background:#2f8f5b;color:#fff;box-shadow:none}
+.chip.ok .n{background:#24764a;color:#fff;box-shadow:none}
 .chip.bad .n{background:#c8473a;color:#fff;box-shadow:none}
 .chip.lit{box-shadow:0 0 0 .32cqh #1b1f33}
 #chips.row{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.6cqw}
@@ -233,7 +233,7 @@
     });
     if (H - DKY >= fs * .9) {
       const lx2 = bx + bw + fs * .5, ly2 = Math.min(H - fs * .35, DKY + fs * 1.15);
-      const bl = mk('text', {x: lx2, y: ly2, class: 'k', 'font-size': fs * 1.1, style: HAND}, fg);
+      const bl = mk('text', {x: lx2, y: ly2, class: 'c', 'font-size': fs * 1.1, style: HAND}, fg);
       bl.textContent = '← the nuclear briefcase';
       if (bl.getComputedTextLength() + lx2 > W - 4) bl.textContent = '← the briefcase';
       if (bl.getComputedTextLength() + lx2 > W - 4) bl.remove();

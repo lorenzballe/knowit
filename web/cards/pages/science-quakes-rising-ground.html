@@ -48,7 +48,7 @@ function build() {
   const svg = Kit.$('sv');
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(10.5, f * .78);
+  const fs = Math.max(12, f * .78);
   const pH = Math.min(H * .36, Math.max(fs * 4.6, H * .27));       // the seismograph's paper
   const avail = H - pH - 8;
   const B = avail * .2;                                             // how high the ground can rise

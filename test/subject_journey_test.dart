@@ -119,12 +119,14 @@ Future<void> _pumpPage(
   WidgetTester tester,
   AppState app, {
   Brightness brightness = Brightness.dark,
+  Locale? locale,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
       debugShowCheckedModeBanner: false,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      locale: locale,
       theme: buildAstutoTheme(brightness),
       home: SubjectHomeScreen(app: app, topicKey: 'economics'),
     ),
@@ -149,6 +151,23 @@ void main() {
         TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     view.resetPhysicalSize();
     view.resetDevicePixelRatio();
+  });
+
+  testWidgets('its three figures stand in boxes of one height, whichever '
+      'words take two lines', (tester) async {
+    final AppState app = await _app(tester, _reader(plus: true, paper: false));
+    // "QUESTA SETTIMANA" takes two lines, its neighbours one.
+    await _pumpPage(tester, app, locale: const Locale('it'));
+    expect(tester.takeException(), isNull);
+    final List<Rect> boxes = [
+      for (final String k in ['right', 'week', 'due'])
+        tester.getRect(find.byKey(ValueKey('subject-stat-$k'))),
+    ];
+    for (final Rect r in boxes) {
+      expect(r.top, moreOrLessEquals(boxes.first.top));
+      expect(r.height, moreOrLessEquals(boxes.first.height));
+      expect(r.width, moreOrLessEquals(boxes.first.width));
+    }
   });
 
   for (final paper in [false, true]) {

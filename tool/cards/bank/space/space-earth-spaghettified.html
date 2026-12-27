@@ -12,8 +12,8 @@
 <style>
 #stage{display:flex;flex-direction:column;flex:1;min-height:0}
 #note{flex:none;padding:.3cqh 1cqw 0}
-#nh{font:700 max(2.3cqh,16px)/1.15 var(--body);color:#ffc83d;display:flex;gap:2.4cqw;align-items:baseline;margin:0}
-#nh .n{font:600 max(1.85cqh,13px)/1 var(--body);color:var(--k);opacity:.6}
+#nh{font:700 max(2.3cqh,16px)/1.15 var(--body);color:#ffeeb0;display:flex;gap:2.4cqw;align-items:baseline;margin:0}
+#nh .n{font:600 max(1.85cqh,13px)/1 var(--body);color:var(--k);opacity:.92}
 #ns{font:500 max(1.85cqh,13px)/1.3 var(--body);color:var(--k);margin:.5cqh 0 0;min-height:calc(3.9 * max(1.85cqh,13px));overflow-wrap:break-word}
 .done #ns{display:none}
 #pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:ew-resize;overflow:hidden}
@@ -118,7 +118,7 @@
     mk('circle', {r: fs * .72, fill: PAPER, stroke: INK, 'stroke-width': 1.5}, G.handle);
     mk('circle', {r: fs * .42, fill: SEA}, G.handle);
     G.hint = mk('g', {class: 'hint', opacity: touched ? 0 : 1}, svg);
-    label({x: xR - fs * 1.3, y: ry - fs * .85, 'text-anchor': 'end', fill: RED}, G.hint, '← Drag Earth toward the hole');
+    label({x: xR - fs * 1.3, y: ry - fs * .85, 'text-anchor': 'end', fill: '#ffeeb0'}, G.hint, '← Drag Earth toward the hole');
 
     // ---- Earth, drawn in a 100-unit disc and stretched as a whole
     G.earth = mk('g', {}, svg);
@@ -170,7 +170,7 @@
     G.rev = mk('g', {opacity: 0}, svg);
     G.sLine = mk('path', {d: `M${W * .955},${by} L${bx + rb * .9},${by}`, fill: 'none', stroke: INK, 'stroke-width': 1, opacity: .45}, G.rev);
     const mid = (bx + rb + W * .95) / 2;
-    G.sLbl = label({x: mid, y: by - fs * 1.5, 'text-anchor': 'middle', fill: RED, stroke: PAPER, 'stroke-width': 3, 'paint-order': 'stroke'}, G.rev, 'Earth, now a stream of particles');
+    G.sLbl = label({x: mid, y: by - fs * 1.5, 'text-anchor': 'middle', fill: '#ffeeb0', stroke: PAPER, 'stroke-width': 3, 'paint-order': 'stroke'}, G.rev, 'Earth, now a stream of particles');
     const tw = G.sLbl.getComputedTextLength ? G.sLbl.getComputedTextLength() : W * .5;
     let lx = mid; lx += Math.max(4 - (lx - tw / 2), Math.min(0, W - fs * 2 - (lx + tw / 2)));
     G.sLbl.setAttribute('x', lx);

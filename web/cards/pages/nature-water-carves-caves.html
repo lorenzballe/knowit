@@ -127,9 +127,11 @@ function draw() {
   }
   // labels
   ctx.font = `700 ${Math.max(12, f * 0.8)}px ${getComputedStyle(document.body).getPropertyValue('--body') || 'sans-serif'}`;
-  ctx.fillStyle = 'rgba(70,58,40,.6)'; ctx.textBaseline = 'middle';
-  ctx.textAlign = 'left'; ctx.fillText('LIMESTONE', ox + cs * 1.5, oy + (ROWS - 3) * cs);
-  ctx.textAlign = 'right'; ctx.fillText('spring →', ox + gw - cs * 0.8, oy + (bedRow - 2.2) * cs);
+  // dark on the rock, with the rock's own colour round each letter, so a passage can run behind a word
+  ctx.fillStyle = '#2b2314'; ctx.strokeStyle = '#cfc5ad'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.textBaseline = 'middle';
+  const name = (s, x, y) => { ctx.strokeText(s, x, y); ctx.fillText(s, x, y); };
+  ctx.textAlign = 'left'; name('LIMESTONE', ox + cs * 1.5, oy + (ROWS - 3) * cs);
+  ctx.textAlign = 'right'; name('spring →', ox + gw - cs * 0.8, oy + (bedRow - 2.2) * cs);
   // cloud: where the rain will fall
   const cx = ox + (aimC + 0.5) * cs, cy = oy + cs * 2.6, s = cs * (1.1 + 0.08 * Math.sin(pulse));
   ctx.fillStyle = '#fff';

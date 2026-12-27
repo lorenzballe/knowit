@@ -18,6 +18,8 @@
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize;outline:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 #cv:focus-visible{outline:max(.3cqh,2px) solid var(--k);outline-offset:max(.4cqh,3px);border-radius:max(1.8cqh,12px)}
 #why{display:flex;flex-direction:column;gap:1cqh}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <!-- data-topic is the card's topic: the kit dresses the card in the subject's colour, mark and name
      (in the app, in the reader's language). The id stays "card". -->
@@ -153,7 +155,7 @@ function layout() {
   const {x, W, H} = f;
   const tr = x.getTransform ? x.getTransform() : null, dpr = tr && tr.a > 0 ? tr.a : 1;
   const box = card.getBoundingClientRect(), cq = Math.max(4, box.height / 100), cw = Math.max(3, box.width / 100);
-  const fs = {big: Math.max(3.3 * cq, 20), cap: Math.max(1.65 * cq, 12), lab: Math.max(2.05 * cq, 13), tick: Math.max(1.5 * cq, 11)};
+  const fs = {big: Math.max(3.3 * cq, 20), cap: Math.max(1.65 * cq, 12), lab: Math.max(2.05 * cq, 13), tick: Math.max(1.5 * cq, 12)};
   const font = {mono: fam('--mono', 'ui-monospace, Menlo, monospace'), body: fam('--body', 'system-ui, sans-serif')};
   const th = Math.max(7, fs.lab * .55);
   const rulerH = fs.lab * 1.15 + 5 + th * 2 + 3 + fs.tick * 1.25;
@@ -286,7 +288,7 @@ function ruler(x, g) {
     x.strokeStyle = rgba(g.ink, maj ? .65 : .38); x.lineWidth = maj ? 1.6 : 1.1;
     x.beginPath(); x.moveTo(xx, yL - hh); x.lineTo(xx, yL + hh); x.stroke();
   }
-  x.font = `500 ${g.fs.tick}px ${g.font.body}`; x.fillStyle = rgba(g.ink, .7); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.font = `600 ${g.fs.tick}px ${g.font.body}`; x.fillStyle = rgba(g.ink, .94); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
   for (const [i, t] of TICKS) { const w = x.measureText(t).width; x.fillText(t, clamp(X(i) - w / 2, 1, g.W - w - 1), g.yTick); }
   if (!S.locked) {
     const xx = X(S.zc);
@@ -317,7 +319,7 @@ function ruler(x, g) {
         else { lg += ov / 2; lt -= ov / 2; if (lt < 1) { lg += 1 - lt; lt = 1; } if (lg + wg > g.W - 1) { lt -= lg + wg - g.W + 1; lg = g.W - 1 - wg; } }
       }
     }
-    if (showG) { x.font = `600 ${g.fs.lab}px ${g.font.body}`; x.fillStyle = rgba(g.ink, .7); x.fillText(gt, lg, yLab); }
+    if (showG) { x.font = `600 ${g.fs.lab}px ${g.font.body}`; x.fillStyle = rgba(g.ink, .94); x.fillText(gt, lg, yLab); }
     x.font = `700 ${g.fs.lab}px ${g.font.body}`; x.fillStyle = rgba(g.ink, 1); x.fillText(tt, lt, yLab);
   }
   x.restore();
@@ -422,7 +424,7 @@ function launch(g, ok, pct) {
 function land(g, ok, pct) {
   S.z = TRUE; S.landed = true; dirty = true;
   const d = TRUE - g, times = Math.pow(10, Math.abs(d)).toLocaleString('en-US');
-  Kit.hide('say'); Kit.show('why');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, ok ? `${WORDS[g]}, right` : `${short(g)}, ${times}× too ${d > 0 ? 'few' : 'many'}`);
   Kit.show('keep');
   Kit.haptic(ok ? 'success' : 'light');

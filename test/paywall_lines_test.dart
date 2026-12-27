@@ -215,7 +215,7 @@ void main() {
       expect(
         find.descendant(
           of: under,
-          matching: find.textContaining('Cancel before'),
+          matching: find.textContaining('Cancel 24 hours before'),
         ),
         findsOneWidget,
       );

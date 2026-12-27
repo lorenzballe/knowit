@@ -139,8 +139,8 @@ const Turn = {
     // One line only: the equator.
     const ey = P(F, 0, 0)[1];
     Kit.mk('line', {x1: F.x0, x2: F.x1, y1: ey, y2: ey, stroke: INK, 'stroke-width': 1.4, opacity: .5}, gG);
-    text(gG, F.x1 - 2, ey - 5, 'equator', {'text-anchor': 'end', 'font-weight': 600, opacity: .8});
-    land(gL, F, AF); land(gL, F, RU);
+    text(gG, F.x1 - 2, ey - 5, 'equator', {'text-anchor': 'end', 'font-weight': 600, opacity: 1});
+    land(gL, F, AF, {'fill-opacity': .11}); land(gL, F, RU, {'fill-opacity': .11});
     const TP = proj(F, moved(1));
     rTrue = area(TP) / area(proj(F, AF));
     ghostCtr = P(F, 20, 3);

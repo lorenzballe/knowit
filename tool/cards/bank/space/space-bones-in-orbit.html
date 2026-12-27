@@ -45,6 +45,7 @@
 .hint{animation:nudge 1.4s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
 .kit-calm .hint{animation:none}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Drag the bone · how sure">
   <div class="in">
@@ -170,7 +171,7 @@ const Turn = {
     Kit.mk('line', {x1: -7, x2: 7, y1: -4.5, y2: -4.5, stroke: '#fff', 'stroke-width': 2.6, 'stroke-linecap': 'round'}, hd);
     Kit.mk('path', {d: 'M-5,1 L0,6 L5,1', stroke: '#fff', 'stroke-width': 2.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, hd);
     placeHandle();
-    G.num = txt(G.right, cxR, yb + big * .95, `−${pct(guess)}`, {'text-anchor': 'middle', opacity: touched ? 1 : .6}, `font-family:var(--display);font-size:${big}px;font-weight:800`);
+    G.num = txt(G.right, cxR, yb + big * .95, `−${pct(guess)}`, {'text-anchor': 'middle', opacity: touched ? 1 : .85}, `font-family:var(--display);font-size:${big}px;font-weight:800`);
     txt(G.right, cxR, yLab, '1 month later', {'text-anchor': 'middle'});
     G.zone = Kit.mk('rect', {class: 'zone', x: cxR - 50 * s - 16, y: oy - 8, width: 100 * s + 32, height: yb - oy + big * 1.2 + 8, fill: 'transparent', 'pointer-events': 'all'}, G.right);
     G.zone.addEventListener('pointerdown', start);

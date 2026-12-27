@@ -184,6 +184,7 @@ abstract final class ProfileLayout {
 ///
 /// ```json
 /// {"look": "c", "plan": "year", "offering": "winter",
+///  "points": ["ask", "books"], "cards": ["nature-2"],
 ///  "headlines": {"*": {"title": {"en": "…"}, "mark": {"en": "…"}, "line": {"en": "…"}},
 ///                "journey": {…}}}
 /// ```
@@ -212,6 +213,42 @@ abstract final class PaywallRemote {
     return raw is String && RegExp(r'^[A-Za-z0-9_.\-]{1,64}$').hasMatch(raw)
         ? raw
         : null;
+  }
+
+  /// The things Astute+ gives that the first screen can name, by the names
+  /// the server uses for them (`points`).
+  static const List<String> things = [
+    'ask',
+    'books',
+    'five',
+    'listen',
+    'coach',
+    'gap',
+    'read',
+  ];
+
+  /// The things named under the headline, in the server's order; empty for
+  /// the build's.
+  static List<String> points({RemoteContext? at}) => [
+    for (final String name in _names('points', at))
+      if (things.contains(name)) name,
+  ];
+
+  /// The ids the hand over the headline is dealt from, in place of the
+  /// build's: its cards, its courses, its books. Empty for the build's, and
+  /// one the phone does not have is passed over.
+  static List<String> cards({RemoteContext? at}) => _names('cards', at);
+  static List<String> courses({RemoteContext? at}) => _names('courses', at);
+  static List<String> books({RemoteContext? at}) => _names('books', at);
+
+  static List<String> _names(String key, RemoteContext? at) {
+    final Object? raw = remoteLayout('paywall', at: at)?[key];
+    return raw is List
+        ? {
+            for (final Object? v in raw)
+              if (v is String) v,
+          }.toList()
+        : const [];
   }
 
   /// The headline for the door [source] in [language]: the door's own, or
@@ -247,7 +284,7 @@ abstract final class PaywallRemote {
 /// is the switches' (`trial.firstRun`, `trial.reverse`).
 abstract final class OnboardingRemote {
   /// The question steps, in the build's order.
-  static const List<String> steps = ['personalize', 'loves', 'skills'];
+  static const List<String> steps = ['personalize', 'loves', 'skips', 'skills'];
 
   /// The pages of the few questions, in the build's order.
   static const List<String> pages = ['why', 'time', 'when', 'goal'];
@@ -301,16 +338,21 @@ abstract final class OnboardingRemote {
 
   /// The step that follows [step] (null for the welcome), or null when the
   /// questions are over. [lovesOn] is the switch `firstRun.loves`, which a
-  /// build without this part reads alone; [skillsOn], `firstRun.skills`.
+  /// build without this part reads alone; [skillsOn], `firstRun.skills`;
+  /// [skipsOn], `firstRun.skips`.
   static String? next(
     String? step, {
     required bool lovesOn,
     bool skillsOn = false,
+    bool skipsOn = false,
     RemoteContext? at,
   }) {
     final List<String> asked = [
       for (final String s in stepsFor(at: at) ?? steps)
-        if ((s != 'loves' || lovesOn) && (s != 'skills' || skillsOn)) s,
+        if ((s != 'loves' || lovesOn) &&
+            (s != 'skips' || skipsOn) &&
+            (s != 'skills' || skillsOn))
+          s,
     ];
     if (step == null) return asked.isEmpty ? null : asked.first;
     final int i = asked.indexOf(step);

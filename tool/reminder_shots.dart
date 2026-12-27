@@ -228,7 +228,7 @@ void main() {
     testWidgets('remind-$theme', (tester) async {
       await rise(tester, theme: theme);
       await shoot('remind-$theme-1');
-      await tester.tap(find.byKey(const ValueKey('reminder-at-08:30')));
+      await tester.tap(find.byKey(const ValueKey('reminder-at-08:00')));
       await settle(tester);
       await shoot('remind-$theme-2');
       await own(tester, '21', '45');

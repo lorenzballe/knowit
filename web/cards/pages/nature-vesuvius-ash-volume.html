@@ -17,6 +17,7 @@
 .turn{position:relative;flex:1 1 auto;min-height:0;display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.8,.24,1)}
 .card .in{perspective:1600px}
 .turn>.face{grid-area:1/1;display:flex;flex-direction:column;min-height:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;gap:1.2cqh}
+.turn>.back{gap:max(1.2cqh,8px)}
 .turn>.back{transform:rotateY(180deg)}
 .turn.over{transform:rotateY(180deg)}
 /* once the card has turned past edge-on, take the front out of the picture entirely */

@@ -76,7 +76,7 @@ function draw() {
   const flow = mk('path', {d: sp, fill: 'none', stroke: '#fff3c4', 'stroke-width': Math.max(2, W * .008), 'stroke-dasharray': `${W * .03} ${W * .05}`, 'stroke-linecap': 'round'}, g1);
   if (!Kit.calm) tweens.push(gsap.to(flow, {attr: {'stroke-dashoffset': -W * .8}, duration: 6, repeat: -1, ease: 'none'}));
   const t1 = mk('text', {x: X(.36), y: Y(.13), fill: INK, 'font-size': fs * 1.3, 'font-weight': 800}, g1); t1.textContent = '26 °C';
-  const t1b = mk('text', {x: X(.36), y: Y(.13) + fs * 1.4, fill: INK, 'font-size': fs}, g1); t1b.textContent = 'warm current';
+  const t1b = mk('text', {x: X(.36), y: Y(.13) + fs * 1.4, fill: INK, 'font-size': fs, style: 'paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round'}, g1); t1b.textContent = 'warm current';
 
   // Layer 2: cool air
   const g2 = L.g2 = mk('g', {opacity: 0}, root);
@@ -95,7 +95,7 @@ function draw() {
   mk('path', {d: `M${X(.2)} ${Y(.56)} L${X(.82)} ${Y(.2)} L${X(.74)} ${Y(.86)} Z`, fill: 'rgba(16,16,12,.07)', stroke: INK, 'stroke-width': Math.max(1.5, W * .005), 'stroke-dasharray': `${W * .02} ${W * .015}`}, root);
   const lb = (x, y, t, a) => { const e = mk('text', {x, y, fill: INK, 'font-size': fs, 'text-anchor': a}, root); e.textContent = t; };
   lb(X(.82), Y(.2) - fs * .9, 'Bermuda', 'middle');
-  lb(X(.74), Y(.86) + fs * 1.5, 'Puerto Rico', 'middle');
+  lb(X(.74), Math.min(H - 3, Y(.86) + fs * 2), 'Puerto Rico', 'middle');
   const mt = mk('text', {x: X(.17), y: Y(.56) - fs * .5, fill: INK, 'font-size': fs, 'text-anchor': 'end'}, root); mt.textContent = 'Miami';
   mk('circle', {cx: X(.2), cy: Y(.56), r: Math.max(3, W * .01), fill: INK}, root);
 
@@ -121,7 +121,7 @@ function draw() {
     [[-R, 0, R * .8], [0, -R * .5, R], [R, 0, R * .8], [0, R * .2, R * .9]].forEach(([a, b, rr]) => mk('circle', {cx: a, cy: b, r: rr, fill: '#5b6773'}, c));
     clouds.push(c);
   });
-  const st = mk('text', {x: X(.3), y: Y(.86) - fs * .3, fill: INK, 'font-size': fs}, g3); st.textContent = 'sudden storms';
+  const st = mk('text', {x: X(.3), y: Y(.86) - fs * .3, fill: INK, 'font-size': fs, style: 'paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round'}, g3); st.textContent = 'sudden storms';
   L.clouds = clouds;
   apply(false);
 }

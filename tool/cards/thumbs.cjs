@@ -55,6 +55,9 @@ const LOW_FRONT = low(33);
 // Two whose drawing, given a little less room, sets itself out small: they keep the room they had.
 const ROOMY = new Set(['psychology-pupil-pick', 'science-snow-flips-friction']);
 const ORIGIN = 'https://card.astute/';
+// What speaks of the answer played: what "you" said, did or guessed, the mark of your guess on a scale ("You: 44%"), your
+// bet. The back is shown for a card someone read, with their own answer, which the photographer's is not.
+const YOU = String.raw`\b(you (said|were|guessed|picked|chose|put|answered|placed|went|stood|lean|braked|broke|paid|step out)|your (guess|pick|answer|choice|bet|estimate|order|limit|door|tap|first slip))\b|\byou:? ?[−+×x$€£~≈-]? ?\d|^bet:`;
 // The pictures' edition, as tool/cards/bundle.py keeps it (PICTURES): bumped when the kit changes how
 // every page is drawn, so every picture is taken again under a new name.
 const PICTURES = '\n<!-- pictures 5 -->';
@@ -191,6 +194,7 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster
     const walk = document.createTreeWalker(q, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.replace(/(\d) (?=(g|kg|mg|m|km|cm|mm|l|ml|℮|%|°|cal|kcal|min|s|h|am|pm)\b|℮|%|°)/g, '$1\u00a0').replace(/ (?=℮)/g, '\u00a0');
   }, true));
+  await page.addInitScript(() => { const P = CanvasRenderingContext2D.prototype; for (const f of ['fillText', 'strokeText']) { const draw = P[f]; P[f] = function (t, ...at) { if (!(window.__notMine && window.__notMine.test(String(t)))) draw.call(this, t, ...at); }; } });
   await page.addInitScript(([e, b]) => { window.ASTUTE_ENV = e; window.ASTUTE_SEND = t => window.__astuteHeard(t); (0, eval)(b); }, [env, bridge]);
   await page.route('**/*', r => {
     const url = r.request().url();
@@ -209,20 +213,38 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster
     if (poster) return await page.evaluate(POSTER);
     if (only !== 'back') await page.screenshot({path: path.join(raw, `${name}-front.png`)});
     if (only === 'front') return;
+    await page.evaluate(you => { window.__notMine = new RegExp(you, 'i'); window.__tag = document.querySelector('.card .label .tag')?.textContent; }, YOU);
     const played = await page.evaluate(async () => { const f = typeof Kit !== 'undefined' && Kit.play && Kit.play[document.querySelector('.card')?.id]; if (!f) return false; await f(); return true; });
     if (!played) throw new Error('no Kit.play');
     await settle(page, 3200, 9000);
-    // The back is shown for a card someone read, with their own answer, which this one is not: the
-    // answer played here is the photographer's. So what speaks of it (the kit's verdict line, and any
-    // line or label saying what "you" said or guessed) is hidden, its room kept, before the picture.
+    // What speaks of the answer played (the kit's verdict line, and any line or label YOU finds) is hidden, its room
+    // kept, before the picture.
+    // A sentence of the reader's own in the midst of others is marked by its page (data-you): the others close up on it,
+    // and a drawing given the room it leaves draws itself again, so the labels are looked at after that.
+    const marked = await page.evaluate(() => { const own = [...document.querySelectorAll('.card [data-you]')].filter(el => el.getClientRects().length); own.forEach(el => { el.style.display = 'none'; }); return own.length; });
+    if (marked) await settle(page, 1200, 6000);
     await page.evaluate(() => {
-      const YOU = /\b(you (said|were|guessed|picked|chose|put|answered|placed|went)|your (guess|pick|answer|choice|bet|estimate))\b/i;
+      const YOU = window.__notMine, SHAPE = /^(line|rect|circle|ellipse|path|polygon)$/;
+      document.querySelectorAll('.card [data-you]').forEach(el => { el.style.display = 'none'; });
       document.querySelectorAll('.grade').forEach(el => { el.style.visibility = 'hidden'; });
+      // And a tag that turned into the verdict ("NOT QUITE") says again what it said.
+      const tag = document.querySelector('.card .label .tag'); if (tag && window.__tag && tag.textContent !== window.__tag) tag.textContent = window.__tag;
       for (const el of document.querySelectorAll('.card *')) {
-        // The line to keep speaks to every reader ("a choice you were already making"), never of the answer played.
-        if (el.closest('.keep')) continue;
-        const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ');
-        if (YOU.test(own)) el.style.visibility = 'hidden';
+        // The question, the tag and the line to keep speak to every reader ("a choice you were already making").
+        if (el.closest('.keep, .q, .tag, [data-you]')) continue;
+        const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim();
+        // So does a paragraph that comes to "your guess" further on; what it says of this answer, its page marks.
+        const at = own.search(YOU); if (at < 0 || (at > 0 && own.length > 60)) continue;
+        // A paragraph that opens on it is all about it.
+        const p = /^(B|STRONG|SPAN|I|EM)$/.test(el.tagName) ? el.closest('p') : null;
+        (p && !p.closest('.keep') && p.textContent.trim().startsWith(own) ? p : el).style.visibility = 'hidden';
+        // A label in a drawing goes with its mark (the pin, the line that led from it, the pill it is written on), when
+        // the two have a group of their own.
+        const g = el.closest('g');
+        if (g && g.children.length < 6 && [...g.children].every(c => c === el || SHAPE.test(c.tagName))) g.style.visibility = 'hidden';
+        // And a verdict of the page's own with the tick beside it.
+        const row = el.parentElement;
+        if (!el.closest('svg') && row && row.querySelector(':scope>svg') && [...row.children].every(c => c === el || c.tagName === 'svg')) row.style.visibility = 'hidden';
       }
     });
     await page.waitForTimeout(100);

@@ -39,6 +39,7 @@ import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart'
     show FirstRunLights, kFirstRunLines;
 import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/small_print.dart';
 import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
@@ -48,13 +49,18 @@ import 'package:astuto/explore/blocks/core/founders_block.dart'
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
-import 'package:astuto/explore/blocks/core/learn_block.dart' show kCourseDecks;
-import 'package:astuto/courses/course_page.dart' show kCourseHead;
+import 'package:astuto/explore/blocks/core/learn_block.dart'
+    show kCourseDecks, kCoursesFilters;
+import 'package:astuto/courses/course_page.dart'
+    show kCourseHead, kCoursePageObject;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
         kCoursesTaste,
+        kLessonFog,
         kLessonHeading,
+        kLessonNext,
+        kLessonRound,
         kLessonRow,
         kLessonRule,
         kLessonScene,
@@ -75,6 +81,7 @@ import 'package:astuto/screens/pill_list_screen.dart';
 import 'package:astuto/screens/reader_library_screen.dart'
     show ReaderLibraryScreen;
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
+import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
@@ -87,6 +94,9 @@ import 'package:astuto/widgets/explore/challenge_screen.dart'
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/foot_fade.dart' show kFootFade;
+import 'package:astuto/widgets/first_day.dart'
+    show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing;
+import 'package:astuto/widgets/profile_tip.dart' show kProfileTipDay;
 import 'package:astuto/widgets/reminder_ask.dart';
 
 int _docs = 0;
@@ -149,6 +159,8 @@ final List<Object> _declared = [
   kBestWeight,
   kGoodWeight,
   kDrawnWeight,
+  kFirstDaysFormats,
+  kTastePower,
   SkillsRowBlock.kTall,
   SkillsRowBlock.kLook,
   SkillScreen.kDayCards,
@@ -162,6 +174,7 @@ final List<Object> _declared = [
   ScoreSun.kSize,
   WidgetAsk.kPhone,
   PillCard.kTitleGap,
+  kCardSmallPrint,
   TrainingChapter.kSkills,
   SkillScreen.kPageHead,
   SkillScreen.kMarkWide,
@@ -181,6 +194,8 @@ final List<Object> _declared = [
   kCourseTall,
   kCourseWide,
   kCourseObject,
+  kCoursePageObject,
+  AppState.kSkipsMost,
   kCourseSpine,
   kCourseHead,
   kCourseLine,
@@ -193,6 +208,10 @@ final List<Object> _declared = [
   kLessonHeading,
   kLessonRule,
   kLessonRow,
+  kLessonRound,
+  kLessonFog,
+  kLessonNext,
+  kCoursesFilters,
   kStoryPicture,
   kStoryPan,
   SkillRow.kDisc,
@@ -256,6 +275,7 @@ final List<Object> _declared = [
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,
   AppState.kPushAskFlag,
+  AppState.kSkipsFlag,
   AppState.kAccountOfferFlag,
   AppState.kPlaceAskFlag,
   AppState.kReviewAskFlag,
@@ -282,11 +302,19 @@ final List<Object> _declared = [
   AppState.kSkillsAskFlag,
   AppState.kContactFlag,
   AppState.kPartsOfferFlag,
+  kPaywallShowFlag,
+  kPaywallShowTall,
+  kPaywallShowThings,
+  kPaywallShowPoints,
   AppState.kWidgetAskFlag,
   AppState.kComebackFlag,
   AppState.kPushAskGapKnob,
   AppState.kPushDeferralsKnob,
   kReminderTimesKnob,
+  kFirstDayAskAgain,
+  kFirstDayRing,
+  kFirstDayCard,
+  kProfileTipDay,
   AppState.kPlaceFirstAskKnob,
   AppState.kPlaceLastAskKnob,
   AppState.kReviewStreakKnob,
@@ -377,6 +405,12 @@ Map<String, Object?> _asListed(List<Object> knobs) {
             for (final (String, String) w in windows) [w.$1, w.$2],
           ],
         };
+      case RemoteNames(
+        :final String name,
+        :final List<String> fallback,
+        :final List<String> of,
+      ):
+        tunables[name] = {'type': 'names', 'default': fallback, 'of': of};
       case RemoteExperiment(
         :final String name,
         :final List<String> variants,
@@ -494,7 +528,7 @@ void main() {
 
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
-        r"\b(?:RemoteFlag|RemoteNumber|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
+        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
       );
       final Set<String> inCode = {
         for (final FileSystemEntity f in Directory(
@@ -611,6 +645,30 @@ void main() {
         Tunables.list('list', ['x'], valid: (items) => items.contains('z')),
         ['x'],
       );
+    });
+
+    test('the formats of the first days are the server\'s, none to all, and '
+        'one this build does not know is passed over', () {
+      expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
+      _take({
+        'tunables': {
+          'firstDays.formats': ['poll', 'a format of next year'],
+        },
+      });
+      expect(kFirstDaysFormats.value, ['poll']);
+      _take({
+        'tunables': {'firstDays.formats': <String>[]},
+      });
+      expect(kFirstDaysFormats.value, isEmpty);
+      for (final Object bad in [
+        'poll',
+        ['poll', 3],
+      ]) {
+        _take({
+          'tunables': {'firstDays.formats': bad},
+        });
+        expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
+      }
     });
 
     test('the reminder times stay inside their parts of the day', () {

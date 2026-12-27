@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.2cqh;flex:1;min-height:0}
-#pic{flex:1;min-height:124px;position:relative}
+#pic{flex:1;min-height:118px;position:relative}
 #pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #ctl{display:flex;flex-direction:column;gap:1cqh}
 #opts{display:flex;flex-wrap:wrap;gap:1.2cqh 2.4cqw}
@@ -17,7 +17,6 @@
 #spin .ends{display:flex;justify-content:space-between;font:700 max(1.7cqh,12px)/1.2 var(--body);color:var(--k)}
 #slider{width:100%;height:max(4.4cqh,30px);accent-color:var(--k);cursor:pointer;margin:0}
 #why{display:flex;flex-direction:column;gap:.8cqh}
-#why .big{font:800 max(2.6cqh,16px)/1.1 var(--display);margin:0}
 #why .body{font:500 max(1.75cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:break-word}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
@@ -37,14 +36,13 @@
           <div class="ends"><span>Spinning today</span><span>Stopped</span></div>
         </div>
         <div id="why" class="gone">
-          <p class="big">Chimborazo, 13,600 m</p>
-          <p class="body">A spinning Earth and its oceans bulge at the equator. Stop the spin and the seas drain from the equator, leaving Chimborazo, which sits on it, towering above Everest.</p>
+          <p class="body"><b>Chimborazo, 13,600 m.</b> Earth’s spin makes the seas bulge at the equator. Stop it and they drain away, leaving Chimborazo, right on the line, towering above Everest.</p>
         </div>
       </div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Pick one. Then say how sure you are.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Height is measured from the sea, and spin shapes where the sea sits.</div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Height starts at the sea, and spin decides where the sea sits.</div>
     <div class="foot"><span class="src">Source · Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024).</span></div>
   </div>
 </article>
@@ -96,7 +94,7 @@ function draw() {
     mk('line', {x1: cx, y1: cy, x2: x, y2: y, stroke: i === lead ? '#ffd23f' : '#ffffff', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', opacity: .85});
   });
   mk('circle', {cx, cy, r: Math.max(3, f * 0.25), fill: '#ffffff'});
-  const ct = mk('text', {x: cx, y: cy + f * 1.4, 'text-anchor': 'middle', 'font-size': f * 0.9, 'font-weight': 700, fill: '#ffffff', style: 'font-family:var(--body)'});
+  const ct = mk('text', {x: cx, y: cy + f * 1.4, 'text-anchor': 'middle', 'font-size': Math.max(12, f * 0.9), 'font-weight': 700, fill: '#ffffff', style: 'font-family:var(--body)'});
   ct.textContent = 'centre';
 
   // mountains
@@ -115,18 +113,18 @@ function draw() {
 
   // bars: height above the sea
   const y0 = Htop + f * 0.4;
-  const tt = mk('text', {x: m, y: y0 + f, 'font-size': f * 0.95, 'font-weight': 800, style: 'fill:var(--k);font-family:var(--body)'});
+  const tt = mk('text', {x: m, y: y0 + f, 'font-size': Math.max(12, f * 0.95), 'font-weight': 800, style: 'fill:var(--k);font-family:var(--body)'});
   tt.textContent = 'Height above the sea';
   const bx = m + 6.4 * f, bmax = Math.max(20, W - bx - 5.6 * f), top = 0.17;
   vals.forEach((v, i) => {
     const yc = y0 + f * (2.6 + 2 * i);
-    const nl = mk('text', {x: m, y: yc + f * 0.35, 'font-size': f * 0.9, 'font-weight': 700, style: 'fill:var(--k);font-family:var(--body)'});
+    const nl = mk('text', {x: m, y: yc + f * 0.35, 'font-size': Math.max(12, f * 0.9), 'font-weight': 700, style: 'fill:var(--k);font-family:var(--body)'});
     nl.textContent = v.M.name;
     mk('rect', {x: bx, y: yc - f * 0.55, width: bmax, height: f * 1.1, rx: f * 0.3, style: 'fill:var(--k);opacity:.1'});
     const w = Math.max(2, bmax * v.above / top);
     mk('rect', {x: bx, y: yc - f * 0.55, width: w, height: f * 1.1, rx: f * 0.3, fill: i === lead ? '#e0a400' : '#8a7a6a'});
     if (i === lead) {
-      const vt = mk('text', {x: bx + w + f * 0.4, y: yc + f * 0.35, 'font-size': f * 0.9, 'font-weight': 800, style: 'fill:var(--k);font-family:var(--body)'});
+      const vt = mk('text', {x: bx + w + f * 0.4, y: yc + f * 0.35, 'font-size': Math.max(12, f * 0.9), 'font-weight': 800, style: 'fill:var(--k);font-family:var(--body)'});
       vt.textContent = (i === 1 && t >= 0.999) ? '13,600 m' : 'highest';
     }
   });

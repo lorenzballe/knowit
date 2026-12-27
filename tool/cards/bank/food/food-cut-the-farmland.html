@@ -1,0 +1,239 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Cut the farmland: one stroke of the finger slices all the farmland on Earth into the share the reader believes.
+     Front: a patchwork of fields seen from above, whole. The finger slices it top to bottom; the two halves come apart.
+     Back: the card makes the true cut in the same land, at 80%: the animals' part goes dark and comes away from the
+     rest. Under it, at the same width, what that land gives back: 17% of the world's calories, in the same black.
+     The reader's own cut stays on the land, dashed, with its number on it.
+     Every figure: Ritchie and Roser, Our World in Data (UN FAO; Poore and Nemecek 2018). From a page the owner loved,
+     19 December 2026 (docs/cards/prototipi/2026-12-19-amate/cut-the-farmland.html). -->
+<title>Cut the farmland</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.card .tag,.card .keep b{font-size:12px}
+/* On this orange the kit's quiet prints are 3.9 and 3.5 to 1: a little more ink, and they read. */
+.card .keep b,#card .kit-from{opacity:max(.84,var(--small,0))}
+.card .in{gap:max(1.9cqh,10px)}
+#land{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#land.apart{overflow:visible}
+#land.rest{touch-action:auto;cursor:auto}
+.ghost{position:absolute;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#ffffffee;box-shadow:0 0 0 7px #ffffff59;pointer-events:none;opacity:0}
+.do{display:flex;align-items:center;gap:14px;min-height:44px}
+.do .hint{flex:1;font:700 max(2.3cqh,14px)/1.28 var(--body);text-wrap:balance}
+.show{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;font:800 max(2.1cqh,13px)/1 var(--body);background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);cursor:pointer}
+.show:active{transform:scale(.96)}
+</style>
+<article class="card" id="card" data-topic="food" data-kind="Cut the land">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">CUT</span></div>
+    <h2 class="q" id="q">This is all the farmland on Earth. Cut off the share that feeds animals.</h2>
+    <div class="stagebox"><svg class="full" id="land" role="img" aria-label="All the world's farmland as one patchwork of fields seen from above. Slice it with one stroke, top to bottom: what is left of the cut feeds animals."></svg><div class="ghost" id="ghost"></div></div>
+    <div class="do" id="do"><span class="hint" id="hint">Slice it with one stroke, top to bottom.</span><button class="show" id="show">Show me</button></div>
+    <p class="say gone" id="say">Pasture and feed crops take four fields in five. They come back as meat, dairy and farmed fish.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Most farmland feeds animals. Most of what we eat grows on the rest.</div>
+    <div class="foot"><span class="src">Source · Ritchie &amp; Roser, Our World in Data, 2024</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, mk = Kit.mk, INK = '#10100c', WHITE = '#ffffff', CORN = '#f2c94c';
+  const REAL = .80, CAL = .17, NEAR = .10;
+  const PAL = ['#2f9e4f', '#6cc04a', CORN, '#1f7a3a', '#a9d65b', '#e6b23a', '#8b5a2b'];
+  const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const svg = $('land'), ghostEl = $('ghost');
+  // What the drawing shows is read from here at every paint, so one drawn again halfway through goes on from there.
+  let state = 'ask', mine = null, cut = null, halves = null, G = null, G0 = null, knife = null, ghostTl = null, ghostLine = null;
+  const A = {part: 0, room: 1, dark: 0, open: 0, land: 0, cal: 0, num: 0};
+
+  // The plots, made once in the land's own 0..1 square, so every redraw is the same land.
+  const plots = (() => { const out = []; let x = 0; [.16, .23, .14, .21, .26].forEach((w, ci) => { let y = 0; const n = 3 + (ci % 3); for (let k = 0; k < n; k++) { const h = k === n - 1 ? 1 - y : (1 / n) * (.7 + Kit.rnd() * .6); out.push({x, y, w, h, tall: h > w * 1.2, c: PAL[Math.floor(Kit.rnd() * PAL.length)], rows: Kit.rnd() < .5}); y += h; } x += w; }); return out; })();
+
+  function geo() {
+    const {W, H} = Kit.fitSvg(svg), f = clamp(W * .043, 12.5, 15);
+    if (state !== 'end') return {W, H, f, fy: f * 2, fh: H - f * 2, fw: W, gap: 0};
+    // The answer: the land above, what it gives back under it, both as wide as the card's column.
+    const flag = cut ? f * 1.95 : 0, bh = clamp(H * .19, 34, 56), sp = clamp(H * .05, 9, 16), end = {fy: flag, fh: H - flag - bh - sp, fw: W - 9};
+    const g = {W, H, f, bh, by: H - bh, gap: 9 * A.open};
+    for (const k of ['fy', 'fh', 'fw']) g[k] = G0 ? mix(G0[k], end[k], A.room) : end[k];
+    return g;
+  }
+  function text(g, x, y, s, size, fill, o = {}) {
+    const t = mk('text', {x, y, fill, 'font-size': size, 'font-family': o.family || 'Figtree', 'font-weight': o.weight || 800, 'text-anchor': o.anchor || 'middle', 'letter-spacing': o.ls || 0}, g);
+    if (o.opacity != null) t.setAttribute('opacity', o.opacity);
+    t.textContent = s; return t;
+  }
+  // A box with a corner radius of its own at each corner: top left, top right, bottom right, bottom left.
+  const box = (x, y, w, h, [a, b, c, d]) => `M${x + a} ${y}h${w - a - b}q${b} 0 ${b} ${b}v${h - b - c}q0 ${c} ${-c} ${c}h${-(w - c - d)}q${-d} 0 ${-d} ${-d}v${-(h - d - a)}q0 ${-a} ${a} ${-a}z`;
+  const round = () => clamp(Math.min(G.W, G.fh) * .07, 9, 18);
+  // The land from above: plots with a dark lane between them, some sown in rows along their longer side.
+  function field(g) {
+    const {fy, fw, fh, W} = G, gap = Math.max(3, W * .011), R = round(), step = Math.max(6.5, W * .03);
+    mk('path', {d: box(0, fy, fw, fh, [R, R, R, R]), fill: INK}, g);
+    for (const p of plots) {
+      const x = gap + p.x * (fw - gap), y = fy + gap + p.y * (fh - gap), w = p.w * (fw - gap) - gap, h = p.h * (fh - gap) - gap;
+      // The plots at the four corners of the land follow its curve.
+      const s = Math.min(3, w * .1, h * .1), o = R - gap, L = p.x < .001, T = p.y < .001, E = p.x + p.w > .999, B = p.y + p.h > .999;
+      mk('path', {d: box(x, y, w, h, [L && T ? o : s, E && T ? o : s, E && B ? o : s, L && B ? o : s]), fill: p.c}, g);
+      if (!p.rows) continue;
+      const tall = p.tall, n = Math.max(2, Math.round((tall ? w : h) / step)), m = Math.min(w, h) * .1 + 3;
+      for (let k = 1; k < n; k++) {
+        const at = (tall ? w : h) * k / n;
+        mk('line', tall ? {x1: x + at, x2: x + at, y1: y + m, y2: y + h - m, stroke: INK} : {x1: x + m, x2: x + w - m, y1: y + at, y2: y + at, stroke: INK}, g).setAttribute('style', `stroke-opacity:.17;stroke-width:${Math.max(1.5, step * .2)};stroke-linecap:round`);
+      }
+    }
+  }
+  // A small triangle, drawn: the arrows a font has are set as emoji on an iPhone.
+  const arrow = (g, x, y, s, dir) => mk('path', {d: `M${x} ${y}l${dir * s} ${-s * .62}v${s * 1.24}z`, fill: INK}, g);
+  let clips = 0;
+  const clipTo = (defs, pts) => { const id = 'cut' + (++clips); mk('polygon', {points: pts.map(p => p.join(',')).join(' ')}, mk('clipPath', {id}, defs)); return `url(#${id})`; };
+
+  function paint() {
+    svg.innerHTML = ''; G = geo();
+    const {W, f, fy, fw, fh} = G, defs = mk('defs', {}, svg);
+    if (state !== 'end') {
+      // Which side is which.
+      const s = f * .78, t = f * 1.1;
+      arrow(svg, 0, t - f * .36, s, 1); text(svg, s + f * .45, t, 'ANIMALS', f, INK, {anchor: 'start', ls: f * .09});
+      arrow(svg, W, t - f * .36, s, -1); text(svg, W - s - f * .45, t, 'PEOPLE', f, INK, {anchor: 'end', ls: f * .09});
+      if (state === 'ask') {
+        field(svg);
+        ghostLine = mk('path', {d: '', fill: 'none', stroke: WHITE, 'stroke-opacity': .9, 'stroke-width': 3, 'stroke-dasharray': '1 8', 'stroke-linecap': 'round'}, svg);
+        const far = mk('path', {d: '', fill: 'none', stroke: WHITE, 'stroke-opacity': .7, 'stroke-width': 2.5, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round'}, svg);
+        const line = mk('path', {d: '', fill: 'none', stroke: WHITE, 'stroke-width': Math.max(4.5, W * .015), 'stroke-linecap': 'round'}, svg);
+        knife = {line, far};
+        return;
+      }
+      // Sliced: the two halves come apart along the reader's cut.
+      halves.forEach((pts, i) => { const g = mk('g', {transform: `translate(${(i ? 1 : -1) * A.part * W * .026} 0)`}, svg), c = mk('g', {'clip-path': clipTo(defs, pts)}, g); field(c); });
+      return;
+    }
+    // The answer: the card makes the true cut. The animals' part darkens from the left and comes away from the rest.
+    const x80 = fw * REAL, whole = [[0, fy - 2], [x80, fy - 2], [x80, fy + fh + 2], [0, fy + fh + 2]], rest = [[x80, fy - 2], [fw + 2, fy - 2], [fw + 2, fy + fh + 2], [x80, fy + fh + 2]];
+    const split = A.open > 0, a = mk('g', split ? {'clip-path': clipTo(defs, whole)} : {}, svg); field(a);
+    if (A.dark > 0) { const R = round(), d = x80 * A.dark + (split ? .5 : 0); mk('path', {d: box(0, fy, fw, fh, [R, R, R, R]), fill: INK, 'fill-opacity': .64, 'clip-path': clipTo(defs, [[0, fy], [d, fy], [d, fy + fh], [0, fy + fh]])}, a); }
+    if (split) field(mk('g', {'clip-path': clipTo(defs, rest)}, mk('g', {transform: `translate(${G.gap} 0)`}, svg)));
+    // The reader's cut, where they made it, with its number on top of it.
+    const X = u => u * fw + (u > REAL ? G.gap : 0);
+    let at = () => null;
+    if (cut) {
+      const xa = X(cut[0]), xb = X(cut[1]); at = y => mix(xa, xb, (y - fy) / fh);
+      mk('line', {id: 'mine', x1: xa, y1: fy, x2: xb, y2: fy + fh, stroke: WHITE, 'stroke-width': 3, 'stroke-dasharray': '7 6', 'stroke-linecap': 'round', opacity: A.room}, svg);
+      const lab = `You: ${Math.round(mine * 100)}%`, t = text(svg, 0, f * 1.17, lab, f, INK, {opacity: A.room}), w = t.getComputedTextLength() + f * 1.5, cx = clamp(xa, w / 2, W - w / 2);
+      t.setAttribute('x', cx); t.before(mk('rect', {x: cx - w / 2, y: 0, width: w, height: f * 1.68, rx: f * .84, fill: WHITE, opacity: A.room}));
+    }
+    // The true share, large on the animals' land, on the side of the reader's cut where it has room.
+    if (A.num > 0) {
+      const pad = f * .85, g = mk('g', {opacity: A.num}, svg);
+      let size = Math.min(fh * .5, x80 * .27), x = pad, label = null;
+      for (let k = 0; k < 12; k++, size *= .93) {
+        g.innerHTML = '';
+        const foot = fy + fh - pad, base = foot - f * 1.2; label = text(g, 0, base, '', size, WHITE, {anchor: 'start'});
+        const n = mk('tspan', {x: 0, y: base, 'font-family': 'Fraunces', 'font-weight': 900}, label), l = mk('tspan', {x: 0, y: foot, 'font-size': f * 1.04}, label);
+        n.textContent = '80%'; l.textContent = 'feeds animals';
+        const w = Math.max(n.getComputedTextLength(), l.getComputedTextLength()), ys = [base - size * .74, foot];
+        const left = cut ? Math.min(...ys.map(at)) : Infinity, right = cut ? Math.max(...ys.map(at)) : -Infinity;
+        if (pad + w + f * .7 <= left) { x = pad; break; }
+        if (right + f * .8 + w + f * .5 <= x80) { x = right + f * .8; break; }
+        if (left >= x80) { x = pad; break; }
+      }
+      label.children[0].setAttribute('x', x - size * .03); label.children[1].setAttribute('x', x);
+    }
+    // What that land gives back: a share of the calories people live on, at the same width, in the same black.
+    if (A.cal > 0) {
+      const {by, bh} = G, g = mk('g', {opacity: Math.min(1, A.cal * 3)}, svg), r = bh * .3, wc = W * CAL;
+      mk('rect', {x: 0, y: by, width: W, height: bh, rx: r, fill: CORN}, g);
+      mk('rect', {x: 0, y: by, width: W, height: bh, rx: r, fill: INK, 'clip-path': clipTo(defs, [[0, by], [wc * A.cal, by], [wc * A.cal, by + bh], [0, by + bh]])}, g);
+      const s = Math.min(bh * .5, W * .064);
+      text(g, wc / 2, by + bh / 2 + s * .35, '17%', s, WHITE, {family: 'Fraunces', weight: 900, opacity: clamp(A.cal * 2 - 1, 0, 1)});
+      text(g, wc + f * .8, by + bh / 2 + f * .36, 'of our calories in return', f * 1.04, INK, {anchor: 'start', opacity: clamp(A.cal * 2 - 1, 0, 1)});
+    }
+  }
+
+  // The cut: the line through where the finger came in and where it left, carried across the whole land.
+  function lineOf(a, b) {
+    const {fy, fh, fw} = G, dx = b[0] - a[0], dy = b[1] - a[1], x = y => a[0] + (y - a[1]) * dx / dy;
+    return [x(fy) / fw, x(fy + fh) / fw];
+  }
+  // One stroke that goes down the land rather than across it, and long enough to be meant.
+  const good = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) >= 40 && Math.abs(b[1] - a[1]) >= Math.abs(b[0] - a[0]) * .6;
+  // How much land lies left of a line that meets the top edge at u and the bottom edge at v.
+  function shareOf([u, v]) { let s = 0; for (let i = 0; i < 400; i++) s += clamp(mix(u, v, (i + .5) / 400), 0, 1); return s / 400; }
+
+  function slice(a, b) {
+    stopGhost(); cut = lineOf(a, b); mine = shareOf(cut);
+    // A cut off the edge of the land is brought back to it.
+    if (mine < .02 || mine > .98) { const u = clamp(mine, .03, .97); cut = [u, u]; mine = u; }
+    const {fy, fh, fw, W} = G, [u, v] = cut.map(t => t * fw);
+    halves = [[[-9, fy - 9], [u, fy - 9], [u, fy], [v, fy + fh], [v, fy + fh + 9], [-9, fy + fh + 9]], [[W + 9, fy - 9], [u, fy - 9], [u, fy], [v, fy + fh], [v, fy + fh + 9], [W + 9, fy + fh + 9]]];
+    state = 'cut'; Kit.haptic('medium'); svg.classList.add('apart'); $('do').style.pointerEvents = 'none';
+    A.part = 0; paint();
+    if (Kit.calm) return finish();
+    gsap.to(A, {part: 1, duration: .38, ease: 'power3.out', onUpdate: () => state === 'cut' && paint()});
+    gsap.delayedCall(.85, finish);
+  }
+
+  function finish() {
+    if (state === 'end') return;
+    const shown = mine == null;
+    G0 = {fy: G.fy, fh: G.fh, fw: G.fw}; state = 'end';
+    Kit.answer({choice: shown ? 'Show me' : Math.round(mine * 100) + '%', correct: !shown && Math.abs(mine - REAL) <= NEAR});
+    svg.classList.remove('apart'); svg.classList.add('rest'); svg.setAttribute('data-drag', 'off');
+    svg.setAttribute('aria-label', `The same land cut at 80%: that share feeds animals. Under it, what it gives back: 17% of the world's calories.${shown ? '' : ` Your cut was at ${Math.round(mine * 100)}%.`}`);
+    Kit.hide('do'); $('q').textContent = 'Animals get 80% of the farmland.'; Kit.show('say'); Kit.show('keep');
+    if (Kit.calm) { Object.assign(A, {part: 0, room: 1, dark: 1, open: 1, num: 1, cal: 1}); return paint(); }
+    Object.assign(A, {part: 0, room: 0, dark: 0, open: 0, num: 0, cal: 0}); paint();
+    gsap.timeline({onUpdate: paint})
+      .to(A, {room: 1, duration: .5, ease: 'power3.inOut'})
+      .to(A, {dark: 1, duration: .95, ease: 'power2.inOut'}, .35)
+      .to(A, {num: 1, duration: .35, ease: 'power1.out'}, 1.05)
+      .to(A, {open: 1, duration: .3, ease: 'back.out(2)'}, 1.25)
+      .call(() => Kit.haptic(!shown && Math.abs(mine - REAL) <= NEAR ? 'success' : 'light'), null, 1.25)
+      .to(A, {cal: 1, duration: .7, ease: 'power2.out'}, 1.6);
+  }
+
+  // The finger: a stroke is followed as it is made, its two ends carried on, faint, to the edges it will cut.
+  let from = null, to = null;
+  const pt = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const clear = () => { if (knife) { knife.line.setAttribute('d', ''); knife.far.setAttribute('d', ''); } };
+  svg.addEventListener('pointerdown', e => { if (state !== 'ask') return; e.preventDefault(); try { svg.setPointerCapture(e.pointerId); } catch (_) {} stopGhost(); from = to = pt(e); });
+  svg.addEventListener('pointermove', e => {
+    if (!from || state !== 'ask') return; e.preventDefault(); to = pt(e);
+    knife.line.setAttribute('d', `M${from[0]} ${from[1]}L${to[0]} ${to[1]}`);
+    if (good(from, to)) { const [u, v] = lineOf(from, to), {fy, fh, fw} = G; knife.far.setAttribute('d', `M${u * fw} ${fy}L${v * fw} ${fy + fh}`); } else knife.far.setAttribute('d', '');
+  });
+  const up = e => {
+    if (!from || state !== 'ask') return; const a = from, b = to; from = null; clear();
+    if (e.type === 'pointerup' && good(a, b)) return slice(a, b);
+    // A tap, or a stroke across the land: nothing is cut, and the knife shows the way again.
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) >= 40) $('hint').textContent = 'Top to bottom: left of your cut feeds animals.';
+    ghost(1, .15);
+  };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('touchmove', e => { if (state === 'ask' && e.cancelable) e.preventDefault(); }, {passive: false});
+  $('show').onclick = () => { if (state !== 'ask') return; stopGhost(); mine = null; cut = null; finish(); };
+
+  // A ghost finger slices down the land once or twice, without cutting it.
+  function ghost(times, wait) {
+    if (state !== 'ask' || Kit.calm) return; stopGhost();
+    const o = {t: 0}, at = () => { const {fy, fw, fh} = G, a = [fw * .45, fy + fh * .1], b = [fw * .51, fy + fh * .9]; return [a, [mix(a[0], b[0], o.t), mix(a[1], b[1], o.t)]]; };
+    const put = () => { const [a, p] = at(); gsap.set(ghostEl, {x: p[0], y: p[1]}); ghostLine && ghostLine.setAttribute('d', o.t > .02 ? `M${a[0]} ${a[1]}L${p[0]} ${p[1]}` : ''); };
+    ghostTl = gsap.timeline({delay: wait, repeat: times - 1, repeatDelay: .9});
+    ghostTl.set(o, {t: 0, onComplete: put}).to(ghostEl, {opacity: 1, duration: .25}).to(o, {t: 1, duration: .8, ease: 'power1.inOut', onUpdate: put})
+      .to(ghostEl, {opacity: 0, duration: .25}, '+=.1').to(o, {t: 0, duration: .01, onComplete: () => ghostLine && ghostLine.setAttribute('d', '')});
+  }
+  function stopGhost() { if (ghostTl) { ghostTl.kill(); ghostTl = null; } gsap.set(ghostEl, {opacity: 0}); ghostLine && ghostLine.setAttribute('d', ''); }
+
+  Kit.onShow.card = paint;
+  Kit.onEnter.card = () => ghost(2, .6);
+  Kit.play.card = async () => {
+    // A picture of the card for a shelf carries no one's cut.
+    if (Kit.env.preview) $('show').click();
+    else { const {fy, fw, fh} = G; slice([fw * .38, fy + fh * .05], [fw * .5, fy + fh * .95]); }
+    await new Promise(r => setTimeout(r, Kit.calm ? 60 : 3400));
+  };
+})();
+Kit.single();
+</script>
+</html>

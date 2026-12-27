@@ -41,6 +41,7 @@
 .back .keep{font-size:max(1.75cqh,12px)}
 .back .foot{min-height:44px;padding-right:100px;box-sizing:border-box}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Tap the plan · how sure">
   <div class="in">
@@ -281,7 +282,7 @@ const Turn = {
         const y = anchor === 'middle' ? (s > 0 ? ay + fs * .9 : ay - 3) : ay + fs * .35;
         const ln = [px + c * (m + 2), py + s * (m + 2), ax, ay];
         lead(gg, ...ln, YOU);
-        return {g: gg, t: txt(gg, x, y, 'your tap', W, {anchor, fill: YOU, clamp: false}), lead: ln, ok: b => inDisc(b) || outDisc(b)};
+        return {g: gg, t: txt(gg, x, y, 'your tap', W, {anchor, fill: `color-mix(in srgb,${YOU} 82%,var(--k))`, clamp: false}), lead: ln, ok: b => inDisc(b) || outDisc(b)};
       });
       place(tc, true);
     }

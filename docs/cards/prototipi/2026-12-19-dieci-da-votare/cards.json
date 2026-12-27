@@ -1,0 +1,722 @@
+[
+ {
+  "id": "history-guillotine-and-pension-timeline",
+  "topic": "history",
+  "genre": "history.learn_from_the_past",
+  "strand": "history.learn_from_the_past.myths_about_the_past",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "The guillotine and the American Civil War both feel long gone. When did each of these happen?",
+  "answer": "Both lasted far longer than they feel. France beheaded its last prisoner in Marseille in 1977, the year Star Wars came out. And the Civil War was still paying a pension, $73.13 a month to a soldier's daughter, until she died in 2020.",
+  "move": "Before calling something history, check when it actually stopped.",
+  "ask": "What do I treat as ancient history that someone alive today lived through?",
+  "why": "We file the past by how it looks: black and white means far away. But laws, wars and their bills reach deep into living memory. Knowing how recent something is changes how settled it feels.",
+  "keywords": [
+   "guillotine",
+   "american civil war",
+   "pensions",
+   "hamida djandoubi",
+   "irene triplett"
+  ],
+  "era": "twentieth",
+  "region": "world",
+  "hook": "misconception",
+  "mood": "wonder",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "timeline",
+  "skills": [
+   "culture",
+   "critical"
+  ],
+  "scene": {
+   "type": "timeline",
+   "axis": "years",
+   "from": 1780,
+   "to": 2025,
+   "events": [
+    {
+     "label": "Guillotine first used",
+     "year": 1792
+    },
+    {
+     "label": "US Civil War ends",
+     "year": 1865
+    },
+    {
+     "label": "Guillotine last used",
+     "year": 1977,
+     "note": "Marseille, September 1977: the last beheading in western Europe, the year of Star Wars."
+    },
+    {
+     "label": "Civil War pension ends",
+     "year": 2020,
+     "note": "Irene Triplett drew her father's Civil War pension, $73.13 a month, until 2020."
+    }
+   ]
+  },
+  "source": "UPI, 1977; Military.com, 2020",
+  "source_kind": "news_archive",
+  "reference": "https://www.upi.com/Archives/1977/09/10/One-legged-farmhand-dies-on-guillotine/1581567968420/ ; https://www.military.com/off-duty/last-person-receive-civil-war-pension-dies-90.html",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "history-women-vote-timeline",
+  "topic": "history",
+  "genre": "history.ordinary_people",
+  "strand": "history.ordinary_people.women_in_history",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Women won the vote early in some places and very late in others. When do you think each of these happened?",
+  "answer": "Later than most people guess. New Zealand let women vote nationally in 1893, but Swiss men voted it down in 1959 and only said yes in 1971. One canton, Appenzell Innerrhoden, held out until Switzerland's top court forced it in 1990, a year after the Berlin Wall fell.",
+  "move": "Ask when a right arrived, not just whether it exists.",
+  "ask": "Which rights do I take for granted that were won within my parents' lifetime?",
+  "end": "ask",
+  "why": "Rights feel ancient once they exist. Many were won within living memory, by a referendum or a court case, and the people who resisted them are not ancient either. That makes rights both younger and more fragile than they look.",
+  "keywords": [
+   "women's suffrage",
+   "switzerland",
+   "new zealand",
+   "appenzell innerrhoden",
+   "saudi arabia"
+  ],
+  "era": "twentieth",
+  "region": "world",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "timeline",
+  "skills": [
+   "culture"
+  ],
+  "scene": {
+   "type": "timeline",
+   "axis": "years",
+   "from": 1880,
+   "to": 2025,
+   "events": [
+    {
+     "label": "New Zealand women vote",
+     "year": 1893,
+     "note": "1893: New Zealand was the first country where all women could vote nationally."
+    },
+    {
+     "label": "Swiss women vote",
+     "year": 1971,
+     "note": "Swiss men said no in 1959, two to one, and only said yes in February 1971."
+    },
+    {
+     "label": "Last Swiss canton gives in",
+     "year": 1990,
+     "note": "Appenzell Innerrhoden's men kept voting no until a federal court overruled them in 1990."
+    },
+    {
+     "label": "Saudi women vote, locally",
+     "year": 2015
+    }
+   ]
+  },
+  "source": "swissinfo; NZ Ministry for Culture and Heritage",
+  "source_kind": "institution",
+  "reference": "https://www.swissinfo.ch/eng/the-long-road-to-women-s-suffrage-in-switzerland/46353984 ; https://nzhistory.govt.nz/politics/womens-suffrage",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "history-wright-first-flight-hold",
+  "topic": "history",
+  "genre": "history.decisions_that_changed_history",
+  "strand": "history.decisions_that_changed_history.small_causes_big_effects",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "In December 1903 Orville Wright made the first powered aeroplane flight. How long do you think it lasted?",
+  "answer": "Twelve seconds, over 36 metres: less than the wingspan of a Boeing 747. By the fourth try that same morning Wilbur stayed up 59 seconds, then a gust wrecked the plane. Sixty-six years later people walked on the Moon. World-changing things often begin looking like a failed experiment.",
+  "move": "Judge a new idea by how fast it improves, not by its first try.",
+  "ask": "Which of my own first attempts did I judge as if it were the last?",
+  "simply": "The whole first flight would fit inside the cabin of a jumbo jet, wing tip to wing tip.",
+  "why": "First versions are short, clumsy and easy to laugh at, so people dismiss them. What tells you where something is going is the speed of improvement: 12 seconds to 59 in a single morning.",
+  "keywords": [
+   "wright brothers",
+   "first flight",
+   "kitty hawk",
+   "aviation",
+   "first attempts"
+  ],
+  "era": "twentieth",
+  "region": "americas",
+  "hook": "story",
+  "mood": "wonder",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "none",
+  "skills": [
+   "culture"
+  ],
+  "scene": {
+   "type": "hold",
+   "what": "First powered flight, 1903",
+   "seconds": 12,
+   "display": "seconds",
+   "comparisons": [
+    {
+     "label": "Wilbur's try, same morning",
+     "seconds": 59
+    }
+   ]
+  },
+  "source": "Smithsonian National Air and Space Museum",
+  "source_kind": "institution",
+  "reference": "https://airandspace.si.edu/collection-objects/1903-wright-flyer/nasm_A19610048000",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "economics-calculator-across-town-poll",
+  "topic": "economics",
+  "genre": "economics.your_money_decisions",
+  "strand": "economics.your_money_decisions.mental_accounting",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "A shop 20 minutes away sells what you are buying for $5 less. Do you make the drive?",
+  "answer": "Most people drive for the cheap item and not for the dear one. In Tversky and Kahneman's study, 68% would drive to save $5 on a $15 calculator; only 29% when it cost $125. The $5 and the 20 minutes are identical. We judge savings in percent but spend them in dollars.",
+  "move": "Count a saving in money and minutes, never as a share of the price.",
+  "ask": "Where do I chase small savings on cheap things and wave through big sums on dear ones?",
+  "end": "ask",
+  "simply": "A $5 coupon feels huge on a sandwich and invisible on a car, yet it buys the same coffee.",
+  "why": "This is how people cross town to save on groceries, then accept a $500 extra when buying a car. The money is the same; only the price it is compared with changes.",
+  "keywords": [
+   "mental accounting",
+   "framing",
+   "tversky",
+   "kahneman",
+   "saving money"
+  ],
+  "era": "timeless",
+  "region": "none",
+  "hook": "puzzle",
+  "mood": "practical",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "none",
+  "skills": [
+   "money",
+   "decisions"
+  ],
+  "scene": {
+   "type": "poll",
+   "who": "Students, Tversky & Kahneman 1981",
+   "questions": [
+    {
+     "prompt": "Your calculator costs $15. Across town it's $10. Drive 20 minutes?",
+     "tag": "Saving $5 on $15",
+     "options": [
+      {
+       "label": "Yes, drive over",
+       "share": 68
+      },
+      {
+       "label": "No, buy it here",
+       "share": 32
+      }
+     ]
+    },
+    {
+     "prompt": "Your calculator costs $125. Across town it's $120. Drive 20 minutes?",
+     "tag": "Saving $5 on $125",
+     "options": [
+      {
+       "label": "Yes, drive over",
+       "share": 29
+      },
+      {
+       "label": "No, buy it here",
+       "share": 71
+      }
+     ]
+    }
+   ],
+   "why": "Same $5, same 20 minutes: we weigh it against the price.",
+   "same": "You held steady: $5 is $5. Most people switch.",
+   "switched": "Like most people: worth it on $15, not on $125."
+  },
+  "source": "Tversky & Kahneman, Science, 1981",
+  "source_kind": "paper",
+  "reference": "Tversky & Kahneman, The framing of decisions and the psychology of choice, Science 211(4481), 1981, doi:10.1126/science.7455683",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "history-shipwreck-survival-rank",
+  "topic": "history",
+  "genre": "history.learn_from_the_past",
+  "strand": "history.learn_from_the_past.myths_about_the_past",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "In 16 shipwrecks between 1852 and 2011, about 11,000 people were aboard. Who was most likely to survive?",
+  "answer": "The crew, then the men; women and children last. Elinder and Erixson counted 61% of crew surviving, 37% of men, 27% of women and 15% of children. The Titanic, where the captain enforced women and children first and three quarters of women lived, was the exception that made the rule famous.",
+  "move": "Check whether the famous case is the rule or the exception.",
+  "ask": "Which rule that everyone knows do I believe because of one famous story?",
+  "why": "We learn how people behave from the stories that get retold, and the Titanic is retold more than every other wreck together. In a real emergency, what happens depends on who is in charge and whether rules are enforced, not on what people say they would do.",
+  "keywords": [
+   "shipwrecks",
+   "women and children first",
+   "titanic",
+   "social norms",
+   "survival"
+  ],
+  "era": "nineteenth",
+  "region": "world",
+  "hook": "misconception",
+  "mood": "sober",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "bars",
+  "skills": [
+   "critical",
+   "people"
+  ],
+  "scene": {
+   "type": "rank",
+   "quantity": "Survived, share of group",
+   "most": "Most",
+   "unit": "%",
+   "items": [
+    {
+     "label": "Women",
+     "value": 27,
+     "note": "Women: 27%, ten points below the men. On the Titanic, 75% of women lived."
+    },
+    {
+     "label": "Crew",
+     "value": 61,
+     "note": "The crew did best, 61%: they knew the ship and how to reach the boats."
+    },
+    {
+     "label": "Children",
+     "value": 15,
+     "note": "Children did worst, 15%. On the Titanic about half of them lived."
+    },
+    {
+     "label": "Men",
+     "value": 37,
+     "note": "Men: 37%. On the Titanic, where the order was enforced, only 17% of men lived."
+    }
+   ]
+  },
+  "source": "Elinder & Erixson, PNAS, 2012",
+  "source_kind": "paper",
+  "reference": "Elinder & Erixson, Gender, social norms, and survival in maritime disasters, PNAS 109(33), 2012, doi:10.1073/pnas.1207156109",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "life-how-couples-met-rank",
+  "topic": "life",
+  "genre": "life.relationships",
+  "strand": "life.relationships.love",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Straight American couples who got together in 2017: which way of first meeting was most common, and which least?",
+  "answer": "Online, by far: 39%, up from 2% in 1995. Meeting through friends, the top way for decades, fell from 33% to 20%, and family and work halved. Rosenfeld's team says apps have replaced the friend who used to vouch for a stranger. The ways overlap, so they add up to more than 100%.",
+  "move": "When a go-between disappears, ask who now does the vouching.",
+  "ask": "Who still introduces me to new people, and when did I last do it for someone?",
+  "end": "ask",
+  "why": "Friends used to filter partners because they knew both people. An app filters on what you tell it. That changes who meets whom, and how much you know about a stranger before a first date.",
+  "keywords": [
+   "online dating",
+   "how couples meet",
+   "michael rosenfeld",
+   "friends",
+   "relationships"
+  ],
+  "era": "recent",
+  "region": "americas",
+  "hook": "number",
+  "mood": "practical",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "years",
+  "figure": "bars",
+  "skills": [
+   "people"
+  ],
+  "scene": {
+   "type": "rank",
+   "quantity": "Couples who met this way",
+   "most": "Most",
+   "unit": "%",
+   "items": [
+    {
+     "label": "Through friends",
+     "value": 20,
+     "note": "Friends: 33% in 1995, 20% in 2017. The app took the matchmaker's job."
+    },
+    {
+     "label": "At work",
+     "value": 11,
+     "note": "Work fell from 19% in 1995 to 11%."
+    },
+    {
+     "label": "Online",
+     "value": 39,
+     "note": "Online: 2% in 1995, 39% in 2017, now the most common way by far."
+    },
+    {
+     "label": "Through family",
+     "value": 7,
+     "note": "Family fell from 15% to 7%."
+    },
+    {
+     "label": "In a bar or restaurant",
+     "value": 27,
+     "note": "Bars rose from 19% to 27%. A couple can count twice: online, then a bar."
+    }
+   ]
+  },
+  "source": "Rosenfeld, Thomas & Hausen, PNAS, 2019",
+  "source_kind": "paper",
+  "reference": "Rosenfeld, Thomas & Hausen, Disintermediating your friends, PNAS 116(36), 2019, doi:10.1073/pnas.1908630116",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "history-four-fiascos-match",
+  "topic": "history",
+  "genre": "history.decisions_that_changed_history",
+  "strand": "history.decisions_that_changed_history.bad_calls",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Four famous fiascos, four traps of the mind. Which trap sank each one?",
+  "answer": "The one people miss is Challenger. Seal damage had been seen on earlier flights and each safe return made it look normal, until a freezing launch in 1986. Groupthink led to the Bay of Pigs, sunk cost kept Concorde going, and optimism let an opera house run ten years late.",
+  "move": "When a team feels sure, ask which warning it has learned to ignore.",
+  "ask": "Which small warning at work have we seen so often that we stopped seeing it?",
+  "why": "These traps were found in governments and space agencies, but they run every office and family project: nobody wants to spoil the mood, the money already spent, the hopeful schedule, the warning light that has always been on.",
+  "keywords": [
+   "groupthink",
+   "sunk cost",
+   "planning fallacy",
+   "normalisation of deviance",
+   "challenger"
+  ],
+  "era": "twentieth",
+  "region": "world",
+  "hook": "story",
+  "mood": "sober",
+  "numeracy": 0,
+  "abstraction": "mixed",
+  "shelf_life": "evergreen",
+  "figure": "none",
+  "skills": [
+   "decisions",
+   "lead"
+  ],
+  "scene": {
+   "type": "match",
+   "leftTitle": "The trap",
+   "rightTitle": "The fiasco",
+   "pairs": [
+    {
+     "left": "Groupthink",
+     "right": "Kennedy's team backing the Bay of Pigs, 1961",
+     "note": "Doubters kept quiet to keep the team united. Janis built his theory on it."
+    },
+    {
+     "left": "Sunk cost",
+     "right": "Britain and France funding Concorde on and on",
+     "note": "So much spent already that stopping felt like waste. It never paid back."
+    },
+    {
+     "left": "Planning fallacy",
+     "right": "An opera house due in 1963 that opened in 1973",
+     "note": "Sydney's was budgeted at A$7 million. It cost A$102 million."
+    },
+    {
+     "left": "Normalised deviance",
+     "right": "Seal damage seen before, so launch again",
+     "note": "Challenger, 1986: damage that came back safe became normal.",
+     "missed": true
+    }
+   ],
+   "order": [
+    2,
+    3,
+    0,
+    1
+   ]
+  },
+  "source": "Janis, 1972; Vaughan, 1996; Arkes & Ayton, 1999",
+  "source_kind": "book",
+  "reference": "Irving Janis, Victims of Groupthink, Houghton Mifflin, 1972; Diane Vaughan, The Challenger Launch Decision, University of Chicago Press, 1996; Arkes & Ayton, The sunk cost and Concorde effects, Psychological Bulletin 125(5), 1999, doi:10.1037/0033-2909.125.5.591",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "psychology-interracial-marriage-draw",
+  "topic": "psychology",
+  "genre": "psychology.change_your_mind",
+  "strand": "psychology.change_your_mind.updating_beliefs",
+  "also": [
+   "history.learn_from_the_past.hindsight_in_history"
+  ],
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "In 1958, 4% of Americans approved of marriage between Black and white people. Where do you think it got to by 2021?",
+  "answer": "To 94%. When the Supreme Court struck down the last bans in 1967, only about one American in five approved, and approval did not pass half until the late 1990s. A view almost nobody held became one almost everybody holds, within a single lifetime.",
+  "move": "Ask which of today's settled opinions your grandchildren will find strange.",
+  "ask": "Which of my firm opinions would I have held the other way round in 1958?",
+  "why": "Opinions feel permanent from inside a generation. This one moved ninety points in sixty years, and the law moved before most people did. Knowing that makes it easier to hold your own certainties a little more loosely.",
+  "keywords": [
+   "gallup",
+   "interracial marriage",
+   "public opinion",
+   "loving v virginia",
+   "social change"
+  ],
+  "era": "twentieth",
+  "region": "americas",
+  "hook": "number",
+  "mood": "wonder",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "years",
+  "figure": "none",
+  "skills": [
+   "people",
+   "culture"
+  ],
+  "scene": {
+   "type": "draw",
+   "label": "Approve of Black-white marriage",
+   "unit": "%",
+   "columns": [
+    "1958",
+    "1968",
+    "1978",
+    "1991",
+    "2002",
+    "2013",
+    "2021"
+   ],
+   "values": [
+    4,
+    20,
+    36,
+    48,
+    65,
+    87,
+    94
+   ],
+   "given": 1,
+   "min": 0,
+   "max": 100,
+   "judge": 6,
+   "near": 0.06,
+   "verdict": {
+    "under": "Higher: 94% by 2021. A view almost no one held in 1958 became almost everyone's.",
+    "near": "Right: 94%. From 4% to 94% in one lifetime, most of the climb after 1990.",
+    "over": "Nearly everyone, yes: 94% in 2021, up from 4% within one lifetime."
+   },
+   "notes": [
+    {
+     "at": 1,
+     "text": "Bans struck down in 1967"
+    },
+    {
+     "at": 3,
+     "text": "1991: still under half"
+    }
+   ]
+  },
+  "source": "Gallup, 2021",
+  "source_kind": "statistics",
+  "reference": "https://news.gallup.com/poll/354638/approval-interracial-marriage-new-high.aspx ; trend 1958-2007: https://news.gallup.com/poll/28417/most-americans-approve-interracial-marriages.aspx",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "economics-red-beads-sample",
+  "topic": "economics",
+  "genre": "economics.work_and_wages",
+  "strand": "economics.work_and_wages.why_pay_differs",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "In Deming's workshop, workers scoop beads from a box and every red bead counts as a mistake. Who is the better worker?",
+  "answer": "Neither. A fifth of the beads are red and the paddle decides. Deming staged this for managers, praising, warning and firing willing workers over results that only chance moved. Over enough scoops both settle on 20%. Most of a short run is the system, not the person.",
+  "move": "Before rewarding or blaming one result, ask how much was luck.",
+  "ask": "Whose bad month am I judging as if it were their character?",
+  "end": "ask",
+  "why": "Monthly league tables of salespeople, teachers or surgeons often rank noise. Rewarding the lucky and punishing the unlucky changes nothing but morale. Look at the system, and at long runs, before judging a person.",
+  "keywords": [
+   "w edwards deming",
+   "red bead experiment",
+   "performance reviews",
+   "variation",
+   "merit pay"
+  ],
+  "era": "twentieth",
+  "region": "none",
+  "hook": "story",
+  "mood": "practical",
+  "numeracy": 2,
+  "abstraction": "mixed",
+  "shelf_life": "evergreen",
+  "figure": "none",
+  "skills": [
+   "lead",
+   "numbers"
+  ],
+  "scene": {
+   "type": "sample",
+   "dots": "Simulated beads scooped",
+   "hit": "Red: a mistake",
+   "groups": [
+    {
+     "label": "Anna's scoops",
+     "rate": 0.2
+    },
+    {
+     "label": "Ben's scoops",
+     "rate": 0.2
+    }
+   ],
+   "steps": [
+    100,
+    1000,
+    10000,
+    100000
+   ],
+   "seed": 4869,
+   "button": "More days of work",
+   "notes": [
+    "One paddle each. Anna: 19 red, 38%. Ben: 7, 14%. Ben gets a bonus.",
+    "Ten scoops each: 24% against 16%. Still a gap worth a pay rise?",
+    "A hundred scoops each: 21% and 20%. The gap is melting.",
+    "A thousand each: both 20%, the red share of the box. It was the box."
+   ]
+  },
+  "source": "Deming, The New Economics, 1993",
+  "source_kind": "book",
+  "reference": "W. Edwards Deming, The New Economics for Industry, Government, Education, MIT Center for Advanced Engineering Study, 1993, ch. 7 (The Experiment with Red Beads)",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ },
+ {
+  "id": "medicine-impact-speed-slider",
+  "topic": "medicine",
+  "genre": "medicine.public_health",
+  "strand": "medicine.public_health.prevention",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "A car hits a pedestrian. How much does the car's speed change the chance that the person dies?",
+  "answer": "A lot, and fast. In US crash data, one pedestrian in ten dies when hit at about 37 km/h, one in four at 51 and one in two at 68. Risk climbs far faster than speed, because the energy of a crash grows with the square of the speed.",
+  "move": "Judge a speed by what happens when something goes wrong.",
+  "ask": "On my usual streets, do I drive for the trip I expect or the one that goes wrong?",
+  "end": "ask",
+  "why": "Most crashes happen at ordinary town speeds, which is why cities are cutting limits from 50 to 30 km/h. The minutes saved by driving faster in town are small; for the person stepping out, the difference is not.",
+  "keywords": [
+   "road safety",
+   "speed limits",
+   "pedestrians",
+   "aaa foundation",
+   "30 km/h"
+  ],
+  "era": "recent",
+  "region": "americas",
+  "hook": "number",
+  "mood": "sober",
+  "numeracy": 2,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "figure": "none",
+  "skills": [
+   "decisions",
+   "numbers"
+  ],
+  "scene": {
+   "type": "slider",
+   "control": "Speed when the car hits",
+   "controlUnit": "km/h",
+   "readout": "Chance the pedestrian dies",
+   "readoutUnit": "%",
+   "start": 37,
+   "step": 1,
+   "decimals": 0,
+   "points": [
+    [
+     37,
+     10
+    ],
+    [
+     51,
+     25
+    ],
+    [
+     68,
+     50
+    ],
+    [
+     80,
+     75
+    ],
+    [
+     93,
+     90
+    ]
+   ],
+   "notes": [
+    {
+     "at": 37,
+     "text": "About 37 km/h: one person in ten who is hit dies."
+    },
+    {
+     "at": 51,
+     "text": "51 km/h, a usual town limit: one in four."
+    },
+    {
+     "at": 68,
+     "text": "68 km/h: a coin toss."
+    },
+    {
+     "at": 80,
+     "text": "80 km/h: three in four."
+    },
+    {
+     "at": 93,
+     "text": "93 km/h: nine in ten."
+    }
+   ]
+  },
+  "source": "Tefft, AAA Foundation, 2011",
+  "source_kind": "institution",
+  "reference": "https://aaafoundation.org/impact-speed-pedestrians-risk-severe-injury-death/",
+  "mature": false,
+  "language": "en",
+  "written": "2026-12-19"
+ }
+]

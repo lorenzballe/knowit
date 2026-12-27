@@ -75,7 +75,7 @@ function draw() {
   Kit.mk('circle', {cx: 0, cy: 0, r: cr, style: `fill:#f2b632;stroke:${INK};stroke-width:${sw}px`}, E.coin);
   txt(E.coin, 0, f * .36, '1¢', f);
   E.coinX = xg + bh * .32 + cr; E.coinY1 = base - bh - cr * .2; E.cr = cr;
-  E.tagA = txt(A, W * .5, Math.max(f * 1.2, base - bh - cr * 2.4), '', f * .95);
+  E.tagA = txt(A, W * .5, Math.max(f * 1.2, base - bh - cr * 2.4), '', Math.max(12, f * .95));
   E.tagA.textContent = 'glass costs ≈ 1 cent more to make';
 
   // B · weigh
@@ -90,7 +90,7 @@ function draw() {
     Kit.mk('path', {d: `M0,0 L${-pw*.42},${hang} M0,0 L${pw*.42},${hang}`, style: `stroke:${INK};stroke-width:${sw*.6}px`}, g);
     Kit.mk('path', {d: `M${-pw/2},${hang} Q0,${hang+H*.06} ${pw/2},${hang} Z`, style: `fill:${INK}`}, g);
     bottle(g, 0, hang - sw, sbh, i === 0, sw);
-    txt(g, 0, hang + H * .06 + f * 1.4, i === 0 ? 'GLASS · heavy' : 'PLASTIC · light', f * .95);
+    txt(g, 0, hang + H * .06 + f * 1.4, i === 0 ? 'GLASS · heavy' : 'PLASTIC · light', Math.max(12, f * .95));
     return g;
   });
 
@@ -101,7 +101,7 @@ function draw() {
   const tw = Math.min(W * .4, L * 1.25), th = tw * .45;
   E.tw = tw; E.tx0 = W * .03; E.tx1 = W * .97 - tw;
   lanes.forEach(([top, glass]) => {
-    txt(C, W * .03, top + f, glass ? 'GLASS LOAD' : 'PLASTIC LOAD', f * .9, {'text-anchor': 'start'});
+    txt(C, W * .03, top + f, glass ? 'GLASS LOAD' : 'PLASTIC LOAD', Math.max(12, f * .9), {'text-anchor': 'start'});
     const road = top + L * .66;
     Kit.mk('line', {x1: 0, x2: W, y1: road + th * .14, y2: road + th * .14, style: `stroke:${INK};stroke-width:${sw}px;stroke-dasharray:${sw*4} ${sw*3};opacity:.5`}, C);
     const g = Kit.mk('g', {}, C), sag = glass ? th * .05 : 0;
@@ -112,7 +112,7 @@ function draw() {
     [.14, .52, .86].forEach(u => Kit.mk('ellipse', {cx: tw * u, cy: 0, rx: th * .14, ry: glass ? th * .1 : th * .14, style: `fill:${INK};stroke:${CARD};stroke-width:${sw*.6}px`}, g));
     E.trucks.push({g, road});
     const fy = top + L * .88, fx = W * .2, fw = W * .62, fh = Math.max(sw * 3, L * .08);
-    txt(C, W * .97, fy + fh * .5 + f * .35, 'fuel', f * .9, {'text-anchor': 'end'});
+    txt(C, W * .97, fy + fh * .5 + f * .35, 'fuel', Math.max(12, f * .9), {'text-anchor': 'end'});
     Kit.mk('rect', {x: fx, y: fy, width: fw, height: fh, rx: fh / 2, style: `fill:none;stroke:${INK};stroke-width:${sw*.7}px`}, C);
     const bar = Kit.mk('rect', {x: fx, y: fy, width: 0, height: fh, rx: fh / 2, style: `fill:${glass ? INK : GLASS}`}, C);
     E.fuel.push({bar, fw: fw * (glass ? 1 : .38)});
@@ -150,8 +150,9 @@ new ResizeObserver(() => { if (E) draw(); }).observe(svg);
 
 Kit.onShow.card = () => draw();
 Kit.onEnter.card = () => {
-  if (Kit.calm) { S.t = .95; slider.value = 95; update(); return; }
-  gsap.to(S, {t: .95, duration: 1.6, ease: 'power2.inOut', delay: .3, onUpdate: () => { slider.value = S.t * 100; update(); }});
+  // it comes to rest on the two bottles, before the scale begins to show through them
+  if (Kit.calm) { S.t = .84; slider.value = 84; update(); return; }
+  gsap.to(S, {t: .84, duration: 1.6, ease: 'power2.inOut', delay: .3, onUpdate: () => { slider.value = S.t * 100; update(); }});
 };
 Kit.play.card = async () => {
   gsap.killTweensOf(S);

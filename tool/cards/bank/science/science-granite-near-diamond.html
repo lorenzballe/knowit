@@ -18,6 +18,8 @@
 .sb.on{opacity:1;color:#f6f3e8}
 #knob{position:absolute;top:.6cqh;bottom:.6cqh;left:.6cqh;width:calc(50% - .6cqh);border-radius:99px;background:var(--k);opacity:0}
 #say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Flip the switch · compare">
   <div class="in">
@@ -149,7 +151,7 @@ gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
     const sparks = [];
     const dc = mk('g', {}, root);
     txt(dc, dx, capY1, 'Diamond', {'text-anchor': 'middle', 'font-weight': 700});
-    txt(dc, dx, capY2, 'the top of the scale', {'text-anchor': 'middle', opacity: .75});
+    txt(dc, dx, capY2, 'top of the scale', {'text-anchor': 'middle', opacity: .75});
 
     // ---- Arrows and travellers ----
     const arrows = mk('g', {}, root);
@@ -186,6 +188,9 @@ gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
     const dlw = dl.getComputedTextLength();
     if (rest[1] - br - fs * .5 - capFs < fs * 2.6 && rest[0] - br - 6 - dlw > 10) {
       dl.setAttribute('text-anchor', 'end'); dl.setAttribute('x', rest[0] - br - 6); dl.setAttribute('y', rest[1] + capFs * .35);
+    } else if (rest[1] - br - fs * .5 - capFs < fs * 2.2) {
+      // no room for both names: the scale speaks through its numbers
+      gsap.set([tt, S.intro.title], {display: 'none'});
     }
 
     S.el.g = {path: aG.path, head: aG.head, end: aG.end, bar: bars.g, ring: ring(7), tr: chip('g', aG.start), num: S.el.gNum, spec: gIn, quartz};
@@ -242,7 +247,7 @@ gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
   function reveal() {
     revealed = true;
     say.innerHTML = 'Granite is packed with quartz, a <b>7</b> on the hardness scale, just below diamond\'s <b>10</b>. To cut a trench in it, Egyptian workers smashed dolerite rock into it over and over, gaining about <b>5 mm an hour</b>.';
-    Kit.show('keep'); Kit.haptic('success');
+    Kit.$('card').classList.add('told'); Kit.show('keep'); Kit.haptic('success');
     // Let the board redraw at its new size first, then swing the dolerite.
     setTimeout(() => { hammered = true; pound(false); }, Kit.calm ? 0 : 520);
   }

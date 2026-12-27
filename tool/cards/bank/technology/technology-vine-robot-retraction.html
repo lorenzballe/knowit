@@ -11,19 +11,19 @@
 .go{font:700 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 5cqw;cursor:pointer}
 .go:active{transform:scale(.97)}
 #why{display:flex;flex-direction:column;gap:1cqh}
-#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
+#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .lab{font-family:var(--body);font-weight:700;fill:var(--k)}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Try it · pull back">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">SOFT ROBOTS</span></div>
     <h2 class="q">What happens when you retract a vine robot in a big open area?</h2>
-    <div class="stagebox" id="stage"><svg id="svg"></svg></div>
+    <div class="stagebox" id="stage"><svg id="svg" role="img" aria-label="A soft tube robot stretched across an open floor from its black base"></svg></div>
     <div id="ctrl"><button class="go" id="go">Pull the tail</button></div>
     <p class="say" id="say">The tube grew by turning inside out. Pull its tail through the core to bring it home.</p>
-    <div id="why" class="gone"><p class="body">The robot should ungrow, slipping back inside itself. In open space nothing holds the tube straight, so it buckles and coils into an ugly tangle instead. Internal rollers guide it back in cleanly.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Pulled back in the open, a vine robot coils; internal rollers make it invert.</div>
-    <div class="foot"><span class="src">Source · Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)</span></div>
+    <div id="why" class="gone"><p class="body">A pull from the base squeezes the tube’s whole length, and in the open nothing holds it straight. Rollers at the tip pull right where it turns inside out, so no length is left to buckle.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Apply the force where the change happens, and nothing in between can buckle.</div>
+    <div class="foot"><span class="src">Source · Coad et al., IEEE Robotics and Automation Letters, 2020</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -34,8 +34,8 @@ const N = 160;
 const wob = [Kit.rnd() * 6, Kit.rnd() * 6, Kit.rnd() * 6];
 
 function P(s) {
-  const {W, H} = G;
-  return [W * 0.2 + s * W * 0.7, H * 0.72 - H * 0.36 * Math.sin(s * Math.PI * 0.75)];
+  const {W, H, yb} = G;
+  return [W * 0.2 + s * W * 0.7, yb - H * 0.36 * Math.sin(s * Math.PI * 0.75)];
 }
 function Ccoil(s) {
   const {W, H} = G, m = Math.min(W, H), s0 = 0.22;
@@ -52,10 +52,13 @@ function build() {
   const svg = Kit.$('svg'); svg.innerHTML = '';
   G = Kit.fitSvg(svg);
   const {W, H, f} = G, mk = Kit.mk;
+  G.fs = Math.max(12.5, Math.min(f, 15)); G.tw = Math.max(16, Math.min(Math.min(W, H) * .1, 24));
+  G.ch = Math.max(H * .13, G.tw * 1.7); G.yb = Math.min(H * .72, H - G.fs * 1.7 - G.ch / 2);
   const dots = mk('g', {}, svg);
   const step = Math.max(Math.min(W, H) * 0.08, 18);
   for (let x = step / 2; x < W; x += step) for (let y = f * 3; y < H; y += step)
     mk('circle', {cx: x, cy: y, r: 1.4, style: 'fill:color-mix(in srgb,var(--k) 18%,transparent)'}, dots);
+  E.ghost = mk('path', {fill: 'none', 'stroke-linecap': 'round', style: 'stroke:color-mix(in srgb,var(--k) 22%,transparent)'}, svg);
   E.tail0 = mk('line', {style: 'stroke:var(--k);stroke-linecap:round', 'stroke-dasharray': '4 4'}, svg);
   E.outer = mk('path', {fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'stroke:var(--k)'}, svg);
   E.inner = mk('path', {fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: 'stroke:color-mix(in srgb,var(--c) 70%,white)'}, svg);
@@ -66,14 +69,13 @@ function build() {
   E.r2 = mk('circle', {style: 'fill:var(--k)'}, E.rol);
   E.base = mk('text', {class: 'lab', 'text-anchor': 'middle'}, svg); E.base.textContent = 'base';
   E.tip = mk('text', {class: 'lab'}, svg); E.tip.textContent = 'tip';
-  E.rlab = mk('text', {class: 'lab'}, svg); E.rlab.textContent = 'internal rollers';
+  E.rlab = mk('text', {class: 'lab'}, svg); E.rlab.textContent = 'rollers at the tip';
   E.mode = mk('text', {class: 'lab', x: 4}, svg);
 }
 
 function draw() {
   if (!G) return;
-  const {W, H, f} = G, m = Math.min(W, H), tw = Math.max(m * 0.065, 12);
-  const fs = Math.max(f, 12);
+  const {W, H, fs, tw, ch} = G;
   let pts = [];
   if (st.mode === 0) {
     const e = st.t;
@@ -82,15 +84,16 @@ function draw() {
       pts.push([a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]);
     }
   } else {
-    const L = Math.max(0.03, 1 - 0.97 * st.t), n = Math.max(2, Math.round(N * L));
+    const L = Math.max(0.03, 1 - (st.rollers ? .82 : .97) * st.t), n = Math.max(2, Math.round(N * L));
     for (let i = 0; i < n; i++) pts.push(P(L * i / (n - 1)));
   }
   const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
-  for (const [el, w] of [[E.outer, tw], [E.inner, tw * 0.62], [E.tail, Math.max(1.5, tw * 0.09)]]) {
+  E.ghost.setAttribute('d', st.rollers ? 'M' + Array.from({length: 60}, (_, i) => P(i / 59).map(v => v.toFixed(1)).join(' ')).join('L') : ''); E.ghost.setAttribute('stroke-width', tw);
+  for (const [el, w] of [[E.outer, tw], [E.inner, tw - 5], [E.tail, Math.max(1.5, tw * 0.09)]]) {
     el.setAttribute('d', d); el.setAttribute('stroke-width', w);
   }
   const b0 = P(0);
-  const cw = W * 0.14, ch = Math.max(H * 0.13, tw * 1.8);
+  const cw = W * 0.14;
   Object.entries({x: b0[0] - cw, y: b0[1] - ch / 2, width: cw, height: ch}).forEach(([k, v]) => E.can.setAttribute(k, v));
   Object.entries({x1: b0[0] - cw, y1: b0[1], x2: Math.max(2, b0[0] - cw - W * 0.05), y2: b0[1], 'stroke-width': Math.max(1.5, tw * 0.09)}).forEach(([k, v]) => E.tail0.setAttribute(k, v));
   E.base.setAttribute('x', b0[0] - cw / 2); E.base.setAttribute('y', b0[1] + ch / 2 + fs * 1.3);
@@ -101,18 +104,17 @@ function draw() {
   E.tip.setAttribute('text-anchor', 'middle');
   E.tip.style.opacity = st.mode === 0 ? Math.max(0, 1 - st.t * 4) : 0;
   const dx = tp[0] - pv[0], dy = tp[1] - pv[1], dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl;
-  const rr = tw * 0.17, off = tw * 0.17;
+  const rr = tw * .2, off = tw * .21;
   E.r1.setAttribute('cx', tp[0] + nx * off); E.r1.setAttribute('cy', tp[1] + ny * off); E.r1.setAttribute('r', rr);
   E.r2.setAttribute('cx', tp[0] - nx * off); E.r2.setAttribute('cy', tp[1] - ny * off); E.r2.setAttribute('r', rr);
   E.rol.style.opacity = st.rollers ? 1 : 0;
   E.rlab.style.fontSize = fs + 'px';
   E.rlab.style.opacity = st.rollers ? 1 : 0;
-  E.rlab.setAttribute('text-anchor', tp[0] > W * 0.55 ? 'end' : 'start');
-  E.rlab.setAttribute('x', tp[0] > W * 0.55 ? Math.min(tp[0] + tw * 0.5, W - 4) : Math.max(tp[0] - tw * 0.5, 4));
-  E.rlab.setAttribute('y', Math.max(fs * 2.8, tp[1] - tw * 0.9));
+  // under the tip, clear of the path it has left
+  if (st.rollers) { let w = 0; try { w = E.rlab.getComputedTextLength(); } catch (_) {} E.rlab.setAttribute('x', Math.min(tp[0] + tw * .8, W - w - 4)); E.rlab.setAttribute('y', tp[1] + tw * .5 + fs * 1.3); }
   E.mode.style.fontSize = fs + 'px';
   E.mode.setAttribute('y', fs * 1.1);
-  E.mode.textContent = st.rollers ? 'With internal rollers' : 'Open area, no help';
+  E.mode.textContent = st.rollers ? 'Pulled at the tip' : 'Pulled from the base';
 }
 
 function tween(vars) {
@@ -128,7 +130,7 @@ async function go() {
     btn.disabled = true; Kit.$('say').textContent = 'Pulling the tail through the core…';
     busy = tween({t: 1, duration: 2.4, ease: 'power1.inOut'}); await busy;
     Kit.haptic('light');
-    Kit.$('say').textContent = 'It didn’t go back inside: it buckled into a coil. Try again with internal rollers.';
+    Kit.$('say').textContent = 'It didn’t go back inside: it buckled into a tangle. Try again with motor-driven rollers at the tip.';
     btn.textContent = 'Add rollers and pull'; btn.disabled = false; step = 1; busy = null;
   } else if (step === 1) {
     btn.disabled = true; Kit.$('say').textContent = 'Rollers in. Pulling again…';
@@ -159,8 +161,7 @@ Kit.play.card = async () => {
   await new Promise(r => setTimeout(r, 600));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
-// Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole.
-{ let seen = ''; const el = Kit.$('svg'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < 100) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; }).observe(el); }
+{ let seen = ''; const el = Kit.$('svg'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen) Kit.onShow.card(); seen = k; }).observe(el); }
 Kit.single();
 </script>
 </html>

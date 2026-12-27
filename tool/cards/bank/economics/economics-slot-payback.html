@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- slug: economics-slot-payback -->
 <!-- Look: a field notebook page. Cream ruled paper, watercolour-washed bars with tide-line edges and soft ground stains, double pencil outlines, hatching, handwritten labels and a coffee ring.
-     Interaction: drag the empty right column to guess how much of the €33.5 B bet on Italian slots in 2022 came back. Then say how sure you are.
-     Wow: a dashed ghost of the full €33.5 B rises over the empty column, then 25 spinning coins (each one €1 B) are flung out of the "bet" bar along real gravity arcs (Physics2D), sparkle as they land and stack the green bar up, its label counting €1 B, €2 B … €25 B. They fall short: the gap left in the ghost fills with red hatch, "kept €8.5 B", and 74.6% pops and counts up. -->
+     Interaction: drag the empty right column to guess how much of the €33.8 B bet on Italian slots in 2022 came back. Then say how sure you are.
+     Wow: a dashed ghost of the full €33.8 B rises over the empty column, then 25 spinning coins (each one €1 B) are flung out of the "bet" bar along real gravity arcs (Physics2D), sparkle as they land and stack the green bar up, its label counting €1 B, €2 B … €25.1 B. They fall short: the gap left in the ghost fills with red hatch, "kept €8.7 B", and 74.3% pops and counts up. -->
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What the slots give back</title>
 <link rel="stylesheet" href="kit/fonts.css">
@@ -29,14 +29,14 @@
 <article class="card" id="card" data-topic="economics" data-kind="Drag to guess · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">GUESS THE PAYBACK</span></div>
-    <h2 class="q">Italians bet €33.5 billion on slots in 2022. How much came back?</h2>
+    <h2 class="q">Italians bet €33.8 billion on slots in 2022. How much came back?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pic" data-drag role="img" aria-label="A hand-drawn bar chart: €33.5 billion bet on slot machines in Italy in 2022, and an empty column for how much was paid back."></svg>
+      <svg id="pic" data-drag role="img" aria-label="A hand-drawn bar chart: €33.8 billion bet on slot machines in Italy in 2022, and an empty column for how much was paid back."></svg>
     </div>
     <div id="sure"></div>
     <p class="say" id="say"><b>Drag the empty column</b> up to how much you think players won back.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>On average, every euro put into a slot comes back as about 75 cents.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Slot machine, la tecnologia che c'è dietro e i meccanismi che ci spingono a continuare a giocare” (YouTube, 2024)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The longer you play a losing game, the surer its average becomes.</div>
+    <div class="foot"><span class="src">Source · Italian Customs and Monopolies Agency, Libro Blu 2022</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -45,8 +45,8 @@
   gsap.registerPlugin(Physics2DPlugin, DrawSVGPlugin);
   const svg = Kit.$('pic'), say = Kit.$('say'), keep = Kit.$('keep'), stage = Kit.$('stage');
   const INK = 'var(--k)', RED = 'var(--red)', PAPER = 'var(--paper)', GD = 'var(--k)', GROUND = 'var(--c)', EDGE = 'var(--edge)';
-  const MAX = 35, BET = 33.5, BACK = 25, N = 25;
-  const FINAL = 'Lights, music and small wins make slots feel generous. Yet the machines kept <b>€8.5 B</b>: only <b>74.6 %</b> came back.';
+  const MAX = 35, BET = 33.8, BACK = 25.1, N = 25;
+  const FINAL = 'Lights, music and small wins make slots feel generous. Yet the machines kept <b>€8.7 billion</b>: only <b>74.3%</b> came back.';
   let W, H, fs, sf, GY, PT, BW, X1, X2, AX;
   let guess = null, ret = 0, betV = BET, phase = 'guess', lastInt = null, hinted = false;
   let busy = false, pending = false, lastSz = '', raf = 0;
@@ -109,9 +109,9 @@
       const g = Kit.mk('g', {}, L); E.ticks.push(g);
       Kit.mk('line', {x1: AX - 4, x2: AX + 5, y1: y(v), y2: y(v), stroke: INK, 'stroke-width': 1.3}, g);
       Kit.mk('line', {x1: AX + 8, x2: W - fs * .6, y1: y(v), y2: y(v), stroke: INK, 'stroke-width': .6, 'stroke-dasharray': '2 5', opacity: .3}, g);
-      T(g, AX - 7, y(v) + sf * .33, v, {'text-anchor': 'end', 'font-size': sf, opacity: .75});
+      T(g, AX - 7, y(v) + sf * .33, v, {'text-anchor': 'end', 'font-size': sf});
     }
-    T(L, 2, PT - fs * .85, '€ bn', {'font-size': sf, opacity: .7});
+    T(L, 2, PT - fs * .85, '€ bn', {'font-size': sf});
 
     // ground stains under the bars
     for (const cx of [X1, X2]) Kit.mk('ellipse', {cx, cy: GY + 3, rx: BW * .62, ry: fs * .32, fill: INK, opacity: .16, filter: 'url(#bl)'}, L);
@@ -148,12 +148,14 @@
     E.guessLab = T(E.guess, X2, 0, '', {'text-anchor': 'middle', 'font-size': fs * 1.05, 'font-weight': 800});
 
     // labels
-    E.betLab = T(L, X1, 0, '€33.5 B', {'text-anchor': 'middle', 'font-size': fs * 1.1, 'font-weight': 800});
+    E.betLab = T(L, X1, 0, '€33.8 B', {'text-anchor': 'middle', 'font-size': fs * 1.1, 'font-weight': 800});
     const halo = {stroke: GROUND, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round'};
     E.keptL = Kit.mk('g', {}, L);
     const gh = y(BACK) - y(BET), kf = Math.max(12, Math.min(fs, gh * .6, BW / 5.2));
     const inside = gh * .6 >= 12;
-    T(E.keptL, X2, inside ? (y(BET) + y(BACK)) / 2 + kf * .33 : y(BET) - fs * .4, 'kept €8.5 B', Object.assign({'text-anchor': 'middle', fill: RED, 'font-size': kf, 'font-weight': 800}, halo));
+    const keptY = inside ? (y(BET) + y(BACK)) / 2 + kf * .33 : y(BET) - fs * .4;
+    E.keptBand = [keptY - kf * 1.15, keptY + kf * .5];
+    T(E.keptL, X2, keptY, 'kept €8.7 B', Object.assign({'text-anchor': 'middle', fill: RED, 'font-size': kf, 'font-weight': 800}, halo));
     const gHalo = {stroke: GD, 'stroke-width': 3, 'paint-order': 'stroke', 'stroke-linejoin': 'round'};
     E.retT = T(L, X2, 0, '', Object.assign({'text-anchor': 'middle', fill: PAPER, 'font-size': fs * 1.05, 'font-weight': 800}, gHalo));
     const top = y(BACK) + fs * 1.6, room = GY - top;
@@ -162,11 +164,11 @@
     const pf = Math.max(12, Math.min(fs * 2, BW * .3, pRoom * .62));
     E.pct = Kit.mk('g', {}, L);
     E.pcy = pTop + pRoom / 2;
-    E.pctT = T(E.pct, X2, E.pcy + pf * .33, '74.6%', Object.assign({'text-anchor': 'middle', fill: PAPER, 'font-size': pf, 'font-weight': 800}, gHalo));
+    E.pctT = T(E.pct, X2, E.pcy + pf * .33, '74.3%', Object.assign({'text-anchor': 'middle', fill: PAPER, 'font-size': pf, 'font-weight': 800}, gHalo));
 
     // captions under the bars
-    T(L, X1, GY + fs * 1.3, 'bet', {'text-anchor': 'middle', 'font-size': sf, opacity: .75});
-    E.capR = T(L, X2, GY + fs * 1.3, phase === 'guess' ? 'came back?' : 'came back', {'text-anchor': 'middle', 'font-size': sf, opacity: .75});
+    T(L, X1, GY + fs * 1.3, 'bet', {'text-anchor': 'middle', 'font-size': sf});
+    E.capR = T(L, X2, GY + fs * 1.3, phase === 'guess' ? 'came back?' : 'came back', {'text-anchor': 'middle', 'font-size': sf});
 
     // hint
     E.hint = Kit.mk('g', {class: 'hint'}, L);
@@ -203,6 +205,9 @@
     const gy = y(guess);
     E.guessR.setAttribute('y', gy); E.guessR.setAttribute('height', Math.max(0, GY - gy));
     E.guessLine.setAttribute('y1', gy); E.guessLine.setAttribute('y2', gy);
+    // once the answer is in, a guess that falls on the words "kept €8.7 B" is marked on the column's edge only
+    const across = phase === 'guess' || gy < E.keptBand[0] || gy > E.keptBand[1];
+    E.guessLine.setAttribute('x1', across ? X2 - BW / 2 - 4 : X2 + BW / 2 - 5);
     if (phase === 'guess') {
       E.guessR.style.display = '';
       E.guessLab.setAttribute('x', X2); E.guessLab.setAttribute('y', gy - fs * .45);
@@ -214,13 +219,13 @@
       E.guessLab.setAttribute('x', X2 + BW / 2 + 5); E.guessLab.setAttribute('y', gy + sf * .33);
       E.guessLab.setAttribute('text-anchor', 'start');
       E.guessLab.setAttribute('font-size', sf);
-      E.guessLab.textContent = '← you';
+      E.guessLab.textContent = '← you'; E.guessLab.dataset.you = '';
     }
   }
 
   function setGuess(v) {
     guess = Math.max(0, Math.min(MAX, Math.round(v * 2) / 2));
-    if (!hinted) { hinted = true; gsap.to(E.hint, {opacity: 0, duration: .25, onComplete: () => E.hint.style.display = 'none'}); sure.on(); say.innerHTML = 'Fine-tune it, then <b>say how sure you are</b>.'; }
+    if (!hinted) { hinted = true; gsap.to(E.hint, {opacity: 0, duration: .25, onComplete: () => E.hint.style.display = 'none'}); if (sure.asks) { sure.on(); say.innerHTML = 'Fine-tune it, then <b>say how sure you are</b>.'; } }
     const i = Math.round(guess);
     if (i !== lastInt) { lastInt = i; Kit.haptic('selection'); }
     drawGuess();
@@ -230,10 +235,12 @@
   const fromY = e => { const r = svg.getBoundingClientRect(); return (GY - (e.clientY - r.top) * (H / r.height)) / (GY - PT) * MAX; };
   svg.addEventListener('pointerdown', e => { if (phase !== 'guess') return; dragging = true; svg.setPointerCapture(e.pointerId); setGuess(fromY(e)); if (!Kit.calm) gsap.fromTo(E.guessLab, {scale: 1.25, transformOrigin: '50% 100%'}, {scale: 1, duration: .35, ease: 'back.out(3)'}); });
   svg.addEventListener('pointermove', e => { if (dragging) setGuess(fromY(e)); });
-  const end = () => { dragging = false; };
-  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  // Asked how sure, the row wakes at the first touch; not asked, the guess is given when the finger lets go.
+  const end = () => { if (!dragging) return; dragging = false; if (guess !== null && phase === 'guess' && !sure.asks) sure.on(); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', () => { dragging = false; });
 
   const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => reveal(pct));
+  if (!sure.asks) say.innerHTML = '<b>Drag the empty column</b> up to how much you think players won back, then let go.';
 
   function reveal(pct) {
     if (phase !== 'guess' || guess === null) return;
@@ -300,7 +307,7 @@
       .to(E.links, {opacity: 1, duration: .4}, .3)
       .to(E.pct, {opacity: 1, duration: .25}, .35)
       .fromTo(E.pct, {scale: .5, svgOrigin: `${X2} ${E.pcy}`}, {scale: 1, duration: .8, ease: 'elastic.out(1,.55)'}, .35)
-      .to(o, {v: 74.6, duration: 1.1, ease: 'power3.out', onUpdate: () => E.pctT.textContent = o.v.toFixed(1) + '%'}, .35)
+      .to(o, {v: 74.3, duration: 1.1, ease: 'power3.out', onUpdate: () => E.pctT.textContent = o.v.toFixed(1) + '%'}, .35)
       .add(() => { say.style.visibility = ''; keep.style.visibility = ''; }, .5)
       .fromTo([say, keep], {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .5, stagger: .12, ease: 'power2.out', clearProps: 'transform'}, .5);
   }
@@ -334,7 +341,7 @@
     betV = BET; E.setBet(BET); placeBetLab(BET);
     setGuess(30);
     await wait(150);
-    Kit.$('sure').querySelector('[data-v="80"]')?.click();
+    if (sure.asks) Kit.$('sure').querySelector('[data-v="80"]')?.click(); else sure.on();
     await wait(Kit.calm ? 300 : 4700);
   };
 })();

@@ -64,6 +64,17 @@ class CourseArt extends StatelessWidget {
         );
 }
 
+/// The colour a drawing stands on: that of its first shape, which fills it.
+/// Null for a picture, whose colour is not known.
+Color? artGround(String? art) {
+  if (art == null || !art.startsWith('<svg')) return null;
+  final Match? first = RegExp(r'<rect[^>]*\bfill="#([0-9A-Fa-f]{6})"')
+      .firstMatch(art);
+  return first == null
+      ? null
+      : Color(0xFF000000 | int.parse(first[1]!, radix: 16));
+}
+
 /// What a course has on its cover: its own drawing, else its subject's mark.
 class CourseObject extends StatelessWidget {
   const CourseObject({super.key, required this.course});

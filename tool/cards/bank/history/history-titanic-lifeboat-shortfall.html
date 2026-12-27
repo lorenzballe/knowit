@@ -8,9 +8,9 @@
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1.2cqh}
 #count{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
 #count .n{font:800 max(4.4cqh,22px)/1 var(--display);color:var(--k);font-variant-numeric:tabular-nums}
-#count .l{font:700 max(1.6cqh,12px)/1.2 var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.5cqh}
+#count .l{font:700 max(1.6cqh,12px)/1.2 var(--body);color:color-mix(in srgb,var(--k) 82%,transparent);text-transform:uppercase;letter-spacing:.04em;margin-top:.5cqh}
 #count .r{text-align:right}
-#count .r .n{color:#c8372d}
+#count .r .n{color:color-mix(in srgb,#c8372d 80%,var(--k))}
 #pic{flex:1;min-height:0;width:100%;display:block}
 #go{font:800 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.6cqh 4cqw;cursor:pointer;width:100%}
 #go:active{transform:scale(.98)}
@@ -22,7 +22,9 @@
 .dot{fill:none;stroke:color-mix(in srgb,var(--k) 40%,transparent);stroke-width:1.3}
 .dot.on{fill:var(--k);stroke:var(--k)}
 .dot.no{fill:#c8372d;stroke:#c8372d}
-.lab{fill:var(--muted);font-family:var(--body);font-weight:700}
+.lab{fill:color-mix(in srgb,var(--k) 82%,transparent);font-family:var(--body);font-weight:700}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Tap · build up">
   <div class="in">
@@ -111,7 +113,7 @@ function finish(){
   rest.forEach(d => d.classList.add('no'));
   if (!Kit.calm) gsap.from(rest, {scale: .4, transformOrigin: '50% 50%', transformBox: 'fill-box', stagger: .004, duration: .3, delay: .2});
   Kit.haptic('success');
-  Kit.hide('go'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('go'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
 }
 
 Kit.$('go').addEventListener('click', lower);

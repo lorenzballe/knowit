@@ -14,7 +14,7 @@
 #stage{display:flex;flex-direction:column;gap:1cqh;flex:1;min-height:0}
 #caps{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .cap{font:600 max(1.75cqh,12px)/1.25 var(--body);color:var(--k);text-align:center;overflow-wrap:anywhere;text-wrap:balance}
-.cap b{display:block;font:800 max(1.4cqh,11px)/1.25 var(--body);letter-spacing:.08em;opacity:.72}
+.cap b{display:block;font:800 max(1.4cqh,12px)/1.25 var(--body);letter-spacing:.08em;opacity:.72}
 #pic{flex:1;min-height:0;width:100%;display:block}
 #next{font:700 max(2.1cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 5cqw;cursor:pointer;align-self:center;max-width:80%}
 #next:active{transform:scale(.97)}
@@ -23,6 +23,8 @@
 /* On a short card, once the story is told, the last step's captions give way: the explanation says the same, and
    the picture keeps its room. */
 @media (max-height:540px){.card.told #caps{display:none}}
+/* and there the question steps aside too, so the drawing keeps its room */
+@container (max-height:520px){.card.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Tap through · two paths">
   <div class="in">
@@ -143,7 +145,7 @@ function cloud(g, cx, cy, r, k, fs) {
   const c = Kit.mk('g', {}, g), puffs = [[-.62, .12, .58], [0, -.18, .78], [.64, .1, .6], [.1, .3, .62]];
   puffs.forEach(([dx, dy, s]) => Kit.mk('circle', {cx: f1(cx + dx * r), cy: f1(cy + dy * r), r: f1(s * r + k), fill: INK}, c));
   puffs.forEach(([dx, dy, s]) => Kit.mk('circle', {cx: f1(cx + dx * r), cy: f1(cy + dy * r), r: f1(s * r - k * .4), fill: SMOKE}, c));
-  const t = Kit.mk('text', {x: f1(cx), y: f1(cy + r * .3), 'text-anchor': 'middle', 'font-family': FONT, 'font-weight': 800, 'font-size': f1(clamp(r * .62, 11, 20)), fill: '#ffffff'}, c);
+  const t = Kit.mk('text', {x: f1(cx), y: f1(cy + r * .3), 'text-anchor': 'middle', 'font-family': FONT, 'font-weight': 800, 'font-size': f1(clamp(r * .62, 12, 20)), fill: INK}, c);
   t.textContent = 'CO₂';
   return c;
 }
@@ -179,7 +181,7 @@ function draw(animate) {
   const inc = incinerator(g, pad, gy, iw, ibh, stackTop, k, step === 2);
   const bin = recyclingBin(g, W - pad - bw, gy, bw, bhh, k);
   Kit.mk('path', {d: `M0,${f1(gy)} H${f1(W)}`, stroke: INK, 'stroke-width': f1(k * 1.2), 'stroke-linecap': 'round'}, g);
-  text(g, W / 2, gy + fs * 1.15, 'fossil fuel used', {'text-anchor': 'middle', 'font-weight': 600, 'font-size': f1(fs * .92)});
+  text(g, W / 2, gy + fs * 1.15, 'fossil fuel used', {'text-anchor': 'middle', 'font-weight': 600, 'font-size': f1(Math.max(12, fs * .92))});
   // The drums of each path.
   const stack = (cx, n, energyAt, fresh) => {
     const out = [];
@@ -201,7 +203,7 @@ function draw(animate) {
     const r = clamp(Math.min(cr, (inc.top[1] - titleH) * .45), 8, 34);
     co2 = cloud(g, inc.top[0] + r * .6, Math.max(titleH + r * .9, inc.top[1] - r * 1.05), r, k, fs);
   }
-  if (step === 2) energy = text(g, xL, gy - 3 * dh - fs * .55, 'energy back', {'text-anchor': 'middle', 'font-weight': 800, 'font-size': f1(fs * .92), stroke: '#00D451', 'stroke-width': f1(fs * .35), 'paint-order': 'stroke', 'stroke-linejoin': 'round'});
+  if (step === 2) energy = text(g, xL, gy - 3 * dh - fs * .55, 'energy back', {'text-anchor': 'middle', 'font-weight': 800, 'font-size': f1(Math.max(12, fs * .92)), stroke: '#00D451', 'stroke-width': f1(fs * .35), 'paint-order': 'stroke', 'stroke-linejoin': 'round'});
   if (!animate || Kit.calm || typeof gsap === 'undefined') return;
   // What just happened, in motion.
   const drop = list => list.filter(o => o.fresh).forEach((o, j) => gsap.from(o.d, {y: -dh * 2.5, opacity: 0, duration: .45, delay: .1 + j * .12, ease: 'back.out(1.4)'}));

@@ -236,7 +236,7 @@ function finish() {
   drag = false;
   Object.assign(S, {touched: true, launched: true, done: true, peaked: true, p: N, flag: 1, ev: 1, bob: 0});
   const r = PEAK / S.guess;
-  Kit.$('big').textContent = '9,232 m, ' + (r >= 1.5 ? (r >= 10 ? Math.round(r) : Math.round(r * 10) / 10) + '× your guess' : r > .67 ? 'close to your guess' : 'below your guess');
+  Kit.$('big').innerHTML = `9,232 m<span data-you>, ${r >= 1.5 ? `${r >= 10 ? Math.round(r) : Math.round(r * 10) / 10}× your guess` : r > .67 ? 'close to your guess' : 'below your guess'}</span>`;
   Kit.$('card').classList.add('answered');
   Kit.hide('ctrl'); Kit.hide('rule'); Kit.show('why'); Kit.show('keep');
   render();

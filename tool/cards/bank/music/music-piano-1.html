@@ -8,7 +8,7 @@
      two blend. Sound only after a tap, and only when the phone plays sound; each lane draws what you hear as
      a ribbon of loudness, wobbling or steady, with words under it, so it works silent too.
      Then, over a keyboard of 88 keys, the curve of a tuned piano against the textbook: flat in the bass,
-     rising to tens of cents sharp at the top (the shape Railsback measured in 1938). One accent, amber, for
+     rising to tens of cents sharp at the top (the shape Railsback measured in the 1930s; Jaatinen and Pätynen, 2022, Fig. 1). One accent, amber, for
      what is heard and where it lands. -->
 <title>The stretched octave</title>
 <link rel="stylesheet" href="kit/fonts.css">
@@ -31,7 +31,7 @@
     <p class="say" id="say"><b>Play both octaves</b> and listen for a wobble. No sound? The ribbons show it.</p>
     <p class="say gone" id="why"><b>Its strings are stiff,</b> so their overtones run slightly sharp of whole-number multiples, and tuners widen each octave to match. The stretch adds up<span class="more">: the top notes sit tens of cents sharp, a cent being a hundredth of a semitone</span>.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>When the parts are imperfect, tune them to each other, not to the ideal.</div>
-    <div class="foot"><span class="src">Source · Railsback, J. Acoust. Soc. Am., 1938</span></div>
+    <div class="foot"><span class="src">Source · Jaatinen and Pätynen, J. Acoust. Soc. Am., 2022</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -118,7 +118,7 @@
     const tx = cx + r + 10, tw = Math.max(fs * 8.2, W * .36);
     // the name, and under it what the octave is, then what it did once heard (one line on the smallest phone)
     const name = txt(L.name, {class: 'b', x: tx, y: cy - (laneH > 44 ? fs * .2 : -fs * .35), 'font-size': fs}, g);
-    const sub = laneH > 44 ? txt(L.sub, {x: tx, y: cy + fs * 1.05, 'font-size': fs * .9, opacity: .85}, g) : null;
+    const sub = laneH > 44 ? txt(L.sub, {x: tx, y: cy + fs * 1.05, 'font-size': Math.max(12, fs * .9)}, g) : null;
     // the ribbon: how loud the two notes are over two and a half seconds
     const rx = tx + tw, rw = W - rx, rib = el('g', {}, g);
     el('line', {x1: rx, x2: W, y1: cy, y2: cy, stroke: '#fff', 'stroke-width': 1.2, opacity: .45}, rib);
@@ -170,9 +170,9 @@
     const mid = S.revealed ? curveTop + fs * 1.5 + 34 * per : curveTop + fs * 1.3;
     const g = G.curve = el('g', {}, svg);
     el('line', {x1: 0, x2: W, y1: mid, y2: mid, stroke: '#fff', 'stroke-width': 1.5, 'stroke-dasharray': '5 4', opacity: .75}, g);
-    txt('textbook octaves', {x: 0, y: mid - 6, 'font-size': fs * .9, opacity: .85}, g);
+    txt('textbook octaves', {x: 0, y: mid - 6, 'font-size': Math.max(12, fs * .9)}, g);
     // until both octaves are heard, the band says what will be drawn in it
-    if (!S.revealed && mid + fs * 2 < G.keyTop - 2) G.ask = txt('Where does a tuned piano sit, key by key?', {x: W / 2, y: mid + fs * 1.7, 'text-anchor': 'middle', 'font-size': fs * .88, opacity: .7}, g);
+    if (!S.revealed && mid + fs * 2 < G.keyTop - 2) G.ask = txt('Where does a tuned piano sit, key by key?', {x: W / 2, y: mid + fs * 1.7, 'text-anchor': 'middle', 'font-size': Math.max(12, fs * .92)}, g);
     G.curveMid = mid; G.per = per;
   }
   function drawStretch(anim) {
@@ -182,7 +182,7 @@
     const {W, fs} = G, mid = G.curveMid, per = G.per, pts = [];
     for (let k = 1; k <= 88; k++) pts.push(`${(G.keyX[k]).toFixed(1)},${(mid - centsAt(k) * per).toFixed(1)}`);
     const line = el('polyline', {points: pts.join(' '), fill: 'none', stroke: AMBER, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, G.curve);
-    const tR = txt('top notes: tens of cents sharp', {x: W, y: mid - 34 * per - 6, 'text-anchor': 'end', 'font-size': fs * .9}, G.curve);
+    const tR = txt('top notes: tens of cents sharp', {x: W, y: mid - 34 * per - 6, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .9)}, G.curve);
     const tL = null;
     if (!anim || Kit.calm) return;
     const len = line.getTotalLength ? line.getTotalLength() : 600;

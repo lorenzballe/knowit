@@ -266,8 +266,7 @@ class VoicePlayerRoom extends StatelessWidget {
       duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
       child: SizedBox(
-        height:
-            voiceMiniShown(VoicePlayer.instance) && !DockFoot.given(context)
+        height: voiceMiniShown(VoicePlayer.instance) && !DockFoot.given(context)
             ? MiniVoicePlayer.height + 14
             : 0,
         width: double.infinity,

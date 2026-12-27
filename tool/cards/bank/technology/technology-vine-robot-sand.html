@@ -143,7 +143,7 @@ function draw() {
   // status (sky, right)
   const msg = st.stuck ? 'Stuck' : st.through ? 'Through!' : '';
   if (msg) {
-    x.textAlign = 'right'; x.fillStyle = st.stuck ? '#d6452f' : '#2e9d5b';
+    x.textAlign = 'right'; x.fillStyle = st.stuck ? '#571f15' : '#143621';
     x.font = `800 ${f * 1.25}px ${getComputedStyle(document.body).getPropertyValue('--display') || 'sans-serif'}`;
     x.fillText(msg, W - 6, my);
   }

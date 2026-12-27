@@ -1130,6 +1130,14 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get skipsTitle => 'Atlamak istediğin var mı?';
+
+  @override
+  String skipsFull(int n) {
+    return 'En fazla $n: geri almak için birine dokun.';
+  }
+
+  @override
   String get lovesFull => 'En fazla üç: birini bırakmak için ona dokun.';
 
   @override
@@ -1176,7 +1184,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introFiveLine =>
-      'Yirmi konu. Her kart sana bir soru sorar, birçoğu çizimlidir.';
+      'Yanıtla, ne kadar emin olduğunu söyle, haklı mıydın gör.';
 
   @override
   String get introSureTitle => 'Ne kadar emin olduğunu söyle';
@@ -1190,7 +1198,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introSourceLine =>
-      'Kartlar yapay zekâyla yazılır, sonra kontrol edilir.';
+      'Kartlar yapay zekâyla yazılır. Onları böyle kontrol ediyoruz.';
 
   @override
   String get tagline =>
@@ -1203,7 +1211,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get continueWithGoogle => 'Google ile devam et';
 
   @override
-  String get startReading => 'Okumaya başla';
+  String get startReading => 'Başla';
 
   @override
   String get haveAnAccount => 'Hesabın var mı?';
@@ -1390,21 +1398,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallRecordLine =>
-      'Her gün ne kadar emin olduğunu söylüyorsun. Astute+, emin olmakla doğru bilmek arasındaki farkın kapanıp kapanmadığını ve kaçırmaya devam ettiğin hamleleri gösterir.';
+      'Ne kadar eminsin, ne kadar haklısın: hafta hafta.';
 
   @override
   String paywallRecordOver(int sure, int right) {
-    return 'Ortalama %$sure emin olduğunu söylüyorsun; doğru cevap oranın %$right. Astute+ bu farkın kapanıp kapanmadığını ve kaçırmaya devam ettiğin hamleleri gösterir.';
+    return '%$sure eminim diyorsun. %$right haklı çıkıyorsun. Astute+ farkın kapanıp kapanmadığını gösterir.';
   }
 
   @override
   String paywallRecordUnder(int sure, int right) {
-    return 'Ortalama %$sure emin olduğunu söylüyorsun; doğru cevap oranın %$right: sandığından fazlasını biliyorsun. Astute+ bu farkın kapanıp kapanmadığını gösterir.';
+    return '%$sure eminim diyorsun. %$right haklı çıkıyorsun: sandığından fazlasını biliyorsun.';
   }
 
   @override
   String paywallRecordEven(int sure, int right) {
-    return 'Ortalama %$sure emin olduğunu söylüyorsun; doğru cevap oranın %$right: neredeyse başa baş. Astute+ bunun sürüp sürmediğini ve kaçırmaya devam ettiğin hamleleri gösterir.';
+    return '%$sure eminim diyorsun. %$right haklı çıkıyorsun: neredeyse eşit. Astute+ sürüp sürmediğini gösterir.';
   }
 
   @override
@@ -1415,7 +1423,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallOutcomeLine =>
-      'Seviyende günde beş kart. Kaçırdıkların, akılda kalana kadar geri gelir. Ve hafta hafta değiştiğini görürsün.';
+      'Senin için seçilmiş beş kart. Yanıldıkların geri gelir.';
 
   @override
   String get paywallFiveTitle => 'Beşi de senin.';
@@ -1424,53 +1432,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallFiveMark => 'senin.';
 
   @override
-  String get paywallFiveLine =>
-      'Ücretsizde beşten ikisi senin için, bir hafta tamamlayınca üçü. Astute+ beşini de konu dallarından, seviyende seçer ve kaçırdıklarını geri getirir.';
-
-  @override
   String get paywallReadTitle => 'Okudukların, gün gün.';
 
   @override
   String get paywallReadMark => 'gün gün.';
 
   @override
-  String get paywallReadLine =>
-      'Son zamanlarda okuduğun günler, en yenisi önce. Beş kartını açmak için bir güne, yeniden okumak için bir karta dokun.';
+  String get paywallReadLine => 'Ücretsizde son yedi gün. Astute+ ile hepsi.';
 
   @override
-  String get perkGapTitle => 'Farkın kapandığını izle';
+  String get perkGapTitle => 'Fark, hafta hafta';
 
   @override
   String get perkGapLine =>
       'Yolculuğun, hafta hafta: ne kadar emin, ne kadar doğru ve kaçırmaya devam ettiğin hamleler.';
 
   @override
-  String get perkOwnFiveTitle => 'Sana ait beş kart';
+  String get perkOwnFiveTitle => 'Beşi de senin için seçilmiş';
 
   @override
   String get perkOwnFiveLine => 'Her gün, seviyende; kaçırdıkların geri gelir.';
 
   @override
-  String get perkReadTitle => 'Okudukların';
+  String get perkReadTitle => 'Okuduğun her gün';
 
   @override
   String get perkReadLine =>
       'Son günlerin, her biri beş kartıyla, yeniden açılmaya hazır.';
 
   @override
-  String get perkAskTitle => 'Asistanın';
+  String get perkAskTitle => 'Her kartı Türkçe anlatan yapay zekâ';
 
   @override
-  String get perkAskLine => 'Her kartı anlatır, sonra seni sınar.';
+  String get perkAskLine => 'Sonra seni yeni bir örnekle sınar.';
 
   @override
-  String get perkCoachTitle => 'Her hafta bir koç';
+  String get perkCoachTitle => 'Her hafta, senin hakkında bir not';
 
   @override
-  String get perkCoachLine => 'Nerede yanıldığın, sırada ne çalışacağın.';
-
-  @override
-  String get perkNew => 'YENİ';
+  String get perkCoachLine =>
+      'Sen istersin, yapay zekâ yazar: nerede yanılıyorsun, ne çalışmalısın.';
 
   @override
   String get threeTitle => 'Bugünün üçlüsü';
@@ -2112,7 +2113,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aimPlus =>
-      'Astute+ ile: bunun bütün kursları eksiksiz ve seninle bunun üzerine çalışan bir koç.';
+      'Astute+ ile: bunun bütün kursları ve her hafta nerede yanıldığına dair bir not.';
 
   @override
   String get aimNone =>
@@ -2311,19 +2312,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get perkFiveShort => 'Her gün, senin seviyende.';
+  String get perkFiveShort => 'Senin seviyende; yanıldıkların geri gelir.';
 
   @override
-  String get perkShelvesTitle => 'Her kurs ve her kitap';
+  String get perkShelvesTitle => '15 dakikada kitaplar ve bütün kurslar';
 
   @override
-  String get perkShelvesLine => 'Eksiksiz, her hafta yenileriyle.';
+  String get perkShelvesLine => 'Hepsi açık. Kitapları dinleyebilirsin de.';
 
   @override
-  String get perkGapShort => 'Ne kadar emin, ne kadar haklı: hafta hafta.';
+  String get perkGapShort => 'Ne kadar eminsin, ne kadar haklısın.';
 
   @override
-  String get perkReadShort => 'Okuduğun her gün, yeniden açmak için.';
+  String get perkReadShort => 'Dilediğinde yeniden açmak için.';
 
   @override
   String get trialToday => 'Bugün · Astute+ tamamen ücretsiz';
@@ -6335,14 +6336,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pathMoreGo => 'Kursun tamamını oku';
 
   @override
-  String get paywallPathsTitle => 'Her kurs, onu birden.';
+  String get paywallPathsTitle => 'Her kurs, eksiksiz.';
 
   @override
-  String get paywallPathsMark => 'onu birden.';
+  String get paywallPathsMark => 'eksiksiz.';
 
   @override
   String get paywallPathsLine =>
-      'Tek konuda on kart, en kolayından en zoruna. Her hafta yeni kurslar ve günün beşi senin seviyende.';
+      'İlk kursunun tamamı ücretsiz. Astute+ ile hepsi.';
 
   @override
   String get widgetAskTitle => 'Yarının ilk kartı, ana ekranında.';
@@ -6440,7 +6441,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get perkPathsLine =>
-      'Tek bir konuda on kart, en kolaydan en zora. Her hafta yeni kurslar.';
+      'İlk kursunun tamamı ücretsiz. Astute+ ile hepsi.';
 
   @override
   String get journeyStrongest => 'En güçlü';
@@ -6509,11 +6510,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get journeyChapterHabits => 'Alışkanlıkların';
 
   @override
-  String get journeyChapterCoach => 'Koçun';
+  String get journeyChapterCoach => 'Senin hakkında bir not';
 
   @override
   String get coachTeaser =>
-      'Her hafta koçundan nasıl akıl yürüttüğüne dair bir not: neyin iyi gittiği, dikkat etmen gereken tuzak ve sırada ne deneyeceğin.';
+      'Bu hafta nasıl akıl yürüttüğün; sen isteyince yapay zekâ yazar: neyin iyi gittiği, dikkat etmen gereken tuzak ve sırada ne deneyeceğin.';
 
   @override
   String get coachRead => 'Bu haftanın notunu oku';
@@ -7541,7 +7542,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get firstDayOpensTomorrow => 'yarının ilk kartı';
+  String get firstDayOpensTomorrow => 'yarın';
 
   @override
   String get firstDaySeeYou => 'Yarın görüşürüz';
@@ -7945,19 +7946,19 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get introNotifyLine => 'Beşin hazır. 1. gün.';
+  String get introNotifyLine => 'Beşin hazır.';
 
   @override
   String get introOneOfFive => '1 / 5';
 
   @override
-  String get introDayOne => '1. GÜN';
+  String get introDayOne => '2. GÜN';
 
   @override
   String get introTapTomorrow => 'CEVAP İÇİN YARIN DOKUN';
 
   @override
-  String get introDayOneTomorrow => '1. GÜN · YARIN';
+  String get introDayOneTomorrow => '1. GÜN · BUGÜN';
 
   @override
   String get introDaySevenStreak => '7. GÜN · İLK SERİ';
@@ -8021,8 +8022,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get personalWhyTitle => 'Neden öğrenmek istiyorsun?';
 
   @override
-  String get personalWhyLine =>
-      'Birini seç. Kartlarını buna göre hazırlayacağız.';
+  String get personalWhyLine => 'Sana en yakın olanı seç.';
 
   @override
   String get personalWhyWork => 'İş için';
@@ -8092,7 +8092,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get personalGoalUnit => 'gün üst üste';
 
   @override
-  String get personalGoalPopular => 'Popüler';
+  String get personalGoalPopular => 'Önerilen';
 
   @override
   String personalGoalCommit(int days) {
@@ -8107,25 +8107,22 @@ class AppLocalizationsTr extends AppLocalizations {
       'Sana göre olup olmadığını anlamaya yeter.';
 
   @override
-  String get personalGoalMeaning7 => 'Alışkanlık başlıyor';
+  String get personalGoalMeaning7 => 'Tam bir hafta';
 
   @override
-  String get personalGoalMeaning7Line =>
-      'Bir haftada bir alışkanlık kök salar.';
+  String get personalGoalMeaning7Line => 'Yedi gün, otuz beş kart.';
 
   @override
-  String get personalGoalMeaning14 => 'Kalıcı oluyor';
+  String get personalGoalMeaning14 => 'Tam iki hafta';
 
   @override
-  String get personalGoalMeaning14Line =>
-      'İki hafta sonra ara verdiğin günü özlersin.';
+  String get personalGoalMeaning14Line => 'On dört gün, yetmiş kart.';
 
   @override
-  String get personalGoalMeaning30 => 'Senin bir parçan';
+  String get personalGoalMeaning30 => 'Tam bir ay';
 
   @override
-  String get personalGoalMeaning30Line =>
-      'Bir ay sonra bu, sadece yaptığın şey olur.';
+  String get personalGoalMeaning30Line => 'Otuz gün, yüz elli kart.';
 
   @override
   String personalGoalCards(int count) {
@@ -8138,22 +8135,22 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get paywallWhyWorkTitle => 'İşte daha keskin, her gün.';
+  String get paywallWhyWorkTitle => 'İşte\nkimse seni kandıramaz.';
 
   @override
-  String get paywallWhyWorkMark => 'keskin';
+  String get paywallWhyWorkMark => 'kandıramaz.';
 
   @override
-  String get paywallWhyCuriousTitle => 'Merakını her gün besle.';
+  String get paywallWhyCuriousTitle => 'Merak evet,\nkandırılmak hayır.';
 
   @override
-  String get paywallWhyCuriousMark => 'Merakını';
+  String get paywallWhyCuriousMark => 'Merak evet,';
 
   @override
-  String get paywallWhyImpressTitle => 'Her zaman en iyi hikâye sende.';
+  String get paywallWhyImpressTitle => 'En iyi hikâye.\nÜstelik gerçek.';
 
   @override
-  String get paywallWhyImpressMark => 'en iyi hikâye';
+  String get paywallWhyImpressMark => 'gerçek.';
 
   @override
   String streakGoalKept(int goal) {
@@ -8179,7 +8176,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get notifPreTitle => 'Günde bir kart, tam vaktinde';
+  String get notifPreTitle => 'Beşin, tam vaktinde';
 
   @override
   String get notifPreLine =>
@@ -8812,29 +8809,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallGetTitle => 'Neler alırsın';
 
   @override
-  String get paywallCostTitle => 'Ne kadar tutar';
-
-  @override
-  String paywallCostPerDay(String price) {
-    return 'Günde $price';
-  }
-
-  @override
-  String get paywallCostPlusNote => 'Her gün beş yeni kart, bütün yıl';
-
-  @override
-  String get paywallCostCoffee => 'Bir kahve';
-
-  @override
-  String get paywallCostCoffeeNote => 'On dakikada biter';
-
-  @override
-  String get paywallCostBook => 'Bir kitap';
-
-  @override
-  String get paywallCostBookNote => 'Tek konu, bir kez okunur';
-
-  @override
   String get paywallFaqTitle => 'Sorular';
 
   @override
@@ -8842,28 +8816,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallFaqIncludeA =>
-      'Yukarıdaki her şey: her gün sana ait beş kart, her kurs ve her kitap eksiksiz, yeniden açmak için son günlerin ve hafta hafta ilerlemen.';
+      'Beş kartın hepsi senin için seçilir. Onları Türkçe anlatan bir yapay zekâ asistanı. Bütün kurslar. Her biri 15 dakikada okunan ya da dinlenen kitaplar. Nerede yanıldığına dair haftalık bir not. Kartlar şimdilik İngilizce.';
 
   @override
   String get paywallFaqRefundQ => 'İade alabilir miyim?';
 
   @override
   String get paywallFaqRefundA =>
-      'Ödemeler App Store veya Google Play üzerinden yapılır, iadeler de öyle: kendi kurallarına göre karar veren Apple\'a veya Google\'a başvur. Bir satın alımı biz doğrudan iade edemeyiz.';
+      'iPhone’da kararı Apple verir: oradan iste. Android’de Google’dan iste ya da bize yaz.';
 
   @override
   String get paywallFaqForgetQ => 'İptal etmeyi unutursam?';
 
   @override
   String get paywallFaqForgetA =>
-      'Telefonun Astute\'un bildirim göndermesine izin veriyorsa, ücretsiz deneme bitmeden iki gün önce sana hatırlatırız. Yine de ücret alınırsa Apple\'dan veya Google\'dan iade isteyebilirsin.';
+      'Telefonun Astute’un bildirim göndermesine izin veriyorsa, ücretsiz deneme bitmeden iki gün önce sana hatırlatırız. Yine de ücret alınırsa Apple’dan veya Google’dan iade isteyebilirsin.';
 
   @override
   String get paywallFaqCancelQ => 'Nasıl iptal ederim?';
 
   @override
   String get paywallFaqCancelA =>
-      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone\'da Ayarlar\'da adının altında, sonra Abonelikler; Android\'de Play Store\'da Ödemeler ve abonelikler altında. Ya da Profil\'indeki Aboneliği yönet ile.';
+      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone’da Ayarlar’da adının altında, sonra Abonelikler; Android’de Play Store’da Ödemeler ve abonelikler altında. Ya da Profil’indeki Aboneliği yönet ile.';
 
   @override
   String get paywallFaqBeginnerQ => 'Yeni başlayanlar için mi?';
@@ -8912,7 +8886,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallTlStartLine =>
-      'Planın başlar. Önce iptal et, hiçbir şey ödeme';
+      'En az 24 saat önce iptal etmediysen planın başlar';
 
   @override
   String paywallHeroTitle(String month) {
@@ -8933,19 +8907,11 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String paywallYearTrial(int days) {
-    return '$days gün ücretsiz deneme';
-  }
-
-  @override
-  String get paywallBilledYearly => 'yılda bir kez faturalanır';
-
-  @override
   String get paywallBilledMonthly => 'her ay faturalanır';
 
   @override
   String paywallCancelBefore(String date) {
-    return '$date tarihinden önce iptal et, hiçbir şey ödeme';
+    return '$date gününden 24 saat önce iptal et, ödeme yok';
   }
 
   @override
@@ -9902,7 +9868,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get goalUnlock => 'Tüm kursların kilidini aç';
 
   @override
-  String get goalFreeLine => 'İlk kursun ücretsiz.';
+  String get goalFreeLine => 'Başladığın ilk kurs baştan sona ücretsiz.';
 
   @override
   String goalScore(int n, int m) {
@@ -9977,4 +9943,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get newsAskNote => 'Yapay zekâ yazdı. Yanılabilir.';
+
+  @override
+  String lessonUpNext(int n, int total) {
+    return 'Sırada · Ders $n / $total';
+  }
+
+  @override
+  String firstDayOfGoal(String n, String goal) {
+    return '$n / $goal';
+  }
+
+  @override
+  String get aiWordsTitle => 'Bunu Claude’a gönderelim mi?';
+
+  @override
+  String get aiWordsBody =>
+      'Yazdıkların, adın olmadan Anthropic’in yapay zekâsı Claude’a gider. Haftalık not için o haftaki sayıların da gider. Fikrini istediğin zaman Profil’den değiştirebilirsin.';
+
+  @override
+  String get aiWordsYes => 'Evet, gönder';
+
+  @override
+  String get aiWordsRow => 'Yapay zekâya sorular';
+
+  @override
+  String get aiWordsRowLine =>
+      'Asistana yazdıkların ve haftalık not için sayıların Anthropic’in yapay zekâsı Claude’a gider. Adın asla gitmez.';
+
+  @override
+  String get perkListenTitle => 'Okumak yerine dinle';
+
+  @override
+  String get perkListenLine =>
+      'Günün beşi ve kitaplar, İngilizce seslendirilir; ekran kilitliyken bile.';
+
+  @override
+  String paywallFiveDiff(int n) {
+    return 'Ücretsizde 5 karttan $n tanesi senin için seçilir. Astute+ ile 5’i de.';
+  }
+
+  @override
+  String get paywallListenTitle => 'Beşini de dinle,\nher gün.';
+
+  @override
+  String get paywallListenMark => 'Beşini de';
+
+  @override
+  String get paywallListenLine =>
+      'Ücretsizde günün ilki. Astute+ ile beşi de, kitaplar da.';
+
+  @override
+  String get paywallAskTitle => 'İstediğin kartı\nanlattır.';
+
+  @override
+  String get paywallAskMark => 'anlattır.';
+
+  @override
+  String get paywallAskLine =>
+      'Yapay zekâ yanıtlar: basit sözlerle, iki taraftan ya da senin sorunu.';
+
+  @override
+  String get paywallBooksTitle => 'Her kitap,\n15 dakikada.';
+
+  @override
+  String get paywallBooksMark => '15 dakikada.';
+
+  @override
+  String get paywallBooksLine =>
+      'Ücretsizde haftanın kitabı. Astute+ ile hepsi, oku ya da dinle.';
+
+  @override
+  String get restoreShort => 'Geri yükle';
+
+  @override
+  String get termsShort => 'Koşullar';
+
+  @override
+  String get privacyShort => 'Gizlilik';
 }

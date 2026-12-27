@@ -58,9 +58,9 @@ TARGETS = [
 ]
 
 # The story, in the order the stores show it: what Astute is, the card you
-# play, the question no other quiz asks, the why, the day's challenge, the
-# challenges, the books, and where it takes you.
-ORDER = ["today", "drawn", "sure", "answer", "explore", "challenges", "books", "journey"]
+# play, the question no other quiz asks, the why, the courses, the day's
+# challenge, the books, and where it takes you.
+ORDER = ["today", "drawn", "sure", "answer", "courses", "explore", "books", "journey"]
 
 CAPTIONS = {
     "en": {
@@ -68,8 +68,8 @@ CAPTIONS = {
         "drawn": ("Cards you play, not just read.", "Tap, drag, and watch the answer happen."),
         "sure": ("How sure are you?", "Say it before you see the answer."),
         "answer": ("Then see why.", "The answer, the trap and the source."),
+        "courses": ("Short courses. Five lessons each.", "Read or listen, a few minutes at a time."),
         "explore": ("Today’s challenge, the same for everyone.", "Five questions, up to 500 points."),
-        "challenges": ("Train your judgement.", "Short challenges in estimation and logic."),
         "books": ("Big books, in five cards.", "The ideas of bestsellers, in a few minutes."),
         "journey": ("Watch yourself get sharper.", "Your score and your skills, week by week, with Astute+."),
     },
@@ -78,8 +78,8 @@ CAPTIONS = {
         "drawn": ("Carte da giocare, non solo da leggere.", "Tocchi, trascini, e la risposta prende forma."),
         "sure": ("Quanto sei sicuro?", "Dillo prima di vedere la risposta."),
         "answer": ("Poi scopri il perché.", "La risposta, la trappola e la fonte."),
+        "courses": ("Corsi brevi. Cinque lezioni l’uno.", "Da leggere o ascoltare, pochi minuti alla volta."),
         "explore": ("La sfida di oggi, uguale per tutti.", "Cinque domande, fino a 500 punti."),
-        "challenges": ("Allena il tuo giudizio.", "Sfide brevi di stima e di logica."),
         "books": ("Grandi libri in cinque carte.", "Le idee dei bestseller, in pochi minuti."),
         "journey": ("Guarda quanto migliori.", "Il punteggio e le tue abilità, settimana per settimana, con Astute+."),
     },
@@ -88,8 +88,8 @@ CAPTIONS = {
         "drawn": ("Karten zum Spielen, nicht nur zum Lesen.", "Tippen, ziehen und die Antwort entstehen sehen."),
         "sure": ("Wie sicher bist du?", "Sag es, bevor du die Antwort siehst."),
         "answer": ("Dann erfährst du, warum.", "Die Antwort, die Falle und die Quelle."),
+        "courses": ("Kurze Kurse. Je fünf Lektionen.", "Zum Lesen oder Hören, immer nur ein paar Minuten."),
         "explore": ("Die Herausforderung des Tages, für alle gleich.", "Fünf Fragen, bis zu 500 Punkte."),
-        "challenges": ("Trainiere dein Urteilsvermögen.", "Kurze Übungen im Schätzen und Abwägen."),
         "books": ("Große Bücher in fünf Karten.", "Die Ideen von Bestsellern, in wenigen Minuten."),
         "journey": ("Sieh, wie du schärfer wirst.", "Dein Score und deine Fähigkeiten, Woche für Woche, mit Astute+."),
     },
@@ -98,8 +98,8 @@ CAPTIONS = {
         "drawn": ("Cartas para jugar, no solo para leer.", "Toca, arrastra y mira cómo ocurre la respuesta."),
         "sure": ("¿Cómo de seguro estás?", "Dilo antes de ver la respuesta."),
         "answer": ("Y luego, el porqué.", "La respuesta, la trampa y la fuente."),
+        "courses": ("Cursos cortos. Cinco lecciones cada uno.", "Para leer o escuchar, en pocos minutos."),
         "explore": ("El desafío de hoy, igual para todos.", "Cinco preguntas, hasta 500 puntos."),
-        "challenges": ("Entrena tu criterio.", "Desafíos breves de estimación y lógica."),
         "books": ("Grandes libros en cinco cartas.", "Las ideas de los bestsellers, en pocos minutos."),
         "journey": ("Mira cómo te vuelves más agudo.", "Tu puntuación y tus habilidades, semana a semana, con Astute+."),
     },
@@ -108,8 +108,8 @@ CAPTIONS = {
         "drawn": ("Des cartes à jouer, pas seulement à lire.", "Touche, fais glisser, et regarde la réponse arriver."),
         "sure": ("À quel point es-tu sûr ?", "Dis-le avant de voir la réponse."),
         "answer": ("Puis découvre pourquoi.", "La réponse, le piège et la source."),
+        "courses": ("Des cours courts. Cinq leçons chacun.", "À lire ou à écouter, quelques minutes à la fois."),
         "explore": ("Le défi du jour, le même pour tous.", "Cinq questions, jusqu’à 500 points."),
-        "challenges": ("Entraîne ton jugement.", "De courts défis d’estimation et de logique."),
         "books": ("Les grands livres en cinq cartes.", "Les idées des best-sellers, en quelques minutes."),
         "journey": ("Regarde-toi progresser.", "Ton score et tes compétences, semaine après semaine, avec Astute+."),
     },
@@ -118,8 +118,8 @@ CAPTIONS = {
         "drawn": ("Cartas para jogar, não só para ler.", "Toca, arrasta e vê a resposta acontecer."),
         "sure": ("Quão seguro estás?", "Diz antes de veres a resposta."),
         "answer": ("Depois, descobre porquê.", "A resposta, a armadilha e a fonte."),
+        "courses": ("Cursos curtos. Cinco lições cada um.", "Para ler ou ouvir, poucos minutos de cada vez."),
         "explore": ("O desafio de hoje, igual para todos.", "Cinco perguntas, até 500 pontos."),
-        "challenges": ("Treina o teu juízo.", "Desafios curtos de estimativa e lógica."),
         "books": ("Grandes livros em cinco cartas.", "As ideias dos best-sellers, em poucos minutos."),
         "journey": ("Vê-te ficar mais afiado.", "A tua pontuação e as tuas competências, semana a semana, com Astute+."),
     },
@@ -315,9 +315,9 @@ def feature_graphic(lang: str, faces: Path) -> Image.Image:
     gd.ellipse([560, -40, 1120, 560], fill=(46, 60, 52))
     big = big.filter(ImageFilter.GaussianBlur(radius=110))
     cards = [
-        ("nature-half-mountain-tsunami-medium-end.png", -9, 690, 70),
+        ("space-point-nemo-medium-end.png", -9, 690, 70),
         ("medicine-mri-field-strength-medium-end.png", 7, 900, 60),
-        ("nature-half-mountain-tsunami-medium-start.png", -1, 790, 40),
+        ("space-point-nemo-medium-start.png", -1, 790, 40),
     ]
     for name, angle, x, y in cards:
         face = card_face(faces / name, 430)

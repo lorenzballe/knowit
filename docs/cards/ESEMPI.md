@@ -101,3 +101,14 @@ Il proprietario ha votato 70 carte disegnate, una per una (35 ridisegnate a nove
 - **Poco chiara** 6 volte: quando il disegno deve spiegare un meccanismo astratto.
 
 Cosa vuol dire: scegliere le idee non è il collo di bottiglia; lo è il disegno inventato carta per carta. I voti, carta per carta, sono il metro dei giudici.
+
+## Lezione 8: si parte dal telefono più piccolo (dicembre 2026)
+
+Guardate a occhio, una per una, la prima e l'ultima schermata delle 472 carte disegnate sul telefono più piccolo (375×667, la carta è 339×475). Il controllore diceva "clear" quasi ovunque; l'occhio ha trovato una cinquantina di carte da sistemare. Quasi sempre per lo stesso motivo: **troppe parole attorno al disegno**, che apriva come una striscia o con le scritte tagliate.
+
+1. **Le scelte stanno su una riga ciascuna** (circa 36 caratteri). Tre scelte su due righe tolgono al disegno 57 punti: metà della sua altezza.
+2. **L'istruzione sotto sta su una riga** (circa 45 caratteri) e non ripete la domanda: "Pick what happens inside.", non "Microwaves rain on two touching grapes. Pick what happens inside."
+3. **La domanda non svela la risposta.** "Why do onion vapors go straight for your eyes when you cut one?" diceva già che era il vapore; ora è "Why does cutting an onion make you cry?".
+4. **Niente posto vuoto tenuto da parte** per quello che arriva dopo: la fila "How sure are you?" si vede spenta dall'inizio, la spiegazione prende il suo spazio quando arriva.
+5. **Una scritta ha sempre il suo spazio:** se il disegno è troppo basso per tutte, le meno importanti non si disegnano, non si sovrappongono e non si tagliano.
+6. **La fonte e "Go deeper" arrivano con la risposta**, mai prima.

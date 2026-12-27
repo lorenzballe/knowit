@@ -12,11 +12,13 @@
 #routes{display:flex;gap:2.5cqw}
 .rt{flex:1;display:flex;flex-direction:column;gap:.9cqh;font:700 max(1.9cqh,13px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.3cqh 3cqw;cursor:pointer;overflow-wrap:anywhere}
 .rt.on{box-shadow:inset 0 0 0 .3cqh var(--k)}
-.rt small{font:600 max(1.4cqh,12px)/1.2 var(--body);color:var(--k);opacity:.78}
+.rt small{font:600 max(1.4cqh,12px)/1.2 var(--body);color:var(--k);opacity:.95}
 .bar{height:max(1.1cqh,8px);border-radius:1cqh;background:color-mix(in srgb,var(--k) 22%,var(--c));overflow:hidden}
 .bar i{display:block;height:100%;width:0;border-radius:1cqh}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Tap to fly · compare">
   <div class="in">
@@ -66,7 +68,7 @@ const MAX = R_.mid.pts[R_.mid.pts.length-1].cum;
 const st = {mid:{t:0, done:false}, apo:{t:0, done:false}}, bars = {mid:'bm', apo:'ba'};
 // flat paint: card ink, card colour and their tints, plus one meaning colour for radiation
 const INK = 'var(--k)', BG = 'var(--c)', tint = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
-const RAD_HI = '#e4502e', RAD_LO = '#ff9a6e';
+const RAD_HI = '#cf4320', RAD_LO = '#ff9a6e';
 const col = {mid: INK, apo: INK};
 let running = false, fast = false, G = null, els = {};
 
@@ -98,8 +100,9 @@ function draw(){
   const [ex, ey] = P(0, 0);
   Kit.mk('circle', {cx: ex, cy: ey, r: R, style: `fill:${tint(88)}`}, svg);
   const fs = Math.max(12, f*0.85);
-  const txt = (x, y, s, a, c) => { const t = Kit.mk('text', {x, y, 'text-anchor': a || 'middle', 'dominant-baseline':'middle', style: `fill:${c || INK};font-family:var(--body)`, 'font-weight':700, 'font-size': fs}, svg); t.textContent = s; return t; };
-  if (R < 17) { txt(...P(-1.2, 0), 'inner', 'end'); txt(...P(-1.2 - (fs*3.3)/R, 0), 'outer', 'end'); } else { txt(...P(-1.9, 0), 'inner'); txt(...P(-4.75, 0), 'outer'); }
+  const txt = (x, y, s, a, c, bed) => { const t = Kit.mk('text', {x, y, 'text-anchor': a || 'middle', 'dominant-baseline':'middle', style: `fill:${c || INK};font-family:var(--body)${bed ? `;paint-order:stroke;stroke:${bed};stroke-width:4px;stroke-linejoin:round` : ''}`, 'font-weight':700, 'font-size': fs}, svg); t.textContent = s; return t; };
+  // the names stand on the belts' own hot red, which stops clear of the letters
+  if (R < 17) { txt(...P(-1.2, 0), 'inner', 'end', INK, RAD_HI); txt(...P(-1.2 - (fs*3.3)/R, 0), 'outer', 'end', INK, RAD_HI); } else { txt(...P(-1.95, 0), 'inner', 'middle', INK, RAD_HI); txt(...P(-4.75, 0), 'outer', 'middle', INK, RAD_HI); }
   txt(...P(0, -1.0 - fs*0.9/R), 'Earth', 'middle', INK);
   txt(Math.max(10, W*0.04), fs*1.4, 'Side view, cut in half', 'start', INK);
   // Moon where Apollo's route leaves the frame
@@ -153,7 +156,7 @@ function fly(k, btn){
   }});
 }
 function finish(){
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
 }
 Kit.$('routes').addEventListener('click', e => { const b = e.target.closest('.rt'); if (b) fly(b.dataset.k, b); });
 Kit.onShow.card = () => draw();

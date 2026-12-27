@@ -37,6 +37,8 @@
 .keep{background:color-mix(in srgb,#4f7a94 15%,var(--c)) !important}
 .back .foot .src{display:block;padding-right:96px}
 .back .keep{margin-top:4px}
+/* the choices stay clear of the save and share, beside this line */
+#say{min-height:37px}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -51,7 +53,7 @@
           <button class="opt" data-i="2">Pure chance, flake by flake</button>
         </div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">Pick where the six comes from, then say how sure you are.</p>
+        <p class="say" id="say">Pick Kepler's guess.</p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">Tiny units, stacked together</p>
@@ -150,7 +152,8 @@ const Turn = {
     const place = (el, x) => { const w = el.getComputedTextLength(); el.setAttribute('x', Math.min(W - w / 2 - 1, Math.max(w / 2 + 1, x))); };
     place(T(cx, fs, TOPLAB, {'text-anchor': 'middle'}), cx);
     ln(svg, cx, fs * 1.35, cx, cy - ri - 2, 1.2, {'stroke-linecap': 'butt'});
-    place(T(cx, cy + ring + fs * 1.2, 'a snowflake, magnified', {'text-anchor': 'middle'}), cx);
+    // Named where there is room for its name, under it and clear of the one who holds it.
+    if (H > 125 && cy + ring + fs * 1.5 <= H) place(T(cx, cy + ring + fs * 1.2, 'a snowflake, magnified', {'text-anchor': 'middle'}), cx);
   }
 
   // ---------- the choice ----------

@@ -16,6 +16,7 @@ import 'deeper_sheet.dart';
 import 'diagram_view.dart';
 import 'motion.dart';
 import 'report_sheet.dart';
+import 'small_print.dart';
 import 'source_foot.dart';
 import '../l10n/app_localizations.dart';
 
@@ -142,7 +143,7 @@ class _RevealBodyState extends State<RevealBody> {
               size: 13.5,
               weight: FontWeight.w500,
               height: 1.45,
-              color: widget.ink.withValues(alpha: 0.75),
+              color: quietInk(widget.ink, 0.75),
             ),
           ),
         ],
@@ -172,11 +173,8 @@ class _RevealBodyState extends State<RevealBody> {
           pill: pill,
           child: Text(
             context.l10n.sourceLabel(pill.sourceShort),
-            style:
-                AppText.body(
-                  size: 11.5,
-                  color: widget.ink.withValues(alpha: 0.6),
-                ).copyWith(
+            style: AppText.body(size: 11.5, color: quietInk(widget.ink, 0.6))
+                .copyWith(
                   decoration: TextDecoration.underline,
                   decorationStyle: TextDecorationStyle.dotted,
                   decorationColor: widget.ink.withValues(alpha: 0.35),
@@ -217,20 +215,17 @@ abstract final class _Type {
     size: size,
     weight: FontWeight.w500,
     height: 1.45,
-    color: ink.withValues(alpha: 0.75),
+    color: quietInk(ink, 0.75),
   );
 
   static TextStyle action(Color ink, double size) => AppText.body(
     size: size,
     weight: FontWeight.w500,
-    color: ink.withValues(alpha: 0.65),
+    color: quietInk(ink, 0.65),
   );
 
-  static TextStyle panelLabel(Color ink) => AppText.label(
-    size: 10.5,
-    spacing: 1.2,
-    color: ink.withValues(alpha: 0.6),
-  );
+  static TextStyle panelLabel(Color ink) =>
+      AppText.label(size: 10.5, spacing: 1.2, color: quietInk(ink, 0.6));
 
   static TextStyle panelBody(Color ink, double size) => AppText.body(
     size: size,
@@ -252,7 +247,7 @@ abstract final class _Type {
     size: size,
     height: 1.35,
     weight: FontWeight.w700,
-    color: ink.withValues(alpha: 0.78),
+    color: quietInk(ink, 0.78),
   );
 
   static TextStyle nextStep(Color ground) =>
@@ -261,7 +256,7 @@ abstract final class _Type {
   static TextStyle showAll(Color ink) => AppText.body(
     size: 13.5,
     weight: FontWeight.w600,
-    color: ink.withValues(alpha: 0.7),
+    color: quietInk(ink, 0.7),
   );
 }
 
@@ -474,13 +469,13 @@ class _Foot extends StatelessWidget {
           size: tight ? size : size + 2.5,
           weight: FontWeight.w500,
           height: 1.3,
-          color: ink.withValues(alpha: 0.72),
+          color: quietInk(ink, 0.72),
         )
       : AppText.body(
           size: tight ? size : size + 1,
           weight: FontWeight.w600,
           height: 1.3,
-          color: ink.withValues(alpha: 0.8),
+          color: quietInk(ink, 0.8),
         );
 
   /// Go deeper and Why this card on the line they share
@@ -526,7 +521,7 @@ class _Foot extends StatelessWidget {
     size: size,
     weight: FontWeight.w500,
     height: 1.35,
-    color: ink.withValues(alpha: 0.6),
+    color: quietInk(ink, 0.6),
   );
 
   /// [name] with its chevron, which is kept on its line.
@@ -1222,7 +1217,7 @@ class _ReportLineState extends State<_ReportLine> {
             Icon(
               Icons.check_rounded,
               size: 16,
-              color: widget.ink.withValues(alpha: 0.5),
+              color: quietInk(widget.ink, 0.5),
             ),
             const SizedBox(width: 7),
             Flexible(
@@ -1231,7 +1226,7 @@ class _ReportLineState extends State<_ReportLine> {
                 style: AppText.body(
                   size: 13,
                   weight: FontWeight.w500,
-                  color: widget.ink.withValues(alpha: 0.5),
+                  color: quietInk(widget.ink, 0.5),
                 ),
               ),
             ),
@@ -1342,7 +1337,7 @@ class _StepsState extends State<_Steps> {
                               spacing: 0,
                               color: i == _shown - 1 && !all
                                   ? widget.pill.color
-                                  : ink.withValues(alpha: 0.75),
+                                  : quietInk(ink, 0.75),
                             ),
                           ),
                         ),
@@ -1530,7 +1525,7 @@ class _TextAction extends StatelessWidget {
           child: Row(
             children: [
               ExcludeSemantics(
-                child: Icon(icon, size: 16, color: ink.withValues(alpha: 0.65)),
+                child: Icon(icon, size: 16, color: quietInk(ink, 0.65)),
               ),
               const SizedBox(width: 7),
               Flexible(child: Text(label, style: _Type.action(ink, size))),
@@ -2169,7 +2164,7 @@ class _CardRevealState extends State<CardReveal> {
                 child: Icon(
                   goalIcon(area),
                   size: mark,
-                  color: ink.withValues(alpha: 0.7),
+                  color: quietInk(ink, 0.7),
                 ),
               ),
               const SizedBox(width: 6),

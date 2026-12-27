@@ -100,7 +100,7 @@ function draw(fresh) {
   const m = (t, a, p = svg) => Kit.mk(t, a, p);
   const anim = !Kit.calm && fresh;
   const lit = st.sun && st.atm;
-  const labStyle = on => `fill:${on ? INK : tint(80)};font:600 ${fs}px var(--body)`;
+  const labStyle = on => `fill:${on ? INK : tint(94)};font:600 ${fs}px var(--body)`;
   const label = t => { const e = m('text', {'text-anchor': 'middle', style: labStyle(false)}); e.textContent = t; return e; };
   const names = {sun: label('Sun'), atm: label('Atmosphere'), moon: label('Moon')}, wid = {};
   for (const k in names) { let w = fs * ({sun: 2.2, atm: 6.3, moon: 3.2})[k]; try { w = names[k].getComputedTextLength() || w; } catch (_) {} wid[k] = w + 4; }

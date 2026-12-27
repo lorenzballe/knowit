@@ -9,7 +9,8 @@ those are caught here rather than at upload.
 Then every number the listing says is held to the app's own, read from the
 code, not written down here: how many subjects there are, how many cards a
 day and how many of a free day's are chosen for the reader, the trial's
-free days, the minutes a day, the languages, the cards in a path, the
+free days and the hours before their end a plan has to be cancelled, the
+minutes a day, the languages, the cards in a path, the
 levels of how sure, how many cards are drawn. Each Google Play description
 has to say the first six, and that the cards are in English while they
 are. A feature behind a switch that is off where it is set live
@@ -22,6 +23,9 @@ anything, no emoji, no words in capitals.
 German, Spanish, French and Portuguese are held to the same limits and
 rules, every figure they say to one of the app's, and each has to say the
 cards are in English.
+
+store/plans.md, the two plans' names, descriptions and benefits, is held to
+the same rules and to the limits of the fields it is pasted into.
 
 Last, store/play_it_en.md, the page the Play Console is filled from, has to
 carry every Google Play field word for word; and every store picture in
@@ -42,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LISTING = HERE / "listing.md"
 PLAY_PAGE = HERE / "play_it_en.md"
+PLANS = HERE / "plans.md"
 
 # Heading (as written, before any parenthesis) to its limit, per language.
 # What's New is held to Google Play's 500, the shorter of the two stores'.
@@ -55,6 +60,11 @@ LIMITS = {
            "Descrizione breve": 80, "Descrizione": 4000, "Novità": 500},
     **{lang: dict(_ENGLISH_HEADS) for lang in OTHERS.values()},
 }
+# The two plans, as each store takes them: App Store Connect a display name
+# and a description for each plan, the Play Console a name and up to four
+# benefits for the subscription.
+PLAN_LIMITS = {"Yearly name": 30, "Monthly name": 30, "Plan description": 45, "Name": 55,
+               **{f"Benefit {n}": 40 for n in range(1, 5)}}
 NAME = {"en": ("App name", "Subtitle", "Keywords"), "it": ("Nome dell'app", "Sottotitolo", "Parole chiave"),
         **{lang: ("App name", "Subtitle", "Keywords") for lang in OTHERS.values()}}
 # What Google Play shows: the title, the short description and the description.
@@ -102,6 +112,9 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     minutes = number(re.search(r"(\w+) minutes?", en["widgetFootPlain"], re.I).group(1), "en")
     levels = [int(v) for v in re.search(r"const List<int> kConfidenceLevels = \[([^\]]*)\]",
                                         read("lib/models/pill.dart")).group(1).split(",")]
+    # How long before the free days end a plan has to be cancelled, as the
+    # paywall says it beside its button.
+    cancel = int(re.search(r"(\d+) hours before", en["paywallCancelBefore"]).group(1))
     cards = drawn = 0
     languages = set()
     for meta in (root / "tool/cards/bank").glob("*/*.json"):
@@ -116,6 +129,7 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
         "own_free": own_free,
         "at_random": per_day - own_free,
         "trial_days": const("lib/sync/subscription.dart", "kTrialDays"),
+        "cancel_hours": cancel,
         "minutes": minutes,
         "languages": len(list((root / "lib/l10n").glob("app_*.arb"))),
         "path_cards": const("lib/explore/blocks/core/paths_block.dart", "kPathLength"),
@@ -161,6 +175,7 @@ CLAIMS = {
         (r"\b(\w+) days free\b", "trial_days"),
         (r"\b(\w+)[- ]day free trial\b", "trial_days"),
         (r"\bfree for (\w+) days\b", "trial_days"),
+        (r"\bcancel at least (\w+) hours before\b", "cancel_hours"),
         (r"\b(\w+) minutes?\b", "minutes"),
         (r"\b(\w+) languages\b", "languages"),
         (r"\b(\w+)-card paths?\b", "path_cards"),
@@ -179,6 +194,7 @@ CLAIMS = {
         (r"\b(\w+) a caso\b", "at_random"),
         (r"\b(\w+) giorni gratis\b", "trial_days"),
         (r"\bprova gratuita di (\w+) giorni\b", "trial_days"),
+        (r"\bdisdici almeno (\w+) ore prima\b", "cancel_hours"),
         (r"\b(\w+) minuti\b", "minutes"),
         (r"(?<!altre )\b(\w+) lingue\b", "languages"),
         (r"\baltre (\w+) lingue\b", "languages-1"),
@@ -193,7 +209,7 @@ FLOORS = {
 }
 SURE = {"en": r"\bfrom (\d+)% to (\d+)%", "it": r"\bdal (\d+)% al (\d+)%"}
 # What each Google Play description has to say.
-REQUIRED = ("subjects", "per_day", "own_free", "at_random", "trial_days", "minutes")
+REQUIRED = ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours", "minutes")
 IN_ENGLISH = {"en": r"\bcards are in English\b", "it": r"\bcarte[^.]{0,20}\bsono in inglese\b",
               "de": r"\bKarten sind[^.]{0,20}\bauf Englisch\b", "es": r"\bcartas[^.]{0,20}\bestán en inglés\b",
               "fr": r"\bcartes sont en anglais\b", "pt": r"\bcartas[^.]{0,20}\bestão em inglês\b"}
@@ -310,8 +326,8 @@ def others(all_fields: dict[str, dict[str, str]], facts: dict[str, object]) -> l
     cards' English."""
     found = []
     lo, hi = facts["sure"]
-    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "trial_days", "minutes",
-                                  "languages", "path_cards", "score")}
+    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours",
+                                  "minutes", "languages", "path_cards", "score")}
     allowed |= {facts["languages"] - 1, *range(lo, hi + 1, 10)}
     for lang, got in all_fields.items():
         if lang in CLAIMS:
@@ -381,6 +397,23 @@ def play_page(all_fields: dict[str, dict[str, str]], page: str) -> list[str]:
             if value and value not in page:
                 found.append(f"store/play_it_en.md: [{lang}] {head} is not the listing's, word for word")
     return found
+
+
+def plans(text: str, facts: dict[str, object]) -> list[str]:
+    """The two plans' words, in every language of the listing."""
+    found = []
+    all_fields = fields(text)
+    for lang in LIMITS:
+        got = all_fields.get(lang, {})
+        for head, limit in PLAN_LIMITS.items():
+            value = got.get(head)
+            if not value:
+                found.append(f"[{lang}] {head}: missing")
+            elif len(value) > limit:
+                found.append(f"[{lang}] {head}: {len(value)} characters, the limit is {limit}")
+            elif "\n" in value:
+                found.append(f"[{lang}] {head}: more than one line")
+    return [f"store/plans.md: {p}" for p in found + features(all_fields, facts)]
 
 
 def problems(text: str, facts: dict[str, object] | None = None, page: str | None = None) -> list[str]:
@@ -464,6 +497,7 @@ def main() -> int:
     text = LISTING.read_text(encoding="utf-8")
     facts = app_facts()
     found = problems(text, facts, PLAY_PAGE.read_text(encoding="utf-8") if PLAY_PAGE.exists() else "")
+    found += plans(PLANS.read_text(encoding="utf-8"), facts)
     found += images()
     for p in found:
         print(p)
@@ -475,6 +509,7 @@ def main() -> int:
               f"{facts['cards']} cards ({facts['drawn']} drawn); off: "
               f"{', '.join(n for n, on in facts['flags'].items() if not on) or 'nothing'}")
         print("store listing: within the limits, and every number the app's own")
+        print("the plans' words: within the limits, in", len(LIMITS), "languages")
         count = sum(1 for p in HERE.glob("*-*/**/*") if p.suffix in (".jpg", ".png"))
         print(f"store pictures: {count}, each the size its store asks for")
     return 1 if found else 0

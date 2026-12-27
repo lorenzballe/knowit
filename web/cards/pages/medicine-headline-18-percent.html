@@ -1,0 +1,195 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: a percentage says nothing until you know what it is a percentage of.
+     The gesture is the answer: the reader puts a finger on the word that misleads, and that word is tied to the one person it stands for.
+     From the loved prototype "Find the error in the headline" of 19 December 2026: the same cutting, the same tap, the same two counts, 5 and 6 in 100.
+     The headline is invented. "Bowel" was added to it, so that one word only misleads: the 18% is the rise in bowel cancer.
+     18% for each 50 g of processed meat eaten daily: IARC, press release 240, 26 October 2015. 5 in 100: lifetime risk in the UK,
+     1 in 20 women and 1 in 17 men (Cancer Research UK). 5 x 1.18 = 5.9, about 6. -->
+<title>One word in the headline</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .q{font-size:max(3.4cqh,18.7px)}
+.kit-app .card .keep{background:color-mix(in srgb,#000 27%,var(--c));text-wrap:balance}
+/* The subject's red, a shade deeper, so that its smallest white words can be read; for the same reason they are not faded. */
+html.kit-app body #card>.in>.label .t,html.kit-app body #card .foot .kit-from,html.kit-app body #card .foot .kit-why-door{opacity:max(.95,var(--small,0))}html.kit-app body #card .foot .kit-go{opacity:1}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em;opacity:1}
+#head{font-size:max(3.95cqh,20px);line-height:1.1;letter-spacing:-.012em;text-wrap:balance}
+
+/* The cutting: white paper, ink, and its own two colours for what stands on it. */
+.cut{position:absolute;inset:0;--k:#141414;--c:#ffffff;background:#ffffff;color:#141414;border-radius:max(1cqh,6px);box-shadow:0 max(.9cqh,5px) 0 #0000002b}
+.page{position:absolute;inset:0;padding:max(2.5cqh,13px) max(5cqw,16px) max(2.2cqh,11px);display:flex;flex-direction:column;gap:max(1.7cqh,8px)}
+.sec{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:1.6em;font:800 12.5px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;border-bottom:2.5px solid #141414;padding-bottom:max(1.1cqh,6px)}
+.sec .pg{font-weight:600;letter-spacing:.08em;opacity:.66}
+.hl{flex:1;min-height:0;margin:0 -.1em;font:900 40px/1.13 var(--display);letter-spacing:-.02em;display:flex;flex-wrap:wrap;align-content:center;column-gap:.13em;row-gap:.1em}
+.word{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;margin:0;padding:0 .1em;border-radius:.16em;cursor:pointer;min-width:40px;text-align:left;box-shadow:inset 0 -.13em 0 #FF3B3038;transition:background-color .15s ease,color .15s ease}
+.word:active{background:#FF3B3022}
+.word.on{background:#141414;color:#fff;box-shadow:none}
+.word.hit{background:#DD2418;color:#fff;box-shadow:none}
+.low{flex:none;position:relative;min-height:44px}
+.dek{margin:0;font:500 max(2.2cqh,13.5px)/1.35 var(--body);color:#3b3b39;text-wrap:pretty}
+.low.asked .dek{visibility:hidden}
+.low .sure{position:absolute;inset:0;background:#fff}
+.low .sq{display:none}
+.low .row{display:flex;gap:6px;height:44px}
+html.kit-app .card .low .sb{flex:1;padding:0;min-width:0;height:44px;font-size:14.5px;background:#FFE3E0}
+html.kit-app .card .low .sb.on{background:var(--k);color:var(--c)}
+.hint{display:flex;align-items:center;gap:9px;font:800 19px/1.15 var(--body);min-height:33px;margin:0}
+.hint svg{width:26px;height:26px;flex:none}
+
+/* What it means, in people. */
+.crowd,.nums{display:none}
+.done .page{padding-bottom:max(2cqh,11px)}
+.done .hl{flex:none;font-size:max(2.95cqh,16.5px);line-height:1.22;row-gap:0;column-gap:.05em}
+.done .word{min-width:0;box-shadow:none;padding:.02em .1em;cursor:default}
+.done .word.hit{padding:.02em .2em}
+.done .low{display:none}
+.done .crowd{display:block;flex:1;min-height:0;margin-top:max(1cqh,5px)}
+.done .nums{display:flex;flex:none;flex-direction:column;gap:max(.7cqh,3px)}
+.nums div{display:flex;align-items:baseline;gap:9px}
+.nums b{font:900 max(3.9cqh,20.5px)/1.02 var(--display);letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums span{font:600 max(2.2cqh,13px)/1.1 var(--body);color:#2c2c2a;white-space:nowrap}
+.nums .more b{color:#DD2418}
+#ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sec .grade{font-size:max(2.2cqh,13.5px);letter-spacing:0;text-transform:none;line-height:1.1}
+html:not(.kit-preview) .done .sec>span{display:none}
+html.kit-preview .sec .grade{display:none}
+
+/* The foot belongs to the answer: until then its row, beside the save and share, is the instruction's. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .hint{margin-bottom:-5px}
+@media (max-height:500px){
+  #head{font-size:19.5px}
+  .kit-app .card .keep{padding:9px 14px;line-height:1.35}
+  .kit-app .card .keep b{display:inline;margin:0 .7em 0 0;white-space:nowrap}
+}
+</style>
+<article class="card" id="card" data-topic="medicine" data-kind="Find the error in the headline" style="--c:#DC2318;--k:#ffffff;--edge:#8f1911">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">SPOT IT</span></div>
+    <h2 class="q" id="q">One word in this headline misleads you. Which?</h2>
+    <p class="big gone" id="head">That 18% is about one person in a hundred.</p>
+    <div class="stagebox" id="stage">
+      <div class="cut" id="cut"><div class="page" id="page">
+        <div class="sec" id="sec"><span>Health</span><span class="pg">Page 7</span></div>
+        <p class="hl" id="hl"><button class="word">Daily</button><button class="word">bacon</button><button class="word">sandwich</button><button class="word">raises</button><button class="word">bowel</button><button class="word">cancer</button><button class="word">risk</button><button class="word">by</button><button class="word" id="hit">18%</button></p>
+        <div class="low" id="low"><p class="dek" id="dek">Experts say a daily portion of processed meat is linked to bowel cancer.</p><div class="sure gone" id="sure"></div></div>
+        <div class="crowd" id="crowd"></div>
+        <div class="nums" id="nums"><div id="n5"><b>5 in 100</b><span>get it anyway</span></div><div class="more" id="n6"><b>6 in 100</b><span>with 50 g of bacon a day</span></div></div>
+      </div><svg id="ink" role="img" aria-label="The cutting"></svg></div>
+    </div>
+    <p class="hint" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4.2.9a2 2 0 0 1 1.6 2.2l-.6 4.6A3 3 0 0 1 15.2 20H11a3 3 0 0 1-2.4-1.2L5.4 14.6a1.6 1.6 0 0 1 2.3-2.2L9 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="do">Tap the word</span></p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>When a risk goes up by a percentage, ask: up from what?</div>
+    <div class="foot"><span class="src">Source · IARC; Cancer Research UK; headline&nbsp;invented</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const INK = '#141414', RED = '#DD2418', PALE = '#FFCBC6';
+  const $ = Kit.$, mk = Kit.mk, svg = $('ink'), cut = $('cut'), page = $('page'), hl = $('hl'), hit = $('hit'), stage = $('stage');
+  const words = [...hl.querySelectorAll('.word')], still = () => Kit.calm || typeof gsap === 'undefined';
+  let state = 'ask', picked = null, landed = false;
+
+  // Before the answer the headline is the picture: set as large as the cutting holds.
+  function fitHead() {
+    if (state === 'done') { hl.style.fontSize = ''; return; }
+    const tall = () => { const a = words[0].getBoundingClientRect(), b = hit.getBoundingClientRect(); return b.bottom - a.top; }, wide = () => words.every(w => w.getBoundingClientRect().right <= hl.getBoundingClientRect().right + 1);
+    let lo = 20, hi = 96;
+    for (let i = 0; i < 16; i++) { const mid = (lo + hi) / 2; hl.style.fontSize = mid + 'px'; if (tall() <= hl.clientHeight + 1 && wide()) lo = mid; else hi = mid; }
+    hl.style.fontSize = Math.floor(lo * 2) / 2 + 'px';
+  }
+
+  // ---------- a hundred people, and the one the 18% stands for ----------
+  const folk = [];
+  function people(anim) {
+    svg.innerHTML = ''; folk.length = 0;
+    const box = cut.getBoundingClientRect(), c = $('crowd').getBoundingClientRect(), chip = hit.getBoundingClientRect();
+    Kit.fitSvg(svg);
+    // In the rows that let them stand largest: four of twenty-five or five of twenty.
+    const size = ([n, m]) => Math.min(c.width / n * .8 / 10, c.height / m * .86 / 18), grid = [[25, 4], [20, 5]].sort((a, b) => size(b) - size(a))[0];
+    const [COLS, ROWS] = grid, k = size(grid), x0 = c.left - box.left, y0 = c.top - box.top, px = c.width / COLS, py = c.height / ROWS, cx = chip.left - box.left + chip.width / 2, cb = chip.bottom - box.top;
+    // The one stands under the 18%, the five it joins to its left.
+    const one = Math.max(5, Math.min(COLS - 1, Math.round((cx - x0) / px - .5)));
+    for (let r = 0; r < ROWS; r++) for (let i = 0; i < COLS; i++) {
+      const x = x0 + (i + .5) * px, y = y0 + (r + 1) * py - py * .04, tall = 1 - [0, .09, .03, .12, .05, .1, .02][(i * 3 + r * 5) % 7];
+      const kind = r === 0 && i === one ? 'one' : r === 0 && i < one && i >= one - 5 ? 'five' : 'rest';
+      const g = mk('g', {transform: `translate(${x} ${y})`}, svg), p = mk('g', {}, g);
+      const f = mk('path', {d: 'M-5 0V-7A5 4.8 0 0 1 5 -7V0ZM-2.75 -15.3a2.75 2.75 0 1 1 5.5 0a2.75 2.75 0 1 1 -5.5 0', transform: `scale(${k} ${k * tall})`, fill: anim ? PALE : kind === 'five' ? INK : kind === 'one' ? RED : PALE}, p);
+      folk.push({p, f, kind, i, r, x, y, top: y - 18 * k * tall});
+    }
+    const him = folk.find(f => f.kind === 'one');
+    const thread = mk('path', {d: `M${him.x} ${cb + 1}V${him.top - 3.5}`, fill: 'none', stroke: RED, 'stroke-width': 2.6, 'stroke-linecap': 'round'}, svg);
+    svg.setAttribute('aria-label', 'A hundred people. Five get bowel cancer anyway; with 50 grams of processed meat every day, one more does.');
+    return {him, thread, five: folk.filter(f => f.kind === 'five'), len: thread.getTotalLength()};
+  }
+
+  // ---------- the tap ----------
+  const sure = Kit.sure($('sure'), 'How sure are you?', pct => finish(pct));
+  function choose(b) {
+    if (state !== 'ask') return;
+    state = 'sure'; picked = b; Kit.haptic('light');
+    words.forEach(x => x.classList.toggle('on', x === b));
+    if (sure.asks) { $('do').textContent = 'How sure are you?'; $('low').classList.add('asked'); Kit.show('sure'); }
+    sure.on();
+  }
+  words.forEach(b => b.addEventListener('click', () => choose(b)));
+
+  // ---------- what it means ----------
+  function finish(pct) {
+    if (state === 'done') return;
+    const ok = picked === hit, was = cut.getBoundingClientRect(), old = words.map(w => { const r = w.getBoundingClientRect(); return {x: r.left - was.left, y: r.top - was.top, h: r.height}; });
+    const inn = document.querySelector('.in').getBoundingClientRect(), leaving = [$('q'), $('hint')], at = leaving.map(e => e.getBoundingClientRect());
+    state = 'done'; Kit.answer({choice: picked.textContent, correct: ok, sure: pct});
+    if (typeof gsap !== 'undefined') gsap.killTweensOf(words);
+    words.forEach(w => { w.classList.remove('on', 'kit-took', 'kit-tick'); w.style.opacity = w.style.transform = ''; w.disabled = true; }); hit.classList.add('hit');
+    // The verdict takes the page's own first line; the answer's rows take their places, out of sight.
+    $('sec').append($('sure')); $('sure').classList.remove('gone'); sure.grade(ok, pct, ok ? 'Right: the 18%' : 'It was the 18%');
+    cut.classList.add('done'); hl.style.fontSize = ''; $('tag').textContent = 'WHAT IT MEANS';
+    const rows = [$('head'), $('keep')], foot = document.querySelector('.foot'); rows.forEach(e => e.classList.remove('gone'));
+    if (still()) { leaving.forEach(e => e.classList.add('gone')); landed = true; people(false); return; }
+    leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: at[i].left - inn.left + 'px', top: at[i].top - inn.top + 'px', width: at[i].width + 'px'}));
+    gsap.to(leaving, {opacity: 0, duration: .25, onComplete: () => leaving.forEach(e => e.classList.add('gone'))});
+    gsap.set([...rows, foot, '#n5', '#n6'], {opacity: 0});
+    const now = stage.getBoundingClientRect(), o = {k: 0};
+    // The 18% walks from its place in the big headline to its place in the small one; the other words close up round it.
+    const small = words.map(w => { const r = w.getBoundingClientRect(), b = cut.getBoundingClientRect(); return {x: r.left - b.left, y: r.top - b.top, h: r.height}; });
+    Object.assign(page.style, {bottom: 'auto', height: now.height + 'px'});
+    const step = () => { cut.style.top = (was.top - now.top) * (1 - o.k) + 'px'; cut.style.bottom = 'auto'; cut.style.height = was.height + (now.height - was.height) * o.k + 'px'; };
+    step();
+    const T = gsap.timeline();
+    T.to(o, {k: 1, duration: .8, ease: 'power3.inOut', onUpdate: step}, 0);
+    words.forEach((w, i) => {
+      const there = {x: old[i].x - small[i].x, y: old[i].y - small[i].y, scale: old[i].h / small[i].h, transformOrigin: '0 0'};
+      if (w === hit) T.fromTo(w, there, {x: 0, y: 0, scale: 1, duration: .8, ease: 'power3.inOut', clearProps: 'transform'}, 0);
+      else T.set(w, there, 0).to(w, {opacity: 0, duration: .2, ease: 'power1.out'}, 0).set(w, {x: 0, y: 0, scale: 1}, .3).to(w, {opacity: 1, duration: .3, ease: 'power1.in', clearProps: 'transform,opacity'}, .55);
+    });
+    T.fromTo(rows[0], {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, ease: 'power2.out'}, .55);
+    T.add(() => {
+      cut.removeAttribute('style'); page.removeAttribute('style'); landed = true;
+      const {him, thread, five, len} = people(true), S = gsap.timeline();
+      S.set(thread, {opacity: 0}, 0).from(folk.map(f => f.p), {opacity: 0, y: 5, duration: .28, ease: 'power2.out', stagger: {each: .0035}}, 0);
+      five.forEach((f, i) => S.to(f.f, {attr: {fill: INK}, duration: .12}, .5 + i * .08).fromTo(f.p, {y: 0}, {y: -5, duration: .1, ease: 'power2.out', yoyo: true, repeat: 1}, .5 + i * .08));
+      S.fromTo('#n5', {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .35, ease: 'power2.out'}, .75);
+      S.set(thread, {opacity: 1}, 1.2).fromTo(thread, {strokeDasharray: len, strokeDashoffset: len}, {strokeDashoffset: 0, duration: .32, ease: 'power2.in'}, 1.2);
+      S.to(him.f, {attr: {fill: RED}, duration: .1}, 1.5).fromTo(him.p, {y: 0}, {y: -7, duration: .13, ease: 'power2.out', yoyo: true, repeat: 1}, 1.52);
+      S.fromTo('#n6', {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .35, ease: 'power2.out'}, 1.6);
+      S.fromTo([rows[1], foot], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .45, stagger: .1, ease: 'power2.out'}, 1.85);
+    }, .84);
+  }
+
+  Kit.onShow.card = () => { if (state === 'done') { if (landed && !document.querySelector('#ink g')) people(false); } else fitHead(); };
+  document.fonts && document.fonts.ready.then(() => { if (state !== 'done') fitHead(); });
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    hit.click(); await wait(350);
+    if (sure.asks) document.querySelector('#sure [data-v="70"]').click();
+    await wait(Kit.calm ? 300 : 3900);
+  };
+})();
+Kit.single();
+</script>
+</html>

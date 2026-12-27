@@ -37,7 +37,8 @@
 
 .back .big{font:800 max(2.7cqh,16px)/1.15 var(--display);margin:0;overflow-wrap:break-word}
 .back .body{font:500 max(1.75cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:break-word}
-.back .pair{display:flex;flex-direction:column;gap:16px}
+.turn>.back{gap:max(1.2cqh,8px)}
+.back .pair{display:flex;flex-direction:column;gap:max(1.2cqh,8px)}
 .back .keep{font-size:max(1.8cqh,12px)}
 .back .foot{min-height:max(6cqh,48px);padding-right:112px;box-sizing:border-box}
 .back .src{font-size:max(1.4cqh,12px);line-height:1.3}
@@ -60,7 +61,7 @@
           <p class="body"><b>For:</b> Decide who you are before the pressure comes, and the moment can't steer you.</p>
           <p class="body"><b>Against:</b> A steady hand and a jammed wheel draw the same line until the road bends.</p>
         </div>
-        <p class="body"><b>Test steadiness only at bends:</b> if things changed and you didn't, ask whether that was a choice or a habit.</p>
+        <p class="body"><b>Test steadiness only at bends:</b> if things changed and you didn't, was it a choice or a habit?</p>
         <div class="keep"><b>ASK YOURSELF</b> When the road last bent, did I turn, or just stay who I'd said I was?</div>
         <div class="foot"><span class="src">Source · Diventare Strong (YouTube, 2017) · a point of view</span></div>
       </section>
@@ -164,7 +165,7 @@ const Turn = {
   function committed() {
     if (moved) return; moved = true; Kit.haptic('selection'); sure.on(); place();
     Kit.$('surewrap').classList.add('live');
-    say.innerHTML = 'Now say how sure you are. <b>You can still move the car.</b>';
+    if (sure.asks) say.innerHTML = 'Now say how sure you are. <b>You can still move the car.</b>';
   }
   const towardYes = () => Math.round((1 - v) * 100);
   const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
@@ -232,7 +233,8 @@ const Turn = {
     const mkT = (p, x, y, t, wt) => { const e = Kit.mk('text', {x, y, fill: K, 'font-size': fs, 'font-weight': wt, style: FONT}, p); e.textContent = t; return e; };
     const block = (p, x, top, o) => {
       let i = 0; const ws = [];
-      for (const t of o.b) ws.push(mkT(p, x, top + fs * .82 + i++ * lh, t, 800).getComputedTextLength());
+      const yours = /^you: /.test(o.b[0] || '');
+      for (const t of o.b) { const e = mkT(p, x, top + fs * .82 + i++ * lh, t, 800); if (yours) e.dataset.you = ''; ws.push(e.getComputedTextLength()); }
       for (const t of o.r) ws.push(mkT(p, x, top + fs * .82 + i++ * lh, t, 500).getComputedTextLength());
       return {mid: top + fs * .47, w0: ws[0] || 0};
     };

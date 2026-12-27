@@ -15,12 +15,9 @@
 #pic.drag{cursor:grabbing}
 #why{display:flex;flex:0 0 auto;flex-direction:column;gap:0;margin:0;padding:0}
 #why .big{margin:0;color:var(--k);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase;font-size:max(1.8cqh,13px);line-height:1}
-#why .body{margin:0;font:500 max(1.3cqh,11px)/1.1 var(--body);color:var(--k)}
-#keep{margin:0;padding-top:0;padding-bottom:0;flex:0 0 auto;line-height:1.1}
-#keep b{margin-bottom:0}
-/* reserve the room of the why and the keep from the start, so the drawing never shrinks when they appear */
-#why.gone{display:flex !important;visibility:hidden}
-#keep.gone{display:block !important;visibility:hidden}
+#why .body{margin:.3cqh 0 0;font:500 max(1.5cqh,12px)/1.22 var(--body);color:var(--k)}
+#keep{margin:0;padding-top:1.2cqh;padding-bottom:1.2cqh;flex:0 0 auto;line-height:1.2}
+#keep b{margin-bottom:.5cqh}
 #say{flex:0 0 auto;margin:0}
 .say{overflow-wrap:break-word}
 .pulse{animation:pulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -278,6 +275,8 @@
   function place() {
     if (phase !== 'idle') return;
     phase = 'evap'; Kit.haptic('light');
+    // the drawing keeps its size while the drop is at work, then gives the answer its room
+    const st = Kit.$('stage'); st.style.flex = `0 0 ${st.offsetHeight}px`;
     gsap.to(G.hint, {opacity: 0, duration: .3, ease: 'power2.out', onComplete: () => { if (G.hint) G.hint.style.display = 'none'; }});
     G.shadow.setAttribute('opacity', 1);
     say.innerHTML = 'Watch: each molecule that escapes as <b>vapour</b> pulls a spark of heat out of the skin.';
@@ -320,6 +319,7 @@
     if (phase === 'done') return;
     if (tl) tl.kill();
     phase = 'done';
+    Kit.$('stage').style.flex = '';
     gsap.killTweensOf(D); D.s = 0; applyDrop();
     G.sparks.innerHTML = '';
     vapourLabel(true);

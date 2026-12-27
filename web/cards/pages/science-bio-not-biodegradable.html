@@ -24,6 +24,8 @@
 #more{align-self:flex-start;font-size:max(1.8cqh,13px)}
 #more.wait{visibility:hidden}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · watch the tray sort itself">
   <div class="in">
@@ -185,7 +187,7 @@
     // Region numbers.
     const nfs = Math.min(fs * 1.35, Math.max(12, r * .3));
     L.n2 = txt(gTx, W / 2, cy - .44 * r, state >= 1 ? '50%' : '', {'font-weight': 800, 'font-size': nfs, fill: P.ink, 'text-anchor': 'middle'}, 'var(--display)');
-    L.n1 = txt(gTx, cx1 - .14 * r, cy + .78 * r, state >= 1 ? '50%' : '', {'font-weight': 800, 'font-size': nfs, fill: P.red, 'text-anchor': 'middle'}, 'var(--display)');
+    L.n1 = txt(gTx, cx1 - .14 * r, cy + .78 * r, state >= 1 ? '50%' : '', {'font-weight': 800, 'font-size': nfs, fill: P.ink, 'text-anchor': 'middle'}, 'var(--display)');
 
     // ---------- trays (egg-crate dimples) ----------
     const lwT = pad * 2 + 5 * sp + 2 * pr, rwT = pad * 2 + 3 * sp + 2 * pr;
@@ -328,7 +330,7 @@
     if (state !== 1) return;
     clearTimeout(moreTimer);
     Kit.haptic('selection');
-    Kit.hide('more'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('more'); Kit.show('keep');
     if (box.getBoundingClientRect().height < 240) Kit.hide('whyb');
     if (box.getBoundingClientRect().height < 200) Kit.hide('why');
     layout();

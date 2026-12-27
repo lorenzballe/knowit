@@ -19,7 +19,7 @@
 // The cards in them are drawn ones where a card is shown, from the bank's
 // most beautiful drawings (tool/site/README.md): Today opens on the bridge
 // at Eshima; the answer is a drawn card turned over, the Gulf's idle ships;
-// the finished day's shelf leads with Etna's flank falling into the sea.
+// the finished day's shelf leads with the point of the sea farthest from any land.
 // Explore is the document the build bundles, as it is on the day the
 // camera runs: Today's five at its top, and the latest news as cards, a
 // story to a card.
@@ -55,6 +55,7 @@ import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/retention/weekly_goal.dart' show weekKeyOf;
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -106,10 +107,10 @@ const List<String> _five = [
   'history-weighing-the-air',
 ];
 
-/// The five of a day already read, all drawn, the first half of Etna's
-/// flank falling into the sea.
+/// The five of a day already read, all drawn, the first the spot in the
+/// ocean farthest from any land.
 const List<String> _readFive = [
-  'nature-half-mountain-tsunami',
+  'space-point-nemo',
   'thinking-hidden-popcorn',
   'technology-hoover-dam-blocks',
   'history-wet-sand-sled',
@@ -386,6 +387,9 @@ const Map<String, Object> _quiet = {
 /// [read] of it read.
 Map<String, Object> _day(List<String> deck, {int read = 0}) => {
   ..._quiet,
+  // The week's page told already: on whichever day the pictures are taken,
+  // the day done ends on itself.
+  'retention.weekFullShown': weekKeyOf(_now),
   'knowit.plus': false,
   'knowit.todayDate': _back(0),
   'knowit.todayDeckIds': deck,
@@ -795,13 +799,27 @@ void main() {
     await shoot(tester, 'explore-news');
   });
 
-  // Explore at Courses, one theme in ten cards each, and the skills.
-  testWidgets('explore, at learn', (tester) async {
-    _edge = true;
+  // The courses, all of them, each with its cover: the page Explore's shelf
+  // opens. The shelf itself stands over the founders' photographs, which are
+  // no advertisement of ours.
+  testWidgets('the courses', (tester) async {
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
-    await _scrollTo(tester, const ValueKey('section-learn'), 96);
+    const Key courses = ValueKey('section-learn');
+    await _scrollTo(tester, courses, 96);
+    final AppLocalizations l = AppLocalizations.of(
+      tester.element(find.byKey(courses).first),
+    );
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(courses),
+            matching: find.text(l.learnSeeAll),
+          )
+          .first,
+    );
+    await _settle(tester, 24);
     await shoot(tester, 'learn');
   });
 

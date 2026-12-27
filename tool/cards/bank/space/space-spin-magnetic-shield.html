@@ -190,7 +190,7 @@ function draw() {
   x.textBaseline = 'middle';
   x.font = `600 ${fs}px ${P.body}`;
   x.fillStyle = rgb(P.k); x.textAlign = 'left'; x.fillText('Cosmic rays →', fs * .6, fs * 1.3);
-  x.textAlign = 'right'; x.fillStyle = hits ? rgb(P.ray) : rgb(P.k);
+  x.textAlign = 'right'; x.fillStyle = rgb(P.k);
   x.fillText(`DNA hits: ${hits}`, W - fs * .6, fs * 1.3);
   x.textAlign = 'center';
   x.fillStyle = rgb(P.k, Math.max(0, s)); x.fillText('Magnetic shield', cx, fs * 3);

@@ -12,6 +12,8 @@
 #why .big{font:800 max(3.6cqh,20px)/1.05 var(--display)}
 #why .body{font:500 max(1.8cqh,12px)/1.3 var(--body);overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Tap to uncover">
   <div class="in">
@@ -62,6 +64,10 @@ function draw(){
   const rs = Kit.mk('text',{x:cx,y:ry1-(ry1-ry0)*.18+f*1.5,'text-anchor':'middle',fill:'var(--k)',opacity:.7,
     style:`font:600 ${Math.max(12,f*.85)}px var(--body)`},svg);
   rs.textContent = last<0 ? 'dashed = ideal' : 'late or extra input';
+  // both sit between the two arms of the road: the big word shrinks to fit, the small line goes if it cannot
+  const arm = hw*1.42, wd = rd.getComputedTextLength();
+  if (wd > arm) rd.style.fontSize = Math.max(14, f*1.7*arm/wd)+'px';
+  if (rs.getComputedTextLength() > arm) rs.remove();
   // cars
   const cw = Math.max(14,W*.055), ch = cw*.55;
   const car = (fill) => { const g=Kit.mk('g',{},svg);
@@ -77,8 +83,8 @@ function draw(){
     let j = paths[last].findIndex((p,i)=>CTRL[last].d(i/N)*1.15>.5); if (j<0) j=N;
     const p = paths[last][j], lx = Math.max(f*3, Math.min(W-f*3, p.x+(p.x<cx?-1:1)*f*.4));
     const ly = Math.max(f*1.2, p.y + (p.y<ry0+f*2 ? f*1.6 : 0));
-    lab = Kit.mk('text',{x:lx,y:ly,'text-anchor':p.x<cx?'end':'start',fill:RED,
-      style:`font:800 ${Math.max(12,f*.95)}px var(--body);paint-order:stroke;stroke:var(--k);stroke-width:3px`},svg);
+    lab = Kit.mk('text',{x:lx,y:ly,'text-anchor':p.x<cx?'end':'start',
+      style:`font:800 ${Math.max(12,f*.95)}px var(--body);fill:color-mix(in srgb,${RED} 54%,var(--k));paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round`},svg);
     if (p.x<cx-hw*.5) lab.setAttribute('text-anchor','start'), lab.setAttribute('x',f*.4);
     if (p.x>cx+hw*.5) lab.setAttribute('text-anchor','end'), lab.setAttribute('x',W-f*.4);
     lab.textContent = 'grip lost';
@@ -94,7 +100,7 @@ function draw(){
       Kit.mk('path',{d:`M${x-r*.75},${iy} H${x+r*.75} M${x},${iy} V${iy+r*.75}`,...s},g); }
     else if (k===1){ Kit.mk('rect',{x:x-r*.6,y:iy-r*.35,width:r*1.2,height:r*.7,rx:r*.15,...s},g); }
     else { Kit.mk('rect',{x:x-r*.25,y:iy-r*.7,width:r*.5,height:r*1.4,rx:r*.15,...s},g); }
-    const t = Kit.mk('text',{x,y:iy+r*1.25+f*1.15,'text-anchor':'middle',fill:'var(--k)',style:`font:700 ${Math.max(12,f*.9)}px var(--body)`},g);
+    const t = Kit.mk('text',{x,y:Math.min(iy+r*1.25+f*1.15,H-f*.4),'text-anchor':'middle',fill:'var(--k)',style:`font:700 ${Math.max(12,f*.9)}px var(--body)`},g);
     t.textContent = c.name;
     g.addEventListener('click',()=>tap(k));
     if (!on && !Kit.calm) gsap.to(g.querySelector('circle'),{attr:{r:r*1.35},duration:.7,repeat:-1,yoyo:true,ease:'sine.inOut'});
@@ -117,7 +123,7 @@ function tap(k){
   }
   if (done.size===3){
     finished = true;
-    setTimeout(()=>{ Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
+    setTimeout(()=>{ Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
       requestAnimationFrame(draw); }, Kit.calm ? 0 : 1700);
   }
 }

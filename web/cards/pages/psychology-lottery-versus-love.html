@@ -26,6 +26,8 @@
 .back .big{font:800 max(3cqh,18px)/1.1 var(--display);margin:0}
 .back .body{font:500 max(1.75cqh,12px)/1.3 var(--body);margin:0;overflow-wrap:break-word}
 .say{overflow-wrap:break-word}
+/* On a small phone the headline steps aside, so what a loss costs is told whole. */
+@container (max-height:520px){.back .big{display:none}}
 /* Keep the source clear of the save and share buttons: let it wrap short of them. */
 .foot .src{display:block;flex:0 1 auto;min-width:0;max-width:calc(100% - 112px);white-space:normal;overflow-wrap:break-word;line-height:1.3}
 /* In the app the foot already keeps the save and share's corner clear: the source takes the rest of the line. */
@@ -76,7 +78,7 @@ const Turn = {
 
   // A paper ticket, centred on 0,0, with a torn-off stub and side notches.
   function ticket(g, tw, th, kind, mini) {
-    const w = tw / 2, h = th / 2, r = tw * .05, n = Math.min(tw * .06, th * .06), sy = -h + th * .26;
+    const w = tw / 2, h = th / 2, r = tw * .05, n = Math.min(tw * .06, th * .06), sy = -h + Math.max(th * .26, mini ? fs * 1.6 : 0);
     const d = `M${-w + r},${-h} H${w - r} A${r},${r} 0 0 1 ${w},${-h + r} V${sy - n} A${n},${n} 0 0 0 ${w},${sy + n} V${h - r} A${r},${r} 0 0 1 ${w - r},${h} H${-w + r} A${r},${r} 0 0 1 ${-w},${h - r} V${sy + n} A${n},${n} 0 0 0 ${-w},${sy - n} V${-h + r} A${r},${r} 0 0 1 ${-w + r},${-h} Z`;
     const shape = Kit.mk('path', {d, fill: PAPER, stroke: DARK, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, g);
     Kit.mk('line', {x1: -w + n + 3, x2: w - n - 3, y1: sy, y2: sy, stroke: DARK, 'stroke-width': 1.2, 'stroke-dasharray': '3 4', opacity: .5}, g);
@@ -188,7 +190,8 @@ const Turn = {
   function drawBack(animate) {
     svg2.innerHTML = '';
     const f = Kit.fitSvg(svg2), W2 = f.W, H2 = f.H, s = clamp(W2 / 27, 12, 14); fs = s;
-    const th = clamp(H2 - s * 13.2, 56, H2 * .45), tw = W2 * .36, colW = W2 * .42, tTop = s * 1.8;
+    // short of room it keeps the ticket and the colleague; the stranger is in the words below
+    const tight = H2 < s * 17.4, th = tight ? clamp(H2 - s * 8.4, 46, H2 * .5) : clamp(H2 - s * 13.2, 56, H2 * .45), tw = W2 * .36, colW = W2 * .42, tTop = s * 1.8;
     const cols = {lot: W2 * .27, love: W2 * .73}, sd = side(), parts = {t: [], tag: [], head: [], r1: [], r2: []};
     for (const k of ['lot', 'love']) {
       const g = Kit.mk('g', {transform: `translate(${cols[k]},${tTop + th / 2})`}, svg2), inner = Kit.mk('g', {}, g);
@@ -197,7 +200,7 @@ const Turn = {
       parts.t.push(inner);
     }
     const tagX = sd === 'mid' ? W2 / 2 : cols[sd];
-    parts.tag.push(T(svg2, tagX, tTop - s * .55, sd === 'mid' ? 'you: torn' : 'your side', {anchor: 'middle', w: 800, fill: A}));
+    parts.tag.push(T(svg2, tagX, tTop - s * .55, sd === 'mid' ? 'you: torn' : 'your side', {anchor: 'middle', w: 800}));
     const yb = tTop + th + s * 1.8;
     parts.head.push(T(svg2, W2 / 2, yb, 'what a loss costs you', {anchor: 'middle', w: 800}));
     const row = (k, y, frac, l1, l2, bucket) => {
@@ -210,7 +213,7 @@ const Turn = {
     const y1 = yb + s * 1.1;
     row('lot', y1, .12, 'a few euros, alone,', 'forgotten by Friday', parts.r1);
     row('love', y1, 1, 'a colleague: perhaps', 'the friendship', parts.r1);
-    row('love', y1 + s * 4.4, .14, 'a stranger: a red', 'face for a minute', parts.r2);
+    if (!tight) row('love', y1 + s * 4.4, .14, 'a stranger: a red', 'face for a minute', parts.r2);
     if (backTl) backTl.kill();
     if (!animate || Kit.calm) { backTl = null; return; }
     const grow = (bucket, at) => {
@@ -222,7 +225,7 @@ const Turn = {
       .from(parts.tag, {opacity: 0, duration: .35}, '-=.2')
       .from(parts.head, {opacity: 0, duration: .35}, '+=.15');
     grow(parts.r1, '+=.1');
-    grow(parts.r2, '+=.6');
+    if (parts.r2.length) grow(parts.r2, '+=.6');
   }
 
   document.addEventListener('turned', () => { turned = true; drawBack(true); });

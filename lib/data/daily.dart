@@ -347,6 +347,7 @@ Deal dealDay({
     asking: max(0, asks - held.where((p) => p.asksSomething).length),
     topics: topics,
     weights: mix ?? weights,
+    taste: taste,
     genresOff: genresOff,
     strandsOff: strandsOff,
     exclude: {...taken, ...held.map((p) => p.id)},

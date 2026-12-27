@@ -14,6 +14,8 @@
 #cube{cursor:grab}
 #cube.drag{cursor:grabbing}
 .lbl{font-family:var(--body);font-weight:800;letter-spacing:.06em}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Drag · see it">
   <div class="in">
@@ -55,19 +57,19 @@ function build() {
   E.land = Kit.mk('polygon', {points: pts(SIC), fill: `color-mix(in srgb, ${k} 30%, var(--c))`, stroke: k, 'stroke-width': Math.max(1.5, f * .12), 'stroke-linejoin': 'round'}, svg);
   // the island's name in the middle of its width north to south, off both coasts
   const [lx, ly] = P(80, 112);
-  E.sic = Kit.mk('text', {x: lx, y: ly, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: k, class: 'lbl', 'font-size': Math.max(10, f * .95)}, svg); E.sic.textContent = 'SICILY';
+  E.sic = Kit.mk('text', {x: lx, y: ly, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: k, class: 'lbl', 'font-size': Math.max(12, f * .95)}, svg); E.sic.textContent = 'SICILY';
   const [ex, ey] = P(226, 118);
   E.etna = Kit.mk('g', {}, svg);
   Kit.mk('path', {d: `M${ex - f * .5},${ey} L${ex},${ey - f * .7} L${ex + f * .5},${ey} Z`, fill: k}, E.etna);
   // its name to the west of the cone, on the land, clear of the coast
-  const et = Kit.mk('text', {x: ex - f * .7, y: ey, 'text-anchor': 'end', fill: k, class: 'lbl', 'font-size': Math.max(10, f * .75)}, E.etna); et.textContent = 'Etna'; E.et = et;
+  const et = Kit.mk('text', {x: ex - f * .7, y: ey, 'text-anchor': 'end', fill: k, class: 'lbl', 'font-size': Math.max(12, f * .75)}, E.etna); et.textContent = 'Etna'; E.et = et;
   E.ghost = Kit.mk('polygon', {points: pts([[TX, TN], [TX + SIDE, TN], [TX + SIDE, TN + SIDE], [TX, TN + SIDE]]), fill: 'none', stroke: k, 'stroke-width': Math.max(1.5, f * .12), 'stroke-dasharray': `${f * .5} ${f * .4}`, opacity: st.placed ? 0 : .7}, svg);
   E.cube = Kit.mk('g', {id: 'cube'}, svg);
   const sw2 = Math.max(1.5, f * .13);
   E.front = Kit.mk('polygon', {fill: '#ffffff', 'fill-opacity': .9, stroke: k, 'stroke-width': sw2, 'stroke-linejoin': 'round'}, E.cube);
   E.east = Kit.mk('polygon', {fill: '#dfe7ee', 'fill-opacity': .9, stroke: k, 'stroke-width': sw2, 'stroke-linejoin': 'round'}, E.cube);
   E.top = Kit.mk('polygon', {fill: '#f6f9fc', 'fill-opacity': .92, stroke: k, 'stroke-width': sw2, 'stroke-linejoin': 'round'}, E.cube);
-  E.name = Kit.mk('text', {'text-anchor': 'middle', fill: '#1a1a1a', class: 'lbl', 'font-size': Math.max(10, f * .85), 'pointer-events': 'none'}, E.cube); E.name.textContent = 'ALL OCEAN SALT';
+  E.name = Kit.mk('text', {'text-anchor': 'middle', fill: '#1a1a1a', class: 'lbl', 'font-size': Math.max(12, f * .85), 'pointer-events': 'none'}, E.cube); E.name.textContent = 'ALL OCEAN SALT';
   // On a small cube the name goes on two lines, so it stays inside the face it is written on.
   let nw = f * 8; try { nw = E.name.getComputedTextLength() || nw; } catch (e) {}
   E.lines = null;
@@ -139,7 +141,7 @@ function place() {
 }
 function finish() {
   if (st.done) return; st.done = true; render();
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
   if (!Kit.calm) gsap.from('#why, #keep', {opacity: 0, y: 8, stagger: .12, duration: .4, ease: 'power3.out'});
 }
 

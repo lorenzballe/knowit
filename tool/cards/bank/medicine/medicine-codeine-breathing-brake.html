@@ -12,6 +12,8 @@
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="medicine" data-kind="Turn a dial · trade-off">
   <div class="in">
@@ -71,7 +73,7 @@ function draw() {
 
   // dose slider
   Kit.mk('text', {x: tx0, y: ly, style: `font:800 ${fs}px var(--body)`, fill: 'var(--k)'}, svg).textContent = 'CODEINE DOSE →';
-  Kit.mk('text', {x: tx1, y: ly, 'text-anchor': 'end', style: `font:800 ${fs}px var(--body)`, fill: '#d8283c'}, svg).textContent = 'DANGER';
+  Kit.mk('text', {x: tx1, y: ly, 'text-anchor': 'end', style: `font:800 ${fs}px var(--body)`, fill: 'var(--k)'}, svg).textContent = 'DANGER';
   const th = Math.max(fs * 0.55, 7);
   Kit.mk('rect', {x: tx0, y: ty - th / 2, width: tx1 - tx0, height: th, rx: th / 2, fill: 'color-mix(in srgb,var(--k) 18%,transparent)'}, svg);
   const dz = tx0 + (tx1 - tx0) * 0.65;
@@ -94,7 +96,7 @@ function render() {
   G.heart.setAttribute('opacity', 1 - 0.55 * d * d);
   G.barC.setAttribute('width', Math.max(0.001, G.bw * c));
   G.barB.setAttribute('width', G.bw * b);
-  G.barB.setAttribute('fill', b < 0.4 ? '#d8283c' : 'var(--k)');
+  G.barB.setAttribute('fill', b < 0.4 ? '#6b0c0c' : 'var(--k)');
   const x = G.tx0 + (G.tx1 - G.tx0) * d;
   G.fill.setAttribute('width', x - G.tx0);
   G.knob.setAttribute('cx', x);
@@ -107,7 +109,7 @@ function render() {
   }
   if (d >= 0.92 && !shown) {
     shown = true; Kit.haptic('success');
-    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     requestAnimationFrame(() => draw());
   }
 }

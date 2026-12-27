@@ -1,0 +1,17 @@
+/* Shared by the six B prototypes: nothing a reader reads under 12px, every target at least 44px. */
+.label{font-size:max(1.6cqh,12px)}
+.label svg{width:max(2.5cqh,17px);height:max(2.5cqh,17px)}
+.tag{font-size:max(1.3cqh,12px);padding:max(.8cqh,5px) max(2.4cqw,10px)}
+.src{font-size:max(1.42cqh,12px)}
+.say{font-size:max(2.1cqh,13px)}
+.keep{font-size:max(2.05cqh,13.5px);padding:max(1.7cqh,10px) max(5cqw,15px)}
+.keep b{font-size:max(1.35cqh,12px);margin-bottom:max(.8cqh,5px)}
+.sure .sq{font-size:max(1.85cqh,13px)}
+.sure .sb{font-size:max(1.9cqh,13.5px);min-height:44px;padding:0}
+.grade{font-size:max(1.95cqh,13.5px)}
+.react{flex-wrap:nowrap;gap:max(1.4cqw,5px)}
+.react .rb{flex:1 1 auto;font-size:max(1.7cqh,12.5px);min-height:44px;padding:0 max(2cqw,7px);white-space:nowrap}
+.btn{min-height:44px}
+.foot{min-height:0}
+/* Format name under the deck's dots, readable too. */
+.kind{font-size:12px}

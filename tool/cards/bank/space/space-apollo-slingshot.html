@@ -33,7 +33,7 @@
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const NS='http://www.w3.org/2000/svg', ORANGE='#ffb347', BLUE='#152f8f';
+const NS='http://www.w3.org/2000/svg', ORANGE='#ffb347', ORANGET='#fff0dc', BLUE='#152f8f';
 const sv=Kit.$('sv');
 let hx=0,hy=0,state='aim',G=null,dragging=false,tw=null,gDyn,gPath,ship,shipTri;
 const add=(a,b)=>({x:a.x+b.x,y:a.y+b.y}), sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}), mul=(a,k)=>({x:a.x*k,y:a.y*k});
@@ -81,7 +81,7 @@ function drawDyn(){
   mk('circle',{cx:T0.x,cy:T0.y,r:rb,fill:'none',stroke:ORANGE,'stroke-width':1.6,'stroke-dasharray':'3 4',opacity:.85},gDyn);
   arrow(S,Hp,'var(--k)',sw*1.3,'mk',gDyn).setAttribute('style','stroke:var(--k)');
   if(len(sub(Hp,T0))>4)arrow(T0,Hp,ORANGE,sw*1.2,'mo',gDyn);
-  label('LEM thrust',{x:T0.x+rb+6,y:T0.y+rb*.75},'start',ORANGE,gDyn);
+  label('LEM thrust',{x:T0.x+rb+6,y:T0.y+rb*.75},'start',ORANGET,gDyn);
   label('Apollo 13',{x:S.x-fs*.7,y:S.y+fs*.4},'end','var(--k)',gDyn).setAttribute('style','fill:var(--k)');
   if(state==='aim'){
     const ring=mk('circle',{id:'ring',cx:Hp.x,cy:Hp.y,r:Math.max(10,G.m*.035),fill:'none',stroke:ORANGE,'stroke-width':2},gDyn);
@@ -100,7 +100,7 @@ function outcome(){
 function points(o){
   const {S,M,E,m}=G,{u,bpx,type}=o,r=rp(u);
   if(type==='home'){const ro=Math.min(Math.max(bpx,1.6*M.r),2.4*M.r), R=add(M,mul(r,ro)), mid=lerp(R,E,.45);
-    return [S,add(M,add(mul(r,-ro),mul(u,-ro*1.4))),add(M,mul(r,-ro)),add(M,mul(u,ro*1.05)),R,mid,add(E,mul(nrm(sub(mid,E)),E.r))];}
+    return [S,add(M,add(mul(r,-ro),mul(u,-ro*1.4))),add(M,mul(r,-ro)),add(M,mul(u,ro*1.05)),R,mid,add(E,mul(nrm(sub(mid,E)),E.r+G.sw*4))];}
   const C=sub(M,mul(r,bpx));
   if(type==='crash'){const end=add(M,mul(nrm(sub(sub(C,M),mul(u,M.r*1.2))),M.r));return [S,lerp(S,end,.5),end];}
   const ex=bpx>0?nrm(add(mul(u,.8),mul(r,.6))):nrm(sub(mul(u,.5),mul(r,.87)));
@@ -128,13 +128,14 @@ function finish(o,p){
 
 function drawHome(){
   const o=outcome(),{M,E,sw,fs}=G,r=rp(o.u),u=o.u;
+  o.type='home';   // the flight that came home, whatever the new size of the picture
   mk('path',{d:cr(points(o)),fill:'none',style:'stroke:var(--k)','stroke-width':sw,'stroke-linecap':'round'},gPath);
   const ro=Math.min(Math.max(o.bpx,1.6*M.r),2.4*M.r), g=mk('g',{id:'vec'},gDyn);
   const Pin=add(M,add(mul(r,-ro),mul(u,-ro*2.6))), tin=add(Pin,mul(u,1.5*M.r));
-  arrow(Pin,tin,ORANGE,sw*1.6,'mo',g); label('slow in',add(lerp(Pin,tin,.5),mul(r,-fs*1.3)),'middle',ORANGE,g);
+  arrow(Pin,tin,ORANGE,sw*1.6,'mo',g); label('slow in',add(lerp(Pin,tin,.5),mul(r,-fs*1.5)),'end',ORANGET,g);
   const Pout=lerp(add(M,mul(r,ro)),E,.22), e=nrm(sub(E,Pout)), tout=add(Pout,mul(e,2.4*M.r));
-  arrow(Pout,tout,ORANGE,sw*1.6,'mo',g); label('faster out',add(lerp(Pout,tout,.5),mul(rp(e),-fs*1.3)),'middle',ORANGE,g);
-  placeShip(add(E,mul(nrm(sub(Pout,E)),E.r)),e);
+  arrow(Pout,tout,ORANGE,sw*1.6,'mo',g); label('faster out',add(lerp(Pout,tout,.5),mul(rp(e),-fs*1.7)),'start',ORANGET,g);
+  placeShip(add(E,mul(nrm(sub(Pout,E)),E.r+sw*4)),e);
 }
 
 function pt(e){const R=sv.getBoundingClientRect();return{x:(e.clientX-R.left)*G.W/R.width,y:(e.clientY-R.top)*G.H/R.height};}

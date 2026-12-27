@@ -60,11 +60,13 @@ import '../utils/reminders.dart';
 import '../retention/weekly_goal.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
+import 'ai_words.dart';
 import 'music_sound.dart';
 import 'personal_answers.dart';
 import 'progress.dart';
 import 'card_notes.dart';
 import 'reading_log.dart';
+import 'reminder_times.dart';
 import 'less_more.dart';
 import '../l10n/dates.dart';
 
@@ -530,7 +532,7 @@ class AppState extends ChangeNotifier {
   /// The genres the reader asked more of from the weekly suggestion.
   Set<String> genresMore = {};
   bool notificationsOn = true;
-  String notifyTime = '08:30';
+  String notifyTime = kReminderDefault;
 
   /// Astute+ — every card of the day the reader's own, the map of what
   /// they know, and the whole archive — as the store holds it, or as the
@@ -1088,12 +1090,13 @@ class AppState extends ChangeNotifier {
       await _seedLoves(lovedTopics);
     }
     notificationsOn = _prefs.getBool(_kNotifications) ?? true;
-    notifyTime = _prefs.getString(_kNotifyHour) ?? '08:30';
+    notifyTime = _prefs.getString(_kNotifyHour) ?? kReminderDefault;
     name = _prefs.getString(_kName) ?? 'You';
     _paid = _prefs.getBool(_kPlus) ?? false;
     Trace.instance.plus = isPlus;
     themeMode = _decodeTheme(_prefs.getString(_kTheme));
     MusicSound.load(_prefs);
+    AiWords.load(_prefs);
     DebugLooks.load(_prefs);
     seenIds = (_prefs.getStringList(_kSeenIds) ?? []).toSet();
     revealedIds = (_prefs.getStringList(_kRevealedIds) ?? []).toSet();
@@ -1480,8 +1483,7 @@ class AppState extends ChangeNotifier {
   /// leaned by what the reader held and threw down, with a card that came
   /// due for review. On the free plan they are dealt at the level the
   /// onboarding was read as (a notch above, see [ReaderProfile]), leaned
-  /// only by the strands picked by hand, from the subjects and strands
-  /// they kept on — the mix is everybody's — and what came due waits after
+  /// by their taste too, from the subjects and strands they kept on — the mix is everybody's — and what came due waits after
   /// the day instead; what is not their own is dealt at random, from the
   /// mix as they set it and nothing else. On both, the first three days
   /// lean to the top of the mix, and a reader who has said where they live
@@ -1506,7 +1508,7 @@ class AppState extends ChangeNotifier {
     // as it ships, the lean is the reader's alone.
     final Map<String, double> lean = withFocusLean(
       this,
-      plus ? profile.tasteWith(taste) : profile.lean,
+      profile.tasteWith(taste),
     );
     final List<Pill> due = plus ? reviews : const [];
     final Map<String, int> levels = plus
@@ -1643,13 +1645,8 @@ class AppState extends ChangeNotifier {
         ) &&
         served.cards.every((p) => reachesReader(p, place)) &&
         (isPlus || served.own.length < kPillsPerDay)) {
-      todaysDeck = _lovedFirst(
-        _inRoles(_withLoves(served.cards, keep: served.reviews)),
-      );
-      ownIdsToday = _ownAfterLoves(
-        served.own,
-        served.cards,
-      ).intersection(todaysDeck.map((p) => p.id).toSet());
+      todaysDeck = _asOpened(today, served.cards, keep: served.reviews);
+      ownIdsToday = _ownAfterLoves(served.own, served.cards, todaysDeck);
       dealtReviews = served.reviews;
       dealtBy = served.fromCache ? 'server-cached' : 'server';
     } else {
@@ -1660,12 +1657,12 @@ class AppState extends ChangeNotifier {
         reviews: reviews,
         own: ownCardsToday,
       );
-      final List<Pill> five = _withLoves(
+      todaysDeck = _asOpened(
+        today,
         deal.cards,
         keep: {for (final p in reviews) p.id},
       );
-      todaysDeck = _lovedFirst(dealtHere(today) ? five : _inRoles(five));
-      ownIdsToday = _ownAfterLoves(deal.own, deal.cards);
+      ownIdsToday = _ownAfterLoves(deal.own, deal.cards, todaysDeck);
       dealtReviews = reviews.map((p) => p.id).toSet();
       dealtBy = 'phone';
     }
@@ -2629,13 +2626,15 @@ class AppState extends ChangeNotifier {
   /// (lib/data/score.dart): a like, a save, a throw down, and a card held
   /// or passed over where the reads are learned from.
   Map<String, double> get _gesturePoints {
-    final Map<String, double> out = readPoints(
-      readingLog,
-      today.millisecondsSinceEpoch ~/ 1000,
-    );
+    // Every card met, in silence until something below speaks for it: the
+    // ones that did go to the end, where the latest are kept.
+    final Map<String, double> out = {for (final id in seenIds) id: 0};
+    void say(String id, double points) =>
+        out[id] = (out.remove(id) ?? 0) + points;
+    readPoints(readingLog, today.millisecondsSinceEpoch ~/ 1000).forEach(say);
     void add(Iterable<String> ids, double points) {
       for (final String id in ids) {
-        out[id] = (out[id] ?? 0) + points;
+        say(id, points);
       }
     }
 
@@ -2645,57 +2644,68 @@ class AppState extends ChangeNotifier {
     return out;
   }
 
-  /// The mix leaned by what the reader liked, saved, threw down, held and
-  /// skipped: each subject by its liking, as far as it is believed.
-  Map<String, double> get _leanedByReading {
+  /// What was learned of the reader, worked out again only when a gesture,
+  /// the bank or the power moved.
+  Map<String, double> get _learned {
     final Map<String, double> points = _gesturePoints;
-    if (points.isEmpty) return topicWeights;
-    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
-    final Map<String, double> lean = subjectLeans(
-      points,
-      (id) => keyOf[PillBank.byId(id)?.topic],
+    final double power = kTastePower.value.toDouble();
+    final int key = Object.hash(
+      power,
+      PillBank.version,
+      Object.hashAll(points.keys),
+      Object.hashAll(points.values),
     );
+    if (_learnedKey == key) return _learnedTaste;
+    final keyOf = {for (final e in kTopics.entries) e.value.name: e.key};
+    _learnedKey = key;
+    return _learnedTaste = Map.unmodifiable(
+      learnTaste(
+        points,
+        PillBank.byId,
+        topicKey: (p) => keyOf[p.topic],
+        power: power,
+      ),
+    );
+  }
+
+  int? _learnedKey;
+  Map<String, double> _learnedTaste = const {};
+
+  /// The mix leaned by each subject's liking, as it was learned.
+  Map<String, double> get _leanedByReading {
+    final Map<String, double> learned = _learned;
+    if (learned.isEmpty) return topicWeights;
     final base = topicWeights.isEmpty
         ? {for (final key in kTopicOrder) key: 1.0}
         : topicWeights;
     return {
       for (final e in base.entries)
-        e.key: (e.value * (1 + (lean[e.key] ?? 0))).clamp(0.05, 3.0),
+        e.key: (e.value * math.exp(learned['topic:${e.key}'] ?? 0)).clamp(
+          0.02,
+          6.0,
+        ),
     };
   }
 
-  /// How much one like, or one throw, moves its subject's weight.
-  static const double kLean = 0.15;
-
-  /// How much a card held, or passed over, moves its subject and its traits
-  /// (ReadingLog.signals): a third of a like's, as a read says less than a
-  /// like does.
-  static const double kReadLean = kLean / 3;
-
   /// How much more a subject of the reader's goal is dealt.
   static const double kGoalLean = 1.5;
-
-  /// How much one like, or one throw, moves each of a card's traits. A card
-  /// carries about eight, so a card sharing everything with a liked one
-  /// comes out at roughly kLean more than the like did for its subject.
-  static const double kTasteLean = 0.08;
 
   /// The reader's lean on every tag value, from what they held and what
   /// they threw down: `genre:space.the_moon` to a signed amount, and the
   /// same for the strand, the era, the hook, the mood and the rest. The
   /// dealer reads it through [leanOf]; nothing here ever leaves the phone.
   Map<String, double> get taste {
-    final Map<String, double> points = _gesturePoints;
-    if (points.isEmpty && genresMore.isEmpty) return const {};
-    return tasteFrom(
-      points,
-      PillBank.byId,
-      also: {
-        // What the weekly suggestion was told yes to.
-        for (final String g in genresMore)
-          'genre:$g': kSuggestLeanKnob.value / 100,
-      },
-    );
+    final Map<String, double> learned = _learned;
+    if (learned.isEmpty && genresMore.isEmpty) return const {};
+    final Map<String, double> out = {
+      for (final e in learned.entries)
+        if (!e.key.startsWith('topic:')) e.key: e.value,
+    };
+    // What the weekly suggestion was told yes to.
+    for (final String g in genresMore) {
+      out['genre:$g'] = (out['genre:$g'] ?? 0) + kSuggestLeanKnob.value / 100;
+    }
+    return out;
   }
 
   /// The reader's level in each subject as the day is dealt at it: measured
@@ -2920,25 +2930,7 @@ class AppState extends ChangeNotifier {
   /// deal them ([tomorrowsDeck]): what the card after the fifth says of
   /// tomorrow (lib/state/sixth_line.dart).
   int get randomTomorrow {
-    final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    final ServedDay? kept = _servedTomorrow;
-    final List<Pill> cards;
-    final Set<String> own;
-    if (kept != null &&
-        !opensOn(tomorrow) &&
-        (plusOn(tomorrow) || kept.own.length < kPillsPerDay)) {
-      cards = kept.cards;
-      own = kept.own;
-    } else {
-      final Deal deal = _deal(
-        tomorrow,
-        exclude: {...seenIds, ...todaysDeck.map((p) => p.id)},
-        reviews: _reviewsDue(tomorrow),
-        own: ownCardsOn(tomorrow),
-      );
-      cards = deal.cards;
-      own = deal.own;
-    }
+    final (:cards, :own) = _dayToCome(dayShift(today, 1));
     return [
       for (final Pill p in cards.take(kPillsPerDay))
         if (!own.contains(p.id) && !p.isAboutAPlace) p,
@@ -2978,27 +2970,60 @@ class AppState extends ChangeNotifier {
     return cap > 0 && readBeyondFiveToday >= cap;
   }
 
-  /// Tomorrow's cards, dealt the way tomorrow will deal them.
+  /// Tomorrow's cards, dealt the way tomorrow will deal them, and in the
+  /// order the morning will show them ([_asOpened]).
   ///
   /// The dealer is deterministic in the date and the reading history, and
   /// once a day is done the history is exactly what tomorrow will see — so
-  /// tonight can say what opens the morning and the morning will agree.
-  List<Pill> get tomorrowsDeck {
-    final tomorrow = DateTime(today.year, today.month, today.day + 1);
-    final ServedDay? kept = _servedTomorrow;
+  /// tonight can say what opens the morning and the morning will agree: the
+  /// first evening's card, the reminder's question and the first card of
+  /// the day are one and the same.
+  List<Pill> get tomorrowsDeck => _dayToCome(dayShift(today, 1)).cards;
+
+  /// A day still to come, as far as tonight can tell: its five in the order
+  /// they will be met, and which of them are the reader's own. Tomorrow is
+  /// the server's when the evening's ask came back; any other is the
+  /// phone's own deal, for a reader who has been away since.
+  ({List<Pill> cards, Set<String> own}) _dayToCome(DateTime day) {
+    final ServedDay? kept = daysBetween(today, day) == 1
+        ? _servedTomorrow
+        : null;
     // Not an Astute+ day for a morning the free plan will deal: the gift's
     // last evening, whose server still had the gift (see _startNewDay).
     if (kept != null &&
-        !dealtHere(tomorrow) &&
-        (plusOn(tomorrow) || kept.own.length < kPillsPerDay)) {
-      return kept.cards;
+        !dealtHere(day) &&
+        (plusOn(day) || kept.own.length < kPillsPerDay)) {
+      final List<Pill> five = _asOpened(day, kept.cards, keep: kept.reviews);
+      return (cards: five, own: _ownAfterLoves(kept.own, kept.cards, five));
     }
-    return _deal(
-      tomorrow,
+    final List<Pill> reviews = _reviewsDue(day);
+    final Deal deal = _deal(
+      day,
       exclude: {...seenIds, ...todaysDeck.map((p) => p.id)},
-      reviews: _reviewsDue(tomorrow),
-      own: ownCardsOn(tomorrow),
-    ).cards;
+      reviews: reviews,
+      own: ownCardsOn(day),
+    );
+    final List<Pill> five = _asOpened(
+      day,
+      deal.cards,
+      keep: {for (final Pill p in reviews) p.id},
+    );
+    return (cards: five, own: _ownAfterLoves(deal.own, deal.cards, five));
+  }
+
+  /// [day]'s five as the reader meets them, from what the dealer or the
+  /// server gave: the subjects they love in it ([_withLoves]), the order of
+  /// a day ([_inRoles]; the first days keep the order they were chosen in),
+  /// and the subject they picked first at its head ([_lovedFirst]). One
+  /// road for today and for every day to come, so what is said tonight of
+  /// tomorrow is what tomorrow opens on.
+  List<Pill> _asOpened(
+    DateTime day,
+    List<Pill> dealt, {
+    Set<String> keep = const {},
+  }) {
+    final List<Pill> five = _withLoves(day, dealt, keep: keep);
+    return _lovedFirst(dealtHere(day) ? five : _inRoles(five));
   }
 
   /// How many of a day's five are of the subjects the reader loves, at
@@ -3013,7 +3038,11 @@ class AppState extends ChangeNotifier {
   /// the card that comes in asks when the one that goes did, so the day
   /// keeps its shape. As it came when nothing is loved, or nothing unread
   /// of those subjects is left.
-  List<Pill> _withLoves(List<Pill> cards, {Set<String> keep = const {}}) {
+  List<Pill> _withLoves(
+    DateTime day,
+    List<Pill> cards, {
+    Set<String> keep = const {},
+  }) {
     if (lovedTopics.isEmpty || cards.length < kPillsPerDay) return cards;
     final Map<String, String> keyOf = {
       for (final e in kTopics.entries) e.value.name: e.key,
@@ -3024,7 +3053,12 @@ class AppState extends ChangeNotifier {
     bool strandOn(String strand) =>
         !strandsOff.contains(strand) &&
         !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
-    final bool early = dayNumberOf(today) < kShowcaseDays;
+    final bool early = dayNumberOf(day) < kShowcaseDays;
+    // A day still to come never takes a card of today's.
+    final Set<String> gone = {
+      ...seenIds,
+      if (dateKey(day) != dateKey(today)) ...todaysDeck.map((p) => p.id),
+    };
     while (out.where(loved).length < want) {
       // The loved subject the day has least of, the first picked first.
       final Map<String, int> held = {for (final String k in lovedTopics) k: 0};
@@ -3039,36 +3073,35 @@ class AppState extends ChangeNotifier {
       );
       if (at < 0) break;
       final Pill going = out[at];
-      final Set<String> taken = {...seenIds, ...out.map((p) => p.id)};
+      final Set<String> taken = {...gone, ...out.map((p) => p.id)};
       Pill? coming;
       for (final String key in order) {
-        final String? name = kTopics[key]?.name;
-        final List<Pill> pool = [
-          for (final Pill p in PillBank.cards)
-            if (p.topic == name &&
-                !taken.contains(p.id) &&
-                dealableOn(p, today) &&
-                !p.isAboutAPlace &&
-                p.challenge is! TakeASide &&
-                (!early || (!p.mature && p.mood != 'dark')) &&
-                (p.strands.isEmpty || p.strands.any(strandOn)) &&
-                p.buildsOn.every(seenIds.contains))
-              p,
-        ];
-        if (pool.isEmpty) continue;
         // One that asks as the card going did, and a drawn one before one
         // of words alone; the same card for the same day, whatever else.
-        int rank(Pill p) =>
-            (p.asksSomething == going.asksSomething ? 2 : 0) +
-            (p.hasPage ? 1 : 0);
-        pool.sort((a, b) {
-          final int byRank = rank(b).compareTo(rank(a));
-          if (byRank != 0) return byRank;
-          return stableHash('${dateKey(today)}:${a.id}')
-              .compareTo(stableHash('${dateKey(today)}:${b.id}'));
-        });
-        coming = pool.first;
-        break;
+        int first = -1;
+        int seed = 0;
+        for (final Pill p in _cardsOf(kTopics[key]?.name)) {
+          if (taken.contains(p.id) ||
+              !dealableOn(p, day) ||
+              p.isAboutAPlace ||
+              p.challenge is TakeASide ||
+              (early && (p.mature || p.mood == 'dark')) ||
+              (p.strands.isNotEmpty && !p.strands.any(strandOn)) ||
+              !p.buildsOn.every(seenIds.contains)) {
+            continue;
+          }
+          final int rank =
+              (p.asksSomething == going.asksSomething ? 2 : 0) +
+              (p.hasPage ? 1 : 0);
+          if (rank < first) continue;
+          final int hash = stableHash('${dateKey(day)}:${p.id}');
+          if (rank > first || hash < seed) {
+            coming = p;
+            first = rank;
+            seed = hash;
+          }
+        }
+        if (coming != null) break;
       }
       if (coming == null) break;
       out[at] = coming;
@@ -3076,21 +3109,42 @@ class AppState extends ChangeNotifier {
     return out;
   }
 
-  /// A first week's day with a card of a subject the reader loves at its
-  /// head, the subject picked first before the second: a reader who has
-  /// just said what they love opens on it, not on whatever the day's
-  /// arrangement happened to lead with. As it came when nothing is loved,
-  /// or no card of the five is.
-  /// The day's own cards once [_withLoves] has been through it: those still
-  /// in the day, and the loved ones that came in.
-  Set<String> _ownAfterLoves(Set<String> own, List<Pill> dealt) {
+  /// The bank's cards of the subject cards name [topic], kept until the bank
+  /// changes: a fortnight of days to come is dealt after every card read.
+  static List<Pill> _cardsOf(String? topic) {
+    if (!identical(_filedBank, PillBank.cards)) {
+      _filedBank = PillBank.cards;
+      _filed = <String, List<Pill>>{};
+      for (final Pill p in PillBank.cards) {
+        (_filed[p.topic] ??= <Pill>[]).add(p);
+      }
+    }
+    return _filed[topic] ?? const [];
+  }
+
+  static List<Pill>? _filedBank;
+  static Map<String, List<Pill>> _filed = const {};
+
+  /// The reader's own cards of a day once [_withLoves] has been through
+  /// what was [dealt]: those still among the day's [five], and the loved
+  /// ones that came in.
+  Set<String> _ownAfterLoves(
+    Set<String> own,
+    List<Pill> dealt,
+    List<Pill> five,
+  ) {
     final Set<String> before = {for (final p in dealt) p.id};
     return {
-      for (final p in todaysDeck)
+      for (final p in five)
         if (own.contains(p.id) || !before.contains(p.id)) p.id,
     };
   }
 
+  /// A day with a card of a subject the reader loves at its head, the
+  /// subject picked first before the second: a reader who has just said
+  /// what they love opens on it, not on whatever the day's arrangement
+  /// happened to lead with. As it came when nothing is loved, or no card of
+  /// the five is.
   List<Pill> _lovedFirst(List<Pill> cards) {
     if (cards.isEmpty || lovedTopics.isEmpty) return cards;
     for (final String key in lovedTopics) {
@@ -3164,6 +3218,10 @@ class AppState extends ChangeNotifier {
       servedTomorrow = day;
       CardPages.instance.warm(day.cards.where((p) => p.hasPage).take(3));
       notifyListeners();
+      // The reminder and the widget were written from the phone's own guess
+      // at tomorrow: they say the card it will open on.
+      unawaited(refreshDailyReminder());
+      unawaited(refreshHomeWidget());
     } finally {
       _askingTomorrow = false;
     }
@@ -3204,30 +3262,22 @@ class AppState extends ChangeNotifier {
       !isPlus && liveStreak > 0 && liveStreak % 7 == 0;
 
   /// The card a morning opens on — for the reminder that quotes it and the
-  /// widget that shows it: the first card of the day that asks, which on
-  /// either plan is the reader's own, dealt the way that morning will deal
-  /// it for a reader who has been away since tonight, which is the reader a
-  /// reminder is for. The calendar's question only when there is no deck
-  /// to open on.
+  /// widget that shows it: the first of that day's five, in the order the
+  /// morning will show them ([_asOpened]) to a reader who has been away
+  /// since tonight, which is the reader a reminder is for. So the evening's
+  /// "tomorrow", the reminder's question and the card the app opens on are
+  /// the same one. The calendar's question only when there is no deck to
+  /// open on.
   ///
   /// Never the card about where the reader lives: a reminder lands on a
   /// lock screen and the widget sits on a home screen, where anyone can
   /// read them, and that card would say where the reader's home is.
   Pill leadOn(DateTime day) {
-    final List<Pill> deck = [
-      for (final Pill p
-          in dateKey(day) == dateKey(today)
-              ? todaysDeck
-              : _deal(
-                  day,
-                  exclude: {...seenIds, ...todaysDeck.map((p) => p.id)},
-                  reviews: _reviewsDue(day),
-                  own: ownCardsOn(day),
-                ).cards)
-        if (!p.isAboutAPlace) p,
-    ];
-    if (deck.isEmpty) return questionOfTheDay(day);
-    return deck.firstWhere((p) => p.asksSomething, orElse: () => deck.first);
+    final List<Pill> deck = dateKey(day) == dateKey(today)
+        ? todaysDeck
+        : _deckAhead(day);
+    return deck.where((p) => !p.isAboutAPlace).firstOrNull ??
+        questionOfTheDay(day);
   }
 
   /// Another card teaching the same principle that the reader has not met,
@@ -3593,10 +3643,10 @@ class AppState extends ChangeNotifier {
   );
 
   /// How much a genre told yes to leans its cards, in hundredths of a taste
-  /// lean (`suggest.leanPct`): 30 is about four likes on the genre.
+  /// lean (`suggest.leanPct`): 100 is about a like on the genre.
   static const RemoteNumber kSuggestLeanKnob = RemoteNumber(
     'suggest.leanPct',
-    fallback: 30,
+    fallback: 100,
     min: 5,
     max: 200,
   );
@@ -3947,6 +3997,63 @@ class AppState extends ChangeNotifier {
   /// Whether the first run asks for the three the reader loves.
   bool get lovesAsked => kLovesFlag.on(_here);
 
+  /// The question after the loves (`firstRun.skips`): the subjects the
+  /// reader would rather not have, or none (Skip). Knowing them lifts the
+  /// first week's cards more than any other answer does
+  /// (functions/tools/taste_sim.mjs, 26 December 2026).
+  static const RemoteFlag kSkipsFlag = RemoteFlag(
+    'firstRun.skips',
+    fallback: false,
+  );
+
+  /// The most subjects the first run lets a reader skip.
+  static const RemoteNumber kSkipsMost = RemoteNumber(
+    'firstRun.skipsMost',
+    fallback: 5,
+    min: 1,
+    max: 10,
+  );
+
+  /// Whether the first run asks what the reader would rather skip.
+  bool get skipsAsked => kSkipsFlag.on(_here);
+
+  /// What was skipped in this first run, with the weight each had: put back
+  /// when the reader returns to the question and answers it again.
+  Map<String, double> _skipped = {};
+
+  /// The subjects skipped in this first run, by key.
+  List<String> get skippedFirst => List.unmodifiable(_skipped.keys);
+
+  /// Takes [keys] out of the reader's mix, as Your mix does, where they can
+  /// be put back any time; a subject loved is never one of them.
+  Future<void> setSkips(List<String> keys, {String by = 'continue'}) async {
+    final Map<String, double> base = {
+      ...topicWeights.isEmpty
+          ? {
+              for (final String k in pickedTopics)
+                if (k != 'thinking') k: 1.0,
+            }
+          : topicWeights,
+      ..._skipped,
+    };
+    final Set<String> out = {
+      for (final String k in keys)
+        if (base.containsKey(k) && !lovedTopics.contains(k)) k,
+    };
+    Analytics.capture('skips set', {
+      'count': out.length,
+      'skipped': out.join(','),
+      'by': by,
+    });
+    if (out.isEmpty && _skipped.isEmpty) return;
+    if (out.length >= base.length) return;
+    _skipped = {for (final String k in out) k: base[k]!};
+    await setTopicMix({
+      for (final e in base.entries)
+        if (!out.contains(e.key)) e.key: e.value,
+    });
+  }
+
   /// The first run's last question (`firstRun.skills`): what the reader
   /// wants to get better at, as many as they like or none (Skip), the same
   /// list the profile has (lib/widgets/skills_sheet.dart). On as built.
@@ -4019,6 +4126,17 @@ class AppState extends ChangeNotifier {
   /// says whether a reader lost was lost on the welcome or on the question.
   Future<void> passedIntro() =>
       FirstSteps.instance.note(FirstStep.introDone, today);
+
+  /// A page of the first run's questions on screen, by the name the server's
+  /// order gives it (OnboardingRemote): counted once on our server, the page
+  /// and never the answer, so that a reader lost is lost on a page we can
+  /// name. Nothing once the first run is over, when a page of it is only
+  /// looked at again.
+  Future<void> sawFirstRunPage(String page) async {
+    final FirstStep? step = FirstStep.ofPage(page);
+    if (step == null || onboarded) return;
+    await FirstSteps.instance.note(step, today);
+  }
 
   /// Which parts of each subject, offered once on the finished day's shelf
   /// (`parts.offer`, lib/widgets/parts_offer.dart), from the
@@ -4392,8 +4510,8 @@ class AppState extends ChangeNotifier {
       own: ownCardsToday,
     );
     final Set<String> dealtReviews = reviews.map((p) => p.id).toSet();
-    todaysDeck = _lovedFirst(_withLoves(deal.cards));
-    ownIdsToday = _ownAfterLoves(deal.own, deal.cards);
+    todaysDeck = _asOpened(today, deal.cards, keep: dealtReviews);
+    ownIdsToday = _ownAfterLoves(deal.own, deal.cards, todaysDeck);
     _playTodayByHand();
     reviewIdsToday = {
       for (final p in todaysDeck)
@@ -4747,12 +4865,12 @@ class AppState extends ChangeNotifier {
   /// The reader's hour, as numbers.
   (int, int) get _notifyClock => _clockOf(notifyTime);
 
-  /// A time of day written "HH:mm", as numbers: 08:30 where it does not
-  /// read.
+  /// A time of day written "HH:mm", as numbers: the morning's
+  /// ([kReminderDefault]) where it does not read.
   static (int, int) _clockOf(String at) {
     final parts = at.split(':');
     final int hour = int.tryParse(parts.first) ?? 8;
-    final int minute = parts.length > 1 ? (int.tryParse(parts[1]) ?? 30) : 30;
+    final int minute = parts.length > 1 ? (int.tryParse(parts[1]) ?? 0) : 0;
     return (hour, minute);
   }
 
@@ -5139,16 +5257,9 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  /// The five a later morning will deal, as far as tonight can tell: the
-  /// phone's own deal for a reader who has been away since, which is how
-  /// [leadOn] reads it. Tomorrow is [tomorrowsDeck], which takes the
-  /// server's when the evening's ask came back.
-  List<Pill> _deckAhead(DateTime day) => _deal(
-    day,
-    exclude: {...seenIds, ...todaysDeck.map((p) => p.id)},
-    reviews: _reviewsDue(day),
-    own: ownCardsOn(day),
-  ).cards;
+  /// The five a later morning will deal, as far as tonight can tell
+  /// ([_dayToCome]).
+  List<Pill> _deckAhead(DateTime day) => _dayToCome(day).cards;
 
   /// The reader as PostHog's profile holds them: the slow-moving facts
   /// worth cutting every chart by. Counts and enums, like every event.
@@ -5444,6 +5555,10 @@ class AppState extends ChangeNotifier {
   }) async {
     final List<String> before = lovedTopics;
     lovedTopics = _keptLoves(keys);
+    // Skipped a moment ago, and now loved: back in the mix.
+    if (lovedTopics.any(_skipped.containsKey)) {
+      await setSkips(_skipped.keys.toList(), by: 'loved');
+    }
     await _prefs.setStringList(_kLoved, lovedTopics);
     await _seedLoves(lovedTopics, before: before);
     // How many, and which: the names decide what the bank writes next, as
@@ -5635,7 +5750,7 @@ class AppState extends ChangeNotifier {
     onboarded = false;
     pickedTopics = kTopicOrder.toSet();
     notificationsOn = true;
-    notifyTime = '08:30';
+    notifyTime = kReminderDefault;
     freezes = 1;
     frozeOn = null;
     frozeDays = 1;
@@ -5651,6 +5766,7 @@ class AppState extends ChangeNotifier {
     sixthSaid = null;
     themeMode = ThemeMode.dark;
     MusicSound.load(_prefs);
+    AiWords.load(_prefs);
     seenIds = {};
     unawaited(_prefs.remove(_kExploreDeal));
     revealedIds = {};

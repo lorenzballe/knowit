@@ -19,7 +19,7 @@
 #why{display:flex;flex-direction:column;gap:.6cqh;flex:none}
 #why .big{font:800 max(2.8cqh,17px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,12px)/1.35 var(--body);margin:0}
-.sun{color:var(--edge)}.ice{color:#2a78a8}
+.sun{color:#714c32}.ice{color:#225a7c}   /* the clocks' brown and blue, deepened to be read as words */
 </style>
 <article class="card" id="card" data-topic="life" data-kind="Pick one · how sure">
   <div class="in">
@@ -48,7 +48,7 @@ let pick = -1;
 const svg = Kit.$('pic');
 // flat inks: card ink, card colour and their mixes; two meaning colours
 const INK = 'var(--k)', BG = 'var(--c)', T1 = 'color-mix(in srgb, var(--k) 8%, var(--c))', T2 = 'color-mix(in srgb, var(--k) 25%, var(--c))', T3 = 'color-mix(in srgb, var(--k) 60%, var(--c))';
-const SUM = ['#a8714a', '#a8714a'], WIN = ['#2a78a8', '#2a78a8'];
+const SUM = ['#a8714a', '#714c32'], WIN = ['#2a78a8', '#225a7c'];   // the clocks' colour, and the same for words
 const S = {L: .45, R: .45, aL: .25, aR: .25, flow: 0, off: 0, revealed: false, t: 0};
 let G = null, slosh = null, prevL = .45;
 
@@ -120,13 +120,13 @@ function layout() {
       for (let a = 0; a < 3; a++) { const t = a * Math.PI / 3; mk('line', {x1: cx - Math.cos(t) * f * .62, y1: iy - Math.sin(t) * f * .62, x2: cx + Math.cos(t) * f * .62, y2: iy + Math.sin(t) * f * .62, stroke: WIN[0], 'stroke-width': 2, 'stroke-linecap': 'round'}, ic); }
     }
     // labels
-    if (!compact) s.perm = txt(svg, cx, by + f * 1.35, 'permanent', {'font-size': f * 1.15, 'font-weight': 600, fill: s.c[0], opacity: S.revealed ? 1 : 0}, 'var(--hand)');
-    s.name = txt(svg, cx, by + f * (compact ? 1.45 : 2.75), nameOf(s, compact), {'font-size': f, 'font-weight': 700, fill: S.revealed && compact ? s.c[0] : INK});
+    if (!compact) s.perm = txt(svg, cx, by + f * 1.35, 'permanent', {'font-size': f * 1.15, 'font-weight': 600, fill: s.c[1], opacity: S.revealed ? 1 : 0}, 'var(--hand)');
+    s.name = txt(svg, cx, by + f * (compact ? 1.45 : 2.75), nameOf(s, compact), {'font-size': f, 'font-weight': 700, fill: S.revealed && compact ? s.c[1] : INK});
   }
   // centre label, between the clocks' tops
   const cy = compact ? Math.max(f * 1.1, ty - f * 2.4) : top - f * .1;
   G.c1 = txt(svg, W / 2, cy, S.revealed ? 'No switch' : 'The switch', {'font-size': f, 'font-weight': 700});
-  G.c2 = txt(svg, W / 2, cy + f * 1.3, S.revealed ? 'tap to pick' : 'twice a year', {'font-size': f, 'font-weight': 500, fill: T3});
+  G.c2 = txt(svg, W / 2, cy + f * 1.3, S.revealed ? 'tap to pick' : 'twice a year', {'font-size': f, 'font-weight': 500, fill: 'color-mix(in srgb, var(--k) 76%, var(--c))'});
   G.fx = mk('g', {}, svg);
   if (S.revealed) tube.remove();
   draw();
@@ -196,7 +196,7 @@ function reveal() {
     for (const k of ['L', 'R']) {
       const s = G.sides[k];
       if (s.perm) gsap.fromTo(s.perm, {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .6, ease: 'back.out(2)', delay: .15});
-      else { s.name.textContent = nameOf(s, true); s.name.setAttribute('fill', s.c[0]); if (!Kit.calm) gsap.from(s.name, {opacity: 0, y: 5, duration: .5, ease: 'back.out(2)'}); }
+      else { s.name.textContent = nameOf(s, true); s.name.setAttribute('fill', s.c[1]); if (!Kit.calm) gsap.from(s.name, {opacity: 0, y: 5, duration: .5, ease: 'back.out(2)'}); }
     }
     G.c1.textContent = 'No switch'; G.c2.textContent = 'tap to pick';
     if (!Kit.calm) gsap.from([G.c1, G.c2], {opacity: 0, y: -6, duration: .5, stagger: .08, ease: 'power3.out'});

@@ -1,0 +1,20 @@
+/* Shared by the six cards: nothing a reader reads under 12px, every target at least 44px,
+   one stage the finger owns, one line that says what to do, a ghost finger, a small Show me. */
+.nav{display:none}
+.card .label{font-size:max(1.6cqh,12px)}
+.card .label svg{width:max(2.5cqh,17px);height:max(2.5cqh,17px)}
+.card .tag{font-size:max(1.3cqh,12px);padding:max(.8cqh,5px) max(2.4cqw,10px)}
+.card .src{font-size:max(1.42cqh,12px)}
+.card .say{font-size:max(2.1cqh,13.5px);line-height:1.38}
+.card .keep{font-size:max(2.05cqh,13.5px);padding:max(1.7cqh,10px) max(5cqw,15px)}
+.card .keep b{font-size:max(1.35cqh,12px);margin-bottom:max(.8cqh,5px)}
+.card .q{font-size:max(3.4cqh,19.5px)}
+.card .in{gap:max(1.7cqh,9px)}
+.kind{font-size:12px}
+.gest{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.ghost{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 7px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.35);pointer-events:none;opacity:0;z-index:6}
+.do{display:flex;align-items:center;gap:3cqw;min-height:44px}
+.do .hint{flex:1;min-width:0;font:700 max(2.1cqh,14px)/1.25 var(--body)}
+.show{flex:none;min-height:44px;min-width:44px;padding:0 4.4cqw;border:0;border-radius:99px;font:800 max(1.8cqh,13px)/1 var(--body);background:transparent;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 50%,transparent);cursor:pointer;white-space:nowrap}
+.show:active{transform:scale(.96)}
+.keep.gone~.foot{display:none}

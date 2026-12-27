@@ -82,6 +82,8 @@ class ThePage(unittest.TestCase):
         self.assertTrue(any("web.label" in p for p in self.problems(web={"kit": 1})))
         self.assertTrue(any("no build could show it" in p for p in self.problems(web=dict(page_card()["web"], kit=pages.KIT_VERSION + 1))))
         self.assertTrue(any("taps or drags" in p for p in self.problems(web=dict(page_card()["web"], touch="all"))))
+        self.assertEqual(self.problems(web=dict(page_card()["web"], ground="#dc2318")), [])
+        self.assertTrue(any("small letters" in p for p in self.problems(web=dict(page_card()["web"], ground="#DC2318"))))
 
     def test_one_card_in_the_kit_s_single_mode_played_through(self):
         self.assertTrue(any("Kit.single()" in p for p in self.problems(page=TEMPLATE.replace("Kit.single();", ""))))
@@ -98,6 +100,18 @@ class ThePage(unittest.TestCase):
         self.assertTrue(any("records nothing" in p for p in self.problems(kind="read", principle="none", difficulty="easy")))
         drags = dict(page_card()["web"], touch="drags")
         self.assertTrue(any("data-drag" in p for p in self.problems(web=drags)))
+
+    def test_a_card_the_app_never_asks_how_sure_does_not_promise_it(self):
+        promise = TEMPLATE.replace("</article>", '<p class="say">Pick one. Then say how sure you are.</p></article>', 1)
+        self.assertNotEqual(promise, TEMPLATE)
+        ungraded = dict(page_card()["web"], graded=False)
+        said = [x for x in self.problems(promise, web=ungraded) if "will not ask" in x]
+        self.assertEqual(len(said), 1)
+        self.assertTrue([x for x in self.problems(promise, sure=0.35) if "will not ask" in x])
+        # Asked every time, or said only when it is coming, it may.
+        self.assertEqual(self.problems(promise), [])
+        behind = TEMPLATE.replace("Kit.single()", "if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.';\nKit.single()", 1)
+        self.assertEqual([x for x in self.problems(behind, web=ungraded) if "will not ask" in x], [])
 
     def test_a_slider_is_the_page_s_to_drag(self):
         slider = TEMPLATE + '<input type="range" min="0" max="10">'

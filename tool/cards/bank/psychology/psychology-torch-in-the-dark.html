@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Torch in the dark: the card is a reading room with the lights off. The reader's finger is the only light, and what it
+     lights is a slice of a chest scan. They look for a nodule, a small round white spot; when the light rests on it the
+     lights come on, and an ape has been standing in the other lung all along, as it stood in a real one.
+     Every fact: Drew, Vo and Wolfe, "The invisible gorilla strikes again: sustained inattentional blindness in expert
+     observers", Psychological Science, 2013 (pmc.ncbi.nlm.nih.gov/articles/PMC3964612): 20 of 24 radiologists failed to
+     report the gorilla; 12 of those 20 had looked straight at it; it was over 48 times the size of the average nodule.
+     The scan is a drawing, not theirs; the ape and the nodule stand to each other as in theirs: 50 mm tall, and 153 mm3,
+     a ball 6.6 mm across. From a page the owner loved, 19 December 2026
+     (docs/cards/prototipi/2026-12-19-amate/torch-in-the-dark.html). -->
+<title>Torch in the dark</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.card .label svg{color:var(--a)}
+.card .tag{background:var(--a);color:#0d0b14}
+.card .tag,.card .keep b{font-size:12px}
+.card .in{gap:max(1.8cqh,9px)}
+#q.front{font-size:max(3.9cqh,20px);line-height:1.14}
+#room{margin-inline:-28px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#room.rest{touch-action:auto;cursor:auto}
+#room canvas,#room svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#room svg{pointer-events:none}
+.do{display:flex;align-items:center;gap:14px;min-height:44px}
+.do .hint{flex:1;font:700 max(2.3cqh,14px)/1.28 var(--body);text-wrap:balance}
+.show{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;font:800 max(2.1cqh,13px)/1 var(--body);background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);cursor:pointer}
+.show:active{transform:scale(.96)}
+.card .say{line-height:1.4;text-wrap:pretty}
+.card .say b{color:var(--a);white-space:nowrap}
+.card .keep{background:#ffffff14}
+.card .keep b{opacity:max(.92,var(--small,0))}
+.card .react{gap:6px}.card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap}
+.card .react.two .rb{flex:0 1 auto;padding:9px 11px}.card .react.two .rb[data-r=changed]{order:1}
+.card .react .rb.on{background:var(--k);color:var(--c)}
+@media (max-height:500px){.wide{display:none}.card .say .wide+b{color:inherit}.card .do{margin-bottom:-9px}.card .keep{padding:9px 14px;line-height:1.32}.card .keep b{margin-bottom:5px}.card .say{line-height:1.36}}
+</style>
+<article class="card" id="card" data-topic="psychology" data-kind="Torch in the dark" style="--c:#0d0b14;--k:#ffffff;--edge:#5a2ea6;--a:#b48cff">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">TORCH</span></div>
+    <h2 class="q front" id="q">You read lung scans. Find the nodule: one small, round white spot.</h2>
+    <div class="stagebox" id="room" data-drag role="img" aria-label="A scan of a chest in the dark, lit only where your finger is. Somewhere in the lungs there is one small, round white spot."><canvas id="cv"></canvas><svg id="marks" aria-hidden="true"></svg></div>
+    <div class="do" id="do"><span class="hint" id="hint">Drag to light the scan. Rest your light on the nodule.</span><button class="show" id="show">Show me</button></div>
+    <p class="say gone" id="say"></p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>You see what you search for. Even experts, in their own field, miss the rest.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Drew, Võ &amp; Wolfe, 2013</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  // The scan, in units of half the chest's width, the breastbone up: a slice through the chest seen from the feet, as
+  // radiologists see it, so the heart leans to the right of the picture. Greys as on a scan: air black, bone white.
+  const HALF = .765, NOD = [-.565, .27], APE = {x: .285, y: -.55, h: .55}, NOD_R = APE.h / 50 * 6.64 / 2;   // the paper's sizes: 50 mm, 153 mm3
+  const curve = p => { const n = p.length, r = v => v.toFixed(4); let d = 'M' + p[0].map(r); for (let i = 0; i < n; i++) { const [a, b, c, e] = [p[(i + n - 1) % n], p[i], p[(i + 1) % n], p[(i + 2) % n]]; d += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, ...c].map(r); } return d + 'Z'; };
+  const smooth = p => new Path2D(curve(p));
+  const both = p => p.concat(p.slice(1, -1).reverse().map(([x, y]) => [-x, y])), sized = (p, a, b) => p.map(([x, y]) => [x * a, y * b]);
+  const BODY = both([[0, -.722], [.27, -.735], [.55, -.69], [.79, -.54], [.945, -.27], [1, .05], [.95, .36], [.78, .60], [.51, .735], [.23, .765], [.08, .752], [0, .742]]);
+  const OUTLINE = smooth(BODY), torch = document.createElement('canvas').getContext('2d');
+  const LUNG_R = [[-.105, -.50], [-.27, -.575], [-.52, -.54], [-.715, -.37], [-.80, -.04], [-.755, .28], [-.59, .49], [-.36, .555], [-.215, .47], [-.185, .30], [-.225, .12], [-.18, -.08], [-.12, -.30]];
+  const LUNG_L = [[.105, -.50], [.27, -.575], [.52, -.54], [.715, -.37], [.80, -.04], [.755, .28], [.59, .49], [.37, .555], [.235, .475], [.255, .36], [.40, .23], [.435, .08], [.33, -.08], [.19, -.20], [.12, -.34]];
+  const oval = (g, x, y, a, b, c, r = 0) => { g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fillStyle = c; g.fill(); };
+  const line = (g, w, c, ...p) => { g.lineCap = g.lineJoin = 'round'; g.lineWidth = w; g.strokeStyle = c; g.beginPath(); p.forEach((q, i) => i ? q.length > 2 ? g.quadraticCurveTo(...q) : g.lineTo(...q) : g.moveTo(...q)); g.stroke(); };
+  // Bone, and its marrow a little darker: shoulder blades, ribs, breastbone; then the spine.
+  function ribs(g, c, m) {
+    for (const s of [-1, 1]) line(g, .03, c, [s * .50, .652], [s * .73, .615, s * .835, .415]);
+    const ring = sized(BODY, .882, .858), n = ring.length, at = t => { const i = Math.floor(t * n) % n, f = t * n - Math.floor(t * n), [a, b, c, d] = [-1, 0, 1, 2].map(k => ring[(i + k + n) % n]); return [0, 1].map(k => b[k] + (c[k] - a[k]) * f / 2 + (a[k] - 2.5 * b[k] + 2 * c[k] - d[k] / 2) * f * f + (-a[k] / 2 + 1.5 * b[k] - 1.5 * c[k] + d[k] / 2) * f * f * f); };
+    for (const [a, b] of [[.062, .098], [.14, .178], [.213, .248], [.285, .318], [.35, .388]]) for (const k of [0, 1]) { const p = []; for (let i = 0; i <= 14; i++) { const t = a + (b - a) * i / 14; p.push(at(k ? 1 - t : t)); } line(g, .056, c, ...p); if (m) line(g, .023, m, ...p); }
+    oval(g, 0, -.585, .125, .042, c); if (m) oval(g, 0, -.585, .098, .021, m);
+  }
+  function spine(g, c, m, hole) {
+    for (const s of [-1, 1]) line(g, .06, c, [s * .055, .605], [s * .17, .60, s * .245, .635]); line(g, .05, c, [0, .63], [0, .695]);
+    oval(g, 0, .602, .078, .066, c); if (hole) oval(g, 0, .60, .046, .042, hole); oval(g, 0, .475, .128, .098, c); if (m) oval(g, 0, .472, .102, .073, m);
+  }
+  const APE_LINE = [[.385, 0], [.432, .028], [.458, .085], [.47, .148], [.535, .163], [.615, .19], [.684, .26], [.722, .37], [.738, .49], [.738, .61], [.722, .72], [.732, .79], [.724, .86], [.674, .888], [.624, .862], [.616, .79], [.624, .71], [.62, .60], [.602, .50], [.582, .435], [.582, .52], [.59, .61], [.578, .69], [.606, .765], [.612, .84], [.58, .912], [.622, .95], [.62, .99], [.555, 1], [.462, .998], [.44, .97], [.452, .915], [.462, .86], [.392, .80], [.322, .86], [.332, .915], [.344, .97], [.322, .998], [.229, 1], [.164, .99], [.162, .95], [.204, .912], [.172, .84], [.178, .765], [.206, .69], [.194, .61], [.2, .52], [.198, .44], [.145, .442], [.072, .432], [.018, .388], [0, .315], [.008, .235], [.03, .162], [.012, .112], [.013, .055], [.045, .014], [.1, .004], [.146, .028], [.16, .08], [.143, .132], [.13, .17], [.128, .23], [.146, .272], [.196, .222], [.245, .177], [.3, .148], [.312, .085], [.338, .028]];
+  const APE_D = curve(APE_LINE), APE_PATH = new Path2D(APE_D);
+  function ape(g, c) { g.save(); g.translate(APE.x, APE.y); g.scale(APE.h, APE.h); g.fillStyle = c; g.fill(APE_PATH); g.restore(); }
+  function scan(g) {
+    const fill = (p, c) => { g.fillStyle = c; g.fill(p); };
+    fill(smooth(BODY), '#8c8c8c'); fill(smooth(sized(BODY, .982, .976)), '#2b2b2b'); fill(smooth(sized(BODY, .93, .905)), '#595959');
+    ribs(g, '#dedede', '#adadad');
+    fill(smooth(LUNG_R), '#0b0b0b'); fill(smooth(LUNG_L), '#0b0b0b');
+    // What lies between the lungs: the heart, the great vessels, the windpipe's two branches, the aorta by the spine.
+    oval(g, .105, .075, .30, .205, '#777777', .5); oval(g, .0, .0, .17, .15, '#777777'); oval(g, .205, .135, .125, .085, '#8b8b8b', .55); oval(g, -.01, .02, .10, .115, '#8b8b8b', .2);
+    oval(g, -.035, -.235, .088, .083, '#949494'); oval(g, .085, -.27, .072, .062, '#8a8a8a', -.5); oval(g, -.145, -.165, .045, .05, '#949494');
+    for (const s of [-1, 1]) { oval(g, s * .07 - .01, .285, .042, .034, '#a0a0a0', s * .5); oval(g, s * .07 - .01, .285, .028, .021, '#0b0b0b', s * .5); }
+    oval(g, .15, .42, .068, .068, '#949494');
+    spine(g, '#dedede', '#b9b9b9', '#474747');
+    // The ape, as faint as air allows, under the vessels.
+    ape(g, '#3d3d3d');
+    // Vessels: trees that leave the heart and thin out, and the ones the slice cuts across, seen as dots.
+    g.save(); const lungs = smooth(LUNG_R); lungs.addPath(smooth(LUNG_L)); g.clip(lungs);
+    let seed = 5; const r = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const grow = (x, y, a, len, w, n) => {
+      const b = a + (r() - .5) * .7, ex = x + Math.cos(b) * len, ey = y + Math.sin(b) * len, mx = x + Math.cos(a) * len * .55, my = y + Math.sin(a) * len * .55;
+      if (Math.hypot(ex - NOD[0], ey - NOD[1]) < .15) return;
+      line(g, w, n > 2 ? '#8e8e8e' : n ? '#7c7c7c' : '#686868', [x, y], [mx, my, ex, ey]);
+      if (n) for (const s of [-1, 1]) if (n > 2 || r() < .86) grow(ex, ey, b + s * (.22 + r() * .42), len * (.62 + r() * .3), w * (.5 + r() * .18), n - 1);
+    };
+    for (const [x, y, as] of [[-.15, -.02, [2.5, 3.0, 3.6, 4.2]], [-.17, .24, [2.05, 2.65, 3.25]], [.38, .10, [-.45, .1, .6]], [.15, -.20, [-1.2, -.62]], [.215, .37, [.2, .85]]]) for (const a of as) grow(x, y, a, .17 + r() * .06, .027, 4);
+    for (let i = 0; i < 120; i++) { const x = (r() * 2 - 1) * .78, y = (r() * 2 - 1) * .56, q = r(), s = .004 + q * q * .011; if (Math.hypot(x - NOD[0], y - NOD[1]) < .13) continue; oval(g, x, y, s, s, q > .7 ? '#9c9c9c' : '#767676'); }
+    g.restore();
+    oval(g, ...NOD, NOD_R, NOD_R, '#efefef');
+  }
+  const $ = Kit.$, mk = Kit.mk, LILAC = '#b48cff', WHITE = '#ffffff', mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const room = $('room'), cv = $('cv'), svg = $('marks');
+  // The light rests, and the ghost goes, where neither the nodule nor the ape is lit.
+  const REST = [-.33, -.27], WAY = [[-.05, -.42], [-.36, -.40], [-.50, -.17], [-.20, -.02], [-.12, -.28], REST];
+  let state = 'search', light = null, near = 9, G = null, G0 = null, lit = null, dim = null, made = 0, ghostTl = null, hold = null, tries = 0;
+  // Everything that moves, read at every paint: the torch's own glow, the ring closing on the nodule, the lights, and what is marked at the end.
+  const A = {on: 1, lock: 0, lights: 0, room: 0, ape: 0, words: 0}, ghost = {o: 0, x: 0, y: 0};
+
+  // The view: the middle of the chest and half its width. In a low box, once the lights are on, it comes closer: the lungs, from the ape's fist to the nodule.
+  function geo() {
+    const {W, H, x} = Kit.fitCanvas(cv); Kit.fitSvg(svg);
+    const whole = Math.min(W * .472, (H / 2 - 5) / HALF), g = {W, H, x, f: clamp(W * .036, 12.5, 14), rx: whole, cx: W / 2, cy: H / 2};
+    if (state === 'end') {
+      const close = whole < W * .32, rx = close ? Math.min(W * .472, (H - 22) / .93) : whole, cy = close ? 13 + .575 * rx : H / 2, t = A.room, top = t < 1 ? room.getBoundingClientRect().top : 0;
+      g.rx = mix(G0.rx, rx, t); g.cy = mix(G0.y - top, cy, t); g.close = close;
+    }
+    return Object.assign(g, {R: Math.max(50, g.rx * .37)});
+  }
+  const at = ([x, y]) => [G.cx + x * G.rx, G.cy + y * G.rx];
+  // The scan and its bones, drawn once at the largest size they are shown.
+  function make() {
+    const d = devicePixelRatio || 1, w = Math.round(G.W * .944 * d * 1.03); if (made === w) return; made = w;
+    const sheet = () => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w; c.height = Math.round(w * (HALF + .015)); g.translate(w / 2, c.height / 2); g.scale(w / 2.06, w / 2.06); return [c, g]; };
+    let g; [lit, g] = sheet(); scan(g);
+    [dim, g] = sheet(); ribs(g, LILAC); spine(g, LILAC); g.globalAlpha = 1;
+  }
+  const put = (c, im) => { const w = G.rx * 2.06, h = w * im.height / im.width; c.drawImage(im, G.cx - w / 2, G.cy - h / 2, w, h); };
+
+  function paint() {
+    G = geo(); make(); if (!light) light = at(REST).map((v, i) => v / (i ? G.H : G.W));
+    const {x: c, W, H, rx, cx, cy, R} = G, dark = 1 - A.lights; c.clearRect(0, 0, W, H);
+    if (dark > 0) {
+      // The room in the dark: the outline of a body and its bones, just enough to know where you are.
+      c.globalAlpha = .17 * dark; put(c, dim); c.globalAlpha = dark;
+      c.save(); c.translate(cx, cy); c.scale(rx, rx); c.lineWidth = 2.4 / rx; c.strokeStyle = LILAC + '94'; c.stroke(OUTLINE); c.restore();
+      // The torch: what lies under it, fading at its edge.
+      const [lx, ly] = [light[0] * W, light[1] * H], d = devicePixelRatio || 1, S = Math.ceil(2 * R * d), b = torch.canvas;
+      if (A.on > 0) {
+        if (b.width !== S) b.width = b.height = S; torch.globalCompositeOperation = 'source-over'; torch.setTransform(1, 0, 0, 1, 0, 0); torch.clearRect(0, 0, S, S);
+        torch.setTransform(d, 0, 0, d, d * (R - lx), d * (R - ly)); put(torch, lit);
+        torch.globalCompositeOperation = 'destination-in'; const e = torch.createRadialGradient(lx, ly, R * .62, lx, ly, R); e.addColorStop(0, '#000'); e.addColorStop(1, '#0000'); torch.fillStyle = e; torch.fillRect(lx - R, ly - R, 2 * R, 2 * R);
+        c.globalAlpha = dark * A.on; c.drawImage(b, lx - R, ly - R, 2 * R, 2 * R);
+        c.beginPath(); c.arc(lx, ly, R - 1, 0, 7); c.lineWidth = 1.5; c.strokeStyle = '#ffffff40'; c.stroke();
+      }
+    }
+    if (A.lights > 0) { c.globalAlpha = A.lights; put(c, lit); }
+    // Where the box cuts the body, it goes off into the dark.
+    if (state === 'end' && cy - HALF * rx < 0) { c.globalAlpha = 1; c.globalCompositeOperation = 'destination-in'; const e = c.createLinearGradient(0, 0, 0, H), k = 16 / H; e.addColorStop(0, '#0000'); e.addColorStop(k, '#000'); e.addColorStop(1 - k, '#000'); e.addColorStop(1, '#0000'); c.fillStyle = e; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+    c.globalAlpha = 1; marks();
+  }
+  function text(x, y, s, o) {
+    const t = mk('text', {x, y, fill: WHITE, 'font-size': G.f, 'font-family': 'Figtree', 'font-weight': 800, 'text-anchor': 'middle', opacity: o}, svg);
+    t.setAttribute('style', 'paint-order:stroke;stroke:#0b0b0b;stroke-width:4.5px;stroke-linejoin:round'); t.textContent = s;
+  }
+  // Over the scan: the ring on the nodule; the ape in the card's own colour; what each of them is.
+  function marks() {
+    svg.innerHTML = ''; const {W, H, rx, f} = G, [nx, ny] = at(NOD), r = NOD_R * rx + 6;
+    if (A.ape > 0) mk('path', {d: APE_D, transform: `translate(${at([APE.x, APE.y])}) scale(${APE.h * rx})`, fill: '#5d5d5d', stroke: LILAC, 'stroke-width': .085 * A.ape, 'stroke-linejoin': 'round', style: 'paint-order:stroke', opacity: Math.min(1, A.ape * 2)}, svg);
+    if (A.lock > 0) mk('circle', {cx: nx, cy: ny, r, fill: 'none', stroke: WHITE, 'stroke-width': 2.4, 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': `${100 * A.lock} 200`, transform: `rotate(-90 ${nx} ${ny})`}, svg);
+    if (A.words > 0) {
+      const w = f * 6.7, ax = at([APE.x + APE.h * .37, 0])[0], ay = at([0, APE.y + APE.h])[1];
+      text(clamp(ax, w / 2 + 6, W - w / 2 - 6), ay + f * 1.35, '48× the nodule', A.words); text(nx, ny - r - f * .55, 'the nodule', A.words);
+    }
+    // The ghost finger is never white: a white spot is what they are looking for.
+    if (ghost.o > 0) { mk('circle', {cx: ghost.x, cy: ghost.y, r: 27, fill: LILAC, 'fill-opacity': .3 * ghost.o}, svg); mk('circle', {cx: ghost.x, cy: ghost.y, r: 20, fill: LILAC, 'fill-opacity': .95 * ghost.o}, svg); }
+  }
+
+  // The light goes to x, y. How near it ever came to the ape is remembered.
+  function shine(x, y) {
+    light = [clamp(x, 0, G.W) / G.W, clamp(y, 0, G.H) / G.H]; const [ax, ay] = at([APE.x + APE.h * .37, APE.y + APE.h * .5]);
+    near = Math.min(near, Math.hypot(light[0] * G.W - ax, light[1] * G.H - ay) / G.R); rest();
+  }
+  const off = (x, y) => { const [nx, ny] = at(NOD); return Math.hypot(x - nx, y - ny); };
+  // Passing over the nodule is not finding it: the light has to rest there while a ring closes round it.
+  function rest() {
+    const on = off(light[0] * G.W, light[1] * G.H) < G.R * .62;
+    if (on && !hold) hold = gsap.to(A, {lock: 1, duration: .7, ease: 'none', overwrite: true, onUpdate: paint, onComplete: () => found()});
+    else if (!on && hold) { hold.kill(); hold = null; gsap.to(A, {lock: 0, duration: .2, overwrite: true, onUpdate: () => state === 'search' && paint()}); }
+  }
+
+  // The finger. On a touch screen the light stands a little above it, so that the finger never hides what it lights.
+  let down = null, held = false;
+  const lift = e => e.pointerType === 'touch' ? Math.min(46, G.R * .8) : 0;
+  const go = e => { const r = room.getBoundingClientRect(); shine(e.clientX - r.left, e.clientY - r.top - lift(e)); };
+  room.addEventListener('pointerdown', e => {
+    if (state !== 'search' || !G) return; e.preventDefault(); stopGhost(); held = true; down = {x: e.clientX, y: e.clientY, far: 0}; try { room.setPointerCapture(e.pointerId); } catch (_) {}
+    if (!tries++) gsap.delayedCall(24, () => { if (state === 'search') $('hint').textContent = 'Try the left side, low in the lung.'; });
+    go(e); paint();
+  });
+  room.addEventListener('pointermove', e => {
+    if (state !== 'search' || !down && e.pointerType !== 'mouse') return; if (down) { e.preventDefault(); down.far = Math.max(down.far, Math.hypot(e.clientX - down.x, e.clientY - down.y)); }
+    stopGhost(); go(e); paint();
+  });
+  room.addEventListener('pointerup', e => {
+    if (!down || state !== 'search') return; const r = room.getBoundingClientRect(), tap = down.far < 8; down = null;
+    // Lifted with the light on the nodule, or tapped on the nodule itself: found.
+    if (off(light[0] * G.W, light[1] * G.H) < G.R * .5 || tap && off(e.clientX - r.left, e.clientY - r.top) < 26) found();
+  });
+  room.addEventListener('pointercancel', () => { down = null; });
+  // Letting go is not a tap for the app, which would turn the card over: not even when the lights came on under the finger.
+  room.addEventListener('click', e => { if (held || state !== 'end') e.preventDefault(); held = false; });
+  room.addEventListener('touchmove', e => { if (state === 'search' && e.cancelable) e.preventDefault(); }, {passive: false});
+  $('show').onclick = () => { if (state === 'search') found(true); };
+
+  function found(shown) {
+    if (state !== 'search') return; stopGhost(); state = 'found'; hold = null; Kit.haptic('medium');
+    room.classList.add('rest'); room.setAttribute('data-drag', 'off');
+    if (Kit.calm) { Object.assign(A, {lock: 1, lights: 1}); return finish(shown); }
+    gsap.killTweensOf(A); const from = light.slice(), to = at(NOD).map((v, i) => v / (i ? G.H : G.W)), p = {t: 0};
+    // The light settles on the nodule, the ring closes; then the lights come on, and for a moment nothing is said.
+    gsap.timeline({onUpdate: paint, onComplete: () => finish(shown)})
+      .to(p, {t: 1, duration: shown ? .9 : .3, ease: 'power2.inOut', onUpdate: () => { light = from.map((v, i) => mix(v, to[i], p.t)); }})
+      .to(A, {lock: 1, duration: .25, ease: 'none'}, shown ? .75 : 0).to(A, {lights: 1, duration: .8, ease: 'power1.inOut'}, '+=.15').to({}, {duration: .55});
+  }
+  function finish(shown) {
+    const how = !tries ? '' : near < .85 ? 'Your light passed over it.' : near < 1.5 ? 'Your light only brushed it.' : 'Your light never got there.';
+    G0 = {rx: G.rx, y: room.getBoundingClientRect().top + G.cy}; state = 'end';
+    Kit.answer({choice: shown ? 'Show me' : near < .85 ? 'Lit the gorilla' : 'Missed the gorilla', correct: null});
+    room.setAttribute('aria-label', 'The whole scan, lit: a chest seen in a slice, the nodule ringed in the lung on the left, and in the lung on the right a gorilla with one arm raised, 48 times the size of the nodule.');
+    Kit.hide('do'); $('tag').textContent = shown ? 'LIGHTS ON' : 'FOUND IT'; $('q').textContent = 'Did you see the gorilla?'; $('q').classList.remove('front');
+    $('say').innerHTML = (how ? `<b>${how}</b> ` : '') + '<span class="wide">In the real test, </span><b>20 of 24</b> radiologists missed it. Most looked right at it.';
+    Kit.show('say'); Kit.show('keep');
+    const row = $('react'); Kit.react(row); if (row.lastElementChild.offsetTop > row.firstElementChild.offsetTop) row.classList.add('two');
+    if (Kit.calm) { Object.assign(A, {room: 1, ape: 1, words: 1}); return paint(); }
+    gsap.from('#react', {opacity: 0, y: 10, duration: .5, delay: .25, ease: 'power2.out'}); paint();
+    gsap.timeline({onUpdate: paint}).to(A, {room: 1, duration: .7, ease: 'power3.inOut'}).to(A, {ape: 1, duration: .5, ease: 'back.out(1.8)'}, .55).to(A, {words: 1, duration: .3}, .95).call(() => Kit.haptic('light'), null, .6);
+  }
+
+  // A ghost finger takes the light across the upper lung, once or twice.
+  function showHow() {
+    if (state !== 'search' || Kit.calm) return; const p = {t: 0}, lay = () => { const n = WAY.length - 1, i = Math.min(n - 1, Math.floor(p.t * n)), f = p.t * n - i, [x, y] = at([0, 1].map(k => mix(WAY[i][k], WAY[i + 1][k], f))); light = [x / G.W, y / G.H]; ghost.x = x; ghost.y = y + Math.min(46, G.R * .8); paint(); };
+    ghostTl = gsap.timeline({delay: .5, repeat: 1, repeatDelay: 1}).fromTo(p, {t: 0}, {t: 1, duration: 2.8, ease: 'sine.inOut', onUpdate: lay}).to(ghost, {o: 1, duration: .3}, 0).to(ghost, {o: 0, duration: .3, onUpdate: paint}, 2.75);
+  }
+  function stopGhost() { if (ghostTl) { ghostTl.kill(); ghostTl = null; } ghost.o = 0; }
+
+  Kit.onShow.card = paint;
+  Kit.onEnter.card = showHow;
+  Kit.play.card = async () => {
+    stopGhost();
+    // A picture of the card for a shelf says nothing of anyone's search.
+    if (Kit.env.preview) { light = null; paint(); found(true); }
+    else { tries = 1; for (const p of [[.40, -.25], [-.1, .1], NOD]) { shine(...at(p)); paint(); await new Promise(r => setTimeout(r, Kit.calm ? 0 : 120)); } found(); }
+    await new Promise(r => setTimeout(r, Kit.calm ? 60 : 4200));
+  };
+})();
+Kit.single();
+</script>
+</html>

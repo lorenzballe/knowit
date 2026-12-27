@@ -80,7 +80,7 @@ function draw() {
       t('Ethyl', mid - gap, INK, 800, 1, before); t('alcohol', mid + gap, INK, 800, 1, before);
       t('Ethyl', mid - gap, INK, 800, 1, after); t('alcohol', mid + gap, INK, 800, 1, after);
     }
-    const cap = Kit.mk('text', {x: cx, y: yE + capSpace * 0.55, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: i === 0 ? RED : 'var(--k)', 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': cs, opacity: S.done ? 1 : 0}, svg);
+    const cap = Kit.mk('text', {x: cx, y: yE + capSpace * 0.55, 'text-anchor': 'middle', 'dominant-baseline': 'middle', fill: i === 0 ? 'color-mix(in srgb,#c4232b 74%,var(--k))' : 'var(--k)', 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': cs, opacity: S.done ? 1 : 0}, svg);
     cap.textContent = i === 0 ? 'toxic lead' : 'no lead';
     if (S.pick === i) ring.setAttribute('stroke-width', Math.max(4, bw * 0.05));
     G[i] = {inner, ring, before, after, cap, bw};
@@ -113,7 +113,7 @@ Kit.$('pic').addEventListener('click', e => {
   S.pick = +b.dataset.i; Kit.haptic('selection');
   G[S.pick].ring.setAttribute('stroke-width', Math.max(4, G[S.pick].bw * 0.05));
   if (!Kit.calm) gsap.fromTo(G[S.pick].inner, {y: 0}, {y: -10, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out'});
-  Kit.$('say').textContent = 'Now say how sure you are.';
+  if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.';
   sure.on();
 });
 

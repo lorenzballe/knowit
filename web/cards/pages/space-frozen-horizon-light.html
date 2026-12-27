@@ -112,7 +112,7 @@
     try { if (label.getComputedTextLength() > Math.PI * ar * .8 || rh < fs * 2.6 || revealed) label.setAttribute('display', 'none'); } catch (e) {}
 
     // The count: what's in, and what anyone has ever seen cross.
-    cnt = [0, 1, 2].slice(0, lines).map(i => txt(G.ui, 1, fs * 1.05 + i * fs * 1.32, '', {'font-size': fs * 1.05, fill: i ? AMBER : INK}));
+    cnt = [0, 1, 2].slice(0, lines).map(i => txt(G.ui, 1, fs * 1.05 + i * fs * 1.32, '', {'font-size': fs * 1.05, fill: i ? '#fff0d8' : INK}));
     count();
 
     // The things still waiting, near the edges of the picture.

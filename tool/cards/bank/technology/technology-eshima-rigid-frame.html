@@ -122,7 +122,7 @@ function vehicle(p, t, e, rise, len, body, truck) {
 }
 
 function pill(p, x, y, label) {
-  const g = mk('g', {}, p), t = txt(g, 0, 0, label, {'font-size': G.fs * .82, 'font-weight': 800, 'letter-spacing': '.1em', fill: card()});
+  const g = mk('g', {}, p), t = txt(g, 0, 0, label, {'font-size': Math.max(12, G.fs * .82), 'font-weight': 800, 'letter-spacing': '.1em', fill: card()});
   const w = t.getComputedTextLength() + G.fs * 1.3;
   mk('rect', {x, y, width: w, height: G.ph, rx: G.ph / 2, fill: INK}, g).after(t);
   t.setAttribute('x', x + G.fs * .65); t.setAttribute('y', y + G.ph / 2 + G.fs * .3);
@@ -186,7 +186,7 @@ function draw() {
     mk('line', {x1: xm, x2: xm, y1: wl - 1, y2: yt + 2, stroke: INK, 'stroke-width': 1.6, 'stroke-dasharray': '3 3', opacity: S.rise});
     const g = mk('g', {opacity: S.rise});
     const m = txt(g, 0, ly, '45 m', {'font-size': size, 'font-weight': 800, 'font-family': 'Fraunces, serif'});
-    const note = sub ? txt(g, 0, two ? ly + drop : ly, `height drawn ×${Math.round(e)}`, {'font-size': fs * .9}) : null;
+    const note = sub ? txt(g, 0, two ? ly + drop : ly, `height drawn ×${Math.round(e)}`, {'font-size': Math.max(12, fs * .9)}) : null;
     const wm = m.getComputedTextLength(), wn = note ? note.getComputedTextLength() : 0;
     if (two) { m.setAttribute('x', xm - wm / 2); note.setAttribute('x', xm - wn / 2); }
     else { const gap = note ? fs * .5 : 0, x0 = Math.max(2, Math.min(W - wm - wn - gap - 2, xm - (wm + wn + gap) / 2)); m.setAttribute('x', x0); if (note) note.setAttribute('x', x0 + wm + gap); }

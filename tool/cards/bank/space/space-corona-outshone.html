@@ -10,6 +10,8 @@
 #sky.drag{cursor:grabbing}
 #why{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:.8cqh}
 #why p{margin:0}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Drag · watch">
   <div class="in">
@@ -185,8 +187,8 @@ function draw() {
     x.strokeStyle = `rgba(255,255,255,${.85 * (1 - st.rip)})`; x.lineWidth = Math.max(1.5, Rs * .035);
     x.beginPath(); x.arc(mx, my, Rm * (1.04 + .4 * st.rip), 0, TAU); x.stroke();
   }
-  x.font = `600 ${fs * .9}px ${G.body}`; x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillStyle = `rgba(255,255,255,${.65 - .3 * vis})`; x.fillText('Moon', mx, my);
+  x.font = `600 ${Math.max(12, fs * .9)}px ${G.body}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = `rgba(255,255,255,${.86 - .22 * vis})`; x.fillText('Moon', mx, my);
   const b = f > 0 ? (1 - sstep(.004, .07, f)) * sstep(0, .0006, f) : 0;
   if (b > .01) {                                // the last bead of bright disc still blinds
     const bx = cx + ux * Rs, by = cy + uy * Rs, rb = Rs * (.3 + .9 * b);
@@ -205,7 +207,7 @@ function draw() {
   }
   const ra = .9 * (1 - st.lab);
   if (ra > .01) {                               // how much of the bright disc is covered
-    x.font = `600 ${fs * .8}px ${G.mono}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    x.font = `600 ${Math.max(12, fs * .8)}px ${G.mono}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
     x.fillStyle = `rgba(255,255,255,${ra})`;
     x.fillText(`${f <= 0 ? 100 : Math.floor((1 - f) * 100)}% covered`, W - pad, h - pad);
   }
@@ -279,7 +281,7 @@ function finish() {
   gsap.delayedCall(.95, () => showEnd(true));
 }
 function showEnd(anim) {
-  Kit.hide('say'); Kit.show('keep'); Kit.show('why');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('keep'); Kit.show('why');
   const room = whyRoom();
   if (!anim) { st.res = room; whyIn = true; draw(); return; }
   gsap.to(st, {res: room, duration: .8, ease: 'power3.inOut', onUpdate: req, onComplete: () => { whyIn = true; st.res = whyRoom(); req(); }});

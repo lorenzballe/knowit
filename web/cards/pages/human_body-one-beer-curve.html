@@ -29,6 +29,7 @@
 .stagebox svg{flex:1;min-width:0;width:100%;height:100%;display:block}
 #pic{touch-action:none;cursor:ns-resize}
 .face .say{padding-right:max(30cqw,124px)}
+.front #sure+.say{margin-top:6px}
 .front .say{margin-bottom:max(6cqh,52px)}
 .front .q{margin-bottom:1.4cqh}
 .front .stagebox{margin-bottom:1.8cqh}
@@ -156,7 +157,7 @@ const Turn = {
       const v = i / 10, y = Y(v), e = edge(y) - k * .5, len = i % 2 ? tw * .07 : tw * .13;
       Kit.mk('path', {d: `M${f1(e - len)},${f1(y)} H${f1(e)}`, stroke: INK, 'stroke-width': f1(Math.max(1.4, k * .7)), 'stroke-linecap': 'round'}, scene);
       // haloed in what lies behind it, so the level's line never cuts through a number
-      if (i % 2 === 0) Kit.mk('text', {x: f1(e - len - 4), y: f1(y + fs * .3), 'text-anchor': 'end', 'font-size': f1(Math.max(10, fs * .82)), 'font-weight': 800, 'font-family': FONT, fill: INK, stroke: S.g != null && v < S.g ? BEER[0] : CLEAR, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}, scene).textContent = v.toFixed(1);
+      if (i % 2 === 0) Kit.mk('text', {x: f1(e - len - 4), y: f1(y + fs * .3), 'text-anchor': 'end', 'font-size': f1(Math.max(12, fs * .9)), 'font-weight': 800, 'font-family': FONT, fill: INK, stroke: S.g != null && v < S.g ? BEER[0] : CLEAR, 'stroke-width': 3.5, 'stroke-linejoin': 'round', 'paint-order': 'stroke'}, scene).textContent = v.toFixed(1);
     }
     Kit.mk('path', Object.assign({d: torso, fill: 'none'}, at), scene);
     // the head: clear as the rest, a cap of hair, eyes, a smile, warm cheeks
@@ -225,13 +226,13 @@ const Turn = {
     ticks.forEach(v => {
       const y = G.Y(v);
       if (v) Kit.mk('line', {x1: x0 - 5, x2: x0, y1: y, y2: y, stroke: G.ink, 'stroke-width': 1.5}, g);
-      txt(g, x0 - 8, y + fs * .35, v ? v.toFixed(1) : '0', {'text-anchor': 'end', 'font-weight': 600, opacity: .8});
+      txt(g, x0 - 8, y + fs * .35, v ? v.toFixed(1) : '0', {'text-anchor': 'end', 'font-weight': 600, opacity: 1});
     });
-    txt(g, x0 - 8, y1 - fs * 1.1, 'g/L', {'text-anchor': 'end', 'font-weight': 600, opacity: .8});
+    txt(g, x0 - 8, y1 - fs * 1.1, 'g/L', {'text-anchor': 'end', 'font-weight': 600, opacity: 1});
     [[0, '0'], [60, '1 h'], [120, '2 h']].forEach(([t, s]) => {
       const x = G.X(t);
       if (t) Kit.mk('line', {x1: x, x2: x, y1: y0, y2: y0 + 5, stroke: G.ink, 'stroke-width': 1.5}, g);
-      txt(g, x, y0 + fs * 1.45, s, {'text-anchor': 'middle', 'font-weight': 600, opacity: .8});
+      txt(g, x, y0 + fs * 1.45, s, {'text-anchor': 'middle', 'font-weight': 600, opacity: 1});
     });
     // The moment that matters.
     const xl = G.X(T_END);
@@ -293,8 +294,8 @@ const Turn = {
     const hYou = head(top, xYou, yYou, 'you');
     const [lHim, lSlow, lFast, lYou] = labels(top, [
       {y: yHim, t: 'him: 0.20 g/L', w: 800},
-      {y: ySlow, t: 'a slower body', w: 600, op: .8, minor: true},
-      {y: yFast, t: 'a faster body', w: 600, op: .8, minor: true},
+      {y: ySlow, t: 'a slower body', w: 600, op: 1, minor: true},
+      {y: yFast, t: 'a faster body', w: 600, op: 1, minor: true},
       {y: yYou, hx: xYou, t: `you: ${g0.toFixed(2)}`, w: 700}]);
     if (!animate || Kit.calm) return;
     const ok = a => a.filter(Boolean);
@@ -307,7 +308,7 @@ const Turn = {
       .to(ok([hHim, lHim]), {opacity: 1, duration: .35, ease: 'power2.out'})
       .to([slow, fast], {attr: {'stroke-dashoffset': 0}, duration: 1.2, ease: 'power2.inOut', stagger: .12}, '+=.35')
       .to([hSlow, hFast], {opacity: .45, duration: .3}, '-=.1')
-      .to(ok([lSlow, lFast]), {opacity: .8, duration: .3}, '<');
+      .to(ok([lSlow, lFast]), {opacity: 1, duration: .3}, '<');
   }
   document.addEventListener('turned', () => { S.turned = true; S.backDrawn = true; requestAnimationFrame(() => drawBack(true)); });
 

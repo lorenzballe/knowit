@@ -15,7 +15,9 @@ import 'package:flutter/material.dart';
 import '../analytics.dart';
 import '../courses/course_progress.dart';
 import '../courses/courses.dart';
-import '../courses/courses_screen.dart' show SubjectCoursesScreen;
+import '../courses/courses_screen.dart' show openCourse;
+import '../courses/course_box.dart' show CourseMini;
+import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/books.dart';
 import '../data/genre_names.dart';
 import '../data/genres.dart';
@@ -36,7 +38,6 @@ import '../widgets/subject_icon.dart';
 import '../widgets/ui.dart';
 import 'card_path_screen.dart';
 import 'deck_viewer_screen.dart';
-import 'mix_screen.dart' show MixSubject, kMixSubjects;
 
 /// What the subject's home shows, counted.
 class SubjectHome {
@@ -239,10 +240,6 @@ class SubjectHomeScreen extends StatelessWidget {
       ),
     );
 
-    final MixSubject? mix = kMixSubjects
-        .where((m) => m.key == topicKey)
-        .firstOrNull;
-
     final List<Widget> rest = [
       const SizedBox(height: 12),
       _Stats(journey: journey, home: home, style: style),
@@ -278,11 +275,16 @@ class SubjectHomeScreen extends StatelessWidget {
           },
         ),
       ],
-      if (journey.courses.isNotEmpty && mix != null) ...[
+      if (journey.courses.isNotEmpty) ...[
         title(l.sjCourses),
         for (final c in journey.courses.take(3))
           _Row(
             key: ValueKey('subject-course-${c.course.id}'),
+            cover: CourseMini(
+              color: c.course.color,
+              seed: c.course.id,
+              object: CourseObject(course: c.course),
+            ),
             title: c.course.title,
             line: l.sjLessons(c.done, c.course.lessons.length),
             share: c.course.lessons.isEmpty
@@ -294,11 +296,7 @@ class SubjectHomeScreen extends StatelessWidget {
                 ? l.sjContinue
                 : l.sjStart,
             style: style,
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => SubjectCoursesScreen(subject: mix),
-              ),
-            ),
+            onTap: () => openCourse(context, c.course),
           ),
       ],
       if (journey.books.isNotEmpty) ...[
@@ -706,26 +704,30 @@ class _Stats extends StatelessWidget {
         ),
       ),
     );
-    return Row(
-      children: [
-        tile(
-          pct == null ? '–' : '$pct%',
-          l.sjRight,
-          const ValueKey('subject-stat-right'),
-        ),
-        const SizedBox(width: 8),
-        tile(
-          '${journey.thisWeek}',
-          l.sjThisWeek,
-          const ValueKey('subject-stat-week'),
-        ),
-        const SizedBox(width: 8),
-        tile(
-          '${journey.due.length}',
-          l.sjToReview,
-          const ValueKey('subject-stat-due'),
-        ),
-      ],
+    // One height for the three, whichever's words take two lines.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          tile(
+            pct == null ? '–' : '$pct%',
+            l.sjRight,
+            const ValueKey('subject-stat-right'),
+          ),
+          const SizedBox(width: 8),
+          tile(
+            '${journey.thisWeek}',
+            l.sjThisWeek,
+            const ValueKey('subject-stat-week'),
+          ),
+          const SizedBox(width: 8),
+          tile(
+            '${journey.due.length}',
+            l.sjToReview,
+            const ValueKey('subject-stat-due'),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -866,6 +868,7 @@ class _Weeks extends StatelessWidget {
 class _Row extends StatelessWidget {
   const _Row({
     super.key,
+    this.cover,
     required this.title,
     required this.line,
     required this.share,
@@ -874,6 +877,8 @@ class _Row extends StatelessWidget {
     required this.onTap,
   });
 
+  /// Its cover, small, before its name.
+  final Widget? cover;
   final String title;
   final String line;
   final double share;
@@ -899,6 +904,10 @@ class _Row extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    if (cover case final Widget cover) ...[
+                      cover,
+                      const SizedBox(width: 14),
+                    ],
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

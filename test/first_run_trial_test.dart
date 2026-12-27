@@ -162,7 +162,7 @@ Future<AppState> _throughTheOnboarding(
     atIntro();
     await _settle(tester);
   }
-  await tester.tap(find.text('Start reading'));
+  await tester.tap(find.text('Start'));
   await _settle(tester);
   // The few questions after the welcome, passed over.
   if (find.byKey(const ValueKey('personalize-skip')).evaluate().isNotEmpty) {
@@ -468,7 +468,7 @@ void main() {
         // Both buttons on screen, whatever scrolls above them.
         expect(find.text(l.trialOfferStart).hitTestable(), findsOneWidget);
         expect(find.text(l.trialOfferFree).hitTestable(), findsOneWidget);
-        expect(find.text(l.restorePurchases).hitTestable(), findsOneWidget);
+        expect(find.text(l.restoreShort).hitTestable(), findsOneWidget);
         // Every day of the trial said, the price among them.
         expect(find.text(l.trialStepToday), findsOneWidget);
         expect(find.text(l.trialStepDay(14)), findsOneWidget);

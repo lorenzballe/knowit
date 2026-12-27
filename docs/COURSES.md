@@ -77,27 +77,42 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
    | `end` | optional: what the reader can do once it is read, large on the last page |
+   | `flat` | optional: `true` for a cover of its one `color`, flat, as a poster; without it, the cloth with its lights and pattern |
    | `cover` | optional: the object on its cover and its page's head, as `art` but square, with no ground; without it, the subject's mark |
    | `color` | optional: its own colour, `"#3A0CA3"`; without it, the subject's |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
    | `draft` | optional: `true` keeps the course out of the published document while it is written and reviewed |
    | `parts[].title` | the part's name; each part has at least one lesson |
    | `lessons[].id` | lowercase letters, digits, dashes; unique across **all** courses; **never change it once published** (reading progress and listening position are kept by it). Convention: `<course id>-<slug>` |
-   | `lessons[].kind` | `read`, `listen` or `watch` (how the lesson page presents it; every lesson can be heard) |
+   | `lessons[].hook` | optional: the line that makes a reader want this lesson, under its name on the card at the foot of the lesson before (so a course's first needs none). One line, at most 90 characters: a question left open or a concrete surprise, always true |
+   | `lessons[].kind` | `read`, `listen` or `watch` (how the lesson page presents it; every lesson but a Check can be heard) |
    | `lessons[].minutes` | 1–60 |
    | `lessons[].paragraphs` | the lesson's text, one string a paragraph. Title + paragraphs ≤ 9000 characters (what the voice reads in one clip): split a longer lesson |
    | `lessons[].heads` | optional headings, by the paragraph each stands over, from 0: `{"2": "Why it works"}`; not read aloud |
    | `lessons[].ask` | optional question half way: `{"after": 4, "q": …, "options": [2 to 4], "answer": 1 (from 0), "why": …}` |
    | `lessons[].rule` | optional: the one line the lesson leaves, large at its foot and on the last page |
-   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, shapes and gradients of its own, no filters or links; drawn by `tool/courses/art/`); the object stands between 100 and 340 from the top. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
+   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, shapes and gradients of its own, no filters or links; drawn by `tool/courses/art/`); the object stands between 100 and 340 from the top, on a ground that is not paper: it has no edge on a white page. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
    | `lessons[].stops` | optional: everything else that stands between the paragraphs, as many as wanted, see below |
-   | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }` (`url` optional); shown at the end of the lesson |
+   | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }`; shown at the end of the lesson. `url` is optional: give it only once opened and seen to be that very work. Only a Check may have none (below) |
 
-   **The drawings** are made by `tool/courses/art/`: `kit.py` (light, shapes,
-   what comes back), `scenes_*.py` (one function a lesson) and `covers.py`.
-   `python3 tool/courses/art/draw.py` writes them into the courses' files,
-   then `bundle.py`; to see them in the app, `tool/course_art_shots.dart`.
-   One light a scene, one idea a lesson, nothing generic behind it.
+   **The pictures** are made by `tool/courses/art/posters.py`, one function a
+   lesson and one a cover: the lesson's own thing (the cup, the bed, the tap
+   that leaks), cut out in flat inks: the course's colour, the dark of the same
+   hue (black beside red looked like horror), paper, one warm yellow. Clean
+   edges, true proportions, the shaded side dark, and fine regular detail (the
+   milled edge of a coin, a bar code) so it looks engineered; no gradients,
+   no faces, nothing cute (owner, 26 December 2026: soft objects "look like
+   toys", shapes alone "have nothing to do with it"; he wants the halfway).
+   The grounds take turns down a course: its colour, its dark, its yellow. A
+   Check's picture is its course's four on one sheet (`four`). A drawing that
+   explains (`EXPLAINS`) stands between the paragraphs, as an `art` stop: 342
+   wide, as the words are, so a unit is a point; two grounds, the facts in
+   paper, the point of it in yellow, and nothing written in it: its words are
+   the stop's `line`, which is also what a reader who can't see it hears.
+   `python3 tool/courses/art/draw.py` writes them all into the courses' files
+   (of an `art` stop only `art` and `shape`: where it stands and its `line` are
+   the course's), then `bundle.py`; to see them in the app,
+   `tool/course_art_shots.dart`.
 
    **Between the paragraphs** (`stops`): a list, each with `after` (how many
    paragraphs stand before it, from 0) and a `kind`. None is read aloud.
@@ -111,8 +126,21 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `quote` | somebody's own words | `text`; may have `by` |
    | `card` | a card of the app, opened over the lesson | `card`, its id |
 
-   A check halfway or at the end is a lesson with one paragraph and several
-   `ask`. A build older than a kind passes over it.
+   A build older than a kind passes over it.
+
+   **The Check** ends a course: a lesson `<course id>-check`, titled "Check",
+   of one short paragraph and four `ask` that put the lessons' ideas in cases
+   the lessons never used, each with a `why` that teaches. It is not read aloud,
+   it leaves no `rule`, and it needs no `sources` unless it says something the
+   lessons before it have not sourced. Only a lesson made this way (one
+   paragraph, more than one `ask`) may go without, and never as a course's
+   first.
+
+   **The questions are weighed together**, over all the published courses, so
+   that nobody can guess without reading: no place may hold more than half of
+   the right answers, and the right one may be the longest in half of them at
+   most. A number to guess must not be right before it is moved: the line starts
+   half way from `min` to `max`, and a tenth of its length either side is right.
 
    Stand-in words (`sample lesson`, `placeholder`, `lorem ipsum`, `TODO`…)
    are refused: only real lessons are published.

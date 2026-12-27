@@ -13,6 +13,8 @@ void main() {
     ['history', 'art', 'music'],
     ['space', 'science', 'maths'],
     ['philosophy', 'cinema', 'language'],
+    // Three whose opening has only a card to read, for two places to read.
+    ['music', 'art', 'space'],
   ]) {
     test('the first card of the first day is ${loves.first}', () async {
       SharedPreferences.setMockInitialValues({});

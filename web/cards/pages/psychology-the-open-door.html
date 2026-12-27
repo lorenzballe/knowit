@@ -1,0 +1,233 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- slug: psychology-the-open-door -->
+<!-- Thought to carry: a trait you show trades many mild maybes for a few strong yeses, and it only pays if it is rare AND wanted.
+     Front: a door ajar with "what's unusual about you" (a striped figure) in the light behind it, and a line of passers-by; the
+     reader drags from "Blend in" to "Show it all" and the door swings open as far as they choose.
+     Back: at the reader's own opening, some passers-by turn and walk off (put off) while fewer, solid figures walk in from the
+     edge and stand at the door (came for it): both sides of the trade, drawn.
+     The front only lets you choose how open; nobody reacts, nothing counts, no verdict. The crowd sorts itself only after you commit.
+     Fact: OkCupid, 10 January 2011 (Christian Rudder, "The Mathematics of Beauty"): among women rated about as attractive on average,
+     the ones men disagreed on got more messages than the ones rated the same by nearly all. -->
+<title>The open door</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.turn{position:relative;flex:1 1 auto;min-height:0;display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.8,.24,1)}
+.card .in{perspective:1600px}
+.turn>.face{grid-area:1/1;display:flex;flex-direction:column;min-height:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-sizing:border-box;padding-bottom:calc(max(9cqh,64px) + env(safe-area-inset-bottom,0px))}
+.turn>.back{transform:rotateY(180deg);visibility:hidden;padding-bottom:0}
+.turn.over{transform:rotateY(180deg)}
+.turn.over>.back{visibility:visible;transition:visibility 0s linear .36s}
+.turn.over>.front{visibility:hidden;transition:visibility 0s linear .36s}
+.kit-calm .turn,.kit-calm .turn>.face{transition:none}
+
+.stagebox{flex:1 1 auto;min-height:0;display:flex}
+#pic,#pic2{flex:1;min-width:0;width:100%;height:100%;display:block;overflow:hidden}
+#pic{touch-action:none;cursor:ew-resize}
+.front .say{flex:none;margin:max(1.2cqh,8px) 0 0}
+#go{align-self:flex-start;flex:none;margin-top:max(1.6cqh,10px);background:var(--k)!important;color:var(--c)!important;box-shadow:none!important;transition:background-color .25s,color .25s}
+#go:disabled{opacity:1;background:transparent!important;color:var(--k)!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 60%,transparent)!important}
+.back .big{flex:none;font:800 max(3.2cqh,18px)/1.15 var(--display);margin:0 0 max(1cqh,6px)}
+.back .body{flex:none;font:500 max(1.85cqh,12.5px)/1.32 var(--body);margin:max(1.1cqh,7px) 0 0;overflow-wrap:anywhere}
+.back .body b{font-weight:800}
+.back .keep{flex:none;margin-top:max(1.5cqh,9px)}
+.back .foot{flex:none}
+.nudge{animation:nudge 1.5s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.kit-calm .nudge{animation:none}
+</style>
+<article class="card" id="card" data-topic="psychology" data-kind="Point of view · where you stand">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">POINT OF VIEW</span></div>
+    <div class="turn">
+      <section class="face front">
+        <h2 class="q">One view: show what makes you odd, even if most people leave?</h2>
+        <div class="stagebox"><svg id="pic" role="img" aria-label="A door with what is unusual about you in the light behind it, a line of passers-by, and a slider from Blend in to Show it all."></svg></div>
+        <p class="say" id="say">Drag to set how far <b>you</b> would open the door. Then commit.</p>
+        <button class="btn" id="go" disabled>This is where I stand</button>
+      </section>
+      <section class="face back" aria-hidden="true">
+        <p class="big">Showing it swaps many maybes for a few yeses.</p>
+        <div class="stagebox"><svg id="pic2" role="img" aria-label="At your door, some passers-by walk away and a few new people arrive and stand at the door."></svg></div>
+        <p class="body"><b>For:</b> on OkCupid, women whose looks split men got more messages than women they all rated alike.</p>
+        <p class="body"><b>Against:</b> some traits only push people away, and being easy to relate to can fill a room too.</p>
+        <div class="keep"><b>ASK YOURSELF</b> Is what I hide rare and wanted, or only rare?</div>
+        <div class="foot"><span class="src">Source · Christian Rudder, OkCupid (2011)</span></div>
+      </section>
+    </div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+const Turn = {
+  over() { const t = document.querySelector('.turn'); if (!t || t.classList.contains('over')) return;
+    t.classList.add('over'); t.querySelector('.front').setAttribute('aria-hidden', 'true'); t.querySelector('.back').removeAttribute('aria-hidden');
+    Kit.haptic('light'); document.dispatchEvent(new Event('turned')); }
+};
+(() => {
+  const svg = Kit.$('pic'), svg2 = Kit.$('pic2'), go = Kit.$('go'), say = Kit.$('say');
+  let K = '#fff', C = '#9a5bff', DEEP = '#4c2a8c', P = .5, touched = false, committed = false, turned = false;
+  let F = {}, ids = 0;   // front geometry; clip-path names
+
+  const colours = () => { const cs = getComputedStyle(Kit.$('card')); K = cs.getPropertyValue('--k').trim() || '#fff'; C = cs.getPropertyValue('--c').trim() || '#9a5bff'; DEEP = `color-mix(in srgb, ${C} 44%, #0c0518)`; };
+  const text = (par, x, y, t, fs, a = {}) => { const e = Kit.mk('text', Object.assign({x, y, fill: K, 'font-family': 'Figtree, sans-serif', 'font-size': fs, 'font-weight': 700}, a), par); e.textContent = t; return e; };
+
+  // A round-headed figure standing on gy, drawn around x = 0 so gsap can move it. "you" is the striped one.
+  const bodyOf = (gy, bw, bh) => `M${-bw},${gy} L${-bw * .82},${gy - bh + bw * .8} Q${-bw * .82},${gy - bh} 0,${gy - bh} Q${bw * .82},${gy - bh} ${bw * .82},${gy - bh + bw * .8} L${bw},${gy} Z`;
+  function person(par, gy, h, kind, dir) {
+    const g = Kit.mk('g', {}, par), bw = h * .17, bh = h * .62, r = h * .15, cy = gy - bh - r * 1.2;
+    if (kind === 'faint') g.setAttribute('opacity', .42);
+    Kit.mk('path', {d: bodyOf(gy, bw, bh), fill: K}, g);
+    Kit.mk('circle', {cx: 0, cy, r, fill: K}, g);
+    g.eye = Kit.mk('circle', {cx: dir * r * .45, cy: cy - r * .1, r: Math.max(1.3, r * .16), fill: C}, g);
+    g.headY = cy - r; g.half = Math.max(bw, r) + 2;
+    return g;
+  }
+  function you(par, x, gy, h) {
+    const g = Kit.mk('g', {transform: `translate(${x},0)`}, par), bw = h * .17, bh = h * .62, r = h * .15, cy = gy - bh - r * 1.2, id = `you${++ids}`;
+    const cp = Kit.mk('clipPath', {id}, g); Kit.mk('path', {d: bodyOf(gy, bw, bh)}, cp);
+    const b = Kit.mk('g', {'clip-path': `url(#${id})`}, g), n = 5, sh = bh / (n * 2 - 1);
+    for (let i = 0; i < n; i++) Kit.mk('rect', {x: -bw, y: gy - bh + i * sh * 2, width: bw * 2, height: sh, fill: C}, b);
+    Kit.mk('path', {d: bodyOf(gy, bw, bh), fill: 'none', stroke: C, 'stroke-width': Math.max(1.6, h * .018)}, g);
+    Kit.mk('circle', {cx: 0, cy, r, fill: C}, g);
+    for (const s of [-1, 1]) Kit.mk('circle', {cx: s * r * .38, cy: cy - r * .08, r: Math.max(1.2, r * .13), fill: '#fff'}, g);
+    return g;
+  }
+
+  // The shared scene: doorway full of light, you standing in it, the door swinging toward the street, passers-by.
+  function scene(s, W, H, fs, GY, yt) {
+    const dh = GY - yt, dw = Math.min(dh * .56, W * .24), xc = W * .37, x0 = xc - dw / 2, fr = Math.max(3, dw * .05);
+    const spill = Kit.mk('polygon', {fill: '#fff'}, s);
+    Kit.mk('rect', {x: x0 - fr, y: yt - fr, width: dw + fr * 2, height: dh + fr, fill: DEEP}, s);
+    Kit.mk('rect', {x: x0, y: yt, width: dw, height: dh, fill: '#fff'}, s);
+    const id = `way${++ids}`, cp = Kit.mk('clipPath', {id}, s); Kit.mk('rect', {x: x0, y: yt, width: dw, height: dh}, cp);
+    const inside = Kit.mk('g', {'clip-path': `url(#${id})`}, s);
+    you(inside, x0 + dw * .6, GY, Math.min(dh * .74, dw * 1.9));
+    Kit.mk('line', {x1: 0, x2: W, y1: GY, y2: GY, stroke: K, 'stroke-width': 2}, s);
+    const panel = Kit.mk('polygon', {fill: DEEP, stroke: K, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, s), knob = Kit.mk('circle', {fill: K}, s);
+    const ph = Math.min(dh * .5, W * .15), crowd = Kit.mk('g', {}, s), people = [];
+    const cx0 = W * .565, gap = W * .054;
+    for (let i = 0; i < 7; i++) { const g = person(crowd, GY, ph * (i % 3 === 1 ? .92 : 1), 'faint', -1); g.px = cx0 + i * gap; gsap.set(g, {x: g.px}); people.push(g); }
+    // At p the door leaves about p of the doorway open: "50% open" shows half of what is behind it.
+    const door = p => {
+      const cov = 1 - .88 * p, xe = x0 + dw * cov, grow = dh * .075 * Math.sqrt(Math.max(0, 1 - cov * cov));
+      panel.setAttribute('points', `${x0},${yt} ${xe},${yt - grow} ${xe},${GY + grow * .4} ${x0},${GY}`);
+      knob.setAttribute('cx', x0 + (xe - x0) * .84); knob.setAttribute('cy', yt + dh * .54); knob.setAttribute('r', cov > .2 ? Math.max(1.8, dw * .045) : 0);
+      const d = fs * 1.1, sp = dw * .5 * p;
+      spill.setAttribute('points', `${xe},${GY} ${x0 + dw},${GY} ${x0 + dw + sp},${GY + d} ${xe + sp * .3},${GY + d}`);
+      spill.setAttribute('fill-opacity', p > .02 ? .55 : 0);
+    };
+    return {dh, dw, xc, x0, fr, ph, people, door};
+  }
+
+  // ---------- front ----------
+  function drawFront() {
+    colours(); svg.innerHTML = '';
+    const {W, H} = Kit.fitSvg(svg), fs = Math.max(12, Math.min(15, W / 24));
+    const GY = H - fs * 4.4, yt = fs * 3;
+    const sc = scene(svg, W, H, fs, GY, yt);
+    // Label pinned to the doorway.
+    const lx = sc.x0 + sc.dw * .82, ly = fs * 1.2;
+    Kit.mk('path', {d: `M${lx},${yt - sc.fr - 2} V${ly} H${lx + fs * .4}`, stroke: K, 'stroke-width': 1.4, fill: 'none'}, svg);
+    text(svg, lx + fs * .7, ly + fs * .35, 'what’s unusual about you', fs);
+    // The slider.
+    const TY = GY + fs * 1.95, tx0 = fs * .95, tx1 = W - fs * .95;
+    Kit.mk('line', {x1: tx0, x2: tx1, y1: TY, y2: TY, stroke: K, 'stroke-opacity': .38, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg);
+    const fillLine = Kit.mk('line', {x1: tx0, y1: TY, y2: TY, stroke: K, 'stroke-width': 3, 'stroke-linecap': 'round'}, svg);
+    const kg = Kit.mk('g', {}, svg), kin = Kit.mk('g', {class: touched ? '' : 'nudge'}, kg);
+    Kit.mk('circle', {cx: 0, cy: TY, r: fs * .85, fill: K}, kin);
+    Kit.mk('circle', {cx: 0, cy: TY, r: fs * .3, fill: C}, kin);
+    text(svg, 0, TY + fs * 2, 'Blend in', fs, {'font-weight': 600});
+    text(svg, W, TY + fs * 2, 'Show it all', fs, {'font-weight': 600, 'text-anchor': 'end'});
+    F = {tx0, tx1, sc, fillLine, kg, kin};
+    setP(P);
+  }
+  function setP(p) {
+    P = Math.max(0, Math.min(1, p));
+    if (!F.sc) return;
+    F.sc.door(P);
+    const x = F.tx0 + (F.tx1 - F.tx0) * P;
+    F.fillLine.setAttribute('x2', x); F.kg.setAttribute('transform', `translate(${x},0)`);
+  }
+  const fromX = e => { const r = svg.getBoundingClientRect(); return ((e.clientX - r.left) - F.tx0) / (F.tx1 - F.tx0); };
+  let drag = false;
+  svg.addEventListener('pointerdown', e => {
+    if (committed) return; drag = true; svg.setPointerCapture(e.pointerId);
+    if (!touched) { touched = true; go.disabled = false; F.kin && F.kin.classList.remove('nudge'); Kit.haptic('selection'); }
+    setP(fromX(e));
+  });
+  svg.addEventListener('pointermove', e => { if (drag) setP(fromX(e)); });
+  const end = () => { drag = false; };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+
+  go.addEventListener('click', () => {
+    if (committed) return; committed = true;
+    const pct = Math.round(P * 100), side = pct < 40 ? 'leans to blending in' : pct > 60 ? 'leans to showing it' : 'in between';
+    Kit.answer({choice: `Door ${pct}% open (${side})`, correct: null});
+    go.disabled = true; say.innerHTML = `You’d open it <b>${pct}%</b>. Now see who stays.`;
+    setTimeout(() => Turn.over(), Kit.calm ? 0 : 350);
+  });
+
+  // ---------- back ----------
+  function drawBack(animate) {
+    colours(); svg2.innerHTML = '';
+    const {W, H} = Kit.fitSvg(svg2), fs = Math.max(12, Math.min(15, W / 24));
+    const GY = H - fs * 1.2, yt = fs * 3.3;
+    const sc = scene(svg2, W, H, fs, GY, yt);
+    sc.door(P);
+    const pct = Math.round(P * 100);
+    const nL = Math.round(5 * P), nA = P < .1 ? 0 : Math.round(1 + 2 * P);
+    const leavers = [6, 5, 4, 3, 2].slice(0, nL).map(i => sc.people[i]);
+    // The ones put off walk away together, the far end of the line first, and never past the edge of the picture.
+    const room = W - 2;
+    leavers.forEach(g => { g.shift = Math.max(0, Math.min(W * .075, room - g.half - g.px)); });
+    const arrivals = [], step = Math.min(sc.ph * .44, (sc.x0 - sc.fr - sc.ph * .4) / Math.max(1, nA));
+    for (let i = 0; i < nA; i++) { const g = person(svg2, GY, sc.ph * (i === 1 ? .9 : 1), 'solid', 1); gsap.set(g, {x: -sc.ph}); g.to = sc.x0 - sc.fr - sc.ph * .26 - i * step; arrivals.push(g); }
+
+    const labels = Kit.mk('g', {opacity: 0}, svg2);
+    text(labels, W / 2, fs * 1.05, `your door: ${pct}% open`, fs, {'text-anchor': 'middle', 'font-weight': 800});
+    const r2 = fs * 2.55;
+    if (nA) {
+      const t = arrivals[nA - 1], hx = Math.max(fs * .6, t.to), hy = t.headY;
+      text(labels, 0, r2, 'came for it', fs);
+      Kit.mk('path', {d: `M${hx},${r2 + fs * .5} V${hy - 4}`, stroke: K, 'stroke-width': 1.4, fill: 'none'}, labels);
+    }
+    if (nL) {
+      const t = leavers[0], hx = Math.min(t.px + t.shift, W - fs * .6);
+      text(labels, W, r2, 'put off by it', fs, {'text-anchor': 'end'});
+      Kit.mk('path', {d: `M${hx},${r2 + fs * .5} V${t.headY - 4}`, stroke: K, 'stroke-width': 1.4, fill: 'none'}, labels);
+    }
+    if (!nA && !nL) text(labels, W, r2, 'no one put off, no one drawn in', fs, {'text-anchor': 'end', 'font-weight': 600});
+
+    const leave = g => { g.eye.setAttribute('cx', -g.eye.getAttribute('cx')); };
+    if (!animate || Kit.calm) {
+      leavers.forEach(g => { leave(g); gsap.set(g, {x: g.px + g.shift, opacity: .2}); });
+      arrivals.forEach(g => gsap.set(g, {x: g.to}));
+      labels.setAttribute('opacity', 1);
+      return;
+    }
+    const tl = gsap.timeline({delay: .55});
+    tl.add(() => leavers.forEach(leave), '+=.35');
+    tl.to(leavers, {x: (i, g) => g.px + g.shift, opacity: .2, duration: 1, stagger: .1, ease: 'power2.inOut'});
+    arrivals.forEach((g, i) => tl.to(g, {x: g.to, duration: 1.1, ease: 'power3.out'}, (i ? '<+.16' : '-=.35')));
+    tl.to(labels, {opacity: 1, duration: .45, ease: 'power2.out'}, '+=.1');
+  }
+  document.addEventListener('turned', () => { turned = true; drawBack(true); });
+
+  Kit.onShow.card = () => { drawFront(); if (turned) drawBack(false); };
+  Kit.onEnter.card = () => {
+    if (Kit.calm || !F.sc) return;
+    gsap.from(F.sc.people, {opacity: 0, y: 8, stagger: .06, duration: .45, ease: 'power3.out'});
+  };
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    touched = true; go.disabled = false; setP(.7);
+    await wait(100);
+    go.click();
+    await wait(Kit.calm ? 900 : 3800);
+  };
+})();
+Kit.single();
+</script>
+</html>

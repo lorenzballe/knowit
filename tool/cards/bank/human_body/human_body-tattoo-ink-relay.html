@@ -82,7 +82,7 @@ Kit.onShow.card = () => {
     const x0 = W - i * wl, x1 = x0 - wl;
     sk += ` Q${x0 - wl * .25},${epi + amp} ${x0 - wl * .5},${epi} Q${x0 - wl * .75},${epi - amp} ${x1},${epi}`;
   }
-  Kit.mk('path', {d: sk + ' Z', style: 'fill:color-mix(in srgb,var(--k) 22%,var(--c))'}, svg);
+  Kit.mk('path', {d: sk + ' Z', style: 'fill:color-mix(in srgb,var(--k) 11%,var(--c))'}, svg);
   const lab = (t, y) => { const e = Kit.mk('text', {x: W * .04, y, style: `font:600 ${Math.max(12, fs * .85)}px var(--body);fill:var(--k)`}, svg); e.textContent = t; };
   const capY = H - fs * .7;
   lab('Epidermis', epi * .62);

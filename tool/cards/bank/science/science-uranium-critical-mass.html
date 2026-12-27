@@ -42,7 +42,7 @@
       </div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Tap a size to pick its ball. Then say how sure you are.</p>
+    <p class="say" id="say">Tap a size to pick its ball.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A bomb's core is small: 52 kg of U‑235 fits in a 17 cm ball.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The Man Who Gave us the Power To Destroy Ourselves (Oppenheimer)” (YouTube, 2023)</span></div>
   </div>
@@ -125,7 +125,7 @@ function ball(p, id, x, y, r, c) {
 }
 
 function words(p, x, y, lines, fs, lh, a = {}) {
-  return lines.map((s, i) => { const e = Kit.mk('text', Object.assign({x, y: y + i * lh, fill: INK, 'font-family': 'var(--body)', 'font-weight': i ? 700 : 800, 'font-size': i ? fs * .92 : fs}, a), p); e.textContent = s; return e; });
+  return lines.map((s, i) => { const e = Kit.mk('text', Object.assign({x, y: y + i * lh, fill: INK, 'font-family': 'var(--body)', 'font-weight': i ? 700 : 800, 'font-size': i ? Math.max(12, fs * .92) : fs}, a), p); e.textContent = s; return e; });
 }
 
 function draw() {

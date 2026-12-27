@@ -148,7 +148,7 @@ function build() {
   // The rule, once it shows: an arrow climbing the steps, and its name beside it.
   G.arrow = mk('path', {fill: 'none', stroke: BLUE, 'stroke-width': f1(k * 1.6), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, g);
   G.head = mk('path', {fill: BLUE, stroke: BLUE, 'stroke-width': f1(k), 'stroke-linejoin': 'round'}, g);
-  G.ruleName = text(g, 0, 0, 'going up', Math.max(12, fs * .85), {font: SERIF, anchor: 'end', fill: BLUE, attr: {id: 'ruleName', opacity: 0}});
+  G.ruleName = text(g, 0, 0, 'going up', Math.max(12, fs * .85), {font: SERIF, anchor: 'end', fill: '#2559ab', attr: {id: 'ruleName', opacity: 0}});
 
   // You, on the left, thinking ×2; the one who knows the rule on the right.
   const yx = Math.max(sx / 2, 1.95 * r + 4), hx = W - yx;

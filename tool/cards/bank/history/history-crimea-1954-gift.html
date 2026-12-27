@@ -68,22 +68,22 @@ function draw(){
   G.hatch=Kit.mk('path',{d:crD,fill:'url(#hatch)',opacity:0},g);
   G.border=Kit.mk('path',{d:'M'+[[.57,.03],[.6,.15],[.57,.3],[.6,.42]].map(p=>(p[0]*W)+','+(p[1]*mh)).join('L'),fill:'none',stroke:INK,'stroke-width':2,'stroke-dasharray':'5 5'},g);
   G.ussr=Kit.mk('rect',{x:.05*W,y:.1*mh,width:.9*W,height:.66*mh,rx:fs,fill:'none',stroke:'#fff','stroke-width':2.5,'stroke-dasharray':'10 6'},g);
-  G.ussrL=label('ONE UNION · USSR',.08*W,.17*mh,fs*.85,g,'start');
+  G.ussrL=label('ONE UNION · USSR',.08*W,.17*mh,Math.max(12,fs*.85),g,'start');
   // arrow from Russia to Crimea
   G.arrow=Kit.mk('path',{d:`M${.82*W},${.34*mh} Q${.8*W},${.58*mh} ${.62*W},${.58*mh}`,fill:'none',stroke:'#fff','stroke-width':3.5,'stroke-linecap':'round',opacity:0},g);
   G.head=Kit.mk('path',{d:`M${.62*W},${.58*mh} l${fs*.7},${-fs*.45} M${.62*W},${.58*mh} l${fs*.7},${fs*.45}`,stroke:'#fff','stroke-width':3.5,'stroke-linecap':'round',opacity:0},g);
   G.arrowL=label('1954 gift',.7*W,.7*mh,fs,g,'start'); G.arrowL.setAttribute('opacity',0);
   label('UKRAINE',.27*W,.34*mh,fs,g);
   label('RUSSIA',.8*W,.22*mh,fs,g);
-  label('CRIMEA',.5*W,.61*mh,fs*.9,g);
-  const sl=label('BLACK SEA',.1*W,.84*mh,fs*.85,g,'start'); sl.setAttribute('fill','#fff'); sl.setAttribute('stroke',SEA);
+  label('CRIMEA',.5*W,.61*mh,Math.max(12,fs*.9),g);
+  const sl=label('BLACK SEA',.1*W,.84*mh,Math.max(12,fs*.85),g,'start'); sl.setAttribute('fill','#fff'); sl.setAttribute('stroke',SEA);
   // timeline
   const ly=mh+th*.38, pad=W*.11;
   nodes=[0,1,2,3].map(i=>pad+i*(W-2*pad)/3);
   G.ly=ly;
   Kit.mk('line',{x1:nodes[0],y1:ly,x2:nodes[3],y2:ly,stroke:'var(--k)','stroke-width':3,'stroke-linecap':'round'},svg);
   G.dots=nodes.map(x=>Kit.mk('circle',{cx:x,cy:ly,r:fs*.35,fill:'var(--c)',stroke:'var(--k)','stroke-width':2.5},svg));
-  G.tl=nodes.map((x,i)=>{const t=Kit.mk('text',{x,y:ly+fs*1.75,'text-anchor':'middle','dominant-baseline':'middle',fill:'var(--k)',style:`font:800 ${fs*.9}px var(--body)`},svg);t.textContent=LABELS[i];return t;});
+  G.tl=nodes.map((x,i)=>{const t=Kit.mk('text',{x,y:ly+fs*1.75,'text-anchor':'middle','dominant-baseline':'middle',fill:'var(--k)',style:`font:800 ${Math.max(12,fs*.9)}px var(--body)`},svg);t.textContent=LABELS[i];return t;});
   G.handle=Kit.mk('circle',{cx:nodes[st],cy:ly,r:fs*.75,fill:'var(--k)',stroke:'var(--c)','stroke-width':3},svg);
   apply(false);
 }
@@ -104,7 +104,7 @@ function apply(anim){
   if(d&&(s===1||s===3)){gsap.fromTo(G.arrow,{attr:{'stroke-dasharray':'400','stroke-dashoffset':400}},{attr:{'stroke-dashoffset':0},duration:.6,ease:'power2.out'});}
   else G.arrow.removeAttribute('stroke-dasharray');
   G.dots.forEach((c,i)=>c.setAttribute('fill',i<=s?'var(--k)':'var(--c)'));
-  G.tl.forEach((t,i)=>t.setAttribute('opacity',i===s?1:.6));
+  G.tl.forEach((t,i)=>t.setAttribute('opacity',i===s?1:.74));
   if(!dragging) T(G.handle,{attr:{cx:nodes[s]}});
   if(!done) Kit.$('cap').innerHTML=CAPS[s];
 }

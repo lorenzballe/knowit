@@ -162,7 +162,7 @@
   function light(side, now) {
     if (!labels) return;
     for (const k of ['R', 'L']) {
-      const on = k === side ? 1 : .3, arrow = labels[k].arrow, ao = k === side ? .9 : 0;
+      const on = k === side ? 1 : .66, arrow = labels[k].arrow, ao = k === side ? .9 : 0;
       if (now || Kit.calm) { labels[k].setAttribute('opacity', on); arrow && arrow.setAttribute('opacity', ao); }
       else { gsap.to(labels[k], {attr: {opacity: on}, duration: .35}); arrow && gsap.to(arrow, {attr: {opacity: ao}, duration: .35}); }
     }
@@ -229,12 +229,12 @@
   function line(B, right, W, top, H) {
     const L = Kit.mk('g', {class: 'sc'}, B);
     const pad = 8, x = v => pad + (W - 2 * pad) * v / 100, y = top + H * .4, pct = right / 6 * 100;
-    const t = (vx, vy, s, a) => txt(vx, vy, s, Object.assign({'font-size': 11.5, 'font-weight': 700}, a), L);
+    const t = (vx, vy, s, a) => txt(vx, vy, s, Object.assign({'font-size': 12, 'font-weight': 700}, a), L);
     Kit.mk('line', {x1: x(0), y1: y, x2: x(100), y2: y, stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round'}, L);
     for (const v of [0, 50, 100]) Kit.mk('line', {x1: x(v), y1: y - 5, x2: x(v), y2: y + 5, stroke: INK, 'stroke-width': 2}, L);
     // The ends, unless the reader's own mark sits on one.
-    if (pct > 12) t(x(0), y + 19, '0%', {'text-anchor': 'start', opacity: .55});
-    if (pct < 88) t(x(100), y + 19, '100%', {'text-anchor': 'end', opacity: .55});
+    if (pct > 12) t(x(0), y + 19, '0%', {'text-anchor': 'start', opacity: .74});
+    if (pct < 88) t(x(100), y + 19, '100%', {'text-anchor': 'end', opacity: .74});
     // A coin at 50 and people at 54, above the line, one to each side.
     Kit.mk('circle', {cx: x(50), cy: y, r: 5, fill: PAPER, stroke: INK, 'stroke-width': 2}, L);
     t(x(50) - 7, y - 9, 'a coin 50%', {'text-anchor': 'end'});

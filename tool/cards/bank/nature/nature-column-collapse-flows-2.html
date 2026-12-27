@@ -11,6 +11,8 @@
 .opt{flex:1;font:700 max(1.9cqh,13px)/1.2 var(--body);text-align:center;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.3cqh 2cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 #why{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Flip a switch · compare">
   <div class="in">
@@ -37,7 +39,7 @@ let mode = 0, done = false, puffs = [], P = null, labA, labB, tl = null;
 const INK = '#10100c';
 
 function geom(W, H) {
-  const gy = H * 0.8, vx = W * 0.48, vy = gy - H * 0.085, topY = H * 0.2;
+  const gy = H * 0.8, vx = W * 0.48, vy = gy - H * 0.085, topY = Math.max(H * 0.2, W * 0.05 + H * 0.03 + 42);
   const hill = x => gy - Math.max(0, H * 0.085 * (1 - Math.abs(x - vx) / (W * 0.24)));
   const A = [], B = [];
   for (let i = 0; i < N; i++) {
@@ -102,16 +104,17 @@ Kit.onShow.card = () => {
   // labels
   const txt = (parent, x, y, s, col, w = 700) => { const t = Kit.mk('text', {x, y, 'text-anchor': 'middle', fill: col, 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': w}, parent); t.textContent = s; return t; };
   labA = Kit.mk('g', {opacity: mode ? 0 : 1}, svg);
-  txt(labA, W / 2, H * 0.06 + fs * 0.4, 'Hot and light:', INK);
-  txt(labA, W / 2, H * 0.06 + fs * 1.75, 'it rises', INK);
+  const la = Math.max(fs, Math.min(H * 0.06 + fs * 0.4, g.topY - H * 0.03 - W * 0.05 - fs * 1.7));   // clear of the cloud
+  txt(labA, W / 2, la, 'Hot and light:', INK);
+  txt(labA, W / 2, la + fs * 1.25, 'it rises', INK);
   labB = Kit.mk('g', {opacity: mode ? 1 : 0}, svg);
   txt(labB, W / 2, H * 0.06 + fs * 0.4, 'Cooler and heavier:', INK);
   txt(labB, W / 2, H * 0.06 + fs * 1.75, 'it falls back down', INK);
   const ay = g.gy - H * 0.27;
-  Kit.mk('path', {d: `M${g.vx},${H * 0.06 + fs * 2.6} L${g.vx},${ay - fs * 2.2}`, stroke: INK, 'stroke-width': Math.max(2, fs * 0.15), fill: 'none'}, labB);
-  Kit.mk('path', {d: `M${g.vx - fs * 0.5},${ay - fs * 2.8} L${g.vx},${ay - fs * 2} L${g.vx + fs * 0.5},${ay - fs * 2.8}`, stroke: INK, 'stroke-width': Math.max(2, fs * 0.15), fill: 'none'}, labB);
-  txt(labB, W * 0.73, ay - fs * 0.2, 'hundreds of km/h →', INK, 800);
-  txt(labB, W * 0.73, ay + fs * 1.15, 'and searing hot', '#8a1c00', 800);
+  if (ay - fs * 2 > H * 0.06 + fs * 3.6) Kit.mk('path', {d: `M${g.vx},${H * 0.06 + fs * 2.6} L${g.vx},${ay - fs * 2.2}`, stroke: INK, 'stroke-width': Math.max(2, fs * 0.15), fill: 'none'}, labB);
+  if (ay - fs * 2 > H * 0.06 + fs * 3.6) Kit.mk('path', {d: `M${g.vx - fs * 0.5},${ay - fs * 2.8} L${g.vx},${ay - fs * 2} L${g.vx + fs * 0.5},${ay - fs * 2.8}`, stroke: INK, 'stroke-width': Math.max(2, fs * 0.15), fill: 'none'}, labB);
+  txt(labB, W * 0.73, ay - fs * 1.6, 'hundreds of km/h →', INK, 800);
+  txt(labB, W * 0.73, ay - fs * 0.25, 'and searing hot', '#8a1c00', 800);
 };
 
 // The answer, once the collapse has been picked: due when its flow lands, and kept due whatever
@@ -120,7 +123,7 @@ let due = null;
 function finish() {
   if (done) return;
   done = true; if (due) due.kill();
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
 }
 
 function go(m) {

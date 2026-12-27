@@ -13,6 +13,8 @@
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display)}
 .say,.keep{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Scrub · timeline">
   <div class="in">
@@ -54,13 +56,14 @@ function build(){
   g.x0 = W * .08; g.x1 = W * .92;
   g.cx = W / 2;
   const topY = fs * 4.6;
-  g.cy = topY + (g.tlY - fs * 2.5 - topY) / 2;
   g.sw = Math.min(W * .78, (g.tlY - topY) * 1.5);
   g.sh = Math.min((g.tlY - topY) * .5, g.sw * .55);
+  // midway between the words and the line, never so high that the rods reach the words
+  g.cy = topY + Math.max((g.tlY - fs * 2.5 - topY) / 2, g.sh / 2 + Math.max(8, g.sh * .09) * .7 + 3);
   const ink = 'var(--k)';
   // year + caption
   g.year = Kit.mk('text', {x: g.cx, y: fs * 2, 'text-anchor': 'middle', fill: ink, style: `font:800 ${fs * 2}px var(--display)`}, svg);
-  g.cap = Kit.mk('text', {x: g.cx, y: fs * 4, 'text-anchor': 'middle', fill: ink, opacity: .75, style: `font:600 ${fs}px var(--body)`}, svg);
+  g.cap = Kit.mk('text', {x: g.cx, y: fs * 4, 'text-anchor': 'middle', fill: ink, style: `font:600 ${fs}px var(--body)`}, svg);
   // scroll
   const defs = Kit.mk('defs', {}, svg);
   const clip = Kit.mk('clipPath', {id: 'sheetclip'}, defs);
@@ -90,6 +93,9 @@ function build(){
     Kit.mk('path', {d: `M${w / 2} ${-h / 4} l${-w * .12} ${h * .12} l${w * .12} ${h * .1}`, fill: 'var(--c)'}, gr);
     return {gr, r};
   });
+  // How far up and down the rags lie: clear of the words over them and of the line under them.
+  const halfOf = r => { const a = r.rot * Math.PI / 180; return (r.w * W * Math.abs(Math.sin(a)) + r.h * W * Math.abs(Math.cos(a))) / 2; };
+  g.sy = Math.max(0, Math.min(g.sh, ...RAGS.map(r => (r.ay < 0 ? g.cy - topY - halfOf(r) : g.tlY - fs * 1.4 - g.cy - halfOf(r)) / Math.max(.05, Math.abs(r.ay)))));
   // timeline
   Kit.mk('line', {x1: g.x0, y1: g.tlY, x2: g.x1, y2: g.tlY, stroke: ink, 'stroke-width': 3, opacity: .25, 'stroke-linecap': 'round'}, svg);
   g.fill = Kit.mk('line', {x1: g.x0, y1: g.tlY, x2: g.x0, y2: g.tlY, stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round'}, svg);
@@ -99,7 +105,7 @@ function build(){
     Kit.mk('line', {x1: x, y1: g.tlY - 9, x2: x, y2: g.tlY + 9, stroke: ink, 'stroke-width': 2}, svg);
     Kit.mk('text', {x, y: ty, 'text-anchor': a, fill: ink, style: `font:700 ${fs}px var(--mono)`}, svg).textContent = t;
   });
-  Kit.mk('text', {x: g.x0, y: ty, 'text-anchor': 'start', fill: ink, opacity: .7, style: `font:600 ${fs}px var(--body)`}, svg).textContent = 'rags';
+  Kit.mk('text', {x: g.x0, y: ty, 'text-anchor': 'start', fill: ink, opacity: .8, style: `font:600 ${fs}px var(--body)`}, svg).textContent = 'rags';
   g.knob = Kit.mk('circle', {cx: g.x0, cy: g.tlY, r: Math.max(fs * .9, 12), fill: 'var(--k)', stroke: 'var(--c)', 'stroke-width': 3}, svg);
   G = g; draw();
 }
@@ -108,7 +114,7 @@ function draw(){
   if (!G) return;
   const g = G, k = ease(cl(p / SPLIT)), u = ease(cl((p - .18) / (SPLIT - .18)));
   g.rags.forEach(({gr, r}) => {
-    const x = g.cx + r.ax * g.W * .42 * (1 - k), y = g.cy + r.ay * (g.sh * 1.0) * (1 - k);
+    const x = g.cx + r.ax * g.W * .42 * (1 - k), y = g.cy + r.ay * g.sy * (1 - k);
     gr.setAttribute('transform', `translate(${x},${y}) rotate(${r.rot * (1 - k)}) scale(${1 - .7 * k})`);
     gr.setAttribute('opacity', 1 - cl((p - .2) / (SPLIT - .2)));
   });
@@ -130,7 +136,7 @@ function draw(){
 
 function finish(){
   if (done) return; done = true;
-  Kit.haptic('success'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.haptic('success'); Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   requestAnimationFrame(build);
 }
 let drag = false, lastSplit = false;

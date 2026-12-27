@@ -77,20 +77,17 @@ class _GiftScreenState extends State<GiftScreen> {
         glyph: _Glyph.five,
         title: l.perkOwnFiveTitle,
         sub: l.perkOwnFiveLine,
-        fresh: false,
       ),
       if (ai)
         (
           glyph: _Glyph.ask,
           title: l.perkAskTitle,
           sub: l.perkAskLine,
-          fresh: false,
         ),
       (
         glyph: _Glyph.books,
         title: l.perkShelvesTitle,
         sub: l.perkShelvesLine,
-        fresh: false,
       ),
     ];
 
@@ -511,9 +508,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
             _offerCaps(context, l.giftEndEyebrow),
             key: const ValueKey('gift-end-eyebrow'),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 2.4,
+              spacing: 2,
               color: p.inkMuted,
             ),
           ),
@@ -542,9 +539,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
             _offerCaps(context, l.giftLossTitle),
             key: const ValueKey('gift-end-loss-title'),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 2.4,
+              spacing: 2,
               color: p.inkMuted,
             ),
           ),
@@ -710,7 +707,11 @@ class _GiftFigures extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: _OfferFigureCell(figure: figures[i], short: short),
+                    child: _OfferFigureCell(
+                      figure: figures[i],
+                      short: short,
+                      ink: p.ink,
+                    ),
                   ),
                   if (i + 1 < figures.length) ...[
                     const SizedBox(width: 16),
@@ -718,6 +719,7 @@ class _GiftFigures extends StatelessWidget {
                       child: _OfferFigureCell(
                         figure: figures[i + 1],
                         short: short,
+                        ink: p.ink,
                       ),
                     ),
                   ],

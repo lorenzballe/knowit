@@ -6,8 +6,9 @@
 
 A course is one JSON file in `tool/courses/src/`, named by its id
 (`tool/courses/src/<id>.json`); docs/COURSES.md says how to write one. Every
-course is checked here first (`check_course`), and nothing is written while
-any of them fails.
+course is checked here first (`check_course`), then the questions of all of
+them together (`check_answers`), and nothing is written while any of them
+fails.
 
 The courses travel the remote document's road (tool/remote/bundle.py): one
 document, written from the same bytes to
@@ -64,14 +65,21 @@ PLACEHOLDER = re.compile(
     re.IGNORECASE,
 )
 
-COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "color"}
+COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "flat", "color"}
 PART_KEYS = {"title", "lessons"}
-LESSON_KEYS = {"id", "title", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art", "stops"}
+LESSON_KEYS = {"id", "title", "hook", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art", "stops"}
 ASK_KEYS = {"after", "q", "options", "answer", "why"}
 
 #: The largest a lesson's scene may be, in characters of SVG.
 MOST_ART = 36000
 SOURCE_KEYS = {"title", "url"}
+
+#: The longest line that stands under a lesson's name on the card before it.
+MOST_HOOK = 90
+
+#: How many questions there must be before their answers are weighed
+#: together: fewer say nothing of a habit.
+LEAST_ASKS = 8
 
 #: What can stand between a lesson's paragraphs (lib/courses/lesson_stops.dart):
 #: what each kind must have, and what it may.
@@ -146,6 +154,8 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
         bad("end: what the reader can do now, in a line")
     if "cover" in doc:
         out.extend(f"{name}: {m}" for m in check_art(doc["cover"], "cover"))
+    if "flat" in doc and not isinstance(doc["flat"], bool):
+        bad("flat: true or false")
     if "color" in doc and not (isinstance(doc["color"], str) and re.match(r"^#[0-9A-Fa-f]{6}$", doc["color"])):
         bad("color: like #3A0CA3")
     parts = doc.get("parts")
@@ -166,11 +176,23 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
             bad(f"{where}: at least one lesson")
             continue
         for li, lesson in enumerate(lessons, 1):
-            out.extend(f"{name}: {where}, lesson {li}: {m}" for m in check_lesson(lesson))
+            first = pi == 1 and li == 1
+            out.extend(f"{name}: {where}, lesson {li}: {m}" for m in check_lesson(lesson, first))
     return out
 
 
-def check_lesson(lesson: object) -> list[str]:
+def only_asks(lesson: dict) -> bool:
+    """Whether a lesson only asks about the ones before it: a paragraph, then
+    its questions (`Lesson.check`, lib/courses/courses.dart)."""
+    paras, stops = lesson.get("paragraphs"), lesson.get("stops")
+    if not isinstance(paras, list) or len(paras) != 1 or not isinstance(stops, list):
+        return False
+    asks = [s for s in stops if isinstance(s, dict) and s.get("kind") == "ask"]
+    return len(asks) + ("ask" in lesson) > 1
+
+
+def check_lesson(lesson: object, first: bool = True) -> list[str]:
+    """Everything wrong with one lesson; [first] when none comes before it."""
     out: list[str] = []
     if not isinstance(lesson, dict):
         return ["a lesson is an object"]
@@ -191,7 +213,9 @@ def check_lesson(lesson: object) -> list[str]:
         out.append("paragraphs: a list of paragraphs, none empty")
         paras = []
     sources = lesson.get("sources")
-    if not isinstance(sources, list) or not sources:
+    if sources is None and only_asks(lesson) and not first:
+        pass  # What it asks about, the lessons before it have sourced.
+    elif not isinstance(sources, list) or not sources:
         out.append("sources: at least one, where what the lesson says can be checked")
     else:
         for si, s in enumerate(sources, 1):
@@ -224,6 +248,12 @@ def check_page(lesson: dict, paras: int) -> list[str]:
         out.append("heads: each is over a paragraph there is, and not over the first")
     if "rule" in lesson and not _text(lesson["rule"]):
         out.append("rule: a line")
+    if "hook" in lesson:
+        hook = lesson["hook"]
+        if not _text(hook) or "\n" in hook:
+            out.append("hook: a line")
+        elif len(hook) > MOST_HOOK:
+            out.append(f"hook: {len(hook)} characters, more than {MOST_HOOK}")
     if (ask := lesson.get("ask")) is not None:
         if not isinstance(ask, dict) or set(ask) != ASK_KEYS:
             out.append(f"ask: an object with {', '.join(sorted(ASK_KEYS))}")
@@ -299,6 +329,8 @@ def check_stop(stop: object, where: str, paras: int) -> list[str]:
             out.append(f"{where}: the answer is between min and max")
         elif (stop["answer"] - stop["min"]) % numbers[3]:
             out.append(f"{where}: a step that lands on the answer")
+        elif right_untouched(stop["min"], stop["max"], numbers[3], stop["answer"]):
+            out.append(f"{where}: the line starts half way, where the answer is already right: move min or max")
         if "unit" in stop and (not _text(stop["unit"]) or "{n}" not in stop["unit"]):
             out.append(f"{where}: unit says where the number goes, like €{{n}}")
     elif kind == "art":
@@ -319,6 +351,52 @@ def check_stop(stop: object, where: str, paras: int) -> list[str]:
         for key in sorted(given):
             if not _text(stop[key]):
                 out.append(f"{where}: {key} is a line of text")
+    return out
+
+
+def right_untouched(least: int, most: int, step: int, answer: int) -> bool:
+    """Whether a number to guess is right before the reader has moved it: the
+    line starts half way, and within a tenth of its length counts as right
+    (GuessStop, lib/courses/lesson_stops.dart)."""
+    start = least + (most - least + step) // (2 * step) * step
+    return abs(start - answer) * 10 <= most - least
+
+
+def questions(course: dict) -> list[dict]:
+    """Every question a course asks, half way and between its paragraphs."""
+    out: list[dict] = []
+    for part in course["parts"]:
+        for lesson in part["lessons"]:
+            if "ask" in lesson:
+                out.append(lesson["ask"])
+            out.extend(s for s in lesson.get("stops", []) if s["kind"] == "ask")
+    return out
+
+
+def check_answers(courses: list[dict]) -> list[str]:
+    """What gives the right answers away without reading: most of them in the
+    same place, or most of them the longest option."""
+    asks = [a for c in courses for a in questions(c)]
+    if len(asks) < LEAST_ASKS:
+        return []
+    out: list[str] = []
+    places = [a["answer"] for a in asks]
+    for place in sorted(set(places)):
+        if places.count(place) * 2 > len(asks):
+            out.append(
+                f"questions: the right answer is option {place + 1} in {places.count(place)} of {len(asks)}, "
+                "more than half: move some"
+            )
+    longest = 0
+    for a in asks:
+        sizes = [len(o) for o in a["options"]]
+        right = sizes.pop(a["answer"])
+        longest += right > max(sizes)
+    if longest * 2 > len(asks):
+        out.append(
+            f"questions: the right answer is the longest in {longest} of {len(asks)}, "
+            "more than half: shorten some"
+        )
     return out
 
 
@@ -348,6 +426,8 @@ def load() -> tuple[list[dict], list[str]]:
                 lesson_ids[lesson["id"]] = path.stem
         if not doc.get("draft"):
             courses.append(doc)
+    if not problems:
+        problems.extend(check_answers(courses))
     courses.sort(key=lambda c: (known_subjects.index(c["subject"]), c.get("order", 0), c["id"]))
     return [published(c) for c in courses], problems
 
@@ -359,7 +439,7 @@ def published(c: dict) -> dict:
         "subject": c["subject"],
         "title": c["title"],
         "line": c["line"],
-        **{k: c[k] for k in ("end", "cover", "color") if k in c},
+        **{k: c[k] for k in ("end", "cover", "flat", "color") if k in c},
         "themes": list(c.get("themes", [])),
         "parts": [
             {
@@ -372,9 +452,9 @@ def published(c: dict) -> dict:
                         "minutes": l["minutes"],
                         "paragraphs": list(l["paragraphs"]),
                         "sources": [
-                            {k: s[k] for k in ("title", "url") if k in s} for s in l["sources"]
+                            {k: s[k] for k in ("title", "url") if k in s} for s in l.get("sources", [])
                         ],
-                        **{k: l[k] for k in ("heads", "ask", "rule", "art", "stops") if k in l},
+                        **{k: l[k] for k in ("hook", "heads", "ask", "rule", "art", "stops") if k in l},
                     }
                     for l in p["lessons"]
                 ],

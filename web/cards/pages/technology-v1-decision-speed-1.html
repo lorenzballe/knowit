@@ -11,12 +11,14 @@
 <style>
 #stage{display:flex;flex:1;min-height:0;position:relative;padding:0;overflow:hidden;background:none;border:0;box-shadow:none;border-radius:0}
 #cv{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
-#act{align-self:flex-start;font:800 max(2.1cqh,14px)/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#fff;background:#ff3b1f;border:0;border-radius:0;padding:1.4cqh 6cqw;cursor:pointer;box-shadow:0 .5cqh 0 #111;transition:transform .08s ease-out,box-shadow .08s ease-out,background .15s}
+#act{align-self:flex-start;font:800 max(2.1cqh,14px)/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#fff;background:#d42c13;border:0;border-radius:0;padding:1.4cqh 6cqw;cursor:pointer;box-shadow:0 .5cqh 0 #111;transition:transform .08s ease-out,box-shadow .08s ease-out,background .15s}
 #act:active{transform:translateY(.4cqh);box-shadow:0 .1cqh 0 #111}
 #act.abort{background:#111;box-shadow:0 .5cqh 0 #ff3b1f}
 #act:disabled{opacity:.45;cursor:default}
 #why{font:600 max(1.6cqh,12.5px)/1.3 var(--body);margin:0;overflow-wrap:break-word}
 .say,.keep{overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Aim and launch · when to brake">
   <div class="in">
@@ -37,6 +39,7 @@
 (() => {
   const cv = Kit.$('cv'), act = Kit.$('act'), card = Kit.$('card');
   const HOT = '#ff3b1f', PAINT = '#ffffff';
+  const HOTB = '#941d0e', HOTT = '#5f1d11';     // the same red, deep enough for large and small words on the blue
   // Normalised physics: runway length 1, takeoff push A, braking B (brakes are stronger than engines), grass drags harder.
   const A = 1, B = 1.7, BG = B * 1.8, TS = 0.3;
   const X1 = 1 / (1 + A / B);          // where stopping distance = runway left: V1
@@ -204,7 +207,7 @@
     const availNum = nb - (topPad + fs * 1.7);
     const F2 = Math.max(18, Math.min(availNum / .76, leftW / (r100 + .3)));
     const F1 = Math.max(18, Math.min(availNum / .74, (rightW - lblW - 12) / rV));
-    const yL = Math.min(nb - F2 * .76, nb - F1 * .74) - fs * .8;
+    const yL = Math.min(Math.min(nb - F2 * .76, nb - F1 * .74) - fs * .8, nb - fs * 2.45);      // always over the two words beside V1
 
     // a quiet caption, when the stage is tall enough
     if (yL - fs - topPad > fs * 2.4) {
@@ -275,18 +278,18 @@
     txt(c, 'Runway ahead', pad, yL, lb, ink, 'left', bC);
     const left = Math.max(0, Math.round((1 - Math.min(x, 1)) * 100));
     const nw = tw0(c, String(left), `800 ${F2}px ${DISP}`);
-    txt(c, String(left), pad - F2 * .03, nb, `800 ${F2}px ${DISP}`, left < 40 && st !== 'idle' ? HOT : ink, 'left', bC);
+    txt(c, String(left), pad - F2 * .03, nb, `800 ${F2}px ${DISP}`, left < 40 && st !== 'idle' ? HOTB : ink, 'left', bC);
     txt(c, '%', pad + nw + 3, nb, `800 ${Math.max(12, F2 * .3)}px ${DISP}`, ink, 'left', bC);
 
     txt(c, 'V1', rightX, nb, `900 ${F1}px ${DISP}`, mix(.22), 'left', bC);
     if (rv > 0) { c.save(); c.beginPath(); c.rect(rightX - 4, nb - F1, (F1 * rV + 10) * e3(rv * 1.2 - .1), F1 * 1.1); c.clip();
-      txt(c, 'V1', rightX, nb, `900 ${F1}px ${DISP}`, HOT); c.restore(); }
+      txt(c, 'V1', rightX, nb, `900 ${F1}px ${DISP}`, HOTB); c.restore(); }
     const lx = rightX + F1 * rV + 10;
     txt(c, 'Decision', lx, nb - fs * 1.25, lb, ink, 'left', bC);
     txt(c, rv > 0 ? 'speed' : 'speed?', lx, nb, lb, ink, 'left', bC);
     let tl = 'Too late to stop →';
     if (tw0(c, tl, lb) > rightW) tl = tw0(c, 'Too late to stop', lb) <= rightW ? 'Too late to stop' : 'Too late →';
-    txt(c, tl, rightX, yL, lb, HOT, 'left', e3(rv * 1.5 - .4));
+    txt(c, tl, rightX, yL, lb, HOTT, 'left', e3(rv * 1.5 - .4));
 
     // ---------- below: speed | outcome ----------
     const yA = yRb + 10 + fs, bh = Math.max(8, fs * .7), by = yA + 5, tapeW = Math.max(40, leftW);
@@ -294,7 +297,7 @@
     c.globalAlpha = bC; c.fillStyle = mix(.22); c.fillRect(pad, by, tapeW, bh);
     c.fillStyle = ink; c.fillRect(pad, by, tapeW * cl(v / VMAX), bh);
     if (rv > 0) { const tx = pad + tapeW * V1v / VMAX; c.fillStyle = HOT; c.fillRect(tx - 1.5, by - 4, 3, bh + 8);
-      txt(c, 'V1', tx, yA, `700 ${fs}px ${BODY}`, HOT, 'center', rv); }
+      txt(c, 'V1', tx, yA, `700 ${fs}px ${BODY}`, HOTT, 'center', rv); }
     c.globalAlpha = 1;
     const bottom = yRb + botH - 4;
     if (tries.some(t => t.x != null)) {
@@ -315,7 +318,7 @@
       const topW = yA - fs * .75, subRoom = bottom - topW - fs * 1.35;
       const F3 = Math.max(14, Math.min(subRoom / .76, 48, rightW / rW));
       const wb = topW + F3 * .76, a = e3(T.res);
-      txt(c, word, rightX + (1 - a) * 16, wb, `900 ${F3}px ${DISP}`, result === 'over' ? HOT : ink, 'left', a);
+      txt(c, word, rightX + (1 - a) * 16, wb, `900 ${F3}px ${DISP}`, result === 'over' ? (F3 < 24 ? HOTT : HOTB) : ink, 'left', a);
       if (wb + fs * 1.35 <= bottom + 2) txt(c, sub, rightX, wb + fs * 1.35, lb, ink, 'left', a);
     }
     c.restore();
@@ -351,7 +354,7 @@
     if (!revealed) reveal();
   }
   function reveal() {
-    revealed = true; Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    revealed = true; Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     requestAnimationFrame(() => { if (ctx) layout(); });
     if (Kit.calm || typeof gsap === 'undefined') { T.rv = 1; return; }
     gsap.to(T, {rv: 1, duration: 1.3, ease: 'power3.inOut', delay: .25, onStart: () => {

@@ -7,8 +7,9 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "How long did the radiation linger in Nagasaki?",
-  "answer": "The bomb burst high in the air and held only a modest amount of nuclear material, and its isotopes were short-lived. So 80% of the residual radiation was gone within the first day, and within a month both cities were near normal. A reactor like Chernobyl, by contrast, holds tonnes of uranium.",
-  "move": "An air burst with little, short-lived fuel fades in days, not decades.",
+  "answer": "Mostly days. The bomb burst 500 metres up and its fireball carried most of the plutonium into the stratosphere. What stayed on the ground was short-lived: nearly 80% of its dose was spent within a day. Chernobyl contaminated the land on a far larger scale. The bomb had killed 60,000 to 80,000 people within months.",
+  "move": "How long radiation lingers depends on what stays on the ground, not on the blast.",
+  "why": "Near the hypocentre, neutrons from the bomb made the soil and the buildings briefly radioactive. Of the dose this gave, nearly 80% came in the first day, about 10% between days two and five, and the rest afterwards. Fires kept most people out until the next day.",
   "keywords": [
     "nagasaki",
     "radiation",
@@ -29,11 +30,18 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Nagasaki's valley between green hills, the bomb's burst drawn high in the air above it, and the radiation it left behind as 20 yellow hazard marks over the city, each 5% of it. The reader drags a strip to say how much was gone after 24 hours, and marks vanish as they drag; then the real day passes and 16 of the 20 go: 80%.",
+    "label": "Nagasaki's valley between green hills, the bomb's burst drawn high in the air above it, and the radiation it left behind as 20 yellow hazard marks over the city, each 5% of it. The reader drags a strip to say how much was gone after 24 hours, and marks vanish as they drag; then the real day passes and 16 of the 20 go: nearly 80%.",
     "graded": false
   },
-  "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=1213s",
+  "source": "Radiation Effects Research Foundation, FAQ",
+  "source_kind": "institution",
+  "reference": "https://www.rerf.or.jp/en/faq/",
+  "watch": {
+    "url": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=1213s",
+    "by": "Geopop (YouTube, 2026)"
+  },
+  "quote": "The induced radioactivity decayed very quickly with time. In fact, nearly 80% of the above-mentioned doses were released within a day, about 10% between days 2 and 5, and the remaining 10% from day 6 afterward.",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-27",
+  "pick": 2
 }

@@ -10,6 +10,8 @@
 /// next day deals the shelves again.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 import '../../../data/dated_lines.dart';
@@ -975,7 +977,11 @@ class ExploreShelves {
       final List<(Pill, double)> scored = [
         for (final Pill p in PillBank.cards)
           if (unread(p) && reachesReader(p, app.place))
-            (p, leanOf(p, taste) + shelfHash('$salt:${p.id}') % 1000 / 5000),
+            (
+              p,
+              math.log(leanOf(p, taste)) +
+                  shelfHash('$salt:${p.id}') % 1000 / 2000,
+            ),
       ]..sort((a, b) => b.$2.compareTo(a.$2));
       final Map<String, int> perSubject = {};
       final List<Pill> out = [];

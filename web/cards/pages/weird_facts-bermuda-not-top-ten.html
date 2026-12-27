@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: thinking-bermuda-top-ten -->
 <!-- Thought to carry: how often you hear about a danger is not how often it strikes; fame is not a count.
-     Front: a ten-step staircase, "the WWF's 10 most dangerous seas, 2013", narrow at #1 and widest at the ground.
+     Front: a ten-step staircase, the ten seas that lost most ships, narrow at #1 and widest at the ground.
      The big red Bermuda Triangle waits at the top right, level with step 1. Each step has the same faint dashed slot
      at its end, and the ground has a dashed strip of the same weight. That makes eleven equal places to put it.
      Tap one to carry the triangle down, then say how sure you are.
-     Back: the same ten steps, same size and place, now filled with ink. The big triangle is still up top ("how famous").
-     A dotted line drops from it to a small triangle on the ground ("where the WWF put it"). The obscure seas are named
-     beside the ladder without a rank, because the video gives none. Your pick is drawn on its step as a red dashed outline marked "you". -->
+     Back: the same ten steps, same size and place, now filled with ink and named, in the study's own order. The big
+     triangle is still up top ("how famous"). A dotted line drops from it to a small triangle on the ground, off the list.
+     Your pick is marked "you" inside its step. -->
 <title>The legend that missed the list</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -26,6 +26,7 @@
 #pic{cursor:pointer;touch-action:manipulation}
 .front{padding-bottom:max(5.6cqh,46px)}
 .face{gap:1.2cqh}
+.face.back{gap:max(1.2cqh,9px)}
 .back .big{margin:0;font-size:clamp(26px,7vw,34px);line-height:1.05}
 .back .you{margin:0;font:600 15px/1.3 var(--body);color:var(--k)}
 /* confidence: full ink, outlined pills that fill black when chosen */
@@ -42,16 +43,16 @@
     <div class="turn">
       <section class="face front">
         <h2 class="q">Where did the WWF rank the Bermuda Triangle in its 2013 study?</h2>
-        <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A staircase of ten steps, the WWF's ten most dangerous sea areas in 2013, number 1 at the top. Each step and the ground beside it is a place to put the red Bermuda Triangle."></svg></div>
+        <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A staircase of ten steps, the ten sea areas that lost most ships from 1999 to 2011, number 1 at the top. Each step and the ground beside it is a place to put the red Bermuda Triangle."></svg></div>
         <div class="sure" id="sure"></div>
         <p class="say" id="say">Tap a step, or the ground.</p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">Not even in the top 10.</p>
         <p class="you" id="you"></p>
-        <div class="stagebox"><svg id="pic2" role="img" aria-label="The same ten steps, now filled in: the WWF's top ten, 2013. The Eastern Mediterranean and the Black Sea are ranked above the Bermuda Triangle. The big Bermuda Triangle, labelled how famous, sits high. A dotted line drops from it to a small triangle on the ground, off the list, labelled where the WWF put it."></svg></div>
+        <div class="stagebox"><svg id="pic2" role="img" aria-label="The same ten steps, now filled in and named: South China Sea and East Indies, Japan and Korea, Eastern Mediterranean and Black Sea, British Isles and North Sea, the Gulf, West Africa, Western Mediterranean, East Africa, Bay of Bengal, West Indies. The big Bermuda Triangle, labelled how famous, sits high. A dotted line drops from it to a small triangle on the ground, off the list."></svg></div>
         <div class="keep"><b>WHAT TO KEEP</b> How often you hear about a danger says little about how often it strikes.</div>
-        <div class="foot"><span class="src">Source · Geopop, “Cosa c'è di vero nel "mistero" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025).</span></div>
+        <div class="foot"><span class="src">Source · Southampton Solent University for WWF, 2013</span></div>
       </section>
     </div>
   </div>
@@ -68,6 +69,9 @@ const Turn = {
 (() => {
   const A = '#e8492c';            // the Bermuda Triangle (and your guess of it): one meaning only
   const OFF = 11;                 // "not in the top 10"
+  // The study's ten, in its order (Figure 3, ships lost 1999–2011), each with a shorter way to write it.
+  const SEAS = [['South China Sea, East Indies', 'S. China Sea, East Indies', 'S. China Sea, E. Indies'], ['Japan, Korea'], ['Eastern Med., Black Sea', 'E. Med., Black Sea'], ['British Isles, North Sea', 'British Isles, N. Sea'],
+    ['The Gulf'], ['West Africa'], ['Western Mediterranean', 'W. Mediterranean'], ['East Africa'], ['Bay of Bengal'], ['West Indies']];
   let pick = -1, pct = 0, answered = false, turned = false, F = null, B = null, tl = null;
   const chip = {cx: 0, cy: 0, k: 1};
 
@@ -82,7 +86,7 @@ const Turn = {
     if (sh) e.setAttribute('x', x + sh); return e;
   };
   const tri = (s, h) => `${-s / 2},${h / 3} ${s / 2},${h / 3} 0,${-2 * h / 3}`;
-  const DASH = {fill: 'none', stroke: 'currentColor', 'stroke-opacity': .4, 'stroke-width': 1.2, 'stroke-dasharray': '3 2.5', 'stroke-linejoin': 'round'};
+  const DASH = {fill: 'none', stroke: 'currentColor', 'stroke-opacity': .8, 'stroke-width': 1.3, 'stroke-dasharray': '3 2.5', 'stroke-linejoin': 'round'};
 
   // One geometry for both faces: same steps, same size, same place, so the turn shows the same object answered.
   function geo(svg) {
@@ -106,7 +110,7 @@ const Turn = {
     if (r === OFF) return {cx: g.gx, cy: g.GY - 1.5 - g.hk / 3, k: g.hk / g.h};
     return {cx: g.gx, cy: g.colTop + 2 + 2 * g.h / 3, k: 1};   // waiting, level with step 1
   }
-  const title = (svg, g) => fit(txt(svg, g.x0, g.colTop - g.fs * .7, "The WWF's 10 most dangerous seas, 2013", g.fs, {'font-weight': 800}), g.W);
+  const title = (svg, g) => fit(txt(svg, g.x0, g.colTop - g.fs * .7, "The ten seas that lost most ships, 1999–2011", g.fs, {'font-weight': 800}), g.W);
 
   // ---------- the front ----------
   let chipG = null, chipLab = null;
@@ -117,15 +121,15 @@ const Turn = {
     for (let r = 1; r <= 10; r++) {
       const y = rowTop(g, r), s = Kit.mk('g', {'data-r': r, class: 'step'}, svg);
       Kit.mk('rect', {x: g.x0, y, width: g.end(r) + 5 + g.sk + 12 - g.x0, height: g.hS, fill: 'transparent'}, s);
-      Kit.mk('rect', {class: 'bar', x: g.x0, y: y + 1.5, width: g.wid(r), height: Math.max(0, g.hS - 3), rx: 3, fill: 'currentColor', 'fill-opacity': r === pick ? .16 : .07, stroke: 'currentColor', 'stroke-opacity': .4, 'stroke-width': 1.4}, s);
-      txt(s, g.x0 + g.fs * .6, y + g.hS / 2 + g.nfs * .36, r, g.nfs, {'font-weight': 800, 'fill-opacity': .55});
+      Kit.mk('rect', {class: 'bar', x: g.x0, y: y + 1.5, width: g.wid(r), height: Math.max(0, g.hS - 3), rx: 3, fill: 'currentColor', 'fill-opacity': r === pick ? .22 : .07, stroke: 'currentColor', 'stroke-opacity': .8, 'stroke-width': 1.4}, s);
+      txt(s, g.x0 + g.fs * .6, y + g.hS / 2 + g.nfs * .36, r, g.nfs, {'font-weight': 800});
       const sp = spot(g, r);
       Kit.mk('polygon', Object.assign({points: tri(g.sk, g.hk), transform: `translate(${sp.cx},${sp.cy})`}, DASH), s);
     }
     Kit.mk('line', {x1: 0, x2: g.W, y1: g.GY, y2: g.GY, stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round'}, svg);
     const gs = Kit.mk('g', {'data-r': OFF, class: 'step'}, svg);
     Kit.mk('rect', {x: g.xs - 6, y: g.GY - g.hS - 4, width: g.W - g.xs + 6, height: g.hS + 4 + g.band, fill: 'transparent'}, gs);
-    Kit.mk('rect', Object.assign({}, DASH, {class: 'bar', x: g.xs, y: g.GY - g.hS + 1.5, width: Math.max(0, g.W - 2 - g.xs), height: Math.max(0, g.hS - 3), rx: 3, fill: 'currentColor', 'fill-opacity': pick === OFF ? .16 : 0}), gs);
+    Kit.mk('rect', Object.assign({}, DASH, {class: 'bar', x: g.xs, y: g.GY - g.hS + 1.5, width: Math.max(0, g.W - 2 - g.xs), height: Math.max(0, g.hS - 3), rx: 3, fill: 'currentColor', 'fill-opacity': pick === OFF ? .22 : 0}), gs);
     fit(txt(gs, g.W - 2, g.GY + g.fs * 1.35, 'Not in the top 10', g.fs, {'text-anchor': 'end'}), g.W);
     chipG = Kit.mk('g', {style: 'pointer-events:none'}, svg);
     Kit.mk('polygon', {points: tri(g.s, g.h), fill: A, stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke'}, chipG);
@@ -140,7 +144,7 @@ const Turn = {
     const first = pick < 0; pick = r; Kit.haptic('selection');
     Kit.$('pic').querySelectorAll('.step').forEach(s => {
       const n = +s.dataset.r, b = s.querySelector('.bar');
-      b.setAttribute('fill-opacity', n === r ? .16 : n === OFF ? 0 : .07);
+      b.setAttribute('fill-opacity', n === r ? .22 : n === OFF ? 0 : .07);
     });
     const to = spot(F, r);
     if (Kit.calm) { Object.assign(chip, to); applyChip(); chipLab.style.opacity = 0; }
@@ -174,7 +178,7 @@ const Turn = {
       const y = rowTop(g, r);
       bars.push(Kit.mk('rect', {x: g.x0, y: y + 1.5, width: g.wid(r), height: Math.max(0, g.hS - 3), rx: 3, fill: 'currentColor', 'fill-opacity': 1, stroke: 'currentColor', 'stroke-opacity': .4, 'stroke-width': 1.4}, svg));
       const ny = y + g.hS / 2 + g.nfs * .36, nx = g.x0 + g.fs * .6;
-      inks.push(txt(svg, nx, ny, r, g.nfs, {'font-weight': 800, 'fill-opacity': .55}));
+      inks.push(txt(svg, nx, ny, r, g.nfs, {'font-weight': 800}));
       lights.push(txt(svg, nx, ny, r, g.nfs, {'font-weight': 800, style: 'font-family:var(--body);fill:var(--c)'}));
     }
     Kit.mk('line', {x1: 0, x2: g.W, y1: g.GY, y2: g.GY, stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round'}, svg);
@@ -182,48 +186,41 @@ const Turn = {
     // fame: the big triangle, exactly as loud as on the front
     const rest = spot(g, -1);
     Kit.mk('polygon', {points: tri(g.s, g.h), transform: `translate(${rest.cx},${rest.cy})`, fill: A, stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, svg);
-    const nm = g.colTop + 2 + g.h + g.fs * 1.55;
-    fit(txt(svg, g.W - 2, nm, 'Bermuda Triangle', g.fs * 1.3, {'text-anchor': 'end', 'font-weight': 800}), g.W);
-    const hf = nm + g.fs * 1.3;
-    fit(txt(svg, g.W - 2, hf, 'how famous', g.fs, {'text-anchor': 'end', 'font-weight': 600}), g.W);
+    const lf = g.fs * 1.1, nm = g.colTop + 2 + g.h + lf * 1.3;
+    const l1 = fit(txt(svg, g.W - 2, nm, 'Bermuda', lf, {'text-anchor': 'end', 'font-weight': 800}), g.W);
+    const l2 = fit(txt(svg, g.W - 2, nm + lf * 1.32, 'Triangle', lf, {'text-anchor': 'end', 'font-weight': 800}), g.W);
+    const hf = nm + lf * 1.32 + g.fs * 1.45;
+    const l3 = fit(txt(svg, g.W - 2, hf, 'how famous', g.fs, {'text-anchor': 'end', 'font-weight': 600}), g.W);
 
-    // the rank: a dotted drop to the ground
+    // the rank: a dotted drop to the ground, off the list
     const sp = spot(g, OFF), y1 = hf + g.fs * .75;
     const line = Kit.mk('line', {x1: g.gx, x2: g.gx, y1, y2: y1, stroke: 'currentColor', 'stroke-width': 1.8, 'stroke-linecap': 'round', 'stroke-dasharray': '0 5'}, svg);
     const small = Kit.mk('polygon', {points: tri(g.sk, g.hk), fill: A, stroke: 'currentColor', 'stroke-width': 1.4, 'stroke-linejoin': 'round'}, svg);
     const o = {y: y1 + 2 * g.hk / 3};
     const setDrop = () => { small.setAttribute('transform', `translate(${sp.cx},${o.y})`); line.setAttribute('y2', Math.max(y1, o.y - 2 * g.hk / 3 - 5)); };
     setDrop();
-    const gl = fit(txt(svg, g.W - 2, g.GY + g.fs * 1.35, pick === OFF ? 'where the WWF put it, and you' : 'where the WWF put it', g.fs, {'text-anchor': 'end', 'font-weight': 700}), g.W);
+    const gl = fit(txt(svg, g.W - 2, g.GY + g.fs * 1.35, pick === OFF ? 'off the list, as you said' : 'off the list', g.fs, {'text-anchor': 'end', 'font-weight': 700}), g.W);
 
-    // what the video says ranked above it, with no rank invented
-    const tag = Kit.mk('g', {}, svg), lh = 12 * 1.5, lines = ['above it:', 'Eastern', 'Mediterranean,', 'Black Sea'];
-    const els = lines.map((t, i) => txt(tag, 0, g.GY - 6 - (lines.length - 1 - i) * lh, t, 12, {'font-weight': i ? 700 : 500, 'fill-opacity': i ? 1 : .65}));
-    const tw = Math.max(...els.map(e => e.getComputedTextLength()));
-    const tx = g.gx - g.sk / 2 - 10 - tw;
-    els.forEach(e => e.setAttribute('x', tx));
+    // the ten seas, in the study's order, each as long as its room lets it be
+    const wide = Math.max(l1.getComputedTextLength(), l2.getComputedTextLength(), l3.getComputedTextLength());
+    const room = y => y < g.colTop + g.h + 4 ? g.gx - g.s / 2 * Math.min(1, (y - g.colTop) / g.h) - 9 : y - g.hS * .8 < hf + 4 ? g.W - 2 - wide - 8 : g.gx - g.sk / 2 - 8;
+    const names = SEAS.map((v, i) => {
+      const y = rowTop(g, i + 1) + g.hS / 2 + g.nfs * .36, x = g.end(i + 1) + 8;
+      const e = txt(svg, x, y, v[0], g.nfs, {'font-weight': 700});
+      for (const t of v) { e.textContent = t; if (x + e.getComputedTextLength() <= room(y + 4)) break; }
+      return e;
+    });
 
-    // your pick, drawn on the ladder itself
+    // your pick, said inside its step
     let pm = null;
-    if (pick >= 1 && pick <= 10) {
-      const p = spot(g, pick); pm = Kit.mk('g', {}, svg);
-      Kit.mk('polygon', {points: tri(g.sk, g.hk), transform: `translate(${p.cx},${p.cy})`, fill: 'none', stroke: A, 'stroke-width': 1.8, 'stroke-dasharray': '3 2.5', 'stroke-linejoin': 'round'}, pm);
-      const ap = p.cy - 2 * g.hk / 3, rt = p.cx + g.sk / 2;
-      if (pick <= 5) {
-        Kit.mk('line', {x1: rt + 3, x2: rt + 11, y1: p.cy, y2: p.cy, stroke: 'currentColor', 'stroke-width': 1}, pm);
-        txt(pm, rt + 14, p.cy + g.fs * .36, 'you', g.fs);
-      } else {
-        Kit.mk('line', {x1: p.cx + 3, x2: p.cx + 7, y1: ap - 1, y2: ap - 5, stroke: 'currentColor', 'stroke-width': 1}, pm);
-        txt(pm, p.cx + 9, ap - 3, 'you', g.fs);
-      }
-    }
+    if (pick >= 1 && pick <= 10) pm = txt(svg, g.end(pick) - 6, rowTop(g, pick) + g.hS / 2 + g.nfs * .36, 'you', g.nfs, {'data-you': '', 'text-anchor': 'end', 'font-weight': 800, fill: '#b3260c'});
 
     tl = gsap.timeline({paused: true});
     const st = {each: .07, from: 'end'};
     tl.fromTo(bars, {attr: {'fill-opacity': .07}}, {attr: {'fill-opacity': 1}, duration: .3, stagger: st, ease: 'power1.out'}, .1)
       .fromTo(inks, {opacity: 1}, {opacity: 0, duration: .3, stagger: st}, .1)
       .fromTo(lights, {opacity: 0}, {opacity: 1, duration: .3, stagger: st}, .1)
-      .fromTo(tag, {opacity: 0}, {opacity: 1, duration: .4}, .95)
+      .fromTo(names, {opacity: 0}, {opacity: 1, duration: .3, stagger: st}, .3)
       .fromTo(o, {y: y1 + 2 * g.hk / 3}, {y: sp.cy, duration: .75, ease: 'power2.in', onUpdate: setDrop}, 1.25)
       .fromTo(gl, {opacity: 0}, {opacity: 1, duration: .4}, 2.0);
     if (pm) tl.fromTo(pm, {opacity: 0}, {opacity: 1, duration: .4}, 2.25);

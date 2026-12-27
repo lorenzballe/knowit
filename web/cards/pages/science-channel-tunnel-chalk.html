@@ -15,11 +15,13 @@
 .chip.bad{text-decoration:line-through;opacity:.6}
 #bore{font:800 max(2.3cqh,15px)/1.1 var(--body);letter-spacing:.04em;color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.9cqh 4cqw;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .12s}
 #bore.held{transform:scale(.97)}
-#bore:disabled{opacity:.45}
+#bore:disabled{opacity:1;color:var(--k);background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 55%,transparent);cursor:default}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.35 var(--body);margin:0}
 .say{overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Hold to bore">
   <div class="in">
@@ -81,9 +83,10 @@ function drawStatic() {
   Kit.mk('path', {d: `M${.12 * W} ${.08 * H} L${.88 * W} ${.08 * H} Q${.84 * W} ${.15 * H} ${.8 * W} ${.2 * H} L${.2 * W} ${.2 * H} Q${.16 * W} ${.15 * H} ${.12 * W} ${.08 * H}Z`, fill: '#2f6fa3'}, svg);
   Kit.mk('path', {d: `M0 ${.07 * H} L${.12 * W} ${.08 * H} Q${.16 * W} ${.15 * H} ${.2 * W} ${.2 * H} L0 ${.2 * H}Z`, fill: '#5f8a4c'}, svg);
   Kit.mk('path', {d: `M${W} ${.07 * H} L${.88 * W} ${.08 * H} Q${.84 * W} ${.15 * H} ${.8 * W} ${.2 * H} L${W} ${.2 * H}Z`, fill: '#5f8a4c'}, svg);
-  [txt(.02 * W, .055 * H + fs * .4, 'ENGLAND', fs, 'start', '#10100c', svg),
-   txt(.98 * W, .055 * H + fs * .4, 'FRANCE', fs, 'end', '#10100c', svg)].forEach(t => t.setAttribute('stroke', 'none'));
-  txt(.5 * W, .13 * H + fs * .35, 'THE CHANNEL', fs * .9, 'middle', 'rgba(255,255,255,.85)', svg, 600);
+  const cy = Math.max(fs * .74, Math.min(.055 * H + fs * .4, .07 * H - 1.5));
+  [txt(.02 * W, cy, 'ENGLAND', fs, 'start', '#10100c', svg),
+   txt(.98 * W, cy, 'FRANCE', fs, 'end', '#10100c', svg)].forEach(t => t.setAttribute('stroke', 'none'));
+  txt(.5 * W, .13 * H + fs * .35, 'THE CHANNEL', Math.max(12, fs * .9), 'middle', '#fff', svg, 600);
   // upper: cracked porous rock
   Kit.mk('rect', {x: 0, y: L[0].a * H, width: W, height: (L[0].b - L[0].a) * H, fill: '#8f8a7c'}, svg);
   cracks.forEach(p => Kit.mk('polyline', {points: p.map(q => `${q[0] * W},${q[1] * H}`).join(' '), fill: 'none', stroke: '#3b382f', 'stroke-width': Math.max(1.2, W * .004), 'stroke-linejoin': 'round'}, svg));
@@ -100,11 +103,13 @@ function drawStatic() {
   // highlight for the chosen layer
   if (sel >= 0) Kit.mk('rect', {x: 1.5, y: L[sel].a * H + 1.5, width: W - 3, height: (L[sel].b - L[sel].a) * H - 3, fill: 'none', stroke: '#ffd23f', 'stroke-width': 3, 'stroke-dasharray': '8 5', rx: 4}, svg);
   // layer names, near the top of each band, clear of the tunnel; kept inside their band
+  // and, once a layer is chosen, to the right of the shaft that goes down to it.
+  const lx = sel < 0 ? .04 * W : .08 * W + .07 * H * .45 + fs * .6;
   L.forEach((l, i) => {
     const bh = (l.b - l.a) * H, lfs = Math.min(fs, bh * .6);
     if (lfs < 8) return;
     const ly = l.a * H + Math.min(fs * 1.35, (bh + lfs * .7) / 2);
-    txt(.04 * W, ly, l.name, lfs, 'start', i === 1 ? '#3a2f1c' : '#fff', svg, 800);
+    txt(lx, ly, l.name, lfs, 'start', i === 1 ? '#3a2f1c' : '#fff', svg, 800);
   });
   svg.querySelectorAll('text').forEach(t => { if (t.getAttribute('fill') === '#3a2f1c') t.setAttribute('stroke', 'rgba(255,255,255,.6)'); });
   dyn = Kit.mk('g', {}, svg);
@@ -115,8 +120,9 @@ function render(t) {
   dyn.innerHTML = '';
   if (sel < 0) return;
   const {W, H} = dims, l = L[sel];
-  const y = (l.a + l.b) / 2 * H + (sel === 0 ? H * .02 : sel === 1 ? H * .015 : 0);
-  const th = .07 * H, x0 = .08 * W, x1 = .92 * W, front = x0 + prog * (x1 - x0);
+  const th = .07 * H, name = Math.max(12, dims.f * .82) * 1.75; // the layer's name stays above the bore
+  const y = Math.max((l.a + l.b) / 2 * H + (sel === 0 ? H * .02 : sel === 1 ? H * .015 : 0), Math.min(l.a * H + name + th / 2, l.b * H - th * .75));
+  const x0 = .08 * W, x1 = .92 * W, front = x0 + prog * (x1 - x0);
   // access shaft from the English coast
   Kit.mk('rect', {x: x0 - th * .45, y: .08 * H, width: th * .9, height: y - .08 * H, fill: '#1d2326'}, dyn);
   // tunnel
@@ -176,7 +182,7 @@ bore.addEventListener('contextmenu', e => e.preventDefault());
 function finish() {
   done = true; holding = false; Kit.haptic('success');
   gsap.delayedCall(.6, () => {
-    Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     requestAnimationFrame(drawStatic);
     if (!Kit.calm) gsap.from('#why > *', {opacity: 0, y: 8, stagger: .1, duration: .4, ease: 'power3.out'});
   });

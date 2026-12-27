@@ -7,14 +7,16 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How many countries have the death penalty for homosexuality?",
-  "answer": "Of the 62 countries that make homosexuality a crime, 7 set death as the legal penalty, and 5 more have unclear laws. According to ILGA, only 4 of them regularly carry out executions, including Iran, Saudi Arabia and Sudan.",
-  "move": "7 countries allow death for homosexuality; 4 actually apply it.",
+  "answer": "Seven by law: Brunei, Iran, Mauritania, Nigeria, Saudi Arabia, Uganda and Yemen. In five more the law is unclear. They are among the 65 countries where homosexual acts are a crime. Since 2015, executions have been documented in at least two, Iran and Saudi Arabia.",
+  "move": "What a law says and what a state does are two separate counts.",
+  "why": "In Nigeria the penalty applies in twelve northern states; in Uganda, since 2023, to some forms of same-sex acts. The five unclear cases are Afghanistan, Pakistan, Qatar, Somalia and the United Arab Emirates. The executions come from a 2021 study by Eleos Justice, which looked at eleven of these countries.",
   "keywords": [
     "death penalty",
     "homosexuality",
+    "human rights",
     "iran",
     "saudi arabia",
-    "sudan"
+    "ilga"
   ],
   "era": "recent",
   "region": "world",
@@ -29,10 +31,13 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Card titled Human Rights asking how many countries have the death penalty for homosexuality. Three figures: 62 countries make it a crime, 7 set death by law, 4 carry it out. Tap each step to narrow the 62 countries down."
+    "label": "A field of 65 dots, one for each country that makes homosexuality a crime, with three steps under it to tap. 65 make it a crime; 7 set death by law, in red, with 5 more dashed where the law is unclear; in 2, Iran and Saudi Arabia, executions have been documented since 2015. The other dots fade as the count narrows."
   },
-  "source": "Geopop, “La storia della pena di morte in Italia e nel mondo, dalle origini ai Paesi in cui è in vigore oggi” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=gsZ-We120mw&t=619s",
+  "source": "ILGA World, database update, June 2026",
+  "source_kind": "institution",
+  "reference": "https://ilga.org/news/pride-month-2026-lgbti-maps-data/",
+  "quote": "The death penalty is the legally prescribed penalty for consensual same-sex sexual acts in 7 UN member States. In 5 more, there is no full legal certainty",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-27",
+  "pick": 2
 }

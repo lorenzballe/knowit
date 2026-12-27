@@ -129,10 +129,11 @@ void main() {
       await _pump(tester, TuneScreen(app: app, picked: app.pickedTopics));
       expect(tester.takeException(), isNull);
       // Space, liked, all the way; economics, thrown away, down; the rest
-      // close to where they were, a little under it.
+      // close to where they were, a little under it, since the bars are drawn
+      // against the longest.
       expect(_bar(tester, 'space'), 100);
       expect(_bar(tester, 'economics'), lessThan(_bar(tester, 'nature')));
-      expect(_bar(tester, 'nature'), greaterThan(85));
+      expect(_bar(tester, 'nature'), inInclusiveRange(75, 99));
       expect(
         find.text(
           'Already moved by the cards you liked and threw away. '

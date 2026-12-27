@@ -15,7 +15,7 @@
 .pulse{animation:pulse 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.4);opacity:.55}}
 .kit-calm .pulse{animation:none}
-.say b{color:var(--pink)}
+.say b{color:color-mix(in srgb,var(--pink) 88%,var(--k))}
 /* The guess's pink, and the reservoir's name on the lake, which a hard card ringed (env.hard) draws in the ring's
    ink: the pink lit up on the night ground, the name in the ground's colour. */
 .card{--pink:#a30d4a;--foam:#ffffff}
@@ -30,7 +30,7 @@
       <svg id="pic" data-drag role="img" aria-label="A map of the Vajont valley at night: a reservoir behind a dam, a gorge below it with lit villages, and a time scale from one minute to one week."></svg>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say"><b>Drag the pink marker</b> to your guess, then say how sure you are.</p>
+    <p class="say" id="say"><b>Drag the pink marker</b> to your guess, then let go.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A landslide wave erased more than ten villages in about four minutes.</div>
     <div class="foot"><span class="src">Source · Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)</span></div>
   </div>
@@ -39,7 +39,7 @@
 <script>
 (() => {
   const svg = Kit.$('pic'), say = Kit.$('say'), stage = Kit.$('stage');
-  const PINK = 'var(--pink)', PINK_TXT = 'var(--pink)', WATER = 'var(--k)', WAVE = 'var(--edge)', FOAM = '#ffffff', AMBER = '#ffc640';
+  const PINK = 'var(--pink)', PINK_TXT = 'color-mix(in srgb,var(--pink) 88%,var(--k))', WATER = 'var(--k)', WAVE = 'var(--edge)', FOAM = '#ffffff', AMBER = '#ffc640';
   const INK = 'var(--k)', PINK_SOFT = 'color-mix(in srgb, var(--pink) 50%, var(--c))', LAKE_TXT = 'var(--foam)';
   const mix = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
   const MAX = 10080, REAL = 4;
@@ -183,16 +183,19 @@
     txt(G.lbl, rx, ry + fs * .35, 'Reservoir', {'text-anchor': 'middle', stroke: 'none'}, `fill:${LAKE_TXT};${body(L)}`);
     const [lx, ly] = P(.235, .56);
     txt(G.lbl, Math.max(fs * 2.5, lx), ly + fs * 1.25, 'Landslide', {'text-anchor': 'middle'}, `fill:${INK};${body(L)}`);
-    txt(G.lbl, ds.x + fs * .7, ds.y + fs * .35, 'Dam', {}, `fill:${INK};${body(L)}`);
+    txt(G.lbl, ds.x + fs * .7, ds.y - fs * .5, 'Dam', {}, `fill:${INK};${body(L)}`);
 
     // ---- date, clock, count
     const hx = W - fs * .4, sD = L, sC = fs * 2.1;
     const yD = mapTop + sD * .95;
     const yC = yD + sD * .3 + sC * 1.02 + fs * .35;
     const yN = yC + sC * .28 + sD * 1.0 + fs * .3;
-    txt(G.hud, hx, yD, '9 Oct 1963', {'text-anchor': 'end'}, `fill:${mix(70)};${body(sD)}`);
+    txt(G.hud, hx, yD, '9 Oct 1963', {'text-anchor': 'end'}, `fill:${INK};${body(sD)}`);
     clock = txt(G.hud, hx, yC, '0:00', {'text-anchor': 'end'}, `fill:${INK};${disp(sC)};font-variant-numeric:tabular-nums`);
-    counter = txt(G.hud, hx, yN, 'Villages gone · 0', {'text-anchor': 'end'}, `fill:${mix(80)};${body(sD)}`);
+    // the count under the clock; on a small phone the valley climbs up to it, and the count goes to the map's free corner
+    const onMap = spots.some(([t, sg, k]) => { const s = sample(t), w = width(t) * k; return s.x + sg * s.nx * w > hx - sD * 8.6 && s.y + sg * s.ny * w - hs < yN + 3; });
+    counter = onMap ? txt(G.hud, fs * .4, Math.max(ly + fs * 2.9, mapTop + mapH - fs * .5), 'Villages gone · 0', {}, `fill:${INK};${body(sD)}`)
+      : txt(G.hud, hx, yN, 'Villages gone · 0', {'text-anchor': 'end'}, `fill:${INK};${body(sD)}`);
 
     // ---- the closing sign: sized to the room above the scale
     buildSign();
@@ -204,7 +207,7 @@
       const x = xOf(m);
       const t = Kit.mk('line', {x1: x, x2: x, y1: sy - fs * .35, y2: sy + fs * .35, 'stroke-width': 2, 'stroke-linecap': 'round'}, G.scale);
       t.setAttribute('style', `stroke:${mix(60)}`);
-      txt(G.scale, a === 'start' ? x - fs * .2 : a === 'end' ? x + fs * .2 : x, sy + fs * 1.7, s, {'text-anchor': a, stroke: 'none'}, `fill:${mix(80)};${body(L)}`);
+      txt(G.scale, a === 'start' ? x - fs * .2 : a === 'end' ? x + fs * .2 : x, sy + fs * 1.7, s, {'text-anchor': a, stroke: 'none'}, `fill:${INK};${body(L)}`);
     }
 
     // ---- the real marker (hidden until the reveal)
@@ -234,7 +237,7 @@
     // each line: [text, size, colour, style, line-box factor]; boxes are stacked with a real gap between them
     const need = ls => ls.reduce((a, l) => a + l[1] * l[4], 0) + gap * Math.max(0, ls.length - 1);
     let lines;
-    const three = [['9 Oct 1963', s3, mix(70), body, 1.3], ['10+ villages', s1, INK, disp, 1.25], ['gone in about 4 minutes', s2, INK, body, 1.3]];
+    const three = [['9 Oct 1963', s3, INK, body, 1.3], ['10+ villages', s1, INK, disp, 1.25], ['gone in about 4 minutes', s2, INK, body, 1.3]];
     if (avail >= need(three)) lines = three;
     else if (avail >= 18 * 1.25 + s2 * 1.3 + gap) { s1 = Math.min(s1, (avail - s2 * 1.3 - gap) / 1.25); lines = [['10+ villages', s1, INK, disp, 1.25], ['gone in about 4 minutes', s2, INK, body, 1.3]]; }
     else if (avail >= 15) lines = [['10+ villages · about 4 min', Math.min(avail / 1.3, fs * 1.3), INK, disp, 1.3]];
@@ -286,7 +289,7 @@
   const end = () => {
     if (!dragging) return; dragging = false;
     if (!dragged && guess != null) { dragged = true; sure.on(); }
-    if (guess != null) say.innerHTML = `You say <b>${fmt(guess)}</b>. Move it again, or say how sure you are.`;
+    if (guess != null) say.innerHTML = `You say <b>${fmt(guess)}</b>.${sure.asks ? ' Move it again, or say how sure you are.' : ''}`;
   };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
 

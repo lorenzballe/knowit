@@ -29,13 +29,13 @@
 .tile{position:relative;display:flex;flex-direction:column;min-height:0;height:100%;box-sizing:border-box;text-align:left;color:var(--k);background:#fff;border:0;border-radius:2.2cqh;padding:1.2cqh 3cqw 1.3cqh;cursor:pointer;box-shadow:0 .5cqh 0 color-mix(in srgb,var(--k) 14%,transparent),inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 16%,transparent);transition:box-shadow .2s}
 .tile svg{flex:1 1 0;height:0;min-height:0;width:100%;display:block;overflow:visible}
 .tile b{display:block;font:800 max(2cqh,13.5px)/1.15 var(--body);margin-top:.6cqh}
-.tile .sub{display:block;font:600 max(1.55cqh,11.5px)/1.25 var(--body);opacity:.68}
+.tile .sub{display:block;font:600 max(1.55cqh,12px)/1.25 var(--body);opacity:.74}
 .tile.on{box-shadow:0 .5cqh 0 var(--k),inset 0 0 0 .5cqh var(--k)}
 #same{font:800 max(1.9cqh,13px)/1 var(--body);color:var(--k);background:transparent;border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 35%,transparent);border-radius:99px;padding:1.4cqh 4cqw;cursor:pointer;align-self:stretch}
 #same.on{background:var(--k);color:var(--c);box-shadow:none}
 .up{display:inline-block;width:0;height:0;border-left:.34em solid transparent;border-right:.34em solid transparent;border-bottom:.6em solid #E5442B;margin:0 .32em 0 .05em;vertical-align:.04em}
 .answered .q{font-size:max(2.5cqh,15px)}
-.answered .tile{cursor:default}
+.answered .tile{cursor:default;opacity:1!important}   /* both columns are read once the answer is in */
 @container (max-height:500px){
   .answered .keep{padding:max(1.4cqh,9px) max(4.5cqw,14px)}
   .answered .keep b{display:inline;margin:0 1.6cqw 0 0}
@@ -54,7 +54,7 @@
       <button id="same" data-i="2">About the same</button>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Pick one, then say how sure you are.</p>
+    <p class="say" id="say">Pick one.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Anger rides on a racing body. Slow the body down; don’t rev it up.</div>
     <div class="foot"><span class="src">Source · Kjærvik &amp; Bushman, Clin. Psychol. Rev., 2024</span></div>
   </div>
@@ -89,7 +89,7 @@
     Kit.mk('circle', {cx, cy: by, r: br, fill: RED, stroke: INK, 'stroke-width': 2}, svg);
     Kit.mk('circle', {cx, cy: by, r: br * .55, fill: RED}, svg);
     parts[i] = {merc, t0, t1, tw, cx};
-    const x0 = cx + tw * 2.3, x1 = W - 2, colW = x1 - x0, fsS = Math.max(11, Math.min(13, colW / 8.5));
+    const x0 = cx + tw * 2.3, x1 = W - 2, colW = x1 - x0, fsS = Math.max(12, Math.min(13, colW / 8));
     const fsB = Math.max(18, Math.min(H * .26, colW / 3.1, 34));
     // The result at the foot of the column: the chance, then two short lines.
     const yC2 = H - 3, yC1 = yC2 - fsS * 1.28, yB = yC1 - fsS * 1.02 - fsB * .34, resTop = yB - fsB * .8;
@@ -97,7 +97,7 @@
     const roomPulse = hA < resTop - 4, roomLabel = hA + fsS * 1.35 < resTop - 4;
     if (!answered) {
       Kit.mk('line', {x1: x0, x2: x1, y1: pyA, y2: pyA, stroke: INK, 'stroke-width': 1.6, 'stroke-dasharray': '3 4', 'stroke-linecap': 'round', opacity: .3}, svg);
-      text(svg, x0, yB, '?', {'font-size': fsB * 1.2, 'font-family': 'Fraunces', 'font-weight': 900, opacity: .13});
+      text(svg, x0, yB, '?', {'font-size': fsB * 1.2, 'font-family': 'Fraunces', 'font-weight': 900, opacity: .5});
     } else {
       if (roomPulse) {
         // Racing: five quick beats. Slowing: three, each gap wider than the last, each beat lower.
@@ -111,7 +111,7 @@
         const yAt = x => { for (let k = 1; k < pts.length; k++) if (x <= pts[k][0]) { const [ax, ay] = pts[k - 1], [bx2, by2] = pts[k]; return ay + (by2 - ay) * ((x - ax) / Math.max(.001, bx2 - ax)); } return pyA; };
         if (Kit.calm) dot.setAttribute('opacity', 0);
         else { const u = {v: 0}; gsap.to(u, {v: 1, duration: i === 0 ? 1.1 : 2.8, ease: 'none', repeat: -1, onUpdate: () => { const x = x0 + u.v * colW; dot.setAttribute('cx', x); dot.setAttribute('cy', yAt(x)); }}); parts[i].dotTween = u; }
-        if (roomLabel) text(svg, x0, hA + fsS * 1.05, i === 0 ? 'heart racing' : 'heart slowing', {'font-size': fsS, opacity: .62});
+        if (roomLabel) text(svg, x0, hA + fsS * 1.05, i === 0 ? 'heart racing' : 'heart slowing', {'font-size': fsS, opacity: .76});
       }
       const big = text(svg, x0, yB, CHANCE[i], {'font-size': fsB, 'font-family': 'Fraunces', 'font-weight': 900, fill: i === 1 ? RED : INK});
       const c1 = text(svg, x0, yC1, CAP[i][0], {'font-size': fsS, 'font-weight': 600}), c2 = text(svg, x0, yC2, CAP[i][1], {'font-size': fsS, 'font-weight': 600});
@@ -119,7 +119,7 @@
       // On the run: jogging tended to push anger up (the authors' reading).
       if (i === 0) { const ay = t0 + (t1 - t0) * (1 - lv[0]), ax = cx - tw * 1.35, s = tw * .45; extra.push(Kit.mk('path', {d: `M${ax},${ay - s * 1.6} L${ax + s},${ay - s * .2} L${ax + s * .35},${ay - s * .2} L${ax + s * .35},${ay + s * 1.1} L${ax - s * .35},${ay + s * 1.1} L${ax - s * .35},${ay - s * .2} L${ax - s},${ay - s * .2}Z`, fill: RED}, svg)); }
       parts[i].extra = extra;
-      extra.forEach((e, k) => e.setAttribute('opacity', shown[i] * (k === 1 || k === 2 ? .75 : 1)));
+      extra.forEach((e, k) => e.setAttribute('opacity', shown[i] * (k === 1 || k === 2 ? .84 : 1)));
     }
     level(i);
   }
@@ -155,7 +155,7 @@
       if (Kit.calm) { lv[0] = to[0]; lv[1] = to[1]; shown = [1, 1]; draw(); return; }
       const st = {a: lv[0], b: lv[1], s: 0};
       gsap.to(st, {a: to[0], b: to[1], duration: 1.4, ease: 'power2.inOut', delay: .2, onUpdate: () => { lv[0] = st.a; lv[1] = st.b; level(0); level(1); }});
-      gsap.to(st, {s: 1, duration: .5, delay: 1.2, onUpdate: () => { shown = [st.s, st.s]; parts.forEach(p => (p.extra || []).forEach((e, k) => e.setAttribute('opacity', st.s * (k === 1 || k === 2 ? .75 : 1)))); }});
+      gsap.to(st, {s: 1, duration: .5, delay: 1.2, onUpdate: () => { shown = [st.s, st.s]; parts.forEach(p => (p.extra || []).forEach((e, k) => e.setAttribute('opacity', st.s * (k === 1 || k === 2 ? .84 : 1)))); }});
     });
   }
 

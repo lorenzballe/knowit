@@ -3,13 +3,30 @@ import assert from 'node:assert/strict';
 
 import { Bank, Card, asks, graded, editionOf, expiredOn, isSunday, localDate, localHour, shiftDate } from './bank.js';
 import { keyed, unit } from './rng.js';
-import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event, Snapshot, TASTE_LEAN } from './profile.js';
+import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event, Snapshot } from './profile.js';
 import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, cardWeights, explorerDay, ownCardsFor, questionOfEdition, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_DRAWN, SHOWCASE_WORDS, BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
 import { ALL_TIME_SEED, LIST_CARDS, LIST_READERS, Tallies, allTime, askingCards, buildGlobalExplore, buildPersonalExplore, pickedCards, topList, worthShowing } from './explore.js';
 import { search } from './search.js';
 import { ACTIVE_DAYS, KEEP_TRACE_DAYS, LAPSED_WINDOW_DAYS, SHELF_EVERY_MS, askableDate, datesToPrepare, dayDocument, hourFor, lapsedWindows } from './serve.js';
 
 const bank = Bank.bundled();
+const PARITY = new Map<string, number>([['space-landing-sites-3', 2], ['sport-streaks-2', -2], ['economics-anchoring-6', 0], ['technology-charging-4', 1], ['thinking-h2', 0], ['medicine-symptoms-9', 2], ['language-spin-2', -1]]);
+const PARITY_TASTE: Record<string, number> = {
+  'topic:economics': -0.075170206,
+  'genre:economics.pricing_tricks': -0.105238288,
+  'era:recent': 0.024510449,
+  'hook:practical': -0.030068082,
+  'mood:practical': -0.145618057,
+  'topic:thinking': -0.067914318,
+  'era:timeless': -0.091803921,
+  'hook:number': -0.310856056,
+  'mood:wonder': -0.027165727,
+  'topic:space': 1.755022330,
+  'genre:space.the_moon': 2.457031261,
+  'era:twentieth': 0.125495581,
+  'hook:puzzle': -0.227319553,
+  'topic:sport': -2.323321211,
+};
 const NOW = Date.UTC(2026, 9, 3, 9, 30);
 const DAY = '2026-10-03';
 
@@ -92,7 +109,7 @@ test('the onboarding is read as the phone reads it', () => {
   assert.equal(fan.levels.economics, 1);
   const pruned = readOnboarding(even(0.8), new Set(), new Set(['space.the_moon.moon_dust']));
   assert.ok(pruned.claimed.includes('space'));
-  assert.equal(pruned.lean['strand:space.the_moon.tides'], 0.3);
+  assert.equal(pruned.lean['strand:space.the_moon.tides'], 0.9);
   const w = weightsOn(fan, 0, fan.weights);
   assert.ok(w.space / w.economics > fan.weights.space / fan.weights.economics);
   assert.deepEqual(weightsOn(fan, 3, fan.weights), fan.weights);
@@ -159,10 +176,12 @@ test('the trace moves the taste: what held the reader, what they threw on, what 
   const activity = new Map<string, Event[]>([[DAY, events]]);
   const read = readTrace(activity, bank, NOW);
   assert.equal(read.medianMs, 8000);
-  assert.ok(read.taste['strand:space.black_holes.event_horizons'] > TASTE_LEAN);
-  assert.ok(read.taste['strand:sport.rules_and_why.offside'] < 0);
-  assert.ok(read.taste['strand:food.spices.chilli'] < 0);
-  assert.ok(Object.values(read.taste).every((v) => Math.abs(v) <= 0.6));
+  assert.equal(read.points.get(slow.id), 2);
+  assert.equal(read.points.get(fast.id), -1);
+  assert.equal(read.points.has(shown.id), false);
+  const p = profileOf({ seenIds: [slow.id, fast.id] }, events);
+  assert.ok(p.taste['strand:space.black_holes.event_horizons'] > 0.2);
+  assert.ok(p.taste['strand:sport.rules_and_why.offside'] < 0);
   // The strands looked at this week, and every card met, for the day to steer round.
   assert.ok(read.recentStrands.has('space.black_holes.event_horizons'));
   assert.ok(read.met.has(shown.id));
@@ -672,7 +691,7 @@ test('a day is arranged with its drawn read first, then the easy before the hard
 });
 
 test('the day written down says which card was the explorer', () => {
-  const p = profileOf({ topicWeights: even() });
+  const p = profileOf({ topicWeights: even() }, [], true);
   let found = false;
   for (let i = 0; i < 40 && !found; i++) {
     const date = shiftDate(DAY, i);
@@ -706,20 +725,28 @@ test('a reader who stopped coming is pruned twice: after the trace, and after th
   for (const w of windows) assert.equal(w.to - w.from, LAPSED_WINDOW_DAYS * D);
 });
 
-test('a tally leans a little on one gesture and never all the way on many', async () => {
-  const { Tally, LIKED_POINTS, THROWN_POINTS } = await import('./profile.js');
-  const none = new Tally();
-  assert.equal(none.lean, 0);
-  const one = new Tally();
-  one.add(LIKED_POINTS);
-  assert.ok(one.lean > 0 && one.lean < 0.05);
-  const many = new Tally();
-  for (let i = 0; i < 40; i++) many.add(LIKED_POINTS);
-  assert.ok(many.lean > 0.75 && many.lean < 1);
-  const both = new Tally();
-  both.add(LIKED_POINTS);
-  both.add(THROWN_POINTS);
-  assert.equal(both.lean, 0);
+test('a like is learned at once, on what the card is about before how it is told', async () => {
+  const { learnTaste } = await import('./taste.js');
+  const moon = bank.live.find((c) => c.genre === 'space.black_holes' && c.hook && c.era)!;
+  const one = learnTaste(new Map([[moon.id, 2]]), bank, 12);
+  assert.ok(one['genre:space.black_holes'] > 0.8 && one['genre:space.black_holes'] < 3, `${one['genre:space.black_holes']}`);
+  assert.ok(one['genre:space.black_holes'] > one[`hook:${moon.hook}`] && one[`hook:${moon.hook}`] > one[`era:${moon.era}`]);
+  const back = learnTaste(new Map([[moon.id, -2]]), bank, 12);
+  assert.ok(Math.abs(back['topic:space'] + one['topic:space']) < 1e-9);
+  assert.deepEqual(learnTaste(new Map([[moon.id, 0]]), bank, 12), {});
+  assert.deepEqual(learnTaste(new Map([[moon.id, 2]]), bank, 0), {});
+  // A reader who likes everything leans less to each than one who likes one thing among many met.
+  const many = bank.live.filter((_, i) => i % 40 === 0).slice(0, 60);
+  const all = learnTaste(new Map(many.map((c) => [c.id, 2])), bank, 12);
+  const picky = learnTaste(new Map(many.map((c) => [c.id, c.topic === many[0].topic ? 2 : 0])), bank, 12);
+  assert.ok(picky[`topic:${many[0].topic}`] > 2 * Math.abs(all[`topic:${many[0].topic}`]));
+});
+
+test('the sums are the phone\'s, to the last digits', async () => {
+  // The same reader as in test/score_test.dart.
+  const { learnTaste } = await import('./taste.js');
+  const t = learnTaste(PARITY, bank, 12);
+  for (const [k, v] of Object.entries(PARITY_TASTE)) assert.ok(Math.abs((t[k] ?? 0) - v) < 1e-6, `${k}: ${t[k]}`);
 });
 
 test('a card is worth one until readers have met it, then more or less by how they left it', async () => {

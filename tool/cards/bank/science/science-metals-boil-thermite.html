@@ -100,7 +100,7 @@ function draw(){
   M.forEach((m,i) => {
     const y = yOf(m.mark), yc = ycs[i];
     mk('line',{x1:tx-r*1.6, x2:tx+r*1.6, y1:y, y2:y, stroke:m.c, 'stroke-width':3, 'stroke-linecap':'round'});
-    const g = mk('g',{opacity:.4});
+    const g = mk('g',{opacity:.72});
     const lx = tx + r*2.2, dy = yc-lh*0.5-fs*0.32;
     // a dot in the metal's colour: its bubbles look like this
     mk('circle',{cx:lx+fs*0.42, cy:dy, r:fs*0.36, fill:m.c}, g);
@@ -134,7 +134,7 @@ function setT(t, quiet){
   G.melt.setAttribute('fill', mix('#c8400e','#ffe684',k));
   M.forEach((m,i) => {
     const on = T >= m.bp;
-    G.labs[i].setAttribute('opacity', on ? 1 : .4);
+    G.labs[i].setAttribute('opacity', on ? 1 : .72);
     if (on && !crossed[i]) { crossed[i] = true; if (!quiet) Kit.haptic('light'); }
   });
   if (T >= 2950 && !done) {

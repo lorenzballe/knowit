@@ -149,8 +149,7 @@ void main() {
         expect(find.text('Five cards a day'), findsOneWidget);
         expect(
           find.text(
-            'Twenty subjects. Each card asks you a question, and many are '
-            'drawn.',
+            'Answer, say how sure you are, find out if you were right.',
           ),
           findsOneWidget,
         );
@@ -160,7 +159,7 @@ void main() {
 
         await tester.tapAt(const Offset(200, 120));
         await _settle(tester, 40);
-        expect(find.text('Twenty topics'), findsOneWidget);
+        expect(find.text('Twenty subjects'), findsOneWidget);
         expect(find.byType(IntroTwentyChips), findsOneWidget);
 
         await tester.tapAt(const Offset(200, 120));
@@ -179,9 +178,9 @@ void main() {
         await tester.tapAt(const Offset(200, 120));
         await _settle(tester, 30);
         expect(find.text('Every card names its source'), findsOneWidget);
-        // The honest line: written with AI, then checked.
+        // The honest line: written with AI, and how they are checked.
         expect(
-          find.text('The cards are written with AI, then checked.'),
+          find.text('The cards are written with AI. Here is how we check them.'),
           findsOneWidget,
         );
         expect(find.text(l.sourceLabel(kIntroSource)), findsOneWidget);
@@ -388,7 +387,12 @@ void main() {
       expect(find.byType(LovesScreen), findsOneWidget);
       expect(
         [for (final (s, _) in sink.sent) s],
-        [FirstStep.firstOpen, FirstStep.introDone],
+        [
+          FirstStep.firstOpen,
+          FirstStep.introDone,
+          FirstStep.pageWhy,
+          FirstStep.pageLoves,
+        ],
       );
     });
   });

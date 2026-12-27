@@ -12,7 +12,7 @@ italiano, tedesco, spagnolo, francese, portoghese (Portogallo).
 
 Le immagini sono numerate (01, 02…): caricale **in quest'ordine**. Sono
 otto per ogni dispositivo: Oggi, una carta da giocare, «Quanto sei
-sicuro?», la risposta col perché, la sfida di oggi, le sfide, i libri,
+sicuro?», la risposta col perché, i corsi, la sfida di oggi, i libri,
 il tuo viaggio.
 
 ## Le misure (dicembre 2026), già rispettate
@@ -122,6 +122,8 @@ ricontrolla misure e testi.
 6. **Abbonamenti:** Astute+ mensile e annuale «Pronti per l'invio» e
    allegati alla versione; l'offerta di 14 giorni gratis solo
    sull'annuale (la scheda la promette).
+   Nomi, descrizioni e vantaggi dei due piani, nelle sei lingue, sono in
+   `store/plans.md`.
 7. **Aggiungi per la revisione.**
 
 ## Google Play: Sicurezza dei dati

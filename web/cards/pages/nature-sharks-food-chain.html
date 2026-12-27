@@ -18,15 +18,16 @@
 .turn.over{transform:rotateY(180deg)}
 .turn:not(.over)>.back,.turn.over>.front{visibility:hidden}
 .kit-calm .turn,.kit-calm .turn>.face{transition:none}
-.face{gap:1.2cqh}
+.face{gap:max(1.2cqh,8px)}
 .front{padding-bottom:46px;box-sizing:border-box}
 .dek{font:500 max(1.9cqh,13px)/1.35 var(--body);color:var(--k);margin:0}
 .stagebox{flex:1 1 auto;min-height:0;display:flex}
 #pic,#pic2{flex:1;min-width:0;width:100%;height:100%;display:block}
 #opts{display:flex;gap:2cqw}
-.opt{flex:1 1 auto;font:700 max(2cqh,14px)/1.15 var(--body);color:var(--c);background:var(--k);border:0;border-radius:999px;padding:1.3cqh 1.4cqw;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.opt{flex:1 1 auto;font:700 max(2cqh,14px)/1.15 var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 13%,transparent);border:0;border-radius:999px;padding:1.3cqh 1.4cqw;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
 .opt[data-i="2"]{flex-grow:1.7}
 #opts.done .opt{cursor:default}
+.opt.on{background:var(--k);color:var(--c)}
 #opts.done .opt:not(.on){background:transparent;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 35%,transparent)}
 #sure{transition:opacity .45s ease}
 #sure.wait{opacity:0;visibility:hidden;pointer-events:none}
@@ -52,7 +53,7 @@
       <section class="face back" aria-hidden="true">
         <p class="big">More. With no one hunting them, they explode.</p>
         <div class="stagebox" id="stage2"><svg id="pic2" role="img" aria-label="Two columns: the shark gone, and the mid-sized fish piled far above their old level."></svg></div>
-        <p class="body">Sharks sit at the top of the food chain and keep the fish below them in check. Take them away and those fish multiply unchecked, and the whole sea, and with it the planet’s ecosystem, tips out of balance.</p>
+        <p class="body">Sharks sit at the top of the food chain and keep the fish below them in check. Take them away and those fish multiply unchecked, until the whole sea tips out of balance.</p>
         <div class="keep"><b>WHAT TO KEEP</b>The predator at the top is the regulator: remove it and its prey explodes.</div>
         <div class="foot"><span class="src">Source · Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)</span></div>
       </section>

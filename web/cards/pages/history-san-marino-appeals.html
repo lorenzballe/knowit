@@ -11,7 +11,9 @@
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 #rng{width:100%;margin:0;height:max(4.2cqh,30px);accent-color:var(--k);cursor:pointer;touch-action:none}
-.ends{display:flex;justify-content:space-between;font:700 max(1.5cqh,12px)/1 var(--mono);color:var(--muted);letter-spacing:.04em}
+.ends{display:flex;justify-content:space-between;font:700 max(1.5cqh,12px)/1 var(--mono);color:color-mix(in srgb,var(--k) 82%,transparent);letter-spacing:.04em}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Slide · watch">
   <div class="in">
@@ -57,8 +59,11 @@ function build() {
   const r = Math.min(W / 9, H * .075);
   const sy = r + 3;
   const benchBottom = sy + r + fs * 2.9;
-  const py = benchBottom + (H - benchBottom) * .1;
-  const L = Math.min(W * .36, (H - py) * .7);
+  // the beam's raised end stays under the names of the judges
+  const lift = Math.sin(Math.max(...ANG.map(Math.abs)) * Math.PI / 180), arm = y => Math.min(W * .36, (H - y) * .7);
+  let py = benchBottom + (H - benchBottom) * .1;
+  for (let i = 0; i < 3; i++) py = Math.max(py, benchBottom + arm(py) * lift + fs * .25);
+  const L = arm(py);
   const s = (H - py) * .36;
   const pw = L * .9;
   const e = {W, H, fs, r, py, L, s, pw, C, benchBottom, cx: W / 2, seals: [], lines: []};
@@ -88,7 +93,7 @@ function build() {
       mk('path', {d: `M${-r * .5},${r * .3}L${-r * .5},${-r * .3}L${-r * .25},${0}L0,${-r * .45}L${r * .25},0L${r * .5},${-r * .3}L${r * .5},${r * .3}Z`}, ic);
       mk('line', {x1: -r * .5, y1: r * .45, x2: r * .5, y2: r * .45}, ic);
     }
-    const lab = mk('text', {y: r + fs * 1.2, 'text-anchor': 'middle', fill: C.k, opacity: .45, style: `font:700 ${fs}px var(--body)`}, g);
+    const lab = mk('text', {y: r + fs * 1.2, 'text-anchor': 'middle', fill: C.k, opacity: .72, style: `font:700 ${fs}px var(--body)`}, g);
     names[i].forEach((t, j) => { const ts = mk('tspan', {x: 0, dy: j ? fs * 1.25 : 0}, lab); ts.textContent = t; });
     e.seals.push({g, disc, ic, lab, x});
   });
@@ -142,12 +147,16 @@ function draw() {
   e.panL.setAttribute('transform', `translate(${lx},${pyL})`);
   e.panR.setAttribute('transform', `translate(${rx},${pyR})`);
   const ld = e.pw * .16 + e.fs * 1.3;
-  e.labL.setAttribute('x', lx); e.labL.setAttribute('y', pyL + ld);
-  e.labR.setAttribute('x', rx); e.labR.setAttribute('y', pyR + ld);
+  // the names hang under their pans, clear of the pole and of its foot
+  [[e.labL, lx, pyL + ld, -1], [e.labR, rx, pyR + ld, 1]].forEach(([el, x, y, side]) => {
+    const half = el.getComputedTextLength() / 2, gap = half + 6 + (y > e.H - e.L * .14 - e.fs * .3 ? e.L * .35 : 2);
+    el.setAttribute('x', side < 0 ? Math.max(half + 1, Math.min(x, e.cx - gap)) : Math.min(e.W - half - 1, Math.max(x, e.cx + gap)));
+    el.setAttribute('y', y);
+  });
   e.seals.forEach((sl, i) => {
     const v = S.lit[i];
     sl.disc.setAttribute('fill-opacity', v); sl.disc.setAttribute('stroke-opacity', .35 + .65 * v);
-    sl.ic.setAttribute('opacity', .4 + .6 * v); sl.lab.setAttribute('opacity', .45 + .55 * v);
+    sl.ic.setAttribute('opacity', .4 + .6 * v); sl.lab.setAttribute('opacity', .72 + .28 * v);
     sl.g.setAttribute('transform', `translate(${sl.x},${e.r + 3}) scale(${1 + .08 * v})`);
     const ln = e.lines[i];
     ln.setAttribute('x1', sl.x); ln.setAttribute('y1', e.benchBottom);
@@ -172,7 +181,7 @@ function setV(v) {
 
 function finish() {
   done = true; Kit.haptic('success');
-  Kit.hide('cap'); Kit.hide('say'); Kit.hide('ends'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('cap'); Kit.hide('say'); Kit.hide('ends'); Kit.show('why'); Kit.show('keep');
   if (E && !Kit.calm) gsap.fromTo(E.flag, {transformOrigin: '50% 100%', scale: 1}, {scale: 1.12, yoyo: true, repeat: 1, duration: .25, transformOrigin: '50% 100%'});
 }
 

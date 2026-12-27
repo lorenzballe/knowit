@@ -25,17 +25,22 @@
 /* On a short card the picture keeps its room: the caption, the choices and the prompt close up instead. */
 @container (max-height:520px){
   #cap{min-height:0;font-size:12.5px}
-  .opt{padding:.9cqh 4cqw;font-size:13.5px}
+  /* before the bet the caption only says the question again: it comes in with the story */
+  #stage:not(.done) #cap{display:none}
+  #stage:not(.done) #pic{min-height:98px}
+  .opt{padding:.7cqh 4cqw;font-size:13.5px}
   #opts{gap:.8cqh}
   #stage.done #pic{min-height:118px}
 }
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Pick one · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">WINTER EGGS</span></div>
     <h2 class="q">Tiger mosquitoes can't stand the cold. So how are they back every spring?</h2>
     <div class="stagebox" id="stage">
-      <p id="cap">Autumn. The cold is coming. Who makes it to spring?</p>
+      <p id="cap">The cold is coming. Who makes it to spring?</p>
       <svg id="pic" aria-label="A tiger mosquito and its egg from autumn to spring"></svg>
       <div id="opts">
         <button class="opt" data-i="0">The adults hide and sleep until spring</button>
@@ -55,7 +60,7 @@
 const RIGHT = 1;
 let pick = -1, ctx = null, tl = null, prog = 0, started = false, bob = null, buzz = null;
 const svg = Kit.$('pic'), cap = Kit.$('cap');
-const CAP0 = 'Autumn. The cold is coming. Who makes it to spring?';
+const CAP0 = 'The cold is coming. Who makes it to spring?';
 const CAPS = [[0,'Autumn: before the cold, she lays her eggs.'],[2.4,'Winter: the cold kills the adult.'],[4.4,'The egg stays intact: it resists freezing and drying.'],[6.4,'Spring: the warmth comes back…'],[7.6,'…and the egg hatches. A new mosquito.']];
 const INK = '#10100c';
 const pos = v => Math.max(0, v);
@@ -88,7 +93,7 @@ function build(W, H, f){
   // timeline
   const ly = gy + 1.2*f;
   mk('line', {x1:W*.14, y1:ly, x2:W*.86, y2:ly, stroke:INK, 'stroke-opacity':.45, 'stroke-width':Math.max(2,.12*f), 'stroke-linecap':'round'});
-  const lab = ['AUTUMN','WINTER','SPRING'].map((t, i) => { const e = mk('text', {x:W*(.2+.3*i), y:gy+2.9*f, 'text-anchor':'middle', fill:INK, style:`font:700 ${fs}px var(--body);letter-spacing:.06em`, opacity:i ? .5 : 1}); e.textContent = t; return e; });
+  const lab = ['AUTUMN','WINTER','SPRING'].map((t, i) => { const e = mk('text', {x:W*(.2+.3*i), y:gy+2.9*f, 'text-anchor':'middle', fill:INK, style:`font:700 ${fs}px var(--body);letter-spacing:.06em`, opacity:i ? .74 : 1}); e.textContent = t; return e; });
   [0,1,2].forEach(i => mk('circle', {cx:W*(.2+.3*i), cy:ly, r:.18*f, fill:INK, opacity:.5}));
   const mark = mk('circle', {cx:W*.2, cy:ly, r:.42*f, fill:'#ffd54a', stroke:INK, 'stroke-width':.12*f});
   // thermometer
@@ -135,7 +140,7 @@ function build(W, H, f){
     .to([tfill, bulb], {attr:{fill:'#3d7fd1'}, duration:1}, 2.4)
     .to(tfill, {scaleY:.15, duration:1}, 2.4)
     .to(mark, {attr:{cx:W*.5}, duration:1}, 2.4)
-    .to(lab[0], {opacity:.5, duration:.4}, 2.4).to(lab[1], {opacity:1, duration:.4}, 2.4)
+    .to(lab[0], {opacity:.74, duration:.4}, 2.4).to(lab[1], {opacity:1, duration:.4}, 2.4)
     .to(flakes, {opacity:.95, duration:.4}, 2.5)
     .to(snow, {opacity:1, duration:1.2}, 2.9)
     .to(frost, {opacity:1, duration:.8}, 3)
@@ -147,7 +152,7 @@ function build(W, H, f){
     .to([tfill, bulb], {attr:{fill:'#e2483c'}, duration:1}, 6.4)
     .to(tfill, {scaleY:.8, duration:1}, 6.4)
     .to(mark, {attr:{cx:W*.8}, duration:1}, 6.4)
-    .to(lab[1], {opacity:.5, duration:.4}, 6.4).to(lab[2], {opacity:1, duration:.4}, 6.4)
+    .to(lab[1], {opacity:.74, duration:.4}, 6.4).to(lab[2], {opacity:1, duration:.4}, 6.4)
     .to(flakes, {opacity:0, duration:.4}, 6.4)
     .to([snow, frost], {opacity:0, duration:.8}, 6.6)
     .to(crack, {opacity:1, duration:.2}, 7.4)
@@ -185,7 +190,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   Kit.$('stage').classList.add('done');
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
-  Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.show('keep');
   start();
 });
 Kit.$('opts').addEventListener('click', e => {

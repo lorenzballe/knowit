@@ -20,7 +20,7 @@
 #reveal{position:absolute;left:0;right:0;top:2.4cqh;text-align:center;pointer-events:none}
 #reveal.side{right:auto;text-align:left}
 #reveal small{display:block;font:600 max(1.7cqh,13px)/1.3 var(--body);color:color-mix(in srgb,var(--k) 70%,var(--c));margin-bottom:.6cqh}
-#word{display:inline-block;min-height:1em;font:800 28px/1 var(--display);color:#b01f16;letter-spacing:.02em;white-space:nowrap}
+#word{display:inline-block;min-height:1em;font:800 28px/1 var(--display);color:#9c1c14;letter-spacing:.02em;white-space:nowrap}
 #why{margin:0}
 .say,#why{font-size:max(1.9cqh,13px)}
 </style>
@@ -162,10 +162,10 @@
     if (!Kit.calm) amb.push(gsap.to(pg, {rotation: 360, svgOrigin: `${cx} ${cy}`, duration: 160, repeat: -1, ease: 'none'}));
 
     // Atlas lettering: the ocean's name and the patch's name.
-    olab = txt(svg, fs, fs * 1.7, 'Pacific Ocean', {'font-size': fs, 'font-weight': 600, 'font-style': 'italic', style: `font-family:var(--body);fill:${tint(60)}`});
+    olab = txt(svg, fs, fs * 1.7, 'Pacific Ocean', {'font-size': fs, 'font-weight': 600, 'font-style': 'italic', style: `font-family:var(--body);fill:${tint(76)}`});
     comp = mk('g', {}, svg);
     let top = Infinity; for (let i = 0; i < 72; i++) { const t = i / 72 * TAU; top = Math.min(top, cy + Math.sin(t) * blobR(t) * S * BY); }
-    plab = txt(svg, cx, top - fs * .8, 'The plastic patch', {'font-size': fs, 'font-weight': 700, 'text-anchor': 'middle', style: 'font-family:var(--body);fill:var(--k)'});
+    plab = txt(svg, cx, top - fs * .8, 'The plastic patch', {'font-size': fs, 'font-weight': 700, 'text-anchor': 'middle', style: 'font-family:var(--body);fill:var(--k);paint-order:stroke;stroke:var(--c);stroke-width:5px;stroke-linejoin:round'});
     if (dropped) [olab, plab, comp].forEach(e => e.setAttribute('opacity', 0));
 
     // The tray: a plain disc France rests on.
@@ -174,7 +174,7 @@
     if (!dropped) {
       mk('circle', {cx: tx, cy: ty, r: S * .24, style: `fill:${tint(13)}`}, trayG);
       const lx = tx + S * .27;
-      txt(trayG, lx, ty - fs * .25, 'France', {fill: '#b01f16', 'font-size': fs, 'font-weight': 700, style: 'font-family:var(--body)'});
+      txt(trayG, lx, ty - fs * .25, 'France', {fill: '#8a1b14', 'font-size': fs, 'font-weight': 700, style: 'font-family:var(--body)'});
       txt(trayG, lx, ty + fs * 1.15, 'same map scale', {'font-size': fs, 'font-weight': 600, style: `font-family:var(--body);fill:${tint(80)}`});
       startPulse();
     }

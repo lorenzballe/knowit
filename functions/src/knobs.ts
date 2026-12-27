@@ -34,6 +34,7 @@ import {
   VOICE_PLUS_PER_DAY,
   VOICE_TRIAL_PER_DAY,
 } from './limits.js';
+import { TASTE_POWER } from './profile.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
 export interface Tunable {
@@ -87,6 +88,8 @@ export const TUNABLES = {
   'audio.perAddressDayChars': { default: 30_000, min: 0, max: 10_000_000 },
   /** Gifts the server opens in a calendar month for accounts first seen on one network address. */
   'gift.perAddressMonth': { default: 5, min: 0, max: 10_000 },
+  /** How far a reader's liking moves the draw of their own cards (taste.ts), as the phone's `deal.taste` is on the phone: 0 learns nothing. */
+  'deal.serverTaste': { default: TASTE_POWER, min: 0, max: 30 },
 } as const satisfies Record<string, Tunable>;
 
 export type TunableName = keyof typeof TUNABLES;

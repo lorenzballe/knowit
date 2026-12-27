@@ -191,6 +191,23 @@ void main() {
       expect(j.line, isNull);
     });
 
+    test('what the first screen shows and names, by the server', () {
+      expect(PaywallRemote.points(), isEmpty);
+      expect(PaywallRemote.cards(), isEmpty);
+      _take({
+        'paywall': {
+          'points': ['books', 'a thing no build has', 'ask', 'books', 3],
+          'cards': ['nature-2', 'nature-2', 'economics-4'],
+          'courses': ['body-sleep'],
+          'books': 'quiet',
+        },
+      });
+      expect(PaywallRemote.points(), ['books', 'ask']);
+      expect(PaywallRemote.cards(), ['nature-2', 'economics-4']);
+      expect(PaywallRemote.courses(), ['body-sleep']);
+      expect(PaywallRemote.books(), isEmpty);
+    });
+
     test('as built wherever the build cannot take it', () {
       expect(DebugLooks.paywallPicked, DebugLooks.paywallShips);
       _take({
@@ -472,10 +489,13 @@ void main() {
           pushWidget: (_) async {},
         );
         await app.init();
+        // Tomorrow, or the day after where tomorrow is the Monday that says
+        // the week's new book in place of a question.
+        final int ahead = app.today.weekday == DateTime.sunday ? 2 : 1;
         final DateTime tomorrow = DateTime(
           app.today.year,
           app.today.month,
-          app.today.day + 1,
+          app.today.day + ahead,
         );
         final List<Reminder> before = app.reminderPlan();
         _take({

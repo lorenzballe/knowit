@@ -11,7 +11,8 @@ import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
-import 'personalize_screen.dart' show FirstRunHeader, FirstRunLights, kFirstRunLines;
+import 'personalize_screen.dart'
+    show FirstRunHeader, FirstRunLights, kFirstRunLines;
 import '../widgets/ui.dart' show BackCircle, SkipCorner;
 import 'mix_screen.dart';
 
@@ -52,7 +53,12 @@ class LovesScreen extends StatefulWidget {
     this.page = 4,
     this.lights = false,
     this.count = 6,
+    this.skips = 0,
   });
+
+  /// Above 0 the page asks the other way round: which subjects, up to so
+  /// many, the reader would rather not have. A tap puts one out.
+  final int skips;
 
   /// Which question of the first run it is, of how many: the dots.
   final int page;
@@ -103,7 +109,10 @@ class _LovesScreenState extends State<LovesScreen> {
   late final List<String> _picked = [
     for (final String key in widget.initial)
       if (_subjects.any((s) => s.key == key)) key,
-  ].take(kMostLoved).toList();
+  ].take(_most).toList();
+
+  bool get _out => widget.skips > 0;
+  int get _most => _out ? widget.skips : kMostLoved;
 
   /// True for a moment after a fourth subject was tapped: the line under
   /// the title says three is the most.
@@ -125,7 +134,7 @@ class _LovesScreenState extends State<LovesScreen> {
       });
       return;
     }
-    if (_picked.length >= kMostLoved) {
+    if (_picked.length >= _most) {
       HapticFeedback.lightImpact();
       _fullTimer?.cancel();
       setState(() => _full = true);
@@ -163,7 +172,7 @@ class _LovesScreenState extends State<LovesScreen> {
             if (!widget.editing && widget.lights)
               FirstRunLights(
                 colors: FirstRunLights.of([
-                  for (final String key in _picked)
+                  for (final String key in _out ? const <String>[] : _picked)
                     _subjects.firstWhere((s) => s.key == key).color,
                 ]),
               ),
@@ -219,7 +228,11 @@ class _LovesScreenState extends State<LovesScreen> {
         ],
         FitText(
           // Three is the most: said here, only when a fourth is tapped.
-          _full && !_lined ? l.lovesFull : l.lovesTitle,
+          _out
+              ? (_full ? l.skipsFull(_most) : l.skipsTitle)
+              : _full && !_lined
+              ? l.lovesFull
+              : l.lovesTitle,
           maxLines: 1,
           minSize: 20,
           style: AppText.display(
@@ -232,24 +245,24 @@ class _LovesScreenState extends State<LovesScreen> {
             color: Colors.white,
           ),
         ),
-        if (_lined) ...[
+        if (_lined && !_out) ...[
           const SizedBox(height: 7),
           Text(
-          // Three is the most: said here, only when a fourth is tapped.
-          _full
-              ? l.lovesFull
-              : widget.editing
-              ? l.lovesEditLine
-              : l.lovesLine,
-          key: const ValueKey('loves-line'),
-          style: AppText.body(
-            size: 15,
-            height: 1.4,
-            color: Colors.white.withValues(alpha: _full ? 0.9 : 0.62),
+            // Three is the most: said here, only when a fourth is tapped.
+            _full
+                ? l.lovesFull
+                : widget.editing
+                ? l.lovesEditLine
+                : l.lovesLine,
+            key: const ValueKey('loves-line'),
+            style: AppText.body(
+              size: 15,
+              height: 1.4,
+              color: Colors.white.withValues(alpha: _full ? 0.9 : 0.62),
+            ),
           ),
-        ),
         ],
-        if (!english && !widget.editing) ...[
+        if (!english && !widget.editing && !_out) ...[
           const SizedBox(height: 6),
           Text(
             l.cardsInEnglishNote,
@@ -289,6 +302,7 @@ class _LovesScreenState extends State<LovesScreen> {
       picked: _picked,
       onTap: _tap,
       fixed: scrolls,
+      out: _out,
     );
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -335,7 +349,11 @@ class _LoveGrid extends StatelessWidget {
     required this.picked,
     required this.onTap,
     required this.fixed,
+    required this.out,
   });
+
+  /// Whether a tile picked is put out rather than lit.
+  final bool out;
 
   final List<MixSubject> subjects;
   final List<String> picked;
@@ -365,6 +383,7 @@ class _LoveGrid extends StatelessWidget {
                     key: ValueKey('love-${subjects[r * columns + c].key}'),
                     subject: subjects[r * columns + c],
                     any: picked.isNotEmpty,
+                    out: out,
                     order: picked.indexOf(subjects[r * columns + c].key) + 1,
                     index: r * columns + c,
                     onTap: () => onTap(subjects[r * columns + c]),
@@ -446,11 +465,15 @@ class _LoveTile extends StatelessWidget {
     required this.subject,
     required this.order,
     required this.any,
+    required this.out,
     required this.index,
     required this.onTap,
   });
 
   final MixSubject subject;
+
+  /// Whether picking it puts it out: it steps back, the rest stay lit.
+  final bool out;
 
   /// Whether any is picked yet: the rest then step back.
   final bool any;
@@ -468,7 +491,7 @@ class _LoveTile extends StatelessWidget {
     // Every tile in its whole colour, clean and flat, as the cards are; once
     // one is picked the others step back into the dark (owner, 23 December
     // 2026: tinted darks looked like pencil).
-    final bool back = any && !on;
+    final bool back = out ? on : any && !on;
     final Color ground = back
         ? Color.lerp(subject.color, Colors.black, 0.56)!
         : subject.color;
@@ -493,7 +516,7 @@ class _LoveTile extends StatelessWidget {
               color: ground,
               // No edge: the colour alone sets it apart.
               borderRadius: BorderRadius.circular(18),
-              boxShadow: on
+              boxShadow: on && !out
                   ? [
                       BoxShadow(
                         color: subject.color.withValues(alpha: 0.35),
@@ -543,15 +566,21 @@ class _LoveTile extends StatelessWidget {
                       color: Colors.black.withValues(alpha: 0.82),
                       shape: BoxShape.circle,
                     ),
-                    child: Text(
-                      on ? '$order' : '',
-                      style: AppText.body(
-                        size: 12,
-                        weight: FontWeight.w700,
-                        height: 1,
-                        color: Colors.white,
-                      ),
-                    ),
+                    child: out
+                        ? const Icon(
+                            Icons.close_rounded,
+                            size: 14,
+                            color: Colors.white,
+                          )
+                        : Text(
+                            on ? '$order' : '',
+                            style: AppText.body(
+                              size: 12,
+                              weight: FontWeight.w700,
+                              height: 1,
+                              color: Colors.white,
+                            ),
+                          ),
                   ),
                 ),
               ],

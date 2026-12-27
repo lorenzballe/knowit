@@ -309,6 +309,18 @@ def _times_problem(value, spec: dict) -> str | None:
     return None
 
 
+def _names_problem(value, spec: dict) -> str | None:
+    of = spec["of"]
+    if not isinstance(value, list) or any(not isinstance(v, str) for v in value):
+        return f"is a list of names ({_listed(of)})"
+    strangers = [v for v in value if v not in of]
+    if strangers:
+        return f"{_listed(strangers)}: not one of {_listed(of)}"
+    if len(set(value)) != len(value):
+        return "names one twice"
+    return None
+
+
 def check_tunables(tunables, known: dict) -> list[str]:
     if tunables is None:
         return []
@@ -329,6 +341,10 @@ def check_tunables(tunables, known: dict) -> list[str]:
                 problems.append(f"{where}: {value} is out of its range, {spec['min']} to {spec['max']}")
         elif kind == "times":
             said = _times_problem(value, spec)
+            if said:
+                problems.append(f"{where}: {said}")
+        elif kind == "names":
+            said = _names_problem(value, spec)
             if said:
                 problems.append(f"{where}: {said}")
         else:

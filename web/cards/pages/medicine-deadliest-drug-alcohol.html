@@ -40,7 +40,7 @@
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const RIGHT = 2, HIT = 12, RED = '#d7263d';
+const RIGHT = 2, HIT = 12;
 let pick = -1, done = false, inner = [], cap = null;
 
 function draw(){
@@ -50,18 +50,17 @@ function draw(){
   const cw = W / cols, ch = (H - top) / rows;
   const s = Math.min(cw, ch) * 0.44;
   cap = Kit.mk('text', {x: W / 2, y: f * 1.3, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'cap',
-    style: `font-size:${Math.max(f, 13)}px;fill:${done ? RED : 'var(--k)'}`}, svg);
+    style: `font-size:${Math.max(f, 13)}px;fill:var(--k)`}, svg);
   cap.textContent = done ? '1 in 20 deaths: alcohol' : '20 deaths, anywhere';
   inner = [];
   for (let i = 0; i < 20; i++){
     const c = i % cols, r = Math.floor(i / cols);
     const g = Kit.mk('g', {transform: `translate(${cw * (c + .5)},${top + ch * (r + .5)})`}, svg);
     const hit = done && i === HIT;
-    const col = hit ? RED : 'var(--k)';
-    const op = done ? (hit ? 1 : .16) : .4;
+    const op = done ? (hit ? 1 : .22) : .4;   // the one in twenty, in full ink among the others gone pale
     const n = Kit.mk('g', {style: `opacity:${op}`}, g);
-    Kit.mk('circle', {cx: 0, cy: -s * .55, r: s * .3, style: `fill:${col}`}, n);
-    Kit.mk('rect', {x: -s * .55, y: -s * .15, width: s * 1.1, height: s * 1.05, rx: s * .45, style: `fill:${col}`}, n);
+    Kit.mk('circle', {cx: 0, cy: -s * .55, r: s * .3, style: 'fill:var(--k)'}, n);
+    Kit.mk('rect', {x: -s * .55, y: -s * .15, width: s * 1.1, height: s * 1.05, rx: s * .45, style: 'fill:var(--k)'}, n);
     inner.push(n);
   }
 }

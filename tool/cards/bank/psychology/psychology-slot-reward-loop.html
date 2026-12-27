@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: psychology-slot-reward-loop -->
 <!-- Look: a flat cut-paper picture in the card's own ink and colour: a red slot machine, a pocket of flat gold coins, a pale brain on a nerve. Gold always means reward, red always means the house.
-     Interaction: tap the machine eight times. Each spin takes a coin from your pocket. The frequent small wins flash the bulbs and send gold reward dots up the nerve to the brain, which swells and warms. Then drag a bar to guess how much of Italy's €33.5bn came back.
-     Wow: the bar fills to €25bn, and the top €8.5bn tears off in red paper chunks that fly through the air (Matter.js) and get swallowed by the machine as it lights up. -->
+     Interaction: tap the machine eight times. Each spin takes a coin from your pocket. The frequent small wins flash the bulbs and send gold reward dots up the nerve to the brain, which swells and warms. Then drag a bar to guess how much of Italy's €33.8bn came back.
+     Wow: the bar fills to €25.1bn, and the top €8.7bn tears off in red paper chunks that fly through the air (Matter.js) and get swallowed by the machine as it lights up. -->
 <title>The machine that trains you</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -20,7 +20,7 @@
     <div class="label"><svg></svg><span class="t"></span><span class="tag">SPIN · GUESS</span></div>
     <h2 class="q">Why do flashing lights and frequent small wins keep players playing?</h2>
     <div class="stagebox" id="stage">
-      <canvas id="pic" role="img" aria-label="A paper slot machine, a pocket of coins and a brain linked by a nerve; later a bar of the €33.5 billion bet in Italy in 2022."></canvas>
+      <canvas id="pic" role="img" aria-label="A paper slot machine, a pocket of coins and a brain linked by a nerve; later a bar of the €33.8 billion bet in Italy in 2022."></canvas>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Tap the machine to spin. <b>Each spin costs one coin from your pocket.</b></p>
@@ -39,7 +39,7 @@
   let RGB = {ink: [57, 31, 103], paper: [255, 255, 255], gold: [242, 179, 61]};
   const WINS = [0, 1, 2, 0, 1, 0, 2, 0], SPINS = WINS.length;   // 8 coins in, 6 back
   const LOSE = [[2, 1, 3], [1, 3, 2], [3, 2, 1], [2, 3, 1]];
-  const BET = 33.5, BACK = 25;                                  // Italy 2022, € billions (Geopop)
+  const BET = 33.8, BACK = 25.1;                                // Italy 2022, € billions (Customs and Monopolies Agency, Libro Blu 2022: 33.81 staked, 25.14 won, 8.67 lost)
   let x = null, W = 0, H = 0, fs = 13, G = {}, FONT = {};
   let engine = null, coins = [], scraps = [];
   let phase = 'play', spins = 0, paid = 0, won = 0, pocket = 10, busy = false, speed = 1;
@@ -271,13 +271,13 @@
     const c = G.COL, span = c.y1 - c.y0, yOf = v => c.y1 - (v / BET) * span;
     x.save(); x.globalAlpha = st.sideB;
     txt('Italy, 2022', c.x0, fs * 1.3, fs, {w: 600, c: Q.paper});
-    txt('€33.5bn bet', c.x0, fs * 2.8, fs, {w: 800, c: Q.paper});
+    txt('€33.8bn bet', c.x0, fs * 2.8, fs, {w: 800, c: Q.paper});
     const top = ripped ? yOf(BACK) : c.y1 - span * st.colGrow;
     paper(R(c.x0, top, c.x1, c.y1), Q.paper, 31, {amp: 1.2});
     if (phase === 'guess' && st.colGrow > .95) {
       [10, 20, 30].forEach(v => {
         x.fillStyle = Q.line; x.fillRect(c.x1 - 9, yOf(v) - 1, 7, 2);
-        txt(String(v), c.x0 + 6, yOf(v) + fs * .35, fs, {c: Q.line, w: 600});
+        txt(String(v), c.x0 + 6, yOf(v) + fs * .35, fs, {c: Q.ink2, w: 600});
       });
       if (guess == null) {
         const cx = (c.x0 + c.x1) / 2 + fs * .6, cy = (c.y0 + c.y1) / 2 + (Kit.calm ? 0 : Math.sin(t / 280) * 7);
@@ -300,14 +300,16 @@
         x.save(); x.setLineDash([5, 4]); x.strokeStyle = Q.soft; x.lineWidth = 1.5; x.strokeRect(c.x0 + 1, yOf(BET), c.x1 - c.x0 - 2, yOf(BACK) - yOf(BET) - 2); x.restore();
         if (st.gap > .01) {
           x.globalAlpha = st.sideB * st.gap; const gy0 = yOf(BET), gy1 = yOf(BACK), mid = (gy0 + gy1) / 2;
-          if (gy1 - gy0 > fs * 3) { txt('€8.5bn kept', c.x0 + 6, mid - fs * .15, fs, {w: 800}); txt('by the house', c.x0 + 6, mid + fs * 1.25, fs, {w: 600}); }
-          else txt('€8.5bn kept', c.x0 + 6, mid + fs * .38, fs, {w: 800});
+          if (gy1 - gy0 > fs * 3.6) { txt('€8.7bn kept', c.x0 + 6, mid - fs * .15, fs, {w: 800}); txt('by the house', c.x0 + 6, mid + fs * 1.25, fs, {w: 600}); }
+          else txt('€8.7bn kept', c.x0 + 6, mid + fs * .38, fs, {w: 800});
           x.globalAlpha = st.sideB;
         }
       }
       const la = Math.max(0, Math.min(1, (st.real - 18) / 7));
-      if (la > 0) { x.globalAlpha = st.sideB * la; const y = yOf(st.real);
-        txt(`€${Math.round(st.real)}bn`, c.x0 + 7, y + fs * 1.75, fs * 1.35, {f: FONT.display, w: 900, c: Q.ink});
+      if (la > 0) { x.globalAlpha = st.sideB * la; let y = yOf(st.real);
+        // the figure steps under the line of your guess, never across it
+        const yg = guess == null ? -99 : yOf(guess); if (yg > y + 1 && yg < y + fs * 3.6) y = yg + fs * .2;
+        txt(`€${st.real >= BACK - .02 ? BACK.toFixed(1) : Math.round(st.real)}bn`, c.x0 + 7, y + fs * 1.75, fs * 1.35, {f: FONT.display, w: 900, c: Q.ink});
         txt('won back', c.x0 + 7, y + fs * 3.35, fs, {w: 600, c: Q.ink}); x.globalAlpha = st.sideB; }
       if (guess != null) { const y = yOf(guess);
         x.save(); x.setLineDash([6, 4]); x.strokeStyle = Q.ink; x.lineWidth = 2; x.beginPath(); x.moveTo(c.x0, y); x.lineTo(c.x1, y); x.stroke(); x.restore();
@@ -395,7 +397,7 @@
   function toGuess() {
     if (phase !== 'play') return;
     phase = 'guess';
-    say.innerHTML = `You paid ${paid} and won ${won} back. Italy bet €33.5bn in 2022: <b>drag up to guess how much came back.</b>`;
+    say.innerHTML = `You paid ${paid} and won ${won} back. Italy bet €33.8bn in 2022: <b>drag up to guess how much came back.</b>`;
     gsap.to(st, {sideA: 0, duration: dur(.5) || .01, ease: 'power2.in'});
     gsap.to(st, {sideB: 1, duration: dur(.4) || .01, delay: dur(.35), ease: 'power2.out'});
     gsap.to(st, {colGrow: 1, duration: dur(1) || .01, delay: dur(.35), ease: 'expo.out'});
@@ -405,7 +407,7 @@
   // ---------- the guess ----------
   function setGuessY(e) {
     const r = cv.getBoundingClientRect(), c = G.COL, y = e.clientY - r.top;
-    const v = Math.round(Math.max(0, Math.min(BET, (c.y1 - y) / (c.y1 - c.y0) * BET)) * 2) / 2;
+    const v = Math.min(33.5, Math.round(Math.max(0, (c.y1 - y) / (c.y1 - c.y0) * BET) * 2) / 2);
     if (v !== guess) { guess = v; Kit.haptic('selection'); }
   }
   const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => reveal(pct));
@@ -422,8 +424,8 @@
     phase = 'reveal'; card.classList.add('answered');
     const ok = Math.abs(guess - BACK) <= 3;
     Kit.answer({choice: `€${fmt(guess)}bn`, correct: ok, sure: pct});
-    sure.grade(ok, pct, `€${fmt(guess)}bn, ${ok ? 'close' : 'off'}: it was €25bn`);
-    say.innerHTML = 'Every flash and small win gives your brain a burst of dopamine, so it learns: this machine means reward. But the wins are smaller than the stakes: of €33.5bn bet, only <b>€25bn</b> came back.';
+    sure.grade(ok, pct, `€${fmt(guess)}bn, ${ok ? 'close' : 'off'}: it was €25.1bn`);
+    say.innerHTML = 'Every flash and small win gives your brain a burst of dopamine, so it learns: this machine means reward. But the wins are smaller than the stakes: of €33.8bn bet, only <b>€25.1bn</b> came back.';
     Kit.show('keep'); Kit.haptic('success');
     if (Kit.calm) { st.real = BACK; ripped = true; st.gap = 1; return; }
     gsap.to(st, {real: BACK, duration: 1.4, delay: .25, ease: 'power3.out', onComplete: () => gsap.delayedCall(.45, tear)});

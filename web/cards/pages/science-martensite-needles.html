@@ -50,7 +50,7 @@ function build() {
   const fs = Math.max(12, f * 0.85);
   const tw = Math.max(W * 0.055, 16);
   const tx = Math.max(W * 0.1, tw + 8);
-  const top = fs * 2.4, bulbR = tw * 0.95, bulbY = H - fs * 2.4 - bulbR;
+  const top = Math.max(fs * 2.4, fs * 1.35 + tw * .85 + 4), bulbR = tw * 0.95, bulbY = H - fs * 2.4 - bulbR;
   const bot = bulbY - bulbR * 0.6;
   const g = {W, H, fs, tw, tx, top, bot, bulbY};
 

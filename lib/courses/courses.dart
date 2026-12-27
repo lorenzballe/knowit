@@ -140,6 +140,7 @@ class Lesson {
     this.stops = const [],
     this.rule,
     this.art,
+    this.hook,
   });
 
   final String id;
@@ -165,6 +166,14 @@ class Lesson {
   /// cards.
   final String? art;
 
+  /// The line that makes a reader want it, under its name at the foot of
+  /// the lesson before.
+  final String? hook;
+
+  /// Whether it only asks about the lessons before it: nothing to hear.
+  bool get check =>
+      paragraphs.length < 2 && stops.whereType<LessonAsk>().length > 1;
+
   /// Everything the voice reads.
   String get script => [title, ...paragraphs].join('\n\n');
 }
@@ -189,6 +198,7 @@ class Course {
     this.themes = const [],
     this.end,
     this.cover,
+    this.flat = false,
     this.colour,
   });
 
@@ -208,6 +218,10 @@ class Course {
   /// The drawing on its cover, as [Lesson.art]; null, its subject's mark.
   final String? cover;
 
+  /// A cover of its one colour, flat, as a poster; else the cloth, with its
+  /// lights and its pattern.
+  final bool flat;
+
   /// Its own colour; null, its subject's.
   final Color? colour;
 
@@ -219,6 +233,14 @@ class Course {
 /// Every course, subject by subject, in the subjects' own order: the
 /// newest the phone holds (CourseCatalog). Empty until one is published.
 List<Course> get kCourses => CourseCatalog.courses;
+
+/// The course [id], or null.
+Course? courseById(String id) {
+  for (final Course c in kCourses) {
+    if (c.id == id) return c;
+  }
+  return null;
+}
 
 /// The courses of subject [key].
 List<Course> coursesOf(String key) => [

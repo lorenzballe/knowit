@@ -11,7 +11,7 @@
   apre Astute+ gratis per il periodo che scegli, e provalo tu su un
   telefono prima di scrivere. Sull’iPhone lo stesso si fa con i codici
   offerta di App Store Connect, quando l’app c’è.
-- **Carica il video** della carta sull’Etna (`nature-half-mountain-tsunami`,
+- **Carica il video** della carta sul bradisismo (`science-bradyseism-breathing-ground`,
   fatto con `tool/marketing/card_video.cjs`) su YouTube come «non in
   elenco», e metti il link al posto di [link al video].
 - **L’indirizzo giusto:** quello per le collaborazioni, nella pagina

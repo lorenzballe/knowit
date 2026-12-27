@@ -80,13 +80,13 @@ function draw() {
     const name = mk('text', {x: cx[k], y: by + bh + lh, 'text-anchor': 'middle', fill: 'currentColor', style: `font:800 ${fs * 1.05}px var(--body)`}, g);
     name.textContent = k === 'al' ? 'Aluminium' : 'Book';
     if (done[k]) {
-      const c = k === 'al' ? '#1d5aa3' : '#b8441a';
+      const c = k === 'al' ? 'color-mix(in srgb,#1d5aa3 88%,var(--k))' : 'color-mix(in srgb,#b8441a 74%,var(--k))';
       const a = mk('text', {x: cx[k], y: by + bh + lh * 2, 'text-anchor': 'middle', fill: c, style: `font:600 ${fs}px var(--body)`}, g);
       a.textContent = k === 'al' ? 'heat leaves fast' : 'heat leaves slowly';
       const b = mk('text', {x: cx[k], y: by + bh + lh * 3, 'text-anchor': 'middle', fill: c, style: `font:800 ${fs * 1.05}px var(--body)`}, g);
       b.textContent = k === 'al' ? 'feels COLD' : 'feels warm';
     } else {
-      const a = mk('text', {x: cx[k], y: by + bh + lh * 2, 'text-anchor': 'middle', fill: 'currentColor', opacity: .55, style: `font:600 ${fs}px var(--body)`}, g);
+      const a = mk('text', {x: cx[k], y: by + bh + lh * 2, 'text-anchor': 'middle', fill: 'currentColor', opacity: .74, style: `font:600 ${fs}px var(--body)`}, g);
       a.textContent = 'tap to touch';
     }
     mk('rect', {x: x0 - 4, y: by - 6, width: bw + 8, height: bh + lh * 3.3, fill: 'transparent'}, g);

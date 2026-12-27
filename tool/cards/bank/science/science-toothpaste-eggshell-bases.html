@@ -15,6 +15,10 @@
 .opt{font:700 max(2.1cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.4cqh 4cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 .keep{overflow-wrap:anywhere}
+/* a small phone, before the answer: the choices close up so the egg and the paste can be seen */
+@container (max-height:520px){.say .more{display:none}#stage .opt{padding:.9cqh 4cqw}}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -29,11 +33,11 @@
       </div>
       <div id="why" class="gone">
         <p class="big">Base meets base: nothing happens</p>
-        <p class="body">The shell is calcium carbonate, a base. Toothpaste is basic too. Dissolving the shell would need an acid-base reaction, and two bases can't have one, so the viral video is fake.</p>
+        <p class="body">The shell is calcium carbonate, a base. Toothpaste is basic too. Dissolving the shell would need an acid-base reaction, and two bases can't have one, so the viral video of it eating a shell away is fake.</p>
       </div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Pick the reason, then watch the paste meet the shell.</p>
+    <p class="say" id="say">Pick the reason<span class="more">, then watch the paste meet the shell</span>.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>No acid, no acid-base reaction: a base can't eat a base.</div>
     <div class="foot"><span class="src">Source · Geopop, “È vero o no che il dentifricio può corrodere il guscio d’uovo? #esperimenti #chemistry #science” (YouTube, 2024).</span></div>
   </div>
@@ -79,14 +83,14 @@ function draw(){
     style: `fill:#fff;stroke:${ink};stroke-width:${sw};stroke-linejoin:round`}, paste);
 
   // what each one is: a plain word written on the object
-  const badge = (x, y, parent) => {
+  const badge = (x, y, parent, plate) => {
     const g = Kit.mk('g', {}, parent);
-    const t = Kit.mk('text', {x, y: y + fs*.36, 'text-anchor': 'middle', style: `font:700 ${fs}px var(--body);fill:var(--k)`}, g);
+    const t = Kit.mk('text', {x, y: y + fs*.36, 'text-anchor': 'middle', style: `font:700 ${fs}px var(--body);fill:var(--k);paint-order:stroke;stroke:${plate};stroke-width:5px;stroke-linejoin:round`}, g);
     t.textContent = revealed ? 'base' : '?';
     return {g, t};
   };
-  const be = badge(ex, cy + ry*.1, egg);
-  const bp = badge(px, base - ry*.42, paste);
+  const be = badge(ex, cy + ry*.1, egg, '#f2dfc2');
+  const bp = badge(px, base - ry*.42, paste, '#fff');
 
   // names under the objects
   const lab = (x, y, s, w, op) => {
@@ -108,8 +112,9 @@ function draw(){
   const slash = Kit.mk('line', {x1: W/2 - r*.7, y1: cy + r*.7, x2: W/2 + r*.7, y2: cy - r*.7, style: `stroke:${red};stroke-width:${Math.max(3,fs*.2)};stroke-linecap:round`}, sym);
   const verdict = lab(W/2, Math.max(fs*1.1, cy - ry - 0.9*fs), fs, 700, 1);
   verdict.textContent = 'No acid-base reaction';
-  verdict.style.fill = red;
+  verdict.style.fill = `color-mix(in srgb,${red} 64%,var(--k))`;
 
+  if (ry < 22 && !revealed) { be.g.style.opacity = 0; bp.g.style.opacity = 0; }   // too small to carry a mark: the one in the middle asks
   if (revealed) { q.style.opacity = 0; }
   else { slash.style.opacity = 0; verdict.style.opacity = 0; }
 
@@ -138,7 +143,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.answer({choice: said, correct: ok, sure: pct});
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, `${ok ? 'Right' : 'Not quite'}: both are bases`);
-  Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.show('keep');
   requestAnimationFrame(() => { draw(); revealed = false; draw(); reveal(); });
 });
 Kit.$('opts').addEventListener('click', e => {

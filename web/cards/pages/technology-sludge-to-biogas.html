@@ -22,6 +22,8 @@
 #why .big{font-family:var(--display);font-size:clamp(22px,min(4.2cqh,7cqw),44px);line-height:1.04;margin:0}
 #why .big i{font-style:normal;color:#8f1d2c}
 .say b{color:#8f1d2c}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Put in order · biogas">
   <div class="in">
@@ -170,14 +172,14 @@
     if (!compact) txt(front, gcx, gcy - gr - rim - fs * .55, "Plant's energy", {'font-size': Math.max(12, fs * .95)});
     // the reading: a big number, no box behind it
     S.tag = mk('rect', {x: 0, y: 0, width: 10, height: fs * 1.5, fill: 'none'}, front);
-    S.read = mk('text', {x: gcx, y: compact ? gcy - fs * .05 : gcy + fs * 1.65, 'text-anchor': compact ? 'end' : 'middle', fill: INK, style: 'font-family:var(--display)', 'font-size': fs * 1.15, 'font-weight': 800}, front);
+    S.read = mk('text', {x: gcx, y: compact ? gcy - fs * .95 : gcy + fs * 1.65, 'text-anchor': compact ? 'end' : 'middle', fill: INK, style: 'font-family:var(--display);paint-order:stroke;stroke:var(--c);stroke-width:4px;stroke-linejoin:round', 'font-size': fs * 1.15, 'font-weight': 800}, front);
     S.read.textContent = '? %';
     fixRead();
 
     // station names on the ground
     const fx = mk('g', {}, front); S.fx = fx;
     const lfs = Math.max(12, fs * .92), ly = GY + LB * .62;
-    [[W * .1, 'Sludge'], [tx, 'Sealed tank'], [hx, 'Biogas'], [gx, 'Power']].forEach(([x, s]) => S.labs.push(txt(front, x, ly, s, {'font-size': lfs, opacity: .62})));
+    [[W * .1, 'Sludge'], [tx, 'Sealed tank'], [hx, 'Biogas'], [gx, 'Power']].forEach(([x, s]) => S.labs.push(txt(front, x, ly, s, {'font-size': lfs, opacity: .92})));
     spreadLabels(lfs);
 
     // travellers, hidden until the flow runs
@@ -207,7 +209,7 @@
     const r = S.read, w = r.getComputedTextLength(), y = +r.getAttribute('y');
     let left;
     if (S.compact) { const right = S.gcx - S.gr - fs * .9; r.setAttribute('x', right); left = right - w; }
-    else { let cx = S.gcx; const lim = S.cabX - fs * .5; if (cx + w / 2 > lim) cx -= cx + w / 2 - lim; if (cx - w / 2 < 3) cx = 3 + w / 2; r.setAttribute('x', cx); left = cx - w / 2; }
+    else { let cx = S.gcx; const lim = S.cabX - fs * 1.4; if (cx + w / 2 > lim) cx -= cx + w / 2 - lim; if (cx - w / 2 < 3) cx = 3 + w / 2; r.setAttribute('x', cx); left = cx - w / 2; }
     S.tag.setAttribute('x', left - fs * .4); S.tag.setAttribute('width', w + fs * .8);
     S.tag.setAttribute('y', y - fs * 1.08); S.tag.setAttribute('height', fs * 1.45);
   }
@@ -268,7 +270,7 @@
   }
 
   function finish() {
-    Kit.hide('opts'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('light');
+    Kit.$('card').classList.add('told'); Kit.hide('opts'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('light');
     if (!Kit.calm) gsap.from(['#why .big', '#why .body'], {opacity: 0, y: 10, stagger: .1, duration: .5, ease: 'power3.out', clearProps: 'all'});
     doneResolve();
   }

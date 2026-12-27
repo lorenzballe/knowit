@@ -15,6 +15,8 @@
 #count{font:700 max(1.9cqh,13px)/1.2 var(--mono);color:var(--k);opacity:.75}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.85cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Try it · pump">
   <div class="in">
@@ -57,7 +59,9 @@ function update(){
 Kit.onShow.card = () => {
   const svg = Kit.$('pic'); const {W, H, f} = Kit.fitSvg(svg); svg.innerHTML = '';
   const fs = Math.max(f * .85, 12.5), ink = 'var(--k)';
-  const x0 = Math.max(W * .17, fs * 3.6), x1 = W * .93, y0 = fs * 2.2, y1 = H * .55;
+  const x0 = Math.max(W * .17, fs * 3.6), x1 = W * .93, y0 = fs * 2.2;
+  const roomy = H * .45 - fs * 4.2 - 4 > fs * 3;             // the jar fits under the chart; if not, the chart takes its place
+  const y1 = roomy ? H * .55 : H - fs * 3.2;
   const x = p => x0 + (0 - Math.log10(p)) / (0 - LMIN) * (x1 - x0);
   const y = T => y1 - T / 100 * (y1 - y0);
   G = {x, y};
@@ -65,16 +69,16 @@ Kit.onShow.card = () => {
   // axes
   Kit.mk('path', {d: `M${x0} ${y0 - fs * .5}V${y1}H${x1}`, stroke: ink, 'stroke-width': 2, fill: 'none', opacity: .6}, svg);
   T('boiling point', {x: x0 - fs * .3, y: y0 - fs * 1.1, 'font-weight': 800});
-  T('100 °C', {x: x0 - fs * .4, y: y(100) + fs * .35, 'text-anchor': 'end', 'font-size': fs * .9});
-  T('25 °C', {x: x0 - fs * .4, y: y(25) + fs * .35, 'text-anchor': 'end', 'font-size': fs * .9});
+  T('100 °C', {x: x0 - fs * .4, y: y(100) + fs * .35, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .9)});
+  T('25 °C', {x: x0 - fs * .4, y: y(25) + fs * .35, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .9)});
   [[1, '1 atm', 'start'], [.1, '0.1', 'middle'], [.03, '0.03', 'middle']].forEach(([p, s, a]) => {
     Kit.mk('line', {x1: x(p), x2: x(p), y1: y1, y2: y1 + fs * .4, stroke: ink, 'stroke-width': 2, opacity: .6}, svg);
-    T(s, {x: p === 1 ? x(p) - fs * .3 : x(p), y: y1 + fs * 1.5, 'text-anchor': a, 'font-size': fs * .9});
+    T(s, {x: p === 1 ? x(p) - fs * .3 : x(p), y: y1 + fs * 1.5, 'text-anchor': a, 'font-size': Math.max(12, fs * .9)});
   });
-  T('less air →', {x: x1, y: y1 + fs * 2.9, 'text-anchor': 'end', 'font-size': fs * .9, opacity: .7});
+  T('less air →', {x: x1, y: y1 + fs * 2.9, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .9), opacity: .7});
   // room temperature line
   Kit.mk('line', {x1: x0, x2: x1, y1: y(25), y2: y(25), stroke: '#2f8fd8', 'stroke-width': 2.5, 'stroke-dasharray': '6 5'}, svg);
-  T('your water', {x: x0 + fs * .4, y: y(25) - fs * .55, fill: '#2f8fd8', 'font-weight': 800});
+  T('your water', {x: x0 + fs * .4, y: y(25) - fs * .55, fill: 'color-mix(in srgb,#2f8fd8 56%,var(--k))', 'font-weight': 800});
   // curve
   let d = ''; for (let i = 0; i <= 60; i++){ const p = Math.pow(10, LMIN * i / 60); d += (i ? 'L' : 'M') + x(p).toFixed(1) + ' ' + y(Math.max(tb(p), 0)).toFixed(1); }
   Kit.mk('path', {d, stroke: '#e0553b', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round'}, svg);
@@ -98,8 +102,12 @@ Kit.onShow.card = () => {
     // The three readouts beside the jar, whole above the foot: their lines closer where the jar is short.
     const rx = jx + jw + fs * .9, lh = Math.max(fs * 1.25, Math.min(fs * 1.6, (jb - jt - fs * .96) / 2));
     const ry = Math.min(jt + Math.max((jh - lh * 2) / 2, fs), jb - lh * 2 - fs * .25);
-    R.tP = T('', {x: rx, y: ry}); R.tB = T('', {x: rx, y: ry + lh, fill: '#e0553b', 'font-weight': 800}); R.tW = T('', {x: rx, y: ry + lh * 2, fill: '#2f8fd8'});
-  } else { R.air = []; R.tP = T('', {display: 'none'}); R.tB = T('', {display: 'none'}); R.tW = T('', {display: 'none'}); R.bub = Kit.mk('g', {}, svg); G.w = null; }  // no jar, no readouts: none drawn in the corner
+    R.tP = T('', {x: rx, y: ry}); R.tB = T('', {x: rx, y: ry + lh, fill: 'color-mix(in srgb,#e0553b 60%,var(--k))', 'font-weight': 800}); R.tW = T('', {x: rx, y: ry + lh * 2, fill: 'color-mix(in srgb,#2f8fd8 56%,var(--k))', 'font-weight': 700});
+  } else {   // no jar: the three readouts stand in the empty corner above the curve
+    R.air = []; R.bub = Kit.mk('g', {}, svg); G.w = null;
+    const at = (i, a) => T('', Object.assign({x: x1, y: fs * (1.1 + i * 1.3), 'text-anchor': 'end'}, a));
+    R.tP = at(0, {}); R.tB = at(1, {fill: 'color-mix(in srgb,#e0553b 60%,var(--k))', 'font-weight': 800}); R.tW = at(2, {fill: 'color-mix(in srgb,#2f8fd8 56%,var(--k))', 'font-weight': 700});
+  }
   update();
 };
 
@@ -116,7 +124,7 @@ function finish(){
   S.boil = true; Kit.haptic('success'); update(); bubble();
   gsap.delayedCall(Kit.calm ? 0 : 1.2, () => {
     S.cool = true; update();
-    Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     if (!Kit.calm) gsap.from('#why .body, #keep', {opacity: 0, y: 8, stagger: .15, duration: .5});
   });
 }
@@ -137,8 +145,8 @@ Kit.play.card = async () => {
   await new Promise(r => setTimeout(r, 2000));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
-// Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole: on the smallest phone under 150 px, where this drawing's labels would crowd.
-{ let seen = ''; const el = Kit.$('pic'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < (innerWidth < 355 ? 150 : 100)) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; }).observe(el); }
+// Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole.
+{ let seen = ''; const el = Kit.$('pic'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < 100) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; }).observe(el); }
 Kit.single();
 </script>
 </html>

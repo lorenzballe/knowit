@@ -188,13 +188,13 @@ const Turn = {
 
   function commit() {
     if (committed) return; committed = true; sure.on(); sureEl.classList.add('lit');
-    say.innerHTML = 'You can still move. <b>Then say how firmly you hold it.</b>';
+    if (sure.asks) say.innerHTML = 'You can still move. <b>Then say how firmly you hold it.</b>';
   }
   const side = () => t < .34 ? 'their status alone sways me' : t > .66 ? 'only what they can give me counts' : 'somewhere in between';
   function writeMine() {
     const where = t < .34 ? 'close' : t > .66 ? 'far' : 'in the middle';
     const reply = t < .34 ? "Ask what he's actually offering." : t > .66 ? 'Watch the strings anyway.' : 'The card is blank. The strings are not.';
-    mine.innerHTML = `<b>You stood ${where}${myPct == null ? '' : `, ${myPct}% sure`}.</b> ${reply}`;
+    mine.innerHTML = `<b data-you>You stood ${where}${myPct == null ? '' : `, ${myPct}% sure`}.</b> ${reply}`;
   }
 
   const sure = Kit.sure(sureEl, 'How firmly do you hold it?', pct => {

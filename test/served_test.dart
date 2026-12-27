@@ -170,9 +170,12 @@ void main() {
       // Once for today (no document, the phone dealt), once for tomorrow.
       expect(store.asked, 2);
       expect(app.servedTomorrow?.date, tomorrow);
+      // The server's five, in the order the morning will show them.
+      final List<String> said = [for (final p in app.tomorrowsDeck) p.id];
+      expect(said, unorderedEquals(_aDay(tomorrow).cards.map((p) => p.id)));
       expect(
-        app.tomorrowsDeck.map((p) => p.id),
-        _aDay(tomorrow).cards.map((p) => p.id),
+        app.leadOn(DateTime.now().add(const Duration(days: 1))).id,
+        said.first,
       );
       // And the morning finds it kept on the phone without asking.
       expect(
@@ -181,6 +184,13 @@ void main() {
         ))?.date,
         tomorrow,
       );
+      store.days['me:$tomorrow'] = _aDay(tomorrow);
+      final AppState morning = AppState(
+        clock: () => DateTime.now().add(const Duration(days: 1)),
+      );
+      await morning.init();
+      expect(morning.dealtBy, startsWith('server'));
+      expect([for (final p in morning.todaysDeck) p.id], said);
     },
   );
 

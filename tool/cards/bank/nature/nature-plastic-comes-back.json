@@ -29,7 +29,7 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "An open ocean scene. Tap the ocean three times to drop plastic and follow where it travels: into the Pacific gyre, then back to fishing coasts and up the food chain. Asks why the Pacific plastic island is a problem on your own plate."
+    "label": "A map of the North Pacific between Asia and America. Tap the sea three times to drop plastic and follow it: round the gyre to the garbage patch, to the fishing coasts, then inside a small fish, a big fish and onto your plate."
   },
   "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
   "reference": "https://www.youtube.com/watch?v=Lgr3FBt_QM8&t=178s",

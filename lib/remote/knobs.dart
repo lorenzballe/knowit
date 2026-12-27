@@ -99,6 +99,29 @@ class RemoteTimes {
   }
 }
 
+/// Some of a fixed set of names, none to all of them: the server says which.
+/// A name this build does not know is passed over, so a list written for a
+/// newer build never empties an older one's.
+@immutable
+class RemoteNames {
+  const RemoteNames(this.name, {required this.fallback, required this.of});
+
+  /// Its key in `app.tunables`.
+  final String name;
+
+  /// The build's own names.
+  final List<String> fallback;
+
+  /// Every name there is to choose from.
+  final List<String> of;
+
+  /// The names in force.
+  List<String> get value => [
+    for (final String n in Tunables.list(name, fallback, minLength: 0))
+      if (of.contains(n)) n,
+  ];
+}
+
 /// An experiment the server can run on the app: which of [variants] each
 /// reader is given, by weight, among the readers its audience allows.
 /// Everybody else, and everybody while the document runs no such

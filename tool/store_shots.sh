@@ -14,7 +14,7 @@ LANGS=${*:-en it de es fr pt}
 # Each device the camera holds, and the size of the card on Today there
 # (store_shots.dart prints it: "the card is Size(...)").
 declare -A CARD=([android]=366x630 [tab7]=424x764 [tab10]=424x772 [iphone69]=404x712 [iphone65]=378x666 [ipad13]=424x772)
-CARDS="nature-half-mountain-tsunami medicine-mri-field-strength"
+CARDS="space-point-nemo medicine-mri-field-strength"
 for lang in $LANGS; do
   for device in "${!CARD[@]}"; do
     faces="$OUT/faces/$lang/$device"; mkdir -p "$faces"

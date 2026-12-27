@@ -23,11 +23,11 @@
 /// subjects — the reader's own dealer fills, as on any day.
 ///
 /// The subjects the reader said they love come first of all, one card each
-/// on every day of the opening: the opening's own card of the subject where
-/// it has one, and where it has none — music, art, cinema — the reader's own
-/// dealer's best card of it, a drawn one where there is one
-/// ([dealOpening]). A reader who picked the three they love and found none
-/// of them on the first morning would conclude the question was for show.
+/// on every day of the opening: the opening's own card of the subject while
+/// it has one left, and then the reader's own dealer's best card of it, a
+/// drawn one where there is one ([dealOpening]). A reader who picked the
+/// three they love and found none of them on the first morning would
+/// conclude the question was for show.
 ///
 /// Three of an opening day's five ask ([kOpeningAsks], `opening.asks`): a
 /// new reader's first answers are what the calibration record, the app's
@@ -300,6 +300,49 @@ const List<FirstCard> kFirstDays = [
         'The hob in the kitchen, explained: the pot is the heater. A day of '
         'the opening until three asked.',
   ),
+  // The six subjects a reader who loved them used to open on words.
+  FirstCard(
+    'art-florence-5',
+    day: 0,
+    why:
+        'Art: the hoist that raised Florence\'s dome, and the oxen that never '
+        'had to turn round.',
+  ),
+  FirstCard(
+    'music-piano-1',
+    day: 0,
+    why:
+        'Music: a piano tuned well is tuned wrong on purpose, because its '
+        'strings are stiff.',
+  ),
+  FirstCard(
+    'cinema-cgi-7',
+    day: 0,
+    why:
+        'Cinema: Pixar\'s computers grew faster for eighteen years, and a '
+        'frame still takes hours.',
+  ),
+  FirstCard(
+    'language-lost-scripts-3',
+    day: 0,
+    why:
+        'Language: the fire that burnt the palaces baked their paperwork, so '
+        'we can read it.',
+  ),
+  FirstCard(
+    'philosophy-erase-the-dream',
+    day: 0,
+    why:
+        'Philosophy: rub out the whole room with a finger, and find the one '
+        'thing that will not go. Descartes felt before he is named.',
+  ),
+  FirstCard(
+    'economics-slot-payback',
+    day: 0,
+    why:
+        'Money: how much of what goes into the slot machines comes back, '
+        'guessed with a finger, from the state\'s own figures.',
+  ),
 ];
 
 /// The opening this reader is dealt from: the server's list where it names
@@ -336,7 +379,7 @@ bool _showable(Pill p, DateTime date) =>
     !p.isAboutAPlace &&
     !p.needsLaterKit &&
     p.book == null &&
-    p.hasPage &&
+    drawnForFirstDays(p) &&
     dealableOn(p, date);
 
 /// The opening's cards this reader may still be dealt, in the order they
@@ -721,10 +764,11 @@ Deal? _dealFrom(
   );
 }
 
-/// [opening], with each subject the reader loves that it has no card of
-/// left given the reader's own dealer's best two of it ([_bestOf]), one to
-/// read and one that asks, in the place its opening card would have stood:
-/// the day takes one of them, as it takes one of any subject loved.
+/// [opening], with each subject the reader loves given what it lacks of a
+/// card to read and one that asks, from the reader's own dealer's best two
+/// of it ([_bestOf]), after its opening cards or in the place they would
+/// have stood: the day takes one of them, as it takes one of any subject
+/// loved.
 List<Pill> _withLoved(
   List<Pill> opening, {
   required DateTime date,
@@ -742,21 +786,30 @@ List<Pill> _withLoved(
   for (final String key in loved) {
     final String? name = kTopics[key]?.name;
     if (name == null) continue;
-    final int first = pool.indexWhere((p) => p.topic == name);
-    if (first >= 0) {
-      at = pool.lastIndexWhere((p) => p.topic == name) + 1;
-      continue;
-    }
-    final List<Pill> own = _bestOf(
-      date,
-      key: key,
-      name: name,
-      levels: levels,
-      taste: taste,
-      genresOff: genresOff,
-      strandsOff: strandsOff,
-      exclude: inPool,
-    );
+    final List<Pill> held = [
+      for (final Pill p in pool)
+        if (p.topic == name) p,
+    ];
+    if (held.isNotEmpty) at = pool.indexOf(held.last) + 1;
+    // One to read and one that asks, so that whichever place the subjects
+    // before it have left, there is a card of it to take it: three loved
+    // subjects with a card to read each used to lose the third.
+    final bool reads = held.any((p) => !p.asksSomething);
+    final bool asks = held.any((p) => p.asksSomething);
+    if (reads && asks) continue;
+    final List<Pill> own = [
+      for (final Pill p in _bestOf(
+        date,
+        key: key,
+        name: name,
+        levels: levels,
+        taste: taste,
+        genresOff: genresOff,
+        strandsOff: strandsOff,
+        exclude: inPool,
+      ))
+        if (p.asksSomething ? !asks : !reads) p,
+    ];
     pool.insertAll(at, own);
     inPool.addAll(own.map((p) => p.id));
     at += own.length;
@@ -765,7 +818,7 @@ List<Pill> _withLoved(
 }
 
 /// The reader's own dealer's best cards of the subject [key] (named [name]
-/// on the cards), for a day of the opening that has none of its own: one to
+/// on the cards), for a day of the opening that lacks one of its own: one to
 /// read and one that asks, a drawn one first, and never one for grown-ups
 /// or a dark one, a card about a place or a book's idea.
 List<Pill> _bestOf(

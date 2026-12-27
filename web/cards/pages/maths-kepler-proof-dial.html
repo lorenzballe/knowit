@@ -29,16 +29,14 @@ Nothing is given away on the front: unlabelled century ticks only, no 2017 mark,
 .back .foot{padding-right:min(100px,27cqw)}
 .back .big{margin:0;font-size:min(6.4cqw,34px);line-height:1.08}
 .back .body{margin:0}
-.back{gap:1.2cqh}
+/* on a small phone the verdict steps down a size, so the timeline keeps its room */
+@container (max-height:520px){.back .big{font-size:20px}}
+.back{gap:max(1.2cqh,8px)}
 .front{gap:1cqh}
 svg text{font-family:var(--body);font-weight:700;fill:var(--k)}
 svg .disp{font-family:var(--display);font-weight:800}
 .card{--g:#d6452a}
 
-/* the confidence chips stay out of sight until the pin is dropped, then arrive at full strength */
-.card .sure{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
-.card .sure.live{opacity:1!important;visibility:visible;transition:opacity .4s ease}
-.kit-calm .card .sure{transition:none}
 
 .nudge{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(4px)}}
@@ -52,13 +50,13 @@ svg .disp{font-family:var(--display);font-weight:800}
         <h2 class="q">How long did it take to formally prove Kepler's sphere packing conjecture?</h2>
         <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A pyramid of cannonballs above a timeline from Kepler's 1611 to 2100, with a red pin to drag to a year."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">In 1611 Kepler said two stackings tie as the tightest possible: hexagonal close packing and face-centred cubic. <b>Drag the pin to the year the formal proof was published.</b></p>
+        <p class="say" id="say">In 1611 Kepler said nothing packs balls tighter than this pyramid. <b>Drag the pin to the year of the formal proof.</b></p>
       </section>
       <section class="face back" aria-hidden="true">
-        <p class="big" id="verdict">The formal proof was published in 2017.</p>
+        <p class="big">About 400 years: proved in 2017.<span id="verdict"></span></p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="Kepler's stack in solid white beside rival stacks drawn in outline, thinning out to the right. Below, a timeline from Kepler in 1611 to the formal proof published in 2017, about 400 years, with the reader's guess marked in red."></svg></div>
-        <p class="body">Kepler stated it as fact but never proved it. Seeing his stackings are tight is easy; showing that no other stack is tighter is the hard part.</p>
-        <div class="keep"><b>WHAT TO KEEP</b> Showing one arrangement is good is easy; showing it is the best means ruling out every other one, and there are infinitely many.</div>
+        <p class="body">Kepler stated it as fact but never proved it. The hard part is showing that no other stack is tighter.</p>
+        <div class="keep"><b>WHAT TO KEEP</b> Showing one arrangement is good is easy. Showing it is the best means ruling out every other one.</div>
         <div class="foot"><span class="src">Source · Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020).</span></div>
       </section>
     </div>
@@ -115,7 +113,7 @@ const Turn = {
       Kit.mk('line', {x1: X(y), x2: X(y), y1: yA - 4, y2: yA + 4, stroke: 'var(--k)', 'stroke-width': 1.6}, svg);
     Kit.mk('circle', {cx: X(START), cy: yA, r: fs * .35, fill: 'var(--k)'}, svg);
     txt(svg, 0, yA + fs * 1.5, 'Kepler, 1611', {'font-size': fs, 'font-weight': 800});
-    clampText(txt(svg, X(END), yA + fs * 1.5, '2100', {'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, opacity: .8}), W);
+    clampText(txt(svg, X(END), yA + fs * 1.5, '2100', {'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, opacity: 1}), W);
 
     F.bar = Kit.mk('line', {x1: X(START), y1: yA, y2: yA, stroke: 'var(--k)', 'stroke-width': fs * .4, 'stroke-linecap': 'round', opacity: .5}, svg);
     // the pin: its tip on the line, its head parked just above
@@ -124,7 +122,7 @@ const Turn = {
     Kit.mk('line', {x1: 0, x2: 0, y1: 0, y2: hy, stroke: 'var(--g)', 'stroke-width': 2.6}, F.pin);
     Kit.mk('circle', {cx: 0, cy: 0, r: 2.6, fill: 'var(--g)'}, F.pin);
     Kit.mk('circle', {cx: 0, cy: hy, r: fs * .95, fill: 'var(--g)', stroke: 'var(--c)', 'stroke-width': 2}, F.pin);
-    F.q = txt(F.pin, 0, hy + fs * .43, '?', {'text-anchor': 'middle', 'font-size': fs * 1.2, 'font-weight': 800});
+    F.q = txt(F.pin, 0, hy + fs * .43, '?', {'text-anchor': 'middle', 'font-size': fs * 1.2, 'font-weight': 800, style: 'fill:#fff'});
     F.chev = Kit.mk('g', {transform: `translate(${fs * 1.45},${hy})`}, F.pin);
     Kit.mk('path', {d: 'M0,-4 l4,4 l-4,4 M6,-4 l4,4 l-4,4', stroke: 'var(--k)', 'stroke-width': 2, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'nudge'}, F.chev);
     F.read = txt(svg, 0, yA - fs * 3.25, '', {class: 'disp', 'text-anchor': 'middle', 'font-size': fs * 2.1});
@@ -168,9 +166,8 @@ const Turn = {
   });
 
   // ---------- back ----------
-  const verdict = y => y === TRUE ? `You said ${y}, the very year the formal proof was published.`
-    : y < TRUE ? `You said ${y}; the formal proof was published in ${TRUE}.`
-    : `You said ${y}; the formal proof came sooner, in ${TRUE}.`;
+  // The answer stands by itself; what the reader said comes after it.
+  const verdict = y => y === TRUE ? ' You said that very year.' : ` You said ${y}.`;
 
   function drawBack(anim) {
     svg2.innerHTML = '';

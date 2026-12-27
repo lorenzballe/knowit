@@ -65,7 +65,7 @@ function render(){
   M('circle',{cx,cy:by,r:r*0.62,fill:col});
   const lx=cx+tbw/2+F*0.4, ny=yOf(TN);
   M('line',{x1:cx-tbw/2-5,x2:cx+tbw/2+5,y1:ny,y2:ny,stroke:'currentColor','stroke-width':3,style:'color:var(--k)'});
-  txt('neutral',lx,ny+F*0.35,F,'var(--k)');
+  txt('neutral',lx+5,ny+F*0.35,F,'var(--k)');
   if(welded && Math.abs(yOf(Tw)-ny)>F*1.5){
     const wy=yOf(Tw);
     M('polygon',{points:`${cx+tbw/2+2},${wy} ${cx+tbw/2+9},${wy-5} ${cx+tbw/2+9},${wy+5}`,fill:'#8f1d0f'});

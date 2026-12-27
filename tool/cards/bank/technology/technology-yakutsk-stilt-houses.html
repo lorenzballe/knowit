@@ -11,6 +11,8 @@
 #why .big{margin:0}
 #why .body{margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Drag · see">
   <div class="in">
@@ -31,7 +33,7 @@ const st = {g: 0};
 let done = false, D = null, drag = null;
 const SVGNS = 'http://www.w3.org/2000/svg';
 const INK = 'var(--k)';
-const GROUND = 'color-mix(in srgb, var(--k) 32%, var(--c))';
+const GROUND = 'color-mix(in srgb, var(--k) 36%, var(--c))';
 const ICE = 'color-mix(in srgb, #ffffff 55%, var(--c))';
 const SNOW = 'color-mix(in srgb, #ffffff 88%, var(--c))';
 const WALL = 'color-mix(in srgb, #ffffff 82%, var(--c))';
@@ -70,12 +72,14 @@ function build(){
   const thaw = mk('ellipse', {cx: W / 2, cy: gy, rx: hw * .78, ry: 0, style: `fill:${MUD}`, 'clip-path': 'url(#gclip)'}, root);
   // snow on the surface
   mk('path', {d: `M0 ${gy - 3} Q${W * .25} ${gy - 5} ${W * .5} ${gy - 3} T${W} ${gy - 3} L${W} ${gy + 3} L0 ${gy + 3} Z`, style: `fill:${SNOW}`}, root);
-  const pf = txt({x: W * .04, y: gy + fs * 2.1}, root);
+  // named in snow, each word cut clear of the ice lenses it lies on
+  const deep = {style: `fill:#fff;stroke:${GROUND};font-family:var(--body);font-weight:700`, 'stroke-width': 6, 'stroke-linejoin': 'round', 'paint-order': 'stroke'};
+  const pf = txt({x: W * .04, y: gy + fs * 2.1, ...deep}, root);
   pf.textContent = 'permafrost';
   // pile depth label
-  const t1 = txt({x: W * .96, y: (gy + pb) / 2 + fs * 1.4, 'text-anchor': 'end'}, root);
+  const t1 = txt({x: W * .96, y: (gy + pb) / 2 + fs * 1.4, 'text-anchor': 'end', ...deep}, root);
   t1.textContent = 'piles';
-  const t2 = txt({x: W * .96, y: (gy + pb) / 2 + fs * 3.2, 'text-anchor': 'end'}, root);
+  const t2 = txt({x: W * .96, y: (gy + pb) / 2 + fs * 2.8, 'text-anchor': 'end', ...deep}, root);
   t2.textContent = '~10 m';
   // piles (static, anchored deep)
   const piles = [];
@@ -120,7 +124,7 @@ function render(){
   const ay = gy - lift / 2, x0 = hx - W * .02, x1 = hx + hw + W * .06;
   arrow.setAttribute('d', `M${x0} ${ay} L${x1} ${ay} M${x1 - 7} ${ay - 6} L${x1} ${ay} L${x1 - 7} ${ay + 6}`);
   dim.setAttribute('y2', gy - lift);
-  read.setAttribute('y', gy - lift / 2 + fs * .35);
+  read.setAttribute('y', Math.min(gy - 8, gy - lift / 2 + fs * .35));      // over the snow line, never across it
   read.textContent = g.toFixed(1) + ' m';
   if (!done) Kit.$('say').textContent = g < .05 ? 'Drag the house up, off the frozen ground.'
     : g < 1.45 ? `Gap ${g.toFixed(1)} m: the ground below is still thawing. Higher.` : 'Gap 1.5 m: the ground stays frozen.';
@@ -131,7 +135,7 @@ function finish(){
   done = true; drag = null;
   Kit.haptic('success');
   gsap.to(st, {g: 1.5, duration: Kit.calm ? 0 : .35, ease: 'power2.out', onUpdate: render, onComplete: render});
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   if (!Kit.calm) gsap.from('#why, #keep', {opacity: 0, y: 8, stagger: .1, duration: .4});
 }
 

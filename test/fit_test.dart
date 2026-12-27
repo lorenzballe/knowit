@@ -118,6 +118,21 @@ void main() {
       if (colour != null && colour.a == 0) continue;
       String? how;
       if (ro.didExceedMaxLines) how = 'lines';
+      // A line with a mark set in it: a painter cannot size the mark, the
+      // paragraph itself says the room it wants.
+      bool marked = false;
+      ro.text.visitChildren((span) => !(marked = span is PlaceholderSpan));
+      if (marked) {
+        final Size wants = ro.getDryLayout(
+          BoxConstraints(maxWidth: ro.softWrap ? ro.size.width : double.infinity),
+        );
+        if (how == null && wants.height > ro.size.height + 0.5) how = 'height';
+        if (how == null && !ro.softWrap && wants.width > ro.size.width + 0.5) {
+          how = 'width';
+        }
+        if (how != null) out.add('"$plain" ($how)');
+        continue;
+      }
       final painter = TextPainter(
         text: ro.text,
         textDirection: ro.textDirection,

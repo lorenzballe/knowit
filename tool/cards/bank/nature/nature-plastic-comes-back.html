@@ -1,24 +1,27 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: nature-plastic-comes-back -->
-<title>Astute free card</title>
+<title>The plastic that comes back</title>
+<!-- A map of the North Pacific, its sea dark and its lands the card's own colour. The reader drops plastic: it rides the
+     gyre to the patch between Hawaii and California, breaks up, drifts to the fishing coasts, and the same white pieces
+     are then seen inside the small fish, inside the big one, and on the plate. Touch: taps. -->
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;justify-content:center;flex:1;min-height:0}
 #pic{display:block;width:100%;flex:1;min-height:0;cursor:crosshair;touch-action:manipulation}
-#why{display:flex;flex-direction:column;gap:.8cqh}
-#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
-#count{font:700 max(1.9cqh,13px)/1.2 var(--mono);color:var(--k)}
+#why .body{font:500 max(1.95cqh,13px)/1.33 var(--body);margin:0;overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Tap · watch it travel">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">OCEAN PLASTIC</span></div>
     <h2 class="q">Why is the Pacific plastic island a problem on your own plate?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pic" aria-label="Pacific Ocean with currents, a garbage patch and a food chain"></svg>
+      <svg id="pic" role="img" aria-label="A map of the North Pacific between Asia and America, with the garbage patch turning in the middle. Under it, a small fish, a big fish and your plate, all empty."></svg>
     </div>
-    <p class="say" id="say">Tap the open ocean 3 times to drop plastic. Follow where it goes.</p>
+    <p class="say" id="say">Tap the sea 3 times to drop plastic, then follow it.</p>
     <div id="why" class="gone">
       <p class="body">Currents sweep floating plastic into the gyre, where it breaks into tiny pieces. Those pieces drift back to fishing coasts, get eaten by small fish, then big fish, and end up in our food and water.</p>
     </div>
@@ -28,103 +31,146 @@
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const PL = '#ff3d5a';
-const ST = {drops: 0, done: 0, eaten: 0, finished: false, landed: 0};
-const DROPS = 3, SPECKS = 5;
-let G = null, flow = null, L = {};
+const INK = 'var(--k)', LAND = 'var(--c)', PL = '#fff';
+const DROPS = 3, SPECKS = 5, ALL = DROPS * SPECKS;
+const ST = {drops: 0, done: 0, eaten: 0, finished: false};
+// The coasts, by longitude (east of Greenwich, past the date line) and latitude.
+const SHORES = [
+  [[95,75],[95,12],[108,12],[109,19],[113,22],[117,23.5],[120,27],[122,30.5],[120,34],[122.5,37],[118.5,38.5],[121.5,40.6],[124.5,39.8],[125,37.8],[126.5,34.6],[129.2,35.3],[129.2,37.4],[127.6,39.6],[130.4,42.4],[134,43.4],[138,46.8],[140.6,50.5],[140.8,53.4],[136,54.2],[142,59],[150,59.6],[155,59.4],[160,61.6],[163,62.2],[160,58.4],[156.6,56.6],[155.8,52],[157,51.2],[160,54.2],[163,57],[166,60],[172,60.4],[180,63],[186,65.5],[182,75]],
+  [[130.2,33.6],[131,31.4],[132,33],[135.4,33.6],[137.6,34.7],[140.2,35.2],[141,37.6],[142,39.8],[141.3,41.3],[140,40.4],[138.8,38],[136.8,37],[135,35.6],[132,35]],
+  [[140.2,41.8],[143.2,42.1],[145.4,43.3],[143.6,44.3],[141.8,45.3],[141.4,43.4]],
+  [[120.1,23],[121,22.2],[121.9,25],[121,24.9]],
+  [[120.2,16.2],[120.8,18.5],[122.2,18.3],[121.7,15.6],[124,12.8],[122.6,13.2],[120.6,14]],
+  [[122.2,7.4],[125.4,6],[126.4,8],[125.2,9.6],[123.4,8.4]],
+  [[290,75],[196,75],[193,65.6],[199,64.4],[195,61.6],[198,59.2],[202.6,58.8],[199,56],[196,54.6],[200.6,55.4],[204.6,57.4],[208.6,59.4],[212.6,60.6],[218,60],[223,58.4],[227,56],[230,53.6],[233,51],[236.6,48.6],[236,45],[235.7,41],[237.4,37.6],[239.5,34.6],[242.6,33],[244.2,30.6],[246,27.4],[250,23.2],[249,26.6],[246,31],[247.4,31.2],[250.6,26.4],[254.6,21],[255,19],[259,16.6],[264,16],[268,13.8],[272.6,11.6],[277,8.4],[290,8]]
+];
+const HAWAII = [[204.4,19.6,1.1],[203.2,20.9,.7],[201.9,21.5,.6]];
+const FISH = 'M.5 .02C.32-.2-.02-.3-.27-.05L-.5-.2-.43.02-.5.24-.27.09C-.02.34.32.24.5.02Z';
+let G = null, L = {}, turn = null;
+// A coast, cut at the edges of the map.
+function cut(p, W, H) {
+  for (const [i, at, up] of [[0, 0, 1], [0, W, -1], [1, 0, 1], [1, H, -1]]) {
+    const q = []; const inside = a => (a[i] - at) * up >= 0;
+    p.forEach((b, n) => { const a = p[(n + p.length - 1) % p.length], t = (at - a[i]) / (b[i] - a[i]);
+      if (inside(a) !== inside(b)) q.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+      if (inside(b)) q.push(b); });
+    p = q;
+  }
+  return p;
+}
 
 function draw() {
   const svg = Kit.$('pic');
-  if (flow) flow.kill();
+  if (turn) turn.kill();
   svg.innerHTML = '';
-  const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(12, f * .85);
-  const oceanH = H * .6, coast = W * .13;
-  G = {W, H, f, fs, oceanH, coast, cx: W / 2, cy: oceanH * .5, rx: W * .27, ry: oceanH * .36};
-  const ink = 'var(--k)';
-  // ocean
-  Kit.mk('rect', {x: 0, y: 0, width: W, height: oceanH, rx: f * .8, fill: 'color-mix(in srgb,var(--k) 12%,transparent)'}, svg);
-  // coasts
-  Kit.mk('rect', {x: 0, y: 0, width: coast, height: oceanH, rx: f * .8, fill: 'color-mix(in srgb,var(--k) 30%,transparent)'}, svg);
-  Kit.mk('rect', {x: W - coast, y: 0, width: coast, height: oceanH, rx: f * .8, fill: 'color-mix(in srgb,var(--k) 30%,transparent)'}, svg);
-  const tA = Kit.mk('text', {x: coast / 2, y: oceanH * .3, fill: ink, 'font-size': fs, 'font-weight': 700, 'font-family': 'var(--body)', 'text-anchor': 'middle', transform: `rotate(-90 ${coast / 2} ${oceanH * .3})`, 'dominant-baseline': 'middle'}, svg); tA.textContent = 'ASIA';
-  const tB = Kit.mk('text', {x: W - coast / 2, y: oceanH * .3, fill: ink, 'font-size': fs, 'font-weight': 700, 'font-family': 'var(--body)', 'text-anchor': 'middle', transform: `rotate(90 ${W - coast / 2} ${oceanH * .3})`, 'dominant-baseline': 'middle'}, svg); tB.textContent = 'AMERICA';
-  // fishing spots
-  G.fish = [[coast + f * 1.1, oceanH * .78], [W - coast - f * 1.1, oceanH * .78]];
-  G.fish.forEach(([x, y]) => { const t = Kit.mk('text', {x, y, 'font-size': f * 1.5, 'text-anchor': 'middle', 'dominant-baseline': 'middle'}, svg); t.textContent = '🎣'; });
-  // gyre (clockwise)
-  const {cx, cy, rx, ry} = G;
-  const d = `M ${cx + rx} ${cy} A ${rx} ${ry} 0 1 1 ${cx - rx} ${cy} A ${rx} ${ry} 0 1 1 ${cx + rx} ${cy}`;
-  const gy = Kit.mk('path', {d, fill: 'none', stroke: ink, 'stroke-width': Math.max(2, f * .18), 'stroke-dasharray': `${f * 1.2} ${f * .9}`, 'stroke-linecap': 'round', opacity: .55}, svg);
-  for (let i = 0; i < 4; i++) {
-    const a = i * Math.PI / 2 + .3, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
-    const tx = -rx * Math.sin(a), ty = ry * Math.cos(a), deg = Math.atan2(ty, tx) * 180 / Math.PI, s = f * .55;
-    Kit.mk('path', {d: `M ${s} 0 L ${-s * .7} ${-s * .7} L ${-s * .7} ${s * .7} Z`, fill: ink, opacity: .7, transform: `translate(${x} ${y}) rotate(${deg})`}, svg);
+  const {W, H, f} = Kit.fitSvg(svg), fs = Math.max(12.5, f * .82);
+  const chainMin = Math.max(fs * 5.4, Math.min(H * .38, fs * 7.4)), sea = Math.max(60, Math.min(H - chainMin, W * .62)), chainH = H - sea;
+  // Longitudes 112 to 262 fill the width; the latitudes keep the map's own proportions round 34 north.
+  const k = W / 150, kv = k * 1.21, X = lon => (lon - 112) * k, Y = lat => sea * .52 + (33 - lat) * kv;
+  G = {W, H, f, fs, sea, X, Y, cx: X(187), cy: Y(30), rx: 47 * k, ry: Math.min(15.5 * kv, sea * .37), px: X(216), py: Y(31.5)};
+  const defs = Kit.mk('defs', {}, svg), cp = Kit.mk('clipPath', {id: 'sea'}, defs);
+  Kit.mk('rect', {x: 0, y: 0, width: W, height: sea, rx: 14}, cp);
+  const map = Kit.mk('g', {'clip-path': 'url(#sea)'}, svg);
+  Kit.mk('rect', {x: 0, y: 0, width: W, height: sea, style: `fill:${INK}`}, map);
+  for (const s of SHORES) { const p = cut(s.map(([a, b]) => [X(a), Y(b)]), W - 1, sea - 1);
+    if (p.length > 2) Kit.mk('path', {d: 'M' + p.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L') + 'Z', style: `fill:${LAND};stroke:${LAND};stroke-width:1.6;stroke-linejoin:round`}, map); }
+  for (const [a, b, r] of HAWAII) if (Y(b) < sea - 4) Kit.mk('circle', {cx: X(a), cy: Y(b), r: Math.max(1.3, r * k), style: `fill:${LAND}`}, map);
+  Kit.mk('rect', {x: .75, y: .75, width: W - 1.5, height: sea - 1.5, rx: 13.4, style: `fill:none;stroke:${INK};stroke-width:1.5`}, svg);
+  const word = (t, x, y, col, o = {}) => { const e = Kit.mk('text', Object.assign({x, y, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, style: `fill:${col};font-family:var(--body)`}, o), svg); e.textContent = t; return e; };
+  const onLand = `fill:${INK};stroke:${LAND};stroke-width:3;stroke-linejoin:round;font-family:var(--body)`;
+  word('Asia', 9, Math.max(fs * 1.5, Y(50)), INK, {'text-anchor': 'start', 'paint-order': 'stroke', style: onLand});
+  word('America', W - 9, Math.max(fs * 1.5, Y(50)), INK, {'text-anchor': 'end', 'paint-order': 'stroke', style: onLand});
+  // The gyre: one dashed ring that turns clockwise, and its arrows.
+  const {cx, cy, rx, ry} = G, dash = Math.max(7, f * .7);
+  const ring = Kit.mk('ellipse', {cx, cy, rx, ry, fill: 'none', style: `stroke:${LAND}`, 'stroke-width': Math.max(1.8, f * .13), 'stroke-dasharray': `${dash} ${dash * .8}`, 'stroke-linecap': 'round'}, map);
+  for (const a of [-1.95, -.35, 1.2, 2.8]) {
+    const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a), d = Math.atan2(ry * Math.cos(a), -rx * Math.sin(a)) * 180 / Math.PI, s = Math.max(5.5, f * .46);
+    Kit.mk('path', {d: `M${s} 0L${-s * .8} ${-s * .8}L${-s * .8} ${s * .8}Z`, transform: `translate(${x} ${y}) rotate(${d})`, style: `fill:${LAND};stroke:${INK};stroke-width:3;paint-order:stroke`}, map);
   }
-  flow = gsap.fromTo(gy, {attr: {'stroke-dashoffset': 0}}, {attr: {'stroke-dashoffset': -f * 2.1 * 6}, duration: 3, ease: 'none', repeat: -1});
-  const cl = Kit.mk('text', {x: cx, y: cy - ry - f * .5, fill: ink, 'font-size': fs, 'font-family': 'var(--body)', 'text-anchor': 'middle', opacity: .8}, svg); cl.textContent = 'currents';
-  // patch
-  L.patch = Kit.mk('circle', {cx, cy, r: patchR(), fill: PL, opacity: .35}, svg);
-  L.patchLab = Kit.mk('text', {x: cx, y: cy + patchR() + fs * 1.3, fill: ink, 'font-size': fs, 'font-weight': 700, 'font-family': 'var(--body)', 'text-anchor': 'middle'}, svg);
-  L.patchLab.textContent = 'garbage patch';
-  // food chain
-  const iy = oceanH + (H - oceanH) * .48, xs = [.14, .38, .62, .86].map(p => W * p);
-  const icons = ['✨', '🐟', '🐠', '🍽️'], labs = ['microplastic', 'small fish', 'big fish', 'your table'];
-  G.chain = xs.map(x => [x, iy]);
-  L.icons = [];
-  xs.forEach((x, i) => {
-    if (i) { const a = Kit.mk('text', {x: (x + xs[i - 1]) / 2, y: iy, fill: ink, 'font-size': fs, 'text-anchor': 'middle', 'dominant-baseline': 'middle', opacity: .5}, svg); a.textContent = '→'; }
-    const g = Kit.mk('g', {transform: `translate(${x} ${iy})`}, svg);
-    const t = Kit.mk('text', {x: 0, y: 0, 'font-size': f * 1.9, 'text-anchor': 'middle', 'dominant-baseline': 'middle'}, g); t.textContent = icons[i];
-    L.icons.push(t);
-    const l = Kit.mk('text', {x, y: iy + f * 1.1 + fs * 1.1, fill: ink, 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': i === 3 ? 700 : 500, 'text-anchor': 'middle'}, svg); l.textContent = labs[i];
-  });
-  L.count = Kit.mk('text', {x: xs[3], y: iy - f * 1.9 - fs * .35, fill: PL, 'font-size': fs * 1.1, 'font-weight': 800, 'font-family': 'var(--mono)', 'text-anchor': 'middle'}, svg);
-  setCount();
+  if (!Kit.calm) turn = gsap.fromTo(ring, {attr: {'stroke-dashoffset': 0}}, {attr: {'stroke-dashoffset': -dash * 1.8 * 4}, duration: 4, ease: 'none', repeat: -1});
+  // The patch: the pieces that stay, more of them with every drop.
+  L.patch = Kit.mk('g', {}, map);
+  for (let i = 0; i < 14 + ST.done * 12; i++) bit(i);
+  word('garbage patch', G.px - rx * .36 - fs * .7, G.py + fs * .35, PL, {'text-anchor': 'end'});
+  // The boats, off Japan and off California.
+  G.boats = [[X(145), Y(38.5)], [X(230), Y(37.5)]];
+  G.boats.forEach(([x, y], i) => { const b = Math.max(6, f * .48), g = Kit.mk('g', {transform: `translate(${x} ${y}) scale(${i ? -1 : 1} 1)`}, map);
+    Kit.mk('path', {d: `M${-b} 0H${b}L${b * .62} ${b * .62}H${-b * .7}ZM${-b * .15} ${-b * .15}V${-b * 1.25}L${b * .62} ${-b * .15}Z`, style: `fill:${LAND};stroke:${INK};stroke-width:3;stroke-linejoin:round;paint-order:stroke`}, g); });
+  // Who eats it: the same white pieces, one step further each time.
+  const size = Math.min((chainH - fs * 1.6 - 9) / .66, W * .26), slack = Math.max(0, chainH - fs * 1.6 - 9 - size * .66);
+  const cyc = sea + 9 + slack * .45 + size * .36, wide = [size * .62, size, size * .7], half = [wide[0] / 2, wide[1] / 2, wide[2] * .7];
+  const at = [Math.max(half[0], fs * 2.5), 0, W - Math.max(half[2], fs * 2.5)];
+  at[1] = (at[0] + half[0] + at[2] - half[2]) / 2;
+  L.steps = []; L.bits = [];
+  [0, 1].forEach(i => { const g = Kit.mk('g', {transform: `translate(${at[i]} ${cyc})`}, svg), w = wide[i];
+    Kit.mk('path', {d: FISH, transform: `scale(${w})`, style: `fill:${INK}`}, g);
+    if (i) Kit.mk('path', {d: 'M-.12-.2L.06-.36.2-.16Z', transform: `scale(${w})`, style: `fill:${INK}`}, g);
+    Kit.mk('circle', {cx: w * .34, cy: -w * .035, r: Math.max(1.3, w * .026), style: `fill:${LAND}`}, g);
+    L.steps.push(g); });
+  { const g = Kit.mk('g', {transform: `translate(${at[2]} ${cyc})`}, svg), r = wide[2] * .4, st = `fill:none;stroke:${INK};stroke-width:${Math.max(2, r * .11)};stroke-linecap:round;stroke-linejoin:round`;
+    Kit.mk('circle', {r, style: `fill:${INK}`}, g); Kit.mk('circle', {r: r * .74, style: `fill:none;stroke:${LAND};stroke-width:1.4`}, g);
+    const fx = -r * 1.5, kx = r * 1.45;
+    Kit.mk('path', {d: `M${fx} ${r * .9}V${-r * .9}M${fx - r * .22} ${-r * .9}V${-r * .42}Q${fx - r * .22} ${-r * .14} ${fx} ${-r * .14}Q${fx + r * .22} ${-r * .14} ${fx + r * .22} ${-r * .42}V${-r * .9}`, style: st}, g);
+    Kit.mk('path', {d: `M${kx} ${r * .9}V${-r * .9}Q${kx + r * .3} ${-r * .5} ${kx + r * .24} ${r * .12}H${kx}`, style: st + `;fill:${INK}`}, g);
+    L.steps.push(g); }
+  G.at = at; G.cyc = cyc; G.wide = wide;
+  [0, 1].forEach(i => { const m = (at[i] + half[i] + at[i + 1] - half[i + 1]) / 2, s = Math.max(4, fs * .36);
+    Kit.mk('path', {d: `M${m + s} ${cyc}L${m - s * .7} ${cyc - s}V${cyc + s}Z`, style: `fill:${INK}`}, svg); });
+  const ly = Math.min(H - fs * .3, cyc + size * .3 + fs * 1.2);
+  ['small fish', 'big fish', 'your plate'].forEach((t, i) => word(t, at[i], ly, INK));
+  for (let i = 0; i < ST.eaten; i++) settle(i);
   L.parts = Kit.mk('g', {}, svg);
 }
-function patchR() { return G.f * .7 + ST.done * G.f * .55; }
-function setCount() { L.count.textContent = ST.eaten ? `${ST.eaten} pieces` : ''; }
+// One piece of the patch, always in the same place.
+function bit(i) {
+  const a = i * 2.4, q = Math.sqrt((i + .5) / 50), s = Math.max(1.5, G.f * (.09 + (i % 4) * .025));
+  Kit.mk('rect', {x: G.px + G.rx * .36 * q * Math.cos(a) - s, y: G.py + G.ry * .4 * q * Math.sin(a) - s, width: s * 2, height: s * (i % 3 ? 2 : 1.1), rx: s * .45, fill: PL, transform: `rotate(${i * 47 % 90} ${G.px} ${G.py})`}, L.patch);
+}
+// Where piece i lies in step s: in the belly of a fish, or on the plate.
+function lies(i, s) {
+  const a = i * 2.4 + s, q = Math.sqrt((i + .5) / ALL), w = G.wide[s];
+  return s === 2 ? [G.at[2] + w * .25 * q * Math.cos(a), G.cyc + w * .25 * q * Math.sin(a)] : [G.at[s] + w * (.03 + .23 * q * Math.cos(a)), G.cyc + w * (.02 + .13 * q * Math.sin(a))];
+}
+// A small fish holds a few pieces, a big one that ate many more, the plate all of them.
+const stays = (i, s) => i % 3 <= s;
+const pieceR = () => Math.max(1.7, G.f * .13);
+function settle(i) { for (let s = 0; s < 3; s++) { if (!stays(i, s)) continue; const [x, y] = lies(i, s); Kit.mk('circle', {cx: x, cy: y, r: pieceR(), fill: PL}, Kit.$('pic')); } }
 
 function drop(x, y) {
-  if (ST.drops >= DROPS) return;
-  if (x < G.coast || x > G.W - G.coast || y > G.oceanH || y < 0) return;
+  if (ST.drops >= DROPS || y < 0 || y > G.sea) return;
   ST.drops++; Kit.haptic('light');
-  const {cx, cy, rx, ry, f} = G;
-  const b = Kit.mk('circle', {cx: x, cy: y, r: f * .5, fill: PL, stroke: 'var(--c)', 'stroke-width': 2}, L.parts);
-  const a0 = Math.atan2((y - cy) / ry, (x - cx) / rx), s0 = Math.hypot((x - cx) / rx, (y - cy) / ry);
-  const o = {p: 0};
-  gsap.from(b, {attr: {r: 0}, duration: .3, ease: 'back.out(3)'});
-  gsap.to(o, {p: 1, duration: 2.6, ease: 'power1.inOut', onUpdate() {
-    const a = a0 + o.p * Math.PI * 1.7, s = s0 + (.04 - s0) * o.p;
-    b.setAttribute('cx', G.cx + G.rx * s * Math.cos(a)); b.setAttribute('cy', G.cy + G.ry * s * Math.sin(a));
-  }, onComplete() {
-    b.remove(); ST.done++;
-    gsap.to(L.patch, {attr: {r: patchR()}, duration: .4, ease: 'back.out(2)'});
-    gsap.to(L.patchLab, {attr: {y: G.cy + patchR() + G.fs * 1.3}, duration: .4});
-    for (let i = 0; i < SPECKS; i++) speck(i);
+  const {cx, cy, rx, ry, px, py, f} = G, b = Kit.mk('g', {}, L.parts), s = Math.max(4, f * .36);
+  // A bottle.
+  Kit.mk('path', {d: `M${-s * .55} ${-s * .5}Q${-s * .55} ${-s * .95} ${-s * .2} ${-s * 1.1}V${-s * 1.6}H${s * .2}V${-s * 1.1}Q${s * .55} ${-s * .95} ${s * .55} ${-s * .5}V${s * 1.4}H${-s * .55}Z`, style: `fill:${PL};stroke:${INK};stroke-width:2.5;stroke-linejoin:round;paint-order:stroke`}, b);
+  const a0 = Math.atan2((y - cy) / ry, (x - cx) / rx), s0 = Math.min(1.25, Math.hypot((x - cx) / rx, (y - cy) / ry)), o = {p: 0};
+  const put = () => {
+    const a = a0 + o.p * Math.PI * 1.8, q = s0 + ((1 - o.p) * .12 - s0) * o.p, m = o.p * o.p;
+    const X = cx + (px - cx) * m + rx * q * Math.cos(a), Y = cy + (py - cy) * m + ry * q * Math.sin(a);
+    b.setAttribute('transform', `translate(${X} ${Y}) rotate(${(a - a0) * 90}) scale(${1 - .45 * m})`);
+  };
+  put();
+  gsap.to(o, {p: 1, duration: 2.6, ease: 'power1.inOut', onUpdate: put, onComplete() {
+    b.remove(); const n = 14 + ST.done * 12; ST.done++; Kit.haptic('light');
+    for (let i = n; i < n + 12; i++) bit(i);
+    const first = (ST.done - 1) * SPECKS;
+    for (let i = 0; i < SPECKS; i++) travel(first + i, i);
   }});
 }
-function speck(i) {
-  const {cx, cy, f} = G;
-  const s = Kit.mk('circle', {cx, cy, r: Math.max(2.5, f * .2), fill: PL}, L.parts);
-  const side = G.fish[i % 2], jit = () => (Kit.rnd() - .5) * f * 1.2;
-  const pts = [[side[0] + jit(), side[1] + jit()], ...G.chain.map(([x, y]) => [x + jit() * .6, y + jit() * .4])];
+function travel(n, i) {
+  const c = Kit.mk('circle', {cx: G.px, cy: G.py, r: pieceR(), fill: PL, style: `stroke:${INK};stroke-width:1.5;paint-order:stroke`}, L.parts);
+  const [bx, by] = G.boats[n % 2], stops = [[bx, by + G.f * .9], ...[0, 1, 2].map(s => lies(n, s))];
   const tl = gsap.timeline({delay: i * .12});
-  pts.forEach(([x, y], k) => {
-    tl.to(s, {attr: {cx: x, cy: y}, duration: k ? .55 : 1.3, ease: 'power1.inOut', onComplete() {
-      if (k) gsap.fromTo(L.icons[k - 1], {scale: 1.25, transformOrigin: 'center'}, {scale: 1, duration: .3});
-    }});
-  });
-  tl.call(() => {
-    s.remove(); ST.eaten++; setCount(); Kit.haptic('selection');
-    if (ST.eaten >= DROPS * SPECKS) finish();
-  });
+  stops.forEach(([x, y], k) => tl.to(c, {attr: {cx: x, cy: y}, duration: k ? .55 : 1.2, ease: 'power1.inOut', onComplete() {
+    if (!k || !stays(n, k - 1)) return;
+    Kit.mk('circle', {cx: x, cy: y, r: pieceR(), fill: PL}, L.steps[k - 1].parentNode.insertBefore(Kit.mk('g', {}, null), L.parts));
+  }}));
+  tl.call(() => { c.remove(); ST.eaten++; Kit.haptic('selection'); if (ST.eaten >= ALL) finish(); });
 }
 function finish() {
   if (ST.finished) return; ST.finished = true;
   Kit.haptic('success');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('pic').setAttribute('aria-label', 'The same map: the white pieces that broke up in the garbage patch are now inside the small fish, inside the big fish and on your plate.');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
 }
 
 Kit.$('pic').addEventListener('pointerdown', e => {
@@ -137,7 +183,7 @@ Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('#pic', {opacity: 0, scale: 
 Kit.play.card = async () => {
   gsap.globalTimeline.timeScale(12);
   const r = Kit.$('pic').getBoundingClientRect();
-  [[.25, .2], [.75, .15], [.3, .5]].forEach(([px, py]) => {
+  [[.42, .2], [.6, .5], [.3, .45]].forEach(([px, py]) => {
     Kit.$('pic').dispatchEvent(new PointerEvent('pointerdown', {clientX: r.left + r.width * px, clientY: r.top + r.height * py, bubbles: true}));
   });
   await new Promise(r => setTimeout(r, 1400));
@@ -145,8 +191,7 @@ Kit.play.card = async () => {
   await new Promise(r => setTimeout(r, 700));
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
-// Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole: on the smallest phone under 150 px, where this drawing's labels would crowd.
-{ let seen = ''; const el = Kit.$('pic'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && b.height < (innerWidth < 355 ? 150 : 100)) { el.dataset.kept = '1'; return; } if (seen && k !== seen) { const g = typeof gsap !== 'undefined' && gsap.globalTimeline, was = g ? new Set(g.getChildren(false, true, true)) : null; Kit.onShow.card(); if (g) g.getChildren(false, true, true).filter(t => !was.has(t) && t.totalDuration() < 60).forEach(t => t.progress(1, true)); } seen = k; }).observe(el); }
+{ let seen = ''; const el = Kit.$('pic'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (seen && k !== seen && (!ST.drops || ST.finished)) draw(); seen = k; }).observe(el); }
 Kit.single();
 </script>
 </html>

@@ -1,123 +1,103 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: science-piccard-white-mud -->
-<title>Astute free card</title>
+<title>A bowl of milk</title>
+<!-- The Trieste on the floor of the Challenger Deep, 23 January 1960. The window is black until the reader picks; then
+     the lamps come on and the silt the landing raised billows up and fills it: the "bowl of milk" Don Walsh remembered
+     (IEEE Spectrum, 2012). Touch: taps. -->
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;justify-content:center;gap:1.2cqh;flex:1;min-height:0}
+#stage{display:flex;flex-direction:column;justify-content:center;gap:1.4cqh;flex:1;min-height:0}
 #pv{flex:1;min-height:0;width:100%;display:block}
 #opts{display:flex;flex-direction:column;gap:1cqh}
-#why{display:flex;flex-direction:column;gap:1cqh}
-#why .big{font:800 max(2.8cqh,17px)/1.15 var(--display)}
-#why .body{font:500 max(1.8cqh,13px)/1.35 var(--body);overflow-wrap:anywhere}
+#why .body{font:500 max(2cqh,13.5px)/1.36 var(--body);margin:0;overflow-wrap:anywhere}
 .opt{font:700 max(2cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.3cqh 4cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
+@container (max-height:520px){#opts{gap:.8cqh}.opt{padding:1.1cqh 4cqw}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">DEEP SEA</span></div>
-    <h2 class="q">What did Piccard see through his porthole on the trench floor in 1960?</h2>
+    <h2 class="q">What did the first two men at the deepest point on Earth see outside?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pv" aria-label="View through a submarine porthole"></svg>
+      <svg id="pv" role="img" aria-label="The porthole of a bathyscaphe, 10,900 metres down, its lamps off: only black."></svg>
       <div id="opts">
-        <button class="opt" data-i="0">Pitch-black water and dark ooze</button>
-        <button class="opt" data-i="1">White mud, in crystal-clear water</button>
-        <button class="opt" data-i="2">A thick brown cloud of silt</button>
+        <button class="opt" data-i="0">Nothing but black water</button>
+        <button class="opt" data-i="1">A wide floor of pale mud</button>
+        <button class="opt" data-i="2">Something like a bowl of milk</button>
       </div>
-      <div id="why" class="gone"><p class="big">White mud, clear water</p><p class="body">At the bottom of the Mariana Trench, Piccard said the floor was white mud. With the lights on, the water was so limpid he could see out through the plexiglass porthole. Outside it was 3.5 °C.</p></div>
+      <div id="why" class="gone"><p class="body">Landing raised silt so fine that it hung there, white in the lamps, for all the 20 minutes they stayed. <b>“It was like looking into a bowl of milk,”</b> said Don Walsh.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Pick what he saw. Then the lights come on.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The deepest floor on Earth: white mud under crystal-clear water.</div>
-    <div class="foot"><span class="src">Source · Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)</span></div>
+    <p class="say" id="say">January 1960. Pick one, then the lamps come on.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Nearly five hours down, and the view was a cloud they had raised themselves.</div>
+    <div class="foot"><span class="src">Source · Don Walsh, in IEEE Spectrum, 2012</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const RIGHT = 1;
+const RIGHT = 2;
 let pick = -1, lit = false, el = {};
+// The silt, bottom to top: [x, y, r] in radii of the window.
+const PUFFS = [[-.72,.82,.5],[-.12,.92,.52],[.5,.84,.52],[.95,.6,.44],[-.98,.36,.42],[-.45,.4,.5],[.2,.42,.54],[.72,.18,.48],[-.8,-.1,.44],[-.22,-.08,.54],[.36,-.2,.54],[.94,-.28,.42],[-.62,-.58,.5],[.02,-.62,.54],[.6,-.7,.5],[-.2,-1,.42]];
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
-  const ok = pick === RIGHT, said = Kit.$('opts').children[pick].textContent;
-  Kit.answer({choice: said, correct: ok, sure: pct});
+  const ok = pick === RIGHT;
+  Kit.answer({choice: Kit.$('opts').children[pick].textContent, correct: ok, sure: pct});
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
-  sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
+  sure.grade(ok, pct);
   Kit.show('keep');
-  reveal();
+  Kit.$('pv').setAttribute('aria-label', 'The same porthole with the lamps on: white silt fills the whole window.');
+  lit = true;
+  // Drawn once the answer has made its room, then lit.
+  requestAnimationFrame(() => requestAnimationFrame(() => { draw(); reveal(); }));
 });
 Kit.$('opts').addEventListener('click', e => {
   const b = e.target.closest('.opt'); if (!b || pick >= 0) return;
   pick = +b.dataset.i; b.classList.add('on'); Kit.haptic('selection'); sure.on();
 });
 
-function draw(){
-  const svg = Kit.$('pv'); svg.innerHTML = '';
-  const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(f*1.05, 13);
-  // room under the porthole for one plain caption, so it never has to shrink
-  const capH = fs*1.9;
-  const cx = W/2, cy = Math.max((H - capH)/2, 12);
-  const R = Math.max(Math.min(W/2, (H - capH)/2)*.94, 12), r = R*.8;
-  const ink = 'var(--k)';
-  const frame = 'color-mix(in srgb, var(--k) 70%, var(--c))';
-  const lw = Math.max(2, R*.03);
-  const defs = Kit.mk('defs', {}, svg);
-  const cp = Kit.mk('clipPath', {id:'cp'}, defs);
-  Kit.mk('circle', {cx, cy, r}, cp);
-
-  const g = Kit.mk('g', {'clip-path':'url(#cp)'}, svg);
-  // clear deep water, flat
-  Kit.mk('rect', {x:cx-r, y:cy-r, width:2*r, height:2*r, style:'fill:color-mix(in srgb, var(--c) 40%, white)'}, g);
-  // white mud floor
-  const fy = cy + r*.42;
-  Kit.mk('path', {d:`M${cx-r} ${fy+r*.1} Q${cx-r*.5} ${fy-r*.08} ${cx} ${fy} T${cx+r} ${fy-r*.04} L${cx+r} ${cy+r} L${cx-r} ${cy+r}Z`, style:'fill:#fff'}, g);
-  Kit.mk('path', {d:`M${cx-r} ${fy+r*.1} Q${cx-r*.5} ${fy-r*.08} ${cx} ${fy} T${cx+r} ${fy-r*.04}`, fill:'none', style:`stroke:${ink}`, 'stroke-width':lw*.7, 'stroke-linecap':'round'}, g);
-  for (let i = 0; i < 6; i++){
-    const x = cx - r*.7 + Kit.rnd()*r*1.4, y = fy + r*.16 + Kit.rnd()*r*.3, w = r*(.06+Kit.rnd()*.07);
-    Kit.mk('path', {d:`M${x-w} ${y} Q${x} ${y-r*.035} ${x+w} ${y}`, fill:'none', style:`stroke:${ink}`, 'stroke-opacity':.35, 'stroke-width':lw*.6, 'stroke-linecap':'round'}, g);
-  }
-  // light from the lamps, flat
-  el.beams = Kit.mk('g', {opacity:0}, g);
-  Kit.mk('polygon', {points:`${cx-r*.55},${cy-r} ${cx-r*.25},${cy-r} ${cx+r*.15},${fy+r*.2} ${cx-r*.95},${fy+r*.2}`, style:'fill:#fff', 'fill-opacity':.55}, el.beams);
-  Kit.mk('polygon', {points:`${cx+r*.25},${cy-r} ${cx+r*.55},${cy-r} ${cx+r*.95},${fy+r*.2} ${cx-r*.15},${fy+r*.2}`, style:'fill:#fff', 'fill-opacity':.55}, el.beams);
-  // (kept for the script's drift animation; nothing decorative inside)
-  el.specks = Kit.mk('g', {opacity:0}, g);
-  // darkness: lights off — the window is simply black
-  el.dark = Kit.mk('rect', {x:cx-r, y:cy-r, width:2*r, height:2*r, style:`fill:${ink}`, opacity:1}, g);
-  // labels
-  el.lab = Kit.mk('g', {opacity:0}, g);
-  const t1 = Kit.mk('text', {x:cx, y:cy - r*.42, 'text-anchor':'middle', style:`fill:${ink}`, 'font-family':'var(--body)', 'font-weight':700, 'font-size':fs}, el.lab);
-  t1.textContent = 'limpid water';
-  const t2 = Kit.mk('text', {x:cx, y:fy + r*.36, 'text-anchor':'middle', style:`fill:${ink}`, 'font-family':'var(--body)', 'font-weight':700, 'font-size':fs}, el.lab);
-  t2.textContent = 'white mud';
-  // porthole frame: one flat ring with plain bolts
-  Kit.mk('circle', {cx, cy, r:(R+r)/2, fill:'none', style:`stroke:${frame}`, 'stroke-width':R-r}, svg);
-  Kit.mk('circle', {cx, cy, r:R, fill:'none', style:`stroke:${ink}`, 'stroke-width':lw}, svg);
-  Kit.mk('circle', {cx, cy, r, fill:'none', style:`stroke:${ink}`, 'stroke-width':lw}, svg);
-  for (let i = 0; i < 10; i++){
-    const a = i/10*Math.PI*2 + .2;
-    Kit.mk('circle', {cx: cx + Math.cos(a)*(R+r)/2, cy: cy + Math.sin(a)*(R+r)/2, r: (R-r)*.16, style:`fill:${ink}`}, svg);
-  }
-  // caption under the porthole, at the one label size
-  el.off = Kit.mk('text', {x:cx, y:cy + R + capH*.62, 'text-anchor':'middle', 'dominant-baseline':'middle', style:`fill:${ink}`, 'font-family':'var(--body)', 'font-weight':600, 'font-size':fs}, svg);
-  el.off.textContent = '10,900 m · lights off';
-  if (lit){ el.dark.setAttribute('opacity', 0); el.off.setAttribute('opacity', 0); el.beams.setAttribute('opacity', 1); el.specks.setAttribute('opacity', 1); el.lab.setAttribute('opacity', 1); }
+function draw() {
+  const svg = Kit.$('pv'); if (typeof gsap !== 'undefined') gsap.killTweensOf(svg.querySelectorAll('*')); svg.innerHTML = '';
+  const {W, H, f} = Kit.fitSvg(svg), fs = Math.max(f * .95, 12.5), capH = fs * 1.7;
+  const ink = 'var(--k)', cx = W / 2, R = Math.max(14, Math.min(W / 2, (H - capH) / 2) * .97), r = R * .82, cy = R + 1 + Math.max(0, (H - capH - 2 * R) / 2);
+  const lw = Math.max(2, R * .03);
+  const cp = Kit.mk('clipPath', {id: 'cp'}, Kit.mk('defs', {}, svg)); Kit.mk('circle', {cx, cy, r}, cp);
+  // The hull round the window, one flat ring with its bolts.
+  Kit.mk('circle', {cx, cy, r: R, style: `fill:color-mix(in srgb,var(--k) 72%,var(--c));stroke:${ink}`, 'stroke-width': lw}, svg);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + .26; Kit.mk('circle', {cx: cx + Math.cos(a) * (R + r) / 2, cy: cy + Math.sin(a) * (R + r) / 2, r: (R - r) * .17, style: `fill:${ink}`}, svg); }
+  const g = Kit.mk('g', {'clip-path': 'url(#cp)'}, svg);
+  Kit.mk('rect', {x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, style: `fill:${ink}`}, g);
+  // The lamps, then the silt they light.
+  el.beams = Kit.mk('g', {opacity: lit ? 1 : 0}, g);
+  for (const s of [-1, 1]) Kit.mk('polygon', {points: `${cx + s * r * .3},${cy - r} ${cx + s * r * .62},${cy - r} ${cx + s * r * 1.05},${cy + r} ${cx - s * r * .1},${cy + r}`, fill: '#fff', 'fill-opacity': .2}, el.beams);
+  el.silt = Kit.mk('g', {opacity: lit ? 1 : 0}, g);
+  PUFFS.forEach(([x, y, q], i) => Kit.mk('circle', {cx: cx + x * r, cy: cy + y * r, r: q * r, fill: i % 3 ? '#fff' : '#dff2ea'}, el.silt));
+  el.lab = Kit.mk('text', {x: cx, y: cy + fs * .35, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, opacity: lit ? 1 : 0, style: 'fill:#10100c;font-family:var(--body)'}, g);
+  el.lab.textContent = 'white silt';
+  Kit.mk('circle', {cx, cy, r, fill: 'none', style: `stroke:${ink}`, 'stroke-width': lw}, svg);
+  el.cap = Kit.mk('text', {x: cx, y: cy + R + fs * 1.35, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 700, style: `fill:${ink};font-family:var(--body)`}, svg);
+  el.cap.textContent = `10,900 m down · lamps ${lit ? 'on' : 'off'}`;
+  el.at = {cx, cy, r};
 }
 
-function reveal(){
-  lit = true; Kit.haptic('success');
-  if (Kit.calm){ draw(); return; }
-  gsap.to(el.off, {opacity:0, duration:.3});
-  gsap.to(el.dark, {opacity:0, duration:1.4, ease:'power2.inOut'});
-  gsap.fromTo(el.beams, {opacity:0}, {opacity:1, duration:.25, repeat:2, yoyo:true, onComplete:() => gsap.set(el.beams, {opacity:1})});
-  gsap.to(el.specks, {opacity:1, duration:1, delay:.6});
-  gsap.to(el.lab, {opacity:1, duration:.6, delay:1.2});
-  gsap.to(el.specks, {y:'+=6', duration:3, repeat:-1, yoyo:true, ease:'sine.inOut', delay:1});
+function reveal() {
+  if (Kit.calm || typeof gsap === 'undefined') { Kit.haptic('success'); return; }
+  const {cx, cy, r} = el.at, puffs = [...el.silt.children];
+  gsap.set(el.beams, {opacity: 0}); gsap.set(el.lab, {opacity: 0});
+  gsap.timeline()
+    .to(el.beams, {opacity: 1, duration: .12, repeat: 2, yoyo: true})
+    .set(el.beams, {opacity: 1})
+    .fromTo(puffs, {scale: 0, y: r * .9, svgOrigin: `${cx} ${cy + r}`}, {scale: 1, y: 0, svgOrigin: `${cx} ${cy + r}`, duration: 1.5, ease: 'power2.out', stagger: .07}, '+=.35')
+    .call(() => Kit.haptic('success'), null, '-=.6')
+    .to(el.lab, {opacity: 1, duration: .5}, '-=.4');
 }
 
 Kit.onShow.card = draw;
+// Drawn again at the size it now has whenever its room changes.
+{ let seen = ''; const svg = Kit.$('pv'); new ResizeObserver(() => { const b = svg.getBoundingClientRect(), k = `${Math.round(b.width)}x${Math.round(b.height)}`; if (k === seen) return; const first = !seen; seen = k; if (!first && !lit) draw(); }).observe(svg); }
 Kit.onEnter.card = () => { if (!Kit.calm) gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, ease: 'power3.out'}); };
-Kit.play.card = async () => { Kit.$('opts').children[1].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]').click(); await new Promise(r => setTimeout(r, 2200)); };
+Kit.play.card = async () => { Kit.$('opts').children[2].click(); await new Promise(r => setTimeout(r, 100)); Kit.$('sure').querySelector('[data-v="80"]')?.click(); await new Promise(r => setTimeout(r, 3400)); };
 Kit.single();
 </script>
 </html>

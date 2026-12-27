@@ -471,7 +471,7 @@
  ],
  "48": [
   "thinking-effort-body-signs",
-  "science-flame-splits-field",
+  "science-bank-floor-rubbish",
   "pop_culture-memes-7",
   "psychology-halo-effect-7",
   "history-guilds-6",
@@ -1625,7 +1625,7 @@
   "art-darkroom-2",
   "psychology-halo-effect-6",
   "technology-secretly-blue",
-  "medicine-laser-tattoo-removal",
+  "medicine-scans-4",
   "music-rhythm-2",
   "nature-ten-am-rule"
  ],
@@ -1692,7 +1692,7 @@
  "170": [
   "technology-refresh-rates-6",
   "food-salt-9",
-  "nature-half-mountain-tsunami",
+  "nature-mosquito-blood-eggs",
   "history-plague-4",
   "human_body-heartbeat-2",
   "space-dark-matter-2",
@@ -1713,7 +1713,7 @@
   "weird_facts-fastest-1",
   "space-2",
   "history-crimea-1954-gift",
-  "science-flame-splits-field",
+  "science-aluminium-ice-melt",
   "sport-swimming-1",
   "pop_culture-sneakers-2",
   "psychology-joy-1",
@@ -2382,7 +2382,7 @@
  "239": [
   "weird_facts-axolotls-1",
   "sport-modern-7",
-  "science-flame-splits-field",
+  "science-coincidences-1",
   "space-solar-day-spin",
   "art-first-photos-4",
   "philosophy-science-4",
@@ -3684,7 +3684,7 @@
   "food-yeast-2",
   "space-colours-of-stars-3",
   "nature-natural-selection-4",
-  "science-flame-splits-field",
+  "science-aluminium-ice-melt",
   "life-mortality-2",
   "cinema-unfinished-1",
   "human_body-balance-2"
@@ -3961,7 +3961,7 @@
  ],
  "397": [
   "language-double-negatives-1",
-  "science-chain-reaction",
+  "science-bradyseism-breathing-ground",
   "medicine-penicillin-1",
   "technology-mainframes-2",
   "art-florence-1",
@@ -4785,7 +4785,7 @@
   "psychology-framing-2",
   "history-glass-that-fell",
   "nature-venice-high-water",
-  "science-air-wrapped-drag",
+  "science-averages-2",
   "technology-battery-myths-1",
   "economics-geography-3"
  ],
@@ -4800,7 +4800,7 @@
   "philosophy-book-mans-search-for-meaning-5"
  ],
  "481": [
-  "nature-half-mountain-tsunami",
+  "nature-unintended-fixes-4",
   "food-cooking-myths-3",
   "thinking-effort-body-signs",
   "art-book-the-story-of-art-4",
@@ -5158,5 +5158,25 @@
   "cinema-destroyed-9",
   "sport-choking-1",
   "psychology-confirmation-1"
+ ],
+ "517": [
+  "language-book-because-internet-2",
+  "philosophy-doubt-2",
+  "space-big-bang-3",
+  "sport-coin-tosses-4",
+  "science-cold-myths-2",
+  "life-saving-1",
+  "psychology-first-impressions-1",
+  "weird_facts-chainsaw-frozen-meat"
+ ],
+ "518": [
+  "nature-root-networks-1",
+  "philosophy-death-4",
+  "thinking-book-superforecasting-5",
+  "space-moon-and-sleep-3",
+  "technology-bullet-splitting-sword",
+  "pop_culture-nostalgia-3",
+  "human_body-collapse-outruns-brain",
+  "economics-interest-2"
  ]
 }

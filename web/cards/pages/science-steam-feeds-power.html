@@ -46,6 +46,7 @@
   const rgba = (a, al) => `rgba(${a[0]},${a[1]},${a[2]},${al})`;
   const tint = p => [0, 1, 2].map(i => Math.round(K[i] * p + C[i] * (1 - p)));
   const mixc = (a, b, p) => [0, 1, 2].map(i => Math.round(a[i] * p + b[i] * (1 - p)));
+  const AT = () => mixc(A, K, .78);       // the same heat, dark enough to read as words
 
   // The core: fuel channels, water cells between them, control rods between those.
   // Water sits in a pool: a cell is still liquid while it lies below the steam line (ny >= v).
@@ -157,7 +158,7 @@
     // the two numbers, printed above the chart
     c.textBaseline = 'middle'; c.font = body(600, compact ? 1 : 1.1); c.textAlign = 'left';
     const blink = S.phase === 'done' ? (Math.sin(t * 9) > -.3 ? 1 : .45) : 1;
-    c.fillStyle = S.phase === 'done' ? rgba(A, blink * I) : rgba(K, I);
+    c.fillStyle = S.phase === 'done' ? rgba(AT(), blink * I) : rgba(K, I);
     c.fillText(`Power ${S.P.toFixed(S.P < 10 ? 2 : 1)} GW`, pad, hdr * .55);
     c.fillStyle = rgba(K, I);
     c.textAlign = 'right'; c.fillText(`Steam ${Math.round(S.v * 100)}%`, W - pad, hdr * .55);
@@ -168,7 +169,7 @@
       c.font = body(600, .95); const lw = c.measureText(lbl).width;
       c.fillStyle = rgba(A, rodsFired ? lit : .9);
       c.beginPath(); c.arc(lx - lw / 2 - fs * .55, ly, fs * .3, 0, 6.283); c.fill();
-      c.fillStyle = rgba(A, 1); c.textAlign = 'left'; c.fillText(lbl, lx - lw / 2, ly + 1);
+      c.fillStyle = rgba(AT(), 1); c.textAlign = 'left'; c.fillText(lbl, lx - lw / 2, ly + 1);
     }
 
     // the chart: one ink line, the normal level, and the 30 GW mark
@@ -188,9 +189,11 @@
     c.fillStyle = rgba(hot ? A : K, 1); c.beginPath(); c.arc(hx - 4, hy, 4, 0, 6.283); c.fill();
     // chart labels, shown only when they have room
     c.font = body(600, .9);
-    if (ph > fs * 2.2) label(c, '30 GW', W - pad - 8, y30 + fs * .85, rgba(A, I), 'right', C);
+    if (ph > fs * 2.2 && yN - y30 > fs * 1.5) label(c, '30 GW', W - pad - 8, y30 + fs * .85, rgba(AT(), I), 'right', C);
     if (yN - y30 > fs * 2.8) label(c, 'Normal ×1', W - pad - 8, yN - fs * .85, rgba(K, .8 * I), 'right', C);
-    if (ph > fs * 3.6 && py1 - yN > fs * .2) label(c, `×${(S.P / 3).toFixed(1)} nominal`, sx0 + 4, py1 - fs * .85, rgba(K, I), 'left', C);
+    // never on the line itself: it waits until the power has left the floor of the chart
+    const low = py1 - fs * .85, free = hist.slice(0, Math.ceil(HN * .36)).every(p => Math.abs(yOf(p) - low) > fs * .85);
+    if (free && ph > fs * 3.6 && py1 - yN > fs * .2) label(c, `×${(S.P / 3).toFixed(1)} nominal`, sx0 + 4, py1 - fs * .85, rgba(K, I), 'left', C);
     c.restore();
     c.strokeStyle = rgba(K, .9 * I); c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(sx0, py1); c.lineTo(sx0 + sw, py1); c.stroke();
@@ -293,7 +296,7 @@
     // rods label, just under the jammed tips, between the middle rods
     const rodLbl = rodsFired && S.rod > .3 && ch > fs * 8;
     const rodY = Y(1 / 3) + fs * 1.05;
-    if (rodLbl) { c.font = body(700, .95); label(c, 'Rods jammed at 1/3', X(.5), rodY, rgba(A, 1), 'center', graphite); }
+    if (rodLbl) { c.font = body(700, .95); label(c, 'Rods jammed at 1/3', X(.5), rodY, rgba(mixc(A, K, .5), 1), 'center', graphite); }
     // hint
     if (!S.touched && S.phase === 'idle' && I > .9) {
       const k = (t * .8) % 1, hx2 = X(.5), hy2 = Y(.5);
@@ -323,7 +326,7 @@
         c.textAlign = 'center';
         c.font = `800 ${bigF}px ${DISPLAY}`; c.fillStyle = rgba(K, 1);
         c.fillText(big, 0, -bh / 2 + 7 + bigF * .58);
-        c.font = `600 ${subF}px ${BODY}`; c.fillStyle = rgba(A, 1);
+        c.font = `600 ${subF}px ${BODY}`; c.fillStyle = rgba(AT(), 1);
         c.fillText(sub, 0, bh / 2 - 7 - subF * .7);
       } else {                                                    // one line
         const bigF = Math.max(14, Math.min(fs * 2.4, rh * .75));
@@ -334,7 +337,7 @@
         c.strokeStyle = rgba(K, 1); c.lineWidth = 2; c.strokeRect(-tot / 2 - 10, -bh / 2, tot + 20, bh);
         c.font = `800 ${bigF}px ${DISPLAY}`; c.fillStyle = rgba(K, 1);
         c.fillText(big, -tot / 2, 1);
-        c.font = `600 ${subF}px ${BODY}`; c.fillStyle = rgba(A, 1);
+        c.font = `600 ${subF}px ${BODY}`; c.fillStyle = rgba(AT(), 1);
         c.fillText(sub, -tot / 2 + bw + gap, 1);
       }
       c.restore();

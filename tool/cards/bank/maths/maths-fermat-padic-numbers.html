@@ -146,7 +146,7 @@ function draw(){
   const {W, H, f} = Kit.fitSvg(svg);
   svg.replaceChildren();
   G = {W, H, defs: mk('defs', {})};
-  const fs = cl(f * .8, 11.5, 15), sm = cl(fs * .9, 11, 13.5), k = cl(Math.min(W, H) * .009, 1.7, 2.6);
+  const fs = cl(f * .8, 12, 15), sm = cl(fs * .9, 12, 13.5), k = cl(Math.min(W, H) * .009, 1.7, 2.6);
   // The book takes the top, the strip the rest, its roll at the foot under the last year.
   const bh = cl(H * (revealed ? .24 : .34), 28, 150), sw = cl(W * .27, 58, 100), sx = W * .55 - sw / 2;
   const rollH = cl(sw * .22, 12, 20), y0 = bh + fs * .45, y1 = H - rollH - sm * .9 - k;

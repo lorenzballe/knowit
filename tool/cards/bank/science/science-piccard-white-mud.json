@@ -6,15 +6,15 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "availability",
-  "question": "What did Piccard see through his porthole on the trench floor in 1960?",
-  "answer": "Piccard saw white mud on the floor of the Mariana Trench, in crystal-clear water. With the lights on, the water was so limpid he could see out through the plexiglass porthole. It was 3.5 °C outside.",
-  "move": "The deepest floor on Earth: white mud under crystal-clear water.",
+  "question": "What did the first two men at the deepest point on Earth see outside?",
+  "answer": "Something like a bowl of milk. In January 1960 Jacques Piccard and Don Walsh fell for nearly five hours to the floor of the Challenger Deep, about 10,900 metres down. Landing raised silt so fine that it hung in front of the porthole, white in the lamps, for all the 20 minutes they stayed.",
+  "move": "Nearly five hours down, and the view was a cloud they had raised themselves.",
   "keywords": [
+    "trieste",
+    "don walsh",
     "jacques piccard",
     "mariana trench",
-    "trieste",
-    "deep sea",
-    "white mud"
+    "deep sea"
   ],
   "era": "twentieth",
   "region": "oceania",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz: what Jacques Piccard saw through his porthole on the Mariana Trench floor in 1960. Options: pitch-black water and dark ooze; white mud in crystal-clear water; a thick brown cloud of silt; white mud in clear water. Lights come on after the pick."
+    "label": "The porthole of a bathyscaphe on the deepest sea floor in 1960, lamps off. Three answers to what the two men saw outside: nothing but black water, a wide floor of pale mud, something like a bowl of milk. Then the lamps come on and white silt fills the window."
   },
-  "source": "Geopop, “FOSSA DELLE MARIANNE, come si è formata e perché è cosi profonda” (YouTube, 2020)",
-  "reference": "https://www.youtube.com/watch?v=6rdDnFsCYSo&t=112s",
+  "source": "Don Walsh, in IEEE Spectrum, 2012",
+  "reference": "https://spectrum.ieee.org/geek-life/profiles/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench",
   "written": "2026-11-03"
 }

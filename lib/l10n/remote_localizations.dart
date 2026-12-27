@@ -1033,6 +1033,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.format('lovesCount', localeName, {'n': n}) ?? _base.lovesCount(n);
 
   @override
+  String get skipsTitle => _words.text('skipsTitle') ?? _base.skipsTitle;
+
+  @override
+  String skipsFull(int n) =>
+      _words.format('skipsFull', localeName, {'n': n}) ?? _base.skipsFull(n);
+
+  @override
   String get lovesFull => _words.text('lovesFull') ?? _base.lovesFull;
 
   @override
@@ -1357,10 +1364,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallFiveMark') ?? _base.paywallFiveMark;
 
   @override
-  String get paywallFiveLine =>
-      _words.text('paywallFiveLine') ?? _base.paywallFiveLine;
-
-  @override
   String get paywallReadTitle =>
       _words.text('paywallReadTitle') ?? _base.paywallReadTitle;
 
@@ -1406,9 +1409,6 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get perkCoachLine =>
       _words.text('perkCoachLine') ?? _base.perkCoachLine;
-
-  @override
-  String get perkNew => _words.text('perkNew') ?? _base.perkNew;
 
   @override
   String get threeTitle => _words.text('threeTitle') ?? _base.threeTitle;
@@ -8503,35 +8503,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallGetTitle') ?? _base.paywallGetTitle;
 
   @override
-  String get paywallCostTitle =>
-      _words.text('paywallCostTitle') ?? _base.paywallCostTitle;
-
-  @override
-  String paywallCostPerDay(String price) =>
-      _words.format('paywallCostPerDay', localeName, {'price': price}) ??
-      _base.paywallCostPerDay(price);
-
-  @override
-  String get paywallCostPlusNote =>
-      _words.text('paywallCostPlusNote') ?? _base.paywallCostPlusNote;
-
-  @override
-  String get paywallCostCoffee =>
-      _words.text('paywallCostCoffee') ?? _base.paywallCostCoffee;
-
-  @override
-  String get paywallCostCoffeeNote =>
-      _words.text('paywallCostCoffeeNote') ?? _base.paywallCostCoffeeNote;
-
-  @override
-  String get paywallCostBook =>
-      _words.text('paywallCostBook') ?? _base.paywallCostBook;
-
-  @override
-  String get paywallCostBookNote =>
-      _words.text('paywallCostBookNote') ?? _base.paywallCostBookNote;
-
-  @override
   String get paywallFaqTitle =>
       _words.text('paywallFaqTitle') ?? _base.paywallFaqTitle;
 
@@ -8645,15 +8616,6 @@ class RemoteLocalizations extends AppLocalizations {
   String paywallFinishBy(String date) =>
       _words.format('paywallFinishBy', localeName, {'date': date}) ??
       _base.paywallFinishBy(date);
-
-  @override
-  String paywallYearTrial(int days) =>
-      _words.format('paywallYearTrial', localeName, {'days': days}) ??
-      _base.paywallYearTrial(days);
-
-  @override
-  String get paywallBilledYearly =>
-      _words.text('paywallBilledYearly') ?? _base.paywallBilledYearly;
 
   @override
   String get paywallBilledMonthly =>
@@ -9665,4 +9627,88 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get newsAskNote => _words.text('newsAskNote') ?? _base.newsAskNote;
+
+  @override
+  String lessonUpNext(int n, int total) =>
+      _words.format('lessonUpNext', localeName, {'n': n, 'total': total}) ??
+      _base.lessonUpNext(n, total);
+
+  @override
+  String firstDayOfGoal(String n, String goal) =>
+      _words.format('firstDayOfGoal', localeName, {'n': n, 'goal': goal}) ??
+      _base.firstDayOfGoal(n, goal);
+
+  @override
+  String get aiWordsTitle => _words.text('aiWordsTitle') ?? _base.aiWordsTitle;
+
+  @override
+  String get aiWordsBody => _words.text('aiWordsBody') ?? _base.aiWordsBody;
+
+  @override
+  String get aiWordsYes => _words.text('aiWordsYes') ?? _base.aiWordsYes;
+
+  @override
+  String get aiWordsRow => _words.text('aiWordsRow') ?? _base.aiWordsRow;
+
+  @override
+  String get aiWordsRowLine =>
+      _words.text('aiWordsRowLine') ?? _base.aiWordsRowLine;
+
+  @override
+  String get perkListenTitle =>
+      _words.text('perkListenTitle') ?? _base.perkListenTitle;
+
+  @override
+  String get perkListenLine =>
+      _words.text('perkListenLine') ?? _base.perkListenLine;
+
+  @override
+  String paywallFiveDiff(int n) =>
+      _words.format('paywallFiveDiff', localeName, {'n': n}) ??
+      _base.paywallFiveDiff(n);
+
+  @override
+  String get paywallListenTitle =>
+      _words.text('paywallListenTitle') ?? _base.paywallListenTitle;
+
+  @override
+  String get paywallListenMark =>
+      _words.text('paywallListenMark') ?? _base.paywallListenMark;
+
+  @override
+  String get paywallListenLine =>
+      _words.text('paywallListenLine') ?? _base.paywallListenLine;
+
+  @override
+  String get paywallAskTitle =>
+      _words.text('paywallAskTitle') ?? _base.paywallAskTitle;
+
+  @override
+  String get paywallAskMark =>
+      _words.text('paywallAskMark') ?? _base.paywallAskMark;
+
+  @override
+  String get paywallAskLine =>
+      _words.text('paywallAskLine') ?? _base.paywallAskLine;
+
+  @override
+  String get paywallBooksTitle =>
+      _words.text('paywallBooksTitle') ?? _base.paywallBooksTitle;
+
+  @override
+  String get paywallBooksMark =>
+      _words.text('paywallBooksMark') ?? _base.paywallBooksMark;
+
+  @override
+  String get paywallBooksLine =>
+      _words.text('paywallBooksLine') ?? _base.paywallBooksLine;
+
+  @override
+  String get restoreShort => _words.text('restoreShort') ?? _base.restoreShort;
+
+  @override
+  String get termsShort => _words.text('termsShort') ?? _base.termsShort;
+
+  @override
+  String get privacyShort => _words.text('privacyShort') ?? _base.privacyShort;
 }

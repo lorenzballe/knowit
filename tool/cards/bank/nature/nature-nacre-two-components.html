@@ -309,7 +309,7 @@ Kit.$('opts').addEventListener('click', e => {
   if (picks.length === 2) {
     // Both picked: how sure takes the answers' place, and the picture their room.
     Kit.$('opts').querySelectorAll('.opt').forEach(o => o.disabled = true);
-    Kit.$('say').textContent = 'Now say how sure you are.';
+    if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.';
     Kit.hide('opts'); Kit.show('sure'); sure.ask(`${names()}: how sure are you?`);
     sure.on();
     requestAnimationFrame(() => requestAnimationFrame(build));

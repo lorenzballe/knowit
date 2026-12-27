@@ -24,11 +24,11 @@
 .face .stagebox{flex:1 1 auto;min-height:0;display:flex}
 #pic,#pic2{flex:1;min-width:0;width:100%;height:100%;display:block}
 #pic{touch-action:none;cursor:ns-resize}
-.face>*+*{margin-top:1.2cqh}
+.face>*+*{margin-top:max(1.2cqh,8px)}
 .front .q{margin-bottom:0}
 .front .say{max-width:calc(100% - 112px);overflow-wrap:anywhere;margin-bottom:0}
 .back .big{margin:0}
-.back .model{font:600 12px/1.3 var(--body);margin:.6cqh 0 0;opacity:.9}
+.back .model{font:600 12px/1.3 var(--body);margin:.6cqh 0 0}
 .back .body{font:500 max(1.8cqh,12px)/1.35 var(--body);margin-bottom:0;overflow-wrap:anywhere}
 .back .keep{overflow-wrap:anywhere}
 .back .foot .src{display:block;max-width:calc(100% - 112px);overflow-wrap:anywhere}
@@ -54,7 +54,7 @@
       <section class="face back" aria-hidden="true">
         <p class="big">It all but vanishes.</p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="A toy model with made-up numbers, over ten elections. Right wins the first three on 45% while Left and Green split the left vote. After each loss a quarter of Green's voters move to Left: Green falls from 23% to about 2%, Left climbs from 32% to 53% and wins from the fourth election on."></svg></div>
-        <p class="model">Made-up numbers, not from the video: after each loss, a quarter of Green’s voters switch to Left.</p>
+        <p class="model">Made-up numbers: after each loss, a quarter of Green’s voters switch to Left.</p>
         <p class="body">The real case: in Florida in 2000, Nader, the Green candidate, got almost 100,000 votes and Bush won by fewer than 600. Each loss pushes voters to the bigger party, until two are left.</p>
         <div class="keep"><b>WHAT TO KEEP</b> Under winner-takes-all, a vote for your favourite can elect your least favourite.</div>
         <div class="foot"><span class="src">Source · Veritasium, YouTube, 2024</span></div>
@@ -123,7 +123,7 @@ const Turn = {
     const gx = X(N - 1), gy = Y(guess), rDot = fs * 1.05;
 
     // your guess, centred over the handle with 12px clear; below it only when the top edge is too close
-    const lab = txt(gTop, gx, 0, `your guess: ${Math.round(guess)}%`, {fill: GUESS, 'font-weight': 800, 'text-anchor': 'middle'});
+    const lab = txt(gTop, gx, 0, `your guess: ${Math.round(guess)}%`, {'font-weight': 800, 'text-anchor': 'middle'});
     const lw = lab.getComputedTextLength() || 110;
     const lx = Math.max(lw / 2 + 2, Math.min(W - lw / 2 - 2, gx));
     let base = gy - rDot - 12 - fs * .22;
@@ -138,13 +138,13 @@ const Turn = {
       Kit.mk('line', {x1: gx - fs * .35, x2: gx + fs * .35, y1: y, y2: y, stroke: INK, 'stroke-width': 1.2, opacity: .5}, gRail);
       const sx = gx + fs * 1.6;
       if (y + sm * .3 > box.y0 && y - sm * .75 < box.y1 && sx < box.x1) return;
-      txt(gRail, sx, y + sm * .36, `${v}%`, {'font-size': sm, 'font-weight': 600, opacity: .8});
+      txt(gRail, sx, y + sm * .36, `${v}%`, {'font-size': sm, 'font-weight': 600, opacity: 1});
     });
 
     // x-axis: just the two ends
     Kit.mk('line', {x1: X(0) - fs * .4, x2: gx + fs * .4, y1: Y(0), y2: Y(0), stroke: INK, 'stroke-width': 1.6, 'stroke-linecap': 'round'}, gRail);
-    txt(gRail, X(0) - fs * .4, Y(0) + fs * 1.55, '1st election', {'font-size': sm, 'font-weight': 600, opacity: .8});
-    txt(gRail, gx, Y(0) + fs * 1.55, '10th', {'font-size': sm, 'font-weight': 600, opacity: .8, 'text-anchor': 'middle'});
+    txt(gRail, X(0) - fs * .4, Y(0) + fs * 1.55, '1st election', {'font-size': sm, 'font-weight': 600, opacity: 1});
+    txt(gRail, gx, Y(0) + fs * 1.55, '10th', {'font-size': sm, 'font-weight': 600, opacity: 1, 'text-anchor': 'middle'});
 
     // your line: from Green's dot to the handle, passing behind the label if it must
     const sx0 = X(0), sy0 = Y(23), d = Math.hypot(gx - sx0, gy - sy0) || 1, ux = (gx - sx0) / d, uy = (gy - sy0) / d;
@@ -180,7 +180,7 @@ const Turn = {
     const ends = [
       {t: `Left ${Math.round(L[N - 1])}%`, v: L[N - 1], c: INK},
       {t: 'Right 45%', v: 45, c: DARK},
-      {t: `your guess ${Math.round(guess)}%`, v: guess, c: GUESS},
+      {t: `your guess ${Math.round(guess)}%`, v: guess, c: INK},
       {t: `Green ${Math.round(G[N - 1])}%`, v: G[N - 1], c: INK}
     ];
     geo = frame(svg2, {top: 55,
@@ -194,8 +194,8 @@ const Turn = {
     const wy = Y(0) + fs * .95, wins = [];
     for (let e = 0; e < N; e++) wins.push(Kit.mk('circle', {cx: X(e), cy: wy, r: fs * .32, fill: R[e] >= L[e] ? DARK : INK}, svg2));
     txt(svg2, X(0) - fs * .7, wy + sm * .36, 'winner', {'font-size': sm, 'font-weight': 600, 'text-anchor': 'end'});
-    txt(svg2, X(0), Y(0) + fs * 2.45, '1st', {'font-size': sm, 'font-weight': 600, opacity: .8, 'text-anchor': 'middle'});
-    txt(svg2, X(N - 1), Y(0) + fs * 2.45, '10th', {'font-size': sm, 'font-weight': 600, opacity: .8, 'text-anchor': 'middle'});
+    txt(svg2, X(0), Y(0) + fs * 2.45, '1st', {'font-size': sm, 'font-weight': 600, opacity: 1, 'text-anchor': 'middle'});
+    txt(svg2, X(N - 1), Y(0) + fs * 2.45, '10th', {'font-size': sm, 'font-weight': 600, opacity: 1, 'text-anchor': 'middle'});
 
     // the lines
     const pts = a => a.map((v, e) => `${X(e).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');

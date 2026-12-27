@@ -225,10 +225,10 @@ class ListenSheet extends StatelessWidget {
                         Text(
                           l.listenEntryShort.toUpperCase(),
                           style: AppText.label(
-                            size: 10.5,
+                            size: 12,
                             weight: FontWeight.w700,
-                            spacing: 1.6,
-                            color: p.ink.withValues(alpha: 0.45),
+                            spacing: 1.4,
+                            color: p.ink.withValues(alpha: 0.55),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -610,9 +610,9 @@ class _Offer extends StatelessWidget {
           Text(
             l.plusNameCaps,
             style: AppText.label(
-              size: 10.5,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 1.6,
+              spacing: 1.4,
               color: p.link,
             ),
           ),

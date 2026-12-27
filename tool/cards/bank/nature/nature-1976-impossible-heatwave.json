@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How much more likely is this heatwave today than 50 years ago?",
-  "answer": "In 1976 a summer this hot lay beyond anything the climate could produce. Since then greenhouse gases have trapped an enormous amount of energy, pushing every summer hotter, so the same extreme now sits inside the normal range.",
-  "move": "Warming moves yesterday’s impossible extreme into today’s normal summer.",
+  "question": "Could Europe’s record heatwave of June 2026 have happened in 1976?",
+  "answer": "Virtually impossible, say the scientists of World Weather Attribution. June 2026 was the most severe heatwave ever recorded in western Europe. Since 1976 greenhouse gases have trapped an enormous amount of energy, pushing every summer hotter, so the same weather now brings heat the old climate could not.",
+  "move": "Fifty years of warming turned an impossible June into a real one.",
   "keywords": [
     "heatwave",
     "greenhouse gases",
@@ -28,10 +28,10 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A summer machine: a hopper drops summers as balls through pegs into bins from cooler to hotter; red bins hold summers as hot as this heatwave. The 1976 climate's 30 summers lie piled on the left, none near the red. The reader adds 50 years of trapped heat: the hopper slides right and the same summers fall again, some now in the red. An illustration."
+    "label": "A summer machine: a hopper drops summers as balls through pegs into bins from cooler to hotter; red bins hold summers as hot as June 2026. The 1976 climate's 30 summers lie piled on the left, none near the red. The reader adds 50 years of trapped heat: the hopper slides right and the same summers fall again, some now in the red. An illustration."
   },
-  "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=TU196LhDGT4",
+  "source": "World Weather Attribution, 2026",
+  "reference": "https://www.worldweatherattribution.org/fossil-fuel-emissions-have-rapidly-worsened-european-heatwaves-in-just-a-few-decades/",
   "written": "2026-11-03",
   "pick": 1
 }

@@ -6,7 +6,7 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "availability",
-  "question": "Why do onion vapors go straight for your eyes when you cut one?",
+  "question": "Why does cutting an onion make you cry?",
   "answer": "Cutting an onion starts a reaction that makes propanethial S-oxide, the \"tear factor\". This molecule is volatile: it evaporates and drifts up to your eyes, which sting and water. Goggles stop it as a physical wall.",
   "move": "Onion tears travel by air: block the air, keep dry eyes.",
   "keywords": [
@@ -29,7 +29,7 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Card asking why onion vapors go straight for your eyes when you cut one. Three options: juice splashes into the eye, a molecule evaporates and floats up to the eye, or the nose smells the onion and tells the eyes to cry. The reader picks one, then rates how sure they are."
+    "label": "Card asking why cutting an onion makes you cry. Three options: the juice splashes into the eyes, a vapour floats up to the eyes, or the nose smells it and the eyes cry. The reader picks one, then rates how sure they are."
   },
   "source": "Geopop, “CASA GEOPOP Ep. 2: puntata integrale della prima serata di Geopop” (YouTube, 2025)",
   "reference": "https://www.youtube.com/watch?v=GDR2odTE7dM&t=582s",

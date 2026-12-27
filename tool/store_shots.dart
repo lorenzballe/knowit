@@ -14,12 +14,12 @@
 // store's sizes. A camera, not a check: it lives outside test/ so CI never
 // runs it.
 //
-// The screens: Today on its first card, Etna's flank about to fall into
-// the sea; a drawn card played through, the MRI counted in Earths; a card
+// The screens: Today on its first card, a globe to tap for the point of the
+// sea farthest from land; a drawn card played through, the MRI counted in
+// Earths; a card
 // in words answered and asked how sure; the same answered at 80% and
-// turned over; Your journey; Explore at its top; and Explore's
-// challenges, books and Learn, each brought to the top as a reader
-// scrolling to it would stop.
+// turned over; Your journey; Explore at its top; its books, brought to the
+// top as a reader scrolling to them would stop; and the page of every course.
 //
 // The drawn cards are pages, which a test cannot run. Each is shown as its
 // own photograph, taken at the card's size on this phone by
@@ -147,9 +147,9 @@ final DateTime _now = DateTime.now();
 String _back(int days) =>
     dateKey(DateTime(_now.year, _now.month, _now.day - days));
 
-/// The first card of a new reader's first morning (lib/data/first_days.dart):
-/// half of Etna's flank about to fall into the sea.
-const String _first = 'nature-half-mountain-tsunami';
+/// The first card anyone sees in the store: a globe to tap, for the spot in
+/// the ocean farthest from any land.
+const String _first = 'space-point-nemo';
 
 /// A drawn card played through: an MRI's field counted in Earths, ten more
 /// at every tap, to a hundred thousand.
@@ -164,7 +164,7 @@ const List<String> _five = [
   _first,
   _words,
   'food-estimated-weight-mark',
-  'space-bones-in-orbit',
+  'maths-stack-the-books',
   'history-weighing-the-air',
 ];
 
@@ -416,6 +416,29 @@ Future<void> _decodeShown(WidgetTester tester) async {
     });
     await _settle(tester, 5);
   }
+}
+
+/// Explore's section [key], brought to the top of the screen, right under the
+/// status bar.
+Future<void> _scrollTo(WidgetTester tester, Key key) async {
+  final Finder down = find
+      .byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      )
+      .first;
+  final Finder section = find.byKey(key);
+  final ScrollableState list = tester.state(down);
+  if (section.evaluate().isEmpty) {
+    list.position.jumpTo(0);
+    await _settle(tester, 4);
+    await tester.scrollUntilVisible(section, 300, scrollable: down);
+  }
+  await _settle(tester, 6);
+  list.position.jumpTo(
+    (list.position.pixels + tester.getRect(section.first).top - _insets.top - 6)
+        .clamp(0, list.position.maxScrollExtent),
+  );
+  await _settle(tester, 20);
 }
 
 /// The phone, held for [tester]: its size, its bars, Android, and the
@@ -733,48 +756,30 @@ void main() {
     await shoot(tester, 'shot-journey');
   });
 
-  testWidgets('6: explore, at its top and further down', (tester) async {
+  testWidgets('6: explore at its top, its books, every course', (tester) async {
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
     await shoot(tester, 'shot-explore');
-    // Further down: each section's title brought to the top, under the
-    // status bar, as a reader scrolling to it would stop.
+    // Further down: the shelf brought to the top, under the status bar, as a
+    // reader scrolling to it would stop.
+    await _scrollTo(tester, const ValueKey('section-books'));
+    await shoot(tester, 'shot-books');
+    // And the page of every course, by its shelf's See all.
+    const Key courses = ValueKey('section-learn');
+    await _scrollTo(tester, courses);
     final AppLocalizations l = AppLocalizations.of(
-      tester.element(find.byKey(const ValueKey('tab-Explore')).first),
+      tester.element(find.byKey(courses).first),
     );
-    const Map<String, String> books = {
-      'en': 'Books in pills',
-      'it': 'Libri in pillole',
-      'de': 'Bücher in Häppchen',
-      'es': 'Libros en píldoras',
-      'fr': 'Livres en pilules',
-      'pt': 'Livros em pílulas',
-    };
-    final Finder list = find
-        .descendant(
-          of: find.byType(CustomScrollView).first,
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    for (final (String title, String name) in [
-      (l.challengesTitle, 'shot-challenges'),
-      (books[_locale.languageCode] ?? books['en']!, 'shot-books'),
-      (l.learnTitle, 'shot-learn'),
-    ]) {
-      final Finder head = find.text(title, skipOffstage: false);
-      for (int i = 0; i < 40 && head.hitTestable().evaluate().isEmpty; i++) {
-        await tester.drag(list, const Offset(0, -240));
-        await _settle(tester, 4);
-      }
-      if (head.hitTestable().evaluate().isEmpty) {
-        debugPrint('store-shot: no "$title" on Explore');
-        continue;
-      }
-      final double top = tester.getTopLeft(head.hitTestable().first).dy;
-      await tester.drag(list, Offset(0, -(top - _insets.top - 6)));
-      await _settle(tester, 16);
-      await shoot(tester, name);
-    }
+    await tester.tap(
+      find
+          .descendant(
+            of: find.byKey(courses),
+            matching: find.text(l.learnSeeAll),
+          )
+          .first,
+    );
+    await _settle(tester, 30);
+    await shoot(tester, 'shot-courses');
   });
 }

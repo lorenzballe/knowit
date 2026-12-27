@@ -7,8 +7,9 @@
      Back: the answer, then one frame and two bars. The reader slides the years from 1995 to 2013. The
      computers' bar climbs out of sight; the frame fills with what the artists added (hair, then light that
      bounces, then fine detail, drawn as generated strands on a sphere under a lamp); the bar of hours per frame
-     does not move. At 2013 it reads 29 hours, on some 24,000 cores. Nothing from any film is drawn: a sphere,
-     a lamp, a floor. One accent, warm yellow, for light. -->
+     does not shrink: 4 hours for Toy Story in 1995 (TechRadar, 2013, which adds that the same film, rendered
+     again in 2009, took four minutes a frame), 29 hours at 2013 (Gizmodo, 2013), on some 24,000 cores. Nothing
+     from any film is drawn: a sphere, a lamp, a floor. One accent, warm yellow, for light. -->
 <title>The wait that never shrinks</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -54,7 +55,7 @@
     <div class="turn">
       <section class="face front">
         <h2 class="q">Pixar's computers grew vastly faster between Toy Story, 1995, and Monsters University, 2013. What happened to render time per frame?</h2>
-        <div class="stagebox"><svg id="pic" role="img" aria-label="Two film frames: 1995, rendered in hours a frame, and 2013, still blank, its wait a question mark. Between them: computers, vastly faster."></svg></div>
+        <div class="stagebox"><svg id="pic" role="img" aria-label="Two film frames: 1995, rendered in 4 hours a frame, and 2013, still blank, its wait a question mark. Between them, 18 years of faster computers."></svg></div>
         <div id="opts">
           <button class="opt" data-i="0">It fell to minutes</button>
           <button class="opt" data-i="1">It fell to seconds</button>
@@ -62,15 +63,15 @@
         </div>
         <div id="sure" class="gone"></div>
         <p class="say" id="say">Pick one, then say how sure.</p>
-        <div class="foot"><span class="src">Source · GamesBeat on Monsters University, 2013</span></div>
+        <div class="foot"><span class="src">Source · Gizmodo on Monsters University, 2013</span></div>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">It stayed at hours.</p>
-        <div class="stagebox"><canvas id="fur" aria-hidden="true"></canvas><svg id="pic2" role="img" aria-label="One frame, and two bars: computers and hours per frame. Slide the years from 1995 to 2013: the computers bar climbs, the frame fills with hair, bouncing light and detail, the hours per frame stay the same."></svg></div>
+        <div class="stagebox"><canvas id="fur" aria-hidden="true"></canvas><svg id="pic2" role="img" aria-label="One frame, and two bars: computers and hours per frame. Slide the years from 1995 to 2013: the computers bar climbs, the frame fills with hair, bouncing light and detail, and the hours per frame go from 4 to 29."></svg></div>
         <label class="years"><span>1995</span><input id="year" type="range" min="1995" max="2013" step="1" value="1995" data-drag aria-label="Year, from 1995 to 2013"><span>2013</span></label>
-        <p class="say" id="why">Artists spent every gain on more hair, light bounces and detail<span class="more">. Graphics people call it Blinn’s law</span>: <b>the picture improves; the wait does not shrink.</b></p>
+        <p class="say" id="why"><span class="more">Rendered again in 2009, Toy Story took four minutes a frame. </span>Artists spent every gain on more hair, light bounces and detail: <b>the picture improves; the wait does not shrink.</b></p>
         <div class="keep"><b>WHAT TO KEEP</b>Faster tools save time only if the ambitions stay where they were.</div>
-        <div class="foot"><span class="src">Source · GamesBeat on Monsters University, 2013</span></div>
+        <div class="foot"><span class="src">Source · Gizmodo on Monsters University, 2013</span></div>
       </section>
     </div>
   </div>
@@ -122,7 +123,7 @@ const Turn = {
     const fw = (W - gap - 2) / 2, hole = Math.max(3, fw * .05), head = fs * 1.35 + hole * 1.7 + 6;
     const fh = Math.min(fw * .95, H - head - fs * 2.9), y = head + Math.max(0, (H - head - fs * 2.9 - fh) / 2);
     const xs = [1, fw + gap + 1];
-    [['1995', 'hours a frame'], ['2013', '?']].forEach(([yr, wait], i) => {
+    [['1995', '4 hours a frame'], ['2013', '?']].forEach(([yr, wait], i) => {
       txt(yr, {class: 'b', x: xs[i], y: y - hole * 1.7 - 6, 'font-size': fs * 1.15}, svg);
       frame(svg, xs[i], y, fw, fh, i ? 'none' : 'color-mix(in srgb,var(--k) 16%,transparent)');
       if (!i) { // a plain sphere under a lamp: what a frame could hold then
@@ -209,9 +210,9 @@ const Turn = {
     // what the artists added, named in the frame's top-left corner, where no ray of light passes
     const added = [[.2, 'more hair'], [.45, 'light bounces'], [.75, 'finer detail']].filter(([k]) => t >= k).map(([, s]) => s);
     added.forEach((s, i) => { if (fy + fs * 1.35 + i * fs * 1.3 < fy + fh * .5) txt(`+ ${s}`, {class: 'in-frame', x: fx + 10, y: fy + fs * 1.35 + i * fs * 1.3, 'font-size': fs * .95}, svg); });
-    // computers: a bar that runs right out of the card; hours a frame: a bar that does not move
+    // computers: a bar that runs right out of the card; hours a frame: 4 in 1995, 29 in 2013, on one scale
     const lw = Math.max(fs * 6.6, W * .3), x0 = lw, span = W - x0, h = rowH - 4, end = t >= 1;
-    const comp = Math.min(1, .05 + Math.pow(t, 1.6) * 1.15), hours = .34;
+    const comp = Math.min(1, .05 + Math.pow(t, 1.6) * 1.15), was = .5 * 4 / 29, hours = was + (.5 - was) * t;
     const rows = [['computers', comp, 'var(--k)'], ['hours a frame', hours, LIGHT]];
     rows.forEach(([name, v, col], i) => {
       const y = by + i * (rowH + gapR);
@@ -222,15 +223,14 @@ const Turn = {
     const yC = by + h / 2 + fs * .35, yH = by + rowH + gapR + h / 2 + fs * .35;
     if (end) txt('24,000 cores', {class: 'b', x: W - 8, y: yC, 'text-anchor': 'end', 'font-size': fs * .95, style: 'fill:var(--c)'}, svg);
     else if (comp > .45) txt('vastly faster', {x: x0 + span * comp - 8, y: yC, 'text-anchor': 'end', 'font-size': fs * .9, style: 'fill:var(--c)'}, svg);
-    txt(end ? '29 hours' : 'hours', {class: 'b', x: x0 + span * hours + 8, y: yH, 'font-size': fs * (end ? 1.05 : .95)}, svg);
-    // where each bar stood in 1995: the computers' far behind, the hours' exactly where it still is
+    txt(end ? '29 hours' : t ? 'hours' : '4 hours', {class: 'b', x: x0 + span * hours + 8, y: yH, 'font-size': fs * (end ? 1.05 : .95)}, svg);
     if (t > .08) {
       // a small mark on each bar where it stood in 1995, and one note saying so
       const tri = (xx, yy) => el('path', {d: `M${xx - 5},${yy - 7} H${xx + 5} L${xx},${yy} Z`, style: 'fill:var(--k);stroke:var(--c)', 'stroke-width': 1.2}, svg);
-      tri(x0 + span * .05, by + 2); tri(x0 + span * hours, by + rowH + gapR + 2);
+      tri(x0 + span * .05, by + 2); tri(x0 + span * was, by + rowH + gapR + 2);
       const ny = by + rowH * 2 + gapR + fs * 1.05;
       tri(x0 + 5, ny - 2);
-      txt('where each bar stood in 1995', {x: x0 + 14, y: ny, 'font-size': fs * .8, opacity: .85}, svg);
+      txt('where each stood in 1995', {x: x0 + 14, y: ny, 'font-size': Math.max(12, fs * .86)}, svg);
     }
   }
 

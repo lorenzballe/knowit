@@ -1,18 +1,15 @@
-/// How the reader's gestures become a lean, and how a day's five are put
-/// in order: the first part of the one dealer the design describes
-/// (docs/cards/design), on the phone.
+/// How the reader's gestures become a taste, and how a day's five are put
+/// in order, on the phone.
 ///
-/// A gesture is worth points, for or against the card it was made on. A
-/// trait of that card — its genre, its mood, its subject — keeps two
-/// sums, the points for and the points against, and how many gestures
-/// fed them. Its liking is `(for + 2) / (for + against + 4)`: a half
-/// while nothing is known, and never all the way to one or to nothing on
-/// a single tap. How far that is believed is `n / (n + 8)`: one gesture
-/// barely counts, eight count for half, and no number of them makes it
-/// certain. The two together are the lean, from -1 to 1.
+/// A gesture is worth points, for or against the card it was made on; a
+/// card met in silence is worth none, which says a little too. The liking
+/// of each trait of the cards — the subject, the genre, the mood — is what
+/// best explains all of them together ([learnTaste]), the same sums the
+/// server does (functions/src/taste.ts).
 library;
 
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import '../models/pill.dart';
 import '../state/reading_log.dart';
@@ -54,77 +51,117 @@ Map<String, double> readPoints(List<CardReadEntry> log, int now) {
   return out;
 }
 
-/// How much each kind of trait moves the draw, the subject being 1.
-const Map<String, double> kTraitWeight = {
-  'genre': 0.6,
-  'strand': 0.6,
-  'hook': 0.5,
-  'mood': 0.5,
-  'era': 0.3,
-  'region': 0.3,
-  'numeracy': 0.3,
-  'abstraction': 0.3,
+/// How far each kind of trait can explain a liking, as a variance: what a
+/// card is about first, how it is told after.
+const Map<String, double> kTraitVariance = {
+  'topic': 0.25,
+  'genre': 0.35,
+  'strand': 0.2,
+  'hook': 0.1,
+  'mood': 0.1,
+  'era': 0.03,
+  'region': 0.03,
+  'numeracy': 0.03,
+  'abstraction': 0.03,
 };
 
-/// The points for and against one trait, and the gestures behind them.
-class Tally {
-  double good = 0;
-  double bad = 0;
-  int n = 0;
+/// The reader's own habit of liking, or of throwing: explained away, never
+/// a taste.
+const double _habitVariance = 1;
 
-  void add(double points) {
-    if (points >= 0) {
-      good += points;
-    } else {
-      bad -= points;
-    }
-    n++;
-  }
+/// How little a card's points are trusted: a like or a throw, a card held
+/// or passed over, a card met in silence.
+const double _noiseStrong = 0.6;
+const double _noiseWeak = 1.8;
+const double _noiseSilent = 5;
 
-  /// From 0 to 1, a half while nothing is known.
-  double get liking => (good + 2) / (good + bad + 4);
+/// The most cards learned from: the latest gestures, then the latest cards
+/// met.
+const int kMostLearned = 240;
 
-  /// From 0 towards 1 as the gestures add up.
-  double get certainty => n / (n + 8);
-
-  /// From -1 to 1: the liking around its middle, as far as it is believed.
-  double get lean => (liking * 2 - 1) * certainty;
-}
-
-/// The lean on every trait of the cards in [points] (card id to the points
-/// its gestures came to), each scaled by its kind's weight ([kTraitWeight]).
-/// [also] is added as it is: what the reader said outright.
-Map<String, double> tasteFrom(
+/// The liking of every trait of the cards in [points] (card id to what its
+/// gestures came to, 0 for one met in silence), times [power]: a ridge
+/// regression over all the cards met, solved exactly in the cards' own
+/// space. A subject's is under `topic:` and its key, read by the mix
+/// (AppState.leanedWeights) and not by [leanOf]. [topicKey] is a card's
+/// subject by key.
+Map<String, double> learnTaste(
   Map<String, double> points,
   Pill? Function(String id) card, {
-  Map<String, double> also = const {},
+  required String? Function(Pill card) topicKey,
+  required double power,
 }) {
-  final Map<String, Tally> tallies = {};
+  final List<(Pill, double)> strong = [];
+  final List<(Pill, double)> silent = [];
   points.forEach((id, pts) {
-    for (final String trait in card(id)?.traits ?? const <String>[]) {
-      (tallies[trait] ??= Tally()).add(pts);
+    final Pill? p = card(id);
+    if (p != null) (pts == 0 ? silent : strong).add((p, pts));
+  });
+  if (strong.isEmpty || power <= 0) return const {};
+  final List<(Pill, double)> told = strong.sublist(
+    math.max(0, strong.length - kMostLearned),
+  );
+  final int room = kMostLearned - told.length;
+  final List<(Pill, double)> seen = [
+    ...silent.sublist(math.max(0, silent.length - room)),
+    ...told,
+  ];
+  final int n = seen.length;
+  double variance(String t) =>
+      kTraitVariance[t.substring(0, t.indexOf(':'))] ?? 0.03;
+  final List<Set<String>> traits = [
+    for (final (Pill p, _) in seen) {'topic:${topicKey(p)}', ...p.traits},
+  ];
+  // The cards against each other: what two of them share, by how much it
+  // can explain, and the Cholesky of it as it goes.
+  final List<Float64List> l = [];
+  for (int i = 0; i < n; i++) {
+    final double pts = seen[i].$2;
+    final Float64List row = Float64List(i + 1);
+    for (int j = 0; j <= i; j++) {
+      double k = _habitVariance;
+      for (final String t in traits[i]) {
+        if (traits[j].contains(t)) k += variance(t);
+      }
+      final Float64List other = i == j ? row : l[j];
+      for (int m = 0; m < j; m++) {
+        k -= row[m] * other[m];
+      }
+      if (i == j) {
+        k += pts == 0
+            ? _noiseSilent
+            : pts.abs() >= kLikedPoints
+            ? _noiseStrong
+            : _noiseWeak;
+        row[j] = math.sqrt(math.max(1e-9, k));
+      } else {
+        row[j] = k / other[j];
+      }
     }
-  });
-  final Map<String, double> out = {...also};
-  tallies.forEach((trait, t) {
-    final double weight = kTraitWeight[trait.split(':').first] ?? 0.3;
-    final double lean = t.lean * weight;
-    if (lean != 0) out[trait] = (out[trait] ?? 0) + lean;
-  });
+    l.add(row);
+  }
+  final Float64List a = Float64List(n);
+  for (int i = 0; i < n; i++) {
+    double v = (seen[i].$2 / 2).clamp(-1.0, 1.0);
+    for (int m = 0; m < i; m++) {
+      v -= l[i][m] * a[m];
+    }
+    a[i] = v / l[i][i];
+  }
+  for (int i = n - 1; i >= 0; i--) {
+    double v = a[i];
+    for (int m = i + 1; m < n; m++) {
+      v -= l[m][i] * a[m];
+    }
+    a[i] = v / l[i][i];
+  }
+  final Map<String, double> out = {};
+  for (int i = 0; i < n; i++) {
+    for (final String t in traits[i]) {
+      out[t] = (out[t] ?? 0) + power * a[i] * variance(t);
+    }
+  }
   return out;
-}
-
-/// The lean on each subject, by whatever [subject] names it, from -1 to 1.
-Map<String, double> subjectLeans(
-  Map<String, double> points,
-  String? Function(String id) subject,
-) {
-  final Map<String, Tally> tallies = {};
-  points.forEach((id, pts) {
-    final String? key = subject(id);
-    if (key != null) (tallies[key] ??= Tally()).add(pts);
-  });
-  return {for (final e in tallies.entries) e.key: e.value.lean};
 }
 
 /// The day's five in the order of a day: an opening that asks nothing and

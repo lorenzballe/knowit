@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Point Nemo: a globe seen from above the open Pacific. The reader taps the water they think is farthest from land;
+     the globe turns and comes closer until Point Nemo is at its centre, and the ring of 2,688 km draws itself round it:
+     it touches land in three places, three specks, and nowhere else. The guess stays where it was made.
+     The globe is drawn from coordinates: seen from space before the answer (orthographic), then flattened as it nears so
+     that every distance from Point Nemo is to scale (azimuthal equidistant). Coasts: Natural Earth 1:50m, public domain.
+     Every fact: Guinness World Records, "Remotest spot from land" (2,688 km; the three islands; nearer to the Space
+     Station's crew, about 400 km up when it is overhead, than to anyone on Earth), and NOAA National Ocean Service,
+     "Where is Point Nemo?" (48 52.6 S, 123 23.6 W; about 2,688 km), oceanservice.noaa.gov/facts/nemo.html.
+     From a page the owner loved, 19 December 2026 (docs/cards/prototipi/2026-12-19-amate/the-map.html). -->
+<title>Tap the map</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.card .tag,.card .keep b{font-size:12px}
+.card .in{gap:max(1.8cqh,9px)}
+#map{margin-inline:-28px;cursor:crosshair;touch-action:manipulation}
+#map.rest{cursor:auto}
+#map canvas,#map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map svg{pointer-events:none}
+.hint{font:700 max(2.3cqh,14px)/1.28 var(--body);text-wrap:balance}
+.card .say{line-height:1.4;text-wrap:pretty}
+.card .keep b{opacity:max(.92,var(--small,0))}
+.card .react{gap:6px}.card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap}
+.card .react.two .rb{flex:0 1 auto;padding:9px 11px}.card .react.two .rb[data-r=changed]{order:1}
+.card .keep,#card .react .rb{background:#05103a33}
+#card .react .rb.on{background:var(--k);color:var(--c)}
+@media (max-height:500px){.card .keep{padding:9px 14px;line-height:1.32}.card .keep b{margin-bottom:5px}.card .say{line-height:1.36}}
+</style>
+<article class="card" id="card" data-topic="space" data-kind="Tap the map">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">TAP THE MAP</span></div>
+    <h2 class="q" id="q">Tap the spot in the ocean that is farthest from any land.</h2>
+    <div class="stagebox" id="map" role="img" aria-label="The globe seen from above the Pacific Ocean, almost all water, with Australia, New Zealand, Antarctica and South America round its edge. Tap the water."><canvas id="cv"></canvas><svg id="marks" aria-hidden="true"></svg></div>
+    <div class="hint" id="hint">This side of the globe is almost all water. Take a guess.</div>
+    <p class="say gone" id="say"></p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The nearest people can be astronauts: the Space Station passes 400 km overhead.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Guinness World Records; NOAA</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  // The coasts and the small islands, in twentieths of a degree: two characters for each step along a coast.
+  const LAND = "Je:HQLYLZ0WQ^WWNaJV5YIVSXDQGYMTJcKXSZLhHVOOQ^I^7UTWPRXVV]KSVUSW>YLbMYIYOb;R9^>SKH,QAI?FJIESLORVRKJRIGBN0JO2O>EFQVPUTRMNYORPXKUVVRVOSLNNVWSWXOWINXR=G=[DVNQJXGWGaT`QYCcZSSWCNMTY`SXK`K?CQUZ[SUc]_Q[VUO^SOHBCKHGTLPVPQHZUUXQFmIWQVQXVSSWGZJSJXHR>^+P,G6R1EDA7QQVFS3QKKHPDIHQ=UIWJZHWScZPZ]SrGkNpEiQcBkURTVXJXTSVJaTUXNSMVVVMUQUUS]HeNcYkXkVUTFbc`XmebRo]ZX^Rp]ZY^d^[OaW[```>T]XRTWK[VURWVSUOWVbPLUX]PQQWTXUSVXZOSVPSRVWVYQP[[WTXSMVUUPUUT^WPVVVPZ[_McFPFUUURRY[X]PVNTY[MSYWSNWUUMVY[V][XQZXXWTSWXQSW]YVNdUVQUVWTR]BZVUWQWUZMXUXMlLZTYOVSbZOLXTVNVRSYWW]MTQKJTOPNPULPTIQLIGTPeF[PUOWSbL_JcOXJdL]TZX]gZpOmW_RYZWNXSVVZURWjYXVRRQXNTE O`8LhI]InBSOIT4gCdQZ G->IVSY_^VSJKORPaHAXQPUH]FKWL]S_PYTXPYWb[ZPLUPSLLL L~=-RQPWQ^L_3eUWlEgBVN GV=TdMYKRM@^LSRQGWLOLYNLSYYZ Ev;5@N)VUYbVvK_ZTUPSVUUN Li=6WUYPRJLNVMRQGQNLCLCR8aUWpRUTV]UI_SWU[]YTRb F{;9CI=K@BGONUUaYXf[YYwZ K33ZXThK[TVRVV]S^WXRV7PXMGTFNUUVNUQOPXRKNTPJCTRVWULSLZMbXNTVPWQRIdRc Qk4{WUaMTPVTYHOS[IQH`PUOVSQbYNZAkLc]_PMBNPQHKWJOQMVQNIB>EKPWNSRWOQ^bS^6dUVbY[iLbVQWUPVLSN]WQSZLVPWXJQSFdXXNOMYUWI_ZSQQ Qh3Pe[PLWXYSNNYVMLTOWQ=9GNVQOQ^NSOHTSUOQNVVO@LQFPSUPKFUPKQEGLR@SPWKTMWOQGTVXNQTVORSU^VOSWVNUUVYQUUOWWSRVWUTQTWYVURRV`]cVRUm`QU]TWZTOY]Wa]XW`^]YSORRQYO Fa@HYLPLYKV@KKSHIgMHXEMKQ]MPB^UhH[NKCZFCYhaW__[NRK`_ZRU[aTRc HK>(aQRPWLPLUGXHTXVTTKVTTMWP[SccVZaVUTRWdZzBdQVP]RoHgN_L]R`IXR[KSGuH[LSKESPOYHfFUJWPVL`STJcONQUOhNKRWOLPHY*YDaRZMUGe3_LOIYYIJRUO=QMUXPaQYMROEKKW=R;hUYPOHQPWMNQUX_LZ]TLTNWXUK^P[UUOTVUNSRXD^8[CUIZSVWSFSQVOSNYV]PRRNPRQIPPMRO[UVQXC^YU]Q^Z^PWWQUUW@PFSMXR]@VX__V`Z]R FJ>LJHEP2U3VKMPC`C^S]^sYYN(=g?RE`JSLDPRMJUSaE`VcKUKMU8U7ASOYXmP_HSQd^cWiWWVPPc_iZQ^^pNoNme B?;k{H|G{HdTZPW@7]AR J=Gwc,H>INT>JBYHIIHNUbOIHTNHO]II.P-P-P.P t.*`uQ`EGG,P-P,PHP4S5R4SdcjR{aKW`ci^pWvSzMVJ=R n;,vt4W=@D2R3REWWV|RaU:RIVjX3XGNBTXPJP7XSX^U]QWXbOTYmRCVYVhQnW_OSX7XeYcRDXDRFVSaKYYVqV nN0m^S[JOTROZRaGiHbO^SQN;P0XAQGWCQ6WUVXRcVUP[RH]SWYXVLNS[L^T]NXU@ZPWTWcWRVCRNWYXNW]R]Y kOC_lRYP_R_I_RiHVTZOORUQVUXNkNUQQMdRcLSP@NRUPQBU3P`_PXBUKYN_GSAXNXHRPWQPIUMW[UPVATFIIRPOJPSVKQ_WSZYXdY `lJ0vLaDeLbCGS:ZY]POHRLVWUMTSVHSRW[TKTLXORPXQQQUKSRY[RTWGQMX]U mlBo[W`ScNXSWL^RLPfOZLLLNWMTISDNPVKQKGG`BQGUKOHZVXrO[UTUJ[U[DXVV[U SGNLz;z;z;z;-T,T-T-S-T,T-TrCsCrC,M+N,M+N,M,M+N,MF2F1F2YJ)HR>3QL97BNgnxoxnxnxoxnx(H)H(H(H)H(H(G)H(H)H(H(H)H(H}H}H}HK2J2K2(5(5(5(5(5(5_3_4_3-q-q.p-q*A)AtGuHtGI*I*I*H*I*I*-F-G-F.G-F-G-Fb(b(a(b(44532g1g1g2gb*b*b*b*b*b*4v5w5w4vP~P}P}P~0M/NAzAz@zAz)2)3(2)3)2E,E,E,E,F|E}F|E}F|E}F|,],]+],],],],]+],],]3m2m3mc)d)c)vavbvav(v)*:+:+:*:*:+:+:*:8{9z8{8z9{8z8{9z8{j)k)j)k)j)k)j)k)j)wOxNwOxNwO4,3-4,3-4,4,3-4,W.X.W.W.X.W.+6*5+6X4Y5X4++++*,++++CM;U;T5K5LAaMNQVU^Ge^ZKjA{B{A{A{A{B{A{^v_v_v^vIzHyIyHzIzIyHyIz(U(U(V(U)U(U(V(U(U,y,y+y,yRzSzRySzRzu|u|u|u}u|u|u|}V}V}U}V~V}U}V}VK1L1wEvEwFvEwE{V{V{W{VzV{W{V{V_w`v_w/S0R/S0R/SEpDpzXzX{WzXzX{WzXzX2m3m2mnimi/@.@/@=p>p5.6.5.5/6.5.,y,y,z,y,y`+`+`+`+.t-t-u.t.9.8.9-9.8.90T/T/U0TR}Q|R}zU{U{UzU>u=v>u}b~c}b~b}b~c}bGxGwk3k3}W}W~V}W}Wxhxhwgxhxh/V/V0U/V/Viwjwiw(((())((((.c.c-c.c.cyqzryqzryqzryq}P~P}O}P}P~P}P}P}O~P}P.Q.Q-P.Q.Qy=y;y={t|u{t~R}S~R~S}R~R~S}R~S~R}S~R[s]t[s`0`0a1`0|b|c|b|c|b|b|c|b{b|c|b|b|c|b|c|b[1Z1[1|P|P|P|O|P|P|P|P|P|O|P|P|P|P{P|P{P|P|P{P|Q{P|P|P{P|P{P|P hUO-yFyFyFxFyFyFyF*N*N)N*N*NE,D,D+E,{>z?{>z?{>z?{>`z_z`z`{_z`z{@|@{A|@{@|@{@|@{A|@{@)D(D)E(D)D(D)E(D)Dwcwcxbwcwcr8q7r8-G-H-G.H-G-H-GB1B1B0B1GFSWRNBO=>EPTOOVUND?W6`6_6R;LGGQRVWRK`JYPZUWOPT[OQPUL_YZJSUl8i9KM`BUYSMUDPWUSUMOEQWTO[PLDTENFXPNUQ_URPVQXVTNLObKPONSRWEZUOPNOWLPHVVSQXNSKYLMAXEQSYRMBMWVNSTWNRULLK?JXVJROUXNMQRTQOMRURQOMRVOPMMUTPWRTDYJI1O.UI]HQMSYL^_7cBVI^HQSXQRT^RcHfYaS]W]TUPZQYVQYQSb]T[WWVi_YoXlQTUPSYTXOSKGDRKNOXRONSQVTL>OXSZMIWSTQPFR@GDYPSW]N]WdP_T[VRT^Q_U[OYS^KOUPQZOXSPVYQWNPORURRWIMGS7PTTXPOTIRTQOWOOL^?_F]OSNVSRPVQYSQWZM^Rf[_[^R`PaLi=TZPX`]XZ[UUcPRX]`^^QPPUQX_eSh`VY_XZQUMNMHOYHQSVLIB^DZUVWTZJeT[l[VVYRSWKRQYUWWUZEdR]MXFzV[KbOg[]THVlTlTIOISWNRNWVXKWWZLSVVUdHOONHLSYO^WaSoBYKP@X][RcGTFX]bQZOTXrRYQQJY]gL`ISOUUVPTLVYWGUXZO^+XM^OTIB@HME9FObRiaWCYN[VYQ[WLA]c^[XQUUQUSXZ[_UVQRUWSxEULXX[MQRVTUMOOUQWWTOOOQFXXW^VRQMd[kKZT[PiU^RqBn:`OjR[>Y=RFM?JGMPSPIFHMKGSVLBHDNQOZPOUQLEUSRJUSQGV:M7TIIHP8;0RDEMMMRLASOWRNEQRTXTPUCPUOCLQOISAJ;CTQNNSUOTQONUZNNNTLPRW@N6@D;,;BSXZT]YU[VSY[SXUSTWIQNYVMPKRUPJJMNITNI?DFKGLNDMDWHP@]ERH`RWU^XXQ^TINPPHVHQQWKcM[LOEXNZRUIA9FL5M5NDTIVTJXQPRTJNLVJPNHOFR9[MPV:]PSPVRYTTVOT]UVOTKJOJ[JPQQcOHNKLRCLMSLHTEMFETIbHgPUKJM[Q1?J>LQKZSOLR[SWPFLMHVTVHKR^Q_GBULN:MO>MQAXOY]UVNTX]WTXPTAKNMIWY^YRZV`T:TKIHW[VVWIOKTN_[PVV]R]WXNPOWVS^NWKU_LANNXJUXUSZBWMZ[TTYeGV]LLOXSUXSEYYW[SLWSW]SNVV]NIPUSdZUITQ]lPM^NMMSKXUVYPUULVZXP[OQIVSXHOUNNXc_QXfVWZVROGKP]TWZQDXaP[^VYQIWTVb^TVGYX^QZZXQ[WVQXUTXOQ[MU^[NOKWMMNSNTVVOUP[YkXVV`NbT]ObTV[TU]^gRV]^WgZ^Q_Y]NzT[XWU^ObY__}R_X_Q`VjOYX[XrQrPq?bO[A`8^7dBcJdVTS]GhMYR[JZQ]JcHr9y>`PWUVVRTWJhTZ^_e`W_Q_QIQSTWMLF]WYPeZXUXVSOX]^Ral[TXOVXXWQS`_VXWblPSRVRQRYQRW^R`OXYXO[UZChN^XZ[NLZQQOUSPQYGZKROQRNEK]EFNNTP`ONNTN]@VPRROK`PTVMMUPUU]H[KUQZHZZJOOGZPZW]NVVW,xTVXQP[MTONEVWQ8ZEZAUB_1rJXZMFWTUOSRUPQWQLS>IMREXHTDZNX@V;^>cCUDYJ^>]HbP[[WNWXYT[J^Pa;mC_WQTVJUL^XRD^NRVXMPOVSYWXUROYOVNSO[JVOYTYHU>iAuS_HVPWOUOPC[VNQIZ;dFXKYPUMXQUH[L^CVQQYXOXA`@TIYNUXeBQLINLb5gNYSbLaG[PZQPLQNXGXQXJYRUcSXPOXW^AfE[KiGcTYJ^KgF[MTQXFUJYATPVS^9mU^GZQZTX[MN^dTAUQMJWRRUWCbPfI_YjIo[fUmTmdRBVSYUPTWOWXUNURQHqbNlSVNIHXTPU]]SFPQQVOOZRZXR]VWK]VTRXF[RUZVKRUZLMIWTVWPWUMTS[NLNSKWN[W]OLJSRVQOJTLU_UGSVVPWPPKRFYY]bUFSLOQb_W_LI[W[ROCKNJNZ[[MOW_MRPYF[YVRPgNNWJTQWWUKSGGE[W^]UIRMVejIKTeH;I[Sg>H_a,gO^_QJYZTBVV]MNGWHgX;CVNaQMDYgGHO2a3aX[WLYXJV@M?[6R7RDZWYHNFUXVAUXZ2OVYCLQLbSII@U3BCRb_CT^ffYoQ@X`Z.G/GZN5EcJAD(B)BQK?NQPPWDMAORVXTMTGJMQNWSNJTNOTX[U_[k[]N]TS^p`q`Rfbc6HMX[VERPH6a.K^]Dl][GE7O5c_ZiMVY5SWWESG]pgYbkPh^lSQe0Y/Y/Z0Y{g{gzh{g{g{g{NzN{NzN{NzO{NzN{NzN{N|P|O|P|P|P|O|P|P|O|P|P|P|O|P_m_m}J~J}I~J}J SG)E~R}R}R~RzQzRzQzR{QzQzRzQPZ0U0U/T0U0UpU:^6S5S7Z0W0X0WlQmTvOvOpSpTkNoUfPpSoR|WNWjUkTlYmX0^cX3W3WXTwUwTxUwTwU8X8X[WzUUX6W5V:Z=S;T2YQWzY4S5T>XYeePgVpRoNwR|LsZEVYWpOqORc2Y9R>VlXrPrP@Y[WxWyWrNLWrZ~UgR[YfVsPwUjQkRpUpUxSyRxSyUiXvRwR``jONN[QDHlUlUQ_`TfPTO=F~SnQoRvXxSpRaNkTkTSV0YZZ;SJ^;W]WvPxV3X:S9TJ^^U^RRN~S~SxMkUhQpV{P]TVXrY`QOJhT`PhVdMpOpPfUU^ePQ]gPbK{TOKwWnRiXxVyVnWkeAn@ooT[XJY``LX]]BST]]VVM[RS`cTV^]TTV^RRXeWNXYXbQRW_UTWXQ`Vd_y[y[YKJV@NCIXNDVQNMV=HFSUOHP[OHL]OmVJKKWMMLXGRTJG]IRLLZO@TLKXQEQPDdSGO]RPOiPWXgTCN[QQNeJaGJNfPHMUQaTZK?KcUXO8NsRRKHSSPcRVL[TQLJUHPAWZLeOKNITPPdRCOkSFOAT[LMP>XSOEQaP>PhRRQ*M+M*M9L3T2S3T+RqDqQqQKM3M+V,V+V?Q~M}MKM:S9R;W;W:[_KIRpIqHcX|Q{RLI3R3RqPxTnD}RlUkVgMkSrNsNrRsRRP4S3RqQ*QmKqTqTqT=O=PsJNK{RjYiYvYuZzUyUzUhQjTNIqSpWm^m_lVlVsPy[|U}UYVuVvTvSvTeW1T1T2U1TE^:Q;R2X1Xcbp`rY_Ss[s[qWqWxWpSpTgWjSjTJWnexSj]RU2RXVHUTWeZqSPZjRv[^a;VOW[UjNd[OWhOcHdVRbxVZPIIwSwT`PgW^Jj]}ZtVtUtVYVdQaXnMmNm_MV[ScM|T`VYNpPZX_UVG^QpTa`aNUNbRe[cIwQwZwZnVnV[[LcdWcRKKdScGmT^PbTjKknlXkX[XxXxXVZdQNO[ObTWMX^_XITNVdUnNOcs]wVuQvISNBTZOELZR`WfTjN^NmUjQjPhVsPsQsPlV]EJMUIDQWIAS@KbPiUXPKGCL3/dPaW]`kUwd]dh[TY^XaU`PjT]Zv]gc_WoWoWnUl^lRkWkVvSlVkVzOfWbPsV`Q_V`O^SsY^[mUrOrOrOkOkNk[Y[jVjV`PaKgOZOKM9PTNnWoW|QvV=OKQXRtXtXtXeQiZdPfHfRdTecvUuUcOUOiZlMdUfOyQyPcOiUVO]UXPGEkWeTeLRMYQoQmTmTZJXUsP`UW]tE|M]UyM[JeLZHdOO`aVbMiUjQkRfP`K|JYX[JCNVJ/VpLMMIPFV9QEW[NeO-OXPLQKRO^LSSF`I1SLV?B4QnQ`KL=aQnBKMaQcXXNrMGQJV5R*M;Z]I=SBH_K*K~ROAtKsL;O;OvR|VnMnL^T^RIMrRqR", SMALL = "SG9IJISQ[XSNHROUIMOWUW R{90YMTJEPFVRXXYYV 8A1_[VTPNQVRcWXPPNNUKQXPXTPP@VLPRaX[ N[;(WO[T]J@TNXSX FQA3^4EYR[Ed Me;]NPLVP[JZS^ZPZHZN DO;5RMDU_`YP o4*E3_vR[P ps12[RROXRSVXSWNAMTPHUVPLPNVUX^W u}0PcO_IMQC^=Z pU1.iSFICNNVbYLTZTMY lVBUfMVNFTQQPTQOHWG[VVZT o4BU^RPNPP9SRZUV ^{KcX;DiLNZ_ _SJxZRVPKMZTTZ^UMBKQKUYTKVNZTY _fJeUMMS^OPQ]MRP@aSWKV XA*K/S0X0XUYeYjQjNjN n5*M7VX[qYrXqYXQ ys+mUGFZATfV_Z q-.^ZQANJTYW pN.PdRLPOVDRZW P=9dTMYWUIQPLRQXQc PJ9J]LKQQ[OTTW N_;6@^I^hI[M N-;ORQLVFa`N ZZ9)UPKURWXT U5:)VLLSNY UH9tJTPV]R PJ89LVVWPUXR Nm:KGWSV Np;;XMROWPWFGaP` O,:h[RXLHUNVRWOSSV N2;=VNQQOVRWLSYY T>2uOQQUVMPRRXMT Jt3iQWVYVL FD@RIOMW_Z K]=g[QNPFSUX Lx;.YQSPJW M3:QWQJUQW Hs>*^Q]LOQNSP[QQ Gc=lTNPQIW G5=mDSXY Hf;qRGNRMYWWPVVSWX Hb;bNKOSU[QX HA;mQQXbSM Fb=]OZTV Fa=jZSBPQU FK=lZO@T Gv;BOSTY^`TL P:K/A]_S Y0BaMTPbXXRYaM[I XgC6^RPQJT XuC1WSYOKPMZUU XZC;VPJSPYYU QbJaaPIQJW V8Jh;I[[YTUW]S VTJsZTMOXRHN@PaXVVWRMVTV[T TtJO_R?S T]JMGRmZRO lNCuQQWSRKPSN] lVD@SaEZfL mUC6QOHSWWXRWV m>CKZ_SO lcD7^LSIS] m0CYLXTUP[ l~CtORO_ lLC~SNMPQWOTQUWST_ l=DQ`RBONW pJA[ORTVOXXQ _OK0XSQOD` i=>7]DLNOSPV[YNXQYPSXV", ISLES = "X7CHN~:xGo;>Xc>_Pn8js~.xPY9]P^9*K.AFib=~iO>*9B0eMs;GP,:aP[9>qh.mHc?{QA?rPr8[P01>^(:tNf;+iH>2Ol-CN*;5SI9;kZBhGU;D[P9GbtE*O:-XNJ0Ei6>0]Z8~N7;5TR89X*CER,>)Px?YM@:SH+;SUW9oXmC/pCABN=?nN`8aPL9pIT@L]h;00u248B1bd}6nNO;,U2JRKBAjP?:NMa;UQg>K^^8pl55@Ui8eUjJ^q}.kUWJXpG0}[Y9PNX;8S88y[{9?S]93He;]Z.9;Sn9oRf95Pf?vX:?/pW10Qe>_PE9RP{8MTk8md[B]R2=vKl=`Qb>viM=tKCBNS.9)S:91T@JIPm0pxT/N]]8r^Q8tUC=U]t;/ZO9-T?:,pa0vRb:=]i:|T>2jK6ATSj8|pz0y^18A^/:f]79KX188`U7OSZ8{KAB*KAB[SJ8gOF?MLc?wY>=;S6;7Y~:SSe8cY*;sSH9IPA>-Gs>vTa=.P?@nU8=2S,;LR/8.U2;6R};APv=}UL=3UM:}Sb8DUO=N";
+  const $ = Kit.$, mk = Kit.mk, OCEAN = '#1a3cc4', EARTH = '#f2f1ec', INK = '#10100c', GOLD = '#ffd21f', WHITE = '#ffffff';
+  const KM = 6371, RAD = Math.PI / 180, mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const vec = (lon, lat) => { const c = Math.cos(lat * RAD); return [c * Math.cos(lon * RAD), c * Math.sin(lon * RAD), Math.sin(lat * RAD)]; };
+  const AT = [-123.3933, -48.8767], NEMO = vec(...AT), RING = 2688 / KM;
+  const SPECKS = [[-124.787, -24.671], [-109.452, -27.2], [-126.35, -72.97]].map(p => vec(...p));   // Ducie Island, Motu Nui, Maher Island
+  const two = (s, i) => key(s, i) * 85 + key(s, i + 1), key = (s, i) => { const c = s.charCodeAt(i) - 40; return c - (c > 20) - (c > 52); };
+  const read = all => all.split(' ').map(s => {
+    let x = two(s, 0), y = two(s, 2); const out = [vec(x / 20, y / 20 - 90)];
+    for (let i = 4; i < s.length; i += 2) { x += key(s, i) - 42; y += key(s, i + 1) - 42; out.push(vec(x / 20, y / 20 - 90)); }
+    return out;
+  });
+  const coasts = read(LAND), small = read(SMALL);
+  const isles = []; for (let i = 0; i < ISLES.length; i += 4) isles.push(vec(two(ISLES, i) / 20, two(ISLES, i + 2) / 20 - 90));
+
+  const map = $('map'), cv = $('cv'), svg = $('marks');
+  // Where the globe is looked at from before the answer: over the open ocean, with Point Nemo well off its centre.
+  const FROM = [-150, -28];
+  let state = 'ask', guess = null, off = null, G = null, G0 = null;
+  // Everything that moves, read at every paint.
+  const A = {spin: 0, go: 0, pin: 0, nemo: 0, ring: 0, specks: 0, ray: 0, names: 1};
+
+  // The view: its middle, the pixels in a radian, and how flat the globe has become. G0: the globe as it was when the
+  // answer came.
+  function geo() {
+    const {W, H, x} = Kit.fitCanvas(cv); Kit.fitSvg(svg);
+    const front = Math.min(W / 2 - 12, H / 2 - 2), g = {W, H, x, cx: W / 2, cy: H / 2, f: clamp(W * .037, 12.5, 14.5)};
+    const close = Math.min(H / 2 - 13, W * .3) / RING, t = state === 'end' ? A.go : 0;
+    if (t < 1 && G0) g.cy = mix(G0.y - map.getBoundingClientRect().top, H / 2, t);   // it leaves from where it stood
+    return Object.assign(g, {k: state === 'end' ? mix(G0.k, close, t) : front, flat: t, lon: mix(FROM[0], AT[0], t) - A.spin, lat: mix(FROM[1], AT[1], t)});
+  }
+  let ex, ey, nx, ny, nz, mx, my, mz;   // the way to the right, up, and towards the reader, on the globe
+  function aim(lon, lat) { const a = lon * RAD, b = lat * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b); ex = -sa; ey = ca; nx = -sb * ca; ny = -sb * sa; nz = cb; mx = cb * ca; my = cb * sa; mz = sb; }
+  const turn = v => [v[0] * ex + v[1] * ey, v[0] * nx + v[1] * ny + v[2] * nz, v[0] * mx + v[1] * my + v[2] * mz];
+  function flat([x, y, z]) { const s = Math.hypot(x, y), r = G.flat && s > 1e-6 ? mix(s, Math.atan2(s, z), G.flat) / s : 1; return [x * r * G.k, -y * r * G.k]; }
+  const spot = v => { const p = turn(v), [x, y] = flat(p); return [G.cx + x, G.cy + y, p[2]]; };
+  const wrap = a => a > Math.PI ? a - 2 * Math.PI : a < -Math.PI ? a + 2 * Math.PI : a;
+
+  // One coast, cut where it goes over the edge of the globe and carried round along the edge until it comes back. If the
+  // land it bounds holds the point right behind the globe, that way round shuts in the sea instead: the whole disc is
+  // added, and filling by odd and even gives the land back. (The middle of the view is always water here.)
+  function trace(c, coast, edge) {
+    const p = coast.map(turn), n = p.length, s = p.findIndex(q => q[2] > 0); if (s < 0) return;
+    let round = 0; for (let j = 0, w = Math.atan2(p[n - 1][1], p[n - 1][0]); j < n; j++) { const v = Math.atan2(p[j][1], p[j][0]); round += wrap(v - w); w = v; }
+    if (Math.abs(round) > 3) { c.moveTo(edge, 0); c.arc(0, 0, edge, 0, Math.PI * 2); c.closePath(); }
+    let a = p[s], out = false, from = 0, last = 0, gone = 0; c.moveTo(...flat(a));
+    const over = (u, v) => { const t = u[2] / (u[2] - v[2]); return Math.atan2(-mix(u[1], v[1], t), mix(u[0], v[0], t)); };
+    for (let j = 1; j <= n; j++) {
+      const b = p[(s + j) % n];
+      if (b[2] > 0) { if (out) { gone += wrap(over(a, b) - last); c.arc(0, 0, edge, from, from + gone, gone < 0); out = false; } c.lineTo(...flat(b)); }
+      else { if (!out) { from = last = over(a, b); gone = 0; c.lineTo(edge * Math.cos(from), edge * Math.sin(from)); out = true; } const w = Math.atan2(-b[1], b[0]); gone += wrap(w - last); last = w; }
+      a = b;
+    }
+    c.closePath();
+  }
+  function globe() {
+    const {x: c, W, H, cx, cy, k} = G, edge = k * mix(1, Math.PI / 2, G.flat);
+    c.clearRect(0, 0, W, H); c.save(); c.translate(cx, cy);
+    c.beginPath(); c.arc(0, 0, edge, 0, Math.PI * 2); c.fillStyle = OCEAN; c.fill(); c.save(); c.clip();
+    // The outline goes under the land, so it never fills a fjord; the islands far out are bare, or it would swallow them.
+    c.beginPath(); for (const q of coasts) trace(c, q, edge); c.lineWidth = 3.4; c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke(); c.fillStyle = EARTH; c.fill('evenodd');
+    c.beginPath(); for (const q of small) trace(c, q, edge); c.lineWidth = .8; c.strokeStyle = EARTH; c.stroke(); c.fill();
+    for (const v of isles) { const p = turn(v); if (p[2] < .08) continue; const [x, y] = flat(p); c.beginPath(); c.arc(x, y, 1.25, 0, 7); c.fill(); }
+    c.restore(); c.beginPath(); c.arc(0, 0, edge, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = INK; c.stroke(); c.restore();
+  }
+  function text(g, x, y, s, size, o = {}) {
+    const t = mk('text', {x, y, fill: o.fill || WHITE, 'font-size': size, 'font-family': 'Figtree', 'font-weight': 800, 'text-anchor': o.anchor || 'start'}, g);
+    t.setAttribute('style', `paint-order:stroke;stroke:${o.halo || OCEAN};stroke-width:4px;stroke-linejoin:round`); t.textContent = s; return t;
+  }
+
+  function paint() {
+    G = geo(); aim(G.lon, G.lat); globe(); svg.innerHTML = '';
+    const {W, H, f, cx, cy, k} = G;
+    if (A.names > 0) {
+      const g = mk('g', {opacity: A.names}, svg);
+      for (const [s, lon, lat, dx, dy, anchor, land] of [['Australia', 145, -26, 0, 0, 'middle', 1], ['South America', -76, -20, -12, 0, 'end'], ['Antarctica', -125, -81, 0, 0, 'middle', 1]]) {
+        const [x, y] = spot(vec(lon, lat)); text(g, x + dx, y + dy + f * .35, s, f, {anchor, fill: land ? INK : WHITE, halo: land ? EARTH : OCEAN});
+      }
+    }
+    const p = guess && where();
+    if (state === 'end') answer(p);
+    if (p) pin(p);
+  }
+  // The guess: a white pin where it was made; past the edge of the map, a pin on the edge that points to it. Its word is
+  // written on the side away from Point Nemo. As the ring is drawn, the word moves off it, to a side of its pin that is
+  // clear, and a pin on the edge slides along it if it must.
+  const PIN = 7;
+  function where() {
+    const {W, H, f, cx, cy, k} = G, m = PIN + 6, w = f * 2.75, h = f * 1.5, top = f * 1.11, by = PIN + 4 + w / 2, [gx, gy] = spot(guess), out = gx < m || gx > W - m || gy < m || gy > H - m;
+    let x = gx, y = gy, across = false;
+    if (out) { const a = Math.atan2(y - cy, x - cx), s = Math.min((W / 2 - m) / Math.abs(Math.cos(a)), (H / 2 - m) / Math.abs(Math.sin(a))); x = cx + Math.cos(a) * s; y = cy + Math.sin(a) * s; across = y < m + 1 || y > H - m - 1; }
+    const dx = x - cx, dy = y - cy, o = dx < 1 ? -1 : 1, flank = out || Math.abs(dy) < Math.abs(dx) * .5, side = (dx < 0 ? x - PIN - 4 - w > 6 : x + PIN + 4 + w > W - 6) ? -1 : 1;
+    const up = dy < 0 ? y - PIN - f * 1.7 > 4 : y + PIN + f * 1.9 > H - 4, above = -PIN - f * .7, below = PIN + f * 1.44, level = f * .36;
+    let lx = flank ? x + side * by : clamp(x, w / 2 + 6, W - w / 2 - 6), ly = y + (flank ? level : up ? above : below);
+    if (state === 'end' && A.ring > 0) {
+      const R = RING * k, free = (l, t, a, b, pad) => l > 4 && l + a < W - 4 && t > 3 && t + b < H - 3 && (Math.hypot(clamp(cx, l, l + a) - cx, clamp(cy, t, t + b) - cy) > R + pad || Math.max(...[[l, t], [l + a, t], [l, t + b], [l + a, t + b]].map(([u, v]) => Math.hypot(u - cx, v - cy))) < R - pad);
+      const near = up ? above : below, far = up ? below : above, sides = v => { const lv = clamp(v + level, top + 3.5, H - 3.5 - h + top) - v; return [[lx - x, ly - y], [o * w * .3, near], [o * by, lv], [0, far], [o * w * .3, far], [-o * by, lv], [-o * w * .3, near], [-o * w * .3, far], [o * (by + 8), lv], [o * (by + 16), lv]]; };
+      let to = null;
+      for (const pad of [6, 4, 3]) for (let s = 0; s <= (out ? 96 : 0) && !to; s += 6) for (const q of s ? [o, -o] : [o]) {
+        const px = across ? x + s * q : x, py = out && !across ? y + s * q : y; if (to || out && !free(px - PIN - 1, py - PIN - 1, 2 * PIN + 2, 2 * PIN + 2, pad)) continue;
+        const c = sides(py).find(([a, b]) => free(px + a - w / 2, py + b - top, w, h, pad)); if (c) to = [px, py, px + c[0], py + c[1]];
+      }
+      if (to) { const t = Math.min(1, A.ring * 2.5); x = mix(x, to[0], t); y = mix(y, to[1], t); lx = mix(lx, to[2], t); ly = mix(ly, to[3], t); }
+    }
+    return {x, y, away: out ? Math.atan2(gy - y, gx - x) : null, lx, ly, boxes: [[x - PIN - 3, y - PIN - 3, 2 * PIN + 6, 2 * PIN + 6], [lx - w / 2 - 3, ly - top - 3, w + 6, h + 6]]};
+  }
+  function pin(p) {
+    const g = mk('g', {transform: `translate(${p.x} ${p.y}) scale(${A.pin})`}, svg);
+    mk('circle', {r: PIN, fill: WHITE, stroke: INK, 'stroke-width': 2}, g);
+    if (p.away == null) mk('circle', {r: 2.6, fill: INK}, g); else mk('path', {d: 'M-3.4 -3.3L4.7 0L-3.4 3.3L-1.3 0z', fill: INK, transform: `rotate(${p.away / RAD})`}, g);
+    if (A.pin < 1) return;
+    const f = G.f, w = f * 2.75, h = f * 1.5; mk('rect', {x: p.lx - w / 2, y: p.ly - f * 1.11, width: w, height: h, rx: h / 2, fill: WHITE, stroke: INK, 'stroke-width': 2}, svg);
+    text(svg, p.lx, p.ly, 'You', f * .98, {anchor: 'middle', fill: INK, halo: 'none'});
+  }
+  function answer(p) {
+    const {f, cx, cy, k} = G, R = RING * k;
+    if (A.ring > 0) {
+      mk('circle', {cx, cy, r: R, fill: WHITE, 'fill-opacity': .13 * A.ring}, svg);
+      mk('path', {d: `M${cx} ${cy - R}a${R} ${R} 0 0 1 0 ${2 * R}a${R} ${R} 0 0 1 0 ${-2 * R}`, pathLength: 1000, 'stroke-dasharray': `${1000 * A.ring} 2000`, fill: 'none', stroke: GOLD, 'stroke-width': 3.2, 'stroke-linecap': 'round'}, svg);
+    }
+    // The distance is written on the way to whichever speck, north or south, is farther from the guess.
+    const south = !p || p.y < cy, [sx, sy] = spot(SPECKS[south ? 2 : 0]);
+    // Its line is broken where the number stands.
+    const gap = f * .82 / Math.max(1, Math.abs(sy - cy)); if (A.ray > 0) for (const [a, b] of [[0, .56 - gap], [.56 + gap, 1]]) { const e = Math.min(b, A.ray); if (e > a) mk('line', {x1: mix(cx, sx, a), y1: mix(cy, sy, a), x2: mix(cx, sx, e), y2: mix(cy, sy, e), stroke: GOLD, 'stroke-width': 2.4, 'stroke-dasharray': '6 5'}, svg); }
+    SPECKS.forEach((v, i) => { const s = clamp(A.specks * 3 - i, 0, 1); if (!s) return; const [x, y] = spot(v); mk('circle', {cx: x, cy: y, r: 5 * s, fill: GOLD, stroke: INK, 'stroke-width': 2}, svg); });
+    if (A.nemo > 0) { mk('circle', {cx, cy, r: 8.5 * A.nemo, fill: GOLD, stroke: INK, 'stroke-width': 2.4}, svg); mk('circle', {cx, cy, r: 2.8 * A.nemo, fill: INK}, svg); }
+    // The number stands in the middle of its line; the name goes across from it, or beside the dot if the guess is there,
+    // or nowhere, if it cannot stand clear inside the ring: the title says it too.
+    const inside = {halo: '#3855cc', anchor: 'middle'}, side = south ? -1 : 1;
+    if (A.ray >= 1) text(svg, mix(cx, sx, .56), mix(cy, sy, .56) + f * .36, '2,688 km', f, {...inside, fill: GOLD});
+    if (A.nemo >= 1) {
+      const w = f * 5.6, clear = (x, y) => [[-1, -1], [1, -1], [-1, .4], [1, .4]].every(([a, b]) => Math.hypot(x + a * w / 2 - cx, y + b * f - cy) < R - 5) && (!p || p.boxes.every(([a, b, c, d]) => x + w / 2 < a || x - w / 2 > a + c || y + f * .4 < b || y - f > b + d));
+      const at = [[cx, cy + side * (f * 1.75) + f * .36], [cx + w / 2 + 13, cy + f * .36], [cx - w / 2 - 13, cy + f * .36], [cx, cy + side * (f * 3.2) + f * .36]].find(([x, y]) => clear(x, y));
+      if (at) text(svg, ...at, 'Point Nemo', f * 1.04, inside);
+    }
+  }
+
+  const number = n => n < 100 ? 'less than <b>100 km</b>' : `about <b>${(Math.round(n / 100) * 100).toLocaleString('en-US')} km</b>`;
+  map.addEventListener('click', e => {
+    if (state === 'end') return; e.preventDefault(); if (state !== 'ask' || !G) return;
+    const r = map.getBoundingClientRect(), x = (e.clientX - r.left - G.cx) / G.k, y = -(e.clientY - r.top - G.cy) / G.k, s = Math.hypot(x, y);
+    if (s >= .985) { $('hint').textContent = 'Tap on the globe, on the water.'; return; }
+    const c = G.x, path = new Path2D(), probe = {moveTo: (a, b) => path.moveTo(a, b), lineTo: (a, b) => path.lineTo(a, b), arc: (...a) => path.arc(...a), closePath: () => path.closePath()};
+    for (const q of coasts) trace(probe, q, G.k);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); const dry = c.isPointInPath(path, x * G.k, -y * G.k, 'evenodd'); c.restore();
+    if (dry) { $('hint').innerHTML = "That's land. Try the water."; Kit.haptic('light'); return; }
+    const z = Math.sqrt(1 - s * s); guess = [x * ex + y * nx + z * mx, x * ey + y * ny + z * my, y * nz + z * mz];
+    off = Math.acos(clamp(guess[0] * NEMO[0] + guess[1] * NEMO[1] + guess[2] * NEMO[2], -1, 1)) * KM;
+    state = 'took'; Kit.haptic('medium');
+    if (Kit.calm) { A.pin = 1; return finish(); }
+    gsap.killTweensOf(A); gsap.to(A, {spin: 0, duration: .6, ease: 'power2.out', onUpdate: paint}); gsap.to(A, {pin: 1, duration: .4, ease: 'back.out(2)'}); gsap.delayedCall(.75, finish);
+  });
+
+  function finish() {
+    if (state === 'end') return;
+    gsap.killTweensOf(A); A.spin = 0; A.pin = 1; G0 = {k: G.k, y: map.getBoundingClientRect().top + G.cy}; state = 'end';
+    Kit.answer({choice: guess ? `${Math.round(off / 100) * 100} km from Point Nemo` : 'Show me', correct: null});
+    map.classList.add('rest');
+    map.setAttribute('aria-label', `The South Pacific with Point Nemo at its centre and a circle of 2,688 kilometres round it that touches land in three specks: Ducie Island to the north, Motu Nui to the north-east, Maher Island by Antarctica to the south.${guess ? ` Your guess is marked, ${Math.round(off / 100) * 100} kilometres away.` : ''}`);
+    Kit.hide('hint'); $('q').textContent = 'This is Point Nemo.';
+    $('say').innerHTML = '<b>2,688 km</b> from the nearest land, three specks of it.' + (guess ? `<span data-you> ${off < 500 ? `Very close: you were ${number(off)} off.` : `You were ${number(off)} off.`}</span>` : '');
+    Kit.show('say'); Kit.show('keep');
+    const row = $('react'); Kit.react(row); if (row.lastElementChild.offsetTop > row.firstElementChild.offsetTop) row.classList.add('two');
+    if (Kit.calm) { Object.assign(A, {go: 1, nemo: 1, ring: 1, specks: 1, ray: 1, names: 0}); return paint(); }
+    gsap.from('#react', {opacity: 0, y: 10, duration: .5, delay: .25, ease: 'power2.out'}); paint();
+    gsap.timeline({onUpdate: paint})
+      .to(A, {names: 0, duration: .25}).to(A, {go: 1, duration: 1.35, ease: 'power3.inOut'}, .05)
+      .to(A, {nemo: 1, duration: .4, ease: 'back.out(2.2)'}, 1.25).to(A, {ring: 1, duration: 1, ease: 'power2.inOut'}, 1.5)
+      .to(A, {specks: 1, duration: .5, ease: 'power1.out'}, 2.2).to(A, {ray: 1, duration: .4, ease: 'power2.out'}, 2.5)
+      .call(() => Kit.haptic('light'), null, 1.5);
+  }
+
+  Kit.onShow.card = paint;
+  // The globe rocks once, a little to the west and back: it is a globe, and it is looked at from the side of the water.
+  Kit.onEnter.card = () => { if (state === 'ask' && !Kit.calm) gsap.to(A, {spin: 15, duration: 1, delay: .3, ease: 'sine.inOut', yoyo: true, repeat: 1, onUpdate: () => state !== 'end' && paint()}); };
+  Kit.play.card = async () => {
+    gsap.killTweensOf(A); A.spin = 0; paint();
+    // A picture of the card for a shelf carries no one's guess.
+    if (Kit.env.preview) finish();
+    else { const r = map.getBoundingClientRect(), [x, y] = spot(vec(-152, -22)); map.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true, clientX: r.left + x, clientY: r.top + y})); }
+    await new Promise(r => setTimeout(r, Kit.calm ? 60 : 3900));
+  };
+})();
+Kit.single();
+</script>
+</html>

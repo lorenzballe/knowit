@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "hard",
   "principle": "none",
-  "question": "How much cooler would this heatwave have been without fossil fuel emissions?",
-  "answer": "Without the energy from fossil fuel emissions, this heatwave would have been 3.5°C cooler. Climate models show that our emissions made it 3.5°C hotter.",
-  "move": "Our emissions made this heatwave 3.5°C hotter.",
+  "question": "How many degrees did fifty years of emissions add to June 2026’s heatwave?",
+  "answer": "About 3.5°C cooler by day. World Weather Attribution set the heatwave of June 2026, the most severe on record in western Europe, beside a similar one in the climate of June 1976. The weather pattern was not unusual: the temperatures were, because of the fossil fuels burned in between.",
+  "move": "Fifty years of emissions made the same heatwave 3.5°C hotter.",
   "keywords": [
     "heatwave",
     "fossil fuels",
@@ -29,11 +29,12 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "The 3.5°C heatwave, a drag-to-guess game. Two thermometers are shown. The reader drags the right one down to guess how much cooler this heatwave would have been without fossil fuel emissions. A 'Keep' box then gives the climate-model answer.",
+    "label": "Europe's heatwave of June 2026, a drag-to-guess game. Two thermometers stand side by side, June 2026 and June 1976. The reader drags the right one down to guess how much cooler a similar heatwave would have been in 1976. Then the scientists' answer: about 3.5°C.",
     "graded": false
   },
-  "source": "Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=TU196LhDGT4&t=137s",
+  "source": "World Weather Attribution, 2026",
+  "reference": "https://www.worldweatherattribution.org/fossil-fuel-emissions-have-rapidly-worsened-european-heatwaves-in-just-a-few-decades/",
   "written": "2026-11-03",
-  "pick": 1
+  "pick": 1,
+  "disabled": true
 }

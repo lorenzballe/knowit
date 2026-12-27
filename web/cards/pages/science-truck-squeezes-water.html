@@ -61,6 +61,11 @@ function setLabels(){
   if (!G) return;
   const after = S.lab > .5;
   G.l1.textContent = after ? 'Soil: squeezed by the weight' : 'Soil';
+  // Where the box is so low that the soil has no room for its own name over the water's, it goes.
+  const {W, H, l1} = G, tip = H * (.4 + .03 + .055 + .28), fs = +l1.getAttribute('font-size');
+  l1.style.display = !after && +l1.getAttribute('y') - fs * .9 < H * .485 + 1 ? 'none' : '';
+  // The crack comes down to the words' height in a low box: they stop before it.
+  if (after && l1.getBBox().y < tip + 3 && W * .04 + l1.getComputedTextLength() > W * .55 - 9) l1.textContent = 'Soil: squeezed';
   G.l2.textContent = after ? 'Water: won’t squeeze, forces crack open' : 'Water in an old crack';
 }
 

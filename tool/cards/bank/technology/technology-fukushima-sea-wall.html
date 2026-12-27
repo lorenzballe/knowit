@@ -1,155 +1,233 @@
 <!doctype html>
 <!-- slug: technology-fukushima-sea-wall -->
+<!-- The picture: the plant cut open, heights to scale from the sea bed to 21 m (IAEA, 2015, fig. 2.4). On the left the
+     sea and the wall built for 5.5 m; behind it the yard at 4 m, the slope, and the main buildings on ground at 10 m:
+     one with a diesel generator in its basement, one with a reactor. The reader raises the sea. The first wave, 4 to
+     5 m, stays behind the wall; past 5.5 m the sea pours over; past 10 m it is in the buildings, the generator dies,
+     the line to the reactor breaks and the core heats. It stops at the height of the second wave, 14 to 15 m. Green is
+     what works, orange is the core heating. Drawn again at its real size whenever its room changes. -->
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Astute free card</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
-#stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:.8cqh}
-#read{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;flex-wrap:wrap}
-#wv{font:800 max(3.4cqh,20px)/1.1 var(--display);color:var(--k)}
-#cool{font:800 max(1.9cqh,13px)/1.2 var(--mono);padding:.6cqh 2.6cqw;border-radius:1.4cqh;color:#fff;background:#1f9d55;transition:background .3s}
-#cool.off{background:#d63a2f}
-#pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:ns-resize;overflow:visible}
-#pic text{font-family:var(--body);font-weight:700;paint-order:stroke;stroke-linejoin:round}
-#why{display:flex;flex-direction:column;gap:1cqh}
-#why .body{font:600 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
-.say,.keep{overflow-wrap:anywhere}
+#stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1cqh}
+#read{display:flex;justify-content:space-between;align-items:center;gap:3cqw}
+#wv{font:800 max(3.2cqh,20px)/1.1 var(--display);color:var(--k)}
+#cool{font:800 max(1.75cqh,12.5px)/1 var(--body);letter-spacing:.05em;padding:max(.8cqh,6px) max(2.8cqw,11px);border-radius:99px;color:#fff;background:#0b6b38;transition:background .3s}
+#cool.off{background:#b3200f}
+#pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;cursor:ns-resize}
+#pic text{font-family:var(--body);font-weight:700}
+#why .body{font:600 max(1.9cqh,13px)/1.32 var(--body);margin:0}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Drag · see it happen">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">TSUNAMI WALL</span></div>
-    <h2 class="q">Why did the Fukushima plant's tsunami defenses fail?</h2>
+    <h2 class="q">Why did the Fukushima plant's tsunami defences fail?</h2>
     <div class="stagebox" id="stage">
       <div id="read"><span id="wv">Sea: 1 m</span><span id="cool">COOLING ON</span></div>
-      <svg id="pic" aria-label="A sea wall, a reactor and its diesel generators, with a sea you can raise"></svg>
+      <svg id="pic" role="img" aria-label="The plant cut open: the sea, a wall 5.5 metres high, and behind it, on ground at 10 metres, a building with a diesel generator in its basement and a building with a reactor. Drag the sea up."></svg>
     </div>
-    <p class="say" id="say">Drag the sea up to the height of the 2011 waves.</p>
-    <div id="why" class="gone"><p class="body">The plant was ringed by walls about 5 m high. The 2011 waves reached 20–30 m, so the sea poured over, flooded the site and wrecked the diesel generators that kept the reactors cool.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A wall only stops what is shorter than it: 5 m against 30 m is no wall at all.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021).</span></div>
+    <p class="say" id="say">Drag the sea up to the height of the 2011 wave.</p>
+    <div id="why" class="gone"><p class="body">The wall held the first wave. About ten minutes later the second knocked out the generators that cooled the reactors. By 2009 the company's own trial calculation had given about 15 m.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A defence is only as good as the worst case it was built for.</div>
+    <div class="foot"><span class="src">Source · IAEA, The Fukushima Daiichi Accident, 2015.</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const WALL = 5, MAXM = 32, GEN = 2.5;
-const S = {lvl: 1, pw: 0, ph: 0};
-let G = null, R = {}, done = false, warned = false, loop = null;
-const BLUE = '#1f6fd1';
-function m2y(m){ return G.gy - m * (G.gy - G.top) / MAXM; }
+// Metres above sea level, as the report gives them: the wall, the yard behind it, the ground the main buildings stand
+// on, the water's height at the buildings; and the height at the top of the frame.
+const WALL = 5.5, YARD = 4, SITE = 10, WAVE = 14.5, TOP = 21;
+const INK = '#10100c', SKY = '#E9F5FD', SEA = '#0B4B9B', FOAM = '#F4FBFF', ROCK = '#4B5059', ROCK2 = '#33373F';
+const WALLC = '#D5DBE0', ROOM = '#FFFFFF', SLAB = '#AEB8C1', GREEN = '#12A150', HOT = '#FF6A13', COLD = '#5B6470', POOL = '#A9D9F7';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const f1 = n => (Math.round(n * 10) / 10).toString();
+const S = {lvl: 1, pool: 0, base: 0, heat: 0, ph: 0};
+let G = null, R = {}, done = false, flooded = false, over = false, loop = null;
 
-function draw(){
+function draw() {
   const svg = Kit.$('pic');
   const {W, H, f} = Kit.fitSvg(svg);
-  svg.innerHTML = '';
-  const fs = Math.max(f * 0.9, 13);
-  G = {W, H, fs, gy: H - Math.max(H * 0.06, 10), top: fs * 0.9, ax: fs * 2.2};
-  G.wx = W * 0.47; G.ww = Math.max(W * 0.035, 9);
+  svg.innerHTML = ''; R = {};
+  if (W < 60 || H < 50) { G = null; return; }
+  const k = clamp(Math.min(W, H) * .011, 2, 3), fs = clamp(f * .92, 12.5, 14);
+  const strip = Math.max(H * .11, fs * 1.95), y0 = H - strip, u = y0 / TOP, y = m => y0 - m * u;
   const mk = (t, a, p) => Kit.mk(t, a, p || svg);
-  const lbl = (x, y, s, anchor, col) => { const t = mk('text', {x, y, 'text-anchor': anchor || 'start', 'font-size': fs, style: `fill:${col || 'var(--k)'};stroke:var(--c);stroke-width:${fs*0.28}px`}); t.textContent = s; return t; };
-
-  // 2011 band
-  mk('rect', {x: G.ax, y: m2y(30), width: W - G.ax, height: m2y(20) - m2y(30), style: 'fill:#d63a2f;opacity:.12'});
-  [20, 30].forEach(m => mk('line', {x1: G.ax, x2: W, y1: m2y(m), y2: m2y(m), 'stroke-dasharray': '5 5', style: 'stroke:#d63a2f;stroke-width:1.5px'}));
-  // axis
-  mk('line', {x1: G.ax, x2: G.ax, y1: G.top, y2: G.gy, style: 'stroke:var(--k);stroke-width:1.5px;opacity:.5'});
-  // plant: reactor building, pipe, generators
-  const bx = W * 0.55, bw = W * 0.2;
-  mk('rect', {x: bx, y: m2y(15), width: bw, height: G.gy - m2y(15), rx: 3, style: 'fill:var(--k);opacity:.85'});
-  R.pipe = mk('line', {x1: bx + bw, x2: W * 0.8, y1: m2y(1.3), y2: m2y(1.3), style: 'stroke:#1f9d55;stroke-width:4px'});
-  R.gen = mk('rect', {x: W * 0.8, y: m2y(GEN), width: W * 0.15, height: G.gy - m2y(GEN), rx: 3, style: 'fill:#1f9d55'});
-  // wall
-  mk('rect', {x: G.wx, y: m2y(WALL), width: G.ww, height: G.gy - m2y(WALL), style: 'fill:#8f969d;stroke:var(--k);stroke-width:1.5px'});
-  // water
-  R.sea = mk('path', {style: `fill:${BLUE};opacity:.88`});
-  R.spill = mk('path', {style: `fill:${BLUE};opacity:.88`});
-  R.flood = mk('rect', {x: G.wx + G.ww, width: W - G.wx - G.ww, style: `fill:${BLUE};opacity:.8`});
-  // ground
-  mk('rect', {x: 0, y: G.gy, width: W, height: H - G.gy, style: 'fill:var(--k)'});
-  // labels (skip any tick that would crowd one already placed)
-  const placed = [G.gy - fs * 0.65];
-  [30, 20, 10, 5].forEach(m => {
-    const cy = m2y(m);
-    if (placed.some(p => Math.abs(p - cy) < fs * 1.2)) return;
-    placed.push(cy);
-    lbl(G.ax - 5, cy + fs * 0.35, m + '', 'end');
-  });
-  lbl(G.ax - 5, G.gy - fs * 0.3, 'm', 'end', 'var(--muted)');
-  lbl(G.ax + 6, m2y(25) + fs * 0.35, '2011 waves: 20–30 m', 'start', '#d63a2f');
-  lbl(G.wx - 5, m2y(WALL) - fs * 0.5, 'wall 5 m', 'end');
-  const rt = lbl(bx + bw / 2, m2y(15) + fs * 1.4, 'Reactor', 'middle', 'var(--c)'); rt.style.stroke = 'none';
-  lbl(W - 2, m2y(GEN) - fs * 1.9, 'Diesel', 'end');
-  lbl(W - 2, m2y(GEN) - fs * 0.5, 'generators', 'end');
-  // handle
-  R.hand = mk('g', {});
-  mk('circle', {r: fs * 1.05, style: 'fill:var(--c);stroke:var(--k);stroke-width:2.5px'}, R.hand);
-  mk('path', {d: `M${-fs*.45},${fs*.2} L0,${-fs*.4} L${fs*.45},${fs*.2}`, style: 'fill:none;stroke:var(--k);stroke-width:3px;stroke-linecap:round;stroke-linejoin:round'}, R.hand);
+  const text = (p, tx, ty, s, col, anchor = 'middle', size = fs) => { const t = mk('text', {x: f1(tx), y: f1(ty), 'text-anchor': anchor, 'font-size': f1(size), fill: col}, p); t.textContent = s; return t; };
+  // Across: the sea, the wall, the yard, the slope, the generator's building, the reactor's.
+  const xw = W * .345, ww = Math.max(W * .042, 11), foot = ww * .5, xy = W * .47, xs = W * .525, a0 = W * .565, a1 = W * .735, b0 = W * .775, b1 = W + 6;
+  const floorA = y(1), floorB = y(1);
+  G = {W, H, k, fs, u, y, y0, xw, ww, xs, a0, a1, b0, floorA, floorB};
+  const defs = mk('defs', {});
+  mk('rect', {x: f1(k / 2), y: f1(k / 2), width: f1(W - k), height: f1(H - k), rx: 14}, mk('clipPath', {id: 'fr'}, defs));
+  R.wet = mk('path', {}, mk('clipPath', {id: 'wet'}, defs));
+  const w = mk('g', {'clip-path': 'url(#fr)'});
+  mk('rect', {x: 0, y: 0, width: f1(W), height: f1(H), fill: SKY}, w);
+  // The buildings, open: pale rooms down to their basements.
+  mk('rect', {x: f1(a0), y: -8, width: f1(a1 - a0), height: f1(floorA + 8), fill: ROOM}, w);
+  mk('rect', {x: f1(b0), y: -8, width: f1(b1 - b0), height: f1(floorB + 8), fill: ROOM}, w);
+  // The wall's name in ink; where the sea covers it, the same words in white (below).
+  const nx = xw + ww * .5, n2 = y(WALL) - 7, n1 = n2 - fs * 1.32;
+  const words = mk('g', {id: 'wn'}, defs);
+  text(words, nx, n1, 'sea wall', 'inherit'); text(words, nx, n2, '5.5 m', 'inherit');
+  const name = (p, col) => mk('use', {href: '#wn', fill: col}, p);
+  name(w, INK);
+  // The water: the sea up to the wall, and what has come over it.
+  R.sea = mk('path', {fill: SEA}, w);
+  R.baseA = mk('rect', {x: f1(a0), width: f1(a1 - a0), fill: SEA}, w);
+  R.baseB = mk('rect', {x: f1(b0), width: f1(b1 - b0), fill: SEA}, w);
+  // The ground: the sea bed, the yard, the slope, the terrace, with the two basements cut into it.
+  const bed = y0 + strip * .3;
+  mk('path', {d: `M-6,${f1(bed)} H${f1(xw + ww)} V${f1(y(YARD))} H${f1(xy)} L${f1(xs)},${f1(y(SITE))} H${f1(a0)} V${f1(floorA)} H${f1(a1)} V${f1(y(SITE))} H${f1(b0)} V${f1(floorB)} H${f1(b1)} V${f1(H + 6)} H-6 Z`, fill: ROCK, stroke: INK, 'stroke-width': f1(k), 'stroke-linejoin': 'round'}, w);
+  mk('rect', {x: -6, y: f1(y0 + strip * .3), width: f1(W + 12), height: f1(strip), fill: ROCK2}, w);
+  mk('path', {d: `M-6,${f1(bed)} H${f1(W + 6)}`, stroke: INK, 'stroke-width': 1.2, opacity: .5, fill: 'none'}, w);
+  // The buildings' walls and the floor at ground level.
+  const line = (d, sw = k) => mk('path', {d, fill: 'none', stroke: INK, 'stroke-width': f1(sw), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, w);
+  line(`M${f1(a0)},-8 V${f1(floorA)} H${f1(a1)} V-8`); line(`M${f1(b0)},-8 V${f1(floorB)} H${f1(b1)}`);
+  R.slabA = mk('rect', {x: f1(a0), y: f1(y(SITE) - k * .5), width: f1((a1 - a0) * .3), height: f1(k * 1.4), fill: INK}, w);
+  mk('rect', {x: f1(a1 - (a1 - a0) * .3), y: f1(y(SITE) - k * .5), width: f1((a1 - a0) * .3), height: f1(k * 1.4), fill: INK}, w);
+  // Windows, high in the generator's building.
+  const ws = (a1 - a0) * .17, wy = y(TOP - 1.4);
+  if (y(WAVE) - wy > ws * 1.2) for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    const yy = wy + r * ws * 1.7; if (yy + ws > y(WAVE + 1)) continue;
+    mk('rect', {x: f1(a0 + (a1 - a0) * (.2 + c * .235)), y: f1(yy), width: f1(ws * .8), height: f1(ws), fill: POOL, stroke: INK, 'stroke-width': 1.3}, w);
+  }
+  // The reactor: a vessel with its fuel rods in water, cropped with the building by the frame.
+  const vx = (b0 + W) / 2 + 1, vw = (W - b0) * .56, vb = y(3.6), vt = y(TOP - 2.6), vr = vw / 2;
+  mk('path', {d: `M${f1(vx - vw * .34)},${f1(floorB)} V${f1(vb - vr * .5)} M${f1(vx + vw * .34)},${f1(floorB)} V${f1(vb - vr * .5)}`, stroke: INK, 'stroke-width': f1(k), fill: 'none'}, w);
+  mk('rect', {x: f1(vx - vr), y: f1(vt), width: f1(vw), height: f1(vb - vt), rx: f1(vr)}, mk('clipPath', {id: 'ves'}, defs));
+  mk('rect', {x: f1(vx - vr), y: f1(vt), width: f1(vw), height: f1(vb - vt), rx: f1(vr), fill: '#EEF3F6'}, w);
+  const inV = mk('g', {'clip-path': 'url(#ves)'}, w);
+  R.water = mk('rect', {x: f1(vx - vr), width: f1(vw), fill: POOL}, inV);
+  G.ves = {t: vt, b: vb};
+  R.glow = mk('rect', {x: f1(vx - vr), y: f1(vb - (vb - vt) * .62), width: f1(vw), height: f1((vb - vt) * .62), fill: HOT, opacity: 0}, inV);
+  R.rods = [];
+  for (let i = 0; i < 4; i++) R.rods.push(mk('rect', {x: f1(vx - vw * .31 + i * vw * .177), y: f1(vb - (vb - vt) * .56), width: f1(vw * .09), height: f1((vb - vt) * .4), rx: 1.5}, inV));
+  mk('rect', {x: f1(vx - vr), y: f1(vt), width: f1(vw), height: f1(vb - vt), rx: f1(vr), fill: 'none', stroke: INK, 'stroke-width': f1(k)}, w);
+  // The generator on the basement floor, and the line that carries its power to the reactor's pumps.
+  const gw = (a1 - a0) * .66, gh = clamp(y(1) - y(5.4), 13, gw * .62), gx = (a0 + a1) / 2 - gw / 2 - (a1 - a0) * .05, gy = floorA - gh - k * .6;
+  const ly = floorA - gh * .55;
+  R.line = mk('path', {d: `M${f1(gx + gw)},${f1(ly)} H${f1(vx - vw * .34)}`, fill: 'none', 'stroke-width': f1(k * 1.9)}, w);
+  R.gen = mk('g', {}, w);
+  R.body = mk('rect', {x: f1(gx), y: f1(gy), width: f1(gw), height: f1(gh), rx: 3, stroke: INK, 'stroke-width': f1(k * .85)}, R.gen);
+  mk('rect', {x: f1(gx + gw * .1), y: f1(gy - gh * .3), width: f1(gw * .16), height: f1(gh * .32), fill: INK}, R.gen);
+  mk('circle', {cx: f1(gx + gw * .3), cy: f1(gy + gh * .52), r: f1(gh * .27), fill: '#fff', stroke: INK, 'stroke-width': f1(k * .7)}, R.gen);
+  R.fan = mk('path', {d: `M${f1(-gh * .27)},0 H${f1(gh * .27)} M0,${f1(-gh * .27)} V${f1(gh * .27)}`, stroke: INK, 'stroke-width': f1(k * .7), fill: 'none'}, R.gen);
+  G.fan = {x: gx + gw * .3, y: gy + gh * .52};
+  for (let i = 0; i < 3; i++) mk('path', {d: `M${f1(gx + gw * (.6 + i * .11))},${f1(gy + gh * .28)} V${f1(gy + gh * .74)}`, stroke: INK, 'stroke-width': f1(k * .6), 'stroke-linecap': 'round'}, R.gen);
+  // The wall.
+  mk('path', {d: `M${f1(xw - foot)},${f1(bed)} L${f1(xw)},${f1(y(WALL))} H${f1(xw + ww)} L${f1(xw + ww + foot * .5)},${f1(bed)} Z`, fill: WALLC, stroke: INK, 'stroke-width': f1(k), 'stroke-linejoin': 'round'}, w);
+  // The white of the crest, the names the water covers, the two waves once the card has answered.
+  R.foam = mk('path', {fill: 'none', stroke: FOAM, 'stroke-width': f1(k * 1.1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, w);
+  const wet = mk('g', {'clip-path': 'url(#wet)'}, w);
+  name(wet, '#fff');
+  if (done) {
+    const yf = y(4.5);
+    mk('path', {d: `M0,${f1(yf)} H${f1(xw - foot * .3)}`, stroke: '#fff', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', fill: 'none'}, w);
+    text(w, 10, yf + fs * 1.12, 'first, 4–5 m', '#fff', 'start');
+    text(w, 10, y(WAVE) - fs * .75, 'second wave, 14–15 m', INK, 'start');
+  }
+  const cy = y0 + strip * .3 + (strip * .7 + fs * .72) / 2 - 1;
+  text(w, (a0 + a1) / 2 - W * .012, cy, 'generator', '#fff'); text(w, Math.min(vx, W - 30), cy, 'reactor', '#fff');
+  // The handle on the sea.
+  if (!done) {
+    R.hand = mk('g', {}, w);
+    R.knob = mk('circle', {r: f1(fs * 1.12), fill: '#fff', stroke: INK, 'stroke-width': f1(k)}, R.hand);
+    mk('path', {d: `M${f1(-fs * .42)},${f1(fs * .02)} L0,${f1(-fs * .4)} L${f1(fs * .42)},${f1(fs * .02)} M${f1(-fs * .42)},${f1(fs * .5)} L0,${f1(fs * .08)} L${f1(fs * .42)},${f1(fs * .5)}`, fill: 'none', stroke: INK, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, R.hand);
+  }
+  mk('rect', {x: f1(k / 2), y: f1(k / 2), width: f1(W - k), height: f1(H - k), rx: 14, fill: 'none', stroke: INK, 'stroke-width': f1(k)});
   render();
 }
 
-function render(){
+function render() {
   if (!G) return;
-  const {ax, wx, ww, W, gy, fs} = G, yl = m2y(S.lvl), amp = fs * (0.2 + S.lvl / 60);
-  const wy = x => yl + amp * Math.sin(x / (W * 0.12) * Math.PI * 2 + S.ph);
-  let d = `M${ax},${gy}`;
-  for (let x = ax; x <= wx; x += 5) d += ` L${x.toFixed(1)},${wy(x).toFixed(1)}`;
-  d += ` L${wx},${wy(wx).toFixed(1)} L${wx},${gy} Z`;
-  R.sea.setAttribute('d', d);
-  const ypw = m2y(S.pw), ywt = m2y(WALL);
-  if (S.lvl > WALL) {
-    const y0 = wy(wx), x1 = wx + ww, x2 = x1 + W * 0.1;
-    R.spill.setAttribute('d', `M${wx},${y0} L${x1},${y0} C${x1 + W*.06},${y0} ${x1 + W*.04},${ypw} ${x2},${ypw} L${x1},${ypw} L${x1},${ywt} L${wx},${ywt} Z`);
-  } else R.spill.setAttribute('d', '');
-  R.flood.setAttribute('y', ypw); R.flood.setAttribute('height', Math.max(0, gy - ypw));
-  R.hand.setAttribute('transform', `translate(${(ax + wx) / 2},${yl})`);
-  const off = S.pw > GEN * 0.6;
-  const col = off ? '#d63a2f' : '#1f9d55';
-  R.gen.style.fill = col; R.pipe.style.stroke = col;
-  R.pipe.setAttribute('stroke-dasharray', off ? '4 6' : '');
-  Kit.$('cool').classList.toggle('off', off);
-  Kit.$('cool').textContent = off ? 'COOLING OFF' : 'COOLING ON';
-  Kit.$('wv').textContent = `Sea: ${Math.round(S.lvl)} m`;
+  const {W, y, y0, xw, ww, xs, fs, u, floorA, floorB, k} = G;
+  const amp = Math.min(fs * .3, u * .35), sea = y(S.lvl), pool = y(S.pool);
+  const wave = (yy, x) => yy + amp * Math.sin(x / W * Math.PI * 5 + S.ph);
+  const crest = xw + ww * .5, end = S.pool > SITE ? W + 6 : xs;
+  let top = '', d;
+  for (let x = -4; x < (S.lvl > WALL ? crest : xw - k * 1.5 - ww * .5 * clamp(1 - S.lvl / WALL, 0, 1)); x += 6) top += `${top ? ' L' : 'M'}${f1(x)},${f1(wave(sea, x))}`;
+  if (S.lvl > WALL && S.pool > 0) {
+    // Over the wall: down its far side into what has already come in, the two levels one once it has filled.
+    const fall = Math.max(6, (pool - sea) * .5), x2 = crest + ww + fall;
+    top += ` L${f1(crest)},${f1(wave(sea, crest))} C${f1(crest + ww * .9)},${f1(wave(sea, crest))} ${f1(crest + ww * .8)},${f1(pool)} ${f1(Math.min(x2, end))},${f1(wave(pool, x2))}`;
+    for (let x = x2 + 6; x < end; x += 6) top += ` L${f1(x)},${f1(wave(pool, x))}`;
+    top += ` L${f1(end)},${f1(wave(pool, end))}`;
+    d = top + ` V${f1(y0 + 20)} H-4 Z`;
+  } else {
+    d = top + ` L${f1(crest)},${f1(wave(sea, crest))} V${f1(y0 + 20)} H-4 Z`;
+    if (S.pool > YARD) d += ` M${f1(crest)},${f1(pool)} H${f1(end)} V${f1(y0 + 20)} H${f1(crest)} Z`;
+  }
+  R.sea.setAttribute('d', d); R.wet.setAttribute('d', d); R.foam.setAttribute('d', top);
+  [[R.baseA, floorA], [R.baseB, floorB]].forEach(([r, fl]) => { const h = (fl - y(SITE)) * S.base; r.setAttribute('y', f1(fl - h)); r.setAttribute('height', f1(Math.max(0, h))); });
+  const off = S.base > .3;
+  R.body.setAttribute('fill', off ? '#C3CAD1' : GREEN);
+  R.fan.setAttribute('transform', `translate(${f1(G.fan.x)},${f1(G.fan.y)}) rotate(${off || Kit.calm ? 45 : f1(S.ph * 57.3 * 2)})`);
+  R.line.setAttribute('stroke', off ? '#C3CAD1' : GREEN); R.line.setAttribute('stroke-dasharray', off ? `${f1(k * 1.6)} ${f1(k * 1.6)}` : 'none');
+  const v = G.ves, full = (v.b - v.t) * (.78 - .4 * S.heat);
+  R.water.setAttribute('y', f1(v.b - full)); R.water.setAttribute('height', f1(full));
+  R.glow.setAttribute('opacity', f1(S.heat * .55));
+  R.rods.forEach(r => r.setAttribute('fill', S.heat > .45 ? HOT : COLD));
+  if (R.hand) R.hand.setAttribute('transform', `translate(${f1(xw * .45)},${f1(wave(sea, xw * .45))})`);
+  const c = Kit.$('cool');
+  c.classList.toggle('off', off); c.textContent = off ? 'COOLING OFF' : 'COOLING ON';
+  Kit.$('wv').textContent = S.lvl >= 14.3 ? 'Sea: 14–15 m' : `Sea: ${Math.max(0, Math.round(S.lvl))} m`;
 }
 
-function setLevel(m){
-  m = Math.max(0.5, Math.min(30, m));
-  gsap.to(S, {lvl: m, duration: .25, ease: 'power2.out', onUpdate: render});
+const still = () => Kit.calm || typeof gsap === 'undefined';
+const go = (to, o) => { if (still()) { Object.assign(S, to); render(); } else gsap.to(S, Object.assign({}, to, {onUpdate: render, overwrite: 'auto'}, o)); };
+function setLevel(m) {
+  if (done) return;
+  m = clamp(m, .5, WAVE);
+  go({lvl: m}, {duration: .25, ease: 'power2.out'});
   if (m > WALL) {
-    const t = Math.min(m, Math.max(S.pw, (m - WALL) * 0.45 + 1.5));
-    gsap.to(S, {pw: t, duration: .9, delay: .15, ease: 'power2.out', onUpdate: render});
-    if (!warned) { warned = true; Kit.haptic('light'); }
+    if (!over) { over = true; Kit.haptic('light'); if (S.pool < YARD) S.pool = YARD; }
+    go({pool: Math.max(m, S.pool > SITE ? S.pool : 0)}, {duration: .8, delay: .1, ease: 'power2.out'});
   }
-  if (m >= 20 && !done) finish();
+  if (m > SITE + .4 && !flooded) {
+    flooded = true;
+    go({base: 1}, {duration: 1, delay: .35, ease: 'power1.in'}); go({heat: 1}, {duration: 1.4, delay: 1.1, ease: 'power1.inOut'});
+  }
+  if (m >= 14.3) finish();
 }
-function finish(){
+function finish() {
   done = true; Kit.haptic('success');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
-  requestAnimationFrame(() => { draw(); });
+  const tell = () => {
+    Kit.$('pic').setAttribute('aria-label', 'The second wave, 14 to 15 metres, stands far above the 5.5 metre wall. The first, 4 to 5 metres, had stayed below its top. The water has filled the basement, the generator is dead, the line to the reactor is broken and the core is heating.');
+    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    requestAnimationFrame(draw);
+  };
+  if (still()) tell(); else { if (R.hand) gsap.to(R.hand, {opacity: 0, duration: .3}); setTimeout(tell, 1500); }
 }
 
 const svg = Kit.$('pic');
 let dragging = false;
-const fromEvent = e => { const r = svg.getBoundingClientRect(); const y = (e.clientY - r.top) * (G.H / r.height); return (G.gy - y) * MAXM / (G.gy - G.top); };
-svg.addEventListener('pointerdown', e => { if (!G) return; dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} setLevel(fromEvent(e)); });
-svg.addEventListener('pointermove', e => { if (dragging) setLevel(fromEvent(e)); });
+const fromEvent = e => { const r = svg.getBoundingClientRect(); return (G.y0 - (e.clientY - r.top)) / G.u; };
+svg.addEventListener('pointerdown', e => { if (!G || done) return; dragging = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} setLevel(fromEvent(e)); });
+svg.addEventListener('pointermove', e => { if (dragging && G) setLevel(fromEvent(e)); });
 const up = () => { dragging = false; };
 svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
 
-Kit.onShow.card = () => { draw(); };
+Kit.onShow.card = () => draw();
 Kit.onEnter.card = () => {
   if (Kit.calm) return;
-  if (!loop) loop = gsap.to(S, {ph: Math.PI * 2, duration: 2.6, repeat: -1, ease: 'none', onUpdate: render});
-  if (R.hand) gsap.fromTo(R.hand.firstChild, {attr: {r: G.fs * 1.05}}, {attr: {r: G.fs * 1.35}, duration: .6, yoyo: true, repeat: 3, ease: 'sine.inOut'});
+  if (!loop) loop = gsap.to(S, {ph: Math.PI * 2, duration: 3.2, repeat: -1, ease: 'none', onUpdate: render});
+  if (R.knob) gsap.fromTo(R.knob, {attr: {r: G.fs * 1.12}}, {attr: {r: G.fs * 1.4}, duration: .6, yoyo: true, repeat: 3, ease: 'sine.inOut'});
 };
 Kit.play.card = async () => {
-  const r = svg.getBoundingClientRect(), x = r.left + r.width * 0.25;
-  const ev = (t, y) => svg.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, bubbles: true, pointerId: 1}));
-  ev('pointerdown', r.bottom - r.height * 0.15);
-  for (let i = 1; i <= 8; i++) { await new Promise(res => setTimeout(res, 60)); ev('pointermove', r.bottom - r.height * (0.15 + i * 0.1)); }
-  ev('pointerup', r.top + r.height * 0.05);
-  await new Promise(res => setTimeout(res, 1400));
+  const r = svg.getBoundingClientRect(), x = r.left + r.width * .16;
+  const at = m => r.top + G.y0 - m * G.u;
+  const ev = (t, yy) => svg.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: yy, bubbles: true, pointerId: 1}));
+  const stops = [2, 4, 5, 7, 9, 11, 13, 15].map(at);
+  ev('pointerdown', at(1));
+  for (const s of stops) { await new Promise(res => setTimeout(res, 70)); ev('pointermove', s); }
+  ev('pointerup', stops[stops.length - 1]);
+  await new Promise(res => setTimeout(res, 3200));
 };
+// Drawn again, at the size it now has, whenever its box changes.
+{ let seen = ''; new ResizeObserver(() => { const b = svg.getBoundingClientRect(), key = `${Math.round(b.width)}x${Math.round(b.height)}`; if (key === seen) return; const first = !seen; seen = key; if (!first) draw(); }).observe(svg); }
 Kit.single();
 </script>
 </html>

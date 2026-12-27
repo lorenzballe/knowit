@@ -177,7 +177,7 @@
 
     // ---- labels ----
     const gL = mk('g', {class: 'gl'}, svg);
-    E.soil = txt(gL, X + nw + fs * .7, ny + fs * 1.1, 'Under the soil', {opacity: .9});
+    E.soil = txt(gL, X + nw + fs * .7, ny + fs * 1.1, 'Soil', {opacity: .9});
     E.out = txt(gL, W - 3, py - fs * .95, 'Abroad →', {'text-anchor': 'end', fill: INK});
     const gPh = mk('g', {}, gL); E.phone = gPh;
     const smt = txt(gPh, W - 3, py - fs * 2.35, 'smartphones', {'text-anchor': 'end'});
@@ -195,7 +195,7 @@
     STOPS.forEach((s, i) => {
       const x = tx0 + (tx1 - tx0) * i / 4;
       E.ticks.push(mk('circle', {cx: x, cy: trackY, r: fs * .18, fill: INK, opacity: .45}, gT));
-      if (mode === 2) { const l = txt(gT, x, tickY, s, {'text-anchor': 'middle', opacity: .6}); fitX(l); E.tl.push(l); }
+      if (mode === 2) { const l = txt(gT, x, tickY, s, {'text-anchor': 'middle', opacity: .76}); fitX(l); E.tl.push(l); }
     });
     E.breath = mk('circle', {cy: trackY, fill: 'none', stroke: INK, 'stroke-width': 1.5}, gT);
     E.handle = mk('g', {}, gT);
@@ -230,7 +230,7 @@
     BANDS.forEach((b, i) => {
       cum += b.w; const y = bottomY - total * cum, k = i === 3 ? 1 : .35, e = edge(y, k, i * 1.7);
       E.band[i].setAttribute('d', e + `L${x1},${bottomY + 8}L${x0},${bottomY + 8}Z`); tops.push(y);
-      const below = i ? tops[i - 1] : bottomY, hgt = total * b.w, op = clamp((hgt - fs * 1.35) / (fs * .4), 0, 1);
+      const below = i ? tops[i - 1] : bottomY, hgt = total * b.w, op = clamp((hgt - fs * 1.12) / (fs * .16), 0, 1);
       const l = E.bl[i]; l.setAttribute('y', ((y + below) / 2 + fs * .32).toFixed(1)); l.setAttribute('opacity', op.toFixed(2)); l.style.display = op < .02 ? 'none' : '';
     });
     G.surf = tops[3];
@@ -252,7 +252,7 @@
     E.tfill.setAttribute('x2', Math.max(tx0 + .1, hx));
     E.handle.setAttribute('transform', `translate(${hx.toFixed(1)},0)`);
     E.ticks.forEach((c, i) => { const on = i <= t + .02; c.setAttribute('fill', INK); c.setAttribute('opacity', on ? 1 : .45); });
-    E.tl.forEach((l, i) => { l.setAttribute('fill', INK); l.setAttribute('opacity', i === idx ? 1 : .55); });
+    E.tl.forEach((l, i) => { l.setAttribute('fill', INK); l.setAttribute('opacity', i === idx ? 1 : .76); l.setAttribute('font-weight', i === idx ? 800 : 600); });
     const fr = Kit.calm ? .3 : (ph * .8) % 1;
     E.breath.setAttribute('cx', hx); E.breath.setAttribute('r', (fs * (1 + .9 * fr)).toFixed(1)); E.breath.setAttribute('opacity', touched ? 0 : ((1 - fr) * .8).toFixed(2));
   }

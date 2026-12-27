@@ -35,16 +35,15 @@ import 'package:astuto/debug_flags.dart';
 import 'package:astuto/explore/blocks/core/your_day_block.dart'
     show kStreakOrange;
 import 'package:astuto/l10n/app_localizations.dart';
-import 'package:astuto/l10n/l10n.dart' show SubjectNames;
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/explore_screen.dart';
-import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/purchase_success_screen.dart';
 import 'package:astuto/screens/tune_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
+import 'package:astuto/state/personal_answers.dart';
 import 'package:astuto/sync/invite.dart';
 import 'package:astuto/sync/push.dart';
 import 'package:astuto/theme.dart';
@@ -310,6 +309,13 @@ String _textOf(WidgetTester tester, String key) {
       .widget<Text>(find.descendant(of: at, matching: find.byType(Text)))
       .data!;
 }
+
+/// The question of tomorrow's card as a screen reader hears it: the card is
+/// a picture of itself, or its words.
+String _tomorrowOn(WidgetTester tester) => tester
+    .widget<Semantics>(find.byKey(const ValueKey('first-day-tomorrow-card')))
+    .properties
+    .label!;
 
 /// The confetti as it is painted now.
 ConfettiPainter _confetti(WidgetTester tester) =>
@@ -623,10 +629,46 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('passed over, the shell asks once the celebration has gone '
-        '(the first day finished is the moment)', (tester) async {
+    testWidgets('passed over, nothing more is asked that evening: the sheet '
+        'comes on the next finished day', (tester) async {
       _noWidgets(tester);
       _serverSays();
+      SharedPreferences.setMockInitialValues(_installed());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      expect(_remind, findsOneWidget);
+      await tester.tap(_close);
+      await _settle(tester);
+      expect(_offer, findsOneWidget, reason: 'the evening\'s second question');
+      await _throw(tester);
+      await _wait(tester, seconds: 6);
+      expect(_sheet, findsNothing);
+      expect(find.byKey(const ValueKey('profile-tip')), findsNothing);
+      expect(said.of('push preprompt shown'), isEmpty);
+      expect(_appOf(tester).pushDeferrals, 0, reason: 'nothing said, nor kept');
+      expect(_appOf(tester).shouldAskForPush, isTrue);
+      await tester.pumpWidget(const SizedBox());
+
+      // The day after, read to its end.
+      SharedPreferences.setMockInitialValues({
+        ..._installed(),
+        ..._readYesterday(),
+        'knowit.firstDayCelebratedOn': _day(1),
+      });
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      await _throw(tester);
+      await _wait(tester, seconds: 7);
+      expect(_sheet, findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('passed over, asked once more that evening where the server '
+        'says so', (tester) async {
+      _noWidgets(tester);
+      _serverSays(flags: {'firstDay.askAgain': true});
       SharedPreferences.setMockInitialValues(_installed());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
@@ -897,9 +939,9 @@ void main() {
       expect(n.line(_en), isNull);
     });
 
-    testWidgets('as drawn: the ring with the points in it, the date, the '
-        'headline, the line, the flame and the one, and tomorrow\'s first '
-        'subject as the shelf names it', (tester) async {
+    testWidgets('as drawn: the ring with the points in it, the headline, the '
+        'line, the flame and the one of how many, and the very card tomorrow '
+        'opens on', (tester) async {
       final List<Pill> cards = _graded(3, difficulty: Difficulty.medium);
       final AppState app = await readyApp({
         ..._five(),
@@ -913,6 +955,9 @@ void main() {
           sure: [70, 80, 60],
         ),
       });
+      // The days said for themselves on the first run's last page.
+      PersonalAnswers.current = const PersonalAnswers(goal: 14);
+      addTearDown(PersonalAnswers.reset);
       await tester.pumpWidget(_host(FirstDayScreen(app: app), language: 'it'));
       await _settle(tester, 20);
       expect(find.text('Il tuo primo giorno è fatto'), findsOneWidget);
@@ -921,7 +966,13 @@ void main() {
         'Eri sicuro al 70%, hai indovinato 2 su 3: quasi alla pari.',
       );
       expect(find.byKey(const ValueKey('first-day-flame')), findsOneWidget);
-      expect(find.text('GIORNO DI FILA'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('first-day-streak')),
+          matching: find.textContaining('1 di 14', findRichText: true),
+        ),
+        findsOneWidget,
+      );
       // The points inside the ring, over what they are.
       expect(
         find.descendant(
@@ -934,17 +985,15 @@ void main() {
         _textOf(tester, 'first-day-points-figure'),
         '+${scoreBookOf(app).overall.today}',
       );
-      // Tomorrow's first card's subject, as the shelf deals and names it.
-      final Pill tomorrow = app.tomorrowsDeck.first;
+      // Tomorrow's first card itself, as the shelf will deal it.
       expect(
-        _textOf(tester, 'first-day-tomorrow-name'),
-        _it.subjectOf(tomorrow.topic),
+        _tomorrowOn(tester),
+        endsWith(app.tomorrowsDeck.first.question),
       );
-      expect(find.text('LA PRIMA DI DOMANI'), findsOneWidget);
-      // The date, as the day's: in capitals.
-      expect(_textOf(tester, 'first-day-date'), contains(RegExp('[A-Z]')));
-      // No reminder offered: Today's challenge alone.
+      expect(find.text('DOMANI'), findsOneWidget);
+      // No reminder offered: "See you tomorrow", and Today's challenge.
       expect(_remind, findsNothing);
+      expect(find.text('A domani'), findsOneWidget);
       expect(find.text('La sfida di oggi'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
@@ -1112,8 +1161,7 @@ void main() {
                         Color(0xFF00D451),
                         Color(0xFFF2F1EC),
                       ],
-                      tomorrow: 'Human body',
-                      tomorrowColour: Color(0xFFFF2D5F),
+                      goal: 30,
                     ),
                     // A host that offers the reminder.
                     host: FirstDayHost(
@@ -1143,7 +1191,7 @@ void main() {
           }
           // Asked and set: the time where the button was, whole.
           await tester.tap(_remind);
-          await _settle(tester, 4);
+          await _settle(tester, 8);
           expect(tester.takeException(), isNull, reason: '$why, set');
           expect(
             find.byKey(const ValueKey('first-day-reminded')).hitTestable(),
@@ -1161,6 +1209,118 @@ void main() {
           await tester.pumpWidget(const SizedBox());
         }
       }
+    });
+
+    testWidgets('whole without a scroll on the phones people have, in Italian '
+        'and German: the ring, the words, tomorrow\'s card, two buttons', (
+      tester,
+    ) async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+      });
+      addTearDown(tester.view.reset);
+      for (final Size size in const [
+        Size(375, 667),
+        Size(375, 812),
+        Size(390, 844),
+        Size(430, 932),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        final bool notch = size.height > 700;
+        tester.view.padding = FakeViewPadding(
+          top: notch ? 47 : 20,
+          bottom: notch ? 34 : 0,
+        );
+        for (final String language in ['it', 'de']) {
+          await tester.pumpWidget(
+            _host(
+              FirstDayScreen(app: app, numbers: FirstDayNumbers.sample),
+              language: language,
+            ),
+          );
+          await _settle(tester, 20);
+          final String why = '$language on ${size.width}×${size.height}';
+          expect(tester.takeException(), isNull, reason: why);
+          final ScrollableState scroll = tester.state<ScrollableState>(
+            find
+                .descendant(
+                  of: find.byKey(const ValueKey('first-day-scroll')),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
+          expect(scroll.position.maxScrollExtent, 0, reason: why);
+          final Rect card = tester.getRect(
+            find.byKey(const ValueKey('first-day-tomorrow-card')),
+          );
+          expect(card.height, greaterThan(100), reason: why);
+          expect(
+            card.bottom,
+            lessThan(
+              tester
+                  .getRect(find.byKey(const ValueKey('first-day-done')))
+                  .top,
+            ),
+            reason: why,
+          );
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
+    });
+
+    testWidgets('"Remind me tomorrow" answered: the time stands over the card '
+        'and "See you tomorrow" takes the button\'s place, which ends the '
+        'evening', (tester) async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+      });
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).push(
+                  FirstDayScreen.route(
+                    app,
+                    host: FirstDayHost(
+                      mayRemind: () => true,
+                      remind: () async => '20:30',
+                      challenge: () {},
+                    ),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await _settle(tester, 20);
+      expect(find.text('TOMORROW'), findsOneWidget);
+      expect(find.text(_en.firstDaySeeYou), findsNothing);
+      expect(_challenge, findsOneWidget);
+      final Rect card = tester.getRect(
+        find.byKey(const ValueKey('first-day-tomorrow-card')),
+      );
+      await tester.tap(_remind);
+      await _settle(tester, 8);
+      expect(find.text('TOMORROW'), findsNothing);
+      expect(find.byKey(const ValueKey('first-day-reminded')), findsOneWidget);
+      expect(find.textContaining('8:30 PM'), findsOneWidget);
+      expect(
+        tester.getRect(find.byKey(const ValueKey('first-day-tomorrow-card'))),
+        card,
+        reason: 'nothing on the page moved for it',
+      );
+      await tester.tap(find.byKey(const ValueKey('first-day-done')));
+      await _settle(tester, 12);
+      expect(_celebration, findsNothing);
+      expect(said.of('first day closed').single['left_by'], 'done');
+      await tester.pumpWidget(const SizedBox());
     });
 
     testWidgets('at night black and on paper, the flame in the streak\'s '
@@ -1274,14 +1434,14 @@ void main() {
         );
       }
       // Never over the words: whatever of it is drawn, at any moment of its
-      // flight, is above the date, where they begin; and once it has left
+      // flight, is above the headline, where they begin; and once it has left
       // the ring, never back on it, nor on the points written in it.
       expect(thrown.floor, isNotNull);
       final Offset origin = tester.getTopLeft(
         find.byKey(const ValueKey('first-day-confetti')),
       );
       final double words = tester
-          .getTopLeft(find.byKey(const ValueKey('first-day-date')))
+          .getTopLeft(find.byKey(const ValueKey('first-day-title')))
           .dy;
       final Set<ConfettiPiece> left = {};
       int seen = 0;
@@ -1352,14 +1512,10 @@ void main() {
       final Rect title = tester.getRect(
         find.byKey(const ValueKey('first-day-title')),
       );
-      final Rect date = tester.getRect(
-        find.byKey(const ValueKey('first-day-date')),
-      );
       for (final ConfettiPiece q in first.pieces) {
         // Round the ring, never on it, nor on the words under it.
         expect((q.start - ring.center).distance, greaterThan(ring.width / 2));
         expect(title.inflate(4).contains(q.start), isFalse);
-        expect(date.inflate(4).contains(q.start), isFalse);
       }
       final String points = _textOf(tester, 'first-day-points-figure');
       expect(points, '+38');
@@ -1404,7 +1560,7 @@ void main() {
         'You were 70% sure, and got 4 of 5 right: you know more than you '
         'think.',
       );
-      expect(_textOf(tester, 'first-day-tomorrow-name'), 'Space');
+      expect(find.text('TOMORROW'), findsOneWidget);
       // Its reminder sheet rises, and keeps nothing.
       await tester.tap(_remind);
       await _settle(tester);
@@ -1428,19 +1584,51 @@ void main() {
     final Finder later = find.byKey(const ValueKey('profile-tip-later'));
     final Finder open = find.byKey(const ValueKey('profile-tip-open'));
 
-    /// The reminder's sheet, which comes first on this evening, put by.
-    Future<void> pastReminder(WidgetTester tester) async {
+    /// A reader on their fourth day, the day the tip comes on: three read,
+    /// the city asked for and put by.
+    Map<String, Object> fourth() => {
+      ..._installed(),
+      'knowit.streak': 3,
+      'knowit.bestStreak': 3,
+      'knowit.lastCompletionDate': _day(1),
+      'knowit.completedDates': [_day(3), _day(2), _day(1)],
+    };
+
+    /// What comes before it on such an evening — the card after the fifth
+    /// thrown, the reminder's sheet put by.
+    Future<void> toRest(WidgetTester tester) async {
       await _wait(tester);
+      if (_offer.evaluate().isNotEmpty) {
+        expect(tip, findsNothing, reason: 'not over the card after the fifth');
+        await _throw(tester);
+      }
+      await _wait(tester, seconds: 6);
       if (_sheet.evaluate().isEmpty) return;
       expect(tip, findsNothing, reason: 'never over the reminder sheet');
       await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
       await _wait(tester);
     }
 
-    testWidgets('shown once the first five are read and the evening is at '
-        'rest; never before, never twice', (tester) async {
+    testWidgets('not on the first evening, which has its two questions', (
+      tester,
+    ) async {
       _noWidgets(tester);
       SharedPreferences.setMockInitialValues(_installed());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _readFive(tester);
+      await tester.tap(_close);
+      await _settle(tester);
+      await toRest(tester);
+      expect(tip, findsNothing);
+      expect(_appOf(tester).profileTipShown, isFalse, reason: 'still to come');
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('shown once the fourth day is read and the evening is at '
+        'rest; never before, never twice', (tester) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(fourth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       for (var i = 0; i < kPillsPerDay - 1; i++) {
@@ -1449,15 +1637,7 @@ void main() {
       await _wait(tester);
       expect(tip, findsNothing, reason: 'not during the five');
       await _throw(tester);
-      await _wait(tester);
-      expect(_celebration, findsOneWidget);
-      expect(tip, findsNothing, reason: 'not over the celebration');
-      await tester.tap(_close);
-      await _wait(tester);
-      expect(_offer, findsOneWidget);
-      expect(tip, findsNothing, reason: 'not over the card after the fifth');
-      await _throw(tester);
-      await pastReminder(tester);
+      await toRest(tester);
       expect(tip, findsOneWidget);
       expect(find.text(_en.profileTipTitle), findsOneWidget);
       expect(said.of('profile tip shown'), hasLength(1));
@@ -1482,14 +1662,13 @@ void main() {
     ) async {
       _noWidgets(tester);
       _serverSays();
-      SharedPreferences.setMockInitialValues(_installed());
+      SharedPreferences.setMockInitialValues(fourth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await _readFive(tester);
-      await tester.tap(_close);
       await _settle(tester);
-      await _throw(tester);
-      await _wait(tester, seconds: 5);
+      if (_offer.evaluate().isNotEmpty) await _throw(tester);
+      await _wait(tester, seconds: 6);
       expect(_sheet, findsOneWidget);
       expect(tip, findsNothing, reason: 'not over the reminder sheet');
       await tester.tap(find.byKey(const ValueKey('reminder-not-now')));
@@ -1503,14 +1682,11 @@ void main() {
       tester,
     ) async {
       _noWidgets(tester);
-      SharedPreferences.setMockInitialValues(_installed());
+      SharedPreferences.setMockInitialValues(fourth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await _readFive(tester);
-      await tester.tap(_close);
-      await _settle(tester);
-      await _throw(tester);
-      await pastReminder(tester);
+      await toRest(tester);
       await tester.tap(open);
       for (var i = 0; i < 15; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -1531,8 +1707,7 @@ void main() {
     testWidgets('never on a day not finished, nor once seen', (tester) async {
       _noWidgets(tester);
       SharedPreferences.setMockInitialValues({
-        ..._installed(),
-        ..._readYesterday(),
+        ...fourth(),
         'knowit.profileTipShown': true,
       });
       await tester.pumpWidget(const AstutoApp());
@@ -1553,7 +1728,10 @@ void main() {
           addTearDown(tester.platformDispatcher.clearLocalesTestValue);
         }
         SharedPreferences.setMockInitialValues({
-          ..._installed(),
+          ...fourth(),
+          // Three subjects loved, in the order they were tapped, and no
+          // skill picked.
+          'knowit.loved': ['space', 'food', 'history'],
           'knowit.theme': theme == 'it' ? 'dark' : theme,
         });
         final GlobalKey frame = GlobalKey();
@@ -1562,11 +1740,18 @@ void main() {
         );
         await _settle(tester);
         await _readFive(tester);
-        await tester.tap(_close);
-        await _settle(tester);
-        await _throw(tester);
-        await pastReminder(tester);
+        await toRest(tester);
         expect(tip, findsOneWidget);
+        // Theirs, in their order, and no skill they never picked.
+        final ProfileTip shown = tester.widget<ProfileTip>(
+          find.byType(ProfileTip),
+        );
+        expect(shown.subjects.take(3), ['space', 'food', 'history']);
+        expect(shown.skills, isEmpty);
+        expect(
+          find.byKey(const ValueKey('profile-tip-no-skills')),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         if (Platform.environment['SHOTS'] == '1') {
           // The subjects' marks decode off the frame clock.

@@ -9,12 +9,14 @@
 #stage{display:flex;flex-direction:column;flex:1;min-height:124px;position:relative}
 #pic{display:block;width:100%;height:100%;flex:1;min-height:0}
 #dial{display:flex;align-items:center;gap:3cqw;margin-top:.6cqh}
-#dial span{font:700 max(1.6cqh,12px)/1.2 var(--body);color:var(--muted);white-space:nowrap}
+#dial span{font:700 max(1.6cqh,12px)/1.2 var(--body);color:color-mix(in srgb,var(--k) 82%,transparent);white-space:nowrap}
 #dose{flex:1;min-width:0;accent-color:var(--k);height:max(4cqh,28px);cursor:pointer}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.8cqh,12.5px)/1.3 var(--body);margin:0}
 #why .big{margin:0;font-size:max(3.6cqh,21px);line-height:1.1}
 .say,.keep,#why{overflow-wrap:anywhere}
+/* A small phone at the end: the slider has done its job; the headline goes on one line. */
+@container (max-height:520px){.told #dial{display:none}#why .big{font-size:19px}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Slide · watch">
   <div class="in">
@@ -45,7 +47,7 @@ Kit.onShow.card = () => {
   f = Math.max(f, 12);
   const K = ink();
   const g = {W, H, f, svg, pores: []};
-  const txt = (x, y, s, anchor, w) => { const t = Kit.mk('text', {x, y, 'text-anchor': anchor || 'start', 'dominant-baseline': 'middle', style: `font:${w || 700} ${f * .85}px var(--body);fill:${K}`}, svg); t.textContent = s; return t; };
+  const txt = (x, y, s, anchor, w) => { const t = Kit.mk('text', {x, y, 'text-anchor': anchor || 'start', 'dominant-baseline': 'middle', style: `font:${w || 700} ${Math.max(12, f * .85)}px var(--body);fill:${K}`}, svg); t.textContent = s; return t; };
 
   // Meters: the two quantities that trade off
   const bx = W * .5, bw = W * .5, bh = f * .6;
@@ -66,14 +68,14 @@ Kit.onShow.card = () => {
   d += ` L${W} ${H} L0 ${H}Z`;
   Kit.mk('path', {d, fill: '#f2c4a4', stroke: K, 'stroke-width': Math.max(1.5, f * .1)}, svg);
   const sl = txt(f * .6, (skinY + H) / 2 + f * .1, 'your skin, giving off odours', 'start', 700);
-  sl.setAttribute('style', `font:700 ${f * .8}px var(--body);fill:#3a2216`);
+  sl.setAttribute('style', `font:700 ${Math.max(12, f * .8)}px var(--body);fill:#3a2216`);
   g.skinY = skinY;
 
   // Antenna, magnified
   const th = Math.min((skinY - top) * .16, W * .085);
-  const ay = Math.max(top + (skinY - top) * .42, top + th + f * .9);
+  const ay = Math.max(top + (skinY - top) * .42, top + th * 1.5 + f * .9);
   const x0 = W * .03, x1 = W * .97;
-  txt(x0, ay - th - f * 1.05, 'mosquito antenna, magnified', 'start', 700);
+  txt(x0, ay - th * 1.5 - f * .75, 'mosquito antenna, magnified', 'start', 700);
   const hairs = Kit.mk('g', {stroke: K, 'stroke-width': Math.max(1, f * .08), 'stroke-linecap': 'round'}, svg);
   for (let i = 0; i < 26; i++) {
     const x = x0 + th + (x1 - x0 - 2 * th) * (i + .5) / 26;
@@ -166,6 +168,7 @@ gsap.ticker.add((t, dms) => {
 function finish() {
   if (done) return; done = true;
   Kit.haptic('success');
+  Kit.$('card').classList.add('told');
   Kit.hide('say'); Kit.show('why'); Kit.show('keep');
 }
 

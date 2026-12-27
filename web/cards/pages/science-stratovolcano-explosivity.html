@@ -194,8 +194,8 @@ Kit.onShow.card = () => {
   gasTxt = null; pfill = null;
   if (!S.end) {
     const yb = y1 + f * 1.35, fs = Math.max(12, f * .9);
-    T(lx, yb, fs, 'runny magma', {w: 600, c: 'var(--muted)'});
-    T(rx, yb, fs, 'thick magma', {w: 600, c: 'var(--muted)'});
+    T(lx, yb, fs, 'runny magma', {w: 600, c: 'color-mix(in srgb,var(--k) 82%,transparent)'});
+    T(rx, yb, fs, 'thick magma', {w: 600, c: 'color-mix(in srgb,var(--k) 82%,transparent)'});
     const y3 = yb + f * 1.55;
     gasTxt = T(W * .04, y3, fs, `Gas escaped: ${S.out}`, {a: 'start'});
     const bx = rx - W * .05, bw = rx + hwR - bx, bh = f * .7;

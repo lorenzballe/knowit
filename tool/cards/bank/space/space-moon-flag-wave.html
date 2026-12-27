@@ -65,7 +65,7 @@ function palette(){
   const body = (cs.getPropertyValue('--body') || '').trim() || 'Figtree, sans-serif';
   PAL = {
     ink: mix(K, C, 1), body,
-    vac: {top: mix(K, C, .42), deep: mix(K, C, .26), pit: mix(K, C, .3), dust: mix(K, C, .7)},
+    vac: {top: mix(K, C, .42), deep: mix([10, 20, 70], C, .34), pit: mix(K, C, .3), dust: mix(K, C, .7)},
     air: {top: '#a8845a', deep: '#7f6142', pit: '#94734d', dust: '#cfb083'}
   };
 }

@@ -119,7 +119,8 @@ void main() {
     // the answer about usage data, and only from the stores.
     final String en = kFirstStepsPolicy['en']!;
     for (final String promise in const [
-      'counts five steps',
+      'counts a few steps',
+      'which page, never your answer',
       'the name of the step and the date, and nothing else',
       'not your account, not an identifier of the phone',
       'not your IP address',
@@ -131,7 +132,8 @@ void main() {
     }
     final String it = kFirstStepsPolicy['it']!;
     for (final String promise in const [
-      'conta cinque passi',
+      'conta alcuni passi',
+      'quale pagina, mai la tua risposta',
       'il nome del passo e la data, e nient’altro',
       'né il tuo account, né un identificativo del telefono',
       'né il tuo indirizzo IP',

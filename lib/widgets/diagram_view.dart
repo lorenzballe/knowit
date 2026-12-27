@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../models/diagram.dart';
 import '../theme.dart';
+import 'small_print.dart';
 
 /// A card's diagram, drawn live in the card's ink and animated once, the way
 /// someone explaining it would draw it: the frame, then the thing, then the
@@ -69,7 +70,7 @@ class DiagramView extends StatefulWidget {
   }
 
   static TextStyle _captionStyle(Color ink) =>
-      AppText.body(size: 12, height: 1.4, color: ink.withValues(alpha: 0.62));
+      AppText.body(size: 12, height: 1.4, color: quietInk(ink, 0.62));
 }
 
 class _DiagramViewState extends State<DiagramView>
@@ -2103,11 +2104,7 @@ Future<ui.Image> renderDiagramStill(
     words = TextPainter(
       text: TextSpan(
         text: d.caption,
-        style: AppText.body(
-          size: 12,
-          height: 1.4,
-          color: ink.withValues(alpha: 0.62),
-        ),
+        style: AppText.body(size: 12, height: 1.4, color: quietInk(ink, 0.62)),
       ),
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: width);

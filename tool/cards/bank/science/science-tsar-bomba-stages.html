@@ -72,15 +72,15 @@ function draw() {
   const sg = m('g', {class: 'part'});
   const layers = [[R, '#e8741c'], [R * .8, '#f39a3a'], [R * .6, '#f8c46a']].map(([r, c]) => m('circle', {cx: sx, cy, r, fill: c, stroke: '#1c1f27', 'stroke-width': 1.5}, sg));
   const core = m('circle', {cx: sx, cy, r: coreR, fill: '#8a94a6', stroke: '#1c1f27', 'stroke-width': 1.5}, sg);
-  const pu = m('text', {x: sx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': Math.max(12, coreR * .9)}, sg);
-  pu.textContent = 'Pu';
   const glow = m('circle', {cx: sx, cy, r: coreR, fill: '#fff3c4', opacity: 0, 'pointer-events': 'none'});
+  const pu = m('text', {class: 'part', x: sx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': Math.max(12, coreR * .9), 'pointer-events': 'none'});
+  pu.textContent = 'Pu';
   // cylinder
   const cg = m('g', {class: 'part'});
   const cyl = m('rect', {x: cx1, y: cy - chy / 2, width: cx2 - cx1, height: chy, rx: crx, fill: '#2f7fd0', stroke: '#1c1f27', 'stroke-width': 1.5}, cg);
-  const ht = m('text', {x: (cx1 + cx2) / 2, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': Math.max(12, chy * .38)}, cg);
-  ht.textContent = 'H';
   const cglow = m('rect', {x: cx1, y: cy - chy / 2, width: cx2 - cx1, height: chy, rx: crx, fill: '#dff3ff', opacity: 0, 'pointer-events': 'none'});
+  const ht = m('text', {class: 'part', x: (cx1 + cx2) / 2, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#fff', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': Math.max(12, chy * .38), 'pointer-events': 'none'});
+  ht.textContent = 'H';
   // selection rings
   const sel = [
     m('circle', {cx: sx, cy, r: R + 5, fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-dasharray': '7 5', opacity: pick === 0 ? 1 : 0, 'pointer-events': 'none'}),
@@ -94,7 +94,7 @@ function draw() {
   lb.textContent = 'Cylinder: hydrogen';
   sg.addEventListener('click', () => choose(0));
   cg.addEventListener('click', () => choose(1));
-  G = {layers, core, glow, rays, ln, cglow, cyl, ht, flash, lt, lb, sel, R, coreR};
+  G = {layers, core, pu, glow, rays, ln, cglow, cyl, ht, flash, lt, lb, sel, R, coreR};
   if (done) endState();
 }
 
@@ -104,7 +104,7 @@ function endState() {
   G.glow.setAttribute('r', G.R * 1.1); G.glow.setAttribute('opacity', .9);
   G.rays.setAttribute('opacity', 1); G.ln.forEach(l => l.setAttribute('stroke-dashoffset', 0));
   G.cglow.setAttribute('opacity', .92);
-  G.ht.setAttribute('fill', '#1b5c9e');
+  G.pu.setAttribute('fill', '#1c1f27'); G.ht.setAttribute('fill', '#1b5c9e');
   G.lt.textContent = '1 · Fission: plutonium nuclei split';
   G.lb.textContent = '2 · Fusion: hydrogen nuclei join';
 }
@@ -124,6 +124,7 @@ function detonate() {
     .to(G.layers, {attr: {r: G.coreR * 1.05}, duration: .55, ease: 'power3.in'})
     .set(G.layers, {opacity: 0})
     .to(G.core, {attr: {fill: '#fff8e0'}, duration: .1})
+    .to(G.pu, {attr: {fill: '#1c1f27'}, duration: .1}, '<')
     .to(G.glow, {attr: {r: G.R * 1.1}, opacity: .9, duration: .4, ease: 'power2.out'})
     .call(() => { G.lt.textContent = '1 · Fission: plutonium nuclei split'; Kit.haptic('light'); })
     .set(G.rays, {opacity: 1}, '+=.35')

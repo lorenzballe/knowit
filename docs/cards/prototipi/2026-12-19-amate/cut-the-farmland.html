@@ -1,0 +1,195 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cut the farmland</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* New format · Cut: one stroke of the finger slices a territory into the share the reader believes. */
+.nav{display:none}
+.card .label{font-size:max(1.6cqh,12px)}.card .tag{font-size:max(1.3cqh,12px)}
+.card .src{font-size:max(1.42cqh,12px)}.card .say{font-size:max(2.1cqh,13px)}
+.card .keep{font-size:max(2.05cqh,13.5px)}.card .keep b{font-size:max(1.35cqh,12px)}
+.card .q{font-size:max(3.4cqh,19.5px)}
+.card .in{gap:max(1.8cqh,10px)}
+#farmSvg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.ghost{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 7px rgba(255,255,255,.4),0 4px 10px rgba(0,0,0,.25);pointer-events:none;opacity:0}
+.do{display:flex;align-items:center;gap:3cqw;min-height:44px}
+.do .hint{flex:1;font:700 max(2.15cqh,14px)/1.25 var(--body)}
+.show{flex:none;min-height:44px;min-width:44px;padding:0 4.6cqw;border:0;border-radius:99px;font:800 max(1.8cqh,13px)/1 var(--body);background:transparent;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 55%,transparent);cursor:pointer}
+.show:active{transform:scale(.96)}
+</style>
+<div class="app">
+  <div class="top"><h1>Cut the farmland</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="farm" style="--c:#FF7A1A;--k:#10100c;--edge:#a3470a" data-kind="Cut">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V8 M12 8c-3 0-5-2-5-5 3 0 5 2 5 5z M12 13c-3 0-5-2-5-5 M12 13c3 0 5-2 5-5 M12 8c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg><span class="t">Food</span><span class="tag">CUT</span></div>
+        <h2 class="q" id="farmQ">This is all the farmland on Earth. Cut off the share that feeds animals.</h2>
+        <div class="stagebox"><svg class="full" id="farmSvg" aria-label="All the world's farmland as one big field seen from above. Slice it with one stroke: left of the cut feeds animals."></svg><div class="ghost" id="farmGhost"></div></div>
+        <div class="do" id="farmDo"><span class="hint">Slice it with one stroke, top to bottom.</span><button class="show" id="farmShow">Show me</button></div>
+        <p class="say gone" id="farmS"></p>
+        <div class="keep gone" id="farmK"><b>WHAT TO KEEP</b>Most farmland feeds animals. Most of what we eat grows on the rest.</div>
+        <div class="foot"><span class="src">Source · Our World in Data (H. Ritchie, M. Roser), "Half of the world's habitable land is used for agriculture"</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, mk = Kit.mk, INK = '#10100c', WHITE = '#ffffff', ORANGE = '#FF7A1A';
+  const REAL = .80, CAL = .17;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PAL = ['#2f9e4f', '#6cc04a', '#f2c94c', '#1f7a3a', '#a9d65b', '#e6b23a', '#8b5a2b'];
+  let state = 'ask', mine = null, cutLine = null, G = null, ghostTl = null, played = false;
+
+  // The field's plots, made once in the field's own 0..1 square, so every redraw is the same field.
+  const plots = (() => { const out = []; let x = 0; const cols = [.16, .23, .14, .21, .26]; cols.forEach((w, ci) => { let y = 0; const n = 3 + (ci % 3); for (let k = 0; k < n; k++) { const h = k === n - 1 ? 1 - y : (1 / n) * (.7 + Kit.rnd() * .6); out.push({x, y, w, h, c: PAL[Math.floor(Kit.rnd() * PAL.length)], rows: Kit.rnd() < .5}); y += h; } x += w; }); return out; })();
+
+  function geo() {
+    const {W, H} = Kit.fitSvg($('farmSvg'));
+    const f = Math.max(12, Math.min(15, W * .042));
+    const fy = state === 'ask' ? f * 2.4 : 0, fh = state === 'ask' ? H - fy : Math.max(H * .6, H - f * 5.8);
+    return {W, H, f, fx: 0, fy, fw: W, fh};
+  }
+  function text(g, x, y, s, size, fill, o = {}) {
+    const t = mk('text', {x, y, fill, 'font-size': size, 'font-family': o.family || 'Figtree', 'font-weight': o.weight || 800, 'text-anchor': o.anchor || 'middle', 'letter-spacing': o.ls || 0}, g);
+    t.textContent = s; return t;
+  }
+  function field(g) {
+    const {fx, fy, fw, fh} = G, gap = Math.max(3, fw * .012), r = Math.min(fw, fh) * .06;
+    mk('rect', {x: fx, y: fy, width: fw, height: fh, rx: r, fill: INK}, g);
+    for (const p of plots) {
+      const x = fx + gap + p.x * (fw - gap), y = fy + gap + p.y * (fh - gap), w = p.w * (fw - gap) - gap, h = p.h * (fh - gap) - gap;
+      mk('rect', {x, y, width: w, height: h, rx: Math.min(w, h) * .08, fill: p.c}, g);
+      if (p.rows) for (let k = 1; k < 5; k++) mk('line', {x1: x + w * .12, x2: x + w * .88, y1: y + h * k / 5, y2: y + h * k / 5, stroke: INK, 'stroke-opacity': .16, 'stroke-width': Math.max(1.5, gap * .6), 'stroke-linecap': 'round'}, g);
+    }
+  }
+  // Clip a polygon by a line: the half on the side where s(x, y) >= 0.
+  function clip(poly, s) {
+    const out = [];
+    for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length], sa = s(a), sb = s(b); if (sa >= 0) out.push(a); if ((sa >= 0) !== (sb >= 0)) { const t = sa / (sa - sb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }
+    return out;
+  }
+  const area = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+
+  function draw() {
+    const svg = $('farmSvg'); svg.innerHTML = ''; G = geo();
+    const {W, H, f, fx, fy, fw, fh} = G;
+    if (state === 'ask') {
+      // which side is which
+      text(svg, 0, f * 1.25, '◀ ANIMALS', f, INK, {anchor: 'start', ls: f * .1});
+      text(svg, W, f * 1.25, 'PEOPLE ▶', f, INK, {anchor: 'end', ls: f * .1});
+      const g = mk('g', {id: 'farmField'}, svg); field(g);
+      mk('path', {id: 'farmKnife', d: '', fill: 'none', stroke: WHITE, 'stroke-width': Math.max(4, W * .014), 'stroke-linecap': 'round'}, svg);
+      mk('path', {id: 'farmGhostLine', d: '', fill: 'none', stroke: WHITE, 'stroke-opacity': .8, 'stroke-width': 3, 'stroke-dasharray': '2 8', 'stroke-linecap': 'round'}, svg);
+      return;
+    }
+    // The answer: the real share darkens in from the left, past or short of the reader's cut.
+    const defs = mk('defs', {}, svg), cp = mk('clipPath', {id: 'farmReal'}, defs);
+    const rr = mk('rect', {x: fx, y: fy, width: fw * REAL, height: fh}, cp);
+    field(svg);
+    const dark = mk('rect', {x: fx, y: fy, width: fw, height: fh, rx: Math.min(fw, fh) * .06, fill: INK, 'fill-opacity': .55, 'clip-path': 'url(#farmReal)'}, svg);
+    mk('line', {id: 'farmRealCut', x1: fx + fw * REAL, x2: fx + fw * REAL, y1: fy - 2, y2: fy + fh + 2, stroke: INK, 'stroke-width': Math.max(4, W * .014)}, svg);
+    if (cutLine) {
+      const [a, b] = cutLine.map(([u, v]) => [fx + u * fw, fy + v * fh]);
+      mk('line', {x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: WHITE, 'stroke-width': Math.max(3, W * .01), 'stroke-dasharray': '7 6', 'stroke-linecap': 'round'}, svg);
+    }
+    // the real share, named on a solid tag low in the field, clear of any cut line
+    const big = Math.max(f * 1.9, Math.min(fw * .14, fh * .2)), th = big * 1.2, tx = fx + f * .6, tyy = fy + fh - f * .6 - th, tw = big * 2.2 + f * 6.2;
+    mk('rect', {id: 'farmTag', x: tx, y: tyy, width: tw, height: th, rx: th * .22, fill: INK}, svg);
+    const num = text(svg, tx + f * .6, tyy + th / 2 + big * .34, '80%', big, WHITE, {anchor: 'start', family: 'Fraunces', weight: 900});
+    const nx = tx + f * 1.3 + num.getComputedTextLength();
+    const lab = text(svg, nx, 0, '', f, WHITE, {anchor: 'start', ls: f * .1});
+    ['FEEDS', 'ANIMALS'].forEach((w, i) => { const t = mk('tspan', {x: nx, y: tyy + th / 2 + f * (i ? 1.0 : -.15)}, lab); t.textContent = w; });
+    $('farmTag').setAttribute('width', nx - tx + lab.getComputedTextLength() / 2 + f * 1.4);
+    if (mine != null) {
+      const lab = `YOUR CUT · ${Math.round(mine * 100)}%`, ty = fy + f * 1.5, tw = lab.length * f * .62 + f;
+      mk('rect', {x: f * .6, y: ty - f * 1.05, width: tw, height: f * 1.5, rx: f * .75, fill: WHITE}, svg);
+      text(svg, f * .6 + tw / 2, ty, lab, f, INK, {ls: f * .06});
+    }
+    // and what that land gives back: a share of the world's calories
+    const by = fy + fh + f * 2.2, bh = Math.max(f * 2.2, Math.min(f * 3.4, H - by - 2));
+    text(svg, 0, by - f * .55, "WHAT IT GIVES: THE WORLD'S CALORIES", f, INK, {anchor: 'start', ls: f * .08});
+    mk('rect', {x: 0, y: by, width: W, height: bh, rx: bh * .3, fill: '#f2c94c'}, svg);
+    const cal = mk('rect', {x: 0, y: by, width: W * CAL, height: bh, rx: bh * .3, fill: INK}, svg);
+    text(svg, W * CAL + f * .6, by + bh / 2 + f * .36, '17% from meat, dairy and fish', f, INK, {anchor: 'start'});
+    if (!played && !calm()) {
+      played = true;
+      gsap.from(rr, {attr: {width: 0}, duration: 1.1, ease: 'power2.inOut'});
+      gsap.from('#farmRealCut', {attr: {x1: fx, x2: fx}, duration: 1.1, ease: 'power2.inOut'});
+      gsap.from(cal, {attr: {width: 0}, duration: .8, delay: 1.1, ease: 'power2.out'});
+    }
+  }
+
+  // The cut: the line through where the finger came in and where it left, carried across the whole field.
+  function cutWith(a, b) {
+    const {fx, fy, fw, fh} = G;
+    let dx = b[0] - a[0], dy = b[1] - a[1];
+    if (Math.hypot(dx, dy) < 12 || Math.abs(dy) < Math.abs(dx) * .35) { const mx = (a[0] + b[0]) / 2; a = [mx, fy]; b = [mx, fy + fh]; dx = 0; dy = fh; }
+    const rect = [[fx, fy], [fx + fw, fy], [fx + fw, fy + fh], [fx, fy + fh]];
+    const side = p => (p[0] - a[0]) * dy - (p[1] - a[1]) * dx;
+    const left = side([fx, fy + fh / 2]) >= 0 ? 1 : -1;
+    let piece = clip(rect, p => left * side(p));
+    let share = piece.length > 2 ? area(piece) / (fw * fh) : 0;
+    if (share < .02 || share > .98) { const mx = Math.max(fx + fw * .05, Math.min(fx + fw * .95, (a[0] + b[0]) / 2)); a = [mx, fy]; b = [mx, fy + fh]; share = (mx - fx) / fw; piece = [[fx, fy], [mx, fy], [mx, fy + fh], [fx, fy + fh]]; }
+    // where the line meets the top and bottom of the field, kept in the field's own units
+    const atY = y => dy ? a[0] + (y - a[1]) * dx / dy : a[0];
+    cutLine = [[(atY(fy) - fx) / fw, 0], [(atY(fy + fh) - fx) / fw, 1]];
+    return {share, piece, rest: clip(rect, p => -left * side(p))};
+  }
+  function slice(a, b) {
+    if (state !== 'ask') return;
+    state = 'cutting'; stopGhost();
+    const {share, piece, rest} = cutWith(a, b); mine = share;
+    // the two halves come apart along the cut
+    const svg = $('farmSvg'), defs = mk('defs', {}, svg), field0 = $('farmField');
+    const pts = p => p.map(q => q.join(',')).join(' ');
+    [['farmA', piece, -1], ['farmB', rest, 1]].forEach(([id, p, dir]) => {
+      const cp = mk('clipPath', {id: id + 'c'}, defs); mk('polygon', {points: pts(p)}, cp);
+      const g = mk('g', {id, 'clip-path': `url(#${id}c)`}, svg); g.appendChild(field0.cloneNode(true));
+      if (!calm()) gsap.to(g, {x: dir * G.W * .03, duration: .35, ease: 'power2.out'});
+    });
+    field0.remove(); $('farmKnife').setAttribute('d', '');
+    setTimeout(() => finish(), calm() ? 0 : 750);
+  }
+
+  function finish() {
+    state = 'end'; Kit.answer({choice: mine == null ? 'shown' : Math.round(mine * 100) + '%', correct: mine == null ? null : Math.abs(mine - REAL) < .1});
+    Kit.hide('farmDo');
+    $('farmQ').textContent = 'Animals get 80% of the farmland.';
+    $('farmS').innerHTML = (mine == null ? '' : `You cut <b>${Math.round(mine * 100)}%</b>. `) + 'Pasture plus crops grown for feed take four fields in five. Meat, dairy and farmed fish give back <b>17% of our calories.</b>';
+    Kit.show('farmS'); Kit.show('farmK');
+    requestAnimationFrame(draw);
+  }
+
+  const svg = $('farmSvg'); let track = null;
+  const at = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  svg.addEventListener('pointerdown', e => { if (state !== 'ask') return; e.preventDefault(); svg.setPointerCapture(e.pointerId); stopGhost(); track = [at(e)]; });
+  svg.addEventListener('pointermove', e => { if (!track) return; e.preventDefault(); track.push(at(e)); const a = track[0], b = track[track.length - 1]; $('farmKnife').setAttribute('d', `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`); });
+  const up = () => { if (!track) return; const t = track; track = null; const a = t[0], b = t[t.length - 1]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 24) { $('farmKnife').setAttribute('d', ''); return; } slice(a, b); };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', () => { track = null; $('farmKnife').setAttribute('d', ''); });
+  svg.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+
+  // A ghost knife: a finger slicing down once, slightly slanted, without cutting.
+  function ghost() {
+    if (state !== 'ask' || calm()) return;
+    const g = $('farmGhost'), {fx, fy, fw, fh} = G, a = [fx + fw * .44, fy + fh * .12], b = [fx + fw * .52, fy + fh * .88], o = {t: 0};
+    ghostTl = gsap.timeline({delay: .6, repeat: 1, repeatDelay: .8});
+    ghostTl.set(g, {x: a[0], y: a[1]}).set(o, {t: 0}).to(g, {opacity: 1, duration: .2})
+      .to(o, {t: 1, duration: .7, ease: 'power1.inOut', onUpdate: () => { const x = a[0] + (b[0] - a[0]) * o.t, y = a[1] + (b[1] - a[1]) * o.t; gsap.set(g, {x, y}); const l = $('farmGhostLine'); l && l.setAttribute('d', `M${a[0]} ${a[1]}L${x} ${y}`); }})
+      .to(g, {opacity: 0, duration: .2}).to('#farmGhostLine', {opacity: 0, duration: .3}, '<').set('#farmGhostLine', {opacity: 1, attr: {d: ''}});
+  }
+  function stopGhost() { if (ghostTl) { ghostTl.kill(); ghostTl = null; } gsap.set('#farmGhost', {opacity: 0}); const l = $('farmGhostLine'); l && l.setAttribute('d', ''); }
+
+  $('farmShow').onclick = () => { if (state !== 'ask') return; stopGhost(); state = 'cutting'; mine = null; cutLine = null; finish(); };
+
+  let entered = false;
+  Kit.onShow.farm = () => { if (state !== 'cutting') draw(); if (!entered) { entered = true; ghost(); } };
+  Kit.play.farm = async () => { const {fx, fy, fw, fh} = G; slice([fx + fw * .38, fy + fh * .05], [fx + fw * .5, fy + fh * .95]); await new Promise(r => setTimeout(r, 1900)); };
+})();
+Kit.deck();
+</script>

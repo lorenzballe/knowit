@@ -7,10 +7,10 @@
 <style>
 #stage{position:relative;flex:1;min-height:0}
 #pic{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
-#why{position:absolute;top:1.2cqh;left:3cqw;right:3cqw;display:flex;flex-direction:column;gap:.8cqh;padding:1.4cqh 3.5cqw;border-radius:1.6cqh;background:rgba(255,249,240,.92);color:#2a201a;box-shadow:0 .4cqh 1.6cqh rgba(40,25,15,.18)}
+#why{display:flex;flex-direction:column;gap:.8cqh}
 #why p{margin:0;overflow-wrap:break-word}
-#why .wbig{font:800 max(2.5cqh,15px)/1.15 var(--display)}
-#why .wbody{font:500 max(1.8cqh,12.5px)/1.3 var(--body)}
+#why .wbig{font:800 max(2.6cqh,17px)/1.15 var(--display)}
+#why .wbody{font:500 max(1.85cqh,13px)/1.35 var(--body)}
 .say,.keep{overflow-wrap:break-word}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Tap · watch it fall">
@@ -19,10 +19,10 @@
     <h2 class="q">Why is the collapse of the eruptive column the most dangerous moment?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic" aria-label="A volcano with an eruptive column; tap to load it"></svg>
-      <div id="why" class="gone">
-        <p class="wbig">The fall unleashes pyroclastic flows</p>
-        <p class="wbody">Once the column turns dark and heavy, it collapses. That sets off pyroclastic flows: rivers of incandescent gas and volcanic material that race down the slopes and destroy what they reach.</p>
-      </div>
+    </div>
+    <div id="why" class="gone">
+      <p class="wbig">The fall unleashes the flows.</p>
+      <p class="wbody">Once the column turns dark and heavy, it collapses. That sets off pyroclastic flows: rivers of incandescent gas and volcanic material that race down the slopes and destroy what they reach.</p>
     </div>
     <p class="say" id="say">Tap the column to load it with heavy ash and rock.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>When the column falls, the deadliest part starts: flows racing downhill.</div>
@@ -47,7 +47,8 @@ function draw(){
   const svg = Kit.$('pic');
   const {W, H, f} = Kit.fitSvg(svg);
   svg.innerHTML = '';
-  Object.assign(G, {W, H, f, cx: W*.5, cy: H*.56, cw: W*.065, gy: H*.86, fs: Math.max(12, Math.min(f*.85, W*.046))});
+  // the column down, the mountain takes the sky it leaves
+  Object.assign(G, {W, H, f, cx: W*.5, cy: H*(done ? .34 : .56), cw: W*.065, gy: H*.86, fs: Math.max(12, Math.min(f*.85, W*.046))});
   const {cx, cy, cw, gy, fs} = G;
   const defs = Kit.mk('defs', {}, svg);
   const fl = Kit.mk('filter', {id:'glow', x:'-50%', y:'-50%', width:'200%', height:'200%'}, defs);
@@ -82,13 +83,14 @@ function draw(){
   const t1 = Kit.mk('text', {x:W*.045, y:H*.24, fill:'#10100c', 'fill-opacity':.75, 'font-size':fs, 'font-weight':600, 'font-family':'var(--body)'}, G.st);
   t1.textContent = 'Column';
   G.st2 = Kit.mk('text', {x:W*.045, y:H*.24 + fs*1.45, fill:'#10100c', 'font-size':fs*1.05, 'font-weight':800, 'font-family':'var(--body)'}, G.st);
-  G.st3 = Kit.mk('text', {x:W*.045, y:H*.24 + fs*2.9, fill:'#10100c', 'fill-opacity':.75, 'font-size':fs, 'font-weight':600, 'font-family':'var(--mono)'}, G.st);
+  // how much of the load is on: one small bar a tap
+  G.st3 = Array.from({length:N}, (_, i) => Kit.mk('rect', {x:W*.045 + i*fs*.72, y:H*.24 + fs*2.05, width:fs*.5, height:fs*.95, rx:fs*.14, fill:'#10100c'}, G.st));
   if (done) final(); else { buildCol(-1); status(); }
 }
 
 function status(){
   G.st2.textContent = WORDS[n];
-  G.st3.textContent = '▮'.repeat(n) + '▯'.repeat(N-n);
+  G.st3.forEach((b, i) => b.setAttribute('fill-opacity', i < n ? 1 : .22));
 }
 
 function buildCol(prevK){

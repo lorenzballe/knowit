@@ -19,6 +19,8 @@ Wow: find all four dreams and amber pencil lines draw themselves from each dream
 .hint{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(6px)}}
 .kit-calm .hint{animation:none}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="human_body" data-kind="Scrub the night · the dream switch">
   <div class="in">
@@ -102,17 +104,19 @@ gsap.registerPlugin(DrawSVGPlugin);
     Object.assign(G, {xs, gx0, gx1, RY, bandsTop});
 
     // ---- the brain box ----
-    const bTop = Math.max(readH, cy + ry * .6) + 6, bBot = chartTop - 6;
-    const bx0 = W * .04, bx1 = W * .96;
-    const s = Math.max(.4, Math.min((bx1 - bx0) / 90, (bBot - bTop) / 71)); G.s = s;
-    const ox = (bx0 + bx1) / 2 - 52.5 * s, oy = (bTop + bBot) / 2 - 39.5 * s;
+    // once answered, a short stage sets the brain beside the words instead of under them, with room for its name
+    const nameW = hs * 4.9, beside = done && chartTop - readH < 46;
+    const bTop = beside ? 3 : Math.max(readH, cy + ry * .6) + 6, bBot = chartTop - 6;
+    const bx0 = beside ? ms * 12 + 10 : W * .04, bx1 = W * .96;
+    const s = Math.max(.4, Math.min(beside ? (W - 8 - nameW - bx0) / 88 : (bx1 - bx0) / 90, (bBot - bTop) / 71)); G.s = s;
+    const ox = beside ? bx0 - 5 * s : (bx0 + bx1) / 2 - 52.5 * s, oy = (bTop + bBot) / 2 - 39.5 * s;
     const X = x => ox + x * s, Y = y => oy + y * s, mp = d => pairs(d, X, Y);
 
     // ---- the night ----
     const hy = mk('g', {}, svg);
     for (const k of ['rem', 'light', 'deep']) {
       mk('line', {x1: gx0, x2: gx1, y1: RY[k], y2: RY[k], stroke: INK, 'stroke-width': .8, 'stroke-dasharray': '2 4', opacity: .35, class: 'draw'}, hy);
-      tx(hy, 0, RY[k] + ms * .35, k === 'rem' ? 'REM' : k, {style: `font:600 ${ms}px var(--mono)`, opacity: .8});
+      tx(hy, 0, RY[k] + ms * .35, k === 'rem' ? 'REM' : k, {style: `font:600 ${ms}px var(--mono)`, opacity: 1});
     }
     E.icons = [];
     E.bands = DREAMS.map(([a, b]) => {
@@ -125,8 +129,8 @@ gsap.registerPlugin(DrawSVGPlugin);
     SEG.forEach((sg, i) => { d += ` L${xs(sg[1])},${RY[sg[2]]}`; if (SEG[i + 1]) d += ` L${xs(sg[1])},${RY[SEG[i + 1][2]]}`; });
     mk('path', {d: d + ` L${xs(1)},${bandsBot} L${xs(0)},${bandsBot} Z`, fill: '#ffffff', opacity: .18, filter: 'url(#wc)', class: 'wash'}, hy);
     E.hyp = mk('path', {d, fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}, hy);
-    tx(hy, gx0, H - 3, 'fall asleep', {style: `font:600 ${ms}px var(--mono)`, opacity: .7});
-    tx(hy, gx1, H - 3, 'wake up', {'text-anchor': 'end', style: `font:600 ${ms}px var(--mono)`, opacity: .7});
+    tx(hy, gx0, H - 3, 'fall asleep', {style: `font:600 ${ms}px var(--mono)`, opacity: 1});
+    tx(hy, gx1, H - 3, 'wake up', {'text-anchor': 'end', style: `font:600 ${ms}px var(--mono)`, opacity: 1});
 
     // ---- the brain, from the side, front to the left ----
     const br = mk('g', {}, svg);
@@ -162,8 +166,10 @@ gsap.registerPlugin(DrawSVGPlugin);
     }
     E.lb = mk('g', {opacity: 0}, svg);
     if (seen.size || done) E.lb.dataset.on = 1;
-    E.lead = mk('path', {d: `M${X(71)},${Y(27.5)} Q${X(77)},${Y(26.5)} ${X(78.6)},${Y(33.6)}`, fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-linecap': 'round'}, E.lb);
-    tx(E.lb, X(70), Y(27.5) + hs * .3, 'dream switch', {'text-anchor': 'end', style: `font:700 ${hs}px var(--hand)`, stroke: PAPER, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round'});
+    // its name lies in the brain where it fits whole; on a small brain, beside the spot
+    const inside = nameW < 62 * s;
+    E.lead = mk('path', {d: inside ? `M${X(71)},${Y(27.5)} Q${X(77)},${Y(26.5)} ${X(78.6)},${Y(33.6)}` : 'M0,0', fill: 'none', stroke: INK, 'stroke-width': inside ? 1.4 : 0, 'stroke-linecap': 'round'}, E.lb);
+    tx(E.lb, inside ? X(70) : NX + 13 * s + 4, inside ? Y(27.5) + hs * .3 : NY - 4 * s, 'dream switch', {'text-anchor': inside ? 'end' : 'start', style: `font:700 ${hs}px var(--hand)`, stroke: PAPER, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round'});
 
     // ---- the thought bubble, top right ----
     E.cl = mk('g', {opacity: 0}, svg);
@@ -288,7 +294,7 @@ gsap.registerPlugin(DrawSVGPlugin);
   function reveal() {
     if (done) return;
     done = true; Kit.haptic('success');
-    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     Kit.$('card').classList.add('answered');
     // the stage may resize now; let the next layout settle, then draw the links
     requestAnimationFrame(() => requestAnimationFrame(() => {

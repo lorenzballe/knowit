@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: you can doubt everything, except that you are the one doubting.
+     The gesture is the answer: to erase is to doubt. The reader rubs out the night, the fire, the paper, the man himself, and the more is
+     rubbed out the bolder a letter grows underneath: I. It is the one thing that will not go, and the first word of the sentence.
+     The room is Descartes' own example: sitting by a fire, in a winter gown, a paper in his hands, as he had often dreamt he was
+     (Meditations I, 1641). The figures and the sum are his too: awake or asleep, two and three make five; and he doubted even that.
+     "I think, therefore I am": Discourse on the Method, part IV, 1637. The objection in Go deeper: Lichtenberg, then Russell, 1945. -->
+<title>What is left?</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .q{font-size:max(3.4cqh,18.7px)}
+.kit-app .card .say{font-size:max(2.45cqh,13.5px);line-height:1.38;text-wrap:pretty}
+.say i,.say u{font-style:normal;text-decoration:none}.say u{display:none}
+.kit-app .card .keep{background:#17246F;text-wrap:balance}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em;color:#FFC53A;opacity:1}
+.card .react{gap:6px}
+html.kit-app .card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap;background:#2842C0;color:#fff}
+html.kit-app .card .react .rb.on{background:#fff;color:#2338A8}
+
+.stagebox{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stagebox[data-drag=off]{touch-action:auto;cursor:auto}
+#left{overflow:visible}
+#room{border-radius:max(2.8cqh,16px)}
+#bits{pointer-events:none}
+#rubber{position:absolute;left:0;top:0;width:84px;height:64px;overflow:visible;pointer-events:none;transform-origin:0 0;will-change:transform}
+#words{position:absolute;margin:0;font:900 40px/1.04 var(--display);font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 0;letter-spacing:-.018em;white-space:nowrap}
+#words span{display:block}
+#words span:last-child{line-height:.76;padding-top:.14em}
+#by{position:absolute;margin:0;font:700 max(2.2cqh,13px)/1.2 var(--body);white-space:nowrap}
+.hint{display:flex;align-items:center;gap:10px;font:800 max(2.6cqh,15px)/1.18 var(--body);margin:0}
+
+/* On a blue this light, faded words are too faint to read. The kit's own number wins where it is stronger; an older kit has none. */
+html.kit-app body #card .label .t,html.kit-app body #card .foot .kit-from,html.kit-app body #card .foot .kit-why-door{opacity:max(.92,var(--small,0))}html.kit-app body #card .foot .kit-go{opacity:1}
+/* The foot belongs to the answer: until then its row, beside the save and share, is the instruction's. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .hint{min-height:37px;margin:0 calc(var(--kit-corner-w) + 4px) -6px 0}
+@media (max-height:500px){
+  .say i{display:none}.say u{display:inline}
+  .kit-app .card .keep{padding:9px 14px;line-height:1.35}
+  .kit-app .card .keep b{display:inline;margin:0 .7em 0 0;white-space:nowrap}
+}
+</style>
+<article class="card" id="card" data-topic="philosophy" data-kind="Erase it" style="--c:#3E5DF2;--k:#ffffff;--edge:#2a3fa3">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">ERASE</span></div>
+    <h2 class="q" id="q">This could all be a dream. <br>Erase it. What is left?</h2>
+    <div class="stagebox" id="stage" data-drag>
+      <svg class="full" id="left" aria-hidden="true"><path id="I" fill="#fff"/></svg>
+      <canvas class="full" id="room" role="img" aria-label="A room at night: a man in a red gown asleep by the fire, a paper in his hand, a cat, the moon at the window"></canvas>
+      <canvas class="full" id="bits" aria-hidden="true"></canvas>
+      <svg id="rubber" viewBox="0 0 84 64" aria-hidden="true"><g id="block">
+        <path id="drop" transform="translate(3 6)" fill="#0A1040"/><path id="tip" fill="#FF9FB6"/><path id="dim" fill="#EC7A9A"/>
+        <path d="M76 36.5H83.500C85 36.5 86 37.5 86 39V62.500C86 64 85 65 83.500 65H76Z" fill="#FF9FB6"/><path d="M76 58H86V62.500C86 64 85 65 83.500 65H76Z" fill="#EC7A9A"/>
+        <path d="M35 34H78V66H35L36.500 62.500L34.500 59L36.500 54.500L34.500 50L36.500 45.500L34.500 41L36.500 37.500Z" fill="#FFF6DE"/><path d="M35.500 61H78V66H35L36.500 62.500Z" fill="#FFDFA3"/><path d="M36 41H78V47.500H36ZM36 52.500H78V59H36Z" fill="#2338A8"/>
+        <g id="dust" fill="none" stroke-linecap="round" stroke-width="2.800" opacity="0"><path d="M21 64.500q2.600 -3.400 5.400 -.4" stroke="#FF9FB6"/><path d="M13 64.600h1.600" stroke="#FFC53A"/></g></g></svg>
+      <p class="gone" id="by">René Descartes, 1637</p>
+      <p class="gone" id="words" aria-label="I think, therefore I am."><span>think,</span><span>therefore</span><span>I am.</span></p>
+    </div>
+    <p class="hint" id="hint">Rub with your finger<br>until it is all gone</p>
+    <p class="say gone" id="say"><i>He had often dreamt that he sat by this fire. So the room, the paper, even his own hands could be false. But to be fooled, somebody has to be there.</i><u>He had often dreamt he sat by this fire. So all of it could be false. But to be fooled, somebody has to be there.</u></p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>You can doubt everything except that you are doubting.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Descartes, Discourse on&nbsp;the&nbsp;Method&nbsp;IV,&nbsp;1637</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, stage = $('stage'), cv = $('room'), bv = $('bits'), left = $('left'), eye = $('I'), rubber = $('rubber'), hint = $('hint'), tag = $('tag'), words = $('words'), by = $('by'), still = () => Kit.calm || typeof gsap === 'undefined';
+  const WIDE = .115, ENOUGH = .6, COLS = 15;
+  let state = 'doubt', W = 1, H = 1, dpr = 1, rows = 1, cells = null, gone = 0, marks = [], seed = 7, tones = null, landed = false;
+  const S = {x: 0, base: 0, cap: 0, w: 260};
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // ---------- the dream ----------
+  // The room by the fire. x runs 0 to 310; y = 0 is the line where wall meets floor, up is minus.
+  function room(cv, W, H, dpr) {
+    cv.width = W * dpr; cv.height = H * dpr;
+  const c = cv.getContext('2d'), u = W / 310, floor = 50, up = H / u - floor, T = -up; // up: how much wall there is
+  c.setTransform(dpr * u, 0, 0, dpr * u, 0, dpr * u * up); c.lineCap = c.lineJoin = 'round';
+  const p = (d, f) => { c.fillStyle = f; c.fill(new Path2D(d)); }, l = (d, s, w) => { c.strokeStyle = s; c.lineWidth = w; c.stroke(new Path2D(d)); };
+  const o = (x, y, r, f, ry) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, r, ry || r, 0, 0, 7); c.fill(); };
+  const clip = (d, f) => { c.save(); c.clip(new Path2D(d)); f(); c.restore(); };
+  const glow = (x, y, r, a) => { const g = c.createRadialGradient(x, y, 4, x, y, r); g.addColorStop(0, `rgba(255,150,60,${a})`); g.addColorStop(.45, `rgba(255,120,60,${a * .36})`); g.addColorStop(1, 'rgba(255,120,60,0)'); c.fillStyle = g; c.fillRect(0, T, 310, up + floor); };
+  // wall, ceiling, floor
+  p(`M0 ${T}H310V0H0Z`, '#2338A8'); p(`M0 ${T}H310V${T + 13}H0Z`, '#17246F'); p('M0 0H310V60H0Z', '#141F68');
+  l('M0 14H310M0 32H310', '#1D2D88', 1.6); l('M46 0L30 14M128 0L120 14M214 0L216 14M84 14L70 32M172 14L170 32M262 14L272 32M40 32L20 50M130 32L122 50M224 32L228 50', '#1D2D88', 1.6);
+  p('M0 -9H310V0H0Z', '#1A2A84');
+  // night at the window, a town under the moon
+  const wt = Math.max(T + 27, -322), wb = -132, sky = `M17 ${wt}H85V${wb}H17Z`;
+  p(`M10 ${wt - 7}H92V${wb + 8}H10Z`, '#C9D4FF'); p(sky, '#0C1550');
+  clip(sky, () => {
+    o(69, wt + 30, 23, '#1A2A86'); o(69, wt + 30, 12, '#FFF1BE'); for (const [x, y, r] of [[28, 20, 1.4], [41, 46, 1.1], [27, 74, 1.4], [77, 72, 1.1], [60, 88, 1], [24, 108, 1], [74, 112, 1.2]]) o(x, wt + y, r, '#ffffff');
+    p(`M0 ${wb}V${wb - 24}L24 ${wb - 36}L44 ${wb - 22}V${wb - 46}L52 ${wb - 62}L60 ${wb - 46}V${wb - 26}L82 ${wb - 36}L100 ${wb - 22}V${wb}Z`, '#22359C');
+  });
+  l(`M51 ${wt}V${wb}M17 ${(wt + wb) / 2}H85`, '#C9D4FF', 4); p(`M4 ${wb + 4}H98V${wb + 13}H4Z`, '#E6ECFF');
+  // figures and a sum over the mantel, where there is wall enough
+  if (up > 300) {
+    c.save(); c.translate(238, Math.max(T + 76, -262)); c.rotate(.05); p('M-43 -46H43V46H-43Z', '#FFF6DE'); o(0, -40, 2.6, '#F2483A');
+    c.strokeStyle = '#F2483A'; c.lineWidth = 2.4; c.beginPath(); c.arc(0, -8, 23, 0, 7); c.stroke(); l('M-19 5L-2 -31L20 3Z', '#2338A8', 2.4);
+    l('M-31 27c1-4 7-4 7 0c0 4-6 6-7 9h8M-18 32h8M-14 28v8M-4 25h7l-4 4c6 0 6 8-1 7l-3-1M9 30h8M9 34h8M31 25h-6l-1 5c7-2 8 7 1 6l-2-1', '#2338A8', 1.7); c.restore();
+  }
+  glow(288, -46, 215, .62);
+  // the fireplace
+  p('M212 -168H310V-154H212Z', '#EEF2FF'); p('M220 -154H310V0H220Z', '#B9C6FF'); p('M220 -154H310V-146H220Z', '#8C9DEB'); p('M240 -126H310V0H240Z', '#0A1040');
+  clip('M240 -126H310V-3H240Z', () => {
+    p('M248 -8C240 -44 262 -56 262 -92C276 -80 276 -66 274 -56C282 -68 284 -92 294 -108C300 -84 322 -70 322 -40V0H250Z', '#FF6A1F');
+    p('M262 -8C256 -34 272 -42 273 -62C284 -50 280 -42 284 -38C290 -48 292 -62 298 -72C304 -54 320 -44 318 -8Z', '#FFB52B'); p('M276 -8C272 -26 284 -30 288 -44C298 -32 306 -26 304 -8Z', '#FFF2BF');
+    p('M240 -9H310V0H240Z', '#0A1040'); p('M250 -17H310V-6H250Z', '#6B3340'); o(250, -11.5, 5.5, '#EDB184'); o(258, -84, 1.6, '#FFB52B'); o(281, -112, 1.5, '#FFB52B'); o(266, -106, 1.2, '#FF6A1F');
+  });
+  p('M226 -196H236V-168H226Z', '#F2483A'); p('M236 -190H245V-168H236Z', '#FFC53A'); p('M245 -199H256V-168H245Z', '#EEF2FF'); p('M258 -193L267 -196L275 -169L266 -168Z', '#F2483A');
+  p('M288 -192H298V-168H288Z', '#FFF6DE'); p('M293 -211C300 -203 298 -195 293 -195C288 -195 286 -203 293 -211Z', '#FFC53A');
+  // the rug
+  o(150, 26, 128, '#3B55E6', 17); c.strokeStyle = '#FFC53A'; c.lineWidth = 2; c.beginPath(); c.ellipse(150, 26, 118, 13.5, 0, 0, 7); c.stroke();
+  // the armchair
+  p('M52 -14L46 4H56L64 -14ZM150 -14L156 4H166L160 -14Z', '#0A1040');
+  p('M36 -30C30 -90 26 -150 34 -184C40 -205 78 -207 85 -186C91 -160 87 -120 92 -84L96 -14H52C42 -14 38 -20 36 -30Z', '#111C62'); l('M40 -34C34 -92 31 -150 38 -180C43 -196 72 -199 80 -187', '#2C43C4', 2.6);
+  for (const [x, y] of [[55, -160], [57, -128], [59, -96]]) o(x, y, 2.6, '#2C43C4');
+  p('M60 -58H164C172 -58 172 -14 164 -14H52Z', '#0E1756');
+  // the man in his winter gown, lit from the fire
+  p('M88 -162C74 -156 70 -120 76 -50L140 -46C142 -84 134 -128 116 -160Z', '#C22F45');
+  p('M100 -160C118 -140 128 -110 128 -78L178 -86C194 -88 204 -76 204 -62L214 -8H166L160 -48L84 -46C92 -60 104 -66 112 -72C112 -106 108 -136 100 -160Z', '#F4503F');
+  l('M118 -152C130 -132 136 -108 138 -84', '#FFE4B5', 5); p('M164 -17H213L216 -4H163Z', '#FFE4B5'); p('M170 -4H206C218 -4 224 2 224 6H170Z', '#FFC53A');
+  p('M84 -148C98 -158 114 -148 116 -134L130 -104L162 -114L170 -94L130 -76C116 -72 106 -78 102 -90Z', '#DB3C42'); l('M104 -132C108 -116 112 -104 122 -96', '#B92A41', 2.4);
+  p('M156 -116L170 -121L178 -97L165 -91Z', '#FFE4B5');
+  p('M178 -143L216 -133L205 -89L167 -99Z', '#FFF6DE'); l('M184 -131L208 -125M181 -122L202 -116.500M178 -113L187 -110.600', '#2338A8', 2);
+  p('M170 -115C176 -122 188 -121 192 -116C194 -112 190 -110 184 -109C188 -107 188 -102 184 -101C180 -97 174 -98 173 -99Z', '#FFC59B'); l('M184 -109L178 -108', '#D98D7A', 1.5);
+  // collar and head
+  p('M86 -166L118 -168L127 -149C110 -138 92 -140 82 -152Z', '#ffffff'); p('M94 -176L112 -178L114 -160C106 -154 98 -156 94 -162Z', '#D98D7A');
+  p('M96 -208C110 -214 124 -208 125 -198L131 -186C131 -183 127 -182 125 -182L125 -174C124 -167 114 -164 106 -167L96 -176Z', '#FFC59B'); o(115, -182, 3.6, '#FFA98A');
+  p('M90 -204C94 -222 122 -224 129 -207C121 -210 112 -207 110 -198C109 -188 105 -181 107 -170C109 -158 100 -146 84 -147C74 -150 75 -164 80 -176C83 -188 83 -196 90 -204Z', '#160F33'); l('M95 -204C88 -192 90 -176 84 -164', '#3A2C6B', 2.4); l('M103 -206C97 -194 99 -178 95 -160', '#3A2C6B', 2);
+  l('M116 -192.500q4 3 8 0', '#160F33', 1.8); l('M115 -200q5 -4 9 -1', '#160F33', 2); p('M118 -180q6 -4 11 0q-5 4-11 3Z', '#160F33'); p('M117 -170q4 3 7 0l-1 7q-4 2-6-1Z', '#160F33');
+  // the arm of the chair, over his sleeve
+  p('M134 -76H147V-14H134Z', '#1A2985'); p('M58 -85H138C154 -86 156 -65 141 -64H58Z', '#2136A6'); o(142, -74.500, 5, '#2C43C4');
+  // the cat
+  p('M200 34C199 17 216 9 233 12C251 15 258 29 252 38C246 45 206 45 200 34Z', '#DFE6FF'); l('M252 33C254 44 232 46 217 42', '#B4C1F5', 4.500);
+  p('M193 22L195 13L202 18H208L215 13L216 23C219 30 215 38 205 38C194 38 190 30 193 22Z', '#ffffff'); l('M197 28q2.500 2.500 5 0M207 28q2.500 2.500 5 0', '#160F33', 1.5); p('M203 31.500H206L204.500 33.200Z', '#F2483A');
+    c.setTransform(1, 0, 0, 1, 0, 0); return c;
+  }
+
+  // ---------- what is left ----------
+  // The capital I of Fraunces in its display cut, at weight 260 and at 900: a quarter of the outline, from the stem down
+  // to the foot, in shares of the letter's height. In between, it is mixed; the other three quarters are its mirrors.
+  const THIN = [[.0416, .0558], [.0416, .0445], [.0549, .0324], [.0689, .0299], [.1366, .0200], [.1486, .0177], [.1486, .0097], [.1486, .0051], [.1426, 0], [.1364, 0]],
+    BOLD = [[.1532, .0946], [.1532, .0818], [.1695, .0666], [.1865, .0611], [.2209, .0525], [.2422, .0437], [.2422, .0253], [.2422, .0131], [.2277, 0], [.2132, 0]], WIDTH = 2 * BOLD[6][0];
+  function letter() { // centred on x, standing on base, cap high, as bold as w
+    const f = (S.w - 260) / 640, n = v => v.toFixed(2), m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], at = ([x, y]) => n(x) + ' ' + n(y);
+    const side = (sx, up) => THIN.map((a, i) => { const x = a[0] + (BOLD[i][0] - a[0]) * f, y = a[1] + (BOLD[i][1] - a[1]) * f; return [S.x + sx * x * S.cap, S.base - S.cap * (up ? 1 - y : y)]; });
+    const out = p => `L${at(p[0])}Q${at(p[1])} ${at(m(p[1], p[2]))}Q${at(p[2])} ${at(p[3])}L${at(p[4])}Q${at(p[5])} ${at(p[6])}Q${at(p[7])} ${at(m(p[7], p[8]))}Q${at(p[8])} ${at(p[9])}`;
+    const back = p => `L${at(p[9])}Q${at(p[8])} ${at(m(p[7], p[8]))}Q${at(p[7])} ${at(p[6])}Q${at(p[5])} ${at(p[4])}L${at(p[3])}Q${at(p[2])} ${at(m(p[1], p[2]))}Q${at(p[1])} ${at(p[0])}`;
+    eye.setAttribute('d', 'M' + (out(side(1, 0)) + back(side(-1, 0)) + out(side(-1, 1)) + back(side(1, 1))).slice(1) + 'Z');
+  }
+  const rest = () => { const cap = Math.min(H * .64, W * .86); return {x: W / 2, base: H / 2 + cap / 2, cap}; };
+  // At the end it stands at the left, and the rest of the sentence stands beside it on the same line.
+  function sentence() {
+    const w = stage.clientWidth, h = stage.clientHeight, gap = Math.max(10, w * .036);
+    words.style.fontSize = '100px'; const em = Math.max(...[...words.children].map(s => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width / (stage.getBoundingClientRect().width / w); })) / 100;
+    const note = by.offsetHeight + 4, cap = Math.min(h - 2, w * .62), f = Math.min((w - cap * WIDTH - gap) / em, (cap - note) / 2.94), base = h / 2 + cap / 2;
+    words.style.fontSize = f + 'px'; const x = cap * WIDTH + gap; words.style.left = x + 'px';
+    const last = words.lastElementChild, dot = document.createElement('b'); dot.style.cssText = 'display:inline-block;width:0;height:0'; last.append(dot); words.style.top = '0px';
+    const z = stage.getBoundingClientRect(), sc = z.width / w; words.style.top = base - (dot.getBoundingClientRect().bottom - z.top) / sc + 'px'; dot.remove();
+    by.style.left = x + 1 + 'px'; by.style.top = base - cap - 2 + 'px';
+    return {x: cap * WIDTH / 2, base, cap, lies: {x: w - 76 * w / 310, y: base - 16 * w / 310, r: 32, k: w / 310, s: 0}};
+  }
+
+  // ---------- rubbing out ----------
+  let cx = null;
+  function rub(s) { // from, to, in shares of the stage; how wide, in shares of its width
+    marks.push(s); const [a, b, c, d, k] = s, x0 = a * W, y0 = b * H, x1 = c * W, y1 = d * H, R = k * W, vx = x1 - x0, vy = y1 - y0, far = Math.hypot(vx, vy);
+    cx.save(); cx.scale(dpr, dpr); cx.globalCompositeOperation = 'destination-out'; cx.lineCap = 'round'; cx.lineWidth = R * 1.78; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1 + .01, y1); cx.stroke();
+    // Its edges are dry: short streaks along the way it went, now inside the stroke, now out of it.
+    const many = far / (R * .1), c1 = far ? vx / far : 1, s1 = far ? vy / far : 0; for (let i = 0; i < (far ? (many | 0) + (rnd() < many % 1 ? 1 : 0) : 14); i++) {
+      const q = far ? 0 : rnd() * 6.283, cs = far ? c1 : Math.cos(q), sn = far ? s1 : Math.sin(q), t = rnd(), e = R * (.82 + .24 * rnd()) * (rnd() < .5 ? -1 : 1), l = R * (.06 + .34 * rnd()), x = x0 + vx * t - sn * e, y = y0 + vy * t + cs * e;
+      cx.lineWidth = R * (.03 + .07 * rnd()); cx.beginPath(); cx.moveTo(x - cs * l, y - sn * l); cx.lineTo(x + cs * l, y + sn * l); cx.stroke();
+    } cx.restore();
+    const L = vx * vx + vy * vy || 1;
+    for (let i = 0; i < cells.length; i++) if (!cells[i]) { const x = (i % COLS + .5) * W / COLS, y = ((i / COLS | 0) + .5) * H / rows, t = Math.max(0, Math.min(1, ((x - x0) * vx + (y - y0) * vy) / L)); if (Math.hypot(x - x0 - vx * t, y - y0 - vy * t) < R * .92) { cells[i] = 1; gone++; } }
+  }
+  const share = () => gone / cells.length;
+  // Crumbs, in the colours of what is being rubbed out.
+  let crumbs = [], beat = 0;
+  const tone = (x, y) => { if (state !== 'doubt') return '#ffffff'; const i = (Math.max(0, Math.min(tones.height - 1, y / H * tones.height | 0)) * tones.width + Math.max(0, Math.min(tones.width - 1, x / W * tones.width | 0))) * 4; return `rgb(${tones.data[i]},${tones.data[i + 1]},${tones.data[i + 2]})`; };
+  function crumb(x, y, n) { if (still()) return; for (let i = 0; i < n; i++) crumbs.push({x: x + (Math.random() - .5) * 26, y: y + (Math.random() - .5) * 20, vx: (Math.random() - .5) * 90, vy: -20 - Math.random() * 60, a: Math.random() * 6, s: (Math.random() - .5) * 9, l: 1.5 + Math.random() * 3, t: 0, f: tone(x, y)}); if (crumbs.length > 90) crumbs.splice(0, crumbs.length - 90); if (!beat) { beat = performance.now(); requestAnimationFrame(fall); } }
+  function fall(now) {
+    const dt = Math.min(.04, (now - beat) / 1000); beat = now; const g = bv.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineWidth = 3.4;
+    crumbs = crumbs.filter(b => (b.t += dt) < .8); for (const b of crumbs) { b.vy += 620 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.a += b.s * dt; g.globalAlpha = Math.min(1, (0.8 - b.t) * 5); g.strokeStyle = b.f; g.beginPath(); { const c = Math.cos(b.a) * b.l, q = Math.sin(b.a) * b.l; g.moveTo(b.x - c, b.y - q); g.quadraticCurveTo(b.x - q * .9, b.y + c * .9, b.x + c, b.y + q); } g.stroke(); }
+    if (crumbs.length) requestAnimationFrame(fall); else { beat = 0; g.clearRect(0, 0, W, H); }
+  }
+  // The rubber: where its tip is, how it leans, its size, its shadow. The more it rubs, the shorter its tip.
+  const at = {x: 0, y: 0, r: 0, k: 1, s: 1}, wear = () => state === 'doubt' ? .5 * Math.min(1, share() / ENOUGH) : state === 'last' || state === 'trying' ? .5 + .5 * Math.min(1, rubbed / 420) : 1;
+  function hold() {
+    const a = wear(); rubber.style.transform = `translate(${at.x - 10 * at.k}px,${at.y - 50 * at.k}px) scale(${at.k})`; $('block').setAttribute('transform', `rotate(${at.r - 32} 10 50)`); $('drop').setAttribute('opacity', .35 * at.s); $('dust').setAttribute('opacity', 1 - at.s);
+    const m = (whole, worn) => (whole + (worn - whole) * a).toFixed(1); // its touching corner, whole and then worn to a slant
+    const tip = `M${m(9, 17)} 36.5H40V65H${m(14, 33)}C${m(8, 29)} 65 ${m(4, 24)} ${m(62, 57)} ${m(3, 19)} ${m(55, 49)}C${m(2.5, 16.5)} ${m(48, 45)} ${m(3.5, 14)} 36.5 ${m(9, 17)} 36.5Z`; $('tip').setAttribute('d', tip); $('drop').setAttribute('d', tip + 'M36 34H78V36.5H86V65H78V66H36Z');
+    $('dim').setAttribute('d', `M${m(3.2, 21)} ${m(56, 52.5)}C${m(5, 25)} ${m(62.5, 59)} ${m(8, 29)} 65 ${m(14, 33)} 65H40V58H${m(17, 33)}C${m(10, 28)} 58 ${m(6, 25)} ${m(58, 55.5)} ${m(3.2, 21)} ${m(56, 52.5)}Z`);
+  }
+
+  // ---------- the first sight of it: a corner already rubbed, the rubber lying there ----------
+  const START = [[.985, .06], [.78, .085], [.97, .125], [.75, .16]];
+  function begun(upTo) { for (let i = 1; i < START.length; i++) if (i <= upTo) rub([...START[i - 1], ...START[i], .045]); }
+  const lie = () => ({x: START[START.length - 1][0] * W, y: Math.max(START[START.length - 1][1] * H, 50), r: 0}), park = () => { Object.assign(at, lie()); hold(); };
+
+  // ---------- the finger ----------
+  let from = null, finger = null, felt = 0, rubbed = 0, since = 0, wait = null, shown = null;
+  const spot = e => { const r = stage.getBoundingClientRect(); return {x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height}; };
+  function go(to) {
+    const d = Math.hypot(to.x - from.x, to.y - from.y); if (d < 1.5) return;
+    if (state === 'doubt') rub([from.x / W, from.y / H, to.x / W, to.y / H, WIDE]); else if (Math.abs(to.x - S.x) < S.cap * .5) rubbed += d;
+    Object.assign(at, {x: to.x, y: to.y, r: Math.max(-14, Math.min(14, (to.x - from.x) * .9))}); hold(); crumb(to.x, to.y, d > 9 ? 2 : 1);
+    if ((felt += d) > 70) { felt = 0; Kit.haptic(state === 'doubt' ? 'selection' : 'light'); }
+    from = to; if (state === 'doubt') progress(); else if (state === 'last') push();
+  }
+  function progress() {
+    const p = Math.min(1, share() / ENOUGH); S.w = 260 + 640 * p; letter(); if (p >= 1) return clear();
+    if (p > .42) { let him = 0, all = 0; for (let i = 0; i < cells.length; i++) { const x = (i % COLS + .5) / COLS, y = ((i / COLS | 0) + .5) / rows; if (x > .24 && x < .7 && y > .42 && y < .86) { all++; him += cells[i]; } } tell(him / all < .55 ? 'Him too' : 'And the rest'); }
+  }
+  const tell = t => { if (hint.dataset.t === t) return; hint.dataset.t = t; hint.innerHTML = t; if (!still()) gsap.fromTo(hint, {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .25, ease: 'power2.out'}); };
+  // All gone, but for one thing. It does not go: rubbed, it only grows.
+  function clear() {
+    state = 'last'; since = performance.now(); rubbed = 0; tag.textContent = 'ONE THING LEFT'; tell('Now try to erase this'); Kit.haptic('medium');
+    if (still()) { cv.classList.add('gone'); S.w = 900; letter(); const t = setTimeout(stays, 3200); wait = {kill: () => clearTimeout(t)}; return; } // calm: it stands there, to be tried or read
+    gsap.to(cv, {opacity: 0, duration: .4, ease: 'power2.out'}); gsap.to(S, {w: 900, duration: .4, ease: 'power2.out', onUpdate: letter});
+    wait = gsap.delayedCall(1.5, itself);
+  }
+  function push() { S.cap = rest().cap * (1 + .1 * Math.min(1, rubbed / 420)); S.base = H / 2 + S.cap / 2; letter(); if (rubbed > 420 && performance.now() - since > 900) stays(); }
+  function itself() { // nobody rubs: the rubber tries on its own
+    if (state !== 'last') return; if (from) { wait = gsap.delayedCall(.6, itself); return; }
+    state = 'trying'; const o = {t: 0}, r = rest(); let px = null;
+    gsap.to(at, {x: r.x - r.cap * .2, y: r.base - r.cap * .8, r: 0, duration: .35, ease: 'power2.inOut', onUpdate: hold, onComplete: () => gsap.to(o, {t: 1, duration: .95, ease: 'none', onUpdate: () => {
+      const y = r.base - r.cap * (.82 - .62 * o.t), x = r.x + Math.sin(o.t * 6 * Math.PI) * r.cap * .24; if (px) { rubbed += Math.hypot(x - px.x, y - px.y); crumb(x, y, 1); } px = {x, y}; Object.assign(at, {x, y, r: Math.cos(o.t * 6 * Math.PI) * 9}); hold(); S.cap = r.cap * (1 + .1 * o.t); S.base = H / 2 + S.cap / 2; letter();
+    }, onComplete: stays})});
+  }
+  stage.addEventListener('pointerdown', e => { if (from || state !== 'doubt' && state !== 'last') return; finger = e.pointerId; if (shown) { shown.kill(); shown = null; } try { stage.setPointerCapture(e.pointerId); } catch (_) {} from = spot(e); Object.assign(at, from, {r: 0}); hold(); if (state === 'doubt') { rub([from.x / W, from.y / H, from.x / W, from.y / H, WIDE]); crumb(from.x, from.y, 3); progress(); } });
+  stage.addEventListener('pointermove', e => { if (!from || e.pointerId !== finger) return; for (const q of (e.getCoalescedEvents ? e.getCoalescedEvents() : []).concat(e)) if (from) go(spot(q)); });
+  const lift = e => { if (!from || e.pointerId !== finger) return; from = null; if (!still()) gsap.to(at, {r: 0, duration: .3, onUpdate: hold}); if (state === 'doubt' && share() > ENOUGH * .85) clear(); };
+  stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
+
+  // ---------- the answer ----------
+  function stays() {
+    if (state === 'done') return; if (wait) wait.kill(); from = null; state = 'done'; stage.dataset.drag = 'off'; const inn = document.querySelector('.in').getBoundingClientRect(), leaving = [$('q'), hint], was = leaving.map(e => e.getBoundingClientRect()), old = stage.getBoundingClientRect(), z = old.width / W;
+    Kit.answer({choice: 'Erased it all', correct: null}); tag.textContent = 'STILL HERE';
+    const rows = [$('say'), $('keep'), $('react')], foot = document.querySelector('.foot'); [by, words, ...rows].forEach(e => e.classList.remove('gone')); Kit.react($('react'));
+    leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: was[i].left - inn.left + 'px', top: was[i].top - inn.top + 'px', width: was[i].width + 'px'}));
+    if (still()) { [...leaving, cv, bv].forEach(e => e.classList.add('gone')); landed = true; Kit.onShow.card(); setTimeout(Kit.onShow.card, 160); return; }
+    gsap.set([by, ...words.children, ...rows, foot], {opacity: 0}); const now = stage.getBoundingClientRect(), dy = (old.top - now.top) / z; S.base += dy; letter(); bv.classList.add('gone'); cv.classList.add('gone');
+    at.y += dy; hold(); const T = gsap.timeline();
+    T.to(leaving, {opacity: 0, duration: .25}, 0);
+    T.add(() => { const e = sentence(); gsap.to(S, {x: e.x, base: e.base, cap: e.cap, duration: .85, ease: 'power3.inOut', onUpdate: letter}); gsap.to(at, {...e.lies, duration: 1.05, ease: 'power3.inOut', onUpdate: hold}); }, .25);
+    T.fromTo(words.children, {opacity: 0, x: -14}, {opacity: 1, x: 0, duration: .42, ease: 'power2.out', stagger: .22, immediateRender: false}, .95).to(by, {opacity: 1, duration: .4}, 1.75);
+    T.add(() => { landed = true; leaving.forEach(e => e.classList.add('gone')); Kit.onShow.card(); }, 1.4);
+    T.fromTo([...rows, foot], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .45, stagger: .1, ease: 'power2.out', immediateRender: false}, 1.85);
+  }
+
+  Kit.onShow.card = () => {
+    W = stage.clientWidth; H = stage.clientHeight; dpr = Math.min(3, window.devicePixelRatio || 1);
+    if (state === 'done') { if (landed) { const e = sentence(); Object.assign(S, e, {w: 900}); letter(); Object.assign(at, e.lies); hold(); } return; }
+    if (state !== 'doubt') return;
+    cx = room(cv, W, H, dpr); bv.width = W * dpr; bv.height = H * dpr; const small = document.createElement('canvas'); tones = room(small, W, H, .12).getImageData(0, 0, small.width, small.height);
+    rows = Math.round(COLS * H / W); cells = new Uint8Array(COLS * rows); gone = 0; seed = 7; const m = marks; marks = [];
+    if (m.length) { m.forEach(rub); hold(); } else { begun(9); park(); } Object.assign(S, rest()); S.w = 260 + 640 * Math.min(1, share() / ENOUGH); letter();
+  };
+  // The rubber starts the job, and lies down.
+  Kit.onEnter.card = () => {
+    if (still() || state !== 'doubt' || from || marks.length > START.length || (Kit.env && Kit.env.preview)) return;
+    marks = []; cx = room(cv, W, H, dpr); cells.fill(0); gone = 0; seed = 7; const o = {t: 0}, n = START.length - 1; let k = 0, p = START[0]; Object.assign(at, {x: W * 1.02, y: -30, r: 0}); hold();
+    shown = gsap.timeline({onComplete: () => { shown = null; }}).to(at, {x: p[0] * W, y: p[1] * H, duration: .4, ease: 'power2.out', onUpdate: hold}, .35).to(o, {t: n, duration: .95, ease: 'none', onUpdate: () => {
+      const i = Math.min(n - 1, o.t | 0), f = o.t - i, q = [START[i][0] + (START[i + 1][0] - START[i][0]) * f, START[i][1] + (START[i + 1][1] - START[i][1]) * f]; if (i > k) { rub([...p, ...START[i], .045]); p = START[i]; k = i; } rub([...p, ...q, .045]); p = q; Object.assign(at, {x: q[0] * W, y: q[1] * H, r: i % 2 ? 8 : -8}); hold(); crumb(at.x, at.y, 1);
+    }}).to(at, {...lie(), duration: .25, onUpdate: hold});
+  };
+  Kit.play.card = async () => {
+    const pause = ms => new Promise(r => setTimeout(r, ms)), path = []; if (shown) { shown.kill(); shown = null; }
+    for (let i = 0; i <= 60; i++) { const t = i / 60; path.push([W * (.5 + .42 * Math.sin(t * 9 * Math.PI)), H * (.06 + .9 * t)]); }
+    from = {x: path[0][0], y: path[0][1]}; for (const [x, y] of path) { if (state !== 'doubt') break; go({x, y}); if (!still()) await pause(18); } from = null; if (state === 'doubt') clear(); if (still()) stays(); await pause(still() ? 400 : 5600);
+  };
+})();
+Kit.single();
+</script>
+</html>

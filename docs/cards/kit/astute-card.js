@@ -233,6 +233,8 @@ const Kit = (() => {
     root.classList.toggle('kit-calm', !!e.calm);
     root.dataset.theme = e.theme; root.dataset.platform = e.platform;
     const c = e.corner; root.style.setProperty('--kit-corner-w', c ? c.w + 'px' : '0px'); root.style.setProperty('--kit-corner-h', c ? c.h + 'px' : '0px');
+    // How strongly a white card's small prints are set, when the app says (from December 2026).
+    if (e.small > 0) root.style.setProperty('--kit-small', String(e.small));
     if (!card) return;
     // A drawing reads its colours as it draws: ringed or given back, it is drawn again in them.
     const was = card.style.getPropertyValue('--c');
@@ -333,6 +335,7 @@ const Kit = (() => {
   // high: every page was drawn to fit it under a foot one row high) has no line to give, whatever is on it; nor has
   // one whose column runs past it. Looked at again whenever the page changes.
   const SHORT_CARD = 500;
+  const TOLD = 130;   // a drawing lower than this, on such a phone, has the question's room (fitTight)
   // The most lines a source takes at the foot (lib/widgets/reveal_body.dart, _Foot.sourceLines). Squeezed beside the
   // save and share it once ran to eight, a column of its own (the owner, on build 5): a source that would take more
   // there is set across the card's width, the row under it left to the save and share (kit-across), as a native card
@@ -355,15 +358,19 @@ const Kit = (() => {
   };
   let watching = null, footQueued = false;
   // An answer that leaves the drawing a strip (under a quarter of the card) sets its rows closer (kit-tight), once
-  // for as long as the line to keep shows: the drawing gets back the room the gaps and the keep's label took.
+  // for as long as the line to keep shows: the drawing gets back the room the gaps and the keep's label took. On a
+  // small phone, where that still leaves it too low for its own words to be read, the question steps aside as well
+  // (kit-told): it has been read, and answered.
   function fitTight() {
     const inn = card && card.querySelector('.in'); if (!inn) return;
     const keep = inn.querySelector(':scope > .keep'), on = !!keep && !keep.classList.contains('gone');
-    if (!on) { inn.classList.remove('kit-tight'); return; }
+    if (!on) { inn.classList.remove('kit-tight', 'kit-told'); return; }
     if (inn.classList.contains('kit-tight')) return;
     const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest(innerHeight < SHORT_CARD ? '.gone, .foot, .label' : '.gone, .foot, .label, .grade, .react, .kit-note') && !e.parentElement.closest('svg'));
-    const h = Math.max(0, ...pics.map(e => e.getBoundingClientRect().height));
-    if (h && h < inn.clientHeight * .25) inn.classList.add('kit-tight');
+    const tall = () => Math.max(0, ...pics.map(e => e.getBoundingClientRect().height)), h = tall();
+    const small = innerHeight < SHORT_CARD;
+    if (h && h < Math.max(inn.clientHeight * .25, small ? TOLD : 0)) inn.classList.add('kit-tight');
+    if (h && small && tall() < TOLD) inn.classList.add('kit-told');
   }
   function fitFoot() {
     fitTight();
@@ -523,7 +530,7 @@ const Kit = (() => {
   // ('2 · How sure are you?'), "drag me" inside a line, and what a canvas draws. Back in English, they come back.
   const PHRASES = {
     sure: ['How sure are you?', 'Now: how sure are you?'], sayNow: ['Now say how sure you are.'],
-    sayHappy: ['Happy with it? Say how sure you are.'], pickSay: ['Pick one, then say how sure you are.', 'Pick one. Then say how sure you are.'],
+    sayHappy: ['Happy with it? Say how sure you are.'], pickSay: ['Pick one, then say how sure you are.', 'Pick one. Then say how sure you are.', 'Pick one, then say how sure.'],
     flip: ['Tap to flip'], keep: ['What to keep'], guess: ['Your guess'], dragUp: ['Drag up'], dragGuess: ['Drag to guess'],
     letGo: ['Let go'], tapAgain: ['Tap again.'], keepGoing: ['Keep going.'], holding: ['Keep holding…', 'Keep holding...'],
     reveal: ['Reveal'], lock: ['Lock in my guess', 'Lock my guess'], mine: ["That's my guess", 'That’s my guess'], pick: ['Pick one'],
@@ -603,7 +610,12 @@ const Kit = (() => {
     if (/^[a-z]/.test(orig) && tongue() !== 'de') return t.charAt(0).toLocaleLowerCase(tongue()) + t.slice(1);
     return t;
   };
-  const whole = (core, w) => { const id = LOOKUP.get(core.toLowerCase()); return id && w[id] ? cased(core, w[id]) : null; };
+  // A phrase the page closed with a full stop of its own ('Pick one.') keeps it, in the reader's own full stop.
+  const whole = (core, w) => {
+    const id = LOOKUP.get(core.toLowerCase()); if (id) return w[id] ? cased(core, w[id]) : null;
+    const bare = core.endsWith('.') && LOOKUP.get(core.slice(0, -1).toLowerCase());
+    return bare && w[bare] ? cased(core, w[bare]) + (/^(ja|zh)$/.test(tongue()) ? '。' : '.') : null;
+  };
   // The app's words for [text], or [text] itself.
   function tr(text) {
     const w = chrome(); if (!w || typeof text !== 'string' || text.length > 80) return text;
@@ -652,18 +664,32 @@ const Kit = (() => {
   }
   watchWords();
 
+  // A finger still on the glass. A guess that is dragged is given when the finger lets go, never at its first touch,
+  // and never before the page has said its own words on it: letGo(f) runs f then, or at once when nothing is held.
+  const held = new Set(); let lifts = [];
+  const letGo = f => { if (held.size) lifts.push(f); else setTimeout(f); };
+  const lift = e => { held.delete(e.pointerId); if (held.size || !lifts.length) return; const fs = lifts; lifts = []; setTimeout(() => fs.forEach(f => f())); };
+  addEventListener('pointerdown', e => {
+    if (e.isPrimary) held.clear();
+    held.add(e.pointerId);
+    // A drawing drawn again under the finger takes away what was touched, and its events may never reach the window.
+    for (const up of ['pointerup', 'pointercancel']) e.target.addEventListener(up, lift, {once: true});
+  }, true);
+  for (const up of ['pointerup', 'pointercancel']) addEventListener(up, lift, true);
+
   // How sure: a row of the app's five levels under the reader's answer, off until there is an answer
   // to be sure of (on()), then the verdict in its place (grade()). From the new formats of October 2026.
   const LEVELS = [50, 60, 70, 80, 90];
   const MARK = {yes: '<svg viewBox="0 0 24 24" width="62%" height="62%" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     no: '<svg viewBox="0 0 24 24" width="56%" height="56%" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>'};
   // A card whose file gives odds (`sure`, kit 2) is asked how sure only some of the time: the app says
-  // which (env.sure false). The row then never shows, on() hands the card no number (onPick(null)) and
-  // grade() says right or wrong alone, in the row's place. A card made for kit 2 handles a null pct.
+  // which (env.sure false). The row then never shows, on() hands the card no number (onPick(null)) once the
+  // finger is off the glass, and grade() says right or wrong alone, in the row's place. So a page may call on()
+  // at the first touch of a drag, as it does when it asks. A card made for kit 2 handles a null pct.
   function sure(host, question, onPick, words = {}) {
     const c = chrome() || {};
     const w = Object.assign({right: c.right || 'Right', wrong: c.wrong || 'Wrong', said: n => c.said ? c.said.replace('{n}', n) : `you said ${n}%`}, words);
-    const asks = () => env().sure !== false;
+    const asks = () => env().sure !== false; let given = false;
     // A row kept hidden until the answer is in (class gone) stays hidden when it is built.
     const build = () => { host.className = 'sure off' + (host.classList.contains('gone') ? ' gone' : '') + (asks() ? '' : ' skip'); host.innerHTML = `<span class="sq">${tr(question)}</span><div class="row">${LEVELS.map(v => `<button class="sb" data-v="${v}">${v}%</button>`).join('')}</div>`; };
     build();
@@ -673,9 +699,9 @@ const Kit = (() => {
     });
     return {
       get asks() { return asks(); },
-      on() { lock(); if (!asks()) { onPick(null); return; } host.classList.remove('off'); },
+      on() { lock(); if (asks()) { host.classList.remove('off'); return; } if (given) return; given = true; letGo(() => { if (given) { given = false; onPick(null); } }); },
       ask(q) { const e = host.querySelector('.sq'); if (e) e.textContent = tr(q); },
-      reset() { unlock(); build(); },
+      reset() { given = false; unlock(); build(); },
       grade(ok, pct, note) {
         freeRow();
         host.className = 'grade ' + (ok ? 'ok' : 'no');

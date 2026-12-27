@@ -9,11 +9,13 @@
 #stage{display:flex;flex-direction:column;justify-content:center;gap:1.2cqh}
 #pic{flex:1;min-height:0;width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
 #go{align-self:center;font:700 max(2.2cqh,14px)/1.2 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.4cqh 7cqw;cursor:pointer;transition:opacity .2s}
-#go:disabled{opacity:.3;cursor:default}
+#go:disabled{opacity:1;color:var(--k);background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 55%,transparent);cursor:default}
 #why{display:flex;flex-direction:column;gap:.8cqh;flex-shrink:0;min-width:0}
 #why .big{font:800 max(2.8cqh,17px)/1.15 var(--display);overflow-wrap:break-word}
 #why .body{font:500 max(1.9cqh,13px)/1.35 var(--body);overflow-wrap:break-word}
 .hit{cursor:pointer}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="medicine" data-kind="Guess · tap to count">
   <div class="in">
@@ -45,8 +47,10 @@ function draw() {
   const titleH = fs * 1.35 * 2 + fs * .5;
   const bottomH = big * 1.1 + fs * 2.5;
   const gap = Math.max(W * .07, 16);
-  const s = Math.max(60, Math.min((W - gap) / 2, H - titleH - bottomH));
-  const ox = (W - 2 * s - gap) / 2, oy = titleH + Math.max(0, (H - titleH - bottomH - s) / 2) * .5;
+  // a small phone, once answered: the words stand beside the grids instead of over and under them
+  const short = H - titleH - bottomH < 42, side = fs * 6.1;
+  const s = short ? Math.min(H - 6, (W - gap) / 2 - side) : Math.max(56, Math.min((W - gap) / 2, H - titleH - bottomH));
+  const ox = short ? side : (W - 2 * s - gap) / 2, oy = short ? (H - s) / 2 : titleH + Math.max(0, (H - titleH - bottomH - s) / 2) * .5;
   const c = s / 10, r = c * .36;
   const ink = 'var(--k)';
   const T = (x, y, txt, size, weight, extra = {}) => {
@@ -57,9 +61,11 @@ function draw() {
     {x: ox, lines: ['Willpower', 'alone']},
     {x: ox + s + gap, lines: ['Medication', '+ support']}
   ];
-  grids.forEach(g => {
-    T(g.x + s / 2, fs * 1.1, g.lines[0], fs, 700);
-    T(g.x + s / 2, fs * 1.1 + fs * 1.35, g.lines[1], fs, 700);
+  const y0 = short ? (H - fs * 3.2 - big * 1.25) / 2 + fs : fs * 1.1;
+  const at = i => short ? grids[i].x + (i ? s + 8 : -8) : grids[i].x + s / 2, how = i => short ? {'text-anchor': i ? 'start' : 'end'} : {};
+  grids.forEach((g, i) => {
+    T(at(i), y0, g.lines[0], fs, 700, how(i));
+    T(at(i), y0 + fs * 1.35, g.lines[1], fs, 700, how(i));
   });
   leftDots = []; rightDots = [];
   for (let i = 0; i < 100; i++) {
@@ -83,11 +89,11 @@ function draw() {
     const i = guess - 1, cx = grids[1].x + (i % 10 + .5) * c, cy = oy + (Math.floor(i / 10) + .5) * c;
     Kit.mk('circle', {cx, cy, r: r * 1.55, style: `fill:none;stroke:${ink};stroke-width:${Math.max(2, r * .3)}`}, svg);
   }
-  const by = oy + s + big * 1.0;
-  T(grids[0].x + s / 2, by, WILL + '%', big, 800);
-  T(grids[0].x + s / 2, by + fs * 2, 'quit', fs * .95, 600, {opacity: .75});
-  numR = T(grids[1].x + s / 2, by, revealed ? REAL + '%' : (guess ? guess + '%' : '?'), big, 800);
-  T(grids[1].x + s / 2, by + fs * 2, revealed ? `you guessed ${guess}` : 'your guess', fs * .95, 600, {opacity: .75});
+  const by = short ? y0 + fs * 1.35 + big * 1.25 : oy + s + big * 1.0, cy2 = by + fs * (short ? 1.6 : 2);
+  T(at(0), by, WILL + '%', big, 800, how(0));
+  T(at(0), cy2, 'quit', fs * .95, 600, how(0));
+  numR = T(at(1), by, revealed ? REAL + '%' : (guess ? guess + '%' : '?'), big, 800, how(1));
+  T(at(1), cy2, revealed ? `you ${short ? 'said' : 'guessed'} ${guess}` : 'your guess', fs * .95, 600, how(1));
 }
 
 function setGuess(n) {
@@ -113,7 +119,7 @@ addEventListener('pointerup', () => dragging = false);
 Kit.$('go').addEventListener('click', () => {
   if (revealed || !guess) return;
   revealed = true; Kit.haptic('success');
-  Kit.hide('go'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('go'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   requestAnimationFrame(() => {
     draw();
     if (!Kit.calm) {

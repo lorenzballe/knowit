@@ -439,6 +439,10 @@ void main() {
     expect(slid, isNotEmpty);
     ExplorePlay.instance.put('slide:${slid.first.id}', {'v': 40, 'ck': true});
     final List<String> shown = [];
+    // The whole row on the screen: the day decides where the card stands in it.
+    tester.view.physicalSize = const Size(9000, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,

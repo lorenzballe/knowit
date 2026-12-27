@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: what ruins a place often happens somewhere else, upstream, to the thing that feeds it.
+     The gesture is the passing of time: the reader drags the year, the water withdraws and leaves the boat where it was moored.
+     From the loved prototype "Before and after" of 19 December 2026: the same harbour, the same boat, the same slider with the cause between its two ends.
+     1960 to 2007: the years the source measures. The port town, the cotton and the 77 km: JAXA, Earth-graphy, 22 April 2022.
+     The 1960s, the Soviet Union and the two rivers: NASA Earth Observatory, World of Change: Shrinking Aral Sea.
+     The pale lines the water leaves on the sand are its old shores, "stripes that resemble annual rings" (JAXA). -->
+<title>The harbour and the sea</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+html.kit-app body #card .foot .kit-from{opacity:max(.72,var(--small,0))}
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .say{font-size:max(2.35cqh,13.5px)}
+.kit-app .card .keep{text-wrap:balance}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em}
+.card .react{gap:6px}.card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap}
+html.kit-app .card .react .rb.on{background:var(--k);color:var(--c)}
+#head{font-size:5.72cqw;line-height:1.12;letter-spacing:-.01em;white-space:nowrap}
+.stagebox{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stagebox[data-drag=off]{touch-action:auto;cursor:pointer}
+.view{position:absolute;inset:0;border-radius:max(2.6cqh,14px);overflow:hidden;background:#F3F0E2}
+.view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{font:600 max(2.35cqh,13.5px)/1.35 var(--body)}
+
+/* The years at its two ends, the cause in its middle. */
+.slide{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:10px}
+.yr{font:900 max(2.6cqh,15px)/1 var(--display);border:0;background:none;color:var(--k);cursor:pointer;min-width:40px;min-height:44px;padding:0;font-variant-numeric:tabular-nums}
+.track{position:relative;height:46px;display:flex;align-items:center}
+.track input{-webkit-appearance:none;appearance:none;width:100%;height:46px;background:transparent;margin:0;cursor:grab;touch-action:none}
+.track input::-webkit-slider-runnable-track{height:7px;border-radius:9px;background:var(--k)}
+.track input::-moz-range-track{height:7px;border-radius:9px;background:var(--k)}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-18.5px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5' fill='none' stroke='%2310100c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat;border:3.5px solid var(--k);box-sizing:border-box}
+.track input::-moz-range-thumb{width:44px;height:44px;border-radius:50%;background:#fff;border:3.5px solid var(--k);box-sizing:border-box}
+.cause{grid-column:2;justify-self:center;position:relative;display:flex;align-items:center;height:28px;font:600 13px/1 var(--body);background:var(--c);color:var(--k);padding:0 11px;border-radius:99px;box-shadow:inset 0 0 0 2.5px var(--k);white-space:nowrap}
+.cause::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-4.5px;background:var(--c);border-right:2.5px solid var(--k);border-bottom:2.5px solid var(--k);transform:rotate(45deg)}
+.cause i{display:inline-flex;align-items:center;overflow:hidden;font-style:normal;font-weight:800;letter-spacing:.09em;max-width:0;opacity:0;transition:max-width .45s cubic-bezier(.23,1,.32,1),opacity .3s ease}
+.cause i svg{width:18px;height:18px;flex:none;margin:0 5px 0 6px}
+.cause u{text-decoration:none;font-weight:800;padding-left:5px}
+.cause.told i{max-width:120px;opacity:1}
+.cause.told u{display:none}
+
+/* The foot belongs to the answer: until then its row, beside the save and share, is the instruction's. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .hint{min-height:2.7em;margin:0 calc(var(--kit-corner-w) + 4px) -9px 0;text-wrap:balance}
+@media (max-height:500px){
+  .slide{margin-top:-2px}
+  .cause{height:26px}
+  .kit-app .card .keep{padding:9px 14px;line-height:1.35}
+  .kit-app .card .keep b{display:inline;margin:0 .7em 0 0;white-space:nowrap}
+}
+</style>
+<article class="card" id="card" data-topic="nature" data-kind="Before and after">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">DRAG</span></div>
+    <h2 class="q" id="q">Moynaq, Uzbekistan, was a fishing port on the Aral Sea.</h2>
+    <p class="big gone" id="head">Nothing happened to the sea.</p>
+    <div class="stagebox" id="stage" data-drag><div class="view" id="view"><svg id="harbour" role="img" aria-label="A fishing boat moored at the pier of Moynaq in 1960, the sea all around it"></svg></div></div>
+    <div class="slide" id="slide">
+      <span class="cause" id="cause">the cause:<u>?</u><i><svg viewBox="0 0 24 24"><path d="M12 15v8" stroke="#10100c" stroke-width="2.4" stroke-linecap="round"/><circle cx="7.6" cy="9.6" r="4.6" fill="#fff" stroke="#10100c" stroke-width="2"/><circle cx="16.4" cy="9.6" r="4.6" fill="#fff" stroke="#10100c" stroke-width="2"/><circle cx="12" cy="14.6" r="4.6" fill="#fff" stroke="#10100c" stroke-width="2"/></svg>COTTON</i></span>
+      <button class="yr" id="y0" style="grid-column:1">1960</button>
+      <div class="track"><input type="range" data-drag id="year" min="0" max="1000" value="0" aria-label="Year, from 1960 to 2007"></div>
+      <button class="yr" id="y1">2007</button>
+    </div>
+    <p class="hint" id="hint">Drag the year forward and watch the harbour.</p>
+    <p class="say gone" id="say">Something happened to its rivers: from the 1960s they watered Soviet cotton instead.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>When something runs dry, ask what happened upstream.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · JAXA; NASA Earth Observatory</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const FROM = 1960, TO = 2007;
+  const INK = '#10100c', SKY = '#F3F0E2', SEA = '#1F6FE0', FOAM = '#ffffff', CREST = '#6BA8F6', SAND = '#EECB7A', DUNE = '#DDB262', WET = '#CFA04C', RING = '#FBEBC4';
+  const $ = Kit.$, mk = Kit.mk, svg = $('harbour'), view = $('view'), stage = $('stage'), input = $('year');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, still = () => Kit.calm || typeof gsap === 'undefined';
+  const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), mix = (a, b, k) => { const A = rgb(a), B = rgb(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k)))})`; };
+  const put = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+  let W = 1, H = 1, t = 0, swell = 0, far = 0, locked = false, ended = false, landed = false, told = false, touched = false, nudge = null;
+
+  // ---------- the harbour, back to front ----------
+  const FIXED = {'vector-effect': 'non-scaling-stroke', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'};
+  const sky = mk('rect', {x: 0, y: 0, fill: SKY}, svg);
+  const gulls = [[.68, .12, 1], [.8, .2, .8], [.9, .1, .65]].map(([x, y, s]) => ({x, y, s, e: mk('path', {d: 'M-9 -2Q-5 -7 0 0Q5 -7 9 -2', fill: 'none', stroke: INK, 'stroke-width': 2, ...FIXED}, svg)}));
+  const ground = mk('rect', {x: 0, fill: SAND}, svg);
+  const OLD = [.17, .27, .36, .45, .54, .64, .75], rings = OLD.map(() => mk('path', {fill: 'none', stroke: RING, 'stroke-linecap': 'round'}, svg));
+  const dunes = [[.1, .6, 1], [.8, .5, .8], [.24, .93, 1.3], [.93, .9, 1]].map(([x, y, s]) => ({x, y, s, e: mk('ellipse', {fill: DUNE}, svg)}));
+  const road = mk('path', {fill: DUNE}, svg);
+  const tufts = [[.13, .56, .8], [.9, .62, 1], [.07, .7, 1.1], [.37, .5, .6]].map(([x, y, s]) => ({x, y, s, e: mk('path', {d: 'M-10 0L-5 -13M0 0V-16M10 0L5 -13', stroke: '#7a8a3a', 'stroke-width': 2.4, ...FIXED}, svg)}));
+  const wet = mk('path', {fill: WET}, svg), sea = mk('path', {fill: SEA}, svg);
+  const waves = [[.12, .2], [.62, .3], [.3, .44], [.04, .6], [.93, .55], [.46, .8], [.74, .9]].map(([x, f]) => ({x, f, e: mk('path', {d: 'M-10 0Q0 -6 10 0', fill: 'none', stroke: CREST, 'stroke-width': 2.4, ...FIXED}, svg)}));
+  const foam = mk('path', {fill: 'none', stroke: FOAM, 'stroke-linecap': 'round'}, svg), skyline = mk('line', {x1: 0, stroke: INK, 'stroke-width': 2.5}, svg);
+  // The pier: its posts stood in water, then in sand.
+  const posts = [0, 1, 2, 3].map(() => mk('rect', {fill: '#6b4a2e', stroke: INK, 'stroke-width': 2.5}, svg)), marks = posts.map(() => mk('rect', {fill: '#d9c9a4'}, svg));
+  const under = mk('path', {fill: SEA, opacity: .62}, svg), deck = mk('rect', {fill: '#8a6240', stroke: INK, 'stroke-width': 2.5}, svg), bollard = mk('path', {fill: INK}, svg);
+  // The boat, a hundred long, its waterline at 0: it stays where it was moored, and the water leaves it.
+  const shade = mk('ellipse', {fill: '#00000024'}, svg), boat = mk('g', {}, svg);
+  mk('path', {d: 'M4 -10V-53M4 -51L47 -19M4 -51L-47 -13', fill: 'none', stroke: INK, 'stroke-width': 2, ...FIXED}, boat);
+  mk('path', {d: 'M4 -12V-54', stroke: INK, 'stroke-width': 3.6, ...FIXED}, boat);
+  const flag = mk('path', {d: 'M4.4 -54L18 -50L4.4 -46Z', fill: '#F2502C', stroke: INK, 'stroke-width': 2, ...FIXED}, boat);
+  const cabin = mk('path', {d: 'M-31 -9V-33.5H-2V-9Z', fill: '#ffffff', stroke: INK, 'stroke-width': 3, ...FIXED}, boat), roof = mk('path', {d: 'M-34.5 -33.8H1.5V-37.6H-34.5Z', fill: '#ffffff', stroke: INK, 'stroke-width': 3, ...FIXED}, boat);
+  for (const x of [-26, -14.5]) mk('rect', {x, y: -29, width: 8, height: 8.4, rx: 1.2, fill: INK}, boat);
+  const HULL = 'M-50 -14C-28 -8.5 14 -8.5 50 -21.5L41.5 13Q41 16 38 16H-38Q-41.5 16 -42.3 13Z';
+  mk('path', {d: HULL}, mk('clipPath', {id: 'hull'}, boat));
+  const hull = mk('path', {d: HULL}, boat), skin = mk('g', {'clip-path': 'url(#hull)'}, boat), keel = mk('rect', {x: -52, y: 2.5, width: 104, height: 15}, skin);
+  const rust = mk('path', {d: 'M-36 -5V3M-24 -3V8M-21 -3V1M10 -4V7M27 -8V0M30 -9V6M39 -13V-3', stroke: '#6a2f14', 'stroke-width': 2.8, fill: 'none', ...FIXED}, skin);
+  mk('path', {d: 'M-50 -7.6C-28 -2 14 -2 50 -15', fill: 'none', stroke: '#ffffff', opacity: .78, 'stroke-width': 2.6, ...FIXED}, skin);
+  mk('path', {d: HULL, fill: 'none', stroke: INK, 'stroke-width': 3, ...FIXED}, boat);
+  const over = mk('path', {fill: SEA}, svg), froth = mk('path', {fill: 'none', stroke: FOAM, 'stroke-linecap': 'round'}, svg), lap = mk('path', {fill: 'none', stroke: CREST, 'stroke-width': 2.6, 'stroke-linecap': 'round'}, svg), bank = mk('path', {fill: SAND}, svg), lip = mk('path', {fill: 'none', stroke: DUNE, 'stroke-width': 2.6, 'stroke-linecap': 'round'}, svg);
+  const rope = mk('path', {fill: 'none', stroke: INK, 'stroke-width': 2.2, 'stroke-linecap': 'round'}, svg);
+  const year = mk('text', {fill: INK, 'font-family': 'Fraunces', 'font-weight': 900, 'letter-spacing': '-.02em'}, svg), where = mk('g', {}, svg);
+  const what = mk('text', {fill: INK, 'font-family': 'Figtree', 'font-weight': 800, 'text-anchor': 'end', 'letter-spacing': '.09em'}, where), km = mk('text', {fill: INK, 'font-family': 'Fraunces', 'font-weight': 900, 'text-anchor': 'end', 'letter-spacing': '-.01em'}, where);
+  const arrow = mk('path', {fill: 'none', stroke: INK, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, where);
+  what.textContent = 'THE SEA'; km.textContent = '77 km';
+
+  function draw() {
+    const e = t * t * (3 - 2 * t), hz = H * .36, at = k => lerp(H * .9, hz, k * k * (3 - 2 * k)), s = at(t), near = y => (y - hz) / (H - hz);
+    // The water's edge, a slow line that flattens as it goes.
+    const edge = (y, x) => y + (y - hz) * .055 * (Math.sin(x / W * 5.1 + .5) * .65 + Math.sin(x / W * 11.7 + 2.1) * .35);
+    const xs = Array.from({length: 33}, (_, i) => W * i / 32), join = pts => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(''), line = (y, dy = 0) => join(xs.map(x => [x, edge(y, x) + dy]));
+    const has = clamp((s - hz) / (H * .05), 0, 1);
+    put(sky, {width: W, height: hz}); put(ground, {y: hz, width: W, height: H - hz});
+    gulls.forEach((g, i) => { const go = clamp((t - .08 - i * .06) / .34, 0, 1); put(g.e, {transform: `translate(${W * (g.x + go * .16)} ${H * (g.y - go * .1)}) scale(${W / 330 * g.s})`, opacity: 1 - go}); });
+    rings.forEach((r, i) => { const y = at(OLD[i]), k = clamp((t - OLD[i]) / .06, 0, 1); put(r, {d: line(y), 'stroke-width': lerp(1, 3, near(y)), opacity: k * .85}); });
+    const dry = clamp((e - .35) / .4, 0, 1);
+    dunes.forEach(d => put(d.e, {cx: W * d.x, cy: H * d.y, rx: W * .12 * d.s, ry: H * .02 * d.s, opacity: dry}));
+    tufts.forEach((f, i) => put(f.e, {transform: `translate(${W * f.x} ${H * f.y}) scale(${Math.min(W, H) / 330 * f.s})`, opacity: clamp((e - .5 - i * .08) / .15, 0, 1)}));
+    put(road, {d: `M${W * .93} ${H}C${W * .97} ${H * .8} ${W} ${H * .61} ${W * .86} ${H * .47}C${W * .8} ${H * .42} ${W * .84} ${H * .385} ${W * .85} ${hz}H${W * .855}C${W * .855} ${H * .385} ${W * .83} ${H * .415} ${W * .9} ${H * .46}C${W * .95} ${H * .49} ${W * .98} ${H * .52} ${W} ${H * .55}V${H}Z`, opacity: far});
+    put(wet, {d: line(s, (s - hz) * .07 + 1.5) + `L${W} ${hz}L0 ${hz}Z`, opacity: has});
+    put(sea, {d: line(s) + `L${W} ${hz}L0 ${hz}Z`, opacity: s - hz < .5 ? 0 : 1});
+    put(foam, {d: line(s), 'stroke-width': lerp(1.2, 4, near(s)), opacity: has});
+    waves.forEach(w => { const y = lerp(hz, s, w.f), k = lerp(.35, 1.15, near(y)); put(w.e, {transform: `translate(${W * w.x} ${y}) scale(${W / 330 * k * 1.3})`, opacity: clamp((s - hz) / (H * .22) - .3, 0, 1)}); });
+    put(skyline, {x2: W, y1: hz, y2: hz});
+    // The pier.
+    const py = H * .745, pw = W * .265, ph = Math.max(7, H * .03), wl = H * .7, L = Math.min(W * .6, H * .92), bx = W * .615, d = L * .16;
+    posts.forEach((p, i) => { const x = pw * (i + .42) / 3.9; put(p, {x: x - ph * .42, y: py, width: ph * .84, height: H * .215}); put(marks[i], {x: x - ph * .42 + 1.25, y: py + ph * 1.9, width: ph * .84 - 2.5, height: 3, opacity: clamp((t - .3) / .15, 0, 1)}); });
+    put(deck, {x: -3, y: py, width: pw + 3, height: ph}); put(bollard, {d: `M${pw - 15} ${py - 1}v-6h-2.4v-3.6h11v3.6h-2.4v6z`});
+    const wy = py + ph * 1.6, low = Array.from({length: 13}, (_, i) => { const x = lerp(pw + ph * .4, 0, i / 12); return `L${x} ${Math.max(wy, edge(s, x))}`; }).join('');
+    put(under, {d: `M0 ${wy}H${pw + ph * .4}${low}Z`});
+    // The boat: afloat it swells with the water, then settles and leans.
+    const lean = clamp((wl + d - s) / (d * 3), 0, 1), by = wl + lean * d * .62 + swell * 1.5 * (1 - lean), turn = -6.5 * lean + swell * .7 * (1 - lean), rad = turn * Math.PI / 180, k = L / 100;
+    put(boat, {transform: `translate(${bx} ${by}) rotate(${turn}) scale(${k})`});
+    put(hull, {fill: mix('#24467a', '#a4522a', e)}); put(keel, {fill: mix('#b23b2a', '#7d3a1e', e)}); put(rust, {opacity: clamp((e - .4) / .4, 0, 1)}); put(flag, {opacity: 1 - clamp((t - .25) / .2, 0, 1)});
+    put(cabin, {fill: mix('#ffffff', '#efe2c8', e)}); put(roof, {fill: mix('#ffffff', '#d9bf94', e)});
+    put(shade, {cx: bx - L * .01, cy: by + d * 1.02, rx: L * .47, ry: d * .3, opacity: clamp((lean - .4) / .4, 0, 1)});
+    // While it floats the water covers its keel; aground, the sand has blown up against it.
+    const front = xs.filter(x => Math.abs(x - bx) < L * .62 && edge(s, x) > wl).map(x => [x, edge(s, x)]), wide = front.length > 1;
+    put(over, {d: wide ? join(front) + `L${front[front.length - 1][0]} ${wl}L${front[0][0]} ${wl}Z` : ''}); put(froth, {d: wide ? join(front) : '', 'stroke-width': lerp(1.2, 4, near(s))});
+    put(lap, {d: `M${bx - L * .53} ${wl + 1}H${bx - L * .455}M${bx + L * .47} ${wl + 1}H${bx + L * .53}M${bx - L * .3} ${wl + 5}H${bx + L * .1}`, opacity: clamp((s - wl) / (d * .7), 0, 1)});
+    const heap = clamp((lean - .5) / .5, 0, 1), sb = by + 21.5 * k, up = 13 * k * heap, at0 = bx - L * .47, m = f => at0 + L * f;
+    const mound = `M${m(0)} ${sb}C${m(.08)} ${sb - up * .2} ${m(.1)} ${sb - up} ${m(.24)} ${sb - up}C${m(.4)} ${sb - up} ${m(.46)} ${sb - up * .28} ${m(.72)} ${sb - up * .1}`;
+    put(bank, {d: heap ? mound + `L${m(.72)} ${sb + 3 * k}H${m(0)}Z` : ''}); put(lip, {d: heap ? mound : '', opacity: heap});
+    // Still moored: the rope hangs from the pier to the stern.
+    const sx = bx + (-48 * Math.cos(rad) + 13 * Math.sin(rad)) * k, sy = by + (-48 * Math.sin(rad) - 13 * Math.cos(rad)) * k, rx = pw - 11, ry = py - 7;
+    put(rope, {d: `M${rx} ${ry}Q${(rx + sx) / 2} ${Math.max(ry, sy) + 9} ${sx} ${sy}`});
+    // The year, big; at the end, where the water is.
+    const big = Math.min(H * .22, W * .2), lab = clamp(W * .04, 12, 13.5), num = clamp(H * .1, 19, 26);
+    put(year, {x: W * .055, y: big * .98 + H * .02, 'font-size': big}); year.textContent = Math.round(lerp(FROM, TO, t));
+    put(where, {opacity: far, transform: `translate(${(1 - far) * -10} 0)`}); const ax = W * .945, ay = hz - num * .86, al = num * .9; put(arrow, {d: `M${ax - al} ${ay}H${ax}M${ax - num * .3} ${ay - num * .3}L${ax} ${ay}L${ax - num * .3} ${ay + num * .3}`}); put(km, {x: ax - al - num * .34, y: hz - num * .56, 'font-size': num}); put(what, {x: ax + lab * .09, y: hz - num * 1.76, 'font-size': lab});
+  }
+
+  // ---------- the year, under the finger ----------
+  function set(v, by) {
+    if (locked) return;
+    v = clamp(v, 0, 1);
+    if (by && Math.floor((FROM + 47 * v) / 10) !== Math.floor((FROM + 47 * t) / 10)) Kit.haptic('selection');
+    t = v; if (by !== 'slider') input.value = Math.round(t * 1000);
+    draw();
+    if (t >= .5 && !told && by) { told = true; $('cause').classList.add('told'); }
+    if (t >= .985 && by) arrive();
+  }
+  const touch = () => { touched = true; if (nudge) { nudge.kill(); nudge = null; } };
+  input.addEventListener('input', () => { touch(); set(input.value / 1000, 'slider'); });
+  let drag = null;
+  stage.addEventListener('pointerdown', e => { if (ended) { peek(e); return; } if (locked) return; touch(); drag = {id: e.pointerId, x: e.clientX, t}; try { stage.setPointerCapture(e.pointerId); } catch (x) {} });
+  stage.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) set(drag.t + (e.clientX - drag.x) / (W * .82), 'scene'); });
+  const lift = () => { drag = null; if (!locked && t > .04) $('hint').textContent = 'Keep going, all the way to 2007.'; };
+  ['pointerup', 'pointercancel'].forEach(n => { stage.addEventListener(n, lift); input.addEventListener(n, lift); });
+  input.addEventListener('change', lift);
+  const run = to => { if (locked) return; touch(); if (still()) { set(to, 'tap'); return; } const o = {v: t}; nudge = gsap.to(o, {v: to, duration: 2.2 * Math.abs(to - t) + .2, ease: 'power1.inOut', onUpdate: () => set(o.v, 'tap')}); };
+  $('y0').onclick = () => run(0); $('y1').onclick = () => run(1);
+
+  // ---------- 2007 ----------
+  function arrive() {
+    locked = true; drag = null; t = 1; input.value = 1000; input.style.pointerEvents = 'none'; if (nudge) { nudge.kill(); nudge = null; }
+    stage.dataset.drag = input.dataset.drag = 'off'; Kit.haptic('medium'); draw();
+    if (still()) finish(); else gsap.delayedCall(.55, finish);
+  }
+  function finish() {
+    if (ended) return;
+    ended = true; Kit.answer({choice: 'Dragged to 2007', correct: null}); Kit.react($('react'));
+    svg.setAttribute('aria-label', 'The same harbour in 2007: the boat leans rusted on the sand, still tied to the pier. The sea is 77 kilometres away.');
+    const inn = document.querySelector('.in').getBoundingClientRect(), was = view.getBoundingClientRect(), q = $('q'), leaving = [q, $('slide'), $('hint')], boxes = leaving.map(e => e.getBoundingClientRect());
+    const rows = ['head', 'say', 'keep', 'react'].map($), foot = document.querySelector('.foot');
+    // The answer's rows take their places at once, out of sight, so the picture moves only once, to where it stays.
+    rows.forEach(e => e.classList.remove('gone')); $('tag').textContent = 'HOLD FOR 1960';
+    if (still()) { leaving.forEach(e => e.classList.add('gone')); far = 1; landed = true; fit(); return; }
+    leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: boxes[i].left - inn.left + 'px', top: boxes[i].top - inn.top + 'px', width: boxes[i].width + 'px'}));
+    gsap.to(leaving, {opacity: 0, duration: .3, onComplete: () => leaving.forEach(e => e.classList.add('gone'))});
+    gsap.set([...rows, foot], {opacity: 0});
+    const now = stage.getBoundingClientRect(), o = {k: 0};
+    const step = () => { const top = lerp(was.top - now.top, 0, o.k), h = lerp(was.height, now.height, o.k); Object.assign(view.style, {top: top + 'px', bottom: 'auto', height: h + 'px'}); W = now.width; H = h; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); draw(); };
+    step();
+    gsap.timeline()
+      .to(o, {k: 1, duration: .9, ease: 'power3.inOut', onUpdate: step, onComplete: () => { view.removeAttribute('style'); landed = true; fit(); }})
+      .to({}, {duration: .7, onUpdate() { far = this.progress(); draw(); }})
+      .fromTo(rows[0], {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .5, ease: 'power2.out'}, .55)
+      .fromTo([rows[1], rows[2], rows[3], foot], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .5, stagger: .1, ease: 'power2.out'}, .9);
+  }
+  // Read, the picture still answers a finger: 1960 for as long as it is held, then the years again.
+  let hold = null;
+  function peek() {
+    if (!landed || hold) return;
+    const o = {k: 1}, show = () => { t = o.k; far = clamp(o.k * 2 - 1, 0, 1); draw(); };
+    const go = (to, s, then) => { gsap.killTweensOf(o); if (still()) { o.k = to; show(); then && then(); } else gsap.to(o, {k: to, duration: s, ease: 'power2.inOut', onUpdate: show, onComplete: then}); };
+    let held = false;
+    const away = () => { held = true; Kit.haptic('light'); go(0, .7); }, ends = ['pointerup', 'pointercancel'];
+    hold = gsap.delayedCall(.14, away);
+    const back = e => {
+      ends.forEach(n => removeEventListener(n, back)); hold.kill();
+      const tap = !held; if (tap && e.type === 'pointercancel') { hold = null; return; }   // the app took the finger: a swipe
+      if (tap) away();
+      gsap.delayedCall(tap ? 1.3 : .2, () => go(1, 1, () => { hold = null; }));
+    };
+    ends.forEach(n => addEventListener(n, back));
+  }
+
+  function fit() { const f = Kit.fitSvg(svg); W = f.W; H = f.H; draw(); }
+  Kit.onShow.card = () => { if (!ended || landed) fit(); };
+  Kit.onEnter.card = () => {
+    if (still() || touched || locked || Kit.env.preview) return;
+    const o = {a: 0, v: 0};
+    gsap.to(o, {a: Math.PI * 2, duration: 4.4, ease: 'none', repeat: -1, onUpdate() { swell = Math.sin(o.a); if (ended) this.kill(); else if (t < .6) draw(); }});
+    // The first years run by themselves, and come back: it is the thumb that moves them.
+    nudge = gsap.timeline({delay: .7}).to(o, {v: .15, duration: .9, ease: 'power2.inOut', onUpdate: () => set(o.v)}).to(o, {v: 0, duration: .8, ease: 'power2.inOut', onUpdate: () => set(o.v)}, '+=.15');
+  };
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    touch();
+    for (let i = 1; i <= 24 && !locked; i++) { input.value = i * 1000 / 24; input.dispatchEvent(new Event('input')); await wait(20); }
+    await wait(Kit.calm ? 300 : 3400);
+  };
+})();
+Kit.single();
+</script>
+</html>

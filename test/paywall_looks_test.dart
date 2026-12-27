@@ -17,7 +17,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart' show DateFormat;
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -268,12 +267,12 @@ void main() {
             reason: words,
           );
         }
-        expect(find.text('NEW'), findsNWidgets(2));
-        expect(find.text(l.restorePurchases), findsOneWidget);
-        expect(find.text(l.termsOfUse), findsOneWidget);
-        expect(find.text(l.privacyPolicy), findsOneWidget);
+        expect(find.text('NEW'), findsNothing);
+        expect(find.text(l.restoreShort), findsOneWidget);
+        expect(find.text(l.termsShort), findsOneWidget);
+        expect(find.text(l.privacyShort), findsOneWidget);
         expect(
-          tester.getBottomLeft(find.text(l.restorePurchases)).dy,
+          tester.getBottomLeft(find.text(l.restoreShort)).dy,
           lessThanOrEqualTo(844),
         );
         // The real cards: as the features' marks in B and C, drifting in a
@@ -397,22 +396,9 @@ void main() {
   });
 
   group('C opens on the reader', () {
-    String month() =>
-        DateFormat.MMMM('en')
-            .format(DateTime.now().add(const Duration(days: 56)));
-
-    testWidgets('the outcome with its month, their subjects in the line', (
-      tester,
-    ) async {
+    testWidgets('their goal in the headline, painted', (tester) async {
       await open(tester, PaywallLook.c, prefs: _decides);
-      expect(headline(tester), 'Sharper by ${month()}');
-      expect(
-        find.text(
-          'Your plan: Psychology, Economics and Science · 5 cards a day',
-        ),
-        findsOneWidget,
-      );
-      // The month is painted, and only that.
+      expect(headline(tester), 'For people who want to decide better.');
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-headline')),
@@ -422,22 +408,18 @@ void main() {
       );
     });
 
-    testWidgets('a reader who told it nothing: five cards a day', (
+    testWidgets('a reader who told it nothing: the door\'s own', (
       tester,
     ) async {
       await open(tester, PaywallLook.c);
-      expect(headline(tester), 'Sharper by ${month()}');
-      expect(
-        find.text('Your plan: 5 cards a day, at your level'),
-        findsOneWidget,
-      );
+      expect(headline(tester), 'Be the one nobody fools.');
     });
 
-    testWidgets('every door opens on the same outcome', (tester) async {
+    testWidgets('a door reached for one thing opens on it', (tester) async {
       await open(tester, PaywallLook.c, source: 'journey', prefs: _decides);
-      expect(headline(tester), 'Sharper by ${month()}');
+      expect(headline(tester), 'See how much you really know.');
       await open(tester, PaywallLook.c, source: 'sixth card', prefs: _decides);
-      expect(headline(tester), 'Sharper by ${month()}');
+      expect(headline(tester), 'All five, yours.');
     });
 
     testWidgets('B, the same reader: the door’s own words', (tester) async {
@@ -584,9 +566,9 @@ void main() {
         expect(buy, findsNothing);
         expect(next, findsNothing);
         expect(rail, findsNothing);
-        expect(find.text('Restore purchases'), findsOneWidget);
-        expect(find.text('Terms of Use'), findsOneWidget);
-        expect(find.text('Privacy Policy'), findsOneWidget);
+        expect(find.text('Restore'), findsOneWidget);
+        expect(find.text('Terms'), findsOneWidget);
+        expect(find.text('Privacy'), findsOneWidget);
       });
     }
   });
@@ -648,7 +630,7 @@ void main() {
             reason: source,
           );
           expect(
-            tester.getBottomLeft(find.text(l.restorePurchases)).dy,
+            tester.getBottomLeft(find.text(l.restoreShort)).dy,
             lessThanOrEqualTo(667),
             reason: source,
           );

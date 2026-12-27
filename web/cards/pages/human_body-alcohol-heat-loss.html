@@ -25,7 +25,7 @@
       <div id="fig"><svg id="pic" aria-label="A body whose blood vessels widen and radiate heat"></svg></div>
       <div id="ctrl">
         <p id="cap">Sober: warm core, normal skin.</p>
-        <button id="drink">🍷 One more drink · 0/4</button>
+        <button id="drink">One more drink · 0/4</button>
       </div>
       <div id="why" class="gone">
         <p class="big">Warm skin, colder core</p>
@@ -174,7 +174,7 @@ Kit.$('drink').addEventListener('click', () => {
   if (lvl >= 4) return;
   lvl++; Kit.haptic('light');
   Kit.$('cap').textContent = CAPS[lvl];
-  Kit.$('drink').textContent = `🍷 One more drink · ${lvl}/4`;
+  Kit.$('drink').textContent = `One more drink · ${lvl}/4`;
   if (Kit.calm) { S.v = lvl; draw(); }
   else gsap.to(S, {v: lvl, duration: 1, ease: 'power2.out', onUpdate: draw});
   if (lvl === 4) setTimeout(finish, Kit.calm ? 50 : 1100);

@@ -13,7 +13,7 @@
 /* Its own sand and ink, except on a hard card ringed (env.hard), which is drawn on the ring's ground in its ink, as
    every hard card is; its two arrows' colours lit up there on the night ground. */
 :root:not(.kit-hard) #card{--c:#efe3c6 !important;--k:#211c16 !important;background:#efe3c6 !important}
-.card{--roll:#27477e;--slide:#a84d18}
+.card{--roll:#27477e;--slide:#9c4413}
 .kit-hard[data-theme=dark] .card{--roll:#6f9cff;--slide:#ff7a3c}
 .turn{position:relative;flex:1 1 auto;min-height:0;display:grid;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.8,.24,1)}
 .card .in{perspective:1600px}
@@ -43,6 +43,7 @@
 .back .foot{min-height:48px;padding-right:100px;box-sizing:border-box}
 .src{font-size:max(1.5cqh,12px);overflow-wrap:anywhere}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -53,9 +54,9 @@
         <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A gravel road seen from above, bending right. A rally car waits at the entry, with two faint lines ahead: one follows the bend, one drifts wide."></svg></div>
         <p class="say" id="say">Pick a reason, then say how sure you are.</p>
         <div id="opts">
-          <button class="opt" data-i="0">Gravel won't grip, so the slide can't be avoided</button>
-          <button class="opt" data-i="1">To lose speed: the slide works like a brake</button>
-          <button class="opt" data-i="2">To use both: roll forward and slide sideways</button>
+          <button class="opt" data-i="0">It can't help it: gravel won't grip</button>
+          <button class="opt" data-i="1">To lose speed: the slide is a brake</button>
+          <button class="opt" data-i="2">To roll and slide sideways at once</button>
         </div>
         <div class="sure" id="sure"></div>
         <div class="corner" aria-hidden="true"></div>
@@ -63,7 +64,7 @@
       <section class="face back" aria-hidden="true">
         <p class="big" id="big">It rolls forward and slides sideways at once.</p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="The rally car mid-bend, nose turned to the inside. Rolling pushes it along its nose and sliding carries it sideways, and together they carry it round the bend."></svg></div>
-        <p class="body">The video calls it almost a third kind of friction, halfway between rolling and sliding. Rolling drives the car forward, sliding carries it sideways, and using both lets it slow down less into the bend.</p>
+        <p class="body">It is almost a third kind of friction, halfway between rolling and sliding. Rolling drives the car forward, sliding carries it sideways, and using both lets it slow down less into the bend.</p>
         <div class="keep"><b>WHAT TO KEEP</b> A slide isn't always lost grip: used on purpose, it's a second force to steer with.</div>
         <div class="foot"><span class="src">Source · Geopop, “Come fa un pilota di rally a controllare l’auto su asfalto, sterrato e neve” (YouTube, 2022)</span></div>
       </section>
@@ -94,7 +95,8 @@ const Turn = {
     const fs = Math.max(12, Math.min(13.5, W / 26));
     const head = headIn != null ? headIn : fs * 3.4 + 8;
     const R = Math.max(36, Math.min(W * .5, (H - head) / 1.6)), RW = R * .42;
-    const cx = W * .86, x0 = cx - R;
+    // On the front, a bend left little height stands at the middle, its way out running on to the edge.
+    const cx = headIn != null ? Math.min(W * .86, W * .5 + R) : W * .86, x0 = cx - R;
     const slack = Math.max(0, H - head - 1.6 * R);
     const cy = head + slack * .5 + R + RW / 2 + 2;
     return {W, H, fs, R, RW, cx, cy, x0, L: RW * .72};

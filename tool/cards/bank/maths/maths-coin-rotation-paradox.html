@@ -31,7 +31,7 @@
       <svg id="map" role="img" aria-label="Two identical coins. A pale coin stays put; a gold coin with an arrow rolls around it along a route. Below, a scale of turns from 0 to 4 with a pin to drag."></svg>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Drag the pin along the scale to your guess. Then say how sure you are.</p>
+    <p class="say" id="say">Drag the pin along the scale to your guess, then let go.</p>
     <div id="why" class="gone"><p class="big">Two turns, not one.</p><p class="body">The rolling coin's centre travels a circle twice as wide as the coin: two of its own circumferences. <b>Drag the coin to roll it yourself.</b></p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Rolling around a circle, not along a line, adds one extra turn.</div>
     <div class="foot"><span class="src">Source · Veritasium, “The SAT Question Everyone Got Wrong” (YouTube, 2023)</span></div>
@@ -239,7 +239,7 @@
   }
   function markTruth(anim) {
     if (guess === 2) E.pinBody.style.fill = GOLD;
-    E.two.style.fill = GOLD;
+    E.two.style.fill = KI;
     if (anim && !Kit.calm) gsap.fromTo(E.truth, {opacity: 0, scale: 2.2, transformOrigin: '50% 50%'}, {opacity: 1, scale: 1, duration: .7, ease: 'back.out(2)'});
     else gsap.set(E.truth, {opacity: 1});
   }

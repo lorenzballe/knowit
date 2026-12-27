@@ -7,14 +7,16 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "Same push on a globe ten times heavier. How fast does it spin up?",
-  "answer": "A ten-times-heavier globe does move when pushed, but its large mass gives it a high rotational inertia. The same push adds spin ten times slower. To keep up, you must push ten times harder.",
+  "answer": "Ten times slower. A globe of the same size but ten times the mass has ten times the rotational inertia, so the same push builds up its spin at a tenth of the rate. It does move, at once; to keep up with the light one, you must push ten times harder.",
   "move": "Heavy things aren't hard to move; they're hard to speed up.",
+  "why": "Spin has its own version of Newton's second law: the turning force equals rotational inertia times the rate at which the spin grows. For a ball of a given size that inertia is proportional to its mass, so ten times the mass means a tenth of the gain in spin each second.",
   "keywords": [
     "inertia",
     "globe",
     "spin",
     "mass",
-    "veritasium"
+    "torque",
+    "rotational inertia"
   ],
   "era": "timeless",
   "region": "none",
@@ -29,11 +31,18 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Multiple-choice card asking how fast a globe ten times heavier spins up under the same push. Options: just as fast, ten times slower, or not at all. The reader picks an answer, then rates how sure they are.",
+    "label": "Two globes of the same size side by side, one light and one ten times heavier, with the same push drawn over each. The reader picks how fast the heavy one spins up: just as fast, ten times slower, or not at all, then says how sure they are. Both are then pushed together, and a button to hold lets the reader push them again.",
     "graded": false
   },
-  "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
-  "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=73s",
+  "source": "Urone and Hinrichs, College Physics 2e, OpenStax, 2022",
+  "source_kind": "book",
+  "reference": "https://openstax.org/books/college-physics-2e/pages/10-3-dynamics-of-rotational-motion-rotational-inertia",
+  "watch": {
+    "url": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=73s",
+    "by": "Veritasium (YouTube, 2011)"
+  },
+  "quote": "Furthermore, the more massive a merry-go-round, the slower it accelerates for the same torque.",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-27",
+  "pick": 2
 }

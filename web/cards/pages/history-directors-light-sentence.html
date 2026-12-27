@@ -173,9 +173,10 @@
     const x0 = gx1 + Math.max(3, k * 2), x1 = W - pad * .6 - fs * .75, sw = (x1 - x0) / MAX, gap = Math.max(1.2, sw * .14);
     // The director a little taller than the gate he stands in front of, or as tall as the yard leaves him under the sky
     // and the words over his head.
+    // Once answered, the guess's words stand on the wall, under its coping, not on the wire.
     // With the answer in a short box, the guess keeps no words over his ghost (the line under the drawing says it).
     const over = !done || lines > 1;
-    const mh = Math.min((yG - gTop) * 1.16, feet - skyH - (over ? fs * 1.7 : fs * .3), W * .42);
+    const mh = Math.min((yG - gTop) * 1.16, feet - (done && over ? yW0 + fs * 1.5 : skyH + (over ? fs * 1.7 : fs * .3)), W * .42);
     L.over = over;
     Object.assign(L, {numY, sH, p0, p1, feet, yG, yW0, gTop, gx0, gx1, x0, x1, sw, gap, mh, skyH, lines});
     const X = v => x0 + (x1 - x0) * v / MAX;
@@ -275,7 +276,7 @@
     } else if (L.over) {
       const t = words(L.labels, X(g), top, `${done ? 'your guess' : 'guess'} · ${fmt(g)} ${fmt(g) === '1' ? 'year' : 'years'}`, {weight: 800, max: L.W - 2 * pad});
       t.classList.add('guess');
-      if (done) t.setAttribute('fill-opacity', .6);
+      if (done) t.setAttribute('fill-opacity', .78);
       inside(t, X(g));
       L.guessT = t;
       if (done) clearOfAnswer();
@@ -294,7 +295,7 @@
   // With the answer, over the gate: out after two and a half years, and, where there is room, why.
   function answerWords() {
     const {fs, pad, W, lines} = L;
-    L.head = words(L.labels, pad * .9, pad * .5 + fs * 1.08, 'Out after 2.5 years', {anchor: 'start', weight: 800, fill: RED, size: fs * 1.1, max: W - 2 * pad});
+    L.head = words(L.labels, pad * .9, pad * .5 + fs * 1.08, 'Out after 2.5 years', {anchor: 'start', weight: 800, fill: 'color-mix(in srgb,#C8372A 84%,#111)', size: fs * 1.1, max: W - 2 * pad});
     L.sub = lines > 1 ? words(L.labels, pad * .9, pad * .5 + fs * 2.3, 'for the money only', {anchor: 'start', weight: 700, size: fs * .95, max: W - 2 * pad}) : null;
     walk();
     clearOfAnswer();
@@ -353,7 +354,7 @@
   });
   const up = () => {
     if (!dragging) return; dragging = false;
-    if (moved && !asked) { asked = true; sure.on(); Kit.$('say').textContent = 'Happy with it? Now say how sure you are.'; }
+    if (moved && !asked) { asked = true; sure.on(); if (sure.asks) Kit.$('say').textContent = 'Happy with it? Now say how sure you are.'; }
   };
   svg.addEventListener('pointerup', up);
   svg.addEventListener('pointercancel', up);

@@ -19,6 +19,8 @@
 /* The dome's reds, lit up on a hard card ringed (env.hard) on the night ground. */
 .card{--dome:#a30f0f;--dome-ink:#8a0c0c}
 .kit-hard[data-theme=dark] .card{--dome:#ff5c4d;--dome-ink:#ff7b6b}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -60,13 +62,13 @@ function draw() {
   // ground
   const gh = H - gy;
   Kit.mk('path', {d: `M0 ${gy} H${W * 0.38} V${H} H0 Z`, fill: '#e9b872'}, svg);
-  Kit.mk('rect', {x: W * 0.38, y: gy, width: W * 0.22, height: gh, fill: '#3a86c8'}, svg);
+  Kit.mk('rect', {x: W * 0.38, y: gy, width: W * 0.22, height: gh, fill: '#2b74b5'}, svg);
   const eu = Kit.mk('rect', {x: W * 0.6, y: gy, width: W * 0.4, height: gh, fill: '#7cb86b'}, svg);
   const lab = (x, t, c) => { const e = Kit.mk('text', {x, y: gy + gh / 2 + fs * 0.35, 'text-anchor': 'middle', fill: c, style: `font:800 ${fs}px var(--body);letter-spacing:.06em`}, svg); e.textContent = t; };
-  lab(W * 0.19, 'AFRICA', '#5a3a10'); lab(W * 0.49, 'SEA', '#fff'); lab(W * 0.8, 'EUROPE', '#fff');
+  lab(W * 0.19, 'AFRICA', '#5a3a10'); lab(W * 0.49, 'SEA', '#fff'); lab(W * 0.8, 'EUROPE', '#2b1a06');
   // clouds
   const clouds = Kit.mk('g', {}, svg), cs = m * 0.05;
-  [[0.64, 0.36], [0.84, 0.3], [0.76, 0.52]].forEach(([x, y]) => {
+  [[0.62, 0.36], [0.8, 0.3], [0.76, 0.52]].forEach(([x, y]) => {
     const g = Kit.mk('g', {fill: '#fff', stroke: '#10100c', 'stroke-width': 1.5}, clouds);
     [[-1, 0.3, 1], [0, -0.2, 1.3], [1.1, 0.3, 0.95]].forEach(([dx, dy, r]) => Kit.mk('circle', {cx: W * x + dx * cs, cy: H * y + dy * cs, r: r * cs}, g));
   });
@@ -81,8 +83,8 @@ function draw() {
   const dome = Kit.mk('g', {}, svg);
   Kit.mk('path', {d: `M${-rx} 0 A${rx} ${ry} 0 0 1 ${rx} 0 Z`, fill: 'rgba(214,40,40,.16)', stroke: 'var(--dome)', 'stroke-width': Math.max(2, m * 0.01), 'stroke-dasharray': '10 6'}, dome);
   const cY = -ry * 0.47, hS = fs * 2.2, hY = cY - fs * 1.8;
-  const hT = Kit.mk('text', {x: 0, y: hY, 'text-anchor': 'middle', fill: 'var(--dome-ink)', style: `font:900 ${hS}px var(--display)`}, dome); hT.textContent = 'H';
-  const cT = Kit.mk('text', {x: 0, y: cY, 'text-anchor': 'middle', fill: 'var(--dome-ink)', style: `font:800 ${fs}px var(--body);letter-spacing:.08em`}, dome); cT.textContent = 'CERBERUS';
+  const hT = Kit.mk('text', {x: 0, y: hY, 'text-anchor': 'middle', fill: 'var(--dome-ink)', style: `font:900 ${hS}px var(--display);paint-order:stroke;stroke:color-mix(in srgb,#d62828 16%,var(--c));stroke-width:5px;stroke-linejoin:round`}, dome); hT.textContent = 'H';
+  const cT = Kit.mk('text', {x: 0, y: cY, 'text-anchor': 'middle', fill: 'var(--dome-ink)', style: `font:800 ${fs}px var(--body);letter-spacing:.08em;paint-order:stroke;stroke:color-mix(in srgb,#d62828 16%,var(--c));stroke-width:5px;stroke-linejoin:round`}, dome); cT.textContent = 'CERBERUS';
   const arr = Kit.mk('g', {stroke: 'var(--dome-ink)', 'stroke-width': Math.max(3, m * 0.014), 'stroke-linecap': 'round', fill: 'none'}, dome);
   const a = m * 0.03;
   [-0.55, 0, 0.55].forEach(k => {
@@ -110,7 +112,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.answer({choice: said, correct: ok, sure: pct});
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
-  Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.show('keep');
   answered = true;
   Kit.onShow.card();
   if (Kit.calm) { P.p = 1; render(); }

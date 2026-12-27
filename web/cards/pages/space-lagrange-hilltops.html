@@ -18,7 +18,7 @@
 #map,#marks{position:absolute;inset:0;width:100%;height:100%;display:block}
 #marks{overflow:visible;pointer-events:none}
 #marks text{stroke:none;paint-order:normal;filter:none}
-#note{position:absolute;right:1.4cqh;bottom:1cqh;font:600 max(1.45cqh,11px)/1 var(--body);opacity:.7}
+#note{position:absolute;right:1.4cqh;bottom:1cqh;font:600 max(1.45cqh,12px)/1 var(--body);opacity:.92}
 .answered .q{font-size:max(2.5cqh,15px)}
 .answered #stage{cursor:default}
 @container (max-height:700px){.answered .in{gap:1.5cqh}.answered .keep{padding:max(1.5cqh,9px) max(4.5cqw,14px)}}
@@ -156,16 +156,22 @@
   // ---------- the marks and words ----------
   function marks(upto) {
     svg.innerHTML = '';
-    const fs = Math.max(11.5, Math.min(14, k * .105));
+    const fs = Math.max(12, Math.min(14, k * .105));
+    // a name beside a spot on the ridge is pushed on until it stands clear of the terraces, on one ground
+    const clear = (x, y, w) => { const on = X => { const a = (X - ox) / k, b = (oy - y) / k; return inMap(a, b) && bandAt(a, b) > 0; }; let i = 0; while (i++ < 60 && (on(x - 4) || on(x + w / 2) || on(x + w))) x += 1.5; return x; };
     const txt = (x, y, s, a) => { const e = Kit.mk('text', Object.assign({x, y, style: 'font-family:var(--body),Figtree,sans-serif;stroke:none', 'font-weight': 700, 'font-size': fs, fill: inkAt(x, y - fs * .35)}, a), svg); e.textContent = s; return e; };
     const [sx, sy] = toS(-MU, 0), [ex, ey] = toS(1 - MU, 0);
     txt(sx, sy + Math.max(7, k * .075) * 1.9 + fs * .9, 'Sun', {'text-anchor': 'middle'});
-    txt(ex, ey + fs * 1.55, 'Earth', {'text-anchor': 'middle'});
+    // Earth's name stands on the ridge itself: the edges of the terraces stop short of its letters
+    const ea = (ex - ox) / k, eb = (oy - ey - fs * 1.2) / k, bed = css(inMap(ea, eb) ? pal.cols[bandAt(ea, eb)] : pal.C);
+    txt(ex, ey + fs * 1.55, 'Earth', {'text-anchor': 'middle', style: `font-family:var(--body),Figtree,sans-serif;paint-order:stroke;stroke:${bed};stroke-width:4px;stroke-linejoin:round`});
     PTS.forEach((P, i) => {
       const [X, Y] = toS(...P.p), chosen = i === pick, ink = inkAt(X, Y);
       if (chosen) Kit.mk('circle', {cx: X, cy: Y, r: 10, fill: 'none', stroke: ink, 'stroke-width': 2.2}, svg);
       Kit.mk('circle', {cx: X, cy: Y, r: chosen ? 4.5 : 5.5, fill: chosen ? ink : 'none', stroke: ink, 'stroke-width': 2}, svg);
-      const lx = X + P.lab[0] * (P.lab[1] ? fs * .85 : 15), ly = Y + (P.lab[1] < 0 ? -fs * .75 : P.lab[1] > 0 ? fs * 1.55 : fs * .36);
+      const ridge = P.k === 'L3' || P.k === 'L4' || P.k === 'L5', ly = Y + (P.k === 'L3' ? -fs * 1.2 : P.lab[1] < 0 ? -fs * .75 : P.lab[1] > 0 ? fs * 1.55 : fs * .36);
+      let lx = X + P.lab[0] * (P.lab[1] ? fs * .85 : 15);
+      if (ridge) lx = clear(lx, ly - fs * .35, fs * 1.25);
       const anchor = P.lab[0] < 0 ? 'end' : P.lab[0] > 0 ? 'start' : 'middle';
       const t = txt(lx, ly, P.k, {'text-anchor': anchor});
       // after the run, a verdict beside each name

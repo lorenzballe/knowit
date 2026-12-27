@@ -15,6 +15,8 @@
 @keyframes flowd{to{stroke-dashoffset:-14}}
 .kit-calm .flowd{animation:none}
 .answered .q{font-size:max(2.4cqh,15px)}
+/* a small phone, once the answer is in: the question steps aside, so the football is drawn whole */
+@container (max-height:520px){.answered .q,.answered .more{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Drag the card · match the code">
   <div class="in">
@@ -37,7 +39,7 @@
   // resolved in layout() from the card's own colours
   let K = '#10100c', C = '#ffb300', LEA = '#3a2a10', LEA2 = '#2a1e0c', STITCH = '#6b4c14', BRASS = '#c08600', BAYF = '#1a140a',
     DIM = '#d99a00', CG = '#a87400', CI = '#7a7266', SG = '#ffb300', SW = PAPER, RULE = '#ddd4c0', EMPTY = '#f0a800';
-  const WHY = 'The football could, in theory, launch a strike from afar, so first the president must prove it is really him. The NSA generates the <b>Gold Codes</b> and prints them on a small plastic card he carries. His code must <b>match</b> the one the football shows.';
+  const WHY = 'The football could, in theory, launch a strike from afar, so first the president must prove it is really him. The NSA generates the <b>Gold Codes</b> and prints them on a small plastic card he carries.<span class="more"> His code must <b>match</b> the one the football shows.</span>';
   const CODE_IDX = [0, 1, 3, 4, 6, 7];
   let W = 0, H = 0, fs = 12, G = {}, D = {}, done = false, drag = null, shown = false, count = -1, ambient = [], hintGone = false;
   const pos = {x: 0, y: 0}, level = {v: 0}, slosh = {a: 0};
@@ -100,7 +102,8 @@
     }
     const spare = Math.max(0, avail - (cardH + gapTop + ch));
     gapTop += spare * .3;
-    const top0 = pad * .6 + spare * .35, cy = top0 + cardH + gapTop, hH = fs * .95;
+    // once the card is in, a short stage gives the case the room the card has left
+    const top0 = pad * .6 + spare * .35, cy = done ? Math.min(top0 + cardH + gapTop, H - ch - 3) : top0 + cardH + gapTop, hH = fs * .95;
 
     // ---- inside the case ----
     const tm = Math.max(fs * .9, ch * .1);
@@ -147,7 +150,7 @@
     [cx + cw * .13, cx + cw * .9].forEach(x => mk('rect', {x: x - fs * .7, y: cy - 2, width: fs * 1.4, height: fs * .8, rx: 2, fill: BRASS}, cs));
 
     // name + light
-    const nm = txt(cs, mx, plateY, null, {'text-anchor': 'middle', fill: BRASS, 'font-weight': 700});
+    const nm = txt(cs, mx, plateY, null, {'text-anchor': 'middle', fill: C, 'font-weight': 700});
     pick(nm, ['Nuclear football', 'Football'], cw * .58);
     G.led = mk('circle', {cx: cx + cw * .06, cy: plateY - fs * .33, r: fs * .28, fill: LEDOFF}, cs);
 

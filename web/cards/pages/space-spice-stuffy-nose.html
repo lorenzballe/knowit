@@ -12,7 +12,7 @@
 .seg{flex:1;font:700 max(2cqh,13px)/1.1 var(--body);border:0;background:transparent;color:var(--k);border-radius:999px;padding:1.3cqh 2cqw;cursor:pointer}
 .seg.on{background:var(--k);color:var(--c)}
 .spice{font:700 max(2cqh,13px)/1.1 var(--body);border:0;border-radius:999px;background:#e0452b;color:#fff;padding:1.3cqh 4.5cqw;cursor:pointer;transition:opacity .3s}
-.spice:disabled{opacity:.3;cursor:default}
+.spice:disabled{opacity:1;color:var(--k);background:transparent;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 55%,transparent);cursor:default}
 #why{display:flex;flex-direction:column;gap:.6cqh}
 #why .body{font:500 max(1.85cqh,12px)/1.3 var(--body);margin:0}
 .say{overflow-wrap:anywhere}
@@ -145,7 +145,8 @@ function apply(anim){
   gsap.to(D.food, {attr: {fill: spiced ? RED : FOOD}, duration: d});
   if (!spiced) gsap.to(D.shaker, {opacity: 0, duration: d * .5});
   gsap.to(D.mfill, {attr: {y: D.mb - (D.mb - D.mt) * lv, height: (D.mb - D.mt) * lv, fill: spiced ? RED : 'var(--k)'}, duration: d, ease: 'power2.out'});
-  D.tl.textContent = sp ? 'fluids rise to the head' : 'fluids sink to the legs';
+  // on two lines, inside the body
+  D.tl.innerHTML = ''; (sp ? ['fluids rise', 'to the head'] : ['fluids sink', 'to the legs']).forEach((t, i) => { Kit.mk('tspan', {x: D.cx, dy: i ? '1.2em' : 0}, D.tl).textContent = t; });
   D.gt.textContent = sp ? '0 g' : '1 g';
 }
 

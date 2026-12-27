@@ -65,7 +65,7 @@ function draw(){
     fill: GOLD, stroke: 'var(--k)', 'stroke-width': 0.1 * u, 'stroke-linejoin': 'round'}, g.bag);
   line(-0.2 * u, 0.1 * u, 0.2 * u, 0.1 * u, g.bag);
   if (0.55 * u * 0.9 >= 12)
-    mk('text', {x: 0, y: 0.92 * u, 'text-anchor': 'middle', fill: GOLD_D, style: `font:800 ${0.55 * u}px var(--display)`}, g.bag).textContent = '€';
+    mk('text', {x: 0, y: 0.92 * u, 'text-anchor': 'middle', fill: '#5f4204', style: `font:800 ${0.55 * u}px var(--display)`}, g.bag).textContent = '€';
   g.front = mk('g', {}, svg);
   // Wolf, facing right, feet at origin
   g.wolf = mk('g', {}, g.back);

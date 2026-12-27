@@ -34,7 +34,7 @@
 <script src="kit/astute-card.js"></script>
 <script>
 const INK = '#10100c';
-const COL = {w:'#1b5fb0', h:'#ffffff', t:'#0b6b3a', c:'#d9500c', o:'#7a2bd1', panel:'#0e1a2c', line:INK};
+const COL = {w:'#1b5fb0', h:'#ffffff', t:'#0b6b3a', c:'#d9500c', o:'#7a2bd1', panel:'#0e1a2c', line:INK}, TINK = '#0a5a31';
 const LENS = {w:'#7cc0ff', h:'#ffffff', t:'#3cf08f'};
 const BTN = ['Zoom into a drop', 'Pour it through the filters', 'Zoom into what got through'];
 const SAY = ['Tap to zoom in, step by step.', 'Inside a drop: water plus dissolved radioactive atoms. Pour it.', 'Only water came out. Zoom into the green ones.'];
@@ -141,7 +141,7 @@ function build() {
   };
   els.f1 = filt(f1y, COL.c, '1 · Cesium filter');
   els.f2 = filt(f2y, COL.o, '2 · ALPS');
-  els.out = txt(scene, W / 2, H - f * .75, 'Out: water, with tritium inside it', f, {'text-anchor': 'middle', fill: COL.t});
+  els.out = txt(scene, W / 2, H - f * .75, 'Out: water, with tritium inside it', f, {'text-anchor': 'middle', fill: TINK});
   els.parts = parts.map(p => {
     const g = Kit.mk('g', {}, scene);
     mol(g, p.type, G.r);
@@ -173,19 +173,19 @@ function build() {
     // what the lens shows, wrapped to the room on its right
     const x0 = cx + R + 12, avail = W - x0 - 4, probe = txt(mag, 0, -50, '', f);
     const wrap = str => { const out = []; let cur = ''; for (const w of str.split(' ')) { const nx = cur ? cur + ' ' + w : w; probe.textContent = nx; if (cur && probe.getComputedTextLength() > avail) { out.push(cur); cur = w; } else cur = nx; } if (cur) out.push(cur); return out; };
-    const lines = [].concat(wrap('T is tritium, a kind of hydrogen:').map(t => [t, INK]), wrap('it is the water molecule itself').map(t => [t, COL.t]));
+    const lines = [].concat(wrap('T is tritium, a kind of hydrogen:').map(t => [t, INK]), wrap('it is the water molecule itself').map(t => [t, TINK]));
     probe.remove();
     const lh = f * 1.25, y0 = cy - lines.length * lh / 2 + f * .95;
     lines.forEach(([t, col], i) => txt(mag, x0, y0 + i * lh, t, f, {fill: col}));
   } else {
     // veil in the card's own colour: it only calms the scene behind the lens
     Kit.mk('rect', {x: 0, y: legH, width: W, height: H - legH, fill: '#00E5A0', opacity: .85}, mag);
-    const R = Math.min(W * .34, (H - legH) * .28), cx = W / 2, cy = legH + (H - legH) * .42;
+    const R = Math.min(W * .34, (H - legH) * .28, (H - legH - f * 4.2) / 2), cx = W / 2, cy = Math.min(legH + (H - legH) * .42, H - f * 3.9 - R);
     Kit.mk('circle', {cx, cy, r: R, fill: '#13263f', stroke: INK, 'stroke-width': Math.max(3, f * .25)}, mag);
     const mr = R * .32;
     atoms(cx, cy, mr, Math.max(13, mr * .75));
     txt(mag, cx, cy + R + f * 1.5, 'T is tritium, a kind of hydrogen:', f, {'text-anchor': 'middle'});
-    txt(mag, cx, cy + R + f * 2.9, 'it is the water molecule itself', f, {'text-anchor': 'middle', fill: COL.t});
+    txt(mag, cx, cy + R + f * 2.9, 'it is the water molecule itself', f, {'text-anchor': 'middle', fill: TINK});
   }
   G.short = short;
   els.mag = mag;

@@ -8,6 +8,7 @@ has drifted from the listing.
 """
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -119,8 +120,14 @@ class HonestyTest(unittest.TestCase):
         self.assertTrue(any("price" in p for p in found), found)
 
     def test_more_drawn_cards_than_the_bank_has(self):
-        found = problems(swapped("More than 900 cards are drawn", f"More than {FACTS['drawn'] + 100} cards are drawn"))
+        said = re.search(r"More than \d+ cards are drawn", LISTING).group(0)
+        found = problems(swapped(said, f"More than {FACTS['drawn'] + 100} cards are drawn"))
         self.assertTrue(any("drawn" in p for p in found), found)
+
+    def test_the_hours_before_the_free_days_end(self):
+        self.assertEqual(FACTS["cancel_hours"], 24)
+        found = problems(swapped("cancel at least 24 hours before", "cancel at least 12 hours before"))
+        self.assertTrue(any("24" in p or "cancel" in p for p in found), found)
 
     def test_the_levels_of_how_sure(self):
         found = problems(swapped("from 50% to 90%", "from 0% to 100%"))
@@ -182,6 +189,23 @@ class OtherLanguagesTest(unittest.TestCase):
     def test_whats_new_is_held_to_play_500(self):
         found = problems(swapped("La primera versión de Astute.", "La primera versión de Astute. " + "x" * 500))
         self.assertTrue(any("[es] What's New" in p and "500" in p for p in found), found)
+
+
+class PlansTest(unittest.TestCase):
+    TEXT = check_listing.PLANS.read_text(encoding="utf-8")
+
+    def test_the_plans_words_as_they_stand_pass(self):
+        self.assertEqual(check_listing.plans(self.TEXT, FACTS), [])
+
+    def test_a_benefit_too_long_and_one_missing_are_caught(self):
+        long = swapped("Ein KI-Assistent für jede Karte", "Ein KI-Assistent für jede Karte, jeden einzelnen Tag", self.TEXT)
+        self.assertTrue(any("[de] Benefit 2" in p and "40" in p for p in check_listing.plans(long, FACTS)))
+        gone = swapped("### Plan description\nCinq cartes pour toi, assistant IA et livres\n", "", self.TEXT)
+        self.assertTrue(any("[fr] Plan description: missing" in p for p in check_listing.plans(gone, FACTS)))
+
+    def test_a_price_is_refused(self):
+        found = check_listing.plans(swapped("Astute+ anual", "Astute+ anual 44,99 €", self.TEXT), FACTS)
+        self.assertTrue(any("the store says the price" in p for p in found), found)
 
 
 class ImagesTest(unittest.TestCase):

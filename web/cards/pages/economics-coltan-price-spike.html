@@ -1,11 +1,12 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: economics-coltan-price-spike -->
 <!-- The picture: a slice of red Congolese ground with a hand-dug shaft and a tunnel where a miner digs out coltan; on
-     the surface a kilo of the ore, its price beside it as a pile of euro notes in bundles of €15 (the price before the
-     boom), and a smartphone standing over them, the gadget the boom was for. The reader drags the pile up to a guess
-     (a €5 note at a time) and says how sure; then the real pile is stacked again bundle by bundle, twelve of them, to
-     €180, the guess a dashed line across it. Flat colours, thick ink outlines; drawn again at its real size whenever
-     its room changes. -->
+     the surface a lump of the ore, its price beside it as a pile of dollar notes in bundles of $20, and a phone
+     standing over them, the gadget the boom was for. The prices are the USGS's, at the end of each year, for a pound
+     of the tantalum oxide in the ore: $34 in 1999, $220 in 2000, $37 in 2001. The reader drags the pile up to a guess
+     and says how sure; then the real pile is stacked to $220, the guess a dashed line across it, and drops to $37,
+     its height of the year before left standing as an outline. Flat colours, thick ink outlines; drawn again at its
+     real size whenever its room changes. -->
 <title>Astute free card</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -15,7 +16,6 @@
 #plot{flex:1;min-height:0;position:relative}
 #g{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:ns-resize}
 #why{display:flex;flex-direction:column;gap:.8cqh}
-#why .big{font:800 max(3cqh,18px)/1.1 var(--display);margin:0}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:break-word}
 #g .hint{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(-5px)}}
@@ -24,20 +24,21 @@
 <article class="card" id="card" data-topic="economics" data-kind="Drag a guess · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">PRICE SHOCK</span></div>
-    <h2 class="q">After the early-2000s gadget boom, what did a kilo of coltan cost?</h2>
+    <h2 class="q">From $34 a pound in 1999, how high did the gadget boom push coltan?</h2>
     <div class="stagebox" id="stage">
-      <div id="plot"><svg id="g" role="img" aria-label="A coltan mine in red ground: a miner digs in a tunnel under the surface. On top lie a kilo of coltan, its price of €15 as a small pile of euro notes, and a big smartphone. Drag the pile up to your guess."></svg></div>
-      <div id="why" class="gone"><p class="big">€15 → €180 a kilo</p><p class="body">Coltan is essential for smartphones and other electronics. When electronic devices boomed in the early 2000s, its price shot up twelvefold.</p></div>
+      <div id="plot"><svg id="g" role="img" aria-label="A coltan mine in red ground: a miner digs in a tunnel under the surface. On top lie a lump of the ore, its 1999 price of $34 a pound as a small pile of dollar notes, and a big phone. Drag the pile up to your guess."></svg></div>
+      <div id="why" class="gone"><p class="body">Afraid of running out, makers of electronic parts ordered double and triple. The shortage never came, and within a year the price was back.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">It cost €15 a kilo. Drag the pile up to your guess.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The gadget boom made coltan 12× pricier: €15 to €180 per kilo.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023).</span></div>
+    <p class="say" id="say">That was the price of the tantalum oxide in the ore. Drag the pile up to your guess.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Fear of a shortage makes buyers order double, and that looks like a shortage.</div>
+    <div class="foot"><span class="src">Source · US Geological Survey, Metal Prices, 2013.</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const REAL = 180, YMAX = 240, NOTE_EUR = 5, BUNDLE = 3;          // a €5 note; three of them, €15, a bundle
+// Dollars for a pound of the tantalum oxide in the ore, at the end of 1999, 2000 and 2001; a note, a bundle, a step.
+const START = 34, REAL = 220, AFTER = 37, YMAX = 270, NOTE_USD = 5, BUNDLE = 20, STEP = 2;
 // One ink for every outline; a pale sky; the red earth of the mine in three bands and its dark hole; the ore nearly
 // black with grey glints; the money green, its bundles held by a cream strap; the phone black with a blue screen.
 const INK = '#10100c', SKY = '#FFF6D2', EARTH = ['#DE7646', '#C65F37', '#A5492A'], HOLE = '#4A2414', WOOD = '#E9C17A';
@@ -46,8 +47,8 @@ const SCREEN = '#3C8BE6', APP = '#FFF6DC', SKIN = '#7A4428', SHIRT = '#FFF6DC';
 const FONT = 'Figtree, system-ui, sans-serif', SERIF = 'Fraunces, Georgia, serif';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const f1 = n => (Math.round(n * 10) / 10).toString();
-let g = 15, moved = false, locked = false, revealed = false, geo = null;
-const S = {real: 0};      // notes in the real pile, once it is shown
+let g = START, moved = false, locked = false, revealed = false, geo = null;
+const S = {v: START, peak: false, fell: false};      // the real pile once it is shown: its dollars, whether it has been to the top, whether it has come down
 
 function text(p, x, y, s, size, a = {}) {
   const t = Kit.mk('text', Object.assign({x: f1(x), y: f1(y), 'font-size': f1(size), 'font-family': FONT, 'font-weight': 800, fill: INK, 'text-anchor': 'middle'}, a), p);
@@ -123,23 +124,23 @@ function phone(p, x, foot, w, h, k) {
   Kit.mk('rect', {x: f1(x + w * .36), y: f1(foot - h + b + s * .2), width: f1(w * .28), height: f1(Math.max(4, s * .3)), rx: f1(s * .15), fill: INK}, p);
   Kit.mk('rect', {x: f1(x), y: f1(foot - h), width: f1(w), height: f1(h), rx: f1(r), fill: 'none', stroke: INK, 'stroke-width': f1(k)}, p);
 }
-// A pile of notes standing on y, seen a little from above: its front, its side, its top; a line between notes, an
-// ink line and a strap round each bundle of three.
-function pile(p, L, n, k) {
-  const {px, pw, dx, dd, gy, t} = L, h = n * t, top = gy - h;
+// A pile of notes standing on the ground, seen a little from above: its front, its side, its top; a line between
+// notes, an ink line and a strap round each bundle.
+function pile(p, L, v, k) {
+  const {px, pw, dx, dd, gy, ppe} = L, h = v * ppe, top = gy - h, one = BUNDLE * ppe;
   const side = `M${f1(px + pw)},${f1(top)} L${f1(px + pw + dx)},${f1(top - dd)} L${f1(px + pw + dx)},${f1(gy - dd)} L${f1(px + pw)},${f1(gy)} Z`;
   const lid = `M${f1(px)},${f1(top)} L${f1(px + pw)},${f1(top)} L${f1(px + pw + dx)},${f1(top - dd)} L${f1(px + dx)},${f1(top - dd)} Z`;
   Kit.mk('rect', {x: f1(px), y: f1(top), width: f1(pw), height: f1(h), fill: NOTE[0]}, p);
   Kit.mk('path', {d: side, fill: NOTE[1]}, p);
-  const sx = px + pw * .41, sw = pw * .18, full = Math.floor(n / BUNDLE);
-  if (BUNDLE * t >= 6) for (let j = 0; j < full; j++) Kit.mk('rect', {x: f1(sx), y: f1(gy - (j + 1) * BUNDLE * t), width: f1(sw), height: f1(BUNDLE * t), fill: STRAP}, p);
-  for (let i = 1; i < n; i++) {
-    const y = gy - i * t, b = i % BUNDLE === 0;
-    if (!b && t < 3.2) continue;
-    Kit.mk('path', {d: `M${f1(px)},${f1(y)} H${f1(px + pw)} L${f1(px + pw + dx)},${f1(y - dd)}`, fill: 'none', stroke: b ? INK : NOTE[2], 'stroke-width': b ? Math.max(1.2, Math.min(2, t * .45)) : 1, opacity: b ? .9 : .55}, p);
+  const sx = px + pw * .41, sw = pw * .18;
+  if (one >= 6) Kit.mk('rect', {x: f1(sx), y: f1(top), width: f1(sw), height: f1(h), fill: STRAP}, p);
+  for (let d = NOTE_USD; d < v - .5; d += NOTE_USD) {
+    const y = gy - d * ppe, b = d % BUNDLE === 0;
+    if (!b && NOTE_USD * ppe < 3.2) continue;
+    Kit.mk('path', {d: `M${f1(px)},${f1(y)} H${f1(px + pw)} L${f1(px + pw + dx)},${f1(y - dd)}`, fill: 'none', stroke: b ? INK : NOTE[2], 'stroke-width': b ? clamp(one * .15, 1.2, 2) : 1, opacity: b ? .9 : .55}, p);
   }
   Kit.mk('path', {d: lid, fill: NOTE[3]}, p);
-  if (n % BUNDLE === 0 && BUNDLE * t >= 6) Kit.mk('path', {d: `M${f1(sx)},${f1(top)} L${f1(sx + sw)},${f1(top)} L${f1(sx + sw + dx)},${f1(top - dd)} L${f1(sx + dx)},${f1(top - dd)} Z`, fill: STRAP}, p);
+  if (one >= 6) Kit.mk('path', {d: `M${f1(sx)},${f1(top)} L${f1(sx + sw)},${f1(top)} L${f1(sx + sw + dx)},${f1(top - dd)} L${f1(sx + dx)},${f1(top - dd)} Z`, fill: STRAP}, p);
   else Kit.mk('ellipse', {cx: f1(px + pw * .5 + dx * .5), cy: f1(top - dd * .5), rx: f1(pw * .15), ry: f1(dd * .24), fill: NOTE[1]}, p);
   const ink = {fill: 'none', stroke: INK, 'stroke-width': f1(k), 'stroke-linejoin': 'round'};
   Kit.mk('rect', Object.assign({x: f1(px), y: f1(top), width: f1(pw), height: f1(h)}, ink), p);
@@ -159,13 +160,13 @@ function draw() {
   const gH = clamp(H * .27, 22, 90), gy = H - gH;
   // Where the sky is short (the answer in, on a small phone), the price stands beside the pile, not over it, and the
   // ore, the pile and the phone take a little less of the width.
-  const side = gy < 130;
+  const side = revealed || gy < 130;
   const pw = side ? clamp(W * .16, 36, 64) : clamp(W * .19, 40, 78), dx = pw * .26, dd = pw * .2, px = side ? W * .3 : W * .4;
   const top = side ? dd + 8 : fb * 1.2 + fs * 1.2 + 12 + dd;     // the highest a pile may reach
-  // The scale: €240 at the top while the reader guesses; the larger of the answer and the guess once it is shown.
+  // The scale: a little more than the answer while the reader guesses; the larger of the two once it is shown.
   const span = revealed ? Math.max(REAL, g) * 1.02 : YMAX;
-  const ppe = (gy - top) / span, t = NOTE_EUR * ppe;
-  const L = {px, pw, dx, dd, gy, t};
+  const ppe = (gy - top) / span;
+  const L = {px, pw, dx, dd, gy, ppe};
   geo = {gy, ppe};
 
   const defs = Kit.mk('defs', {}, svg);
@@ -178,23 +179,43 @@ function draw() {
   phone(world, phX, gy + k * .4, phW, phW * 2.05, k);
   ground(world, W, H, gy, k, gH);
   Kit.mk('path', {d: `M-2,${f1(gy)} H${f1(W + 2)}`, stroke: INK, 'stroke-width': f1(k), fill: 'none'}, world);
-  // The kilo of coltan, on the ground beside the shaft.
+  // The lump of coltan, on the ground beside the shaft.
   const lw = side ? clamp(W * .15, 30, 60) : clamp(W * .19, 38, 76), lh = lw * .64, lx = side ? W * .17 : W * .235;
   lump(world, lx, gy + k * .3, lw, lh, k);
 
-  // The pile: the reader's guess, or, once answered, the real one stacked to €180 with the guess across it.
+  // The pile: the reader's guess, or, once answered, the real one, stacked to $220 with the guess across it, then
+  // down to $37 with its outline of the year before left standing.
   const lab = Kit.mk('g', {}, svg);
-  let crest, price, sub;
+  // A price and what it is, beside the pile at a height.
+  const beside = (y0, price, sub) => {
+    const x = px + pw + dx + fs * .55;
+    const t = text(lab, x, y0 + fb * .8, price, fb, {'font-family': SERIF, 'font-weight': 800, 'text-anchor': 'start'});
+    text(lab, x, y0 + fb * 1.1 + fs * 1.02, sub, fs, {'font-weight': 700, 'text-anchor': 'start'});
+    return t;
+  };
+  const block = fb * 1.1 + fs * 1.3;
+  let crest, pT;
   if (!revealed) {
-    crest = pile(world, L, g / NOTE_EUR, k);
-    price = '€' + g; sub = moved || locked ? 'your guess' : 'a kilo';
+    crest = pile(world, L, g, k);
+    const price = '$' + g, sub = moved || locked ? 'your guess' : 'a pound';
+    if (side) pT = beside(clamp(crest - fb * .2, 3, gy - block - 4), price, sub);
+    else {
+      const cx = px + (pw + dx) / 2, sb = crest - 6;
+      pT = text(lab, cx, sb - fs * 1.1 - fb * .27, price, fb, {'font-family': SERIF, 'font-weight': 800});
+      text(lab, cx, sb, sub, fs, {'font-weight': 700});
+    }
   } else {
-    const n = Math.max(BUNDLE, S.real), gTop = gy - g / NOTE_EUR * t;
-    crest = pile(world, L, n, k);
+    const gTop = gy - g * ppe, pk = gy - REAL * ppe;
+    const box = y => `M${f1(px)},${f1(gy)} V${f1(y)} L${f1(px + dx)},${f1(y - dd)} H${f1(px + pw + dx)} V${f1(gy - dd)} L${f1(px + pw)},${f1(gy)} Z`;
+    if (S.fell) {
+      Kit.mk('path', {d: box(pk), fill: NOTE[3], 'fill-opacity': .55, stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, world);
+      Kit.mk('path', {d: `M${f1(px)},${f1(pk)} H${f1(px + pw)} L${f1(px + pw + dx)},${f1(pk - dd)} M${f1(px + pw)},${f1(pk)} V${f1(gy)}`, fill: 'none', stroke: INK, 'stroke-width': 1.6, 'stroke-linejoin': 'round'}, world);
+    }
+    crest = pile(world, L, Math.max(4, S.v), k);
     // The guess: the pile's outline where it stood, dashed, if higher; a dashed line across the pile at its level.
     const dash = {fill: 'none', stroke: INK, 'stroke-width': 2, 'stroke-dasharray': '5 4', 'stroke-linejoin': 'round'};
-    if (g / NOTE_EUR > n) Kit.mk('path', Object.assign({d: `M${f1(px)},${f1(gy - n * t)} V${f1(gTop)} H${f1(px + pw)} L${f1(px + pw + dx)},${f1(gTop - dd)} H${f1(px + dx)} L${f1(px)},${f1(gTop)} M${f1(px + pw)},${f1(gTop)} V${f1(gy - n * t)} M${f1(px + pw + dx)},${f1(gTop - dd)} V${f1(gy - n * t - dd)}`, opacity: .7}, dash), world);
-    const yourLabel = text(lab, px - fs * .5, gTop - 6, 'you €' + g, fs, {'text-anchor': 'end', 'font-weight': 700});
+    if (g > REAL) Kit.mk('path', Object.assign({d: `M${f1(px)},${f1(pk)} V${f1(gTop)} H${f1(px + pw)} L${f1(px + pw + dx)},${f1(gTop - dd)} H${f1(px + dx)} L${f1(px)},${f1(gTop)} M${f1(px + pw)},${f1(gTop)} V${f1(pk)} M${f1(px + pw + dx)},${f1(gTop - dd)} V${f1(pk - dd)}`, opacity: .7}, dash), world);
+    const yourLabel = text(lab, px - fs * .5, gTop - 6, 'you $' + g, fs, {'text-anchor': 'end', 'font-weight': 700});
     const lwid = width(yourLabel), lumpTop = gy - lh, lumpRight = lx + lw * .5;
     // Where the guess is as low as the lump of ore, its name goes over the ore, the dashed line stopping short of it.
     const low = gTop - 6 + fs * .3 > lumpTop - 2 && px - fs * .5 - lwid < lumpRight + 4;
@@ -205,21 +226,13 @@ function draw() {
       yourLabel.setAttribute('x', f1(lx)); yourLabel.setAttribute('y', f1(ly)); yourLabel.setAttribute('text-anchor', 'middle');
       Kit.mk('path', {d: `M${f1(lx + lwid * .5 + 3)},${f1(ly - fs * .3)} L${f1(lineX)},${f1(gTop)}`, stroke: INK, 'stroke-width': 1.3, fill: 'none'}, world);
     }
-    price = '€' + n * NOTE_EUR; sub = `${n / BUNDLE} × €15`;
-  }
-  // The price and what it is: over the pile, or beside its top where the sky is short.
-  let pT;
-  if (!side) {
-    const cx = px + (pw + dx) / 2, sb = crest - 6;
-    pT = text(lab, cx, sb - fs * 1.1 - fb * .27, price, fb, {'font-family': SERIF, 'font-weight': 800});
-    text(lab, cx, sb, sub, fs, {'font-weight': 700});
-  } else {
-    const x = px + pw + dx + fs * .55, block = fb * 1.1 + fs * 1.3, y0 = clamp(crest - fb * .2, 3, gy - block - 4);
-    pT = text(lab, x, y0 + fb * .8, price, fb, {'font-family': SERIF, 'font-weight': 800, 'text-anchor': 'start'});
-    text(lab, x, y0 + fb * 1.1 + fs * 1.02, sub, fs, {'font-weight': 700, 'text-anchor': 'start'});
+    // At the top, the end of 2000; at the foot, once it has come down, a year later.
+    const yTop = clamp((S.peak ? pk - dd : crest) - fb * .2, 3, gy - block - 4);
+    pT = beside(yTop, '$' + (S.peak ? REAL : Math.round(S.v)), S.peak ? 'end of 2000' : 'in 2000');
+    if (S.fell) beside(gy - block - 2, '$' + Math.round(S.v), 'a year later');
   }
   // The ore's name, until the answer, over the ore.
-  if (!revealed) text(lab, lx, gy - lh - fs * .55, '1 kg of coltan', fs);
+  if (!revealed) text(lab, lx, gy - lh - fs * .55, 'coltan', fs);
   // Until the reader moves it, two chevrons over the price say the pile goes up.
   if (!moved && !locked) {
     const bb = pT.getBBox(), cx = bb.x + bb.width / 2, a = fs * .42, hy = side ? crest - 6 : bb.y - 5;
@@ -233,42 +246,46 @@ function draw() {
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   locked = true;
-  const ok = Math.abs(g - REAL) <= 30;
-  Kit.answer({choice: '€' + g, correct: ok, sure: pct});
-  // The picture names the price, the twelve bundles and the guess: the explanation need not say it again, and the
-  // picture keeps the room.
-  Kit.$('why').querySelector('.big')?.remove();
+  const ok = Math.abs(g - REAL) <= 35;
+  Kit.answer({choice: '$' + g, correct: ok, sure: pct});
+  // The picture names the three prices and the guess: the explanation need not say them again.
   Kit.hide('say'); Kit.show('why');
-  sure.grade(ok, pct, `You said €${g}, ${ok ? 'close enough' : 'off'}`);
+  sure.grade(ok, pct, `You said $${g}, ${ok ? 'close enough' : 'off'}`);
   Kit.show('keep');
   Kit.haptic('success');
-  Kit.$('g').setAttribute('aria-label', `The real pile: twelve bundles of €15, €180 a kilo, beside the kilo of coltan; your guess of €${g} a dashed line across it.`);
+  Kit.$('g').setAttribute('aria-label', `The real pile rose to $220 a pound at the end of 2000; a year later it was down to $37. Your guess of $${g} is a dashed line across it.`);
   reveal();
 });
 function reveal() {
   revealed = true;
-  if (Kit.calm || typeof gsap === 'undefined') { S.real = REAL / NOTE_EUR; draw(); return; }
-  S.real = BUNDLE; draw();
-  gsap.to(S, {real: REAL / NOTE_EUR, duration: 1.5, delay: .2, ease: 'power1.in', snap: {real: BUNDLE}, onUpdate: draw, onComplete: () => Kit.haptic('light')});
+  if (Kit.calm || typeof gsap === 'undefined') { Object.assign(S, {v: AFTER, peak: true, fell: true}); draw(); return; }
+  draw();
+  gsap.timeline({onUpdate: draw})
+    .to(S, {v: REAL, duration: 1.5, delay: .2, ease: 'power1.in', snap: {v: 2}})
+    .add(() => { S.peak = true; Kit.haptic('light'); draw(); })
+    .add(() => { S.fell = true; }, '+=1.1')
+    .to(S, {v: AFTER, duration: .75, ease: 'power2.in', snap: {v: 1}})
+    .add(() => { Kit.haptic('light'); draw(); });
 }
 
 function setFromEvent(e) {
   if (!geo || locked) return;
   const r = Kit.$('g').getBoundingClientRect();
   let v = (geo.gy - (e.clientY - r.top)) / geo.ppe;
-  v = clamp(Math.round(v / NOTE_EUR) * NOTE_EUR, NOTE_EUR, YMAX);
+  v = clamp(Math.round(v / STEP) * STEP, 10, YMAX - 10);
   if (v === g && moved) return;
   g = v;
-  if (g !== 15 && !moved) { moved = true; sure.on(); }
+  if (g !== START && !moved) { moved = true; if (sure.asks) sure.on(); }
   draw();
-  if (g % 30 === 0) Kit.haptic('selection');
+  if (g % BUNDLE === 0) Kit.haptic('selection');
 }
 let dragging = false;
 const svgEl = Kit.$('g');
 svgEl.addEventListener('pointerdown', e => { if (locked) return; dragging = true; try { svgEl.setPointerCapture(e.pointerId); } catch (_) {} setFromEvent(e); });
 svgEl.addEventListener('pointermove', e => { if (dragging && !locked) setFromEvent(e); });
-const stop = () => { dragging = false; };
-svgEl.addEventListener('pointerup', stop); svgEl.addEventListener('pointercancel', stop);
+// Asked how sure, the row wakes at the first move; not asked, the guess is given when the finger lets go.
+const stop = () => { if (!dragging) return; dragging = false; if (moved && !locked && !sure.asks) sure.on(); };
+svgEl.addEventListener('pointerup', stop); svgEl.addEventListener('pointercancel', () => { dragging = false; });
 
 Kit.onShow.card = () => draw();
 Kit.onEnter.card = () => {
@@ -276,12 +293,13 @@ Kit.onEnter.card = () => {
   gsap.from(geo.price, {opacity: 0, y: 6, duration: .5, ease: 'power2.out'});
 };
 Kit.play.card = async () => {
-  const r = svgEl.getBoundingClientRect();
-  const fire = (type, v) => svgEl.dispatchEvent(new PointerEvent(type, {clientX: r.left + r.width * .5, clientY: r.top + geo.gy - v * geo.ppe, bubbles: true, pointerId: 1}));
-  fire('pointerdown', 20); fire('pointermove', 70); fire('pointermove', 120); fire('pointerup', 120);
-  await new Promise(res => setTimeout(res, 100));
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  const fire = (type, v) => { const r = svgEl.getBoundingClientRect(); svgEl.dispatchEvent(new PointerEvent(type, {clientX: r.left + r.width * .5, clientY: r.top + geo.gy - v * geo.ppe, bubbles: true, pointerId: 1})); };
+  fire('pointerdown', 34); fire('pointermove', 50); await wait(250);
+  fire('pointermove', 90); await wait(60); fire('pointermove', 120); fire('pointerup', 120);
+  await wait(100);
   Kit.$('sure').querySelector('[data-v="80"]')?.click();
-  await new Promise(res => setTimeout(res, 2200));
+  await wait(4300);
 };
 // Drawn again, at the size it now has, whenever its box changes: another phone, or the answer taking room from it.
 { let seen = ''; const el = Kit.$('plot'); new ResizeObserver(() => { const b = el.getBoundingClientRect(), key = `${Math.round(b.width)}x${Math.round(b.height)}`; if (key === seen) return; const first = !seen; seen = key; if (!first) draw(); }).observe(el); }

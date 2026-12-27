@@ -23,6 +23,7 @@ import '../explore/blocks/bets/five_challenge.dart' show sendFiveChallenge;
 import '../explore/blocks/bets/three.dart' show fiveRightToday;
 import '../legal.dart';
 import '../models/place.dart';
+import '../state/ai_words.dart';
 import '../state/app_state.dart';
 import '../state/first_offers.dart' show FirstOffer;
 import '../state/music_sound.dart';
@@ -932,36 +933,44 @@ class ProfileScreen extends StatelessWidget {
                   ProfileHeader(
                     _title(context, 'about', context.l10n.aboutSection),
                   ),
-                  ProfileBox(
-                    children: [
-                      ProfileRow(
-                        key: const ValueKey('profile-how'),
-                        mark: ProfileMarks.quill,
-                        label: context.l10n.howPillsAreWritten,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(builder: (_) => const HowScreen()),
+                  // Its answer is given elsewhere, on a card or in the
+                  // week's note, with this screen open under them.
+                  ValueListenableBuilder<bool?>(
+                    valueListenable: AiWords.answer,
+                    builder: (context, yes, _) => ProfileBox(
+                      children: [
+                        ProfileRow(
+                          key: const ValueKey('profile-how'),
+                          mark: ProfileMarks.quill,
+                          label: context.l10n.howPillsAreWritten,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const HowScreen(),
+                            ),
+                          ),
                         ),
-                      ),
-                      // What the reader agreed to, a tap away and not only on the
-                      // first screen: the privacy policy, and the terms — Apple's
-                      // licence on an iPhone, the site's own everywhere else.
-                      ProfileRow(
-                        key: const ValueKey('profile-privacy'),
-                        mark: ProfileMarks.shield,
-                        label: context.l10n.privacyPolicy,
-                        onTap: () => _openLegal('privacy', kPrivacyUrl),
-                      ),
-                      ProfileRow(
-                        key: const ValueKey('profile-terms'),
-                        mark: ProfileMarks.page,
-                        label: context.l10n.termsOfUse,
-                        onTap: () => _openLegal(
-                          'terms',
-                          termsUrlFor(Theme.of(context).platform),
+                        // What the reader agreed to, a tap away and not only on the
+                        // first screen: the privacy policy, and the terms — Apple's
+                        // licence on an iPhone, the site's own everywhere else.
+                        ProfileRow(
+                          key: const ValueKey('profile-privacy'),
+                          mark: ProfileMarks.shield,
+                          label: context.l10n.privacyPolicy,
+                          onTap: () => _openLegal('privacy', kPrivacyUrl),
                         ),
-                      ),
-                      _UsageSwitch(app: app),
-                    ],
+                        ProfileRow(
+                          key: const ValueKey('profile-terms'),
+                          mark: ProfileMarks.page,
+                          label: context.l10n.termsOfUse,
+                          onTap: () => _openLegal(
+                            'terms',
+                            termsUrlFor(Theme.of(context).platform),
+                          ),
+                        ),
+                        _UsageSwitch(app: app),
+                        if (yes != null) _AiWordsRow(yes: yes),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -1470,6 +1479,39 @@ class _UsageSwitchState extends State<_UsageSwitch> {
           ),
         ),
         ProfileRowNote(l.anonymousUsageLine),
+      ],
+    );
+  }
+}
+
+/// Whether the reader's own words and numbers may go to Claude (AiWords):
+/// the answer they gave the first time, to change here. Shown only once they
+/// have been asked, so that no switch stands for a question never met.
+class _AiWordsRow extends StatelessWidget {
+  const _AiWordsRow({required this.yes});
+
+  final bool yes;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ProfileRow(
+          key: const ValueKey('profile-ai-words'),
+          mark: ProfileMarks.bubble,
+          label: l.aiWordsRow,
+          toggled: yes,
+          chevron: false,
+          onTap: () => AiWords.set(!yes, from: 'profile'),
+          trailing: NudgeSwitch(
+            value: yes,
+            label: l.aiWordsRow,
+            onChanged: (v) => AiWords.set(v, from: 'profile'),
+          ),
+        ),
+        ProfileRowNote(l.aiWordsRowLine),
       ],
     );
   }

@@ -62,13 +62,12 @@ function draw() {
   const svg = Kit.$('plot');
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
-  const hs = Math.max(f * 1.05, 15), ss = Math.max(f * .7, 11), axS = Math.max(f * .85, 11), ls = Math.max(f * .62, 11);
+  const hs = Math.max(f * 1.05, 15), ss = Math.max(f * .7, 12), axS = Math.max(f * .85, 12), ls = Math.max(f * .62, 12);
   const headY = hs * 1.05;
   const subY = headY + hs * .4 + ss * 1.15;
   const L = Math.max(f * 2.2, axS * 2.2), R = f * .6, T = Math.max(f * 2.6, subY + ss * .6 + f * .5), B = Math.max(f * 2.2, axS * 2.2);
   const sx = v => L + v * (W - L - R), sy = v => T + (1 - v) * (H - T - B);
   const ink = 'var(--k)';
-  const soft = 'color-mix(in srgb, var(--k) 62%, var(--c))';
   const people = 'color-mix(in srgb, var(--k) 78%, var(--c))';
   // axes: two plain strokes
   Kit.mk('path', {d: `M${L} ${T - f * .3}V${H - B}H${W - R}`, fill: 'none', stroke: ink, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
@@ -83,7 +82,7 @@ function draw() {
   yl.textContent = 'Cancer risk →';
   // header
   const head = Kit.mk('text', {x: L, y: headY, fill: ink, 'font-size': hs, 'font-family': 'var(--display)', 'font-weight': 800}, svg);
-  const sub = Kit.mk('text', {x: L, y: subY, fill: soft, 'font-size': ss, 'font-family': 'var(--body)', 'font-weight': 500}, svg);
+  const sub = Kit.mk('text', {x: L, y: subY, fill: ink, 'font-size': ss, 'font-family': 'var(--body)', 'font-weight': 500}, svg);
   sub.textContent = 'illustration, not real data';
   // the trend, drawn first so the people sit on top of it
   const [a, b] = lineFor(mode);

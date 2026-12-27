@@ -41,10 +41,13 @@ Pill _card({bool full = true}) => cardFromJson({
   },
 });
 
-Future<AppState> _app({required bool plus}) async {
+/// [aiWords] is the reader's answer to whether their words may go to Claude,
+/// null while they have not been asked (test/ai_words_test.dart).
+Future<AppState> _app({required bool plus, bool? aiWords = true}) async {
   SharedPreferences.setMockInitialValues({
     'knowit.onboarded': true,
     'knowit.plus': plus,
+    'knowit.aiWords': ?aiWords,
   });
   final app = AppState();
   await app.init();

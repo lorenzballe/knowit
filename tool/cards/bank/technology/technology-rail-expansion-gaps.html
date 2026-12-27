@@ -14,6 +14,7 @@
 #why .body{font:500 max(1.8cqh,12px)/1.35 var(--body)}
 .opt{font:700 max(2.1cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.4cqh 4cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
+@container (max-height:520px){.told .q{display:none}#opts{gap:.7cqh}.opt{padding:.9cqh 4cqw}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Pick one · how sure">
   <div class="in">
@@ -48,21 +49,23 @@ function draw(){
   const cs = getComputedStyle(Kit.$('card'));
   const ink = cs.getPropertyValue('--k').trim() || '#111';
   const muted = cs.getPropertyValue('--muted').trim() || '#888';
-  const hot = '#d6342b';
+  const hot = '#d6342b', hotT = `color-mix(in srgb,${hot} 38%,var(--k))`;
   const fs = Math.max(f, 12);
   svg.innerHTML = '';
   const pad = W * 0.05, x0 = pad, x1 = W - pad, L = x1 - x0;
-  const gauge = Math.max(14, H * 0.075), sw = Math.max(3, H * 0.016);
+  // short of height (a small phone): narrower tracks, and one line of words over the first, so the bend has room
+  const low = H < 165;
+  const gauge = low ? 9 : Math.max(14, H * 0.075), sw = low ? 2.4 : Math.max(3, H * 0.016);
   const rowY = fs * 1.25;
-  const labA = rowY + fs * 1.9;
-  const laneA = Math.max(labA + gauge / 2 + fs * 0.9, H * 0.36);
-  const laneB = H - (gauge / 2 + fs * 1.5);
+  const labA = low ? rowY : rowY + fs * 1.9;
+  const laneA = low ? labA + fs * .4 + gauge : Math.max(labA + gauge / 2 + fs * 0.9, H * 0.36);
+  const laneB = H - (gauge / 2 + fs * (low ? 1.7 : 1.5));
   const k = T / 40;
 
   // top row: temperature and growth
-  const tcol = T > 25 ? hot : ink;
-  Kit.mk('text', {x: x0, y: rowY, fill: tcol, 'font-family': 'var(--mono)', 'font-weight': 800, 'font-size': fs * 1.35}, svg).textContent = `+${Math.round(T)} °C`;
-  Kit.mk('text', {x: x1, y: rowY, fill: ink, 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': fs}, svg).textContent = `12 m rail: +${(k * 6).toFixed(1)} mm`;
+  const tcol = T > 25 ? hotT : ink;
+  Kit.mk('text', {x: low ? x1 : x0, y: rowY, fill: tcol, 'text-anchor': low ? 'end' : 'start', 'font-family': 'var(--mono)', 'font-weight': 800, 'font-size': fs * (low ? 1.15 : 1.35)}, svg).textContent = `+${Math.round(T)} °C`;
+  if (!low) Kit.mk('text', {x: x1, y: rowY, fill: ink, 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-weight': 700, 'font-size': fs}, svg).textContent = `12 m rail: +${(k * 6).toFixed(1)} mm`;
   Kit.mk('text', {x: x0, y: labA, fill: ink, 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs, 'letter-spacing': '.06em'}, svg).textContent = 'WITH GAPS';
   Kit.mk('text', {x: x0, y: laneB + gauge / 2 + fs * 1.35, fill: ink, 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs, 'letter-spacing': '.06em'}, svg).textContent = 'WELDED · NO GAPS';
 
@@ -103,7 +106,7 @@ function draw(){
     Kit.mk('path', {d, fill: 'none', stroke: bcol, 'stroke-width': sw, 'stroke-linejoin': 'round'}, svg);
   }
   if (A > gauge * 0.8)
-    Kit.mk('text', {x: x1, y: laneB + gauge / 2 + fs * 1.35, fill: hot, 'text-anchor': 'end', 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs}, svg).textContent = 'buckles!';
+    Kit.mk('text', {x: x1, y: laneB + gauge / 2 + fs * 1.35, fill: hotT, 'text-anchor': 'end', 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs}, svg).textContent = 'buckles!';
 }
 
 function heat(){
@@ -116,7 +119,7 @@ function heat(){
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const ok = pick === RIGHT, said = Kit.$('opts').children[pick].textContent;
   Kit.answer({choice: said, correct: ok, sure: pct});
-  Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
+  Kit.$('card').classList.add('told'); Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, `${said}: ${ok ? 'right' : 'wrong'}`);
   Kit.show('keep');
   revealed = true;

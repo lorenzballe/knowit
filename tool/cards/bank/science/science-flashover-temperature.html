@@ -9,6 +9,8 @@
 #pic{width:100%;height:100%;display:block;touch-action:none;cursor:ns-resize}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Guess · how sure">
   <div class="in">
@@ -41,7 +43,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
     .to(S, {flash: 1, t: 600, duration: .35, ease: 'power4.out'})
     .fromTo(S, {white: .9}, {white: 0, duration: .7, ease: 'power2.out'}, '<')
     .to(S, {band: 1, duration: .4}, '<.2')
-    .call(() => { Kit.show('why'); Kit.show('keep'); });
+    .call(() => { Kit.$('card').classList.add('told'); Kit.show('why'); Kit.show('keep'); });
 });
 
 function setFrom(e) {
@@ -104,7 +106,7 @@ Kit.onShow.card = () => {
   E.white = Kit.mk('rect', {x: rx, y: ry, width: rw, height: rh, fill: '#fff', opacity: 0}, room);
   Kit.mk('rect', {x: rx, y: ry, width: rw, height: rh, rx: 6, fill: 'none', style: `stroke:${ink}`, 'stroke-width': 3}, svg);
   E.read = Kit.mk('text', {x: rx + rw / 2, y: ry + rh * .5, 'text-anchor': 'middle', fill: '#fff', style: `font:800 ${Math.max(18, f * 1.9)}px var(--display)`}, svg);
-  E.word = Kit.mk('text', {x: rx + rw / 2, y: ry + rh * .5 + Math.max(18, f * 1.9) * 1.1, 'text-anchor': 'middle', fill: '#fff', opacity: 0, style: `font:800 ${Math.max(13, f * 1.1)}px var(--body);letter-spacing:.06em`}, svg);
+  E.word = Kit.mk('text', {x: rx + rw / 2, y: ry + rh * .5 + Math.max(18, f * 1.9) * 1.1, 'text-anchor': 'middle', fill: '#10100c', opacity: 0, style: `font:800 ${Math.max(13, f * 1.1)}px var(--body);letter-spacing:.06em`}, svg);
   E.word.textContent = 'FLASHOVER';
 
   // thermometer
@@ -115,7 +117,8 @@ Kit.onShow.card = () => {
   for (let t = 0; t <= 1000; t += 200) {
     Kit.mk('line', {x1: tx + tw / 2, x2: tx + tw / 2 + 6, y1: ty(t), y2: ty(t), style: `stroke:${ink}`, 'stroke-width': 2}, svg);
     const tt = Kit.mk('text', {x: tx + tw / 2 + 9, y: ty(t), 'dominant-baseline': 'middle', style: `fill:${ink};font:600 ${fs}px var(--mono)`}, svg);
-    tt.textContent = t + '°';
+    // a short scale names every other mark
+    tt.textContent = t % 400 && (bot - top) / 5 < fs * 1.5 ? '' : t + '°';
   }
   E.gline = Kit.mk('line', {x1: tx - tw / 2 - 12, x2: tx + tw / 2 + 2, style: `stroke:${ink}`, 'stroke-width': 3, 'stroke-dasharray': '5 3', opacity: 0}, svg);
   E.glab = Kit.mk('text', {x: tx - tw / 2 - 14, 'text-anchor': 'end', 'dominant-baseline': 'middle', style: `fill:${ink};font:800 ${Math.max(13, f)}px var(--body)`, opacity: 0}, svg);
@@ -136,6 +139,7 @@ function render() {
   E.flash.setAttribute('opacity', S.flash);
   E.white.setAttribute('opacity', S.white);
   E.word.setAttribute('opacity', S.flash);
+  E.read.setAttribute('fill', S.flash > .5 ? '#10100c' : '#fff');              // white on the dark room, ink on the flames
   E.band.setAttribute('opacity', S.band * .9);
   E.read.textContent = Math.round(S.t) + '°C';
   if (S.guess != null) {

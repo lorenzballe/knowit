@@ -13,6 +13,8 @@
 .heat{animation:rise 1.6s ease-in-out infinite alternate}
 .heat:nth-child(2){animation-delay:.4s}.heat:nth-child(3){animation-delay:.8s}
 @keyframes rise{from{transform:translateY(0);opacity:.35}to{transform:translateY(-4px);opacity:1}}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Guess · how sure">
   <div class="in">
@@ -40,7 +42,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   locked = true;
   const ok = Math.abs(guess - REAL) <= 10;
   Kit.answer({choice: guess + ' min', correct: ok, sure: pct});
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   sure.grade(ok, pct, `${guess} min, ${ok ? 'right' : 'wrong'}`);
   revealed = true;
   requestAnimationFrame(() => {
@@ -102,7 +104,7 @@ function draw() {
   // ---- status labels ----
   const ly = pb - 0.4 * f;
   R.st1 = mk('text', compact ? {x: (W * 0.27 + 50 * s + cx - r) / 2, y: avail / 2 + f * .5, 'text-anchor': 'middle', style: st({font: `700 ${f}px var(--body)`, fill: ink})} : {x: W * 0.27, y: ly, 'text-anchor': 'middle', style: st({font: `700 ${f}px var(--body)`, fill: ink})});
-  if (!compact) mk('text', {x: cx, y: ly, 'text-anchor': 'middle', style: st({font: `700 ${f}px var(--body)`, fill: ink, opacity: .7})}).textContent = 'engine off';
+  if (!compact) mk('text', {x: cx, y: ly, 'text-anchor': 'middle', style: st({font: `700 ${f}px var(--body)`, fill: ink, opacity: .86})}).textContent = 'engine off';
 
   // ---- scale ----
   mk('line', {x1: L, y1: scaleY, x2: Rr, y2: scaleY, style: st({stroke: 'color-mix(in srgb,var(--k) 25%,transparent)', 'stroke-width': f * .5, 'stroke-linecap': 'round'})});
@@ -110,13 +112,13 @@ function draw() {
   R.near = [];
   for (let m = 0; m <= MAX; m += 30) {
     mk('line', {x1: sx(m), y1: scaleY + f * .35, x2: sx(m), y2: scaleY + f * .6, style: st({stroke: ink, 'stroke-width': 1.5})});
-    const tk = mk('text', {x: sx(m), y: scaleY + 1.6 * f, 'text-anchor': 'middle', style: st({font: `600 ${f * .9}px var(--mono)`, fill: ink, opacity: .7})}); tk.textContent = m;
+    const tk = mk('text', {x: sx(m), y: scaleY + 1.6 * f, 'text-anchor': 'middle', style: st({font: `600 ${Math.max(12, f * .9)}px var(--mono)`, fill: ink, opacity: .86})}); tk.textContent = m;
     if (m === 30 || m === 60) R.near.push(tk);
   }
   R.real = mk('g', {style: st({opacity: revealed ? 1 : 0})});
   mk('line', {x1: L, y1: scaleY, x2: sx(REAL), y2: scaleY, style: st({stroke: ICE, 'stroke-width': f * .5, 'stroke-linecap': 'round'})}, R.real);
   mk('line', {x1: sx(REAL), y1: scaleY - f * .7, x2: sx(REAL), y2: scaleY + f * (compact ? .6 : 2.1), style: st({stroke: '#3b8fd1', 'stroke-width': 3})}, R.real);
-  mk('text', {x: Math.max(sx(REAL), L), y: scaleY + (compact ? 1.7 : 3.2) * f, 'text-anchor': 'start', style: st({font: `800 ${f}px var(--body)`, fill: '#0b3f73'})}, R.real).textContent = 'real: 20 min';
+  mk('text', {x: Math.max(sx(REAL), L), y: scaleY + (compact ? 1.7 : 3.2) * f, 'text-anchor': 'start', style: st({font: `800 ${f}px var(--body)`, fill: '#0a2f57'})}, R.real).textContent = 'real: 20 min';
   R.mark = mk('g', {});
   mk('path', {d: `M${-f * .55} ${-f * 1.1} L${f * .55} ${-f * 1.1} L0 ${-f * .1} Z`, style: st({fill: ink})}, R.mark);
   R.mlab = mk('text', {x: 0, y: -f * 1.5, 'text-anchor': 'middle', style: st({font: `800 ${f * 1.05}px var(--body)`, fill: ink})}, R.mark);
@@ -149,7 +151,7 @@ function update() {
   R.real.style.opacity = Math.min(1, P * 4);
   if (S.compact) R.near.forEach(e => { e.style.opacity = 0; });
   R.st1.textContent = P >= 1 ? 'frozen' : P > .5 ? 'freezing…' : 'cooling…';
-  R.st1.style.fill = P > .5 ? '#0b3f73' : '';
+  R.st1.style.fill = P > .5 ? '#0a2f57' : '';
 }
 
 const pic = Kit.$('pic');

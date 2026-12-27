@@ -22,13 +22,13 @@
     <div class="stagebox" id="stage">
       <svg id="pic" data-drag role="img" aria-label="Nagasaki's valley between green hills, the bomb's burst high in the air above it, and the radiation it left behind drawn as 20 yellow hazard marks over the city, each one 5% of it. A strip at the foot sets how much of it was gone after 24 hours."></svg>
       <div id="why" class="gone">
-        <p class="body">It burst high in the air, held only a modest amount of nuclear material, and its isotopes were short-lived. Within a month both cities were near normal. Chernobyl’s reactor held tonnes of uranium.</p>
+        <p class="body">It burst 500 metres up and the fireball carried most of the plutonium away; what stayed on the ground was short-lived. The bomb itself had killed 60,000 to 80,000 people within months.</p>
       </div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Each mark is 5% of the radiation the bomb left behind. Drag the strip: how much was gone after 24 hours?</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>An air burst with little, short-lived fuel fades in days, not decades.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026).</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>How long radiation lingers depends on what stays on the ground, not on the blast.</div>
+    <div class="foot"><span class="src">Source · Radiation Effects Research Foundation, FAQ</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -215,7 +215,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   if (Kit.calm) { st.gone = REAL; render(); }
   else gsap.to(st, {gone: REAL, duration: 1.6, ease: 'power2.inOut', onUpdate: render});
   Kit.show('why');
-  sure.grade(ok, pct, `You said ${guess}%; it was 80%`);
+  sure.grade(ok, pct, `You said ${guess}%; it was nearly 80%`);
   Kit.show('keep');
   Kit.haptic('success');
 });

@@ -212,8 +212,10 @@ The knobs this build reads:
 | `bookAudio` | switch | off | — | Books read aloud: a book's summary ("Read in 15 minutes" on its page, which needs no switch) heard from the same page by ElevenLabs, a part a clip, played on with the screen locked and kept by a small player over every screen; the week's free book and the first part of any book for everybody, the rest Astute+'s (`requirePlus`, source `book audio`). Off: reading works and listening is hidden. Off in `remote/app.json` until the ElevenLabs key and a plan are in; a server without a key answers "not configured" and the app hides listening then too (functions/src/books.ts) | `AppState.bookAudioOn` (lib/books/summary_entry.dart) |
 | `invite` | switch | off | — | Invita un amico: in the profile, "Invite a friend" (a link with the reader's code, through the share sheet, to `astutetheapp.com/invito`) and "Have a code?" for a new reader; a week of Astute+ for each of the two once the friend has finished a first day (functions/src/invite.ts). Off in `remote/app.json` until RevenueCat's key is in place; even on, nothing shows while the server answers "not configured" | `AppState.inviteOn` (lib/screens/profile_screen.dart, lib/widgets/invite_sheet.dart) |
 | `firstRun.loves` | switch | on | — | the first run's one question, asked in the positive: after the welcome, up to three subjects the reader loves, or none (Skip); their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the welcome to the day. Your mix is no longer asked in the first run: it is in Profile's fine-tuning | `AppState.lovesAsked` (lib/main.dart) |
+| `firstRun.skips` | switch | off | — | the first run's question after the loves: which subjects the reader would rather not have, up to `firstRun.skipsMost`, or none (Skip); they leave Your mix, where they can be put back. Its place is the step `skips` of `remote/onboarding.json` | `AppState.skipsAsked` (lib/main.dart) |
 | `firstRun.skills` | switch | on | — | the first run's last question: which skills to train, as many as the reader likes or none (Skip), the same list Profile has; off, it is not asked. Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
+| `paywall.show` | switch | on | — | the paywall's first screen shows what it sells and stands whole on every phone: a hand of three, a card to read between a course and a book (`paywall.json`'s `cards`, `courses` and `books`), the door's own headline and the line that says the difference (or `paywall.json`'s), two things Astute+ gives (`points`), the plans lined rather than filled; off, the opening before it ("Sharper by" the month) | `kPaywallShowFlag` (lib/screens/paywall_show.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
 | `retention.cardLevel` | switch | off | — | the subject and level line ("SCIENCE · LV. 3") on the cards of the day | `lib/retention/retention_live.dart` |
 | `retention.dayEnd` | switch | on | — | the day's end in rings, once each finished day | `lib/retention/retention_live.dart` |
@@ -249,12 +251,18 @@ The knobs this build reads:
 | `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
 | `widget.ask` | switch | on | — | the sheet that offers the home-screen widget after the second finished day; off, it is never put (the widget stays in the phone's own gallery) | `AppState.shouldAskForWidget` |
 | `comeback` | switch | on | — | the come-back screen on the morning after a streak lapsed; off, the app opens straight on Today | `AppState.shouldShowComeback` |
+| `firstDays.formats` | list of names | beauty, draw, hold, match, music, poll, rank, sample, slider, timeline | `beauty`, `clues`, `count`, `diagram`, `draw`, `hold`, `match`, `music`, `poll`, `rank`, `sample`, `slider`, `sort`, `story`, `timeline`, `translate`, `trick`, `why` | the formats the app draws by itself that count as drawn in a new reader's first days, as a page does: a card in one of them may stand in the opening the server names (`onboarding.opening`) and is dealt among the drawings on days four to seven; `[]` leaves those days to the pages, as they were | `kFirstDaysFormats` (lib/data/pills_repository.dart) |
 | `deal.best` | number | 12 | 1 to 60 | how many times more one of the best cards (`"pick": 2` in the bank) is dealt than any other of its subject, every day; 1 deals them alike | `kBestWeight` (lib/data/pills_repository.dart) |
 | `deal.good` | number | 6 | 1 to 60 | the same for a good card (`"pick": 1`) | `kGoodWeight` (lib/data/pills_repository.dart) |
 | `deal.drawn` | number | 3 | 1 to 10 | how many times more a picked card with a drawing is dealt than a picked one of words alone, past the first week | `kDrawnWeight` (lib/data/pills_repository.dart) |
+| `deal.taste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves their own cards, where the phone deals them: 0 learns nothing, higher follows the taste more closely and varies less | `kTastePower` (lib/data/pills_repository.dart); set `deal.serverTaste` with it |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
-| `push.times` | three times | 08:30, 12:30, 19:00 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the reminder sheet offers, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/widgets/reminder_ask.dart` |
+| `push.times` | three times | 08:00, 12:30, 20:30 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the first run's "When do you usually read?" and the reminder sheet offer, and the first of them on the welcome's notification, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/state/reminder_times.dart` |
+| `firstDay.askAgain` | switch | off | — | a reader who closed the end of their first day without answering its "Remind me tomorrow" is asked once more, on the reminder sheet, the same evening; off, on the next finished day | `kFirstDayAskAgain` (lib/widgets/first_day.dart) |
+| `firstDay.ring` | number | 168 | 100 to 200 | the end of the first day: how wide the day's ring is at most, on a phone with the room | `kFirstDayRing` |
+| `firstDay.card` | number | 196 | 0 to 320 | the end of the first day: how much of tomorrow's first card shows, at most, on a card 346 wide; 0 shows none | `kFirstDayCard` |
+| `profileTip.day` | number | 4 | 1 to 60 | the finished day "Make it yours" (what Profile holds) comes on | `kProfileTipDay` (lib/widgets/profile_tip.dart) |
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
 | `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
@@ -274,7 +282,10 @@ The knobs this build reads:
 | `less.fanPct` | number | 100 | 60 to 140 | how large that fan's cards are, in percent | `lib/widgets/less_more.dart` |
 | `suggest.gapDays` | number | 7 | 3 to 60 | days between two weekly suggestions | `lib/state/app_state.dart` |
 | `suggest.minFinished` | number | 3 | 1 to 20 | cards of one genre read to the end in the week before it is suggested | `lib/state/app_state.dart` |
-| `suggest.leanPct` | number | 30 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (30 is about four likes) | `lib/state/app_state.dart` |
+| `paywall.showTall` | number | 208 | 110 to 280 | the tallest that hand may be, in points; it takes the room the words and the plans leave it, and steps aside where there is none | `kPaywallShowTall` |
+| `paywall.showThings` | number | 3 | 1 to 5 | how many things the hand holds: the card alone, then a course and a book beside it, then one more of each running off the screen | `kPaywallShowThings` |
+| `paywall.showPoints` | number | 2 | 0 to 4 | how many of the things Astute+ gives are named under the headline, never the one it says already | `kPaywallShowPoints` |
+| `suggest.leanPct` | number | 100 | 5 to 200 | how much a genre told yes to leans its cards, in hundredths of a taste lean (100 is about a like) | `lib/state/app_state.dart` |
 | `loves.seedPct` | number | 50 | 10 to 100 | what the first run's loves leave of every other subject on the wheel, in percent (50 is twice as much for the loved) | `lib/state/app_state.dart` |
 | `done.rise` | number | 18 | 0 to 40 | the most the finished day's cards rise under the status bar, in points: higher is a taller card (on a phone with an island past about 20 it meets the island) | `lib/screens/today_done_view.dart` |
 | `done.riseOverHint` | number | 12 | 0 to 30 | how much more they rise in the first days, over the faded "hold a card" line's empty room | `lib/screens/today_done_view.dart` |
@@ -296,6 +307,10 @@ The knobs this build reads:
 | `courses.heading` | number | 27 | 20 to 36 | the size of the headings inside a lesson, in points | `kLessonHeading` (lib/courses/lesson_page.dart) |
 | `courses.rule` | number | 35 | 24 to 48 | the size of the line a lesson leaves, in points | `kLessonRule` (lib/courses/lesson_page.dart) |
 | `courses.row` | number | 104 | 72 to 140 | how wide a lesson's scene is in its course's contents, in points | `kLessonRow` (lib/courses/lesson_page.dart) |
+| `courses.round` | number | 26 | 0 to 60 | how round the lower corners of the scene at the top of a lesson are, in points | `kLessonRound` (lib/courses/lesson_page.dart) |
+| `courses.fog` | number | 0 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
+| `courses.next` | number | 340 | 160 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points | `kLessonNext` (lib/courses/lesson_page.dart) |
+| `courses.filters` | number | 12 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
 | `story.picture` | number | 68 | 45 to 100 | how much of the screen a story's painting takes, in hundredths of its height | `kStoryPicture` (lib/widgets/explore/story_picture.dart) |
 | `story.pan` | number | 5200 | 0 to 12000 | how long the look takes to move over a story's painting at a new stop, in milliseconds | `kStoryPan` (lib/widgets/explore/story_picture.dart) |
 | `skills.ring` | number | 0 | 0 to 30 | how much the empty place for a skill's check shows, in hundredths of ink | `SkillRow.kRing` (lib/widgets/skills_sheet.dart) |
@@ -312,8 +327,10 @@ The knobs this build reads:
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
 | `courses.decks` | number | 0 | 0 or 1 | 1 puts the themes in ten cards and the courses of cards with a goal back among the courses; 0 leaves only the courses of lessons | `kCourseDecks` (lib/explore/blocks/core/learn_block.dart) |
 | `goals.tall` | number | 238 | 150 to 320 | how tall a course stands on Explore, in points | `kCourseTall` (lib/courses/course_box.dart) |
-| `goals.wide` | number | 74 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
-| `goals.object` | number | 48 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `goals.wide` | number | 67 | 60 to 140 | how wide a course is, in hundredths of its height | `kCourseWide` (lib/courses/course_box.dart) |
+| `goals.object` | number | 54 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
+| `firstRun.skipsMost` | number | 5 | 1 to 10 | the most subjects the first run lets a reader skip | `AppState.kSkipsMost` (lib/state/app_state.dart) |
+| `courses.object` | number | 60 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |
@@ -369,6 +386,7 @@ The knobs this build reads:
 | `skills.scoreSize` | number | 88 | 48 to 120 | how large the score of a skill is written over its month | `SkillScreen.kScoreSize` (lib/screens/skills_hub_screen.dart) |
 | `journey.subjects` | number | 3 | 0 to 20 | how many subjects stand in Your journey before See all; 0 takes them away | `JourneyScreen.kSubjects` (lib/screens/journey_screen.dart) |
 | `cards.titleGap` | number | 14 | 0 to 40 | the air between the subject's name and the question on a card's front, in points | `PillCard.kTitleGap` (lib/widgets/pill_card.dart) |
+| `cards.smallPrint` | number | 95 | 60 to 100 | how strongly the small prints of a card with white ink are set (its source, the doors at its foot, the notes under an answer), out of a hundred; a dark ink fades as built | `kCardSmallPrint` (lib/widgets/small_print.dart), and the card's page (docs/cards/kit/astute-card.css) |
 | `widgetAsk.phone` | number | 328 | 160 to 420 | how tall the phone is drawn at most on the sheet that offers the widget, in points; where there is no room it gives way so the sheet never scrolls | `WidgetAsk.kPhone` (lib/widgets/widget_ask.dart) |
 | `journey.sun` | number | 286 | 180 to 350 | how wide the sun of the level stands at the head of Your journey, in points | `ScoreSun.kSize` (lib/widgets/training.dart) |
 | `journey.skills` | number | 3 | 1 to 12 | how many skills stand under it at least: the reader's own, then the ones they score highest in; the rest behind See all | `TrainingChapter.kSkills` (lib/widgets/training.dart) |
@@ -431,8 +449,8 @@ The knobs this build reads:
 Changing them from the server:
 
 - no rating prompt on Android builds up to 9: `"flags": {"review.ask": {"on": false, "audience": {"platforms": ["android"], "maxBuild": 9}}}`;
-- ask about reminders again two days after a "Not now", at 07:45 rather than 08:30:
-  `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "19:00"]}`;
+- ask about reminders again two days after a "Not now", at 07:45 rather than 08:00:
+  `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "20:30"]}`;
 - the first run's free trial for half of new readers on iPhone:
   `"flags": {"trial.firstRun": {"on": true, "audience": {"platforms": ["ios"], "rollout": 50}}}`;
 - the new reader's gift for a fifth of new readers on Android, as a test:
@@ -506,6 +524,7 @@ paid for.
 | `voice.plusPerDay` | number | 60 | 0 to 2000 | the same on Astute+ |
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
+| `deal.serverTaste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves the cards the server deals them (functions/src/taste.ts): 0 learns nothing; set it with the phone's `deal.taste` |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 
@@ -1114,8 +1133,12 @@ always stays last. Heads that take other words: `appearance`, `topics`,
 
 `look` (`a`–`d`, the paywall's built looks), `plan` (`year` or `month`
 picked as it opens), `offering` (a RevenueCat offering's identifier, else
-the dashboard's current one), and `headlines` by door: the `source` the
-paywall was opened from (`journey`, `explore end`, `book summary`,
+the dashboard's current one), `points` (what is named under the headline,
+in order: `ask`, `books`, `five`, `listen`, `coach`, `gap`, `read`; the
+first `paywall.showPoints` of them), `cards`, `courses` and `books` (the ids
+the hand over the headline is dealt from, one of each a day, in place of the
+build's own lists; a card there asks 60 characters at most, for it is read
+whole), and `headlines` by door: the `source` the paywall was opened from (`journey`, `explore end`, `book summary`,
 `sixth card`, `first run`, `see the plans`, `message`, …) or `*` for every
 door. A headline has `title` (80), `mark` (the painted word, which must be
 in the title) and `line` (220).
@@ -1128,7 +1151,7 @@ what the store does not sell.
 
 #### `onboarding` — the first run's questions
 
-`{"steps": ["personalize", "loves"], "personalize": ["why", "time", "when", "goal"]}`.
+`{"steps": ["personalize", "loves", "skips", "skills"], "personalize": ["why", "when", "goal"]}`.
 `steps` orders the question steps (an empty list goes straight from the
 welcome to the day); `personalize` picks and orders the pages of the few
 questions. The welcome is always first; the gift and the trial stay the
@@ -1285,7 +1308,7 @@ requestAnimationFrame) are held until its card is on top.
 **The bridge.** One JSON message at a time each way
 (`docs/cards/kit/astute-bridge.js`, `lib/widgets/web/page_messages.dart`).
 The page says `ready`, `answer`, `flip`, `tap` (a tap the page did not use:
-the card turns over, as a native one does), `done`, `haptic`, `open`,
+nothing turns, a page being the whole card, back and all), `done`, `haptic`, `open`,
 `zones` (where it wants the finger), `pan` (web build only: a drag that is
 not its own) and `error`. The app says `env` (dark, language, less motion,
 sound, touch, platform, size, the corner to leave, the subject, the line and

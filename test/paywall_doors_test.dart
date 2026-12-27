@@ -12,11 +12,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/analytics.dart';
 import 'package:astuto/debug_flags.dart';
+import 'package:astuto/data/daily.dart' show kOwnCardsFree;
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/legal.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/archive_screen.dart' show kFreeArchiveDays;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/purchase_success_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -275,12 +277,36 @@ void main() {
         DateFormat.MMMM('en')
             .format(DateTime.now().add(const Duration(days: 56)));
 
-    testWidgets('the outcome with its month, painted, on every door', (
-      tester,
-    ) async {
-      for (final String source in const ['see the plans', 'journey']) {
+    testWidgets('shows what it sells: the hand, the door\'s words, two '
+        'things it gives', (tester) async {
+      for (final (String source, String title, List<String> said) in const [
+        (
+          'see the plans',
+          'Be the one nobody fools.',
+          [
+            'An AI assistant that explains every card',
+            'Books in 15 minutes, and every course',
+          ],
+        ),
+        (
+          'sixth card',
+          'All five, yours.',
+          [
+            'An AI assistant that explains every card',
+            'Books in 15 minutes, and every course',
+          ],
+        ),
+        (
+          'paths',
+          'Every course, whole.',
+          [
+            'An AI assistant that explains every card',
+            'Every book, in 15 minutes',
+          ],
+        ),
+      ]) {
         await open(tester, source);
-        expect(find.text('Sharper by ${month()}'), findsOneWidget);
+        expect(find.text(title), findsOneWidget);
         expect(
           find.descendant(
             of: find.byKey(const ValueKey('paywall-headline')),
@@ -288,27 +314,125 @@ void main() {
           ),
           findsOneWidget,
         );
-        expect(find.byKey(const ValueKey('paywall-finish')), findsOneWidget);
-        expect(find.textContaining('Finish your path by'), findsOneWidget);
+        expect(find.byKey(const ValueKey('paywall-show')), findsOneWidget);
+        final Finder points = find.byKey(const ValueKey('paywall-points'));
+        for (final String words in said) {
+          expect(
+            find.descendant(of: points, matching: find.text(words)),
+            findsOneWidget,
+            reason: '$source $words',
+          );
+        }
+        // Both plans on the first screen, over the button.
+        expect(
+          tester
+              .getBottomLeft(find.byKey(const ValueKey('paywall-plan-month')))
+              .dy,
+          lessThan(
+            tester.getTopLeft(find.byKey(const ValueKey('paywall-cancel'))).dy,
+          ),
+        );
       }
     });
 
-    testWidgets('the plan: the reader\'s subjects, or five cards a day', (
+    testWidgets('never the same thing twice on one screen', (tester) async {
+      const String ask = 'An AI assistant that explains every card';
+      const String books = 'Books in 15 minutes, and every course';
+      const String five = 'All five chosen for you';
+      for (final (String source, List<String> said) in const [
+        ('see the plans', [ask, books]),
+        ('sixth card', [ask, books]),
+        ('archive', [ask, books]),
+        // The assistant's own door does not name the assistant again, nor a
+        // book's door the books.
+        ('card ai panel', [books, five]),
+        ('book audio', [ask, five]),
+        // A course's door has said the courses: the books alone.
+        ('lesson', [ask, 'Every book, in 15 minutes']),
+      ]) {
+        await open(tester, source);
+        final Finder points = find.byKey(const ValueKey('paywall-points'));
+        final List<String> named = [
+          for (final Text t in tester.widgetList<Text>(
+            find.descendant(of: points, matching: find.byType(Text)),
+          ))
+            ?t.data,
+        ];
+        expect(named, said, reason: source);
+      }
+    });
+
+    testWidgets('the first screen stands whole: the plans, the arrow and '
+        'the button, on every phone', (tester) async {
+      for (final (Size phone, double notch) in const [
+        (Size(375, 667), 20.0),
+        (Size(390, 844), 47.0),
+        (Size(440, 956), 62.0),
+      ]) {
+        for (final Locale locale in const [
+          Locale('en'),
+          Locale('it'),
+          Locale('de'),
+        ]) {
+          for (final String source in const ['see the plans', 'journey']) {
+            await open(
+              tester,
+              source,
+              phone: phone,
+              notch: notch,
+              locale: locale,
+              prefs: _judged(12, sure: 80, right: 7),
+            );
+            final String at = '$phone $locale $source';
+            expect(tester.takeException(), isNull, reason: at);
+            final double foot = tester
+                .getTopLeft(find.byKey(const ValueKey('paywall-cancel')))
+                .dy;
+            expect(
+              tester
+                  .getBottomLeft(
+                    find.byKey(const ValueKey('paywall-plan-month')),
+                  )
+                  .dy,
+              lessThan(foot),
+              reason: at,
+            );
+            // The hand never climbs under the cross.
+            final Finder hand = find.byKey(const ValueKey('paywall-show'));
+            if (hand.evaluate().isNotEmpty) {
+              expect(
+                tester.getTopLeft(hand).dy,
+                greaterThan(notch),
+                reason: at,
+              );
+            }
+          }
+        }
+      }
+    });
+
+    testWidgets('switched off by the server: the month, the plan, its end', (
       tester,
     ) async {
-      await open(tester, 'see the plans');
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'paywall-show-off',
+            'app': {
+              'flags': {'cardAi': true, 'paywall.show': false},
+            },
+            'strings': <String, Object?>{},
+            'explore': null,
+            'looks': null,
+          }),
+        ),
+      );
+      await open(tester, 'journey');
+      expect(find.text('Sharper by ${month()}'), findsOneWidget);
+      expect(find.byKey(const ValueKey('paywall-finish')), findsOneWidget);
+      expect(find.byKey(const ValueKey('paywall-show')), findsNothing);
       expect(line(tester), 'Your plan: 5 cards a day, at your level');
-      await open(
-        tester,
-        'see the plans',
-        prefs: {
-          'knowit.topicWeights': jsonEncode({'psychology': 3, 'economics': 2}),
-        },
-      );
-      expect(
-        line(tester),
-        'Your plan: Psychology and Economics · 5 cards a day',
-      );
     });
 
     testWidgets('the year first and picked, with its free days and saving', (
@@ -319,9 +443,12 @@ void main() {
       final Finder month = find.byKey(const ValueKey('paywall-plan-month'));
       expect(tester.getTopLeft(year).dy, lessThan(tester.getTopLeft(month).dy));
       expect(
-        find.descendant(of: year, matching: find.text('14-day free trial')),
+        find.descendant(of: year, matching: find.text('€3,74 a month')),
         findsOneWidget,
       );
+      // The free days are the button's to say, once.
+      expect(find.textContaining('14 days free'), findsOneWidget);
+      expect(find.text('14-day free trial'), findsNothing);
       expect(
         find.descendant(of: year, matching: find.textContaining('SAVE')),
         findsOneWidget,
@@ -331,7 +458,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('paywall-cancel')),
-          matching: find.textContaining('Cancel before'),
+          matching: find.textContaining('Cancel 24 hours before'),
         ),
         findsOneWidget,
       );
@@ -369,7 +496,13 @@ void main() {
       ('debug', outcome, 'B'),
       ('a door nobody has named yet', outcome, 'B'),
       ('sixth card', 'All five, yours.', 'C'),
-      ('archive', "What you've read, day by day.", 'D'),
+      ('archive', 'What you’ve read, day by day.', 'D'),
+      ('course', 'Every course, whole.', 'E'),
+      ('goal', 'Every course, whole.', 'E'),
+      ('listen', 'Listen to all five,\nevery day.', 'F'),
+      ('card ai panel', 'Have any card\nexplained.', 'G'),
+      ('deeper why', 'Have any card\nexplained.', 'G'),
+      ('book summary', 'Every book,\nin 15 minutes.', 'H'),
     ]) {
       testWidgets('$source: "$headline"', (tester) async {
         lookB();
@@ -404,26 +537,35 @@ void main() {
       await open(tester, 'journey');
       expect(
         line(tester),
-        'Every day you say how sure you are. Astute+ shows whether the gap '
-        'between sure and right is closing, and the moves you keep missing.',
+        'How sure you are against how right you are, week by week.',
       );
       await open(tester, 'see the plans');
       expect(
         line(tester),
-        'Five cards a day at your level. The ones you miss come back until '
-        'they stick. And you see yourself change, week by week.',
+        'Five chosen for you. The ones you miss come back.',
       );
       // The free day as dealDay deals it: two of the reader's own, three the
       // morning after a week in a row.
       await open(tester, 'sixth card');
       expect(
         line(tester),
-        'Free days pick two of the five for you, three after a week in a '
-        'row. Astute+ picks all five from your strands, at your level, and '
-        'brings back the ones you miss.',
+        'Free, $kOwnCardsFree of the 5 are chosen for you. With Astute+, '
+        'all 5.',
       );
+      // What is free and what is not, said by every door about a thing the
+      // free plan gives a part of.
+      expect(kFreeArchiveDays, 7);
       await open(tester, 'archive');
-      expect(line(tester), contains('newest first'));
+      expect(
+        line(tester),
+        'Free, the last seven days. With Astute+, all of them.',
+      );
+      await open(tester, 'paths');
+      expect(line(tester), startsWith('Your first course is free, all of it.'));
+      await open(tester, 'book summary');
+      expect(line(tester), startsWith('Free, this week’s book.'));
+      await open(tester, 'listen');
+      expect(line(tester), startsWith('Free, the first of the day.'));
     });
 
     testWidgets('every feature, the assistant and the coach first', (
@@ -431,12 +573,12 @@ void main() {
     ) async {
       await open(tester, 'see the plans');
       final List<String> order = [
-        'Your assistant',
-        'A coach every week',
-        'Five of your own cards',
-        'Every course and every book',
-        'Watch the gap close',
-        'What you\'ve read',
+        'An AI assistant that explains every card',
+        'Books in 15 minutes, and every course',
+        'All five chosen for you',
+        'A note on you, every week',
+        'The gap, week by week',
+        'Every day you’ve read',
       ];
       double last = -1;
       for (final String title in order) {
@@ -445,8 +587,8 @@ void main() {
         expect(y, greaterThan(last), reason: title);
         last = y;
       }
-      // What is new says so.
-      expect(find.text('NEW'), findsNWidgets(2));
+      // Nothing shouts that it is new.
+      expect(find.text('NEW'), findsNothing);
       // Nothing the free plan already has, and nothing never delivered.
       expect(find.textContaining('freeze'), findsNothing);
     });
@@ -456,16 +598,15 @@ void main() {
       // The server switches them off, as it may for a reader or a build.
       _cardAi(on: false);
       await open(tester, 'see the plans');
-      expect(find.text('Your assistant'), findsNothing);
-      expect(find.text('A coach every week'), findsNothing);
-      expect(find.text('NEW'), findsNothing);
+      expect(find.textContaining('assistant'), findsNothing);
+      expect(find.text('A note on you, every week'), findsNothing);
       expect(find.text('Five cards a day'), findsOneWidget);
       // The rest of it, all of it.
       for (final String title in [
-        'Five of your own cards',
-        'Every course and every book',
-        'Watch the gap close',
-        'What you\'ve read',
+        'Books in 15 minutes, and every course',
+        'All five chosen for you',
+        'The gap, week by week',
+        'Every day you’ve read',
       ]) {
         expect(feature(title), findsOneWidget, reason: title);
       }
@@ -473,9 +614,11 @@ void main() {
       // Switched on, both are offered again, first, in the table too.
       _cardAi(on: true);
       await open(tester, 'see the plans');
-      expect(feature('Your assistant'), findsOneWidget);
-      expect(feature('A coach every week'), findsOneWidget);
-      expect(find.text('Your assistant'), findsNWidgets(2));
+      const String assistant = 'An AI assistant that explains every card';
+      expect(feature(assistant), findsOneWidget);
+      expect(feature('A note on you, every week'), findsOneWidget);
+      // On the first screen, among what one gets, and in the table.
+      expect(find.text(assistant), findsNWidgets(3));
     });
 
     testWidgets('the door puts its own feature first', (tester) async {
@@ -501,6 +644,7 @@ void main() {
       expect(await first('sixth card'), 'paywall-feature-five');
       expect(await first('archive'), 'paywall-feature-read');
       expect(await first('paths'), 'paywall-feature-books');
+      expect(await first('book summary'), 'paywall-feature-books');
     });
   });
 
@@ -512,13 +656,13 @@ void main() {
       await open(tester, 'journey', prefs: _judged(12, sure: 80, right: 7));
       expect(
         line(tester),
-        "You say 80% sure and you're right 58% of the time. Astute+ shows "
-        'whether that gap is closing, and the moves you keep missing.',
+        'You say 80% sure. You’re right 58% of the time. Astute+ shows if '
+        'the gap closes.',
       );
       expect(sink.last('paywall shown')!['has_number'], isTrue);
 
       await open(tester, 'journey', prefs: _judged(11, sure: 80, right: 7));
-      expect(line(tester), startsWith('Every day you say how sure you are.'));
+      expect(line(tester), startsWith('How sure you are against how right'));
       expect(find.textContaining('80%'), findsNothing);
       expect(sink.last('paywall shown')!['has_number'], isFalse);
     });
@@ -529,8 +673,8 @@ void main() {
       await open(tester, 'journey', prefs: _judged(12, sure: 60, right: 10));
       expect(
         line(tester),
-        "You say 60% sure and you're right 83% of the time: you know more "
-        'than you think. Astute+ shows whether that gap is closing.',
+        'You say 60% sure. You’re right 83% of the time: you know more '
+        'than you think.',
       );
     });
 
@@ -540,8 +684,8 @@ void main() {
       await open(tester, 'journey', prefs: _judged(12, sure: 70, right: 8));
       expect(
         line(tester),
-        "You say 70% sure and you're right 67% of the time: a close match. "
-        'Astute+ shows whether it holds, and the moves you keep missing.',
+        'You say 70% sure. You’re right 67% of the time: a close match. '
+        'Astute+ shows if it holds.',
       );
     });
 
@@ -598,7 +742,7 @@ void main() {
             expect(find.text(words), findsWidgets, reason: '$source $words');
           }
           expect(find.byKey(const ValueKey('paywall-cancel')), findsOneWidget);
-          expect(find.text(l.restorePurchases), findsOneWidget);
+          expect(find.text(l.restoreShort), findsOneWidget);
           // The way to buy is on the screen, not under the fold.
           final double screen =
               tester.view.physicalSize.height / tester.view.devicePixelRatio;
@@ -608,7 +752,7 @@ void main() {
             reason: source,
           );
           expect(
-            tester.getBottomLeft(find.text(l.restorePurchases)).dy,
+            tester.getBottomLeft(find.text(l.restoreShort)).dy,
             lessThanOrEqualTo(screen),
             reason: source,
           );
@@ -646,7 +790,7 @@ void main() {
       expect(
         find.descendant(
           of: line,
-          matching: find.textContaining('Cancel before'),
+          matching: find.textContaining('Cancel 24 hours before'),
         ),
         findsOneWidget,
       );
@@ -660,9 +804,9 @@ void main() {
           reason: said,
         );
       }
-      expect(find.text('Restore purchases'), findsOneWidget);
-      expect(find.text('Terms of Use'), findsOneWidget);
-      expect(find.text('Privacy Policy'), findsOneWidget);
+      expect(find.text('Restore'), findsOneWidget);
+      expect(find.text('Terms'), findsOneWidget);
+      expect(find.text('Privacy'), findsOneWidget);
       expect(sink.last('paywall shown')!['store'], 'ready');
     });
 
@@ -709,9 +853,9 @@ void main() {
       expect(find.byKey(const ValueKey('paywall-buy')), findsNothing);
       expect(find.textContaining('No payment is taken'), findsNothing);
       // What Apple asks for beside a subscription is there all the same.
-      expect(find.text('Restore purchases'), findsOneWidget);
-      expect(find.text('Terms of Use'), findsOneWidget);
-      expect(find.text('Privacy Policy'), findsOneWidget);
+      expect(find.text('Restore'), findsOneWidget);
+      expect(find.text('Terms'), findsOneWidget);
+      expect(find.text('Privacy'), findsOneWidget);
       expect(sink.last('paywall shown')!['store'], 'unreachable');
       // Trying again asks the store; with none behind the test nothing
       // changes, and nothing breaks.

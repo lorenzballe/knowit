@@ -1,6 +1,7 @@
-/// The one tip after the reader's first finished day: they picked three
-/// subjects in the first run, and everything else — more subjects, the
-/// skills to build, the reminder's time — is in Profile. Drawn as Apple
+/// The one tip on a day finished early in the reader's first week
+/// ([kProfileTipDay]): they picked three subjects in the first run, and
+/// everything else — more subjects, the skills to build, the reminder's
+/// time — is in Profile. Drawn as Apple
 /// draws a sheet: the whole screen dimmed and softly blurred under it, a
 /// card floating up from the bottom on a spring, a grabber, a small
 /// eyebrow, the title in Fraunces, one line, three tidy tiles of what
@@ -17,11 +18,24 @@ import 'package:flutter/services.dart';
 import '../data/skills.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
+import '../state/reminder_times.dart';
 import '../theme.dart';
 import 'hand_glass.dart' show appleGlass;
 import 'sheet_actions.dart';
 import 'subject_icon.dart';
 import 'ui.dart' show clockTime;
+
+/// The finished day the tip comes on. The fourth: the first evening has the
+/// reminder and the card after the fifth, the second the city's question,
+/// the third its own card, and a third thing asked in one evening is a
+/// thing not read.
+const RemoteNumber kProfileTipDay = RemoteNumber(
+  'profileTip.day',
+  fallback: 4,
+  min: 1,
+  max: 60,
+);
 
 /// Puts the tip over everything. True for "Open Profile"; false for
 /// "Later", a tap on the dim, or the system's back.
@@ -34,7 +48,7 @@ Future<bool> showProfileTip(
   BuildContext context, {
   List<String> subjects = const [],
   List<String> skills = const [],
-  String time = '08:30',
+  String time = kReminderDefault,
 }) async {
   HapticFeedback.mediumImpact();
   final _TipRoute route = _TipRoute(
@@ -144,17 +158,18 @@ class ProfileTip extends StatelessWidget {
     this.glass,
     this.subjects = const [],
     this.skills = const [],
-    this.time = '08:30',
+    this.time = kReminderDefault,
   });
 
   /// Kept for the callers that name the bar's look; the sheet is the same
   /// on both.
   final bool? glass;
 
-  /// The reader's subjects, by key; three of them are shown.
+  /// The reader's subjects, by key, in their own order; the first three of
+  /// them are shown.
   final List<String> subjects;
 
-  /// The reader's skills, by key; a few stand in when none is picked.
+  /// The reader's skills, by key; none picked is shown as none picked.
   final List<String> skills;
 
   /// The reminder's time, "HH:MM".
@@ -162,22 +177,16 @@ class ProfileTip extends StatelessWidget {
 
   List<String> get _subjects {
     final List<String> known = [
-      for (final String k in kTopicOrder)
-        if (subjects.contains(k)) k,
+      for (final String k in subjects)
+        if (kTopics.containsKey(k)) k,
     ];
     return (known.isEmpty ? const ['science', 'history', 'space'] : known)
         .take(3)
         .toList();
   }
 
-  List<Skill> get _skills {
-    final List<Skill> known = [for (final String k in skills) ?Skill.of(k)];
-    return (known.isEmpty
-            ? const [Skill.critical, Skill.money, Skill.people]
-            : known)
-        .take(3)
-        .toList();
-  }
+  List<Skill> get _skills =>
+      [for (final String k in skills) ?Skill.of(k)].take(3).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -525,6 +534,7 @@ class _SkillRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (skills.isEmpty) return const _NoSkills();
     return _stack([
       for (final Skill s in skills)
         Container(
@@ -547,6 +557,37 @@ class _SkillRow extends StatelessWidget {
               ),
             ),
           ),
+        ),
+    ]);
+  }
+}
+
+/// No skill picked yet: three places waiting, a plus on the first. Three
+/// skills nobody had chosen used to stand here, in a sheet called "Make it
+/// yours".
+class _NoSkills extends StatelessWidget {
+  const _NoSkills();
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ink = context.p.ink;
+    return _stack([
+      for (final double on in const [0.55, 0.26, 0.26])
+        Container(
+          key: on > 0.5 ? const ValueKey('profile-tip-no-skills') : null,
+          width: _mark,
+          height: _mark,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(color: ink.withValues(alpha: on), width: 1.4),
+          ),
+          child: on > 0.5
+              ? Icon(
+                  Icons.add_rounded,
+                  size: 17,
+                  color: ink.withValues(alpha: 0.8),
+                )
+              : null,
         ),
     ]);
   }

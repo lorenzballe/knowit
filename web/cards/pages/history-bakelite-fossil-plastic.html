@@ -12,7 +12,7 @@
 #why b{font-weight:800}
 #row{display:flex;align-items:center;gap:3cqw}
 #next{font:700 max(2.1cqh,14px)/1 var(--body);color:var(--c);background:var(--k);border:0;border-radius:1.8cqh;padding:1.5cqh 6cqw;cursor:pointer}
-#dots{font:600 max(1.7cqh,12px)/1 var(--mono);color:var(--muted)}
+#dots{font:600 max(1.7cqh,12px)/1 var(--mono);color:color-mix(in srgb,var(--k) 82%,transparent)}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Step by step">
   <div class="in">
@@ -46,7 +46,7 @@ function draw() {
   if (E) gsap.killTweensOf(Object.values(E).flat());
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(12, Math.min(f, W / 22)), sub = Math.max(11, fs * .82), L = fs * 1.3;
+  const fs = Math.max(12, Math.min(f, W / 22)), sub = Math.max(12, fs * .82), L = fs * 1.3;
   const mk = (t, a, p) => Kit.mk(t, a, p || svg);
   const txt = (x, y, s, w, str, col, p) => { const t = mk('text', {x, y, 'text-anchor': 'middle', style: `font:${w} ${s}px var(--body);fill:${col || 'var(--k)'}`}, p); t.textContent = str; return t; };
   const len = (t, guess) => { let n = 0; try { n = t.getComputedTextLength(); } catch (e) {} return n || guess; };
@@ -54,7 +54,7 @@ function draw() {
   // two sources, the pipes, the plastic with its name and its flame, and the row of how much can be
   // made, its name beside it. With room to spare, a second line under each source's name, the
   // plastic's name under it and the row's name over the row, as in a tall picture.
-  const rowName = txt(0, 0, sub, 600, 'how much can be made', 'var(--muted)');
+  const rowName = txt(0, 0, sub, 600, 'how much can be made', 'color-mix(in srgb,var(--k) 82%,transparent)');
   const rnw = len(rowName, sub * 10);
   const sC = Math.max(8, Math.min(fs * 1.1, (W - rnw - fs) / 13.6)), sU = Math.min(W * .8 / 10 * .72, fs * 1.25);
   const room0 = H - L * 1.15 - 8 - (sC + 4);
@@ -73,8 +73,8 @@ function draw() {
   txt(W * .25, nameY, fs, 800, 'CELLULOSE', null, left);
   txt(W * .75, nameY, fs, 800, 'OIL · METHANE', null, right);
   if (two) {
-    txt(W * .25, nameY + L * .95, sub, 500, 'from plants', 'var(--muted)', left);
-    txt(W * .75, nameY + L * .95, sub, 500, 'fossil fuels', 'var(--muted)', right);
+    txt(W * .25, nameY + L * .95, sub, 500, 'from plants', null, left);
+    txt(W * .75, nameY + L * .95, sub, 500, 'fossil fuels', null, right);
   }
   // plant
   const cx = W * .25, sw = Math.max(2, sh * .04);
@@ -110,7 +110,7 @@ function draw() {
   const flame = mk('g');
   mk('path', {d: `M${flx},${prodBot} c${-fh * .42},0 ${-fh * .45},${-fh * .55} 0,${-fh} c${fh * .45},${fh * .45} ${fh * .42},${fh} 0,${fh}z`, style: 'fill:#c2410c'}, flame);
   mk('path', {d: `M${flx},${prodBot} c${-fh * .2},0 ${-fh * .22},${-fh * .3} 0,${-fh * .55} c${fh * .22},${fh * .25} ${fh * .2},${fh * .55} 0,${fh * .55}z`, style: 'fill:#ffd43b'}, flame);
-  const fl = txt(flx + fh * .5 + 4, prodBot - Math.min(fh, ph) * .5 + sub * .35, sub, 700, '', '#9a2f00');
+  const fl = txt(flx + fh * .5 + 4, prodBot - Math.min(fh, ph) * .5 + sub * .35, sub, 700, '', '#872900');
   fl.setAttribute('text-anchor', 'start');
   // year
   const year = mk('g');
@@ -139,8 +139,8 @@ function apply(d) {
   if (!E) return;
   const go = (el, v) => d ? gsap.to(el, Object.assign({duration: d, ease: 'power2.out'}, v)) : gsap.set(el, v);
   const fossil = step >= 2;
-  go(E.left, {opacity: fossil ? .32 : 1});
-  go(E.right, {opacity: fossil ? 1 : .32});
+  go(E.left, {opacity: fossil ? .66 : 1});
+  go(E.right, {opacity: fossil ? 1 : .66});
   go(E.pipeL, {opacity: fossil ? .1 : 1});
   go(E.pipeR, {opacity: fossil ? 1 : .1});
   go(E.year, {opacity: step >= 1 ? 1 : 0, scale: step >= 1 ? 1 : .4, transformOrigin: '50% 50%', ease: 'back.out(2)'});

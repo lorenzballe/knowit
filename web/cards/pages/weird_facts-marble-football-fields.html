@@ -26,6 +26,7 @@
 .turn.over{transform:rotateY(180deg)}
 .kit-calm .turn,.kit-calm .turn>.face{transition:none}
 .face{gap:1.2cqh}
+.back.face{gap:max(1.2cqh,8px)}
 .stagebox{flex:1 1 auto;min-height:0;display:flex}
 .stagebox svg{flex:1;min-width:0;width:100%;height:100%;display:block}
 #pic{touch-action:none;cursor:nwse-resize}
@@ -228,13 +229,13 @@ const Turn = {
   // ---------- back: words ----------
   function words() {
     const N = n * n, ok = n >= 24 && n <= 29, f1 = x => x.toFixed(1).replace(/\.0$/, '');
-    let v;
-    if (ok) v = `You pictured ${n} across; it's 26. You sized it by its side, which is the trick.`;
+    let v; const mine = `<span data-you>You pictured ${n} across; it's 26.</span>`;
+    if (ok) v = `${mine} You sized it by its side, which is the trick.`;
     else if (N < TRUE_N) v = (n >= 16 && n <= 21)
-      ? `You pictured ${n} across; it's 26. Doubling the area adds only about 40% to the side.`
-      : `You pictured ${n} across; it's 26. ${f1(TRUE_N / N)}× the area takes only ${f1(SIDE / n)}× the side.`;
-    else v = `Big totals have short sides. You pictured ${n} across; it's only 26.`;
-    Kit.$('verdict').textContent = v;
+      ? `${mine} Doubling the area adds only about 40% to the side.`
+      : `${mine} ${f1(TRUE_N / N)}× the area takes only ${f1(SIDE / n)}× the side.`;
+    else v = `Big totals have short sides. <span data-you>You pictured ${n} across; it's only 26.</span>`;
+    Kit.$('verdict').innerHTML = v;
     const off = Math.max(N, TRUE_N) / Math.min(N, TRUE_N);
     Kit.$('mine').textContent = pick == null ? '' : `You were ${pick}% sure, and ${ok ? 'close' : f1(off) + '× off'}.`;
   }

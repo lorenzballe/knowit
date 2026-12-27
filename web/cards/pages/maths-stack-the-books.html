@@ -1,0 +1,222 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Stack the books: five books at the edge of a table. The reader drags any book sideways and the ones on it go with it;
+     too far, and what lies above the last edge that held leans, then falls. The physics is exact: the centre of weight
+     of the books above every edge has to stay over the book (or the table) below. At the end the pile settles into the
+     harmonic stack, each book out by 1/2, 1/4, 1/6, 1/8, 1/10 of a length, a hair inside, as a real one would need.
+     Every fact: Paterson and Zwick, "Overhang", American Mathematical Monthly 116, 2009 (arxiv.org/html/0710.2357);
+     how many books for two and three lengths: MathWorld, "Book Stacking Problem" (4, 31, 227), and the sum redone:
+     half of 1 + 1/2 + ... + 1/n is 1.1417 for 5 books, 1.9975 for 30, 2.0136 for 31, 2.99998 for 226, 3.0022 for 227.
+     From a page the owner loved, 19 December 2026 (docs/cards/prototipi/2026-12-19-amate/stack-the-books.html). -->
+<title>Stack the books</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.card .tag,.card .keep b{font-size:12px}
+.card .in{gap:max(1.8cqh,9px)}
+#q.front{font-size:max(3.9cqh,20px);line-height:1.14}
+#bench{margin-inline:-28px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:ew-resize}
+#bench.rest{touch-action:auto;cursor:auto}
+#bench svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.do{display:flex;align-items:center;gap:14px;min-height:44px}
+.do .hint{flex:1;font:700 max(2.3cqh,14px)/1.28 var(--body);text-wrap:balance}
+.show,.card .keep,#card .react .rb{background:#06291d59}
+.show{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;font:800 max(2.1cqh,13px)/1 var(--body);color:var(--k);cursor:pointer}
+.show:active{transform:scale(.96)}
+.card .say{line-height:1.4;text-wrap:pretty}
+.pin{display:inline-block;width:8px;height:8px;margin:0 8px 1px 2px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px #0b2e22}
+.card .keep b{opacity:max(.92,var(--small,0))}
+.card .react{gap:6px}.card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap}
+.card .react.two .rb{flex:0 1 auto;padding:9px 11px}.card .react.two .rb[data-r=changed]{order:1}
+#card .react .rb.on{background:var(--k);color:var(--c)}
+@media (max-height:500px){.card .do,.card .react{margin-bottom:-9px}.card .keep{padding:9px 14px;line-height:1.32}.card .keep b{margin-bottom:5px}.card .say{line-height:1.36}}
+</style>
+<article class="card" id="card" data-topic="maths" data-kind="Stack the books">
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">STACK</span></div>
+    <h2 class="q front" id="q">Slide the books out over the edge. Can the top one hang wholly in mid-air?</h2>
+    <div class="stagebox" id="bench" data-drag role="img" aria-label="Five books in a pile at the edge of a table. Drag a book sideways and it slides out over the edge, with the books on top of it."><svg id="art" aria-hidden="true"></svg></div>
+    <div class="do" id="do"><span class="hint" id="hint">Drag a book sideways.</span><button class="show" id="show">Show me</button></div>
+    <p class="say gone" id="say"><i class="pin"></i>The weight above must stay over the book below, so each step is smaller than the last.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>More books, more reach, without end: 31&nbsp;reach two lengths out, 227&nbsp;reach three.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Paterson &amp; Zwick, 2009; Wolfram MathWorld</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, mk = Kit.mk, bench = $('bench'), svg = $('art'), N = 5, WHITE = '#ffffff', INK = '#0b2e22', CREAM = '#F6F1E4', SUN = '#FFE600', PALE = '#fff04d', GREEN = '#0E9A70';
+  const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), turn = (x, y, px, py, a) => { const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return [px + (x - px) * c - (y - py) * s, py + (x - px) * s + (y - py) * c]; };
+  // From the table up: the cloth and the bands of each book.
+  const BOOKS = [[CREAM, GREEN], [INK, CREAM], [CREAM, GREEN], [INK, CREAM], [SUN, INK]];
+  // Where each book's left end lies, in book lengths, the table's edge at 0. In the best pile a book goes out past the one below by 1 / 2, 4, 6, 8, 10, counted from the top.
+  const STEP = i => 1 / (2 * (N - i)), BEST = [...Array(N)].map((_, i) => { let s = 0; for (let k = 0; k <= i; k++) s += STEP(k); return s * .999 - 1; }), REACH = 1.1417;
+  let x = Array(N).fill(-1), state = 'play', drag = null, tilt = null, fall = null, tries = 0, G = null, G0 = null, ghostTl = null, told = false;
+  // Everything else that moves, read at every paint: the room the drawing takes, the arrow on the top book, the marks at the end.
+  const A = {room: 0, arrow: 1, title: 1, read: 1, dim: 0}, ghost = {o: 0, x: 0, y: 0}, mark = Array(N).fill(0).map(() => ({o: 0}));
+
+  // The weight of books j and up sits at com; what holds it is the book below, from end to end, or the table, up to its edge.
+  const com = (p, j) => { let s = 0; for (let i = j; i < N; i++) s += p[i] + .5; return s / (N - j); }, held = (p, j) => j ? [p[j - 1], p[j - 1] + 1] : [-9, 0];
+  // How far book k, with all that is on it, can go before something tips, and what tips first.
+  function limits(p, k) {
+    let lo = -1 - p[k], hi = Infinity, j1 = 0;
+    for (let j = 0; j <= k; j++) { const a = (N - k) / (N - j), c = com(p, j), [l, h] = held(p, j); if ((h - c) / a < hi) { hi = (h - c) / a; j1 = j; } lo = Math.max(lo, (l - c) / a); }
+    return {lo: Math.min(0, lo), hi: Math.max(0, hi), j: j1};
+  }
+
+  // The view: the pile stands on the left margin of the words and, all the way out, ends on the right one.
+  function geo() {
+    const {W, H} = Kit.fitSvg(svg), L = (W - 56) / (1 + REACH), f = clamp(W * .036, 12.5, 14), th = clamp(H * .05, 11, 17), g = {W, H, L, f, E: 28 + L, th, num: clamp(H * .17, 38, 56), floor: H - 1};
+    const room = (head, leg) => { g.T = Math.min(L * .27, (g.floor - head - th - leg) / N); g.top = head + N * g.T; };
+    if (state !== 'end') { room(g.num * .8 + 40, clamp(H * .1, 15, 40)); return g; }
+    g.low = H < 200; room(f * (g.low ? 1.25 : 2), clamp(H * .12, 12, 40));
+    if (A.room < 1) { const y = bench.getBoundingClientRect().top, t = A.room; for (const k of ['top', 'floor']) g[k] = mix(G0[k] - y, g[k], t); g.T = mix(G0.T, g.T, t); g.th = mix(G0.th, g.th, t); }
+    return g;
+  }
+  const X = v => G.E + v * G.L;
+  // Where book i is now: its middle and how it is turned.
+  function pose(i) {
+    const cx = X(x[i] + .5), cy = G.top - (i + .5) * G.T;
+    if (fall && i >= fall.j) return fall.at[i];
+    if (!tilt || i < tilt.j) return [cx, cy, 0];
+    return [...turn(cx, cy, X(tilt.h), G.top - tilt.j * G.T, tilt.a), tilt.a];
+  }
+  const text = (s, a, o = 1) => { const t = mk('text', {fill: WHITE, 'font-family': 'Figtree', 'font-weight': 700, 'font-size': G.f, opacity: o, ...a}, svg); t.textContent = s; return t; };
+
+  function book(i) {
+    const {L, T} = G, [cx, cy, a] = pose(i), [cloth, band] = BOOKS[i], g = mk('g', {transform: `translate(${cx},${cy}) rotate(${a})`, opacity: fall && i >= fall.j ? fall.o : 1}, svg), h = T - 2;
+    mk('rect', {x: -L / 2, y: -h / 2, width: L, height: h, rx: Math.min(5, T * .2), fill: cloth}, g);
+    for (const b of [-.44, .38]) mk('rect', {x: L * b, y: -h / 2, width: L * .06, height: h, fill: band, 'fill-opacity': .92}, g);
+    // Its title, a plain bar; on the top book, until someone takes it, the way it goes.
+    const arrow = i === N - 1 ? A.arrow : 0, bar = A.title * (1 - arrow);
+    if (bar > 0) mk('rect', {x: -L * .2, y: -T * .12, width: L * .4, height: T * .24, rx: T * .1, fill: band, 'fill-opacity': .55 * bar}, g);
+    if (arrow > 0) { const w = L * .17, k = Math.min(7, T * .2); mk('path', {d: `M${-w} 0H${w}M${-w + k} ${-k}L${-w} 0L${-w + k} ${k}M${w - k} ${-k}L${w} 0L${w - k} ${k}`, fill: 'none', stroke: INK, 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: arrow * A.title}, g); }
+    if (mark[i].o > 0) { const t = mk('text', {y: 0, dy: '.36em', 'text-anchor': 'middle', fill: cloth === INK ? CREAM : INK, 'font-family': 'Fraunces', 'font-weight': 900, 'font-size': clamp(T * .62, 12.5, 18), opacity: mark[i].o}, g); t.textContent = `+1/${2 * (N - i)}`; }
+  }
+  // A dot for a weight, ringed so that it shows on any cloth.
+  const dot = (cx, cy, r, c, o = 1) => mk('circle', {cx, cy, r, fill: c, stroke: INK, 'stroke-width': 2, opacity: o}, svg);
+
+  function paint() {
+    G = geo(); svg.innerHTML = ''; const {W, L, E, T, top, th, floor, f, num} = G, up = top - N * T;
+    // The table comes in from the left and stops; past its edge there is only the floor.
+    mk('rect', {x: 0, y: floor - 1, width: W, height: 2, fill: INK, 'fill-opacity': .45}, svg);
+    mk('rect', {x: 28 + L * .1, y: top + th - 2, width: L * .13, height: Math.max(0, floor - top - th + 2), fill: INK}, svg);
+    mk('path', {d: `M0 ${top}H${E - 3}q3 0 3 3V${top + th - 3}q0 3 -3 3H0z`, fill: INK}, svg);
+    const over = Math.min(x.filter(v => v <= .001).length, fall ? fall.j : N);
+    mk('line', {x1: E, y1: top - over * T, x2: E, y2: up - (state === 'end' ? f * .75 : 14), stroke: WHITE, 'stroke-opacity': .55, 'stroke-width': 1.5}, svg);
+    if (!fall && !(tilt && !tilt.j && tilt.a > 1)) text('edge', {x: E + 8, y: top + th / 2 + f * .36});
+    for (let i = 0; i < N; i++) book(i);
+    // While a book moves: the weight of what would tip first, on a line down to the book that holds it.
+    if (drag) {
+      const j = drag.lim.j, c = com(x, j), [, h] = held(x, j), out = h - c < .012, y = top - j * T, col = out ? SUN : WHITE;
+      mk('line', {x1: X(c), y1: up - 16, x2: X(c), y2: y, stroke: INK, 'stroke-width': 5, 'stroke-linecap': 'round'}, svg); mk('line', {x1: X(c), y1: up - 16, x2: X(c), y2: y, stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round'}, svg);
+      dot(X(c), up - 18, 6.5, col); dot(X(h), y, 3.6, col);
+    }
+    for (let i = 0; i < N; i++) if (mark[i].o > 0) dot(X(i ? x[i - 1] + 1 : 0) - 1, top - i * T + 4, 3.6, WHITE, mark[i].o);
+    // How much of the top book is out.
+    if (A.read > 0) {
+      const o = A.read * (fall ? 1 - .65 * Math.min(1, fall.t * 3) : 1);
+      const pct = x[N - 1] >= -.002 ? 100 : clamp(Math.round((x[N - 1] + 1) * 100), 0, 99), n = text(pct + '%', {x: 28 - num * .03, y: num * .78, fill: pct === 100 ? PALE : WHITE, 'font-family': 'Fraunces', 'font-weight': 900, 'font-size': num, 'letter-spacing': '-1'}, o);
+      const w = n.getComputedTextLength() + 28 + f * .75; text('of the top book', {x: w, y: num * .78 - f * 1.28}, o); text('past the edge', {x: w, y: num * .78 - f * .04}, o);
+    }
+    // At the end: how far out it reaches.
+    if (A.dim > 0) { const x2 = X(x[N - 1] + 1), y = up - f * .75; mk('path', {d: `M${E} ${y}H${mix(E, x2, A.dim)}M${E} ${y - 4}v8${A.dim === 1 ? `M${x2} ${y - 4}v8` : ''}`, fill: 'none', stroke: WHITE, 'stroke-width': 1.5, 'stroke-linecap': 'round'}, svg); text('1.14 lengths', G.low ? {x: E - 8, y: y + f * .34, 'text-anchor': 'end'} : {x: (E + x2) / 2, y: y - f * .5, 'text-anchor': 'middle'}, Math.max(0, A.dim * 2 - 1)); }
+    if (ghost.o > 0) { const r = clamp(T * .56, 14, 20); mk('circle', {cx: ghost.x, cy: ghost.y, r: r * 1.36, fill: WHITE, 'fill-opacity': .4 * ghost.o}, svg); mk('circle', {cx: ghost.x, cy: ghost.y, r, fill: WHITE, stroke: INK, 'stroke-width': 2, opacity: ghost.o}, svg); }
+  }
+
+  // The finger: the row it lands on picks the book, anywhere across the card, and everything on it moves too.
+  const pick = (px, py) => { const k = clamp(Math.floor((G.top - py) / G.T), 0, N - 1); return {k, px, x0: x.slice(), lim: limits(x, k), over: 0}; };
+  function slide(px) {
+    const {lo, hi, j} = drag.lim, raw = (px - drag.px) / G.L, d = clamp(raw, lo, hi), was = drag.over > 0, full = x[N - 1] >= -.002;
+    for (let i = drag.k; i < N; i++) x[i] = drag.x0[i] + d;
+    // Past the point where it balances, what lies above that edge leans over it, more the further it is pushed; then it goes.
+    drag.over = raw - hi; tilt = drag.over > 0 ? {j, h: held(x, j)[1], a: Math.min(16, drag.over * 58)} : null;
+    if (drag.over > 0 && !was || x[N - 1] >= -.002 && !full) Kit.haptic('selection');
+    if (drag.over > .28) topple();
+  }
+  function letGo() {
+    if (!drag) return; const d = drag; drag = null; if (Math.abs(x[d.k] - d.x0[d.k]) < .01 && !(d.over > 0)) { told = false; say('Drag a book sideways.'); return paint(); } tries++;
+    if (tilt) { const t = tilt; if (Kit.calm) tilt = null; else gsap.to(t, {a: 0, duration: .55, ease: 'elastic.out(1.1,.45)', onUpdate: () => { if (tilt === t) paint(); }, onComplete: () => { if (tilt === t) { tilt = null; paint(); } }}); }
+    if (x[N - 1] >= -.002) return done(false);
+    // All five are balanced on the edge of the table and the top one is not out: nothing more can go, unless something comes back.
+    if (-com(x, 0) < .012) say('At the limit. Go back, start from the top.'); else if (limits(x, d.k).hi > .05) say('Go on, until it starts to lean.'); else say(d.k ? 'Now the book under it.' : 'Start from the top book.');
+    paint();
+  }
+  const say = s => { $('hint').textContent = s; };
+
+  // Too far: what lay above that edge goes over it, down to the floor. Then the pile is as it was before the push.
+  function topple() {
+    const d = drag, {j, h} = tilt; drag = null; tries++; Kit.haptic('heavy');
+    const back = () => { x = d.x0.slice(); tilt = fall = null; state = 'play'; say('It tipped. Stop as soon as it leans.'); paint(); };
+    if (Kit.calm) return back();
+    state = 'fall'; const t = tilt, p = {t: 0}; let from;
+    const land = i => { const q = N - 1 - i; return [X(Math.max(h, .08) + .5) + 5 + [0, 7, -2, 6, 1][q], G.floor - 1 - (q + .5) * G.T, [0, -2, 1.5, -1.5, 2][q]]; };
+    gsap.timeline({onUpdate: paint, onComplete: () => { from = null; put(d.x0, back); }})
+      .to(t, {a: 40, duration: .26, ease: 'power2.in', onComplete: () => { from = x.map((_, i) => pose(i)); fall = {j, o: 1, t: 0, at: from.slice()}; }})
+      .to(p, {t: 1, duration: .5, ease: 'none', onUpdate: () => { if (!from) return; fall.t = p.t; for (let i = j; i < N; i++) { const u = clamp(p.t * 1.35 - (N - 1 - i) * .08, 0, 1), to = land(i); fall.at[i] = [mix(from[i][0], to[0], Math.min(1, u * 1.15)), mix(from[i][1], to[1], u * u), mix(from[i][2], to[2], u)]; } }})
+      .to(p, {t: 2, duration: .18, ease: 'none', onUpdate: () => { if (fall) fall.o = 2 - p.t; }}, '>.4');
+  }
+  // The fallen books slide back in along the table.
+  function put(to, then) {
+    const j = fall ? fall.j : 0; tilt = fall = null; x = to.map((v, i) => i < j ? v : v - 2.6);
+    gsap.to(x, {...Object.fromEntries(to.map((v, i) => [i, v])), duration: .5, ease: 'power3.out', onUpdate: paint, onComplete: then});
+  }
+
+  let own = false;
+  bench.addEventListener('pointerdown', e => { if (state !== 'play' || !G) return; e.preventDefault(); stopGhost(); own = true; try { bench.setPointerCapture(e.pointerId); } catch (_) {} const r = bench.getBoundingClientRect(); tilt = null; drag = pick(e.clientX - r.left, e.clientY - r.top); if (!told) { told = true; say('Keep the dot over the book below.'); } if (A.arrow) gsap.to(A, {arrow: 0, duration: .25, onUpdate: () => state !== 'end' && paint()}); paint(); });
+  bench.addEventListener('pointermove', e => { if (!drag) return; e.preventDefault(); slide(e.clientX - bench.getBoundingClientRect().left); if (state === 'play') paint(); });
+  bench.addEventListener('pointerup', letGo); bench.addEventListener('pointercancel', letGo);
+  // Letting go is not a tap for the app.
+  bench.addEventListener('click', e => { if (own || state !== 'end') e.preventDefault(); own = false; });
+  bench.addEventListener('touchmove', e => { if (state !== 'end' && e.cancelable) e.preventDefault(); }, {passive: false});
+  $('show').onclick = () => { if (state === 'play') show(); };
+
+  // Shown: from the top down, each book, with all that is on it, goes out until the weight above stands on the edge below.
+  function show() {
+    stopGhost(); state = 'show'; tilt = null; A.arrow = 0; say('From the top, each as far as it can go.'); gsap.to('#show', {autoAlpha: 0, duration: .2});
+    if (Kit.calm) { x = BEST.slice(); return done(true); }
+    const home = x.some(v => Math.abs(v + 1) > .01), tl = gsap.timeline({onUpdate: paint, onComplete: () => done(true)});
+    if (home) tl.to(x, {...Array(N).fill(-1), duration: .4, ease: 'power2.inOut'});
+    for (let i = N - 1; i >= 0; i--) { const goal = Object.fromEntries([...Array(N - i)].map((_, k) => [i + k, '+=' + STEP(i) * .999])); tl.to(x, {...goal, duration: .42, ease: 'power2.inOut'}, i === N - 1 ? '>' : '>.07').to(A, {title: 0, duration: .2}, i === N - 1 ? '<' : '<.4').to(mark[i], {o: 1, duration: .2}, '<.1'); }
+    tl.to({}, {duration: .35});
+  }
+
+  function done(shown) {
+    G0 = {top: G.top, floor: G.floor, T: G.T, th: G.th}; const y = bench.getBoundingClientRect().top; G0.top += y; G0.floor += y; state = 'end'; drag = null;
+    bench.classList.add('rest'); bench.setAttribute('data-drag', 'off'); Kit.haptic('medium');
+    Kit.answer({choice: shown ? 'Show me' : `Out in ${tries} ${tries === 1 ? 'move' : 'moves'}`, correct: null});
+    bench.setAttribute('aria-label', 'Five books out over the edge of a table, like a stair. From the top down each one sticks out past the book below by 1/2, 1/4, 1/6, 1/8 and 1/10 of its length, and the top one lies wholly past the edge.');
+    Kit.hide('do'); $('tag').textContent = 'IT HOLDS'; $('q').textContent = shown ? 'Yes. The top book is wholly past the edge.' : 'You did it: the top book is wholly past the edge.'; $('q').classList.remove('front');
+    Kit.show('say'); Kit.show('keep');
+    const row = $('react'); Kit.react(row); if (row.lastElementChild.offsetTop > row.firstElementChild.offsetTop) row.classList.add('two');
+    if (Kit.calm) { x = BEST.slice(); tilt = null; Object.assign(A, {room: 1, arrow: 0, title: 0, read: 0, dim: 1}); mark.forEach(m => { m.o = 1; }); return paint(); }
+    // The words come in once the books have left the room they take.
+    const late = t => t < .5 ? 0 : 1 - (2 - 2 * t) ** 2; ['say', 'keep', 'react'].forEach((id, i) => gsap.fromTo('#' + id, {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .9 + .12 * i, ease: late})); paint();
+    // The reader's pile settles into the best one; then each step is told, from the top down, and how far it all goes.
+    const lean = tilt, tl = gsap.timeline({onUpdate: paint}); if (lean) { gsap.killTweensOf(lean); tl.to(lean, {a: 0, duration: .25, ease: 'power2.out', onComplete: () => { tilt = null; }}, 0); }
+    tl.to(A, {room: 1, duration: .7, ease: 'power3.inOut'}, 0).to(A, {read: 0, duration: .2}, 0).to(A, {title: 0, arrow: 0, duration: .3}, 0).to(x, {...BEST, duration: .7, ease: 'power3.inOut'}, .1)
+      .to([...mark].reverse(), {o: 1, duration: .22, stagger: .11}, shown ? 0 : .75).to(A, {dim: 1, duration: .5, ease: 'power2.inOut'}, shown ? .75 : 1.25);
+  }
+
+  // A ghost finger takes the top book a third of the way out, and leaves it there.
+  function showHow() {
+    if (state !== 'play' || drag) return; if (Kit.calm) { x[N - 1] = -.7; return paint(); }
+    const p = {t: 0}, at = () => { ghost.x = X(x[N - 1] + .5); ghost.y = G.top - (N - .5) * G.T + 5; };
+    ghostTl = gsap.timeline({delay: .45, onUpdate: () => { x[N - 1] = -1 + .3 * p.t; at(); paint(); }, onComplete: () => { ghostTl = null; }}).to(ghost, {o: 1, duration: .25}).to(p, {t: 1, duration: 1, ease: 'power2.inOut'}, '>.1').to(ghost, {o: 0, duration: .3}, '>.35');
+  }
+  function stopGhost() { if (ghostTl) { ghostTl.kill(); ghostTl = null; } ghost.o = 0; }
+
+  Kit.onShow.card = paint;
+  Kit.onEnter.card = showHow;
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, Kit.calm ? 0 : ms)); stopGhost();
+    // A picture of the card for a shelf says nothing of anyone's pile.
+    if (Kit.env.preview) { x = BEST.slice(); paint(); done(true); }
+    else { x = Array(N).fill(-1); A.arrow = 0; for (let k = N - 1; k && state === 'play'; k--) { drag = pick(0, G.top - (k + .5) * G.T); const d = drag.lim.hi * G.L; for (let i = 1; i <= 8 && drag; i++) { slide(d * i / 8); paint(); await wait(16); } letGo(); } }
+    await wait(2600);
+  };
+})();
+Kit.single();
+</script>
+</html>

@@ -167,6 +167,8 @@ Future<AppState> _app({required bool plus}) async {
   SharedPreferences.setMockInitialValues({
     'knowit.onboarded': true,
     if (plus) 'knowit.plus': true,
+    // Asked and answered already (test/ai_words_test.dart asks).
+    'knowit.aiWords': true,
   });
   final app = AppState();
   await app.init();

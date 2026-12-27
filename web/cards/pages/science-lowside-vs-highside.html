@@ -70,7 +70,8 @@ function draw(){
   const mk = (t, a, p) => Kit.mk(t, a, p || svg);
   mk('rect', {x: 0, y: G, width: W, height: H - G, style: 'fill:color-mix(in srgb,var(--k) 12%,transparent)'});
   mk('line', {x1: 0, x2: W, y1: G, y2: G, style: 'stroke:var(--k);stroke-width:2'});
-  const lab = (x, anchor, t) => { const e = mk('text', {x, y: G + f * (short ? 1.2 : 1.5), 'text-anchor': anchor, style: `font:600 ${f * .85}px var(--body);fill:var(--k);opacity:.6`}); e.textContent = t; };
+  // the two sides of the bend, clear of the rider who lands beside them, and written over the boot that reaches down
+  const sides = [], lab = (x, anchor, t) => { const e = mk('text', {x, y: short ? G + f * 1.2 : Math.min(G + f * 2, H - 5), 'text-anchor': anchor, style: `font:600 ${Math.max(12, f * .85)}px var(--body);fill:color-mix(in srgb,var(--k) 86%,var(--c));paint-order:stroke;stroke:color-mix(in srgb,var(--k) 12%,var(--c));stroke-width:3px;stroke-linejoin:round`}); e.textContent = t; sides.push(e); };
   lab(8, 'start', '← inside of bend'); lab(W - 8, 'end', 'outside →');
   el.skid = mk('line', {x1: cx, x2: cx, y1: G - 1, y2: G - 1, style: `stroke:${ACC};stroke-width:${Math.max(3, u * 1.2)};stroke-linecap:round;opacity:.85`});
   // trail dots for the high-side flight
@@ -100,6 +101,7 @@ function draw(){
   mk('rect', {x: -1 * u, y: -21.6 * u, width: 2 * u, height: 9.2 * u, style: `fill:${ACC}`}, el.rider);
   el.status = mk('text', {x: W / 2, y: f * 1.3, 'text-anchor': 'middle', style: `font:700 ${f * 1.05}px var(--body);fill:var(--k)`});
   if (short) el.status.setAttribute('display', 'none');
+  svg.append(...sides);
   if (mode){ build(mode); tl.progress(1); render(); }
   else { reset(); status('Seen from behind, leaning left'); render(); }
 }

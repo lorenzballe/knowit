@@ -520,7 +520,11 @@ void main() {
       for (final double text in [1.0, 2.0]) {
         testWidgets('${shelf.name}: every kept card is the card in small, '
             'its back where it has one; at ${text}x', (tester) async {
-          final List<Pill> cards = pagedCards().take(3).toList();
+          // None of them hard: those are shown by the picture taken ringed.
+          final List<Pill> cards = [
+            for (final Pill p in pagedCards())
+              if (p.difficulty != Difficulty.hard) p,
+          ].take(3).toList();
           PillBank.adopt(bankWithPictures({cards[0].id, cards[2].id}));
           final List<String> ids = [for (final Pill p in cards) p.id];
           CardThumb.image = (url) => onePixel;

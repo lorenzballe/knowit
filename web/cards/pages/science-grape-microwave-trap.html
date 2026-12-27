@@ -40,7 +40,7 @@
       <div id="why" class="gone"><p class="big">Trapped, bouncing inside</p><p class="body">At the grape's edge the waves reflect back in, much like total internal reflection, so they can't get out. They pile up into standing waves, resonant modes, whose field peaks where the two grapes touch.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Microwaves rain on two touching grapes. <b>Pick what happens inside.</b></p>
+    <p class="say" id="say"><b>Pick what happens inside.</b></p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A grape traps microwaves: they bounce inside and peak where grapes touch.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Microwaving Grapes Makes Plasma” (YouTube, 2019)</span></div>
   </div>
@@ -78,7 +78,7 @@ function layout() {
   BODY = (getComputedStyle(document.body).getPropertyValue('--body') || '').trim() || 'sans-serif';
   fs = Math.max(12, Math.min(14, W / 28));
   const tw = Math.min(W * .14, H * .19), th = tw / 2, dep = tw * .24;
-  const floorY = H - 3 * th - dep - 4;
+  const floorY = H - (H < 120 ? 1.6 : 3) * th - dep - 4;
   // leave room above the grapes for the stems and one label
   let R = Math.min(W * .19, (floorY - fs - 8) / 2.14);
   R = Math.max(16, R);
@@ -146,7 +146,7 @@ function draw(t) {
     X.fillStyle = TINT(.85); X.fillRect(x0 + b * 2 - 1, mag.y - b * .12, b * .24, b * .24);
     X.fillStyle = AMBER; disc(x0 + b * 2.28, mag.y, b * .15);
     X.restore();
-    label('magnetron', mag.x, mag.y - b * .5 - 7, 'center', m * .85);
+    label('magnetron', Math.max(fs * 2.6 + 2, R < 36 ? Math.min(mag.x, cx - 2 * R - 33) : mag.x), mag.y - b * .5 - 7, 'center', m * .85);
 
     // the wave: a squiggle travelling from the antenna to the left grape
     const Ex = x0 + b * 2.45, Ey = mag.y, Lx = cx - R;

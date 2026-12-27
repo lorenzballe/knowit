@@ -481,6 +481,15 @@ const RemoteNumber kCourseDecks = RemoteNumber(
   max: 1,
 );
 
+/// From how many courses the page of all of them has its subjects to narrow
+/// it by (`courses.filters`): with a handful they are all in sight.
+const RemoteNumber kCoursesFilters = RemoteNumber(
+  'courses.filters',
+  fallback: 12,
+  min: 2,
+  max: 200,
+);
+
 /// Every course there is for this reader, in the order they are offered: the
 /// one under way, then those with a goal, then lessons, then the best themes
 /// (kBestThemes), those that train what the reader wants to learn first,
@@ -777,7 +786,8 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                if (subjects.length > 1)
+                if (subjects.length > 1 &&
+                    every.length >= kCoursesFilters.value)
                   SubjectChips(
                     subjects: subjects,
                     picked: only,

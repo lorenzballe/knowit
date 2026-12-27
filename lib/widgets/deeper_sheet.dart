@@ -41,6 +41,7 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../sync/card_ask.dart';
 import '../theme.dart';
+import 'ai_words_sheet.dart';
 import 'chunky.dart' show VerdictColours, chunkyEdge;
 import 'deeper/app_style.dart'
     show AppWhole, ReportHeight, TopDissolve, appBath;
@@ -216,6 +217,13 @@ class _DeeperSheetState extends State<DeeperSheet>
     if (_busy.contains(mode)) return;
     await requirePlus(context, app, () async {
       if (!mounted) return;
+      // Words of the reader's own go to Claude only after a yes, asked the
+      // first time there are any; on a no they stay in the box. The other
+      // questions send the card's id alone.
+      if (text.isNotEmpty && !await mayAskClaude(context, from: 'card')) {
+        return;
+      }
+      if (!mounted || _busy.contains(mode)) return;
       setState(() {
         _busy.add(mode);
         _results.remove(mode);
