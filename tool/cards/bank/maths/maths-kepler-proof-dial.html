@@ -37,10 +37,6 @@ svg text{font-family:var(--body);font-weight:700;fill:var(--k)}
 svg .disp{font-family:var(--display);font-weight:800}
 .card{--g:#d6452a}
 
-/* the confidence chips stay out of sight until the pin is dropped, then arrive at full strength */
-.card .sure{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s}
-.card .sure.live{opacity:1!important;visibility:visible;transition:opacity .4s ease}
-.kit-calm .card .sure{transition:none}
 
 .nudge{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(4px)}}
@@ -54,13 +50,13 @@ svg .disp{font-family:var(--display);font-weight:800}
         <h2 class="q">How long did it take to formally prove Kepler's sphere packing conjecture?</h2>
         <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A pyramid of cannonballs above a timeline from Kepler's 1611 to 2100, with a red pin to drag to a year."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">In 1611 Kepler said two stackings tie as the tightest possible: hexagonal close packing and face-centred cubic. <b>Drag the pin to the year the formal proof was published.</b></p>
+        <p class="say" id="say">In 1611 Kepler said nothing packs balls tighter than this pyramid. <b>Drag the pin to the year of the formal proof.</b></p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">About 400 years: proved in 2017.<span id="verdict"></span></p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="Kepler's stack in solid white beside rival stacks drawn in outline, thinning out to the right. Below, a timeline from Kepler in 1611 to the formal proof published in 2017, about 400 years, with the reader's guess marked in red."></svg></div>
-        <p class="body">Kepler stated it as fact but never proved it. Seeing his stackings are tight is easy; showing that no other stack is tighter is the hard part.</p>
-        <div class="keep"><b>WHAT TO KEEP</b> Showing one arrangement is good is easy; showing it is the best means ruling out every other one, and there are infinitely many.</div>
+        <p class="body">Kepler stated it as fact but never proved it. The hard part is showing that no other stack is tighter.</p>
+        <div class="keep"><b>WHAT TO KEEP</b> Showing one arrangement is good is easy. Showing it is the best means ruling out every other one.</div>
         <div class="foot"><span class="src">Source · Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020).</span></div>
       </section>
     </div>

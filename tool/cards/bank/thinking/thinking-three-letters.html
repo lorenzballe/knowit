@@ -89,7 +89,7 @@ function build() {
   // scattered people for small guesses (seeded, stable)
   const sc = [];
   for (let i = 0; i < SCATTER; i++) sc.push([ox + Kit.rnd() * cols * p, oy + Kit.rnd() * (rows - 1) * p]);
-  const three = [[.2, .62], [.56, .3], [.82, .78]].map(([a, b]) => [ox + a * cols * p, oy + b * rows * p]);
+  const three = [[.2, .68], [.7, .3], [.84, .78]].map(([a, b]) => [ox + a * cols * p, oy + b * rows * p]);
   G = {x, W, H, d, ink, cols, rows, p, ox, oy, base, sc, three};
   render();
 }

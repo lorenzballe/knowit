@@ -14,6 +14,8 @@
 #cv{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;background:none}
 .say{overflow-wrap:anywhere}
 #keep{visibility:hidden;opacity:0}
+/* the source and its doors come with the answer, as on every page */
+#keep:not([style*="visible"])~.foot .src,#keep:not([style*="visible"])~.foot .kit-why-door{visibility:hidden}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Aim and fire · two targets">
   <div class="in">
@@ -22,7 +24,7 @@
     <div class="stagebox" id="stage">
       <canvas id="cv" role="img" aria-label="A slab of solid metal above a block of aerogel. Tap a height to fire a comet grain at 6 kilometres per second into one of them."></canvas>
     </div>
-    <p class="say" id="say">Tap a height to fire a comet grain at 6 km/s into the <b>metal</b> or into the <b>aerogel</b>.</p>
+    <p class="say" id="say">In 2004 the Stardust probe flew past a comet to bring its dust home. Tap a height to fire a grain into the <b>metal</b> or into the <b>aerogel</b>.</p>
     <div class="keep" id="keep"><b>WHAT TO KEEP</b>Stop something fast slowly, over a long path, and it survives.</div>
     <div class="foot"><span class="src">Source · Veritasium, “World's Lightest Solid!” (YouTube, 2019)</span></div>
   </div>

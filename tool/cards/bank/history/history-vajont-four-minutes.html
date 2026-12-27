@@ -183,7 +183,7 @@
     txt(G.lbl, rx, ry + fs * .35, 'Reservoir', {'text-anchor': 'middle', stroke: 'none'}, `fill:${LAKE_TXT};${body(L)}`);
     const [lx, ly] = P(.235, .56);
     txt(G.lbl, Math.max(fs * 2.5, lx), ly + fs * 1.25, 'Landslide', {'text-anchor': 'middle'}, `fill:${INK};${body(L)}`);
-    txt(G.lbl, ds.x + fs * .7, ds.y + fs * .35, 'Dam', {}, `fill:${INK};${body(L)}`);
+    txt(G.lbl, ds.x + fs * .7, ds.y - fs * .5, 'Dam', {}, `fill:${INK};${body(L)}`);
 
     // ---- date, clock, count
     const hx = W - fs * .4, sD = L, sC = fs * 2.1;
@@ -192,7 +192,10 @@
     const yN = yC + sC * .28 + sD * 1.0 + fs * .3;
     txt(G.hud, hx, yD, '9 Oct 1963', {'text-anchor': 'end'}, `fill:${INK};${body(sD)}`);
     clock = txt(G.hud, hx, yC, '0:00', {'text-anchor': 'end'}, `fill:${INK};${disp(sC)};font-variant-numeric:tabular-nums`);
-    counter = txt(G.hud, hx, yN, 'Villages gone · 0', {'text-anchor': 'end'}, `fill:${INK};${body(sD)}`);
+    // the count under the clock; on a small phone the valley climbs up to it, and the count goes to the map's free corner
+    const onMap = spots.some(([t, sg, k]) => { const s = sample(t), w = width(t) * k; return s.x + sg * s.nx * w > hx - sD * 8.6 && s.y + sg * s.ny * w - hs < yN + 3; });
+    counter = onMap ? txt(G.hud, fs * .4, Math.max(ly + fs * 2.9, mapTop + mapH - fs * .5), 'Villages gone · 0', {}, `fill:${INK};${body(sD)}`)
+      : txt(G.hud, hx, yN, 'Villages gone · 0', {'text-anchor': 'end'}, `fill:${INK};${body(sD)}`);
 
     // ---- the closing sign: sized to the room above the scale
     buildSign();

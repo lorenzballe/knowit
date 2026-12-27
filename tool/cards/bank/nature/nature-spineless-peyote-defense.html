@@ -24,9 +24,9 @@
     <div class="stagebox" id="stage">
       <div id="pic"><svg id="sv"></svg></div>
       <div id="opts">
-        <button class="opt" data-i="0">Spines would block the sunlight it needs</button>
-        <button class="opt" data-i="1">Its defense is chemical instead: mescaline</button>
-        <button class="opt" data-i="2">Without spines it can grow much bigger</button>
+        <button class="opt" data-i="0">Spines would block its sunlight</button>
+        <button class="opt" data-i="1">Its defense is chemical: mescaline</button>
+        <button class="opt" data-i="2">Without spines it grows bigger</button>
       </div>
       <div id="why" class="gone"><p class="body"><b>Chemistry instead of thorns.</b> With no spines, peyote has to protect itself another way: it makes mescaline. That substance gives the plant its very bitter taste and its psychoactive effects, and both are weapons against animals that would eat it.</p></div>
     </div>
@@ -179,7 +179,7 @@ function draw() {
   R.bonds.forEach(e => { const L2 = e.getTotalLength ? e.getTotalLength() : 100; e.style.strokeDasharray = L2; e.style.strokeDashoffset = done ? 0 : L2; });
   M.style.opacity = done ? 1 : 0;
   M.style.display = done ? '' : 'none';
-  R.q = txt(sv, (ub[0] + ub[2]) / 2, (ub[1] + ub[3]) / 2, '?', Math.min(fs * 2.4, (ub[3] - ub[1]) * 0.75), 'middle', 'font-family:var(--display);opacity:.55');
+  R.q = txt(sv, showB ? (ub[0] + ub[2]) / 2 : xr + fs * 4, (ub[1] + ub[3]) / 2, '?', Math.min(fs * 2.4, (ub[3] - ub[1]) * 0.75), 'middle', 'font-family:var(--display);opacity:.55');
   if (done) { R.q.style.opacity = 0; R.q.style.display = 'none'; gh.style.opacity = 0; }
 
   // ---- energy bars

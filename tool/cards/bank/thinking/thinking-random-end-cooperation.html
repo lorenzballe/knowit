@@ -53,7 +53,7 @@ function build() {
   const rowH = H / 2, title = fs * 1.75;
   const h = Math.max(28, Math.min(rowH - title - 10, W * .19));
   const w = h * .44, m = Math.min(h * .96, W * .2);            // a domino; the room on the left for round 1 to lie in
-  const s = Math.min((W - m - w - h * .55) / (N - 1), h * .72);  // from one domino to the next
+  const s = Math.min((W - m - w - h * .8) / (N - 1), h * .72);  // from one domino to the next
   const block = title + h + 4, gap = Math.min(Math.max(fs * 1.6, (H - 2 * block) * .4), H - 2 * block);
   const top = Math.max(0, (H - 2 * block - gap) / 2);
   const floors = [top + block, top + 2 * block + gap];

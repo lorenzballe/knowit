@@ -53,9 +53,9 @@
         <div class="stagebox" id="stage"><svg id="pic" role="img" aria-label="A gravel road seen from above, bending right. A rally car waits at the entry, with two faint lines ahead: one follows the bend, one drifts wide."></svg></div>
         <p class="say" id="say">Pick a reason, then say how sure you are.</p>
         <div id="opts">
-          <button class="opt" data-i="0">Gravel won't grip, so the slide can't be avoided</button>
-          <button class="opt" data-i="1">To lose speed: the slide works like a brake</button>
-          <button class="opt" data-i="2">To use both: roll forward and slide sideways</button>
+          <button class="opt" data-i="0">It can't help it: gravel won't grip</button>
+          <button class="opt" data-i="1">To lose speed: the slide is a brake</button>
+          <button class="opt" data-i="2">To roll and slide sideways at once</button>
         </div>
         <div class="sure" id="sure"></div>
         <div class="corner" aria-hidden="true"></div>
@@ -94,7 +94,8 @@ const Turn = {
     const fs = Math.max(12, Math.min(13.5, W / 26));
     const head = headIn != null ? headIn : fs * 3.4 + 8;
     const R = Math.max(36, Math.min(W * .5, (H - head) / 1.6)), RW = R * .42;
-    const cx = W * .86, x0 = cx - R;
+    // On the front, a bend left little height stands at the middle, its way out running on to the edge.
+    const cx = headIn != null ? Math.min(W * .86, W * .5 + R) : W * .86, x0 = cx - R;
     const slack = Math.max(0, H - head - 1.6 * R);
     const cy = head + slack * .5 + R + RW / 2 + 2;
     return {W, H, fs, R, RW, cx, cy, x0, L: RW * .72};

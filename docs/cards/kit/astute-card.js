@@ -368,8 +368,9 @@ const Kit = (() => {
     if (inn.classList.contains('kit-tight')) return;
     const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest(innerHeight < SHORT_CARD ? '.gone, .foot, .label' : '.gone, .foot, .label, .grade, .react, .kit-note') && !e.parentElement.closest('svg'));
     const tall = () => Math.max(0, ...pics.map(e => e.getBoundingClientRect().height)), h = tall();
-    if (h && h < inn.clientHeight * .25) inn.classList.add('kit-tight');
-    if (h && innerHeight < SHORT_CARD && tall() < TOLD) inn.classList.add('kit-told');
+    const small = innerHeight < SHORT_CARD;
+    if (h && h < Math.max(inn.clientHeight * .25, small ? TOLD : 0)) inn.classList.add('kit-tight');
+    if (h && small && tall() < TOLD) inn.classList.add('kit-told');
   }
   function fitFoot() {
     fitTight();

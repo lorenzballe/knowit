@@ -47,7 +47,7 @@
         <h2 class="q">Ivy Mike yielded 10.4 megatons; Trinity, 25 kilotons. How many times stronger?</h2>
         <div class="stagebox"><svg id="pic" role="img" aria-label="The Trinity test, 25 kilotons. Dragging along the track adds one more Trinity yield beside it for each step of your guess."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say"><b>1 · Drag:</b> how many Trinity yields add up to one Ivy Mike?</p>
+        <p class="say" id="say"><b>Drag:</b> how many Trinity yields add up to one Ivy Mike?</p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">About 400 times. 10.4 megatons is 10,400 kilotons.</p>
@@ -167,7 +167,7 @@ const Turn = {
     if (!picked && !answered) { picked = true; Kit.haptic('selection'); sure.on(); Kit.$('sure').classList.add('armed'); } };
   pic.addEventListener('pointerup', release); pic.addEventListener('pointercancel', release);
 
-  const sure = Kit.sure(Kit.$('sure'), '2 · How sure are you?', pct => {
+  const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
     if (answered) return; answered = true;
     const ok = v >= 300 && v <= 550;
     Kit.answer({choice: '×' + v, correct: ok, sure: pct});
