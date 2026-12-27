@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "cf3119b5d87b4738",
+ "hash": "952a1fee56e33996",
  "app": {
   "gate": null,
   "flags": {
@@ -3348,7 +3348,58 @@ const String kEmbeddedRemote = r'''
    }
   ]
  },
- "messages": null,
+ "messages": {
+  "_": "On Sundays, under the finished day, a reader on Astute+ with a week behind them is told that the week's note is there to ask for: it is written in Your journey, by Claude, only when asked. Take it down (null) if app.json's cardAi goes off.",
+  "messages": [
+   {
+    "id": "sunday-note",
+    "place": "today",
+    "style": "banner",
+    "subject": "thinking",
+    "title": {
+     "en": "How did your week go?",
+     "it": "Com’è andata la settimana?",
+     "de": "Wie lief deine Woche?",
+     "es": "¿Qué tal tu semana?",
+     "fr": "Comment s’est passée ta semaine ?",
+     "ja": "今週はどうでしたか？",
+     "ko": "이번 주는 어땠나요?",
+     "nl": "Hoe was je week?",
+     "pl": "Jak minął ci tydzień?",
+     "pt": "Como correu a tua semana?",
+     "ru": "Как прошла твоя неделя?",
+     "tr": "Haftan nasıl geçti?",
+     "zh": "这一周过得怎么样？"
+    },
+    "body": {
+     "en": "Ask for your note: where you slip, and what to try next.",
+     "it": "Chiedi la tua nota: dove sbagli, e cosa provare.",
+     "de": "Frag nach deiner Notiz: wo du danebenliegst und was du als Nächstes probierst.",
+     "es": "Pide tu nota: dónde fallas y qué probar después.",
+     "fr": "Demande ta note : où tu te trompes, et quoi essayer ensuite.",
+     "ja": "あなたについてのメモを頼めます。つまずいた所と、次に試すこと。",
+     "ko": "나에 대한 노트를 받아 보세요. 어디서 틀렸고, 다음에 무엇을 해볼지.",
+     "nl": "Vraag om je notitie: waar je de mist in gaat en wat je hierna probeert.",
+     "pl": "Poproś o swoją notatkę: gdzie się mylisz i czego spróbować dalej.",
+     "pt": "Pede a tua nota: onde falhas e o que experimentar a seguir.",
+     "ru": "Попроси заметку о себе: где ты ошибаешься и что попробовать дальше.",
+     "tr": "Kendi notunu iste: nerede yanılıyorsun, sırada ne denemelisin.",
+     "zh": "要一份写给你的小结：哪里容易错，接下来试试什么。"
+    },
+    "action": {
+     "open": "journey"
+    },
+    "audience": {
+     "plus": true,
+     "weekdays": [
+      7
+     ],
+     "minDays": 6
+    },
+    "dismissible": false
+   }
+  ]
+ },
  "profile": null,
  "paywall": null,
  "onboarding": {

@@ -489,10 +489,13 @@ void main() {
           pushWidget: (_) async {},
         );
         await app.init();
+        // Tomorrow, or the day after where tomorrow is the Monday that says
+        // the week's new book in place of a question.
+        final int ahead = app.today.weekday == DateTime.sunday ? 2 : 1;
         final DateTime tomorrow = DateTime(
           app.today.year,
           app.today.month,
-          app.today.day + 1,
+          app.today.day + ahead,
         );
         final List<Reminder> before = app.reminderPlan();
         _take({

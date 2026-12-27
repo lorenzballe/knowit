@@ -8,6 +8,7 @@ has drifted from the listing.
 """
 from __future__ import annotations
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -119,8 +120,14 @@ class HonestyTest(unittest.TestCase):
         self.assertTrue(any("price" in p for p in found), found)
 
     def test_more_drawn_cards_than_the_bank_has(self):
-        found = problems(swapped("More than 900 cards are drawn", f"More than {FACTS['drawn'] + 100} cards are drawn"))
+        said = re.search(r"More than \d+ cards are drawn", LISTING).group(0)
+        found = problems(swapped(said, f"More than {FACTS['drawn'] + 100} cards are drawn"))
         self.assertTrue(any("drawn" in p for p in found), found)
+
+    def test_the_hours_before_the_free_days_end(self):
+        self.assertEqual(FACTS["cancel_hours"], 24)
+        found = problems(swapped("cancel at least 24 hours before", "cancel at least 12 hours before"))
+        self.assertTrue(any("24" in p or "cancel" in p for p in found), found)
 
     def test_the_levels_of_how_sure(self):
         found = problems(swapped("from 50% to 90%", "from 0% to 100%"))

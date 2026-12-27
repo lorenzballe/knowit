@@ -57,7 +57,7 @@ Free, with no ads
 Every morning you get five cards: two chosen for you and three at random from your subjects. Explore, your score, your level and how well you know yourself are free too. There are no ads.
 
 Astute+
-All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note from your coach every week; an assistant that explains any card, then tests you on it; every path and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel before they end and you pay nothing.
+All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note on you every week; an assistant that explains any card, then tests you on it; every course and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel at least 24 hours before they end and you pay nothing.
 
 How the cards are made
 An AI model writes every card ahead of time, and each one names where its facts come from, so you can check it. Most are read again by a second model acting as a critic, and what it cannot confirm goes on a list for a person to check. A card that enough readers flag as wrong stops being shown until someone has checked it.
@@ -111,7 +111,7 @@ Gratis, senza pubblicità
 Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Esplora, il punteggio, il livello e quanto ti conosci sono gratis anche loro. Non c'è pubblicità.
 
 Astute+
-Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota del coach ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni percorso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici prima che finiscano, non paghi nulla.
+Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota su di te ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni corso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici almeno 24 ore prima che finiscano, non paghi nulla.
 
 Come nascono le carte
 Ogni carta è scritta in anticipo da un modello di intelligenza artificiale, e ognuna cita la fonte da cui vengono i fatti, così puoi controllarla. La maggior parte viene riletta da un secondo modello che fa da critico, e quello che non riesce a confermare finisce in una lista che controlla una persona. Una carta che abbastanza lettori segnalano come sbagliata smette di uscire finché qualcuno non l'ha verificata.
@@ -165,7 +165,7 @@ Kostenlos, ohne Werbung
 Jeden Morgen bekommst du fünf Karten: zwei für dich ausgewählt und drei zufällig aus deinen Themen. Entdecken, dein Score, dein Level und wie gut du dich selbst kennst sind ebenfalls kostenlos. Es gibt keine Werbung.
 
 Astute+
-Alle fünf Karten jeden Tag für dich ausgewählt, auf deinem Niveau, und die, die du verfehlst, kommen wieder, bis sie sitzen. Deine Reise, Woche für Woche; jede Woche eine Notiz von deinem Coach; ein Assistent, der dir jede Karte erklärt und dich dann prüft; jeder Pfad und jedes Buch ganz; jeder Tag, den du gelesen hast. Das Jahresabo beginnt mit 14 Tagen gratis: Kündigst du vorher, zahlst du nichts.
+Alle fünf Karten jeden Tag für dich ausgewählt, auf deinem Niveau, und die, die du verfehlst, kommen wieder, bis sie sitzen. Deine Reise, Woche für Woche; jede Woche eine Notiz zu dir; ein Assistent, der dir jede Karte erklärt und dich dann prüft; jeder Kurs und jedes Buch ganz; jeder Tag, den du gelesen hast. Das Jahresabo beginnt mit 14 Tagen gratis: Kündigst du mindestens 24 Stunden vor deren Ende, zahlst du nichts.
 
 So entstehen die Karten
 Ein KI-Modell schreibt jede Karte im Voraus, und jede nennt die Quelle ihrer Fakten, damit du sie prüfen kannst. Die meisten liest ein zweites Modell als Kritiker noch einmal, und was es nicht bestätigen kann, kommt auf eine Liste, die ein Mensch prüft. Eine Karte, die genug Leser als falsch melden, wird nicht mehr gezeigt, bis jemand sie geprüft hat.
@@ -219,7 +219,7 @@ Gratis, sin anuncios
 Cada mañana tienes cinco cartas: dos elegidas para ti y tres al azar de tus temas. Explorar, tu puntuación, tu nivel y lo bien que te conoces también son gratis. No hay anuncios.
 
 Astute+
-Las cinco cartas elegidas para ti cada día, a tu nivel, y las que fallas vuelven hasta que se quedan. Tu recorrido, semana a semana; una nota de tu coach cada semana; un asistente que te explica cualquier carta y luego te pone a prueba; cada ruta y cada libro completos; todos los días que has leído. El plan anual empieza con 14 días gratis: si cancelas antes de que acaben, no pagas nada.
+Las cinco cartas elegidas para ti cada día, a tu nivel, y las que fallas vuelven hasta que se quedan. Tu recorrido, semana a semana; una nota sobre ti cada semana; un asistente que te explica cualquier carta y luego te pone a prueba; cada curso y cada libro completos; todos los días que has leído. El plan anual empieza con 14 días gratis: si cancelas al menos 24 horas antes de que acaben, no pagas nada.
 
 Cómo se hacen las cartas
 Un modelo de inteligencia artificial escribe cada carta con antelación, y cada una cita de dónde salen sus datos, para que puedas comprobarla. La mayoría la relee un segundo modelo que hace de crítico, y lo que no puede confirmar va a una lista que revisa una persona. Una carta que suficientes lectores marcan como errónea deja de mostrarse hasta que alguien la ha revisado.
@@ -273,7 +273,7 @@ Gratuit, sans pub
 Chaque matin tu as cinq cartes : deux choisies pour toi et trois au hasard parmi tes sujets. Explorer, ton score, ton niveau et à quel point tu te connais sont gratuits aussi. Il n'y a pas de publicité.
 
 Astute+
-Les cinq cartes choisies pour toi chaque jour, à ton niveau, et celles que tu rates reviennent jusqu'à ce qu'elles restent. Ton voyage, semaine après semaine ; une note de ton coach chaque semaine ; un assistant qui t'explique n'importe quelle carte, puis te met à l'épreuve ; chaque parcours et chaque livre en entier ; tous les jours que tu as lus. L'abonnement annuel commence par 14 jours gratuits : si tu annules avant la fin, tu ne paies rien.
+Les cinq cartes choisies pour toi chaque jour, à ton niveau, et celles que tu rates reviennent jusqu'à ce qu'elles restent. Ton voyage, semaine après semaine ; une note sur toi chaque semaine ; un assistant qui t'explique n'importe quelle carte, puis te met à l'épreuve ; chaque cours et chaque livre en entier ; tous les jours que tu as lus. L'abonnement annuel commence par 14 jours gratuits : si tu annules au moins 24 heures avant la fin, tu ne paies rien.
 
 Comment sont faites les cartes
 Un modèle d'intelligence artificielle écrit chaque carte à l'avance, et chacune cite la source de ses faits, pour que tu puisses la vérifier. La plupart sont relues par un second modèle qui joue le critique, et ce qu'il ne peut pas confirmer va sur une liste qu'une personne vérifie. Une carte que suffisamment de lecteurs signalent comme fausse n'est plus montrée tant que quelqu'un ne l'a pas vérifiée.
@@ -327,7 +327,7 @@ Grátis, sem anúncios
 Todas as manhãs tens cinco cartas: duas escolhidas para ti e três ao acaso dos teus temas. Explorar, a tua pontuação, o teu nível e quão bem te conheces também são grátis. Não há anúncios.
 
 Astute+
-Todas as cinco cartas escolhidas para ti todos os dias, ao teu nível, e as que falhas voltam até ficarem. A tua jornada, semana a semana; uma nota do teu coach todas as semanas; um assistente que te explica qualquer carta e depois te põe à prova; cada percurso e cada livro inteiros; todos os dias que leste. O plano anual começa com 14 dias grátis: se cancelares antes de acabarem, não pagas nada.
+Todas as cinco cartas escolhidas para ti todos os dias, ao teu nível, e as que falhas voltam até ficarem. A tua jornada, semana a semana; uma nota sobre ti todas as semanas; um assistente que te explica qualquer carta e depois te põe à prova; cada curso e cada livro inteiros; todos os dias que leste. O plano anual começa com 14 dias grátis: se cancelares pelo menos 24 horas antes de acabarem, não pagas nada.
 
 Como são feitas as cartas
 Um modelo de inteligência artificial escreve cada carta com antecedência, e cada uma indica de onde vêm os seus factos, para que a possas verificar. A maioria é relida por um segundo modelo que faz de crítico, e o que ele não consegue confirmar vai para uma lista que uma pessoa verifica. Uma carta que leitores suficientes assinalem como errada deixa de aparecer até alguém a verificar.

@@ -206,7 +206,7 @@ enum PaywallVariant {
   /// in the paywall's numbers (see the README) and opens on the record,
   /// though no screen passes it today.
   static PaywallVariant of(String source) => switch (source) {
-    'journey' || 'calibration' => record,
+    'journey' || 'journey coach' || 'calibration' => record,
     'sixth card' => five,
     'archive' => read,
     'paths' || 'path' || 'path page' || 'goal' || 'course' || 'lesson' => paths,

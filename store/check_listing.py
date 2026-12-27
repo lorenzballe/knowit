@@ -9,7 +9,8 @@ those are caught here rather than at upload.
 Then every number the listing says is held to the app's own, read from the
 code, not written down here: how many subjects there are, how many cards a
 day and how many of a free day's are chosen for the reader, the trial's
-free days, the minutes a day, the languages, the cards in a path, the
+free days and the hours before their end a plan has to be cancelled, the
+minutes a day, the languages, the cards in a path, the
 levels of how sure, how many cards are drawn. Each Google Play description
 has to say the first six, and that the cards are in English while they
 are. A feature behind a switch that is off where it is set live
@@ -102,6 +103,9 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     minutes = number(re.search(r"(\w+) minutes?", en["widgetFootPlain"], re.I).group(1), "en")
     levels = [int(v) for v in re.search(r"const List<int> kConfidenceLevels = \[([^\]]*)\]",
                                         read("lib/models/pill.dart")).group(1).split(",")]
+    # How long before the free days end a plan has to be cancelled, as the
+    # paywall says it beside its button.
+    cancel = int(re.search(r"(\d+) hours before", en["paywallCancelBefore"]).group(1))
     cards = drawn = 0
     languages = set()
     for meta in (root / "tool/cards/bank").glob("*/*.json"):
@@ -116,6 +120,7 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
         "own_free": own_free,
         "at_random": per_day - own_free,
         "trial_days": const("lib/sync/subscription.dart", "kTrialDays"),
+        "cancel_hours": cancel,
         "minutes": minutes,
         "languages": len(list((root / "lib/l10n").glob("app_*.arb"))),
         "path_cards": const("lib/explore/blocks/core/paths_block.dart", "kPathLength"),
@@ -161,6 +166,7 @@ CLAIMS = {
         (r"\b(\w+) days free\b", "trial_days"),
         (r"\b(\w+)[- ]day free trial\b", "trial_days"),
         (r"\bfree for (\w+) days\b", "trial_days"),
+        (r"\bcancel at least (\w+) hours before\b", "cancel_hours"),
         (r"\b(\w+) minutes?\b", "minutes"),
         (r"\b(\w+) languages\b", "languages"),
         (r"\b(\w+)-card paths?\b", "path_cards"),
@@ -179,6 +185,7 @@ CLAIMS = {
         (r"\b(\w+) a caso\b", "at_random"),
         (r"\b(\w+) giorni gratis\b", "trial_days"),
         (r"\bprova gratuita di (\w+) giorni\b", "trial_days"),
+        (r"\bdisdici almeno (\w+) ore prima\b", "cancel_hours"),
         (r"\b(\w+) minuti\b", "minutes"),
         (r"(?<!altre )\b(\w+) lingue\b", "languages"),
         (r"\baltre (\w+) lingue\b", "languages-1"),
@@ -193,7 +200,7 @@ FLOORS = {
 }
 SURE = {"en": r"\bfrom (\d+)% to (\d+)%", "it": r"\bdal (\d+)% al (\d+)%"}
 # What each Google Play description has to say.
-REQUIRED = ("subjects", "per_day", "own_free", "at_random", "trial_days", "minutes")
+REQUIRED = ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours", "minutes")
 IN_ENGLISH = {"en": r"\bcards are in English\b", "it": r"\bcarte[^.]{0,20}\bsono in inglese\b",
               "de": r"\bKarten sind[^.]{0,20}\bauf Englisch\b", "es": r"\bcartas[^.]{0,20}\bestán en inglés\b",
               "fr": r"\bcartes sont en anglais\b", "pt": r"\bcartas[^.]{0,20}\bestão em inglês\b"}
@@ -310,8 +317,8 @@ def others(all_fields: dict[str, dict[str, str]], facts: dict[str, object]) -> l
     cards' English."""
     found = []
     lo, hi = facts["sure"]
-    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "trial_days", "minutes",
-                                  "languages", "path_cards", "score")}
+    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours",
+                                  "minutes", "languages", "path_cards", "score")}
     allowed |= {facts["languages"] - 1, *range(lo, hi + 1, 10)}
     for lang, got in all_fields.items():
         if lang in CLAIMS:

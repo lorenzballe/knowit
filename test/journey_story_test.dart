@@ -235,6 +235,7 @@ void main() {
     );
     final plus = await _app({
       'knowit.plus': true,
+      'knowit.aiWords': true,
       'knowit.judgements': jsonEncode(_said(topic, 6, sure: 90, right: 5)),
     });
     await show(plus);
@@ -243,7 +244,7 @@ void main() {
     expect(find.text('This week'), findsOneWidget);
     // The week's goal follows the week (no card read yet, so no levels).
     expect(find.text("The week's goal"), findsOneWidget);
-    expect(find.text('Your coach'), findsOneWidget);
+    expect(find.text('A note on you'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('journey-coach-ask')));
     // The coach's outline keeps turning, so the page never settles: the
     // answer is waited for a frame at a time.

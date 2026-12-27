@@ -267,12 +267,12 @@ void main() {
             reason: words,
           );
         }
-        expect(find.text('NEW'), findsNWidgets(2));
-        expect(find.text(l.restorePurchases), findsOneWidget);
-        expect(find.text(l.termsOfUse), findsOneWidget);
-        expect(find.text(l.privacyPolicy), findsOneWidget);
+        expect(find.text('NEW'), findsNothing);
+        expect(find.text(l.restoreShort), findsOneWidget);
+        expect(find.text(l.termsShort), findsOneWidget);
+        expect(find.text(l.privacyShort), findsOneWidget);
         expect(
-          tester.getBottomLeft(find.text(l.restorePurchases)).dy,
+          tester.getBottomLeft(find.text(l.restoreShort)).dy,
           lessThanOrEqualTo(844),
         );
         // The real cards: as the features' marks in B and C, drifting in a
@@ -566,9 +566,9 @@ void main() {
         expect(buy, findsNothing);
         expect(next, findsNothing);
         expect(rail, findsNothing);
-        expect(find.text('Restore purchases'), findsOneWidget);
-        expect(find.text('Terms of Use'), findsOneWidget);
-        expect(find.text('Privacy Policy'), findsOneWidget);
+        expect(find.text('Restore'), findsOneWidget);
+        expect(find.text('Terms'), findsOneWidget);
+        expect(find.text('Privacy'), findsOneWidget);
       });
     }
   });
@@ -630,7 +630,7 @@ void main() {
             reason: source,
           );
           expect(
-            tester.getBottomLeft(find.text(l.restorePurchases)).dy,
+            tester.getBottomLeft(find.text(l.restoreShort)).dy,
             lessThanOrEqualTo(667),
             reason: source,
           );

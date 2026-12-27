@@ -2539,15 +2539,16 @@ void main() {
     await tester.tap(find.text('See the plans'));
     await _settle(tester);
 
-    // Yearly leads and is preselected: its row says the two weeks free,
-    // and the call to action what starting costs today, nothing. Over it
-    // the day to cancel by, and under it the links. A debug build with no
-    // store shows the plans as sold; a store build shows only the store's
-    // (paywall_doors_test).
-    expect(find.text('14-day free trial'), findsOneWidget);
+    // Yearly leads and is preselected: its row says what it comes to a
+    // month, and the call to action the two weeks free, once on the whole
+    // screen. Over it the day to cancel by, and under it the links. A debug
+    // build with no store shows the plans as sold; a store build shows only
+    // the store's (paywall_doors_test).
+    expect(find.text('€3,74 a month'), findsOneWidget);
+    expect(find.text('14-day free trial'), findsNothing);
     expect(find.text('€44,99/yr'), findsOneWidget);
     expect(find.text('Try 14 days free, then €44,99/yr'), findsOneWidget);
-    expect(find.textContaining('and pay nothing'), findsWidgets);
+    expect(find.textContaining(', pay nothing'), findsWidgets);
     expect(find.textContaining('Today · all of Astute+'), findsNothing);
 
     // The saving is worked out from the two prices rather than asserted.
@@ -2575,8 +2576,11 @@ void main() {
     // Apple refuses a subscription without both beside it (3.1.2): the
     // terms of use and the privacy policy, as links that open — Apple's
     // licence on an iPhone, the site's own terms everywhere else.
-    expect(find.text('Terms of Use'), findsOneWidget);
-    expect(find.text('Privacy Policy'), findsOneWidget);
+    // One word each on the screen, the whole name to a screen reader.
+    expect(find.text('Terms'), findsOneWidget);
+    expect(find.text('Privacy'), findsOneWidget);
+    expect(find.bySemanticsLabel('Terms of Use'), findsOneWidget);
+    expect(find.bySemanticsLabel('Privacy Policy'), findsOneWidget);
     expect(
       termsUrlFor(TargetPlatform.iOS),
       startsWith('https://www.apple.com/legal/'),
@@ -2585,15 +2589,16 @@ void main() {
     expect(kPrivacyUrl, 'https://astutetheapp.com/privacy');
     // And the way back to a plan already paid for, which needs nothing
     // from the store's offer and so is always there.
-    expect(find.text('Restore purchases'), findsOneWidget);
+    expect(find.text('Restore'), findsOneWidget);
+    expect(find.bySemanticsLabel('Restore purchases'), findsOneWidget);
     // The way to buy and the way back are on the screen as it opens:
     // only the features above them scroll, on a phone too short for them.
     final double screen =
         tester.view.physicalSize.height / tester.view.devicePixelRatio;
     for (final Finder f in [
       find.byKey(const ValueKey('paywall-buy')),
-      find.text('Restore purchases'),
-      find.text('Privacy Policy'),
+      find.text('Restore'),
+      find.text('Privacy'),
     ]) {
       expect(tester.getBottomLeft(f).dy, lessThanOrEqualTo(screen));
     }
