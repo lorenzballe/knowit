@@ -120,6 +120,10 @@ def check_page(card: dict, page: str | None, *, files: set[str] | None = None) -
         p.append(f"web.label says what the face shows and asks, for a reader who cannot see it: {LABEL_CHARS[0]} to {LABEL_CHARS[1]} characters")
     if web.get("touch", "taps") not in ("taps", "drags"):
         p.append("web.touch is taps or drags")
+    # The app writes a colour back in small letters: in capitals, the card on
+    # the phone and the card in the bank would not be the same.
+    if "ground" in web and not re.fullmatch(r"#[0-9a-f]{6}", str(web["ground"])):
+        p.append("web.ground is a colour in small letters, like #dc2318")
 
     size = len(page.encode("utf-8"))
     if size > MAX_BYTES:

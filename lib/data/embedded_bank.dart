@@ -6,8 +6,8 @@
 const String kEmbeddedBank = r'''
 {
  "format": 2,
- "version": 202612271756,
- "built": "2026-12-27T17:56:15Z",
+ "version": 202612271830,
+ "built": "2026-12-27T18:30:36Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -114622,7 +114622,7 @@ const String kEmbeddedBank = r'''
    "web": {
     "kit": 2,
     "touch": "taps",
-    "ground": "#DC2318",
+    "ground": "#dc2318",
     "label": "Interactive card: a newspaper cutting with an invented headline, Daily bacon sandwich raises bowel cancer risk by 18%. The reader taps the one word that misleads, then sees what the headline means in people.",
     "page": "pages/medicine-headline-18-percent.html?v=8dfaeff23994",
     "bytes": 15570,
@@ -157750,7 +157750,7 @@ const String kEmbeddedBank = r'''
     "kit": 2,
     "touch": "drags",
     "graded": false,
-    "ground": "#3E5DF2",
+    "ground": "#3e5df2",
     "label": "Interactive card: a room at night, a man asleep by the fire, a cat, the moon at the window. The reader rubs the whole picture out with a finger to see if anything is left.",
     "page": "pages/philosophy-erase-the-dream.html?v=d9ef4fc4b0bf",
     "bytes": 29303,

@@ -704,26 +704,30 @@ class _Stats extends StatelessWidget {
         ),
       ),
     );
-    return Row(
-      children: [
-        tile(
-          pct == null ? '–' : '$pct%',
-          l.sjRight,
-          const ValueKey('subject-stat-right'),
-        ),
-        const SizedBox(width: 8),
-        tile(
-          '${journey.thisWeek}',
-          l.sjThisWeek,
-          const ValueKey('subject-stat-week'),
-        ),
-        const SizedBox(width: 8),
-        tile(
-          '${journey.due.length}',
-          l.sjToReview,
-          const ValueKey('subject-stat-due'),
-        ),
-      ],
+    // One height for the three, whichever's words take two lines.
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          tile(
+            pct == null ? '–' : '$pct%',
+            l.sjRight,
+            const ValueKey('subject-stat-right'),
+          ),
+          const SizedBox(width: 8),
+          tile(
+            '${journey.thisWeek}',
+            l.sjThisWeek,
+            const ValueKey('subject-stat-week'),
+          ),
+          const SizedBox(width: 8),
+          tile(
+            '${journey.due.length}',
+            l.sjToReview,
+            const ValueKey('subject-stat-due'),
+          ),
+        ],
+      ),
     );
   }
 }

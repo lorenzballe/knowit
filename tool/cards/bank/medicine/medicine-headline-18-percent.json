@@ -29,7 +29,7 @@
   "web": {
     "kit": 2,
     "touch": "taps",
-    "ground": "#DC2318",
+    "ground": "#dc2318",
     "label": "Interactive card: a newspaper cutting with an invented headline, Daily bacon sandwich raises bowel cancer risk by 18%. The reader taps the one word that misleads, then sees what the headline means in people."
   },
   "source": "IARC; Cancer Research UK; headline invented",
