@@ -1506,11 +1506,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String whyYourSubject(String subject) {
-    return '来自你的科目：$subject';
+    return '来自你的主题：$subject';
   }
 
   @override
-  String get whyRandom => '从你的科目中随机抽取';
+  String get whyRandom => '从你的主题中随机抽取';
 
   @override
   String get whyTitle => '为什么是这张卡片';
@@ -1579,7 +1579,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get whyLikedRow => '你喜欢的相似卡片';
 
   @override
-  String get whyRandomLine => '免费版中，每天有一部分卡片从你选的科目里随机抽取。';
+  String get whyRandomLine => '免费版中，每天有一部分卡片从你选的主题里随机抽取。';
 
   @override
   String get whyPlusLine => '有了 Astute+，五张都为你挑选：符合你的水平，贴合你的喜好，你常错过的思路会再出现。';
@@ -1731,7 +1731,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pathAgain => '再读一遍';
 
   @override
-  String get subjectKicker => '科目';
+  String get subjectKicker => '主题';
 
   @override
   String subjectReadOf(int n, int total) {
@@ -1768,7 +1768,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get journeySubjectsTap => '点一个科目，打开它的页面。';
+  String get journeySubjectsTap => '点一个主题，打开它的页面。';
 
   @override
   String moveName(String move) {
@@ -1984,7 +1984,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get skillMarkBody => '这是你重点关注的能力之一。每回答一张这样的卡片，你在这项能力上的分数就会变化。';
+  String get skillMarkBody => '这是你重点关注的技能之一。每回答一张这样的卡片，你在这项技能上的分数就会变化。';
 
   @override
   String get skillMarkOpen => '查看这项技能';
@@ -2002,7 +2002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trainingEmpty => '选择你想提升的方面。每回答一张训练它的卡片，你的分数就会变化，卡片上也会带有它的标记。';
 
   @override
-  String get trainingPick => '选择能力';
+  String get trainingPick => '选择技能';
 
   @override
   String trainingMore(int n) {
@@ -2098,7 +2098,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get readNoAim => '在上面选出你想在哪方面看得更清楚：你的答题会告诉你，哪里已经看清了。';
 
   @override
-  String get readLine => '这个目标需要的能力，从你的答题中读出：哪里看得清楚，以及你的盲点。';
+  String get readLine => '这个目标需要的技能，从你的答题中读出：哪里看得清楚，以及你的盲点。';
 
   @override
   String get readOthers => '你画像的其余部分';
@@ -2107,7 +2107,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusTitle => '本周专注';
 
   @override
-  String get focusFromGoal => '根据你的目标选出：每周换一项能力。';
+  String get focusFromGoal => '根据你的目标选出：每周换一项技能。';
 
   @override
   String get focusFromMisses => '根据你的答题选出：这是你最常出错的地方。';
@@ -2132,7 +2132,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get focusPlus => '有了 Astute+，由你的答题来选专注项：你最常出错的地方。';
 
   @override
-  String get focusMarkBody => '本周你在训练这项能力：训练它的卡片都带有这个标记。周日你会看到结果。';
+  String get focusMarkBody => '本周你在训练这项技能：训练它的卡片都带有这个标记。周日你会看到结果。';
 
   @override
   String focusShelf(String skill) {
@@ -2753,7 +2753,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get bySubject => '按学科';
+  String get bySubject => '按主题';
 
   @override
   String get pts => '分';
@@ -3567,7 +3567,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journeyMovesEmpty => '在两张卡片上识破同一个套路后显示。';
 
   @override
-  String get journeyMissedEmpty => '第二个科目答满六题即可测出。';
+  String get journeyMissedEmpty => '第二个主题答满六题即可测出。';
 
   @override
   String get journeyFillsAsYouRead => '读得越多，这里越满。';
@@ -3734,7 +3734,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get answeredAlready => '已作答';
 
   @override
-  String get anyCard => '任意学科，任意书架，一张卡片';
+  String get anyCard => '任意主题，任意书架，一张卡片';
 
   @override
   String betN(int n) {
@@ -3932,7 +3932,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get modeStake => '下注吧';
 
   @override
-  String get monthShelfLine => '每月换一个学科，人人相同';
+  String get monthShelfLine => '每月换一个主题，人人相同';
 
   @override
   String moodMeta(int cards, int minutes) {
@@ -6985,6 +6985,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'liked': '你喜欢这张卡片。',
       'saved': '你收藏了它。',
       'changed': '它改变了你的想法。',
+      'right': '你答对了。',
       'other': '你留下了它。',
     });
     return '$_temp0';
@@ -7001,7 +7002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '每天五张属于你的卡片，每门课程和每本书，还有你每周的数字。';
+  String get firstOfferPlusLine => '每天五张卡片全部为你挑选，还有全部课程和 15 分钟读完的书。';
 
   @override
   String get firstOfferNotNow => '暂不';
@@ -7361,7 +7362,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String journeyClearShare(String pct, int n) {
-    return '这个科目最近 $n 题，正确率 $pct。';
+    return '这个主题最近 $n 题，正确率 $pct。';
   }
 
   @override
@@ -7388,10 +7389,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get journeyClearBlindNotYet => '两个科目各答满六题，这里就会显示你最常答错的那个。';
+  String get journeyClearBlindNotYet => '两个主题各答满六题，这里就会显示你最常答错的那个。';
 
   @override
-  String get journeyClearStrongNotYet => '一个科目答满六题，这里就会显示你最擅长的那个。';
+  String get journeyClearStrongNotYet => '一个主题答满六题，这里就会显示你最擅长的那个。';
 
   @override
   String journeyClearSureNotYet(int n) {
@@ -8001,7 +8002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileTipTitle => '按你的喜好';
 
   @override
-  String get profileTipLine => '在个人资料中，你可以更换主题、选择想培养的能力，并调整提醒时间。';
+  String get profileTipLine => '在个人资料中，你可以更换主题、选择想培养的技能，并调整提醒时间。';
 
   @override
   String get profileTipOpen => '打开个人资料';
@@ -8031,7 +8032,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileGuideTitle => '在这里调整 Astute';
 
   @override
-  String get profileGuideLine => '你的科目、技能和提醒就在下方。';
+  String get profileGuideLine => '你的主题、技能和提醒就在下方。';
 
   @override
   String get profileGuideClose => '关闭';
@@ -8119,7 +8120,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => '五道题。五个学科。一个分数。';
+  String get fiveIntroHead => '五道题。五个主题。一个分数。';
 
   @override
   String get fiveIntroLine => '今天所有人都是同样的五道题。作答、确认，看看你排在哪里。';
@@ -8781,7 +8782,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String coursesIndexLine(int subjects, int courses) {
-    return '$subjects 个学科 · $courses 门课程';
+    return '$subjects 个主题 · $courses 门课程';
   }
 
   @override
@@ -9111,58 +9112,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return '第 $n 级';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    return '距离第 $next 级还差 $n 分';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return '阅读$subject';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => '已完成';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject，第 $n 级';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return '你成为了$tier。';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => '继续';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => '好奇者';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => '爱好者';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => '行家';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => '学者';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => '大师';
 
   @override
   String cardLevelChip(int n) {
-    return 'LV. $n';
+    return '$n 级';
   }
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    return '$day · $n 张';
   }
 
   @override
@@ -9184,7 +9185,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dayEndRowLevel(int n) {
-    return 'lv. $n';
+    return '$n 级';
   }
 
   @override
@@ -9225,44 +9226,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String get improvingTitleAll => '你答得更好了。';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => '/ 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '从$day起 +$n';
   }
 
   @override
   String get improvingCaption => '最近几天的正确回答';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => '今天';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => '这里也是';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n / 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => '继续';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => '本周';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': '还没有一天。',
+      'one': '七天中的一天。',
+      'two': '七天中的两天。',
+      'three': '七天中的三天。',
+      'four': '七天中的四天。',
+      'five': '七天中的五天。',
+      'six': '七天中的六天。',
+      'other': '七天全部完成。',
     });
     return '$_temp0';
   }
@@ -9284,7 +9285,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weekGoalMissed => '这周已经无法完成。周一重新开始。';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => '今天';
 
   @override
   String weekGoalRun(int n) {
@@ -9305,18 +9306,18 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n 次冻结。',
+      one: '1 次冻结。',
+      zero: '还没有冻结。',
     );
     return '$_temp0';
   }
 
   @override
-  String get weekGoalJollyHow => '每个可以补上错过的一天。每完成一整周就能得到一个。';
+  String get weekGoalJollyHow => '每次可以补上错过的一天。每完成一整周就能得到一次。';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => '继续';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -9336,7 +9337,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get journeyChapterWeekGoal => '本周目标';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => '等级';
 
   @override
   String get lessHintTitle => '不感兴趣？';
@@ -9499,7 +9500,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sixthMore => '五张之后，还有更多。';
 
   @override
-  String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
+  String get sixthMoreLine => '“探索”里有新的卡片和书在等你。';
 
   @override
   String get goalsTitle => '课程';
@@ -9683,4 +9684,178 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyShort => '隐私';
+
+  @override
+  String get playerOptions => '更多选项';
+
+  @override
+  String get playerAtEnd => '播完停';
+
+  @override
+  String get playerAtTheEnd => '播完停止';
+
+  @override
+  String get playerQueue => '队列';
+
+  @override
+  String get playerUpNext => '接下来';
+
+  @override
+  String get playerNothingNext => '后面没有了';
+
+  @override
+  String playerItems(int n) {
+    return '$n 项';
+  }
+
+  @override
+  String get playerAutoplay => '自动播放';
+
+  @override
+  String get playerPlayNow => '立即播放';
+
+  @override
+  String get playerPlayNext => '下一个播放';
+
+  @override
+  String get playerRemove => '移出队列';
+
+  @override
+  String get playerRestart => '从头播放';
+
+  @override
+  String get playerQueueEmpty => '用“下一个播放”添加课程。';
+
+  @override
+  String get playerCourseEnds => '课程到这里就结束了。';
+
+  @override
+  String get playerStarted => '已开始';
+
+  @override
+  String get playerSleepTimer => '睡眠定时';
+
+  @override
+  String playerStopsIn(String time) {
+    return '$time 后停止';
+  }
+
+  @override
+  String get playerSleepLine => '声音渐渐停下，之后从这里继续。';
+
+  @override
+  String get playerSleepOff => '已关闭';
+
+  @override
+  String get playerSleepTurnOff => '关闭';
+
+  @override
+  String get playerMinUnit => '分钟';
+
+  @override
+  String get playerHourUnit => '小时';
+
+  @override
+  String playerMinutesSaid(int n) {
+    return '$n 分钟';
+  }
+
+  @override
+  String get playerHourSaid => '1 小时';
+
+  @override
+  String get playerEndLesson => '本课结束时';
+
+  @override
+  String get playerEndPart => '本部分结束时';
+
+  @override
+  String get playerEndPartShort => '播完停';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return '第 $n 课 · $course';
+  }
+
+  @override
+  String get courseInProgress => '进行中';
+
+  @override
+  String get cardHint => '提示';
+
+  @override
+  String get recordShareTitle => '分享你的记录';
+
+  @override
+  String get recordSharePrivate => '你的答案只有你能看到';
+
+  @override
+  String get recordCardHead => '我的记录';
+
+  @override
+  String recordSaid(String pct) {
+    return '我有把握的程度 $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return '我答对的比例 $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    return '误差在 $n 分以内';
+  }
+
+  @override
+  String recordOver(int n) {
+    return '高估了 $n 分';
+  }
+
+  @override
+  String recordUnder(int n) {
+    return '低估了 $n 分';
+  }
+
+  @override
+  String recordCalls(int n) {
+    return '$n 次作答';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return '还常答错：$what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return '我的判断力，基于 $calls：\n\n我有把握的程度 $said%。\n我答对的比例 $right%。\n$verdict。\n\n你的会有多接近？';
+  }
+
+  @override
+  String get notifyDailyName => '每日卡片';
+
+  @override
+  String get notifyDailyLine => '提醒你今天的五张卡片已准备好。';
+
+  @override
+  String get notifyVoiceName => '有声课程';
+
+  @override
+  String get notifyVoiceLine => '正在播放的内容和控制按钮。';
+
+  @override
+  String get firstDaysTitle => '你的头几天';
+
+  @override
+  String get firstDaysBest => '目前最好的一张卡片';
+
+  @override
+  String get firstOfferPlusLineAi => '五张卡片全部为你挑选，全部课程，15 分钟读完的书，每张卡片都有助手。';
+
+  @override
+  String get skillsAskLine => '“探索”里会有为此准备的卡片和书。随时可以在个人资料里更改。';
+
+  @override
+  String get sixthCourseFree => '第一门课程免费。';
 }

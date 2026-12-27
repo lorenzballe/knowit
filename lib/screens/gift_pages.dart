@@ -30,6 +30,9 @@ class _GiftScreenState extends State<GiftScreen> {
   /// The day the gift starts, which its days are counted from.
   final DateTime _opened = DateTime.now();
 
+  /// The card in the hand over the words, the same while the page is up.
+  late final Pill? _card = _showCard(context, widget.app);
+
   @override
   void initState() {
     super.initState();
@@ -73,60 +76,97 @@ class _GiftScreenState extends State<GiftScreen> {
     // day chosen for the reader, the assistant where it is on, and every
     // path and book whole.
     final List<_Feature> perks = [
-      (
-        glyph: _Glyph.five,
-        title: l.perkOwnFiveTitle,
-        sub: l.perkOwnFiveLine,
-      ),
-      if (ai)
-        (
-          glyph: _Glyph.ask,
-          title: l.perkAskTitle,
-          sub: l.perkAskLine,
-        ),
-      (
-        glyph: _Glyph.books,
-        title: l.perkShelvesTitle,
-        sub: l.perkShelvesLine,
-      ),
+      (glyph: _Glyph.five, title: l.perkOwnFiveTitle, sub: l.perkOwnFiveLine),
+      if (ai) (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
+      (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
     ];
 
-    final Widget body = Padding(
+    final Widget words = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Headline(
+          key: const ValueKey('gift-headline'),
+          // The number and its days on one line, whichever they end on.
+          text: l
+              .giftTitle(AppState.kGiftDays)
+              .replaceFirst(
+                '${AppState.kGiftDays} ',
+                '${AppState.kGiftDays}\u00a0',
+              ),
+          mark: l.giftMark,
+          size: short ? 32 : 36,
+        ),
+        Padding(
+          padding: EdgeInsets.only(top: short ? 6 : 8),
+          child: Text(
+            l.giftLine,
+            key: const ValueKey('gift-line'),
+            style: AppText.body(
+              size: short ? 14 : 15.5,
+              weight: FontWeight.w600,
+              height: 1.38,
+              color: p.ink.withValues(alpha: 0.78),
+            ),
+          ),
+        ),
+      ],
+    );
+    final Widget given = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _FeatureList(features: perks),
+        SizedBox(height: short ? 16 : 22),
+        _GiftDays(
+          key: const ValueKey('gift-days'),
+          from: _opened,
+          remind: _canRemind,
+        ),
+      ],
+    );
+    final Widget plain = Padding(
       padding: const EdgeInsets.only(bottom: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(height: short ? 8 : 14),
-          _Headline(
-            key: const ValueKey('gift-headline'),
-            text: l.giftTitle(AppState.kGiftDays),
-            mark: l.giftMark,
-            size: short ? 32 : 36,
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: short ? 6 : 8),
-            child: Text(
-              l.giftLine,
-              key: const ValueKey('gift-line'),
-              style: AppText.body(
-                size: short ? 14 : 15.5,
-                weight: FontWeight.w600,
-                height: 1.38,
-                color: p.ink.withValues(alpha: 0.78),
-              ),
-            ),
-          ),
+          words,
           SizedBox(height: short ? 16 : 22),
-          _FeatureList(features: perks),
-          SizedBox(height: short ? 16 : 22),
-          _GiftDays(
-            key: const ValueKey('gift-days'),
-            from: _opened,
-            remind: _canRemind,
-          ),
+          given,
         ],
       ),
     );
+    final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);
+
+    /// The page in the [room] over the button: where the words leave some,
+    /// the things the days open stand over them, as on the paywall's first
+    /// screen, in place of an empty band under them.
+    Widget body(double room) {
+      if (!oneScreen) return plain;
+      return _FitDown(
+        height: room,
+        child: shows
+            // Air over the hand and over the button.
+            ? Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 18),
+                child: _FirstFold(
+                  height: math.max(0, room - 26),
+                  short: short,
+                  most: math.min(
+                    kPaywallShowTall.value.toDouble(),
+                    _ShowHand.tallestOn(MediaQuery.sizeOf(context).width),
+                  ),
+                  hand: _ShowHand(
+                    key: const ValueKey('gift-show'),
+                    card: _card,
+                  ),
+                  words: words,
+                  plans: given,
+                  more: const SizedBox.shrink(),
+                ),
+              )
+            : plain,
+      );
+    }
 
     // A step of the first run, named for the funnel where the steps are.
     return Scaffold(
@@ -147,15 +187,15 @@ class _GiftScreenState extends State<GiftScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(children: [_PlusBadge(dark: dark)]),
+                  // With the hand over the words the badge would only say
+                  // the headline's first word again.
+                  if (!shows) Row(children: [_PlusBadge(dark: dark)]),
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, room) => _FadeFoot(
                         child: SingleChildScrollView(
                           key: const ValueKey('gift-scroll'),
-                          child: oneScreen
-                              ? _FitDown(height: room.maxHeight, child: body)
-                              : body,
+                          child: body(room.maxHeight),
                         ),
                       ),
                     ),

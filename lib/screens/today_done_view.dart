@@ -1284,7 +1284,8 @@ class _TodayDoneViewState extends State<TodayDoneView>
       height: _cardHeight,
       child: SixthCard(
         app: app,
-        onAction: app.isPlus ? (widget.onExplore ?? () {}) : _sell,
+        onAction: _sell,
+        onExplore: widget.onExplore,
       ),
     );
   }

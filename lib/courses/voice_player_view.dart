@@ -664,7 +664,8 @@ Future<void> listenTo(BuildContext context, Course course, Lesson lesson) {
 }
 
 /// The wash behind "Now playing": the cover itself, enlarged and blurred
-/// to a field of its own colours, turning and swelling slowly.
+/// to a field of its own colours, turning and swelling slowly; behind a
+/// course whose cover is a picture, the course's own colour ([_CourseWash]).
 class CoverWash extends StatefulWidget {
   const CoverWash({super.key, required this.cover});
   final CoverSpec cover;
@@ -688,6 +689,8 @@ class _CoverWashState extends State<CoverWash>
 
   @override
   Widget build(BuildContext context) {
+    final Course? course = courseById(widget.cover.seed);
+    if (course?.front != null) return _CourseWash(color: course!.color);
     if (VoiceMotion.of(context)) {
       if (!_c.isAnimating) _c.repeat();
     } else if (_c.isAnimating) {
@@ -753,6 +756,47 @@ class _CoverWashState extends State<CoverWash>
       },
     );
   }
+}
+
+/// Behind a course's lesson: the course's colour, lit where the cover stands
+/// and falling to the dark. A drawn cover, blurred, mixes gold into blue and
+/// comes out grey.
+class _CourseWash extends StatelessWidget {
+  const _CourseWash({required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.lerp(color, Colors.black, 0.22)!,
+              Color.lerp(color, Colors.black, 0.45)!,
+              Color.lerp(color, Colors.black, 0.86)!,
+            ],
+            stops: const [0, 0.5, 1],
+          ),
+        ),
+      ),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0, -0.35),
+            radius: 0.95,
+            colors: [
+              Color.lerp(color, Colors.white, 0.16)!.withValues(alpha: 0.55),
+              color.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 /// The whole player, after Apple Music and Particle: the cover large over
@@ -845,7 +889,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                       children: [
                         PlayerPress(
                           key: const ValueKey('now-playing-close'),
-                          label: 'Close',
+                          label: context.l10n.closeLabel,
                           onTap: () => Navigator.of(context).maybePop(),
                           child: const PlayerGlassDot(
                             icon: CupertinoIcons.chevron_down,
@@ -885,7 +929,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                           ),
                         ),
                         PlayerPress(
-                          label: 'More',
+                          label: context.l10n.playerOptions,
                           onTap: () {
                             final VoiceItem? it = v.currentItem;
                             if (it != null) {
@@ -930,7 +974,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                       children: [
                         PlayerPress(
                           key: const ValueKey('now-playing-prev'),
-                          label: 'Previous',
+                          label: context.l10n.storyPrevious,
                           onTap: v.skipToPrevious,
                           child: const PlayerGlassButton(
                             size: 58,
@@ -956,7 +1000,9 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         ),
                         PlayerPress(
                           key: const ValueKey('now-playing-play'),
-                          label: v.playing ? 'Pause' : 'Play',
+                          label: v.playing
+                              ? context.l10n.videoPause
+                              : context.l10n.videoPlay,
                           scale: 0.84,
                           onTap: v.playing ? v.pause : v.resume,
                           child: _PlayDisc(
@@ -1006,7 +1052,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         ),
                         PlayerPress(
                           key: const ValueKey('now-playing-next'),
-                          label: 'Next',
+                          label: context.l10n.next,
                           onTap: v.hasNext ? v.skipToNext : null,
                           child: PlayerGlassButton(
                             size: 58,
@@ -1046,9 +1092,11 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         _Labelled(
                           key: const ValueKey('now-playing-sleep'),
                           label: v.sleepAtEnd
-                              ? 'At end'
+                              ? context.l10n.playerAtEnd
                               : left != null
-                              ? '${(left.inSeconds / 60).ceil()} min'
+                              ? context.l10n.minutesLabel(
+                                  (left.inSeconds / 60).ceil(),
+                                )
                               : context.l10n.playerSleep,
                           lit: v.sleepAtEnd || left != null,
                           onTap: () => showSleepTimer(context),
@@ -1063,7 +1111,7 @@ class _NowPlayingSheetState extends State<NowPlayingSheet> {
                         if (showQueue)
                           _Labelled(
                             key: const ValueKey('now-playing-queue'),
-                            label: 'Queue',
+                            label: context.l10n.playerQueue,
                             lit: _queue,
                             onTap: _toggleQueue,
                             top: AnimatedContainer(
@@ -1130,7 +1178,7 @@ class _ArtView extends StatelessWidget {
       builder: (context, box) {
         // The whole title, never cut: a long headline steps its size down
         // and takes up to four lines, and the cover gives it the room.
-        final String title = v.title ?? 'Playing';
+        final String title = v.title ?? context.l10n.summaryNowPlaying;
         final TextScaler scaler = MediaQuery.textScalerOf(context);
         final double textWidth = box.maxWidth - 64;
         TextStyle titleStyle = _titleStyle(25);
@@ -1202,8 +1250,8 @@ class _ArtView extends StatelessWidget {
                 storyLine ??
                     (course == null
                         ? context.l10n.listenEntryShort
-                        : 'Lesson $index of ${course.lessons.length}'
-                              ' · ${course.subject.name}'),
+                        : '${context.l10n.lessonOfTotal(index, course.lessons.length)}'
+                              ' · ${context.l10n.subjectOf(course.subject.name)}'),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.body(
@@ -1298,15 +1346,17 @@ class _QueueView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Playing next',
+                      context.l10n.playerUpNext,
                       style: AppText.display(size: 21, color: Colors.white),
                     ),
                     Text(
                       next.isEmpty
-                          ? 'Nothing after this'
-                          : '${next.length} '
-                                '${next.length == 1 ? 'item' : 'items'}'
-                                '${minutes > 0 ? ' · $minutes min' : ''}',
+                          ? context.l10n.playerNothingNext
+                          : [
+                              context.l10n.playerItems(next.length),
+                              if (minutes > 0)
+                                context.l10n.minutesLabel(minutes),
+                            ].join(' · '),
                       style: AppText.body(
                         size: 12.5,
                         weight: FontWeight.w500,
@@ -1317,7 +1367,7 @@ class _QueueView extends StatelessWidget {
                 ),
               ),
               Text(
-                'Autoplay',
+                context.l10n.playerAutoplay,
                 style: AppText.body(
                   size: 13,
                   weight: FontWeight.w600,
@@ -1359,8 +1409,9 @@ class _QueueView extends StatelessWidget {
                 ? Center(
                     child: Text(
                       v.course == null
-                          ? 'Add lessons with “Play next”.'
-                          : 'The course ends here.',
+                          ? context.l10n.playerQueueEmpty
+                          : context.l10n.playerCourseEnds,
+                      textAlign: TextAlign.center,
                       style: AppText.body(size: 14, color: faint),
                     ),
                   )
@@ -1454,7 +1505,7 @@ class _QueueRow extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        m == null ? '-:--' : '$m min',
+                        m == null ? '-:--' : context.l10n.minutesLabel(m),
                         style: _tabular(
                           AppText.body(
                             size: 12.5,
@@ -1475,7 +1526,7 @@ class _QueueRow extends StatelessWidget {
                       ],
                       if (kept > Duration.zero)
                         Text(
-                          ' · started',
+                          ' · ${context.l10n.playerStarted}',
                           style: AppText.body(
                             size: 12.5,
                             weight: FontWeight.w500,
@@ -1489,7 +1540,7 @@ class _QueueRow extends StatelessWidget {
             ),
             PlayerPress(
               key: ValueKey('queue-more-${item.id}'),
-              label: 'More',
+              label: context.l10n.playerOptions,
               onTap: () => _itemMenu(context, item, index: index),
               child: SizedBox(
                 width: 40,
@@ -1603,17 +1654,22 @@ Future<void> _itemMenu(
                   action(
                     'now',
                     CupertinoIcons.play_fill,
-                    'Play now',
+                    context.l10n.playerPlayNow,
                     () => v.playFromQueue(index),
                   ),
-                  action('next', CupertinoIcons.text_insert, 'Play next', () {
-                    v.removeFromQueue(index);
-                    v.playNext(item);
-                  }),
+                  action(
+                    'next',
+                    CupertinoIcons.text_insert,
+                    context.l10n.playerPlayNext,
+                    () {
+                      v.removeFromQueue(index);
+                      v.playNext(item);
+                    },
+                  ),
                   action(
                     'remove',
                     CupertinoIcons.minus_circle,
-                    'Remove from queue',
+                    context.l10n.playerRemove,
                     () => v.removeFromQueue(index),
                     danger: true,
                   ),
@@ -1621,7 +1677,7 @@ Future<void> _itemMenu(
                   action(
                     'restart',
                     CupertinoIcons.backward_end_fill,
-                    'Play from the start',
+                    context.l10n.playerRestart,
                     () => v.seek(Duration.zero),
                   ),
                 const SizedBox(height: 8),
@@ -1899,7 +1955,9 @@ class SleepTimerSheet extends StatelessWidget {
           final bool on = left != null && v.sleepFor == Duration(minutes: m);
           return PlayerPress(
             key: ValueKey('sleep-$m'),
-            label: m == 60 ? '1 hour' : '$m minutes',
+            label: m == 60
+                ? context.l10n.playerHourSaid
+                : context.l10n.playerMinutesSaid(m),
             scale: 0.94,
             onTap: () => pick(after: Duration(minutes: m)),
             child: AnimatedContainer(
@@ -1922,7 +1980,10 @@ class SleepTimerSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    m == 60 ? 'hour' : 'min',
+                    m == 60
+                        ? context.l10n.playerHourUnit
+                        : context.l10n.playerMinUnit,
+                    maxLines: 1,
                     style: AppText.body(
                       size: 12,
                       weight: FontWeight.w600,
@@ -1975,7 +2036,7 @@ class SleepTimerSheet extends StatelessWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'Sleep timer',
+                          context.l10n.playerSleepTimer,
                           style: AppText.display(size: 24, color: Colors.white),
                         ),
                       ),
@@ -1991,8 +2052,8 @@ class SleepTimerSheet extends StatelessWidget {
                           ),
                           child: Text(
                             v.sleepAtEnd
-                                ? 'At the end'
-                                : 'Stops in ${voiceTime(left!)}',
+                                ? context.l10n.playerAtTheEnd
+                                : context.l10n.playerStopsIn(voiceTime(left!)),
                             style: _tabular(
                               AppText.body(
                                 size: 12.5,
@@ -2006,7 +2067,7 @@ class SleepTimerSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'The voice fades out and stops; the lesson keeps your place.',
+                    context.l10n.playerSleepLine,
                     style: AppText.body(
                       size: 13.5,
                       weight: FontWeight.w500,
@@ -2027,7 +2088,7 @@ class SleepTimerSheet extends StatelessWidget {
                   ],
                   PlayerPress(
                     key: const ValueKey('sleep-end'),
-                    label: v.endLabel,
+                    label: v.endLabel(context.l10n),
                     scale: 0.97,
                     onTap: () => pick(atEnd: true),
                     child: AnimatedContainer(
@@ -2048,12 +2109,18 @@ class SleepTimerSheet extends StatelessWidget {
                             color: v.sleepAtEnd ? Colors.black : Colors.white,
                           ),
                           const SizedBox(width: 12),
-                          Text(
-                            v.endLabel,
-                            style: AppText.body(
-                              size: 15.5,
-                              weight: FontWeight.w700,
-                              color: v.sleepAtEnd ? Colors.black : Colors.white,
+                          Expanded(
+                            child: Text(
+                              v.endLabel(context.l10n),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.body(
+                                size: 15.5,
+                                weight: FontWeight.w700,
+                                color: v.sleepAtEnd
+                                    ? Colors.black
+                                    : Colors.white,
+                              ),
                             ),
                           ),
                         ],
@@ -2063,13 +2130,17 @@ class SleepTimerSheet extends StatelessWidget {
                   const SizedBox(height: 8),
                   PlayerPress(
                     key: const ValueKey('sleep-off'),
-                    label: 'Off',
+                    label: off
+                        ? context.l10n.playerSleepOff
+                        : context.l10n.playerSleepTurnOff,
                     onTap: () => pick(),
                     child: SizedBox(
                       height: 44,
                       child: Center(
                         child: Text(
-                          off ? 'Off' : 'Turn off',
+                          off
+                              ? context.l10n.playerSleepOff
+                              : context.l10n.playerSleepTurnOff,
                           style: AppText.body(
                             size: 15,
                             weight: FontWeight.w700,
@@ -2212,7 +2283,10 @@ class ContinueListeningCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Lesson $index · ${last.course.title}',
+                              context.l10n.playerLessonIn(
+                                index,
+                                last.course.title,
+                              ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppText.body(
@@ -2223,7 +2297,7 @@ class ContinueListeningCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              '$minutesLeft min left',
+                              context.l10n.summaryMinutesLeft(minutesLeft),
                               style: _tabular(
                                 AppText.body(
                                   size: 12.5,
@@ -2238,7 +2312,9 @@ class ContinueListeningCard extends StatelessWidget {
                       const SizedBox(width: 10),
                       PlayerPress(
                         key: const ValueKey('continue-listening-play'),
-                        label: on && v.playing ? 'Pause' : 'Play',
+                        label: on && v.playing
+                            ? context.l10n.videoPause
+                            : context.l10n.videoPlay,
                         onTap: () {
                           if (on && v.playing) {
                             v.pause();

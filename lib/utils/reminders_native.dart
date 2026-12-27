@@ -3,6 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../l10n/l10n.dart';
 import '../models/reminder.dart';
 
 import '../analytics.dart';
@@ -141,6 +142,19 @@ Future<void> armReminders(List<Reminder> plan) async {
   await _init();
   await _plugin.cancelAll();
 
+  // What Android's settings call them; the iPhone shows neither.
+  final AppLocalizations l = phoneWords();
+  final NotificationDetails details = NotificationDetails(
+    android: AndroidNotificationDetails(
+      'knowit_daily',
+      l.notifyDailyName,
+      channelDescription: l.notifyDailyLine,
+      importance: Importance.defaultImportance,
+      priority: Priority.defaultPriority,
+    ),
+    iOS: const DarwinNotificationDetails(),
+  );
+
   final now = tz.TZDateTime.now(tz.local);
   for (final r in plan) {
     final when = tz.TZDateTime(
@@ -157,16 +171,7 @@ Future<void> armReminders(List<Reminder> plan) async {
       r.title,
       r.body,
       when,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'knowit_daily',
-          'Daily cards',
-          channelDescription: 'The nudge that your five are ready.',
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-        ),
-        iOS: DarwinNotificationDetails(),
-      ),
+      details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.wallClockTime,

@@ -5576,13 +5576,19 @@ void main() {
       for (var i = 0; i < 10; i++) {
         app.judgements.add(Judgement(90, correct: i < 5));
       }
-      expect(RecordSummary.of(app).verdict, '40 points overconfident');
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(RecordSummary.of(app).verdict(en), '40 points overconfident');
+      // And in the reader's own language, not in English on their picture.
+      expect(
+        RecordSummary.of(app).verdict(lookupAppLocalizations(const Locale('it'))),
+        isNot(contains('overconfident')),
+      );
 
       app.judgements.clear();
       for (var i = 0; i < 10; i++) {
         app.judgements.add(Judgement(50, correct: i < 9));
       }
-      expect(RecordSummary.of(app).verdict, '40 points underconfident');
+      expect(RecordSummary.of(app).verdict(en), '40 points underconfident');
 
       // Inside the band it is noise, and the card should not scold.
       app.judgements.clear();
@@ -5591,7 +5597,7 @@ void main() {
       }
       final calibrated = RecordSummary.of(app);
       expect(calibrated.isCalibrated, isTrue);
-      expect(calibrated.verdict, startsWith('Calibrated within'));
+      expect(calibrated.verdict(en), startsWith('Calibrated within'));
     });
 
     test('an opinion never lands in a bucket', () async {

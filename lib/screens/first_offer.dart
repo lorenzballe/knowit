@@ -1,7 +1,7 @@
 part of 'paywall_screen.dart';
 
-// The first week's page, and the first month's (lib/state/first_offers.dart
-// says when each comes, and why): what the reader's week or month came to,
+// The first days' page, and the first month's (lib/state/first_offers.dart
+// says when each comes, and why): what the reader's days or month came to,
 // in their own numbers, and under them the year's free days as the days
 // they go by, at the store's own price, with "Not now" a button as plain
 // as the trial's. Black at night and paper by day, as the app is; the
@@ -72,8 +72,16 @@ String _offerCaps(BuildContext context, String text) =>
     ? text.replaceAll('i', 'İ').toUpperCase()
     : text.toUpperCase();
 
-/// The page: "Your first week" or "Your first month", the reader's numbers,
-/// the year's free days, "Start the free trial" and "Not now".
+/// [text] with its first letter a capital: a label that stands on its own
+/// here, and after a number elsewhere.
+String _firstUp(BuildContext context, String text) => text.isEmpty
+    ? text
+    : _offerCaps(context, text.characters.first) +
+          text.characters.skip(1).string;
+
+/// The page: "Your first days" ("Your first week" where the server brings it
+/// on the seventh) or "Your first month", the reader's numbers, the year's
+/// free days, "Start the free trial" and "Not now".
 class FirstOfferScreen extends StatefulWidget {
   const FirstOfferScreen({
     super.key,
@@ -403,7 +411,11 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
                 Semantics(
                   header: true,
                   child: FitText(
-                    week ? l.firstWeekTitle : l.firstMonthTitle,
+                    !week
+                        ? l.firstMonthTitle
+                        : n.isWeek
+                        ? l.firstWeekTitle
+                        : l.firstDaysTitle,
                     key: const ValueKey('first-offer-title'),
                     maxLines: 1,
                     minSize: 26,
@@ -421,11 +433,19 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
               ],
             ),
           ),
-          // Left out on the smallest phones, where the trial's days would
-          // otherwise be scrolled out of sight.
-          if (n.best case final Pill best when !short) ...[
+          // Left out on the smallest phones where the trial's days are
+          // three, which would otherwise be scrolled out of sight.
+          if (n.best case final Pill best when !short || !_canRemind) ...[
             const SizedBox(height: 8),
-            _OfferBestCard(card: best, why: n.bestWhy!, week: week),
+            _OfferBestCard(
+              card: best,
+              why: n.bestWhy!,
+              label: !week
+                  ? l.firstMonthBest
+                  : n.isWeek
+                  ? l.firstWeekBest
+                  : l.firstDaysBest,
+            ),
           ],
           SizedBox(height: short ? 14 : 22),
           // Then the offer, under a line of its own: the year's free days,
@@ -441,7 +461,9 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
           Padding(
             padding: EdgeInsets.only(top: short ? 2 : 4),
             child: Text(
-              l.firstOfferPlusLine,
+              cardAiOn(widget.app, Localizations.localeOf(context).languageCode)
+                  ? l.firstOfferPlusLineAi
+                  : l.firstOfferPlusLine,
               key: const ValueKey('first-offer-plus-line'),
               style: AppText.body(
                 size: 13.5,
@@ -574,7 +596,7 @@ class _OfferFigures extends StatelessWidget {
       (
         key: 'cards',
         value: NumberFormat.decimalPattern(locale).format(n.cards),
-        label: l.pillReadWord(n.cards),
+        label: _firstUp(context, l.pillReadWord(n.cards)),
         note: null,
         word: false,
       ),
@@ -697,18 +719,20 @@ class _OfferFigureCell extends StatelessWidget {
   }
 }
 
-/// The best card of the week or the month: its colour, its question in the
+/// The best card of the first days, or the month: its colour, its question in the
 /// display face, and why it is the best — the most the reader did with it.
 class _OfferBestCard extends StatelessWidget {
   const _OfferBestCard({
     required this.card,
     required this.why,
-    required this.week,
+    required this.label,
   });
 
   final Pill card;
   final BestCardWhy why;
-  final bool week;
+
+  /// What it is the best of: the first days, the week or the month.
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -722,7 +746,7 @@ class _OfferBestCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${week ? l.firstWeekBest : l.firstMonthBest}  ·  '
+            '$label  ·  '
             '${l.firstOfferBestWhy(why.name)}',
             key: const ValueKey('first-offer-best-why'),
             style: AppText.body(
@@ -733,11 +757,13 @@ class _OfferBestCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 5),
-          Text(
+          // Whole: on three lines where it is long, a little smaller where
+          // three are not enough.
+          FitText(
             card.question,
             key: const ValueKey('first-offer-best-question'),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
+            maxLines: 3,
+            minSize: 14,
             style: AppText.display(
               size: 18,
               weight: FontWeight.w600,

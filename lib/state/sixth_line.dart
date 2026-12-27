@@ -19,14 +19,75 @@
 ///   the same, and a relaunch does too (AppState.sixthSaid).
 /// - **Never what the last day said.** The kinds come round in a turn, and
 ///   each day says the first true one after the last day's.
+/// - **Three evenings in seven.** A card that asks every evening is soon not
+///   looked at (the owner, 27 December 2026): it offers Astute+ on the
+///   first evening and on three of every seven ([sixthOffersOn],
+///   `sixth.sellNights`), and never on the evening Astute+ has a page of
+///   its own (lib/state/first_offers.dart). On the others it stays, and
+///   invites the reader to something to open ([sixthInviteOn]).
 library;
 
 import '../data/pill_bank.dart' show PillBank;
 import '../data/pills_repository.dart' show dateKey;
 import '../data/topics.dart' show topicKeyForName;
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import 'app_state.dart';
+import 'first_offers.dart' show firstOfferDue;
 import 'journey_record.dart' show kSureFrom;
+
+/// How many evenings in seven the card offers Astute+ (`sixth.sellNights`):
+/// three, as built; 7 is every evening, 0 none.
+const RemoteNumber kSixthSellNights = RemoteNumber(
+  'sixth.sellNights',
+  fallback: 3,
+  min: 0,
+  max: 7,
+);
+
+/// Whether the reader's [evening]th evening, the first being 1, is one of
+/// the [nights] in seven the card offers on: the first always, the others
+/// spread over the seven. Three are the first, the fourth and the sixth.
+bool sixthOffersOn(int evening, int nights) =>
+    (evening - 1) * nights % 7 < nights;
+
+/// Whether the card offers Astute+ tonight.
+bool sixthOffersTonight(AppState app) =>
+    !app.isPlus &&
+    !app.firstOfferRoseToday &&
+    firstOfferDue(app) == null &&
+    sixthOffersOn(app.sixthEvening, kSixthSellNights.value);
+
+/// What the card invites to on an evening it does not offer.
+enum SixthInvite {
+  /// A course: the one under way, or one the free plan opens.
+  course,
+
+  /// The week's book, free for everybody.
+  book,
+
+  /// Explore, at its top.
+  explore,
+}
+
+/// The turn the invitations come round in, one an evening: with three
+/// evenings of offers, a week's four.
+const List<SixthInvite> kSixthInvites = [
+  SixthInvite.course,
+  SixthInvite.book,
+  SixthInvite.course,
+  SixthInvite.explore,
+];
+
+/// What the reader's [evening]th evening invites to, where the card offers
+/// on [nights] in seven, and how many invitations came before it.
+(SixthInvite, int) sixthInviteOn(int evening, int nights) {
+  int before = 0;
+  for (int e = 1; e < evening; e++) {
+    if (!sixthOffersOn(e, nights)) before++;
+  }
+  return (kSixthInvites[before % kSixthInvites.length], before);
+}
 
 /// The things the card can say.
 enum SixthKind {

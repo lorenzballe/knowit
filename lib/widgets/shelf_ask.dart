@@ -7,8 +7,9 @@ import 'parts_offer.dart';
 /// What the finished day's shelf asks of the reader, one thing at a time
 /// and never as a sheet over it: the question about usage data until it is
 /// answered (lib/widgets/consent_card.dart), then, once, Which parts from
-/// the third finished day (lib/widgets/parts_offer.dart). Nothing at all on
-/// most evenings.
+/// the fifth finished day (lib/widgets/parts_offer.dart). Nothing at all on
+/// most evenings, and never on one that is something larger's: the page
+/// that offers Astute+, the gift, the store's rating sheet.
 ///
 /// One a sitting: a card answered folds away and leaves the shelf as it is
 /// on any evening, and the other waits for the next time the shelf is

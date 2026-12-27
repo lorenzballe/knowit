@@ -24,6 +24,7 @@ import '../analytics.dart';
 import '../courses/listen_controls.dart';
 import '../data/book_summaries.dart';
 import '../data/books.dart';
+import '../l10n/app_localizations.dart';
 import '../listen/listen_audio.dart';
 import '../models/book_summary.dart';
 import '../sync/book_audio_client.dart';
@@ -567,7 +568,7 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
   }
 
   @override
-  String get endLabel => 'End of this part';
+  String endLabel(AppLocalizations l) => l.playerEndPart;
 
   @override
   Duration? get sleepFor => _sleepFor;

@@ -26,13 +26,13 @@ import 'sheet_actions.dart';
 import 'subject_icon.dart';
 import 'ui.dart' show clockTime;
 
-/// The finished day the tip comes on. The fourth: the first evening has the
-/// reminder and the card after the fifth, the second the city's question,
-/// the third its own card, and a third thing asked in one evening is a
-/// thing not read.
+/// The finished day the tip comes on. The sixth: the first evening has the
+/// reminder, the second Astute+'s page, the third the store's rating or the
+/// question about usage data, the fourth What you want to learn, the fifth
+/// Which parts; and a second thing asked in one evening is a thing not read.
 const RemoteNumber kProfileTipDay = RemoteNumber(
   'profileTip.day',
-  fallback: 4,
+  fallback: 6,
   min: 1,
   max: 60,
 );

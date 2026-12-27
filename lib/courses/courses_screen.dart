@@ -655,7 +655,9 @@ class _CourseCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      current ? 'IN PROGRESS' : meta.toUpperCase(),
+                      current
+                          ? context.l10n.courseInProgress
+                          : meta.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.right,

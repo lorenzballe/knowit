@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart'
-    show Color, ThemeMode, basicLocaleListResolution;
+import 'package:flutter/material.dart' show Color, ThemeMode;
 import 'package:flutter/foundation.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/date_symbols.dart';
@@ -145,6 +144,7 @@ class AppState extends ChangeNotifier {
   /// last dealt after the five, and what it said on the day it last spoke.
   static const _kSixthDealtOn = 'knowit.sixthDealtOn';
   static const _kSixthSaid = 'knowit.sixthSaid';
+  static const _kSixthEvening = 'knowit.sixthEvening';
 
   /// The day the first finished day was celebrated (see
   /// [firstDayCelebratedOn]).
@@ -152,6 +152,9 @@ class AppState extends ChangeNotifier {
 
   /// Whether the tip pointing at Profile has been shown ([profileTipShown]).
   static const _kProfileTipShown = 'knowit.profileTipShown';
+
+  /// The day What you want to learn was asked at its end ([skillsAskedOn]).
+  static const _kSkillsAskedOn = 'knowit.skillsAskedOn';
   static const _kTopics = 'knowit.topics';
   static const _kTopicWeights = 'knowit.topicWeights';
   static const _kGoal = 'knowit.goal';
@@ -1048,8 +1051,10 @@ class AppState extends ChangeNotifier {
     giftEndShownOn = _prefs.getString(_kGiftEndShownOn);
     sixthDealtOn = _prefs.getString(_kSixthDealtOn);
     sixthSaid = _prefs.getString(_kSixthSaid);
+    _sixthEveningKept = _prefs.getString(_kSixthEvening);
     firstDayCelebratedOn = _prefs.getString(_kFirstDayCelebratedOn);
     profileTipShown = _prefs.getBool(_kProfileTipShown) ?? false;
+    skillsAskedOn = _prefs.getString(_kSkillsAskedOn);
     // A reader not yet through the first run is new, and opens on the cards
     // chosen for a first impression; one who was through it before this
     // was kept is dealt as they always were.
@@ -3931,11 +3936,11 @@ class AppState extends ChangeNotifier {
   bool get firstRunTrialOn =>
       kFirstRunTrialFlag.on(_here) && !kTrialLateFlag.on(_here);
 
-  /// The full offer of Astute+ waits for the end of the first week
+  /// The full offer of Astute+ waits for the end of a day after the first
   /// (`trial.late`): with it on, the first run's trial offer is not put on
-  /// day one, which asks only for the reminder, and the first week's page
-  /// ([kTrialDayKnob]) is where Astute+ is first offered whole. On as
-  /// built.
+  /// day one, which asks only for the reminder, and the page with the
+  /// reader's own numbers ([kTrialDayKnob]) is where Astute+ is first
+  /// offered whole. On as built.
   static const RemoteFlag kTrialLateFlag = RemoteFlag(
     'trial.late',
     fallback: true,
@@ -3943,27 +3948,24 @@ class AppState extends ChangeNotifier {
 
   bool get trialLateOn => kTrialLateFlag.on(_here);
 
-  /// The finished day the first week's page comes on (`trial.offerDay`):
-  /// the seventh, as built.
+  /// The finished day the page with the full offer comes on
+  /// (`trial.offerDay`): the second, as built. It was the seventh, and many
+  /// readers never reach a seventh (the owner, 27 December 2026).
   static const RemoteNumber kTrialDayKnob = RemoteNumber(
     'trial.offerDay',
-    fallback: 7,
+    fallback: 2,
     min: 2,
     max: 30,
   );
 
   /// The finished day the new reader's gift is given on, with `trial.late`
-  /// on (`trial.giftDay`): the seventh, as built, as the full offer.
+  /// on (`trial.giftDay`): the seventh, as built, days after the full offer.
   static const RemoteNumber kGiftDayKnob = RemoteNumber(
     'trial.giftDay',
     fallback: 7,
     min: 2,
     max: 30,
   );
-
-  /// The finished day the question about usage data first waits on the
-  /// shelf (`consent.offerDay`): the second, as built, a day apart from
-  /// Which parts ([kPartsOfferKnob]).
 
   /// How long the end of the first run takes to turn from its dark steps
   /// into the app's own ground (`onboarding.handoverMs`, lib/main.dart).
@@ -3975,7 +3977,8 @@ class AppState extends ChangeNotifier {
   );
 
   /// The finished day the question about usage data first waits on the
-  /// shelf (`consent.offerDay`).
+  /// shelf (`consent.offerDay`): the second, as built, or the first after it
+  /// nothing larger was asked on ([eveningAsked]).
   static const RemoteNumber kConsentDayKnob = RemoteNumber(
     'consent.offerDay',
     fallback: 2,
@@ -4054,16 +4057,53 @@ class AppState extends ChangeNotifier {
     });
   }
 
-  /// The first run's last question (`firstRun.skills`): what the reader
-  /// wants to get better at, as many as they like or none (Skip), the same
-  /// list the profile has (lib/widgets/skills_sheet.dart). On as built.
+  /// What the reader wants to get better at as the first run's last question
+  /// (`firstRun.skills`): as many as they like or none (Skip), the same list
+  /// the profile has (lib/widgets/skills_sheet.dart). Off as built: it is
+  /// asked after a few days instead ([skillsAskDue]), of a reader who knows
+  /// by then what a card is (the owner, 27 December 2026).
   static const RemoteFlag kSkillsAskFlag = RemoteFlag(
     'firstRun.skills',
-    fallback: true,
+    fallback: false,
   );
 
   /// Whether the first run asks which skills to train.
   bool get skillsAsked => kSkillsAskFlag.on(_here);
+
+  /// The finished day at whose end what the reader wants to learn is asked
+  /// (`skills.askDay`), or the first quiet evening after it: the fourth, as
+  /// built; 0, never.
+  static const RemoteNumber kSkillsAskDayKnob = RemoteNumber(
+    'skills.askDay',
+    fallback: 4,
+    min: 0,
+    max: 60,
+  );
+
+  /// The day it was asked, as a date key, once for good; null while it never
+  /// has been.
+  String? skillsAskedOn;
+
+  /// Whether it was asked this evening: nothing else is then.
+  bool get skillsAskedToday => skillsAskedOn == dateKey(today);
+
+  /// Whether to ask it at the end of today: never of a reader who picked
+  /// theirs already, in the first run or in Profile, nor on an evening with
+  /// a larger question of its own ([eveningAsked]). main.dart chooses the
+  /// moment.
+  bool get skillsAskDue =>
+      kSkillsAskDayKnob.value > 0 &&
+      skillsAskedOn == null &&
+      skills.isEmpty &&
+      dayClosed &&
+      completedDates.length >= kSkillsAskDayKnob.value &&
+      !eveningAsked;
+
+  /// Notes the question as it goes up.
+  Future<void> notedSkillsAsked() async {
+    skillsAskedOn = dateKey(today);
+    await _prefs.setString(_kSkillsAskedOn, skillsAskedOn!);
+  }
 
   /// The first run that opens on a card (`firstRun.contact`): one real
   /// card, then pairs of covers to choose between, the three loved, and
@@ -4149,8 +4189,9 @@ class AppState extends ChangeNotifier {
   );
 
   /// The finished days before Which parts is offered, as the server may
-  /// tune it: three, as built.
-  static const int kPartsOfferDay = 3;
+  /// tune it: five, as built, past the evenings of the offer, of the store's
+  /// rating and of what the reader wants to learn.
+  static const int kPartsOfferDay = 5;
   static const RemoteNumber kPartsOfferKnob = RemoteNumber(
     'parts.offerDay',
     fallback: kPartsOfferDay,
@@ -4345,6 +4386,15 @@ class AppState extends ChangeNotifier {
     return firstWeekOfferedOn == day || firstMonthOfferedOn == day;
   }
 
+  /// Whether tonight has had its one large question: Astute+ offered whole,
+  /// or the store's rating sheet, which the stores want nothing asked
+  /// beside. The shelf's own two questions then wait for another evening
+  /// (lib/widgets/shelf_ask.dart).
+  bool get eveningAsked =>
+      trialOfferedToday ||
+      firstOfferRoseToday ||
+      reviewAskedOn == dateKey(today);
+
   /// Notes the first week's page as it goes up.
   Future<void> notedFirstWeekOffered() async {
     firstWeekOfferedOn = dateKey(today);
@@ -4382,6 +4432,30 @@ class AppState extends ChangeNotifier {
     if (sixthSaid == said) return;
     sixthSaid = said;
     await _prefs.setString(_kSixthSaid, said);
+  }
+
+  /// The last evening the card after the fifth was shown and which it was,
+  /// as `date|number` ([sixthEvening]).
+  String? _sixthEveningKept;
+
+  /// Which of the reader's evenings today's is for the card after the
+  /// fifth, the first being 1: the days the five were finished, counted on
+  /// from the card's own last, as the finished days are kept for a month
+  /// only. What the card does with it is in lib/state/sixth_line.dart.
+  int get sixthEvening {
+    final List<String> kept = (_sixthEveningKept ?? '').split('|');
+    final int last = kept.length == 2 ? int.tryParse(kept[1]) ?? 0 : 0;
+    final String day = dateKey(today);
+    if (last > 0) return kept[0] == day ? last : last + 1;
+    return completedDates.where((d) => d != day).toSet().length + 1;
+  }
+
+  /// Notes that the card after the fifth was shown today, once a day.
+  Future<void> noteSixthEvening() async {
+    final String now = '${dateKey(today)}|$sixthEvening';
+    if (_sixthEveningKept == now) return;
+    _sixthEveningKept = now;
+    await _prefs.setString(_kSixthEvening, now);
   }
 
   /// The day the reader's first finished day was celebrated, on a screen of
@@ -5446,14 +5520,7 @@ class AppState extends ChangeNotifier {
   /// the server's words in place of the build's wherever the remote
   /// document has some, as on every screen. They reach a reminder when it
   /// is armed again: at every launch and every return to the app.
-  AppLocalizations get _strings => withRemoteWords(
-    lookupAppLocalizations(
-      basicLocaleListResolution(
-        PlatformDispatcher.instance.locales,
-        AppLocalizations.supportedLocales,
-      ),
-    ),
-  );
+  AppLocalizations get _strings => phoneWords();
 
   /// Who is looking, for the switches and experiments this state reads:
   /// in the app's own language, as [remoteContext] measures everything
@@ -5764,6 +5831,7 @@ class AppState extends ChangeNotifier {
     giftEndShownOn = null;
     sixthDealtOn = null;
     sixthSaid = null;
+    _sixthEveningKept = null;
     themeMode = ThemeMode.dark;
     MusicSound.load(_prefs);
     AiWords.load(_prefs);
@@ -5785,6 +5853,7 @@ class AppState extends ChangeNotifier {
     widgetAsked = false;
     firstDayCelebratedOn = null;
     profileTipShown = false;
+    skillsAskedOn = null;
     pushTokens = [];
     place = null;
     placeRemovedAt = null;

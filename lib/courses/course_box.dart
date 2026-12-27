@@ -1,5 +1,6 @@
 /// The one book every course comes in, on Explore's shelf and on the page of
-/// all of them: a cover in its colour, flat, its name large, and one object.
+/// all of them: a cover printed with its own picture, light and shade and
+/// all, or in its colour with one object, and its name large.
 /// A spine and the edge of its pages set it apart from the cards, which are
 /// boxes; no number of cards on it, as a course is more than its cards
 /// (owner, 24 December 2026).
@@ -14,8 +15,9 @@ import 'package:flutter/material.dart';
 import '../remote/knobs.dart';
 import '../theme.dart';
 import '../widgets/scaled_text.dart';
-import 'courses.dart' show courseById;
+import 'courses.dart' show Course, courseById;
 import 'cover.dart' show CoverSpec, paintCover, subjectMarkPath;
+import 'cover_print.dart';
 
 /// How tall a course stands on Explore's shelf, in points (`goals.tall`).
 const RemoteNumber kCourseTall = RemoteNumber(
@@ -59,9 +61,9 @@ const RemoteNumber kCourseLine = RemoteNumber(
   max: 30,
 );
 
-/// The cover of a course: the one its colour, its lights, its printed
-/// pattern and its grain make (lib/courses/cover.dart), with the spine and
-/// the fold at its side. What is on it is white.
+/// The cover of a course: its own picture, or the one its colour, its
+/// lights, its printed pattern and its grain make (lib/courses/cover.dart),
+/// with the spine and the fold at its side. What is on it is white.
 class CourseCloth extends StatelessWidget {
   const CourseCloth({
     super.key,
@@ -69,6 +71,7 @@ class CourseCloth extends StatelessWidget {
     required this.seed,
     required this.child,
     this.spine,
+    this.page = false,
   });
 
   final Color color;
@@ -80,11 +83,36 @@ class CourseCloth extends StatelessWidget {
   /// How wide the spine is; null, [kCourseSpine].
   final double? spine;
 
+  /// The top of the course's own page, which has a picture of its own shape.
+  final bool page;
+
   @override
   Widget build(BuildContext context) {
     final double wide = kCourseSpine.value <= 0
         ? 0
         : spine ?? kCourseSpine.value.toDouble();
+    if (courseById(seed) case Course(:final String front, :final head)) {
+      return ColoredBox(
+        color: color,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            page && head != null
+                ? CoverPrint(
+                    head,
+                    shape: kHeadShape,
+                    alignment: Alignment.bottomRight,
+                  )
+                : CoverPrint(front),
+            if (wide > 0) CustomPaint(painter: _FoldPainter(wide)),
+            Padding(
+              padding: EdgeInsets.only(left: wide),
+              child: child,
+            ),
+          ],
+        ),
+      );
+    }
     return CustomPaint(
       painter: courseFlat(seed)
           ? _FlatPainter(color, wide)
@@ -99,6 +127,34 @@ class CourseCloth extends StatelessWidget {
 
 /// Whether the course [seed] is one flat colour, as a poster.
 bool courseFlat(String seed) => courseById(seed)?.flat ?? false;
+
+/// The spine of a printed cover: its shade, and the light the fold catches.
+class _FoldPainter extends CustomPainter {
+  const _FoldPainter(this.spine);
+
+  final double spine;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final Rect fold = Rect.fromLTWH(0, 0, spine, size.height);
+    canvas
+      ..drawRect(
+        fold,
+        Paint()
+          ..shader = const LinearGradient(
+            colors: [Color(0x57000000), Color(0x14000000), Color(0x1AFFFFFF)],
+            stops: [0, 0.7, 1],
+          ).createShader(fold),
+      )
+      ..drawRect(
+        Rect.fromLTWH(spine, 0, 1, size.height),
+        Paint()..color = const Color(0x2E000000),
+      );
+  }
+
+  @override
+  bool shouldRepaint(_FoldPainter old) => old.spine != spine;
+}
 
 /// One colour, and the spine's shade at its side.
 class _FlatPainter extends CustomPainter {
@@ -144,8 +200,10 @@ class _CoverPainter extends CustomPainter {
       old.color != color || old.seed != seed || old.spine != spine;
 }
 
-/// The shadow under what is printed on [seed]'s cover: none on a flat one.
-List<Shadow>? coverShadow(String seed, double size) => courseFlat(seed)
+/// The shadow under what is printed on [seed]'s cover: none on a flat one,
+/// or on a picture, which is dark where its name stands.
+List<Shadow>? coverShadow(String seed, double size) =>
+    courseFlat(seed) || courseById(seed)?.front != null
     ? null
     : [
         Shadow(

@@ -12,7 +12,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tarjetas de lo alto de Explorar, iguales para todos, y solo hoy."
+            "value": "Cartas de lo alto de Explorar, iguales para todos, y solo hoy."
           }
         },
         "fr": {
@@ -88,7 +88,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cinco tarjetas, dos minutos."
+            "value": "Cinco cartas, dos minutos."
           }
         },
         "fr": {
@@ -544,7 +544,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Las cinco tarjetas del día, y por dónde vas."
+            "value": "Las cinco cartas del día, y por dónde vas."
           }
         },
         "fr": {
@@ -620,7 +620,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "La próxima tarjeta de hoy, y luego la estantería de hoy."
+            "value": "La próxima carta de hoy, y luego la estantería de hoy."
           }
         },
         "fr": {

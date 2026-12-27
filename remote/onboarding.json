@@ -1,1 +1,67 @@
-{"personalize": ["why", "when", "goal"]}
+{
+  "personalize": ["why", "when", "goal"],
+  "opening": {
+    "1": [
+      "art-turn-the-ambassadors",
+      "psychology-midas-touch",
+      "food-cut-the-farmland",
+      "sport-ancient-2",
+      "space-pluto-over-usa",
+      "history-caesar-cipher-wheel"
+    ],
+    "2": [
+      "technology-vine-robot-retraction",
+      "maths-stack-the-books",
+      "thinking-random-end-cooperation",
+      "medicine-headline-18-percent",
+      "economics-home-or-office"
+    ],
+    "3": [
+      "human_body-alcohol-heat-loss",
+      "psychology-torch-in-the-dark",
+      "history-first-plastic-plant",
+      "weird_facts-bermuda-not-top-ten",
+      "nature-aral-sea-harbour"
+    ],
+    "more": [
+      "space-draw-the-orbit",
+      "philosophy-erase-the-dream",
+      "thinking-bell-or-tail",
+      "science-feeling-heat-flow",
+      "history-franklin-cannon-shutters",
+      "space-point-nemo",
+      "science-globe-spin-inertia",
+      "pop_culture-denim-6",
+      "history-rag-paper-scroll",
+      "thinking-rotten-cake-no",
+      "psychology-the-open-door",
+      "science-uranium-critical-mass",
+      "thinking-generous-tit-tat",
+      "psychology-stroop-other-way",
+      "maths-mercator-russia",
+      "nature-everest-underwater",
+      "medicine-mri-field-strength",
+      "technology-hoover-dam-blocks",
+      "life-jerks-dont-climb",
+      "food-estimated-weight-mark",
+      "nature-mosquito-blood-eggs",
+      "science-bradyseism-breathing-ground",
+      "space-frozen-horizon-light",
+      "history-glass-that-fell",
+      "weird_facts-marble-football-fields",
+      "nature-longest-straw",
+      "thinking-hidden-popcorn",
+      "history-baia-sunken-city",
+      "history-weighing-the-air",
+      "psychology-effort-means-learning",
+      "technology-induction-magnetic-field",
+      "maths-knot-tricolorability",
+      "thinking-two-four-seven",
+      "art-florence-5",
+      "music-piano-1",
+      "cinema-cgi-7",
+      "language-lost-scripts-3",
+      "economics-slot-payback"
+    ]
+  }
+}

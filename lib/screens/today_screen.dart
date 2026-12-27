@@ -705,7 +705,8 @@ class _TodayScreenState extends State<TodayScreen> {
                   index: app.todayIndex,
                   // After the last pill, on the free plan, the card that offers
                   // the whole day: one true thing about the reader's own day,
-                  // and what Astute+ would have done with it
+                  // and what Astute+ would have done with it, or, on the
+                  // evenings it does not offer, something to open
                   // (lib/widgets/sixth_card.dart). It is thrown like the rest,
                   // and it says where the reader's week has got to.
                   trailing: app.isPlus
@@ -723,6 +724,7 @@ class _TodayScreenState extends State<TodayScreen> {
                             key: const ValueKey('magic-card'),
                             app: app,
                             onAction: () => _offer(context),
+                            onExplore: widget.firstDay.challenge,
                           ),
                         ),
                   // How each card was read: a card thrown on is said with the

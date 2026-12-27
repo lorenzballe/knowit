@@ -118,8 +118,13 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     cards = drawn = 0
     languages = set()
     for meta in (root / "tool/cards/bank").glob("*/*.json"):
+        card = json.loads(meta.read_text(encoding="utf-8"))
+        # A retired card is one no reader meets: not counted, whatever is
+        # drawn on it.
+        if card.get("disabled"):
+            continue
         cards += 1
-        languages.add(json.loads(meta.read_text(encoding="utf-8")).get("language", "en"))
+        languages.add(card.get("language", "en"))
         page = meta.with_suffix(".html")
         if page.exists() and "Kit.single()" in page.read_text(encoding="utf-8"):
             drawn += 1
@@ -133,13 +138,32 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
         "minutes": minutes,
         "languages": len(list((root / "lib/l10n").glob("app_*.arb"))),
         "path_cards": const("lib/explore/blocks/core/paths_block.dart", "kPathLength"),
+        "lessons": lessons(root),
         "sure": (min(levels), max(levels)),
         "score": per_day * 100,
         "cards": cards,
         "drawn": drawn,
         "card_languages": languages,
-        "flags": live_flags(root),
+        "flags": {**live_flags(root), **live_shelves(root)},
     }
+
+
+def lessons(root: Path = ROOT) -> int:
+    """How many lessons every live course has; 0 when they differ, and then
+    the listing may say no number."""
+    courses = json.loads((root / "web/courses/courses.json").read_text(encoding="utf-8"))["courses"]
+    counts = {sum(len(part.get("lessons", [])) for part in course.get("parts", [])) for course in courses}
+    return counts.pop() if len(counts) == 1 else 0
+
+
+def live_shelves(root: Path = ROOT) -> dict[str, bool]:
+    """The shelves of Explore the listing has named, and whether a reader of
+    today's build meets them: in remote/explore.json, and not handed over to
+    another ("replacedBy"). The ten-card paths became the courses in December
+    2026 and the short games went off, and the listing went on promising both."""
+    sections = json.loads((root / "remote/explore.json").read_text(encoding="utf-8"))["sections"]
+    shown = {s.get("block") for s in sections if not s.get("replacedBy")}
+    return {"explore.paths": "paths" in shown, "explore.games": "quick-games" in shown}
 
 
 def live_flags(root: Path = ROOT) -> dict[str, bool]:
@@ -180,6 +204,7 @@ CLAIMS = {
         (r"\b(\w+) languages\b", "languages"),
         (r"\b(\w+)-card paths?\b", "path_cards"),
         (r"\bpaths? of (\w+) cards\b", "path_cards"),
+        (r"\b(\w+) lessons\b", "lessons"),
         (r"\bscore out of (\d+)\b", "score"),
     ],
     "it": [
@@ -200,6 +225,7 @@ CLAIMS = {
         (r"\baltre (\w+) lingue\b", "languages-1"),
         (r"\bpercorsi da (\w+) carte\b", "path_cards"),
         (r"\bpunteggio su (\d+)\b", "score"),
+        (r"\b(\w+) lezioni\b", "lessons"),
     ],
 }
 # Said with "more than": a floor the app has to reach.
@@ -227,6 +253,12 @@ FEATURES = {
     "share.challenge": {"en": [r"\bchallenge a friend\b"], "it": [r"\bsfid(?:a|are) un amico\b"],
                         "de": [r"\bFreund herauszufordern\b"], "es": [r"\bretar a un amigo\b"],
                         "fr": [r"\bd(?:é|e)fier un ami\b"], "pt": [r"\bdesafiar um amigo\b"]},
+    "explore.paths": {"en": [r"\bpaths?\b"], "it": [r"\bpercors[oi]\b"], "de": [r"\bpfade?n?\b"],
+                      "es": [r"\brutas?\b"], "fr": [r"\bparcours\b"], "pt": [r"\bpercursos?\b"]},
+    "explore.games": {"en": [r"\bshort (?:challenges|games)\b"], "it": [r"\b(?:sfide|giochi) brevi\b"],
+                      "de": [r"\bkurzen? (?:übungen|herausforderungen|spiele)\b"],
+                      "es": [r"\b(?:desafíos|retos|juegos) (?:breves|cortos)\b"],
+                      "fr": [r"\bcourts (?:défis|jeux)\b"], "pt": [r"\b(?:desafios|jogos) curtos\b"]},
     "cardAi": {"en": [r"\bassistant\b", r"\bcoach\b"], "it": [r"\bassistente\b", r"\bcoach\b"],
                **{lang: [r"\bassist", r"\bcoach\b"] for lang in ("de", "es", "fr", "pt")}},
 }

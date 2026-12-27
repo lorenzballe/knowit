@@ -67,13 +67,13 @@ How a card works
 Answer first. Then say how sure you are, from 50% to 90%. Then turn the card over: the answer, the reason, often the trap most people fall into, the one thing to keep, and the source it comes from.
 
 Cards you play
-More than 800 cards are drawn to be played. Drop a boulder into the sea, then half a mountain, and watch what reaches the far coast. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
+More than 400 cards are drawn to be played. Turn a painting until the smear on its floor shows what it is. Drag a straw longer until the air can no longer push the water up. Count an MRI's field in Earths, ten times more at every tap. You get it because you did it.
 
 What your "sure" is worth
 Every time you say how sure you are, Astute keeps count. Your profile shows how often you are right when you say 70%, 80% or 90%: where you know more than you think, and where you are sure and wrong.
 
 Explore, when your five are done
-Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Short challenges in estimation and judgement. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A problem of the day. Books in pills, one free every week. Ten-card paths, from the easiest card to the hardest.
+Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Something new every day: a number to remember, a question with no right answer, a guess, a true story. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A maths problem a day. The big ideas of a bestseller in five cards, one book free every week. Short courses, five lessons each: the first you start is free.
 
 A habit that stays small
 Five cards and you are done for the day. One notification a day, with a question from your cards; a streak with freezes for the day you forget; and widgets for your home screen.
@@ -115,13 +115,13 @@ Come funziona una carta
 Prima rispondi. Poi dici quanto sei sicuro, dal 50% al 90%. Poi giri la carta: la risposta, la spiegazione, spesso la trappola in cui cadono quasi tutti, la cosa da ricordare e la fonte da cui viene.
 
 Carte da giocare
-Più di 800 carte sono disegnate per essere giocate. Fai cadere in mare un masso, poi mezza montagna, e guarda cosa arriva sulla costa di fronte. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
+Più di 400 carte sono disegnate per essere giocate. Gira un quadro finché la macchia sul pavimento non rivela cos'è. Allunga una cannuccia finché l'aria non riesce più a spingere l'acqua più in alto. Misura il campo di una risonanza magnetica in Terre, dieci volte tanto a ogni tocco. Lo capisci perché l'hai fatto tu.
 
 Quanto vale il tuo «sono sicuro»
 Ogni volta che dici quanto sei sicuro, Astute tiene il conto. Nel profilo vedi quante volte hai ragione quando dici 70%, 80% o 90%: dove ne sai più di quanto pensi, e dove sei sicuro e sbagli.
 
 Esplora, quando hai finito le tue cinque
-La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Sfide brevi di stima e di giudizio. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Il problema del giorno. I libri in pillole, uno gratis ogni settimana. Percorsi da 10 carte, dalla più facile alla più difficile.
+La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Una cosa nuova ogni giorno: un numero da ricordare, una domanda senza risposta giusta, una stima, una storia vera. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Un problema di matematica al giorno. Le grandi idee di un bestseller in cinque carte, un libro gratis ogni settimana. Corsi brevi, cinque lezioni l'uno: il primo che cominci è gratis.
 
 Un'abitudine che resta piccola
 Cinque carte e per oggi hai finito. Una notifica al giorno, con una domanda dalle tue carte; una serie di giorni con i jolly per il giorno in cui te ne dimentichi; e i widget per la schermata Home.

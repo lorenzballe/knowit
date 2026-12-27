@@ -1,4 +1,5 @@
-"""The courses' gate (tool/courses/bundle.py), and what their drawings count.
+"""The courses' gate (tool/courses/bundle.py), and how their pictures take
+their place (tool/courses/pictures.py).
 
     python3 -m unittest discover -s tool/courses -p "test_*.py"
 """
@@ -16,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / "art")]
 
 import bundle  # noqa: E402
+import pictures  # noqa: E402
 import posters  # noqa: E402
 
 FIXTURE = HERE.parent.parent / "test" / "data" / "courses_fixture.json"
@@ -289,32 +291,140 @@ class LoadTest(unittest.TestCase):
         self.assertNotEqual(bundle.build([bundle.published(course())])["hash"], bundle.build([bundle.published(other)])["hash"])
 
 
-class DrawingsTest(unittest.TestCase):
-    """What the drawings say in numbers (tool/courses/art/posters.py)."""
+def webp(wide: int, high: int, weight: int = 0) -> bytes:
+    """The first bytes of a WebP of that size, and as many more as [weight]."""
+    head = b"RIFF" + (22).to_bytes(4, "little") + b"WEBPVP8X" + (10).to_bytes(4, "little") + b"\0\0\0\0"
+    return head + (wide - 1).to_bytes(3, "little") + (high - 1).to_bytes(3, "little") + b"\0" * weight
+
+
+class PicturesTest(unittest.TestCase):
+    """The courses' pictures: named by their own bytes, whole and of a size."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.drawn = Path(self.dir.name) / "drawn"
+        self.drawn.mkdir()
+        kept = bundle.PICTURES
+        bundle.PICTURES = Path(self.dir.name) / "web"
+        self.addCleanup(setattr, bundle, "PICTURES", kept)
+
+    def draw(self, name: str, wide: int, high: int, weight: int = 0) -> Path:
+        path = self.drawn / f"{name}.webp"
+        path.write_bytes(webp(wide, high, weight))
+        return path
+
+    def test_its_size_is_read_from_its_bytes(self):
+        self.assertEqual(bundle.webp_size(webp(936, 1032)), (936, 1032))
+        self.assertIsNone(bundle.webp_size(b"\x89PNG" + b"\0" * 40))
+        # The three ways a WebP is written: the ones the site has.
+        for path in sorted((bundle.ROOT / "web" / "cards" / "courses").glob("*.webp"))[:3]:
+            wide, high = bundle.webp_size(path.read_bytes())
+            self.assertGreaterEqual(wide, bundle.LEAST_ACROSS, path.name)
+            self.assertGreater(high, 0)
+
+    def test_every_picture_takes_its_own_place(self):
+        found = {}
+        for name, size in {
+            "economics-money-front": (1000, 1500), "economics-money-head": (1170, 1200),
+            "economics-money-1": (936, 1032), "economics-money-1-stop": (958, 854),
+        }.items():
+            found[name] = self.draw(name, *size)
+        doc = course()
+        doc["cover"], doc["flat"], doc["color"] = '<svg viewBox="0 0 240 240"></svg>', True, "#0A8A50"
+        doc["parts"][0]["lessons"][0]["stops"] = [
+            {"kind": "figure", "after": 1, "big": "7", "line": "Seven."},
+            {"kind": "art", "after": 1, "art": "<svg ></svg>", "line": "What it shows."},
+        ]
+        told, took = pictures.place(doc, found)
+        self.assertEqual(sorted(took), sorted(found))
+        self.assertRegex(told["front"], r"^courses/covers/economics-money-front-[0-9a-f]{8}\.webp$")
+        self.assertRegex(told["head"], r"^courses/covers/economics-money-head-[0-9a-f]{8}\.webp$")
+        # The covers before the drawing they stand for, whatever stood there.
+        keys = list(told)
+        self.assertLess(keys.index("head"), keys.index("cover"))
+        first, second = told["parts"][0]["lessons"]
+        self.assertRegex(first["art"], r"^courses/economics-money-1-[0-9a-f]{8}\.webp$")
+        self.assertNotIn("art", second)
+        between = first["stops"][1]
+        self.assertRegex(between["art"], r"^courses/economics-money-1-stop-[0-9a-f]{8}\.webp$")
+        self.assertEqual((between["shape"], between["line"]), (1.1218, "What it shows."))
+        self.assertEqual(problems(told), [])
+        # Drawn again and no other: the same names. Changed: another name.
+        again, _ = pictures.place(copy.deepcopy(told), found)
+        self.assertEqual(again, told)
+        self.draw("economics-money-1", 936, 1032, weight=9)
+        moved, _ = pictures.place(copy.deepcopy(told), found)
+        self.assertNotEqual(moved["parts"][0]["lessons"][0]["art"], first["art"])
+        self.assertEqual(moved["front"], told["front"])
+
+    def test_what_is_wrong_with_a_picture_is_named(self):
+        def scene(art: str) -> list[str]:
+            doc = course()
+            doc["parts"][0]["lessons"][0]["art"] = art
+            return problems(doc)
+
+        good = pictures.put(self.draw("a", 936, 1032), "a")
+        self.assertEqual(scene(good), [])
+        self.assertIn("is not there", scene("courses/b-00000000.webp")[0])
+        self.assertIn("first 8", scene("courses/a.webp")[0])
+        (bundle.PICTURES / good).write_bytes(webp(936, 1032, 5))
+        self.assertIn("not the picture it is named after", scene(good)[0])
+        for wide, high, weight, said in (
+            (936, 936, 0, "its width to its height"),
+            (468, 516, 0, "pixels across"),
+            (936, 1032, bundle.MOST_PICTURE, "larger than"),
+        ):
+            with self.subTest(said):
+                self.assertIn(said, scene(pictures.put(self.draw("a", wide, high, weight), "a"))[0])
+
+    def test_a_cover_is_a_picture_of_its_own_shape(self):
+        front = pictures.put(self.draw("f", 1000, 1500), "f", "courses/covers")
+        head = pictures.put(self.draw("h", 1170, 1200), "h", "courses/covers")
+        self.assertEqual(problems(course(front=front, head=head)), [])
+        self.assertIn("its width to its height", problems(course(front=head, head=head))[0])
+        self.assertTrue(problems(course(front="<svg ></svg>")))
+
+    def test_what_stands_between_the_paragraphs_keeps_its_shape(self):
+        ref = pictures.put(self.draw("s", 958, 854), "s")
+        doc = course()
+        doc["parts"][0]["lessons"][0]["stops"] = [{"kind": "art", "after": 1, "art": ref, "shape": 1.1218}]
+        self.assertEqual(problems(doc), [])
+        doc["parts"][0]["lessons"][0]["stops"][0]["shape"] = 1.4
+        self.assertTrue(problems(doc))
+
+
+class PublishedTest(unittest.TestCase):
+    """The courses themselves: every one printed, and nothing left over."""
+
+    def test_every_course_and_lesson_has_its_picture(self):
+        for path in sorted(bundle.SOURCES.glob("*.json")):
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            with self.subTest(doc["id"]):
+                self.assertTrue(doc.get("front") and doc.get("head"))
+                for part in doc["parts"]:
+                    for one in part["lessons"]:
+                        self.assertRegex(one.get("art", ""), bundle.PICTURE, one["id"])
+
+    def test_the_objects_of_the_covers_are_the_ones_drawn(self):
+        # What a build that prints no pictures shows on its books.
+        for course_id, make in posters.COVERS.items():
+            with self.subTest(course_id):
+                doc = json.loads((bundle.SOURCES / f"{course_id}.json").read_text(encoding="utf-8"))
+                self.assertEqual(doc["cover"], posters.drawn(course_id, make))
+                self.assertEqual(doc["color"], posters.COLOURS[course_id])
 
     def test_the_thousand_people_are_the_lesson_s_own(self):
-        # maths-read-numbers-baserate: one ill, fifty told yes who are not.
-        a = posters.thousand("#1463EC")
-        said = "".join(a.out)
-        self.assertEqual(said.count("h.1"), 949)
-        dots = re.findall(r'<circle cx="\S+" cy="(\S+)" r="(\S+)" fill="(\S+)"/>', said)
-        crowd = [ink for _, r, ink in dots if r in ("3.1", "4")]
-        apart = [ink for _, r, ink in dots if r == "5.6"]
-        for some in (crowd, apart):
-            self.assertEqual((some.count(posters.P), some.count(posters.A)), (50, 1))
-
-    def test_a_check_shows_its_course_s_four(self):
-        for course_id, scenes in posters.LESSONS.items():
-            with self.subTest(course_id):
-                check = posters.drawn(course_id, scenes["check"])
-                four = [make for key, make in scenes.items() if key != "check"]
-                self.assertEqual(len(four), 4)
-                for make in four:
-                    # All of it but its ground.
-                    one = posters.drawn(course_id, make)
-                    inside = one[one.index("/>") + 2:-len("</svg>")]
-                    self.assertIn(inside, check)
-                self.assertLess(len(check), bundle.MOST_ART)
+        # maths-read-numbers-baserate: of a thousand, one ill and told so, and
+        # fifty told yes who are not. The drawing counts them itself and will
+        # not be drawn otherwise (lessons.js); here, that its lesson still says so.
+        doc = json.loads((bundle.SOURCES / "maths-read-numbers.json").read_text(encoding="utf-8"))
+        one = next(o for p in doc["parts"] for o in p["lessons"] if o["id"].endswith("-baserate"))
+        said = " ".join(one["paragraphs"])
+        self.assertRegex(said, r"(?i)one person in a thousand")
+        self.assertRegex(said, r"(?i)5 healthy people in every 100")
+        drawn = (HERE / "art" / "covers" / "lessons.js").read_text(encoding="utf-8")
+        self.assertIn("yes.size !== 50", drawn)
 
 
 class CopiesTest(unittest.TestCase):

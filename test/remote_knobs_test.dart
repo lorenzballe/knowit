@@ -52,7 +52,7 @@ import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
     show kCourseDecks, kCoursesFilters;
 import 'package:astuto/courses/course_page.dart'
-    show kCourseHead, kCoursePageObject;
+    show kCourseHead, kCoursePageLine, kCoursePageObject;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
@@ -83,6 +83,8 @@ import 'package:astuto/screens/reader_library_screen.dart'
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/sixth_line.dart' show kSixthSellNights;
+import 'package:astuto/widgets/sixth_invite.dart' show kSixthInviteMost;
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
     show kTitleCards, kTitlePace, kTitleConfetti;
@@ -145,6 +147,9 @@ final List<Object> _declared = [
   kShelfMarkSize,
   kWhyThumb,
   MagicCard.kPictureMost,
+  kSixthSellNights,
+  kSixthInviteMost,
+  AppState.kSkillsAskDayKnob,
   kSuccessPace,
   kSuccessConfetti,
   kSuccessMarks,
@@ -195,6 +200,7 @@ final List<Object> _declared = [
   kCourseWide,
   kCourseObject,
   kCoursePageObject,
+  kCoursePageLine,
   AppState.kSkipsMost,
   kCourseSpine,
   kCourseHead,

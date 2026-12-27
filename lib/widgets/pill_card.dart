@@ -1912,7 +1912,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'HINT',
+                  context.l10n.cardHint,
                   style: AppText.label(
                     size: 10.5,
                     spacing: 1.2,

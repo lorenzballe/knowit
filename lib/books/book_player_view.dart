@@ -1054,9 +1054,9 @@ class _Tools extends StatelessWidget {
         chip(
           key: const ValueKey('book-player-sleep'),
           label: player.sleepAtEnd
-              ? 'End of part'
+              ? context.l10n.playerEndPartShort
               : left != null
-              ? '${(left.inSeconds / 60).ceil()} min'
+              ? context.l10n.minutesLabel((left.inSeconds / 60).ceil())
               : context.l10n.playerSleep,
           lit: sleeping,
           onTap: () => showSleepTimer(

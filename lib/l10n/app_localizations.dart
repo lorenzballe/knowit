@@ -10119,10 +10119,10 @@ abstract class AppLocalizations {
   /// **'The month\'s best card'**
   String get firstMonthBest;
 
-  /// Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind.
+  /// Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind; right: they answered it right, the hardest they did.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} other{You kept it.}}'**
+  /// **'{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} right{You got it right.} other{You kept it.}}'**
   String firstOfferBestWhy(String why);
 
   /// The first week's and the first month's page: the line over the trial's days, under the reader's numbers. The word Astute+ is painted in the paywall's colours: keep it exactly 'Astute+'. days is the free days the store gives, 14.
@@ -10134,7 +10134,7 @@ abstract class AppLocalizations {
   /// Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week.
   ///
   /// In en, this message translates to:
-  /// **'Five cards of your own every day, every course and book, and your numbers week by week.'**
+  /// **'All five cards chosen for you every day, every course, and books in 15 minutes.'**
   String get firstOfferPlusLine;
 
   /// The first week's and the first month's page: the button that closes it, for good; a button as plain as the one that starts the trial.
@@ -13890,7 +13890,7 @@ abstract class AppLocalizations {
   /// Under sixthMore: what waits in the Explore tab (named as the tab is).
   ///
   /// In en, this message translates to:
-  /// **'New cards, games and books are waiting in Explore.'**
+  /// **'New cards and books are waiting in Explore.'**
   String get sixthMoreLine;
 
   /// Paths with a goal: the shelf and page title
@@ -14234,6 +14234,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy'**
   String get privacyShort;
+
+  /// The lessons' player: the button with the three dots, said aloud. More things to do with what plays.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get playerOptions;
+
+  /// The lessons' player: under the sleep timer's moon when the voice stops at the end of the lesson. Very short, one line of 74 points.
+  ///
+  /// In en, this message translates to:
+  /// **'At end'**
+  String get playerAtEnd;
+
+  /// The sleep timer: the chip beside its title when the voice stops at the end of what is heard. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'At the end'**
+  String get playerAtTheEnd;
+
+  /// The lessons' player: under the button that opens what plays next. Very short, one line of 74 points.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get playerQueue;
+
+  /// The lessons' player: the title of the list of what plays next.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing next'**
+  String get playerUpNext;
+
+  /// The lessons' player: under the title of the list, when nothing comes after what plays.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing after this'**
+  String get playerNothingNext;
+
+  /// The lessons' player: how many things to hear come next.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 item} other{{n} items}}'**
+  String playerItems(int n);
+
+  /// The lessons' player: beside the switch that lets the next lesson start on its own. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Autoplay'**
+  String get playerAutoplay;
+
+  /// The lessons' player: a queued lesson's menu, plays it at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Play now'**
+  String get playerPlayNow;
+
+  /// The lessons' player: a queued lesson's menu, plays it right after this one.
+  ///
+  /// In en, this message translates to:
+  /// **'Play next'**
+  String get playerPlayNext;
+
+  /// The lessons' player: a queued lesson's menu, takes it out of the queue.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from queue'**
+  String get playerRemove;
+
+  /// The lessons' player: the menu of what plays, from its beginning.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from the start'**
+  String get playerRestart;
+
+  /// The lessons' player: in place of the list when it is empty. The words in quotes are playerPlayNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Add lessons with “Play next”.'**
+  String get playerQueueEmpty;
+
+  /// The lessons' player: in place of the list, on a course's last lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'The course ends here.'**
+  String get playerCourseEnds;
+
+  /// The lessons' player: after a queued lesson's length and a dot, when part of it was heard already. One word.
+  ///
+  /// In en, this message translates to:
+  /// **'started'**
+  String get playerStarted;
+
+  /// The sleep timer's own title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get playerSleepTimer;
+
+  /// The sleep timer: the chip beside its title while it runs. {time} is like 14:32.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops in {time}'**
+  String playerStopsIn(String time);
+
+  /// The sleep timer: the line under its title. For a lesson, a story or a book.
+  ///
+  /// In en, this message translates to:
+  /// **'It fades out and keeps your place.'**
+  String get playerSleepLine;
+
+  /// The sleep timer: the last row, when the timer is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get playerSleepOff;
+
+  /// The sleep timer: the last row, when it runs. Turns it off.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get playerSleepTurnOff;
+
+  /// The sleep timer: under a big number of minutes. As short as can be.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get playerMinUnit;
+
+  /// The sleep timer: under a big 1. One hour.
+  ///
+  /// In en, this message translates to:
+  /// **'hour'**
+  String get playerHourUnit;
+
+  /// The sleep timer: a choice said aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 minute} other{{n} minutes}}'**
+  String playerMinutesSaid(int n);
+
+  /// The sleep timer: the choice of one hour, said aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get playerHourSaid;
+
+  /// The sleep timer: stops the voice at the end of the lesson being heard.
+  ///
+  /// In en, this message translates to:
+  /// **'End of this lesson'**
+  String get playerEndLesson;
+
+  /// The sleep timer: stops the voice at the end of the book's part being heard.
+  ///
+  /// In en, this message translates to:
+  /// **'End of this part'**
+  String get playerEndPart;
+
+  /// The book's player: beside the moon when the voice stops at the end of the part. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'End of part'**
+  String get playerEndPartShort;
+
+  /// The card that offers to go on listening: the lesson's number and its course.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson {n} · {course}'**
+  String playerLessonIn(int n, String course);
+
+  /// The list of courses: on one begun and not finished. Capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'IN PROGRESS'**
+  String get courseInProgress;
+
+  /// On a card, over its hint once opened. Capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'HINT'**
+  String get cardHint;
+
+  /// The title of the sheet that shares the reader's record: how sure they were against how right.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your record'**
+  String get recordShareTitle;
+
+  /// Under the picture of the record.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody else can see your answers'**
+  String get recordSharePrivate;
+
+  /// On the picture of the record, at its top. Capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'MY RECORD'**
+  String get recordCardHead;
+
+  /// On the picture of the record: how sure the reader said they were, on average. {pct} is set large on a line of its own, with the words before it above and the words after it beside.
+  ///
+  /// In en, this message translates to:
+  /// **'I said I was {pct} sure.'**
+  String recordSaid(String pct);
+
+  /// On the picture of the record: how often the reader was right. {pct} is set large on a line of its own, with the words before it above and the words after it beside.
+  ///
+  /// In en, this message translates to:
+  /// **'I was right {pct} of the time.'**
+  String recordRight(String pct);
+
+  /// On the picture of the record: how sure and how right nearly match.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{Calibrated within 1 point} other{Calibrated within {n} points}}'**
+  String recordEven(int n);
+
+  /// On the picture of the record: the reader is surer than they are right.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 point overconfident} other{{n} points overconfident}}'**
+  String recordOver(int n);
+
+  /// On the picture of the record: the reader is right more often than they say.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 point underconfident} other{{n} points underconfident}}'**
+  String recordUnder(int n);
+
+  /// On the picture of the record: how many answers it is measured on.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 call} other{{n} calls}}'**
+  String recordCalls(int n);
+
+  /// On the picture of the record: the reasoning move the reader still misses most. {what} is its name, in English.
+  ///
+  /// In en, this message translates to:
+  /// **'Still missing: {what}'**
+  String recordMissing(String what);
+
+  /// What is sent with the record. {calls} is recordCalls, {verdict} is recordEven, recordOver or recordUnder.
+  ///
+  /// In en, this message translates to:
+  /// **'My judgement, measured over {calls}:\n\nI said I was {said}% sure.\nI was right {right}% of the time.\n{verdict}.\n\nHow close would yours be?'**
+  String recordShareWords(String calls, int said, int right, String verdict);
+
+  /// Android settings: the name of the daily reminder's channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily cards'**
+  String get notifyDailyName;
+
+  /// Android settings: what the daily reminder's channel is for.
+  ///
+  /// In en, this message translates to:
+  /// **'The nudge that your five are ready.'**
+  String get notifyDailyLine;
+
+  /// Android settings: the name of the media controls' channel, for lessons and books read aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Lessons read aloud'**
+  String get notifyVoiceName;
+
+  /// Android settings: what the media controls' channel is for.
+  ///
+  /// In en, this message translates to:
+  /// **'What is playing, with its controls.'**
+  String get notifyVoiceLine;
+
+  /// The title of the offer page that comes after the reader's first days (the second finished day): over the figures of what they did so far. As short as Your first week.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first days'**
+  String get firstDaysTitle;
+
+  /// On the same page, before why it is the best: the card the reader did the most with in their first days.
+  ///
+  /// In en, this message translates to:
+  /// **'The best card so far'**
+  String get firstDaysBest;
+
+  /// The same line where the assistant is offered: what Astute+ opens, the assistant among it.
+  ///
+  /// In en, this message translates to:
+  /// **'All five cards chosen for you, every course, books in 15 minutes, and an assistant for every card.'**
+  String get firstOfferPlusLineAi;
+
+  /// Under What you want to learn, where the app asks it after a few days: what picking does, and where to change it. Explore and Profile are the tabs' names.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore will have cards and books for it. You can change it any time in Profile.'**
+  String get skillsAskLine;
+
+  /// The headline of the card after the day's five, on the free plan, on an evening it invites the reader to a course, before they have begun one: the first one they start is theirs whole. A cover of the course is over it and what the course teaches is under it. Short: it is set large.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first course is free.'**
+  String get sixthCourseFree;
 }
 
 class _AppLocalizationsDelegate

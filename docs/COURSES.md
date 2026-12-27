@@ -77,9 +77,10 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `title`, `line` | the course's name and the line under it |
    | `themes` | optional: mini-course themes (genre ids, `tool/cards/genres.py`) this course continues; their mini-course ends on "Continue with the course" |
    | `end` | optional: what the reader can do once it is read, large on the last page |
-   | `flat` | optional: `true` for a cover of its one `color`, flat, as a poster; without it, the cloth with its lights and pattern |
-   | `cover` | optional: the object on its cover and its page's head, as `art` but square, with no ground; without it, the subject's mark |
-   | `color` | optional: its own colour, `"#3A0CA3"`; without it, the subject's |
+   | `front` | the picture its book is printed with, `courses/covers/<name>.webp`: 2 by 3, what is drawn low, the calm upper part left to the title |
+   | `head` | the picture at the top of its own page, as `front` but as wide as the phone and nearly square (45 by 47); without it, the front |
+   | `color` | its own colour, `"#3A0CA3"`: its player, its buttons, and the ground a picture fades in over; without it, the subject's |
+   | `cover`, `flat` | what a build that prints no pictures shows instead: the object on the book, an SVG as text, square and with no ground, and `true` for a cover of its one colour (`tool/courses/art/draw.py` writes both) |
    | `order` | optional whole number: order among the subject's courses (lower first, then by id) |
    | `draft` | optional: `true` keeps the course out of the published document while it is written and reviewed |
    | `parts[].title` | the part's name; each part has at least one lesson |
@@ -91,28 +92,46 @@ tool/courses/src/<id>.json          one file per course (you write these)
    | `lessons[].heads` | optional headings, by the paragraph each stands over, from 0: `{"2": "Why it works"}`; not read aloud |
    | `lessons[].ask` | optional question half way: `{"after": 4, "q": …, "options": [2 to 4], "answer": 1 (from 0), "why": …}` |
    | `lessons[].rule` | optional: the one line the lesson leaves, large at its foot and on the last page |
-   | `lessons[].art` | optional: its scene, an SVG as text (390 by 430, shapes and gradients of its own, no filters or links; drawn by `tool/courses/art/`); the object stands between 100 and 340 from the top, on a ground that is not paper: it has no edge on a white page. Or a picture, `courses/<name>.webp`, put in `web/cards/courses/` (400 KB at most) |
+   | `lessons[].art` | its scene, a picture, `courses/<name>.webp` (39 by 43): the whole width at the head of its page, a square in the contents, a wide strip where it is offered next. Or an SVG as text (390 by 430, shapes and gradients of its own, no filters or links) |
    | `lessons[].stops` | optional: everything else that stands between the paragraphs, as many as wanted, see below |
    | `lessons[].sources` | at least one `{ "title": …, "url": "https://…" }`; shown at the end of the lesson. `url` is optional: give it only once opened and seen to be that very work. Only a Check may have none (below) |
 
-   **The pictures** are made by `tool/courses/art/posters.py`, one function a
-   lesson and one a cover: the lesson's own thing (the cup, the bed, the tap
-   that leaks), cut out in flat inks: the course's colour, the dark of the same
-   hue (black beside red looked like horror), paper, one warm yellow. Clean
-   edges, true proportions, the shaded side dark, and fine regular detail (the
-   milled edge of a coin, a bar code) so it looks engineered; no gradients,
-   no faces, nothing cute (owner, 26 December 2026: soft objects "look like
-   toys", shapes alone "have nothing to do with it"; he wants the halfway).
-   The grounds take turns down a course: its colour, its dark, its yellow. A
-   Check's picture is its course's four on one sheet (`four`). A drawing that
-   explains (`EXPLAINS`) stands between the paragraphs, as an `art` stop: 342
-   wide, as the words are, so a unit is a point; two grounds, the facts in
-   paper, the point of it in yellow, and nothing written in it: its words are
-   the stop's `line`, which is also what a reader who can't see it hears.
-   `python3 tool/courses/art/draw.py` writes them all into the courses' files
-   (of an `art` stop only `art` and `shape`: where it stands and its `line` are
-   the course's), then `bundle.py`; to see them in the app,
-   `tool/course_art_shots.dart`.
+   **The pictures** (owner, 27 December 2026: covers of one flat colour are
+   "tutta in tinta unita", and a drawing must not "look like an SVG") are drawn
+   by `tool/courses/art/covers/`, all in one hand (`hand.js`): crisp shapes,
+   light falling from one side, the shade laid down as grain of ink, as in a
+   print. `covers.js` has the covers, `lessons.js` the lessons' scenes. Each is
+   **one idea, and the lesson's own**: the price tag on a hook, the ice cream
+   with a fin in it, the dam of dice; never a shape alone, nothing cute, no
+   faces that smile, no black beside red (it looked like horror). A Check's
+   picture is its course's four in quarters, made by itself.
+
+   | Picture | Units | Where what matters stands |
+   |---|---|---|
+   | `front` | 800 × 1196 | below 300: the title stands over it, in white, on calm dark |
+   | `head` | 900 × 940 | low and to the right: the title runs across at 260 to 370, the line stands bottom left, 40 to 430 across and 760 to 850 down |
+   | a lesson's scene | 780 × 860 | 60 to 720 across, 170 to 700 down; under the two buttons (82 and 695 across, 177 down, 40 round) nothing that is read |
+   | `<lesson id>-stop` | 342 wide, as the words are: a unit is a point | nothing is written in it: its words are the stop's `line`, which is also what a reader who can't see it hears; figures are the lesson's own |
+
+   ```sh
+   node tool/courses/art/covers/draw.cjs <dir> [course or lesson id …]
+   # look at every one, then:
+   python3 tool/courses/pictures.py <dir>
+   python3 tool/courses/bundle.py
+   ```
+
+   `pictures.py` takes any WebP by those names (`<course id>-front`,
+   `<course id>-head`, `<lesson id>`, `<lesson id>-stop`), so one made another
+   way takes its place the same way. It puts each in `web/cards/courses/` named
+   by its own bytes and tells the course's file: a changed picture has another
+   name, so no phone goes on showing the old one, and **changing one needs no
+   build**. The old file stays for the phones that still hold the old courses.
+   The bundler refuses a picture over 400 KB, under 700 pixels across, or of
+   another shape. A build carries the pictures of the courses it carries
+   (`web/cards/courses/` is among its assets), so they are there at once and
+   without a network; one published after it is downloaded and kept
+   (`lib/courses/cover_print.dart`). To see them in the app:
+   `tool/course_shots.dart`.
 
    **Between the paragraphs** (`stops`): a list, each with `after` (how many
    paragraphs stand before it, from 0) and a `kind`. None is read aloud.
@@ -121,7 +140,7 @@ tool/courses/src/<id>.json          one file per course (you write these)
    |---|---|---|
    | `ask` | a question, judged at once | `q`, `options` (2 to 4), `answer` (from 0), `why` |
    | `guess` | a number to guess on a line | `q`, `min`, `max`, `answer`, `why`; may have `step` (1) and `unit` (`"€{n}"`, `"{n}%"`) |
-   | `art` | a drawing or a picture | `art` (as the lesson's); may have `shape` (width to height, 1) and `line` under it |
+   | `art` | a picture or a drawing | `art` (as the lesson's); may have `shape` (width to height, 1; a picture's own) and `line` under it |
    | `figure` | a number as large as the page | `big`, `line` |
    | `quote` | somebody's own words | `text`; may have `by` |
    | `card` | a card of the app, opened over the lesson | `card`, its id |

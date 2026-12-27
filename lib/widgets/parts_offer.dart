@@ -14,7 +14,7 @@ import 'consent_card.dart';
 ///
 /// The first run used to ask it before a single card — two hundred genres,
 /// and three strands inside each — and a tester said it belonged after a
-/// few days. So it comes from the third finished day (`parts.offerDay`),
+/// few days. So it comes from the fifth finished day (`parts.offerDay`),
 /// to a reader who has not chosen parts already, the evening it is first
 /// shown and never again (AppState.partsOfferDue); and quietly, as a card
 /// among the shelf's, never a sheet over it. The parts are always in the
@@ -32,9 +32,14 @@ class PartsOfferCard extends StatefulWidget {
   final EdgeInsets padding;
 
   /// Whether the card is on the shelf now: due, and not on an evening whose
-  /// reminder question is still to come over the shelf.
+  /// reminder question is still to come over the shelf, nor on one that is
+  /// something larger's (ConsentCard.eveningTaken), nor on the one What you
+  /// want to learn is asked at.
   static bool due(AppState app) =>
-      app.partsOfferDue && !ConsentCard.reminderFirst(app);
+      app.partsOfferDue &&
+      !ConsentCard.reminderFirst(app) &&
+      !ConsentCard.eveningTaken(app) &&
+      !ConsentCard.skillsEvening(app);
 
   @override
   State<PartsOfferCard> createState() => _PartsOfferCardState();

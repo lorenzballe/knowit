@@ -12,6 +12,7 @@
 //
 //   flutter test test/first_offer_test.dart
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -129,14 +130,26 @@ _Store _answered({IntroEligibilityStatus? eligibility}) => _Store()
 
 int _docs = 0;
 
-/// The server's word on the two switches.
-void _switch({bool week = true, bool month = true}) => Remote.adopt(
+/// The server's word on the two switches, and on the day the first page
+/// comes on: the seventh, as it did before 28 December 2026, so the week's
+/// words are still tried; null, the build's own, the second.
+void _switch({
+  bool week = true,
+  bool month = true,
+  int? day = kFirstWeekDays,
+  bool ai = false,
+}) => Remote.adopt(
   RemoteConfig.parse(
     jsonEncode({
       'schema': 1,
       'hash': 'first-offer-${_docs++}',
       'app': {
-        'flags': {'offer.firstWeek': week, 'offer.firstMonth': month},
+        'flags': {
+          'offer.firstWeek': week,
+          'offer.firstMonth': month,
+          if (ai) 'cardAi': true,
+        },
+        if (day != null) 'tunables': {'trial.offerDay': day},
       },
       'strings': <String, Object?>{},
       'explore': null,
@@ -360,6 +373,38 @@ void main() {
       );
       expect(twice.completedDates, hasLength(7));
       expect(firstOfferDue(twice, store: store), isNull);
+    });
+
+    test('as built, the second day the five are finished, up to the fifth; '
+        'never on the first, never after', () async {
+      _switch(day: null);
+      for (final (int read, FirstOffer? due) in [
+        (1, null),
+        (2, FirstOffer.week),
+        (3, FirstOffer.week),
+        (5, FirstOffer.week),
+        (6, null),
+        (7, null),
+      ]) {
+        final AppState app = await readyApp(
+          _reader(read: read, installed: read),
+        );
+        expect(firstOfferDue(app, store: store), due, reason: '$read days');
+      }
+    });
+
+    test('the document that is live lets each build use its own day', () {
+      final Map<String, Object?> app =
+          jsonDecode(File('remote/app.json').readAsStringSync())
+              as Map<String, Object?>;
+      expect(
+        (app['tunables'] as Map).keys,
+        isNot(contains('trial.offerDay')),
+        reason:
+            'a build before 28 December 2026 says "Your first week" whatever '
+            'the day',
+      );
+      expect(AppState.kTrialDayKnob.fallback, 2);
     });
 
     test('the month: thirty days after the install to forty-four, with a '
@@ -642,6 +687,58 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
+    testWidgets('as built, the second evening: the page says the first days, '
+        'the best card so far, and what Astute+ has', (tester) async {
+      _switch(day: null);
+      final Pill liked = PillBank.byId(_deck().first)!;
+      SharedPreferences.setMockInitialValues(
+        _reader(
+          read: 2,
+          installed: 1,
+          left: 1,
+          more: {
+            'knowit.likedIds': [liked.id],
+          },
+        ),
+      );
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _finishDay(tester);
+      await _settle(tester, 25);
+
+      expect(_page, findsOneWidget);
+      expect(find.text(_en.firstDaysTitle), findsOneWidget);
+      expect(find.text(_en.firstWeekTitle), findsNothing);
+      expect(find.text('2 DAYS OF READING'), findsOneWidget);
+      expect(find.textContaining(_en.firstDaysBest), findsOneWidget);
+      expect(find.text(_en.firstOfferPlusLine), findsOneWidget);
+      expect(find.text(_en.firstOfferTrialTitle(14)), findsOneWidget);
+      expect(said.of('first offer shown').single['days_read'], 2);
+      // Closed, it is not put again on the third evening.
+      await tester.tap(find.byKey(const ValueKey('first-offer-not-now')));
+      await _settle(tester);
+      final AppState app = tester
+          .widget<AstutoRoot>(find.byType(AstutoRoot, skipOffstage: false))
+          .app;
+      expect(firstOfferDue(app, store: store), isNull);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('with the assistant on, the page names it', (tester) async {
+      _switch(day: null, ai: true);
+      SharedPreferences.setMockInitialValues(
+        _reader(read: 2, installed: 1, left: 1),
+      );
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await _finishDay(tester);
+      await _settle(tester, 25);
+      expect(_page, findsOneWidget);
+      expect(find.text(_en.firstOfferPlusLineAi), findsOneWidget);
+      expect(find.text(_en.firstOfferPlusLine), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
     testWidgets('on Astute+, and while the five are read, nothing rises', (
       tester,
     ) async {
@@ -654,6 +751,8 @@ void main() {
           more: {
             'knowit.plus': true,
             'knowit.streakTold': ['7'],
+            // And what they want to learn, asked on another evening.
+            'knowit.skillsAskedOn': _day(3),
           },
         ),
       );
@@ -811,7 +910,7 @@ void main() {
       expect(find.text('7 DAYS OF READING'), findsOneWidget);
       expect(find.text('Your first week'), findsOneWidget);
       expect(find.text('35'), findsOneWidget);
-      expect(find.text('cards read'), findsOneWidget);
+      expect(find.text('Cards read'), findsOneWidget);
       expect(find.text('80%'), findsOneWidget);
       expect(find.text('Right when sure'), findsOneWidget);
       expect(find.text('8 of 10 right'), findsOneWidget);
@@ -841,6 +940,45 @@ void main() {
         'remind': isA<bool>(),
       });
       await tester.pumpWidget(const SizedBox());
+    });
+
+    test('for who hearted, saved and said nothing, the best card is the '
+        'hardest they got right, the latest of them', () async {
+      // The cards, read with the first app opened.
+      await readyApp(_reader(read: 2, installed: 2));
+      final List<Pill> graded = [
+        for (final Pill p in PillBank.live)
+          if (p.isGraded && p.question.trim().isNotEmpty) p,
+      ];
+      Pill of(Difficulty d, [int skip = 0]) =>
+          graded.where((p) => p.difficulty == d).skip(skip).first;
+      final Pill middling = of(Difficulty.medium);
+      final Pill hard = of(Difficulty.hard);
+      final Pill later = of(Difficulty.hard, 1);
+      final Pill missed = of(Difficulty.hard, 2);
+      Future<AppState> after(List<(Pill, bool)> answers) => readyApp({
+        ..._reader(read: 2, installed: 2),
+        'knowit.judgements': jsonEncode([
+          for (final (Pill p, bool right) in answers)
+            {'c': 70, 'k': right, 'p': p.id, 'd': dateKey(DateTime.now())},
+        ]),
+      });
+      expect(
+        FirstOfferNumbers.bestCardOf(
+          await after([
+            (hard, true),
+            (middling, true),
+            (later, true),
+            (missed, false),
+          ]),
+        ),
+        (later, BestCardWhy.right),
+      );
+      // Nothing right, nothing hearted: no card is called the best.
+      expect(
+        FirstOfferNumbers.bestCardOf(await after([(missed, false)])),
+        isNull,
+      );
     });
 
     testWidgets('what it cannot say yet it leaves out: no sure answers, no '

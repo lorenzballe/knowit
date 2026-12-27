@@ -1,24 +1,27 @@
-/// The first week's page, and the first month's: a reader on the free plan,
-/// at the end of their seventh day of reading, or of a day a month after
-/// the install, is shown what the week or the month came to in their own
+/// The first days' page, and the first month's: a reader on the free plan,
+/// at the end of their second day of reading, or of a day a month after
+/// the install, is shown what the days or the month came to in their own
 /// numbers, and offered the year's free days under them. Once each, and
 /// never again (lib/screens/first_offer.dart is the page).
 ///
 /// Readers of an app like this one start many of their trials late, a
 /// quarter of them a month or more after the install; a moment that is the
-/// reader's own, at the end of a first week, says more than a locked door.
+/// reader's own, at the end of a day finished, says more than a locked door.
 /// So the page says nothing the app does not know, and asks for nothing the
 /// reader did not come for: it rises after the five, never during them,
 /// and "Not now" is as plain as the trial.
 ///
 /// The rules, all here, where the tests hold them ([firstOfferDue]):
 ///
-/// - **The week** comes at the end of the seventh day the five are
-///   finished: seven days, not seven in a row. A missed Tuesday does not
-///   make a week less read, the streak is the crueller number, and the
-///   store's rating prompt already waits for a week in a row. An evening
-///   taken by something else moves it to the next day finished, up to the
-///   tenth ([kFirstWeekLastDays]); after that it is gone.
+/// - **The first days'** comes at the end of the second day the five are
+///   finished, or of the one the server says (`trial.offerDay`,
+///   [AppState.kTrialDayKnob]): it was the seventh, and many readers never
+///   reach a seventh (the owner, 27 December 2026). Days finished, not days
+///   in a row: a missed Tuesday does not make them fewer, and the streak is
+///   the crueller number. An evening taken by something else moves it to
+///   the next day finished, three more at most ([kFirstOfferMoreDays]);
+///   after that it is gone. It says "Your first week" of a week and "Your
+///   first days" of anything else ([FirstOfferNumbers.isWeek]).
 /// - **The month** comes at the end of a day finished thirty days or more
 ///   after the install, up to the forty-fourth, to a reader with seven days
 ///   of reading at least, and two weeks at least after the week's page.
@@ -49,7 +52,8 @@ import '../sync/subscription.dart';
 import 'app_state.dart';
 import 'journey_record.dart' show Tally, dayOfKey, kSureFrom;
 
-/// The two pages.
+/// The two pages: the first days' (a week's, where the server puts it at
+/// the end of one) and the first month's.
 enum FirstOffer {
   week('first week'),
   month('first month');
@@ -61,8 +65,11 @@ enum FirstOffer {
   final String source;
 }
 
-/// The days the five are finished on which the first week's page comes,
-/// the first and the last.
+/// The days finished after its own (`trial.offerDay`) on which the first
+/// days' page can still come, an evening before having been taken.
+const int kFirstOfferMoreDays = 3;
+
+/// The days finished that are called a week, on the page: from seven to ten.
 const int kFirstWeekDays = 7;
 const int kFirstWeekLastDays = 10;
 
@@ -87,9 +94,9 @@ const int kOfferSubjectFloorWeek = 4;
 const int kOfferSubjectFloorMonth = 6;
 const int kOfferSubjectSample = 20;
 
-/// Why a card is the best of the week or the month: the most the reader did
+/// Why a card is the best of the days or the month: the most the reader did
 /// with it, in this order.
-enum BestCardWhy { said, liked, saved, changed }
+enum BestCardWhy { said, liked, saved, changed, right }
 
 /// What a page says: the reader's own numbers, from what the app already
 /// keeps, or a sample for the developer tools' preview.
@@ -106,6 +113,10 @@ class FirstOfferNumbers {
 
   /// Days the five were finished.
   final int days;
+
+  /// Whether they are the week the page's words name: "Your first week"
+  /// over two days of reading would not be true.
+  bool get isWeek => days >= kFirstWeekDays && days <= kFirstWeekLastDays;
 
   /// Cards read, wherever they were read.
   final int cards;
@@ -153,22 +164,21 @@ class FirstOfferNumbers {
     );
   }
 
-  /// Numbers to look at the page with, from the developer tools: a week
-  /// read every day, or a month read most days, and a real card of the bank
-  /// as the best.
+  /// Numbers to look at the page with, from the developer tools: two days
+  /// read, or a month read most days, and a real card of the bank as the
+  /// best.
   factory FirstOfferNumbers.sample(FirstOffer which) {
     final Pill? card = PillBank.cards
         .where((p) => p.question.trim().isNotEmpty && p.isGraded)
         .elementAtOrNull(which == FirstOffer.week ? 3 : 11);
     return switch (which) {
       FirstOffer.week => FirstOfferNumbers(
-        days: 7,
-        cards: 35,
-        streak: 7,
-        sure: const Tally(8, 10),
-        strongest: (key: 'history', tally: const Tally(5, 6)),
+        days: 2,
+        cards: 13,
+        streak: 2,
+        sure: const Tally(4, 5),
         best: card,
-        bestWhy: card == null ? null : BestCardWhy.said,
+        bestWhy: card == null ? null : BestCardWhy.liked,
       ),
       FirstOffer.month => FirstOfferNumbers(
         days: 22,
@@ -219,7 +229,9 @@ class FirstOfferNumbers {
 
   /// The card the reader did the most with: one they said to somebody, then
   /// one they liked, one they saved, one that changed their mind — the
-  /// latest of the first kind there is. Null when there is none.
+  /// latest of the first kind there is — and, for who did none of those, the
+  /// hardest they answered right, the latest of them. Null when there is
+  /// none.
   static (Pill, BestCardWhy)? bestCardOf(AppState app) {
     Pill? card(String id) {
       final Pill? p = PillBank.byId(id);
@@ -240,16 +252,25 @@ class FirstOfferNumbers {
       if (e.value != Reaction.changed.key) continue;
       if (card(e.key) case final Pill p) return (p, BestCardWhy.changed);
     }
-    return null;
+    Pill? hardest;
+    for (final Judgement j in app.judgements) {
+      if (!j.correct || j.pillId == null) continue;
+      final Pill? p = card(j.pillId!);
+      if (p == null) continue;
+      if (hardest == null || p.difficulty.index >= hardest.difficulty.index) {
+        hardest = p;
+      }
+    }
+    return hardest == null ? null : (hardest, BestCardWhy.right);
   }
 }
 
-/// Which page the days have reached for [app]'s reader, if one: the week's
-/// between the seventh and the tenth day finished, in the first month; the
-/// month's between the thirtieth and the forty-fourth day since the
-/// install, with a week of reading in it, two weeks at least after the
-/// week's. Each only while the server has it on, and only if it has never
-/// gone up on this phone.
+/// Which page the days have reached for [app]'s reader, if one: the first
+/// days' from the second day finished (`trial.offerDay`) to the third after
+/// it, in the first month; the month's between the thirtieth and the
+/// forty-fourth day since the install, with a week of reading in it, two
+/// weeks at least after the first days'. Each only while the server has it
+/// on, and only if it has never gone up on this phone.
 FirstOffer? firstOfferWindow(AppState app) {
   final int read = app.completedDates.toSet().length;
   final int since = app.daysSinceInstall;
@@ -264,7 +285,7 @@ FirstOffer? firstOfferWindow(AppState app) {
     return FirstOffer.month;
   }
   final int first = AppState.kTrialDayKnob.value;
-  final int last = first + (kFirstWeekLastDays - kFirstWeekDays);
+  final int last = first + kFirstOfferMoreDays;
   if (read < first || read > last) return null;
   if (!app.firstWeekOfferOn || app.firstWeekOfferedOn != null) return null;
   return FirstOffer.week;

@@ -86,13 +86,16 @@ String _key(int daysFromToday) =>
 /// A reader whose [days]th day is finished, today's five read on an earlier
 /// launch, with History the subject asked for most: the app opens on the
 /// finished day's shelf. The sheets a later evening can raise over it — the
-/// reminder, the account, the home-screen widget — have had their turn.
+/// reminder, the account, the home-screen widget — have had their turn, and
+/// so have the question about what they want to learn and the store's rating.
 Map<String, Object> _finished(int days) => {
   'knowit.onboarded': true,
   'knowit.plus': false,
   'knowit.pushAsked': true,
   'knowit.accountOffered': true,
   'knowit.widgetAsked': true,
+  'knowit.skillsAskedOn': _key(-1),
+  'knowit.reviewAsked': true,
   'knowit.topics': ['history', 'science'],
   'knowit.topicWeights': jsonEncode({'history': 1.0, 'science': 0.5}),
   'knowit.todayDate': _key(0),
@@ -113,7 +116,7 @@ AppState _appOf(WidgetTester tester) => tester
     .app;
 
 /// Which parts used to be the first run's third question, before a single
-/// card. It is offered instead on the finished day's shelf from the third
+/// card. It is offered instead on the finished day's shelf from the fifth
 /// finished day, once and quietly, with a line of why; and it is always in
 /// the fine-tuning of the mix besides (test/tune_test.dart).
 void main() {
@@ -150,8 +153,8 @@ void main() {
     await _wait(tester);
   }
 
-  testWidgets('not on the first two finished days', (tester) async {
-    for (final int days in const [1, 2]) {
+  testWidgets('not on the first four finished days', (tester) async {
+    for (final int days in const [1, 2, 3, 4]) {
       await tester.pumpWidget(const SizedBox());
       await open(tester, days);
       expect(find.byType(TodayDoneView), findsOneWidget, reason: '$days');
@@ -160,11 +163,11 @@ void main() {
     expect(said.of('parts offer shown'), isEmpty);
   });
 
-  testWidgets('on the third, a card on the shelf with a line of why; the way '
+  testWidgets('on the fifth, a card on the shelf with a line of why; the way '
       'in opens Which parts, and what is chosen there is kept', (
     tester,
   ) async {
-    await open(tester, 3);
+    await open(tester, 5);
     expect(_offer, findsOneWidget);
     expect(
       find.ancestor(of: _offer, matching: find.byType(TodayDoneView)),
@@ -176,7 +179,7 @@ void main() {
       findsOneWidget,
     );
     expect(said.of('parts offer shown'), [
-      {'days_completed': 3},
+      {'days_completed': 5},
     ]);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString('knowit.partsOffer'), _key(0));
@@ -205,7 +208,7 @@ void main() {
 
   testWidgets('the page can be left without choosing, and the shelf is as '
       'it was', (tester) async {
-    await open(tester, 3);
+    await open(tester, 5);
     await tester.tap(find.byKey(const ValueKey('parts-offer-choose')));
     await _settle(tester);
     await tester.tap(
@@ -222,7 +225,7 @@ void main() {
   });
 
   testWidgets('"Not now" lets it go for good', (tester) async {
-    await open(tester, 3);
+    await open(tester, 5);
     await tester.tap(find.byKey(const ValueKey('parts-offer-not-now')));
     await _settle(tester);
     expect(_offer, findsNothing);
@@ -231,21 +234,21 @@ void main() {
     ]);
     // The next launch, and a day finished later: not again.
     await tester.pumpWidget(const SizedBox());
-    await open(tester, 4, {'knowit.partsOffer': 'done'});
+    await open(tester, 6, {'knowit.partsOffer': 'done'});
     expect(_offer, findsNothing);
   });
 
   testWidgets('left unanswered, it stays that evening, and is not put on '
       'another', (tester) async {
-    await open(tester, 3);
+    await open(tester, 5);
     expect(_offer, findsOneWidget);
     // The same evening, the app opened again.
     await tester.pumpWidget(const SizedBox());
-    await open(tester, 3, {'knowit.partsOffer': _key(0)});
+    await open(tester, 5, {'knowit.partsOffer': _key(0)});
     expect(_offer, findsOneWidget);
     // The next finished day: it had its evening.
     await tester.pumpWidget(const SizedBox());
-    await open(tester, 4, {'knowit.partsOffer': _key(-1)});
+    await open(tester, 6, {'knowit.partsOffer': _key(-1)});
     expect(_offer, findsNothing);
     expect(said.of('parts offer shown'), hasLength(1));
   });
@@ -253,7 +256,7 @@ void main() {
   testWidgets('a reader who has chosen parts already is not offered them', (
     tester,
   ) async {
-    await open(tester, 5, {
+    await open(tester, 7, {
       'knowit.genresOff': ['history.ancient_rome'],
     });
     expect(_offer, findsNothing);
@@ -269,7 +272,7 @@ void main() {
     // A reader who never answered: the question about usage data is the
     // shelf's, and Which parts waits.
     await Analytics.startForTest(said);
-    await open(tester, 4);
+    await open(tester, 6);
     expect(find.byKey(const ValueKey('consent-card')), findsOneWidget);
     expect(_offer, findsNothing);
     await tester.tap(find.byKey(const ValueKey('consent-no')));
@@ -282,6 +285,27 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(const AstutoApp());
     await _wait(tester);
+    expect(_offer, findsOneWidget);
+  });
+
+  testWidgets('waits for What you want to learn, and stays off the evening '
+      'that is asked on', (tester) async {
+    _noWidgets(tester);
+    // Never asked, nothing picked: that question comes first.
+    final Map<String, Object> never = {..._finished(6)}
+      ..remove('knowit.skillsAskedOn');
+    SharedPreferences.setMockInitialValues(never);
+    await tester.pumpWidget(const AstutoApp());
+    await _wait(tester);
+    expect(_appOf(tester).skillsAskDue, isTrue);
+    expect(_offer, findsNothing);
+    // Asked this evening: another evening for Which parts.
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, 6, {'knowit.skillsAskedOn': _key(0)});
+    expect(_offer, findsNothing);
+    // And the next.
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, 7, {'knowit.skillsAskedOn': _key(-1)});
     expect(_offer, findsOneWidget);
   });
 
@@ -300,7 +324,7 @@ void main() {
         }),
       ),
     );
-    await open(tester, 3);
+    await open(tester, 6);
     expect(_offer, findsNothing);
 
     Remote.adopt(
@@ -309,7 +333,7 @@ void main() {
           'schema': 1,
           'hash': 'parts-later',
           'app': {
-            'tunables': {'parts.offerDay': 5},
+            'tunables': {'parts.offerDay': 7},
           },
           'strings': <String, Object?>{},
           'explore': null,
@@ -318,10 +342,10 @@ void main() {
       ),
     );
     await tester.pumpWidget(const SizedBox());
-    await open(tester, 4);
+    await open(tester, 6);
     expect(_offer, findsNothing);
     await tester.pumpWidget(const SizedBox());
-    await open(tester, 5);
+    await open(tester, 7);
     expect(_offer, findsOneWidget);
   });
 }

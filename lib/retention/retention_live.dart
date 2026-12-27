@@ -20,8 +20,6 @@ import '../remote/knobs.dart';
 import '../remote/remote.dart';
 import '../screens/paywall_screen.dart' show trialOfferDue;
 import '../state/app_state.dart';
-import '../state/first_offers.dart' show firstOfferDue;
-import '../state/gift.dart' show lateGiftDue;
 import '../widgets/colour_panel.dart';
 import '../widgets/consent_card.dart' show ConsentCard;
 import '../widgets/first_day.dart' show isFirstDayDone;
@@ -720,13 +718,19 @@ class WeekCells extends StatelessWidget {
                       color: p.ink,
                       size: 18,
                     ),
+                    // One line in every language: a long word for today
+                    // gives a little on a small phone, and never breaks.
                     WeekDay.today => Center(
-                      child: Text(
-                        l.weekGoalToday,
-                        style: AppText.body(
-                          size: 12,
-                          weight: FontWeight.w700,
-                          color: p.ink,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          l.weekGoalToday,
+                          maxLines: 1,
+                          style: AppText.body(
+                            size: 12,
+                            weight: FontWeight.w700,
+                            color: p.ink,
+                          ),
                         ),
                       ),
                     ),
@@ -1244,19 +1248,19 @@ abstract final class RetentionEvening {
 
   /// Whether another of the evening's moments has this evening: the
   /// first finished day (its celebration and the reminder's question),
-  /// the reminder sheet, the usage-data card, the parts offer, the first
-  /// week's or month's page, the gift or the trial offer, the points or
-  /// the streak told, the place asked, or anything already over Today.
+  /// the reminder sheet, the usage-data card, the parts offer, what the
+  /// reader wants to learn, the store's rating, the first week's or month's
+  /// page, the gift or the trial offer, the points or the streak told, the
+  /// place asked, or anything already over Today.
   /// The retention screens then stay due for a later open.
   static bool yields(BuildContext context, AppState app) {
     if (app.completedDates.length <= 1 || isFirstDayDone(app)) return true;
     if (!(ModalRoute.of(context)?.isCurrent ?? true)) return true;
     if (app.shouldAskForPush || ConsentCard.due(app)) return true;
+    if (ConsentCard.eveningTaken(app)) return true;
+    if (ConsentCard.skillsEvening(app)) return true;
     if (app.partsOfferDue || app.shouldAskForPlace) return true;
-    if (app.streakMomentDue) return true;
-    if (app.trialOfferedToday || app.firstOfferRoseToday) return true;
-    if (lateGiftDue(app) || trialOfferDue(app)) return true;
-    return firstOfferDue(app) != null;
+    return app.streakMomentDue || trialOfferDue(app);
   }
 
   static Future<void> _run(BuildContext context, AppState app) async {

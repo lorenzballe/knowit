@@ -53,7 +53,7 @@ void main() {
     for (final Course c in kCourses) {
       expect(c.end, isNotNull, reason: c.id);
       for (final (int at, Lesson l) in c.lessons.indexed) {
-        expect(l.art, startsWith('<svg '), reason: l.id);
+        expect(l.art, startsWith('courses/${l.id}-'), reason: l.id);
         // What makes it wanted, at the foot of the lesson before.
         if (at > 0) expect(l.hook, isNotNull, reason: l.id);
         // The last asks about the four before it, and only asks.

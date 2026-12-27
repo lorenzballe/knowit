@@ -84,14 +84,14 @@ CAPTIONS = {
         "journey": ("Guarda quanto migliori.", "Il punteggio e le tue abilità, settimana per settimana, con Astute+."),
     },
     "de": {
-        "today": ("Fünf Karten am Tag. Ein bisschen klüger.", "Echte Fragen aus den Themen, die du wählst."),
+        "today": ("Fünf Karten am Tag. Ein bisschen klüger.", "Echte Fragen aus den Fächern, die du wählst."),
         "drawn": ("Karten zum Spielen, nicht nur zum Lesen.", "Tippen, ziehen und die Antwort entstehen sehen."),
         "sure": ("Wie sicher bist du?", "Sag es, bevor du die Antwort siehst."),
         "answer": ("Dann erfährst du, warum.", "Die Antwort, die Falle und die Quelle."),
         "courses": ("Kurze Kurse. Je fünf Lektionen.", "Zum Lesen oder Hören, immer nur ein paar Minuten."),
         "explore": ("Die Herausforderung des Tages, für alle gleich.", "Fünf Fragen, bis zu 500 Punkte."),
         "books": ("Große Bücher in fünf Karten.", "Die Ideen von Bestsellern, in wenigen Minuten."),
-        "journey": ("Sieh, wie du schärfer wirst.", "Dein Score und deine Fähigkeiten, Woche für Woche, mit Astute+."),
+        "journey": ("Sieh, wie du schärfer wirst.", "Deine Punktzahl und deine Fähigkeiten, Woche für Woche, mit Astute+."),
     },
     "es": {
         "today": ("Cinco cartas al día. Un poco más listo.", "Preguntas de verdad, de los temas que eliges."),
@@ -99,7 +99,7 @@ CAPTIONS = {
         "sure": ("¿Cómo de seguro estás?", "Dilo antes de ver la respuesta."),
         "answer": ("Y luego, el porqué.", "La respuesta, la trampa y la fuente."),
         "courses": ("Cursos cortos. Cinco lecciones cada uno.", "Para leer o escuchar, en pocos minutos."),
-        "explore": ("El desafío de hoy, igual para todos.", "Cinco preguntas, hasta 500 puntos."),
+        "explore": ("El reto de hoy, igual para todos.", "Cinco preguntas, hasta 500 puntos."),
         "books": ("Grandes libros en cinco cartas.", "Las ideas de los bestsellers, en pocos minutos."),
         "journey": ("Mira cómo te vuelves más agudo.", "Tu puntuación y tus habilidades, semana a semana, con Astute+."),
     },
@@ -180,10 +180,11 @@ def lines_for(text: str, font: ImageFont.FreeTypeFont, width: int, most: int) ->
             if max(widths) > width:
                 continue
             score = max(widths) - min(widths) * 0.5
-            # A break after a full stop or comma reads best.
-            score -= sum(60 for c in cand[:-1] if c.endswith((".", ",", "?")))
+            # A break after a full stop or comma reads best. Both weights are
+            # in letters' heights, so a big picture breaks as a small one.
+            score -= sum(font.size * 4 for c in cand[:-1] if c.endswith((".", ",", "?")))
             # A line of one short word is a widow.
-            score += sum(400 for c in cand if len(c.split()) == 1 and len(c) < 6)
+            score += sum(font.size * 6 for c in cand if len(c.split()) == 1 and len(c) < 8)
             if best_score is None or score < best_score:
                 best, best_score = cand, score
         if best:

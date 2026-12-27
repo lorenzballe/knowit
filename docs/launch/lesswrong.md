@@ -39,7 +39,7 @@ Three parts of the design I'm unsure about:
 - The score on the front page is an Elo-style rating of right and wrong answers against how hard each card is. Confidence does not enter it, and calibration is shown separately. A proper scoring rule, log or Brier, would reward honest confidence directly, at the cost of being harder to explain to people who have never heard of one.
 - An AI model writes the cards from named sources; most of the drawn ones start from science explainer videos, usually with a link to the minute where the point is made. A second model reviews most cards and sends what it cannot confirm to a person. Readers can flag a card, and a flagged card stops being dealt until someone has checked it. For a tool about knowing how far to trust yourself, that is a lot of trust placed in a pipeline, and I would like to hear how you would audit it.
 
-It is free on Android and iPhone, and in the browser without an account at https://astutetheapp.com/app/. There is a paid tier (€29.99 a year, with 14 days free); the calibration in the profile is free.
+It is free on Android and iPhone, and in the browser without an account at https://astutetheapp.com/app/. There is a paid tier (€44.99 a year, with 14 days free); the calibration in the profile is free.
 
 If you try it, the most useful thing you could tell me is where a card was wrong, or where its source does not say what the card says.
 

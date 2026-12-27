@@ -36,16 +36,29 @@ import 'ui.dart' show BackCircle, SkipCorner;
 
 /// Opens What to learn's page over [context]'s, and says once, as it
 /// closes, what changed, as What to learn's screen says on its way out.
+/// With [asked], the app is asking: the page comes up from the foot of the
+/// screen, with Skip ([SkillsSheet.asked]).
 Future<void> showSkillsSheet(
   BuildContext context,
   AppState app, {
   String from = 'profile',
+  bool asked = false,
 }) {
   HapticFeedback.selectionClick();
   Analytics.capture('skills opened', {'from': from});
   final List<String> before = List.of(app.skills);
-  return Navigator.of(context)
-      .push(MaterialPageRoute<void>(builder: (_) => SkillsSheet(app: app)))
+  return Navigator.of(context, rootNavigator: asked)
+      .push(
+        MaterialPageRoute<void>(
+          fullscreenDialog: asked,
+          builder: (page) => asked
+              ? SkillsSheet.asked(
+                  app: app,
+                  onDone: () => Navigator.of(page).maybePop(),
+                )
+              : SkillsSheet(app: app),
+        ),
+      )
       .whenComplete(() {
         final List<String> now = app.skills;
         if (now.join(',') == before.join(',')) return;
@@ -64,9 +77,22 @@ Future<void> showSkillsSheet(
 class SkillsSheet extends StatelessWidget {
   const SkillsSheet({super.key, required this.app})
     : onDone = null,
+      asked = false,
       last = true,
       page = 0,
       onBack = null;
+
+  /// Asked by the app at the end of a day (AppState.skillsAskDue): the first
+  /// run's page in the app's own colours, no question before it or after,
+  /// and a line on what a pick does and where to change it.
+  const SkillsSheet.asked({
+    super.key,
+    required this.app,
+    required VoidCallback this.onDone,
+  }) : asked = true,
+       last = true,
+       page = 0,
+       onBack = null;
 
   /// The first run's last question: the same list on the first run's black,
   /// Skip in the corner while nothing is picked.
@@ -77,12 +103,16 @@ class SkillsSheet extends StatelessWidget {
     this.last = true,
     this.page = 5,
     this.onBack,
-  });
+  }) : asked = false;
 
   final AppState app;
 
-  /// The first run going on; null on the profile, where Done goes back.
+  /// The first run going on, or the evening's question put away; null on the
+  /// profile, where Done goes back.
   final VoidCallback? onDone;
+
+  /// Whether the app asks it at the end of a day.
+  final bool asked;
 
   /// Whether the day comes next, and the button says so.
   final bool last;
@@ -105,7 +135,7 @@ class SkillsSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => onDone == null
+  Widget build(BuildContext context) => onDone == null || asked
       ? _page(context)
       : Theme(
           data: buildAstutoTheme(Brightness.dark),
@@ -147,13 +177,17 @@ class SkillsSheet extends StatelessWidget {
     final p = context.p;
     final double foot = MediaQuery.paddingOf(context).bottom;
     final VoidCallback? on = onDone;
+    // Whether a line under the title says what a pick does.
+    final bool lined = on == null || asked || kFirstRunLines.value == 1;
     return Scaffold(
       key: const ValueKey('profile-skills-sheet'),
       backgroundColor: p.surface,
       body: Stack(
         children: [
           // The questions' lights, taking the colours picked.
-          if (on != null && FirstRunLights.kEverywhere.on(app.remoteHere))
+          if (on != null &&
+              !asked &&
+              FirstRunLights.kEverywhere.on(app.remoteHere))
             Positioned.fill(
               child: ListenableBuilder(
                 listenable: app,
@@ -203,10 +237,14 @@ class SkillsSheet extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (on == null || kFirstRunLines.value == 1) ...[
+                  if (lined) ...[
                     const SizedBox(height: 10),
                     Text(
-                      on == null ? l.trainingEmpty : l.skillsPickLine,
+                      on == null
+                          ? l.trainingEmpty
+                          : asked
+                          ? l.skillsAskLine
+                          : l.skillsPickLine,
                       style: AppText.body(
                         size: 15,
                         height: 1.4,
@@ -214,9 +252,7 @@ class SkillsSheet extends StatelessWidget {
                       ),
                     ),
                   ],
-                  SizedBox(
-                    height: on == null || kFirstRunLines.value == 1 ? 24 : 20,
-                  ),
+                  SizedBox(height: lined ? 24 : 20),
                   ListenableBuilder(
                     listenable: app,
                     builder: (context, _) => SkillRows(
@@ -236,13 +272,21 @@ class SkillsSheet extends StatelessWidget {
               right: _side(context),
               child: ListenableBuilder(
                 listenable: app,
-                builder: (context, _) => FirstRunHeader(
-                  page: page,
-                  count: page + 1,
-                  onBack: onBack,
-                  skipKey: const ValueKey('skills-skip'),
-                  onSkip: app.skills.isEmpty ? on : null,
-                ),
+                builder: (context, _) => asked
+                    ? app.skills.isEmpty
+                          ? SkipCorner(
+                              key: const ValueKey('skills-skip'),
+                              onTap: on,
+                              inset: _side(context),
+                            )
+                          : const SizedBox.shrink()
+                    : FirstRunHeader(
+                        page: page,
+                        count: page + 1,
+                        onBack: onBack,
+                        skipKey: const ValueKey('skills-skip'),
+                        onSkip: app.skills.isEmpty ? on : null,
+                      ),
               ),
             ),
           Positioned(
@@ -277,7 +321,7 @@ class SkillsSheet extends StatelessWidget {
               listenable: app,
               builder: (context, _) {
                 final int n = app.skills.length;
-                if (on != null) {
+                if (on != null && !asked) {
                   return FirstRunButton(
                     key: const ValueKey('profile-skills-done'),
                     label: last ? l.startReading : l.pathContinue,
@@ -289,7 +333,7 @@ class SkillsSheet extends StatelessWidget {
                   label: l.skillsDone,
                   // How many are picked, quietly, beside the word.
                   leading: n == 0 ? null : _Count(n),
-                  onTap: () => Navigator.of(context).maybePop(),
+                  onTap: on ?? () => Navigator.of(context).maybePop(),
                 );
               },
             ),

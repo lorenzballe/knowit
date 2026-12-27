@@ -11,6 +11,7 @@ import '../state/app_state.dart';
 import '../state/sixth_line.dart';
 import '../theme.dart';
 import 'magic_card.dart';
+import 'sixth_invite.dart';
 import 'subject_icon.dart';
 
 /// The card after the fifth, on the free plan: the rim, Astute+'s name,
@@ -21,30 +22,37 @@ import 'subject_icon.dart';
 /// says is chosen in lib/state/sixth_line.dart; this only says it, the
 /// same on the deck after the fifth and on the shelf, and keeps what it
 /// said for the day.
+///
+/// It offers three evenings in seven, not every one: on the others it
+/// invites the reader to something of theirs to open
+/// (lib/widgets/sixth_invite.dart).
 class SixthCard extends StatelessWidget {
-  const SixthCard({super.key, required this.app, required this.onAction});
+  const SixthCard({
+    super.key,
+    required this.app,
+    required this.onAction,
+    this.onExplore,
+  });
 
   final AppState app;
 
   /// The door: the paywall.
   final VoidCallback onAction;
 
+  /// To Explore, at its top.
+  final VoidCallback? onExplore;
+
   @override
   Widget build(BuildContext context) {
     // On Astute+ nothing is sold: the same card says the day goes on, and
     // opens Explore.
     if (app.isPlus) {
-      final l = context.l10n;
-      return MagicCard(
-        key: const ValueKey('sixth-more'),
-        eyebrow: l.plusNameCaps,
-        rim: MagicCard.kRim.on(app.remoteHere),
-        headline: l.sixthMore,
-        line: l.sixthMoreLine,
-        picture: DayFive(random: 0, own: _colours(app)),
-        action: l.exploreTodaysBest,
-        onAction: onAction,
-      );
+      return sixthMoreCard(context, app, onExplore: onExplore ?? () {});
+    }
+    // Counted after the frame, as what it says is kept below.
+    WidgetsBinding.instance.addPostFrameCallback((_) => app.noteSixthEvening());
+    if (!sixthOffersTonight(app)) {
+      return SixthInviteCard(app: app, onExplore: onExplore ?? () {});
     }
     // On the reader's first day the card only makes its offer: what the
     // day lacked ("three will come at random") is no word to follow the
@@ -118,8 +126,8 @@ MagicCard sixthCardOf(
     headline: headline,
     line: line,
     picture: switch (said.kind) {
-      SixthKind.tomorrow || SixthKind.today => DayFive(
-        random: said.n, own: own),
+      SixthKind.tomorrow ||
+      SixthKind.today => DayFive(random: said.n, own: own),
       _ => own.isEmpty ? null : DayFive(random: 0, own: own),
     },
     action: action,
