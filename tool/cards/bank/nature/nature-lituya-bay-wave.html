@@ -127,7 +127,7 @@
     E.gPill = mk('rect', {style: 'display:none'}, E.lab);
     E.gTag = mk('text', {class: 'lbl halo', 'font-size': fs, 'font-weight': 700, 'text-anchor': 'end', style: `fill:${K}`}, E.lab);
     E.hLab = mk('text', {class: 'hand halo', 'font-size': fs * 1.15, style: `fill:${K}`}, E.lab);
-    E.rText = mk('text', {class: 'halo', fill: PINK, 'font-size': big, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'var(--display)'}, E.lab);
+    E.rText = mk('text', {class: 'halo', style: `fill:color-mix(in srgb,${PINK} 78%,var(--k))`, 'font-size': big, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'var(--display)'}, E.lab);
     E.hint = mk('g', {class: 'hintg'}, E.lab);
     E.hintP = mk('path', {fill: 'none', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: `stroke:${K}`}, E.hint);
     E.hintT = mk('text', {class: 'hand halo', 'font-size': fs * 1.15, 'text-anchor': 'start', style: `fill:${K}`}, E.hint);
@@ -255,7 +255,7 @@
   svg.addEventListener('pointermove', e => { if (dragging && !done) goTo(fracFrom(e)); });
   const end = () => {
     if (!dragging) return; dragging = false;
-    if (!armed && !done) { armed = true; sure.on(); say.innerHTML = 'The higher you bet, the smaller the house. <b>Now say how sure you are.</b>'; }
+    if (!armed && !done) { armed = true; sure.on(); if (sure.asks) say.innerHTML = 'The higher you bet, the smaller the house. <b>Now say how sure you are.</b>'; }
   };
   svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
 

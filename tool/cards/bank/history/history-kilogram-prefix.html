@@ -123,7 +123,7 @@
   function draw() {
     svg.innerHTML = ''; word = {pre: [], root: [], pill: null, text: null};
     const {W, H} = Kit.fitSvg(svg);
-    const ch = card.getBoundingClientRect().height, fs = Math.max(11.5, ch * .015);
+    const ch = card.getBoundingClientRect().height, fs = Math.max(12, ch * .015);
     // the timeline
     const tlH = fs * 1.9, mono = {'font-family': 'JetBrains Mono', 'font-weight': 700, 'font-size': fs};
     // the word: as big as the longest name allows
@@ -208,7 +208,7 @@
     instant = !animate;
     // year
     const y = P.years[s.year]; T(P.yPill, {attr: {x: y.x - fs * .5, width: y.w + fs}}, .45);
-    P.years.forEach((o, k) => { o.t.setAttribute('fill', k === s.year ? GROUND : INK); o.t.setAttribute('opacity', k === s.year ? 1 : .55); });
+    P.years.forEach((o, k) => { o.t.setAttribute('fill', k === s.year ? GROUND : INK); o.t.setAttribute('opacity', k === s.year ? 1 : .76); });
     // word
     setWord(s.pre, s.root, animate);
     word.pre.forEach(o => o.el.setAttribute('fill', GROUND));

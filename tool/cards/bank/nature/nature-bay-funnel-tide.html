@@ -65,7 +65,7 @@ function draw(){
   // the Mont
   const mx = x1 - n*.2, mh = n*1.6;
   mk('path', {d:`M${mx-n*.9},${cy+n*.5} L${mx-n*.2},${cy-mh*.6} L${mx},${cy-mh} L${mx+n*.2},${cy-mh*.6} L${mx+n*.6},${cy+n*.5} Z`, fill:'var(--k)'}, svg);
-  const lm = mk('text', {x:x1, y:cy-n-fs*1.1, 'text-anchor':'end', 'font-size':fs, fill:'var(--k)'}, svg); lm.textContent = 'Mont';
+  const lm = mk('text', {x:x1+2, y:cy+n+fs*1.45, 'text-anchor':'start', 'font-size':fs, fill:'var(--k)'}, svg); lm.textContent = 'Mont';
   const ls = mk('text', {x:x0+fs*.6, y:cy+fs*.35, 'font-size':fs, fill:'var(--k)'}, svg); ls.textContent = 'open sea →';
   // gauge
   const gx = x1 + 8 + gW*.42, bw = gW*.22, gy0 = H*.97, gy1 = fs*3.1;

@@ -124,7 +124,7 @@ function station(root, W, h, fs) {
   const ts = rows.map(([t, f, w, z]) => { const e = mk('text', {x: W - 2, y: 0, 'text-anchor': 'end', fill: INK, 'font-family': f, 'font-weight': w, 'font-size': z}, sc); e.textContent = t; return e; });
   const hs = ts.map(t => box(t).height), tot = hs.reduce((a, b) => a + b, 0);
   let y = G.pad + Math.max(2, (h - tot) * .42);
-  ts.forEach((t, i) => { y += hs[i]; t.setAttribute('y', (y - hs[i] * .24).toFixed(1)); });
+  ts.forEach((t, i) => { y += hs[i] + (i ? 3 : 0); t.setAttribute('y', (y - hs[i] * .24).toFixed(1)); });
   const left = Math.min(...ts.map(t => box(t).x)), wavesEnd = mx + s * .085 * 3 * .75 + 6;
   if (left < wavesEnd) ts.forEach(t => t.remove());
 }

@@ -11,23 +11,25 @@
 #stats{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:3cqw}
 .col{display:flex;flex-direction:column;gap:.6cqh;min-width:0}
 .col.r{align-items:flex-end;text-align:right}
-.lab{font:700 max(1.5cqh,12px)/1.2 var(--body);letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:1.4cqw}
+.lab{font:700 max(1.5cqh,12px)/1.2 var(--body);letter-spacing:.06em;color:var(--k);display:flex;align-items:center;gap:1.4cqw}
 .sw{display:inline-block;width:max(1.6cqh,11px);height:max(1.6cqh,11px);border-radius:.4cqh;background:var(--k)}
 .sw.d{background:color-mix(in srgb,var(--k) 40%,var(--c))}
 .num{font:800 max(3.4cqh,20px)/1 var(--mono);color:var(--k)}
 #mid{display:flex;flex-direction:column;align-items:center;gap:.5cqh;text-align:center}
 #rv{font:800 max(5cqh,28px)/1 var(--display);color:var(--k)}
-#rs{font:600 max(1.5cqh,12px)/1.2 var(--mono);color:var(--muted)}
+#rs{font:600 max(1.5cqh,12px)/1.2 var(--mono);color:var(--k)}
 #hist{display:flex;gap:2.4cqw;justify-content:center;flex-wrap:wrap;font:700 max(1.6cqh,12px)/1.3 var(--mono);color:var(--k);min-height:max(2.2cqh,16px)}
-#hist span{opacity:.5}
-#hist span.last{opacity:1;text-decoration:underline;text-underline-offset:.4cqh}
-#hist .ph{opacity:.6;font-family:var(--body);font-weight:600;color:var(--muted)}
+#hist span{font-weight:500}
+#hist span.last{font-weight:800;text-decoration:underline;text-underline-offset:.4cqh}
+#hist .ph{font-family:var(--body);font-weight:600;color:var(--k)}
 #go{font:800 max(2.2cqh,15px)/1 var(--body);background:var(--k);color:var(--c);border:0;border-radius:1.8cqh;padding:1.8cqh 4cqw;width:100%;cursor:pointer}
 #go:active{transform:scale(.98)}
 #why{display:flex;flex-direction:column;gap:1cqh;flex-shrink:0}
 #why .body{font-size:max(1.8cqh,13px);overflow-wrap:break-word}
 .foot{padding-right:112px}
 .q,.say,.keep{overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="maths" data-kind="Try it · split the tiles">
   <div class="in">
@@ -133,6 +135,7 @@ function afterSplit() {
 }
 function finish() {
   Kit.$('rs').textContent += ' = φ';
+  Kit.$('card').classList.add('told');
   Kit.hide('go'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   Kit.haptic('success');
   requestAnimationFrame(() => Kit.onShow.card());

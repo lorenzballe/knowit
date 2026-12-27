@@ -31,7 +31,7 @@
 <script>
 (() => {
   const cv = Kit.$('cv');
-  const CARD = '#2B5CFF', INK = '#ffffff', DARK = '#111113', HOT = '#ffd84a', RED = '#ff3416';
+  const CARD = '#2B5CFF', INK = '#ffffff', DARK = '#111113', HOT = '#ffd84a', HOTT = '#ffeeb0', RED = '#ff3416';
   const WHY_CORE = 'Aerogel is mostly air, so the grain goes <b>in</b>. It snaps the network strand by strand, losing speed until it stops, whole. ';
   const WHY_A = WHY_CORE + 'A solid would stop it at once and vaporize it: <b>tap the metal.</b>';
   const WHY_B = WHY_CORE + 'A solid stops it at once, and it vaporizes.';
@@ -78,11 +78,12 @@
     let hi = Math.min(gb - G.tagH - fs * .5, gb - G.Rmax - 2);
     const desired = Math.min(100 * (bx - m - fs * .9) / w100, span * .42);
     const fitNum = (G.numY - (lo + fs * .9)) / .74;
-    G.num = Math.max(Math.min(desired, fitNum), Math.min(desired, fs * 3.6));
+    const tight = fitNum < Math.min(desired, fs * 3.6);         // a short lane: a smaller number, so the flight passes over it
+    G.num = Math.max(Math.min(desired, fitNum), Math.min(desired, fs * 2.1));
     G.numW = w100 * G.num / 100;
     G.numTop = G.numY - G.num * .74;
     const hiN = G.numTop - fs * .9;
-    if (hiN >= lo) hi = Math.min(hi, hiN);
+    if (hiN >= lo) hi = Math.min(hi, hiN); else if (tight) hi = Math.min(hi, Math.max(lo, G.numTop + fs * .8));
     if (lo > hi) lo = hi = clamp((lo + hi) / 2, gt + 2, gb - 2);
     G.gLo = lo; G.gHi = hi;
 
@@ -179,7 +180,7 @@
     for (let i = 0; i < 9; i++) spl.push({a: (Kit.rnd() - .5) * 2.4, l: fs * (.5 + Kit.rnd() * 1.1)});
     craters.push({x: G.bx, y: p.y, h: 1, spl});
     labels = laneLabels(p.y, [
-      {t: 'VAPORIZED', alt: 'VAPOUR', c: HOT},
+      {t: 'VAPORIZED', alt: 'VAPOUR', c: HOTT},
       {t: 'STOPPED AT ONCE', alt: 'STOPPED DEAD', c: INK}
     ], true);
     metalDone = true;
@@ -241,7 +242,7 @@
     const g = {x: p.x, y: p.y, h: 1, r: p.r};
     grains.push(g);
     labels = laneLabels(p.y, [
-      {t: 'STOPPED · INTACT', alt: 'CAUGHT WHOLE', c: HOT},
+      {t: 'STOPPED · INTACT', alt: 'CAUGHT WHOLE', c: HOTT},
       {t: 'BROKEN STRANDS', alt: 'NET BROKEN', c: INK}
     ], false);
     if (Kit.calm) {
@@ -348,7 +349,7 @@
     const cf = `700 ${fs}px ${MONO}`;
     c.font = cf;
     const capT = c.measureText('00 GRAIN · KM/S').width <= G.bx - nx - 4 ? ' GRAIN · KM/S' : ' KM/S';
-    txt('00', nx, G.capY, cf, HOT); txt(capT, nx + c.measureText('00').width, G.capY, cf, INK);
+    txt('00', nx, G.capY, cf, HOTT); txt(capT, nx + c.measureText('00').width, G.capY, cf, INK);
 
     // The targets shake together when the metal is hit.
     c.save();
@@ -472,7 +473,7 @@
     c.restore();
 
     // The aim: a dashed line that cuts cleanly through the readout.
-    if (!busy && aimY != null && b > .6) {
+    if (!busy && aimY != null && b > .6 && (hover || !labels.length)) {   // after a shot it waits for the next touch
       const pulse = Kit.calm ? 0 : (Math.sin(now * 4) + 1) / 2;
       c.save();
       c.strokeStyle = CARD; c.lineWidth = 6; c.lineCap = 'butt';

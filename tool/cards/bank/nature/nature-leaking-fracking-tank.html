@@ -99,7 +99,8 @@ function draw(){
   R.glassT = T(W * .96, H * .06, 'Tap water: clean', 'end', '#10100c', 'transparent');
   T(tx1 + W * .04, (tb + sandY) / 2 + 2, 'Soil');
   T(W * .04, (sandY + aqY) / 2, 'Sand & rock', 'start', '#3a2a12', 'rgba(255,255,255,.55)');
-  T(W * .04, (aqY + rockY) / 2, 'Aquifer: drinking water');
+  const aq = T(W * .04, (aqY + rockY) / 2, 'Aquifer: drinking water', 'start', '#fff', '#123f6e'); // read over the stain too
+  aq.setAttribute('stroke-width', 5); aq.setAttribute('stroke-linejoin', 'round');
   T(W * .04, (rockY + H) / 2, 'Bedrock');
   T(wellX + W * .03, (sandY + aqY) / 2, 'Well', 'start', '#3a2a12', 'rgba(255,255,255,.55)');
   R.tb = tb; R.H = H;

@@ -6,14 +6,16 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "After the early-2000s gadget boom, what did a kilo of coltan cost?",
-  "answer": "When electronic devices boomed in the early 2000s, the price of coltan, which is essential for smartphones and other electronics, shot up twelvefold. A kilo cost €15 before the boom and €180 after it.",
-  "move": "The gadget boom made coltan 12× pricier: €15 to €180 per kilo.",
+  "question": "From $34 a pound in 1999, how high did the gadget boom push coltan?",
+  "answer": "To $220 by the end of 2000, for each pound of the tantalum oxide in the ore. Afraid of running out, makers of electronic parts ordered two and three times what they needed. The shortage never came, and a year later the price was $37, almost back where it had started.",
+  "move": "Fear of a shortage makes buyers order double, and that looks like a shortage.",
   "keywords": [
     "coltan",
+    "tantalum",
     "smartphones",
     "electronics",
-    "congo"
+    "congo",
+    "price bubble"
   ],
   "era": "recent",
   "region": "world",
@@ -28,11 +30,14 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A coltan mine in red ground, a miner digging in a tunnel under it; on the surface a kilo of coltan, its price of €15 as a small pile of euro notes, and a big smartphone. The reader drags the pile up to guess the early-2000s price of a kilo, then sees the real pile: twelve bundles of €15, €180.",
+    "label": "A coltan mine in red ground, a miner digging in a tunnel under it; on the surface a lump of the ore, its 1999 price of $34 a pound as a small pile of dollar notes, and a big phone. The reader drags the pile up to guess the price at the height of the boom, then sees the real one: $220 at the end of 2000, and $37 a year later.",
     "graded": false
   },
-  "source": "Geopop, “Il coltan è essenziale per gli smartphone, ma a quale prezzo? Lo sfruttamento delle miniere in Congo” (YouTube, 2023)",
-  "reference": "https://www.youtube.com/watch?v=I-MMteT9YTM&t=359s",
+  "source": "US Geological Survey, Metal Prices, 2013",
+  "source_kind": "statistics",
+  "reference": "https://pubs.usgs.gov/sir/2012/5188/",
+  "quote": "In 2000, price increased by a factor of 5 to $220 per pound of contained tantalum pentoxide, and then returned to historical values. The price surge was attributed to over ordering",
   "written": "2026-11-03",
+  "checked": "2026-12-27",
   "pick": 1
 }

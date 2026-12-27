@@ -18,6 +18,8 @@ Wow: at 48 h the chalky, bumpy shell morphs (MorphSVG) into a smooth membrane. T
 .ping{animation:ping 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ping{from{transform:scale(.7);opacity:.8}to{transform:scale(2.1);opacity:0}}
 .kit-calm .ping{animation:none}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.answered .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Drag through time · zoom in">
   <div class="in">
@@ -133,7 +135,8 @@ Wow: at 48 h the chalky, bumpy shell morphs (MorphSVG) into a smooth membrane. T
     if (!Kit.calm) { const ph = {p: 0}; E.tw.push(gsap.to(ph, {p: Math.PI * 2, duration: 2.2, ease: 'none', repeat: -1, onUpdate: () => drawWave(ph.p)})); }
     E.bub = Kit.mk('g', {}, inG);
     if (Kit.calm && S.t < HOURS) for (let i = 0; i < 4; i++) { const a = -Math.PI * (.2 + .6 * (i + .5) / 4), d = .25 + .5 * hash(i + 60); Kit.mk('circle', {cx: ecx + rx * Math.cos(a) * 1.08, cy: ecy + ry * Math.sin(a) - d * (ecy - ry - ly), r: fs * .25, 'stroke-width': 1.5, style: st(null, INK)}, E.bub); }
-    txt(svg, gcx, ly + fs * 1.45, 'Vinegar', {'text-anchor': 'middle'});
+    // its name, while there is water over the egg to write it on
+    if (ecy - ry - ly > fs * 1.7) txt(svg, gcx, ly + fs * 1.45, 'Vinegar', {'text-anchor': 'middle', style: `fill:var(--k);font-family:var(--body);paint-order:stroke;stroke:${LIQ};stroke-width:4px;stroke-linejoin:round`});
 
     // ---------- the egg ----------
     E.egg = Kit.mk('g', {}, svg);
@@ -187,14 +190,14 @@ Wow: at 48 h the chalky, bumpy shell morphs (MorphSVG) into a smooth membrane. T
     Kit.mk('circle', {cx: lcx, cy: lcy, r: lr, 'stroke-width': fs * .14, style: st(null, INK)}, Lg);
     const botY = lcy + lr + fs * 1.3, roomBot = botY <= (nLog ? sBot + fs * .4 : gTop - fs * .3);
     E.legend = roomBot ? '• acid  ▲ shell' : '• acid ▲ shell ○ CO₂';
-    E.lensTop = fitText(txt(Lg, lcx, Math.max(fs * 2.9, lcy - lr - fs * .75), done ? 'membrane only' : E.legend, {'text-anchor': 'middle'}));
+    E.lensTop = fitText(txt(Lg, lcx, Math.max(fs * 1.2, lcy - lr - fs * .75), done ? 'membrane only' : E.legend, {'text-anchor': 'middle'}));
     // on tight stages the lens title sits on top of the inner "membrane" tag: keep only the title then
     {
       const probe = E.lensTop.textContent;
       let clash = false;
       for (const t of [E.legend, 'membrane only']) { E.lensTop.textContent = t; if (hits(E.lensTop, E.skin)) clash = true; }
       E.lensTop.textContent = probe;
-      if (clash) { E.skin.remove(); E.skin = null; }
+      if (clash || E.skin.getComputedTextLength() > lr * 1.75) { E.skin.remove(); E.skin = null; }   // nor cut by the lens
     }
     if (roomBot) fitText(txt(Lg, lcx, botY, '○ CO₂ gas', {'text-anchor': 'middle'}));
 
@@ -268,7 +271,7 @@ Wow: at 48 h the chalky, bumpy shell morphs (MorphSVG) into a smooth membrane. T
     E.logEls.forEach((el, i) => {
       let y, op;
       if (i >= n) { y = logBot + lh * 1.2; op = 0; }
-      else { const k = n - 1 - i; y = logBot - k * lh; op = k >= nLog ? 0 : [1, .55, .3][k]; }
+      else { const k = n - 1 - i; y = logBot - k * lh; op = k >= nLog ? 0 : [1, .74, .5][k]; }
       el.setAttribute('font-weight', i === n - 1 ? 600 : 400);
       el.textContent = note(i);
       if (anim && !Kit.calm && prev >= 0) gsap.to(el, {attr: {y}, opacity: op, duration: .45, ease: 'power3.out'});

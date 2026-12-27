@@ -99,6 +99,18 @@ class ThePage(unittest.TestCase):
         drags = dict(page_card()["web"], touch="drags")
         self.assertTrue(any("data-drag" in p for p in self.problems(web=drags)))
 
+    def test_a_card_the_app_never_asks_how_sure_does_not_promise_it(self):
+        promise = TEMPLATE.replace("</article>", '<p class="say">Pick one. Then say how sure you are.</p></article>', 1)
+        self.assertNotEqual(promise, TEMPLATE)
+        ungraded = dict(page_card()["web"], graded=False)
+        said = [x for x in self.problems(promise, web=ungraded) if "will not ask" in x]
+        self.assertEqual(len(said), 1)
+        self.assertTrue([x for x in self.problems(promise, sure=0.35) if "will not ask" in x])
+        # Asked every time, or said only when it is coming, it may.
+        self.assertEqual(self.problems(promise), [])
+        behind = TEMPLATE.replace("Kit.single()", "if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.';\nKit.single()", 1)
+        self.assertEqual([x for x in self.problems(behind, web=ungraded) if "will not ask" in x], [])
+
     def test_a_slider_is_the_page_s_to_drag(self):
         slider = TEMPLATE + '<input type="range" min="0" max="10">'
         found = self.problems(page=slider)

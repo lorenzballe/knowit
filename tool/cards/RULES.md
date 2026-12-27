@@ -470,6 +470,10 @@ leave both out and stay as they are.
   not ask, the row never shows, `onPick` is called with `null`, and
   `grade(ok, null)` says right or wrong alone. **A page must work with a
   null pct**: never print it, never branch on it without a fallback.
+  Nor may its words promise the question (*Then say how sure you are*) where
+  it does not come: say it only when `sure.asks`. On a card not asked, what
+  is dragged is answered when the finger lets go: the kit waits for it, so a
+  page may call `sure.on()` at the first touch in both cases.
   Right or wrong is kept either way.
   **The option picked carries class `on`**, the only one so marked in its
   row, and the row of how sure comes on at the tap (`sure.on()`): the kit

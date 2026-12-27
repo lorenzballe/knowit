@@ -7,13 +7,15 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What happens when you retract a vine robot in a big open area?",
-  "answer": "A vine robot grows by turning inside out, so it should retract by pulling its tail back through the core and slipping back inside itself. In open space nothing holds the tube straight, so when it is pulled back it buckles and coils into a tangle. Internal rollers guide it back in cleanly.",
-  "move": "Pulled back in the open, a vine robot coils; internal rollers make it invert.",
+  "answer": "Pulled by the tail from its base, it buckles into a tangle: the pull squeezes the tube's whole length, and in the open nothing holds it straight. Engineers put motor-driven rollers at the tip, where the tube turns inside out. The pull acts right there, so no length is left to buckle.",
+  "move": "Apply the force where the change happens, and nothing in between can buckle.",
+  "why": "Vine robots are soft tubes that grow from the tip as air pressure turns them inside out, which lets them explore cluttered places. Coming home was the hard part. With the rollers at the tip, the robot in the study backed out of a forking path without touching any of the obstacles.",
   "keywords": [
     "vine robot",
     "soft robots",
     "inversion",
-    "internal rollers",
+    "buckling",
+    "rollers",
     "retraction"
   ],
   "era": "recent",
@@ -29,10 +31,17 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Page asks what happens when a vine robot is retracted in a big open area. Reader pulls the tail: the tube coils into a messy tangle in open space, and internal rollers make it retract cleanly."
+    "label": "A soft tube robot stretched across an open floor from its black base, its tail running back through the core. The reader pulls the tail: with nothing to hold it straight, the tube buckles into a tangle. A second pull, with motor-driven rollers at the tip, brings it home along its own path."
   },
-  "source": "Veritasium, “This Unstoppable Robot Could Save Your Life” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=171s",
+  "source": "Coad et al., IEEE Robotics and Automation Letters, 2020",
+  "source_kind": "paper",
+  "reference": "https://arxiv.org/abs/1910.11863",
+  "watch": {
+    "url": "https://www.youtube.com/watch?v=qevIIQHrJZg&t=171s",
+    "by": "Veritasium (YouTube, 2021)"
+  },
+  "quote": "when reversal of the growth process is attempted by retracting the internal body material from the base, the robot body often responds by buckling rather than inverting the body material, making control of tip motion and force impossible",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-27",
+  "pick": 2
 }

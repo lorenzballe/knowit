@@ -100,7 +100,7 @@ function moveChip(b){
   if (!Kit.calm) { gsap.killTweensOf(b); gsap.fromTo(b, {scale: .7, opacity: 0}, {scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)'}); }
   Kit.haptic('selection');
   // Every rate sorted: the empty tray gives its room back, and how sure comes in.
-  if (placed === ITEMS.length && !sureOn){ sureOn = true; Kit.hide('tray'); Kit.show('sure'); sure.on(); Kit.$('say').textContent = 'Happy with it? Say how sure you are.'; }
+  if (placed === ITEMS.length && !sureOn){ sureOn = true; Kit.hide('tray'); Kit.show('sure'); sure.on(); if (sure.asks) Kit.$('say').textContent = 'Happy with it? Say how sure you are.'; }
   fields();
 }
 Kit.$('sort').addEventListener('click', e => {

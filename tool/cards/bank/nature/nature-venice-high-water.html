@@ -12,7 +12,9 @@
 .tg.on{background:var(--hue);color:#fff;box-shadow:none}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.85cqh,12px)/1.3 var(--body);margin:0}
-#why .big{margin:0}
+#why .big{margin:0;font:800 max(2.9cqh,19px)/1.15 var(--display)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Build it · layers">
   <div class="in">
@@ -53,7 +55,7 @@ function render(){
     G.seg[k].setAttribute('y', top); G.seg[k].setAttribute('height', Math.max(0, h));
     const tx = G.txt[k];
     tx.setAttribute('y', top + h/2 + fs*0.35);
-    tx.setAttribute('opacity', h > fs*1.25 ? 1 : 0);
+    tx.setAttribute('opacity', h > fs*1.15 ? 1 : 0);
     base += lv[k];
   });
   // water
@@ -81,7 +83,8 @@ Kit.onShow.card = () => {
   svg.innerHTML = '';
   const M = (t, a, p) => Kit.mk(t, a, p || svg);
   const fs = Math.max(12, f*0.85);
-  const yb = H*0.92, yt = H*0.24, pc = (yb - yt)/200, y = cm => yb - cm*pc;
+  const low = H < 190, yb = low ? H - 4 : H*0.92, yt = H*(low ? 0.2 : 0.24), // a low drawing gives its whole height to the bar, so each layer keeps its name
+    pc = (yb - yt)/200, y = cm => yb - cm*pc;
   const ink = getComputedStyle(Kit.$('card')).getPropertyValue('--k').trim() || '#111';
   const bx = W*0.66, bw = W*0.3;
   G = {W, H, fs, yb, pc, y, bx, bw, seg:{}, txt:{}, ic:{}};
@@ -113,7 +116,7 @@ Kit.onShow.card = () => {
   // ruler
   for (let c = 0; c <= 200; c += 50) {
     M('line', {x1:W*0.11, x2:W*0.14, y1:y(c), y2:y(c), stroke:ink, 'stroke-width':1.5});
-    const t = M('text', {x:W*0.1, y:y(c)+fs*0.35, 'text-anchor':'end', fill:ink, 'font-family':'var(--mono)', 'font-size':fs});
+    const t = M('text', {x:W*0.1, y:c ? y(c)+fs*0.35 : y(0)-4, 'text-anchor':'end', fill:ink, 'font-family':'var(--mono)', 'font-size':fs});
     t.textContent = c;
   }
   M('line', {x1:W*0.14, x2:W*0.14, y1:y(0), y2:y(200), stroke:ink, 'stroke-width':1.5});
@@ -142,7 +145,7 @@ Kit.onShow.card = () => {
   const L = M('text', {x:W*0.4, y:iy+ir*0.42, 'text-anchor':'middle', fill:COL.p, 'font-family':'var(--display)', 'font-weight':800, 'font-size':ir*1.2}, G.ic.p); L.textContent = 'L';
   G.ic.w = M('g', {});
   for (let i = 0; i < 3; i++) {
-    const ax = W*0.62 + i*W*0.1, ay = iy + ir*0.6 - i*ir*0.25, l = W*0.07;
+    const ax = W*0.62 + i*W*0.1, ay = iy + ir*(low ? -0.55 : 0.6) - i*ir*0.25, l = W*0.07;
     M('path', {d:`M${ax+l} ${ay+l*0.35} L${ax} ${ay} M${ax} ${ay} l${l*0.3} ${-l*0.12} M${ax} ${ay} l${l*0.18} ${l*0.26}`, stroke:COL.w, 'stroke-width':3, 'stroke-linecap':'round', fill:'none'}, G.ic.w);
   }
   render();
@@ -151,7 +154,7 @@ Kit.onShow.card = () => {
 function finish(){
   if (done) return; done = true;
   Kit.haptic('success');
-  setTimeout(() => { Kit.hide('say'); Kit.hide('ctl'); Kit.show('why'); Kit.show('keep');
+  setTimeout(() => { Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.hide('ctl'); Kit.show('why'); Kit.show('keep');
     if (!Kit.calm) gsap.from('#why,#keep', {opacity:0, y:8, stagger:.1, duration:.45}); }, Kit.calm ? 0 : 900);
 }
 

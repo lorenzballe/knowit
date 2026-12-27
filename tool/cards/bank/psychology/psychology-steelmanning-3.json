@@ -13,10 +13,11 @@
     "Both improved accuracy equally"
   ],
   "correct": 1,
-  "answer": "Asking them. Eyal, Steffel and Epley tested imagining oneself in the other's shoes against asking. Imagining made people more confident but no more accurate, because they filled the other mind with their own views. Asking and listening was the only reliable route. The other person is the best source on what the other person thinks.",
+  "answer": "Asking them. Picturing yourself in their place does loosen your grip on your own view, but it puts only another guess there. In the last experiment, couples predicted each other's answers to 20 opinions. After imagining a day in the partner's life they got about 4 exactly right; after five minutes of asking, nearly 9.",
   "move": "To understand a view, ask its holder before imagining it for them.",
   "ask": "Whose opinion have I been guessing at, when I could simply ask them and listen?",
   "trap": "Trusting that imagining another's position reveals what they think.",
+  "why": "A wrong guess about someone feels just like a right one. In that last experiment, the couples who had asked were no surer of their predictions than the couples who had only imagined, though they got twice as many right. Nothing warns you that it is time to ask.",
   "keywords": [
     "perspective taking",
     "mind reading",
@@ -37,5 +38,6 @@
   "source_kind": "paper",
   "reference": "Eyal, Steffel & Epley, Perspective mistaking: accurately understanding the mind of another requires getting perspective, not taking perspective, Journal of Personality and Social Psychology, 2018, doi:10.1037/pspa0000115",
   "written": "2026-10-03",
+  "checked": "2026-12-27",
   "pick": 2
 }

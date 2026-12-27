@@ -171,7 +171,7 @@
       label(gt, side > 0 ? gx + 6 : gx - 6 - gw, tagY, fs, MONO, '#10100c');
     } else if (!touched) {
       const a = .55 + .35 * Math.sin(t * 3.2), k = 70 + 12 * Math.sin(t * 1.6), kx = plotL + k * colW;
-      x.globalAlpha = a * E.v;
+      x.globalAlpha = (.88 + .12 * Math.sin(t * 3.2)) * E.v;
       label('◀ drag to guess ▶', plotL + 70 * colW, colTop + colH * .5 + fs * .35, fs, MONO, '#10100c', 'center');
       x.globalAlpha = .7 * E.v;
       x.fillStyle = '#10100c'; x.beginPath(); x.arc(kx, base, 4.5, 0, 6.29); x.fill();
@@ -259,7 +259,7 @@
   function afterGuess() {
     if (sureOn || guess == null) return;
     sureOn = true; sure.on();
-    say.innerHTML = 'You can still move it. Then say <b>how sure</b> you are.';
+    if (sure.asks) say.innerHTML = 'You can still move it. Then say <b>how sure</b> you are.';
   }
 
   const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {

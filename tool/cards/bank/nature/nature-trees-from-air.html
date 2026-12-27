@@ -30,7 +30,7 @@
 #art .chev{fill:none;stroke:var(--c);stroke-linecap:round;stroke-linejoin:round}
 #art .tick{stroke:var(--k);stroke-linecap:round}
 #art text{font-family:var(--body);font-weight:700;fill:var(--k)}
-#art text.mut{fill:var(--muted);font-weight:600}
+#art text.mut{fill:color-mix(in srgb,var(--k) 82%,transparent);font-weight:600}
 /* The why comes in at the top of the stage, where the air was, once the tree is rebuilt. */
 #why{position:absolute;left:0;right:0;top:0;pointer-events:none}
 #why b{font-weight:800}
@@ -240,7 +240,7 @@ function stopHint() { if (hint) { hint.kill(); hint = null; } }
 function touched() {
   if (st.touched) return;
   st.touched = true; sure.on();
-  say.textContent = 'Adjust it if you like, then say how sure.';
+  if (sure.asks) say.textContent = 'Adjust it if you like, then say how sure.';
 }
 const local = e => { const r = svg.getBoundingClientRect(); return {x: (e.clientX - r.left) * L.W / (r.width || 1), y: (e.clientY - r.top) * L.H / (r.height || 1)}; };
 const xToP = x => (x - L.xa) / (L.xb - L.xa);

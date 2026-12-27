@@ -82,15 +82,15 @@ canvas.full,svg.full{position:absolute;inset:0;width:100%;height:100%;user-selec
 .kit-app .label{font-size:13px;letter-spacing:1.5px;gap:9px}
 .kit-app .label svg{width:16px;height:16px}
 .kit-app .label .t{opacity:max(.72,var(--small,0))}
-.kit-app .tag{font-size:11.5px;letter-spacing:.1em;padding:5px 10px}
+.kit-app .tag{font-size:12px;letter-spacing:.075em;padding:5px 10px}
 .kit-app .q{font-size:max(3.4cqh,18px)}
 .kit-app .big{font-size:max(6cqh,30px)}
 .kit-app .body{font-size:max(2.6cqh,14.5px)}
 .kit-app .say{font-size:max(2.1cqh,13px)}
 .kit-app .keep{font-size:max(2.05cqh,13px);padding:max(2cqh,11px) max(5.5cqw,16px);border-radius:max(2.8cqh,14px)}
-.kit-app .keep b{font-size:max(1.35cqh,11px);margin-bottom:max(1cqh,6px)}
-.kit-app .src{font-size:max(1.42cqh,11.5px)}
-.kit-app .mono{font-size:max(1.25cqh,9.5px)}
+.kit-app .keep b{font-size:max(1.4cqh,12px);letter-spacing:.11em;margin-bottom:max(1cqh,6px)}
+.kit-app .src{font-size:max(1.42cqh,12px)}
+.kit-app .mono{font-size:max(1.3cqh,12px);letter-spacing:.03em}
 .kit-app .btn{font-size:max(2cqh,14px);padding:max(1.8cqh,12px) max(6cqw,20px)}
 .kit-app .sure .sq{font-size:max(1.85cqh,13px)}
 .kit-app .sure .sb{font-size:max(1.9cqh,13.5px);padding:max(1.55cqh,12px) 0}
@@ -105,7 +105,7 @@ canvas.full,svg.full{position:absolute;inset:0;width:100%;height:100%;user-selec
    outweigh): the corner is kept once, by the kit. Pages that kept it themselves too, a padding or a narrower foot on
    top of the kit's, squeezed their source into a column eight lines long (the owner, on build 5). */
 html.kit-app body .card .foot.kit-foot{display:flex;align-items:flex-end;box-sizing:border-box;max-width:none;margin-right:0;padding-right:var(--kit-corner-w,0px);min-height:var(--kit-corner-h,0px)}
-html.kit-app body .card .foot.kit-foot>.src.kit-door{flex:1 1 auto;min-width:0;max-width:none;margin-right:0;padding-right:0;text-decoration:none;opacity:1;font:500 11.5px/1.35 var(--body)}
+html.kit-app body .card .foot.kit-foot>.src.kit-door{flex:1 1 auto;min-width:0;max-width:none;margin-right:0;padding-right:0;text-decoration:none;opacity:1;font:500 12px/1.35 var(--body)}
 html.kit-app body .card .foot.kit-foot .kit-from{opacity:max(.6,var(--small,0))}
 html.kit-app body .card .foot.kit-foot .kit-go{font-weight:700;opacity:.94;white-space:nowrap}
 html.kit-app body .card .foot.kit-foot .kit-go::after{content:"\00a0\203A";font-weight:800}
@@ -190,7 +190,7 @@ html.kit-app body .card .foot.kit-foot.kit-bare>.src.kit-door>.kit-go{margin-rig
 .kit-past-wrong{--kit-past-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 110 22 11 11 0 010-22zM8.6 7.2L7.2 8.6 10.6 12l-3.4 3.4 1.4 1.4 3.4-3.4 3.4 3.4 1.4-1.4-3.4-3.4 3.4-3.4-1.4-1.4-3.4 3.4z'/%3E%3C/svg%3E")}
 .kit-past-skipped{--kit-past-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 15a8 8 0 0114.2-5M19 4v6h-6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .kit-note.kit-why{cursor:pointer;-webkit-tap-highlight-color:transparent}.kit-note.kit-why::after{content:"\00a0\203A";font-weight:700}
-.kit-chip{font:600 11.5px/1 var(--body);letter-spacing:1px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--k) 9%,transparent);opacity:max(.7,var(--small,0))}
+.kit-chip{font:600 12px/1 var(--body);letter-spacing:.8px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--k) 9%,transparent);opacity:max(.7,var(--small,0))}
 /* A hard card ringed (env.hard, Kit's ring()): the page in the app's colours for it, the subject's name in its ink
    at full strength, the question in its own ink as on a card in words, and HARD beside the name, as Explore's shelf
    of the hardest prints it. */

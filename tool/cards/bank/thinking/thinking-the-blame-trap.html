@@ -42,7 +42,7 @@
         <h2 class="q">One view: does blaming others for your problems hand away your power?</h2>
         <div class="stagebox"><svg id="pic" class="pic" role="img" aria-label="A person between someone else and a mirror, pointing; below, a line from Disagree to Agree with a dot to drag."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">Drag the dot to where you stand. Then say how sure you are.</p>
+        <p class="say" id="say">Drag the dot to where you stand, then let go.</p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">Two questions, not one.</p>
@@ -157,7 +157,7 @@ const Turn = {
     if (committed) return; committed = true;
     const w = word(t);
     Kit.answer({choice: w, correct: null, sure: pct});
-    Kit.$('lean').textContent = `You said: ${w}, ${pct}% sure. Nothing here is right or wrong. Here is the best of both sides.`;
+    Kit.$('lean').textContent = `You said: ${w}${pct == null ? '' : `, ${pct}% sure`}. Nothing here is right or wrong. Here is the best of both sides.`;
     setTimeout(() => Turn.over(), Kit.calm ? 0 : 350);
   });
 

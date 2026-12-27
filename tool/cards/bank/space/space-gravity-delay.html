@@ -15,6 +15,8 @@
 .say,.q,.keep{overflow-wrap:break-word}
 #sky text{font-family:var(--body);font-weight:600}
 #sky .clk{font-family:var(--display);font-weight:800}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}.told #why .big{display:none}}
 </style>
 <article class="card" id="card" data-topic="space" data-kind="Build it · watch">
   <div class="in">
@@ -45,10 +47,11 @@ function st(el, css) { el.setAttribute('style', css); return el; }
 function build() {
   const svg = Kit.$('sky');
   svg.innerHTML = '';
-  const {W, H, f} = Kit.fitSvg(svg);
+  const {W, H, f: f0} = Kit.fitSvg(svg), f = Math.max(13.4, f0);      // its smallest words are .9 of this: never under 12
   const top = 5.6 * f;
-  const R = Math.max(30, Math.min(W * 0.36, (H - top - 3.4 * f) / 2));
-  const cx = W * 0.44, cy = top + 1.6 * f + R;
+  // told, the gravity front has passed and needs no row of its own: the orbit takes it
+  const R = Math.max(S.done ? 24 : 30, Math.min(W * 0.36, (H - top - (S.done ? 0.9 : 3.4) * f) / 2));
+  const cx = W * 0.44, cy = top + (S.done ? 0.4 : 1.6) * f + R;
   const sunR = Math.max(10, R * 0.16), eR = Math.max(6, R * 0.07);
 
   // the region the news has already reached: a flat tinted disc
@@ -68,6 +71,7 @@ function build() {
   }
   Kit.mk('circle', {cx, cy, r: sunR, fill: SUN}, sunG);
   const sunT = Kit.mk('text', {x: cx - sunR * 2.4 - 0.2 * f, y: cy + 0.35 * f, fill: SUN, 'font-size': f, 'text-anchor': 'end'}, svg);
+  sunT.setAttribute('fill', '#ffeeb0');
   sunT.textContent = 'Sun';
   // the empty spot left behind
   const empty = st(Kit.mk('circle', {cx, cy, r: sunR, fill: 'none', 'stroke-width': 1.5, 'stroke-dasharray': '3 4'}, svg), `stroke:${INK}`);
@@ -117,7 +121,11 @@ function render() {
   g.ringT.setAttribute('opacity', S.started && rr > sunR + 2.5 * f && p <= 1 ? 1 : 0);
   const [ex, ey] = earthAt(p);
   g.earth.setAttribute('cx', ex); g.earth.setAttribute('cy', ey);
-  g.earthT.setAttribute('x', ex); g.earthT.setAttribute('y', ey + eR + 1.2 * f);
+  if (S.started) {        // on its way, its name stands outside the orbit, clear of the path behind it
+    const a = Math.atan2(ey - cy, ex - cx), c = Math.cos(a), q = R * Math.max(1, Math.hypot(ex - cx, ey - cy) / R) + eR + .5 * f;
+    g.earthT.setAttribute('text-anchor', c > .35 ? 'start' : c < -.35 ? 'end' : 'middle');
+    g.earthT.setAttribute('x', cx + q * c); g.earthT.setAttribute('y', cy + q * Math.sin(a) + (.35 + .4 * Math.sin(a)) * f);
+  } else { g.earthT.setAttribute('x', ex); g.earthT.setAttribute('y', ey + eR + 1.2 * f); }
   let d = '';
   if (p > 0) { const n = Math.max(2, Math.ceil(p * 40)); for (let i = 0; i <= n; i++) { const q = earthAt(p * i / n); d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } }
   g.trail.setAttribute('d', d);
@@ -140,7 +148,7 @@ function arrive() {
 function finish() {
   if (S.done) return;
   S.done = true; arrive(); Kit.haptic('success');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   render();
 }
 

@@ -25,6 +25,7 @@
 #why{display:flex;flex-direction:column;gap:.6cqh}
 #why .body{font:500 max(1.75cqh,12px)/1.35 var(--body)}
 .say{font:700 max(1.9cqh,13px)/1.25 var(--body)}
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="thinking" data-kind="Drag · how sure">
   <div class="in">
@@ -44,7 +45,7 @@
         <div class="letter"><i>2</i><span>Bruce Taub</span></div>
         <div class="letter"><i>3</i><span>Doug Jungreis</span></div>
       </div>
-      <div id="why" class="gone"><p class="body">The test itself had a mistake, yet of 300,000 test takers just three students wrote to the College Board, the company that runs the SAT. Everyone else trusted the test over their own reasoning.</p></div>
+      <div id="why" class="gone"><p class="body">The test was wrong. Only these three wrote to the College Board, which runs it. Everyone else trusted the test over their own reasoning.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag the letter: how many students do you think wrote in?</p>
@@ -153,7 +154,7 @@ window.addEventListener('pointermove', e => {
 });
 window.addEventListener('pointerup', () => {
   if (!down) return; down = false;
-  if (!dragged) { dragged = true; sure.on(); Kit.$('say').textContent = 'Now say how sure you are.'; }
+  if (!dragged) { dragged = true; sure.on(); if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.'; }
 });
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
@@ -167,7 +168,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
 function finish() {
   st.mode = 'reveal'; st.hi = 3; st.ring = 0; render();
   Kit.$('num').textContent = '3'; Kit.$('numt').textContent = 'wrote in, out of 300,000';
-  Kit.hide('track'); Kit.hide('say'); Kit.show('letters'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('track'); Kit.hide('say'); Kit.show('letters'); Kit.show('why'); Kit.show('keep');
 }
 function reveal() {
   if (Kit.calm) { finish(); return; }
@@ -176,7 +177,7 @@ function reveal() {
   tl.add(() => {
     st.mode = 'reveal'; st.ring = 1; st.hi = 0;
     Kit.$('num').textContent = '3';
-    Kit.hide('track'); Kit.hide('say'); Kit.show('letters'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('track'); Kit.hide('say'); Kit.show('letters'); Kit.show('why'); Kit.show('keep');
     gsap.from('.letter', {opacity: 0, y: 12, stagger: .18, duration: .4, ease: 'power3.out'});
   });
   [0, 1, 2].forEach(i => {

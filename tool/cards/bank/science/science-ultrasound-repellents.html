@@ -25,7 +25,9 @@
 .cnt{fill:var(--k);font-family:var(--display);font-weight:800}
 .wave{fill:none;stroke:var(--k);stroke-dasharray:6 5}
 .flash{fill:#e0413a}
-.huh{fill:#e0413a;font-family:var(--display);font-weight:800}
+.huh{fill:color-mix(in srgb,#e0413a 60%,var(--k));font-family:var(--display);font-weight:800}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}.say .more{display:none}#opts{gap:.7cqh}.opt{padding:.9cqh 4cqw}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Race · how sure">
   <div class="in">
@@ -41,7 +43,7 @@
       <div id="why" class="gone"><p class="big">No difference</p><p class="body">Ultrasound is sound above 20,000 Hz. None of the ultrasonic devices really seems to work: the mosquitoes fly right through it. A dog, though, may be bothered by it.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Guess which room gets fewer bites tonight, then race the night.</p>
+    <p class="say" id="say">Guess which room gets fewer bites tonight<span class="more">, then race the night</span>.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Ultrasonic repellents don't stop mosquitoes, and they can bother dogs.</div>
     <div class="foot"><span class="src">Source · Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024).</span></div>
   </div>
@@ -61,8 +63,10 @@ function drawLane(i, top, W, lh, fs, pad, defs) {
   const cp = mk('clipPath', {id: 'cl' + i}, defs);
   mk('rect', {x: 0, y: top, width: W, height: lh, rx: pad}, cp);
   mk('rect', {x: 0, y: top, width: W, height: lh, rx: pad, class: 'lanebg'}, g);
-  T(mk('text', {x: pad, y: top + pad + fs, class: 'tt', 'font-size': fs}, g), i ? 'Ultrasonic device' : 'No device');
-  const sub = T(mk('text', {x: pad, y: top + pad + fs * 2.35, class: 'sub', 'font-size': fs * .85}, g), i ? 'switched off' : 'nothing on');
+  const name = T(mk('text', {x: pad, y: top + pad + fs, class: 'tt', 'font-size': fs}, g), i ? 'Ultrasonic device' : 'No device');
+  // in a low room the state stands beside the name, so no mosquito flies through the words
+  const low = lh < 64;
+  const sub = T(mk('text', {x: low ? pad + name.getComputedTextLength() + 7 : pad, y: top + pad + fs * (low ? 1 : 2.35), class: 'sub', 'font-size': Math.max(12, fs * .88)}, g), i ? 'switched off' : 'nothing on');
   const count = T(mk('text', {x: W - pad, y: top + pad + fs * 1.5, class: 'cnt', 'font-size': fs * 1.6, 'text-anchor': 'end'}, g), '0 bites');
   // sleeper
   const tx = W * .74, ty = top + lh * .64, r = Math.min(lh * .1, W * .06);
@@ -100,7 +104,7 @@ function drawLane(i, top, W, lh, fs, pad, defs) {
   // mosquitoes
   const ms = Math.max(r * .32, 5);
   plan.forEach((p, k) => {
-    const x0 = W * (.2 + p.ax * .3), y0 = top + lh * (.4 + p.ay[i] * .3);
+    const x0 = W * (.2 + p.ax * .3), y0 = top + lh * ((low ? .52 : .4) + p.ay[i] * .3);
     const o = mk('g', {transform: `translate(${x0},${y0})`}, g), n = mk('g', {}, o);
     mk('ellipse', {cx: -ms * .15, cy: -ms * .55, rx: ms * .6, ry: ms * .28, class: 'wing'}, n);
     mk('ellipse', {cx: ms * .2, cy: -ms * .5, rx: ms * .5, ry: ms * .24, class: 'wing'}, n);
@@ -140,7 +144,7 @@ Kit.onShow.card = () => {
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(12, Math.min(f, W / 24));
-  const gap = H * .035, lh = (H - gap) / 2, pad = Math.min(W, lh) * .06;
+  const gap = H * .035, lh = (H - gap) / 2, pad = Math.max(6, Math.min(W, lh) * .06);
   const defs = mk('defs', {}, svg);
   lanes = [0, 1].map(i => drawLane(i, i * (lh + gap), W, lh, fs, pad, defs));
   lanes.forEach(bob);
@@ -177,7 +181,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', async pct => {
   Kit.answer({choice: said, correct: ok, sure: pct});
   Kit.hide('opts'); Kit.hide('say');
   await race();
-  Kit.show('why');
+Kit.$('card').classList.add('told');   Kit.show('why');
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
   Kit.show('keep');
   Kit.haptic('success');

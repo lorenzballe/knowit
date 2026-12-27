@@ -40,6 +40,8 @@
 .back .pay b{font-weight:800}
 .foot{padding-right:112px}
 .q,.say,.pay,.keep{overflow-wrap:break-word}
+/* A small phone gives the mountain the room the gaps can spare. */
+@container (max-height:520px){.front .stagebox{margin-bottom:8px}.front .sure{margin-bottom:12px}}
 </style>
 <article class="card" id="card" data-topic="nature" data-kind="Drag the pin · how sure">
   <div class="in">
@@ -49,7 +51,7 @@
         <h2 class="q">How long before Vesuvius erupts do quakes and ground deformation begin?</h2>
         <div class="stagebox"><svg id="pic" role="img" aria-label="Vesuvius with steam rising from its crater, houses at its foot, a dashed outline of its magma channel underground, and a timeline of the year before an eruption with a pin to drag."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">Its steam vents become more visible months ahead. <b>Drag the pin</b> to when quakes and ground deformation start.</p>
+        <p class="say" id="say">Steam vents show months ahead. <b>Drag the pin</b> to when quakes and ground deformation start.</p>
       </section>
       <section class="face back" aria-hidden="true">
         <p class="big">Only 1 to 2 weeks before.</p>
@@ -72,7 +74,7 @@ const Turn = {
 <script>
 (() => {
   const card = Kit.$('card'), pic = Kit.$('pic'), pic2 = Kit.$('pic2');
-  const GUESS = '#ffffff', MAG = '#d23a1c', MAGT = '#a8240e';
+  const GUESS = '#ffffff', MAG = '#d23a1c', MAGT = '#87200e';
   let INK = '#111', C = '#ccc';
   const YEAR = 365;
   let guess = 180, touched = false, locked = false;
@@ -143,11 +145,14 @@ const Turn = {
   function front() {
     colours(); pic.innerHTML = '';
     const {W, H} = Kit.fitSvg(pic), fs = clamp(W / 27, 12, 14), R = 14;
-    const x0 = R + 2, x1 = W - R - 2, TY = H - R - fs * 1.45, UB = TY - R - fs * 2.3, P = fs * 4;
-    let vw = W * .86, vh = vw * .36, D = UB - P - vh, top = 0;
+    const x0 = R + 2, x1 = W - R - 2, TY = H - R - fs * 1.45, UB = TY - R - fs * 2.3;
+    let P = fs * 4, vw = W * .86, vh = vw * .36, D = UB - P - vh, top = 0;
     const Dmin = fs * 3.6, Dmax = fs * 17;
     if (D < Dmin) { vh = Math.max(fs * 4, UB - P - Dmin); vw = Math.min(W * .86, vh / .36); D = UB - P - vh; }
     if (D > Dmax) { top = (D - Dmax) / 2; D = Dmax; }
+    // no room for the ground below: the mountain stands whole, clear of the year
+    const flat = D < Dmin;
+    if (flat) { P = fs * 2.6; D = fs * .5; vh = clamp(TY - R - fs * 1.9 - P - D, fs * 2.6, W * .31); vw = vh / .36; }
     const GY = top + P + vh;
     G = {W, H, fs, R, x0, x1, TY, GY, vw, vh, cx: W / 2, hk: 1};
     const m = mountain(pic, G, 'fv'), [kx, ky] = m.crater;
@@ -155,16 +160,16 @@ const Turn = {
     const rx = Math.min(fs * 2.6, vw * .2), ry = Math.min(D * .2, fs * 1.6), cy = GY + D * .64, yb = cy - ry * .9;
     const ch = channel(kx, ky, yb, fs);
     const u = Kit.mk('g', {class: 'fu'}, pic);
-    Kit.mk('path', {d: lens(kx, cy, rx, ry), fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 4'}, u);
+    if (!flat) Kit.mk('path', {d: lens(kx, cy, rx, ry), fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 4'}, u);
     [ch.L, ch.R].forEach(w => {
       const under = w.filter((p, i) => p[1] >= GY || (w[i - 1] && w[i - 1][1] >= GY));
       const cone = w.filter((p, i) => p[1] <= GY || (w[i + 1] && w[i + 1][1] <= GY));
-      if (under.length > 1) Kit.mk('path', {d: line(under), fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 4'}, u);
+      if (!flat && under.length > 1) Kit.mk('path', {d: line(under), fill: 'none', stroke: INK, 'stroke-width': 1.4, 'stroke-dasharray': '4 4'}, u);
       if (cone.length > 1) Kit.mk('path', {d: line(cone), fill: 'none', stroke: C, 'stroke-width': 1.4, 'stroke-dasharray': '4 4'}, u);
     });
     G.blob = Kit.mk('path', {fill: MAG, class: 'fu'}, pic);
     G.plumeG = Kit.mk('g', {class: 'fvw'}, pic);
-    Object.assign(G, {kx, ky, cy, ry, yb, ch});
+    Object.assign(G, {kx, ky, cy, ry, yb, ch, pfs: flat ? fs * .66 : fs});
     // the people at its foot
     const hx = m.xs[0], hy = GY - fs * .62 - fs * .95 * .5, ly = Math.max(top + fs * 1.3, GY - vh * .95);
     txt(pic, G, 0, ly, '700,000 people', {class: 'fl', 'font-weight': 800, _lo: 0});
@@ -183,7 +188,7 @@ const Turn = {
   function update() {
     const g = G; if (!g.pinG) return;
     const t = 1 - (guess - 1) / (YEAR - 1);
-    plumes(g.plumeG, g.kx, g.ky, g.fs, t);
+    plumes(g.plumeG, g.kx, g.ky, g.pfs, t);
     // the blob climbs with the pin
     let y, bx, rx;
     if (t < .12) { y = g.cy - (g.cy - g.yb) * (t / .12); bx = g.kx; rx = g.fs * .9; }

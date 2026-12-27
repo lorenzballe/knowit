@@ -24,6 +24,7 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/card_edge.dart' show colourContrast;
 import 'package:astuto/widgets/hard_ring.dart';
 import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/small_print.dart';
 
 Future<void> _loadRealFonts() async {
   const faces = {
@@ -120,7 +121,7 @@ void main() {
       await tester.pump();
       expect(_ring, findsNothing);
       expect(_tag, findsNothing);
-      expect(_nameInk(tester, deep), deep.ink.withValues(alpha: 0.72));
+      expect(_nameInk(tester, deep), quietInk(deep.ink, 0.72));
     }
   });
 

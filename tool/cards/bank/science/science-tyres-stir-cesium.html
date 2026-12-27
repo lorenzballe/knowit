@@ -39,7 +39,7 @@ for (let i = 0; i < NCS; i++) {
   dots.push({u: (col + 0.3 + row * 0.5) / (NCS / 2), d: 0.03 + row * 0.03 + (Kit.rnd() - 0.5) * 0.005, out: false});
 }
 // flat paint: a cross-section of a field, a dark topsoil band over lighter subsoil
-const SOIL = '#6e4c2f', SUB = '#9a7650', RUT = '#3f2b1a';
+const SOIL = '#6e4c2f', SUB = '#80603d', RUT = '#3f2b1a';
 const CS = '#f2c318', DUST = '#8c6a46', OLIVE = '#5f6d35', OLIVE2 = '#4a5529', CREAM = '#f4ead8';
 function rgb(s) {
   s = (s || '').trim();
@@ -103,6 +103,7 @@ function update(dt) {
     }
   }
 }
+let sign = null;   // where the words in the air stand: no speck is drawn across them
 function scene(z) {
   const g = geo(), G = g.G, lw = Math.max(1.5, g.tl * 0.016);
   const a = ru0 * W, b = g.wheels[0];
@@ -126,7 +127,7 @@ function scene(z) {
   // cesium: still in the soil, or lifted back into the air
   ctx.fillStyle = CS; ctx.strokeStyle = K; ctx.lineWidth = z ? 0.5 : 1.2;
   for (const d of dots) if (!d.out) { ctx.beginPath(); ctx.arc(d.u * W, G + d.d * H, rr, 0, 7); ctx.fill(); ctx.stroke(); }
-  for (const p of air) if (p.cs) { ctx.beginPath(); ctx.arc(p.u * W, p.v * H, rr, 0, 7); ctx.fill(); ctx.stroke(); }
+  for (const p of air) if (p.cs && !(sign && p.u * W > sign.x && p.v * H > sign.y0 && p.v * H < sign.y1)) { ctx.beginPath(); ctx.arc(p.u * W, p.v * H, rr, 0, 7); ctx.fill(); ctx.stroke(); }
   // truck, flat with an ink outline
   const tx = g.tx, tl = g.tl, r = g.r, wy = G - r * 0.75, top = wy - r * 0.5;
   ctx.lineJoin = 'round'; ctx.strokeStyle = K; ctx.lineWidth = lw;
@@ -181,6 +182,7 @@ function draw() {
     ctx.textAlign = 'right';
     ctx.globalAlpha = Math.min(1, (nAir - 8) / 20);
     word('Cs-137 back in the air', W - 8, 8 + fs * 3.4);
+    sign = {x: W - 16 - ctx.measureText('Cs-137 back in the air').width, y0: 2 + fs * 2.3, y1: 14 + fs * 3.6};
     ctx.globalAlpha = 1; ctx.textAlign = 'left';
   }
   // hint

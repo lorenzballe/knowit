@@ -55,6 +55,9 @@ CSS_URL = re.compile(r"""(?<![\w$])url\(\s*(['"]?)([^'")]+)\1\s*\)""")
 CSS_DATA = re.compile(r"""url\(\s*(?:"data:[^"]*"|'data:[^']*')\s*\)""")
 QUESTION = re.compile(r"<(h[1-6]|p|div)\b[^>]*\bclass\s*=\s*[\"'][^\"']*\bq\b[^\"']*[\"'][^>]*>([\s\S]*?)</\1>", re.I)
 CARD = re.compile(r"<article\b[^>]*\bclass\s*=\s*[\"'][^\"']*\bcard\b[^\"']*[\"'][^>]*>", re.I)
+# What a reader never sees of a page: its comments and the name of its kind.
+UNSEEN = re.compile(r"<!--[\s\S]*?-->|/\*[\s\S]*?\*/|(?:(?<=\s)|^)//[^\n]*|\bdata-kind=(?:\"[^\"]*\"|'[^']*')", re.M)
+HOW_SURE = re.compile(r"\bhow (?:sure|firmly)\b", re.I)
 
 
 def _attr(tag: str, name: str) -> str | None:
@@ -148,6 +151,13 @@ def check_page(card: dict, page: str | None, *, files: set[str] | None = None) -
         p.append(f"a {kind} card answers through Kit.answer, so the app can record it")
     if kind == "read" and answers:
         p.append("a card that only tells records nothing: Kit.answer does nothing on it")
+    # The app never asks how sure on a card that is not graded, and only now and then on one that gives odds
+    # (`sure`): its page may promise the question only where it knows it is coming (68 did, in December 2026).
+    if not card.get("disabled") and (web.get("graded") is False or card.get("sure") is not None):
+        for line in UNSEEN.sub("", page).split("\n"):
+            if HOW_SURE.search(line) and not re.search(r"Kit\.sure\(|\bsure\.asks?\b", line):
+                p.append(f"promises a question the app will not ask ({text_of(line)[:60]!r}): say it only where sure.asks")
+                break
     if web.get("touch") == "drags" and not re.search(r"data-drag|touch-action\s*:\s*none", page):
         p.append("a card that takes drags marks what it holds: data-drag, or touch-action: none")
     # A slider is dragged. On a card that takes only taps, or with the slider unmarked, the app keeps

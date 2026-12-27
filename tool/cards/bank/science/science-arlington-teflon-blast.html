@@ -281,7 +281,7 @@ const Turn = {
         const y = anchor === 'middle' ? (s > 0 ? ay + fs * .9 : ay - 3) : ay + fs * .35;
         const ln = [px + c * (m + 2), py + s * (m + 2), ax, ay];
         lead(gg, ...ln, YOU);
-        return {g: gg, t: txt(gg, x, y, 'your tap', W, {anchor, fill: YOU, clamp: false}), lead: ln, ok: b => inDisc(b) || outDisc(b)};
+        return {g: gg, t: txt(gg, x, y, 'your tap', W, {anchor, fill: `color-mix(in srgb,${YOU} 82%,var(--k))`, clamp: false}), lead: ln, ok: b => inDisc(b) || outDisc(b)};
       });
       place(tc, true);
     }

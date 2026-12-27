@@ -28,7 +28,7 @@
       <button id="dig" class="gone">Dig out the cesium and strontium</button>
     </div>
     <p class="say" id="say">Drag the years from 1986 to 2020. Watch the Geiger counter.</p>
-    <div id="why" class="gone"><p class="body">The short-lived atoms burned out fast. Cesium-137 and strontium-90 last for decades, and they are still in the soil, so the counter still clicks. Take them out and it goes quiet.</p></div>
+    <div id="why" class="gone"><p class="body">The short-lived atoms burned out fast. Cesium-137 and strontium-90 last for decades, and they are still in the soil, so the counter still clicks. Dig them out, as here, and it goes quiet.</p></div>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Contamination lasts as long as its longest-lived atoms.</div>
     <div class="foot"><span class="src">Source · Veritasium, “Chernobyl - What It's Like Today” (YouTube, 2015).</span></div>
   </div>
@@ -69,12 +69,12 @@ function draw(){
   const cx = bx + bw*.62;
   mk('rect', {x:cx, y:sh*.3, width:bw*.08, height:bt-sh*.3, style:'fill:color-mix(in srgb,var(--k) 82%,transparent)'}, svg);
   mk('path', {d:`M${bx+bw*.4} ${bt} l${bw*.05} ${sh*.1} l-${bw*.04} ${sh*.08} l${bw*.05} ${sh*.1}`, style:'fill:none;stroke:var(--c);stroke-width:2'}, svg);
-  mk('text', {x: bx + bw*.5, y: sh - fs*.6, 'text-anchor':'middle', style:`font:700 ${fs*.85}px var(--body);fill:var(--c)`}, svg).textContent = 'sarcophagus';
+  mk('text', {x: bx + bw*.5, y: sh - fs*.6, 'text-anchor':'middle', style:`font:700 ${Math.max(12,fs*.85)}px var(--body);fill:var(--c)`}, svg).textContent = 'sarcophagus';
   // Geiger counter
   const gx = W*.58, gw = W*.38, gy = sh*.06, gh = sh*.7;
   mk('line', {x1:gx+gw*.5, y1:gy+gh, x2:gx+gw*.5, y2:sh+fs*.4, style:`stroke:var(--k);stroke-width:${Math.max(2,fs*.2)}`}, svg);
   mk('rect', {x:gx, y:gy, width:gw, height:gh, rx:fs*.7, style:`fill:${COL.box}`}, svg);
-  mk('text', {x:gx+gw/2, y:gy+fs*1.4, 'text-anchor':'middle', style:`font:800 ${fs*.85}px var(--mono);fill:${COL.light};letter-spacing:.08em`}, svg).textContent = 'GEIGER';
+  mk('text', {x:gx+gw/2, y:gy+fs*1.4, 'text-anchor':'middle', style:`font:800 ${Math.max(12,fs*.85)}px var(--mono);fill:${COL.light};letter-spacing:.08em`}, svg).textContent = 'GEIGER';
   G.led = mk('circle', {cx:gx+gw-fs*.9, cy:gy+fs*.95, r:fs*.32, style:`fill:${COL.needle};opacity:.15`}, svg);
   const dcx = gx+gw/2, dcy = gy+gh-fs*1.6, R = Math.min(gw*.38, gh-fs*3.6);
   G.dial = {dcx, dcy, R};
@@ -88,9 +88,9 @@ function draw(){
   mk('rect', {x:0, y:sh, width:W, height:H-sh, rx:fs*.6, style:`fill:${COL.soil}`}, svg);
   const ly1 = sh + fs*1.5, ly2 = ly1 + fs*1.5;
   mk('circle', {cx:W*.05+fs*.4, cy:ly1-fs*.35, r:fs*.38, style:`fill:${COL.short}`}, svg);
-  G.l1 = mk('text', {x:W*.05+fs*1.2, y:ly1, style:`font:700 ${fs*.9}px var(--body);fill:${COL.light}`}, svg);
+  G.l1 = mk('text', {x:W*.05+fs*1.2, y:ly1, style:`font:700 ${Math.max(12,fs*.9)}px var(--body);fill:${COL.light}`}, svg);
   mk('circle', {cx:W*.05+fs*.4, cy:ly2-fs*.35, r:fs*.38, style:`fill:${COL.long}`}, svg);
-  G.l2 = mk('text', {x:W*.05+fs*1.2, y:ly2, style:`font:700 ${fs*.9}px var(--body);fill:${COL.light}`}, svg);
+  G.l2 = mk('text', {x:W*.05+fs*1.2, y:ly2, style:`font:700 ${Math.max(12,fs*.9)}px var(--body);fill:${COL.light}`}, svg);
   const top = ly2 + fs*1.1, bot = H - fs*.9, ar = Math.max(3.5, Math.min(W, H) * .013);
   G.ar = ar;
   G.sparks = mk('g', {}, svg);
@@ -106,7 +106,7 @@ function render(now){
   G.year.textContent = Math.floor(1986 + t + 1e-6);
   const {s, l} = counts();
   G.l1.textContent = `short-lived atoms: ${s}`;
-  G.l2.textContent = `cesium-137 · strontium-90: ${l}`;
+  G.l2.textContent = `cesium-137 · strontium-90: ${dug ? 'dug out' : l}`;
   for (const a of atoms) {
     if (a.long && dug && t < a.die) continue; // being dug out, gsap owns it
     const on = alive(a);

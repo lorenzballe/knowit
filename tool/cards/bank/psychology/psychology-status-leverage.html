@@ -188,7 +188,7 @@ const Turn = {
 
   function commit() {
     if (committed) return; committed = true; sure.on(); sureEl.classList.add('lit');
-    say.innerHTML = 'You can still move. <b>Then say how firmly you hold it.</b>';
+    if (sure.asks) say.innerHTML = 'You can still move. <b>Then say how firmly you hold it.</b>';
   }
   const side = () => t < .34 ? 'their status alone sways me' : t > .66 ? 'only what they can give me counts' : 'somewhere in between';
   function writeMine() {

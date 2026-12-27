@@ -139,7 +139,7 @@ function render(anim) {
   const {W, H} = Kit.fitSvg(svg);
   geo = null;
   if (W < 90 || H < 60) return;
-  const fs = clamp(Math.min(W * .04, H * .055), 10.5, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
+  const fs = clamp(Math.min(W * .04, H * .055), 12, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
   const cap = fs * 1.5, yb = H - cap - k;
   // The two firefighters as tall as the room allows, at the two sides; the year runs between them.
   const u = Math.min((yb - k * 1.5) / 101, W * .29 / 27);
@@ -180,8 +180,10 @@ function render(anim) {
     }
   }
   if (!done) txt(svg, rx, R.Y(58), '?', Math.min(22 * u, fs * 2.6), {'text-anchor': 'middle', 'font-weight': 800, fill: INK, 'font-family': 'Fraunces, Georgia, serif'});
-  txt(svg, lx, H - k - fs * .3, 'Today', fs, {'text-anchor': 'middle', 'font-weight': 800});
-  txt(svg, rx, H - k - fs * .3, '1 year', fs, {'text-anchor': 'middle', 'font-weight': 800});
+  // under each figure, or flush with the drawing's edge where the figure stands too near it
+  const tight = fs * 1.9;
+  txt(svg, lx < tight ? 1 : lx, H - k - fs * .3, 'Today', fs, {'text-anchor': lx < tight ? 'start' : 'middle', 'font-weight': 800});
+  txt(svg, W - rx < tight ? W - 1 : rx, H - k - fs * .3, '1 year', fs, {'text-anchor': W - rx < tight ? 'end' : 'middle', 'font-weight': 800});
 
   // The year's eight bags, on a rail between the two helmets.
   const sp = (X1 - X0) / 8, bw = Math.min(sp * .74, 9 * u, fs * 1.7), ry = yb - 100.5 * u + Math.max(2, u * .4);

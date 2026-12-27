@@ -11,7 +11,7 @@
 .sw{display:inline-block;width:max(2.4cqh,14px);height:max(1.3cqh,8px);border-radius:.4cqh;vertical-align:middle;margin-right:1cqw}
 .sw.n{background:var(--k)}
 .sw.x{background:color-mix(in srgb,var(--k) 25%,transparent);box-shadow:inset 0 0 0 1.5px var(--k)}
-#board{flex:1;min-height:0;width:100%;display:block}
+#board{flex:1;min-height:0;width:100%;display:block;overflow:visible}
 #opts{display:flex;flex-direction:row;gap:2cqw}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font-size:max(2.6cqh,17px)}
@@ -24,6 +24,8 @@
 #board text{font-family:var(--body);font-weight:700;fill:var(--k)}
 #board .tft{fill:var(--c)}
 #board .ln{stroke:var(--k);stroke-width:2;fill:none}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="thinking" data-kind="Pick one · how sure">
   <div class="in">
@@ -56,12 +58,13 @@ for (let j = 0; j < 8; j++) S.push({t: 'n', h: j === 0 ? 14 : 6 + j, r: j, tft: 
 
 function geo() {
   const svg = Kit.$('board'); const {W, H, f} = Kit.fitSvg(svg);
-  const u = H / 16.2;
+  // room on top for Tit for Tat's tab, when the bars are thinner than its name
+  const tfs = Math.max(12, Math.min(f * .76, H / 21)), T = Math.max(0, tfs * 1.35 - H / 23.2), u = (H - T) / 16.2;
   const rf = Math.max(12, Math.min(f * .85, u * .8));
   const lw = rf * 2.8, bw = W - lw - 4;
-  return {svg, W, H, f, u, rf, lw, bw};
+  return {svg, W, H, f, u, rf, lw, bw, tfs, T};
 }
-const yOf = (s, r) => Gm.u * (s + (r ? (s >= 8 ? 1.2 : 0) : .6)) + Gm.u * .15;
+const yOf = (s, r) => Gm.T + Gm.u * (s + (r ? (s >= 8 ? 1.2 : 0) : .6)) + Gm.u * .15;
 const bh = () => Gm.u * .7;
 const lenOf = (o, r) => r ? (o.t === 'n' ? .95 - .025 * o.r : .42 - .035 * (o.r - 8)) : .78 - .03 * o.h;
 
@@ -76,8 +79,11 @@ function draw() {
   });
   // Tit for Tat label
   const tf = S.find(o => o.tft);
-  const tft = Kit.mk('text', {class: 'tft', x: lw + 8, y: yOf(0, true) + bh() / 2, 'dominant-baseline': 'central', 'font-size': Math.max(12, Math.min(rf * .9, bh() * 1.1)), opacity: rev ? 1 : 0}, svg);
-  tft.textContent = 'Tit for Tat';
+  // when the bars are thinner than the words, the name rides on a tab of the bar's own ink
+  const tft = Kit.mk('g', {opacity: rev ? 1 : 0}, svg), tfs = Gm.tfs;
+  const tabH = Math.max(bh(), tfs * 1.35), tabY = yOf(0, true) + bh() - tabH;
+  Kit.mk('rect', {class: 'bar bn', x: lw, y: tabY, width: tfs * 5.9 + 12, height: tabH, rx: Math.min(4, bh() / 3)}, tft);
+  Kit.mk('text', {class: 'tft', x: lw + 8, y: tabY + tabH / 2, 'dominant-baseline': 'central', 'font-size': tfs}, tft).textContent = 'Tit for Tat';
   // rank labels (skip any that would collide when the board is short)
   const lab = (s, t) => { const e = Kit.mk('text', {x: lw - 6, y: yOf(s, rev) + bh() / 2, 'text-anchor': 'end', 'dominant-baseline': 'central', 'font-size': rf}, svg); e.textContent = t; e.dataset.s = s; return e; };
   const gap = rf * 1.2;
@@ -95,20 +101,10 @@ function draw() {
   const rs = lw + bw * .46, top = yX + bh() + u * .4, bot = H - 2;
   const af = Math.max(12, Math.min(Gm.f, (W - rs - 4) / 9));
   const span = bot - top;
-  const textH = af * 2.6;
-  let es = Math.min(span * .32, af * 2.4, (span - textH) / 1.15);
-  if (es < 14) es = 0;
-  const blockH = (es ? es * 1.15 : 0) + textH;
-  const y0 = top + Math.max(0, (span - blockH) / 2);
-  let emo = null;
-  if (es) {
-    emo = Kit.mk('text', {x: (rs + W) / 2, y: y0 + es * .5, 'text-anchor': 'middle', 'dominant-baseline': 'central', 'font-size': es}, ann);
-    emo.textContent = '😲';
-  }
-  const ty = y0 + (es ? es * 1.15 : 0) + af * .95;
+  const ty = top + Math.max(0, (span - af * 2.6) / 2) + af * .95;
   const t1 = Kit.mk('text', {x: rs, y: ty, 'font-size': af}, ann); t1.textContent = 'Every nice one';
   const t2 = Kit.mk('text', {x: rs, y: ty + af * 1.35, 'font-size': af}, ann); t2.textContent = 'beat every nasty';
-  return {tft, ranks, ann, emo};
+  return {tft, ranks, ann};
 }
 
 let parts = null;
@@ -124,8 +120,7 @@ function reveal() {
   parts.ranks.forEach(e => gsap.to(e, {attr: {y: yOf(+e.dataset.s, true) + bh() / 2}, duration: .9, ease: 'power3.inOut'}));
   gsap.to(parts.tft, {opacity: 1, delay: 1.2, duration: .4});
   gsap.to(parts.ann, {opacity: 1, delay: 1.4, duration: .4});
-  if (parts.emo) gsap.from(parts.emo, {scale: 0, transformOrigin: '50% 50%', delay: 1.4, duration: .6, ease: 'back.out(3)', onStart: () => Kit.haptic('success')});
-  else gsap.delayedCall(1.4, () => Kit.haptic('success'));
+  gsap.delayedCall(1.4, () => Kit.haptic('success'));
 }
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
@@ -134,7 +129,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   parts = draw();
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
-  Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.show('keep');
   requestAnimationFrame(() => { parts = draw(); reveal(); });
 });
 Kit.$('opts').addEventListener('click', e => {

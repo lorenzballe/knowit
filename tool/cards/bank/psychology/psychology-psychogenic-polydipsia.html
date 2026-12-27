@@ -60,7 +60,7 @@ function personCompact(side, cx, W, H, fs){
     water = el('rect', {}, g, 'display:none');
     torso = el('rect', {}, g, 'display:none');
   }
-  const cnt = el('text', {x: cx, y: H - 0.3 * lh, 'text-anchor': 'middle'}, g, `font:600 ${fs}px var(--body);fill:var(--k);opacity:.75`);
+  const cnt = el('text', {x: cx, y: H - 0.3 * lh, 'text-anchor': 'middle'}, g, `font:600 ${fs}px var(--body);fill:var(--k)`);
   R[side] = {glass, ok, water, torso, cnt, top, h: Math.max(h, 1), cx, mouth: top};
   paint(side, false);
 }
@@ -97,7 +97,7 @@ function personLow(side, cx, W, H, fs){
   const tx = fx + w / 2 + Math.max(8, cw * 0.05);
   const names = side === 'L' ? ['Ordinary', 'thirst'] : ['Psychogenic', 'polydipsia'];
   names.forEach((s, i) => { const t = el('text', {x: tx, y: bottom - 3 - (2 - i) * lh}, g, `font:700 ${fs}px var(--body);fill:var(--k)`); t.textContent = s; });
-  const cnt = el('text', {x: tx, y: bottom - 3}, g, `font:600 ${fs}px var(--body);fill:var(--k);opacity:.75`);
+  const cnt = el('text', {x: tx, y: bottom - 3}, g, `font:600 ${fs}px var(--body);fill:var(--k)`);
   R[side] = {glass, ok, water, torso, cnt, top, h, cx: fx, mouth: hy + head * 0.4, go: `${bx} ${bcy}`};
   paint(side, false);
 }
@@ -133,12 +133,12 @@ function person(side, cx, W, H, fs){
     // The line the water must not pass, named beside the body, clear of its outline.
     const ly = top + h * 0.2;
     el('line', {x1: cx - w / 2 - 6, x2: cx + w / 2 + 6, y1: ly, y2: ly}, g, `stroke:${RED};stroke-width:2.5;stroke-dasharray:6 4`);
-    const t = el('text', {x: cx - w / 2 - 11, y: ly + fs * 0.32, 'text-anchor': 'end'}, g, `font:700 ${Math.max(12, fs * 0.85)}px var(--body);fill:${RED}`);
+    const t = el('text', {x: cx - w / 2 - 11, y: ly + fs * 0.32, 'text-anchor': 'end'}, g, `font:700 ${Math.max(12, fs * 0.85)}px var(--body);fill:var(--k)`);
     t.textContent = 'too much';
   }
   const names = side === 'L' ? ['Ordinary', 'thirst'] : ['Psychogenic', 'polydipsia'];
   names.forEach((s, i) => { const t = el('text', {x: cx, y: H - 2.4 * lh + i * lh, 'text-anchor': 'middle'}, g, `font:700 ${fs}px var(--body);fill:var(--k)`); t.textContent = s; });
-  const cnt = el('text', {x: cx, y: H - 0.3 * lh, 'text-anchor': 'middle'}, g, `font:600 ${fs}px var(--body);fill:var(--k);opacity:.75`);
+  const cnt = el('text', {x: cx, y: H - 0.3 * lh, 'text-anchor': 'middle'}, g, `font:600 ${fs}px var(--body);fill:var(--k)`);
   R[side] = {glass, ok, water, torso, cnt, top, h, cx, mouth: hy + head * 0.4};
   paint(side, false);
 }

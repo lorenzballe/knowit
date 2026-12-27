@@ -212,7 +212,7 @@
     el('line', {x1: X(LOADED), x2: X(LOADED), y1: gy - R * .2, y2: gy + R * .08, style: 'stroke:var(--k)', 'stroke-width': 2.8}, inner);
     const by = gy - R * .24;
     el('path', {d: `M${X(EMPTY)},${by + 4} V${by} H${X(LOADED)} V${by + 4}`, fill: 'none', style: 'stroke:var(--k)', 'stroke-width': 1.6}, inner);
-    const big = Math.max(fs, Math.min(R * .34, 20)), small = Math.max(9.5, fs * (R < 50 ? .76 : .82)), ly = cy + R * .5;
+    const big = Math.max(fs, Math.min(R * .34, 20)), small = Math.max(R < 40 ? 11 : 12, fs * (R < 50 ? .76 : .82)), ly = cy + R * .5;
     txt(`+${GAIN_CM} cm`, {class: 'b', x: cx, y: by - 5, 'text-anchor': 'middle', 'font-size': big}, inner);
     // the share of the jump, in the sand under the marks, clear of them
     txt('about 6%', {x: cx, y: ly, 'text-anchor': 'middle', 'font-size': small}, inner);

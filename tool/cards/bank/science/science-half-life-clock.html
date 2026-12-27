@@ -22,7 +22,9 @@
 .hub{fill:var(--k)}
 .tx{fill:var(--k);font-family:var(--body)}
 .tx.big{font-family:var(--display);font-weight:800}
-.tx.mut{fill:color-mix(in srgb,var(--k) 65%,transparent);font-weight:600}
+.tx.mut{fill:color-mix(in srgb,var(--k) 78%,transparent);font-weight:600}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -85,7 +87,7 @@ function draw() {
   hand = Kit.mk('line', {class: 'hand', 'stroke-width': Math.max(2.5, r * .09)}, svg);
   Kit.mk('circle', {cx, cy, r: Math.max(3, r * .09), class: 'hub'}, svg);
   let y = cy + r + pad + fb;
-  tCount = Kit.mk('text', {x: cx, y, 'text-anchor': 'middle', class: 'tx big', 'font-size': fb}, svg);
+  tCount = Kit.mk('text', {x: cx, y, 'text-anchor': 'middle', class: 'tx big', style: `font-size:${fb}px`}, svg);
   y += gap1;
   tLab = Kit.mk('text', {x: cx, y, 'text-anchor': 'middle', class: 'tx mut', 'font-size': fs}, svg);
   y += gap2;
@@ -125,7 +127,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.answer({choice: said, correct: ok, sure: pct});
   Kit.hide('opts'); Kit.hide('say'); Kit.show('why');
   sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
-  Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.show('keep');
   requestAnimationFrame(() => { draw(); run(); });
 });
 Kit.$('opts').addEventListener('click', e => {

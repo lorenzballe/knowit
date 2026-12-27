@@ -222,7 +222,11 @@ async function shoot(browser, card, {size = SIZE, raw = RAW, look = null, poster
         // The line to keep speaks to every reader ("a choice you were already making"), never of the answer played.
         if (el.closest('.keep')) continue;
         const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ');
-        if (YOU.test(own)) el.style.visibility = 'hidden';
+        if (!YOU.test(own)) continue;
+        el.style.visibility = 'hidden';
+        // A label in a drawing goes with the line that led from it, when the two have a group of their own.
+        const g = el.closest('g');
+        if (g && [...g.children].every(c => c === el || c.tagName === 'line')) g.style.visibility = 'hidden';
       }
     });
     await page.waitForTimeout(100);

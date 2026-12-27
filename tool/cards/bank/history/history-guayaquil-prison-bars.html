@@ -129,7 +129,7 @@
       L.sq.push(mk('line', Object.assign(a, {stroke: INK, 'stroke-width': f1(sw), 'stroke-linecap': 'round'}), wall));
     }
     // What the marks are, over them.
-    L.toll = words(wall, (tx0 + tx1) / 2, ty0 - fs * .45, '79 inmates killed', {anchor: 'middle', weight: 800, size: fs * .95, max: tx1 - tx0, min: 9.5});
+    L.toll = words(wall, (tx0 + tx1) / 2, ty0 - fs * .45, '79 inmates killed', {anchor: 'middle', weight: 800, size: Math.max(12, fs * .95), max: tx1 - tx0, min: 9.5});
     if (L.toll.getComputedTextLength() > tx1 - tx0 + 1) L.toll.textContent = '79 killed';
 
     // The lintel and the sill, concrete, with a socket in each for a bar.
@@ -169,7 +169,7 @@
       const tx = pad, ty = pad * .55 + fs * 1.15;
       L.head = words(svg, tx, ty, revealed ? FIRST[0] : TITLE, {weight: revealed ? 800 : 700, fill: revealed ? RED : INK, max: W - 2 * pad});
       if (revealed && L.head.getComputedTextLength() > W - 2 * pad) L.head.textContent = FIRST[1];
-      if (two) { L.sub = words(svg, tx, ty + fs * 1.3, 'Inmates in Ecuador: 11,000 in 2009, over 31,000 now', {weight: 600, size: fs * .9, max: W - 2 * pad, min: 9.5}); L.sub.setAttribute('fill-opacity', .72); }
+      if (two) { L.sub = words(svg, tx, ty + fs * 1.3, 'Inmates in Ecuador: 11,000 in 2009, over 31,000 now', {weight: 600, size: Math.max(12, fs * .9), max: W - 2 * pad, min: 9.5}); L.sub.setAttribute('fill-opacity', .72); }
     }
     // Under the sill: the first one's date, under its bar, and the guess.
     const rowY = oy1 + footH * .5 + fs * .4;

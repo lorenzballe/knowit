@@ -120,7 +120,7 @@ function draw(prev) {
   mk('rect', {x: 1, y: 1, width: W - 2, height: fH - 2, rx: rr, fill: 'none', stroke: INK, 'stroke-width': 2.5});
   // Under the frame: the tonnes recycled under the crates, the CO2 avoided under the cloud's side.
   const vy = two ? fH + fs * 2.95 : fH + fs * 1.3;
-  if (two) { txt(svg, 2, fH + fs * 1.05, 'Glass recycled', {'font-size': fs * .9, 'font-weight': 600, opacity: .8}); txt(svg, W - 2, fH + fs * 1.05, 'CO₂ avoided', {'font-size': fs * .9, 'font-weight': 600, opacity: .8, 'text-anchor': 'end'}); }
+  if (two) { txt(svg, 2, fH + fs * 1.05, 'Glass recycled', {'font-size': Math.max(12, fs * .9), 'font-weight': 600, opacity: .8}); txt(svg, W - 2, fH + fs * 1.05, 'CO₂ avoided', {'font-size': Math.max(12, fs * .9), 'font-weight': 600, opacity: .8, 'text-anchor': 'end'}); }
   txt(svg, 2, vy, two ? `${n} t` : `Glass recycled ${n} t`, {'font-size': two ? fs * 1.35 : fs, 'font-weight': 800, 'font-family': two ? SERIF : FONT});
   txt(svg, W - 2, vy, two ? `≈ ${frac(n)}` : `CO₂ avoided ≈ ${frac(n)}`, {'font-size': two ? fs * 1.35 : fs, 'font-weight': 800, 'font-family': two ? SERIF : FONT, 'text-anchor': 'end'});
   // A tap: the crate of old bottles into the hopper, a crate of new ones out of the mouth, one puff gone.

@@ -14,10 +14,12 @@
 #t::-webkit-slider-thumb{-webkit-appearance:none;width:max(3.8cqh,26px);height:max(3.8cqh,26px);border-radius:50%;background:var(--k);margin-top:calc((max(.8cqh,5px) - max(3.8cqh,26px))/2);box-shadow:0 0 0 .5cqh color-mix(in srgb,var(--k) 18%,transparent)}
 #t::-moz-range-thumb{width:max(3.8cqh,26px);height:max(3.8cqh,26px);border-radius:50%;border:0;background:var(--k)}
 #ticks{display:flex;justify-content:space-between;padding:0 .5cqw}
-#ticks button{font:700 max(1.6cqh,12px)/1.2 var(--mono);color:var(--k);background:none;border:0;padding:.4cqh 0;cursor:pointer;opacity:.55;letter-spacing:.02em}
+#ticks button{font:700 max(1.6cqh,12px)/1.2 var(--mono);color:var(--k);background:none;border:0;padding:.4cqh 0;cursor:pointer;opacity:.76;letter-spacing:.02em}
 #ticks button.on{opacity:1}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.35 var(--body);margin:0;overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}.told #scrub{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Scrub · timeline">
   <div class="in">
@@ -88,7 +90,6 @@ function build(){
     const t=Kit.mk('text',{x:cx,y:cy+f*0.4,'text-anchor':'middle',fill:'currentColor',style:`font:800 ${Math.max(f*1.1,12)}px var(--mono)`},gY); t.textContent=i+1;
     yrs.push(r);
   }
-  const yl=Kit.mk('text',{x:x0+aw/2,y:yTop-f*0.6,'text-anchor':'middle',fill:'currentColor',style:`font:600 ${Math.max(f*0.9,12)}px var(--body)`},gY); yl.textContent='years of energy, one person';
   S={W,H,f,capB,capS,gB,bottles,D,L,parts,gG,rays,halo,core,bolt,gY,yrs,vw,vh,vy,rmax,y0,ah};
 }
 
@@ -123,7 +124,7 @@ function setT(t){
   S.gY.setAttribute('opacity',p4);
   S.yrs.forEach((y,i)=>y.setAttribute('opacity',cl(p4*10-i)));
   [...Kit.$('ticks').children].forEach((b,i)=>b.classList.toggle('on',i===k));
-  if(t>=3.95&&!done){done=true;Kit.haptic('success');Kit.hide('say');Kit.show('why');Kit.show('keep');}
+  if(t>=3.95&&!done){done=true;Kit.haptic('success');Kit.$('card').classList.add('told'); Kit.hide('say');Kit.show('why');Kit.show('keep');}
 }
 
 const rng=Kit.$('t'), proxy={v:0}; let lastK=0;

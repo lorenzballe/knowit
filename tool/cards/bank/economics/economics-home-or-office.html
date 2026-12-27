@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: you have not weighed an argument until you know what would change your mind.
+     The gesture is the point: the reader takes a side, and the other side grows until it owns the top of the card, and speaks.
+     The pill lets the reader change side: then the card changes too, so both best cases are heard.
+     From the loved prototype "Devil's advocate" of 19 December 2026: the same question, the same two sides, the same closing question.
+     For the office: engineers at a Fortune 500 online retailer, 2019 to 2024; sitting near teammates raised the feedback on their code by 18.3%
+     and improved the code, most for the younger and the newer (Emanuel, Harrington and Pallais, 2025; their 2023 version said 22%).
+     For home: 1,612 staff of Trip.com, drawn by their birthdays; two days a week at home cut quitting from 7.2 to 4.8%, a third,
+     with no change in reviews and promotions over two years (Bloom, Han and Liang, Nature, 2024).
+     The pictures count: 11 notes and 2 more are +18%; one letter torn up of three is a third less. -->
+<title>Home or office</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .q{font-size:max(3.4cqh,18.7px)}
+#head{font-size:max(3.8cqh,19.5px);line-height:1.1;letter-spacing:-.012em}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em}
+.card .react{gap:6px}.card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap}
+html.kit-app .card .react .rb.on{background:var(--k);color:var(--c)}
+
+.sides{position:absolute;inset:0;display:flex;gap:max(2.6cqw,9px)}
+.side{flex:1;min-width:0;border:0;margin:0;border-radius:max(3cqh,16px);padding:max(2.4cqh,12px) max(3.8cqw,12px);display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;text-align:left;font:inherit;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.side:active{transform:scale(.97)}
+.home{background:#10100c;color:#FFE600}
+.office{background:#fff;color:#10100c;box-shadow:inset 0 0 0 3px #10100c}
+.side svg{flex:1;min-height:0;width:100%;display:block}
+.side .w{font:900 max(4.5cqh,23px)/.96 var(--display);letter-spacing:-.025em;margin-top:max(1.8cqh,9px)}
+.side .s{font:600 max(2.2cqh,13px)/1.22 var(--body);margin-top:max(.9cqh,5px);text-wrap:balance}
+.side .go{font:800 max(2.1cqh,12.5px)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:max(1.7cqh,10px) max(4cqw,15px);border-radius:99px;margin-top:max(1.6cqh,8px)}
+.home .go{background:#FFE600;color:#10100c}
+.office .go{background:#10100c;color:#fff}
+.hint{font:700 max(2.4cqh,14px)/1.28 var(--body);margin:0}
+
+/* The other side, once it has the floor: its colour takes the top of the card, behind the words. */
+.ground{position:absolute;left:-3px;top:-3px;width:0;height:0;pointer-events:none}
+#proof{position:absolute;pointer-events:none;overflow:visible}
+.label,#head,.words{transition:color .3s}
+.vs-home .label,.vs-home .label .t,.vs-home #head,.vs-home .n,.vs-home .words b{color:#FFE600}
+.vs-home .tag{background:#FFE600;color:#10100c}
+.words{position:absolute;left:0;bottom:max(2.8cqh,13px);width:max(55%,166px);display:flex;flex-direction:column;gap:max(1.2cqh,5px)}
+.words .n{font:900 min(20cqw,11.6cqh)/.9 var(--display);letter-spacing:-.045em;white-space:nowrap;transform-origin:0 80%;margin-left:-.02em}
+.words .t{font:600 max(2.62cqh,13.5px)/1.32 var(--body);margin:0;text-wrap:pretty}
+.vs-home .words .t{color:#fff}.words .t b{font-weight:800}
+.vs-office .t b{background:linear-gradient(transparent 44%,#FFE600 44%,#FFE600 96%,transparent 96%)}
+.tag.on{cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px}
+.tag.on::after{content:"";position:absolute;inset:-14px -12px -14px -14px}
+.tag.on svg{width:13px;height:13px}
+
+/* The foot belongs to the answer: until then its row, beside the save and share, says what will happen. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .hint{min-height:37px;margin:0 calc(var(--kit-corner-w) + 4px) -6px 0}
+@media (max-height:500px){.kit-app .card .keep{padding:9px 14px;line-height:1.35}}
+</style>
+<article class="card" id="card" data-topic="economics" data-kind="Devil’s advocate">
+  <div class="ground" id="ground"></div><div class="ground" id="veil"></div>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">PICK A SIDE</span></div>
+    <h2 class="q" id="q">Where do people do their best work?</h2>
+    <p class="big gone" id="head"></p>
+    <div class="stagebox" id="stage"><svg class="full" aria-hidden="true"></svg>
+      <div class="sides" id="sides">
+        <button class="side home" data-pick="home"><svg id="house" aria-hidden="true"></svg><span class="w">At<br>home</span><span class="s">Quiet, and no commute</span><span class="go">My side</span></button>
+        <button class="side office" data-pick="office"><svg id="tower" aria-hidden="true"></svg><span class="w">At the<br>office</span><span class="s">Colleagues within reach</span><span class="go">My side</span></button>
+      </div>
+      <div class="words gone" id="words"><span class="n" id="n"></span><p class="t" id="t"></p></div>
+    </div>
+    <svg id="proof" class="gone" role="img"></svg>
+    <p class="hint" id="hint">Pick yours.<br>The card takes the other.</p>
+    <div class="keep gone" id="keep"><b>ASK YOURSELF</b>What would it take to change your mind?</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Emanuel et al., 2025; Bloom&nbsp;et&nbsp;al.,&nbsp;2024</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const INK = '#10100c', SUN = '#FFE600', PALE = '#FFF9C4';
+  const $ = Kit.$, mk = Kit.mk, card = $('card'), stage = $('stage'), sides = $('sides'), ground = $('ground'), veil = $('veil'), proof = $('proof'), tag = $('tag'), still = () => Kit.calm || typeof gsap === 'undefined';
+  const CASE = {
+    office: {head: 'The best case<br>for the office', n: '+18%', t: 'At one big firm, engineers who sat near their team got <b>18%&nbsp;more&nbsp;feedback</b> and wrote better code. The young gained most.', alt: 'Eleven sticky notes, and two more in yellow'},
+    home: {head: 'The best case<br>for home', n: '−33%', t: 'In a randomised trial of 1,612 staff, two days a week at home <b>cut&nbsp;quitting by&nbsp;a&nbsp;third</b>. Reviews and promotions: no&nbsp;change.', alt: 'Three letters of resignation, one of them torn up'}
+  };
+  const OTHER = {home: 'office', office: 'home'};
+  let state = 'pick', shown = null, landed = false, busy = false;
+
+  // ---------- the two buildings ----------
+  // Someone at a window: head and shoulders, standing on x, y.
+  const bust = (p, x, y, s, fill) => mk('path', {d: 'M-9 0V-2.5A9 8.5 0 0 1 9 -2.5V0ZM-5.4 -16a5.4 5.4 0 1 1 10.8 0a5.4 5.4 0 1 1 -10.8 0', transform: `translate(${x} ${y}) scale(${s})`, fill}, p);
+  function house() {
+    const svg = $('house'), {W, H} = Kit.fitSvg(svg), puffs = []; svg.innerHTML = '';
+    const u = Math.min(W / 126, H / 146), g = mk('g', {transform: `translate(${W / 2} ${H}) scale(${u})`}, svg), up = H / u;
+    if (up > 178) for (let i = 0, y = -152, x = 33, r = 5; y - r > -up + 2 && i < 5; i++, y -= r * 2 + 3, x += 3.5, r += 1.6) puffs.push(mk('circle', {cx: x, cy: y, r, fill: SUN}, g));
+    mk('rect', {x: 26, y: -143, width: 15, height: 48, fill: SUN}, g);
+    mk('path', {d: 'M0 -138L63 -78V-70H52V0H-52V-70H-63V-78Z', fill: SUN, stroke: SUN, 'stroke-width': 3, 'stroke-linejoin': 'round'}, g);
+    mk('circle', {cx: 0, cy: -98, r: 9.5, fill: INK}, g); mk('path', {d: 'M0 -108V-88M-10 -98H10', stroke: SUN, 'stroke-width': 2.4}, g);
+    // One at the desk, a laptop open.
+    mk('rect', {x: -42, y: -62, width: 54, height: 42, rx: 3, fill: INK}, g);
+    bust(g, -23, -20, 1.35, '#ffffff'); mk('path', {d: 'M-14 -20L-9 -36H7L3 -20Z', fill: SUN}, g);
+    mk('rect', {x: -46, y: -20, width: 62, height: 5, rx: 2, fill: INK}, g);
+    mk('path', {d: 'M22 0V-46a11 11 0 0 1 22 0V0Z', fill: INK}, g); mk('circle', {cx: 39.5, cy: -22, r: 2, fill: SUN}, g);
+    return puffs;
+  }
+  function tower() {
+    const svg = $('tower'), {W, H} = Kit.fitSvg(svg), lit = []; svg.innerHTML = '';
+    const u = Math.min(W / 126, H / 146), g = mk('g', {transform: `translate(${W / 2} ${H}) scale(${u})`}, svg), up = H / u, floors = Math.max(3, Math.floor((up - 62) / 30)), top = -(44 + floors * 30);
+    mk('path', {d: `M-26 ${top}V${top - 9}H6V${top}M22 ${top}V${top - 15}`, fill: INK, stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round'}, g);
+    mk('rect', {x: -53, y: top, width: 106, height: -top, rx: 3, fill: INK}, g);
+    // A light on wherever two are talking it over.
+    const crew = [[1, 2, 0], [2, 1, 1], [0, 2, 1], [1, 1, 2], [2, 0, 1], [1, 2, 1]];
+    for (let f = 0; f < floors; f++) for (let c = 0; c < 3; c++) {
+      const n = crew[f % crew.length][c], x = -45 + c * 32, y = top + 9 + f * 30;
+      mk('rect', {x, y, width: 26, height: 22, rx: 1.5, fill: '#ffffff'}, g);
+      if (n === 1) bust(g, x + 13, y + 22, .74, INK);
+      if (n === 2) { lit.push(mk('rect', {x, y, width: 26, height: 22, rx: 1.5, fill: SUN}, g)); bust(g, x + 7.4, y + 22, .68, INK); bust(g, x + 18.6, y + 22, .68, INK); }
+    }
+    mk('path', {d: 'M-17 0V-27H17V0Z', fill: SUN}, g); mk('path', {d: 'M0 0V-27', stroke: INK, 'stroke-width': 2.6}, g); mk('rect', {x: -23, y: -32.5, width: 46, height: 5.5, rx: 1.5, fill: '#ffffff'}, g);
+    return lit;
+  }
+
+  // ---------- what each side brings, counted ----------
+  // The room right of the words, from under the pill to the foot of the ground. Where the words are short of it
+  // (three reactions on two rows), the number gives way to the headline.
+  function room() {
+    const n = $('n'); n.style.fontSize = ''; const tight = 4 - $('words').offsetTop; if (tight > 0) n.style.fontSize = Math.max(34, parseFloat(getComputedStyle(n).fontSize) - tight / .9) + 'px';
+    const c = card.getBoundingClientRect(), w = $('words').getBoundingClientRect(), l = tag.getBoundingClientRect(), b = stage.getBoundingClientRect(), k = c.width / card.offsetWidth, m = 6;
+    const i = document.querySelector('.in').getBoundingClientRect(), left = (w.right - i.left) / k + 14 - m, top = (l.bottom - i.top) / k + 15 - m, W = (c.right - i.left) / k - 16 + m - left, H = (b.bottom - i.top) / k - 13 + m - top;
+    proof.classList.remove('gone'); px(proof, {left, top, width: W, height: H}); Kit.fitSvg(proof); proof.innerHTML = ''; proof.setAttribute('aria-label', CASE[shown].alt);
+    return {x0: m, y0: m, w: W - 2 * m, h: H - 2 * m};
+  }
+  const MARKS = ['M22 32H76M22 50H64M22 68H44', 'M26 52L42 70L76 30', 'M40 24c-12 0-8 10-8 16s-3 10-9 10c6 0 9 4 9 10s-4 16 8 16M60 24c12 0 8 10 8 16s3 10 9 10c-6 0-9 4-9 10s4 16-8 16', 'M22 66q18-36 52-22M58 28l17 15-18 13', 'M36 38a14 13 0 1 1 21 11c-6 4-7 6-7 11M50 75v1', 'M22 40H74M22 58H56'];
+  function notes() { // eleven notes, and two more
+    const R = room(), out = [], cols = 3, rows = 5;
+    const s = Math.min(R.w / (cols + .1), R.h / (rows + .3)), px = (R.w - s) / (cols - 1), py = Math.min((R.h - s) / (rows - 1), s * 1.13), top = R.y0 + (R.h - py * (rows - 1) - s) / 2;
+    const at = [[1, 0], [2, 0], [0, 1], [1, 1], [0, 2], [1, 2], [2, 2], [1, 3], [2, 3], [0, 4], [1, 4], [2, 1], [0, 3]], tilt = [-5, 5, 4, -4, -6, 3, 6, 5, -4, 4, -5, -7, 7];
+    at.forEach(([c, r], i) => {
+      const more = i > 10, g = mk('g', {transform: `translate(${R.x0 + s / 2 + c * px} ${top + s / 2 + r * py}) rotate(${tilt[i]})`}, proof), p = mk('g', {}, g), k = s * (more ? 1.12 : .98), h = k / 2, f = k * .2;
+      if (more) mk('path', {d: `M${-h + 3} ${-h + 4}H${h + 3}V${h + 4}H${-h + 3}Z`, fill: INK}, p);
+      mk('path', {d: `M${-h} ${-h}H${h}V${h - f}L${h - f} ${h}H${-h}Z`, fill: more ? SUN : PALE, stroke: INK, 'stroke-width': more ? 2.6 : 1.8, 'stroke-linejoin': 'round'}, p);
+      mk('path', {d: `M${h} ${h - f}H${h - f}V${h}Z`, fill: '#ffffff', stroke: INK, 'stroke-width': more ? 2.2 : 1.6, 'stroke-linejoin': 'round'}, p);
+      const m = mk('g', {transform: `translate(${-h} ${-h}) scale(${k / 100})`}, p); mk('path', {d: MARKS[more ? (i === 11 ? 1 : 0) : [0, 5, 2, 0, 1, 5, 4, 3, 0, 5, 0][i]], fill: 'none', stroke: INK, 'stroke-width': (more ? 3 : 2.2) * 100 / k, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, m);
+      out.push(p);
+    });
+    return {office: true, all: out};
+  }
+  function letters() { // three letters of resignation, one torn up
+    const R = room(), w = R.w, h = Math.min(w * .7, (R.h - 24) / 3.08), gap = Math.min(20, (R.h - 3.08 * h) / 2), y0 = R.y0 + (R.h - 3 * h - 2 * gap) / 2, out = {sheets: [], halves: []};
+    [-5, 4, -2].forEach((a, i) => {
+      const g = mk('g', {transform: `translate(${R.x0 + w / 2} ${y0 + h / 2 + i * (h + gap)}) rotate(${a})`}, proof), move = mk('g', {}, g), torn = i === 2;
+      const sheet = p => {
+        mk('rect', {x: -w / 2, y: -h / 2, width: w, height: h, rx: 2, fill: torn ? SUN : '#ffffff'}, p);
+        mk('text', {x: -w * .02, y: h * .04, 'text-anchor': 'middle', fill: INK, 'font-family': 'Caveat, cursive', 'font-weight': 700, 'font-size': Math.min(h * .56, w * .38)}, p).textContent = 'I quit.';
+        const q = h / 100; mk('path', {d: 'M-34 6c10-22 20-24 17-8s-15 14-9-1 14-7 16 1 7 4 10-3 6-4 8 1 8 4 11-1 8-2 16-1', transform: `translate(${w * .17} ${h * .33}) scale(${q * .82})`, fill: 'none', stroke: INK, 'stroke-width': 1.9 / q / .82, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, p);
+      };
+      out.sheets.push(move);
+      if (!torn) return sheet(move);
+      const zig = [[.03, -.5], [-.05, -.3], [.05, -.1], [-.05, .12], [.04, .32], [-.03, .5]].map(([x, y]) => `${x * w} ${y * h}`);
+      for (const s of [-1, 1]) {
+        const id = 'half' + (s > 0 ? 'b' : 'a'), c = mk('clipPath', {id}, move); mk('path', {d: `M${zig.join('L')}L${s * w * .52} ${h * .52}L${s * w * .52} ${-h * .52}Z`}, c);
+        const o = mk('g', {}, move); sheet(mk('g', {'clip-path': `url(#${id})`}, o)); out.halves.push(o); rip(o, s, 1);
+      }
+    });
+    return out;
+  }
+  const rip = (o, s, k) => o.setAttribute('transform', `translate(${s * 4 * k} ${s * 2.5 * k}) rotate(${s * 5.5 * k})`);
+  const evidence = () => shown === 'office' ? notes() : letters();
+  function enter(T, at) { // the picture arrives, and counts as it does
+    const e = evidence(), mid = {transformOrigin: '50% 50%'};
+    if (e.office) {
+      T.fromTo(e.all.slice(0, 11), {opacity: 0, scale: .5, ...mid}, {opacity: 1, scale: 1, duration: .22, ease: 'power2.out', stagger: .04}, at);
+      T.fromTo(e.all.slice(11), {opacity: 0, scale: 2, ...mid}, {opacity: 1, scale: 1, duration: .28, ease: 'power3.in', stagger: .22}, at + .7);
+    } else {
+      const pull = {k: 0}; e.halves.forEach((o, i) => rip(o, i ? 1 : -1, 0));
+      T.fromTo(e.sheets, {opacity: 0, x: 90}, {opacity: 1, x: 0, duration: .42, ease: 'power3.out', stagger: .12}, at);
+      T.to(pull, {k: 1, duration: .32, ease: 'back.out(2.4)', onUpdate: () => e.halves.forEach((o, i) => rip(o, i ? 1 : -1, pull.k))}, at + .95);
+    }
+  }
+
+  // ---------- the other side takes the floor ----------
+  const floor = () => { const c = card.getBoundingClientRect(), k = c.width / card.offsetWidth; return {left: -3, top: -3, width: card.offsetWidth + 6, height: (stage.getBoundingClientRect().bottom - c.top) / k + 3}; };
+  const px = (e, r) => Object.assign(e.style, {left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px'});
+  function speak(side) {
+    const c = CASE[side]; shown = side; card.classList.toggle('vs-home', side === 'home'); card.classList.toggle('vs-office', side === 'office');
+    $('head').innerHTML = c.head; $('n').textContent = c.n; $('t').innerHTML = c.t;
+  }
+  function pick(k) {
+    if (state !== 'pick') return; state = 'done'; Kit.haptic('light'); const to = OTHER[k];
+    const mine = sides.querySelector('.' + k), its = sides.querySelector('.' + to), inn = document.querySelector('.in').getBoundingClientRect(), c = card.getBoundingClientRect(), z = c.width / card.offsetWidth, leaving = [$('q'), $('hint')], at = leaving.map(e => e.getBoundingClientRect()), old = sides.getBoundingClientRect(), from = its.getBoundingClientRect();
+    Kit.answer({choice: k === 'home' ? 'At home' : 'At the office', correct: null});
+    speak(to); tag.classList.add('on'); tag.setAttribute('role', 'button'); tag.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8H20M15 3L20 8L15 13M21 17H4M9 12L4 17L9 22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>SWITCH SIDES';
+    const rows = [$('keep'), $('react')], foot = document.querySelector('.foot'); [$('head'), $('words'), ...rows].forEach(e => e.classList.remove('gone')); Kit.react($('react'));
+    leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: at[i].left - inn.left + 'px', top: at[i].top - inn.top + 'px', width: at[i].width + 'px'}));
+    ground.className = 'ground ' + to;
+    if (still()) { [...leaving, sides].forEach(e => e.classList.add('gone')); landed = true; Kit.onShow.card(); setTimeout(Kit.onShow.card, 160); return; }
+    busy = true; gsap.set([$('head'), '#n', '#t', ...rows, foot], {opacity: 0});
+    const now = stage.getBoundingClientRect(); Object.assign(sides.style, {inset: 'auto', left: 0, top: old.top - now.top + 'px', width: old.width + 'px', height: old.height + 'px', pointerEvents: 'none'});
+    px(ground, {left: (from.left - c.left) / z, top: (from.top - c.top) / z, width: from.width / z, height: from.height / z}); ground.style.borderRadius = getComputedStyle(its).borderRadius;
+    Object.assign(its.style, {background: 'none', boxShadow: 'none'});
+    const T = gsap.timeline();
+    T.to(its, {opacity: 0, duration: .24, ease: 'power1.out'}, 0).to(mine, {opacity: 0, duration: .26, ease: 'power1.in'}, .02).to(leaving, {opacity: 0, duration: .22}, 0);
+    T.to(ground, {left: -3, top: -3, width: card.offsetWidth + 6, borderRadius: 0, duration: .7, ease: 'power3.inOut'}, .06).to(ground, {height: () => floor().height, duration: .7, ease: 'power3.inOut'}, .06);
+    T.fromTo('#head', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .4, ease: 'power2.out'}, .55);
+    T.add(() => {
+      landed = true; [...leaving, sides].forEach(e => e.classList.add('gone')); px(ground, floor());
+      const S = gsap.timeline({onComplete: () => { busy = false; }});
+      S.fromTo('#n', {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)'}, 0).fromTo('#t', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, ease: 'power2.out'}, .2);
+      enter(S, .15); S.fromTo([...rows, foot], {opacity: 0, y: 10}, {opacity: 1, y: 0, duration: .45, stagger: .1, ease: 'power2.out'}, .85);
+    }, .8);
+  }
+  // Changing side: the other colour opens from the pill, and the other best case is heard.
+  function swap() {
+    if (!landed || busy) return; Kit.haptic('selection'); const to = OTHER[shown];
+    if (still()) { speak(to); ground.className = 'ground ' + to; Kit.onShow.card(); return; }
+    busy = true; const c = card.getBoundingClientRect(), z = c.width / card.offsetWidth, p = tag.getBoundingClientRect(), f = floor(), x = (p.left + p.width / 2 - c.left) / z + 3, y = (p.top + p.height / 2 - c.top) / z + 3, far = Math.hypot(Math.max(x, f.width - x), f.height - y) + 4, o = {r: 0}, cut = () => { veil.style.clipPath = veil.style.webkitClipPath = `circle(${o.r}px at ${x}px ${y}px)`; };
+    veil.className = 'ground ' + to; px(veil, f); cut();
+    const T = gsap.timeline({onComplete: () => { busy = false; }});
+    T.to(['#n', '#t', '#head', proof], {opacity: 0, duration: .16}, 0).to(o, {r: far, duration: .62, ease: 'power2.inOut', onUpdate: cut}, .04);
+    T.add(() => { speak(to); proof.innerHTML = ''; gsap.set(proof, {opacity: 1}); }, .2).fromTo('#head', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .36, ease: 'power2.out', immediateRender: false}, .4);
+    T.add(() => { ground.className = 'ground ' + to; px(ground, f); veil.removeAttribute('style'); const S = gsap.timeline({onComplete: () => { busy = false; }}); busy = true; S.fromTo('#n', {opacity: 0, scale: .6}, {opacity: 1, scale: 1, duration: .5, ease: 'back.out(1.8)'}, 0).fromTo('#t', {opacity: 0, y: 8}, {opacity: 1, y: 0, duration: .45, ease: 'power2.out'}, .15); enter(S, .1); }, .68);
+  }
+  sides.querySelectorAll('.side').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));
+  tag.addEventListener('click', swap);
+
+  Kit.onShow.card = () => { if (state === 'pick') { house(); tower(); } else if (landed) { px(ground, floor()); evidence(); } };
+  // The lights come on where two are talking, the chimney smokes.
+  Kit.onEnter.card = () => {
+    if (still() || state !== 'pick' || (Kit.env && Kit.env.preview)) return; const puffs = house(), lit = tower();
+    if (puffs.length) gsap.from(puffs, {opacity: 0, scale: .2, y: 14, transformOrigin: '50% 50%', duration: .5, ease: 'back.out(1.6)', stagger: .12, delay: .45});
+    gsap.from(lit, {opacity: 0, duration: .12, stagger: .11, delay: .45});
+  };
+  Kit.play.card = async () => { sides.querySelector('.home').click(); await new Promise(r => setTimeout(r, Kit.calm ? 400 : 3000)); };
+})();
+Kit.single();
+</script>
+</html>

@@ -1,0 +1,52 @@
+{
+  "id": "space-pluto-over-usa",
+  "topic": "space",
+  "genre": "space.think_at_scale",
+  "strand": "space.think_at_scale.tiny_and_huge",
+  "also": [
+    "space.think_at_scale.sizes"
+  ],
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "reflection",
+  "question": "Pluto was a planet until 2006. How wide is it, next to the USA?",
+  "answer": "About half as wide. Pluto measures 2,377 km across; the 48 states reach about 4,600 km from coast to coast. Pluto is smaller than our Moon, too, which is about 3,480 km wide. In 2006 it was moved from the planets to the dwarf planets.",
+  "move": "To feel how big a world is, lay it over a map you know.",
+  "trap": "Calling it a planet makes it sound bigger than any country.",
+  "simply": "Set Pluto down on a map of the United States and it would not even cover it: put one edge on the coast of California and the other would stop somewhere in the middle of the country.",
+  "why": "Sizes in space arrive as bare numbers, and a bare number leaves no picture. Laid over somewhere you have crossed or seen on a map, the same number becomes a drive or a flight. The trick works for a lake, a wildfire or an iceberg in the news.",
+  "sure": 0.35,
+  "keywords": [
+    "pluto",
+    "dwarf planet",
+    "united states",
+    "scale",
+    "moon"
+  ],
+  "era": "recent",
+  "region": "none",
+  "hook": "number",
+  "mood": "wonder",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "skills": [
+    "numbers",
+    "science"
+  ],
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "label": "Interactive card: Pluto drawn over a map of the United States. The reader drags a slider, or the planet itself, to size Pluto against the country, then sees it at its true scale.",
+    "ground": "#0f1530"
+  },
+  "source": "NASA, Pluto: Facts; Natural Earth map",
+  "source_kind": "institution",
+  "reference": "https://science.nasa.gov/dwarf-planets/pluto/facts/ (NASA, Pluto: Facts; the Moon's width from NASA, Moon Facts; the width of the 48 states from USGS, Elevations and Distances in the United States; the map from Natural Earth, 1:50m)",
+  "quote": "Pluto is only about 1,400 miles wide. At that small size, Pluto is only about half the width of the United States.",
+  "written": "2026-12-27",
+  "pick": 2
+}

@@ -13,6 +13,8 @@
 #cv{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .done .q{font-size:max(2.4cqh,15px)}
 .say{overflow-wrap:break-word}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="psychology" data-kind="Swing the needle · brush the trees">
   <div class="in">
@@ -31,7 +33,7 @@
 (() => {
   const cv = Kit.$('cv'), card = Kit.$('card'), say = Kit.$('say');
   const oc = document.createElement('canvas');
-  let ox = null, x = null, W = 0, H = 0, dpr = 1, fs = 12, SH = 0, L = 0, LS = 0, rw = 6, rb = 5;
+  let ox = null, x = null, W = 0, H = 0, dpr = 1, fs = 12, SH = 0, L = 0, LS = 0, flat = false, rw = 6, rb = 5;
   let RC = {x: 0, y: 0}, D = {cx: 0, cy: 0, R: 60}, BODY = 'Figtree, sans-serif';
   // flat palette: the card's ink and colour, their tints, and two meaning colours
   let KC = [255, 255, 255], CC = [155, 92, 255], INK = '#ffffff', EDGE = '#5a2ea6';
@@ -99,7 +101,9 @@
     KC = hex(cs.getPropertyValue('--k'), KC); CC = hex(cs.getPropertyValue('--c'), CC);
     INK = mix(100); EDGE = cs.getPropertyValue('--edge').trim() || EDGE;
     fs = Math.max(12, Math.min(15, W / 28));
-    SH = H * .6;
+    // A short card, once the trees are gone: the hill takes the gauge's room, and the reading stays under it in words.
+    flat = S.phase === 'reveal' && H < 200;
+    SH = flat ? H - fs * 2 : H * .6;
     RC = {x: W * .5, y: SH * .64}; L = W * .42; LS = W * .56;
     rw = Math.max(6, SH * .04); rb = Math.max(5, rw * .85);
     const R = Math.max(60, Math.min(W * .42, (H - SH) - fs * 3.4));
@@ -211,7 +215,7 @@
       o.fillStyle = mix(85);
       let p = toScr(la2); o.fillText('−14°', p.x, p.y);
       p = toScr(lc); o.fillText('−14°', p.x, p.y);
-      o.fillStyle = AMBER; p = toScr({x: 0, y: -up}); o.fillText('−3° · down', p.x, p.y);
+      o.fillStyle = INK; o.font = `800 ${fs}px ${BODY}`; p = toScr({x: 0, y: -up}); o.fillText('−3° · down', p.x, p.y);
       p = toScr({x: -W * .26, y: hzY - fs * .7}); o.fillText('True level', p.x, p.y);
       o.globalAlpha = 1;
     }
@@ -244,6 +248,10 @@
   }
   function drawDial() {
     const {cx, cy, R} = D, k = S.dial; if (k <= 0) return;
+    if (flat) {
+      x.save(); x.font = `600 ${fs}px ${BODY}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = INK;
+      x.fillText(`True ${fmt(-3)} · you ${fmt(S.guess)}`, cx, H - fs * .8); x.restore(); return;
+    }
     const big = R >= fs * 8.4, mid = R >= fs * 5.6, roomy = R >= fs * 6;
     x.save(); x.globalAlpha = cl(k, 0, 1); x.translate(0, (1 - k) * fs * 4);
     const dp = (r, b) => { x.beginPath(); x.arc(cx, cy, r, Math.PI, 0); x.lineTo(cx + r, cy + b); x.lineTo(cx - r, cy + b); x.closePath(); };
@@ -283,8 +291,8 @@
     x.font = `600 ${fs}px ${BODY}`;
     if (x.measureText(txt).width + fs * 2 > W - 8 && S.phase === 'reveal') txt = `True −3° · you ${fmtS(S.guess)}`;
     const py = cy + fs * 2.0;
-    x.globalAlpha = cl(k, 0, 1) * (S.phase === 'guess' && !S.touched && !Kit.calm ? .65 + .35 * Math.sin(T * 4) : 1);
-    x.fillStyle = mix(90); x.textBaseline = 'middle'; x.fillText(txt, cx, py + 1);
+    x.globalAlpha = cl(k, 0, 1) * (S.phase === 'guess' && !S.touched && !Kit.calm ? .85 + .15 * Math.sin(T * 4) : 1);
+    x.fillStyle = mix(100); x.textBaseline = 'middle'; x.fillText(txt, cx, py + 1);
     x.restore();
   }
 
@@ -364,7 +372,7 @@
     if (S.phase === 'reveal') return;
     S.phase = 'reveal'; mode = null; cv.style.cursor = 'default';
     parts.forEach(p => { p.rel = T + p.d; });
-    Kit.haptic('success'); card.classList.add('done');
+    Kit.$('card').classList.add('told'); Kit.haptic('success'); card.classList.add('done');
     if (Kit.calm || typeof gsap === 'undefined') { S.rot = 0; S.rev = 1; S.hz = 1; S.bub = -.55; parts.forEach(p => { p.gone = true; }); na = nt = -3; nv = 0; finish(); return; }
     gsap.timeline()
       .to(S, {rev: 1, duration: 1.4, ease: 'power2.out'}, .15)

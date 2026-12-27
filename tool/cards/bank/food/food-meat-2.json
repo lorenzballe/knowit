@@ -10,10 +10,10 @@
   "options": [
     "About 80%",
     "About half",
-    "About 18%"
+    "About 17%"
   ],
   "correct": 2,
-  "answer": "About 18%. Our World in Data, using UN farm statistics, finds livestock, counting pasture and feed land, uses about 77% of the world's farmland yet supplies 18% of its calories and 37% of its protein. Animals burn most of what they eat keeping warm and moving. Most of that land feeds animals, not people.",
+  "answer": "About 17%. Our World in Data, using UN farm statistics, finds livestock, counting pasture and feed land, uses about 80% of the world's farmland, yet meat, dairy and farmed fish supply 17% of its calories and 38% of its protein. Animals burn most of what they eat keeping warm and moving. Most of that land feeds animals, not people.",
   "move": "Count what goes into a system, not only what comes out.",
   "ask": "Which part of my life takes the most of my time while giving back the least?",
   "trap": "About half, since meat and milk fill so many rich-world plates.",
@@ -40,21 +40,21 @@
     "items": [
       {
         "label": "Farmland used by livestock",
-        "value": 77,
+        "value": 80,
         "hi": true
       },
       {
         "label": "Calories from livestock",
-        "value": 18
+        "value": 17
       },
       {
         "label": "Protein from livestock",
-        "value": 37
+        "value": 38
       }
     ],
-    "caption": "Livestock uses about 77% of farmland for 18% of calories and 37% of protein."
+    "caption": "Livestock uses about 80% of farmland for 17% of calories and 38% of protein."
   },
-  "source": "Ritchie, Our World in Data, 2019",
+  "source": "Ritchie & Roser, Our World in Data, 2024",
   "source_kind": "statistics",
   "reference": "https://ourworldindata.org/global-land-for-agriculture",
   "written": "2026-10-03"

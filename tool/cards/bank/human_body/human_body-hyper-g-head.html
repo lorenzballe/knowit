@@ -16,7 +16,7 @@
 #pic{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:ew-resize;overflow:visible}
 #up{align-self:flex-start}
 #why{margin:0;font:600 max(1.9cqh,13px)/1.35 var(--body);overflow-wrap:anywhere}
-.say b{color:#ffd23f}
+.say b{color:var(--k)}
 .say{overflow-wrap:anywhere}
 /* once answered the question steps back, so the diorama keeps its room */
 .card:has(#why:not(.gone)) .q{font-size:max(2.7cqh,15px)}
@@ -117,7 +117,9 @@
     mk('circle', {cx: sx, cy: sy, r: sr, fill: P.mustard}, gSun);
     mk('circle', {cx: sx - sr * .22, cy: sy - sr * .22, r: sr * .55, fill: '#ffffff'}, gSun);
     const gCl = layer('clouds', 'pff');
-    const c1g = cloud(gCl, W * .1, t0 + rg * .3, Math.max(8, Math.min(W * .036, rg * .1)));
+    // under a low sky the first cloud floats beside the sun, off the left-hand 'hyper-G'
+    const low = rg < fs * 5.4 && !S.revealed;
+    const c1g = cloud(gCl, W * (low ? .7 : .1), low ? t0 * .5 : t0 + rg * .3, Math.max(8, Math.min(W * .036, rg * .1)));
     const c2g = cloud(gCl, W * .51, t0 + rg * .68, Math.max(7, Math.min(W * .03, rg * .09)));
     if (!Kit.calm) { twk.push(gsap.to(c1g, {x: W * .02, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut'}));
       twk.push(gsap.to(c2g, {x: -W * .015, duration: 6.5, yoyo: true, repeat: -1, ease: 'sine.inOut'})); }
@@ -145,9 +147,9 @@
     E.fr = {p0: len[0] * .55 / tot, up: (len[0] + len[1] * .74) / tot};
     const hm1 = bez([x1, yb], c1, c2, [ex1, ya], .5), hm2 = bez([ex2, ya], m1, m2, [x5, yb], .5);
     const gLab = mk('g', {}, gSky);
-    E.lab.push(keepIn(txt(gLab, hm1[0] - fs * .7, hm1[1] + fs * .35, 'hyper-G', {fill: P.terraL, 'text-anchor': 'end'})));
-    E.lab.push(keepIn(txt(gLab, hm2[0] + fs * .7, hm2[1] + fs * .35, 'hyper-G', {fill: P.terraL})));
-    E.lab.push(txt(gLab, (ex1 + ex2) / 2, Math.min(pk + fs * 1.6, ya + fs * .2), 'zero-G', {'text-anchor': 'middle', opacity: .85}));
+    E.lab.push(keepIn(txt(gLab, hm1[0] - fs * .7, hm1[1] - fs * .6, 'hyper-G', {'text-anchor': 'end'})));
+    E.lab.push(keepIn(txt(gLab, hm2[0] + fs * .7, hm2[1] - fs * .6, 'hyper-G', {})));
+    E.lab.push(txt(gLab, (ex1 + ex2) / 2, Math.min(pk + fs * 1.6, ya + fs * .2), 'zero-G', {'text-anchor': 'middle', opacity: 1}));
     if (S.revealed) E.lab.forEach(l => l.setAttribute('opacity', 0));
 
     // the plane, a paper cut-out
@@ -245,7 +247,7 @@
     E.cup = mk('path', {fill: 'none', stroke: P.terra, 'stroke-width': R * .075, 'stroke-linecap': 'round'}, E.canal);
     mk('path', {d: `M${cx - R * .62},${cy - R * .55} A${R * .83} ${R * .83} 0 0 1 ${cx - R * .1},${cy - R * .82}`, fill: 'none', stroke: '#fff', 'stroke-width': R * .06, 'stroke-linecap': 'round', opacity: .55}, gLens);
     keepIn(txt(gLens, cx, cy - R - fs * .6, 'vestibular system', {'text-anchor': 'middle', fill: P.mustard}));
-    const ie = keepIn(txt(gLens, cx, cy + R + fs * 1.35, 'inside the inner ear', {'text-anchor': 'middle', 'font-weight': 600, opacity: .85}));
+    const ie = keepIn(txt(gLens, cx, cy + R + fs * 1.35, 'inside the inner ear', {'text-anchor': 'middle', 'font-weight': 600, opacity: 1}));
     if (leftOf(ie) < hx + 1.42 * r + fs * .6) { ie.setAttribute('x', cx); ie.textContent = 'the inner ear'; keepIn(ie); }
     if (cy + R + fs * 1.6 > bot - fs * .5) ie.remove();   // no room under the lens in a low picture: the strip keeps its row
 

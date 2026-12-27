@@ -1,0 +1,56 @@
+{
+  "id": "economics-home-or-office",
+  "topic": "economics",
+  "genre": "economics.work_and_wages",
+  "strand": "economics.work_and_wages.four_day_week",
+  "also": [
+    "philosophy.arguments.good_arguments",
+    "life.work_and_career.choosing_work"
+  ],
+  "kind": "page",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Where do people do their best work?",
+  "answer": "Both sides have good evidence. At one big firm, engineers who sat near their team got 18% more feedback and wrote better code, the young above all. In a randomised trial of 1,612 staff, two days a week at home cut quitting by a third, with no change in reviews or promotions.",
+  "move": "Before you defend a side, say what would change your mind.",
+  "simply": "Think of homework. Alone in your room nobody disturbs you, and you finish sooner. At a table with a friend you chat more, but when you get stuck someone shows you how. Which is better depends on what you need today: quiet, or help.",
+  "why": "Your side in this argument probably comes from your own desk. We look for studies that agree with us, and here each camp can find a good one. Saying beforehand what would change your mind is a quick test of whether you hold the opinion or it holds you.",
+  "views": [
+    "At home: In a randomised trial of 1,612 staff, two days a week at home cut quitting by a third, while reviews and promotions stayed the same for two years. People saved the commute and could fit in an errand.",
+    "At the office: Sitting near teammates raised the feedback engineers got on their code by 18.3% and improved its quality. The gain went mostly to the younger and newer ones, who are still learning the trade and miss the most when they work alone."
+  ],
+  "reacts": true,
+  "keywords": [
+    "working from home",
+    "hybrid work",
+    "office",
+    "productivity",
+    "changing your mind"
+  ],
+  "era": "recent",
+  "region": "world",
+  "hook": "practical",
+  "mood": "practical",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "years",
+  "mature": false,
+  "language": "en",
+  "skills": [
+    "critical",
+    "talk"
+  ],
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "taps",
+    "graded": false,
+    "label": "Interactive card: two panels, a house and an office block, each with a button. The reader picks a side, the card answers with the best case for the other one, and a button changes sides."
+  },
+  "source": "Emanuel et al., 2025; Bloom et al., 2024",
+  "source_kind": "paper",
+  "reference": "https://ideas.repec.org/p/crm/wpaper/25164.html (Emanuel, Harrington and Pallais, The Power of Proximity to Coworkers, RFBerlin Discussion Paper 25164, 2025; and Bloom, Han and Liang, Hybrid working from home improves retention without damaging performance, Nature 630, 2024, doi:10.1038/s41586-024-07500-2)",
+  "quote": "We find that sitting near teammates increases coding feedback by 18.3% and improves code quality. Gains are concentrated among less-tenured and younger employees, who are building human capital.",
+  "written": "2026-12-27",
+  "pick": 2
+}

@@ -16,6 +16,8 @@
 #why .big{font:800 max(2.6cqh,16px)/1.1 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .q,.say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Drag · see it">
   <div class="in">
@@ -85,7 +87,7 @@ function draw(){
 
   // cables
   const cables = [0,1,2].map(i => m('line',{stroke:'#c0392b','stroke-width':Math.max(2.2,fs*.16),'stroke-linecap':'round'}));
-  const cLab = m('text',{'font-size':fs,'font-weight':800,'font-family':'var(--mono)',fill:'#c0392b','text-anchor':'middle'});
+  const cLab = m('text',{'font-size':fs,'font-weight':800,'font-family':'var(--mono)',fill:'color-mix(in srgb,#c0392b 40%,var(--k))','text-anchor':'start',stroke:'var(--c)','stroke-width':4,'stroke-linejoin':'round','paint-order':'stroke'});
   cLab.textContent = 'CABLES';
 
   // readout
@@ -100,16 +102,16 @@ function update(){
   const v = st.v, th = TILT*(1-v), a = th*Math.PI/180;
   G.ship.setAttribute('transform',`translate(${G.px},${G.py}) rotate(${th})`);
   const pts = [[-G.w, -G.hullH*.98],[-G.w, -G.hullH*.6],[-G.w, -G.hullH*.25]];
-  let mx=0,my=0;
+  let lx=0,ly=0;                 // the cables' name starts beside the drum, just over the top cable
   pts.forEach(([ax,ay],i)=>{
     const x = G.px + ax*Math.cos(a) - ay*Math.sin(a);
     const y = G.py + ax*Math.sin(a) + ay*Math.cos(a);
     const sx = G.tx, sy = G.tTop + (i-1)*G.r*.5;
     const c = G.cables[i];
     c.setAttribute('x1',sx);c.setAttribute('y1',sy);c.setAttribute('x2',x);c.setAttribute('y2',y);
-    if(i===0){mx=(sx+x)/2;my=(sy+y)/2;}
+    if(i===0){const m=Math.max(.1,(y-sy)/(x-sx));lx=sx+Math.max(G.r+G.fs*.5,(G.fs*1.35-G.r*.5)/m);ly=sy+m*(lx-sx)-G.fs*.45;}
   });
-  G.cLab.setAttribute('x',mx); G.cLab.setAttribute('y',my - G.fs*.9);
+  G.cLab.setAttribute('x',lx); G.cLab.setAttribute('y',ly);
   G.spokes.setAttribute('transform',`rotate(${-v*900})`);
   G.read.textContent = th < 0.5 ? 'UPRIGHT ✓' : `TILT ${Math.round(th)}°`;
   Kit.$('pct').textContent = Math.round(v*100)+'%';
@@ -118,7 +120,7 @@ function update(){
 function finish(){
   if(done) return; done = true;
   Kit.haptic('success');
-  Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   if(!Kit.calm) gsap.from('#why, #keep',{opacity:0,y:8,stagger:.1,duration:.45,ease:'power3.out'});
 }
 

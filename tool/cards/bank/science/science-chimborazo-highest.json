@@ -8,7 +8,7 @@
   "principle": "counterfactual",
   "question": "Which mountain becomes the highest if Earth stops rotating?",
   "answer": "If Earth stopped spinning, Chimborazo in Ecuador would become the highest point, at 13,600 m. A spinning Earth bulges at the equator, and Chimborazo sits on that bulge, so its summit is the farthest point from Earth's centre. When the spin stops, the seas flatten and drain away from the equator, leaving Chimborazo towering above Everest.",
-  "move": "Height is measured from the sea, and spin shapes where the sea sits.",
+  "move": "Height starts at the sea, and spin decides where the sea sits.",
   "keywords": [
     "chimborazo",
     "everest",

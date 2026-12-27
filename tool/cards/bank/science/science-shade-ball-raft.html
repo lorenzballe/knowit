@@ -58,7 +58,7 @@ Kit.onShow.card = () => {
   gsap.killTweensOf(svg.querySelectorAll('*'));
   const {W, H, f} = Kit.fitSvg(svg);
   svg.textContent = '';
-  const fs = Math.max(f * .78, 11), pad = Math.max(W * .04, 8);
+  const fs = Math.max(f * .78, 12), pad = Math.max(W * .04, 8);
   const wy = H * .42, bh = H * .35, D = H * .37 * .85, cx = W / 2;
   const fy = n => wy + D * (1 - Math.min(n, GOAL) / GOAL);
   // Size the pile so all 264 balls fit above the floor at every step of the climb.

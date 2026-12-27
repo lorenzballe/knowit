@@ -27,6 +27,7 @@
 .say,.q,.body{overflow-wrap:break-word}
 .face .foot{padding-right:120px;box-sizing:border-box;min-width:0}
 .face .foot .src{display:block;white-space:normal;overflow-wrap:break-word;line-height:1.3;max-width:100%}
+@container (max-height:520px){.turn>.back{gap:8px}}
 </style>
 <article class="card" id="card" data-topic="thinking" data-kind="Take a side · how firmly">
   <div class="in">
@@ -196,7 +197,7 @@ const Turn = {
     if (done) return;
     if (!touched) { touched = true; Kit.haptic('selection'); sure.on(); }
     setT(v);
-    Kit.$('say').innerHTML = `Your spot: <b>${spot(t)}</b>. Move it, or say how firmly you hold it.`;
+    Kit.$('say').innerHTML = `Your spot: <b>${spot(t)}</b>. ${sure.asks ? 'Move it, or say how firmly you hold it.' : 'Let go where you stand.'}`;
   }
 
   const sure = Kit.sure(Kit.$('sure'), 'How firmly do you hold it?', pct => {
@@ -247,7 +248,7 @@ const Turn = {
     lab(lb, cx + L, H - fs * .6, 'unclear', W, K);
 
     const dot = Kit.mk('circle', {r: fs * .72, fill: YOU, stroke: Cc, 'stroke-width': 2}, svg);
-    const you = Kit.mk('text', {'text-anchor': 'middle', fill: YOU, style: `font:800 ${fs}px var(--body)`}, svg); you.textContent = 'you';
+    const you = Kit.mk('text', {'text-anchor': 'middle', fill: '#b93a24', style: `font:800 ${fs}px var(--body)`}, svg); you.textContent = 'you';
 
     const st = {a: 0, pl: 0, pr: 0, u: 0, dot: 0, base: 0};
     const place = () => {

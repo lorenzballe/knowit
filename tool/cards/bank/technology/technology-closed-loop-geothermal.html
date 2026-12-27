@@ -16,6 +16,8 @@
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.8cqh,13px)/1.35 var(--body);margin:0}
 #why .big{margin:0}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Hold · simulate">
   <div class="in">
@@ -88,7 +90,7 @@ Kit.onShow.card = () => {
   T(cx, gy - bh * 0.5 + fs * 0.35, 'Heat pump', 'middle', 'var(--k)');
   T(W * 0.05, aT + (aB - aT) * 0.5 + fs * 0.35, 'Groundwater', 'start', PAPER);
   T(xL - dx * 0.7, gy + (aT - gy) * 0.5 + fs * 0.35, 'cold ↓', 'end', 'var(--k)');
-  T(xR + dx * 0.7, gy + (aT - gy) * 0.5 + fs * 0.35, '↑ warm', 'start', '#7a1d00');
+  T(xR + dx * 0.7, gy + (aT - gy) * 0.5 + fs * 0.35, '↑ warm', 'start', '#4a1404');
   T(xR + dx * 0.7, H * 0.6, 'Sealed loop', 'start', 'var(--k)');
   T(xL - dx * 0.7, H * 0.84, 'Warm rock', 'end', 'var(--k)');
   G = {W, H, gy, aT, aB, L, path, dots, aqDots, box};
@@ -128,7 +130,7 @@ gsap.ticker.add((t, dms) => {
 function finish() {
   if (done) return; done = true;
   Kit.haptic('success');
-  Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('ctl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   gsap.to({}, {duration: 0}); speed = 0.4;
   if (!Kit.calm) gsap.from('#why, #keep', {opacity: 0, y: 8, stagger: .1, duration: .4, ease: 'power3.out'});
 }

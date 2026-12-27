@@ -6,10 +6,11 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How did Denmark stop ship captains understating their cargo's value to cut the toll at the Sound?",
-  "answer": "It kept the right to buy the cargo at the declared price. From the 1560s the Sound toll was levied on the value each master declared, and the crown could take the goods at that figure. Declare low and risk selling your cargo cheap; declare high and overpay. Honesty became the cheapest option.",
+  "question": "From 1567 Denmark taxed passing ships on whatever value the captain declared. Why not declare next to nothing?",
+  "answer": "Because the king could buy the cargo at the price you named. Name too little, and he might take a shipload for a song. Economists showed in 2012 that the rule did not make captains honest: a shaded figure still made sense. But on average the crown could collect the tax it wanted, inspecting nothing.",
   "move": "Let people name their own price, then make them stand by it.",
   "ask": "Where could I let someone name their own price, then hold them to it?",
+  "why": "Partners who split up a business use the same rule: one names a price, and the other chooses whether to buy or to sell at it. Nobody has to find out what the thing is really worth, because a price set too low or too high can be turned on whoever named it.",
   "keywords": [
     "sound toll",
     "denmark",
@@ -31,5 +32,6 @@
   "source_kind": "paper",
   "reference": "Haan, Heijnen, Schoonbeek & Toolsema, Sound taxation? On the use of self-declared value, European Economic Review 56(2), 2012, doi:10.1016/j.euroecorev.2011.09.003",
   "written": "2026-09-26",
+  "checked": "2026-12-27",
   "pick": 2
 }

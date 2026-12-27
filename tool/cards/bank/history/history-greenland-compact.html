@@ -101,7 +101,7 @@
     const {W, H} = Kit.fitSvg(svg);
     if (W < 40 || H < 40) return;
     svg.innerHTML = '';
-    const fs = clamp(W * .04, 11, 13.5), k = clamp(W * .0075, 1.8, 2.7), pad = Math.max(8, fs * .7);
+    const fs = clamp(W * .04, 12, 13.5), k = clamp(W * .0075, 1.8, 2.7), pad = Math.max(8, fs * .7);
     // A plate with its own pale Arctic sky and an ink rim: the caption at the top where there is room, the sky the
     // pills pile into, the land and the sea below.
     const capH = H >= 175 ? fs * 2.1 : 0;
@@ -160,7 +160,7 @@
     const cwid = Math.min((W - ux0) * .94, (bank - usTop) / .615), cap = capitol(scene, ux0 + (W - ux0) * .52, bank, cwid, k);
     mk('path', Object.assign({d: `M0,${f1(seaTop)}H${f1(W)}`}, ink(k)), scene);
     // Their names, on the water below them.
-    const nameFs = Math.min(fs * .92, seaH * .5), nameY = seaTop + seaH / 2 + nameFs * .36;
+    const nameFs = Math.min(Math.max(12, fs * .92), seaH * .5), nameY = seaTop + seaH / 2 + nameFs * .36;
     const name = (x, anchor, t) => { const e = mk('text', {x: f1(x), y: f1(nameY), 'text-anchor': anchor, 'font-family': FONT, 'font-size': f1(nameFs), 'font-weight': 800, 'letter-spacing': '.1em', fill: INK}, scene); e.textContent = t; };
     name(pad, 'start', 'GREENLAND'); name(W - pad, 'end', 'USA');
     mk('rect', Object.assign({x: f1(k / 2), y: f1(k / 2), width: f1(W - k), height: f1(H - k), rx: f1(r - k / 2)}, ink(k)), svg);

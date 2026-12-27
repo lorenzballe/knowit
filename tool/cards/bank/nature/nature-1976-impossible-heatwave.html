@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- slug: nature-1976-impossible-heatwave -->
 <!-- The picture: a summer machine. A hopper drops summers as balls through a board of pegs into a row of bins, cooler on
-     the left, hotter on the right; the last bins, red, hold summers as hot as this heatwave. At the start the 1976
+     the left, hotter on the right; the last bins, red, hold summers as hot as June 2026. At the start the 1976
      climate has already dropped its 30 summers: a pile on the left, and nothing reaches the red bins, nothing comes
      close. The reader adds 50 years of trapped heat: the hopper slides to the right, the old pile fades to outlines, and
      the same 30 summers fall again, each one pushed hotter by the same step. Now some land in the red: the impossible
-     has become part of the normal pile. An illustration, not data. Drawn again at its real size whenever its room
+     has become possible. An illustration, not data. Drawn again at its real size whenever its room
      changes. -->
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The 1976 impossibility</title>
@@ -26,24 +26,24 @@
 <article class="card" id="card" data-topic="nature" data-kind="Drop the summers · two climates">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">HEATWAVES</span></div>
-    <h2 class="q">How much more likely is this heatwave today than 50 years ago?</h2>
+    <h2 class="q">Could Europe’s record heatwave of June 2026 have happened in 1976?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pic" role="img" aria-label="A summer machine: a hopper drops summers as balls through pegs into bins from cooler to hotter. The 1976 climate's 30 summers lie piled on the left; none reaches the red bins, as hot as this heatwave."></svg>
+      <svg id="pic" role="img" aria-label="A summer machine: a hopper drops summers as balls through pegs into bins from cooler to hotter. The 1976 climate's 30 summers lie piled on the left; none reaches the red bins, as hot as June 2026."></svg>
       <button id="go">Add 50 years of trapped heat</button>
       <div id="why" class="gone">
-        <p class="big">From impossible to normal</p>
+        <p class="big">Virtually impossible then</p>
         <p class="body">Since 1976 greenhouse gases have trapped an enormous amount of energy, pushing every summer hotter.</p>
       </div>
     </div>
-    <p class="say" id="say">Each ball is one summer of the 1976 climate. None got as hot as this heatwave.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Warming moves yesterday’s impossible extreme into today’s normal summer.</div>
-    <div class="foot"><span class="src">Source · Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026).</span></div>
+    <p class="say" id="say">Each ball is one summer of the 1976 climate. None gets as hot as June 2026.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Fifty years of warming turned an impossible June into a real one.</div>
+    <div class="foot"><span class="src">Source · World Weather Attribution, 2026</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-// Flat colours with one meaning each: the summers cream, the ones as hot as this heatwave red, the machine in ink on a
-// board a shade darker than the card, the bins of summers as hot as this heatwave a light red.
+// Flat colours with one meaning each: the summers cream, the ones as hot as June 2026 red, the machine in ink on a
+// board a shade darker than the card, the bins of summers as hot as June 2026 a light red.
 const INK = '#10100c', BALL = '#fff8ea', HOT = '#e3342b', WARM = '#ff9d8f', BOARD = '#00bd49';
 const N = 30, R = 6, BINS = 11, HOTBIN = 8, HOP = [3, 6];
 // The summers: each one's bounces off the pegs, drawn once. The same 30 fall in both climates, so each summer of 1976
@@ -64,10 +64,10 @@ function build() {
   const {W, H} = Kit.fitSvg(svg);
   const fs = Math.max(12.5, Math.min(14.5, W / 24));
   const bw = (W - 8) / BINS, X = u => 4 + (u + .5) * bw;          // a position in bins, to x
-  const axisH = fs * 1.75, floorY = H - axisH;
+  const axisH = fs * 1.75 + 5, floorY = H - axisH;
   // The machine (its hopper, its triangle of pegs) sits over the bins when there is room; in a short box the two
   // piles stand alone, each named over itself.
-  const lab = fs * 1.45, hopH = Math.max(13, Math.min(bw * .95, H * .09));
+  const lab = fs * 1.7, hopH = Math.max(13, Math.min(bw * .95, H * .09));
   // the summers a little smaller if that is what lets the machine in; its rows of pegs never closer than a summer
   let rb = bw * .22, machine = false, binTop = 0, pegTop = 0, rowH = 0;
   for (const k of [.22, .2]) {
@@ -83,7 +83,7 @@ function build() {
   // The board: a frame round the machine and its bins (round the two named piles, when the machine has no room).
   const top = machine ? lab - 2 : 1.5;
   mk('rect', {x: 1.5, y: Math.max(1.5, top), width: W - 3, height: floorY - Math.max(1.5, top) + 1, rx: 12, fill: BOARD, stroke: INK, 'stroke-width': 2.5}, root);
-  // the bins that summers as hot as this heatwave fall into
+  // the bins that summers as hot as June 2026 fall into
   mk('rect', {x: 4 + HOTBIN * bw, y: binTop, width: (BINS - HOTBIN) * bw, height: floorY - binTop, fill: WARM}, root);
   for (let b = 1; b < BINS; b++) mk('line', {x1: 4 + b * bw, x2: 4 + b * bw, y1: binTop, y2: floorY, stroke: INK, 'stroke-width': b === HOTBIN ? 2.6 : 1.4}, root);
   mk('line', {x1: 1.5, x2: W - 1.5, y1: floorY, y2: floorY, stroke: INK, 'stroke-width': 3}, root);
@@ -91,8 +91,8 @@ function build() {
   const a1 = mk('text', {x: 2, y: H - fs * .42, fill: INK, 'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs}, root);
   a1.textContent = '← cooler summers';
   const a2 = mk('text', {x: W - 2, y: H - fs * .42, 'text-anchor': 'end', fill: INK, 'font-family': 'var(--body)', 'font-weight': 800, 'font-size': fs}, root);
-  a2.textContent = 'as hot as this heatwave';
-  if (box(a1).x + box(a1).width > box(a2).x - 8) { a1.textContent = '← cooler'; if (box(a1).x + box(a1).width > box(a2).x - 8) a2.textContent = 'this heatwave'; }
+  a2.textContent = 'as hot as June 2026';
+  if (box(a1).x + box(a1).width > box(a2).x - 8) { a1.textContent = '← cooler'; if (box(a1).x + box(a1).width > box(a2).x - 8) a2.textContent = 'June 2026'; }
   // its marker: a red bar under the red bins
   mk('rect', {x: 4 + HOTBIN * bw, y: floorY + 3, width: (BINS - HOTBIN) * bw, height: 4, fill: HOT}, root);
 
@@ -127,7 +127,7 @@ function render() {
     const [x, y] = at(WORLDS[0], b, END, HOP[0]);
     mk('circle', {cx: x, cy: y, r: rb, fill: BALL, 'fill-opacity': 1 - st.ghost, stroke: INK, 'stroke-width': 1.5, 'stroke-opacity': 1 - st.ghost * .5, 'stroke-dasharray': st.ghost > .5 ? '2.5 2' : ''}, G.balls);
   });
-  // today's: falling, or landed; the ones as hot as this heatwave red
+  // today's: falling, or landed; the ones as hot as June 2026 red
   if (phase !== 'before') WORLDS[1].balls.forEach((b, i) => {
     const p = st.p[i]; if (p <= 0) return;
     const [x, y] = at(WORLDS[1], b, p, st.hop), hot = p >= END - .02 && b.bin >= HOTBIN;
@@ -146,12 +146,12 @@ function render() {
         mk('line', {x1: x0, x2: x1, y1: y, y2: y, stroke: HOT, 'stroke-width': 3.2, 'stroke-linecap': 'round'}, G.mach);
         mk('path', {d: `M${x1 + 7},${y} L${x1 - 2},${y - 6} L${x1 - 2},${y + 6} Z`, fill: HOT}, G.mach);
       }
-      name(X(HOP[0]), lab - fs * .38, '1976', .5);
+      name(X(HOP[0]), lab - fs * .62, '1976', .5);
     }
     funnel(hx, false);
     // summers waiting in the hopper until they fall
     if (phase !== 'after') for (let k = 0; k < 3; k++) mk('circle', {cx: hx + (k - 1) * rb * 2.1, cy: lab + 3 - rb * .2, r: rb * .9, fill: BALL, stroke: INK, 'stroke-width': 1.4}, G.mach);
-    name(hx, lab - fs * .38, st.shift > .5 ? 'today' : '1976', 1);
+    name(hx, lab - fs * .62, st.shift > .5 ? 'today' : '1976', 1);
   } else {
     // No room for the machine: each pile named large over itself, and the push from one to the other drawn red.
     const room = binTop - 4, size = Math.max(fs, Math.min(fs * 1.7, room * .42)), y = Math.min(binTop - 6, 4 + room * .5 + size * .36);

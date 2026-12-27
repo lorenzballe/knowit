@@ -8,7 +8,7 @@
 #stage{flex:1;min-height:0;display:flex;flex-direction:column}
 #pic{width:100%;height:100%;flex:1;min-height:0;display:block;touch-action:none}
 #time{margin-top:1.2cqh;touch-action:none;user-select:none;-webkit-user-select:none}
-#time .tl{display:flex;justify-content:space-between;font:700 max(1.6cqh,12px)/1.2 var(--body);color:var(--muted);margin-bottom:.8cqh}
+#time .tl{display:flex;justify-content:space-between;font:700 max(1.6cqh,12px)/1.2 var(--body);color:color-mix(in srgb,var(--k) 82%,transparent);margin-bottom:.8cqh}
 #time .tl b{color:var(--k);font-weight:800}
 #track{position:relative;height:max(4.4cqh,30px);border-radius:999px;background:color-mix(in srgb,var(--k) 10%,transparent);box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 25%,transparent);cursor:pointer;touch-action:none}
 #fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:color-mix(in srgb,var(--k) 22%,transparent)}
@@ -17,6 +17,8 @@
 #why .body{font:600 max(1.85cqh,13px)/1.3 var(--body);margin:0}
 .say{overflow-wrap:anywhere}
 .foot{padding-right:112px}
+/* A small phone at the end: the slider has done its job, and the two apples get its room. */
+@container (max-height:520px){.told #time,.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="food" data-kind="Drag · time lapse">
   <div class="in">
@@ -64,8 +66,9 @@ function build(){
   sides.forEach((s,i)=>{
     const x0=i*(pw+gap), g=Kit.mk('g',{},svg);
     txt(g,x0+pw/2,fs*1.5,s.name,fs*1.05,s.ink,800,'middle');
-    const statusY=H*.55, my=statusY+fs*.9;
-    const top=fs*2.4, bot=statusY-fs*1.3;
+    // three rows of a word over its bar need this much; when that leaves no line for the apple's state, the last row says it
+    const rowsH=3*(fs*1.14+9)+fs*.4, statusY=H*.55, short=H-statusY-fs*.9<rowsH, my=short?H-rowsH:statusY+fs*.9;
+    const top=fs*2.4, bot=short?my-fs*.2:statusY-fs*1.3;
     const r=Math.max(8,Math.min(pw*.28,(bot-top)/2.3)), cx=x0+pw/2, cy=top+1.25*r;
     s.cx=cx; s.cy=cy; s.r=r;
     s.puffs=Kit.mk('g',{},g);
@@ -77,13 +80,13 @@ function build(){
     s.wr=Kit.mk('g',{opacity:0,stroke:'#3b2414','stroke-width':Math.max(1.5,r*.035),fill:'none','stroke-linecap':'round'},ag);
     [[-.5,.1],[.35,-.2],[.1,.5],[-.2,-.35]].forEach(([a,b])=>Kit.mk('path',{d:`M${cx+a*r},${cy+b*r} q${.12*r},${-.08*r} ${.24*r},0 t${.24*r},0`},s.wr));
     [[.5,.35,.09],[-.35,.55,.07],[.15,-.1,.06]].forEach(([a,b,c])=>Kit.mk('circle',{cx:cx+a*r,cy:cy+b*r,r:c*r,fill:'#3b2414',stroke:'none',opacity:.7},s.wr));
-    s.status=txt(g,cx,statusY,'Crisp',fs*1.05,s.ink,800,'middle');
+    s.status=txt(g,cx,statusY,'Crisp',fs*1.05,s.ink,800,'middle'); if(short) s.status.style.display='none';
     const rowH=(H-my-fs*.4)/3, bh=Math.max(6,Math.min(fs*.55,rowH*.22)), bwid=pw-2*pad;
     const rows=[['Breathing',s.bw,s.breath],['Metabolism',s.mw,s.met],['Ripening','',0]];
     rows.forEach(([lab,word,v],j)=>{
       const ry=my+j*rowH;
-      txt(g,x0+pad,ry+fs,lab,fs*.92,s.soft,700);
-      const wt=txt(g,x0+pw-pad,ry+fs,word,fs*.92,s.ink,800,'end');
+      txt(g,x0+pad,ry+fs,lab,Math.max(12,fs*.92),s.soft,700);
+      const wt=txt(g,x0+pw-pad,ry+fs,word,Math.max(12,fs*.92),s.ink,800,'end');
       Kit.mk('rect',{x:x0+pad,y:ry+fs*1.45,width:bwid,height:bh,rx:bh/2,fill:s.ink,opacity:.18},g);
       const fl=Kit.mk('rect',{x:x0+pad,y:ry+fs*1.45,width:Math.max(bh,bwid*v),height:bh,rx:bh/2,fill:s.bar},g);
       if(j===0) s.breathBar=fl;
@@ -120,6 +123,7 @@ function render(){
 }
 function finish(){
   if(finished) return; finished=true;
+  Kit.$('card').classList.add('told');
   Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success');
 }
 const track=Kit.$('track'); let drag=false, lastStep=0;

@@ -53,8 +53,8 @@ const OK = '#1aa36b';
 function draw() {
   const svg = Kit.$('pic'); svg.innerHTML = '';
   const {W, H, f: f0} = Kit.fitSvg(svg), f = Math.max(f0, 12);
-  const sy = H - f * 3.4, wb = sy - f * 3.2;
-  const wx = W * .3, wy = Math.max(wb * .04, 2), ww = W * .66, wh = wb - wy;
+  const sy = H - f * 3.4, wb = sy - f * (done ? 2.6 : 3.2);
+  const wx = W * .3, wy = Math.max(wb * .04, 2), ww = W * .66, wh = Math.max(4, wb - wy);
   const x0 = W * .13, x1 = W * .87, px = i => x0 + i * (x1 - x0) / 3;
   geo = {W, H, f, sy, x0, x1, px};
   const ink = 'fill:var(--k)';
@@ -72,7 +72,7 @@ function draw() {
   const wall = m('g', {}, svg);
   m('rect', {x: wx, y: wy, width: ww, height: wh, style: `fill:${CONC};${line};stroke-width:2.5`}, wall);
   m('line', {x1: wx - f * .3, y1: wb, x2: W, y2: wb, style: `${line};stroke-width:2.5`}, svg);
-  m('text', {x: wx + ww / 2, y: wy + f * 1.5, 'text-anchor': 'middle', style: `${ink};font:600 ${f}px var(--body)`}, svg).textContent = 'concrete wall';
+  if (!done) m('text', {x: wx + ww / 2, y: wy + f * 1.5, 'text-anchor': 'middle', style: `${ink};font:600 ${f}px var(--body)`}, svg).textContent = 'concrete wall';
 
   const hx = wx + ww * .62, hy = wy + wh * .62, hrx = ww * .15, hry = wh * .16;
   const R = {};
@@ -85,7 +85,6 @@ function draw() {
       c._s = {x: o.sx * sw * .9 - cx, y: seaTop + o.sy * (wb - seaTop) * .9 - cy};
       return c;
     });
-    m('text', {x: wx + f * .5, y: wy + f * 3.1, style: `${ink};font:600 ${f}px var(--body)`}, svg).textContent = 'Cl⁻ + ions';
   }
 
   // The cell's air vent, where the digging happened
@@ -105,6 +104,8 @@ function draw() {
     R.spoon = m('g', {}, so);
     m('path', {d: `M${-f * .16} ${f * .8} L${-f * .26} ${f * 5} Q0 ${f * 5.4} ${f * .26} ${f * 5} L${f * .16} ${f * .8}Z`, style: `fill:#fff;${line};stroke-width:2`}, R.spoon);
     m('ellipse', {cx: 0, cy: 0, rx: f * .72, ry: f * 1.05, style: `fill:#fff;${line};stroke-width:2`}, R.spoon);
+    // The name of what soaks in, over the drawing and clear of the squares
+    if (wh > f * 4) m('text', {x: wx + f * .6, y: wy + f * 1.5, style: `${ink};font:600 ${f}px var(--body);paint-order:stroke;stroke:${SALTED};stroke-width:4px;stroke-linejoin:round`}, svg).textContent = 'Cl⁻ + ions';
   }
 
   // Scale
@@ -125,7 +126,7 @@ function draw() {
     const rx = px(RIGHT);
     R.real = m('g', {}, svg);
     m('circle', {cx: rx, cy: sy, r: f * .5, style: `fill:${OK}`}, R.real);
-    m('text', {x: rx, y: sy - f * 1.1, 'text-anchor': 'middle', style: `fill:${OK};font:700 ${f}px var(--body)`}, R.real).textContent = g === RIGHT ? 'yes!' : 'real';
+    m('text', {x: rx, y: sy - f * 1.1, 'text-anchor': 'middle', style: `fill:color-mix(in srgb,#1aa36b 46%,var(--k));font:700 ${f}px var(--body)`}, R.real).textContent = g === RIGHT ? 'yes!' : 'real';
     if (g !== RIGHT) m('text', {x: px(g), y: sy - f * 1.1, 'text-anchor': 'middle', style: `${ink};font:600 ${f}px var(--body)`}, svg).textContent = 'you';
   }
   geo.R = R;
@@ -152,7 +153,7 @@ const release = () => {
   if (!dragging) return; dragging = false;
   g = Math.round(t * 3); t = g / 3; draw();
   Kit.haptic('selection'); sure.on();
-  Kit.$('say').textContent = `You picked: ${TOOLS[g]}. Now, how sure?`;
+  if (sure.asks) Kit.$('say').textContent = `You picked: ${TOOLS[g]}. Now, how sure?`;
 };
 svgEl.addEventListener('pointerup', release);
 svgEl.addEventListener('pointercancel', release);

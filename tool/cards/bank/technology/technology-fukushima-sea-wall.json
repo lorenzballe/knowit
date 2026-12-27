@@ -6,14 +6,14 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why did the Fukushima plant's tsunami defenses fail?",
-  "answer": "The plant was ringed by walls about 5 m high, but the 2011 waves reached 20–30 m. The sea poured over the walls, flooded the site and wrecked the diesel generators that kept the reactors cool.",
-  "move": "A wall only stops what is shorter than it: 5 m against 30 m is no wall at all.",
+  "question": "Why did the Fukushima plant's tsunami defences fail?",
+  "answer": "Its sea walls were built to stop a tsunami of 5.5 m. In March 2011 they held the first wave, 4 to 5 m. About ten minutes later the second, 14 to 15 m, knocked out the diesel generators that kept the reactors cool. A trial calculation the company had made by 2009 gave about 15 m.",
+  "move": "A defence is only as good as the worst case it was built for.",
   "keywords": [
     "fukushima",
     "tsunami",
-    "sea_walls",
-    "diesel_generators",
+    "sea walls",
+    "diesel generators",
     "japan"
   ],
   "era": "recent",
@@ -29,10 +29,13 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A slider labelled Sea, set at 1 metre, sits under the question: why did the Fukushima plant's tsunami defenses fail? Dragging it up to the 2011 wave height shows the sea pouring over the walls."
+    "label": "The plant cut open: the sea, a wall 5.5 metres high, and behind it, on ground at 10 metres, a building with a diesel generator in its basement and one with a reactor. The question: why did the plant's tsunami defences fail? Dragging the sea up to the height of the 2011 wave takes it over the wall and into the buildings; the generator dies and the core heats."
   },
-  "source": "Geopop, “Il disastro nucleare di Fukushima - molto diverso da Chernobyl” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=yoTTJ9BJYIM&t=228s",
+  "source": "IAEA, The Fukushima Daiichi Accident, 2015",
+  "source_kind": "institution",
+  "reference": "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1710-ReportByTheDG-Web.pdf",
+  "quote": "However, about 10 minutes after the first wave, the second and largest wave, with a runup height of 14–15 m, overwhelmed the seawalls and inundated the site.",
   "written": "2026-11-03",
+  "checked": "2026-12-27",
   "pick": 1
 }

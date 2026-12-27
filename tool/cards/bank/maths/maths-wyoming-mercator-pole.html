@@ -15,7 +15,7 @@
 #stage{display:flex;flex-direction:column;flex:1;min-height:0;gap:1cqh}
 #read{display:flex;justify-content:space-between;align-items:baseline;gap:3cqw;font:700 max(1.9cqh,13px)/1.2 var(--body);color:var(--k)}
 #read .n{font:800 max(3.4cqh,20px)/1 var(--display)}
-#read .m{color:var(--k);opacity:.85;font-weight:600}
+#read .m{color:var(--k);font-weight:600}
 #mapbox{flex:1;min-height:0;position:relative;overflow:hidden;background:none;touch-action:none;cursor:ns-resize}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block}
 #why{display:flex;flex-direction:column;gap:.8cqh}
@@ -154,7 +154,7 @@ function setup() {
   const svg = Kit.$('map'); svg.replaceChildren();
   const {W, H} = Kit.fitSvg(svg);
   if (W < 60 || H < 50) { G = null; return; }
-  const fs = cl(Math.min(W, H) * .042, 11, 13.5), k = cl(Math.min(W, H) * .007, 1.2, 2);
+  const fs = cl(Math.min(W, H) * .042, 12, 13.5), k = cl(Math.min(W, H) * .007, 1.2, 2);
   // The map fills the drawing where it is tall enough, the globe set in its empty Arctic corner; where it is short and
   // wide, the map keeps the width of about half the world and the globe stands beside it.
   const full = W / H * MSP / R, inset = full <= 200;
@@ -173,7 +173,7 @@ function setup() {
   // The parallels' names, at the map's left edge; one too close to the one under it keeps its line and loses its name.
   let named = Infinity;
   const plabs = [];
-  const pf = cl(fs * .88, 10.5, 12.5), gl = inset ? (H > 160 ? Math.min(W * .14, H * .16, 54) : 0) : 0;
+  const pf = cl(fs * .88, 12, 12.5), gl = inset ? (H > 160 ? Math.min(W * .14, H * .16, 54) : 0) : 0;
   for (let d = 30; d <= 80; d += 10) {
     const y = Y(d);
     if (named - y < pf * 1.5 || y < pf * 1.2 || y > H - 3) continue;
@@ -191,6 +191,7 @@ function setup() {
   const gx = inset ? 8 + gr : mx / 2 - 2, gy = inset ? 8 + gr : Math.min(H * .44, gr + 6 + (H - 2 * gr - fs * 2.2) * .35);
   const globe = gr >= 22 ? Kit.mk('g', {}, svg) : null;
   G = {W, H, fs, k, X, Y, s, mx, mw, globe, gx, gy, gr, inset, plabs, wyo: Kit.mk('g', {}, svg), hint: null};
+  if (far.isConnected) svg.append(far); // Wyoming swells under these words, never over them
   if (globe) {
     Kit.mk('circle', {cx: r1(gx), cy: r1(gy), r: r1(gr), fill: SEA}, globe);
     Kit.mk('circle', {cx: r1(gx), cy: r1(gy), r: r1(gr)}, Kit.mk('clipPath', {id: 'glc'}, defs));
@@ -234,7 +235,7 @@ function update(lat) {
   if (away) {
     Kit.mk('rect', {x: r1(hx1), y: r1(hy1), width: r1(hx2 - hx1), height: r1(hy2 - hy1), fill: 'none', stroke: INK, 'stroke-width': r1(k * 1.2), 'stroke-dasharray': '3 2.4'}, G.wyo);
     // Named where the map has room for it on the ghost's right; on a narrow map the dashes alone mark it.
-    const hf = cl(fs * .85, 10.5, 12), home = word(G.wyo, 'its real home', hx2 + 5, (hy1 + hy2) / 2 + hf * .36, hf);
+    const hf = cl(fs * .88, 12, 13), home = word(G.wyo, 'its real home', hx2 + 5, (hy1 + hy2) / 2 + hf * .36, hf);
     if (hx2 + 5 + home.getComputedTextLength() > mx + mw - 4) home.remove();
   }
   Kit.mk('rect', {x: r1(x1), y: r1(y1), width: r1(x2 - x1), height: r1(y2 - y1), fill: WYO, stroke: INK, 'stroke-width': r1(k * 1.6), 'stroke-linejoin': 'round'}, G.wyo);
@@ -242,7 +243,7 @@ function update(lat) {
   const ratio = (x2 - x1) * (y2 - y1) / ((hx2 - hx1) * (hy2 - hy1)), times = '×' + (ratio < 10 ? ratio.toFixed(1) : Math.round(ratio));
   // Its name: on a pill beside it, or inside it once there is room; with how much bigger it is drawn once it has moved.
   const name = lat > HOME + 1 ? 'Wyoming ' + times : 'Wyoming';
-  const lf = cl(fs * .92, 11, 13), ym = (y1 + y2) / 2, size = t => { const q = pill(G.wyo, t, -999, -999, lf, -1e4, 1e4), w = q.w; q.g.remove(); return w; };
+  const lf = cl(fs * .92, 12, 13), ym = (y1 + y2) / 2, size = t => { const q = pill(G.wyo, t, -999, -999, lf, -1e4, 1e4), w = q.w; q.g.remove(); return w; };
   const fits = t => { const pw = size(t); return x2 - x1 > pw + 8 && y2 - y1 > lf * 2 ? 'in' : x2 + 6 + pw < mx + mw - 2 ? 'right' : x1 - 6 - pw > mx + 2 ? 'left' : t === name && lat > 70 && pw < mw - 12 ? 'below' : null; };
   let text = name, where = fits(name);
   if (!where && lat > HOME + 1) { text = times; where = fits(times) || 'below'; }

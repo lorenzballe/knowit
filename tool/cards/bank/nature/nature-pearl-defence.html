@@ -28,7 +28,7 @@
       <div id="why" class="gone"><p class="big">It's a defence, not a gift.</p><p class="body">A foreign body, like a grain of sand, gets in and irritates the oyster's soft flesh. So the oyster coats it in nacre, layer after layer, until the intruder is sealed off.</p></div>
     </div>
     <div id="sure"></div>
-    <p class="say" id="say">Pick a reason. Then say how sure you are.</p>
+    <p class="say" id="say">Pick a reason.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A pearl is an oyster walling off an intruder.</div>
     <div class="foot"><span class="src">Source · Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)</span></div>
   </div>
@@ -51,7 +51,7 @@ function draw(){
   const ink = 'var(--k)', sw = Math.max(1.5, s * 0.018);
   G = {s, cx, cy, hx, hy};
 
-  G.cap = Kit.mk('text', {x: cx, y: f * 1.5, 'text-anchor': 'middle', 'font-size': f * 1.05, 'font-weight': 700, fill: ink, style: 'font-family:var(--body)'}, svg);
+  G.cap = Kit.mk('text', {x: cx, y: f * 1.5, 'text-anchor': 'middle', 'font-size': Math.max(12, f * 1.05), 'font-weight': 700, fill: ink, style: 'font-family:var(--body)'}, svg);
 
   // upper shell (hinged on the left)
   G.upper = Kit.mk('g', {}, svg);

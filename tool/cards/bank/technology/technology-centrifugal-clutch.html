@@ -23,7 +23,9 @@
 .trkOn{fill:var(--k)}
 .knob{fill:var(--c);stroke:var(--k)}
 .lab{fill:var(--k);font-family:var(--body);font-weight:700}
-.lab.mut{opacity:.65}
+.lab.mut{opacity:.86}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}.told .say{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Drag · see it work">
   <div class="in">
@@ -55,7 +57,7 @@ function draw() {
   svg.innerHTML = '';
   const fs = Math.max(f, 13);
   const trackH = fs * 5.6;
-  const R = Math.max(30, Math.min(W * 0.36, (H - trackH) * 0.40));
+  const R = Math.max(22, Math.min(W * 0.36, (H - trackH) * 0.40));
   const cx = W / 2, cy = (H - trackH) / 2 + fs * 0.2;
   const ty = H - fs * 2.6, x0 = W * 0.12, x1 = W * 0.88;
 
@@ -85,7 +87,9 @@ function draw() {
   Kit.mk('circle', {cx: 0, cy: 0, r: R * 0.08, class: 'bolt'}, mg);
 
   // Labels
-  const lbDrum = Kit.mk('text', {x: cx, y: Math.max(fs * 1.1, cy - R * 1.22 - fs * 0.5), class: 'lab mut', 'text-anchor': 'middle', 'font-size': fs * 0.9}, svg);
+  // over the drum, or in the corner its curve leaves free when the room above is gone
+  const over = cy - R * 1.22 - fs * 0.5 >= fs * 1.1;
+  const lbDrum = Kit.mk('text', {x: over ? cx : cx - ro * .55 - fs * .7, y: over ? cy - R * 1.22 - fs * 0.5 : Math.max(fs, cy - ro * .84), class: 'lab mut', 'text-anchor': over ? 'middle' : 'end', 'font-size': Math.max(12, fs * 0.9)}, svg);
   lbDrum.textContent = 'outer drum';
   const status = Kit.mk('text', {x: cx, y: ty - fs * 1.5, class: 'lab', 'text-anchor': 'middle', 'font-size': fs}, svg);
 
@@ -94,8 +98,8 @@ function draw() {
   Kit.mk('rect', {x: x0, y: ty - th / 2, width: x1 - x0, height: th, rx: th / 2, class: 'trk'}, svg);
   const on = Kit.mk('rect', {x: x0, y: ty - th / 2, width: 0, height: th, rx: th / 2, class: 'trkOn'}, svg);
   const knob = Kit.mk('circle', {cx: x0, cy: ty, r: Math.max(12, fs * 0.95), class: 'knob', 'stroke-width': Math.max(3, fs * 0.22)}, svg);
-  const ls = Kit.mk('text', {x: x0, y: ty + fs * 2.1, class: 'lab mut', 'font-size': fs * 0.85}, svg); ls.textContent = 'SLOW';
-  const lf = Kit.mk('text', {x: x1, y: ty + fs * 2.1, class: 'lab mut', 'text-anchor': 'end', 'font-size': fs * 0.85}, svg); lf.textContent = 'FAST';
+  const ls = Kit.mk('text', {x: x0, y: ty + fs * 2.1, class: 'lab mut', 'font-size': Math.max(12, fs * 0.85)}, svg); ls.textContent = 'SLOW';
+  const lf = Kit.mk('text', {x: x1, y: ty + fs * 2.1, class: 'lab mut', 'text-anchor': 'end', 'font-size': Math.max(12, fs * 0.85)}, svg); lf.textContent = 'FAST';
 
   L = {W, H, R, cx, cy, ty, x0, x1, th, dg, mg, flex, shoe, spark, status, on, knob};
   frame(0);
@@ -157,7 +161,7 @@ function frame(dt) {
     done = true;
     Kit.haptic('success');
     Kit.$('say').textContent = 'Now slow down: the arms spring back and let go.';
-    Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.show('why'); Kit.show('keep');
   }
 }
 

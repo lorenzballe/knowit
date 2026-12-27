@@ -76,10 +76,13 @@ Kit.$('breathe').addEventListener('click', () => {
   setTimeout(() => { busy = false; if (n >= 4) finish(); }, d * 1000 + 50);
 });
 
+// The smoke's height, 20 of it hidden above the ceiling; from the first moment there is enough for its name to stand on.
+const smokeH = () => Math.max(SM[n] * R.rh, 20 + R.fs * (2 + n * .35));
+
 function apply(anim){
   if (!R.smoke) return;
   const d = anim && !Kit.calm ? .9 : 0;
-  gsap.to(R.smoke, {attr: {height: SM[n] * R.rh}, duration: d, ease: 'power2.out'});
+  gsap.to(R.smoke, {attr: {height: smokeH()}, duration: d, ease: 'power2.out'});
   gsap.to(R.fill, {attr: {y: 96 - LV[n] * 80, height: LV[n] * 80 + 4}, duration: d, ease: 'power2.out'});
   gsap.to(R.bar, {attr: {width: AW[n] / 100 * R.bw}, duration: d});
   gsap.to(R.dim, {opacity: DIM[n], duration: d});
@@ -90,7 +93,7 @@ function apply(anim){
 
 Kit.onShow.card = () => {
   const svg = Kit.$('pic'); const {W, H, f} = Kit.fitSvg(svg); svg.innerHTML = '';
-  const fs = Math.max(f, 12), mk = (t, a, p) => Kit.mk(t, a, p || svg);
+  const fs = Math.max(f, 12), mk = (t, a, p) => Kit.mk(t, a, p || svg); R.fs = fs;
   const ink = 'fill:var(--k)', sk = 'stroke:var(--k)';
   // room
   const rx = W * .04, ry = 2, rw = W * .92, rh = H * .36; R.rh = rh;
@@ -100,7 +103,7 @@ Kit.onShow.card = () => {
   mk('feGaussianBlur', {stdDeviation: Math.max(2, rh * .03)}, bl);
   mk('rect', {x: rx, y: ry, width: rw, height: rh, rx: 6, style: 'fill:rgba(255,255,255,.6)'});
   const rg = mk('g', {'clip-path': 'url(#roomclip)'});
-  R.smoke = mk('rect', {x: rx - 10, y: ry - 20, width: rw + 20, height: SM[n] * rh + 20, filter: 'url(#soft)', style: 'fill:#141414;opacity:.93'}, rg);
+  R.smoke = mk('rect', {x: rx - 10, y: ry - 20, width: rw + 20, height: smokeH(), filter: 'url(#soft)', style: 'fill:#141414;opacity:.93'}, rg);
   // person
   const px = rx + rw * .32, feet = ry + rh - 3, ph = rh * .62, sw = Math.max(3, W * .012);
   R.origin = `${px} ${feet}`;
@@ -150,12 +153,14 @@ Kit.onShow.card = () => {
   mk('rect', {x: rx, y: by, width: R.bw, height: barH, rx: barH / 2, style: 'fill:var(--k);opacity:.15'});
   R.bar = mk('rect', {x: rx, y: by, width: AW[n] / 100 * R.bw, height: barH, rx: barH / 2, style: 'fill:var(--k)'});
   R.dim = mk('rect', {x: 0, y: 0, width: W, height: by - fs * 1.6, style: 'fill:#000;pointer-events:none', opacity: DIM[n]});
+  svg.append(ct, lt, lt2); R.ct = ct; // the picture darkens as the air goes, the names stay readable
   apply(false);
 };
 
 Kit.onEnter.card = () => {
   if (Kit.calm || !R.smoke) return;
-  gsap.from(R.smoke, {attr: {height: 0}, duration: 1.6, ease: 'power2.out'});
+  gsap.fromTo(R.smoke, {attr: {height: 0}}, {attr: {height: smokeH()}, duration: 1.6, ease: 'power2.out'});
+  gsap.fromTo(R.ct, {opacity: 0}, {opacity: 1, duration: .5, delay: .8});
   gsap.from('.opt', {opacity: 0, y: 10, stagger: .07, duration: .4, ease: 'power3.out'});
 };
 

@@ -10,9 +10,11 @@
 #cv{display:block;width:100%;flex:1;min-height:0}
 #ctl{display:flex;align-items:center;gap:3cqw;padding:0 1cqw}
 #ctl label{font:700 max(1.9cqh,13px)/1.2 var(--body);color:var(--k);white-space:nowrap}
-#ctl .end{font:600 max(1.6cqh,12px)/1.2 var(--body);color:var(--muted);white-space:nowrap}
+#ctl .end{font:600 max(1.6cqh,12px)/1.2 var(--body);color:color-mix(in srgb,var(--k) 82%,transparent);white-space:nowrap}
 #spd{flex:1;min-width:0;accent-color:var(--k);height:max(3.6cqh,28px);cursor:pointer}
 #why{display:flex;flex-direction:column;gap:.8cqh}
+/* A small phone at the end: the slider has done its job, and the two pipes get its room. */
+@container (max-height:520px){.told #ctl,.told #why .big{display:none}}
 #why .big{font:800 max(2.4cqh,15px)/1.15 var(--display);color:var(--k);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);color:var(--k);margin:0;overflow-wrap:break-word}
 .say,.keep,.q{overflow-wrap:break-word}
@@ -48,14 +50,14 @@ function noise(xn, tt, i) {
 }
 
 function lane(x, W, by, bh, name, fill, re, f) {
-  const pad = W * .04, turb = clamp((re - 1) / 1.2, 0, 1);
+  const pad = W * .04, turb = clamp((re - 1) / 1.2, 0, 1), body = getComputedStyle(document.body).getPropertyValue('--body') || 'sans-serif';
   const lx = pad, lw = Math.max(0, W - 2 * pad);
   const ly = by + f * 1.7, lh = Math.max(0, bh - f * 4.4);
   // label row
   x.fillStyle = ink; x.textBaseline = 'alphabetic';
   x.font = `800 ${f}px ${getComputedStyle(document.body).getPropertyValue('--display') || 'sans-serif'}`;
   x.textAlign = 'left'; x.fillText(name, lx, by + f * 1.1);
-  x.font = `700 ${f * .9}px sans-serif`; x.textAlign = 'right';
+  x.font = `700 ${Math.max(12, f * .9)}px ${body}`; x.textAlign = 'right';
   x.fillText(turb > .04 ? 'turbulent' : 'smooth · laminar', lx + lw, by + f * 1.1);
   // pipe
   const r = Math.max(0, Math.min(14, lh * .2, lw / 2));
@@ -86,7 +88,7 @@ function lane(x, W, by, bh, name, fill, re, f) {
   x.restore();
   // Reynolds bar
   const yb = ly + lh + f * 1.7;
-  x.font = `600 ${f * .85}px sans-serif`; x.textAlign = 'left'; x.fillStyle = ink;
+  x.font = `600 ${Math.max(12, f * .85)}px ${body}`; x.textAlign = 'left'; x.fillStyle = ink;
   x.fillText('Reynolds number', lx, yb + f * .3);
   const bx = lx + lw * .42, bw = lw * .58, bhh = Math.max(6, f * .55);
   x.globalAlpha = .15; x.fillStyle = ink; x.fillRect(bx, yb - bhh / 2, bw, bhh);
@@ -101,7 +103,7 @@ function draw() {
   if (!C) return;
   const {x, W, H} = C;
   x.clearRect(0, 0, W, H);
-  const f = Math.min(clamp(H * .05, 12, 20), H / 14);
+  const f = Math.min(clamp(H * .05, 12, 20), H / 13);
   const reW = vs / TH, reH = reW / HONEY;
   lane(x, W, 0, H / 2, 'WATER', 'rgba(70,140,230,.28)', reW, f);
   lane(x, W, H / 2, H / 2, 'HONEY', 'rgba(232,165,30,.45)', reH, f);
@@ -123,6 +125,7 @@ spd.addEventListener('input', () => {
   v = spd.value / 100;
   if (!done && v >= .85) {
     done = true; Kit.haptic('success');
+    Kit.$('card').classList.add('told');
     Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     requestAnimationFrame(() => Kit.onShow.card());
     if (!Kit.calm) gsap.from('#why', {opacity: 0, y: 8, duration: .45, ease: 'power3.out'});

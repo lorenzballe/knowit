@@ -6,32 +6,32 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "availability",
-  "question": "A 6.8 earthquake hit this bridge while it was being built. What happened?",
-  "answer": "In 1995, while still unfinished, the bridge was struck by a magnitude 6.8 earthquake. It survived and stayed standing. The card says this showed the bridge can endure strong seismic shaking.",
-  "move": "A 6.8 quake struck the bridge mid-construction, and it stood.",
+  "question": "In 1995 an earthquake hit Japan’s Akashi Bridge, half built. What did it do?",
+  "answer": "It made it longer. When the Kobe earthquake struck on 17 January 1995 the two towers stood and the main cables were going up. They held, but the ground had moved and left the towers a metre further apart: 1,991 m, not 1,990. The deck was not hung yet, so its length was changed and the work went on.",
+  "move": "The longest bridge of its time owes its last metre to an earthquake.",
   "keywords": [
-    "messina",
+    "akashi-kaikyo",
+    "kobe",
     "earthquake",
-    "bridge",
-    "seismic-testing"
+    "suspension-bridge"
   ],
   "era": "twentieth",
-  "region": "europe",
+  "region": "asia",
   "hook": "story",
-  "mood": "sober",
+  "mood": "wonder",
   "numeracy": 1,
   "abstraction": "concrete",
-  "shelf_life": "years",
+  "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
   "figure": "none",
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz card: a bridge still under construction in 1995 is hit by a magnitude 6.8 earthquake. Guess its fate: it collapsed, was badly damaged, or survived. Then rate how sure you are."
+    "label": "Quiz card: in January 1995 the Kobe earthquake hits the Akashi Kaikyo Bridge, its towers up and its deck not yet hung. Did it fell a tower, crack the bridge, or make it longer? Then rate how sure you are."
   },
-  "source": "Geopop, “Ponte sullo Stretto di Messina: il progetto costruttivo ufficiale e le altre alternative” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=bwPQHnbeYpo&t=145s",
+  "source": "Honshu-Shikoku Bridge Expressway Co.",
+  "reference": "https://www.jb-honshi.co.jp/english/bridgeworld/bridge.html",
   "written": "2026-11-03",
   "pick": 1
 }

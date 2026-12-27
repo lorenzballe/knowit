@@ -64,7 +64,7 @@ function draw(){
   const pic = Kit.mk('g', {'clip-path': 'url(#cp)'}, svg);
   const rivH = picH * .14;
   Kit.mk('rect', {x: 0, y: 0, width: W, height: picH, fill: '#6b4629'}, pic);
-  Kit.mk('rect', {x: 0, y: 0, width: W, height: rivH, fill: '#2f7fd1'}, pic);
+  Kit.mk('rect', {x: 0, y: 0, width: W, height: rivH, fill: '#2871c2'}, pic);
   if (rivH >= fs * 1.2){
     const rt = Kit.mk('text', {x: fs * .7, y: rivH / 2 + fs * .35, 'font-size': fs, fill: '#fff', style: 'font-family:var(--body);font-weight:700'}, pic);
     rt.textContent = 'River Isarco';
@@ -84,28 +84,33 @@ function draw(){
     Kit.mk('circle', {cx: cx + Math.cos(a) * rh, cy: cy + Math.sin(a) * rh, r: Math.max(3.5, r * .08), fill: hc, stroke: '#fff', 'stroke-width': 1.5, class: 'hole', opacity: phase >= 1 ? 1 : 0}, pic);
   }
   Kit.mk('circle', {id: 'tun', cx, cy, r, fill: phase >= 5 ? '#141414' : 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': phase >= 5 ? 'none' : '6 5'}, pic);
-  if (r >= fs * 1.2){
+  if (r >= fs * (phase >= 5 ? 1.9 : 1.2)){
+    // on two lines, inside the hole
     const tt = Kit.mk('text', {x: cx, y: cy + fs * .35, 'text-anchor': 'middle', 'font-size': fs, fill: '#fff', style: 'font-family:var(--body);font-weight:700'}, pic);
-    tt.textContent = phase >= 5 ? 'safe to dig' : 'tunnel';
+    if (phase < 5) tt.textContent = 'tunnel';
+    else ['safe', 'to dig'].forEach((t, i) => { Kit.mk('tspan', {x: cx, dy: i ? fs * 1.15 : -fs * .55}, tt).textContent = t; });
   }
   // temperature scale
   const ty = picH + fs * 2.3;
   Kit.mk('line', {x1: G.x0, x2: G.x1, y1: ty, y2: ty, stroke: 'url(#tg)', 'stroke-width': fs * .45, 'stroke-linecap': 'round'}, svg);
   for (let t = 0; t >= T1; t -= 50){
     Kit.mk('line', {x1: tx(t), x2: tx(t), y1: ty + fs * .3, y2: ty + fs * .6, style: 'stroke:var(--k)', 'stroke-width': 1.5}, svg);
-    const l = Kit.mk('text', {x: tx(t), y: ty + fs * 1.6, 'text-anchor': t === 0 ? 'start' : t === T1 ? 'end' : 'middle', 'font-size': fs, style: ink + ';font-family:var(--mono);opacity:.7'}, svg);
+    const l = Kit.mk('text', {x: tx(t), y: ty + fs * 1.6, 'text-anchor': t === 0 ? 'start' : t === T1 ? 'end' : 'middle', 'font-size': fs, style: ink + ';font-family:var(--mono)'}, svg);
     l.textContent = t === 0 ? '0 °C' : (t + '').replace('-', '−');
   }
   const gm = Kit.mk('g', {id: 'gm'}, svg);
   Kit.mk('circle', {cx: tx(guess), cy: ty, r: fs * .62, fill: '#fff', style: 'stroke:var(--k)', 'stroke-width': 3}, gm);
-  lab(tx(guess), ty - fs * 1.05, (revealed ? 'you: ' : 'your guess ') + (guess + ' °C').replace('-', '−'), fs);
+  const mine = (revealed ? 'you: ' : 'your guess ') + (guess + ' °C').replace('-', '−');
+  let gx = tx(guess);   // beside a mark of the answer, never over it
+  if (revealed) for (const m of [REAL, BRINE]) { const room = mine.length * fs * .28 + fs * .7, d = gx - tx(m); if (Math.abs(d) < room) gx = tx(m) + (d > 0 ? 1 : -1) * room; }
+  lab(gx, ty - fs * 1.05, mine, fs);
   if (revealed){
     const rm = Kit.mk('g', {id: 'rm'}, svg);
     Kit.mk('path', {d: `M${tx(REAL)} ${ty - fs * .25}l${-fs * .5} ${-fs * .8}h${fs}z`, fill: '#00b7d6', stroke: '#fff', 'stroke-width': 1.5}, rm);
-    lab(tx(REAL), ty + fs * 2.95, '−196 °C nitrogen', fs, 'fill:#0096b3');
+    lab(tx(REAL), ty + fs * 2.95, '−196 °C nitrogen', fs, 'fill:color-mix(in srgb,#0096b3 30%,var(--k))');
     if (phase >= 4){
       Kit.mk('path', {id: 'bm', d: `M${tx(BRINE)} ${ty - fs * .25}l${-fs * .5} ${-fs * .8}h${fs}z`, fill: '#a06bff', stroke: '#fff', 'stroke-width': 1.5}, svg);
-      lab(tx(BRINE), ty + fs * 2.95, '−10 °C brine', fs, 'fill:#8a52f0');
+      lab(tx(BRINE), ty + fs * 2.95, '−10 °C brine', fs, 'fill:color-mix(in srgb,#8a52f0 36%,var(--k))');
     }
   }
 }

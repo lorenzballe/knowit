@@ -13,6 +13,8 @@
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);margin:0}
 .opt{flex:1;font:700 max(2.2cqh,14px)/1.2 var(--body);text-align:center;color:var(--k);background:transparent;border:.22cqh solid color-mix(in srgb,var(--k) 45%,var(--c));box-shadow:none;border-radius:1.8cqh;padding:1.6cqh 3cqw;cursor:pointer;overflow-wrap:anywhere}
 .opt.on{background:var(--k);color:var(--c);border-color:var(--k)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q,.told #ctl{display:none}}
 </style>
 <article class="card" id="card" data-topic="psychology" data-kind="Try it · two sides">
   <div class="in">
@@ -55,7 +57,7 @@ function pal(){
   const deep = n => 'rgb(' + c.map(v => Math.round(v*(1-n))).join(',') + ')';
   const fam = v => cs.getPropertyValue(v).trim() || 'sans-serif';
   PAL = {
-    ink: mix(1), soft: mix(.78), track: mix(.25), rule: mix(.35),
+    ink: mix(1), soft: mix(.96), track: mix(.25), rule: mix(.35),
     tube: '#efe4cf', mouth: '#a9875c', line: deep(.7),
     body: fam('--body'), display: fam('--display')
   };
@@ -152,7 +154,8 @@ function draw(){
   // big view
   const barsH = f*3.6, top = sy + thh/2 + f*2.2, bot = H - barsH - f*.6;
   x.font = FONT; x.textAlign = 'left'; x.fillStyle = P.soft; x.fillText('What your brain stitches', 0, top - f*.5);
-  const reg = Math.max(0, bot - top), bh = Math.max(0, Math.min(reg*.5, W*.3)), bw = Math.max(0, Math.min(W*.86, bh*2.6)), cx = W/2, cy = top + reg*.62;
+  // with little height the tube takes most of it, and the finger's name moves beside it
+  const reg = Math.max(0, bot - top), low = reg < f*7, bh = Math.max(0, Math.min(reg*(low ? .62 : .5), W*.3)), bw = Math.max(0, Math.min(W*.86, bh*2.6)), cx = W/2, cy = low ? top + reg - bh/2 - 2 : top + reg*.62;
   body(x, cx, cy, bw, bh);
   if (!pressed) { letter(x,'O',th,cx,cy,bh,1); letter(x,'X',th,cx,cy,bh,1); }
   else {
@@ -164,8 +167,8 @@ function draw(){
   if (pressed){
     const fw = bh*.34, fy = cy - bh/2 - reg*.02, fx = cx + bw*.18;
     finger(x, fx, top + f*.2, fy, fw);
-    x.fillStyle = ink; x.font = FONT; x.textAlign = 'right';
-    x.fillText('finger on ' + pressed, fx - fw*.8, top + f*1.4); x.textAlign = 'left';
+    x.fillStyle = ink; x.font = FONT; x.textAlign = low ? 'left' : 'right';
+    x.fillText('finger on ' + pressed, low ? cx + bw/2 + f*.7 : fx - fw*.8, low ? cy + f*.35 : top + f*1.4); x.textAlign = 'left';
   }
   // bars
   const lw = f*4.6, bx = lw, bwid = Math.max(0, W - lw - f*3.4);
@@ -200,7 +203,7 @@ Kit.$('ctl').addEventListener('click', e => {
   [...Kit.$('ctl').children].forEach(c => c.classList.toggle('on', c === b));
   Kit.haptic('selection'); tried.add(pressed);
   if (tried.size < 2) Kit.$('say').textContent = `Only ${pressed}s. Now press the ${pressed === 'O' ? 'X' : 'O'}.`;
-  else if (Kit.$('why').classList.contains('gone')) { Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success'); }
+  else if (Kit.$('why').classList.contains('gone')) { Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success'); }
   if (Kit.calm) for (let i = 0; i < 60; i++) step(1/60);
 });
 

@@ -153,7 +153,7 @@ function build() {
   const {W, H} = Kit.fitSvg(svg);
   const g = G = {W, H};
   g.k = clamp(Math.min(W, H) * .009, 1.5, 2.6);
-  g.fs = clamp(W * .036, 11, 12.5);
+  g.fs = clamp(W * .036, 12, 13);
   // A floor to stand on at the bottom. Before the answer, the two of them as tall as the room allows. With the
   // dial in play, their names take the top corners: while the couple may stand apart, under the names; at the end,
   // side by side in the middle, their heads between the names, the children under them.

@@ -97,9 +97,9 @@ function draw(){
   const ct = Kit.mk('text', {x: G.cx + cw / 2, y: G.cy + ch * .66, 'text-anchor': 'middle', fill: 'var(--k)', 'font-family': 'var(--body)', 'font-size': fs * 1.05, 'font-weight': 700}, svg);
   ct.textContent = 'CCHBC 70';
   // the guess, in words
-  G.r1 = Kit.mk('text', {x: W * .04, y: G.top + fs, fill: 'var(--k)', 'font-family': 'var(--body)', 'font-size': fs * .9, 'font-weight': 600}, svg);
+  G.r1 = Kit.mk('text', {x: W * .04, y: G.top + fs, fill: 'var(--k)', 'font-family': 'var(--body)', 'font-size': Math.max(12, fs * .9), 'font-weight': 600}, svg);
   G.r2 = Kit.mk('text', {x: W * .04, y: G.top + fs + Math.min(2.1 * fs, W * .08) * 1.15, fill: 'var(--k)', 'font-family': 'var(--display)', 'font-size': Math.min(2.1 * fs, W * .08), 'font-weight': 800}, svg);
-  G.r3 = Kit.mk('text', {x: W * .04, y: G.top + fs + Math.min(2.1 * fs, W * .08) * 1.15 + fs * 1.5, fill: 'var(--k)', 'font-family': 'var(--body)', 'font-size': fs * .9, 'font-weight': 600}, svg);
+  G.r3 = Kit.mk('text', {x: W * .04, y: G.top + fs + Math.min(2.1 * fs, W * .08) * 1.15 + fs * 1.5, fill: 'var(--k)', 'font-family': 'var(--body)', 'font-size': Math.max(12, fs * .9), 'font-weight': 600}, svg);
   // real marker and handle
   G.realMark = Kit.mk('line', {x1: X(REAL), x2: X(REAL), y1: G.sy - fs * .9, y2: G.sy + fs * .5, stroke: RED, 'stroke-width': 4, 'stroke-linecap': 'round'}, svg);
   G.realMark.style.display = revealed ? '' : 'none';
@@ -153,7 +153,7 @@ Kit.$('pic').addEventListener('pointerdown', e => {
 window.addEventListener('pointermove', e => { if (dragging && !locked) setFrom(e); });
 window.addEventListener('pointerup', () => {
   if (!dragging) return; dragging = false;
-  if (!armed){ armed = true; sure.on(); Kit.$('say').textContent = 'Drag again if you like, then say how sure you are.'; }
+  if (!armed){ armed = true; sure.on(); if (sure.asks) Kit.$('say').textContent = 'Drag again if you like, then say how sure you are.'; }
 });
 
 Kit.onShow.card = () => { if (!revealed) disp.v = guess; draw(); };

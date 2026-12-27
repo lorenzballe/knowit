@@ -12,6 +12,8 @@
 #why .big{font:700 max(2.4cqh,15px)/1.15 var(--display)}
 #why .body{font:400 max(1.75cqh,12px)/1.35 var(--body);overflow-wrap:anywhere}
 #pic text{font-family:var(--body);font-weight:700;pointer-events:none}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Drag a guess · how sure">
   <div class="in">
@@ -71,7 +73,7 @@ function draw(anim){
     txt(svg, L.x + L.w / 2, top + h * yf / 2 - fs * .65, 'younger', INKY, fs);
     txt(svg, L.x + L.w / 2, top + h * yf / 2 + fs * .65, 'rocks', INKY, fs);
     txt(svg, L.x + L.w / 2, am - fs * .65, 'ancient rock', '#fff', fs);
-    txt(svg, L.x + L.w / 2, am + fs * .65, '2+ billion yrs', '#cfc6ff', fs * .9);
+    txt(svg, L.x + L.w / 2, am + fs * .65, '2+ billion yrs', '#cfc6ff', Math.max(12, fs * .9));
   } else {
     if (h * yf >= fs * 1.3) txt(svg, L.x + L.w / 2, top + h * yf / 2, 'younger', INKY, fs);
     if (h * (1 - yf) >= fs * 1.3) txt(svg, L.x + L.w / 2, am, 'ancient', '#fff', fs);
@@ -104,15 +106,20 @@ function draw(anim){
     const cx = R.x + R.w * .46;
     const labs = Kit.mk('g', {}, svg);
     const m = top + h * .5;
-    if (h >= fs * 3.2) txt(labs, R.x + 6, top + THIN * h + fs * 1.1, '↑ thin young layer', '#ffd166', fs * .85, 'start');
+    if (h >= fs * 3.2){
+      const tl = txt(labs, R.x + 6, top + THIN * h + fs * 1.1, '↑ thin young layer', '#ffd166', Math.max(12, fs * .85), 'start');
+      const ex = Math.min(R.x + R.w - 4, Math.max(dx, R.x + 11 + tl.getComputedTextLength())); // the drill passes clear of the words
+      drill.setAttribute('x1', ex); drill.setAttribute('x2', ex);
+    }
     if (h >= fs * 7.6){
       txt(labs, cx, m - fs * 1.3, 'ancient rock', '#fff', fs);
       txt(labs, cx, m, 'near the top', '#fff', fs);
-      txt(labs, cx, m + fs * 1.3, '2+ billion yrs', '#cfc6ff', fs * .9);
+      txt(labs, cx, m + fs * 1.3, '2+ billion yrs', '#cfc6ff', Math.max(12, fs * .9));
     } else if (h >= fs * 4.8){
       txt(labs, cx, m + fs * .3, 'ancient rock', '#fff', fs);
     }
-    if (gy > m - fs * 2.2 && gy < m + fs * 2.2) {} // dashed line sits behind labels; it stays faint
+    // the guess, a dashed line, breaks around the words instead of striking them
+    labs.querySelectorAll('text').forEach(t => { t.setAttribute('paint-order', 'stroke'); t.setAttribute('stroke', OLD); t.setAttribute('stroke-width', 5); t.setAttribute('stroke-linejoin', 'round'); });
     if (anim && !Kit.calm){
       gsap.fromTo(young, {attr: {height: S.g * h}}, {attr: {height: THIN * h}, duration: 1.1, ease: 'power3.inOut'});
       const len = top + h * .96 - (top - fs * .5);
@@ -138,7 +145,7 @@ pic.addEventListener('pointerdown', e => {
 pic.addEventListener('pointermove', e => { if (S.drag && !S.rev) setFromY(e.clientY); });
 const end = () => {
   if (!S.drag) return; S.drag = false;
-  if (!S.rev){ sure.on(); Kit.$('say').textContent = 'Happy with your line? Then: how sure are you?'; }
+  if (!S.rev){ sure.on(); if (sure.asks) Kit.$('say').textContent = 'Happy with your line? Then: how sure are you?'; }
 };
 pic.addEventListener('pointerup', end); pic.addEventListener('pointercancel', end);
 
@@ -147,7 +154,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const said = S.g <= .2 ? 'Ancient rock starts near the surface' : S.g <= .5 ? 'Ancient rock starts fairly deep' : 'Ancient rock starts very deep';
   Kit.answer({choice: said, correct: ok, sure: pct});
   S.rev = true;
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   sure.grade(ok, pct, `${said}: ${ok ? 'right' : 'it starts much higher'}`);
   Kit.haptic('success');
   requestAnimationFrame(() => draw(true));

@@ -15,6 +15,8 @@
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
 .q,.say,.keep{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Scrub · see it float">
   <div class="in">
@@ -83,7 +85,7 @@ function draw() {
   let wave = `M0 ${sY}`; const n = 10;
   for (let i = 0; i < n; i++) { const x0 = W * i / n, x1 = W * (i + 1) / n; wave += ` Q${(x0 + x1) / 2} ${sY - 5} ${x1} ${sY}`; }
   Kit.mk('path', { d: wave, fill: 'none', stroke: '#bfe3ff', 'stroke-width': 2.5 }, svg);
-  Kit.mk('text', { x: W - 6, y: sY - 8, 'text-anchor': 'end', 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': 700, fill: 'var(--k)', opacity: .7 }, svg).textContent = 'sea surface';
+  Kit.mk('text', { x: W - 6, y: sY - 8, 'text-anchor': 'end', 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': 700, fill: 'var(--k)', opacity: .86 }, svg).textContent = 'sea surface';
 
   const craft = Kit.mk('g', {}, svg), p = hh * 0.14, ih = Math.max(0, hh - 2 * p);
   const fitsV = ih >= fs * 1.1, cwid = fs * 0.66;
@@ -119,7 +121,7 @@ function draw() {
   const liftX = cw / 2 - cw * 0.1;
   const liftLine = Kit.mk('line', { stroke: '#f2b134', 'stroke-width': 4, 'stroke-linecap': 'round' }, craft);
   const liftHead = Kit.mk('polygon', { fill: '#f2b134' }, craft);
-  const liftLab = Kit.mk('text', { x: liftX - aW - 4, y: 0, 'text-anchor': 'end', 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': 800, fill: '#f2b134', stroke: '#061a30', 'stroke-width': 3, 'paint-order': 'stroke' }, craft);
+  const liftLab = Kit.mk('text', { x: liftX - aW - 4, y: 0, 'text-anchor': 'end', 'font-size': fs, 'font-family': 'var(--body)', 'font-weight': 800, fill: '#f2b134', stroke: '#061a30', 'stroke-width': 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke' }, craft);
   liftLab.textContent = 'lift';
   G = { H, craft, gas, gasLab, ih, liftLine, liftHead, liftLab, liftX, aw: aW, L, fs, cx: W / 2,
         surfTop: sY - hh * 0.25, floorTop: floorY - ch };
@@ -138,7 +140,7 @@ function setT(v) {
   paint();
   if (!done && v >= MAX) {
     done = true;
-    Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+    Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
     requestAnimationFrame(() => Kit.onShow.card());
   }
 }

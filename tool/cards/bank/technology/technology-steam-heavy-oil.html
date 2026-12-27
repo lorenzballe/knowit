@@ -8,7 +8,7 @@
 #stage{flex:1;min-height:0;position:relative}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ctrl{display:flex;flex-direction:column;gap:.9cqh;padding-top:1.2cqh}
-.row{display:flex;align-items:center;gap:3cqw}
+.row{display:flex;align-items:center;gap:3cqw;min-height:max(4.6cqh,30px)}
 .row b{font:700 max(1.9cqh,13px)/1 var(--body);color:var(--k);min-width:12cqw}
 .row .lv{display:inline-block;font:700 max(1.8cqh,12px)/1 var(--body);color:var(--k);min-width:10cqw;text-align:right;text-transform:lowercase}
 .row .lv::first-letter{text-transform:uppercase}
@@ -19,6 +19,8 @@
 #why{display:flex;flex-direction:column;gap:1cqh;padding-top:1.2cqh}
 #why .big{font:800 max(2.8cqh,18px)/1.1 var(--display)}
 #why .body{font:500 max(1.75cqh,12px)/1.35 var(--body)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="technology" data-kind="Turn it up · watch">
   <div class="in">
@@ -171,7 +173,7 @@ function draw() {
 
   // sizes of the things on the surface
   const pw = Math.max(5, W * .02);
-  const bh = H * .075, bw = W * .2;
+  const bh = Math.max(H * .075, fs * 1.4), bw = W * .2;
   const bx = INJ.u * W - pw / 2 - bw - W * .05, by = sy - bh;
   const wx = PROD.u * W;
   const pipeY = sy - bh * .45;
@@ -197,7 +199,7 @@ function draw() {
   hot(bx, by, bw, bh);
   x.strokeStyle = C.k; x.lineWidth = 2;
   x.strokeRect(chx, by - chh, chw, chh); x.strokeRect(bx, by, bw, bh);
-  x.fillStyle = '#fff'; x.font = `600 ${fs}px ${C.font}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = steam > .4 ? C.k : C.light; x.font = `700 ${fs}px ${C.font}`; x.textAlign = 'center'; x.textBaseline = 'middle';
   x.fillText('Steam', bx + bw / 2, by + bh / 2 + 1);
   if (steam > .02) {
     x.fillStyle = '#fff';
@@ -273,7 +275,7 @@ setInterval(() => {
 }, 250);
 function finish() {
   done = true;
-  Kit.hide('ctrl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('ctrl'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   Kit.haptic('success');
   if (!Kit.calm) gsap.from('#why > *, #keep', {opacity: 0, y: 8, stagger: .1, duration: .45, ease: 'power3.out'});
 }

@@ -14,6 +14,8 @@
 #why .big{font:800 max(3.2cqh,18px)/1.1 var(--display);margin:0}
 #why .body{font:500 max(1.9cqh,13px)/1.35 var(--body);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="history" data-kind="Drag · watch">
   <div class="in">
@@ -58,7 +60,7 @@ function build() {
   E.lake = mk('text', {style: `font:700 ${fs}px var(--body);fill:#fff;letter-spacing:.1em`, 'text-anchor': 'middle'}, svg);
   E.toc = mk('text', {style: `font:700 ${fs}px var(--body);fill:var(--c);letter-spacing:.08em`}, svg);
   E.toc.textContent = 'MONTE TOC';
-  E.creep = mk('text', {style: `font:700 ${fs}px var(--body);fill:#e8482f`}, svg);
+  E.creep = mk('text', {style: `font:700 ${fs}px var(--body);fill:color-mix(in srgb,#e8482f 56%,var(--k))`}, svg);
   E.stat = mk('text', {style: `font:700 ${fs}px var(--body);fill:var(--k)`}, svg);
   E.hand = mk('g', {}, svg);
   mk('circle', {r: fs * 1.1, style: 'fill:var(--c);stroke:var(--k);stroke-width:2.5'}, E.hand);
@@ -140,7 +142,7 @@ Kit.$('act').addEventListener('click', () => {
     .to(st, {s: 1, duration: 1.4 * k, ease: 'power2.in', onUpdate: render}, '+=' + .3 * k)
     .add(() => {
       phase = 3; Kit.haptic('success');
-      Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+      Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
       Kit.onShow.card();
     });
 });

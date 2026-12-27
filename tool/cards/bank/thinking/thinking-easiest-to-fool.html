@@ -17,6 +17,8 @@
 .mut{fill:var(--k);opacity:.6;font-family:var(--body);font-weight:600}
 .glass{fill:var(--k);fill-opacity:.09}
 .bg{fill:var(--c)}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="thinking" data-kind="Place it · how sure">
   <div class="in">
@@ -45,7 +47,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   S.done = true;
   const ok = S.pos >= .8, p = Math.round(S.pos * 100);
   Kit.answer({choice: `${p}% easy to fool`, correct: ok, sure: pct});
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
   Kit.$('whytext').textContent = `You put yourself at ${p}%. Feynman: “You must not fool yourself, and you are the easiest person to fool.”`;
   sure.grade(ok, pct, `${p}% easy to fool, ${ok ? 'right' : 'wrong'}`);
   Kit.haptic(ok ? 'success' : 'light');
@@ -88,7 +90,7 @@ function drawFeynman() {
   Kit.mk('circle', {cx: x, cy: ly, r: r * .45, class: 'bg'}, fey);
   const t = Kit.mk('text', {x: x + r * 1.15, y: ly - r * 1.6 - f * .3, 'text-anchor': 'end', class: 'lab', 'font-size': f}, fey);
   t.textContent = 'Feynman: YOU';
-  if (!Kit.calm) gsap.from(fey, {opacity: 0, y: -f, duration: .6, ease: 'back.out(2)'});
+  if (!Kit.calm) gsap.fromTo(fey, {opacity: 0, y: -f}, {opacity: 1, y: 0, duration: .6, ease: 'back.out(2)', overwrite: true});
 }
 function placeMarker() {
   if (!marker) return;
@@ -123,8 +125,8 @@ function draw() {
     const x = x0 + (x1 - x0) * i / 10, h = i % 5 ? r * .35 : r * .6;
     Kit.mk('line', {x1: x, y1: ly - h, x2: x, y2: ly + h, class: 'inks', 'stroke-width': sw * .7, opacity: .45}, svg);
   }
-  const a = Kit.mk('text', {x: x0, y: ly + r + f * 1.1, class: 'mut', 'font-size': f * .9}, svg); a.textContent = 'hard to fool';
-  const b = Kit.mk('text', {x: x1, y: ly + r + f * 1.1, 'text-anchor': 'end', class: 'mut', 'font-size': f * .9}, svg); b.textContent = 'easy to fool';
+  const a = Kit.mk('text', {x: x0, y: ly + r + f * 1.1, class: 'mut', 'font-size': Math.max(12, f * .9)}, svg); a.textContent = 'hard to fool';
+  const b = Kit.mk('text', {x: x1, y: ly + r + f * 1.1, 'text-anchor': 'end', class: 'mut', 'font-size': Math.max(12, f * .9)}, svg); b.textContent = 'easy to fool';
   // your marker
   marker = Kit.mk('g', {}, svg);
   if (S.done) {

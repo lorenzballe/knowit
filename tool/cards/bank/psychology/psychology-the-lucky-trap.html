@@ -28,11 +28,13 @@
 .say,.body,.big,.you{overflow-wrap:break-word}
 .back .head{display:flex;flex-direction:column}
 .back .big{margin:0;font-size:clamp(20px,min(6.6cqw,4.2cqh),34px);line-height:1.06;text-wrap:balance}
-.you{margin:4px 0 0;font:600 max(1.9cqh,13px)/1.3 var(--body);color:rgba(255,255,255,.85)}
+.you{margin:4px 0 0;font:600 max(1.9cqh,13px)/1.3 var(--body);color:#fff}
 .back .stagebox{min-height:108px}
 .back .keep{margin-top:4px}
 .back .body{margin:0;font:500 max(1.8cqh,12.5px)/1.36 var(--body)}
 .back .body b{font-weight:800}
+/* On a small phone the line on where you stood steps aside: both walkers are marked “you” already. */
+@container (max-height:520px){.back .you{display:none}}
 </style>
 <article class="card" id="card" data-topic="psychology" data-kind="Take a side · a point of view">
   <div class="in">
@@ -42,7 +44,7 @@
         <h2 class="q">One view: does feeling lucky set you up for a harder fall?</h2>
         <div class="stagebox"><svg id="pic" data-drag role="img" aria-label="A tightrope walker between two posts, each with a small pennant. The left end says agree, the right end says disagree. A cloud is forming above."></svg></div>
         <div class="sure" id="sure"></div>
-        <p class="say" id="say">Drag the walker to where you stand on the rope. Then say how sure you are.</p>
+        <p class="say" id="say">Drag the walker to where you stand on the rope, then let go.</p>
       </section>
       <section class="face back" aria-hidden="true">
         <div class="head">
@@ -154,7 +156,7 @@ const Turn = {
       gsap.killTweensOf(L);
       gsap.timeline({onUpdate: applyLean}).to(L, {a: clamp(dx * 1.4, -12, 12), duration: .12, ease: 'power2.out'}).to(L, {a: 0, duration: .7, ease: 'power2.out'});
     }
-    say.innerHTML = armed ? `You: <b>${names(p)}</b>. Now, how sure are you?` : `You: <b>${names(p)}</b>. Let go where you stand.`;
+    say.innerHTML = armed && sure.asks ? `You: <b>${names(p)}</b>. Now, how sure are you?` : `You: <b>${names(p)}</b>. Let go where you stand.`;
   };
   svg.addEventListener('pointerdown', e => {
     if (done) return; dragging = true; svg.setPointerCapture(e.pointerId); lastX = xOf(e);
@@ -165,7 +167,7 @@ const Turn = {
   const release = () => {
     if (!dragging) return; dragging = false;
     if (touched && !armed && !done) { armed = true; sure.on(); }
-    say.innerHTML = `You: <b>${names(p)}</b>. Now, how sure are you?`;
+    say.innerHTML = `You: <b>${names(p)}</b>.${sure.asks ? ' Now, how sure are you?' : ''}`;
   };
   svg.addEventListener('pointerup', release); svg.addEventListener('pointercancel', release);
 
@@ -318,7 +320,7 @@ const Turn = {
     const wait = ms => new Promise(r => setTimeout(r, ms));
     touched = true; if (F.hint) F.hint.innerHTML = '';
     setP(.3); armed = true; sure.on();
-    say.innerHTML = `You: <b>${names(p)}</b>. Now, how sure are you?`;
+    say.innerHTML = `You: <b>${names(p)}</b>.${sure.asks ? ' Now, how sure are you?' : ''}`;
     await wait(100);
     const b = $('sure').querySelector('[data-v="80"]') || $('sure').querySelector('[data-v]');
     if (b) b.click();

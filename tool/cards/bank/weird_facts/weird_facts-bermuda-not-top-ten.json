@@ -7,13 +7,15 @@
   "difficulty": "medium",
   "principle": "availability",
   "question": "Where did the WWF rank the Bermuda Triangle in its 2013 study?",
-  "answer": "The WWF's 2013 study did not rank the Bermuda Triangle in its top 10 most dangerous maritime areas. It was not even in that list. The page uses this to show that how often a danger is talked about says little about how often it actually happens.",
+  "answer": "Nowhere in its top ten. The study counted ships lost from 1999 to 2011, sea by sea: the South China Sea and East Indies came first, with 293. Nearly all the Bermuda Triangle lies in an area called US Eastern Seaboard, which is off the list. Fame is not a count of accidents.",
   "move": "How often you hear about a danger says little about how often it strikes.",
+  "why": "The study was done by Southampton Solent University for the WWF. It splits the world's seas into 31 areas; the Triangle's southern tip touches the tenth, the West Indies, with 52 ships. NOAA agrees: nothing shows that ships vanish more often there than in any other large, busy stretch of ocean.",
   "keywords": [
     "bermuda-triangle",
     "wwf",
-    "black-sea",
-    "eastern-mediterranean"
+    "shipwrecks",
+    "south-china-sea",
+    "ships"
   ],
   "era": "recent",
   "region": "americas",
@@ -28,10 +30,17 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Interactive page asking where the WWF ranked the Bermuda Triangle in its 2013 study of dangerous maritime areas. The reader places a step on a ranking; tapping reveals it was not even in the top 10."
+    "label": "A ladder of ten steps, the ten seas that lost most ships from 1999 to 2011, and a big red Bermuda Triangle waiting beside it. The reader taps the step, or the ground, where the study put it and says how sure they are. The card turns: the ten seas are named, and the Triangle drops to the ground, off the list."
   },
-  "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
-  "reference": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=462s",
+  "source": "Southampton Solent University for WWF, 2013",
+  "source_kind": "institution",
+  "reference": "https://awsassets.panda.org/downloads/15_years_of_shipping_accidents_a_review_for_wwf_.pdf",
+  "watch": {
+    "url": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=462s",
+    "by": "Geopop (YouTube, 2025)"
+  },
+  "quote": "The geographical areas that are most prevalent (in order) are the South China Seas and East Indies, Japan and Korea and the East Mediterranean and Black Sea.",
   "written": "2026-11-08",
-  "disabled": true
+  "checked": "2026-12-27",
+  "pick": 2
 }

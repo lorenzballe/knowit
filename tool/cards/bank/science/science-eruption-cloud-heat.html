@@ -7,7 +7,7 @@
 <script src="kit/vendor/gsap.min.js"></script>
 <style>
 #stage{display:flex;flex-direction:column;gap:1.4cqh;flex:1;min-height:0}
-#pl{flex:1;min-height:120px;width:100%;display:block}
+#pl{flex:1;min-height:0;width:100%;display:block}
 #opts{display:flex;flex-direction:column;gap:1cqh}
 #why{display:flex;flex-direction:column;gap:1cqh}
 #why .big{font:800 max(3.2cqh,18px)/1.1 var(--display);margin:0}
@@ -15,6 +15,7 @@
 .opt{font:700 max(2.1cqh,14px)/1.2 var(--body);text-align:left;color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border:0;box-shadow:inset 0 0 0 .22cqh color-mix(in srgb,var(--k) 30%,transparent);border-radius:1.8cqh;padding:1.4cqh 4cqw;cursor:pointer}
 .opt.on{background:var(--k);color:var(--c);box-shadow:none}
 .q,.say,.keep{overflow-wrap:anywhere}
+@container (max-height:520px){#stage{gap:1cqh}#opts{gap:.8cqh}.opt{padding:1cqh 4cqw}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Pick one · how sure">
   <div class="in">
@@ -27,7 +28,7 @@
         <button class="opt" data-i="1">About 500 to 1,200 °C</button>
         <button class="opt" data-i="2">About 2,000 to 3,000 °C</button>
       </div>
-      <div id="why" class="gone"><p class="big">500 °C to 1,200 °C</p><p class="body">Cooler at the edges, hottest in the core: hot enough to instantly vaporize most materials the cloud meets.</p></div>
+      <div id="why" class="gone"><p class="big">500 °C to 1,200 °C</p><p class="body">Cooler at the edges, hottest in the core: hot enough there to melt copper.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Pick a range, then watch the probe cross the cloud.</p>

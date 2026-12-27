@@ -12,6 +12,8 @@
 #why .big{font:800 max(2.6cqh,16px)/1.15 var(--display);margin:0}
 #why .body{font:500 max(1.8cqh,13px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 .say{overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="food" data-kind="Drag · watch">
   <div class="in">
@@ -75,7 +77,7 @@ function finish() {
   done = true;
   Kit.haptic('success');
   if (G && !Kit.calm) gsap.fromTo(G.gauge, {scale: 1.3, transformOrigin: 'center'}, {scale: 1, duration: .5, ease: 'back.out(3)'});
-  setTimeout(() => { Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }, Kit.calm ? 0 : 900);
+  setTimeout(() => { Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep'); }, Kit.calm ? 0 : 900);
 }
 
 Kit.onShow.card = () => {
@@ -89,7 +91,7 @@ Kit.onShow.card = () => {
   const tint = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
   const font = {'font-family': 'var(--body)', 'font-weight': 700, 'font-size': fs};
 
-  const tight = done && H < 200; // the answer has taken room: no track, the reading beside the pump
+  const tight = done && H < 250; // the answer has taken room: no track, the reading beside the pump
   const rx0 = W * .14, rx1 = W * .86, ry0 = tight ? fs * 2 + 16 : H * .25, ry1 = tight ? H - fs * 2.4 : H * .73;
   const cx = W / 2, meltTop = ry0 + (ry1 - ry0) * .32;
   const pumpY = tight ? 2 : H * .04, pumpH = Math.max(H * .09, fs * 2);
@@ -133,7 +135,7 @@ Kit.onShow.card = () => {
   // two short feet
   [rx0 + rr * 1.2, rx1 - rr * 1.2].forEach(x => mk('line', {x1: x, y1: ry1, x2: x, y2: ry1 + H * .022, stroke: ink, 'stroke-width': 5, 'stroke-linecap': 'round'}));
 
-  const ml = mk('text', {x: cx, y: ry1 - fs * .55, 'text-anchor': 'middle', fill: 'var(--c)', ...font});
+  const ml = mk('text', {x: cx, y: ry1 - fs * .55, 'text-anchor': 'middle', fill: 'color-mix(in srgb,var(--c) 40%,#fff)', ...font});
   ml.textContent = 'molten plastic';
   const left = mk('text', {x: cx, y: ry0 + (meltTop - ry0) * .55, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: ink, ...font});
 

@@ -217,8 +217,8 @@ function draw() {
   if (names) {
     G.nL = words(G.lbl, lx, G.ll.headTop - fs * .5, 'Ramon Llull', {weight: 800}); inside(G.nL, lx);
     G.nC = words(G.lbl, cx, G.cond.headTop - fs * .5, 'Condorcet', {weight: 800}); inside(G.nC, cx);
-    G.nM = words(G.lbl, cx, G.cond.headTop - fs * 1.75, 'the Condorcet method', {weight: 700, size: fs * .9}); inside(G.nM, cx);
-    G.nF = words(G.lbl, bx, bc.top - fs * .45, 'found again', {weight: 800, fill: RED}); inside(G.nF, bx);
+    G.nM = words(G.lbl, cx, G.cond.headTop - fs * 1.75, 'the Condorcet method', {weight: 700, size: Math.max(12, fs * .9)}); inside(G.nM, cx);
+    G.nF = words(G.lbl, bx, bc.top - fs * .45, 'found again', {weight: 800, fill: '#b32f22'}); inside(G.nF, bx);
     // The name of the method rides over Condorcet's; where there is no room for it, his own label takes it, once the
     // method is named after him. "found again" keeps clear of both, at the wider of his label's two words.
     if (G.nM.getBBox().y < 2) { G.nM.remove(); G.nM = null; G.swap = true; }
@@ -234,11 +234,11 @@ function draw() {
   G.run = mk('path', {stroke: INK, 'stroke-width': f1(k * 2.1), 'stroke-linecap': 'round'}, scene);
   [[1280, '1200s'], [1750, '1700s'], [2001, '2001']].forEach(([y, t]) => {
     mk('path', {d: `M${f1(X(y))},${f1(tlY - k * 2.5)}V${f1(tlY + k * 2.5)}`, stroke: INK, 'stroke-width': f1(k)}, scene);
-    words(scene, X(y), tickY, t, {weight: 800, size: fs * .95});
+    words(scene, X(y), tickY, t, {weight: 800, size: Math.max(12, fs * .95)});
   });
   // 486 years between them, as a span with its arrows, under the line between their years
   G.span = mk('g', {}, scene);
-  const sl = words(G.span, (lx + cx) / 2, tickY, '486 years', {weight: 700, size: fs * .9}), sw2 = sl.getComputedTextLength() / 2 + fs * .5;
+  const sl = words(G.span, (lx + cx) / 2, tickY, '486 years', {weight: 700, size: Math.max(12, fs * .9)}), sw2 = sl.getComputedTextLength() / 2 + fs * .5;
   const ay = tickY - fs * .32, a0 = lx + fs * 1.9, a1 = cx - fs * 1.9, ah = fs * .35;
   if ((lx + cx) / 2 - sw2 - a0 > fs * .6) mk('path', {d: `M${f1((lx + cx) / 2 - sw2)},${f1(ay)}H${f1(a0)}M${f1(a0 + ah)},${f1(ay - ah)}L${f1(a0)},${f1(ay)}L${f1(a0 + ah)},${f1(ay + ah)}M${f1((lx + cx) / 2 + sw2)},${f1(ay)}H${f1(a1)}M${f1(a1 - ah)},${f1(ay - ah)}L${f1(a1)},${f1(ay)}L${f1(a1 - ah)},${f1(ay + ah)}`, fill: 'none', stroke: INK, 'stroke-width': f1(k * .8), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, G.span);
   G.knob = mk('g', {}, svg);

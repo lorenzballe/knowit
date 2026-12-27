@@ -19,7 +19,7 @@
 .turn.over>.front{visibility:hidden;transition:visibility 0s linear .38s}
 .kit-calm .turn,.kit-calm .turn>.back,.kit-calm .turn.over>.front{transition:none}
 
-.face{gap:1.2cqh}
+.face{gap:max(1.2cqh,8px)}
 .front{padding-bottom:50px}
 .stagebox{flex:1 1 auto;min-height:0;display:flex}
 #pic,#pic2{flex:1;min-width:0;width:100%;height:100%;display:block}
@@ -142,7 +142,7 @@ const Turn = {
     svg2.innerHTML = '';
     const f = Kit.fitSvg(svg2), W = f.W, H = f.H, fs = Math.max(12, Math.min(14, W / 26));
     // The label owns its own row at the top, so no check can ever reach it.
-    const lab = fit(text(svg2, 0, fs * 1.05, 'A few each year, then both check', fs, {fill: GREEN, 'font-weight': 800}), W);
+    const lab = fit(text(svg2, 0, fs * 1.05, 'A few each year, then both check', fs, {fill: 'color-mix(in srgb,#17734a 72%,var(--k))', 'font-weight': 800}), W);
     const N = 7, START = 12;
     const Tp = fs * 2.9, B = H - fs * 1.9, colW = W / N, mh = (B - Tp) / START;
     const hh = mh * .62, ww = Math.min(colW * .72, hh * 4.4);

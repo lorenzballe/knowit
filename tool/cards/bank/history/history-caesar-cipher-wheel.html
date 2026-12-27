@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Design note.
+     Thought to carry: a secret code is a lock, and a lock with few keys only asks for patience.
+     The gesture is the answer: the reader turns the inner ring and tries the keys one after the other, until the line turns to Latin.
+     From the loved prototype "Turn the cipher wheel" of 19 December 2026: the same wheel, the same line, the same key. The two strips
+     over the wheel wear its two rings' colours: orange on black as written, black on cream as meant.
+     Caesar moved each letter three places, D for A: Suetonius, Julius 56. The three words: Julius 37. The line was enciphered for this card.
+     25 keys: the shifts of a 26-letter alphabet that change anything. 2^128: AES, NIST FIPS 197, keys of 128, 192 and 256 bits.
+     2^128 / 10^9 a second = 3.4 x 10^29 s; the universe, 13.8 billion years = 4.35 x 10^17 s: 7.8 x 10^11 times. -->
+<title>Caesar's cipher</title>
+<link rel="stylesheet" href="kit/fonts.css">
+<link rel="stylesheet" href="kit/astute-card.css">
+<script src="kit/vendor/gsap.min.js"></script>
+<style>
+.kit-app .card .tag{font-size:12px}
+.kit-app .card .q{font-size:max(3.4cqh,18.7px)}
+.kit-app .card .say{font-size:max(2.35cqh,13.5px);line-height:1.38}
+.say i,.say u{font-style:normal;text-decoration:none}.say u{display:none}
+.card .say sup{font-size:max(.74em,12px);line-height:0;vertical-align:.4em;letter-spacing:-.01em}
+.kit-app .card .keep{background:#FFB000;text-wrap:balance}
+.kit-app .card .keep b{font-size:12px;letter-spacing:.14em}
+.card .react{gap:6px}
+html.kit-app .card .react .rb{flex:1 1 auto;padding:9px 8px;white-space:nowrap;background:#FFDD93}
+html.kit-app .card .react .rb.on{background:var(--k);color:var(--c)}
+/* The wheel is drawn on the whole card, under the words: at the end it grows until its cream is their ground. */
+#art{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-select:none}
+.stagebox{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.stagebox:active{cursor:grabbing}
+.stagebox[data-drag=off]{touch-action:auto;cursor:auto}
+
+/* The line as written, and under it as this key reads it. */
+.msg{flex:none;position:relative}
+.line{display:flex;align-items:center;height:max(6.4cqh,30px);padding:0 max(2cqw,7px);background:#10100c;color:#FFB000;border-radius:max(1.5cqh,9px) max(1.5cqh,9px) 0 0}
+.line.pt{background:#FFF3D6;color:#10100c;border-radius:0 0 max(1.5cqh,9px) max(1.5cqh,9px)}
+.line i{flex:1;font:900 max(3.8cqh,20px)/1 var(--display);text-align:center}
+.line i.sp{flex:.62}
+.hint{display:flex;align-items:center;gap:9px;font:800 max(2.85cqh,16px)/1.16 var(--body);margin:0}
+.hint svg{width:27px;height:27px;flex:none}
+.hint button{all:unset;box-sizing:border-box;cursor:pointer;font:inherit;padding:10px 20px;border-radius:99px;background:#10100c;color:#FFB000}
+
+#head{display:flex;justify-content:space-between;font-size:10.6cqw;line-height:1;letter-spacing:0;white-space:nowrap;margin-top:max(.4cqh,2px)}
+#head span{display:inline-flex}
+#head i{font-style:normal;display:inline-block;transform-origin:0 0}
+#mean{font:italic 700 max(3.05cqh,16.5px)/1.15 var(--display);margin:-1cqh 0 0}
+
+/* The foot belongs to the answer: until then its row, beside the save and share, is the instruction's. */
+html.kit-app:not(.kit-preview) body #card .keep.gone~.foot{display:none}
+html.kit-app:not(.kit-preview) .hint{min-height:37px;margin:0 calc(var(--kit-corner-w) + 4px) -6px 0}
+@media (max-height:500px){
+  .say i{display:none}.say u{display:inline}
+  .kit-app .card .keep{padding:9px 14px;line-height:1.35}
+  .kit-app .card .keep b{display:inline;margin:0 .7em 0 0;white-space:nowrap}
+}
+</style>
+<article class="card" id="card" data-topic="history" data-kind="Turn the dial">
+  <svg id="art" role="img" aria-label="A cipher wheel: a black ring of letters round a cream one that turns"></svg>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">TURN</span></div>
+    <h2 class="q" id="q">Caesar wrote his secrets like this. Can you read it?</h2>
+    <p class="big gone" id="head" aria-label="Veni vidi vici"></p>
+    <p class="gone" id="mean">“I came, I saw, I conquered.”</p>
+    <div class="msg" id="msg"><div class="line" id="ct"></div><div class="line pt" id="pt" aria-live="polite"></div></div>
+    <div class="stagebox" id="stage" data-drag><svg class="full" aria-hidden="true"></svg></div>
+    <div class="hint" id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3.4v4.8h-4.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Turn the wheel<br>until it is Latin</span></div>
+    <p class="say gone" id="say"></p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Before you trust a lock, count its keys.</div>
+    <div class="gone" id="react"></div>
+    <div class="foot"><span class="src">Source · Suetonius, Julius 56; enciphered for&nbsp;this&nbsp;card</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', KEY = 3, PLAIN = 'VENI VIDI VICI', STEP = 360 / 26, REST = -2;
+  const CIPHER = [...PLAIN].map(c => c === ' ' ? c : AB[(AB.indexOf(c) + KEY) % 26]).join('');
+  const INK = '#10100c', SUN = '#FFB000', CREAM = '#FFF3D6';
+  const $ = Kit.$, mk = Kit.mk, art = $('art'), card = $('card'), stage = $('stage');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, still = () => Kit.calm || typeof gsap === 'undefined';
+  const put = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
+  let W = 1, H = 1, state = 'turn', landed = false, ghost = null, grab = null, stay = 0, last = null;
+  const tried = new Set(), S = {cx: 0, cy: 0, R: 1, out: 0, inn: REST * STEP, near: 1, cut: 1e4};
+  const key = () => ((Math.round((S.inn - S.out) / STEP) % 26) + 26) % 26;
+
+  // ---------- the wheel, in thousandths of its radius ----------
+  const shade = mk('circle', {r: 1, fill: '#00000024'}, art);
+  const ring = mk('g', {}, art), outer = mk('g', {}, art), disc = mk('g', {}, art), floor = mk('rect', {x: 0, fill: CREAM}, art), inner = mk('g', {}, art), hub = mk('g', {}, art), eye = mk('g', {}, art);
+  const spokes = (n, r1, r2, off = 0) => Array.from({length: n}, (_, i) => { const a = (i + off) * 2 * Math.PI / n, s = Math.sin(a), c = -Math.cos(a); return `M${(s * r1).toFixed(1)} ${(c * r1).toFixed(1)}L${(s * r2).toFixed(1)} ${(c * r2).toFixed(1)}`; }).join('');
+  const on = (r, deg) => { const a = deg * Math.PI / 180; return `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`; };
+  mk('circle', {r: 1000, fill: INK}, ring);
+  mk('path', {d: spokes(26, 985, 955, .5), stroke: SUN, 'stroke-width': 11, 'stroke-linecap': 'round', opacity: .6}, ring);
+  mk('circle', {r: 780, fill: CREAM}, disc);
+  mk('path', {d: spokes(26, 780, 748, .5), stroke: INK, 'stroke-width': 9, opacity: .32}, disc);
+  // Two arrows on the disc: it turns.
+  const turns = mk('g', {fill: 'none', stroke: SUN, 'stroke-width': 34, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, disc);
+  for (const a of [48, 228]) mk('path', {d: `M${on(462, a)}A462 462 0 0 1 ${on(462, a + 76)}M${on(532, a + 63)}L${on(462, a + 78)}L${on(390, a + 65)}`}, turns);
+  mk('path', {d: Array.from({length: 144}, (_, i) => `${i ? 'L' : 'M'}${on(289 + 13 * Math.cos(i * Math.PI / 4.5), i * 2.5)}`).join('') + 'Z', fill: INK}, hub);
+  // The window rides with the inner A: the letter it shows over the A is the key.
+  for (const [stroke, w] of [[INK, 34], ['#ffffff', 23]]) mk('rect', {x: -103, y: -986, width: 206, height: 394, rx: 90, fill: 'none', stroke, 'stroke-width': w}, eye);
+  const type = (p, fill, weight, face = 'Fraunces, serif') => mk('text', {'text-anchor': 'middle', fill, 'font-family': face, 'font-weight': weight}, p);
+  const OUT = [...AB].map(c => { const t = type(outer, SUN, 900); t.textContent = c; return t; }), INN = [...AB].map(c => { const t = type(inner, INK, 800); t.textContent = c; return t; });
+  const num = type(art, SUN, 900), word = type(art, SUN, 800, 'Figtree, sans-serif'); word.textContent = 'KEY';
+
+  function draw() {
+    const {cx, cy, R, out, inn, near, cut} = S, at = a => `translate(${cx} ${cy}) scale(${R / 1000}) rotate(${a})`;
+    put(shade, {cx, cy: cy + 5, r: R}); put(ring, {transform: at(out)}); put(disc, {transform: at(inn)}); put(hub, {transform: at(inn), opacity: near}); put(eye, {transform: at(inn)}); put(turns, {opacity: near});
+    // Where the words begin the ring stops, however little room is left it.
+    put(floor, {y: cut - 3, width: W, height: Math.max(0, H - cut + 3), opacity: clamp(1 - near * 4, 0, 1)});
+    // The letters ride round standing upright, so they read at every angle.
+    const place = (t, deg, r, fs) => {
+      const a = deg * Math.PI / 180, x = cx + Math.sin(a) * r, y = cy - Math.cos(a) * r, side = clamp((Math.min(x, W - x) - fs * .5) / 8 + 1, 0, 1) ** (13 - 12 * near), low = y + fs * .4 > cut ? near : 1;
+      put(t, {x, y: y + fs * .35, 'font-size': fs, opacity: side * low});
+    };
+    OUT.forEach((t, i) => place(t, i * STEP + out, R * .884, R * .137)); INN.forEach((t, i) => place(t, i * STEP + inn, R * .7, R * .109));
+    put(num, {x: cx, y: cy + R * .03, 'font-size': R * .215, opacity: near}); put(word, {x: cx, y: cy + R * .03 + Math.max(20, R * .16), 'font-size': Math.max(12, R * .08), 'letter-spacing': '.1em', opacity: near * .85});
+    num.textContent = key();
+  }
+
+  // ---------- the two lines ----------
+  const cells = (el, s) => [...s].map(c => { const i = document.createElement('i'); if (c === ' ') i.className = 'sp'; else i.textContent = c; el.appendChild(i); return i; });
+  cells($('ct'), CIPHER); const pt = cells($('pt'), CIPHER);
+  const big = []; PLAIN.split(' ').forEach(w => { const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); big.push(...cells(s, w)); $('head').appendChild(s); });
+  function read(felt) {
+    const k = key(); if (k === last) return; last = k;
+    [...CIPHER].forEach((c, i) => { if (c !== ' ') pt[i].textContent = AB[(AB.indexOf(c) - k + 26) % 26]; });
+    if (felt) { Kit.haptic('selection'); if (k) tried.add(k); }
+  }
+
+  // ---------- the finger ----------
+  const angle = e => { const r = card.getBoundingClientRect(), x = e.clientX - r.left - S.cx, y = e.clientY - r.top - S.cy; return Math.hypot(x, y) < S.R * .12 ? null : Math.atan2(y, x) * 180 / Math.PI; };
+  function turn(a, felt) {
+    if (a === null) { grab.at = null; return; }
+    if (grab.at === null) { grab.at = a; return; }
+    let d = a - grab.at; if (d > 180) d -= 360; if (d < -180) d += 360; grab.at = a; S.inn += d;
+    const was = last; read(felt); draw();
+    // Held on the right key, it is found: no need to lift the finger.
+    if (last !== was) { clearTimeout(stay); if (felt && last === KEY) stay = setTimeout(() => { if (state === 'turn' && key() === KEY) click(); }, 550); }
+  }
+  function click() {
+    clearTimeout(stay); grab = null; const to = Math.round(S.inn / STEP) * STEP, found = key() === KEY;
+    if (found) { state = 'found'; Kit.haptic('light'); } else if (tried.size > 13) offer();
+    if (still()) { S.inn = to; draw(); if (found) solved(false); return; }
+    gsap.to(S, {inn: to, duration: .24, ease: 'back.out(3)', onUpdate: draw, onComplete: () => found && solved(false)});
+  }
+  stage.addEventListener('pointerdown', e => { if (state !== 'turn') return; if (ghost) ghost(); if (typeof gsap !== 'undefined') gsap.killTweensOf(S); try { stage.setPointerCapture(e.pointerId); } catch (_) {} grab = {at: angle(e)}; });
+  stage.addEventListener('pointermove', e => { if (grab && state === 'turn') turn(angle(e), true); });
+  for (const t of ['pointerup', 'pointercancel']) stage.addEventListener(t, () => { if (grab && state === 'turn') click(); });
+  // Round and round without finding it: the wheel can turn itself.
+  function offer() {
+    if ($('show')) return; $('hint').innerHTML = '<button id="show">Show me</button>';
+    $('show').addEventListener('click', () => { if (state !== 'turn') return; state = 'found'; let d = (KEY - key() + 26) % 26; if (d > 13) d -= 26; const to = Math.round(S.inn / STEP + d) * STEP; if (still()) { S.inn = to; read(); draw(); return solved(true); } gsap.to(S, {inn: to, duration: 1, ease: 'power2.inOut', onUpdate: () => { read(); draw(); }, onComplete: () => solved(true)}); });
+  }
+
+  // ---------- broken ----------
+  function rest() { // the wheel in its box; at the end, grown until its cream holds the words
+    const c = card.getBoundingClientRect(), b = stage.getBoundingClientRect(); W = c.width; H = c.height; art.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    if (state !== 'done') { const R = Math.min(b.width / 2, (b.height - 5) / 2); return {cx: b.left - c.left + b.width / 2, cy: b.top - c.top + (b.height - 5) / 2, R}; }
+    const cut = $('say').getBoundingClientRect().top - c.top, R = Math.min(W * .95, (cut - 5 - (b.top - c.top)) / .425); return {cx: W / 2, cy: b.top - c.top + R, R, cut};
+  }
+  function solved(shown) {
+    state = 'done'; const n = tried.size, inn = document.querySelector('.in').getBoundingClientRect(), leaving = [$('q'), $('msg'), $('hint')], at = leaving.map(e => e.getBoundingClientRect()), from = pt.filter(i => i.textContent).map(i => i.getBoundingClientRect());
+    Kit.answer({choice: shown ? 'Shown' : `Broken in ${n} tries`, correct: null});
+    stage.dataset.drag = 'off'; $('tag').textContent = 'BROKEN';
+    const said = shown ? '<i>A became D: every letter moved three along.</i><u>The key was 3, one of 25.</u>' : `<i>A became D. You broke it in ${n} tries.</i><u>You tried ${n} of 25 keys.</u>`;
+    $('say').innerHTML = `<b>${said}</b> <i>This wheel has 25 keys.</i> Today’s ciphers have at least 2<sup>128</sup>: at a billion<i> tries</i> a second, 800 billion times the age of the universe.`;
+    const rows = [$('mean'), $('say'), $('keep'), $('react')], foot = document.querySelector('.foot'); [$('head'), ...rows].forEach(e => e.classList.remove('gone')); Kit.react($('react'));
+    leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: at[i].left - inn.left + 'px', top: at[i].top - inn.top + 'px', width: at[i].width + 'px'}));
+    if (still()) { leaving.forEach(e => e.classList.add('gone')); landed = true; Object.assign(S, {out: -KEY * STEP, inn: S.inn - KEY * STEP, near: 0}); Kit.onShow.card(); setTimeout(Kit.onShow.card, 120); return; }
+    gsap.set([...rows, foot, big], {opacity: 0});
+    // The line read jumps off its strip and becomes the title, while the wheel comes closer.
+    gsap.to(pt, {y: -7, duration: .13, stagger: .025, ease: 'power2.out', yoyo: true, repeat: 1});
+    gsap.delayedCall(.5, () => {
+      const to = big.map(i => i.getBoundingClientRect()), T = gsap.timeline(), end = {...rest(), out: -KEY * STEP, inn: S.inn - KEY * STEP, near: 0}; S.cut = end.cut;
+      T.to([leaving[0], leaving[2], '#ct'], {opacity: 0, duration: .25}, 0).set('#msg', {opacity: 0}, .06).set(big, {opacity: 1}, .06);
+      big.forEach((b, i) => T.fromTo(b, {x: from[i].left - to[i].left, y: from[i].top - to[i].top, scale: from[i].height / to[i].height}, {x: 0, y: 0, scale: 1, duration: .75, ease: 'power3.inOut', immediateRender: false}, .06));
+      T.to(S, {...end, duration: 1.15, ease: 'power3.inOut', onUpdate: draw}, .06);
+      T.fromTo(rows[0], {opacity: 0, y: 6}, {opacity: 1, y: 0, duration: .4, ease: 'power2.out'}, .7);
+      T.fromTo([rows[1], rows[2], rows[3], foot], {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: .5, stagger: .1, ease: 'power2.out'}, 1);
+      T.add(() => { landed = true; leaving.forEach(e => e.classList.add('gone')); Kit.onShow.card(); });
+    });
+  }
+
+  // ---------- the frame ----------
+  Kit.onShow.card = () => { if (state === 'done' && !landed) return; Object.assign(S, rest()); read(); draw(); };
+  document.fonts && document.fonts.ready.then(() => { if (state === 'turn') Kit.onShow.card(); });
+  // A finger turns the ring two letters, and leaves it to the reader's.
+  Kit.onEnter.card = () => {
+    if (still() || Kit.env.preview || state !== 'turn') return;
+    const g = mk('g', {opacity: 0}, art), o = {a: 112, s: 1.25}, from = S.inn - 3 * STEP, a0 = o.a;
+    mk('circle', {r: 23, fill: '#ffffff', opacity: .8}, g); mk('circle', {r: 23, fill: 'none', stroke: INK, 'stroke-width': 1.5, opacity: .5}, g);
+    mk('path', {d: 'M9 11V5a2 2 0 0 1 4 0v5l4.2.9a2 2 0 0 1 1.6 2.2l-.6 4.6A3 3 0 0 1 15.2 20H11a3 3 0 0 1-2.4-1.2L5.4 14.6a1.6 1.6 0 0 1 2.3-2.2L9 13.5', fill: '#ffffff', stroke: INK, 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', transform: 'translate(-14 -6) scale(1.55)'}, g);
+    const move = () => { const a = o.a * Math.PI / 180; g.setAttribute('transform', `translate(${S.cx + Math.sin(a) * S.R * .5} ${S.cy - Math.cos(a) * S.R * .5}) scale(${o.s})`); };
+    S.inn = from; read(); draw(); move();
+    const T = gsap.timeline({delay: .7, onUpdate: move});
+    T.to(g, {opacity: 1, duration: .25}).to(o, {s: 1, duration: .16}).to(o, {a: a0 + 3 * STEP, duration: 1.05, ease: 'sine.inOut', onUpdate: () => { S.inn = from + o.a - a0; read(); draw(); }}).to(o, {s: 1.25, duration: .2}, '+=.12').to(g, {opacity: 0, duration: .25}, '<').add(() => ghost && ghost());
+    ghost = () => { T.kill(); g.remove(); ghost = null; };
+  };
+  Kit.play.card = async () => {
+    const wait = ms => new Promise(r => setTimeout(r, ms)); if (ghost) ghost();
+    state = 'found'; [25, 1, 2, 3].forEach(k => tried.add(k));
+    if (still()) { S.inn = KEY * STEP; read(); draw(); solved(false); return wait(200); }
+    await new Promise(r => gsap.to(S, {inn: KEY * STEP, duration: .9, ease: 'power2.inOut', onUpdate: () => { read(); draw(); }, onComplete: r})); solved(false); await wait(2700);
+  };
+})();
+Kit.single();
+</script>
+</html>

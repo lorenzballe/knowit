@@ -13,6 +13,8 @@
 #why .body{font:500 max(1.9cqh,12.5px)/1.3 var(--body);margin:0;overflow-wrap:anywhere}
 #why .body b{font-weight:800}
 .src{display:block;max-width:calc(100% - 112px);overflow-wrap:anywhere}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="economics" data-kind="Tap to explore">
   <div class="in">
@@ -68,8 +70,9 @@ function draw(anim) {
 
   // labels
   const lab = (t, x, y, anchor) => { const e = Kit.mk('text', {x, y, 'text-anchor': anchor, style: `font:700 ${fl}px var(--body);fill:${mix(70)};letter-spacing:.06em`}, map); e.textContent = t; };
-  lab('IRAN', W - 8, Hm * .09 + fl * .4, 'end');
-  lab('Hormuz', W - 8, Math.max(Hm * .22, Hm * .09 + fl * 1.75), 'end');
+  // the strait's name stays clear of the mark that closes it
+  lab('IRAN', W * .74, Hm * .09 + fl * .4, 'end');
+  lab('Hormuz', W - 4, Hm * .09 + fl * .4, 'end');
   lab('ARABIA', W * .47, Hm * .78, 'middle');
   lab('Red Sea', 6, Hm - 8, 'start');
   lab('Indian Ocean', W - 8, Hm - 8, 'end');
@@ -156,7 +159,7 @@ function tap(k) {
     S.p[+k] = true; Kit.haptic('selection');
     if (S.p[0] && S.p[1]) {
       S.done = true; Kit.haptic('success');
-      Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+      Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
       requestAnimationFrame(() => draw('done'));
     } else draw('p' + k);
   }

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: science-heatwave-without-emissions -->
 <!-- Look: a museum diorama of a scorched summer valley, cut from layered paper (sky, sun, far hills, a hill town with cypresses, ploughed near hills) with soft drop shadows. Two glass thermometers stand on a cream plinth beside a printed placard scale.
-     Interaction: drag the right-hand thermometer ("without emissions") down to where you think the heatwave would have been. The paper cut-outs shift in parallax as you move. Then ask the climate models.
+     Interaction: drag the right-hand thermometer (June 1976) down to where you think the same heatwave would have been. The paper cut-outs shift in parallax as you move. Then ask the scientists.
      Wow: an arc draws itself from one thermometer to the other, the mercury drops with an elastic settle to −3.5 °C, the paper sky cools, the sun shrinks, the shimmer fades and a bracket draws the 3.5 °C gap. -->
 <title>The 3.5°C heatwave</title>
 <link rel="stylesheet" href="kit/fonts.css">
@@ -22,14 +22,14 @@
 <article class="card" id="card" data-topic="science" data-kind="Drag to guess · the gap">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">DRAG TO GUESS</span></div>
-    <h2 class="q">How much cooler would this heatwave have been without fossil fuel emissions?</h2>
+    <h2 class="q">How many degrees did fifty years of emissions add to June 2026’s heatwave?</h2>
     <div class="stagebox" id="stage">
-      <svg id="pic" data-drag role="img" aria-label="A paper diorama of a hot valley with two thermometers: one for the heatwave as it was, one for the same heatwave without fossil fuel emissions."></svg>
+      <svg id="pic" data-drag role="img" aria-label="A paper diorama of a hot valley with two thermometers: one for the heatwave of June 2026, one for a similar heatwave in June 1976."></svg>
     </div>
     <p class="say" id="say"><b>Drag the right thermometer down</b> to your guess.</p>
-    <button class="btn gone" id="go">Ask the climate models</button>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Our emissions made this heatwave 3.5°C hotter.</div>
-    <div class="foot"><span class="src">Source · Geopop, “L’onda di calore più potente mai registrata in Europa è solo l’inizio: cosa dicono i dati” (YouTube, 2026).</span></div>
+    <button class="btn gone" id="go">Ask the scientists</button>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Fifty years of emissions made the same heatwave 3.5°C hotter.</div>
+    <div class="foot"><span class="src">Source · World Weather Attribution, 2026</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -174,6 +174,8 @@ gsap.registerPlugin(DrawSVGPlugin);
     // label every 1, 2, 3 or 6 degrees: whichever first leaves clear room between labels
     const stepPx = (y1 - y0) / MAX, gap = fs * 1.35;
     const every = [1, 2, 3, 6].find(n => stepPx * n >= gap) || 6, roomy = stepPx * every >= gap;
+    // too low for its degrees to be told apart, the scale stays away: the answer says its number beside it
+    if (stepPx * MAX < gap * 2) pc.setAttribute('display', 'none');
     G.ticks = [];
     for (let v = 0; v <= MAX; v++) {
       const y = lvl(v), lab = v % every === 0 && (v === 0 || roomy);
@@ -201,10 +203,10 @@ gsap.registerPlugin(DrawSVGPlugin);
 
     // captions on the plinth, with clear line spacing
     const cy1 = yB + r + fs * 1.25, cy2 = cy1 + fs * 1.5;
-    txt(L4, xL, cy1, 'WITH OUR', {'text-anchor': 'middle', style: MONO});
-    txt(L4, xL, cy2, 'EMISSIONS', {'text-anchor': 'middle', style: MONO});
-    txt(L4, xR, cy1, 'WITHOUT', {'text-anchor': 'middle', style: MONO});
-    txt(L4, xR, cy2, 'EMISSIONS', {'text-anchor': 'middle', style: MONO});
+    txt(L4, xL, cy1, 'JUNE', {'text-anchor': 'middle', style: MONO});
+    txt(L4, xL, cy2, '2026', {'text-anchor': 'middle', style: MONO});
+    txt(L4, xR, cy1, 'JUNE', {'text-anchor': 'middle', style: MONO});
+    txt(L4, xR, cy2, '1976', {'text-anchor': 'middle', style: MONO});
 
     // drag knob + guess tag
     G.knob = mk('g', {}, L4);
@@ -277,7 +279,7 @@ gsap.registerPlugin(DrawSVGPlugin);
     dragging = true; svg.setPointerCapture(e.pointerId);
     if (!touched) {
       touched = true; if (hintTw) { hintTw.kill(); gsap.to(G.knobIn, {x: 0, duration: .2}); }
-      Kit.show('go'); say.innerHTML = 'Set your guess, then <b>ask the climate models</b>.';
+      Kit.show('go'); say.innerHTML = 'Set your guess, then <b>ask the scientists</b>.';
     }
     setGuess(fromY(e));
   });
@@ -289,7 +291,7 @@ gsap.registerPlugin(DrawSVGPlugin);
     if (revealed) return;
     revealed = true; Kit.hide('go'); card.classList.add('answered');
     Kit.answer({choice: `−${g.toFixed(1)}°C`, correct: Math.abs(g - TRUE) <= .5});
-    say.innerHTML = `You guessed <b>−${g.toFixed(1)}°C</b>. The World Weather Attribution team ran this heatwave in climate models with and without the energy from our fossil fuel emissions. Without it: <b>3.5°C cooler</b>.`;
+    say.innerHTML = `You guessed <b>−${g.toFixed(1)}°C</b>. World Weather Attribution set June 2026 beside a similar heatwave in the climate of 1976: about <b>3.5°C cooler</b> by day.`;
     Kit.show('keep');
     // the stage has just resized: redraw it to the new frame before animating
     if (Kit.calm) { vis = true; build(); Kit.haptic('success'); return; }

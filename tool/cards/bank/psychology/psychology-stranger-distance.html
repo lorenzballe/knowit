@@ -99,7 +99,7 @@
     for (let c = 0; c <= MAX; c += 10) Kit.mk('line', {x1: X(c), x2: X(c), y1: ground, y2: ground + th * (c % 50 ? .26 : .5), stroke: EDGE, 'stroke-width': c % 50 ? 1 : 1.5}, g);
     const step = X(50) - X(0) > 36 ? 50 : 100;
     for (let c = step; c <= 200; c += step) {
-      const t = Kit.mk('text', {x: X(c) + 2.5, y: ground + th - 3, fill: EDGE, 'font-family': 'Figtree', 'font-size': 11, 'font-weight': 800}, g);
+      const t = Kit.mk('text', {x: X(c) + 2.5, y: ground + th - 3, fill: EDGE, 'font-family': 'Figtree', 'font-size': 12, 'font-weight': 800}, g);
       t.textContent = c === step ? `${c} cm` : String(c);
     }
     return g;
@@ -130,7 +130,7 @@
     // While dragging, how far apart you are, large.
     if (readout) {
       const big = txt(W / 2, y0 + qs * 1.05, `${Math.round(d)} cm`, {'text-anchor': 'middle', 'font-family': 'Fraunces', 'font-size': qs, 'font-weight': 800, class: 'num'});
-      txt(W / 2, y0 + qs * 1.05 + fs * 1.75, 'between you and the stranger', {'text-anchor': 'middle', 'font-weight': 500, opacity: .85});
+      txt(W / 2, y0 + qs * 1.05 + fs * 1.75, 'between you and the stranger', {'text-anchor': 'middle', 'font-weight': 500});
     }
     tape(X, ground, th);
     if (done) {
@@ -139,7 +139,7 @@
       for (const [, cm] of COUNTRIES) Kit.mk('line', {x1: X(cm), x2: X(cm), y1: ty, y2: ty + fs * .95, stroke: INK, 'stroke-width': 1.4, 'stroke-opacity': .72}, ticks);
       for (const cm of [USA, UK]) Kit.mk('line', {x1: X(cm), x2: X(cm), y1: ty, y2: ty + fs * .95, stroke: INK, 'stroke-width': 2.8}, ticks);
       const mk = txt(X((USA + UK) / 2), ty + fs * 2.15, 'USA 96 · UK 99', {'font-weight': 700}, ticks); fit(mk, X((USA + UK) / 2), 'middle');
-      const cap = txt(X((LOW + HIGH) / 2), ty + fs * 3.5, 'each tick: one country’s average', {'font-weight': 500, opacity: .9}, ticks); fit(cap, X((LOW + HIGH) / 2), 'middle');
+      const cap = txt(X((LOW + HIGH) / 2), ty + fs * 3.5, 'each tick: one country’s average', {'font-weight': 500}, ticks); fit(cap, X((LOW + HIGH) / 2), 'middle');
       // The two ends of the world as flagged posts on the floor.
       const posts = Kit.mk('g', {class: 'posts'}, svg), fy = y0 + fs * 2.35;
       for (const [cm, name, side] of [[LOW, 'Argentina 77', -1], [HIGH, 'Romania 135', 1]]) {

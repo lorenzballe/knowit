@@ -1,0 +1,49 @@
+{
+  "id": "psychology-torch-in-the-dark",
+  "topic": "psychology",
+  "genre": "psychology.know_your_own_mind",
+  "strand": "psychology.know_your_own_mind.blind_spots",
+  "also": [
+    "psychology.attention.focus"
+  ],
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "none",
+  "question": "You read lung scans. Find the nodule: one small, round white spot.",
+  "answer": "The nodule was the easy part. Drew, Võ and Wolfe put a gorilla, 48 times the size of an average nodule, into a lung scan. Of 24 radiologists looking for nodules, 20 did not report it, though eye tracking showed that 12 of those 20 had looked straight at it.",
+  "move": "When you know what you are looking for, look once more for the rest.",
+  "simply": "Attention works like a torch. Point it at one thing and the rest stays dark, even when it lies right where you are looking. Experts are no exception: busy searching for small white spots, most of them did not see an ape.",
+  "why": "The ape was not hard to see. Asked afterwards if anything in the picture was unusual, all 24 radiologists reported it. Twenty of them had missed it while they were searching for spots. That is why a second look, with nothing to search for, is worth its minute.",
+  "reacts": true,
+  "keywords": [
+    "inattentional blindness",
+    "radiologists",
+    "gorilla",
+    "attention",
+    "eye tracking",
+    "lung scan"
+  ],
+  "era": "recent",
+  "region": "americas",
+  "hook": "puzzle",
+  "mood": "wonder",
+  "numeracy": 1,
+  "abstraction": "concrete",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 2,
+    "touch": "drags",
+    "graded": false,
+    "ground": "#0d0b14",
+    "label": "A scan of a chest in a dark room, lit only by a small round light under your finger. When the light rests on the nodule, a small white spot, the lights come on, and a gorilla with one arm raised is standing in the other lung."
+  },
+  "source": "Drew, Võ & Wolfe, 2013",
+  "source_kind": "paper",
+  "reference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612/",
+  "quote": "Twenty of 24 radiologists failed to report seeing a gorilla. This was not due to the gorilla being difficult to perceive: all 24 radiologists reported seeing the gorilla when asked if they noticed anything unusual on Figure 1",
+  "written": "2026-12-27",
+  "pick": 2
+}

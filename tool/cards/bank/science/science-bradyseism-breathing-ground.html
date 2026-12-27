@@ -29,7 +29,7 @@
 // The town's floor, in metres above the sea, from then (t = 0) to today (t = 1): up and down, and down for good.
 const h = t => 2 - 9 * t + 2.5 * Math.sin(3 * Math.PI * t);
 const dh = t => -9 + 7.5 * Math.PI * Math.cos(3 * Math.PI * t);
-const INK = '#10100c', SEA = '#2f7fe0', MAGMA = '#ff5a1f', CORE = '#ffc83d', STONE = '#fffbf0', ROCK = ['#f6d892', '#ecbb6a', '#d99a50'];
+const INK = '#10100c', SEA = '#2872ce', MAGMA = '#ff5a1f', CORE = '#ffc83d', STONE = '#fffbf0', ROCK = ['#f6d892', '#ecbb6a', '#d99a50'];
 const ease = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
 // The coast before it moves, in metres above the town's floor: a hill, the terrace of the town, the slope to the seabed.
 const shape = x => 7 * (1 - ease(.07, .22, x)) - 9 * ease(.64, .8, x) - 6 * ease(.78, 1.2, x);
@@ -44,7 +44,7 @@ function build() {
   const svg = Kit.$('scene');
   svg.innerHTML = '';
   const {W, H, f} = Kit.fitSvg(svg);
-  const fs = Math.max(10.5, f * .78), big = Math.max(22, f * 2.1);
+  const fs = Math.max(12, f * .78), big = Math.max(22, f * 2.1);
   // The line of time under the picture, until the story is told; then the picture takes its room.
   const bar = done ? 0 : Math.max(34, f * 2.5);
   const Hs = H - bar;
@@ -199,7 +199,7 @@ function render() {
   G.gauge.setAttribute('d', hh > -.8 ? '' : `M${gx},${seaY + 2} V${floor - 2} M${gx - ah * .8},${seaY + 2 + ah} L${gx},${seaY + 2} L${gx + ah * .8},${seaY + 2 + ah} M${gx - ah * .8},${floor - 2 - ah} L${gx},${floor - 2} L${gx + ah * .8},${floor - 2 - ah}`);
   const metres = Math.round(hh);
   G.depth.textContent = metres === 0 ? '0 m' : (metres > 0 ? '+' : '−') + Math.abs(metres) + ' m';
-  G.what.textContent = metres > 0 ? 'town above the sea' : metres < 0 ? 'town under the sea' : 'town at sea level';
+  G.what.textContent = metres > 0 ? 'above the sea' : metres < 0 ? 'under the sea' : 'at sea level';
 
   G.knob.setAttribute('cx', G.tx0 + t * (G.tx1 - G.tx0));
   G.run.setAttribute('x2', G.tx0 + t * (G.tx1 - G.tx0));

@@ -11,14 +11,16 @@
 #sec text{font-family:var(--body)}
 #sec .ice{fill:color-mix(in srgb,var(--k) 7%,var(--c));stroke:color-mix(in srgb,var(--k) 55%,var(--c))}
 #sec .lift{paint-order:stroke;stroke:color-mix(in srgb,var(--k) 7%,var(--c));stroke-width:6px;stroke-linejoin:round;fill:color-mix(in srgb,var(--k) 75%,var(--c))}
-#sec .west{fill:color-mix(in srgb,var(--k) 38%,var(--c))}
-#sec .westl{stroke:color-mix(in srgb,var(--k) 62%,var(--c))}
+#sec .west{fill:color-mix(in srgb,var(--k) 48%,var(--c))}
+#sec .westl{stroke:color-mix(in srgb,var(--k) 70%,var(--c))}
 #sec .bit{fill:var(--c);stroke:var(--k)}
 #sec .grip{fill:none;stroke:var(--k)}
 #read{font:600 max(1.9cqh,12px)/1.3 var(--body);color:var(--k);background:color-mix(in srgb,var(--k) 8%,transparent);border-radius:1.4cqh;padding:1.1cqh 3.5cqw;min-height:2.6em;display:flex;align-items:center;overflow-wrap:anywhere}
 #read.hot{background:#7a2d4a;color:#fff}
 #why{display:flex;flex-direction:column;gap:.8cqh}
 #why .body{font:500 max(1.8cqh,12px)/1.3 var(--body);margin:0}
+/* a small phone, once the answer is in: the question steps aside, so the drawing keeps its room */
+@container (max-height:520px){.told .q{display:none}}
 </style>
 <article class="card" id="card" data-topic="science" data-kind="Drill · reveal">
   <div class="in">
@@ -43,7 +45,7 @@ const clock = {v: 0};
 function geo(){
   const {W,H,f} = Kit.fitSvg(svg);
   const g = Math.max(H*0.3,40), r = H - g;
-  return {W,H,f,g,r,sedBot:g+0.17*r,maxY:H-0.05*r,dx:W*0.86,fs:Math.max(12,f*0.85)};
+  return {W,H,f,g,r,sedBot:g+0.17*r,maxY:H-0.05*r,dx:W*0.9,fs:Math.max(12,f*0.85)};
 }
 function txt(x,y,s,attrs,parent){
   const t = Kit.mk('text',Object.assign({x,y,'text-anchor':'middle','font-family':'var(--body)','font-weight':700,'font-size':G.fs,fill:'currentColor'},attrs||{}),parent||svg);
@@ -54,7 +56,8 @@ function draw(){
   svg.innerHTML = '';
   // the ice sheet that has been taken off: a pale dashed outline
   Kit.mk('path',{class:'ice',d:`M${W*.02} ${g} Q${W*.5} ${-H*.14} ${W*.98} ${g}`,'stroke-dasharray':'6 5','stroke-width':1.5},svg);
-  txt(W*.5,Math.max(fs*.95,g-H*.04-fs*1.3),'ice sheet, lifted away',{'font-weight':500,class:'lift'});
+  const iy = Math.max(g*.5-H*.07+fs*1.2,g-H*.04-fs*1.3);
+  if (g-H*.04-iy > fs*1.25) txt(W*.5,iy,'ice sheet, lifted away',{'font-weight':500,class:'lift'});   // only with room over the two names
 
   // East: the old craton, folded bands of gneiss
   const crat = Kit.mk('rect',{x:W*.36,y:sedBot,width:W*.64,height:H-sedBot,fill:'#6e2743'},svg);
@@ -93,9 +96,9 @@ function draw(){
   txt(W*.18,g+.42*r,'built',{fill:'#fff'}); txt(W*.18,g+.42*r+fs*1.35,'differently',{fill:'#fff'});
 
   // layer labels
-  txt(W*.43,(g+sedBot)/2+fs*.35,'younger sediments',{'text-anchor':'start',fill:'#3a2a10'});
-  txt(W*.43,sedBot+.3*r,'ancient craton',{'text-anchor':'start',fill:'#fff'});
-  txt(W*.43,sedBot+.3*r+fs*1.35,'igneous + metamorphic',{'text-anchor':'start',fill:'#fff','font-weight':500});
+  txt(W*.42,(g+sedBot)/2+fs*.35,'younger sediments',{'text-anchor':'start',fill:'#3a2a10'});
+  txt(W*.41,sedBot+.3*r,'ancient craton',{'text-anchor':'start',fill:'#fff'});
+  txt(W*.41,sedBot+.3*r+fs*1.35,'igneous + metamorphic',{'text-anchor':'start',fill:'#fff','font-weight':500});
   // region names
   txt(W*.19,g-H*.04,'West');
   txt(W*.62,g-H*.04,'East');
@@ -130,7 +133,7 @@ function hitCraton(){
 function finish(){
   if(done) return; done = true; Kit.haptic('success');
   if(G) G.crat.setAttribute('fill','#8f2f55');
-  Kit.hide('say'); Kit.show('why'); Kit.show('keep');
+  Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
 }
 function drag(e){
   const b = svg.getBoundingClientRect(), y = (e.clientY-b.top)*G.H/b.height;

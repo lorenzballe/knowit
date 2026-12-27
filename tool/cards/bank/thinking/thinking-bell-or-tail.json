@@ -1,0 +1,36 @@
+{
+  "id": "thinking-bell-or-tail",
+  "topic": "thinking",
+  "kind": "page",
+  "difficulty": "medium",
+  "principle": "estimation",
+  "question": "Nobody is twice your height, yet some people are a million times richer. Bell curve or long tail?",
+  "answer": "Heights make a bell curve: most of us sit near the average. Wealth makes a long tail: a few giants, far out. The bell comes from many small causes adding up; the tail from something that feeds on itself, as money does. When one case can be 1,000 times the typical, the average will fool you.",
+  "move": "If one case can be 1,000 times the typical, the average will fool you.",
+  "keywords": [
+    "bell curve",
+    "long tail",
+    "heights",
+    "wealth",
+    "average"
+  ],
+  "era": "timeless",
+  "region": "none",
+  "hook": "puzzle",
+  "mood": "playful",
+  "numeracy": 1,
+  "abstraction": "mixed",
+  "shelf_life": "evergreen",
+  "mature": false,
+  "language": "en",
+  "figure": "none",
+  "web": {
+    "kit": 1,
+    "touch": "taps",
+    "label": "Quiz card 1 of 8, 'Bell or long tail?' The first slip reads 'Adult heights'. Two boxes: 'Bell curve: most near the average' and 'Long tail: a few giants'. Tap the box whose shape matches."
+  },
+  "source": "Clauset, Shalizi and Newman, SIAM Review (2009)",
+  "reference": "https://arxiv.org/abs/0706.1062",
+  "written": "2026-11-03",
+  "pick": 2
+}

@@ -132,7 +132,7 @@ function draw(){
   const {W, H} = Kit.fitSvg(svg);
   G = null;
   if (W < 100 || H < 60) return;
-  const fs = clamp(Math.min(W * .04, H * .065), 10.5, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
+  const fs = clamp(Math.min(W * .04, H * .065), 12, 13), k = clamp(Math.min(W, H) * .011, 1.6, 3);
   // Left to right as the story goes: the water's drop by the glass, the person as tall as the picture, the blood's
   // drop by the chest. The two drops the same size, as large as the person leaves them.
   const ph = fs * .9 * 1.7, est = .33 * (H - k * 2);
@@ -148,8 +148,8 @@ function draw(){
   mk('circle', {cx: f1(P.glass[0]), cy: f1(P.glass[1]), r: f1(sr), fill: 'none', stroke: INK, 'stroke-width': f1(k * .9)}, marks);
   mk('circle', {cx: f1(P.chest[0]), cy: f1(P.chest[1]), r: f1(sr), fill: BLOOD, stroke: INK, 'stroke-width': f1(k * .9)}, marks);
   // the two drops: one speck in the water, ringed so it can be found; in the blood, as many as the glasses have left
-  const dw = drop(drops, zx1, z1, zr, WATER, 'tap water · 4 ppt', fs * .9, k, W);
-  const db = drop(drops, zx2, z2, zr, BLOOD, 'your blood', fs * .9, k, W);
+  const dw = drop(drops, zx1, z1, zr, WATER, 'tap water · 4 ppt', Math.max(12, fs * .9), k, W);
+  const db = drop(drops, zx2, z2, zr, BLOOD, 'your blood', Math.max(12, fs * .9), k, W);
   const rs = Math.max(1.15, zr * .029), sx = zx1 + zr * .18, sy = z1 + zr * .22;
   mk('circle', {cx: f1(sx), cy: f1(sy), r: f1(rs * 1.05), fill: SPECK}, dw.dots);
   mk('circle', {cx: f1(sx), cy: f1(sy), r: f1(Math.max(5, rs * 3.6)), fill: 'none', stroke: INK, 'stroke-width': f1(Math.max(1.2, k * .5))}, dw.dots);

@@ -57,7 +57,7 @@ function build() {
   Kit.mk('circle', {cx: sx, cy: sy, r: RS * 1.06, fill: SUN, opacity: .28}, g);
   Kit.mk('circle', {cx: sx, cy: sy, r: RS, fill: SUN, stroke: LINE, 'stroke-width': 3}, g);
   Kit.mk('circle', {cx: sx, cy: sy, r: RS * .78, fill: SUN2, opacity: .45}, g);
-  const note = Kit.mk('text', {x: W - 4, y: H - 5, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .85), 'font-weight': 700, fill: '#fff', opacity: .8, 'font-family': 'Figtree, sans-serif'}, g);
+  const note = Kit.mk('text', {x: W - 4, y: H - 5, 'text-anchor': 'end', 'font-size': Math.max(12, fs * .85), 'font-weight': 700, fill: '#fff', 'font-family': 'Figtree, sans-serif'}, g);
   note.textContent = 'orbit drawn 20× faster';
   // The orbit: a thin arc through where Earth goes, and the part travelled, bolder.
   const pt = a => [sx + D * Math.cos(a * D2R), sy - D * Math.sin(a * D2R)];
@@ -68,7 +68,7 @@ function build() {
   const beam = Kit.mk('line', {stroke: SUN, 'stroke-width': Math.max(3, fs * .24), 'stroke-linecap': 'round', 'stroke-dasharray': '2 7'}, g);
   const wedge = Kit.mk('path', {fill: SUN, stroke: LINE, 'stroke-width': 2, 'stroke-linejoin': 'round'}, g);
   const ghost = Kit.mk('line', {stroke: '#fff', 'stroke-width': 2.5, 'stroke-dasharray': '5 5', 'stroke-linecap': 'round', opacity: 0}, g);
-  const turnT = Kit.mk('text', {'font-size': fs, 'font-weight': 800, fill: SUN, 'font-family': 'Figtree, sans-serif', opacity: 0}, g);
+  const turnT = Kit.mk('text', {'font-size': fs, 'font-weight': 800, fill: '#ffeeb0', 'font-family': 'Figtree, sans-serif', opacity: 0}, g);
   // Earth: its sea, its land and ice turning with it, its night side away from the Sun, its rim.
   const earth = Kit.mk('g', {}, g);
   const defs = Kit.mk('defs', {}, g), cp = Kit.mk('clipPath', {id: 'globe'}, defs);
