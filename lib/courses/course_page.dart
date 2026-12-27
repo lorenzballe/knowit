@@ -13,6 +13,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
 import 'course_box.dart'
     show CourseCloth, coursePaper, coverShadow, kCourseSpine;
+import 'courses.dart' show courseById;
 
 /// How tall the head is, the status bar's room included (`goals.head`).
 const RemoteNumber kCourseHead = RemoteNumber(
@@ -29,6 +30,15 @@ const RemoteNumber kCoursePageObject = RemoteNumber(
   fallback: 60,
   min: 30,
   max: 65,
+);
+
+/// How wide the line at the foot of a printed head is, in hundredths of it
+/// (`courses.line`): what is drawn stands at its right.
+const RemoteNumber kCoursePageLine = RemoteNumber(
+  'courses.line',
+  fallback: 46,
+  min: 30,
+  max: 70,
 );
 
 class CoursePage extends StatefulWidget {
@@ -180,11 +190,13 @@ class _CoursePageState extends State<CoursePage> {
 
   Widget _head(double under) {
     final double spine = kCourseSpine.value.toDouble();
+    final bool printed = courseById(widget.seed)?.front != null;
     const Color ink = Colors.white;
     const Radius round = Radius.circular(26);
     final Widget cover = CourseCloth(
       color: widget.color,
       seed: widget.seed,
+      page: true,
       child: LayoutBuilder(
         builder: (context, box) {
           final double room = box.maxHeight - under;
@@ -227,7 +239,10 @@ class _CoursePageState extends State<CoursePage> {
                 PositionedDirectional(
                   start: 20 - spine.clamp(0, 12),
                   bottom: 40,
-                  width: box.maxWidth - wide - 54,
+                  // A picture keeps its lower left free for it.
+                  width: printed
+                      ? box.maxWidth * kCoursePageLine.value / 100
+                      : box.maxWidth - wide - 54,
                   child: Text(
                     line,
                     style: AppText.body(

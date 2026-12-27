@@ -664,7 +664,8 @@ Future<void> listenTo(BuildContext context, Course course, Lesson lesson) {
 }
 
 /// The wash behind "Now playing": the cover itself, enlarged and blurred
-/// to a field of its own colours, turning and swelling slowly.
+/// to a field of its own colours, turning and swelling slowly; behind a
+/// course whose cover is a picture, the course's own colour ([_CourseWash]).
 class CoverWash extends StatefulWidget {
   const CoverWash({super.key, required this.cover});
   final CoverSpec cover;
@@ -688,6 +689,8 @@ class _CoverWashState extends State<CoverWash>
 
   @override
   Widget build(BuildContext context) {
+    final Course? course = courseById(widget.cover.seed);
+    if (course?.front != null) return _CourseWash(color: course!.color);
     if (VoiceMotion.of(context)) {
       if (!_c.isAnimating) _c.repeat();
     } else if (_c.isAnimating) {
@@ -753,6 +756,47 @@ class _CoverWashState extends State<CoverWash>
       },
     );
   }
+}
+
+/// Behind a course's lesson: the course's colour, lit where the cover stands
+/// and falling to the dark. A drawn cover, blurred, mixes gold into blue and
+/// comes out grey.
+class _CourseWash extends StatelessWidget {
+  const _CourseWash({required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color.lerp(color, Colors.black, 0.22)!,
+              Color.lerp(color, Colors.black, 0.45)!,
+              Color.lerp(color, Colors.black, 0.86)!,
+            ],
+            stops: const [0, 0.5, 1],
+          ),
+        ),
+      ),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: RadialGradient(
+            center: const Alignment(0, -0.35),
+            radius: 0.95,
+            colors: [
+              Color.lerp(color, Colors.white, 0.16)!.withValues(alpha: 0.55),
+              color.withValues(alpha: 0),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 /// The whole player, after Apple Music and Particle: the cover large over

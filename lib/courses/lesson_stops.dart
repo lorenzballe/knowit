@@ -11,7 +11,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../analytics.dart';
 import '../data/pill_bank.dart';
 import '../data/topics.dart' show inkOn, legibleOn;
-import '../explore/blocks/core/daily_card_art.dart' show dailyImage;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../screens/deck_viewer_screen.dart' show openDeckViewer;
@@ -21,11 +20,12 @@ import '../widgets/skill_score.dart' show scoreNumber;
 import '../widgets/subject_icon.dart';
 import 'course_box.dart' show SubjectObject;
 import 'courses.dart';
+import 'cover_print.dart' show CoverPrint;
 import 'lesson_page.dart' show courseInk, courseReader;
 
 /// A drawing of a course: an SVG as text, or the path of a picture
-/// published with the cards (`courses/<name>.webp`). [plain] until it is
-/// there, and where it cannot be drawn.
+/// published with the cards (`courses/<name>.webp`), [shape] wide to its
+/// height. [plain] until it is there, and where it cannot be drawn.
 class CourseArt extends StatelessWidget {
   const CourseArt(
     this.art, {
@@ -33,12 +33,14 @@ class CourseArt extends StatelessWidget {
     required this.plain,
     this.fit = BoxFit.cover,
     this.alignment = Alignment.center,
+    this.shape = 1,
   });
 
   final String art;
   final Widget plain;
   final BoxFit fit;
   final Alignment alignment;
+  final double shape;
 
   @override
   Widget build(BuildContext context) => art.startsWith('<svg')
@@ -51,16 +53,12 @@ class CourseArt extends StatelessWidget {
           placeholderBuilder: (_) => plain,
           errorBuilder: (_, _, _) => plain,
         )
-      : Image(
-          image: dailyImage(art),
+      : CoverPrint(
+          art,
+          shape: shape,
           fit: fit,
           alignment: alignment,
-          width: double.infinity,
-          height: double.infinity,
-          gaplessPlayback: true,
-          frameBuilder: (_, child, frame, sync) =>
-              frame == null && !sync ? plain : child,
-          errorBuilder: (_, _, _) => plain,
+          under: plain,
         );
 }
 
@@ -75,7 +73,8 @@ Color? artGround(String? art) {
       : Color(0xFF000000 | int.parse(first[1]!, radix: 16));
 }
 
-/// What a course has on its cover: its own drawing, else its subject's mark.
+/// What a course has on its cover: its own drawing, else its subject's mark;
+/// nothing on a printed cover, whose picture has it already.
 class CourseObject extends StatelessWidget {
   const CourseObject({super.key, required this.course});
 
@@ -83,6 +82,7 @@ class CourseObject extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (course.front != null) return const SizedBox.shrink();
     final Widget mark = SubjectObject(
       subject: course.subject.name,
       ink: Colors.white,
@@ -560,6 +560,7 @@ class _Drawing extends StatelessWidget {
             label: drawing.line,
             child: CourseArt(
               drawing.art,
+              shape: drawing.shape,
               plain: ColoredBox(
                 color: course.color,
                 child: const SizedBox.expand(),

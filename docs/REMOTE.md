@@ -331,6 +331,7 @@ The knobs this build reads:
 | `goals.object` | number | 54 | 25 to 60 | how much of a course's height its object takes, in hundredths | `kCourseObject` (lib/courses/course_box.dart) |
 | `firstRun.skipsMost` | number | 5 | 1 to 10 | the most subjects the first run lets a reader skip | `AppState.kSkipsMost` (lib/state/app_state.dart) |
 | `courses.object` | number | 60 | 30 to 65 | how much of the height of a course's own page cover its object takes, in hundredths | `kCoursePageObject` (lib/courses/course_page.dart) |
+| `courses.line` | number | 46 | 30 to 70 | how wide the line at the foot of a course's page head is, in hundredths of it, where the head is a picture (`head`, docs/COURSES.md): what is drawn stands at its right | `kCoursePageLine` (lib/courses/course_page.dart) |
 | `card.waits` | number | 1 | 0 to 1 | 1: a card whose drawing is on its way shows its shapes, and with no signal says "No connection" and asks again; 0: the question alone | `WebCardPage.waits` (lib/widgets/web/web_card_page.dart) |
 | `continue.courses` | number | 1 | 0 to 3 | courses under way shown in Continue; 0 leaves them on the Courses shelf | `kContinueCourses` (lib/explore/blocks/core/continue_block.dart) |
 | `card.retryEvery` | number | 4 | 2 to 60 | how often a card whose drawing could not be fetched looks for the signal again, in seconds | `WebCardPage.retryEvery` (lib/widgets/web/web_card_page.dart) |

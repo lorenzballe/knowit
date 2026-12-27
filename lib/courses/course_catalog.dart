@@ -132,6 +132,8 @@ Course? courseFromJson(Object? raw) {
         ? List.unmodifiable(themes.whereType<String>())
         : const [],
     end: _text(raw['end']),
+    front: _text(raw['front']),
+    head: _text(raw['head']),
     cover: _text(raw['cover']),
     flat: raw['flat'] == true,
     colour: _colour(raw['color']),

@@ -52,7 +52,7 @@ import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
     show kCourseDecks, kCoursesFilters;
 import 'package:astuto/courses/course_page.dart'
-    show kCourseHead, kCoursePageObject;
+    show kCourseHead, kCoursePageLine, kCoursePageObject;
 import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
@@ -195,6 +195,7 @@ final List<Object> _declared = [
   kCourseWide,
   kCourseObject,
   kCoursePageObject,
+  kCoursePageLine,
   AppState.kSkipsMost,
   kCourseSpine,
   kCourseHead,

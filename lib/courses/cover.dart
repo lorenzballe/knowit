@@ -17,6 +17,7 @@ import 'package:path_parsing/path_parsing.dart';
 import '../data/subject_icons.dart' show kSubjectIcons;
 import '../theme.dart';
 import 'courses.dart';
+import 'cover_print.dart';
 import 'lesson_stops.dart' show CourseObject;
 
 /// What a cover shows.
@@ -663,7 +664,8 @@ class _CornerLabel extends StatelessWidget {
 const double kSquareObject = 0.7;
 
 /// A course's cover as a widget: [size] wide, square, with a hairline edge.
-/// A flat course has its colour and its own drawing, as its book does.
+/// A printed one is the foot of its book's, where what is drawn stands; a
+/// flat one has its colour and its own drawing, as its book does.
 class CourseCover extends StatelessWidget {
   const CourseCover({
     super.key,
@@ -685,7 +687,12 @@ class CourseCover extends StatelessWidget {
       child: ClipRRect(
         borderRadius: br,
         child: RepaintBoundary(
-          child: course != null && course.flat
+          child: course?.front != null
+              ? ColoredBox(
+                  color: course!.color,
+                  child: CoverPrint(course.front!),
+                )
+              : course != null && course.flat
               ? ColoredBox(
                   color: course.color,
                   child: Center(

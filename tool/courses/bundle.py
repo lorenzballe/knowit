@@ -65,7 +65,10 @@ PLACEHOLDER = re.compile(
     re.IGNORECASE,
 )
 
-COURSE_KEYS = {"id", "subject", "title", "line", "themes", "order", "draft", "parts", "end", "cover", "flat", "color"}
+COURSE_KEYS = {
+    "id", "subject", "title", "line", "themes", "order", "draft", "parts", "end",
+    "front", "head", "cover", "flat", "color",
+}
 PART_KEYS = {"title", "lessons"}
 LESSON_KEYS = {"id", "title", "hook", "kind", "minutes", "paragraphs", "sources", "heads", "ask", "rule", "art", "stops"}
 ASK_KEYS = {"after", "q", "options", "answer", "why"}
@@ -91,10 +94,21 @@ STOPS = {
     "quote": ({"text"}, {"by"}),
     "card": ({"card"}, set()),
 }
-#: Where a picture named by its path is published (web/cards/courses/).
+#: Where a picture named by its path is published (web/cards/courses/). It is
+#: named by its own bytes, so a changed one has another name and no phone goes
+#: on showing the old one (tool/courses/pictures.py puts them there).
 PICTURES = ROOT / "web" / "cards"
-PICTURE = re.compile(r"^courses/[a-z0-9-]+\.webp$")
+PICTURE = re.compile(r"^courses/[a-z0-9-]+-([0-9a-f]{8})\.webp$")
 MOST_PICTURE = 400_000
+#: A lesson's scene, its width to its height: the head of its page is 390 by 430.
+SCENE_SHAPE = (0.86, 0.95)
+
+#: The picture a course's cover is printed with, and the one of its own page.
+COVER = re.compile(r"^courses/covers/[a-z0-9-]+-([0-9a-f]{8})\.webp$")
+#: Their width to their height, the least and the most: one of another shape
+#: would be cut where its drawing is (lib/courses/cover_print.dart).
+COVER_SHAPE = {"front": (0.64, 0.70), "head": (0.92, 1.0)}
+LEAST_ACROSS = 700  # Pixels: the app shows every one of them as wide as the phone.
 CARDS = ROOT / "tool" / "cards" / "bank"
 
 
@@ -154,6 +168,11 @@ def check_course(doc: object, name: str, known_subjects: list[str], known_themes
         bad("end: what the reader can do now, in a line")
     if "cover" in doc:
         out.extend(f"{name}: {m}" for m in check_art(doc["cover"], "cover"))
+    for key in COVER_SHAPE:
+        if key in doc:
+            out.extend(f"{name}: {m}" for m in check_cover(doc[key], key))
+    if "head" in doc and "front" not in doc:
+        bad("head: a course's page is printed only where its cover is: give it a front")
     if "flat" in doc and not isinstance(doc["flat"], bool):
         bad("flat: true or false")
     if "color" in doc and not (isinstance(doc["color"], str) and re.match(r"^#[0-9A-Fa-f]{6}$", doc["color"])):
@@ -262,7 +281,7 @@ def check_page(lesson: dict, paras: int) -> list[str]:
             if not isinstance(ask["after"], int) or not 1 <= ask["after"] <= paras:
                 out.append("ask: after is how many paragraphs stand before it")
     if "art" in lesson:
-        out.extend(check_art(lesson["art"], "art"))
+        out.extend(check_art(lesson["art"], "art", SCENE_SHAPE))
     stops = lesson.get("stops", [])
     if not isinstance(stops, list):
         return out + ["stops: a list"]
@@ -287,16 +306,14 @@ def _whole(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
-def check_art(art: object, where: str) -> list[str]:
+def check_art(art: object, where: str, shape: tuple[float, float] | None = None) -> list[str]:
     """A drawing: an SVG as text, or the path of a picture published with
     the cards."""
-    if isinstance(art, str) and PICTURE.match(art):
-        path = PICTURES / art
-        if not path.exists():
-            return [f"{where}: web/cards/{art} is not there"]
-        if path.stat().st_size > MOST_PICTURE:
-            return [f"{where}: web/cards/{art} is larger than {MOST_PICTURE} bytes"]
-        return []
+    if isinstance(art, str) and art.startswith("courses/"):
+        named = PICTURE.match(art)
+        if named is None:
+            return [f"{where}: a picture, courses/<name>-<the first 8 of its SHA-256>.webp (tool/courses/pictures.py names it)"]
+        return check_picture(art, where, named[1], shape)
     if not isinstance(art, str) or not art.startswith("<svg ") or not art.endswith("</svg>"):
         return [f"{where}: an SVG, as text, or a picture, courses/<name>.webp"]
     if len(art) > MOST_ART:
@@ -304,6 +321,51 @@ def check_art(art: object, where: str) -> list[str]:
     if re.search(r"<script|<image|<foreignObject|href|url\((?!#[a-z0-9]+\))|'{3}", art):
         return [f"{where}: plain shapes only"]
     return []
+
+
+def webp_size(data: bytes) -> tuple[int, int] | None:
+    """How wide and tall a WebP is, in pixels, from its first bytes."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    kind = data[12:16]
+    if kind == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+        return (int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF)
+    if kind == b"VP8L" and data[20] == 0x2F:
+        bits = int.from_bytes(data[21:25], "little")
+        return ((bits & 0x3FFF) + 1, (bits >> 14 & 0x3FFF) + 1)
+    if kind == b"VP8X":
+        return (int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1)
+    return None
+
+
+def check_picture(ref: str, where: str, name: str, shape: tuple[float, float] | None) -> list[str]:
+    """A published picture: there, the one its [name] says, no heavier and no
+    smaller than a phone wants, and of its [shape] (the least and the most)."""
+    path = PICTURES / ref
+    if not path.exists():
+        return [f"{where}: web/cards/{ref} is not there"]
+    data = path.read_bytes()
+    out: list[str] = []
+    if hashlib.sha256(data).hexdigest()[:8] != name:
+        out.append(f"{where}: web/cards/{ref} is not the picture it is named after: a changed one takes a new name (tool/courses/pictures.py)")
+    if len(data) > MOST_PICTURE:
+        out.append(f"{where}: web/cards/{ref} is larger than {MOST_PICTURE} bytes")
+    size = webp_size(data)
+    if size is None:
+        return out + [f"{where}: web/cards/{ref} is not a WebP"]
+    if shape and not shape[0] <= size[0] / size[1] <= shape[1]:
+        out.append(f"{where}: {size[0]} by {size[1]}: its width to its height is from {shape[0]} to {shape[1]}")
+    if size[0] < LEAST_ACROSS:
+        out.append(f"{where}: {size[0]} pixels across, fewer than {LEAST_ACROSS}")
+    return out
+
+
+def check_cover(ref: object, where: str) -> list[str]:
+    """The picture of a course's cover (`front`) or page (`head`)."""
+    named = COVER.match(ref) if isinstance(ref, str) else None
+    if named is None:
+        return [f"{where}: a picture, courses/covers/<name>-<the first 8 of its SHA-256>.webp (tool/courses/pictures.py names it)"]
+    return check_picture(ref, where, named[1], COVER_SHAPE[where])
 
 
 def check_stop(stop: object, where: str, paras: int) -> list[str]:
@@ -334,10 +396,11 @@ def check_stop(stop: object, where: str, paras: int) -> list[str]:
         if "unit" in stop and (not _text(stop["unit"]) or "{n}" not in stop["unit"]):
             out.append(f"{where}: unit says where the number goes, like €{{n}}")
     elif kind == "art":
-        out.extend(check_art(stop["art"], where))
         shape = stop.get("shape", 1)
         if not isinstance(shape, (int, float)) or isinstance(shape, bool) or not 0.4 <= shape <= 4:
             out.append(f"{where}: shape is its width to its height, from 0.4 to 4")
+            shape = None
+        out.extend(check_art(stop["art"], where, shape and (round(shape * 0.98, 3), round(shape * 1.02, 3))))
         if "line" in stop and not _text(stop["line"]):
             out.append(f"{where}: line")
     elif kind == "card":
@@ -439,7 +502,7 @@ def published(c: dict) -> dict:
         "subject": c["subject"],
         "title": c["title"],
         "line": c["line"],
-        **{k: c[k] for k in ("end", "cover", "flat", "color") if k in c},
+        **{k: c[k] for k in ("end", "front", "head", "cover", "flat", "color") if k in c},
         "themes": list(c.get("themes", [])),
         "parts": [
             {

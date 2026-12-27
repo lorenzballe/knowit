@@ -197,6 +197,8 @@ class Course {
     required this.parts,
     this.themes = const [],
     this.end,
+    this.front,
+    this.head,
     this.cover,
     this.flat = false,
     this.colour,
@@ -215,7 +217,16 @@ class Course {
   /// What the reader can do once it is read.
   final String? end;
 
-  /// The drawing on its cover, as [Lesson.art]; null, its subject's mark.
+  /// The picture its cover is printed with, the whole of it
+  /// (lib/courses/cover_print.dart); null, a cover drawn by the app, with
+  /// [cover] on it.
+  final String? front;
+
+  /// The picture at the top of its own page; null, [front].
+  final String? head;
+
+  /// The drawing on a cover the app draws, as [Lesson.art]; null, its
+  /// subject's mark.
   final String? cover;
 
   /// A cover of its one colour, flat, as a poster; else the cloth, with its

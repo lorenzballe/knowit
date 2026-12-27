@@ -209,6 +209,13 @@ void main() {
   }
 
   Future<void> snap(WidgetTester tester, String name) async {
+    // The covers are pictures: read for real, then given their frame.
+    for (int i = 0; i < 4; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 90)),
+      );
+      await tester.pump(const Duration(milliseconds: 120));
+    }
     try {
       await expectLater(
         find.byType(MaterialApp),

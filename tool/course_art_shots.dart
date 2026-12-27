@@ -3,6 +3,8 @@
 //
 //   flutter test tool/course_art_shots.dart --update-goldens \
 //     --dart-define=OUT=/some/dir --dart-define=LIGHT=true
+//
+// LESSONS=false leaves the lessons out.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -19,6 +21,7 @@ import 'package:astuto/theme.dart';
 
 const String out = String.fromEnvironment('OUT', defaultValue: 'shots');
 const bool light = bool.fromEnvironment('LIGHT');
+const bool lessons = bool.fromEnvironment('LESSONS', defaultValue: true);
 const double ratio = 3;
 
 void main() {
@@ -88,7 +91,7 @@ void main() {
     testWidgets(id, (t) async {
       final Course c = find();
       await shot(t, CourseScreen(course: c), 'course-$id');
-      for (int i = 0; i < c.lessons.length; i++) {
+      for (int i = 0; lessons && i < c.lessons.length; i++) {
         await shot(t, ReadingPage(course: c, at: i), 'lesson-$id-$i');
       }
     });

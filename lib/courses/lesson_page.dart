@@ -23,6 +23,7 @@ import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle, ScreenView;
 import 'course_progress.dart';
 import 'courses.dart';
+import 'cover_print.dart' show kSceneShape;
 import 'lesson_stops.dart';
 import 'voice.dart';
 
@@ -195,7 +196,12 @@ class LessonArt extends StatelessWidget {
     final String? art = lesson.art;
     if (art == null) return plain;
     return ExcludeSemantics(
-      child: CourseArt(art, plain: plain, alignment: alignment),
+      child: CourseArt(
+        art,
+        plain: plain,
+        alignment: alignment,
+        shape: kSceneShape,
+      ),
     );
   }
 }

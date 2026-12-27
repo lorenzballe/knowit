@@ -202,6 +202,12 @@ flutter:
     # (lib/remote/remote_books.dart).
     - assets/books/covers/
     - assets/books/summaries/
+    # The pictures of the courses, the very files the site serves
+    # (tool/courses/pictures.py): their covers and their lessons' scenes, so a
+    # course the build ships with is whole at once, and with no network
+    # (lib/courses/cover_print.dart).
+    - web/cards/courses/
+    - web/cards/courses/covers/
     # Listen's pause to think and its breath between cards, a few kilobytes
     # each (tool/media/listen_tones.py).
     - assets/audio/
