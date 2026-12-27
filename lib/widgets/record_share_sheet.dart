@@ -78,13 +78,11 @@ class RecordSummary {
 
   bool get isCalibrated => gap.abs() <= _band;
 
-  /// The one line that carries the card.
-  String get verdict {
-    final points = gap.abs().round();
-    if (isCalibrated) return 'Calibrated within $points points';
-    return gap > 0
-        ? '$points points overconfident'
-        : '$points points underconfident';
+  /// The one line that carries the card, in the language of [l].
+  String verdict(AppLocalizations l) {
+    final int points = gap.abs().round();
+    if (isCalibrated) return l.recordEven(points);
+    return gap > 0 ? l.recordOver(points) : l.recordUnder(points);
   }
 }
 
@@ -103,13 +101,15 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
   RecordSummary get _summary => RecordSummary.of(widget.app);
 
   String get _shareText {
-    final s = _summary;
-    return 'My judgement, measured over ${s.calls} calls:\n\n'
-        'I said I was ${s.said.round()}% sure.\n'
-        'I was right ${s.wasRight.round()}% of the time.\n'
-        '${s.verdict}.\n\n'
-        'How close would yours be?\n'
-        '— Astute · ${ShareRef.record.link}';
+    final AppLocalizations l = context.l10n;
+    final RecordSummary s = _summary;
+    final String words = l.recordShareWords(
+      l.recordCalls(s.calls),
+      s.said.round(),
+      s.wasRight.round(),
+      s.verdict(l),
+    );
+    return '$words\n— Astute · ${ShareRef.record.link}';
   }
 
   void _toast(String message) {
@@ -170,7 +170,7 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 16),
-            const ShareSheetTitle('Share your record'),
+            ShareSheetTitle(context.l10n.recordShareTitle),
             const SizedBox(height: 20),
             Center(
               child: SizedBox(
@@ -207,7 +207,7 @@ class _RecordShareSheetState extends State<_RecordShareSheet> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Nobody else can see your answers',
+              context.l10n.recordSharePrivate,
               textAlign: TextAlign.center,
               style: AppText.body(size: 12.5, color: context.p.inkMuted),
             ),
@@ -250,6 +250,7 @@ class RecordCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l = context.l10n;
     return AspectRatio(
       aspectRatio: 4 / 5,
       child: Container(
@@ -269,7 +270,7 @@ class RecordCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'MY RECORD',
+              l.recordCardHead,
               style: AppText.label(
                 size: 10.5,
                 spacing: 1.6,
@@ -278,15 +279,13 @@ class RecordCard extends StatelessWidget {
             ),
             const Spacer(flex: 2),
             _Claim(
-              lead: 'I said I was',
-              value: '${summary.said.round()}%',
-              tail: 'sure.',
+              words: l.recordSaid,
+              value: l.crowdPct(summary.said.round()),
             ),
             const SizedBox(height: 16),
             _Claim(
-              lead: 'I was right',
-              value: '${summary.wasRight.round()}%',
-              tail: 'of the time.',
+              words: l.recordRight,
+              value: l.crowdPct(summary.wasRight.round()),
             ),
             const SizedBox(height: 18),
             Container(
@@ -296,7 +295,7 @@ class RecordCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Text(
-                summary.verdict,
+                summary.verdict(l),
                 style: AppText.body(
                   size: 13,
                   weight: FontWeight.w600,
@@ -312,7 +311,7 @@ class RecordCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    _footline,
+                    _footline(l),
                     style: AppText.body(
                       size: 12.5,
                       height: 1.45,
@@ -353,36 +352,44 @@ class RecordCard extends StatelessWidget {
     );
   }
 
-  String get _footline {
-    final calls = '${summary.calls} call${summary.calls == 1 ? '' : 's'}';
-    final parts = <String>[calls];
-    if (summary.streak > 0) parts.add('${summary.streak}-day streak');
-    final head = parts.join(' · ');
-    final weak = summary.weakest;
-    return weak == null ? head : '$head\nStill missing: $weak';
+  String _footline(AppLocalizations l) {
+    final String head = [
+      l.recordCalls(summary.calls),
+      if (summary.streak > 0) l.widgetFootStreak(summary.streak),
+    ].join(' · ');
+    final String? weak = summary.weakest;
+    return weak == null ? head : '$head\n${l.recordMissing(weak)}';
   }
 }
 
+/// One sentence with its number set large: the words before it stand above,
+/// the words after it beside. Many languages have none after.
 class _Claim extends StatelessWidget {
-  final String lead;
+  /// The sentence, given what to write where its number goes.
+  final String Function(String pct) words;
   final String value;
-  final String tail;
 
-  const _Claim({required this.lead, required this.value, required this.tail});
+  const _Claim({required this.words, required this.value});
 
   @override
   Widget build(BuildContext context) {
+    const String here = '\u0000';
+    final List<String> around = words(here).split(here);
+    final String lead = around.first.trim();
+    final String tail = around.skip(1).join().trim();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          lead,
-          style: AppText.body(
-            size: 14,
-            color: RecordCard._ink.withValues(alpha: 0.6),
+        if (lead.isNotEmpty) ...[
+          Text(
+            lead,
+            style: AppText.body(
+              size: 14,
+              color: RecordCard._ink.withValues(alpha: 0.6),
+            ),
           ),
-        ),
-        const SizedBox(height: 2),
+          const SizedBox(height: 2),
+        ],
         FittedBox(
           fit: BoxFit.scaleDown,
           alignment: Alignment.centerLeft,
@@ -400,16 +407,18 @@ class _Claim extends StatelessWidget {
                   color: RecordCard._ink,
                 ),
               ),
-              const SizedBox(width: 8),
-              Text(
-                tail,
-                style: AppText.display(
-                  size: 19,
-                  weight: FontWeight.w500,
-                  spacing: -0.5,
-                  color: RecordCard._ink.withValues(alpha: 0.8),
+              if (tail.isNotEmpty) ...[
+                const SizedBox(width: 8),
+                Text(
+                  tail,
+                  style: AppText.display(
+                    size: 19,
+                    weight: FontWeight.w500,
+                    spacing: -0.5,
+                    color: RecordCard._ink.withValues(alpha: 0.8),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),

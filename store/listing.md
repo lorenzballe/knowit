@@ -48,7 +48,7 @@ What your "sure" is worth
 Every time you say how sure you are, Astute keeps count. Your profile shows how often you are right when you say 70%, 80% or 90%: where you know more than you think, and where you are sure and wrong.
 
 Explore, when your five are done
-Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Short challenges in estimation and judgement. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A problem of the day. Books in pills, one free every week. Ten-card paths, from the easiest card to the hardest.
+Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Something new every day: a number to remember, a question with no right answer, a guess, a true story. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A maths problem a day. The big ideas of a bestseller in five cards, one book free every week. Short courses, five lessons each: the first you start is free.
 
 A habit that stays small
 Five cards and you are done for the day. One notification a day, with a question from your cards; a streak with freezes for the day you forget; and widgets for your home screen.
@@ -68,7 +68,7 @@ Terms: https://astutetheapp.com/terms
 Privacy: https://astutetheapp.com/privacy
 
 ### What's New (App Store 4000, Google Play 500)
-The first version of Astute. Five cards every morning, many drawn to be played; Explore, with today's challenge, books in pills and short challenges; and your journey, week by week.
+The first version of Astute. Five cards every morning, many drawn to be played; Explore, with today's challenge, something new every day, short courses and big books in five cards; and your journey, week by week.
 
 ## Italiano
 
@@ -102,7 +102,7 @@ Quanto vale il tuo «sono sicuro»
 Ogni volta che dici quanto sei sicuro, Astute tiene il conto. Nel profilo vedi quante volte hai ragione quando dici 70%, 80% o 90%: dove ne sai più di quanto pensi, e dove sei sicuro e sbagli.
 
 Esplora, quando hai finito le tue cinque
-La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Sfide brevi di stima e di giudizio. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Il problema del giorno. I libri in pillole, uno gratis ogni settimana. Percorsi da 10 carte, dalla più facile alla più difficile.
+La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Una cosa nuova ogni giorno: un numero da ricordare, una domanda senza risposta giusta, una stima, una storia vera. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Un problema di matematica al giorno. Le grandi idee di un bestseller in cinque carte, un libro gratis ogni settimana. Corsi brevi, cinque lezioni l'uno: il primo che cominci è gratis.
 
 Un'abitudine che resta piccola
 Cinque carte e per oggi hai finito. Una notifica al giorno, con una domanda dalle tue carte; una serie di giorni con i jolly per il giorno in cui te ne dimentichi; e i widget per la schermata Home.
@@ -122,7 +122,7 @@ Termini: https://astutetheapp.com/terms
 Privacy: https://astutetheapp.com/privacy
 
 ### Novità
-La prima versione di Astute. Cinque carte ogni mattina, molte da giocare; Esplora, con la sfida di oggi, i libri in pillole e le sfide brevi; e il tuo viaggio, settimana per settimana.
+La prima versione di Astute. Cinque carte ogni mattina, molte da giocare; Esplora, con la sfida di oggi, una cosa nuova ogni giorno, i corsi brevi e i grandi libri in cinque carte; e il tuo viaggio, settimana per settimana.
 
 ## Deutsch
 
@@ -144,7 +144,7 @@ Jeden Tag etwas Neues lernen: fünf Karten, und zu jeder das Warum.
 ### Description
 Fünf Karten am Tag. Ein bisschen klüger.
 
-Lerne jeden Tag etwas Neues, in etwa zwei Minuten. Jeden Morgen gibt dir Astute fünf Karten aus den Themen, die du wählst, aus zwanzig: Wissenschaft, Weltraum, Geschichte, Psychologie, Wirtschaft, der menschliche Körper, Essen, Kunst und die anderen. Jede Karte stellt eine echte Frage oder erzählt dir etwas, das du nicht wusstest, und gibt dir immer das Warum dazu: Fakten mit ihren Gründen und ihren Quellen, keine Liste von Kuriositäten.
+Lerne jeden Tag etwas Neues, in etwa zwei Minuten. Jeden Morgen gibt dir Astute fünf Karten aus den Fächern, die du wählst, aus zwanzig: Wissenschaft, Weltraum, Geschichte, Psychologie, Wirtschaft, der menschliche Körper, Essen, Kunst und die anderen. Jede Karte stellt eine echte Frage oder erzählt dir etwas, das du nicht wusstest, und gibt dir immer das Warum dazu: Fakten mit ihren Gründen und ihren Quellen, keine Liste von Kuriositäten.
 
 So funktioniert eine Karte
 Erst antwortest du. Dann sagst du, wie sicher du bist, von 50 % bis 90 %. Dann drehst du die Karte um: die Antwort, der Grund, oft die Falle, in die fast alle tappen, das eine, das du behalten solltest, und die Quelle, aus der es stammt.
@@ -156,13 +156,13 @@ Was dein „sicher“ wert ist
 Jedes Mal, wenn du sagst, wie sicher du bist, zählt Astute mit. Dein Profil zeigt, wie oft du richtig liegst, wenn du 70 %, 80 % oder 90 % sagst: wo du mehr weißt, als du denkst, und wo du dir sicher bist und dich irrst.
 
 Entdecken, wenn deine fünf geschafft sind
-Die Herausforderung des Tages: dieselben fünf Fragen für alle, bis zu 500 Punkte und ein Link, um einen Freund herauszufordern. Kurze Übungen im Schätzen und Abwägen. Die neuesten Nachrichten, eine Geschichte pro Karte, mit den Berichten, aus denen sie stammt. Ein Satz des Tages, geprüft dort, wo er zuerst geschrieben wurde. Ein Rätsel des Tages. Bücher in Häppchen, eines jede Woche gratis. Pfade aus 10 Karten, von der leichtesten bis zur schwersten.
+Die Herausforderung des Tages: dieselben fünf Fragen für alle, bis zu 500 Punkte und ein Link, um einen Freund herauszufordern. Jeden Tag etwas Neues: eine Zahl zum Merken, eine Frage ohne richtige Antwort, eine Schätzung, eine wahre Geschichte. Die neuesten Nachrichten, eine Geschichte pro Karte, mit den Berichten, aus denen sie stammt. Ein Satz des Tages, geprüft dort, wo er zuerst geschrieben wurde. Jeden Tag eine Matheaufgabe. Die großen Ideen eines Bestsellers in fünf Karten, ein Buch jede Woche gratis. Kurze Kurse, je fünf Lektionen: Der erste, den du anfängst, ist gratis.
 
 Eine Gewohnheit, die klein bleibt
 Fünf Karten, und du bist für heute fertig. Eine Benachrichtigung am Tag, mit einer Frage aus deinen Karten; eine Serie mit Jokern für den Tag, an dem du es vergisst; und Widgets für deinen Startbildschirm.
 
 Kostenlos, ohne Werbung
-Jeden Morgen bekommst du fünf Karten: zwei für dich ausgewählt und drei zufällig aus deinen Themen. Entdecken, dein Score, dein Level und wie gut du dich selbst kennst sind ebenfalls kostenlos. Es gibt keine Werbung.
+Jeden Morgen bekommst du fünf Karten: zwei für dich ausgewählt und drei zufällig aus deinen Fächern. Entdecken, deine Punktzahl, dein Level und wie gut du dich selbst kennst sind ebenfalls kostenlos. Es gibt keine Werbung.
 
 Astute+
 Alle fünf Karten jeden Tag für dich ausgewählt, auf deinem Niveau, und die, die du verfehlst, kommen wieder, bis sie sitzen. Deine Reise, Woche für Woche; jede Woche eine Notiz zu dir; ein Assistent, der dir jede Karte erklärt und dich dann prüft; jeder Kurs und jedes Buch ganz; jeder Tag, den du gelesen hast. Das Jahresabo beginnt mit 14 Tagen gratis: Kündigst du mindestens 24 Stunden vor deren Ende, zahlst du nichts.
@@ -176,7 +176,7 @@ Nutzungsbedingungen: https://astutetheapp.com/terms
 Datenschutz: https://astutetheapp.com/privacy
 
 ### What's New
-Die erste Version von Astute. Fünf Karten jeden Morgen, viele zum Spielen; Entdecken, mit der Herausforderung des Tages, Büchern in Häppchen und kurzen Übungen; und deine Reise, Woche für Woche.
+Die erste Version von Astute. Fünf Karten jeden Morgen, viele zum Spielen; Entdecken, mit der Herausforderung des Tages, täglich Neuem, kurzen Kursen und großen Büchern in fünf Karten; und deine Reise, Woche für Woche.
 
 ## Español
 
@@ -190,7 +190,7 @@ Aprende algo nuevo cada día
 cultura,general,ciencia,historia,cerebro,lógica,psicología,espacio,preguntas,trivia,mente,saber
 
 ### Promotional text
-Cinco cartas cada mañana, muchas para jugar. Responde, di cómo de seguro estás y descubre el porqué. En Explorar, el desafío de hoy: cinco preguntas iguales para todos.
+Cinco cartas cada mañana, muchas para jugar. Responde, di cómo de seguro estás y descubre el porqué. En Explorar, el reto de hoy: cinco preguntas iguales para todos.
 
 ### Short description
 Aprende algo nuevo cada día: cinco cartas, y el porqué de cada una.
@@ -210,7 +210,7 @@ Lo que vale tu «estoy seguro»
 Cada vez que dices cómo de seguro estás, Astute lleva la cuenta. Tu perfil muestra cuántas veces aciertas cuando dices 70 %, 80 % o 90 %: dónde sabes más de lo que crees, y dónde estás seguro y te equivocas.
 
 Explorar, cuando acabas tus cinco
-El desafío de hoy: las mismas cinco preguntas para todos, hasta 500 puntos y un enlace para retar a un amigo. Desafíos breves de estimación y de juicio. Las últimas noticias, una historia por carta, con los artículos de los que sale cada una. La frase del día, comprobada allí donde se escribió por primera vez. El problema del día. Libros en píldoras, uno gratis cada semana. Rutas de 10 cartas, de la más fácil a la más difícil.
+El reto de hoy: las mismas cinco preguntas para todos, hasta 500 puntos y un enlace para retar a un amigo. Cada día algo nuevo: un número para recordar, una pregunta sin respuesta correcta, una estimación, una historia real. Las últimas noticias, una historia por carta, con los artículos de los que sale cada una. La frase del día, comprobada allí donde se escribió por primera vez. Un problema de matemáticas al día. Las grandes ideas de un bestseller en cinco cartas, un libro gratis cada semana. Cursos cortos, cinco lecciones cada uno: el primero que empieces es gratis.
 
 Un hábito que sigue siendo pequeño
 Cinco cartas y has terminado por hoy. Una notificación al día, con una pregunta de tus cartas; una racha con comodines para el día que se te olvida; y widgets para tu pantalla de inicio.
@@ -219,7 +219,7 @@ Gratis, sin anuncios
 Cada mañana tienes cinco cartas: dos elegidas para ti y tres al azar de tus temas. Explorar, tu puntuación, tu nivel y lo bien que te conoces también son gratis. No hay anuncios.
 
 Astute+
-Las cinco cartas elegidas para ti cada día, a tu nivel, y las que fallas vuelven hasta que se quedan. Tu recorrido, semana a semana; una nota sobre ti cada semana; un asistente que te explica cualquier carta y luego te pone a prueba; cada curso y cada libro completos; todos los días que has leído. El plan anual empieza con 14 días gratis: si cancelas al menos 24 horas antes de que acaben, no pagas nada.
+Las cinco cartas elegidas para ti cada día, a tu nivel, y las que fallas vuelven hasta que se quedan. Tu viaje, semana a semana; una nota sobre ti cada semana; un asistente que te explica cualquier carta y luego te pone a prueba; cada curso y cada libro completos; todos los días que has leído. El plan anual empieza con 14 días gratis: si cancelas al menos 24 horas antes de que acaben, no pagas nada.
 
 Cómo se hacen las cartas
 Un modelo de inteligencia artificial escribe cada carta con antelación, y cada una cita de dónde salen sus datos, para que puedas comprobarla. La mayoría la relee un segundo modelo que hace de crítico, y lo que no puede confirmar va a una lista que revisa una persona. Una carta que suficientes lectores marcan como errónea deja de mostrarse hasta que alguien la ha revisado.
@@ -230,7 +230,7 @@ Términos: https://astutetheapp.com/terms
 Privacidad: https://astutetheapp.com/privacy
 
 ### What's New
-La primera versión de Astute. Cinco cartas cada mañana, muchas para jugar; Explorar, con el desafío de hoy, libros en píldoras y desafíos breves; y tu recorrido, semana a semana.
+La primera versión de Astute. Cinco cartas cada mañana, muchas para jugar; Explorar, con el reto de hoy, algo nuevo cada día, cursos cortos y grandes libros en cinco cartas; y tu viaje, semana a semana.
 
 ## Français
 
@@ -264,7 +264,7 @@ Ce que vaut ton « je suis sûr »
 Chaque fois que tu dis à quel point tu es sûr, Astute compte. Ton profil montre combien de fois tu as raison quand tu dis 70 %, 80 % ou 90 % : là où tu en sais plus que tu ne crois, et là où tu es sûr et tu te trompes.
 
 Explorer, quand tes cinq sont faites
-Le défi du jour : les mêmes cinq questions pour tous, jusqu'à 500 points, et un lien pour défier un ami. De courts défis d'estimation et de jugement. Les dernières nouvelles, une histoire par carte, avec les articles d'où vient chacune. La phrase du jour, vérifiée là où elle a été écrite pour la première fois. Le problème du jour. Des livres en pilules, un gratuit chaque semaine. Des parcours de 10 cartes, de la plus facile à la plus difficile.
+Le défi du jour : les mêmes cinq questions pour tous, jusqu'à 500 points, et un lien pour défier un ami. Du nouveau chaque jour : un chiffre à retenir, une question sans bonne réponse, une estimation, une histoire vraie. Les dernières nouvelles, une histoire par carte, avec les articles d'où vient chacune. La phrase du jour, vérifiée là où elle a été écrite pour la première fois. Un problème de maths par jour. Les grandes idées d'un best-seller en cinq cartes, un livre gratuit chaque semaine. Des cours courts, cinq leçons chacun : le premier que tu commences est gratuit.
 
 Une habitude qui reste petite
 Cinq cartes et c'est fini pour aujourd'hui. Une notification par jour, avec une question tirée de tes cartes ; une série avec des jokers pour le jour où tu oublies ; et des widgets pour ton écran d'accueil.
@@ -284,7 +284,7 @@ Conditions : https://astutetheapp.com/terms
 Confidentialité : https://astutetheapp.com/privacy
 
 ### What's New
-La première version d'Astute. Cinq cartes chaque matin, beaucoup à jouer ; Explorer, avec le défi du jour, des livres en pilules et de courts défis ; et ton voyage, semaine après semaine.
+La première version d'Astute. Cinq cartes chaque matin, beaucoup à jouer ; Explorer, avec le défi du jour, du nouveau chaque jour, des cours courts et de grands livres en cinq cartes ; et ton voyage, semaine après semaine.
 
 ## Português
 
@@ -318,16 +318,16 @@ Quanto vale o teu «tenho a certeza»
 Sempre que dizes quão seguro estás, o Astute faz as contas. O teu perfil mostra quantas vezes acertas quando dizes 70%, 80% ou 90%: onde sabes mais do que pensas, e onde tens a certeza e erras.
 
 Explorar, quando acabas as tuas cinco
-O desafio de hoje: as mesmas cinco perguntas para todos, até 500 pontos e um link para desafiar um amigo. Desafios curtos de estimativa e de juízo. As últimas notícias, uma história por carta, com as reportagens de onde vem cada uma. A frase do dia, verificada onde foi escrita pela primeira vez. O problema do dia. Livros em pílulas, um grátis por semana. Percursos de 10 cartas, da mais fácil à mais difícil.
+O desafio de hoje: as mesmas cinco perguntas para todos, até 500 pontos e um link para desafiar um amigo. Todos os dias algo novo: um número para recordar, uma pergunta sem resposta certa, uma estimativa, uma história verdadeira. As últimas notícias, uma história por carta, com as reportagens de onde vem cada uma. A frase do dia, verificada onde foi escrita pela primeira vez. Um problema de matemática por dia. As grandes ideias de um bestseller em cinco cartas, um livro grátis por semana. Cursos curtos, cinco lições cada um: o primeiro que começares é grátis.
 
 Um hábito que se mantém pequeno
-Cinco cartas e acabaste por hoje. Uma notificação por dia, com uma pergunta das tuas cartas; uma série com jokers para o dia em que te esqueces; e widgets para o teu ecrã principal.
+Cinco cartas e acabaste por hoje. Uma notificação por dia, com uma pergunta das tuas cartas; uma sequência com proteções para o dia em que te esqueces; e widgets para o teu ecrã principal.
 
 Grátis, sem anúncios
 Todas as manhãs tens cinco cartas: duas escolhidas para ti e três ao acaso dos teus temas. Explorar, a tua pontuação, o teu nível e quão bem te conheces também são grátis. Não há anúncios.
 
 Astute+
-Todas as cinco cartas escolhidas para ti todos os dias, ao teu nível, e as que falhas voltam até ficarem. A tua jornada, semana a semana; uma nota sobre ti todas as semanas; um assistente que te explica qualquer carta e depois te põe à prova; cada curso e cada livro inteiros; todos os dias que leste. O plano anual começa com 14 dias grátis: se cancelares pelo menos 24 horas antes de acabarem, não pagas nada.
+Todas as cinco cartas escolhidas para ti todos os dias, ao teu nível, e as que falhas voltam até ficarem. A tua viagem, semana a semana; uma nota sobre ti todas as semanas; um assistente que te explica qualquer carta e depois te põe à prova; cada curso e cada livro inteiros; todos os dias que leste. O plano anual começa com 14 dias grátis: se cancelares pelo menos 24 horas antes de acabarem, não pagas nada.
 
 Como são feitas as cartas
 Um modelo de inteligência artificial escreve cada carta com antecedência, e cada uma indica de onde vêm os seus factos, para que a possas verificar. A maioria é relida por um segundo modelo que faz de crítico, e o que ele não consegue confirmar vai para uma lista que uma pessoa verifica. Uma carta que leitores suficientes assinalem como errada deixa de aparecer até alguém a verificar.
@@ -338,4 +338,4 @@ Termos: https://astutetheapp.com/terms
 Privacidade: https://astutetheapp.com/privacy
 
 ### What's New
-A primeira versão do Astute. Cinco cartas todas as manhãs, muitas para jogar; Explorar, com o desafio de hoje, livros em pílulas e desafios curtos; e a tua jornada, semana a semana.
+A primeira versão do Astute. Cinco cartas todas as manhãs, muitas para jogar; Explorar, com o desafio de hoje, algo novo todos os dias, cursos curtos e grandes livros em cinco cartas; e a tua viagem, semana a semana.

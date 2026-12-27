@@ -598,7 +598,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get couldNotDeleteAccount =>
-      'Не удалось удалить аккаунт. Попробуйте ещё раз чуть позже.';
+      'Не удалось удалить аккаунт. Попробуй ещё раз чуть позже.';
 
   @override
   String get signOut => 'Выйти';
@@ -752,10 +752,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get yourCards => 'Твои карточки';
 
   @override
-  String get emptyLikedHint => 'Удержите карточку, которая понравилась';
+  String get emptyLikedHint => 'Удержи карточку, которая понравилась';
 
   @override
-  String get emptySavedHint => 'Нажмите на закладку на карточке';
+  String get emptySavedHint => 'Нажми на закладку на карточке';
 
   @override
   String get lastSevenDays => 'Последние 7 дней';
@@ -1365,7 +1365,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String skipsFull(int n) {
-    return 'Не больше $n: нажмите, чтобы вернуть.';
+    return 'Не больше $n: нажми, чтобы вернуть.';
   }
 
   @override
@@ -1431,7 +1431,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get introFiveLine =>
-      'Ответьте, скажите, насколько уверены, и узнайте, были ли правы.';
+      'Ответь, скажи, насколько уверен, и узнай, прав ли ты.';
 
   @override
   String get introSureTitle => 'Отметь, насколько уверен';
@@ -1823,11 +1823,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String whyYourSubject(String subject) {
-    return 'Твой предмет: $subject';
+    return 'Твоя тема: $subject';
   }
 
   @override
-  String get whyRandom => 'Выпала случайно из твоих предметов';
+  String get whyRandom => 'Выпала случайно из твоих тем';
 
   @override
   String get whyTitle => 'Почему эта карточка';
@@ -1905,7 +1905,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whyRandomLine =>
-      'В бесплатном плане часть каждого дня выпадает случайно из выбранных тобой предметов.';
+      'В бесплатном плане часть каждого дня выпадает случайно из выбранных тобой тем.';
 
   @override
   String get whyPlusLine =>
@@ -2073,7 +2073,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pathAgain => 'Прочитать снова';
 
   @override
-  String get subjectKicker => 'Предмет';
+  String get subjectKicker => 'Тема';
 
   @override
   String subjectReadOf(int n, int total) {
@@ -2121,8 +2121,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get journeySubjectsTap =>
-      'Нажми на предмет, чтобы открыть его страницу.';
+  String get journeySubjectsTap => 'Нажми на тему, чтобы открыть её страницу.';
 
   @override
   String moveName(String move) {
@@ -2576,7 +2575,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get videoOffline =>
-      'Для видео нужно подключение. Коснитесь, чтобы повторить.';
+      'Для видео нужно подключение. Коснись, чтобы повторить.';
 
   @override
   String get skillsRowTitle => 'Чему хочешь научиться';
@@ -2998,7 +2997,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String climbedTo(String rung) {
-    return 'Сегодня вы поднялись до $rung';
+    return 'Сегодня ты поднялся до $rung';
   }
 
   @override
@@ -3017,22 +3016,22 @@ class AppLocalizationsRu extends AppLocalizations {
       n,
       locale: localeName,
       other:
-          '$n карточки, на которые вы отвечали несколько дней назад, вернулись: помните ответы?',
+          '$n карточки, на которые ты отвечал несколько дней назад, вернулись: помнишь ответы?',
       many:
-          '$n карточек, на которые вы отвечали несколько дней назад, вернулись: помните ответы?',
+          '$n карточек, на которые ты отвечал несколько дней назад, вернулись: помнишь ответы?',
       few:
-          '$n карточки, на которые вы отвечали несколько дней назад, вернулись: помните ответы?',
+          '$n карточки, на которые ты отвечал несколько дней назад, вернулись: помнишь ответы?',
       one:
-          '$n карточка, на которую вы отвечали несколько дней назад, вернулась: помните ответ?',
+          '$n карточка, на которую ты отвечал несколько дней назад, вернулась: помнишь ответ?',
     );
     return '$_temp0';
   }
 
   @override
-  String get cameBack => 'Вы ещё помните?';
+  String get cameBack => 'Ещё помнишь?';
 
   @override
-  String get holdACardYouLike => 'Нравится? Удержите';
+  String get holdACardYouLike => 'Нравится? Удержи';
 
   @override
   String likedToday(int n) {
@@ -3071,18 +3070,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessLikeThis => 'Меньше таких';
 
   @override
-  String get whatYouLikedLandsHere => 'Те, что вы перечитали бы';
+  String get whatYouLikedLandsHere => 'Те, что хочется перечитать';
 
   @override
   String get holdToLikeLandsHere =>
-      'Удержите карточку, которая вам понравилась, и она окажется здесь — а приложение даст больше таких.';
+      'Удержи карточку, которая тебе понравилась, и она окажется здесь — а приложение даст больше таких.';
 
   @override
   String get tapTheBookmarkLandsHere =>
-      'Нажмите на закладку на карточке, и она окажется здесь — те, что изменили ваше мышление, сохранены.';
+      'Нажми на закладку на карточке, и она окажется здесь — всё, что изменило твоё мышление, сохранено.';
 
   @override
-  String get nudgeTitle => 'Ваши пять готовы';
+  String get nudgeTitle => 'Твои пять готовы';
 
   @override
   String get nudgeBookTitle => 'Бесплатная книга этой недели';
@@ -3093,7 +3092,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get nudgeFreezeTitle => 'Ваша заморозка держится';
+  String get nudgeFreezeTitle => 'Твоя заморозка держится';
 
   @override
   String nudgeFreezeBody(String question) {
@@ -3101,11 +3100,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get nudgeSureTitle => 'В этой вы были уверены';
+  String get nudgeSureTitle => 'В этой ты был уверен';
 
   @override
   String nudgeSureBody(String question, int sure) {
-    return '$question — вы сказали $sure%.';
+    return '$question — ты сказал $sure%.';
   }
 
   @override
@@ -3118,7 +3117,7 @@ class AppLocalizationsRu extends AppLocalizations {
       few: '$read карточки',
       one: '$read карточку',
     );
-    return 'Две недели назад вы прочли $_temp0';
+    return 'Две недели назад ты прочёл $_temp0';
   }
 
   @override
@@ -3131,7 +3130,7 @@ class AppLocalizationsRu extends AppLocalizations {
       few: '$gap пункта',
       one: '$gap пункт',
     );
-    return 'Ваша уверенность отклонялась на $_temp0. Сегодня: $question';
+    return 'Твоя уверенность отклонялась на $_temp0. Сегодня: $question';
   }
 
   @override
@@ -3148,7 +3147,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get yourJourney => 'Ваш путь';
+  String get yourJourney => 'Твой путь';
 
   @override
   String journeySince(int days) {
@@ -3173,7 +3172,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get thePath => 'Дорога';
 
   @override
-  String get youAreHere => 'ВЫ ЗДЕСЬ';
+  String get youAreHere => 'ТЫ ЗДЕСЬ';
 
   @override
   String reachedOn(String date) {
@@ -3206,7 +3205,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String nStillWithYou(int n) {
-    return '$n ещё с вами';
+    return '$n ещё с тобой';
   }
 
   @override
@@ -3223,17 +3222,17 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get scoreStartsToday => 'Ваш счёт начинается с сегодняшней пятёрки.';
+  String get scoreStartsToday => 'Твой счёт начинается с сегодняшней пятёрки.';
 
   @override
   String get anonymousUsage => 'Данные об использовании';
 
   @override
   String get anonymousUsageLine =>
-      'Как используется приложение — что прочитано, сохранено и сказано вслух и что пошло не так, — чтобы следующие карточки были лучше. Никогда ваше имя, почта или то, что вы пишете.';
+      'Как используется приложение — что прочитано, сохранено и сказано вслух и что пошло не так, — чтобы следующие карточки были лучше. И никогда — твоё имя, почта или то, что ты пишешь.';
 
   @override
-  String get usageOn => 'Передаются — без вашего имени и ваших слов.';
+  String get usageOn => 'Передаются — без твоего имени и твоих слов.';
 
   @override
   String get usageOff => 'Больше ничего не измеряется.';
@@ -3403,13 +3402,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lovedLine =>
-      'То, что читатели сохраняли чаще всего, а вы ещё не читали';
+      'То, что читатели сохраняли чаще всего, а ты ещё не читал';
 
   @override
-  String get forYouShelf => 'Для вас';
+  String get forYouShelf => 'Для тебя';
 
   @override
-  String get forYouLine => 'То, что ваше чтение ставит на первое место';
+  String get forYouLine => 'То, что твоё чтение ставит на первое место';
 
   @override
   String get cardComing => 'Загрузка';
@@ -3418,11 +3417,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cardNoSignal => 'Нет соединения';
 
   @override
-  String get cardNoSignalLine => 'Появится, как только вы снова будете онлайн.';
+  String get cardNoSignalLine => 'Появится, как только ты снова будешь онлайн.';
 
   @override
   String get exploreOffline =>
-      'Вы офлайн. Это раздел «Обзор» в том виде, в каком он был прочитан в последний раз.';
+      'Ты офлайн. Это «Обзор» таким, каким он был в последний раз.';
 
   @override
   String get askYourselfCaps => 'СПРОСИ СЕБЯ';
@@ -3458,7 +3457,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get themeOriginsLine =>
-      'Истоки вещей, которыми вы пользуетесь каждый день';
+      'Истоки вещей, которыми ты пользуешься каждый день';
 
   @override
   String get themeStories => 'Правдивые истории';
@@ -3467,10 +3466,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeStoriesLine => 'То, что случилось на самом деле';
 
   @override
-  String get storyHint => 'Нажмите, чтобы продолжить · удерживайте для паузы';
+  String get storyHint => 'Нажми, чтобы продолжить · удерживай для паузы';
 
   @override
-  String get storyTapOn => 'Нажмите, чтобы продолжить';
+  String get storyTapOn => 'Нажми, чтобы продолжить';
 
   @override
   String get storyPrevious => 'Назад';
@@ -3491,17 +3490,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get storyOpenCard => 'Открыть карточку';
 
   @override
-  String get themeDebates => 'Выберите сторону';
+  String get themeDebates => 'Выбери сторону';
 
   @override
   String get themeDebatesLine => 'Нет верного ответа, есть лишь лучший довод';
 
   @override
-  String get themeWorkItOut => 'Посчитайте';
+  String get themeWorkItOut => 'Посчитай';
 
   @override
   String get themeWorkItOutLine =>
-      'Угадайте число, прежде чем карточка его назовёт';
+      'Угадай число, прежде чем карточка его назовёт';
 
   @override
   String get themeSeen => 'Посмотреть';
@@ -3715,7 +3714,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get placeItLock => 'Подтвердить мою оценку';
 
   @override
-  String get sceneYou => 'ВЫ';
+  String get sceneYou => 'ТЫ';
 
   @override
   String get sceneTruth => 'ИСТИНА';
@@ -3724,38 +3723,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sceneTryAgain => 'Ещё раз';
 
   @override
-  String get sceneDrawHint => 'Нарисуйте догадку пальцем';
+  String get sceneDrawHint => 'Нарисуй догадку пальцем';
 
   @override
-  String get sceneHoldHint => 'Нажмите и держите';
+  String get sceneHoldHint => 'Нажми и держи';
 
   @override
-  String get sceneSwipeHint => 'Смахните или нажмите';
+  String get sceneSwipeHint => 'Смахни или нажми';
 
   @override
-  String get sceneCluesHint =>
-      'Выберите сейчас или откройте следующую подсказку';
+  String get sceneCluesHint => 'Выбери сейчас или открой следующую подсказку';
 
   @override
   String get sceneNextClue => 'Следующая подсказка';
 
   @override
-  String get sceneTranslateHint => 'Нажмите на выделенную фразу';
+  String get sceneTranslateHint => 'Нажми на выделенную фразу';
 
   @override
-  String get sceneTrickHint => 'Нажмите на то, что обманывает';
+  String get sceneTrickHint => 'Нажми на то, что обманывает';
 
   @override
-  String get sceneWhyHint => 'Нажимайте дальше, до самого корня';
+  String get sceneWhyHint => 'Нажимай дальше, до самого корня';
 
   @override
-  String get sceneTapToPick => 'Нажмите свой вариант';
+  String get sceneTapToPick => 'Нажми свой вариант';
 
   @override
-  String get sceneShowMe => 'Покажите';
+  String get sceneShowMe => 'Покажи';
 
   @override
-  String get sceneYourGuess => 'Ваша догадка';
+  String get sceneYourGuess => 'Твоя догадка';
 
   @override
   String sceneNOfM(int n, int m) {
@@ -3819,7 +3817,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get journeyYourScore => 'Ваш счёт';
+  String get journeyYourScore => 'Твой счёт';
 
   @override
   String journeyPointsUnit(int n) {
@@ -3844,10 +3842,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'На этой неделе вы пока набрали $n очка.',
-      many: 'На этой неделе вы пока набрали $n очков.',
-      few: 'На этой неделе вы пока набрали $n очка.',
-      one: 'На этой неделе вы пока набрали $n очко.',
+      other: 'На этой неделе у тебя пока $n очка.',
+      many: 'На этой неделе у тебя пока $n очков.',
+      few: 'На этой неделе у тебя пока $n очка.',
+      one: 'На этой неделе у тебя пока $n очко.',
     );
     return '$_temp0';
   }
@@ -3857,10 +3855,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'За неделю с $date вы набрали $n очка.',
-      many: 'За неделю с $date вы набрали $n очков.',
-      few: 'За неделю с $date вы набрали $n очка.',
-      one: 'За неделю с $date вы набрали $n очко.',
+      other: 'За неделю с $date у тебя $n очка.',
+      many: 'За неделю с $date у тебя $n очков.',
+      few: 'За неделю с $date у тебя $n очка.',
+      one: 'За неделю с $date у тебя $n очко.',
     );
     return '$_temp0';
   }
@@ -3880,7 +3878,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String journeyScoreCaption(String date) {
-    return 'Ваш счёт на конец каждой недели с $date. Коснитесь точки, чтобы открыть эту неделю.';
+    return 'Твой счёт на конец каждой недели с $date. Коснись точки, чтобы открыть эту неделю.';
   }
 
   @override
@@ -4033,11 +4031,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get journeyOfThree => 'из 3';
 
   @override
-  String get journeyHardNow => 'Карточки, которые вы открываете.';
+  String get journeyHardNow => 'Карточки, которые ты открываешь.';
 
   @override
   String journeyHardThen(String v, String month) {
-    return 'Карточки, которые вы открываете. $v за $month';
+    return 'Карточки, которые ты открываешь. $v за $month';
   }
 
   @override
@@ -4074,7 +4072,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get journeyRightWhenSure => 'Верно, если уверены';
+  String get journeyRightWhenSure => 'Верно, когда уверен';
 
   @override
   String journeyFromIn(String v, String month) {
@@ -4113,10 +4111,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'карточки ещё с вами',
-      many: 'карточек ещё с вами',
-      few: 'карточки ещё с вами',
-      one: 'карточка ещё с вами',
+      other: 'карточки ещё с тобой',
+      many: 'карточек ещё с тобой',
+      few: 'карточки ещё с тобой',
+      one: 'карточка ещё с тобой',
     );
     return '$_temp0';
   }
@@ -4381,13 +4379,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get didYouKnow => 'А вы знали?';
+  String get didYouKnow => 'А ты знал?';
 
   @override
-  String get didYouKnowLine => 'Переверните, а потом: новое для вас или знали?';
+  String get didYouKnowLine =>
+      'Переверни, а потом: новое для тебя или уже знал?';
 
   @override
-  String get dragToSet => 'Перетащите';
+  String get dragToSet => 'Перетащи';
 
   @override
   String get dykAgain => 'Ещё раз';
@@ -4411,10 +4410,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n новых для вас',
-      many: '$n новых для вас',
-      few: '$n новые для вас',
-      one: '$n новая для вас',
+      other: '$n новых для тебя',
+      many: '$n новых для тебя',
+      few: '$n новые для тебя',
+      one: '$n новая для тебя',
       zero: 'Сегодня ничего нового',
     );
     return '$_temp0';
@@ -4448,7 +4447,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get firstLabel => 'С';
 
   @override
-  String get forYouNow => 'Для вас, прямо сейчас';
+  String get forYouNow => 'Для тебя, прямо сейчас';
 
   @override
   String get hardBadge => 'Сложно';
@@ -4476,7 +4475,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String inYourMoves(int n) {
-    return 'В ваших приёмах · $n×';
+    return 'В твоих приёмах · $n×';
   }
 
   @override
@@ -4491,7 +4490,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get less => 'Меньше';
 
   @override
-  String get lookFirst => 'Посмотрите на график, прежде чем верить заголовку.';
+  String get lookFirst => 'Посмотри на график, прежде чем верить заголовку.';
 
   @override
   String minutesLabel(int n) {
@@ -4510,16 +4509,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get modeCloser => 'Ближе и ближе';
 
   @override
-  String get modePick => 'Выберите';
+  String get modePick => 'Выбери';
 
   @override
   String get modeRange => 'Ставка на диапазон';
 
   @override
-  String get modeSlide => 'Двигайте';
+  String get modeSlide => 'Двигай';
 
   @override
-  String get modeStake => 'Делайте ставку';
+  String get modeStake => 'Делай ставку';
 
   @override
   String get monthShelfLine => 'Каждый месяц новая тема, одна на всех';
@@ -4538,10 +4537,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get moodTime => 'Сколько у вас времени';
+  String get moodTime => 'Сколько у тебя времени';
 
   @override
-  String get moodTitle => 'Ваше настроение, ваши минуты';
+  String get moodTitle => 'Твоё настроение, твои минуты';
 
   @override
   String get moodTone => 'Тон';
@@ -4559,7 +4558,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get moveComparedToWhatLine =>
-      '«Рост на 30%» ничего не значит, пока вы не знаете: по сравнению с чем?';
+      '«Рост на 30%» ничего не значит, пока не знаешь: по сравнению с чем?';
 
   @override
   String get askingTitle => 'По вопросу из каждой темы';
@@ -4570,8 +4569,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get askingLine =>
-      'Одни на всех. Сначала ответьте, потом узнайте почему';
+  String get askingLine => 'Одни на всех. Сначала ответь, потом узнай почему';
 
   @override
   String get moveSampling => 'Кого нет в данных?';
@@ -4586,7 +4584,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get newMove => 'Новое для вас';
+  String get newMove => 'Новое для тебя';
 
   @override
   String get newToMe => 'Новое для меня';
@@ -4598,13 +4596,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notSureLine => 'Одна карточка из любого уголка Astute';
 
   @override
-  String get notSureTitle => 'Не знаете, с чего начать?';
+  String get notSureTitle => 'Не знаешь, с чего начать?';
 
   @override
   String get openWord => 'Открыть';
 
   @override
-  String get pickOneFirst => 'Сначала выберите';
+  String get pickOneFirst => 'Сначала выбери';
 
   @override
   String rangeWidth(int w, int pts) {
@@ -4670,7 +4668,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get sixtyLine => 'Восемь «правда или ложь». Доверьтесь чутью';
+  String get sixtyLine => 'Восемь «правда или ложь». Доверься чутью';
 
   @override
   String get sixtyPerfect => 'Все восемь верно.';
@@ -4729,20 +4727,20 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get surpriseMe => 'Удивите меня';
+  String get surpriseMe => 'Удиви меня';
 
   @override
-  String get tapIfBigger => 'Нажмите, если больше';
+  String get tapIfBigger => 'Нажми, если больше';
 
   @override
-  String get tapToTurn => 'Нажмите, чтобы перевернуть';
+  String get tapToTurn => 'Нажми, чтобы перевернуть';
 
   @override
-  String get tfRight => 'Верно. Откройте, чтобы узнать почему.';
+  String get tfRight => 'Верно. Открой, чтобы узнать почему.';
 
   @override
   String tfWrong(String side) {
-    return 'Это $side. Откройте, чтобы узнать почему.';
+    return 'Это $side. Открой, чтобы узнать почему.';
   }
 
   @override
@@ -4752,7 +4750,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String leanHint(String or) {
-    return 'Сдвиньте «$or» туда, где вы стоите';
+    return 'Сдвинь «$or» туда, где ты стоишь';
   }
 
   @override
@@ -4773,22 +4771,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String leanTook(String side) {
-    return 'Ваш выбор: $side';
+    return 'Твой выбор: $side';
   }
 
   @override
   String leanVerdict(String says) {
-    return '$says. Откройте, чтобы узнать другую сторону.';
+    return '$says. Открой, чтобы узнать другую сторону.';
   }
 
   @override
-  String get spotTitle => 'Найдите ложное';
+  String get spotTitle => 'Найди ложное';
 
   @override
   String get spotLine => 'Четыре утверждения. Три верны, одно ложно.';
 
   @override
-  String get spotPrompt => 'Нажмите на то, что считаете ложным';
+  String get spotPrompt => 'Нажми на то, что считаешь ложным';
 
   @override
   String get spotConfirm => 'Это ложное';
@@ -4800,10 +4798,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get spotMissed => 'Не это: оно верно. Ложное зачёркнуто.';
 
   @override
-  String get spotWhy => 'Нажмите на любое, чтобы прочитать почему';
+  String get spotWhy => 'Нажми на любое, чтобы прочитать почему';
 
   @override
-  String get spotYours => 'Ваш выбор';
+  String get spotYours => 'Твой выбор';
 
   @override
   String get todayLabel => 'Сегодня';
@@ -4833,7 +4831,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unmaskStretched => 'Честный масштаб';
 
   @override
-  String get unmaskTitle => 'Разоблачите график';
+  String get unmaskTitle => 'Разоблачи график';
 
   @override
   String get unmaskTotals => 'Сравнить честно';
@@ -4852,7 +4850,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Цифры верные. Подвох — в том, как они нарисованы.';
 
   @override
-  String get unmaskAsk => 'Этот график вводит в заблуждение. Видите, как?';
+  String get unmaskAsk => 'Этот график вводит в заблуждение. Видишь, как?';
 
   @override
   String get unmaskShowTrick => 'Показать подвох';
@@ -4903,26 +4901,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get whatIfTrueLine =>
-      'Карточки, которые продолжают работать после того, как вы их закрыли';
+      'Карточки, которые продолжают работать, даже когда ты их закрыл';
 
   @override
-  String get whatYouBelieve => 'Во что вы верите';
+  String get whatYouBelieve => 'Во что ты веришь';
 
   @override
   String get wrongLastTime => 'В прошлый раз неверно';
 
   @override
   String youLose(int n) {
-    return 'Вы теряете $n.';
+    return 'Ты теряешь $n.';
   }
 
   @override
   String youWin(int n) {
-    return 'Вы выигрываете $n.';
+    return 'Ты выигрываешь $n.';
   }
 
   @override
-  String get yourPick => 'Ваш выбор';
+  String get yourPick => 'Твой выбор';
 
   @override
   String placeNearYou(String place) {
@@ -5361,7 +5359,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get purposePlayedFooter =>
-      'Ответы на полках идут в «Ваш путь», как и ответы в «Сегодня».';
+      'Ответы на полках идут в «Твой путь», как и ответы в «Сегодня».';
 
   @override
   String purposeOf(int n, int of) {
@@ -8694,7 +8692,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get introNotifyLine => 'Ваши пять готовы.';
+  String get introNotifyLine => 'Твои пять готовы.';
 
   @override
   String get introOneOfFive => '1 ИЗ 5';
@@ -8721,22 +8719,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gameStepSixty2 => 'Быстро: правда или ложь';
 
   @override
-  String get gameStepSixty3 => 'Держите серию';
+  String get gameStepSixty3 => 'Держи серию';
 
   @override
   String get gameStepBigger1 => 'Две карточки, два числа';
 
   @override
-  String get gameStepBigger2 => 'Нажмите на большее';
+  String get gameStepBigger2 => 'Нажми на большее';
 
   @override
-  String get gameStepBigger3 => 'Узнайте настоящие числа';
+  String get gameStepBigger3 => 'Узнай настоящие числа';
 
   @override
-  String get gameStepRange1 => 'Угадайте число';
+  String get gameStepRange1 => 'Угадай число';
 
   @override
-  String get gameStepRange2 => 'Выберите ширину диапазона';
+  String get gameStepRange2 => 'Выбери ширину диапазона';
 
   @override
   String get gameStepRange3 => 'Узко и верно — больше очков';
@@ -8745,10 +8743,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gameStepOrder1 => 'Четыре момента истории';
 
   @override
-  String get gameStepOrder2 => 'Расставьте их по порядку';
+  String get gameStepOrder2 => 'Расставь их по порядку';
 
   @override
-  String get gameStepOrder3 => 'Узнайте годы';
+  String get gameStepOrder3 => 'Узнай годы';
 
   @override
   String get gameVerdictTop => 'Безупречно!';
@@ -8760,16 +8758,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get gameVerdictOk => 'Отличная работа';
 
   @override
-  String get gameVerdictLow => 'Так держать';
+  String get gameVerdictLow => 'Продолжай';
 
   @override
-  String get gameNoBest => 'Ваш первый раунд';
+  String get gameNoBest => 'Твой первый раунд';
 
   @override
-  String get personalWhyTitle => 'Зачем вы хотите учиться?';
+  String get personalWhyTitle => 'Зачем ты хочешь учиться?';
 
   @override
-  String get personalWhyLine => 'Выберите то, что ближе всего вам.';
+  String get personalWhyLine => 'Выбери то, что тебе ближе всего.';
 
   @override
   String get personalWhyWork => 'Для работы';
@@ -8811,7 +8809,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get personalTime10Line => 'Пять карточек и объяснения к ним';
 
   @override
-  String get personalWhenTitle => 'Когда вы обычно читаете?';
+  String get personalWhenTitle => 'Когда ты обычно читаешь?';
 
   @override
   String get personalWhenLine =>
@@ -8827,7 +8825,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get personalWhenEvening => 'Вечером';
 
   @override
-  String get personalGoalTitle => 'Поставьте цель';
+  String get personalGoalTitle => 'Поставь цель';
 
   @override
   String personalGoalLine(int minutes) {
@@ -8910,7 +8908,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String streakGoalToGo(int goal, int left) {
-    return 'Ваша цель: $goal подряд. Осталось $left.';
+    return 'Твоя цель: $goal подряд. Осталось $left.';
   }
 
   @override
@@ -8927,7 +8925,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notifPreTitle => 'Ваши пять, вовремя';
+  String get notifPreTitle => 'Твои пять, вовремя';
 
   @override
   String get notifPreLine =>
@@ -9041,10 +9039,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTipReminder => 'Напоминание';
 
   @override
-  String get profileGuideTitle => 'Здесь вы настраиваете Astute';
+  String get profileGuideTitle => 'Здесь ты настраиваешь Astute';
 
   @override
-  String get profileGuideLine => 'Ваши темы, навыки и напоминание — чуть ниже.';
+  String get profileGuideLine => 'Твои темы, навыки и напоминание — чуть ниже.';
 
   @override
   String get profileGuideClose => 'Закрыть';
@@ -9118,10 +9116,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get signInVeilDone => 'Готово, вы вошли';
+  String get signInVeilDone => 'Готово, вход выполнен';
 
   @override
-  String get signInVeilLine => 'Ваши дни в сохранности';
+  String get signInVeilLine => 'Твои дни в сохранности';
 
   @override
   String get tfWhy => 'Почему';
@@ -9135,11 +9133,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Пять вопросов. Пять предметов. Один счёт.';
+  String get fiveIntroHead => 'Пять вопросов. Пять тем. Один счёт.';
 
   @override
   String get fiveIntroLine =>
-      'Сегодня у всех одни и те же пять. Отвечайте, фиксируйте и смотрите, где вы среди других.';
+      'Сегодня у всех одни и те же пять. Отвечай, фиксируй и смотри, где ты среди других.';
 
   @override
   String get fiveIntroMinutes => 'Около 2 мин';
@@ -9222,7 +9220,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get xwRules =>
-      'Маленький кроссворд, который каждое утро составляется из новостей дня: каждый ответ — слово из одной из историй, каждая подсказка — фраза из самой истории. Он показывает, сколько из прочитанного остаётся с вами.';
+      'Маленький кроссворд, который каждое утро составляется из новостей дня: каждый ответ — слово из одной из историй, каждая подсказка — фраза из самой истории. Он показывает, сколько из прочитанного остаётся с тобой.';
 
   @override
   String get xwHow =>
@@ -9360,7 +9358,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get xwClean => 'Каждая клетка — ваша.';
+  String get xwClean => 'Каждая клетка — твоя.';
 
   @override
   String get xwFromNews => 'Каждое слово было в сегодняшних новостях.';
@@ -9407,9 +9405,9 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Ваша неделя за $n минут',
-      few: 'Ваша неделя за $n минуты',
-      one: 'Ваша неделя за минуту',
+      other: 'Твоя неделя за $n минут',
+      few: 'Твоя неделя за $n минуты',
+      one: 'Твоя неделя за минуту',
     );
     return '$_temp0';
   }
@@ -9449,18 +9447,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newsWeekListen => 'Слушать обзор';
 
   @override
-  String get newsWeekIntro => 'Ваша неделя в новостях.';
+  String get newsWeekIntro => 'Твоя неделя в новостях.';
 
   @override
   String get newsWeekOutro =>
-      'Это была ваша неделя. Все новости ждут в приложении, когда захочется подробностей.';
+      'Это была твоя неделя. Все новости ждут в приложении, когда захочется подробностей.';
 
   @override
-  String get newsWeekEmptyTitle => 'Ваша неделя ещё пишется';
+  String get newsWeekEmptyTitle => 'Твоя неделя ещё пишется';
 
   @override
   String get newsWeekEmptyBody =>
-      'Каждый утренний выпуск дополняет её. Загляните через день-два, чтобы увидеть всю неделю за несколько минут.';
+      'Каждый утренний выпуск дополняет её. Загляни через день-два, чтобы увидеть всю неделю за несколько минут.';
 
   @override
   String get newsWeekTop => 'Главные новости';
@@ -9474,7 +9472,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get storyCardPlay => 'Нажмите, чтобы смотреть';
+  String get storyCardPlay => 'Нажми, чтобы смотреть';
 
   @override
   String get todayCoverFull => 'Во весь экран';
@@ -9507,7 +9505,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get playerContinueListening => 'ПРОДОЛЖИТЬ СЛУШАТЬ';
 
   @override
-  String get playerPlayingFromQueue => 'ИЗ ВАШЕЙ ОЧЕРЕДИ';
+  String get playerPlayingFromQueue => 'ИЗ ТВОЕЙ ОЧЕРЕДИ';
 
   @override
   String get playerPlayingFromCourse => 'ИЗ КУРСА';
@@ -9568,7 +9566,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paywallTrustLine(String date) {
-    return 'Отмените до $date и ничего не платите';
+    return 'Отмени до $date и ничего не плати';
   }
 
   @override
@@ -9576,7 +9574,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Мы напомним за 2 дня до конца пробного периода';
 
   @override
-  String get paywallGetTitle => 'Что вы получаете';
+  String get paywallGetTitle => 'Что ты получаешь';
 
   @override
   String get paywallFaqTitle => 'Вопросы';
@@ -9607,21 +9605,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'В любой момент в подписках вашего магазина: на iPhone в Настройках, под вашим именем, затем Подписки; на Android в Play Маркете, в разделе Платежи и подписки. Или через «Управлять подпиской» в Профиле.';
+      'В любой момент в подписках твоего магазина: на iPhone в Настройках, под твоим именем, затем Подписки; на Android в Play Маркете, в разделе Платежи и подписки. Или через «Управлять подпиской» в Профиле.';
 
   @override
   String get paywallFaqBeginnerQ => 'Подходит ли новичкам?';
 
   @override
   String get paywallFaqBeginnerA =>
-      'Да. Карточки начинаются с вашего уровня и подстраиваются под ответы, а каждая карточка объясняет себя сама. Никакой подготовки не нужно.';
+      'Да. Карточки начинаются с твоего уровня и подстраиваются под ответы, а каждая карточка объясняет себя сама. Никакой подготовки не нужно.';
 
   @override
   String get paywallFaqMissQ => 'А если я пропущу день?';
 
   @override
   String get paywallFaqMissA =>
-      'Ничего не пропадёт. Прочитанные дни остаются, чтобы открыть их снова, а завтрашние карточки ждут вас. Наверстывать ничего не нужно.';
+      'Ничего не пропадёт. Прочитанные дни остаются, чтобы открыть их снова, а завтрашние карточки ждут тебя. Наверстывать ничего не нужно.';
 
   @override
   String get paywallReviewsTitle => 'Что говорят читатели';
@@ -9775,7 +9773,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String sjKicker(String subject) {
-    return 'Ваш путь: $subject';
+    return 'Твой путь: $subject';
   }
 
   @override
@@ -9808,7 +9806,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String sjWeeksEmpty(String subject) {
-    return 'Прочитайте несколько карточек по теме $subject, и здесь появятся ваши недели.';
+    return 'Прочитай несколько карточек по теме $subject, и здесь появятся твои недели.';
   }
 
   @override
@@ -9845,11 +9843,11 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get sjReviewLine => 'Ответьте снова, пока они не забылись.';
+  String get sjReviewLine => 'Ответь снова, пока они не забылись.';
 
   @override
   String sjLockedTitle(String subject) {
-    return 'Весь ваш путь: $subject';
+    return 'Весь твой путь: $subject';
   }
 
   @override
@@ -9862,7 +9860,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String sjEntryStart(String subject) {
-    return 'Начните путь: $subject';
+    return 'Начни путь: $subject';
   }
 
   @override
@@ -9949,7 +9947,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get coursesEmptyLine =>
-      'Мы пишем длинные курсы, которые можно читать и слушать. Курсы и книги уже ждут вас.';
+      'Мы пишем длинные курсы, которые можно читать и слушать. Курсы и книги уже ждут тебя.';
 
   @override
   String get lessonSources => 'Источники';
@@ -10056,7 +10054,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessonLockedA11y => 'закрыт';
 
   @override
-  String get lessonLockedFirst => 'Сначала пройдите предыдущий урок.';
+  String get lessonLockedFirst => 'Сначала пройди предыдущий урок.';
 
   @override
   String lessonOfTotal(int n, int total) {
@@ -10094,7 +10092,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get libraryForYou => 'Для тебя';
 
   @override
-  String get threePicked => 'Подобраны для вас на сегодня. Около минуты.';
+  String get threePicked => 'Подобраны для тебя на сегодня. Около минуты.';
 
   @override
   String get slotTitle => 'Выбор дня';
@@ -10103,7 +10101,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get slotSame => 'Сегодня одно и то же для всех.';
 
   @override
-  String get slotPicked => 'Подобраны для вас на сегодня.';
+  String get slotPicked => 'Подобраны для тебя на сегодня.';
 
   @override
   String get slotOpen => 'Открыть';
@@ -10201,7 +10199,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get crowdYou => 'Вы';
+  String get crowdYou => 'Ты';
 
   @override
   String get crowdRightAnswer => 'Верный ответ';
@@ -10221,7 +10219,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String crowdSameSide(int pct) {
-    return '$pct% на вашей стороне';
+    return '$pct% на твоей стороне';
   }
 
   @override
@@ -10232,67 +10230,83 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return 'Уровень $n';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n очка',
+      many: '$n очков',
+      few: '$n очка',
+      one: '$n очко',
+    );
+    return '$_temp0 до уровня $next';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return 'Читать: $subject';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => 'Готово';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject, уровень $n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return 'Твой ранг: $tier.';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => 'Продолжить';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => 'Искатель';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => 'Энтузиаст';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => 'Знаток';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => 'Учёный';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => 'Мастер';
 
   @override
   String cardLevelChip(int n) {
-    return 'LV. $n';
+    return 'УР. $n';
   }
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n карточки',
+      many: '$n карточек',
+      few: '$n карточки',
+      one: '$n карточка',
+    );
+    return '$day · $_temp0';
   }
 
   @override
   String dayEndAll(String w, int n) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'three': 'Вы прочитали все три.',
-      'four': 'Вы прочитали все четыре.',
-      'five': 'Вы прочитали все пять.',
-      'six': 'Вы прочитали все шесть.',
+      'three': 'Ты прочитал все три.',
+      'four': 'Ты прочитал все четыре.',
+      'five': 'Ты прочитал все пять.',
+      'six': 'Ты прочитал все шесть.',
       'other': 'Прочитаны все карточки: $n.',
     });
     return '$_temp0';
@@ -10305,7 +10319,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String dayEndRowLevel(int n) {
-    return 'lv. $n';
+    return 'ур. $n';
   }
 
   @override
@@ -10323,70 +10337,70 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String dayEndNextTier(String tier) {
-    return 'и ваш новый ранг: $tier.';
+    return 'и твой новый ранг: $tier.';
   }
 
   @override
   String dayEndNextLevel(int n) {
-    return 'и вы на уровне $n.';
+    return 'и ты на уровне $n.';
   }
 
   @override
   String get dayEndGo => 'До завтра';
 
   @override
-  String get improvingKickerFirst => 'Ваша первая неделя';
+  String get improvingKickerFirst => 'Твоя первая неделя';
 
   @override
   String get improvingKicker => 'Последние дни';
 
   @override
   String improvingTitle(String subject) {
-    return 'Вы отвечаете лучше: $subject.';
+    return 'Ты отвечаешь лучше: $subject.';
   }
 
   @override
-  String get improvingTitleAll => 'Вы отвечаете лучше.';
+  String get improvingTitleAll => 'Ты отвечаешь лучше.';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => 'из 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '+$n с $day';
   }
 
   @override
   String get improvingCaption => 'верных ответов за последние дни';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => 'Сегодня';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => 'И здесь тоже';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n из 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => 'Продолжить';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => 'Эта неделя';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': 'Пока ни одного дня.',
+      'one': 'Один день из семи.',
+      'two': 'Два дня из семи.',
+      'three': 'Три дня из семи.',
+      'four': 'Четыре дня из семи.',
+      'five': 'Пять дней из семи.',
+      'six': 'Шесть дней из семи.',
+      'other': 'Семь дней из семи.',
     });
     return '$_temp0';
   }
@@ -10412,7 +10426,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Эта неделя уже не будет полной. В понедельник начнём заново.';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => 'сегодня';
 
   @override
   String weekGoalRun(int n) {
@@ -10436,19 +10450,21 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n заморозки. ',
+      many: '$n заморозок. ',
+      few: '$n заморозки. ',
+      one: '$n заморозка. ',
+      zero: 'Заморозок пока нет. ',
     );
     return '$_temp0';
   }
 
   @override
   String get weekGoalJollyHow =>
-      'Каждый покрывает пропущенный день. За каждую полную неделю вы получаете ещё один.';
+      'Каждая покрывает пропущенный день. За каждую полную неделю ты получаешь ещё одну.';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => 'Продолжить';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -10470,14 +10486,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get journeyChapterWeekGoal => 'Цель недели';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => 'Уровни';
 
   @override
   String get lessHintTitle => 'Не интересно?';
 
   @override
   String lessHintBody(String subject) {
-    return 'Смахните вниз. С завтрашнего дня меньше карточек про $subject.';
+    return 'Смахни вниз. С завтрашнего дня меньше карточек про $subject.';
   }
 
   @override
@@ -10515,10 +10531,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Вы дочитали $n карточки про $genre.',
-      many: 'Вы дочитали $n карточек про $genre.',
-      few: 'Вы дочитали $n карточки про $genre.',
-      one: 'Вы дочитали $n карточку про $genre.',
+      other: 'Ты дочитал $n карточки про $genre.',
+      many: 'Ты дочитал $n карточек про $genre.',
+      few: 'Ты дочитал $n карточки про $genre.',
+      one: 'Ты дочитал $n карточку про $genre.',
     );
     return '$_temp0';
   }
@@ -10603,32 +10619,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get areaStepDone => 'Готово';
 
   @override
-  String get firstPairsTitle => 'Какую откроете?';
+  String get firstPairsTitle => 'Какую откроешь?';
 
   @override
   String get firstPairsBody =>
-      'Коснитесь той, что притягивает. Четыре быстрых выбора.';
+      'Коснись той, что притягивает. Четыре быстрых выбора.';
 
   @override
   String get firstPairsNeither => 'Ни одна';
 
   @override
-  String get firstMirrorTitle => 'Вот что мы о вас поняли';
+  String get firstMirrorTitle => 'Вот что мы о тебе поняли';
 
   @override
   String firstMirrorLoves(String subjects) {
-    return 'Вас притягивает: $subjects.';
+    return 'Тебя притягивает: $subjects.';
   }
 
   @override
-  String get firstMirrorOpen => 'Вам интересно всё, поэтому начнём широко.';
+  String get firstMirrorOpen => 'Тебе интересно всё, поэтому начнём широко.';
 
   @override
   String get firstMirrorToday =>
-      'Ваши пять на сегодня собраны из этого. С каждым днём чтения они становятся ближе к вам.';
+      'Твои пять на сегодня собраны из этого. С каждым днём чтения они становятся ближе к тебе.';
 
   @override
-  String get firstMirrorWhen => 'Когда вам удобно завтра?';
+  String get firstMirrorWhen => 'Когда тебе удобно завтра?';
 
   @override
   String get firstMirrorFix => 'Это не я. Исправить';
@@ -10722,7 +10738,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hardTitle => 'Большинство ошибается';
 
   @override
-  String get hardLine => 'А вы?';
+  String get hardLine => 'А ты?';
 
   @override
   String get hardRight => 'ответили верно';
@@ -10828,4 +10844,211 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyShort => 'Конфиденциальность';
+
+  @override
+  String get playerOptions => 'Ещё';
+
+  @override
+  String get playerAtEnd => 'В конце';
+
+  @override
+  String get playerAtTheEnd => 'В конце';
+
+  @override
+  String get playerQueue => 'Очередь';
+
+  @override
+  String get playerUpNext => 'Дальше';
+
+  @override
+  String get playerNothingNext => 'Дальше ничего нет';
+
+  @override
+  String playerItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n записи',
+      many: '$n записей',
+      few: '$n записи',
+      one: '$n запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerAutoplay => 'Подряд';
+
+  @override
+  String get playerPlayNow => 'Включить сейчас';
+
+  @override
+  String get playerPlayNext => 'Включить следующим';
+
+  @override
+  String get playerRemove => 'Убрать из очереди';
+
+  @override
+  String get playerRestart => 'Включить сначала';
+
+  @override
+  String get playerQueueEmpty => 'Добавь уроки через «Включить следующим».';
+
+  @override
+  String get playerCourseEnds => 'Курс заканчивается здесь.';
+
+  @override
+  String get playerStarted => 'начато';
+
+  @override
+  String get playerSleepTimer => 'Таймер сна';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Стоп через $time';
+  }
+
+  @override
+  String get playerSleepLine => 'Голос стихает. Продолжишь с того же места.';
+
+  @override
+  String get playerSleepOff => 'Выключен';
+
+  @override
+  String get playerSleepTurnOff => 'Выключить';
+
+  @override
+  String get playerMinUnit => 'мин';
+
+  @override
+  String get playerHourUnit => 'час';
+
+  @override
+  String playerMinutesSaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n минуты',
+      many: '$n минут',
+      few: '$n минуты',
+      one: '$n минута',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerHourSaid => '1 час';
+
+  @override
+  String get playerEndLesson => 'Конец этого урока';
+
+  @override
+  String get playerEndPart => 'Конец этой части';
+
+  @override
+  String get playerEndPartShort => 'В конце';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Урок $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'НАЧАТ';
+
+  @override
+  String get cardHint => 'ПОДСКАЗКА';
+
+  @override
+  String get recordShareTitle => 'Поделись историей';
+
+  @override
+  String get recordSharePrivate => 'Твои ответы видишь только ты';
+
+  @override
+  String get recordCardHead => 'МОЯ ИСТОРИЯ';
+
+  @override
+  String recordSaid(String pct) {
+    return 'Моя уверенность $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'Верных ответов $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Точность до $n пункта',
+      many: 'Точность до $n пунктов',
+      few: 'Точность до $n пунктов',
+      one: 'Точность до $n пункта',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Переоценка на $n пункта',
+      many: 'Переоценка на $n пунктов',
+      few: 'Переоценка на $n пункта',
+      one: 'Переоценка на $n пункт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordUnder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Недооценка на $n пункта',
+      many: 'Недооценка на $n пунктов',
+      few: 'Недооценка на $n пункта',
+      one: 'Недооценка на $n пункт',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ответа',
+      many: '$n ответов',
+      few: '$n ответа',
+      one: '$n ответ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Пока ускользает: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'Моё суждение в цифрах ($calls):\n\nМоя уверенность: $said%.\nВерных ответов: $right%.\n$verdict.\n\nА твоё насколько точное?';
+  }
+
+  @override
+  String get notifyDailyName => 'Карточки дня';
+
+  @override
+  String get notifyDailyLine => 'Напоминание, что твоя пятёрка готова.';
+
+  @override
+  String get notifyVoiceName => 'Уроки вслух';
+
+  @override
+  String get notifyVoiceLine => 'Что звучит, и кнопки управления.';
 }

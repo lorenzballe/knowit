@@ -2064,7 +2064,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get skillsDone => 'Fatto';
 
   @override
-  String get skillsFocus => 'IN FOCUS';
+  String get skillsFocus => 'SCELTA';
 
   @override
   String get skillMarkKicker => 'QUESTA CARTA ALLENA';
@@ -6605,7 +6605,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get storyLabTitle => 'Il tuo percorso, come una storia';
+  String get storyLabTitle => 'Il tuo viaggio, come una storia';
 
   @override
   String get storyLabNote => 'Versione nuova · in prova, solo TestFlight';
@@ -6673,8 +6673,8 @@ class AppLocalizationsIt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n carte lette. Il percorso comincia qui.',
-      one: 'Una carta letta. Il percorso comincia qui.',
+      other: '$n carte lette. Il viaggio comincia qui.',
+      one: 'Una carta letta. Il viaggio comincia qui.',
       zero: 'La tua prima carta ti aspetta.',
     );
     return '$_temp0';
@@ -8432,7 +8432,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Nel Profilo puoi cambiare gli argomenti, scegliere le abilità da allenare e spostare il promemoria.';
+      'Nel Profilo puoi cambiare le materie, scegliere le abilità da allenare e spostare il promemoria.';
 
   @override
   String get profileTipOpen => 'Apri il profilo';
@@ -8893,7 +8893,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get todayCoverStart => 'Inizia';
 
   @override
-  String get todayCoverPlay => 'Play';
+  String get todayCoverPlay => 'Guarda';
 
   @override
   String get todayCoverHint => 'Si apre a tutto schermo';
@@ -9159,7 +9159,7 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: '$n libri nella tua lista',
       one: '1 libro nella tua lista',
-      zero: 'I tuoi libri e le tue card',
+      zero: 'I tuoi libri e le tue carte',
     );
     return '$_temp0';
   }
@@ -9178,7 +9178,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sjKicker(String subject) {
-    return 'Il tuo percorso in $subject';
+    return 'Il tuo viaggio in $subject';
   }
 
   @override
@@ -9248,7 +9248,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sjLockedTitle(String subject) {
-    return 'Vedi tutto il tuo percorso in $subject';
+    return 'Vedi tutto il tuo viaggio in $subject';
   }
 
   @override
@@ -9261,7 +9261,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String sjEntryStart(String subject) {
-    return 'Inizia il tuo percorso in $subject';
+    return 'Inizia il tuo viaggio in $subject';
   }
 
   @override
@@ -10208,4 +10208,199 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get privacyShort => 'Privacy';
+
+  @override
+  String get playerOptions => 'Altre opzioni';
+
+  @override
+  String get playerAtEnd => 'Alla fine';
+
+  @override
+  String get playerAtTheEnd => 'Alla fine';
+
+  @override
+  String get playerQueue => 'Coda';
+
+  @override
+  String get playerUpNext => 'Dopo questa';
+
+  @override
+  String get playerNothingNext => 'Dopo non c’è altro';
+
+  @override
+  String playerItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ascolti',
+      one: '1 ascolto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerAutoplay => 'In automatico';
+
+  @override
+  String get playerPlayNow => 'Ascolta ora';
+
+  @override
+  String get playerPlayNext => 'Ascolta dopo questa';
+
+  @override
+  String get playerRemove => 'Togli dalla coda';
+
+  @override
+  String get playerRestart => 'Ascolta dall’inizio';
+
+  @override
+  String get playerQueueEmpty => 'Aggiungi lezioni con “Ascolta dopo questa”.';
+
+  @override
+  String get playerCourseEnds => 'Il corso finisce qui.';
+
+  @override
+  String get playerStarted => 'iniziata';
+
+  @override
+  String get playerSleepTimer => 'Timer';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Si ferma tra $time';
+  }
+
+  @override
+  String get playerSleepLine => 'La voce sfuma, poi riprendi da lì.';
+
+  @override
+  String get playerSleepOff => 'Spento';
+
+  @override
+  String get playerSleepTurnOff => 'Spegni';
+
+  @override
+  String get playerMinUnit => 'min';
+
+  @override
+  String get playerHourUnit => 'ora';
+
+  @override
+  String playerMinutesSaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minuti',
+      one: '1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerHourSaid => '1 ora';
+
+  @override
+  String get playerEndLesson => 'Fine di questa lezione';
+
+  @override
+  String get playerEndPart => 'Fine di questa parte';
+
+  @override
+  String get playerEndPartShort => 'A fine parte';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Lezione $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'IN CORSO';
+
+  @override
+  String get cardHint => 'INDIZIO';
+
+  @override
+  String get recordShareTitle => 'Condividi il tuo record';
+
+  @override
+  String get recordSharePrivate => 'Le tue risposte le vedi solo tu';
+
+  @override
+  String get recordCardHead => 'IL MIO RECORD';
+
+  @override
+  String recordSaid(String pct) {
+    return 'Ero sicuro al $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'Avevo ragione nel $pct dei casi.';
+  }
+
+  @override
+  String recordEven(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Calibrato, a $n punti',
+      one: 'Calibrato, a 1 punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Troppo sicuro di $n punti',
+      one: 'Troppo sicuro di 1 punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordUnder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Troppo poco sicuro di $n punti',
+      one: 'Troppo poco sicuro di 1 punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n risposte',
+      one: '1 risposta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Mi sfugge ancora: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'Il mio giudizio, misurato su $calls:\n\nEro sicuro al $said%.\nAvevo ragione nel $right% dei casi.\n$verdict.\n\nE il tuo, quanto ci andrebbe vicino?';
+  }
+
+  @override
+  String get notifyDailyName => 'Le carte del giorno';
+
+  @override
+  String get notifyDailyLine => 'L’avviso che le tue cinque sono pronte.';
+
+  @override
+  String get notifyVoiceName => 'Lezioni ad alta voce';
+
+  @override
+  String get notifyVoiceLine => 'Quello che ascolti, con i comandi.';
 }

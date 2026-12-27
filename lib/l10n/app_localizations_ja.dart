@@ -1513,11 +1513,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String whyYourSubject(String subject) {
-    return 'あなたの科目、$subjectから';
+    return 'あなたの分野、$subjectから';
   }
 
   @override
-  String get whyRandom => 'あなたの科目からランダムに';
+  String get whyRandom => 'あなたの分野からランダムに';
 
   @override
   String get whyTitle => 'このカードの理由';
@@ -1586,7 +1586,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get whyLikedRow => '気に入った似たカード';
 
   @override
-  String get whyRandomLine => '無料プランでは、毎日の一部を選んだ科目からランダムに配ります。';
+  String get whyRandomLine => '無料プランでは、毎日の一部を選んだ分野からランダムに配ります。';
 
   @override
   String get whyPlusLine =>
@@ -1735,7 +1735,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pathAgain => 'もう一度読む';
 
   @override
-  String get subjectKicker => '科目';
+  String get subjectKicker => '分野';
 
   @override
   String subjectReadOf(int n, int total) {
@@ -1772,7 +1772,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get journeySubjectsTap => '科目をタップすると、その科目のページが開きます。';
+  String get journeySubjectsTap => '分野をタップすると、その分野のページが開きます。';
 
   @override
   String moveName(String move) {
@@ -2823,7 +2823,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get partsOfferLine => '数日読んで、カードのことがわかってきたはず。分野ごとに、読みたい部分だけを残せます。';
 
   @override
-  String get partsOfferRow => '各テーマの好きな分野を選ぶ';
+  String get partsOfferRow => '各分野の好きな部分を選ぶ';
 
   @override
   String get partsOfferChoose => '部分を選ぶ';
@@ -6288,7 +6288,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get storyLabTitle => 'あなたの歩み、ひとつの物語として';
+  String get storyLabTitle => 'あなたの旅、ひとつの物語として';
 
   @override
   String get storyLabNote => '新バージョン · 試験中、TestFlight のみ';
@@ -8004,8 +8004,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileTipTitle => '自分好みに';
 
   @override
-  String get profileTipLine =>
-      'プロフィールでは、テーマの変更、身につけたいスキルの選択、リマインダーの時間の変更ができます。';
+  String get profileTipLine => 'プロフィールでは、分野の変更、身につけたいスキルの選択、リマインダーの時間の変更ができます。';
 
   @override
   String get profileTipOpen => 'プロフィールを開く';
@@ -8023,7 +8022,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileTipShort => 'これらはいつでもプロフィールで変えられます。';
 
   @override
-  String get profileTipSubjects => 'テーマ';
+  String get profileTipSubjects => '分野';
 
   @override
   String get profileTipSkills => 'スキル';
@@ -8035,7 +8034,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileGuideTitle => 'ここでAstuteを自分好みに';
 
   @override
-  String get profileGuideLine => 'テーマ、スキル、リマインダーはこのすぐ下です。';
+  String get profileGuideLine => '分野、スキル、リマインダーはこのすぐ下です。';
 
   @override
   String get profileGuideClose => '閉じる';
@@ -8687,7 +8686,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sjKicker(String subject) {
-    return 'あなたの$subjectの歩み';
+    return 'あなたの$subjectの旅';
   }
 
   @override
@@ -8755,7 +8754,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sjLockedTitle(String subject) {
-    return '$subjectの歩みをすべて見る';
+    return '$subjectの旅をすべて見る';
   }
 
   @override
@@ -8768,7 +8767,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sjEntryStart(String subject) {
-    return '$subjectの歩みを始めよう';
+    return '$subjectの旅を始めよう';
   }
 
   @override
@@ -9115,49 +9114,49 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return 'レベル$n';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    return 'レベル$nextまであと$nポイント';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return '$subjectを読む';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => '完了';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject・レベル$n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return '「$tier」になりました。';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => '続ける';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => '好奇心旺盛';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => '探究者';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => 'エキスパート';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => '学者';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => 'マスター';
 
   @override
   String cardLevelChip(int n) {
@@ -9166,7 +9165,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    return '$day・$n枚';
   }
 
   @override
@@ -9229,44 +9228,44 @@ class AppLocalizationsJa extends AppLocalizations {
   String get improvingTitleAll => '正解が増えています。';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => '/ 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '$day曜から +$n';
   }
 
   @override
   String get improvingCaption => 'ここ数日の正解率';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => '今日';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => 'こちらも';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n / 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => '続ける';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => '今週';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': 'まだ1日もありません。',
+      'one': '7日のうち1日。',
+      'two': '7日のうち2日。',
+      'three': '7日のうち3日。',
+      'four': '7日のうち4日。',
+      'five': '7日のうち5日。',
+      'six': '7日のうち6日。',
+      'other': '7日すべて達成。',
     });
     return '$_temp0';
   }
@@ -9288,7 +9287,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weekGoalMissed => '今週はもう達成できません。月曜からまた始めましょう。';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => '今日';
 
   @override
   String weekGoalRun(int n) {
@@ -9309,9 +9308,9 @@ class AppLocalizationsJa extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: 'フリーズ$n個。',
+      one: 'フリーズ1個。',
+      zero: 'フリーズはまだありません。',
     );
     return '$_temp0';
   }
@@ -9320,7 +9319,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get weekGoalJollyHow => '1つにつき、休んだ1日を補えます。達成した週ごとに1つもらえます。';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => '続ける';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -9340,7 +9339,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get journeyChapterWeekGoal => '今週の目標';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => 'レベル';
 
   @override
   String get lessHintTitle => '興味がない？';
@@ -9687,4 +9686,163 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyShort => 'プライバシー';
+
+  @override
+  String get playerOptions => 'その他';
+
+  @override
+  String get playerAtEnd => '最後まで';
+
+  @override
+  String get playerAtTheEnd => '最後に停止';
+
+  @override
+  String get playerQueue => 'リスト';
+
+  @override
+  String get playerUpNext => '次に再生';
+
+  @override
+  String get playerNothingNext => 'この後はありません';
+
+  @override
+  String playerItems(int n) {
+    return '$n件';
+  }
+
+  @override
+  String get playerAutoplay => '自動再生';
+
+  @override
+  String get playerPlayNow => '今すぐ再生';
+
+  @override
+  String get playerPlayNext => '次に再生';
+
+  @override
+  String get playerRemove => 'リストから外す';
+
+  @override
+  String get playerRestart => '最初から再生';
+
+  @override
+  String get playerQueueEmpty => '「次に再生」でレッスンを追加できます。';
+
+  @override
+  String get playerCourseEnds => 'コースはここまでです。';
+
+  @override
+  String get playerStarted => '途中まで';
+
+  @override
+  String get playerSleepTimer => 'スリープタイマー';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'あと$timeで停止';
+  }
+
+  @override
+  String get playerSleepLine => '音声が小さくなって止まり、続きから聴けます。';
+
+  @override
+  String get playerSleepOff => 'オフ';
+
+  @override
+  String get playerSleepTurnOff => 'オフにする';
+
+  @override
+  String get playerMinUnit => '分';
+
+  @override
+  String get playerHourUnit => '時間';
+
+  @override
+  String playerMinutesSaid(int n) {
+    return '$n分';
+  }
+
+  @override
+  String get playerHourSaid => '1時間';
+
+  @override
+  String get playerEndLesson => 'このレッスンの最後';
+
+  @override
+  String get playerEndPart => 'このパートの最後';
+
+  @override
+  String get playerEndPartShort => '最後まで';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'レッスン$n・$course';
+  }
+
+  @override
+  String get courseInProgress => '受講中';
+
+  @override
+  String get cardHint => 'ヒント';
+
+  @override
+  String get recordShareTitle => '記録を共有';
+
+  @override
+  String get recordSharePrivate => '回答が見えるのはあなただけです';
+
+  @override
+  String get recordCardHead => 'わたしの記録';
+
+  @override
+  String recordSaid(String pct) {
+    return '自信の度合い $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return '実際の正解率 $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    return '誤差$nポイント以内';
+  }
+
+  @override
+  String recordOver(int n) {
+    return '$nポイント自信過剰';
+  }
+
+  @override
+  String recordUnder(int n) {
+    return '$nポイント自信不足';
+  }
+
+  @override
+  String recordCalls(int n) {
+    return '回答$n件';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'まだ苦手：$what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'わたしの判断力、$callsで測定：\n\n自信の度合い $said%。\n実際の正解率 $right%。\n$verdict。\n\nあなたならどこまで近づける？';
+  }
+
+  @override
+  String get notifyDailyName => '今日のカード';
+
+  @override
+  String get notifyDailyLine => '今日の5枚がそろったお知らせ。';
+
+  @override
+  String get notifyVoiceName => '音声レッスン';
+
+  @override
+  String get notifyVoiceLine => '再生中の内容と操作ボタン。';
 }

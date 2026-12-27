@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../l10n/l10n.dart';
 import 'cover.dart';
 import 'courses.dart';
 import 'voice.dart';
@@ -42,18 +43,19 @@ abstract final class VoiceBackground {
 
   static Future<void> _start(VoicePlayer player) async {
     try {
+      final AppLocalizations l = phoneWords();
       _handler = await AudioService.init<_VoiceHandler>(
         builder: () => _VoiceHandler(player),
-        config: const AudioServiceConfig(
+        config: AudioServiceConfig(
           androidNotificationChannelId: 'com.astuto.app.voice',
-          androidNotificationChannelName: 'Lessons read aloud',
-          androidNotificationChannelDescription:
-              'What is playing, with its controls.',
+          // What Android's settings call these controls.
+          androidNotificationChannelName: l.notifyVoiceName,
+          androidNotificationChannelDescription: l.notifyVoiceLine,
           androidNotificationOngoing: true,
           androidStopForegroundOnPause: true,
           fastForwardInterval: VoicePlayer.skipBy,
           rewindInterval: VoicePlayer.skipBy,
-          notificationColor: Color(0xFF141416),
+          notificationColor: const Color(0xFF141416),
         ),
       );
       update(player);

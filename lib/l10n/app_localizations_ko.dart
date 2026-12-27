@@ -1518,11 +1518,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String whyYourSubject(String subject) {
-    return '당신의 과목, $subject에서';
+    return '당신의 주제, $subject에서';
   }
 
   @override
-  String get whyRandom => '당신의 과목에서 무작위로';
+  String get whyRandom => '당신의 주제에서 무작위로';
 
   @override
   String get whyTitle => '이 카드인 이유';
@@ -1591,7 +1591,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get whyLikedRow => '좋아한 비슷한 카드';
 
   @override
-  String get whyRandomLine => '무료 플랜에서는 매일의 일부가 고른 과목에서 무작위로 나와요.';
+  String get whyRandomLine => '무료 플랜에서는 매일의 일부가 고른 주제에서 무작위로 나와요.';
 
   @override
   String get whyPlusLine =>
@@ -1740,7 +1740,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pathAgain => '다시 읽기';
 
   @override
-  String get subjectKicker => '과목';
+  String get subjectKicker => '주제';
 
   @override
   String subjectReadOf(int n, int total) {
@@ -1777,7 +1777,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get journeySubjectsTap => '과목을 누르면 그 과목의 페이지가 열려요.';
+  String get journeySubjectsTap => '주제를 누르면 그 주제의 페이지가 열려요.';
 
   @override
   String moveName(String move) {
@@ -1993,7 +1993,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get skillMarkBody => '집중하기로 한 능력 중 하나예요. 이런 카드에 답할 때마다 그 점수가 움직여요.';
+  String get skillMarkBody => '집중하기로 한 스킬 중 하나예요. 이런 카드에 답할 때마다 그 점수가 움직여요.';
 
   @override
   String get skillMarkOpen => '이 스킬 보기';
@@ -2012,7 +2012,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '더 잘하고 싶은 것을 골라요. 그걸 훈련하는 카드에 답할 때마다 점수가 움직이고, 카드에는 그 표시가 붙어요.';
 
   @override
-  String get trainingPick => '능력 고르기';
+  String get trainingPick => '스킬 고르기';
 
   @override
   String trainingMore(int n) {
@@ -2108,7 +2108,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get readNoAim => '위에서 어디에서 더 날카로워지고 싶은지 고르세요. 답을 보면 이미 날카로운 곳이 드러나요.';
 
   @override
-  String get readLine => '이 목표에 필요한 기술을 당신의 답에서 읽었어요. 날카로운 곳과 사각지대.';
+  String get readLine => '이 목표에 필요한 스킬을 당신의 답에서 읽었어요. 날카로운 곳과 사각지대.';
 
   @override
   String get readOthers => '프로필의 나머지';
@@ -2117,7 +2117,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get focusTitle => '이번 주 집중';
 
   @override
-  String get focusFromGoal => '목표에 맞춰 골랐어요. 매주 다른 기술이에요.';
+  String get focusFromGoal => '목표에 맞춰 골랐어요. 매주 다른 스킬이에요.';
 
   @override
   String get focusFromMisses => '당신의 답을 보고 골랐어요. 가장 자주 틀리는 곳이에요.';
@@ -2143,7 +2143,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get focusMarkBody =>
-      '이번 주에는 이 기술을 훈련해요. 이것을 훈련하는 카드에는 이 표시가 붙어요. 일요일에 결과를 볼 수 있어요.';
+      '이번 주에는 이 스킬을 훈련해요. 이 스킬을 훈련하는 카드에는 이 표시가 붙어요. 일요일에 결과를 볼 수 있어요.';
 
   @override
   String focusShelf(String skill) {
@@ -2768,7 +2768,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get bySubject => '분야별';
+  String get bySubject => '주제별';
 
   @override
   String get pts => '점';
@@ -3574,7 +3574,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get journeyMovesEmpty => '카드 두 장에서 수를 알아채면 나타나요.';
 
   @override
-  String get journeyMissedEmpty => '두 번째 분야에서 6번 답하면 측정돼요.';
+  String get journeyMissedEmpty => '두 번째 주제에서 6번 답하면 측정돼요.';
 
   @override
   String get journeyFillsAsYouRead => '읽을수록 채워져요.';
@@ -4560,12 +4560,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String purposeThinTitle(String subject) {
-    return '덜 읽은 분야: $subject';
+    return '덜 읽은 주제: $subject';
   }
 
   @override
   String purposeThinLine(int percent, String subject) {
-    return '$subject 분야는 $percent%만 읽었어요. 가장 적어요';
+    return '$subject 주제는 $percent%만 읽었어요. 가장 적어요';
   }
 
   @override
@@ -6270,10 +6270,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get perkPathsLine => '첫 코스는 전부 무료. Astute+는 모든 코스.';
 
   @override
-  String get journeyStrongest => '강한 분야';
+  String get journeyStrongest => '강한 주제';
 
   @override
-  String get journeyMostMissed => '약한 분야';
+  String get journeyMostMissed => '약한 주제';
 
   @override
   String journeyRightShare(String pct) {
@@ -6424,7 +6424,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String storyOverconfident(String subject, int points) {
-    return '너무 확신하는 분야: $subject, $points점 차이';
+    return '너무 확신하는 주제: $subject, $points점 차이';
   }
 
   @override
@@ -7394,7 +7394,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String journeyClearShare(String pct, int n) {
-    return '이 분야 최근 $n번의 답 중 정답률 $pct.';
+    return '이 주제 최근 $n번의 답 중 정답률 $pct.';
   }
 
   @override
@@ -7422,10 +7422,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get journeyClearBlindNotYet =>
-      '두 분야에서 각각 6번 답하면, 가장 많이 틀리는 분야가 여기 나와요.';
+      '두 주제에서 각각 6번 답하면, 가장 많이 틀리는 주제가 여기 나와요.';
 
   @override
-  String get journeyClearStrongNotYet => '한 분야에서 6번 답하면, 가장 강한 분야가 여기 나와요.';
+  String get journeyClearStrongNotYet => '한 주제에서 6번 답하면, 가장 강한 주제가 여기 나와요.';
 
   @override
   String journeyClearSureNotYet(int n) {
@@ -7468,7 +7468,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get weekSheetOverLabel => '너무 확신하는 분야';
+  String get weekSheetOverLabel => '너무 확신하는 주제';
 
   @override
   String get weekSheetMemoryLabel => '아직 기억하는 것';
@@ -8043,7 +8043,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      '프로필에서 주제를 바꾸고, 키우고 싶은 능력을 고르고, 알림 시간을 옮길 수 있어요.';
+      '프로필에서 주제를 바꾸고, 키우고 싶은 스킬을 고르고, 알림 시간을 옮길 수 있어요.';
 
   @override
   String get profileTipOpen => '프로필 열기';
@@ -8073,7 +8073,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileGuideTitle => '여기서 Astute를 맞춤 설정하세요';
 
   @override
-  String get profileGuideLine => '주제, 기술, 알림이 바로 아래에 있어요.';
+  String get profileGuideLine => '주제, 스킬, 알림이 바로 아래에 있어요.';
 
   @override
   String get profileGuideClose => '닫기';
@@ -8161,7 +8161,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => '다섯 문제. 다섯 과목. 점수 하나.';
+  String get fiveIntroHead => '다섯 문제. 다섯 주제. 점수 하나.';
 
   @override
   String get fiveIntroLine => '오늘은 모두에게 같은 다섯 문제. 답하고 확정한 뒤 내 위치를 확인하세요.';
@@ -8826,7 +8826,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String coursesIndexLine(int subjects, int courses) {
-    return '분야 $subjects개 · 코스 $courses개';
+    return '주제 $subjects개 · 코스 $courses개';
   }
 
   @override
@@ -9159,49 +9159,49 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return '레벨 $n';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    return '레벨 $next까지 $n점';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return '$subject 읽기';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => '완료';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject, 레벨 $n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return '이제 $tier 등급이에요.';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => '계속';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => '호기심';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => '열정';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => '전문가';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => '학자';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => '마스터';
 
   @override
   String cardLevelChip(int n) {
@@ -9210,7 +9210,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    return '$day · $n장';
   }
 
   @override
@@ -9273,44 +9273,44 @@ class AppLocalizationsKo extends AppLocalizations {
   String get improvingTitleAll => '더 잘 맞히고 있어요.';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => '/ 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '$day요일부터 +$n';
   }
 
   @override
   String get improvingCaption => '최근 며칠간의 정답';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => '오늘';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => '여기도';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n / 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => '계속';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => '이번 주';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': '아직 하루도 없어요.',
+      'one': '7일 중 하루.',
+      'two': '7일 중 이틀.',
+      'three': '7일 중 사흘.',
+      'four': '7일 중 나흘.',
+      'five': '7일 중 닷새.',
+      'six': '7일 중 엿새.',
+      'other': '7일을 모두 채웠어요.',
     });
     return '$_temp0';
   }
@@ -9332,7 +9332,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weekGoalMissed => '이번 주는 채울 수 없어요. 월요일에 새로 시작해요.';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => '오늘';
 
   @override
   String weekGoalRun(int n) {
@@ -9353,9 +9353,9 @@ class AppLocalizationsKo extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '프리즈 $n개. ',
+      one: '프리즈 1개. ',
+      zero: '아직 프리즈가 없어요. ',
     );
     return '$_temp0';
   }
@@ -9364,7 +9364,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get weekGoalJollyHow => '하나마다 빠진 하루를 채워 줘요. 한 주를 채울 때마다 하나씩 받아요.';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => '계속';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -9384,7 +9384,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get journeyChapterWeekGoal => '이번 주 목표';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => '레벨';
 
   @override
   String get lessHintTitle => '관심 없나요?';
@@ -9731,4 +9731,163 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyShort => '개인정보';
+
+  @override
+  String get playerOptions => '더보기';
+
+  @override
+  String get playerAtEnd => '끝까지';
+
+  @override
+  String get playerAtTheEnd => '끝나면 멈춤';
+
+  @override
+  String get playerQueue => '목록';
+
+  @override
+  String get playerUpNext => '다음에 재생';
+
+  @override
+  String get playerNothingNext => '다음은 없어요';
+
+  @override
+  String playerItems(int n) {
+    return '$n개';
+  }
+
+  @override
+  String get playerAutoplay => '자동 재생';
+
+  @override
+  String get playerPlayNow => '지금 재생';
+
+  @override
+  String get playerPlayNext => '다음에 재생';
+
+  @override
+  String get playerRemove => '목록에서 빼기';
+
+  @override
+  String get playerRestart => '처음부터 재생';
+
+  @override
+  String get playerQueueEmpty => '‘다음에 재생’으로 레슨을 추가하세요.';
+
+  @override
+  String get playerCourseEnds => '코스는 여기서 끝나요.';
+
+  @override
+  String get playerStarted => '듣던 중';
+
+  @override
+  String get playerSleepTimer => '취침 타이머';
+
+  @override
+  String playerStopsIn(String time) {
+    return '$time 뒤 멈춤';
+  }
+
+  @override
+  String get playerSleepLine => '서서히 멈추고, 듣던 곳부터 이어 들어요.';
+
+  @override
+  String get playerSleepOff => '꺼짐';
+
+  @override
+  String get playerSleepTurnOff => '끄기';
+
+  @override
+  String get playerMinUnit => '분';
+
+  @override
+  String get playerHourUnit => '시간';
+
+  @override
+  String playerMinutesSaid(int n) {
+    return '$n분';
+  }
+
+  @override
+  String get playerHourSaid => '1시간';
+
+  @override
+  String get playerEndLesson => '이 레슨이 끝날 때';
+
+  @override
+  String get playerEndPart => '이 파트가 끝날 때';
+
+  @override
+  String get playerEndPartShort => '끝까지';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return '레슨 $n · $course';
+  }
+
+  @override
+  String get courseInProgress => '진행 중';
+
+  @override
+  String get cardHint => '힌트';
+
+  @override
+  String get recordShareTitle => '내 기록 공유';
+
+  @override
+  String get recordSharePrivate => '내 답은 나만 볼 수 있어요';
+
+  @override
+  String get recordCardHead => '나의 기록';
+
+  @override
+  String recordSaid(String pct) {
+    return '내가 확신한 정도 $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return '실제로 맞힌 비율 $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    return '오차 $n포인트 이내';
+  }
+
+  @override
+  String recordOver(int n) {
+    return '$n포인트 과신';
+  }
+
+  @override
+  String recordUnder(int n) {
+    return '$n포인트 과소평가';
+  }
+
+  @override
+  String recordCalls(int n) {
+    return '답 $n개';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return '아직 어려운 것: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return '나의 판단력, $calls로 측정:\n\n내가 확신한 정도 $said%.\n실제로 맞힌 비율 $right%.\n$verdict.\n\n당신은 얼마나 가까울까요?';
+  }
+
+  @override
+  String get notifyDailyName => '오늘의 카드';
+
+  @override
+  String get notifyDailyLine => '다섯 장이 준비됐다는 알림.';
+
+  @override
+  String get notifyVoiceName => '소리로 듣는 레슨';
+
+  @override
+  String get notifyVoiceLine => '재생 중인 내용과 조작 버튼.';
 }

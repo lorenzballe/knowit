@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/widgets.dart';
 
 import '../data/topics.dart' show topicKeyForName;
@@ -48,6 +50,18 @@ AppLocalizations withRemoteWords(AppLocalizations base) {
   }
   return _wrapped[language] ?? base;
 }
+
+/// The strings in the phone's own language, for what is said with no screen
+/// to say it on: a reminder, a widget, the names the phone's own settings
+/// give our notifications.
+AppLocalizations phoneWords() => withRemoteWords(
+  lookupAppLocalizations(
+    basicLocaleListResolution(
+      PlatformDispatcher.instance.locales,
+      AppLocalizations.supportedLocales,
+    ),
+  ),
+);
 
 /// A subject's name in the reader's language.
 ///

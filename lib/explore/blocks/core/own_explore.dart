@@ -280,7 +280,7 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'en': 'The big ideas of bestsellers, five cards a book, a few minutes in all.',
       'it': 'Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.',
       'de': 'Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.',
-      'es': 'Las grandes ideas de los bestsellers, cinco tarjetas por libro, unos minutos en total.',
+      'es': 'Las grandes ideas de los bestsellers, cinco cartas por libro, unos minutos en total.',
       'fr': 'Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.',
       'ja': 'ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。',
       'ko': '베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.',

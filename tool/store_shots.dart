@@ -479,6 +479,8 @@ const Map<String, Object> _quiet = {
   'knowit.reviewAsked': true,
   'knowit.goalAsked': true,
   'knowit.placeAsks': 9,
+  // How to say a card is not for them: told already.
+  'knowit.lessHintSeen': true,
 };
 
 /// A reader a week in, on the free plan, with [deck] dealt today and

@@ -26,6 +26,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../books/resume_kept.dart';
+import '../l10n/app_localizations.dart';
 import '../models/pill.dart';
 import '../models/scenes/news.dart' show NewsScene;
 import '../sync/voice_clip_client.dart';
@@ -590,7 +591,7 @@ class VoicePlayer extends ChangeNotifier implements ListenControls {
   double speed = 1;
 
   @override
-  String get endLabel => 'End of this lesson';
+  String endLabel(AppLocalizations l) => l.playerEndLesson;
 
   /// Whether the next lesson of the course follows on its own.
   bool autoContinue = true;

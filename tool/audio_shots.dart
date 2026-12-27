@@ -3,8 +3,10 @@
 // timer, and the lock screen's artwork.
 //
 //   flutter test tool/audio_shots.dart --update-goldens
+//   SHOTS=/some/folder LANG_SHOT=it,de DPR=3 flutter test tool/audio_shots.dart --update-goldens
 //
-// Written to assets/brand/audio/.
+// Written to assets/brand/audio/, or to SHOTS; in English, or once for each
+// language LANG_SHOT names, whose code then goes before the picture's name.
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -22,6 +24,13 @@ import 'package:astuto/courses/voice.dart';
 import 'package:astuto/courses/voice_player_view.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/theme.dart';
+
+final String _out = Platform.environment['SHOTS'] ?? '../assets/brand/audio';
+final List<String> _langs = (Platform.environment['LANG_SHOT'] ?? '')
+    .split(',')
+    .where((l) => l.isNotEmpty)
+    .toList();
+final double _ratio = double.parse(Platform.environment['DPR'] ?? '1');
 
 Future<void> _loadFonts() async {
   for (final e in {
@@ -134,9 +143,13 @@ class _Explore extends StatelessWidget {
 }
 
 void main() {
-  // Courses are published with the site; these shots use the tests' fixture.
+  // Courses are published with the site; these shots use the tests' fixture,
+  // or the document COURSES names (web/courses/courses.json).
   CourseCatalog.adopt(
-    CoursesDoc.parse(File('test/data/courses_fixture.json').readAsStringSync()),
+    CoursesDoc.parse(
+      File(Platform.environment['COURSES'] ?? 'test/data/courses_fixture.json')
+          .readAsStringSync(),
+    ),
   );
   setUpAll(() async {
     VoiceMotion.enabled = false;
@@ -148,9 +161,12 @@ void main() {
   final Course course = kCourses[2];
   final Lesson lesson = course.lessons[2];
 
+  // The language of the pictures being taken; empty for the phone's own.
+  String lang = '';
+
   Future<void> frame(WidgetTester tester, Widget home) async {
-    await tester.binding.setSurfaceSize(phone);
-    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = phone * _ratio;
+    tester.view.devicePixelRatio = _ratio;
     // Real shadows: the test binding draws them as hard slabs otherwise.
     debugDisableShadows = false;
     BookPlayerRoom.reset();
@@ -163,6 +179,7 @@ void main() {
     });
     await tester.pumpWidget(
       MaterialApp(
+        locale: lang.isEmpty ? null : Locale(lang),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAstutoTheme(Brightness.dark),
@@ -195,88 +212,101 @@ void main() {
     try {
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('../assets/brand/audio/$name.png'),
+        matchesGoldenFile('$_out/${lang.isEmpty ? '' : '$lang-'}$name.png'),
       );
     } finally {
       debugDisableShadows = true;
     }
   }
 
-  testWidgets('mini player over a tab', (t) async {
-    await frame(t, const _Explore());
-    await snap(t, 'mini-player');
-  });
+  for (final String l in _langs.isEmpty ? [''] : _langs) {
+    String named(String title) => l.isEmpty ? title : '$title, $l';
 
-  testWidgets('now playing', (t) async {
-    await frame(t, const _Explore());
-    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
-    await t.pumpAndSettle();
-    await snap(t, 'now-playing');
-  });
+    testWidgets(named('mini player over a tab'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      await snap(t, 'mini-player');
+    });
 
-  testWidgets('now playing, the queue', (t) async {
-    await frame(t, const _Explore());
-    VoicePlayer.instance.setSleep(after: const Duration(minutes: 30));
-    VoicePlayer.instance.playNext(VoiceItem.of(kCourses[4], kCourses[4].lessons[0]));
-    VoicePlayer.instance.addToQueue(
-      const VoiceItem(
-        id: 'card-octopus',
-        title: 'Why an octopus has three hearts',
-        text: '',
-      ),
-    );
-    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('now-playing-queue')));
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 600));
-    await snap(t, 'now-playing-queue');
-    VoicePlayer.instance.cancelSleep();
-  });
+    testWidgets(named('now playing'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      await snap(t, 'now-playing');
+    });
 
-  testWidgets('now playing, a queued lesson\'s menu', (t) async {
-    await frame(t, const _Explore());
-    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('now-playing-queue')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(ValueKey('queue-more-${course.lessons[3].id}')));
-    await t.pumpAndSettle();
-    await snap(t, 'queue-menu');
-  });
+    testWidgets(named('now playing, the queue'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      VoicePlayer.instance.setSleep(after: const Duration(minutes: 30));
+      VoicePlayer.instance.playNext(
+        VoiceItem.of(kCourses[4], kCourses[4].lessons[0]),
+      );
+      VoicePlayer.instance.addToQueue(
+        const VoiceItem(
+          id: 'card-octopus',
+          title: 'Why an octopus has three hearts',
+          text: '',
+        ),
+      );
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('now-playing-queue')));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 600));
+      await snap(t, 'now-playing-queue');
+      VoicePlayer.instance.cancelSleep();
+    });
 
-  testWidgets('play all on a course', (t) async {
-    await frame(t, CourseScreen(course: kCourses[4]));
-    VoicePlayer.instance.debugReset();
-    await t.pump();
-    await t.pump(const Duration(seconds: 1));
-    await snap(t, 'play-all');
-  });
+    testWidgets(named('now playing, a queued lesson\'s menu'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('now-playing-queue')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(ValueKey('queue-more-${course.lessons[3].id}')));
+      await t.pumpAndSettle();
+      await snap(t, 'queue-menu');
+    });
 
-  testWidgets('now playing, scrubbing', (t) async {
-    await frame(t, const _Explore());
-    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
-    await t.pumpAndSettle();
-    final Finder bar = find.byKey(const ValueKey('now-playing-seek'));
-    final TestGesture g = await t.startGesture(t.getCenter(bar));
-    await g.moveBy(const Offset(40, 0));
-    await g.moveBy(const Offset(30, 0));
-    await t.pumpAndSettle();
-    await snap(t, 'now-playing-scrubbing');
-    await g.up();
-    await t.pumpAndSettle();
-  });
+    testWidgets(named('play all on a course'), (t) async {
+      lang = l;
+      await frame(t, CourseScreen(course: kCourses[4]));
+      VoicePlayer.instance.debugReset();
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      await snap(t, 'play-all');
+    });
 
-  testWidgets('sleep timer', (t) async {
-    await frame(t, const _Explore());
-    VoicePlayer.instance.setSleep(after: const Duration(minutes: 15));
-    await t.tap(find.byKey(const ValueKey('mini-voice-open')));
-    await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('now-playing-sleep')));
-    await t.pumpAndSettle();
-    await snap(t, 'sleep-timer');
-    VoicePlayer.instance.cancelSleep();
-  });
+    testWidgets(named('now playing, scrubbing'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      final Finder bar = find.byKey(const ValueKey('now-playing-seek'));
+      final TestGesture g = await t.startGesture(t.getCenter(bar));
+      await g.moveBy(const Offset(40, 0));
+      await g.moveBy(const Offset(30, 0));
+      await t.pumpAndSettle();
+      await snap(t, 'now-playing-scrubbing');
+      await g.up();
+      await t.pumpAndSettle();
+    });
+
+    testWidgets(named('sleep timer'), (t) async {
+      lang = l;
+      await frame(t, const _Explore());
+      VoicePlayer.instance.setSleep(after: const Duration(minutes: 15));
+      await t.tap(find.byKey(const ValueKey('mini-voice-open')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('now-playing-sleep')));
+      await t.pumpAndSettle();
+      await snap(t, 'sleep-timer');
+      VoicePlayer.instance.cancelSleep();
+    });
+  }
 
   testWidgets('covers', (t) async {
     await t.binding.setSurfaceSize(const Size(402, 560));
@@ -304,7 +334,7 @@ void main() {
     );
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('../assets/brand/audio/covers.png'),
+      matchesGoldenFile('$_out/covers.png'),
     );
   });
 
@@ -321,7 +351,7 @@ void main() {
     );
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('../assets/brand/audio/lock-screen-artwork.png'),
+      matchesGoldenFile('$_out/lock-screen-artwork.png'),
     );
   });
 }

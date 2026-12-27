@@ -405,7 +405,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get levelUpTitle => 'Neue Stufe';
+  String get levelUpTitle => 'Neues Level';
 
   @override
   String levelUpGain(String skill, String n) {
@@ -424,7 +424,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get levelLabel => 'Stufe';
+  String get levelLabel => 'Level';
 
   @override
   String levelPointsTo(int n, String level) {
@@ -449,10 +449,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get levelTop => 'Die höchste Stufe';
+  String get levelTop => 'Das höchste Level';
 
   @override
-  String get levelShareTitle => 'Teile deine Stufe';
+  String get levelShareTitle => 'Teile dein Level';
 
   @override
   String get signOutQuestion => 'Abmelden?';
@@ -2872,7 +2872,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get topLevel => 'Höchste Stufe';
+  String get topLevel => 'Höchstes Level';
 
   @override
   String plusNToday(int n) {
@@ -3554,7 +3554,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String journeyLevelOf(int n, int of) {
-    return 'Stufe $n von $of';
+    return 'Level $n von $of';
   }
 
   @override
@@ -6345,7 +6345,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String exploreSubjectLevel(String subject, int n) {
-    return '$subject, Stufe $n';
+    return '$subject, Level $n';
   }
 
   @override
@@ -8010,7 +8010,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String sixthLevelPlus(String subject) {
-    return 'Mit Astute+ kämen deine Karten in $subject eine Stufe höher.';
+    return 'Mit Astute+ kämen deine Karten in $subject ein Level höher.';
   }
 
   @override
@@ -8452,7 +8452,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileTipLine =>
-      'Im Profil kannst du deine Themen ändern, die Fähigkeiten wählen, die du aufbauen willst, und deine Erinnerung verschieben.';
+      'Im Profil kannst du deine Fächer ändern, die Fähigkeiten wählen, die du aufbauen willst, und deine Erinnerung verschieben.';
 
   @override
   String get profileTipOpen => 'Profil öffnen';
@@ -8483,7 +8483,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Deine Themen, Fähigkeiten und Erinnerung, gleich darunter.';
+      'Deine Fächer, Fähigkeiten und Erinnerung, gleich darunter.';
 
   @override
   String get profileGuideClose => 'Schließen';
@@ -8935,7 +8935,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get playerContinueListening => 'WEITERHÖREN';
 
   @override
-  String get playerPlayingFromQueue => 'AUS DEINER WARTESCHLANGE';
+  String get playerPlayingFromQueue => 'AUS DEINER LISTE';
 
   @override
   String get playerPlayingFromCourse => 'AUS DEM KURS';
@@ -9651,44 +9651,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte',
+      one: '1 Punkt',
+    );
+    return 'Noch $_temp0 bis Level $next';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return '$subject lesen';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => 'Fertig';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject, Level $n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return 'Dein neuer Rang: $tier.';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => 'Weiter';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => 'Neugierig';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => 'Begeistert';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => 'Bewandert';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => 'Gelehrt';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => 'Meisterhaft';
 
   @override
   String cardLevelChip(int n) {
@@ -9697,7 +9703,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Karten',
+      one: '1 Karte',
+    );
+    return '$day · $_temp0';
   }
 
   @override
@@ -9735,7 +9747,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String dayEndNextTier(String tier) {
-    return 'und du bist $tier.';
+    return 'und dein neuer Rang: $tier.';
   }
 
   @override
@@ -9761,44 +9773,44 @@ class AppLocalizationsDe extends AppLocalizations {
   String get improvingTitleAll => 'Du antwortest besser.';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => 'von 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '+$n seit $day';
   }
 
   @override
   String get improvingCaption => 'richtige Antworten in den letzten Tagen';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => 'Heute';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => 'Hier auch';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n von 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => 'Weiter';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => 'Diese Woche';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': 'Noch kein Tag.',
+      'one': 'Ein Tag von sieben.',
+      'two': 'Zwei Tage von sieben.',
+      'three': 'Drei Tage von sieben.',
+      'four': 'Vier Tage von sieben.',
+      'five': 'Fünf Tage von sieben.',
+      'six': 'Sechs Tage von sieben.',
+      'other': 'Sieben Tage von sieben.',
     });
     return '$_temp0';
   }
@@ -9822,7 +9834,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Woche wird nicht mehr voll. Montag geht es neu los.';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => 'heute';
 
   @override
   String weekGoalRun(int n) {
@@ -9844,9 +9856,9 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n Joker. ',
+      one: '1 Joker. ',
+      zero: 'Noch kein Joker. ',
     );
     return '$_temp0';
   }
@@ -9856,7 +9868,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jeder deckt einen verpassten Tag. Für jede volle Woche bekommst du einen.';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => 'Weiter';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -9876,7 +9888,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get journeyChapterWeekGoal => 'Das Wochenziel';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => 'Level';
 
   @override
   String get lessHintTitle => 'Nicht dein Ding?';
@@ -10235,4 +10247,201 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyShort => 'Datenschutz';
+
+  @override
+  String get playerOptions => 'Weitere Optionen';
+
+  @override
+  String get playerAtEnd => 'Am Ende';
+
+  @override
+  String get playerAtTheEnd => 'Am Ende';
+
+  @override
+  String get playerQueue => 'Liste';
+
+  @override
+  String get playerUpNext => 'Als Nächstes';
+
+  @override
+  String get playerNothingNext => 'Danach kommt nichts';
+
+  @override
+  String playerItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Titel',
+      one: '1 Titel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerAutoplay => 'Autoplay';
+
+  @override
+  String get playerPlayNow => 'Jetzt abspielen';
+
+  @override
+  String get playerPlayNext => 'Als Nächstes abspielen';
+
+  @override
+  String get playerRemove => 'Aus der Liste entfernen';
+
+  @override
+  String get playerRestart => 'Von vorn abspielen';
+
+  @override
+  String get playerQueueEmpty =>
+      'Füge Lektionen mit „Als Nächstes abspielen“ hinzu.';
+
+  @override
+  String get playerCourseEnds => 'Der Kurs endet hier.';
+
+  @override
+  String get playerStarted => 'angefangen';
+
+  @override
+  String get playerSleepTimer => 'Einschlaftimer';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Stoppt in $time';
+  }
+
+  @override
+  String get playerSleepLine =>
+      'Die Stimme wird leiser. Du machst dort weiter.';
+
+  @override
+  String get playerSleepOff => 'Aus';
+
+  @override
+  String get playerSleepTurnOff => 'Ausschalten';
+
+  @override
+  String get playerMinUnit => 'Min.';
+
+  @override
+  String get playerHourUnit => 'Stunde';
+
+  @override
+  String playerMinutesSaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Minuten',
+      one: '1 Minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerHourSaid => '1 Stunde';
+
+  @override
+  String get playerEndLesson => 'Ende dieser Lektion';
+
+  @override
+  String get playerEndPart => 'Ende dieses Teils';
+
+  @override
+  String get playerEndPartShort => 'Am Teilende';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Lektion $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'BEGONNEN';
+
+  @override
+  String get cardHint => 'TIPP';
+
+  @override
+  String get recordShareTitle => 'Teile deine Bilanz';
+
+  @override
+  String get recordSharePrivate => 'Deine Antworten siehst nur du';
+
+  @override
+  String get recordCardHead => 'MEINE BILANZ';
+
+  @override
+  String recordSaid(String pct) {
+    return 'Ich war mir zu $pct sicher.';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'Richtig lag ich in $pct der Fälle.';
+  }
+
+  @override
+  String recordEven(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Auf $n Punkte genau',
+      one: 'Auf 1 Punkt genau',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte zu sicher',
+      one: '1 Punkt zu sicher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordUnder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Punkte zu unsicher',
+      one: '1 Punkt zu unsicher',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Antworten',
+      one: '1 Antwort',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Fehlt mir noch: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'Mein Urteil, gemessen an $calls:\n\nIch war mir zu $said % sicher.\nRichtig lag ich in $right % der Fälle.\n$verdict.\n\nWie nah kämst du ran?';
+  }
+
+  @override
+  String get notifyDailyName => 'Tägliche Karten';
+
+  @override
+  String get notifyDailyLine => 'Der Hinweis, dass deine fünf bereit sind.';
+
+  @override
+  String get notifyVoiceName => 'Vorgelesene Lektionen';
+
+  @override
+  String get notifyVoiceLine => 'Was gerade läuft, mit den Tasten.';
 }

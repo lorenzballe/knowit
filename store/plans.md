@@ -100,22 +100,22 @@ Astute+ anual
 Astute+ mensual
 
 ### Plan description
-Cinco tarjetas para ti, asistente IA y libros
+Cinco cartas para ti, asistente IA y libros
 
 ### Name
 Astute+
 
 ### Benefit 1
-Las cinco tarjetas, elegidas para ti
+Las cinco cartas, elegidas para ti
 
 ### Benefit 2
-Una IA te explica cada tarjeta
+Una IA te explica cada carta
 
 ### Benefit 3
 Libros en 15 minutos, y todos los cursos
 
 ### Benefit 4
-Tarjetas y libros en audio, en inglés
+Cartas y libros en audio, en inglés
 
 ## Français
 

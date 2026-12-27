@@ -605,7 +605,7 @@ class PlaceItReveal extends StatelessWidget {
                   RulerMark(
                     ruler.at(guess),
                     pill.ink.withValues(alpha: 0.45 + 0.55 * phase(0.6, 1)),
-                    label: 'YOU',
+                    label: context.l10n.sceneYou,
                     below: true,
                   ),
                 RulerMark(
@@ -613,7 +613,7 @@ class PlaceItReveal extends StatelessWidget {
                   pill.ink,
                   big: true,
                   faint: phase(0.25, 0.6) < 1,
-                  label: 'TRUTH',
+                  label: context.l10n.sceneTruth,
                 ),
               ],
             ),

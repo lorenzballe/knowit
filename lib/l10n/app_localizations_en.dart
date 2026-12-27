@@ -10153,4 +10153,199 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyShort => 'Privacy';
+
+  @override
+  String get playerOptions => 'More';
+
+  @override
+  String get playerAtEnd => 'At end';
+
+  @override
+  String get playerAtTheEnd => 'At the end';
+
+  @override
+  String get playerQueue => 'Queue';
+
+  @override
+  String get playerUpNext => 'Playing next';
+
+  @override
+  String get playerNothingNext => 'Nothing after this';
+
+  @override
+  String playerItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerAutoplay => 'Autoplay';
+
+  @override
+  String get playerPlayNow => 'Play now';
+
+  @override
+  String get playerPlayNext => 'Play next';
+
+  @override
+  String get playerRemove => 'Remove from queue';
+
+  @override
+  String get playerRestart => 'Play from the start';
+
+  @override
+  String get playerQueueEmpty => 'Add lessons with “Play next”.';
+
+  @override
+  String get playerCourseEnds => 'The course ends here.';
+
+  @override
+  String get playerStarted => 'started';
+
+  @override
+  String get playerSleepTimer => 'Sleep timer';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Stops in $time';
+  }
+
+  @override
+  String get playerSleepLine => 'It fades out and keeps your place.';
+
+  @override
+  String get playerSleepOff => 'Off';
+
+  @override
+  String get playerSleepTurnOff => 'Turn off';
+
+  @override
+  String get playerMinUnit => 'min';
+
+  @override
+  String get playerHourUnit => 'hour';
+
+  @override
+  String playerMinutesSaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerHourSaid => '1 hour';
+
+  @override
+  String get playerEndLesson => 'End of this lesson';
+
+  @override
+  String get playerEndPart => 'End of this part';
+
+  @override
+  String get playerEndPartShort => 'End of part';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Lesson $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'IN PROGRESS';
+
+  @override
+  String get cardHint => 'HINT';
+
+  @override
+  String get recordShareTitle => 'Share your record';
+
+  @override
+  String get recordSharePrivate => 'Nobody else can see your answers';
+
+  @override
+  String get recordCardHead => 'MY RECORD';
+
+  @override
+  String recordSaid(String pct) {
+    return 'I said I was $pct sure.';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'I was right $pct of the time.';
+  }
+
+  @override
+  String recordEven(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Calibrated within $n points',
+      one: 'Calibrated within 1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points overconfident',
+      one: '1 point overconfident',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordUnder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n points underconfident',
+      one: '1 point underconfident',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n calls',
+      one: '1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Still missing: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'My judgement, measured over $calls:\n\nI said I was $said% sure.\nI was right $right% of the time.\n$verdict.\n\nHow close would yours be?';
+  }
+
+  @override
+  String get notifyDailyName => 'Daily cards';
+
+  @override
+  String get notifyDailyLine => 'The nudge that your five are ready.';
+
+  @override
+  String get notifyVoiceName => 'Lessons read aloud';
+
+  @override
+  String get notifyVoiceLine => 'What is playing, with its controls.';
 }

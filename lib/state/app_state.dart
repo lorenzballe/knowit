@@ -2,8 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart'
-    show Color, ThemeMode, basicLocaleListResolution;
+import 'package:flutter/material.dart' show Color, ThemeMode;
 import 'package:flutter/foundation.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/date_symbols.dart';
@@ -5446,14 +5445,7 @@ class AppState extends ChangeNotifier {
   /// the server's words in place of the build's wherever the remote
   /// document has some, as on every screen. They reach a reminder when it
   /// is armed again: at every launch and every return to the app.
-  AppLocalizations get _strings => withRemoteWords(
-    lookupAppLocalizations(
-      basicLocaleListResolution(
-        PlatformDispatcher.instance.locales,
-        AppLocalizations.supportedLocales,
-      ),
-    ),
-  );
+  AppLocalizations get _strings => phoneWords();
 
   /// Who is looking, for the switches and experiments this state reads:
   /// in the app's own language, as [remoteContext] measures everything

@@ -720,13 +720,19 @@ class WeekCells extends StatelessWidget {
                       color: p.ink,
                       size: 18,
                     ),
+                    // One line in every language: a long word for today
+                    // gives a little on a small phone, and never breaks.
                     WeekDay.today => Center(
-                      child: Text(
-                        l.weekGoalToday,
-                        style: AppText.body(
-                          size: 12,
-                          weight: FontWeight.w700,
-                          color: p.ink,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          l.weekGoalToday,
+                          maxLines: 1,
+                          style: AppText.body(
+                            size: 12,
+                            weight: FontWeight.w700,
+                            color: p.ink,
+                          ),
                         ),
                       ),
                     ),

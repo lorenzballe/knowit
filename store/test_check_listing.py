@@ -103,9 +103,25 @@ class HonestyTest(unittest.TestCase):
 
     def test_book_audio_is_not_promised_while_it_is_off(self):
         facts = dict(FACTS, flags=dict(FACTS["flags"], bookAudio=False))
-        text = swapped("Books in pills, one free every week.", "Books in pills, one free every week, read aloud.")
+        text = swapped("one book free every week.", "one book free every week, read aloud.")
         found = check_listing.problems(text, facts)
         self.assertTrue(any("bookAudio" in p for p in found), found)
+
+    def test_a_shelf_explore_no_longer_has_is_not_promised(self):
+        gone = dict(FACTS, flags={**FACTS["flags"], "explore.paths": False, "explore.games": False})
+        for old, line, name in (
+            ("A maths problem a day.", "Ten-card paths, from the easiest card to the hardest.", "explore.paths"),
+            ("A maths problem a day.", "Short challenges in estimation and judgement.", "explore.games"),
+            ("Un problema di matematica al giorno.", "Percorsi da 10 carte.", "explore.paths"),
+        ):
+            found = check_listing.problems(swapped(old, line), gone)
+            self.assertTrue(any(name in p for p in found), (line, found))
+
+    def test_the_lessons_said_are_the_courses_own(self):
+        self.assertGreater(FACTS["lessons"], 0)
+        wrong = "seven" if FACTS["lessons"] != 7 else "six"
+        found = problems(re.sub(r"\w+ lessons each", f"{wrong} lessons each", LISTING, count=1))
+        self.assertTrue(any("lessons" in p for p in found), found)
 
     def test_the_cards_in_english_are_said(self):
         found = problems(swapped("Le carte, per ora, sono in inglese.", ""))

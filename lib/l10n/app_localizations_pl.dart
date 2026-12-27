@@ -1844,11 +1844,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String whyYourSubject(String subject) {
-    return 'Twój przedmiot: $subject';
+    return 'Twój temat: $subject';
   }
 
   @override
-  String get whyRandom => 'Wylosowana z twoich przedmiotów';
+  String get whyRandom => 'Wylosowana z twoich tematów';
 
   @override
   String get whyTitle => 'Dlaczego ta karta';
@@ -1926,7 +1926,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get whyRandomLine =>
-      'W darmowym planie część każdego dnia jest losowana z wybranych przez ciebie przedmiotów.';
+      'W darmowym planie część każdego dnia jest losowana z wybranych przez ciebie tematów.';
 
   @override
   String get whyPlusLine =>
@@ -2094,7 +2094,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pathAgain => 'Przeczytaj jeszcze raz';
 
   @override
-  String get subjectKicker => 'Przedmiot';
+  String get subjectKicker => 'Temat';
 
   @override
   String subjectReadOf(int n, int total) {
@@ -2134,8 +2134,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get journeySubjectsTap =>
-      'Dotknij przedmiotu, by otworzyć jego stronę.';
+  String get journeySubjectsTap => 'Dotknij tematu, by otworzyć jego stronę.';
 
   @override
   String moveName(String move) {
@@ -3226,7 +3225,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get bySubject => 'Według dziedziny';
+  String get bySubject => 'Według tematu';
 
   @override
   String get pts => 'punktów';
@@ -4121,7 +4120,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get journeyMissedEmpty =>
-      'Sześć odpowiedzi w drugiej dziedzinie i jest zmierzona.';
+      'Sześć odpowiedzi w drugim temacie i jest zmierzony.';
 
   @override
   String get journeyFillsAsYouRead => 'Wypełnia się, gdy czytasz.';
@@ -7122,7 +7121,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get storyLabTitle => 'Twoja droga jako historia';
+  String get storyLabTitle => 'Twoja podróż jako historia';
 
   @override
   String get storyLabNote => 'Nowa wersja · w testach, tylko TestFlight';
@@ -7200,10 +7199,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n przeczytanej karty. Tu zaczyna się droga.',
-      many: '$n przeczytanych kart. Tu zaczyna się droga.',
-      few: '$n przeczytane karty. Tu zaczyna się droga.',
-      one: 'Jedna przeczytana karta. Tu zaczyna się droga.',
+      other: '$n przeczytanej karty. Tu zaczyna się podróż.',
+      many: '$n przeczytanych kart. Tu zaczyna się podróż.',
+      few: '$n przeczytane karty. Tu zaczyna się podróż.',
+      one: 'Jedna przeczytana karta. Tu zaczyna się podróż.',
       zero: 'Twoja pierwsza karta czeka.',
     );
     return '$_temp0';
@@ -8330,7 +8329,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String journeyClearShare(String pct, int n) {
-    return '$pct dobrze w twoich ostatnich $n odpowiedziach z tej dziedziny.';
+    return '$pct dobrze w twoich ostatnich $n odpowiedziach na ten temat.';
   }
 
   @override
@@ -8362,11 +8361,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get journeyClearBlindNotYet =>
-      'Sześć odpowiedzi w dwóch dziedzinach, a tu pojawi się ta, w której mylisz się najczęściej.';
+      'Sześć odpowiedzi w dwóch tematach, a tu pojawi się ten, w którym mylisz się najczęściej.';
 
   @override
   String get journeyClearStrongNotYet =>
-      'Sześć odpowiedzi w jednej dziedzinie, a tu pojawi się ta, w której jesteś najmocniejszy.';
+      'Sześć odpowiedzi w jednym temacie, a tu pojawi się ten, w którym jesteś najmocniejszy.';
 
   @override
   String journeyClearSureNotYet(int n) {
@@ -9173,7 +9172,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get fiveIntroHead => 'Pięć pytań. Pięć dziedzin. Jeden wynik.';
+  String get fiveIntroHead => 'Pięć pytań. Pięć tematów. Jeden wynik.';
 
   @override
   String get fiveIntroLine =>
@@ -10267,58 +10266,74 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return 'Poziom $n';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n punktu',
+      many: '$n punktów',
+      few: '$n punkty',
+      one: '1 punkt',
+    );
+    return '$_temp0 do poziomu $next';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return 'Czytaj: $subject';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => 'Gotowe';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject, poziom $n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return 'Twoja nowa ranga: $tier.';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => 'Dalej';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => 'Odkrywca';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => 'Pasjonat';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => 'Ekspert';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => 'Uczony';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => 'Mistrz';
 
   @override
   String cardLevelChip(int n) {
-    return 'LV. $n';
+    return 'POZ. $n';
   }
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kart',
+      many: '$n kart',
+      few: '$n karty',
+      one: '1 karta',
+    );
+    return '$day · $_temp0';
   }
 
   @override
@@ -10340,7 +10355,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String dayEndRowLevel(int n) {
-    return 'lv. $n';
+    return 'poz. $n';
   }
 
   @override
@@ -10384,44 +10399,44 @@ class AppLocalizationsPl extends AppLocalizations {
   String get improvingTitleAll => 'Odpowiadasz coraz lepiej.';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => 'na 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '+$n od $day';
   }
 
   @override
   String get improvingCaption => 'poprawne odpowiedzi z ostatnich dni';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => 'Dziś';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => 'Tu też';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n na 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => 'Dalej';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => 'Ten tydzień';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': 'Jeszcze ani jednego dnia.',
+      'one': 'Jeden dzień z siedmiu.',
+      'two': 'Dwa dni z siedmiu.',
+      'three': 'Trzy dni z siedmiu.',
+      'four': 'Cztery dni z siedmiu.',
+      'five': 'Pięć dni z siedmiu.',
+      'six': 'Sześć dni z siedmiu.',
+      'other': 'Siedem dni z siedmiu.',
     });
     return '$_temp0';
   }
@@ -10447,7 +10462,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Ten tydzień już nie będzie pełny. W poniedziałek zaczynasz od nowa.';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => 'dziś';
 
   @override
   String weekGoalRun(int n) {
@@ -10471,19 +10486,21 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n zamrożeń. ',
+      many: '$n zamrożeń. ',
+      few: '$n zamrożenia. ',
+      one: '1 zamrożenie. ',
+      zero: 'Brak zamrożeń. ',
     );
     return '$_temp0';
   }
 
   @override
   String get weekGoalJollyHow =>
-      'Każdy pokrywa opuszczony dzień. Zyskujesz jeden za każdy pełny tydzień.';
+      'Każde pokrywa opuszczony dzień. Zyskujesz jedno za każdy pełny tydzień.';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => 'Dalej';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -10505,7 +10522,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get journeyChapterWeekGoal => 'Cel tygodnia';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => 'Poziomy';
 
   @override
   String get lessHintTitle => 'Nie dla ciebie?';
@@ -10865,4 +10882,212 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get privacyShort => 'Prywatność';
+
+  @override
+  String get playerOptions => 'Więcej opcji';
+
+  @override
+  String get playerAtEnd => 'Na końcu';
+
+  @override
+  String get playerAtTheEnd => 'Na końcu';
+
+  @override
+  String get playerQueue => 'Kolejka';
+
+  @override
+  String get playerUpNext => 'Następnie';
+
+  @override
+  String get playerNothingNext => 'Potem już nic';
+
+  @override
+  String playerItems(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n nagrania',
+      many: '$n nagrań',
+      few: '$n nagrania',
+      one: '1 nagranie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerAutoplay => 'Automatycznie';
+
+  @override
+  String get playerPlayNow => 'Odtwórz teraz';
+
+  @override
+  String get playerPlayNext => 'Odtwórz jako następne';
+
+  @override
+  String get playerRemove => 'Usuń z kolejki';
+
+  @override
+  String get playerRestart => 'Odtwórz od początku';
+
+  @override
+  String get playerQueueEmpty => 'Dodaj lekcje przez „Odtwórz jako następne”.';
+
+  @override
+  String get playerCourseEnds => 'Tu kończy się kurs.';
+
+  @override
+  String get playerStarted => 'rozpoczęte';
+
+  @override
+  String get playerSleepTimer => 'Uśpienie';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Stop za $time';
+  }
+
+  @override
+  String get playerSleepLine =>
+      'Głos cichnie. Potem wracasz w to samo miejsce.';
+
+  @override
+  String get playerSleepOff => 'Wyłączony';
+
+  @override
+  String get playerSleepTurnOff => 'Wyłącz';
+
+  @override
+  String get playerMinUnit => 'min';
+
+  @override
+  String get playerHourUnit => 'godzina';
+
+  @override
+  String playerMinutesSaid(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n minuty',
+      many: '$n minut',
+      few: '$n minuty',
+      one: '1 minuta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerHourSaid => '1 godzina';
+
+  @override
+  String get playerEndLesson => 'Koniec tej lekcji';
+
+  @override
+  String get playerEndPart => 'Koniec tej części';
+
+  @override
+  String get playerEndPartShort => 'Na końcu';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Lekcja $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'W TRAKCIE';
+
+  @override
+  String get cardHint => 'PODPOWIEDŹ';
+
+  @override
+  String get recordShareTitle => 'Udostępnij swoją historię';
+
+  @override
+  String get recordSharePrivate => 'Twoje odpowiedzi widzisz tylko ty';
+
+  @override
+  String get recordCardHead => 'MOJA HISTORIA';
+
+  @override
+  String recordSaid(String pct) {
+    return 'Moja pewność $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'Moja trafność $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Z dokładnością do $n punktu',
+      many: 'Z dokładnością do $n punktów',
+      few: 'Z dokładnością do $n punktów',
+      one: 'Z dokładnością do 1 punktu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordOver(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'O $n punktu zbyt pewnie',
+      many: 'O $n punktów zbyt pewnie',
+      few: 'O $n punkty zbyt pewnie',
+      one: 'O 1 punkt zbyt pewnie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordUnder(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'O $n punktu zbyt niepewnie',
+      many: 'O $n punktów zbyt niepewnie',
+      few: 'O $n punkty zbyt niepewnie',
+      one: 'O 1 punkt zbyt niepewnie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordCalls(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n odpowiedzi',
+      many: '$n odpowiedzi',
+      few: '$n odpowiedzi',
+      one: '1 odpowiedź',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Wciąż mi umyka: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'Mój osąd w liczbach ($calls):\n\nMoja pewność: $said%.\nMoja trafność: $right%.\n$verdict.\n\nA twój, jak blisko by był?';
+  }
+
+  @override
+  String get notifyDailyName => 'Karty na dziś';
+
+  @override
+  String get notifyDailyLine => 'Przypomnienie, że twoja piątka jest gotowa.';
+
+  @override
+  String get notifyVoiceName => 'Lekcje czytane na głos';
+
+  @override
+  String get notifyVoiceLine => 'To, co gra, i przyciski.';
 }

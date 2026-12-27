@@ -9711,4 +9711,194 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get privacyShort => _words.text('privacyShort') ?? _base.privacyShort;
+
+  @override
+  String get playerOptions =>
+      _words.text('playerOptions') ?? _base.playerOptions;
+
+  @override
+  String get playerAtEnd => _words.text('playerAtEnd') ?? _base.playerAtEnd;
+
+  @override
+  String get playerAtTheEnd =>
+      _words.text('playerAtTheEnd') ?? _base.playerAtTheEnd;
+
+  @override
+  String get playerQueue => _words.text('playerQueue') ?? _base.playerQueue;
+
+  @override
+  String get playerUpNext => _words.text('playerUpNext') ?? _base.playerUpNext;
+
+  @override
+  String get playerNothingNext =>
+      _words.text('playerNothingNext') ?? _base.playerNothingNext;
+
+  @override
+  String playerItems(int n) =>
+      _words.format('playerItems', localeName, {'n': n}) ??
+      _base.playerItems(n);
+
+  @override
+  String get playerAutoplay =>
+      _words.text('playerAutoplay') ?? _base.playerAutoplay;
+
+  @override
+  String get playerPlayNow =>
+      _words.text('playerPlayNow') ?? _base.playerPlayNow;
+
+  @override
+  String get playerPlayNext =>
+      _words.text('playerPlayNext') ?? _base.playerPlayNext;
+
+  @override
+  String get playerRemove => _words.text('playerRemove') ?? _base.playerRemove;
+
+  @override
+  String get playerRestart =>
+      _words.text('playerRestart') ?? _base.playerRestart;
+
+  @override
+  String get playerQueueEmpty =>
+      _words.text('playerQueueEmpty') ?? _base.playerQueueEmpty;
+
+  @override
+  String get playerCourseEnds =>
+      _words.text('playerCourseEnds') ?? _base.playerCourseEnds;
+
+  @override
+  String get playerStarted =>
+      _words.text('playerStarted') ?? _base.playerStarted;
+
+  @override
+  String get playerSleepTimer =>
+      _words.text('playerSleepTimer') ?? _base.playerSleepTimer;
+
+  @override
+  String playerStopsIn(String time) =>
+      _words.format('playerStopsIn', localeName, {'time': time}) ??
+      _base.playerStopsIn(time);
+
+  @override
+  String get playerSleepLine =>
+      _words.text('playerSleepLine') ?? _base.playerSleepLine;
+
+  @override
+  String get playerSleepOff =>
+      _words.text('playerSleepOff') ?? _base.playerSleepOff;
+
+  @override
+  String get playerSleepTurnOff =>
+      _words.text('playerSleepTurnOff') ?? _base.playerSleepTurnOff;
+
+  @override
+  String get playerMinUnit =>
+      _words.text('playerMinUnit') ?? _base.playerMinUnit;
+
+  @override
+  String get playerHourUnit =>
+      _words.text('playerHourUnit') ?? _base.playerHourUnit;
+
+  @override
+  String playerMinutesSaid(int n) =>
+      _words.format('playerMinutesSaid', localeName, {'n': n}) ??
+      _base.playerMinutesSaid(n);
+
+  @override
+  String get playerHourSaid =>
+      _words.text('playerHourSaid') ?? _base.playerHourSaid;
+
+  @override
+  String get playerEndLesson =>
+      _words.text('playerEndLesson') ?? _base.playerEndLesson;
+
+  @override
+  String get playerEndPart =>
+      _words.text('playerEndPart') ?? _base.playerEndPart;
+
+  @override
+  String get playerEndPartShort =>
+      _words.text('playerEndPartShort') ?? _base.playerEndPartShort;
+
+  @override
+  String playerLessonIn(int n, String course) =>
+      _words.format('playerLessonIn', localeName, {'n': n, 'course': course}) ??
+      _base.playerLessonIn(n, course);
+
+  @override
+  String get courseInProgress =>
+      _words.text('courseInProgress') ?? _base.courseInProgress;
+
+  @override
+  String get cardHint => _words.text('cardHint') ?? _base.cardHint;
+
+  @override
+  String get recordShareTitle =>
+      _words.text('recordShareTitle') ?? _base.recordShareTitle;
+
+  @override
+  String get recordSharePrivate =>
+      _words.text('recordSharePrivate') ?? _base.recordSharePrivate;
+
+  @override
+  String get recordCardHead =>
+      _words.text('recordCardHead') ?? _base.recordCardHead;
+
+  @override
+  String recordSaid(String pct) =>
+      _words.format('recordSaid', localeName, {'pct': pct}) ??
+      _base.recordSaid(pct);
+
+  @override
+  String recordRight(String pct) =>
+      _words.format('recordRight', localeName, {'pct': pct}) ??
+      _base.recordRight(pct);
+
+  @override
+  String recordEven(int n) =>
+      _words.format('recordEven', localeName, {'n': n}) ?? _base.recordEven(n);
+
+  @override
+  String recordOver(int n) =>
+      _words.format('recordOver', localeName, {'n': n}) ?? _base.recordOver(n);
+
+  @override
+  String recordUnder(int n) =>
+      _words.format('recordUnder', localeName, {'n': n}) ??
+      _base.recordUnder(n);
+
+  @override
+  String recordCalls(int n) =>
+      _words.format('recordCalls', localeName, {'n': n}) ??
+      _base.recordCalls(n);
+
+  @override
+  String recordMissing(String what) =>
+      _words.format('recordMissing', localeName, {'what': what}) ??
+      _base.recordMissing(what);
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) =>
+      _words.format('recordShareWords', localeName, {
+        'calls': calls,
+        'said': said,
+        'right': right,
+        'verdict': verdict,
+      }) ??
+      _base.recordShareWords(calls, said, right, verdict);
+
+  @override
+  String get notifyDailyName =>
+      _words.text('notifyDailyName') ?? _base.notifyDailyName;
+
+  @override
+  String get notifyDailyLine =>
+      _words.text('notifyDailyLine') ?? _base.notifyDailyLine;
+
+  @override
+  String get notifyVoiceName =>
+      _words.text('notifyVoiceName') ?? _base.notifyVoiceName;
+
+  @override
+  String get notifyVoiceLine =>
+      _words.text('notifyVoiceLine') ?? _base.notifyVoiceLine;
 }

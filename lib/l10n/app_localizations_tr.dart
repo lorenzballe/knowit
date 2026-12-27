@@ -41,7 +41,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get freezeKeptStreak => 'Bir dondurma seriyi kurtardı';
+  String get freezeKeptStreak => 'Bir koruma seriyi kurtardı';
 
   @override
   String countWord(String n) {
@@ -896,8 +896,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'elde $n dondurma',
-      one: 'elde 1 dondurma',
+      other: 'elde $n koruma',
+      one: 'elde 1 koruma',
     );
     return '$_temp0';
   }
@@ -2767,7 +2767,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get nudgeFreezeTitle => 'Dondurman tutuyor';
+  String get nudgeFreezeTitle => 'Seri koruman devrede';
 
   @override
   String nudgeFreezeBody(String question) {
@@ -7891,8 +7891,8 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'Bir gün atlarsan serin bozulmaz: $n dondurman var.',
-      one: 'Bir gün atlarsan serin bozulmaz: 1 dondurman var.',
+      other: 'Bir gün atlarsan serin bozulmaz: $n koruma hakkın var.',
+      one: 'Bir gün atlarsan serin bozulmaz: 1 koruma hakkın var.',
     );
     return '$_temp0';
   }
@@ -8704,7 +8704,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get storyCardPlay => 'Oynatmak için dokunun';
+  String get storyCardPlay => 'Oynatmak için dokun';
 
   @override
   String get todayCoverFull => 'Tam ekran';
@@ -9437,58 +9437,58 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String subjLevelNode(int n) {
-    return 'Level $n';
+    return 'Seviye $n';
   }
 
   @override
   String subjLevelToNext(int n, int next) {
-    return '$n points to level $next';
+    return 'Seviye $next için $n puan kaldı';
   }
 
   @override
   String subjLevelRead(String subject) {
-    return 'Read $subject';
+    return '$subject oku';
   }
 
   @override
-  String get subjLevelDone => 'Done';
+  String get subjLevelDone => 'Tamam';
 
   @override
   String subjLevelUpLine(String subject, int n) {
-    return '$subject, level $n';
+    return '$subject, seviye $n';
   }
 
   @override
   String subjLevelUpTitle(String tier) {
-    return 'You\'re $tier.';
+    return 'Yeni unvanın: $tier.';
   }
 
   @override
-  String get subjLevelUpGo => 'Continue';
+  String get subjLevelUpGo => 'Devam';
 
   @override
-  String get subjTier1 => 'Curious';
+  String get subjTier1 => 'Meraklı';
 
   @override
-  String get subjTier2 => 'Keen';
+  String get subjTier2 => 'Hevesli';
 
   @override
-  String get subjTier3 => 'Expert';
+  String get subjTier3 => 'Uzman';
 
   @override
-  String get subjTier4 => 'Scholar';
+  String get subjTier4 => 'Bilgin';
 
   @override
-  String get subjTier5 => 'Master';
+  String get subjTier5 => 'Usta';
 
   @override
   String cardLevelChip(int n) {
-    return 'LV. $n';
+    return 'SV. $n';
   }
 
   @override
   String dayEndKicker(String day, int n) {
-    return '$day · $n cards';
+    return '$day · $n kart';
   }
 
   @override
@@ -9510,7 +9510,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String dayEndRowLevel(int n) {
-    return 'lv. $n';
+    return 'sv. $n';
   }
 
   @override
@@ -9552,44 +9552,44 @@ class AppLocalizationsTr extends AppLocalizations {
   String get improvingTitleAll => 'Daha iyi cevaplıyorsun.';
 
   @override
-  String get improvingOutOf => 'out of 10';
+  String get improvingOutOf => '/ 10';
 
   @override
   String improvingDelta(int n, String day) {
-    return '+$n since $day';
+    return '$day gününden beri +$n';
   }
 
   @override
   String get improvingCaption => 'son günlerdeki doğru cevaplar';
 
   @override
-  String get improvingToday => 'Today';
+  String get improvingToday => 'Bugün';
 
   @override
-  String get improvingAlso => 'Here too';
+  String get improvingAlso => 'Burada da';
 
   @override
   String improvingRowOutOf(int n) {
-    return '$n of 10';
+    return '$n / 10';
   }
 
   @override
-  String get improvingGo => 'Continue';
+  String get improvingGo => 'Devam';
 
   @override
-  String get weekGoalKicker => 'This week';
+  String get weekGoalKicker => 'Bu hafta';
 
   @override
   String weekGoalTitle(String w) {
     String _temp0 = intl.Intl.selectLogic(w, {
-      'zero': 'No days yet.',
-      'one': 'One day of seven.',
-      'two': 'Two days of seven.',
-      'three': 'Three days of seven.',
-      'four': 'Four days of seven.',
-      'five': 'Five days of seven.',
-      'six': 'Six days of seven.',
-      'other': 'Seven days of seven.',
+      'zero': 'Henüz gün yok.',
+      'one': 'Yedi günün biri.',
+      'two': 'Yedi günün ikisi.',
+      'three': 'Yedi günün üçü.',
+      'four': 'Yedi günün dördü.',
+      'five': 'Yedi günün beşi.',
+      'six': 'Yedi günün altısı.',
+      'other': 'Yedi günün yedisi.',
     });
     return '$_temp0';
   }
@@ -9613,7 +9613,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu hafta artık dolmaz. Pazartesi yeniden başlıyoruz.';
 
   @override
-  String get weekGoalToday => 'today';
+  String get weekGoalToday => 'bugün';
 
   @override
   String weekGoalRun(int n) {
@@ -9635,9 +9635,9 @@ class AppLocalizationsTr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n jollies. ',
-      one: '1 jolly. ',
-      zero: 'No jollies. ',
+      other: '$n koruma hakkı. ',
+      one: '1 koruma hakkı. ',
+      zero: 'Henüz koruma hakkın yok. ',
     );
     return '$_temp0';
   }
@@ -9647,7 +9647,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her biri kaçırılan bir günü kapatır. Her dolu hafta bir tane kazandırır.';
 
   @override
-  String get weekGoalGo => 'Continue';
+  String get weekGoalGo => 'Devam';
 
   @override
   String weekGoalNudgeTitle(int n) {
@@ -9667,7 +9667,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get journeyChapterWeekGoal => 'Haftanın hedefi';
 
   @override
-  String get journeyChapterLevels => 'Levels';
+  String get journeyChapterLevels => 'Seviyeler';
 
   @override
   String get lessHintTitle => 'İlgini çekmedi mi?';
@@ -10021,4 +10021,163 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyShort => 'Gizlilik';
+
+  @override
+  String get playerOptions => 'Diğer seçenekler';
+
+  @override
+  String get playerAtEnd => 'Sonunda';
+
+  @override
+  String get playerAtTheEnd => 'Sonunda';
+
+  @override
+  String get playerQueue => 'Sıra';
+
+  @override
+  String get playerUpNext => 'Sırada';
+
+  @override
+  String get playerNothingNext => 'Sonrasında bir şey yok';
+
+  @override
+  String playerItems(int n) {
+    return '$n kayıt';
+  }
+
+  @override
+  String get playerAutoplay => 'Otomatik';
+
+  @override
+  String get playerPlayNow => 'Şimdi çal';
+
+  @override
+  String get playerPlayNext => 'Sıradaki olarak çal';
+
+  @override
+  String get playerRemove => 'Sıradan çıkar';
+
+  @override
+  String get playerRestart => 'Baştan çal';
+
+  @override
+  String get playerQueueEmpty => '“Sıradaki olarak çal” ile ders ekle.';
+
+  @override
+  String get playerCourseEnds => 'Kurs burada bitiyor.';
+
+  @override
+  String get playerStarted => 'başlandı';
+
+  @override
+  String get playerSleepTimer => 'Uyku süresi';
+
+  @override
+  String playerStopsIn(String time) {
+    return 'Kalan $time';
+  }
+
+  @override
+  String get playerSleepLine => 'Ses kısılıp durur. Kaldığın yerden sürer.';
+
+  @override
+  String get playerSleepOff => 'Kapalı';
+
+  @override
+  String get playerSleepTurnOff => 'Kapat';
+
+  @override
+  String get playerMinUnit => 'dk';
+
+  @override
+  String get playerHourUnit => 'saat';
+
+  @override
+  String playerMinutesSaid(int n) {
+    return '$n dakika';
+  }
+
+  @override
+  String get playerHourSaid => '1 saat';
+
+  @override
+  String get playerEndLesson => 'Bu dersin sonu';
+
+  @override
+  String get playerEndPart => 'Bu bölümün sonu';
+
+  @override
+  String get playerEndPartShort => 'Sonunda';
+
+  @override
+  String playerLessonIn(int n, String course) {
+    return 'Ders $n · $course';
+  }
+
+  @override
+  String get courseInProgress => 'DEVAM EDİYOR';
+
+  @override
+  String get cardHint => 'İPUCU';
+
+  @override
+  String get recordShareTitle => 'Sicilini paylaş';
+
+  @override
+  String get recordSharePrivate => 'Cevaplarını yalnızca sen görürsün';
+
+  @override
+  String get recordCardHead => 'SİCİLİM';
+
+  @override
+  String recordSaid(String pct) {
+    return 'Eminliğim $pct';
+  }
+
+  @override
+  String recordRight(String pct) {
+    return 'Doğruluğum $pct';
+  }
+
+  @override
+  String recordEven(int n) {
+    return '$n puan içinde kalibre';
+  }
+
+  @override
+  String recordOver(int n) {
+    return '$n puan fazla emin';
+  }
+
+  @override
+  String recordUnder(int n) {
+    return '$n puan az emin';
+  }
+
+  @override
+  String recordCalls(int n) {
+    return '$n cevap';
+  }
+
+  @override
+  String recordMissing(String what) {
+    return 'Hâlâ kaçırdığım: $what';
+  }
+
+  @override
+  String recordShareWords(String calls, int said, int right, String verdict) {
+    return 'Yargım, $calls üzerinden ölçüldü:\n\nEminliğim %$said.\nDoğruluğum %$right.\n$verdict.\n\nSeninki ne kadar yaklaşırdı?';
+  }
+
+  @override
+  String get notifyDailyName => 'Günün kartları';
+
+  @override
+  String get notifyDailyLine => 'Beş kartının hazır olduğunu haber verir.';
+
+  @override
+  String get notifyVoiceName => 'Sesli dersler';
+
+  @override
+  String get notifyVoiceLine => 'Çalan ses ve kontrolleri.';
 }
