@@ -118,8 +118,13 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
     cards = drawn = 0
     languages = set()
     for meta in (root / "tool/cards/bank").glob("*/*.json"):
+        card = json.loads(meta.read_text(encoding="utf-8"))
+        # A retired card is one no reader meets: not counted, whatever is
+        # drawn on it.
+        if card.get("disabled"):
+            continue
         cards += 1
-        languages.add(json.loads(meta.read_text(encoding="utf-8")).get("language", "en"))
+        languages.add(card.get("language", "en"))
         page = meta.with_suffix(".html")
         if page.exists() and "Kit.single()" in page.read_text(encoding="utf-8"):
             drawn += 1

@@ -8,6 +8,7 @@ has drifted from the listing.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 import unittest
@@ -134,6 +135,12 @@ class HonestyTest(unittest.TestCase):
     def test_no_price(self):
         found = problems(swapped("There are no ads.", "There are no ads. Astute+ is €29.99 a year."))
         self.assertTrue(any("price" in p for p in found), found)
+
+    def test_a_retired_card_is_not_counted(self):
+        bank = [json.loads(p.read_text(encoding="utf-8")) for p in (HERE.parent / "tool/cards/bank").glob("*/*.json")]
+        live = [c for c in bank if not c.get("disabled")]
+        self.assertLess(len(live), len(bank))
+        self.assertEqual(FACTS["cards"], len(live))
 
     def test_more_drawn_cards_than_the_bank_has(self):
         said = re.search(r"More than \d+ cards are drawn", LISTING).group(0)

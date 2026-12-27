@@ -10,7 +10,8 @@ The camera photographs an iPhone 16 Pro, 402 by 874 points at three pixels a
 point (1206 by 2622); the site shows each picture in a phone of its own drawn
 in CSS (site/assets/landing.css, .device), 290 pixels across at the most, so
 840 by 1826 is about three pixels for each one it is shown at, and each
-picture stays under 100 kB. The day as it is sent (share-day.png, 1080
+picture stays around 100 kB: one with much grain in it is pressed a little
+harder until it does. The day as it is sent (share-day.png, 1080
 across) is shown flat, and kept at two thirds of its size.
 
 Each picture is written under the name the pages use (SHOTS below), as WebP;
@@ -55,6 +56,14 @@ WELCOME = {
 }
 
 
+def save(picture: Image.Image, out: Path) -> None:
+    """[picture] as WebP, pressed no harder than its weight asks for."""
+    for quality in (82, 78, 74, 70, 66):
+        picture.save(out, 'WEBP', quality=quality, method=6)
+        if out.stat().st_size <= 105 * 1024:
+            return
+
+
 def main(argv: list[str]) -> int:
     if len(argv) not in (1, 2):
         print(__doc__, file=sys.stderr)
@@ -69,7 +78,7 @@ def main(argv: list[str]) -> int:
             continue
         picture = Image.open(src).convert('RGB').resize(size, Image.LANCZOS)
         out = into / f'{name}.webp'
-        picture.save(out, 'WEBP', quality=82, method=6)
+        save(picture, out)
         made.append(f'{out.relative_to(ROOT)} ({out.stat().st_size // 1024} kB)')
     for scene, name in WELCOME.items():
         found = sorted(shots.glob(f'welcome-*-mix-{scene}-rest.png'))
@@ -80,7 +89,7 @@ def main(argv: list[str]) -> int:
         keep = round(h * PHONE[0] / PHONE[1])
         picture = picture.crop(((w - keep) // 2, 0, (w - keep) // 2 + keep, h)).resize(PHONE, Image.LANCZOS)
         out = into / f'{name}.webp'
-        picture.save(out, 'WEBP', quality=82, method=6)
+        save(picture, out)
         made.append(f'{out.relative_to(ROOT)} ({out.stat().st_size // 1024} kB)')
     print('\n'.join(made) or 'no pictures in ' + str(shots))
     return 0 if made else 1

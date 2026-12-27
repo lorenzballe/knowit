@@ -8,7 +8,9 @@
 //   SHOTS=/some/folder flutter test tool/first_week_shots.dart \
 //     --update-goldens [--name "evening 4 (en|it) dark"]
 //
-// Two pictures an evening: `<evening>-<lang>-<theme>-card` and `-after`.
+// Two pictures an evening: `<evening>-<lang>-<theme>-card` and `-after`; and
+// the whole first run, a picture a page (`run-<lang>-<n>-<page>`), by
+// --name "the first run en".
 // The switches are the embedded document's, the ones that are live. PHONE
 // is big (390 by 844, as built), se (375 by 667) or max (440 by 956).
 //
@@ -227,32 +229,82 @@ void main() {
     await frames(tester, 10);
   }
 
+  /// The phone, its language and its store, as each picture has them.
+  void phone(WidgetTester tester, String lang) {
+    final TestPlatformDispatcher dispatcher = tester.platformDispatcher;
+    dispatcher.localeTestValue = Locale(lang);
+    dispatcher.localesTestValue = [Locale(lang)];
+    final TestFlutterView view = tester.view;
+    view.physicalSize = size * 3;
+    view.devicePixelRatio = 3;
+    view.padding = FakeViewPadding(top: top * 3, bottom: bottom * 3);
+    view.viewPadding = FakeViewPadding(top: top * 3, bottom: bottom * 3);
+    addTearDown(view.reset);
+    addTearDown(dispatcher.clearLocaleTestValue);
+    addTearDown(dispatcher.clearLocalesTestValue);
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('astut/widget'),
+      (call) async => call.method == 'installed' ? const <Object?>[] : null,
+    );
+    final Subscription before = Subscription.instance;
+    // ignore: invalid_use_of_visible_for_testing_member
+    Subscription.useForTest(_Store.answered());
+    // ignore: invalid_use_of_visible_for_testing_member
+    addTearDown(() => Subscription.useForTest(before));
+  }
+
+  // The whole first run as it is live, a picture at every page a reader
+  // stops on, and how many taps it took: from the welcome to the day's five.
+  for (final String lang in ['en', 'it']) {
+    testWidgets('the first run $lang', (tester) async {
+      phone(tester, lang);
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      debugDisableShadows = false;
+      // ignore: invalid_use_of_visible_for_testing_member
+      SharedPreferences.setMockInitialValues({'knowit.theme': 'dark'});
+      await tester.pumpWidget(const AstutoApp());
+      await frames(tester, 30);
+      int taps = 0;
+      int page = 0;
+      Future<void> stop(String name) =>
+          shoot(tester, 'run-$lang-${page++}-$name');
+      Future<void> press(Finder f, [int wait = 16]) async {
+        taps++;
+        await tester.tap(f.first);
+        await frames(tester, wait);
+      }
+
+      Finder key(String k) => find.byKey(ValueKey(k));
+      await stop('welcome');
+      await press(key('intro-start'), 24);
+      await stop('why');
+      await press(key('personal-why-curiosity'), 24);
+      await stop('when');
+      await press(key('personal-when-morning'), 24);
+      await stop('goal');
+      await press(key('personal-commit'), 24);
+      await stop('loves');
+      for (final String s in ['space', 'history', 'psychology']) {
+        await press(key('love-$s'), 6);
+      }
+      await stop('loves-three');
+      await press(key('loves-done'), 10);
+      await stop('after-three');
+      await frames(tester, 60);
+      await stop('card');
+      debugPrint('the first run $lang: $taps taps, $page pages');
+      await tester.pumpWidget(const SizedBox());
+      await frames(tester, 4);
+      debugDefaultTargetPlatformOverride = null;
+      debugDisableShadows = true;
+    });
+  }
+
   for (int n = 1; n <= 7; n++) {
     for (final String lang in ['en', 'it']) {
       for (final String theme in ['dark', 'light']) {
         testWidgets('evening $n $lang $theme', (tester) async {
-          final TestPlatformDispatcher dispatcher = tester.platformDispatcher;
-          dispatcher.localeTestValue = Locale(lang);
-          dispatcher.localesTestValue = [Locale(lang)];
-          final TestFlutterView view = tester.view;
-          view.physicalSize = size * 3;
-          view.devicePixelRatio = 3;
-          view.padding = FakeViewPadding(top: top * 3, bottom: bottom * 3);
-          view.viewPadding = FakeViewPadding(top: top * 3, bottom: bottom * 3);
-          addTearDown(view.reset);
-          addTearDown(dispatcher.clearLocaleTestValue);
-          addTearDown(dispatcher.clearLocalesTestValue);
-          tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-            const MethodChannel('astut/widget'),
-            (call) async =>
-                call.method == 'installed' ? const <Object?>[] : null,
-          );
-          final Subscription before = Subscription.instance;
-          // ignore: invalid_use_of_visible_for_testing_member
-          Subscription.useForTest(_Store.answered());
-          // ignore: invalid_use_of_visible_for_testing_member
-          addTearDown(() => Subscription.useForTest(before));
-
+          phone(tester, lang);
           debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
           debugDisableShadows = false;
           // ignore: invalid_use_of_visible_for_testing_member
