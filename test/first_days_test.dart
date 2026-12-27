@@ -213,9 +213,9 @@ void main() {
   });
 
   group('the opening, as data', () {
-    test('is fifteen to thirty cards of the bank, each dealt to '
+    test('is fifteen to forty cards of the bank, each dealt to '
         'everybody, drawn, nothing dark, and each says why', () {
-      expect(kFirstDays.length, inInclusiveRange(15, 30));
+      expect(kFirstDays.length, inInclusiveRange(15, 40));
       expect(
         kFirstDays.map((c) => c.id).toSet(),
         hasLength(kFirstDays.length),

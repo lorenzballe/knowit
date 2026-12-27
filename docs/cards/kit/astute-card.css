@@ -257,3 +257,6 @@ html.kit-preview body .card .keep:not(.gone)~.foot{margin-top:0}
 html.kit-app .opt:not(.on):not(.right):not(.wrong):not(.ok):not(.no):not(.now):not(.done):not(.tried):not(.picked):not(.off){box-shadow:none;background:color-mix(in srgb,var(--k) 13%,transparent)}
 html.kit-app .opt:not(.on):not(.right):not(.wrong):not(.ok):not(.no):not(.now):not(.done):not(.tried):not(.picked):not(.off):disabled{background:color-mix(in srgb,var(--k) 8%,transparent)}
 html.kit-app .sure .sb,html.kit-app .react .rb{box-shadow:none;background:color-mix(in srgb,var(--k) 13%,transparent)}
+/* And the one chosen is filled with the ink, its word in the card's colour, as .on has it above: the rule before
+   this one weighs more, and left the word in the card's colour on the card's colour. */
+html.kit-app .sure .sb.on,html.kit-app .react .rb.on{background:var(--k);color:var(--c)}
