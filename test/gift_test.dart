@@ -310,8 +310,10 @@ void main() {
 
       expect(find.byType(GiftScreen), findsOneWidget);
       expect(find.byType(TrialOfferScreen), findsNothing);
-      expect(find.text(_en.giftTitle(14)), findsOneWidget);
-      expect(find.text('Astute+ is yours for 14 days.'), findsOneWidget);
+      expect(_en.giftTitle(14), 'Astute+ is yours for 14 days.');
+      expect(find.text('Astute+ is yours for 14\u00a0days.'), findsOneWidget);
+      // The badge would say the headline's first word again.
+      expect(find.text(_en.plusNameCaps), findsNothing);
       expect(find.text('No card, nothing to cancel.'), findsOneWidget);
       // The days it goes by: today, and the fifteenth, the free plan again
       // with nothing charged. No price anywhere on it.
@@ -320,6 +322,28 @@ void main() {
       expect(find.text(_en.giftStepEndLine), findsOneWidget);
       expect(find.textContaining('€'), findsNothing);
       expect(find.text(_en.trialOfferFree), findsNothing);
+      // Over the words, the things it opens, in the room they leave: and
+      // the whole page on one screen.
+      final Rect hand = tester.getRect(find.byKey(const ValueKey('gift-show')));
+      final Rect title = tester.getRect(
+        find.byKey(const ValueKey('gift-headline')),
+      );
+      expect(hand.height, greaterThan(100));
+      expect(hand.bottom, lessThan(title.top));
+      expect(
+        tester
+            .state<ScrollableState>(
+              find
+                  .descendant(
+                    of: find.byKey(const ValueKey('gift-scroll')),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            )
+            .position
+            .maxScrollExtent,
+        0,
+      );
       // Given as it went up: Astute+, and nothing bought.
       expect(app.giftFrom, dateKey(app.today));
       expect(app.onGift, isTrue);

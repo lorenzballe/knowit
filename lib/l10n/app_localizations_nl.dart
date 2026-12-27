@@ -7344,6 +7344,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'liked': 'Je vond hem goed.',
       'saved': 'Je hebt hem bewaard.',
       'changed': 'Hij veranderde je mening.',
+      'right': 'Je had hem goed.',
       'other': 'Je hebt hem gehouden.',
     });
     return '$_temp0';
@@ -7362,7 +7363,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Elke dag vijf eigen kaarten, elke cursus en elk boek, en je cijfers week na week.';
+      'Elke dag alle vijf kaarten voor jou gekozen, elke cursus en boeken in 15 minuten.';
 
   @override
   String get firstOfferNotNow => 'Niet nu';
@@ -10037,8 +10038,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get sixthMore => 'Het stopt niet bij vijf.';
 
   @override
-  String get sixthMoreLine =>
-      'In Ontdek wachten nieuwe kaarten, spellen en boeken.';
+  String get sixthMoreLine => 'In Ontdek wachten nieuwe kaarten en boeken.';
 
   @override
   String get goalsTitle => 'Cursussen';
@@ -10423,4 +10423,21 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => 'Wat er speelt, met de knoppen.';
+
+  @override
+  String get firstDaysTitle => 'Je eerste dagen';
+
+  @override
+  String get firstDaysBest => 'De beste kaart tot nu toe';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      'Alle vijf kaarten voor jou gekozen, elke cursus, boeken in 15 minuten en een assistent bij elke kaart.';
+
+  @override
+  String get skillsAskLine =>
+      'In Ontdek vind je er kaarten en boeken voor. Je past het altijd aan in je profiel.';
+
+  @override
+  String get sixthCourseFree => 'Je eerste cursus is gratis.';
 }

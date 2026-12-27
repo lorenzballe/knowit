@@ -2,7 +2,7 @@
  "gate": null,
  "flags": {
   "trial.firstRun": true,
-  "firstRun.skips": false,
+  "firstRun.skips": false, "firstRun.skills": false,
   "trial.late": true,
   "offer.firstWeek": true,
   "offer.firstMonth": true,
@@ -20,7 +20,7 @@
   "retention.cardLevel": false,
   "retention.improving": false
  },
- "tunables": {"review.streakDays": 3, "trial.offerDay": 7, "trial.giftDay": 7, "consent.offerDay": 2, "parts.offerDay": 3, "crowd.minAnswers": 30, "crowd.dailyMin": 5,
+ "tunables": {"review.streakDays": 3, "trial.giftDay": 7, "consent.offerDay": 2, "crowd.minAnswers": 30, "crowd.dailyMin": 5,
     "done.tallMost": 125, "done.flipLift": 10, "done.fillMost": 100},
  "experiments": {"push.firstAsk": {"variants": ["firstDay"]}}
 }

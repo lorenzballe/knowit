@@ -7902,6 +7902,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'liked': 'Spodobała ci się.',
       'saved': 'Zapisałeś ją.',
       'changed': 'Zmieniła twoje zdanie.',
+      'right': 'Odpowiedziałeś dobrze.',
       'other': 'Zachowałeś ją.',
     });
     return '$_temp0';
@@ -7922,7 +7923,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Pięć własnych kart każdego dnia, każdy kurs i każda książka, a do tego twoje liczby tydzień po tygodniu.';
+      'Codziennie wszystkie pięć kart wybrane dla ciebie, wszystkie kursy i książki w 15 minut.';
 
   @override
   String get firstOfferNotNow => 'Nie teraz';
@@ -10693,7 +10694,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get sixthMoreLine =>
-      'W zakładce Odkrywaj czekają nowe karty, gry i książki.';
+      'W zakładce Odkrywaj czekają nowe karty i książki.';
 
   @override
   String get goalsTitle => 'Kursy';
@@ -11090,4 +11091,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => 'To, co gra, i przyciski.';
+
+  @override
+  String get firstDaysTitle => 'Twoje pierwsze dni';
+
+  @override
+  String get firstDaysBest => 'Najlepsza karta do tej pory';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      'Wszystkie pięć kart wybrane dla ciebie, wszystkie kursy, książki w 15 minut i asystent do każdej karty.';
+
+  @override
+  String get skillsAskLine =>
+      'W zakładce Odkrywaj znajdziesz do tego karty i książki. Zmienisz to w każdej chwili w Profilu.';
+
+  @override
+  String get sixthCourseFree => 'Pierwszy kurs jest za darmo.';
 }

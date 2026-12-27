@@ -10119,10 +10119,10 @@ abstract class AppLocalizations {
   /// **'The month\'s best card'**
   String get firstMonthBest;
 
-  /// Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind.
+  /// Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind; right: they answered it right, the hardest they did.
   ///
   /// In en, this message translates to:
-  /// **'{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} other{You kept it.}}'**
+  /// **'{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} right{You got it right.} other{You kept it.}}'**
   String firstOfferBestWhy(String why);
 
   /// The first week's and the first month's page: the line over the trial's days, under the reader's numbers. The word Astute+ is painted in the paywall's colours: keep it exactly 'Astute+'. days is the free days the store gives, 14.
@@ -10134,7 +10134,7 @@ abstract class AppLocalizations {
   /// Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week.
   ///
   /// In en, this message translates to:
-  /// **'Five cards of your own every day, every course and book, and your numbers week by week.'**
+  /// **'All five cards chosen for you every day, every course, and books in 15 minutes.'**
   String get firstOfferPlusLine;
 
   /// The first week's and the first month's page: the button that closes it, for good; a button as plain as the one that starts the trial.
@@ -13890,7 +13890,7 @@ abstract class AppLocalizations {
   /// Under sixthMore: what waits in the Explore tab (named as the tab is).
   ///
   /// In en, this message translates to:
-  /// **'New cards, games and books are waiting in Explore.'**
+  /// **'New cards and books are waiting in Explore.'**
   String get sixthMoreLine;
 
   /// Paths with a goal: the shelf and page title
@@ -14504,6 +14504,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is playing, with its controls.'**
   String get notifyVoiceLine;
+
+  /// The title of the offer page that comes after the reader's first days (the second finished day): over the figures of what they did so far. As short as Your first week.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first days'**
+  String get firstDaysTitle;
+
+  /// On the same page, before why it is the best: the card the reader did the most with in their first days.
+  ///
+  /// In en, this message translates to:
+  /// **'The best card so far'**
+  String get firstDaysBest;
+
+  /// The same line where the assistant is offered: what Astute+ opens, the assistant among it.
+  ///
+  /// In en, this message translates to:
+  /// **'All five cards chosen for you, every course, books in 15 minutes, and an assistant for every card.'**
+  String get firstOfferPlusLineAi;
+
+  /// Under What you want to learn, where the app asks it after a few days: what picking does, and where to change it. Explore and Profile are the tabs' names.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore will have cards and books for it. You can change it any time in Profile.'**
+  String get skillsAskLine;
+
+  /// The headline of the card after the day's five, on the free plan, on an evening it invites the reader to a course, before they have begun one: the first one they start is theirs whole. A cover of the course is over it and what the course teaches is under it. Short: it is set large.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first course is free.'**
+  String get sixthCourseFree;
 }
 
 class _AppLocalizationsDelegate

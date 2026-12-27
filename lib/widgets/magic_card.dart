@@ -28,6 +28,7 @@ class MagicCard extends StatefulWidget {
     this.headlineSize = 40,
     this.headlineLines = 2,
     this.picture,
+    this.pictureMost,
     this.rim = false,
   });
 
@@ -39,6 +40,9 @@ class MagicCard extends StatefulWidget {
 
   /// What the headline says, drawn over it, where the card has the room.
   final Widget? picture;
+
+  /// The most [picture] is given, where it is not [kPictureMost].
+  final double? pictureMost;
 
   /// The least [picture] is given, and the most: as much of the card's free
   /// room as there is between the two, so its top is never left empty.
@@ -213,7 +217,8 @@ class _MagicCardState extends State<MagicCard>
   double _pictureRoom(BuildContext context, BoxConstraints box) {
     if (!box.maxHeight.isFinite) return 0;
     for (
-      double tall = MagicCard.kPictureMost.value.toDouble();
+      double tall =
+          widget.pictureMost ?? MagicCard.kPictureMost.value.toDouble();
       tall >= MagicCard.pictureTall;
       tall -= 14
     ) {

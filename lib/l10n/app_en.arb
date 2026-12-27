@@ -8252,9 +8252,9 @@
  "@firstMonthBest": {
   "description": "The first month's page: the same, for the month."
  },
- "firstOfferBestWhy": "{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} other{You kept it.}}",
+ "firstOfferBestWhy": "{why, select, said{You told someone about it.} liked{You liked it.} saved{You saved it.} changed{It changed your mind.} right{You got it right.} other{You kept it.}}",
  "@firstOfferBestWhy": {
-  "description": "Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind.",
+  "description": "Under that card's question: why it is the best. said: the reader marked it as said to somebody; liked: they liked it; saved: they saved it; changed: they said it changed their mind; right: they answered it right, the hardest they did.",
   "placeholders": {
    "why": {
     "type": "String"
@@ -8270,7 +8270,7 @@
    }
   }
  },
- "firstOfferPlusLine": "Five cards of your own every day, every course and book, and your numbers week by week.",
+ "firstOfferPlusLine": "All five cards chosen for you every day, every course, and books in 15 minutes.",
  "@firstOfferPlusLine": {
   "description": "Under it, one line on what Astute+ is: five cards of the reader's own every day, every path and book, and their numbers week by week."
  },
@@ -10200,7 +10200,7 @@
   "@sixthMore": {
     "description": "The card that closes the finished day's shelf, on Astute+: the day does not end at the five cards. A headline, short."
   },
-  "sixthMoreLine": "New cards, games and books are waiting in Explore.",
+  "sixthMoreLine": "New cards and books are waiting in Explore.",
   "@sixthMoreLine": {
     "description": "Under sixthMore: what waits in the Explore tab (named as the tab is)."
   },
@@ -10409,5 +10409,15 @@
   "notifyVoiceName": "Lessons read aloud",
   "@notifyVoiceName": {"description": "Android settings: the name of the media controls' channel, for lessons and books read aloud."},
   "notifyVoiceLine": "What is playing, with its controls.",
-  "@notifyVoiceLine": {"description": "Android settings: what the media controls' channel is for."}
+  "@notifyVoiceLine": {"description": "Android settings: what the media controls' channel is for."},
+  "firstDaysTitle": "Your first days",
+  "@firstDaysTitle": {"description": "The title of the offer page that comes after the reader's first days (the second finished day): over the figures of what they did so far. As short as Your first week."},
+  "firstDaysBest": "The best card so far",
+  "@firstDaysBest": {"description": "On the same page, before why it is the best: the card the reader did the most with in their first days."},
+  "firstOfferPlusLineAi": "All five cards chosen for you, every course, books in 15 minutes, and an assistant for every card.",
+  "@firstOfferPlusLineAi": {"description": "The same line where the assistant is offered: what Astute+ opens, the assistant among it."},
+  "skillsAskLine": "Explore will have cards and books for it. You can change it any time in Profile.",
+  "@skillsAskLine": {"description": "Under What you want to learn, where the app asks it after a few days: what picking does, and where to change it. Explore and Profile are the tabs' names."},
+  "sixthCourseFree": "Your first course is free.",
+  "@sixthCourseFree": {"description": "The headline of the card after the day's five, on the free plan, on an evening it invites the reader to a course, before they have begun one: the first one they start is theirs whole. A cover of the course is over it and what the course teaches is under it. Short: it is set large."}
 }

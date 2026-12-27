@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Ein Tag gelesen} other{{n} Tage gelesen}}",
   "firstWeekBest": "Die beste Karte der Woche",
   "firstMonthBest": "Die beste Karte des Monats",
-  "firstOfferBestWhy": "{why, select, said{Du hast jemandem davon erzählt.} liked{Sie hat dir gefallen.} saved{Du hast sie gespeichert.} changed{Sie hat deine Meinung geändert.} other{Du hast sie behalten.}}",
+  "firstOfferBestWhy": "{why, select, said{Du hast jemandem davon erzählt.} liked{Sie hat dir gefallen.} saved{Du hast sie gespeichert.} changed{Sie hat deine Meinung geändert.} right{Du lagst richtig.} other{Du hast sie behalten.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+, einen Tag kostenlos} other{Astute+, {days} Tage kostenlos}}",
-  "firstOfferPlusLine": "Jeden Tag fünf eigene Karten, jeder Kurs und jedes Buch und deine Zahlen Woche für Woche.",
+  "firstOfferPlusLine": "Jeden Tag alle fünf Karten für dich ausgesucht, jeder Kurs und Bücher in 15 Minuten.",
   "firstOfferNotNow": "Nicht jetzt",
   "listenEntry": "Hör dir die fünf von heute an",
   "listenEntryShort": "Anhören",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "Das bin ich nicht. Ändern",
   "skillsPickLine": "Wähle, worin du besser werden willst.",
   "sixthMore": "Nach fünf ist nicht Schluss.",
-  "sixthMoreLine": "In Entdecken warten neue Karten, Spiele und Bücher.",
+  "sixthMoreLine": "In Entdecken warten neue Karten und Bücher.",
   "goalsTitle": "Kurse",
   "goalsLine": "Je ein Ziel, Schritt für Schritt.",
   "goalStep": "Schritt {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Tägliche Karten",
   "notifyDailyLine": "Der Hinweis, dass deine fünf bereit sind.",
   "notifyVoiceName": "Vorgelesene Lektionen",
-  "notifyVoiceLine": "Was gerade läuft, mit den Tasten."
+  "notifyVoiceLine": "Was gerade läuft, mit den Tasten.",
+  "firstDaysTitle": "Deine ersten Tage",
+  "firstDaysBest": "Die beste Karte bisher",
+  "firstOfferPlusLineAi": "Alle fünf Karten für dich ausgesucht, jeder Kurs, Bücher in 15 Minuten und ein Assistent für jede Karte.",
+  "skillsAskLine": "In Entdecken findest du dann Karten und Bücher dazu. Ändern kannst du es jederzeit im Profil.",
+  "sixthCourseFree": "Dein erster Kurs ist gratis."
 }

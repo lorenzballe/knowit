@@ -31,6 +31,7 @@ import 'package:astuto/data/daily.dart' show dealDay;
 import 'package:astuto/data/levels.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/data/skills.dart' show Skill;
 import 'package:astuto/debug_flags.dart';
 import 'package:astuto/explore/blocks/core/your_day_block.dart'
     show kStreakOrange;
@@ -1579,19 +1580,162 @@ void main() {
     });
   });
 
+  group('what they want to learn, asked at the end of a day', () {
+    final Finder page = find.byKey(const ValueKey('profile-skills-sheet'));
+    final Finder skip = find.byKey(const ValueKey('skills-skip'));
+    final Finder done = find.byKey(const ValueKey('profile-skills-done'));
+    final Finder tip = find.byKey(const ValueKey('profile-tip'));
+
+    /// A reader on their [n]th day, the evening's other questions had.
+    Map<String, Object> onDay(int n) => {
+      ..._installed(),
+      'knowit.pushAsked': true,
+      'knowit.reviewAsked': true,
+      'knowit.accountOffered': true,
+      'knowit.placeAsks': 9,
+      'knowit.widgetAsked': true,
+      'knowit.streak': n - 1,
+      'knowit.bestStreak': n - 1,
+      'knowit.lastCompletionDate': _day(1),
+      'knowit.completedDates': [for (var i = n - 1; i >= 1; i--) _day(i)],
+    };
+
+    Future<void> open(WidgetTester tester, Map<String, Object> prefs) async {
+      _noWidgets(tester);
+      SharedPreferences.setMockInitialValues(prefs);
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+    }
+
+    /// The five read, the card after them thrown, the evening at rest.
+    Future<void> readToRest(WidgetTester tester) async {
+      await _readFive(tester);
+      await _wait(tester);
+      expect(page, findsNothing, reason: 'not over the card after the fifth');
+      if (_offer.evaluate().isNotEmpty) await _throw(tester);
+      await _wait(tester, seconds: 5);
+    }
+
+    testWidgets('the fourth evening, at rest: one pick is kept as it is '
+        'made, Done closes it, and it is never asked again', (tester) async {
+      await open(tester, onDay(4));
+      expect(page, findsNothing, reason: 'not before the five');
+      await readToRest(tester);
+      expect(page, findsOneWidget);
+      expect(find.text(_en.skillsRowTitle), findsOneWidget);
+      expect(find.text(_en.skillsAskLine), findsOneWidget);
+      expect(skip, findsOneWidget);
+      expect(said.of('skills opened').single['from'], 'evening');
+      final AppState app = _appOf(tester);
+      expect(app.skillsAskedToday, isTrue);
+
+      await tester.tap(
+        find.byKey(ValueKey('profile-skills-${Skill.values[1].name}')),
+      );
+      await _settle(tester);
+      expect(app.skills, [Skill.values[1].name]);
+      expect(skip, findsNothing, reason: 'something is picked: Done');
+      await tester.tap(done);
+      await _wait(tester, seconds: 4);
+      expect(page, findsNothing);
+      expect(tip, findsNothing, reason: 'one thing an evening');
+
+      // Opened again the same evening, and the days after: never again.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(const AstutoApp());
+      await _wait(tester, seconds: 5);
+      expect(page, findsNothing);
+      expect(said.of('skills opened'), hasLength(1));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('Skip picks nothing and is an answer too', (tester) async {
+      await open(tester, onDay(4));
+      await readToRest(tester);
+      expect(page, findsOneWidget);
+      await tester.tap(find.descendant(of: skip, matching: find.byType(Text)));
+      await _wait(tester);
+      expect(page, findsNothing);
+      final AppState app = _appOf(tester);
+      expect(app.skills, isEmpty);
+      expect(app.skillsAskDue, isFalse);
+      final SharedPreferences prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('knowit.skillsAskedOn'), _day(0));
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('not on the third evening, nor of a reader who has picked '
+        'theirs', (tester) async {
+      await open(tester, onDay(3));
+      await readToRest(tester);
+      expect(page, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, {
+        ...onDay(5),
+        'knowit.skills': [Skill.values.first.name],
+      });
+      await readToRest(tester);
+      expect(page, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('an evening that had another question is not its: the next '
+        'one is', (tester) async {
+      await open(tester, {...onDay(4), 'knowit.reviewAskedOn': _day(0)});
+      await readToRest(tester);
+      expect(page, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await open(tester, onDay(5));
+      await readToRest(tester);
+      expect(page, findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('0, and it is never asked; another number, another day', (
+      tester,
+    ) async {
+      void day(int n) => Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'skills-day-${_docs++}',
+            'app': {
+              'tunables': {'skills.askDay': n},
+            },
+            'strings': <String, Object?>{},
+            'explore': null,
+            'looks': null,
+          }),
+        ),
+      );
+      day(0);
+      await open(tester, onDay(9));
+      await readToRest(tester);
+      expect(page, findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      day(2);
+      await open(tester, onDay(2));
+      await readToRest(tester);
+      expect(page, findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('the tip that Profile holds the rest', () {
     final Finder tip = find.byKey(const ValueKey('profile-tip'));
     final Finder later = find.byKey(const ValueKey('profile-tip-later'));
     final Finder open = find.byKey(const ValueKey('profile-tip-open'));
 
-    /// A reader on their fourth day, the day the tip comes on: three read,
-    /// the city asked for and put by.
-    Map<String, Object> fourth() => {
+    /// A reader on their sixth day, the day the tip comes on: five read,
+    /// the city asked for and put by, what they want to learn asked on the
+    /// fourth and nothing picked.
+    Map<String, Object> sixth() => {
       ..._installed(),
-      'knowit.streak': 3,
-      'knowit.bestStreak': 3,
+      'knowit.streak': 5,
+      'knowit.bestStreak': 5,
       'knowit.lastCompletionDate': _day(1),
-      'knowit.completedDates': [_day(3), _day(2), _day(1)],
+      'knowit.completedDates': [for (var i = 5; i >= 1; i--) _day(i)],
+      'knowit.skillsAskedOn': _day(2),
     };
 
     /// What comes before it on such an evening — the card after the fifth
@@ -1625,10 +1769,10 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('shown once the fourth day is read and the evening is at '
+    testWidgets('shown once the sixth day is read and the evening is at '
         'rest; never before, never twice', (tester) async {
       _noWidgets(tester);
-      SharedPreferences.setMockInitialValues(fourth());
+      SharedPreferences.setMockInitialValues(sixth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       for (var i = 0; i < kPillsPerDay - 1; i++) {
@@ -1662,7 +1806,7 @@ void main() {
     ) async {
       _noWidgets(tester);
       _serverSays();
-      SharedPreferences.setMockInitialValues(fourth());
+      SharedPreferences.setMockInitialValues(sixth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await _readFive(tester);
@@ -1682,7 +1826,7 @@ void main() {
       tester,
     ) async {
       _noWidgets(tester);
-      SharedPreferences.setMockInitialValues(fourth());
+      SharedPreferences.setMockInitialValues(sixth());
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
       await _readFive(tester);
@@ -1707,7 +1851,7 @@ void main() {
     testWidgets('never on a day not finished, nor once seen', (tester) async {
       _noWidgets(tester);
       SharedPreferences.setMockInitialValues({
-        ...fourth(),
+        ...sixth(),
         'knowit.profileTipShown': true,
       });
       await tester.pumpWidget(const AstutoApp());
@@ -1728,7 +1872,7 @@ void main() {
           addTearDown(tester.platformDispatcher.clearLocalesTestValue);
         }
         SharedPreferences.setMockInitialValues({
-          ...fourth(),
+          ...sixth(),
           // Three subjects loved, in the order they were tapped, and no
           // skill picked.
           'knowit.loved': ['space', 'food', 'history'],

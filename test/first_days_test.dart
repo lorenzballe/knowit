@@ -3,6 +3,7 @@
 // and nothing of it for a reader who was past the first run before. Then the
 // rest of the first week, still mostly drawn.
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -103,6 +104,36 @@ Deal? _openingDay(
     exclude: read,
     asking: asking,
   );
+}
+
+/// A day of the opening for a reader who left the mix as it starts and
+/// loves [loved], as the app deals it, [asking] of the five asking.
+Deal _lovedDay(
+  List<String> loved, {
+  required int day,
+  Set<String> read = const {},
+  int? asking,
+}) {
+  final ReaderProfile profile = ReaderProfile.read(
+    weights: _everything,
+    loved: loved,
+  );
+  final Map<String, double> leaned = {
+    for (final e in _everything.entries)
+      e.key: loved.contains(e.key) ? e.value * kLoveLean : e.value,
+  };
+  return dealOpening(
+    date: DateTime(_start.year, _start.month, _start.day + day),
+    topics: _subjectsOf(_everything),
+    claimed: profile.claimed,
+    loved: profile.loved,
+    mix: _everything,
+    weights: profile.weightsOn(day, leaned),
+    levels: profile.levelsUnder(const {}),
+    taste: profile.lean,
+    exclude: read,
+    asking: asking,
+  )!;
 }
 
 /// A reader's day of the rest of the first week ([day] 3 to 6), dealt as
@@ -343,34 +374,6 @@ void main() {
   });
 
   group('the subjects a reader loves', () {
-    /// A day of the opening for a reader who left the mix as it starts and
-    /// loves [loved], as the app deals it.
-    Deal lovedDay(
-      List<String> loved, {
-      required int day,
-      Set<String> read = const {},
-    }) {
-      final ReaderProfile profile = ReaderProfile.read(
-        weights: _everything,
-        loved: loved,
-      );
-      final Map<String, double> leaned = {
-        for (final e in _everything.entries)
-          e.key: loved.contains(e.key) ? e.value * kLoveLean : e.value,
-      };
-      return dealOpening(
-        date: DateTime(_start.year, _start.month, _start.day + day),
-        topics: _subjectsOf(_everything),
-        claimed: profile.claimed,
-        loved: profile.loved,
-        mix: _everything,
-        weights: profile.weightsOn(day, leaned),
-        levels: profile.levelsUnder(const {}),
-        taste: profile.lean,
-        exclude: read,
-      )!;
-    }
-
     for (final List<String> loved in const [
       ['space', 'history', 'music'],
       ['music', 'art', 'cinema'],
@@ -380,7 +383,7 @@ void main() {
           'opening, the rest the opening as listed', () {
         final Set<String> read = {};
         for (var day = 0; day < kOpeningDays; day++) {
-          final Deal deal = lovedDay(loved, day: day, read: read);
+          final Deal deal = _lovedDay(loved, day: day, read: read);
           final List<String> subjects = [for (final p in deal.cards) p.topic];
           expect(deal.cards, hasLength(kPillsPerDay), reason: 'day ${day + 1}');
           for (final String key in loved) {
@@ -409,7 +412,7 @@ void main() {
 
     test('the opening\'s own card of a subject loved comes before the '
         'dealer\'s', () {
-      final Deal deal = lovedDay(const ['space'], day: 0);
+      final Deal deal = _lovedDay(const ['space'], day: 0);
       final Set<String> opening = {for (final c in kFirstDays) c.id};
       final Pill space = deal.cards.firstWhere((p) => p.topic == 'Space');
       expect(opening, contains(space.id));
@@ -697,6 +700,115 @@ void main() {
         },
       });
       expect(openingFor(_start).first.id, ours.id);
+    });
+  });
+
+  group('the opening that is live (remote/onboarding.json)', () {
+    late Map<String, Object?> live;
+    late Map<String, List<String>> days;
+
+    setUp(() {
+      live =
+          jsonDecode(File('remote/onboarding.json').readAsStringSync())
+              as Map<String, Object?>;
+      days = {
+        for (final MapEntry<String, Object?> e
+            in (live['opening']! as Map<String, Object?>).entries)
+          e.key: (e.value! as List<Object?>).cast<String>(),
+      };
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'live-opening',
+            'onboarding': live,
+          }),
+        ),
+      );
+    });
+
+    tearDown(Remote.reset);
+
+    test('each card is dealt to everybody, drawn, nothing dark, and all of '
+        'them are taken up', () {
+      final Set<String> dealt = _ids(PillBank.cards).toSet();
+      final List<String> all = [for (final List<String> d in days.values) ...d];
+      expect(all.toSet(), hasLength(all.length), reason: 'no card twice');
+      for (final String id in all) {
+        final Pill? p = PillBank.byId(id);
+        expect(p, isNotNull, reason: '$id is not in the bank');
+        expect(dealt, contains(id), reason: '$id is not dealt');
+        expect(drawnForFirstDays(p!), isTrue, reason: '$id has no drawing');
+        expect(p.mature, isFalse, reason: id);
+        expect(p.mood, isNot('dark'), reason: id);
+      }
+      expect(_ids(openingFor(_start)).toSet(), all.toSet());
+    });
+
+    test('a reader who leaned nowhere: five subjects a day, two cards to '
+        'read and three that ask, one with a right answer at least; each '
+        'day its own list, once the first run has played its first card', () {
+      for (final bool played in [true, false]) {
+        // The card the first run plays (AppState.firstRunCard) is the
+        // opening's first: the first day lists one more for it. Where the
+        // first run plays none, that one waits for the next morning.
+        final Set<String> read = {if (played) openingFor(_start).first.id};
+        final Set<String> subjects = {};
+        for (var day = 0; day < kOpeningDays; day++) {
+          final String where = 'day ${day + 1}, first card played: $played';
+          final Deal deal = _openingDay(
+            _choices['skipped']!,
+            day: day,
+            read: read,
+          )!;
+          if (played) {
+            expect(
+              _ids(deal.cards),
+              unorderedEquals(
+                days['${day + 1}']!.where((id) => !read.contains(id)),
+              ),
+              reason: where,
+            );
+          }
+          expect(
+            deal.cards.map((p) => p.topic).toSet(),
+            hasLength(kPillsPerDay),
+            reason: where,
+          );
+          expect(
+            deal.cards.where((p) => p.asksSomething),
+            hasLength(kOpeningAsks),
+            reason: where,
+          );
+          expect(
+            deal.cards.where((p) => p.asksSomething && p.isGraded),
+            isNotEmpty,
+            reason: where,
+          );
+          read.addAll(_ids(deal.cards));
+          subjects.addAll(deal.cards.map((p) => p.topic));
+        }
+        expect(subjects.length, greaterThanOrEqualTo(12));
+      }
+    });
+
+    test('three subjects loved are there on each of the days', () {
+      const List<String> loved = ['history', 'space', 'food'];
+      final Set<String> read = {};
+      for (var day = 0; day < kOpeningDays; day++) {
+        final Deal deal = _lovedDay(
+          loved,
+          day: day,
+          read: read,
+          asking: kOpeningAsks,
+        );
+        expect(
+          deal.cards.map((p) => topicKeyForName(p.topic)),
+          containsAll(loved),
+          reason: 'day ${day + 1}',
+        );
+        read.addAll(_ids(deal.cards));
+      }
     });
   });
 

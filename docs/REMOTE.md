@@ -213,7 +213,7 @@ The knobs this build reads:
 | `invite` | switch | off | — | Invita un amico: in the profile, "Invite a friend" (a link with the reader's code, through the share sheet, to `astutetheapp.com/invito`) and "Have a code?" for a new reader; a week of Astute+ for each of the two once the friend has finished a first day (functions/src/invite.ts). Off in `remote/app.json` until RevenueCat's key is in place; even on, nothing shows while the server answers "not configured" | `AppState.inviteOn` (lib/screens/profile_screen.dart, lib/widgets/invite_sheet.dart) |
 | `firstRun.loves` | switch | on | — | the first run's one question, asked in the positive: after the welcome, up to three subjects the reader loves, or none (Skip); their first three days open on a card of each, and their own cards lean to them after (twice as much); off, the first run goes from the welcome to the day. Your mix is no longer asked in the first run: it is in Profile's fine-tuning | `AppState.lovesAsked` (lib/main.dart) |
 | `firstRun.skips` | switch | off | — | the first run's question after the loves: which subjects the reader would rather not have, up to `firstRun.skipsMost`, or none (Skip); they leave Your mix, where they can be put back. Its place is the step `skips` of `remote/onboarding.json` | `AppState.skipsAsked` (lib/main.dart) |
-| `firstRun.skills` | switch | on | — | the first run's last question: which skills to train, as many as the reader likes or none (Skip), the same list Profile has; off, it is not asked. Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
+| `firstRun.skills` | switch | off | — | which skills to train as the first run's last question, as many as the reader likes or none (Skip), the same list Profile has; off, it is asked at the end of a later day instead (`skills.askDay`). Its place among the questions is the step `skills` of `remote/onboarding.json` | `AppState.skillsAsked` (lib/main.dart) |
 | `firstRun.contact` | switch | off | — | the first run that opens on a card: after the welcome one real card, then four pairs of covers to choose between, the three loved lit on the subjects tapped, the few questions, and a last page that says back what was understood; off, the first run asks its questions first, as it always did | `AppState.contactFirst` (lib/main.dart) |
 | `paywall.show` | switch | on | — | the paywall's first screen shows what it sells and stands whole on every phone: a hand of three, a card to read between a course and a book (`paywall.json`'s `cards`, `courses` and `books`), the door's own headline and the line that says the difference (or `paywall.json`'s), two things Astute+ gives (`points`), the plans lined rather than filled; off, the opening before it ("Sharper by" the month) | `kPaywallShowFlag` (lib/screens/paywall_show.dart) |
 | `parts.offer` | switch | on | — | Which parts, offered once on the finished day's shelf from the `parts.offerDay`th finished day, to a reader who has not chosen any parts already: the question the first run no longer asks | `AppState.partsOfferDue` (lib/widgets/parts_offer.dart) |
@@ -234,7 +234,7 @@ The knobs this build reads:
 | `deck.count` | switch | off | — | the count of cards at the head of a deck opened from Explore | `DeckViewerScreen.kCount` (lib/screens/deck_viewer_screen.dart) |
 | `less.understood` | switch | on | — | whether "we got it" follows enough swipes down on one subject | `lib/state/app_state.dart` |
 | `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |
-| `trial.late` | switch | on | — | the full offer of Astute+ waits for the first week's page: day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
+| `trial.late` | switch | on | — | the full offer of Astute+ waits for the first days' page (`trial.offerDay`): day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
 | `journey.preview` | switch | off | — | Your journey for a reader on the free plan: their own journey, worked out from their answers, behind a soft blur, one figure of it in the clear each week (blind spot, strong point, how sure against how right, cards remembered, the next that can be said when one cannot yet), and the way to Astute+ under it; off, its doors open the plans as they always did | `AppState.journeyPreviewOn` (lib/screens/journey_preview.dart) |
 | `today.cardRim` | switch | on | — | the card after the fifth wears the turning rim of every colour, with its light; off, a quiet panel | `MagicCard.kRim` (lib/widgets/magic_card.dart) |
 | `explore.feedCalm` | switch | on | — | in Explore's endless mosaic the large cards keep their colour and the others stand on dark paper, their mark coloured; off, every card in full colour | `kFeedCalm` (lib/explore/blocks/core/feed_block.dart) |
@@ -262,10 +262,11 @@ The knobs this build reads:
 | `firstDay.askAgain` | switch | off | — | a reader who closed the end of their first day without answering its "Remind me tomorrow" is asked once more, on the reminder sheet, the same evening; off, on the next finished day | `kFirstDayAskAgain` (lib/widgets/first_day.dart) |
 | `firstDay.ring` | number | 168 | 100 to 200 | the end of the first day: how wide the day's ring is at most, on a phone with the room | `kFirstDayRing` |
 | `firstDay.card` | number | 196 | 0 to 320 | the end of the first day: how much of tomorrow's first card shows, at most, on a card 346 wide; 0 shows none | `kFirstDayCard` |
-| `profileTip.day` | number | 4 | 1 to 60 | the finished day "Make it yours" (what Profile holds) comes on | `kProfileTipDay` (lib/widgets/profile_tip.dart) |
+| `profileTip.day` | number | 6 | 1 to 60 | the finished day "Make it yours" (what Profile holds) comes on | `kProfileTipDay` (lib/widgets/profile_tip.dart) |
+| `skills.askDay` | number | 4 | 0 to 60 | the finished day What you want to learn is asked at the end of, once, to a reader who has picked nothing in Profile; or the first evening after it with no larger question of its own. 0, never | `AppState.skillsAskDue` (lib/main.dart) |
 | `place.firstAskDay` | number | 2 | 1 to 20 | the finished days before the place's sheet first asks | `AppState.shouldAskForPlace` |
 | `place.lastAskDay` | number | 7 | 2 to 30, after `place.firstAskDay` | the finished days before it asks the second and last time (a phone keeps thirty) | `AppState.shouldAskForPlace` |
-| `parts.offerDay` | number | 3 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
+| `parts.offerDay` | number | 5 | 2 to 30 | the finished days before Which parts is offered on the shelf | `AppState.partsOfferDue` |
 | `title.cards` | number | 0 | 0 to 3 | how many of the reader's own cards come out on the new title's fan | `kTitleCards` (lib/retention/levels_live.dart) |
 | `title.pace` | number | 100 | 50 to 200 | how fast the new title's scene plays, in percent of its own pace | `kTitlePace` (lib/retention/levels_live.dart) |
 | `title.confetti` | number | 170 | 0 to 240 | how many papers fall on the new title's screen | `kTitleConfetti` (lib/retention/levels_live.dart) |
@@ -346,6 +347,8 @@ The knobs this build reads:
 | `skills.shelfMarkSize` | number | 21 | 12 to 32 | how large that mark is, in points | `kShelfMarkSize` (lib/explore/blocks/core/learn_for_block.dart) |
 | `why.thumb` | number | 620 | 200 to 1500 | how long the thumb on More and Less in Why this card takes, in milliseconds | `kWhyThumb` (lib/widgets/why_sheet.dart) |
 | `sixth.pictureMost` | number | 210 | 84 to 280 | the most points tall the fan of five stands on the card after the fifth; less where the words need the room | `MagicCard.kPictureMost` (lib/widgets/magic_card.dart) |
+| `sixth.inviteMost` | number | 270 | 84 to 320 | the most points tall the book in front stands on that card, on the evenings it invites to a course or a book; less where the words need the room | `kSixthInviteMost` (lib/widgets/sixth_invite.dart) |
+| `sixth.sellNights` | number | 3 | 0 to 7 | how many evenings in seven the card after the fifth offers Astute+, the first always; on the others it invites to a course, the week's free book or Explore. 7 is every evening, 0 none | `sixthOffersTonight` (lib/state/sixth_line.dart) |
 | `success.pace` | number | 140 | 60 to 300 | how fast the animation after a purchase runs, in hundredths of the pace it was drawn at; the confetti always falls at its own pace | `kSuccessPace` (lib/screens/purchase_success_screen.dart) |
 | `success.confetti` | number | 220 | 0 to 400 | how many pieces of confetti burst out of the circle after a purchase | `kSuccessConfetti` (lib/screens/purchase_success_screen.dart) |
 | `page.footFade` | number | 40 | 0 to 80 | how tall the fade over the tab bar is on Explore, its search and Profile, in points; 0 takes it away | `kFootFade` (lib/widgets/foot_fade.dart) |
@@ -426,7 +429,7 @@ The knobs this build reads:
 | `daily.guess` | number | 332 | 310 to 440 | how tall a card of Take a guess is, in points | `kDailyGuess` (lib/explore/blocks/core/daily_card_play.dart) |
 | `daily.claims` | number | 4 | 1 to 8 | How many claims Where do you stand? has in a day | `kDailyClaims` (daily_card_stance.dart) |
 | `daily.claim` | number | 302 | 264 to 400 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
-| `trial.offerDay` | number | 7 | 2 to 30 | the finished day the first week's page (the full offer of Astute+) comes on | `firstOfferWindow` (lib/state/first_offers.dart) |
+| `trial.offerDay` | number | 2 | 2 to 30 | the finished day the first days' page (the full offer of Astute+) comes on, or one of the three after it when that evening is something else's. It says "Your first days"; of 7 to 10 days, "Your first week". A build before 28 December 2026 says the week whatever the day: with one of those still about, leave it out of the document, and each build uses its own | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |
 | `onboarding.handoverMs` | number | 1400 | 0 to 4000 | how long the end of the first run takes to turn from its dark steps into the app's own ground | `AppState.kHandoverKnob` (lib/main.dart) |
@@ -1163,10 +1166,18 @@ switches the loves off.
 build's own hand-picked list (lib/data/first_days.dart), so a card of the
 first impression is changed, added or moved without a build:
 `{"opening": {"1": [ids], "2": [ids], "3": [ids], "more": [ids]}}`, five ids
-at least for each day, every one a card of the bank, none twice; `more` are
-the ones kept for a reader's own subjects. A build that knows fewer than
-fifteen of them keeps its own list. A single card is taken out by retiring
-it in the bank, with no list at all.
+at least for each day, every one a live card of the bank with a drawing, never
+a dark one or one for grown-ups, none twice; `more` are the ones kept for a
+reader's own subjects. The lists are dealt in their order: a subject the
+reader loves first, then the rest, two cards to read and three that ask a
+day. So the very first card is the one the first run plays (`trial.firstRun`)
+to a reader who named no subject, and day `1` has six. A build that knows
+fewer than fifteen of them keeps its own list. A single card is taken out by
+retiring it in the bank and here.
+
+The list of 28 December 2026 opens on the cards the owner loved: fifteen of
+the first sixteen, fourteen subjects in three days, at least one a day that
+asks how sure. To go back to the build's own, take `opening` out.
 
 #### `games` — the challenges
 

@@ -136,7 +136,13 @@ void _server() => Remote.adopt(
       'schema': 1,
       'hash': 'money-shots-${_docs++}',
       'app': {
-        'flags': {'trial.reverse': true, 'trial.firstRun': true, 'cardAi': true},
+        'flags': {
+          'trial.reverse': true,
+          'trial.firstRun': true,
+          'cardAi': true,
+          // SHOW=off: the opening before the hand of three things.
+          'paywall.show': Platform.environment['SHOW'] != 'off',
+        },
         'tunables': {'explore.freeCards': 20},
       },
       'strings': <String, Object?>{},
@@ -384,9 +390,7 @@ void main() {
         image.image,
     };
     if (shown.isEmpty) return;
-    final BuildContext context = tester.element(
-      find.byType(MaterialApp).first,
-    );
+    final BuildContext context = tester.element(find.byType(MaterialApp).first);
     await tester.runAsync(() async {
       for (final ImageProvider p in shown) {
         await precacheImage(

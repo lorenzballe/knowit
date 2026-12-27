@@ -16,13 +16,17 @@ three days, by day, in place of the build's own (lib/data/first_days.dart):
 
     {"opening": {"1": [five ids at least], "2": [...], "3": [...], "more": [...]}}
 
-each a card of the bank with a drawn page; `more` are the ones kept for a
-reader's own subjects. A build that lacks enough of them keeps its own list.
+each a card of the bank with a drawn page, live, and never a dark one or one
+for grown-ups; `more` are the ones kept for a reader's own subjects. The order
+is the order they are dealt in, so the very first is the card the first run
+plays (`trial.firstRun`) to a reader who named no subject. A build that lacks
+enough of them keeps its own list.
 Their words are strings (personalWhyTitle, …,
 lovesTitle) in remote/strings/. Layouts by audience as everywhere.
 """
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from parts import kit
@@ -32,12 +36,26 @@ DAYS = ("1", "2", "3", "more")
 BANK = Path(__file__).resolve().parents[2] / "cards" / "bank"
 
 
+def _unfit(path: Path) -> str | None:
+    """Why a card of the bank cannot stand in a new reader's first days, or None."""
+    card = json.loads(path.read_text(encoding="utf-8"))
+    if card.get("disabled"):
+        return "is retired: no reader is dealt it"
+    if card.get("mature"):
+        return "is for grown-ups"
+    if card.get("mood") == "dark":
+        return "is a dark one"
+    if not path.with_suffix(".html").exists() and not card.get("scene"):
+        return "has no drawing"
+    return None
+
+
 def _opening(value, where: str) -> list[str]:
-    """The opening's cards by day: three days of five at least, each a card of the bank, none twice."""
+    """The opening's cards by day: three days of five at least, each a live card of the bank, none twice."""
     if not isinstance(value, dict):
         return [f"{where}: is a map of {kit.listed(DAYS)} to lists of card ids"]
     problems = [f"{kit.at(where, k)}: is not one of {kit.listed(DAYS)}" for k in value if k not in DAYS]
-    known = {p.stem for p in BANK.glob("*/*.json")}
+    known = {p.stem: p for p in BANK.glob("*/*.json")}
     seen: set[str] = set()
     for day in DAYS:
         ids = value.get(day, [])
@@ -49,6 +67,8 @@ def _opening(value, where: str) -> list[str]:
         for i in ids:
             if i not in known:
                 problems.append(f"{kit.at(where, day)}: {i!r} is not a card of the bank")
+            elif why := _unfit(known[i]):
+                problems.append(f"{kit.at(where, day)}: {i!r} {why}")
             if i in seen:
                 problems.append(f"{kit.at(where, day)}: {i!r} is listed twice")
             seen.add(i)

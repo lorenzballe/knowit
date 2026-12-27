@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Un giorno di lettura} other{{n} giorni di lettura}}",
   "firstWeekBest": "La carta migliore della settimana",
   "firstMonthBest": "La carta migliore del mese",
-  "firstOfferBestWhy": "{why, select, said{L’hai raccontata a qualcuno.} liked{Ti è piaciuta.} saved{L’hai salvata.} changed{Ti ha fatto cambiare idea.} other{L’hai tenuta.}}",
+  "firstOfferBestWhy": "{why, select, said{L’hai raccontata a qualcuno.} liked{Ti è piaciuta.} saved{L’hai salvata.} changed{Ti ha fatto cambiare idea.} right{Hai risposto giusto.} other{L’hai tenuta.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+, gratis per un giorno} other{Astute+, gratis per {days} giorni}}",
-  "firstOfferPlusLine": "Cinque carte tutte tue ogni giorno, ogni corso e ogni libro, e i tuoi numeri settimana per settimana.",
+  "firstOfferPlusLine": "Ogni giorno tutte e cinque le carte scelte per te, tutti i corsi e i libri in 15 minuti.",
   "firstOfferNotNow": "Non ora",
   "listenEntry": "Ascolta le cinque di oggi",
   "listenEntryShort": "Ascolta",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "Non sono io: correggi",
   "skillsPickLine": "Scegli in cosa vuoi migliorare.",
   "sixthMore": "Non finisce a cinque.",
-  "sixthMoreLine": "In Esplora ti aspettano nuove carte, giochi e libri.",
+  "sixthMoreLine": "In Esplora ti aspettano nuove carte e libri.",
   "goalsTitle": "Corsi",
   "goalsLine": "Un obiettivo ciascuno, un passo alla volta.",
   "goalStep": "Passo {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Le carte del giorno",
   "notifyDailyLine": "L’avviso che le tue cinque sono pronte.",
   "notifyVoiceName": "Lezioni ad alta voce",
-  "notifyVoiceLine": "Quello che ascolti, con i comandi."
+  "notifyVoiceLine": "Quello che ascolti, con i comandi.",
+  "firstDaysTitle": "I tuoi primi giorni",
+  "firstDaysBest": "La carta migliore finora",
+  "firstOfferPlusLineAi": "Tutte e cinque le carte scelte per te, tutti i corsi, i libri in 15 minuti, e un assistente per ogni carta.",
+  "skillsAskLine": "In Esplora troverai carte e libri fatti per questo. Lo cambi quando vuoi dal Profilo.",
+  "sixthCourseFree": "Il tuo primo corso è gratis."
 }

@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, other{阅读了 {n} 天}}",
   "firstWeekBest": "这一周的最佳卡片",
   "firstMonthBest": "这个月的最佳卡片",
-  "firstOfferBestWhy": "{why, select, said{你把它讲给了别人。} liked{你喜欢这张卡片。} saved{你收藏了它。} changed{它改变了你的想法。} other{你留下了它。}}",
+  "firstOfferBestWhy": "{why, select, said{你把它讲给了别人。} liked{你喜欢这张卡片。} saved{你收藏了它。} changed{它改变了你的想法。} right{你答对了。} other{你留下了它。}}",
   "firstOfferTrialTitle": "{days, plural, other{Astute+ 免费 {days} 天}}",
-  "firstOfferPlusLine": "每天五张属于你的卡片，每门课程和每本书，还有你每周的数字。",
+  "firstOfferPlusLine": "每天五张卡片全部为你挑选，还有全部课程和 15 分钟读完的书。",
   "firstOfferNotNow": "暂不",
   "listenEntry": "收听今天的五张",
   "listenEntryShort": "收听",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "不太对，改一下",
   "skillsPickLine": "选择你想提升的方面。",
   "sixthMore": "五张之后，还有更多。",
-  "sixthMoreLine": "“探索”里有新的卡片、游戏和书在等你。",
+  "sixthMoreLine": "“探索”里有新的卡片和书在等你。",
   "goalsTitle": "课程",
   "goalsLine": "每条一个目标，一步一步来。",
   "goalStep": "第 {n} 步",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "每日卡片",
   "notifyDailyLine": "提醒你今天的五张卡片已准备好。",
   "notifyVoiceName": "有声课程",
-  "notifyVoiceLine": "正在播放的内容和控制按钮。"
+  "notifyVoiceLine": "正在播放的内容和控制按钮。",
+  "firstDaysTitle": "你的头几天",
+  "firstDaysBest": "目前最好的一张卡片",
+  "firstOfferPlusLineAi": "五张卡片全部为你挑选，全部课程，15 分钟读完的书，每张卡片都有助手。",
+  "skillsAskLine": "“探索”里会有为此准备的卡片和书。随时可以在个人资料里更改。",
+  "sixthCourseFree": "第一门课程免费。"
 }

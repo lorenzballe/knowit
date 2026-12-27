@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../analytics.dart';
 import '../l10n/l10n.dart';
 import '../state/app_state.dart';
+import '../state/first_offers.dart' show firstOfferDue;
+import '../state/gift.dart' show lateGiftDue;
 import '../sync/push.dart';
 import '../theme.dart';
 import '../utils/reminders.dart' show remindersSupported;
@@ -15,7 +17,8 @@ import 'consent.dart';
 /// answer can be changed is said in Profile, under Usage data, where it is
 /// changed, and in the privacy policy.
 ///
-/// It waits for the second finished day, and for the hold hint to go.
+/// It waits for the second finished day, for the hold hint to go, and for an
+/// evening nothing larger is asked on ([eveningTaken]).
 ///
 /// It used to be the first thing the app asked, on the intro's foot before
 /// a single card, and a tester found that backwards. It waits now for the
@@ -45,7 +48,25 @@ class ConsentCard extends StatefulWidget {
       app.dayClosed &&
       !reminderFirst(app) &&
       app.completedDates.length >= AppState.kConsentDayKnob.value &&
-      !holdHintUp(app);
+      !holdHintUp(app) &&
+      !eveningTaken(app) &&
+      !skillsEvening(app);
+
+  /// Whether the evening is something larger's: the page that offers Astute+
+  /// whole, the gift, or the store's rating sheet, up already or on its way
+  /// up over the shelf. One thing asked of the reader an evening, and nothing
+  /// at all beside the store's sheet: the shelf's cards wait for the next.
+  static bool eveningTaken(AppState app) =>
+      app.eveningAsked ||
+      app.shouldAskForReview ||
+      firstOfferDue(app) != null ||
+      lateGiftDue(app);
+
+  /// Whether the evening is the one What you want to learn is asked at, once
+  /// and for all (AppState.skillsAskDue): the shelf's two questions, which
+  /// can wait, come after it.
+  static bool skillsEvening(AppState app) =>
+      app.skillsAskDue || app.skillsAskedToday;
 
   /// Not on the first finished day, which already has its celebration and
   /// the reminder's question, and never under "Hold a card you like": one

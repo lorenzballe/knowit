@@ -9901,4 +9901,24 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get notifyVoiceLine =>
       _words.text('notifyVoiceLine') ?? _base.notifyVoiceLine;
+
+  @override
+  String get firstDaysTitle =>
+      _words.text('firstDaysTitle') ?? _base.firstDaysTitle;
+
+  @override
+  String get firstDaysBest =>
+      _words.text('firstDaysBest') ?? _base.firstDaysBest;
+
+  @override
+  String get firstOfferPlusLineAi =>
+      _words.text('firstOfferPlusLineAi') ?? _base.firstOfferPlusLineAi;
+
+  @override
+  String get skillsAskLine =>
+      _words.text('skillsAskLine') ?? _base.skillsAskLine;
+
+  @override
+  String get sixthCourseFree =>
+      _words.text('sixthCourseFree') ?? _base.sixthCourseFree;
 }

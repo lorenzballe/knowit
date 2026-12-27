@@ -215,11 +215,11 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('personalize-skip')));
         await _settle(tester);
       }
+      // The subjects are the only question: What you want to learn is asked at
+      // the end of the fourth day (AppState.skillsAskDue).
       await tester.tap(find.text('Skip'));
       await _settle(tester);
-      // And what to get better at, the last question, passed over too.
-      await tester.tap(find.text('Skip'));
-      await _settle(tester);
+      expect(find.byKey(const ValueKey('profile-skills-sheet')), findsNothing);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('knowit.onboarded'), isTrue);
       expect(prefs.getStringList('knowit.loved'), isEmpty);

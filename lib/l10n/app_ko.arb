@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, other{읽은 날 {n}일}}",
   "firstWeekBest": "첫 주의 베스트 카드",
   "firstMonthBest": "첫 달의 베스트 카드",
-  "firstOfferBestWhy": "{why, select, said{누군가에게 이야기한 카드예요.} liked{마음에 든 카드예요.} saved{저장한 카드예요.} changed{생각을 바꿔 준 카드예요.} other{간직한 카드예요.}}",
+  "firstOfferBestWhy": "{why, select, said{누군가에게 이야기한 카드예요.} liked{마음에 든 카드예요.} saved{저장한 카드예요.} changed{생각을 바꿔 준 카드예요.} right{맞힌 카드예요.} other{간직한 카드예요.}}",
   "firstOfferTrialTitle": "{days, plural, other{Astute+ {days}일 무료}}",
-  "firstOfferPlusLine": "매일 나만의 카드 다섯 장, 모든 코스와 모든 책, 그리고 매주 쌓이는 나의 숫자.",
+  "firstOfferPlusLine": "매일 다섯 장 모두 당신에게 맞춰, 모든 코스와 15분에 읽는 책까지.",
   "firstOfferNotNow": "나중에",
   "listenEntry": "오늘의 다섯 장 듣기",
   "listenEntryShort": "듣기",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "제가 아니에요. 고치기",
   "skillsPickLine": "더 잘하고 싶은 것을 골라요.",
   "sixthMore": "다섯 장이 끝이 아니에요.",
-  "sixthMoreLine": "탐색에서 새로운 카드, 게임, 책이 기다려요.",
+  "sixthMoreLine": "탐색에서 새로운 카드와 책이 기다려요.",
   "goalsTitle": "코스",
   "goalsLine": "목표는 하나, 한 걸음씩.",
   "goalStep": "{n}단계",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "오늘의 카드",
   "notifyDailyLine": "다섯 장이 준비됐다는 알림.",
   "notifyVoiceName": "소리로 듣는 레슨",
-  "notifyVoiceLine": "재생 중인 내용과 조작 버튼."
+  "notifyVoiceLine": "재생 중인 내용과 조작 버튼.",
+  "firstDaysTitle": "첫 며칠",
+  "firstDaysBest": "지금까지의 베스트 카드",
+  "firstOfferPlusLineAi": "다섯 장 모두 당신에게 맞춰, 모든 코스, 15분에 읽는 책, 그리고 모든 카드에 어시스턴트.",
+  "skillsAskLine": "탐색에 맞는 카드와 책이 준비돼요. 프로필에서 언제든 바꿀 수 있어요.",
+  "sixthCourseFree": "첫 코스는 무료예요."
 }

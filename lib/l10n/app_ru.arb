@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, one{{n} день чтения} few{{n} дня чтения} many{{n} дней чтения} other{{n} дня чтения}}",
   "firstWeekBest": "Лучшая карточка недели",
   "firstMonthBest": "Лучшая карточка месяца",
-  "firstOfferBestWhy": "{why, select, said{Ты рассказал о ней кому-то.} liked{Она тебе понравилась.} saved{Ты её сохранил.} changed{Она изменила твоё мнение.} other{Ты её сохранил.}}",
+  "firstOfferBestWhy": "{why, select, said{Ты рассказал о ней кому-то.} liked{Она тебе понравилась.} saved{Ты её сохранил.} changed{Она изменила твоё мнение.} right{Ты ответил верно.} other{Ты её сохранил.}}",
   "firstOfferTrialTitle": "{days, plural, one{Astute+ бесплатно на {days} день} few{Astute+ бесплатно на {days} дня} many{Astute+ бесплатно на {days} дней} other{Astute+ бесплатно на {days} дня}}",
-  "firstOfferPlusLine": "Пять своих карточек каждый день, каждый курс и каждая книга, а ещё твои цифры неделя за неделей.",
+  "firstOfferPlusLine": "Каждый день все пять карточек подобраны для тебя, все курсы и книги за 15 минут.",
   "firstOfferNotNow": "Не сейчас",
   "listenEntry": "Послушай сегодняшние пять",
   "listenEntryShort": "Слушать",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "Это не я. Исправить",
   "skillsPickLine": "Выбери, в чём хочешь стать лучше.",
   "sixthMore": "На пяти всё не заканчивается.",
-  "sixthMoreLine": "В «Обзоре» ждут новые карточки, игры и книги.",
+  "sixthMoreLine": "В «Обзоре» ждут новые карточки и книги.",
   "goalsTitle": "Курсы",
   "goalsLine": "У каждого одна цель, шаг за шагом.",
   "goalStep": "Шаг {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Карточки дня",
   "notifyDailyLine": "Напоминание, что твоя пятёрка готова.",
   "notifyVoiceName": "Уроки вслух",
-  "notifyVoiceLine": "Что звучит, и кнопки управления."
+  "notifyVoiceLine": "Что звучит, и кнопки управления.",
+  "firstDaysTitle": "Твои первые дни",
+  "firstDaysBest": "Лучшая карточка пока",
+  "firstOfferPlusLineAi": "Все пять карточек подобраны для тебя, все курсы, книги за 15 минут и помощник к каждой карточке.",
+  "skillsAskLine": "В «Обзоре» появятся карточки и книги для этого. Изменить можно в любой момент в профиле.",
+  "sixthCourseFree": "Первый курс бесплатный."
 }

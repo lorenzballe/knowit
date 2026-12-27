@@ -374,6 +374,8 @@ void main() {
       SharedPreferences.setMockInitialValues({
         ..._installed(),
         ..._readYesterday(),
+        // One of its evenings to offer Astute+ (lib/state/sixth_line.dart).
+        'knowit.sixthEvening': '${_key(DateTime.now())}|1',
       });
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);

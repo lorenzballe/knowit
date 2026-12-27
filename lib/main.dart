@@ -59,6 +59,7 @@ import 'utils/home_widget.dart';
 import 'utils/reminders.dart' show remindersSupported;
 import 'utils/upright.dart';
 import 'theme.dart';
+import 'widgets/consent_card.dart' show ConsentCard;
 import 'widgets/deeper_sheet.dart';
 import 'widgets/place_ask.dart';
 import 'widgets/launch_intro.dart' show LaunchIntro, LaunchMark;
@@ -82,7 +83,7 @@ import 'widgets/profile_guide.dart' show GuideCue;
 import 'widgets/profile_tip.dart' show kProfileTipDay, showProfileTip;
 import 'widgets/sign_in_sheet.dart';
 import 'widgets/ui.dart' show clockTime;
-import 'widgets/skills_sheet.dart' show SkillsSheet;
+import 'widgets/skills_sheet.dart' show SkillsSheet, showSkillsSheet;
 import 'widgets/your_week_sheet.dart' show showYourWeek;
 import 'widgets/hand_glass.dart';
 import 'widgets/first_day.dart' show FirstDayHost, kFirstDayAskAgain;
@@ -541,7 +542,16 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// Whether this sitting saw the day still open: the tip follows the five
   /// read here, never a launch onto a day already finished.
   bool _sawDayOpen = false;
-  bool get _tipWaiting => _showingTip || (_tipTimer?.isActive ?? false);
+  bool get _tipWaiting =>
+      _showingTip ||
+      (_tipTimer?.isActive ?? false) ||
+      _askingSkills ||
+      (_skillsTimer?.isActive ?? false);
+
+  /// What you want to learn, asked once at the end of a day
+  /// (AppState.skillsAskDue): waiting its beat, or up.
+  Timer? _skillsTimer;
+  bool _askingSkills = false;
 
   /// Ticked to have the shell open Profile's mix, from the tip.
   final ValueNotifier<int> _openTune = ValueNotifier<int>(0);
@@ -1030,6 +1040,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// the moment is still there when the beat is over. Called whenever
   /// anything it depends on moves: the state, the table, the stack.
   void _considerReminderAsk() {
+    _considerSkillsAsk();
     _considerProfileTip();
     if (!mounted || _askingForPush) return;
     if (_reminderAskReason() == null) {
@@ -1051,21 +1062,14 @@ class _AstutoRootState extends State<AstutoRoot> {
     );
   }
 
-  /// Whether the tip pointing at Profile is due now: once ever, on Today,
-  /// the fourth day ([kProfileTipDay]; or a later one, if it never had the
-  /// chance) finished and at rest — the celebration gone, the card after the fifth thrown —
-  /// and after the reminder's sheet and the system's prompt, never over
-  /// them or anything else pushed over the tabs.
-  bool _profileTipDue() {
+  /// Whether the evening is free for its last word: on Today, a day's five
+  /// read in this sitting, finished and at rest — the celebration gone, the
+  /// card after the fifth thrown — and after the reminder's sheet and the
+  /// system's prompt, never over them or anything else pushed over the tabs.
+  bool _lastWordFree() {
     if (!_app.ready || _stage != _Stage.shell || !_onTop) return false;
     if (!_app.dayClosed) _sawDayOpen = true;
-    // Once ever, after a day's five read in this sitting: the fourth day for
-    // a new reader, the next finished day for one who came before the tip.
-    if (_app.profileTipShown || !_sawDayOpen) return false;
-    if (_app.completedDates.length < kProfileTipDay.value) return false;
-    // The second finished day is where the city's question asks: the tip
-    // never takes its place.
-    if (_app.completedDates.length == 2) return false;
+    if (!_sawDayOpen) return false;
     if (!_app.dayClosed || _deckOnTable || _shellTab != 0) return false;
     if (_askingForPush || _askingForPlace || _askingForAccount) return false;
     if (_askingForWeek || _askingForWidget || _askingForUpdate) return false;
@@ -1075,6 +1079,56 @@ class _AstutoRootState extends State<AstutoRoot> {
       return false;
     }
     return true;
+  }
+
+  /// Whether to ask now what the reader wants to learn: due
+  /// (AppState.skillsAskDue), in a sitting nothing else has asked in.
+  bool _skillsAskDue() =>
+      _lastWordFree() &&
+      _app.skillsAskDue &&
+      !ConsentCard.eveningTaken(_app) &&
+      !_askedThisSitting &&
+      !_showingTip &&
+      !(_tipTimer?.isActive ?? false);
+
+  /// Asks it a beat after its moment arrives, if it is still there: never on
+  /// an evening a level rose, which is the reader's.
+  void _considerSkillsAsk() {
+    if (!mounted || _askingSkills) return;
+    if (!_skillsAskDue()) {
+      _skillsTimer?.cancel();
+      _skillsTimer = null;
+      return;
+    }
+    if (_skillsTimer?.isActive ?? false) return;
+    _skillsTimer = Timer(_kReminderAskBeat, () async {
+      _skillsTimer = null;
+      if (!mounted || !_skillsAskDue()) return;
+      _askingSkills = true;
+      final String? level = await LevelMemory.roseOn();
+      if (!mounted || !_skillsAskDue() || level == dateKey(_app.today)) {
+        _askingSkills = false;
+        return;
+      }
+      _askedThisSitting = true;
+      await _app.notedSkillsAsked();
+      if (mounted) {
+        await showSkillsSheet(context, _app, from: 'evening', asked: true);
+      }
+      _askingSkills = false;
+    });
+  }
+
+  /// Whether the tip pointing at Profile is due now: once ever, the sixth
+  /// day ([kProfileTipDay]; or a later one, if it never had the chance), or
+  /// the next finished day for a reader who came before the tip.
+  bool _profileTipDue() {
+    if (!_lastWordFree() || _app.profileTipShown) return false;
+    if (_app.completedDates.length < kProfileTipDay.value) return false;
+    // The second finished day is where the city's question asks: the tip
+    // never takes its place. Nor What you want to learn's.
+    if (_app.completedDates.length == 2) return false;
+    return !_app.skillsAskDue && !_app.skillsAskedToday && !_askingSkills;
   }
 
   /// Puts the tip a beat after its moment arrives, if it is still there.
@@ -1345,6 +1399,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   @override
   void dispose() {
     _reminderAskTimer?.cancel();
+    _skillsTimer?.cancel();
     _tipTimer?.cancel();
     _openTune.dispose();
     _placeAskTimer?.cancel();

@@ -7012,6 +7012,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'liked': '마음에 든 카드예요.',
       'saved': '저장한 카드예요.',
       'changed': '생각을 바꿔 준 카드예요.',
+      'right': '맞힌 카드예요.',
       'other': '간직한 카드예요.',
     });
     return '$_temp0';
@@ -7028,8 +7029,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine =>
-      '매일 나만의 카드 다섯 장, 모든 코스와 모든 책, 그리고 매주 쌓이는 나의 숫자.';
+  String get firstOfferPlusLine => '매일 다섯 장 모두 당신에게 맞춰, 모든 코스와 15분에 읽는 책까지.';
 
   @override
   String get firstOfferNotNow => '나중에';
@@ -9547,7 +9547,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sixthMore => '다섯 장이 끝이 아니에요.';
 
   @override
-  String get sixthMoreLine => '탐색에서 새로운 카드, 게임, 책이 기다려요.';
+  String get sixthMoreLine => '탐색에서 새로운 카드와 책이 기다려요.';
 
   @override
   String get goalsTitle => '코스';
@@ -9890,4 +9890,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => '재생 중인 내용과 조작 버튼.';
+
+  @override
+  String get firstDaysTitle => '첫 며칠';
+
+  @override
+  String get firstDaysBest => '지금까지의 베스트 카드';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      '다섯 장 모두 당신에게 맞춰, 모든 코스, 15분에 읽는 책, 그리고 모든 카드에 어시스턴트.';
+
+  @override
+  String get skillsAskLine => '탐색에 맞는 카드와 책이 준비돼요. 프로필에서 언제든 바꿀 수 있어요.';
+
+  @override
+  String get sixthCourseFree => '첫 코스는 무료예요.';
 }

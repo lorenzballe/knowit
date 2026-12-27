@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Bir günlük okuma} other{{n} günlük okuma}}",
   "firstWeekBest": "Haftanın en iyi kartı",
   "firstMonthBest": "Ayın en iyi kartı",
-  "firstOfferBestWhy": "{why, select, said{Birine anlattın.} liked{Beğendin.} saved{Kaydettin.} changed{Fikrini değiştirdi.} other{Sakladın.}}",
+  "firstOfferBestWhy": "{why, select, said{Birine anlattın.} liked{Beğendin.} saved{Kaydettin.} changed{Fikrini değiştirdi.} right{Doğru bildin.} other{Sakladın.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+ bir gün ücretsiz} other{Astute+ {days} gün ücretsiz}}",
-  "firstOfferPlusLine": "Her gün sana ait beş kart, her kurs ve her kitap, bir de hafta hafta senin sayıların.",
+  "firstOfferPlusLine": "Her gün beş kartın hepsi senin için seçilir, bütün kurslar ve 15 dakikada kitaplar.",
   "firstOfferNotNow": "Şimdi değil",
   "listenEntry": "Bugünkü beşi dinle",
   "listenEntryShort": "Dinle",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "Bu ben değilim. Düzelt",
   "skillsPickLine": "Neyde daha iyi olmak istediğini seç.",
   "sixthMore": "Beşte bitmiyor.",
-  "sixthMoreLine": "Keşfet’te yeni kartlar, oyunlar ve kitaplar seni bekliyor.",
+  "sixthMoreLine": "Keşfet’te yeni kartlar ve kitaplar seni bekliyor.",
   "goalsTitle": "Kurslar",
   "goalsLine": "Her birinde tek hedef, adım adım.",
   "goalStep": "Adım {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Günün kartları",
   "notifyDailyLine": "Beş kartının hazır olduğunu haber verir.",
   "notifyVoiceName": "Sesli dersler",
-  "notifyVoiceLine": "Çalan ses ve kontrolleri."
+  "notifyVoiceLine": "Çalan ses ve kontrolleri.",
+  "firstDaysTitle": "İlk günlerin",
+  "firstDaysBest": "Şimdiye kadarki en iyi kart",
+  "firstOfferPlusLineAi": "Beş kartın hepsi senin için seçilir, bütün kurslar, 15 dakikada kitaplar ve her kart için bir asistan.",
+  "skillsAskLine": "Keşfet’te bunun için kartlar ve kitaplar bulacaksın. İstediğin zaman Profil’den değiştirebilirsin.",
+  "sixthCourseFree": "İlk kursun ücretsiz."
 }

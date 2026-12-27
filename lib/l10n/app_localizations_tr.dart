@@ -7204,6 +7204,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'liked': 'Beğendin.',
       'saved': 'Kaydettin.',
       'changed': 'Fikrini değiştirdi.',
+      'right': 'Doğru bildin.',
       'other': 'Sakladın.',
     });
     return '$_temp0';
@@ -7222,7 +7223,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Her gün sana ait beş kart, her kurs ve her kitap, bir de hafta hafta senin sayıların.';
+      'Her gün beş kartın hepsi senin için seçilir, bütün kurslar ve 15 dakikada kitaplar.';
 
   @override
   String get firstOfferNotNow => 'Şimdi değil';
@@ -9833,7 +9834,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sixthMoreLine =>
-      'Keşfet’te yeni kartlar, oyunlar ve kitaplar seni bekliyor.';
+      'Keşfet’te yeni kartlar ve kitaplar seni bekliyor.';
 
   @override
   String get goalsTitle => 'Kurslar';
@@ -10180,4 +10181,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => 'Çalan ses ve kontrolleri.';
+
+  @override
+  String get firstDaysTitle => 'İlk günlerin';
+
+  @override
+  String get firstDaysBest => 'Şimdiye kadarki en iyi kart';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      'Beş kartın hepsi senin için seçilir, bütün kurslar, 15 dakikada kitaplar ve her kart için bir asistan.';
+
+  @override
+  String get skillsAskLine =>
+      'Keşfet’te bunun için kartlar ve kitaplar bulacaksın. İstediğin zaman Profil’den değiştirebilirsin.';
+
+  @override
+  String get sixthCourseFree => 'İlk kursun ücretsiz.';
 }

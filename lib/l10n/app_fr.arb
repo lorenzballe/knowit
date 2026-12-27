@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Un jour de lecture} other{{n} jours de lecture}}",
   "firstWeekBest": "La meilleure carte de la semaine",
   "firstMonthBest": "La meilleure carte du mois",
-  "firstOfferBestWhy": "{why, select, said{Tu l’as racontée à quelqu’un.} liked{Tu l’as aimée.} saved{Tu l’as enregistrée.} changed{Elle t’a fait changer d’avis.} other{Tu l’as gardée.}}",
+  "firstOfferBestWhy": "{why, select, said{Tu l’as racontée à quelqu’un.} liked{Tu l’as aimée.} saved{Tu l’as enregistrée.} changed{Elle t’a fait changer d’avis.} right{Tu as eu juste.} other{Tu l’as gardée.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+, gratuit pendant un jour} other{Astute+, gratuit pendant {days} jours}}",
-  "firstOfferPlusLine": "Cinq cartes à toi chaque jour, chaque cours et chaque livre, et tes chiffres semaine après semaine.",
+  "firstOfferPlusLine": "Chaque jour, les cinq cartes choisies pour toi, tous les cours et des livres en 15 minutes.",
   "firstOfferNotNow": "Pas maintenant",
   "listenEntry": "Écoute les cinq du jour",
   "listenEntryShort": "Écouter",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "Ce n'est pas moi. Corriger",
   "skillsPickLine": "Choisis ce que tu veux améliorer.",
   "sixthMore": "Ça ne s’arrête pas à cinq.",
-  "sixthMoreLine": "De nouvelles cartes, des jeux et des livres t’attendent dans Explorer.",
+  "sixthMoreLine": "De nouvelles cartes et des livres t’attendent dans Explorer.",
   "goalsTitle": "Cours",
   "goalsLine": "Un objectif chacun, pas à pas.",
   "goalStep": "Étape {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Cartes du jour",
   "notifyDailyLine": "Le rappel que tes cinq sont prêtes.",
   "notifyVoiceName": "Leçons à voix haute",
-  "notifyVoiceLine": "Ce que tu écoutes, avec les commandes."
+  "notifyVoiceLine": "Ce que tu écoutes, avec les commandes.",
+  "firstDaysTitle": "Tes premiers jours",
+  "firstDaysBest": "La meilleure carte jusqu’ici",
+  "firstOfferPlusLineAi": "Les cinq cartes choisies pour toi, tous les cours, des livres en 15 minutes et un assistant pour chaque carte.",
+  "skillsAskLine": "Dans Explorer, tu trouveras des cartes et des livres pour ça. Tu peux changer à tout moment dans le profil.",
+  "sixthCourseFree": "Ton premier cours est gratuit."
 }

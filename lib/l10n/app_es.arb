@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Un día de lectura} other{{n} días de lectura}}",
   "firstWeekBest": "La mejor carta de la semana",
   "firstMonthBest": "La mejor carta del mes",
-  "firstOfferBestWhy": "{why, select, said{Se la contaste a alguien.} liked{Te gustó.} saved{La guardaste.} changed{Te hizo cambiar de idea.} other{Te la quedaste.}}",
+  "firstOfferBestWhy": "{why, select, said{Se la contaste a alguien.} liked{Te gustó.} saved{La guardaste.} changed{Te hizo cambiar de idea.} right{La acertaste.} other{Te la quedaste.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+, gratis durante un día} other{Astute+, gratis durante {days} días}}",
-  "firstOfferPlusLine": "Cinco cartas tuyas cada día, cada curso y cada libro, y tus números semana a semana.",
+  "firstOfferPlusLine": "Cada día, las cinco cartas elegidas para ti, todos los cursos y libros en 15 minutos.",
   "firstOfferNotNow": "Ahora no",
   "listenEntry": "Escucha las cinco de hoy",
   "listenEntryShort": "Escuchar",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "No soy yo. Cambiar",
   "skillsPickLine": "Elige en qué quieres mejorar.",
   "sixthMore": "No acaba en cinco.",
-  "sixthMoreLine": "En Explorar te esperan cartas, juegos y libros nuevos.",
+  "sixthMoreLine": "En Explorar te esperan cartas y libros nuevos.",
   "goalsTitle": "Cursos",
   "goalsLine": "Un objetivo cada una, paso a paso.",
   "goalStep": "Paso {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Cartas del día",
   "notifyDailyLine": "El aviso de que tus cinco están listas.",
   "notifyVoiceName": "Lecciones en voz alta",
-  "notifyVoiceLine": "Lo que suena, con sus controles."
+  "notifyVoiceLine": "Lo que suena, con sus controles.",
+  "firstDaysTitle": "Tus primeros días",
+  "firstDaysBest": "La mejor carta hasta ahora",
+  "firstOfferPlusLineAi": "Las cinco cartas elegidas para ti, todos los cursos, libros en 15 minutos y un asistente para cada carta.",
+  "skillsAskLine": "En Explorar encontrarás cartas y libros para ello. Puedes cambiarlo cuando quieras en Perfil.",
+  "sixthCourseFree": "Tu primer curso es gratis."
 }

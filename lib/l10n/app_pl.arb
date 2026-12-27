@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, =1{Jeden dzień czytania} few{{n} dni czytania} many{{n} dni czytania} other{{n} dnia czytania}}",
   "firstWeekBest": "Najlepsza karta tygodnia",
   "firstMonthBest": "Najlepsza karta miesiąca",
-  "firstOfferBestWhy": "{why, select, said{Opowiedziałeś o niej komuś.} liked{Spodobała ci się.} saved{Zapisałeś ją.} changed{Zmieniła twoje zdanie.} other{Zachowałeś ją.}}",
+  "firstOfferBestWhy": "{why, select, said{Opowiedziałeś o niej komuś.} liked{Spodobała ci się.} saved{Zapisałeś ją.} changed{Zmieniła twoje zdanie.} right{Odpowiedziałeś dobrze.} other{Zachowałeś ją.}}",
   "firstOfferTrialTitle": "{days, plural, =1{Astute+ za darmo przez jeden dzień} few{Astute+ za darmo przez {days} dni} many{Astute+ za darmo przez {days} dni} other{Astute+ za darmo przez {days} dnia}}",
-  "firstOfferPlusLine": "Pięć własnych kart każdego dnia, każdy kurs i każda książka, a do tego twoje liczby tydzień po tygodniu.",
+  "firstOfferPlusLine": "Codziennie wszystkie pięć kart wybrane dla ciebie, wszystkie kursy i książki w 15 minut.",
   "firstOfferNotNow": "Nie teraz",
   "listenEntry": "Posłuchaj dzisiejszej piątki",
   "listenEntryShort": "Posłuchaj",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "To nie ja. Zmień",
   "skillsPickLine": "Wybierz, w czym chcesz być lepszy.",
   "sixthMore": "Na piątce się nie kończy.",
-  "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty, gry i książki.",
+  "sixthMoreLine": "W zakładce Odkrywaj czekają nowe karty i książki.",
   "goalsTitle": "Kursy",
   "goalsLine": "Każda ma jeden cel, krok po kroku.",
   "goalStep": "Krok {n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "Karty na dziś",
   "notifyDailyLine": "Przypomnienie, że twoja piątka jest gotowa.",
   "notifyVoiceName": "Lekcje czytane na głos",
-  "notifyVoiceLine": "To, co gra, i przyciski."
+  "notifyVoiceLine": "To, co gra, i przyciski.",
+  "firstDaysTitle": "Twoje pierwsze dni",
+  "firstDaysBest": "Najlepsza karta do tej pory",
+  "firstOfferPlusLineAi": "Wszystkie pięć kart wybrane dla ciebie, wszystkie kursy, książki w 15 minut i asystent do każdej karty.",
+  "skillsAskLine": "W zakładce Odkrywaj znajdziesz do tego karty i książki. Zmienisz to w każdej chwili w Profilu.",
+  "sixthCourseFree": "Pierwszy kurs jest za darmo."
 }

@@ -1,0 +1,447 @@
+// The card after the fifth, on the free plan, on the evenings it does not
+// offer Astute+ (lib/state/sixth_line.dart, lib/widgets/sixth_invite.dart):
+// three evenings in seven it offers, the first among them; on the others it
+// invites the reader to a course, the week's free book, or Explore. Which
+// evening it is, counted once a day and past the month the finished days
+// are kept for; never an offer beside Astute+'s own page; each face whole on
+// a small phone, in every language; and each opens what it says.
+//
+//   flutter test test/sixth_invite_test.dart
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:astuto/analytics.dart';
+import 'package:astuto/courses/course_page.dart';
+import 'package:astuto/courses/course_progress.dart';
+import 'package:astuto/courses/courses.dart';
+import 'package:astuto/data/pills_repository.dart' show dateKey;
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/remote/remote.dart';
+import 'package:astuto/state/app_state.dart';
+import 'package:astuto/state/sixth_line.dart';
+import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/magic_card.dart';
+import 'package:astuto/widgets/sixth_card.dart';
+
+import 'explore/core_harness.dart' show loadFonts;
+
+final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
+
+/// A Monday, and the days after it.
+DateTime _day(int n) => DateTime(2026, 11, 2 + n, 20);
+
+/// The free reader at eight in the evening of day [n], with [prefs]
+/// besides; without them, the phone's memory as it was left.
+Future<AppState> _on(int n, {Map<String, Object>? prefs}) async {
+  if (prefs != null) {
+    SharedPreferences.setMockInitialValues({
+      'knowit.onboarded': true,
+      'knowit.plus': false,
+      'knowit.installedOn': '2020-01-01',
+      ...prefs,
+    });
+  }
+  final AppState app = AppState(
+    hasPermission: () async => false,
+    askPermission: () async => false,
+    arm: (_) async {},
+    disarm: () async {},
+    pushWidget: (_) async {},
+    clock: () => _day(n),
+  );
+  await app.init();
+  return app;
+}
+
+/// The reader on the card's [evening]th evening.
+Future<AppState> _evening(int evening, [Map<String, Object> more = const {}]) =>
+    _on(
+      1,
+      prefs: {'knowit.sixthEvening': '${dateKey(_day(1))}|$evening', ...more},
+    );
+
+int _docs = 0;
+
+void _server({int? nights, bool firstPage = false}) => Remote.adopt(
+  RemoteConfig.parse(
+    jsonEncode({
+      'schema': 1,
+      'hash': 'sixth-invite-${_docs++}',
+      'app': {
+        if (firstPage) 'flags': {'offer.firstWeek': true},
+        'tunables': {'sixth.sellNights': ?nights},
+      },
+      'strings': <String, Object?>{},
+      'explore': null,
+      'looks': null,
+    }),
+  ),
+);
+
+/// Keeps what would have been sent.
+class _Said implements AnalyticsSink {
+  final List<(String, Map<String, Object>)> events = [];
+
+  List<Map<String, Object>> of(String event) => [
+    for (final e in events)
+      if (e.$1 == event) e.$2,
+  ];
+
+  @override
+  Future<void> capture(String event, Map<String, Object> properties) async =>
+      events.add((event, properties));
+
+  @override
+  Future<void> screen(String name) async {}
+
+  @override
+  Future<void> identify(String id, Map<String, Object> properties) async {}
+
+  @override
+  Future<void> reset() async {}
+
+  @override
+  Future<void> register(String key, Object value) async {}
+
+  @override
+  Future<void> setCollecting(bool on) async {}
+
+  @override
+  Future<void> setPerson(
+    Map<String, Object> set,
+    Map<String, Object> setOnce,
+  ) async {}
+
+  @override
+  Future<void> error(
+    Object error,
+    StackTrace? stack,
+    Map<String, Object> properties,
+  ) async {}
+}
+
+/// The card, [size] large, as the deck and the shelf hold it.
+Widget _card(
+  AppState app, {
+  Size size = const Size(330, 520),
+  Locale locale = const Locale('en'),
+  double text = 1,
+  Brightness theme = Brightness.dark,
+  VoidCallback? onAction,
+  VoidCallback? onExplore,
+}) => MaterialApp(
+  locale: locale,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  theme: buildAstutoTheme(theme),
+  home: Builder(
+    builder: (context) => MediaQuery(
+      data: MediaQuery.of(
+        context,
+      ).copyWith(disableAnimations: true, textScaler: TextScaler.linear(text)),
+      child: Scaffold(
+        body: Center(
+          child: SizedBox.fromSize(
+            size: size,
+            child: SixthCard(
+              app: app,
+              onAction: onAction ?? () {},
+              onExplore: onExplore ?? () {},
+            ),
+          ),
+        ),
+      ),
+    ),
+  ),
+);
+
+final Finder _course = find.byKey(const ValueKey('sixth-course'));
+final Finder _book = find.byKey(const ValueKey('sixth-book'));
+final Finder _more = find.byKey(const ValueKey('sixth-more'));
+
+void main() {
+  setUpAll(loadFonts);
+
+  late _Said said;
+
+  setUp(() {
+    Remote.reset();
+    CourseProgress.instance.resetForTests();
+    said = _Said();
+    Analytics.useForTest(said);
+  });
+
+  tearDown(() {
+    Remote.reset();
+    Analytics.useForTest(null);
+  });
+
+  group('which evenings', () {
+    test('three in seven: the first, the fourth and the sixth, and so on', () {
+      expect(kSixthSellNights.fallback, 3);
+      expect(
+        [
+          for (int e = 1; e <= 14; e++)
+            if (sixthOffersOn(e, 3)) e,
+        ],
+        [1, 4, 6, 8, 11, 13],
+      );
+    });
+
+    test('as many in any seven as the server says, the first evening always '
+        'among them, and none at nought', () {
+      for (int n = 0; n <= 7; n++) {
+        for (int from = 1; from <= 9; from++) {
+          expect(
+            [for (int e = from; e < from + 7; e++) sixthOffersOn(e, n)]
+                .where((offers) => offers),
+            hasLength(n),
+            reason: '$n in the seven from $from',
+          );
+        }
+        expect(sixthOffersOn(1, n), n > 0);
+      }
+    });
+
+    test('the others go round: a course, the week\'s book, a course, '
+        'Explore', () {
+      final List<SixthInvite> week = [
+        for (int e = 1; e <= 7; e++)
+          if (!sixthOffersOn(e, 3)) sixthInviteOn(e, 3).$1,
+      ];
+      expect(week, [
+        SixthInvite.course,
+        SixthInvite.book,
+        SixthInvite.course,
+        SixthInvite.explore,
+      ]);
+      // How many came before, so the course is another one each time.
+      expect(sixthInviteOn(2, 3).$2, 0);
+      expect(sixthInviteOn(5, 3).$2, 2);
+      expect(sixthInviteOn(9, 3), (SixthInvite.course, 4));
+    });
+  });
+
+  group('the evening\'s number', () {
+    test('counted once a day, kept through a relaunch, one more the next '
+        'day it is met', () async {
+      AppState app = await _on(1, prefs: {});
+      expect(app.sixthEvening, 1);
+      await app.noteSixthEvening();
+      await app.noteSixthEvening();
+      expect(app.sixthEvening, 1);
+      app = await _on(1);
+      expect(app.sixthEvening, 1);
+      app = await _on(2);
+      expect(app.sixthEvening, 2);
+      await app.noteSixthEvening();
+      // Four days without the app: the next evening is still the next.
+      app = await _on(6);
+      expect(app.sixthEvening, 3);
+    });
+
+    test('a reader from before it was counted starts from the days they '
+        'finished, and goes past the month those are kept for', () async {
+      AppState app = await _on(
+        40,
+        prefs: {
+          'knowit.completedDates': [
+            for (int d = 10; d < 40; d++) dateKey(_day(d)),
+          ],
+        },
+      );
+      expect(app.sixthEvening, 31);
+      await app.noteSixthEvening();
+      app = await _on(41);
+      expect(app.sixthEvening, 32);
+    });
+  });
+
+  group('the card', () {
+    testWidgets('offers Astute+ on the first evening and sells nothing on '
+        'the second', (tester) async {
+      var opened = 0;
+      AppState app = (await tester.runAsync(() => _evening(1)))!;
+      await tester.pumpWidget(_card(app, onAction: () => opened++));
+      await tester.pump();
+      await tester.tap(find.text('Try 14 days free'));
+      expect(opened, 1);
+
+      app = (await tester.runAsync(() => _evening(2)))!;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_card(app, onAction: () => opened++));
+      await tester.pump();
+      expect(find.byType(MagicCard), findsOneWidget);
+      expect(find.text('Try 14 days free'), findsNothing);
+      expect(_course, findsOneWidget);
+      // The first course begun is free whole: said, before it is. Its title
+      // is on its cover, and nowhere else on the card.
+      expect(find.text(_en.sixthCourseFree), findsOneWidget);
+      expect(find.text(shelfCourses().first.line), findsOneWidget);
+      expect(find.text(_en.courseStart), findsOneWidget);
+    });
+
+    testWidgets('a course opens on its own page, one of the subjects they '
+        'love first', (tester) async {
+      final Course loved = shelfCourses().last;
+      final AppState app = (await tester.runAsync(
+        () => _evening(2, {
+          'knowit.loved': [loved.subject.key],
+        }),
+      ))!;
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      final Course first = shelfCourses().firstWhere(
+        (c) => c.subject.key == loved.subject.key,
+      );
+      expect(find.text(first.title), findsWidgets);
+      await tester.tap(find.text(_en.courseStart));
+      for (var i = 0; i < 8; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(CoursePage), findsOneWidget);
+      expect(said.of('sixth card opened'), [
+        {'to': 'course', 'evening': 2, 'id': first.id},
+      ]);
+    });
+
+    testWidgets('the course under way goes on from its next lesson', (
+      tester,
+    ) async {
+      final Course going = shelfCourses()[1];
+      CourseProgress.instance.resetForTests([going.lessons.first.id]);
+      final AppState app = (await tester.runAsync(() => _evening(2)))!;
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(find.text(going.title), findsWidgets);
+      expect(find.text(going.lessons[1].title), findsOneWidget);
+      expect(
+        find.text(_en.lessonsDoneOf(1, going.lessons.length)),
+        findsOneWidget,
+      );
+      expect(find.text(_en.courseContinueLesson(2)), findsOneWidget);
+    });
+
+    testWidgets('once the free course is read, another one says what it '
+        'teaches, and no longer that it is free', (tester) async {
+      final Course read = shelfCourses().first;
+      CourseProgress.instance.resetForTests([
+        for (final Lesson x in read.lessons) x.id,
+      ]);
+      final AppState app = (await tester.runAsync(() => _evening(2)))!;
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(find.text(_en.sixthCourseFree), findsNothing);
+      final Course next = shelfCourses()[1];
+      expect(find.text(next.line), findsOneWidget);
+      expect(
+        find.text(_en.learnCourseDuration(next.lessons.length, next.minutes)),
+        findsOneWidget,
+      );
+      expect(find.text(_en.courseStart), findsOneWidget);
+    });
+
+    testWidgets('the third evening is the week\'s free book\'s; the seventh, '
+        'Explore\'s', (tester) async {
+      AppState app = (await tester.runAsync(() => _evening(3)))!;
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(_book, findsOneWidget);
+      expect(find.text(_en.nudgeBookTitle), findsOneWidget);
+      expect(find.text(_en.bookStart), findsOneWidget);
+
+      var explore = 0;
+      app = (await tester.runAsync(() => _evening(7)))!;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_card(app, onExplore: () => explore++));
+      await tester.pump();
+      expect(_more, findsOneWidget);
+      expect(find.text(_en.plusNameCaps), findsNothing);
+      await tester.tap(find.text(_en.exploreTodaysBest));
+      expect(explore, 1);
+      expect(said.of('sixth card opened'), [
+        {'to': 'explore', 'evening': 7},
+      ]);
+    });
+
+    testWidgets('the server\'s number: every evening at seven, never at '
+        'nought', (tester) async {
+      final AppState app = (await tester.runAsync(() => _evening(2)))!;
+      _server(nights: 7);
+      expect(sixthOffersTonight(app), isTrue);
+      _server(nights: 0);
+      expect(sixthOffersTonight(app), isFalse);
+      expect(
+        sixthOffersTonight((await tester.runAsync(() => _evening(1)))!),
+        isFalse,
+      );
+    });
+
+    testWidgets('on Astute+ it sells nothing on any evening', (tester) async {
+      final AppState app = (await tester.runAsync(
+        () => _evening(1, {'knowit.plus': true}),
+      ))!;
+      expect(sixthOffersTonight(app), isFalse);
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(_more, findsOneWidget);
+      expect(find.text(_en.plusNameCaps), findsOneWidget);
+    });
+
+    test(
+      'never beside Astute+\'s own page, on the evening that has risen on',
+      () async {
+        final AppState app = await _evening(1);
+        expect(sixthOffersTonight(app), isTrue);
+        await app.notedFirstWeekOffered();
+        expect(sixthOffersTonight(app), isFalse);
+      },
+    );
+  });
+
+  group('whole', () {
+    for (final (Size box, double text) in const [
+      (Size(268, 330), 1.0),
+      (Size(300, 380), 1.0),
+      (Size(339, 475), 1.0),
+      (Size(268, 330), 2.0),
+      (Size(339, 475), 2.0),
+    ]) {
+      testWidgets('each face in a ${box.width.round()} by '
+          '${box.height.round()} card, the text at $text, in every '
+          'language', (tester) async {
+        for (final int evening in const [2, 3, 7]) {
+          final AppState app = (await tester.runAsync(
+            () => _evening(evening),
+          ))!;
+          for (final Locale locale in AppLocalizations.supportedLocales) {
+            await tester.pumpWidget(const SizedBox());
+            await tester.pumpWidget(
+              _card(app, size: box, locale: locale, text: text),
+            );
+            await tester.pump();
+            final String where = '${locale.languageCode}, evening $evening';
+            expect(tester.takeException(), isNull, reason: where);
+            final Rect card = tester.getRect(find.byType(MagicCard));
+            final AppLocalizations l = lookupAppLocalizations(locale);
+            final Rect button = tester.getRect(
+              find.text(switch (evening) {
+                2 => l.courseStart,
+                3 => l.bookStart,
+                _ => l.exploreTodaysBest,
+              }),
+            );
+            expect(
+              button.bottom,
+              lessThanOrEqualTo(card.bottom),
+              reason: where,
+            );
+          }
+        }
+      });
+    }
+  });
+}

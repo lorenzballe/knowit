@@ -133,6 +133,33 @@ class OnboardingTest(unittest.TestCase):
         self.assertTrue(_said(p, "'quiz' is not one of"), p)
         self.assertTrue(_said(p, "names at least one"), p)
 
+    def test_the_opening_that_is_live(self):
+        doc = json.loads((onboarding.BANK.parents[2] / "remote" / "onboarding.json").read_text(encoding="utf-8"))
+        self.assertEqual(onboarding.check(doc), [])
+        self.assertTrue(all(len(doc["opening"][d]) >= 5 for d in ("1", "2", "3")))
+
+    def test_a_card_of_the_opening_is_live_and_for_everybody(self):
+        doc = json.loads((onboarding.BANK.parents[2] / "remote" / "onboarding.json").read_text(encoding="utf-8"))
+        bad: dict[str, str] = {}
+        for path in sorted(onboarding.BANK.glob("*/*.json")):
+            card = json.loads(path.read_text(encoding="utf-8"))
+            for key, is_so in (("retired", card.get("disabled")), ("for grown-ups", card.get("mature")),
+                               ("a dark one", card.get("mood") == "dark")):
+                if is_so and not (key != "retired" and card.get("disabled")):
+                    bad.setdefault(key, card["id"])
+        for why, card in bad.items():
+            p = onboarding.check({"opening": {**doc["opening"], "more": [card]}})
+            self.assertTrue(_said(p, why), (card, p))
+        self.assertIn("retired", bad)
+
+    def test_a_day_of_four_a_stranger_and_a_card_twice(self):
+        doc = json.loads((onboarding.BANK.parents[2] / "remote" / "onboarding.json").read_text(encoding="utf-8"))
+        day = doc["opening"]["2"]
+        p = onboarding.check({"opening": {**doc["opening"], "2": day[:3] + ["no-such-card"], "more": [day[0]]}})
+        self.assertTrue(_said(p, "five cards at least"), p)
+        self.assertTrue(_said(p, "is not a card of the bank"), p)
+        self.assertTrue(_said(p, "is listed twice"), p)
+
 
 class GamesTest(unittest.TestCase):
     def test_order_off_words_limit_picks(self):

@@ -6985,6 +6985,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'liked': '你喜欢这张卡片。',
       'saved': '你收藏了它。',
       'changed': '它改变了你的想法。',
+      'right': '你答对了。',
       'other': '你留下了它。',
     });
     return '$_temp0';
@@ -7001,7 +7002,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '每天五张属于你的卡片，每门课程和每本书，还有你每周的数字。';
+  String get firstOfferPlusLine => '每天五张卡片全部为你挑选，还有全部课程和 15 分钟读完的书。';
 
   @override
   String get firstOfferNotNow => '暂不';
@@ -9499,7 +9500,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sixthMore => '五张之后，还有更多。';
 
   @override
-  String get sixthMoreLine => '“探索”里有新的卡片、游戏和书在等你。';
+  String get sixthMoreLine => '“探索”里有新的卡片和书在等你。';
 
   @override
   String get goalsTitle => '课程';
@@ -9842,4 +9843,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => '正在播放的内容和控制按钮。';
+
+  @override
+  String get firstDaysTitle => '你的头几天';
+
+  @override
+  String get firstDaysBest => '目前最好的一张卡片';
+
+  @override
+  String get firstOfferPlusLineAi => '五张卡片全部为你挑选，全部课程，15 分钟读完的书，每张卡片都有助手。';
+
+  @override
+  String get skillsAskLine => '“探索”里会有为此准备的卡片和书。随时可以在个人资料里更改。';
+
+  @override
+  String get sixthCourseFree => '第一门课程免费。';
 }

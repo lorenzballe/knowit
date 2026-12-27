@@ -6985,6 +6985,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'liked': '気に入ったカードです。',
       'saved': '保存したカードです。',
       'changed': '考えが変わったカードです。',
+      'right': '正解したカードです。',
       'other': '手元に残したカードです。',
     });
     return '$_temp0';
@@ -7001,7 +7002,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get firstOfferPlusLine => '毎日あなただけの5枚、すべてのコースと本、そして週ごとのあなたの数字。';
+  String get firstOfferPlusLine => '毎日の5枚すべてをあなたのために。すべてのコースと、15分で読める本も。';
 
   @override
   String get firstOfferNotNow => '今はしない';
@@ -9502,7 +9503,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sixthMore => '5枚で終わりじゃない。';
 
   @override
-  String get sixthMoreLine => '「探す」で新しいカード、ゲーム、本が待っています。';
+  String get sixthMoreLine => '「探す」で新しいカードと本が待っています。';
 
   @override
   String get goalsTitle => 'コース';
@@ -9845,4 +9846,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => '再生中の内容と操作ボタン。';
+
+  @override
+  String get firstDaysTitle => '最初の数日';
+
+  @override
+  String get firstDaysBest => 'これまでのベストカード';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      '5枚すべてをあなたのために。すべてのコース、15分で読める本、そしてどのカードにもアシスタント。';
+
+  @override
+  String get skillsAskLine => '「探す」に、それに合うカードと本が並びます。いつでもプロフィールで変えられます。';
+
+  @override
+  String get sixthCourseFree => '最初のコースは無料。';
 }

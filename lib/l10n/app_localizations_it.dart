@@ -7344,6 +7344,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'liked': 'Ti è piaciuta.',
       'saved': 'L’hai salvata.',
       'changed': 'Ti ha fatto cambiare idea.',
+      'right': 'Hai risposto giusto.',
       'other': 'L’hai tenuta.',
     });
     return '$_temp0';
@@ -7362,7 +7363,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Cinque carte tutte tue ogni giorno, ogni corso e ogni libro, e i tuoi numeri settimana per settimana.';
+      'Ogni giorno tutte e cinque le carte scelte per te, tutti i corsi e i libri in 15 minuti.';
 
   @override
   String get firstOfferNotNow => 'Non ora';
@@ -10019,8 +10020,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get sixthMore => 'Non finisce a cinque.';
 
   @override
-  String get sixthMoreLine =>
-      'In Esplora ti aspettano nuove carte, giochi e libri.';
+  String get sixthMoreLine => 'In Esplora ti aspettano nuove carte e libri.';
 
   @override
   String get goalsTitle => 'Corsi';
@@ -10403,4 +10403,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => 'Quello che ascolti, con i comandi.';
+
+  @override
+  String get firstDaysTitle => 'I tuoi primi giorni';
+
+  @override
+  String get firstDaysBest => 'La carta migliore finora';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      'Tutte e cinque le carte scelte per te, tutti i corsi, i libri in 15 minuti, e un assistente per ogni carta.';
+
+  @override
+  String get skillsAskLine =>
+      'In Esplora troverai carte e libri fatti per questo. Lo cambi quando vuoi dal Profilo.';
+
+  @override
+  String get sixthCourseFree => 'Il tuo primo corso è gratis.';
 }

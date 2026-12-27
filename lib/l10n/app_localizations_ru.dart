@@ -7875,6 +7875,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'liked': 'Она тебе понравилась.',
       'saved': 'Ты её сохранил.',
       'changed': 'Она изменила твоё мнение.',
+      'right': 'Ты ответил верно.',
       'other': 'Ты её сохранил.',
     });
     return '$_temp0';
@@ -7895,7 +7896,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get firstOfferPlusLine =>
-      'Пять своих карточек каждый день, каждый курс и каждая книга, а ещё твои цифры неделя за неделей.';
+      'Каждый день все пять карточек подобраны для тебя, все курсы и книги за 15 минут.';
 
   @override
   String get firstOfferNotNow => 'Не сейчас';
@@ -10656,7 +10657,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sixthMore => 'На пяти всё не заканчивается.';
 
   @override
-  String get sixthMoreLine => 'В «Обзоре» ждут новые карточки, игры и книги.';
+  String get sixthMoreLine => 'В «Обзоре» ждут новые карточки и книги.';
 
   @override
   String get goalsTitle => 'Курсы';
@@ -11051,4 +11052,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notifyVoiceLine => 'Что звучит, и кнопки управления.';
+
+  @override
+  String get firstDaysTitle => 'Твои первые дни';
+
+  @override
+  String get firstDaysBest => 'Лучшая карточка пока';
+
+  @override
+  String get firstOfferPlusLineAi =>
+      'Все пять карточек подобраны для тебя, все курсы, книги за 15 минут и помощник к каждой карточке.';
+
+  @override
+  String get skillsAskLine =>
+      'В «Обзоре» появятся карточки и книги для этого. Изменить можно в любой момент в профиле.';
+
+  @override
+  String get sixthCourseFree => 'Первый курс бесплатный.';
 }

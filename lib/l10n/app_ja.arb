@@ -1667,9 +1667,9 @@
   "firstOfferDays": "{n, plural, other{{n}日間の読書}}",
   "firstWeekBest": "この1週間のベストカード",
   "firstMonthBest": "この1か月のベストカード",
-  "firstOfferBestWhy": "{why, select, said{誰かに話したカードです。} liked{気に入ったカードです。} saved{保存したカードです。} changed{考えが変わったカードです。} other{手元に残したカードです。}}",
+  "firstOfferBestWhy": "{why, select, said{誰かに話したカードです。} liked{気に入ったカードです。} saved{保存したカードです。} changed{考えが変わったカードです。} right{正解したカードです。} other{手元に残したカードです。}}",
   "firstOfferTrialTitle": "{days, plural, other{Astute+を{days}日間無料で}}",
-  "firstOfferPlusLine": "毎日あなただけの5枚、すべてのコースと本、そして週ごとのあなたの数字。",
+  "firstOfferPlusLine": "毎日の5枚すべてをあなたのために。すべてのコースと、15分で読める本も。",
   "firstOfferNotNow": "今はしない",
   "listenEntry": "今日の5枚を聴く",
   "listenEntryShort": "聴く",
@@ -2295,7 +2295,7 @@
   "firstMirrorFix": "違います。直す",
   "skillsPickLine": "上達したいものを選んでください。",
   "sixthMore": "5枚で終わりじゃない。",
-  "sixthMoreLine": "「探す」で新しいカード、ゲーム、本が待っています。",
+  "sixthMoreLine": "「探す」で新しいカードと本が待っています。",
   "goalsTitle": "コース",
   "goalsLine": "目標はひとつ、一歩ずつ。",
   "goalStep": "ステップ{n}",
@@ -2398,5 +2398,10 @@
   "notifyDailyName": "今日のカード",
   "notifyDailyLine": "今日の5枚がそろったお知らせ。",
   "notifyVoiceName": "音声レッスン",
-  "notifyVoiceLine": "再生中の内容と操作ボタン。"
+  "notifyVoiceLine": "再生中の内容と操作ボタン。",
+  "firstDaysTitle": "最初の数日",
+  "firstDaysBest": "これまでのベストカード",
+  "firstOfferPlusLineAi": "5枚すべてをあなたのために。すべてのコース、15分で読める本、そしてどのカードにもアシスタント。",
+  "skillsAskLine": "「探す」に、それに合うカードと本が並びます。いつでもプロフィールで変えられます。",
+  "sixthCourseFree": "最初のコースは無料。"
 }

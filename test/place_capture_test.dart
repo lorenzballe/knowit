@@ -415,6 +415,8 @@ void main() {
         'knowit.streak': 1,
         'knowit.lastCompletionDate': _key(_day(-1)),
         'knowit.completedDates': [_key(_day(-1))],
+        // One of the card's evenings to offer Astute+.
+        'knowit.sixthEvening': '${_key(_day(0))}|1',
       });
       await tester.pumpWidget(const AstutoApp());
       await _settle(tester);
