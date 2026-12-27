@@ -177,9 +177,9 @@
     done = true;
     const cm = Math.round(d), [name] = nearest(d);
     let lead;
-    if (d < 75) lead = `<b>You: ${cm} cm, closer than any country’s average.</b>`;
-    else if (d > 137) lead = `<b>You: ${cm} cm, farther than any country’s average.</b>`;
-    else lead = `<b>You: ${cm} cm, about the average in ${name}.</b>`;
+    if (d < 75) lead = `<b data-you>You: ${cm} cm, closer than any country’s average.</b>`;
+    else if (d > 137) lead = `<b data-you>You: ${cm} cm, farther than any country’s average.</b>`;
+    else lead = `<b data-you>You: ${cm} cm, about the average in ${name}.</b>`;
     Kit.$('res').innerHTML = `${lead} Nearly 9,000 people in 42 countries marked a drawing like this; it records what people say, not how they stand.<span class="more"> Women, and people in colder countries, kept strangers farther off.</span>`;
     stage.classList.add('done'); stage.removeAttribute('data-drag');
     card.classList.add('answered');

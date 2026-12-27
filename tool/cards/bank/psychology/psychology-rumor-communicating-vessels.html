@@ -47,9 +47,9 @@
         <p class="say" id="say">Drag your jug to where you stand between the two views.</p>
       </section>
       <section class="face back" aria-hidden="true">
-        <p class="big" id="ans">You lean toward showing your value.</p>
+        <p class="big" id="ans">The rumor is covered, not gone.</p>
         <div class="stagebox"><svg id="pic2" role="img" aria-label="Your jug pours yellow into the connected glasses where you stood. The dark rumor stays underneath."></svg></div>
-        <p class="body"><b>For:</b> a rumor is judged against what people already hold of you; the more they hold, the less room it has. <b>Against:</b> talking yourself up can look defensive or vain, and the dark layer never drains by itself: a claim nobody answers can harden into “what everyone knows”.</p>
+        <p class="body"><b>For:</b> people judge a rumor against what they already know of you: the more they know, the less room it has. <b>Against:</b> talking yourself up can look vain, and a claim nobody answers can harden into “what everyone knows”.</p>
         <div class="keep"><b>ASK YOURSELF</b> When you hear a rumor about someone you know, what wins: their denial, or what you had already seen of them?</div>
         <div class="foot"><span class="src">Source · Diventare Strong (YouTube, 2016) · a point of view</span></div>
       </section>
@@ -204,7 +204,6 @@ const Turn = {
   Kit.$('go').addEventListener('click', () => {
     if (done) return; done = true;
     Kit.answer({choice: choice(), correct: null, sure: Math.round(Math.abs(t - .5) * 200)});
-    Kit.$('ans').textContent = ({head: 'You lean toward answering it head-on.', value: 'You lean toward showing your value.', mid: 'You stand in the middle.'})[kind()];
     svg2.setAttribute('aria-label', ({
       head: 'Your jug pours only into the first glass. There the yellow pushes the rumor down; the other four glasses stay dark.',
       value: 'Your jug pours a yellow layer into every glass. It floats on the rumor, which stays underneath at the same height in all five.',
@@ -244,7 +243,6 @@ const Turn = {
       jg.setAttribute('transform', `translate(${z.gx},${gy}) rotate(${z.a}) scale(${js})`);
       const [ox, oy] = rot(-1.35, -1.25, z.a), sx = z.gx + ox * js, sy = gy + oy * js;
       let j = 0; G.cx.forEach((c, i) => { if (Math.abs(c - sx) < Math.abs(G.cx[j] - sx)) j = i; });
-      Kit.attr ? 0 : 0;
       stream.setAttribute('x1', sx); stream.setAttribute('x2', sx);
       stream.setAttribute('y1', sy); stream.setAttribute('y2', lerp(sy, L.top[j], z.sp));
       stream.setAttribute('opacity', z.op);

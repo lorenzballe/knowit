@@ -160,7 +160,7 @@ html.kit-app:not(.kit-preview) .hint{min-height:37px;margin:0 calc(var(--kit-cor
     state = 'done'; const n = tried.size, inn = document.querySelector('.in').getBoundingClientRect(), leaving = [$('q'), $('msg'), $('hint')], at = leaving.map(e => e.getBoundingClientRect()), from = pt.filter(i => i.textContent).map(i => i.getBoundingClientRect());
     Kit.answer({choice: shown ? 'Shown' : `Broken in ${n} tries`, correct: null});
     stage.dataset.drag = 'off'; $('tag').textContent = 'BROKEN';
-    const said = shown ? '<i>A became D: every letter moved three along.</i><u>The key was 3, one of 25.</u>' : `<i>A became D. You broke it in ${n} tries.</i><u>You tried ${n} of 25 keys.</u>`;
+    const said = shown ? '<i>A became D: every letter moved three along.</i><u>The key was 3, one of 25.</u>' : `<i>A became D. <span data-you>You broke it in ${n} tries.</span></i><u>You tried ${n} of 25 keys.</u>`;
     $('say').innerHTML = `<b>${said}</b> <i>This wheel has 25 keys.</i> Today’s ciphers have at least 2<sup>128</sup>: at a billion<i> tries</i> a second, 800 billion times the age of the universe.`;
     const rows = [$('mean'), $('say'), $('keep'), $('react')], foot = document.querySelector('.foot'); [$('head'), ...rows].forEach(e => e.classList.remove('gone')); Kit.react($('react'));
     leaving.forEach((e, i) => Object.assign(e.style, {position: 'absolute', boxSizing: 'border-box', margin: 0, left: at[i].left - inn.left + 'px', top: at[i].top - inn.top + 'px', width: at[i].width + 'px'}));

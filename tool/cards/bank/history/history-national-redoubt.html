@@ -261,7 +261,7 @@ const Turn = {
     const line = Kit.mk('path', {d: rdD, fill: 'none', stroke: RED, 'stroke-width': 2, 'stroke-linejoin': 'round'}, L);
 
     // The reader's line, dashed, named once at its western end.
-    const you = Kit.mk('g', {}, L), dim = Kit.mk('g', {}, L);
+    const you = Kit.mk('g', {'data-you': ''}, L), dim = Kit.mk('g', {}, L);
     const pts = units.map(([u, v]) => [F.ox + u * F.s, F.oy + v * F.s]);
     if (pts.length) {
       Kit.mk('polyline', {points: pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), fill: 'none', stroke: k, 'stroke-width': 2.5, 'stroke-dasharray': '6 5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, you);

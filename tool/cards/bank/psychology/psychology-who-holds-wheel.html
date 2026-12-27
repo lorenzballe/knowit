@@ -233,7 +233,8 @@ const Turn = {
     const mkT = (p, x, y, t, wt) => { const e = Kit.mk('text', {x, y, fill: K, 'font-size': fs, 'font-weight': wt, style: FONT}, p); e.textContent = t; return e; };
     const block = (p, x, top, o) => {
       let i = 0; const ws = [];
-      for (const t of o.b) ws.push(mkT(p, x, top + fs * .82 + i++ * lh, t, 800).getComputedTextLength());
+      const yours = /^you: /.test(o.b[0] || '');
+      for (const t of o.b) { const e = mkT(p, x, top + fs * .82 + i++ * lh, t, 800); if (yours) e.dataset.you = ''; ws.push(e.getComputedTextLength()); }
       for (const t of o.r) ws.push(mkT(p, x, top + fs * .82 + i++ * lh, t, 500).getComputedTextLength());
       return {mid: top + fs * .47, w0: ws[0] || 0};
     };

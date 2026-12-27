@@ -75,9 +75,11 @@ node tool/cards/card_check.cjs <pagina.html> [cartella-screenshot]
 
 - Fotografa ogni carta su **tre telefoni** (piccolo, medio, grande).
 - Se la pagina registra `Kit.play[id]`, la **gioca fino in fondo** e la rifotografa: molti difetti compaiono solo dopo (etichette che si sovrappongono a un grafico appena disegnato).
-- Segnala: colonna che trabocca, elementi fuori dalla carta, **scritte che si sovrappongono** nei disegni, **scritte tagliate dal bordo** del loro disegno, scritte dentro un canvas che si coprono o restano tagliate, grandi spazi vuoti, errori del codice, e **un disegno rimpicciolito o schiacciato** quando arriva la risposta (fatto per una misura e mostrato a un'altra: va ridisegnato quando il suo spazio cambia).
+- Segnala: colonna che trabocca, elementi fuori dalla carta, **scritte che si sovrappongono** nei disegni, **scritte tagliate dal bordo** del loro disegno, scritte dentro un canvas che si coprono o restano tagliate, **frasi attaccate** (sotto i 4 punti) a un pulsante o al riquadro da ricordare, grandi spazi vuoti, errori del codice, e **un disegno rimpicciolito o schiacciato** quando arriva la risposta (fatto per una misura e mostrato a un'altra: va ridisegnato quando il suo spazio cambia).
 
 Il controllore **non basta da solo**. Dopo che dice "clear", **si guardano gli screenshot uno per uno**, come li vedrebbe il lettore: allineamenti, scritte storte o troppo piccole, spazi vuoti, cose brutte. Poi passa al critico (vedi `CRITERI.md`).
+
+**Le foto del retro** (`tool/cards/thumbs.cjs`) si vedono in Archive e in Saved, e le fa una macchina che gioca la carta con una risposta sua. Quella risposta non è di chi guarda, quindi nella foto non deve restare: le parole che la dicono da sole ("you: 40%", "your guess") le toglie la macchina; una frase sul lettore dentro un testo più lungo va invece segnata nella pagina con `<span data-you>…</span>`, e la foto la lascia fuori. Sul telefono non cambia niente.
 
 Nota: per provare in locale le pagine usano `vendor/`; per pubblicarle si usano i link CDN.
 

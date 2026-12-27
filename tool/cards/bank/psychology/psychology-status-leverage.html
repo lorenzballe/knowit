@@ -194,7 +194,7 @@ const Turn = {
   function writeMine() {
     const where = t < .34 ? 'close' : t > .66 ? 'far' : 'in the middle';
     const reply = t < .34 ? "Ask what he's actually offering." : t > .66 ? 'Watch the strings anyway.' : 'The card is blank. The strings are not.';
-    mine.innerHTML = `<b>You stood ${where}${myPct == null ? '' : `, ${myPct}% sure`}.</b> ${reply}`;
+    mine.innerHTML = `<b data-you>You stood ${where}${myPct == null ? '' : `, ${myPct}% sure`}.</b> ${reply}`;
   }
 
   const sure = Kit.sure(sureEl, 'How firmly do you hold it?', pct => {

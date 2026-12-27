@@ -353,6 +353,21 @@ async function single() {
             const gap = keep.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
             if (gap < 6) { issues.push(`squashed: the takeaway stands ${gap.toFixed(0)}px under "${(prev.textContent || '').trim().slice(-24)}"`); break; }
           }
+          // A line of words standing against a button, or against the takeaway's box, over it or under it: the two read as one thing.
+          const seen = el => { for (let a = el; a && a !== document.body; a = a.parentElement) { const st = getComputedStyle(a); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity < .1) return false; } return true; };
+          const pads = [...document.querySelectorAll('.card button, .card [role=button], .card .keep')].filter(seen).map(el => ({el, r: el.getBoundingClientRect(), st: getComputedStyle(el)})).filter(({r, st}) => r.height > 14 && r.height < H * .4 && (st.borderTopStyle !== 'none' && parseFloat(st.borderTopWidth) > 0 || st.boxShadow !== 'none' || !/^(transparent|rgba\(.*, 0\))$/.test(st.backgroundColor)));
+          beside: for (const el of document.querySelectorAll('.card .in *')) {
+            if (el.closest('svg,button,[role=button]') || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || !seen(el)) continue;
+            const size = parseFloat(getComputedStyle(el).fontSize);
+            for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) {
+              const range = document.createRange(); range.selectNodeContents(n);
+              for (const q of range.getClientRects()) for (const {el: pad, r} of pads) {
+                if (q.width < 4 || pad.contains(el) || el.contains(pad) || Math.min(q.right, r.right) - Math.max(q.left, r.left) < 4) continue;
+                const top = q.top + (q.height - size * 1.2) / 2, gap = Math.max(top + size * .25 - r.bottom, r.top - top - size);
+                if (gap < 4 && gap > -4) { issues.push(`words against ${pad.matches('.keep') ? 'the takeaway' : 'a button'}: "${n.textContent.trim().slice(0, 28)}" (${gap.toFixed(1)}px)`); break beside; }
+              }
+            }
+          }
           // Text too small to read on a phone.
           for (const el of document.querySelectorAll('.card *')) {
             const st = getComputedStyle(el); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0 || el.closest('.gone')) continue;

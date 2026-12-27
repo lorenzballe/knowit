@@ -175,7 +175,7 @@
     svg.classList.add('rest'); svg.setAttribute('data-drag', 'off');
     svg.setAttribute('aria-label', `Earth's real path: almost a perfect circle round the Sun, 147 million kilometres from it in January and 152 million in July.${n ? ` Your line, ${n} times longer than wide, lies under it.` : ''}`);
     Kit.hide('do'); $('q').textContent = "It's a circle. Almost perfect."; $('q').classList.remove('front');
-    $('say').innerHTML = (n ? `Yours: <b>${n}×</b> longer than wide. The real one: <b>1.0001×</b>. ` : 'Just <b>1.0001×</b> longer than it is wide. ') + 'In July the Sun is <span class="wide">only </span><b>3% farther</b><span class="wide"> than in January</span>.';
+    $('say').innerHTML = (n ? `<span data-you>Yours: <b>${n}×</b> longer than wide.</span> The real one: <b>1.0001×</b>. ` : 'Just <b>1.0001×</b> longer than it is wide. ') + 'In July the Sun is <span class="wide">only </span><b>3% farther</b><span class="wide"> than in January</span>.';
     Kit.show('say'); Kit.show('keep');
     const row = $('react'); Kit.react(row); if (row.lastElementChild.offsetTop > row.firstElementChild.offsetTop) row.classList.add('two');
     if (Kit.calm) { Object.assign(A, {room: 1, home: 1, real: 1, jul: 1, jan: 1}); return paint(); }

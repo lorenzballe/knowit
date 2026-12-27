@@ -19,7 +19,7 @@
 // The cards in them are drawn ones where a card is shown, from the bank's
 // most beautiful drawings (tool/site/README.md): Today opens on the bridge
 // at Eshima; the answer is a drawn card turned over, the Gulf's idle ships;
-// the finished day's shelf leads with Etna's flank falling into the sea.
+// the finished day's shelf leads with the point of the sea farthest from any land.
 // Explore is the document the build bundles, as it is on the day the
 // camera runs: Today's five at its top, and the latest news as cards, a
 // story to a card.

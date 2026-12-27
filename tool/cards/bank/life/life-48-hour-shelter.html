@@ -22,6 +22,7 @@
 .stagebox svg{flex:1;min-width:0;width:100%;height:100%;display:block;background:none}
 #pic{touch-action:none;cursor:ew-resize}
 /* the instruction stays clear of the save and share corner */
+.card .turn .front #sure+.say{margin-top:6px}
 .card .turn .front p.say{width:calc(100% - 104px);max-width:calc(100% - 104px);padding-right:0;box-sizing:border-box;margin-right:auto}
 .card .turn .back .foot{padding-right:100px}
 /* the confidence pills read as live buttons: black outline, black text, the chosen one filled */
@@ -33,6 +34,7 @@
 .back .body b{font-weight:800}
 .face .q,.face .say,.face .body,.face .keep{overflow-wrap:break-word}
 :has(+ .keep){margin-bottom:max(1.2cqh,8px)!important}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 </style>
 <article class="card" id="card" data-topic="life" data-kind="Drag the hours · how sure">
   <div class="in">
@@ -233,7 +235,7 @@ const Turn = {
     const v = hrs === 0 ? 'Right away, you step into the worst of it.'
       : hrs < 48 ? `At ${hrs} h you are still inside the worst window.`
       : `At ${hrs} h the worst window is behind you.`;
-    Kit.$('body').innerHTML = `<b>${v}</b> ${pct != null ? `You were ${pct}% sure. ` : ''}Fallout radiation is most intense in the first 48 hours. Wait at least that long before you go out and move away, or ideally until the authorities give the all-clear.`;
+    Kit.$('body').innerHTML = `<span data-you><b>${v}</b> ${pct != null ? `You were ${pct}% sure. ` : ''}</span>Fallout radiation is most intense in the first 48 hours. Wait at least that long before you go out and move away, or ideally until the authorities give the all-clear.`;
   }
 
   document.addEventListener('turned', () => { turned = true; writeBody(); requestAnimationFrame(() => drawBack(true)); });

@@ -207,7 +207,7 @@ function draw() {
   }
   const ra = .9 * (1 - st.lab);
   if (ra > .01) {                               // how much of the bright disc is covered
-    x.font = `600 ${fs * .8}px ${G.mono}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
+    x.font = `600 ${Math.max(12, fs * .8)}px ${G.mono}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic';
     x.fillStyle = `rgba(255,255,255,${ra})`;
     x.fillText(`${f <= 0 ? 100 : Math.floor((1 - f) * 100)}% covered`, W - pad, h - pad);
   }

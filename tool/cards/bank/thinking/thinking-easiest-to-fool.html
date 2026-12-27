@@ -48,7 +48,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   const ok = S.pos >= .8, p = Math.round(S.pos * 100);
   Kit.answer({choice: `${p}% easy to fool`, correct: ok, sure: pct});
   Kit.$('card').classList.add('told'); Kit.hide('say'); Kit.show('why'); Kit.show('keep');
-  Kit.$('whytext').textContent = `You put yourself at ${p}%. Feynman: “You must not fool yourself, and you are the easiest person to fool.”`;
+  Kit.$('whytext').innerHTML = `<span data-you>You put yourself at ${p}%.</span> Feynman: “You must not fool yourself, and you are the easiest person to fool.”`;
   sure.grade(ok, pct, `${p}% easy to fool, ${ok ? 'right' : 'wrong'}`);
   Kit.haptic(ok ? 'success' : 'light');
   draw();

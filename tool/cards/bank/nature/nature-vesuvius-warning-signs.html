@@ -39,6 +39,7 @@
 .back .pay{font-size:max(1.9cqh,13px);line-height:1.32;font-weight:600;margin:0 0 1.4cqh}
 .back .pay b{font-weight:800}
 .foot{padding-right:112px}
+@media (min-height:521px){.kit-app .turn>.back>.foot{margin-top:max(1.2cqh,9px)}}
 .q,.say,.pay,.keep{overflow-wrap:break-word}
 /* A small phone gives the mountain the room the gaps can spare. */
 @container (max-height:520px){.front .stagebox{margin-bottom:8px}.front .sure{margin-bottom:12px}}
@@ -220,12 +221,11 @@ const Turn = {
     Kit.answer({choice: said, correct: ok, sure: pct});
     sure.grade(ok, pct, `${said}, ${ok ? 'right' : 'wrong'}`);
     const pay = Kit.$('pay'); pay.textContent = '';
-    const lead = document.createTextNode(ok
-      ? `You were ${pct}% sure of ${fmt(guess)}, and right. Steam vents show months ahead. `
-      : `You were ${pct}% sure of ${fmt(guess)}. Steam vents show months ahead. `);
+    const mine = document.createElement('span'); mine.dataset.you = '';
+    mine.textContent = `You were ${pct}% sure of ${fmt(guess)}${ok ? ', and right' : ''}. `;
     const strong = document.createElement('b');
     strong.textContent = 'Quakes and ground deformation, which signal the magma rising, come only in the last 1–2 weeks.';
-    pay.append(lead, strong);
+    pay.append(mine, 'Steam vents show months ahead. ', strong);
     setTimeout(() => Turn.over(), Kit.calm ? 0 : 350);
   });
 

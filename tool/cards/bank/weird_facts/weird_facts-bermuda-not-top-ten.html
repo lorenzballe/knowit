@@ -213,7 +213,7 @@ const Turn = {
 
     // your pick, said inside its step
     let pm = null;
-    if (pick >= 1 && pick <= 10) pm = txt(svg, g.end(pick) - 6, rowTop(g, pick) + g.hS / 2 + g.nfs * .36, 'you', g.nfs, {'text-anchor': 'end', 'font-weight': 800, fill: '#b3260c'});
+    if (pick >= 1 && pick <= 10) pm = txt(svg, g.end(pick) - 6, rowTop(g, pick) + g.hS / 2 + g.nfs * .36, 'you', g.nfs, {'data-you': '', 'text-anchor': 'end', 'font-weight': 800, fill: '#b3260c'});
 
     tl = gsap.timeline({paused: true});
     const st = {each: .07, from: 'end'};

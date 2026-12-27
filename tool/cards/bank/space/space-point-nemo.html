@@ -204,7 +204,7 @@
     map.classList.add('rest');
     map.setAttribute('aria-label', `The South Pacific with Point Nemo at its centre and a circle of 2,688 kilometres round it that touches land in three specks: Ducie Island to the north, Motu Nui to the north-east, Maher Island by Antarctica to the south.${guess ? ` Your guess is marked, ${Math.round(off / 100) * 100} kilometres away.` : ''}`);
     Kit.hide('hint'); $('q').textContent = 'This is Point Nemo.';
-    $('say').innerHTML = '<b>2,688 km</b> from the nearest land, three specks of it.' + (guess ? (off < 500 ? ` Very close: you were ${number(off)} off.` : ` You were ${number(off)} off.`) : '');
+    $('say').innerHTML = '<b>2,688 km</b> from the nearest land, three specks of it.' + (guess ? `<span data-you> ${off < 500 ? `Very close: you were ${number(off)} off.` : `You were ${number(off)} off.`}</span>` : '');
     Kit.show('say'); Kit.show('keep');
     const row = $('react'); Kit.react(row); if (row.lastElementChild.offsetTop > row.firstElementChild.offsetTop) row.classList.add('two');
     if (Kit.calm) { Object.assign(A, {go: 1, nemo: 1, ring: 1, specks: 1, ray: 1, names: 0}); return paint(); }

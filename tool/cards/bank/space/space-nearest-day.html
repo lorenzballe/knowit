@@ -112,7 +112,7 @@
         const turn = Math.abs(Math.sin(a)) < .35 ? -.45 * Math.sign(Math.cos(a)) : 0;
         const lx = cx + R * .68 * Math.cos(a + turn), ly = cy + R * .68 * Math.sin(a + turn);
         Kit.mk('circle', {cx: gx, cy: gy, r: re - .8, fill: SKY, stroke: INK, 'stroke-width': 1.6, 'stroke-dasharray': '2.5 2.5'}, f);
-        txt(f, lx, ly, 'you', {'font-family': 'Figtree', 'font-weight': 600, 'font-size': fs * .95, fill: INK, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+        txt(f, lx, ly, 'you', {'data-you': '', 'font-family': 'Figtree', 'font-weight': 600, 'font-size': fs * .95, fill: INK, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
       }
     }
     // The Earth: a flat blue disc, its night half in a deeper blue, its day side to the Sun.
