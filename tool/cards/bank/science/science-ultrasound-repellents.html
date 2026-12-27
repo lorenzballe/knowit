@@ -77,7 +77,8 @@ function drawLane(i, top, W, lh, fs, pad, defs) {
   mk('path', {d: `M${tx - r * .55} ${ty - r * .1} q${r * .22} ${r * .22} ${r * .44} 0`, class: 'eye', 'stroke-width': Math.max(1.5, r * .1)}, g);
   const L = {i, top, lh, tx, ty, r, sub, count, flash, ms: [], waves: []};
   if (i) {
-    const sx = pad + W * .02, sy = top + lh * .64, s = r * .8;
+    // the loudspeaker under the words that say it is on, never on them
+    const s = r * .8, sx = pad + W * .02, sy = Math.min(top + lh - s * 1.1 - 3, Math.max(top + lh * .64, top + pad + fs * (low ? 1 : 2.35) + 4 + s * 1.1));
     const cx = sx + s, sw = Math.max(1.5, s * .12);
     const R = Math.max(s, Math.min((Math.min(sy - top, top + lh - sy) - sw) / Math.sin(Math.PI / 6), W - cx - pad));
     const ax = R * Math.cos(Math.PI / 6), ay = R * Math.sin(Math.PI / 6);

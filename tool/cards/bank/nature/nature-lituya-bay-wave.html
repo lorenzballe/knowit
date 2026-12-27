@@ -206,6 +206,14 @@
     E.rText.textContent = on ? `${Math.round(S.real)} m` : '';
     E.rText.setAttribute('x', rx); E.rText.setAttribute('y', Math.max(big * .8, rw.t - fs * .6));
     E.rText.setAttribute('opacity', on ? 1 : 0);
+    // Under the real wave the bet's name leaves it, for its own line's free end: over the line, clear of the ring round
+    // the house, or under it where the wave's line runs just above.
+    const past = on && S.g < REAL;
+    E.gTag.setAttribute('text-anchor', past ? 'start' : 'end');
+    if (past) {
+      E.gTag.setAttribute('x', Math.min(rx + rw.w * .3 + fs * .5, axisL - tw));
+      E.gTag.setAttribute('y', gw.t - rw.t < fs * 1.7 ? gw.t + fs * 1.15 : Math.min(gw.t - fs * .45, GY - fs * 1.7));
+    }
   }
 
   function splash() {

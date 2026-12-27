@@ -87,9 +87,11 @@ function placeLabels() {
   const {W, H, fs} = G;
   let sz = fs * 1.7, by = .68 * H;
   const setYear = s => {
+    // Full, the sea's surface is at a third of the height: the two lines go up as far as they must to stand over it.
+    const top = Math.max(0, Math.min(.1 * H, S.done ? .335 * H - 9 - s * .82 - fs * 1.9 : H));
     E.year.setAttribute('font-size', s);
-    E.year.setAttribute('y', .1 * H + s * .82);
-    E.sub.setAttribute('y', .1 * H + s * .82 + fs * 1.6);
+    E.year.setAttribute('y', top + s * .82);
+    E.sub.setAttribute('y', top + s * .82 + fs * 1.6);
   };
   setYear(sz);
   E.basin.setAttribute('y', by);

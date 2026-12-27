@@ -106,10 +106,10 @@ const List<String> _five = [
   'history-weighing-the-air',
 ];
 
-/// The five of a day already read, all drawn, the first half of Etna's
-/// flank falling into the sea.
+/// The five of a day already read, all drawn, the first the spot in the
+/// ocean farthest from any land.
 const List<String> _readFive = [
-  'nature-half-mountain-tsunami',
+  'space-point-nemo',
   'thinking-hidden-popcorn',
   'technology-hoover-dam-blocks',
   'history-wet-sand-sled',

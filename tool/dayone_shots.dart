@@ -210,7 +210,7 @@ void main() {
       _prefs({'knowit.onboarded': true});
       final AppState app = AppState();
       await tester.runAsync(app.init);
-      final Pill pill = PillBank.byId('nature-half-mountain-tsunami')!;
+      final Pill pill = PillBank.byId('space-point-nemo')!;
       await tester.pumpWidget(
         MaterialApp(
           debugShowCheckedModeBanner: false,

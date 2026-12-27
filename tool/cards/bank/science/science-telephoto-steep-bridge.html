@@ -174,7 +174,7 @@
     // heading row: what you see, and the one number that matters
     const rtA = 'Top / foot distance ', rv = ratio.toFixed(2), pw = tw(rtA + rv) + fs * .7, px = W - fs * .6 - pw;
     if (fs * .7 + tw('Side view') + fs < px) o.push(T(fs * .7, fs * 1.25, 'Side view', `style="fill:${M(65)}"`));
-    o.push(T(px + fs * .35, fs * 1.3, `${rtA}<tspan font-weight="700" style="fill:${SUN2}">${rv}</tspan>`, `style="fill:${K}"`));
+    o.push(T(px + fs * .35, fs * 1.3, `${rtA}<tspan font-weight="700" style="fill:${SUN2}">${rv}</tspan>`, `style="fill:${K};stroke:var(--c);stroke-width:4;stroke-linejoin:round;paint-order:stroke"`));
 
     // ---------------- VIEWFINDER (the photo) ----------------
     const {vx0, vx1, vy0, vy1} = G, vw = vx1 - vx0, vh = vy1 - vy0;

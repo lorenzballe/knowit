@@ -19,7 +19,8 @@
 #go{align-self:flex-start;font:800 max(2cqh,14px)/1 var(--body);color:var(--c);background:var(--k);border:0;border-radius:99px;padding:max(1.7cqh,12px) max(5.5cqw,18px);cursor:pointer}
 #go:active{transform:scale(.97)}
 #why{font:500 max(1.9cqh,12.5px)/1.34 var(--body);margin:0}
-@container (max-height:520px){#why{display:none}}
+/* On a small phone, once answered, the question steps aside and the why has its place. */
+@container (max-height:520px){.in:has(#why:not(.gone))>.q{display:none}}
 </style>
 <article class="card" id="card" data-topic="thinking" data-kind="Tap · dominoes">
   <div class="in">

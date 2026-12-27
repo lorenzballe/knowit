@@ -79,7 +79,7 @@ function build(){
   const gG=Kit.mk('g',{},svg), rmax=Math.min(aw,ah)*0.3, rays=[];
   for(let i=0;i<12;i++) rays.push(Kit.mk('line',{stroke:GLOW,'stroke-width':Math.max(2,f*0.25),'stroke-linecap':'round'},gG));
   const halo=Kit.mk('circle',{fill:GLOW,opacity:.3},gG), core=Kit.mk('circle',{fill:GLOW},gG);
-  const bolt=Kit.mk('text',{'text-anchor':'middle','dominant-baseline':'central',fill:'#1a1a1a'},gG); bolt.textContent='⚡';
+  const bolt=Kit.mk('path',{d:'M.12-.5-.3.08H-.02L-.12.5.3-.1H.03Z',fill:'#1a1a1a'},gG);
   // years
   const gY=Kit.mk('g',{},svg), yrs=[];
   const yTop=y0+ah*0.46, yw=aw/5, yh=(y1-yTop)/2, bs=Math.min(yw*0.8,yh*0.8);
@@ -116,8 +116,8 @@ function setT(t){
   S.gG.setAttribute('opacity',p3);
   S.core.setAttribute('cx',W/2);S.core.setAttribute('cy',gy);S.core.setAttribute('r',r*0.6);
   S.halo.setAttribute('cx',W/2);S.halo.setAttribute('cy',gy);S.halo.setAttribute('r',r);
-  S.bolt.setAttribute('x',W/2);S.bolt.setAttribute('y',gy);S.bolt.style.font=`${Math.max(r*0.6,12)}px var(--body)`;
-  S.bolt.style.display = r*0.6<12 ? 'none' : '';
+  S.bolt.setAttribute('transform',`translate(${W/2} ${gy}) scale(${r})`);
+  S.bolt.style.display = r<7 ? 'none' : '';
   S.rays.forEach((l,i)=>{const a=i/12*Math.PI*2+t*0.4;
     l.setAttribute('x1',W/2+Math.cos(a)*r*1.08);l.setAttribute('y1',gy+Math.sin(a)*r*1.08);
     l.setAttribute('x2',W/2+Math.cos(a)*r*1.35);l.setAttribute('y2',gy+Math.sin(a)*r*1.35);});

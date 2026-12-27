@@ -117,19 +117,25 @@ Kit.onShow.card = () => {
     [0, 1].forEach(i => mk('path', {d: `M${-f * .55} ${i * f * .6 + f * .3}L0 ${i * f * .6 - f * .25}L${f * .55} ${i * f * .6 + f * .3}`, class: 'chev', 'stroke-width': Math.max(f * .16, 2.5), opacity: 1 - i * .45}, hg));
   }
   // Count, top left.
-  const nsz = Math.max(f * 2.3, 26), ny = pad + nsz * .8, ly = ny + nsz * .3 + fs * 1.05;
+  // Both columns of words stand over the water and the balls floating on it: short of room (a small phone, once
+  // answered) they close up, and below that the softer line of each goes, for the words under the drawing say it.
+  const over = wy - rr - 3, foot = (tp, nz) => tp + nz * 1.1 + fs * 2.6;
+  const low = foot(pad, Math.max(f * 2.3, 26)) > over, tp = low ? Math.min(pad, 3) : pad;
+  const nsz = low ? 22 : Math.max(f * 2.3, 26), two = foot(tp, nsz) <= over;
+  const ny = tp + nsz * .8, ly = ny + nsz * .3 + fs * 1.05;
   const num = mk('text', {x: pad, y: ny, 'font-size': nsz, class: 'num ink'}, svg);
-  mk('text', {x: pad, y: ly, 'font-size': fs, class: 'soft'}, svg).textContent = 'shade balls';
-  const l2 = mk('text', {x: pad, y: ly + fs * 1.3, 'font-size': fs, class: 'ink'}, svg);
+  if (two) mk('text', {x: pad, y: ly, 'font-size': fs, class: 'soft'}, svg).textContent = 'shade balls';
+  const l2 = mk('text', {x: pad, y: ly + (two ? fs * 1.2 : 0), 'font-size': fs, class: 'ink'}, svg);
   // One ball cut in half, top right: the lower part is water.
-  const R = Math.max(Math.min(H * .075, W * .075), 14), ix = W - pad - R, iy = pad + R, wq = iy + R * .1;
+  const R = low ? 11 : Math.max(Math.min(H * .075, W * .075), 14), ix = W - pad - R, iy = tp + R, wq = iy + R * .1;
   const inset = mk('g', {}, svg), icp = mk('clipPath', {id: 'inball'}, defs);
   mk('circle', {cx: ix, cy: iy, r: R}, icp);
   mk('circle', {cx: ix, cy: iy, r: R, class: 'air'}, inset);
   mk('path', {d: `M${ix - R} ${wq}q${R / 2} ${-R * .12} ${R} 0t${R} 0V${iy + R}H${ix - R}Z`, class: 'water', 'clip-path': 'url(#inball)'}, inset);
   mk('circle', {cx: ix, cy: iy, r: R, class: 'line', 'stroke-width': Math.max(R * .17, 2.5)}, inset);
-  mk('text', {x: W - pad, y: iy + R + fs * 1.45, 'font-size': fs, 'text-anchor': 'end', class: 'soft'}, inset).textContent = 'almost half water';
-  mk('text', {x: W - pad, y: iy + R + fs * 2.7, 'font-size': fs, 'text-anchor': 'end', class: 'ink'}, inset).textContent = 'lifts only 300 g';
+  const ay = low ? ly : iy + R + fs * 1.45;
+  if (two) mk('text', {x: W - pad, y: ay, 'font-size': fs, 'text-anchor': 'end', class: 'soft'}, inset).textContent = 'almost half water';
+  mk('text', {x: W - pad, y: ay + (two ? fs * 1.2 : 0), 'font-size': fs, 'text-anchor': 'end', class: 'ink'}, inset).textContent = 'lifts only 300 g';
   S = {W, H, f, rr, balls, rig, me, fy, num, l2, raise, inset, hint, hg};
   label();
 };

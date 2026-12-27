@@ -268,6 +268,11 @@ function build() {
       else G.sub.setAttribute('display', 'none');
       big *= .9;
     }
+    // Side by side with the guess's own words the line would read into them: the count then stands alone.
+    if (G.guessT && G.sub.getAttribute('display') !== 'none') {
+      const a = box(G.sub), b = box(G.guessT);
+      if (a && b && a.y < b.y + b.h && b.y < a.y + a.h && b.x - (a.x + a.w) < fs * 2) G.sub.setAttribute('display', 'none');
+    }
     G.gx = gx;
   }
   render();

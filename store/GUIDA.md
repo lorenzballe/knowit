@@ -12,7 +12,7 @@ italiano, tedesco, spagnolo, francese, portoghese (Portogallo).
 
 Le immagini sono numerate (01, 02…): caricale **in quest'ordine**. Sono
 otto per ogni dispositivo: Oggi, una carta da giocare, «Quanto sei
-sicuro?», la risposta col perché, la sfida di oggi, le sfide, i libri,
+sicuro?», la risposta col perché, i corsi, la sfida di oggi, i libri,
 il tuo viaggio.
 
 ## Le misure (dicembre 2026), già rispettate

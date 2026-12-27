@@ -12,6 +12,8 @@
 | `vendor/` | Copie locali delle librerie, per provare le pagine senza rete |
 | `../../../tool/cards/card_check.cjs` | **Il controllore della grafica** (vedi sotto) |
 
+**Sui telefoni piccoli** (carta alta meno di 500 punti), quando la risposta lascia al disegno meno di 130 punti il kit toglie la domanda, già letta e già risposta (`kit-told` in `astute-card.js`), e il disegno prende il suo posto. La pagina non deve contare sulla domanda ancora visibile alla fine.
+
 ## Le librerie
 
 Si usa quella che serve alla storia, non tutte. **Ogni carta di un gruppo deve usare una tecnica diversa** dalle altre.

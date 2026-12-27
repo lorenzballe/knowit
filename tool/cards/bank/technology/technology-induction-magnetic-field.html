@@ -87,7 +87,9 @@ function draw(){
   // When current flows, the wire turns a livelier copper
   G.glow = el('path', {d, fill:'none', stroke:COPPER_LIVE, 'stroke-width':wire, 'stroke-linecap':'round', opacity:0}, svg);
   G.L = G.coilP.getTotalLength();
-  const cl = el('text', {x:cx, y:H - fs * .55, 'text-anchor':'middle'}, svg);
+  // Named under the coil where there is room for a line there, beside it where there is not (a small phone)
+  const under = H - fs * 1.4 > coilY + ry + 2;
+  const cl = el('text', under ? {x:cx, y:H - fs * .55, 'text-anchor':'middle'} : {x:W - fs * .5, y:glassY + slabH + fs * 1.15, 'text-anchor':'end'}, svg);
   cl.textContent = 'copper coil'; cl.style.font = `700 ${fs}px var(--body)`; cl.style.fill = 'var(--k)';
   G.cdots = [];
   const cg = el('g', {}, svg);

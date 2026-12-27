@@ -335,6 +335,7 @@ const Kit = (() => {
   // high: every page was drawn to fit it under a foot one row high) has no line to give, whatever is on it; nor has
   // one whose column runs past it. Looked at again whenever the page changes.
   const SHORT_CARD = 500;
+  const TOLD = 130;   // a drawing lower than this, on such a phone, has the question's room (fitTight)
   // The most lines a source takes at the foot (lib/widgets/reveal_body.dart, _Foot.sourceLines). Squeezed beside the
   // save and share it once ran to eight, a column of its own (the owner, on build 5): a source that would take more
   // there is set across the card's width, the row under it left to the save and share (kit-across), as a native card
@@ -357,15 +358,18 @@ const Kit = (() => {
   };
   let watching = null, footQueued = false;
   // An answer that leaves the drawing a strip (under a quarter of the card) sets its rows closer (kit-tight), once
-  // for as long as the line to keep shows: the drawing gets back the room the gaps and the keep's label took.
+  // for as long as the line to keep shows: the drawing gets back the room the gaps and the keep's label took. On a
+  // small phone, where that still leaves it too low for its own words to be read, the question steps aside as well
+  // (kit-told): it has been read, and answered.
   function fitTight() {
     const inn = card && card.querySelector('.in'); if (!inn) return;
     const keep = inn.querySelector(':scope > .keep'), on = !!keep && !keep.classList.contains('gone');
-    if (!on) { inn.classList.remove('kit-tight'); return; }
+    if (!on) { inn.classList.remove('kit-tight', 'kit-told'); return; }
     if (inn.classList.contains('kit-tight')) return;
     const pics = [...inn.querySelectorAll('svg, canvas')].filter(e => !e.closest(innerHeight < SHORT_CARD ? '.gone, .foot, .label' : '.gone, .foot, .label, .grade, .react, .kit-note') && !e.parentElement.closest('svg'));
-    const h = Math.max(0, ...pics.map(e => e.getBoundingClientRect().height));
+    const tall = () => Math.max(0, ...pics.map(e => e.getBoundingClientRect().height)), h = tall();
     if (h && h < inn.clientHeight * .25) inn.classList.add('kit-tight');
+    if (h && innerHeight < SHORT_CARD && tall() < TOLD) inn.classList.add('kit-told');
   }
   function fitFoot() {
     fitTight();

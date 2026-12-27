@@ -180,7 +180,7 @@ function build() {
   } else {
     // veil in the card's own colour: it only calms the scene behind the lens
     Kit.mk('rect', {x: 0, y: legH, width: W, height: H - legH, fill: '#00E5A0', opacity: .85}, mag);
-    const R = Math.min(W * .34, (H - legH) * .28), cx = W / 2, cy = legH + (H - legH) * .42;
+    const R = Math.min(W * .34, (H - legH) * .28, (H - legH - f * 4.2) / 2), cx = W / 2, cy = Math.min(legH + (H - legH) * .42, H - f * 3.9 - R);
     Kit.mk('circle', {cx, cy, r: R, fill: '#13263f', stroke: INK, 'stroke-width': Math.max(3, f * .25)}, mag);
     const mr = R * .32;
     atoms(cx, cy, mr, Math.max(13, mr * .75));
