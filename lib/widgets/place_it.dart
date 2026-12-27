@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../measure/card_read.dart';
 import '../models/pill.dart';
 import '../theme.dart';
+import 'small_print.dart';
 
 /// A guess made by putting a mark on a ruler rather than by typing.
 ///
@@ -199,7 +200,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
                   style: AppText.body(
                     size: 15,
                     weight: FontWeight.w600,
-                    color: pill.ink.withValues(alpha: 0.6),
+                    color: quietInk(pill.ink, 0.6),
                   ),
                 ),
               ),
@@ -306,7 +307,7 @@ class _PlaceItInputState extends State<PlaceItInput> {
                 style: AppText.body(
                   size: 13,
                   weight: FontWeight.w500,
-                  color: pill.ink.withValues(alpha: 0.6),
+                  color: quietInk(pill.ink, 0.6),
                 ),
               ),
             ),
@@ -502,7 +503,7 @@ class RulerPainter extends CustomPainter {
           style: AppText.label(
             size: 10.5,
             spacing: 0.4,
-            color: ink.withValues(alpha: 0.62),
+            color: quietInk(ink, 0.62),
           ),
         ),
         textDirection: TextDirection.ltr,

@@ -32,6 +32,7 @@ import 'reveal_body.dart';
 import 'scaled_text.dart';
 import 'skill_mark.dart';
 import 'skill_score.dart';
+import 'small_print.dart';
 import 'source_foot.dart';
 import 'subject_icon.dart';
 import 'web/page_messages.dart';
@@ -509,7 +510,7 @@ class PillCard extends StatelessWidget {
                           size: 13,
                           spacing: 1.5,
                           height: 1,
-                          color: _accent ?? pill.ink.withValues(alpha: 0.72),
+                          color: _accent ?? quietInk(pill.ink, 0.72),
                         ),
                       ),
                       if (level case final int n) ...[
@@ -529,7 +530,7 @@ class PillCard extends StatelessWidget {
                             size: 13,
                             spacing: 1.5,
                             height: 1,
-                            color: _accent ?? pill.ink.withValues(alpha: 0.5),
+                            color: _accent ?? quietInk(pill.ink, 0.5),
                           ),
                         ),
                       ],
@@ -574,7 +575,7 @@ class PillCard extends StatelessWidget {
                               size: 11.5,
                               spacing: 1,
                               height: 1,
-                              color: pill.ink.withValues(alpha: 0.7),
+                              color: quietInk(pill.ink, 0.7),
                             ),
                           ),
                         ),
@@ -593,7 +594,7 @@ class PillCard extends StatelessWidget {
                         indexLabel!,
                         style: AppText.label(
                           size: 13,
-                          color: pill.ink.withValues(alpha: 0.6),
+                          color: quietInk(pill.ink, 0.6),
                         ),
                       ),
                   ],
@@ -719,7 +720,7 @@ class PlacePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color muted = ink.withValues(alpha: 0.72);
+    final Color muted = quietInk(ink, 0.72);
     final Widget pill = Container(
       padding: const EdgeInsets.fromLTRB(7, 4, 10, 4),
       decoration: BoxDecoration(
@@ -771,7 +772,7 @@ class _WhyLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color muted = ink.withValues(alpha: 0.66);
+    final Color muted = quietInk(ink, 0.66);
     final Widget line = Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Row(
@@ -866,7 +867,7 @@ class _FrontFace extends StatelessWidget {
           style: AppText.body(
             size: 13,
             weight: FontWeight.w500,
-            color: pill.ink.withValues(alpha: 0.6),
+            color: quietInk(pill.ink, 0.6),
           ),
         ),
       ],
@@ -933,7 +934,7 @@ class _SceneFront extends StatelessWidget {
               style: AppText.body(
                 size: 13,
                 weight: FontWeight.w500,
-                color: pill.ink.withValues(alpha: 0.6),
+                color: quietInk(pill.ink, 0.6),
               ),
             ),
           ],
@@ -1177,7 +1178,7 @@ class _Verdict extends StatelessWidget {
     size: 13,
     weight: FontWeight.w500,
     height: 1.35,
-    color: ink.withValues(alpha: 0.75),
+    color: quietInk(ink, 0.75),
   );
 
   /// The verdict itself.
@@ -1542,7 +1543,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
   static TextStyle _promptStyle(Pill pill) => AppText.body(
     size: 14,
     weight: FontWeight.w500,
-    color: pill.ink.withValues(alpha: 0.62),
+    color: quietInk(pill.ink, 0.62),
   );
 
   /// The line under the input, before the reader has answered, or once
@@ -1915,7 +1916,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                   style: AppText.label(
                     size: 10.5,
                     spacing: 1.2,
-                    color: pill.ink.withValues(alpha: 0.6),
+                    color: quietInk(pill.ink, 0.6),
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -1955,7 +1956,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                       child: Icon(
                         Icons.lightbulb_outline_rounded,
                         size: 15,
-                        color: pill.ink.withValues(alpha: 0.65),
+                        color: quietInk(pill.ink, 0.65),
                       ),
                     ),
                     const SizedBox(width: 7),
@@ -1965,7 +1966,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
                         style: AppText.body(
                           size: 13,
                           weight: FontWeight.w500,
-                          color: pill.ink.withValues(alpha: 0.65),
+                          color: quietInk(pill.ink, 0.65),
                         ),
                       ),
                     ),
@@ -2592,7 +2593,7 @@ class _ChoiceButton extends StatelessWidget {
   static const double mark = 18;
 
   static TextStyle tagStyle(Color ink) =>
-      AppText.label(size: 11, spacing: 1, color: ink.withValues(alpha: 0.72));
+      AppText.label(size: 11, spacing: 1, color: quietInk(ink, 0.72));
 
   /// How wide the word that marks the reader's own option sets.
   /// Between the word that marks the reader's own option and its words,
@@ -2680,7 +2681,7 @@ class _ChoiceButton extends StatelessWidget {
                   Icon(
                     Icons.close_rounded,
                     size: mark,
-                    color: ink.withValues(alpha: 0.7),
+                    color: quietInk(ink, 0.7),
                   ),
                 ],
               ],
@@ -2934,7 +2935,7 @@ class _ReasonStepState extends State<_ReasonStep> {
           style: AppText.body(
             size: 14.5,
             weight: FontWeight.w600,
-            color: ink.withValues(alpha: 0.85),
+            color: quietInk(ink, 0.85),
           ),
         ),
         const SizedBox(height: 10),
@@ -3014,11 +3015,11 @@ class _YourLine extends StatelessWidget {
   static const double _rule = 2;
 
   static TextStyle _label(Color ink) =>
-      AppText.label(size: 10, spacing: 1.3, color: ink.withValues(alpha: 0.55));
+      AppText.label(size: 10, spacing: 1.3, color: quietInk(ink, 0.55));
   static TextStyle _took(Color ink) =>
       AppText.body(size: 15, weight: FontWeight.w600, height: 1.3, color: ink);
   static TextStyle _reason(Color ink) =>
-      AppText.body(size: 13.5, height: 1.4, color: ink.withValues(alpha: 0.75));
+      AppText.body(size: 13.5, height: 1.4, color: quietInk(ink, 0.75));
 
   /// How far the reader leant to the side, when it was leant to on a shelf
   /// rather than tapped: "firmly", "all the way".
@@ -3152,7 +3153,7 @@ class _CardControl extends StatelessWidget {
         child: SizedBox.square(
           dimension: size,
           child: Center(
-            child: Icon(icon, size: 20, color: ink.withValues(alpha: 0.62)),
+            child: Icon(icon, size: 20, color: quietInk(ink, 0.62)),
           ),
         ),
       ),

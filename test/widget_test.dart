@@ -1265,7 +1265,7 @@ void main() {
       expect(t.armed, hasLength(1));
       final plan = t.armed.single;
       expect(plan, isNotEmpty);
-      expect((plan.first.when.hour, plan.first.when.minute), (8, 30));
+      expect((plan.first.when.hour, plan.first.when.minute), (8, 0));
       expect(t.app.remindersLive, isTrue);
     });
 
@@ -2477,8 +2477,8 @@ void main() {
 
   testWidgets('the paywall sells only what it delivers', (tester) async {
     // The answers by Claude on, as the document the app ships with has
-    // them (remote/app.json): the assistant and the coach are sold only
-    // then (paywall_doors_test.dart switches them off).
+    // them (remote/app.json): the assistant and the week's note are sold
+    // only then (paywall_doors_test.dart switches them off).
     Remote.adopt(
       RemoteConfig.parse(
         jsonEncode({
@@ -2504,17 +2504,17 @@ void main() {
     await _settle(tester);
 
     // Everything Astute+ is, each with its line. Each has to exist before
-    // it may be sold — the assistant and the coach are the card's and the
-    // journey's, the day is dealt by the state, the journey and the archive
+    // it may be sold — the assistant and the week's note are the card's and
+    // the journey's, the day is dealt by the state, the journey and the archive
     // are screens — so naming them here is a promise this test holds the
     // paywall to.
     expect(_paywallHeadline, findsOneWidget);
     for (final perk in const [
-      'Your assistant',
-      'A coach every week',
-      'Five of your own cards',
-      'Every course and every book',
-      'Watch the gap close',
+      'An AI assistant that explains every card',
+      'A note on you, every week',
+      'All five chosen for you',
+      'Books in 15 minutes, and every course',
+      'The gap, week by week',
     ]) {
       // In the list of what Astute+ gives, and in the table of free
       // against Astute+; the first screen names some of them too.
@@ -5983,7 +5983,7 @@ void main() {
         ),
         (
           'Twenty subjects',
-          'Turn a topic down to see less of it, or off for good.',
+          'Turn a subject down to see less of it, or off for good.',
         ),
         (
           'Say how sure you are',

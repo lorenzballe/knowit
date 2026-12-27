@@ -68,9 +68,8 @@ class CourseArt extends StatelessWidget {
 /// Null for a picture, whose colour is not known.
 Color? artGround(String? art) {
   if (art == null || !art.startsWith('<svg')) return null;
-  final Match? first = RegExp(
-    r'<rect[^>]*\bfill="#([0-9A-Fa-f]{6})"',
-  ).firstMatch(art);
+  final Match? first = RegExp(r'<rect[^>]*\bfill="#([0-9A-Fa-f]{6})"')
+      .firstMatch(art);
   return first == null
       ? null
       : Color(0xFF000000 | int.parse(first[1]!, radix: 16));

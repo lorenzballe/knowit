@@ -7,6 +7,7 @@ import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../sync/crowd.dart';
 import '../theme.dart';
+import 'small_print.dart';
 
 /// What the crowd did with a card, as the back of the card shows it once
 /// the reader has answered: the stats, the card, and what the reader said,
@@ -128,7 +129,7 @@ class CrowdPanel extends StatelessWidget {
     size: 13,
     weight: FontWeight.w700,
     height: 1.25,
-    color: ink.withValues(alpha: 0.66),
+    color: quietInk(ink, 0.66),
   );
   static TextStyle _big(Color ink) => AppText.display(
     size: 20,
@@ -141,7 +142,7 @@ class CrowdPanel extends StatelessWidget {
     size: 13,
     weight: FontWeight.w600,
     height: 1.3,
-    color: ink.withValues(alpha: 0.66),
+    color: quietInk(ink, 0.66),
   );
   static TextStyle _option(Color ink, {bool strong = false}) => AppText.body(
     size: 14.5,
@@ -635,14 +636,14 @@ class _Histogram extends StatelessWidget {
                       left: 0,
                       child: Text(
                         low,
-                        style: tag.copyWith(color: ink.withValues(alpha: 0.6)),
+                        style: tag.copyWith(color: quietInk(ink, 0.6)),
                       ),
                     ),
                     Positioned(
                       right: 0,
                       child: Text(
                         high,
-                        style: tag.copyWith(color: ink.withValues(alpha: 0.6)),
+                        style: tag.copyWith(color: quietInk(ink, 0.6)),
                       ),
                     ),
                     if (cols.answer != null)

@@ -39,6 +39,7 @@ import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart'
     show FirstRunLights, kFirstRunLines;
 import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/small_print.dart';
 import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
@@ -172,6 +173,7 @@ final List<Object> _declared = [
   ScoreSun.kSize,
   WidgetAsk.kPhone,
   PillCard.kTitleGap,
+  kCardSmallPrint,
   TrainingChapter.kSkills,
   SkillScreen.kPageHead,
   SkillScreen.kMarkWide,

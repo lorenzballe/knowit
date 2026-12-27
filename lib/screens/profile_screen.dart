@@ -938,37 +938,39 @@ class ProfileScreen extends StatelessWidget {
                   ValueListenableBuilder<bool?>(
                     valueListenable: AiWords.answer,
                     builder: (context, yes, _) => ProfileBox(
-                        children: [
-                          ProfileRow(
-                            key: const ValueKey('profile-how'),
-                            mark: ProfileMarks.quill,
-                            label: context.l10n.howPillsAreWritten,
-                            onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute(builder: (_) => const HowScreen()),
+                      children: [
+                        ProfileRow(
+                          key: const ValueKey('profile-how'),
+                          mark: ProfileMarks.quill,
+                          label: context.l10n.howPillsAreWritten,
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const HowScreen(),
                             ),
                           ),
-                          // What the reader agreed to, a tap away and not only on the
-                          // first screen: the privacy policy, and the terms — Apple's
-                          // licence on an iPhone, the site's own everywhere else.
-                          ProfileRow(
-                            key: const ValueKey('profile-privacy'),
-                            mark: ProfileMarks.shield,
-                            label: context.l10n.privacyPolicy,
-                            onTap: () => _openLegal('privacy', kPrivacyUrl),
+                        ),
+                        // What the reader agreed to, a tap away and not only on the
+                        // first screen: the privacy policy, and the terms — Apple's
+                        // licence on an iPhone, the site's own everywhere else.
+                        ProfileRow(
+                          key: const ValueKey('profile-privacy'),
+                          mark: ProfileMarks.shield,
+                          label: context.l10n.privacyPolicy,
+                          onTap: () => _openLegal('privacy', kPrivacyUrl),
+                        ),
+                        ProfileRow(
+                          key: const ValueKey('profile-terms'),
+                          mark: ProfileMarks.page,
+                          label: context.l10n.termsOfUse,
+                          onTap: () => _openLegal(
+                            'terms',
+                            termsUrlFor(Theme.of(context).platform),
                           ),
-                          ProfileRow(
-                            key: const ValueKey('profile-terms'),
-                            mark: ProfileMarks.page,
-                            label: context.l10n.termsOfUse,
-                            onTap: () => _openLegal(
-                              'terms',
-                              termsUrlFor(Theme.of(context).platform),
-                            ),
-                          ),
-                          _UsageSwitch(app: app),
-                          if (yes != null) _AiWordsRow(yes: yes),
-                        ],
-                      ),
+                        ),
+                        _UsageSwitch(app: app),
+                        if (yes != null) _AiWordsRow(yes: yes),
+                      ],
+                    ),
                   ),
                 ],
               ),

@@ -436,22 +436,20 @@ class _FirstOfferScreenState extends State<FirstOfferScreen> {
             mark: 'Astute+',
             size: short ? 19 : 22,
           ),
-          // What the free days open, in a line; left out on the smallest
-          // phones, as the paywall leaves out what is said elsewhere, rather
-          // than scroll the trial's days out of sight.
-          if (!short)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                l.firstOfferPlusLine,
-                key: const ValueKey('first-offer-plus-line'),
-                style: AppText.body(
-                  size: 13.5,
-                  height: 1.33,
-                  color: p.ink.withValues(alpha: 0.62),
-                ),
+          // What the free days open, in a line, on every phone: nobody
+          // starts a trial of something the page has not said.
+          Padding(
+            padding: EdgeInsets.only(top: short ? 2 : 4),
+            child: Text(
+              l.firstOfferPlusLine,
+              key: const ValueKey('first-offer-plus-line'),
+              style: AppText.body(
+                size: 13.5,
+                height: 1.33,
+                color: p.ink.withValues(alpha: 0.68),
               ),
             ),
+          ),
           SizedBox(height: short ? 8 : 12),
           _TrialDays(
             key: const ValueKey('first-offer-rail'),
@@ -635,10 +633,19 @@ class _OfferFigures extends StatelessWidget {
 }
 
 class _OfferFigureCell extends StatelessWidget {
-  const _OfferFigureCell({required this.figure, required this.short});
+  const _OfferFigureCell({
+    required this.figure,
+    required this.short,
+    this.ink = Colors.white,
+  });
 
   final _OfferFigure figure;
+
+  /// A short phone: a size smaller, and the figure without its "8 of 10".
   final bool short;
+
+  /// White on the panels of colour, the page's own ink on the page.
+  final Color ink;
 
   @override
   Widget build(BuildContext context) {
@@ -659,7 +666,7 @@ class _OfferFigureCell extends StatelessWidget {
             weight: FontWeight.w600,
             height: 1.08,
             spacing: f.word ? -0.4 : -0.7,
-            color: Colors.white,
+            color: ink,
           ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
         SizedBox(height: short ? 1 : 3),
@@ -670,10 +677,10 @@ class _OfferFigureCell extends StatelessWidget {
             weight: FontWeight.w600,
             spacing: 0,
             height: 1.25,
-            color: Colors.white.withValues(alpha: .8),
+            color: ink.withValues(alpha: .8),
           ),
         ),
-        if (f.note case final String note)
+        if (f.note case final String note when !short)
           Padding(
             padding: const EdgeInsets.only(top: 1),
             child: Text(
@@ -681,7 +688,7 @@ class _OfferFigureCell extends StatelessWidget {
               style: AppText.body(
                 size: 13,
                 height: 1.3,
-                color: Colors.white.withValues(alpha: .8),
+                color: ink.withValues(alpha: .8),
               ),
             ),
           ),

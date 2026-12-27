@@ -481,9 +481,9 @@ class ReminderPreview extends StatelessWidget {
                         l.everyDayAt(time).toUpperCase(),
                         key: const ValueKey('reminder-preview-every'),
                         style: AppText.label(
-                          size: 11,
+                          size: 12,
                           weight: FontWeight.w700,
-                          spacing: 1.3,
+                          spacing: 1.1,
                           height: 1.3,
                           color: on.withValues(alpha: 0.78),
                         ),

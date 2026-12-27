@@ -508,9 +508,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
             _offerCaps(context, l.giftEndEyebrow),
             key: const ValueKey('gift-end-eyebrow'),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 2.4,
+              spacing: 2,
               color: p.inkMuted,
             ),
           ),
@@ -539,9 +539,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
             _offerCaps(context, l.giftLossTitle),
             key: const ValueKey('gift-end-loss-title'),
             style: AppText.label(
-              size: 11,
+              size: 12,
               weight: FontWeight.w700,
-              spacing: 2.4,
+              spacing: 2,
               color: p.inkMuted,
             ),
           ),
@@ -707,7 +707,11 @@ class _GiftFigures extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: _OfferFigureCell(figure: figures[i], short: short),
+                    child: _OfferFigureCell(
+                      figure: figures[i],
+                      short: short,
+                      ink: p.ink,
+                    ),
                   ),
                   if (i + 1 < figures.length) ...[
                     const SizedBox(width: 16),
@@ -715,6 +719,7 @@ class _GiftFigures extends StatelessWidget {
                       child: _OfferFigureCell(
                         figure: figures[i + 1],
                         short: short,
+                        ink: p.ink,
                       ),
                     ),
                   ],

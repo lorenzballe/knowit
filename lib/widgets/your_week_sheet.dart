@@ -269,9 +269,9 @@ class YourWeekSheet extends StatelessWidget {
               _caps(context, l.weekSheetOf(formatDay(day, week.monday))),
               key: const ValueKey('your-week-eyebrow'),
               style: AppText.label(
-                size: 11,
+                size: 12,
                 weight: FontWeight.w700,
-                spacing: 2,
+                spacing: 1.7,
                 color: p.inkMuted,
               ),
             ),
@@ -425,9 +425,9 @@ class _Cell extends StatelessWidget {
         Text(
           _caps(context, f.label),
           style: AppText.label(
-            size: 10.5,
+            size: 12,
             weight: FontWeight.w700,
-            spacing: 1.5,
+            spacing: 1,
             height: 1.25,
             color: p.inkMuted,
           ),
@@ -485,9 +485,9 @@ class _PlusRow extends StatelessWidget {
                     child: Text(
                       _caps(context, label),
                       style: AppText.label(
-                        size: 10.5,
+                        size: 12,
                         weight: FontWeight.w700,
-                        spacing: 1.5,
+                        spacing: 1,
                         height: 1.25,
                         color: p.inkMuted,
                       ),

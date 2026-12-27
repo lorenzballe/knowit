@@ -233,6 +233,8 @@ const Kit = (() => {
     root.classList.toggle('kit-calm', !!e.calm);
     root.dataset.theme = e.theme; root.dataset.platform = e.platform;
     const c = e.corner; root.style.setProperty('--kit-corner-w', c ? c.w + 'px' : '0px'); root.style.setProperty('--kit-corner-h', c ? c.h + 'px' : '0px');
+    // How strongly a white card's small prints are set, when the app says (from December 2026).
+    if (e.small > 0) root.style.setProperty('--kit-small', String(e.small));
     if (!card) return;
     // A drawing reads its colours as it draws: ringed or given back, it is drawn again in them.
     const was = card.style.getPropertyValue('--c');

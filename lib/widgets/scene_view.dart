@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../models/scene.dart';
 import '../theme.dart';
+import 'small_print.dart';
 import 'place_it.dart' show roughNumber;
 import 'scenes/count_view.dart';
 import 'scenes/draw_view.dart';
@@ -170,7 +171,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
         if (s.readout.isNotEmpty)
           Text(
             s.readout.toUpperCase(),
-            style: AppText.label(size: 10.5, color: ink.withValues(alpha: 0.6)),
+            style: AppText.label(size: 10.5, color: quietInk(ink, 0.6)),
           ),
         const SizedBox(height: 2),
         Row(
@@ -199,7 +200,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
                   style: AppText.body(
                     size: 16,
                     weight: FontWeight.w600,
-                    color: ink.withValues(alpha: 0.65),
+                    color: quietInk(ink, 0.65),
                   ),
                 ),
               ),
@@ -226,10 +227,7 @@ class _SliderSceneViewState extends State<_SliderSceneView>
                 s.control.toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppText.label(
-                  size: 10.5,
-                  color: ink.withValues(alpha: 0.6),
-                ),
+                style: AppText.label(size: 10.5, color: quietInk(ink, 0.6)),
               ),
             ),
             Text(

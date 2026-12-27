@@ -53,7 +53,7 @@ class PlusLock extends StatelessWidget {
     if (!locked) return const SizedBox.shrink();
     return Container(
       margin: const EdgeInsets.only(left: 8),
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: context.p.link.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(999),
@@ -61,14 +61,14 @@ class PlusLock extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.lock_rounded, size: 10, color: context.p.link),
+          Icon(Icons.lock_rounded, size: 12, color: context.p.link),
           const SizedBox(width: 4),
           Text(
             'Astute+',
             style: AppText.label(
-              size: 9,
+              size: 12,
               weight: FontWeight.w600,
-              spacing: 0.6,
+              spacing: 0.2,
               color: context.p.link,
             ),
           ),

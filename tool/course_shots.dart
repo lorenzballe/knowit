@@ -127,7 +127,11 @@ void main() {
         f.uri.pathSegments.last.replaceAll('.json', ''),
   ]..sort();
 
-  void group(String kind, String title, Future<void> Function(WidgetTester) go) {
+  void group(
+    String kind,
+    String title,
+    Future<void> Function(WidgetTester) go,
+  ) {
     if (only.isEmpty || only.split(',').contains(kind)) testWidgets(title, go);
   }
 
@@ -204,10 +208,7 @@ void main() {
         t,
         b,
         'skill',
-        (app) => SkillScreen(
-          app: app,
-          skill: Skill.values.first,
-        ),
+        (app) => SkillScreen(app: app, skill: Skill.values.first),
         phone: const Size(390, 1300),
       );
     });

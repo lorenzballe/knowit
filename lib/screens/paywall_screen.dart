@@ -3628,7 +3628,7 @@ class _Reviews extends StatelessWidget {
     final l = context.l10n;
     final p = context.p;
     final String app = Localizations.localeOf(context).languageCode;
-    final TextStyle small = _smallPrintStyle(context).copyWith(fontSize: 11.5);
+    final TextStyle small = _smallPrintStyle(context);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       clipBehavior: Clip.none,

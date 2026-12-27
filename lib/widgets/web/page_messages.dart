@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'dart:ui' show Color, Offset, Rect, Size;
 
 import '../../models/pill.dart';
+import '../small_print.dart';
 
 /// Something the page said. A message this build does not know, or cannot
 /// read, is not one: [parse] passes it over, as an older build passes over
@@ -404,6 +405,9 @@ class PageEnv {
     'note': note,
     'chip': chip,
     'sure': sure,
+    // How strongly a white card's small prints are set, as on a card in
+    // words (quietInk).
+    'small': kCardSmallPrint.value / 100,
     if (past != null) 'past': past,
     if (foot != null) 'foot': foot,
     if (deeper != null) 'deeper': deeper,

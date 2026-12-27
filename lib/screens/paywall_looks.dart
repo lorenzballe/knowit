@@ -774,10 +774,10 @@ class _ScienceLine extends StatelessWidget {
                 TextSpan(
                   text: l.paywallScienceSource,
                   style: AppText.body(
-                    size: 11.5,
+                    size: 12,
                     weight: FontWeight.w500,
                     height: 1.45,
-                    color: p.ink.withValues(alpha: 0.42),
+                    color: p.ink.withValues(alpha: 0.55),
                   ),
                 ),
               ],

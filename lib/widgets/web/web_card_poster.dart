@@ -6,6 +6,7 @@ import '../../data/topics.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
+import '../small_print.dart';
 import '../balanced_text.dart';
 import '../subject_icon.dart';
 import 'web_card_page.dart';
@@ -112,7 +113,7 @@ class WebCardPoster extends StatelessWidget {
                           size: 13,
                           spacing: 1.5,
                           height: 1,
-                          color: ink.withValues(alpha: 0.72),
+                          color: quietInk(ink, 0.72),
                         ),
                       ),
                     ),
@@ -133,7 +134,7 @@ class WebCardPoster extends StatelessWidget {
                             size: 11.5,
                             spacing: 1,
                             height: 1,
-                            color: ink.withValues(alpha: 0.7),
+                            color: quietInk(ink, 0.7),
                           ),
                         ),
                       ),
@@ -148,7 +149,7 @@ class WebCardPoster extends StatelessWidget {
                       size: 13.5,
                       weight: FontWeight.w500,
                       height: 1.25,
-                      color: ink.withValues(alpha: 0.66),
+                      color: quietInk(ink, 0.66),
                     ),
                   ),
                 ],
@@ -182,7 +183,7 @@ class WebCardPoster extends StatelessWidget {
                     style: AppText.body(
                       size: 13,
                       weight: FontWeight.w500,
-                      color: ink.withValues(alpha: 0.6),
+                      color: quietInk(ink, 0.6),
                     ),
                   ),
               ],
@@ -314,7 +315,7 @@ class _NoSignal extends StatelessWidget {
                       size: 14,
                       height: 1.3,
                       weight: FontWeight.w500,
-                      color: ink.withValues(alpha: 0.7),
+                      color: quietInk(ink, 0.7),
                     ),
                   ),
                 ],

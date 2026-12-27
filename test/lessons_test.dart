@@ -2,6 +2,7 @@
 // whole; one is read from its page to its end; what the free plan opens.
 //
 //   flutter test test/lessons_test.dart
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:astuto/courses/course_catalog.dart';
@@ -9,15 +10,20 @@ import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/courses_screen.dart';
 import 'package:astuto/courses/lesson_page.dart';
+import 'package:astuto/courses/voice.dart';
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/blocks/core/books_block.dart' show SubjectChips;
 import 'package:astuto/explore/blocks/core/continue_block.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
+import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'explore/core_harness.dart';
@@ -46,8 +52,20 @@ void main() {
     expect(kCourses, isNotEmpty);
     for (final Course c in kCourses) {
       expect(c.end, isNotNull, reason: c.id);
-      for (final Lesson l in c.lessons) {
+      for (final (int at, Lesson l) in c.lessons.indexed) {
         expect(l.art, startsWith('<svg '), reason: l.id);
+        // What makes it wanted, at the foot of the lesson before.
+        if (at > 0) expect(l.hook, isNotNull, reason: l.id);
+        // The last asks about the four before it, and only asks.
+        expect(l.check, l == c.lessons.last, reason: l.id);
+        if (l.check) {
+          final List<LessonAsk> asks = [...l.stops.whereType<LessonAsk>()];
+          expect(asks, hasLength(4), reason: l.id);
+          for (final LessonAsk q in asks) {
+            expect(q.why, isNotEmpty, reason: '${l.id}: ${q.question}');
+          }
+          continue;
+        }
         expect(l.rule, isNotNull, reason: l.id);
         expect(l.ask, isNotNull, reason: l.id);
         expect(l.heads, isNotEmpty, reason: l.id);
@@ -124,8 +142,21 @@ void main() {
       expect(find.text(l.title), findsOneWidget);
       expect(CourseProgress.instance.isDone(l.id), isFalse);
       expect(find.byKey(const ValueKey('lesson-why')), findsNothing);
-      await tap(tester, 'lesson-ask-${i.isEven ? l.ask!.answer : 0}');
-      expect(find.text(l.ask!.why), findsOneWidget);
+      // The one question of a lesson, and the four of the last.
+      for (final (int n, LessonAsk q)
+          in l.stops.whereType<LessonAsk>().indexed) {
+        final String name = n == 0 ? 'lesson-ask' : 'lesson-ask$n';
+        await tap(tester, '$name-${i.isEven ? q.answer : 0}');
+        expect(find.text(q.why), findsOneWidget);
+      }
+      // What comes after says its name and what it asks.
+      final Finder hook = find.byKey(const ValueKey('lesson-hook'));
+      if (i + 1 < c.lessons.length) {
+        expect(tester.widget<Text>(hook).data, c.lessons[i + 1].hook);
+        expect(find.text(c.lessons[i + 1].title), findsOneWidget);
+      } else {
+        expect(hook, findsNothing);
+      }
       await tap(tester, 'lesson-done');
       expect(CourseProgress.instance.isDone(l.id), isTrue);
     }
@@ -133,6 +164,94 @@ void main() {
     await tap(tester, 'course-end-go');
     expect(find.byKey(const ValueKey('course-go')), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the last lesson has nothing to hear, and the voice does not '
+      'go on to it', (tester) async {
+    courseReader = await readyApp();
+    final Course c = kCourses.first;
+    final int last = c.lessons.length - 1;
+    await pump(tester, ReadingPage(course: c, at: last - 1));
+    expect(
+      find.byKey(ValueKey('listen-${c.lessons[last - 1].id}')),
+      findsOneWidget,
+    );
+    await pump(tester, ReadingPage(course: c, at: last));
+    expect(find.byKey(ValueKey('listen-${c.lessons[last].id}')), findsNothing);
+    expect(nextLessonOf(c, c.lessons[last - 1]), isNull);
+    expect(upNextOf(c, c.lessons.first), [
+      for (int i = 1; i < last; i++) c.lessons[i],
+    ]);
+  });
+
+  testWidgets('a source tapped opens the page it names', (tester) async {
+    courseReader = await readyApp();
+    final List<String> opened = [];
+    const MethodChannel links = MethodChannel(
+      'plugins.flutter.io/url_launcher',
+    );
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(links, (call) async {
+      if (call.method == 'launch') {
+        opened.add((call.arguments as Map)['url'] as String);
+      }
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(links, null));
+    final Course c = kCourses.first;
+    final LessonSource s = c.lessons.first.sources.first;
+    await pump(tester, ReadingPage(course: c, at: 0));
+    final Finder line = find.text(s.title);
+    await tester.ensureVisible(line);
+    await _wait(tester);
+    await tester.tap(line);
+    await _wait(tester);
+    expect(opened, [s.url]);
+  });
+
+  testWidgets('a handful of courses are all in sight, and more have their '
+      'subjects to narrow them by', (tester) async {
+    final AppState app = courseReader = await readyApp();
+    expect(kCourses.length, lessThan(kCoursesFilters.value));
+    await pump(tester, MiniCoursesScreen(app: app));
+    expect(find.byType(SubjectChips), findsNothing);
+
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'lessons-filters',
+          'app': {
+            'tunables': {'courses.filters': 4},
+          },
+        }),
+      ),
+    );
+    addTearDown(Remote.reset);
+    await pump(tester, MiniCoursesScreen(app: app, key: UniqueKey()));
+    expect(find.byType(SubjectChips), findsOneWidget);
+  });
+
+  testWidgets('a subject\'s own page opens its courses straight away', (
+    tester,
+  ) async {
+    // Under its first panel the page is Astute+'s.
+    final AppState app = courseReader = await readyApp({'knowit.plus': true});
+    final Course c = kCourses.first;
+    await pump(tester, SubjectHomeScreen(app: app, topicKey: c.subject.key));
+    final Finder row = find.byKey(ValueKey('subject-course-${c.id}'));
+    await tester.scrollUntilVisible(
+      row,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await Scrollable.ensureVisible(tester.element(row), alignment: .5);
+    await _wait(tester);
+    await tester.tap(row);
+    await _wait(tester);
+    expect(find.byType(CourseScreen), findsOneWidget);
+    expect(find.text(c.title), findsWidgets);
   });
 
   testWidgets('a second course stops at the plans after its first lesson', (
