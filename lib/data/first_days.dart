@@ -336,7 +336,7 @@ bool _showable(Pill p, DateTime date) =>
     !p.isAboutAPlace &&
     !p.needsLaterKit &&
     p.book == null &&
-    p.hasPage &&
+    drawnForFirstDays(p) &&
     dealableOn(p, date);
 
 /// The opening's cards this reader may still be dealt, in the order they

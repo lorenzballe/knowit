@@ -82,7 +82,11 @@ void main() {
         expect(total, closeTo(own.length, 1e-6), reason: '$topic on $day');
       }
       Pill one(int pick, {required bool page}) => cards.firstWhere(
-        (p) => p.topic == science && p.pick == pick && p.hasPage == page,
+        (p) =>
+            p.topic == science &&
+            p.pick == pick &&
+            p.hasPage == page &&
+            (page || !drawnForFirstDays(p)),
       );
       final double plain = w(one(0, page: false));
       expect(
@@ -96,6 +100,19 @@ void main() {
       expect(
         w(one(2, page: false)) / plain,
         closeTo(kBestWeight.value * (early ? kShowcaseWords : 1), 1e-6),
+      );
+      // One of the app's own formats is drawn for a first week, and one of
+      // words after it, as it always was.
+      final Pill ours = cards.firstWhere(
+        (p) =>
+            p.topic == science &&
+            p.pick == 2 &&
+            !p.hasPage &&
+            drawnForFirstDays(p),
+      );
+      expect(
+        w(ours) / plain,
+        closeTo(kBestWeight.value * (early ? kShowcaseDrawn : 1), 1e-6),
       );
       expect(w(one(0, page: true)), closeTo(plain, 1e-9), reason: 'an ugly '
           'drawing is no better than words');
@@ -113,7 +130,7 @@ void main() {
           topics: {'science', 'space', 'history', 'thinking'},
           weights: {'science': 1, 'space': 0.8, 'history': 0.6},
           day: day,
-        ).where((p) => p.hasPage).length;
+        ).where(drawnForFirstDays).length;
       }
       return n;
     }

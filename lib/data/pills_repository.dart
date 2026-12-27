@@ -88,6 +88,36 @@ const int kShowcaseDays = 7;
 const double kShowcaseWords = 2;
 const double kShowcaseDrawn = 6;
 
+/// The formats the app draws by itself, as the bank names them: a scene's
+/// `type`, and `diagram` for a card with a chart on its back.
+const List<String> kAppFormats = [
+  'beauty', 'clues', 'count', 'diagram', 'draw', 'hold', 'match', 'music',
+  'poll', 'rank', 'sample', 'slider', 'sort', 'story', 'timeline',
+  'translate', 'trick', 'why', //
+];
+
+/// The formats of the app that count as drawn in a reader's first days, as
+/// a page does (`firstDays.formats`): the ten of the seventeen the owner
+/// loved when he was shown them (19 December 2026). Only a page did before,
+/// and not one card in a format of the app could reach a first week.
+const RemoteNames kFirstDaysFormats = RemoteNames(
+  'firstDays.formats',
+  fallback: [
+    'beauty', 'draw', 'hold', 'match', 'music', 'poll', 'rank', 'sample',
+    'slider', 'timeline', //
+  ],
+  of: kAppFormats,
+);
+
+/// Whether [p] is one of the drawn cards a reader's first days are made of:
+/// a page, or one of the app's own formats among [kFirstDaysFormats].
+bool drawnForFirstDays(Pill p) {
+  if (p.hasPage) return true;
+  final Object? format =
+      p.scene?.raw['type'] ?? (p.diagram == null ? null : 'diagram');
+  return format != null && kFirstDaysFormats.value.contains(format);
+}
+
 /// What each of [cards] weighs for how good it is ([Pill.pick]) on the
 /// reader's [day] (0 for their first), in a race among those cards: the
 /// best [kBestWeight] times any other of its subject, the good
@@ -106,7 +136,9 @@ double Function(Pill) cardWeights(List<Pill> cards, int? day) {
   double raw(Pill c) {
     if (c.pick <= 0) return 1;
     final double w = (c.pick >= 2 ? best : good).toDouble();
-    if (early) return w * (c.hasPage ? kShowcaseDrawn : kShowcaseWords);
+    if (early) {
+      return w * (drawnForFirstDays(c) ? kShowcaseDrawn : kShowcaseWords);
+    }
     return c.hasPage ? w * drawn : w;
   }
 

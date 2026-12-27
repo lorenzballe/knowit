@@ -177,6 +177,8 @@ class KnobsTest(unittest.TestCase):
         for name, t in spec["tunables"].items():
             if t["type"] == "count":
                 self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
+            elif t["type"] == "names":
+                self.assertIsNone(app._names_problem(t["default"], t), name)
             else:
                 self.assertEqual(t["type"], "times")
                 self.assertIsNone(app._times_problem(t["default"], t), name)
@@ -191,6 +193,13 @@ class KnobsTest(unittest.TestCase):
             "experiments": {k: {"variants": v["variants"]} for k, v in spec["experiments"].items()},
         }
         self.assertEqual(problems(doc), [])
+
+    def test_names_are_a_list_of_those_there_are(self):
+        for good in ([], ["poll"], ["poll", "diagram"]):
+            self.assertEqual(problems({"tunables": {"firstDays.formats": good}}), [])
+        for bad in ("poll", ["poll", 3], ["pool"], ["poll", "poll"]):
+            with self.subTest(bad=bad):
+                self.assertTrue(problems({"tunables": {"firstDays.formats": bad}}))
 
     def test_the_docs_list_every_knob(self):
         docs = (ROOT / "docs" / "REMOTE.md").read_text(encoding="utf-8")

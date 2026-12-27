@@ -159,6 +159,7 @@ final List<Object> _declared = [
   kBestWeight,
   kGoodWeight,
   kDrawnWeight,
+  kFirstDaysFormats,
   kTastePower,
   SkillsRowBlock.kTall,
   SkillsRowBlock.kLook,
@@ -404,6 +405,12 @@ Map<String, Object?> _asListed(List<Object> knobs) {
             for (final (String, String) w in windows) [w.$1, w.$2],
           ],
         };
+      case RemoteNames(
+        :final String name,
+        :final List<String> fallback,
+        :final List<String> of,
+      ):
+        tunables[name] = {'type': 'names', 'default': fallback, 'of': of};
       case RemoteExperiment(
         :final String name,
         :final List<String> variants,
@@ -521,7 +528,7 @@ void main() {
 
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
-        r"\b(?:RemoteFlag|RemoteNumber|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
+        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
       );
       final Set<String> inCode = {
         for (final FileSystemEntity f in Directory(
@@ -638,6 +645,30 @@ void main() {
         Tunables.list('list', ['x'], valid: (items) => items.contains('z')),
         ['x'],
       );
+    });
+
+    test('the formats of the first days are the server\'s, none to all, and '
+        'one this build does not know is passed over', () {
+      expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
+      _take({
+        'tunables': {
+          'firstDays.formats': ['poll', 'a format of next year'],
+        },
+      });
+      expect(kFirstDaysFormats.value, ['poll']);
+      _take({
+        'tunables': {'firstDays.formats': <String>[]},
+      });
+      expect(kFirstDaysFormats.value, isEmpty);
+      for (final Object bad in [
+        'poll',
+        ['poll', 3],
+      ]) {
+        _take({
+          'tunables': {'firstDays.formats': bad},
+        });
+        expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
+      }
     });
 
     test('the reminder times stay inside their parts of the day', () {

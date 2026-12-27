@@ -554,7 +554,7 @@ void main() {
         };
         final Set<String> ranked = {
           for (final Pill p in PillBank.cards)
-            if (p.pick > 0 && p.hasPage) p.id,
+            if (p.pick > 0 && drawnForFirstDays(p)) p.id,
         };
         // The opening read first, as a reader does.
         final Set<String> read = {};
@@ -615,7 +615,7 @@ void main() {
             reason: at,
           );
           expect(
-            five.where((p) => p.hasPage).length,
+            five.where(drawnForFirstDays).length,
             greaterThanOrEqualTo(fromRank.length),
             reason: at,
           );
@@ -643,9 +643,60 @@ void main() {
       final Deal deal = _weekDay(_choices['skipped']!, day: 3, read: read)!;
       final List<Pill> drawn = [
         for (final p in deal.cards)
-          if (p.pick == 2 && p.hasPage) p,
+          if (p.pick == 2 && drawnForFirstDays(p)) p,
       ];
       expect(drawn, hasLength(greaterThanOrEqualTo(firstWeekDrawnOn(3))));
+    });
+  });
+
+  group('the app\'s own formats', () {
+    tearDown(Remote.reset);
+
+    void take(Map<String, Object?> document) => Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'first-days-formats-${document.hashCode}',
+          ...document,
+        }),
+      ),
+    );
+
+    test('the ones the owner loved are dealt among the drawings of the first '
+        'week; with the server\'s list empty, only the pages', () {
+      final List<Pill> pool = firstWeekFor(_start);
+      expect(pool.where((p) => p.hasPage), isNotEmpty);
+      final Set<Object?> formats = {
+        for (final Pill p in pool)
+          if (!p.hasPage) p.scene?.raw['type'],
+      };
+      expect(formats, isNotEmpty);
+      expect(kFirstDaysFormats.fallback, containsAll(formats));
+
+      take({
+        'app': {
+          'tunables': {'firstDays.formats': <String>[]},
+        },
+      });
+      expect(firstWeekFor(_start).every((p) => p.hasPage), isTrue);
+    });
+
+    test('one of them may stand in the opening the server names', () {
+      final Pill ours = firstWeekFor(_start).firstWhere((p) => !p.hasPage);
+      final List<String> pages = [
+        for (final FirstCard c in kFirstDays)
+          if (c.day > 0) c.id,
+      ];
+      take({
+        'onboarding': {
+          'opening': {
+            '1': [ours.id, ...pages.sublist(0, 4)],
+            '2': pages.sublist(4, 9),
+            '3': pages.sublist(9, 14),
+          },
+        },
+      });
+      expect(openingFor(_start).first.id, ours.id);
     });
   });
 
