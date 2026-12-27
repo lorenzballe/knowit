@@ -1,0 +1,187 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stack the books</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<link rel="stylesheet" href="g.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* Stack the books: five books on a table edge. Drag any book sideways and it carries the ones on top.
+   Push one too far and the stack above it tips off. The top book can end up wholly in mid-air. */
+#c2 .q{font-size:max(3.6cqh,18px)}
+#c2 .stagebox{cursor:ew-resize}
+#c2 svg.full{overflow:visible}
+#c2 .do .tx b{font-weight:900}
+.done .do{display:none}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <article class="card" id="c2" style="--c:#0E9A70;--k:#ffffff;--edge:#085941" data-kind="Build and balance">
+      <div class="in" id="c2in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8c1.2-1.6 2.6-2.4 4.6-2.4H19.5 M9.4 5.6c0 5.2-.9 9.9-3.4 13.4 M15 5.6v10.9c0 1.6.7 2.4 2 2.4.9 0 1.5-.4 1.8-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Maths</span><span class="tag" id="c2tag">STACK</span></div>
+        <h2 class="q" id="c2q">Slide the books out over the edge. Can the top one hang wholly in mid-air?</h2>
+        <div class="stagebox gest" id="c2b"><svg class="full" id="c2svg" role="img" aria-label="Five books stacked on the edge of a table"></svg></div>
+        <div class="do" id="c2do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx" id="c2tx">Drag a book sideways</span><button class="me" id="c2me">Show me</button></div>
+        <p class="say gone" id="c2s"><b>Each book needs only the weight above it centred over the one below,</b> so every step is smaller than the last.</p>
+        <div class="keep gone" id="c2k"><b>WHAT TO KEEP</b>More books, more reach, without end: 31 books reach two lengths out, 227 reach three.</div>
+        <div class="foot"><span class="src">Source · Paterson &amp; Zwick, "Overhang", <i>American Mathematical Monthly</i> 116 (2009)</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script src="g.js"></script>
+<script>
+(() => {
+  const N = 5, svg = Kit.$('c2svg'), box = Kit.$('c2b');
+  const start = () => Array(N).fill(-1);              // left end of each book, in book lengths; the table's edge is 0
+  let x = start(), state = 'play', drag = null, tilt = null, tries = 0, ghost = null;
+  // The best stack of five: book i's right end sits sum(1/2m) past the edge, m from N-i to N (a hair inside, to stand).
+  const BEST = [...Array(N)].map((_, i) => { let s = 0; for (let m = N - i; m <= N; m++) s += 1 / (2 * m); return s * .992 - 1; });
+  const COVER = ['#F6F1E4', '#0b2e22', '#F6F1E4', '#0b2e22', '#FFE600'], BAND = ['#0E9A70', '#F6F1E4', '#0E9A70', '#F6F1E4', '#0b2e22'];
+
+  // Where the weight of books j..top sits, and the room under it.
+  const com = (p, j) => { let s = 0; for (let i = j; i < N; i++) s += p[i] + .5; return s / (N - j); };
+  const room = (p, j) => j === 0 ? [-Infinity, 0] : [p[j - 1], p[j - 1] + 1];
+  // How far book k (with everything on it) may move before something tips, and which part would tip.
+  function limits(p, k) {
+    let lo = -1 - p[k], hi = Infinity, loJ = -1, hiJ = -1;
+    for (let j = 0; j <= k; j++) { const a = (N - k) / (N - j), c = com(p, j), [l, h] = room(p, j);
+      if ((h - c) / a < hi) { hi = (h - c) / a; hiJ = j; }
+      if (isFinite(l) && (l - c) / a > lo) { lo = (l - c) / a; loJ = j; } }
+    return {lo, hi, loJ, hiJ};
+  }
+
+  let Q = null;   // geometry at this size
+  function geom() {
+    const r = svg.getBoundingClientRect(), W = r.width, H = r.height, f = Math.max(12.5, Math.min(15, W / 23));
+    const L = W * .42, edge = W * .42, top = H - Math.max(H * .15, 30);
+    const hide = state === 'done' && H < 270, read = hide ? 0 : f * 3.2, y0 = read + f * 2;            // the readout on top, then the edge's name, then the stack
+    const T = Math.min(L * .36, (top - y0) / N);
+    return {W, H, f, L, edge, top, T, read, y0, hide, X: v => edge + v * L};
+  }
+  function draw() {
+    Kit.fitSvg(svg); Q = geom(); const {W, H, f, L, edge, top, T, read, y0} = Q; svg.innerHTML = '';
+    const mk = (t, a, p = svg) => Kit.mk(t, a, p);
+    // The table, side on: a thick top and one leg; past the edge, nothing.
+    const th = Math.min(H - top, Math.max(12, T * .7));
+    mk('rect', {x: 0, y: top, width: edge, height: th, rx: 4, fill: '#0b2e22'});
+    mk('rect', {x: edge * .2, y: top + th - 2, width: Math.max(14, W * .06), height: H - top - th + 2, fill: '#0b2e22'});
+    const ly = top - N * T - f * .4;
+    mk('line', {x1: edge, y1: top - 1, x2: edge, y2: ly - f * 1.1, stroke: '#fff', 'stroke-opacity': .4, 'stroke-width': 1.5});
+    const e = mk('text', {x: edge + 5, y: ly - f * .15, fill: '#fff', 'fill-opacity': .75, 'font-family': 'Figtree, sans-serif', 'font-weight': 700, 'font-size': f}); e.textContent = 'edge';
+    // The readout: how much of the top book hangs past the edge.
+    Q.num = mk('text', {x: 0, y: read * .86, fill: '#fff', 'font-family': 'Fraunces, serif', 'font-weight': 900, 'font-size': f * 3.1, 'letter-spacing': '-1'});
+    Q.cap = mk('text', {y: read * .43, fill: '#fff', 'font-family': 'Figtree, sans-serif', 'font-weight': 700, 'font-size': f});
+    ['of the top book', 'past the edge'].forEach((t, i) => { const s = mk('tspan', {dy: i ? f * 1.2 : 0}, Q.cap); s.textContent = t; });
+    if (Q.hide) { Q.num.style.display = 'none'; Q.cap.style.display = 'none'; }
+    // Books.
+    Q.books = []; Q.group = mk('g', {});
+    for (let i = 0; i < N; i++) {
+      const g = mk('g', {}, Q.group), y = top - (i + 1) * T;
+      mk('rect', {x: 0, y: y + 1, width: L, height: T - 2, rx: Math.min(5, T * .2), fill: COVER[i]}, g);
+      for (const bx of [.06, .88]) mk('rect', {x: L * bx, y: y + 1, width: L * .06, height: T - 2, fill: BAND[i], 'fill-opacity': .9}, g);
+      if (state !== 'done') mk('rect', {x: L * .3, y: y + T * .38, width: L * .4, height: T * .24, rx: T * .1, fill: BAND[i], 'fill-opacity': .55}, g);
+      Q.books.push(g);
+    }
+    Q.marks = mk('g', {}); Q.steps = mk('g', {});
+    place();
+  }
+  function place() {
+    if (!Q) return; const {L, X, top, T} = Q;
+    for (let i = 0; i < N; i++) {
+      let tr = `translate(${X(x[i])},0)`;
+      if (tilt && i >= tilt.j) tr = `rotate(${tilt.a},${tilt.px},${tilt.py}) ` + tr;
+      Q.books[i].setAttribute('transform', tr);
+    }
+    const pct = Math.max(0, Math.round((x[N - 1] + 1) * 100));
+    Q.num.textContent = pct + '%'; Q.num.setAttribute('fill', pct >= 100 ? '#FFE600' : '#fff');
+    Q.cap.setAttribute('x', Q.num.getComputedTextLength() + Q.f * .8); Q.cap.querySelectorAll('tspan').forEach(t => t.setAttribute('x', Q.num.getComputedTextLength() + Q.f * .8));
+    // While a book moves: where the weight on it sits (a dot) and what holds it (a plumb line).
+    Q.marks.innerHTML = '';
+    if (drag) { const j = drag.k, c = com(x, j), cy = top - (j + (N - j) / 2) * T, base = top - j * T, [l, h] = room(x, j);
+      const near = Math.abs(c - h) < .02, col = near ? '#FFE600' : '#fff';
+      Kit.mk('line', {x1: X(c), y1: cy, x2: X(c), y2: base + 2, stroke: col, 'stroke-width': 2.5, 'stroke-linecap': 'round'}, Q.marks);
+      Kit.mk('circle', {cx: X(c), cy, r: Math.max(5, T * .22), fill: col, stroke: '#0b2e22', 'stroke-width': 2}, Q.marks);
+      Kit.mk('circle', {cx: X(h), cy: base, r: 3.5, fill: col}, Q.marks); }
+  }
+
+  // The finger: the row it lands on picks the book, anywhere across the card; everything on it moves too.
+  function pick(px, py) {
+    if (state !== 'play' || !Q) return null;
+    const k = Math.max(0, Math.min(N - 1, Math.floor((Q.top - py) / Q.T)));
+    return {k, p0: px, x0: x.slice(), lim: limits(x, k), over: 0};
+  }
+  function slide(px) {
+    if (!drag) return; const raw = (px - drag.p0) / Q.L, {lo, hi, hiJ, loJ} = drag.lim;
+    const d = Math.max(lo, Math.min(hi, raw)); for (let i = drag.k; i < N; i++) x[i] = drag.x0[i] + d;
+    drag.over = raw - hi;
+    // Past the tipping point the part above it leans over its edge, more the further you push.
+    if (drag.over > 0) { const j = hiJ, [, h] = room(x, j); tilt = {j, a: Math.min(14, drag.over * 60), px: Q.X(h), py: Q.top - j * Q.T}; }
+    else tilt = null;
+    place();
+  }
+  function letGo() {
+    if (!drag) return; const d = drag; drag = null; tries++;
+    if (d.over > .3) return topple(tilt.j);
+    if (tilt) { const t = tilt, o = {a: t.a}; gsap.to(o, {a: 0, duration: .5, ease: 'elastic.out(1.2,.4)', onUpdate: () => { tilt = {...t, a: o.a}; place(); }, onComplete: () => { tilt = null; place(); }}); }
+    place();
+    if (x[N - 1] >= -.002) return win(false);
+    if (tries >= 5) { Kit.$('c2tx').innerHTML = 'Tip: start with the <b>top</b> book'; Kit.$('c2me').classList.add('nudge'); }
+  }
+  // Too far: everything above the tipping point falls off, then the stack is set back up.
+  function topple(j) {
+    state = 'fall'; const t = tilt, o = {a: t.a, y: 0};
+    const fall = Q.books.slice(j);
+    gsap.to(o, {a: 75, duration: .5, ease: 'power2.in', onUpdate: () => { tilt = {...t, a: o.a}; place(); }});
+    gsap.to(fall, {y: Q.H * 1.2, opacity: 0, duration: .55, delay: .35, ease: 'power2.in', onComplete: () => {
+      tilt = null; x = start(); gsap.set(fall, {y: 0, opacity: 1}); place(); state = 'play';
+      Kit.$('c2tx').textContent = 'It tipped. Try again'; }});
+  }
+  function win(shown) {
+    if (state === 'done') return; state = 'done'; tilt = null; drag = null;
+    Kit.$('c2in').classList.add('done'); Kit.$('c2tag').textContent = 'IT FLOATS';
+    Kit.$('c2q').textContent = shown ? 'The top book, wholly past the edge. Nothing holds it up.' : 'Yours floats: nothing is under the top book.';
+    Kit.show('c2s'); Kit.show('c2k');
+    Kit.answer({choice: shown ? 'shown' : `made it in ${tries} moves`, correct: null}); Kit.done();
+    // Settle into the best stack of five, and mark each step.
+    requestAnimationFrame(() => { draw(); const from = x.slice(), p = {t: 0};
+      const fin = () => { x = BEST.slice(); place(); steps(); };
+      if (typeof gsap === 'undefined' || Kit.calm) return fin();
+      gsap.to(p, {t: 1, duration: .8, ease: 'power2.inOut', onUpdate: () => { x = from.map((v, i) => v + (BEST[i] - v) * p.t); place(); }, onComplete: fin}); });
+  }
+  function steps() {
+    if (!Q || state !== 'done') return; Q.steps.innerHTML = '';
+    const {X, top, T, f} = Q;
+    ['1/10', '1/8', '1/6', '1/4', '1/2'].forEach((s, i) => {
+      const t = Kit.mk('text', {x: X(x[i] + .5), y: top - i * T - T / 2 + f * .36, 'text-anchor': 'middle', fill: COVER[i] === '#0b2e22' ? '#F6F1E4' : '#0b2e22', 'font-family': 'Fraunces, serif', 'font-weight': 900, 'font-size': Math.max(12, Math.min(f * 1.1, T * .66))}, Q.steps); t.textContent = '+' + s;
+    });
+  }
+  function size() { draw(); if (state === 'done') steps(); }
+  Kit.onShow.c2 = size; new ResizeObserver(size).observe(box);
+  document.fonts && document.fonts.ready.then(size);
+
+  const local = e => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  box.addEventListener('pointerdown', e => { if (ghost) { ghost.kill(); ghost = null; } const [px, py] = local(e); drag = pick(px, py); if (drag) { box.setPointerCapture?.(e.pointerId); place(); } });
+  box.addEventListener('pointermove', e => { if (drag) slide(local(e)[0]); });
+  box.addEventListener('pointerup', letGo); box.addEventListener('pointercancel', letGo);
+  G.hold(box);
+
+  Kit.$('c2me').addEventListener('click', () => {
+    if (state !== 'play') return; if (ghost) { ghost.kill(); ghost = null; }
+    state = 'show'; const from = x.slice(), p = {t: 0};
+    gsap.to(p, {t: 1, duration: 1.4, ease: 'power2.inOut', onUpdate: () => { x = from.map((v, i) => v + (BEST[i] - v) * p.t); place(); }, onComplete: () => { state = 'play'; win(true); }});
+  });
+
+  // The ghost: grabs the top book and slides it a third of the way out.
+  Kit.onEnter.c2 = () => {
+    const at = () => { const y = Q.top - (N - .5) * Q.T + 8, x0 = Q.X(x[N - 1] + .5); return [[x0, y], [x0 + Q.L * .3, y]]; };
+    ghost = G.ghost(box, at, (px, py, d) => {
+      if (d === true && !drag) { drag = pick(px, py); } else if (d === true) slide(px); else if (d === 'end' && drag) { letGo(); tries = 0; }
+    }, {dur: .9, delay: .9});
+    ghost.run();
+  };
+  Kit.play.c2 = async () => { win(true); };
+})();
+Kit.deck();
+</script>

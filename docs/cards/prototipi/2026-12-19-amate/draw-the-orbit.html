@@ -1,0 +1,176 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Draw the orbit</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* New format · Freehand draw: the reader draws the shape they believe, then the real one draws itself on top. */
+.nav{display:none}
+.card .label{font-size:max(1.6cqh,12px)}.card .tag{font-size:max(1.3cqh,12px)}
+.card .src{font-size:max(1.42cqh,12px)}.card .say{font-size:max(2.1cqh,13px)}
+.card .keep{font-size:max(2.05cqh,13.5px)}.card .keep b{font-size:max(1.35cqh,12px)}
+.card .q{font-size:max(3.6cqh,21px)}
+#orbQ.front{font-size:max(4.3cqh,24px)}
+.card .in{gap:max(1.8cqh,10px)}
+#orbSvg{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.ghost{position:absolute;left:0;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 7px rgba(255,255,255,.3),0 4px 10px rgba(0,0,0,.25);pointer-events:none;opacity:0}
+.do{display:flex;align-items:center;gap:3cqw;min-height:44px}
+.do .hint{flex:1;font:700 max(2.15cqh,14px)/1.25 var(--body)}
+.show{flex:none;min-height:44px;min-width:44px;padding:0 4.6cqw;border:0;border-radius:99px;font:800 max(1.8cqh,13px)/1 var(--body);background:transparent;color:var(--k);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--k) 55%,transparent);cursor:pointer}
+.show:active{transform:scale(.96)}
+</style>
+<div class="app">
+  <div class="top"><h1>Draw the orbit</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="orb" style="--c:#2B5CFF;--k:#ffffff;--edge:#152f8f" data-kind="Freehand draw">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-20 12 12)"/></svg><span class="t">Space</span><span class="tag">DRAW IT</span></div>
+        <h2 class="q front" id="orbQ">Draw the path Earth takes around the Sun in a year.</h2>
+        <div class="stagebox"><svg class="full" id="orbSvg" aria-label="The Sun, and Earth beside it. Draw Earth's yearly path with your finger."></svg><div class="ghost" id="orbGhost"></div></div>
+        <div class="do" id="orbDo"><span class="hint" id="orbHint">Start at Earth. Go once all the way round.</span><button class="show" id="orbShow">Show me</button></div>
+        <p class="say gone" id="orbS"></p>
+        <div class="keep gone" id="orbK"><b>WHAT TO KEEP</b>Seasons come from Earth's tilt, not its distance. We're closest to the Sun in January.</div>
+        <div class="foot"><span class="src">Source · NASA Space Place, "What Causes the Seasons?"; NASA Earth Fact Sheet (orbit eccentricity 0.0167)</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, mk = Kit.mk, SUN = '#FFD23F', SUN2 = '#FF9F1C', WHITE = '#ffffff', E = 0.0167;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let state = 'ask', pts = [], strokes = [], tries = 0, ratio = null, G = null, ghostTl = null, drawn = false;
+
+  function geo() {
+    const svg = $('orbSvg'), {W, H} = Kit.fitSvg(svg);
+    const f = Math.max(12, Math.min(15, W * .042)), cx = W / 2, cy = H / 2;
+    let R = Math.min(W * .4, H * .42);
+    // at the end, labels need a band above and below the orbit, or room at its sides
+    if (state !== 'ask' && (W - 2 * R) / 2 <= f * 6.6) R = Math.min(R, H / 2 - f * 3.3);
+    return {W, H, R, cx, cy, f};
+  }
+  function text(g, x, y, s, size, fill, o = {}) {
+    const t = mk('text', {x, y, fill, 'font-size': size, 'font-family': o.family || 'Figtree', 'font-weight': o.weight || 800, 'text-anchor': o.anchor || 'middle', 'letter-spacing': o.ls || 0}, g);
+    t.textContent = s; return t;
+  }
+  // Earth, with its axis tilted 23.4 degrees, always leaning the same way in space.
+  function earth(g, x, y, r, axis) {
+    if (axis) { const a = 23.4 * Math.PI / 180, L = r * 1.9; mk('line', {x1: x - Math.sin(a) * L, y1: y + Math.cos(a) * L, x2: x + Math.sin(a) * L, y2: y - Math.cos(a) * L, stroke: WHITE, 'stroke-width': Math.max(2, r * .22), 'stroke-linecap': 'round'}, g); }
+    mk('circle', {cx: x, cy: y, r, fill: '#17C3B2', stroke: WHITE, 'stroke-width': Math.max(2, r * .2)}, g);
+    mk('path', {d: `M${x - r * .55} ${y - r * .2} q${r * .3} ${-r * .5} ${r * .7} ${-r * .25} q${-r * .05} ${r * .45} ${-r * .7} ${r * .25}z M${x + r * .05} ${y + r * .25} q${r * .4} ${-r * .1} ${r * .55} ${r * .3} q${-r * .4} ${r * .3} ${-r * .55} ${-r * .3}z`, fill: '#0b7a52'}, g);
+  }
+  // Points are kept relative to the Sun and the orbit's size, so the drawing survives the card re-laying itself out.
+  const px = ([u, v]) => [G.cx + u * G.R, G.cy + v * G.R];
+  const line = p => p.map((q, i) => { const [x, y] = px(q); return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join('');
+
+  function draw() {
+    const svg = $('orbSvg'); svg.innerHTML = ''; G = geo();
+    const {W, H, R, cx, cy, f} = G;
+    mk('rect', {x: 0, y: 0, width: W, height: H, rx: Math.min(W, H) * .07, fill: '#0e1f78'}, svg);
+    // the Sun: big, flat, with a ring of rays
+    const sr = R * (state === 'ask' ? .42 : .26), rays = mk('g', {id: 'orbRays'}, svg);
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; mk('line', {x1: cx + Math.cos(a) * sr * 1.22, y1: cy + Math.sin(a) * sr * 1.22, x2: cx + Math.cos(a) * sr * 1.5, y2: cy + Math.sin(a) * sr * 1.5, stroke: SUN, 'stroke-width': Math.max(3, sr * .14), 'stroke-linecap': 'round'}, rays); }
+    mk('circle', {cx, cy, r: sr, fill: SUN}, svg);
+    mk('circle', {cx, cy, r: sr * .62, fill: SUN2}, svg);
+    if (sr * 1.24 > f * 2.6) text(svg, cx, cy + f * .36, 'SUN', f, '#10100c', {ls: f * .12});
+    const er = Math.max(10, R * (state === 'ask' ? .075 : .085));
+    if (state === 'ask') {
+      earth(svg, cx + R, cy, er, false);
+      text(svg, cx + R, cy - er - f * .7, 'EARTH', f, WHITE, {ls: f * .12, anchor: 'end'});
+      mk('path', {id: 'orbMine', d: strokes.map(line).join(''), fill: 'none', stroke: WHITE, 'stroke-width': Math.max(4, R * .028), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+      mk('path', {id: 'orbGhostLine', d: '', fill: 'none', stroke: WHITE, 'stroke-opacity': .55, 'stroke-width': Math.max(3, R * .02), 'stroke-dasharray': '2 9', 'stroke-linecap': 'round'}, svg);
+    } else {
+      // what the reader drew stays, thinner; the real orbit draws itself over it
+      if (strokes.length) mk('path', {d: strokes.map(line).join(''), fill: 'none', stroke: WHITE, 'stroke-opacity': .5, 'stroke-width': Math.max(3, R * .02), 'stroke-linecap': 'round', 'stroke-linejoin': 'round'}, svg);
+      const real = mk('ellipse', {id: 'orbReal', cx: cx - E * R, cy, rx: R, ry: R * Math.sqrt(1 - E * E), fill: 'none', stroke: SUN, 'stroke-width': Math.max(5, R * .04)}, svg);
+      // January: closest. July: farthest. The axis leans the same way at both.
+      const near = cx - E * R - R, far = cx - E * R + R;
+      earth(svg, near, cy, er, true); earth(svg, far, cy, er, true);
+      const side = (W - 2 * R) / 2 > f * 6.6;
+      if (side) {
+        text(svg, near - er * 1.9, cy - f * .2, 'JAN', f, WHITE, {anchor: 'end', ls: f * .1});
+        text(svg, near - er * 1.9, cy + f * 1.05, '147M km', f, WHITE, {anchor: 'end', weight: 600});
+        text(svg, far + er * 1.9, cy - f * .2, 'JUL', f, WHITE, {anchor: 'start', ls: f * .1});
+        text(svg, far + er * 1.9, cy + f * 1.05, '152M km', f, WHITE, {anchor: 'start', weight: 600});
+      } else {
+        text(svg, near - er, cy - R - f * 1.7, 'JAN', f, WHITE, {anchor: 'start', ls: f * .1});
+        text(svg, near - er, cy - R - f * .3, 'closest · 147M km', f, WHITE, {anchor: 'start', weight: 600});
+        text(svg, far + er, cy + R + f * 1.3, 'JUL', f, WHITE, {anchor: 'end', ls: f * .1});
+        text(svg, far + er, cy + R + f * 2.7, 'farthest · 152M km', f, WHITE, {anchor: 'end', weight: 600});
+      }
+      if (!drawn && !calm()) { drawn = true; const L = 2 * Math.PI * R; real.setAttribute('stroke-dasharray', L); gsap.fromTo(real, {attr: {'stroke-dashoffset': L}}, {attr: {'stroke-dashoffset': 0}, duration: 1.3, ease: 'power2.inOut'}); }
+    }
+  }
+
+  // How stretched a drawing is: the long axis over the short one, from the spread of its points.
+  function stretch(all) {
+    const n = all.length; if (n < 5) return null;
+    let mx = 0, my = 0; for (const [x, y] of all) { mx += x; my += y; } mx /= n; my /= n;
+    let a = 0, b = 0, c = 0; for (const [x, y] of all) { const dx = x - mx, dy = y - my; a += dx * dx; b += dx * dy; c += dy * dy; }
+    a /= n; b /= n; c /= n; const t = (a + c) / 2, d = Math.sqrt(((a - c) / 2) ** 2 + b * b), l1 = t + d, l2 = Math.max(1e-6, t - d);
+    return Math.sqrt(l1 / l2);
+  }
+  function sweep(all) {
+    let s = 0; for (let i = 1; i < all.length; i++) { let d = Math.atan2(all[i][1], all[i][0]) - Math.atan2(all[i - 1][1], all[i - 1][0]); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; s += d; }
+    return Math.abs(s);
+  }
+
+  const svg = $('orbSvg'); let cur = null;
+  const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left - G.cx) / G.R, (e.clientY - r.top - G.cy) / G.R]; };
+  svg.addEventListener('pointerdown', e => { if (state !== 'ask') return; e.preventDefault(); svg.setPointerCapture(e.pointerId); stopGhost(); cur = [at(e)]; strokes.push(cur); });
+  svg.addEventListener('pointermove', e => { if (!cur) return; e.preventDefault(); const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : []; for (const ev of (evs.length ? evs : [e])) cur.push(at(ev)); $('orbMine').setAttribute('d', strokes.map(line).join('')); });
+  const up = () => {
+    if (!cur) return; cur = null;
+    const all = strokes.flat(), len = all.reduce((s, p, i) => i ? s + Math.hypot(p[0] - all[i - 1][0], p[1] - all[i - 1][1]) : 0, 0);
+    if (len < .5) { strokes = []; $('orbMine').setAttribute('d', ''); $('orbHint').textContent = 'Draw a line with your finger, round the Sun.'; return; }
+    tries++;
+    if (sweep(all) < Math.PI * 1.4 && tries < 3) { $('orbHint').textContent = 'Keep going: all the way round the Sun.'; return; }
+    finish(stretch(all));
+  };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  svg.addEventListener('touchmove', e => e.preventDefault(), {passive: false});
+
+  // A ghost finger starts the line at Earth, a short way, and lets go.
+  function ghost() {
+    if (state !== 'ask' || calm()) return;
+    const g = $('orbGhost'), {R, cx, cy} = G, o = {a: 0}, trail = [];
+    const p = a => [Math.cos(-a) * (1 - .08 * Math.sin(a)), Math.sin(-a) * .9];
+    ghostTl = gsap.timeline({delay: .6, repeat: 1, repeatDelay: .8, onRepeat: () => { trail.length = 0; }});
+    ghostTl.set(g, {x: px(p(0))[0], y: px(p(0))[1]}).to(g, {opacity: 1, duration: .2})
+      .to(o, {a: 1.1, duration: 1, ease: 'sine.inOut', onUpdate: () => { const q = p(o.a), xy = px(q); gsap.set(g, {x: xy[0], y: xy[1]}); trail.push(q); const l = $('orbGhostLine'); l && l.setAttribute('d', line(trail)); }})
+      .to(g, {opacity: 0, duration: .25}).to('#orbGhostLine', {opacity: 0, duration: .4}, '<').set('#orbGhostLine', {opacity: 1, attr: {d: ''}}).set(o, {a: 0});
+  }
+  function stopGhost() { if (ghostTl) { ghostTl.kill(); ghostTl = null; } gsap.set('#orbGhost', {opacity: 0}); const l = $('orbGhostLine'); l && l.setAttribute('d', ''); }
+
+  function finish(r) {
+    if (state !== 'ask') return;
+    state = 'end'; ratio = r; stopGhost();
+    Kit.answer({choice: r ? r.toFixed(2) : 'shown', correct: r ? r < 1.12 : null});
+    Kit.hide('orbDo');
+    $('orbQ').textContent = "It's a circle. Almost perfect."; $('orbQ').classList.remove('front');
+    const mine = r == null ? '' : r < 1.12 ? `You drew it nearly round: <b>${r.toFixed(2)}×</b> longer than wide. Most diagrams show it slanted, so it looks stretched. ` : `Yours: <b>${r.toFixed(1)}×</b> longer than wide. The real one: <b>1.0001×</b>. `;
+    $('orbS').innerHTML = mine + 'In July Earth is only <b>3% farther</b> from the Sun than in January.';
+    Kit.show('orbS'); Kit.show('orbK');
+    requestAnimationFrame(draw);
+  }
+
+  // Show me: a typical stretched oval, drawn for the reader, then the real one.
+  $('orbShow').onclick = () => {
+    if (state !== 'ask') return; stopGhost();
+    const {R, cx, cy} = G, st = []; strokes = [st]; const o = {a: 0};
+    gsap.to(o, {a: Math.PI * 2, duration: calm() ? 0 : 1.1, ease: 'none', onUpdate: () => { st.push([Math.cos(-o.a) * 1.05, Math.sin(-o.a) * .55]); $('orbMine').setAttribute('d', line(st)); }, onComplete: () => finish(null)});
+  };
+
+  let entered = false;
+  Kit.onShow.orb = () => { draw(); if (!entered) { entered = true; ghost(); } };
+  Kit.play.orb = async () => {
+    stopGhost(); const {R, cx, cy} = G; strokes = [[...Array(60)].map((_, i) => [Math.cos(i / 59 * Math.PI * 2) * 1.02, Math.sin(i / 59 * Math.PI * 2) * .62])];
+    finish(stretch(strokes[0])); await new Promise(r => setTimeout(r, 1500));
+  };
+})();
+Kit.deck();
+</script>

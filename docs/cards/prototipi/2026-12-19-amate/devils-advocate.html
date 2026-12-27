@@ -1,0 +1,101 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Devil's advocate</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<link rel="stylesheet" href="b.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* Devil's advocate: the card splits in two, the reader takes a half, and the card argues back
+   with the single best case against that half. */
+#c2 .stagebox{display:flex;flex-direction:column;gap:1.6cqh}
+.sides{flex:1;min-height:0;display:flex;gap:2.6cqw}
+.side{flex:1;min-width:0;border:0;border-radius:3.2cqh;padding:2.6cqh 4cqw 2.4cqh;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer;text-align:left;font:inherit;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+.side:active{transform:scale(.97)}
+.side.home{background:var(--k);color:var(--c)}
+.side.office{background:#fff;color:var(--k);box-shadow:inset 0 0 0 .35cqh var(--k)}
+.side svg{width:100%;height:auto;max-height:42%;flex:1 1 auto;min-height:0}
+.side .w{font:900 5.4cqh/.95 var(--display);letter-spacing:-.025em}
+.side .s{font:700 max(1.8cqh,12.5px)/1.2 var(--body);opacity:.8;margin-top:.8cqh}
+.side .go{display:flex;align-items:center;gap:1.6cqw;font:800 max(1.75cqh,12.5px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:1.3cqh 3cqw;border-radius:99px;min-height:44px;box-sizing:border-box}
+.side.home .go{background:var(--c);color:var(--k)}
+.side.office .go{background:var(--k);color:#fff}
+.vs{position:absolute}
+.picked{display:none;align-items:center;gap:2.6cqw;font:700 max(1.9cqh,13px)/1.2 var(--body);background:color-mix(in srgb,var(--k) 9%,transparent);border-radius:99px;padding:1.2cqh 4cqw;min-height:44px;box-sizing:border-box}
+.picked b{font:900 max(2.4cqh,15px)/1 var(--display)}
+.against{display:none;flex:1;min-height:0;flex-direction:column;justify-content:center;gap:1.4cqh;background:var(--k);color:var(--c);border-radius:3.2cqh;padding:3cqh 6cqw;position:relative;overflow:hidden}
+.against .lab{font:800 max(1.5cqh,12px)/1 var(--body);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:2cqw}
+.against .lab i{display:inline-block;width:2.4cqh;height:2.4cqh;border-radius:50%;background:var(--c);flex:none}
+.against .n{font:900 10cqh/.9 var(--display);letter-spacing:-.04em}
+.against .t{font:600 max(2.15cqh,13.5px)/1.36 var(--body);color:#fff;margin:0}
+.against .t b{color:var(--c);font-weight:800}
+.over .sides{display:none}.over .picked{display:flex}.over .against{display:flex}
+.keep.gone~.foot{display:none}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="c2" style="--c:#FFE600;--k:#10100c;--edge:#9c8d00" data-kind="Devil's advocate">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8 M15 7h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Economics</span><span class="tag" id="c2tag">PICK A SIDE</span></div>
+        <h2 class="q">Where do people do their best work?</h2>
+        <div class="stagebox" id="c2b">
+          <div class="sides">
+            <button class="side home" data-pick="home">
+              <svg viewBox="0 0 100 86" aria-hidden="true"><path d="M50 4L4 44h12v40h68V44h12z" fill="currentColor"/><rect x="40" y="54" width="20" height="30" rx="3" fill="var(--k)"/><rect x="22" y="50" width="12" height="12" rx="2" fill="var(--k)"/><rect x="66" y="50" width="12" height="12" rx="2" fill="var(--k)"/></svg>
+              <div><div class="w">At home</div><div class="s">No commute, no interruptions</div></div>
+              <span class="go">My side</span>
+            </button>
+            <button class="side office" data-pick="office">
+              <svg viewBox="0 0 100 86" aria-hidden="true"><path d="M18 84V8a4 4 0 0 1 4-4h56a4 4 0 0 1 4 4v76z" fill="currentColor"/><g fill="#fff"><rect x="28" y="14" width="12" height="10" rx="1.5"/><rect x="44" y="14" width="12" height="10" rx="1.5"/><rect x="60" y="14" width="12" height="10" rx="1.5"/><rect x="28" y="30" width="12" height="10" rx="1.5"/><rect x="44" y="30" width="12" height="10" rx="1.5"/><rect x="60" y="30" width="12" height="10" rx="1.5"/><rect x="28" y="46" width="12" height="10" rx="1.5"/><rect x="44" y="46" width="12" height="10" rx="1.5"/><rect x="60" y="46" width="12" height="10" rx="1.5"/><rect x="42" y="64" width="16" height="20" rx="2"/></g></svg>
+              <div><div class="w">At the office</div><div class="s">Colleagues within reach</div></div>
+              <span class="go">My side</span>
+            </button>
+          </div>
+                    <div class="against">
+            <div class="lab"><i></i><span>Best case against “<span id="c2said">At home</span>”</span></div>
+            <div class="n" id="c2n">+22%</div>
+            <p class="t" id="c2t"></p>
+          </div>
+        </div>
+        <div class="keep gone" id="c2k"><b>ASK YOURSELF</b>What would it take to change your mind?</div>
+        <div class="react gone" id="c2r"></div>
+        <div class="foot"><span class="src" id="c2src">Source</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const box = Kit.$('c2b');
+  const CASE = {
+    home: {said: 'At home', n: '+22%',
+      t: 'Being near people is how the young learn. At one big tech firm, engineers seated with their whole team got <b>22% more feedback</b> on their code.',
+      src: 'Source · Emanuel, Harrington &amp; Pallais, "The Power of Proximity to Coworkers", NBER Working Paper 31880 (2023)'},
+    office: {said: 'At the office', n: '−⅓',
+      t: 'In a randomised trial of 1,612 staff, two days a week at home <b>cut quitting by a third</b>. Reviews and promotions: no change in two years.',
+      src: 'Source · Bloom, Han &amp; Liang, "Hybrid working from home improves retention without damaging performance", <i>Nature</i> (2024)'}
+  };
+  let done = false;
+  function pick(k) {
+    if (done) return; done = true; Kit.haptic('selection');
+    const c = CASE[k];
+    Kit.$('c2said').textContent = c.said; Kit.$('c2n').textContent = c.n; Kit.$('c2t').innerHTML = c.t; Kit.$('c2src').innerHTML = c.src;
+    Kit.$('c2tag').textContent = 'THE OTHER SIDE';
+    box.classList.add('over');
+    Kit.show('c2k'); Kit.react(Kit.$('c2r')); Kit.show('c2r');
+    Kit.answer({choice: c.said, correct: null});
+    if (typeof gsap !== 'undefined' && !Kit.calm) {
+      gsap.from('#c2 .against', {opacity: 0, y: 24, duration: .55, ease: 'power3.out'});
+      gsap.from('#c2n', {scale: .6, transformOrigin: '0% 70%', duration: .6, ease: 'back.out(1.7)', delay: .15});
+    }
+    Kit.done();
+  }
+  box.querySelectorAll('.side').forEach(b => b.addEventListener('click', () => pick(b.dataset.pick)));
+  Kit.play.c2 = async () => pick('home');
+})();
+Kit.deck();
+</script>

@@ -1,0 +1,104 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turn the picture</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<link rel="stylesheet" href="w.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* Rotate: Holbein's Ambassadors on a wall. Dragging sideways walks the reader to the edge of the frame,
+   where the picture is seen at a slant and the smear on the floor pulls together. */
+#ambBox{border-radius:max(2.4cqh,14px);overflow:hidden;background:#17131a;cursor:ew-resize}
+#ambCv{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#ambTag{position:absolute;left:10px;bottom:10px;padding:0 14px;height:30px;border-radius:15px;background:#fff;color:#10100c;font:800 13px/30px var(--body);letter-spacing:.08em;opacity:0;pointer-events:none;transition:opacity .25s}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+    <article class="card" id="amb" style="--c:#FF00A8;--k:#ffffff;--edge:#990066" data-kind="Turn the picture">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="1.500"/><path d="M3.500 16l4.500-4.500 4 4 3-3 5.500 5"/><circle cx="15.500" cy="9" r="1.300"/></svg><span class="t">Art</span><span class="tag">TURN</span></div>
+        <h2 class="q" id="ambQ">Two powerful men, painted in 1533. And a smear across the floor. Turn the picture until you see what it is.</h2>
+        <div class="stagebox gest" id="ambBox"><canvas id="ambCv" role="img" aria-label="Hans Holbein's painting The Ambassadors: two richly dressed men beside shelves of instruments, and a long pale smear lying across the floor."></canvas><div id="ambTag">A SKULL</div></div>
+        <div class="do" id="ambDo"><span class="hint" id="ambHint">Drag sideways to walk to the edge of the frame.</span><button class="show" id="ambShow">Show me</button></div>
+        <p class="say gone" id="ambS"></p>
+        <div class="keep gone" id="ambK"><b>ONE WAY TO READ IT</b>You can see their wealth or their death. Never both at once.</div>
+        <div class="foot"><span class="src">Source · Hans Holbein the Younger, <i>The Ambassadors</i>, 1533 · National Gallery, London, NG1314</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script src="w.js"></script>
+<script src="amb-data.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, calm = W.calm, box = $('ambBox'), cv = $('ambCv'), pic = new Image();
+  let ctx = null; pic.onload = () => view(t); pic.src = AMB;
+  const ASPECT = 1261 / 1280, PHI = 23 * Math.PI / 180, K = 4.9, THETA = Math.acos(1 / K), ZOOM = 4.1, SKULL = [.513, .858], FRAME = 5;
+  let t = 0, state = 'ask', dir = 0, G = {W: 1, H: 1, s: 1}, ghost = null, done = false;
+
+  // The picture as seen from where the reader stands: t = 0 square on, t = 1 from the far edge.
+  // A flat picture seen at a slant is squeezed along one line; this one is squeezed along the smear.
+  function view(tt) {
+    const {W: w, H: h, s} = G, e = tt * tt * (3 - 2 * tt);
+    const c = Math.cos(THETA * tt), z = 1 + (Math.min(6.2, ZOOM * w / s, ZOOM * 1.5 * h / s) - 1) * Math.pow(tt, 1.6), b = (PHI + .19) * e;
+    const ux = Math.cos(PHI), uy = -Math.sin(PHI), k = 1 - c;
+    // squeeze along u, then turn the smear level, then come closer
+    const c11 = 1 - k * ux * ux, c12 = -k * ux * uy, c22 = 1 - k * uy * uy, cb = Math.cos(b), sb = Math.sin(b);
+    const a = z * (cb * c11 - sb * c12), cc = z * (cb * c12 - sb * c22), bb = z * (sb * c11 + cb * c12), d = z * (sb * c12 + cb * c22);
+    const fx = s * (.5 + (SKULL[0] - .5) * e), fy = s * ASPECT * (.5 + (SKULL[1] - .5) * e);
+    const tx = w / 2 - (a * fx + cc * fy), ty = h * (.5 + .04 * e) - (bb * fx + d * fy);
+    if (!ctx) return;
+    ctx.save(); ctx.fillStyle = '#17131a'; ctx.fillRect(0, 0, w, h);
+    ctx.transform(a, bb, cc, d, tx, ty);
+    ctx.fillStyle = '#0c0a0d'; ctx.fillRect(-FRAME, -FRAME, s + FRAME * 2, s * ASPECT + FRAME * 2);
+    ctx.fillStyle = '#c8a24a'; ctx.fillRect(-2, -2, s + 4, s * ASPECT + 4);
+    if (pic.complete && pic.naturalWidth) { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pic, 0, 0, s, s * ASPECT); }
+    ctx.restore();
+  }
+  function fit() {
+    const c = Kit.fitCanvas(cv); ctx = c.x; G.W = c.W; G.H = c.H;
+    const pad = 10 + FRAME; G.s = Math.max(40, Math.min(G.W - pad * 2, (G.H - pad * 2) / ASPECT));
+    view(t);
+  }
+  function set(v) { t = Math.max(0, Math.min(1, v)); view(t); $('ambTag').style.opacity = t > .93 ? 1 : 0; if (t >= .965 && state === 'ask') arrive(); }
+  function arrive() {
+    state = 'arrived'; ghost && ghost.kill();
+    const o = {v: t}; if (calm()) { set(1); return finish(); }
+    gsap.to(o, {v: 1, duration: .35, ease: 'power2.out', onUpdate: () => { t = o.v; view(t); }, onComplete: () => setTimeout(finish, 650)});
+  }
+  function finish(shown) {
+    if (done) return; done = true; state = 'end';
+    Kit.answer({choice: shown ? 'shown' : 'turned it', correct: null});
+    Kit.hide('ambDo');
+    $('ambQ').textContent = 'It was a skull all along.';
+    $('ambS').innerHTML = 'Holbein stretched it so it only comes right from the far edge of the frame. Stand there, and the two ambassadors and everything they own <b>smear away</b>. Drag back to see.';
+    Kit.show('ambS'); Kit.show('ambK');
+    requestAnimationFrame(fit);
+  }
+
+  W.hold(box);
+  let down = null;
+  box.addEventListener('pointerdown', e => { if (state === 'arrived') return; e.preventDefault(); try { box.setPointerCapture(e.pointerId); } catch (_) {} if (ghost) { ghost.kill(); ghost = null; } gsap.killTweensOf(tw); down = {x: e.clientX, t}; });
+  box.addEventListener('pointermove', e => {
+    if (!down || state === 'arrived') return; e.preventDefault();
+    const dx = e.clientX - down.x;
+    if (!dir && Math.abs(dx) > 6) dir = dx > 0 ? 1 : -1;          // whichever way the first drag goes is "towards the edge"
+    if (dir) set(down.t + dir * dx / (G.W * .62));
+  });
+  const up = () => { down = null; };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  const tw = {v: 0};
+  $('ambShow').onclick = () => { if (state !== 'ask') return; if (ghost) { ghost.kill(); ghost = null; } state = 'arrived'; tw.v = t; if (calm()) { set(1); return finish(true); } gsap.to(tw, {v: 1, duration: 2.2, ease: 'power1.inOut', onUpdate: () => { t = tw.v; view(t); $('ambTag').style.opacity = t > .93 ? 1 : 0; }, onComplete: () => setTimeout(() => finish(true), 500)}); };
+
+  let entered = false;
+  Kit.onShow.amb = () => {
+    fit();
+    if (!entered) { entered = true; ghost = W.ghost(box, () => [[G.W * .72, G.H * .55], [G.W * .47, G.H * .55]], (x, y, ph) => { if (state !== 'ask' || down) return; if (ph === 'move') { t = Math.max(0, (G.W * .72 - x) / (G.W * .62)); view(t); } else if (ph === 'up' || ph === 'kill') { tw.v = t; gsap.to(tw, {v: 0, duration: .45, onUpdate: () => { if (state === 'ask' && !down) { t = tw.v; view(t); } }}); } }, {dur: 1}); ghost.run(); }
+  };
+  Kit.play.amb = async () => { if (ghost) { ghost.kill(); ghost = null; } gsap.killTweensOf(tw); for (let i = 1; i <= 20; i++) { set(i / 20 * .97); await W.wait(20); } await W.wait(1500); };
+})();
+Kit.deck();
+</script>

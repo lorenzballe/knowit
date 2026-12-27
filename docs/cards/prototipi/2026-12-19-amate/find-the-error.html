@@ -1,0 +1,118 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Find the error in the headline</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<link rel="stylesheet" href="b.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* Find the error in the headline: a newspaper cutting fills the card, every word of its headline is a
+   button. The answer shrinks the cutting and lays out what the number really means, in people. */
+#c6 .stagebox{display:flex;flex-direction:column;gap:1.6cqh}
+.cut{background:#fff;color:#141414;border-radius:1.2cqh;padding:2.4cqh 5cqw 2.6cqh;box-shadow:0 1.2cqh 0 #00000026;display:flex;flex-direction:column;gap:1.4cqh;flex:1;min-height:0;justify-content:center}
+.cut>*{flex:none}
+.cut .sec{display:flex;justify-content:space-between;font:800 max(1.5cqh,12px)/1 var(--body);letter-spacing:.14em;text-transform:uppercase;border-bottom:.3cqh solid #141414;padding-bottom:1.1cqh}
+.cut .sec span:last-child{font-weight:600;opacity:.6;letter-spacing:.06em}
+.hl{font:900 6.1cqh/1.1 var(--display);letter-spacing:-.02em;margin:0}
+.word{font:inherit;color:inherit;background:none;border:0;padding:.3cqh .9cqw;margin:0 -.2cqw;border-radius:.9cqh;cursor:pointer;display:inline-block;min-height:44px;min-width:44px;text-align:center;letter-spacing:inherit;box-shadow:inset 0 -.5cqh 0 #FF3B3033;transition:background-color .15s ease}
+.word:active{background:#FF3B3022}
+.word.on{background:#141414;color:#fff;box-shadow:none}
+.word.hit{background:#FF3B30;color:#fff;box-shadow:none}
+.cut .dek{font:500 max(1.85cqh,12.5px)/1.35 var(--body);color:#141414;opacity:.75;margin:0}
+.hint{display:flex;align-items:center;gap:2.4cqw;font:800 max(2cqh,13px)/1.2 var(--body)}
+.hint svg{width:3.4cqh;height:3.4cqh;flex:none}
+.done .hl{font-size:max(3.1cqh,17px)}
+.done .word{min-height:0;min-width:0;padding:0 .6cqw}
+.done .dek,.done .hint{display:none}
+.done .cut{flex:none}
+.people{display:none;flex:1;min-height:0;position:relative}
+.people svg{position:absolute;inset:0;width:100%;height:100%}
+.done .people{display:block}
+.keep.gone~.foot{display:none}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="c6" style="--c:#FF3B30;--k:#ffffff;--edge:#9e1c14" data-kind="Find the error in the headline">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2a1 1 0 0 1 1 1v6h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-6v6a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-6H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h6V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">Medicine</span><span class="tag" id="c6tag">SPOT IT</span></div>
+        <h2 class="q" id="c6q">One word in this headline misleads you. Which?</h2>
+        <div class="stagebox" id="c6b">
+          <div class="cut">
+            <div class="sec"><span>Health</span><span>Page 7</span></div>
+            <p class="hl" id="c6hl"><button class="word">Daily</button> <button class="word">bacon</button> <button class="word">sandwich</button> <button class="word">raises</button> <button class="word">cancer</button> <button class="word">risk</button> <button class="word">by</button> <button class="word" data-right="1">18%</button></p>
+            <p class="dek">Experts say a daily portion of processed meat is linked to bowel cancer.</p>
+          </div>
+          <div class="hint" id="c6h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4.2.9a2 2 0 0 1 1.6 2.2l-.6 4.6A3 3 0 0 1 15.2 20H11a3 3 0 0 1-2.4-1.2L5.4 14.6a1.6 1.6 0 0 1 2.3-2.2L9 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tap the word</div>
+          <div class="people"><svg id="c6svg" aria-label="Two groups of 100 people: about 5 get bowel cancer in one, about 6 in the other"></svg></div>
+        </div>
+        <div class="gone" id="c6s"></div>
+                <div class="keep gone" id="c6k"><b>WHAT TO KEEP</b>18% is relative: 5 in 100 becomes about 6. When risk goes "up X%", ask: up from what?</div>
+        <div class="foot"><span class="src">Source · Bouvard et al. (IARC), "Carcinogenicity of consumption of red and processed meat", <i>The Lancet Oncology</i> (2015) · headline invented</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const words = [...document.querySelectorAll('#c6hl .word')], svg = Kit.$('c6svg');
+  let state = 'ask', picked = null;
+  // Two crowds of 100, side by side, drawn at the box's real size: 5 marked, then 6.
+  function draw() {
+    if (state !== 'done') return;
+    const {W, H} = Kit.fitSvg(svg); svg.innerHTML = '';
+    const f = Math.max(12, Math.min(15, W / 24)), gap = W * .08, gw = (W - gap) / 2, top = f * 1.6, bot = f * 1.9;
+    const pitch = Math.min(gw / 10, (H - top - bot) / 10), r = pitch * .36, gridW = pitch * 10;
+    [[5, 'Anyway'], [6, '+ 50 g a day']].forEach(([n, name], g) => {
+      const x0 = g * (gw + gap) + (gw - gridW) / 2, y0 = top;
+      const t = Kit.mk('text', {x: x0, y: f * 1.05, fill: '#fff', 'font-family': 'Figtree, sans-serif', 'font-weight': 800, 'font-size': f}, svg); t.textContent = name;
+      for (let i = 0; i < 100; i++) {
+        const cx = x0 + (i % 10 + .5) * pitch, cy = y0 + (Math.floor(i / 10) + .5) * pitch, sick = i >= 100 - n;
+        Kit.mk('circle', {cx, cy, r, fill: sick ? '#10100c' : '#fff', 'fill-opacity': sick ? 1 : .42, class: sick && i === 100 - n && n === 6 ? 'extra' : ''}, svg);
+      }
+      const b = Kit.mk('text', {x: x0, y: y0 + pitch * 10 + f * 1.45, fill: '#fff', 'font-family': 'Fraunces, serif', 'font-weight': 900, 'font-size': f * 1.25}, svg); b.textContent = n + ' in 100';
+    });
+  }
+  // Before the answer the headline is the picture: set as large as the cutting holds.
+  const hl = Kit.$('c6hl'), cut = hl.parentElement;
+  function fitHL() {
+    if (state === 'done') { hl.style.fontSize = ''; return; }
+    const cs = getComputedStyle(cut), room = cut.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const need = () => [...cut.children].reduce((h, e) => h + e.offsetHeight, 0) + parseFloat(cs.rowGap || 0) * (cut.children.length - 1);
+    const card = Kit.$('c6').getBoundingClientRect().height;
+    let lo = 16, hi = card * .085;
+    for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; hl.style.fontSize = mid + 'px'; if (need() <= room && hl.scrollWidth <= hl.clientWidth + 1) lo = mid; else hi = mid; }
+    hl.style.fontSize = lo + 'px';
+  }
+  Kit.onShow.c6 = () => { fitHL(); draw(); };
+  document.fonts && document.fonts.ready.then(() => fitHL());
+  new ResizeObserver(() => { fitHL(); draw(); }).observe(svg.parentElement.parentElement);
+
+  const sure = Kit.sure(Kit.$('c6s'), 'How sure are you?', pct => finish(pct));
+  function choose(b) {
+    if (state !== 'ask') return; state = 'sure'; picked = words.indexOf(b);
+    words.forEach(x => x.classList.toggle('on', x === b));
+    Kit.$('c6h').classList.add('gone');
+    Kit.show('c6s'); sure.on();
+  }
+  function finish(pct) {
+    if (state === 'done') return; state = 'done';
+    const right = words.find(w => w.dataset.right), ok = words[picked] === right;
+    sure.grade(ok, pct, ok ? 'Right: the 18% misleads' : 'The one that misleads: 18%');
+    words.forEach(w => { w.classList.remove('on', 'kit-took', 'kit-tick'); w.style.opacity = ''; });
+    right.classList.add('hit');
+    Kit.$('c6b').classList.add('done'); hl.style.fontSize = '';
+    Kit.$('c6tag').textContent = 'WHAT IT MEANS';
+    Kit.show('c6k');
+    Kit.answer({choice: words[picked].textContent, correct: ok, sure: pct});
+    requestAnimationFrame(() => { draw(); if (typeof gsap !== 'undefined' && !Kit.calm) gsap.from('#c6svg .extra', {attr: {r: 0}, duration: .5, ease: 'back.out(3)', delay: .4}); });
+    Kit.done();
+  }
+  words.forEach(b => b.addEventListener('click', () => choose(b)));
+  Kit.play.c6 = async () => { words[4].click(); await new Promise(r => setTimeout(r, 400)); const b = Kit.$('c6s').querySelector('[data-v="60"]'); if (b) b.click(); else finish(null); };
+})();
+Kit.deck();
+</script>

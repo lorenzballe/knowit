@@ -1,0 +1,151 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Astute · Scale comparison</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<script src="us-geo.js"></script>
+<style>
+/* Format "Scale comparison": two things at their true relative size. The reader sizes one, then it takes its real size. */
+.say{font-size:max(2.15cqh,13px)}.src{font-size:max(1.42cqh,12px)}.label{font-size:max(1.6cqh,12px)}.tag{font-size:max(1.3cqh,12px)}
+#pbox{margin-inline:-7.5cqw}
+#pbox svg text{font-family:var(--body);font-weight:800;paint-order:stroke;stroke:#0f1530;stroke-width:4px;stroke-linejoin:round}
+#pbox svg text.big{font-family:var(--display);font-weight:900}
+.guess{display:flex;flex-direction:column;gap:max(1.2cqh,8px)}
+.gline{display:flex;align-items:baseline;justify-content:space-between;gap:3cqw;font:600 max(2.1cqh,13px)/1.2 var(--body)}
+.gline b{font:900 max(3.6cqh,22px)/1 var(--display);letter-spacing:-.01em;color:#f3d9b5;white-space:nowrap}
+.slide{position:relative;height:max(6.4cqh,44px);display:flex;align-items:center}
+.slide input{-webkit-appearance:none;appearance:none;width:100%;height:100%;background:transparent;cursor:grab;margin:0}
+.slide input::-webkit-slider-runnable-track{height:max(1.1cqh,7px);border-radius:9px;background:#ffffff33}
+.slide input::-moz-range-track{height:max(1.1cqh,7px);border-radius:9px;background:#ffffff33}
+.slide input::-webkit-slider-thumb{-webkit-appearance:none;width:max(5.2cqh,34px);height:max(5.2cqh,34px);border-radius:50%;background:#f3d9b5;border:3px solid #10100c;margin-top:calc((max(1.1cqh,7px) - max(5.2cqh,34px)) / 2);box-shadow:0 .4cqh 0 #00000055}
+.slide input::-moz-range-thumb{width:max(5.2cqh,34px);height:max(5.2cqh,34px);border-radius:50%;background:#f3d9b5;border:3px solid #10100c}
+.ends{display:flex;justify-content:space-between;font:700 max(1.6cqh,12px)/1 var(--body);opacity:.7;margin-top:-.4cqh}
+#pgo{align-self:stretch;min-height:44px}
+#p.ended .foot .src{visibility:visible}
+#p:not(.ended) .foot{display:none}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="p" style="--c:#0f1530;--k:#ffffff;--edge:#28336f" data-kind="Scale comparison">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-20 12 12)"/></svg><span class="t">Space</span><span class="tag">DRAG TO SIZE</span></div>
+        <h2 class="q">Pluto was a planet until 2006. How wide is it, next to the USA?</h2>
+        <div class="stagebox" id="pbox" aria-label="Pluto drawn over a map of the United States"></div>
+        <div class="guess" id="pguess">
+          <div class="gline"><span>Your Pluto is</span><b id="pval">1.0× the USA</b></div>
+          <div class="slide"><input type="range" id="pin" min="0.2" max="2" step="0.05" value="1" aria-label="Pluto's width compared with the USA"></div>
+          <button class="btn" id="pgo">Show the real size</button>
+        </div>
+        <p class="say gone" id="psay"></p>
+        <div class="foot"><span class="src">Source · NASA, “Pluto: Facts” (New Horizons, 2,377 km); Natural Earth map data</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const U = window.USGEO, PLUTO = 2377, USA = 4500, TRUE = PLUTO / USA;
+  const US_PATH = new Path2D(U.d);
+  const box = Kit.$('pbox'), input = Kit.$('pin'), val = Kit.$('pval');
+  let ratio = 1, guess = null, ended = false, V = null, touched = false;
+  // Pluto in a 200-unit square: the pale heart (Tombaugh Regio), the dark band along its equator (Cthulhu), a darker limb.
+  const P_BODY = new Path2D('M0 -100A100 100 0 1 1 0 100A100 100 0 1 1 0 -100Z');
+  const P_DARK = new Path2D('M-99 6C-84 -6 -58 -2 -36 10C-18 20 -8 36 -16 52C-42 50 -70 44 -94 32C-98 24 -100 14 -99 6Z');
+  const P_SPOTS = new Path2D('M60 52C66 46 76 48 76 56C76 62 66 64 60 60Z M80 36C86 32 94 34 93 42C92 47 84 48 80 44Z M40 64C46 60 54 62 52 70C50 74 42 74 40 70Z');
+  const P_HEART = new Path2D('M26 50C10 36 -6 24 -2 4C2 -14 22 -14 30 -2C38 -16 60 -12 62 6C64 26 44 38 26 50Z');
+  const P_CAP = new Path2D('M-100 -40C-70 -52 -40 -44 -12 -54C14 -62 40 -50 62 -58C80 -64 92 -56 100 -50L100 -110L-100 -110Z');
+  const P_LIMB = new Path2D('M60 -80A100 100 0 0 1 60 80A118 118 0 0 0 60 -80Z');
+  function pluto(c, x, y, d) {
+    c.save(); c.translate(x, y); c.scale(d / 200, d / 200);
+    c.fillStyle = '#e6c9a3'; c.fill(P_BODY);
+    c.save(); c.clip(P_BODY);
+    c.fillStyle = '#c99868'; c.fill(P_CAP);
+    c.fillStyle = '#7d3f27'; c.fill(P_DARK); c.fill(P_SPOTS);
+    c.fillStyle = '#fbf2e4'; c.fill(P_HEART);
+    c.fillStyle = 'rgba(16,16,12,.16)'; c.fill(P_LIMB);
+    c.restore();
+    c.lineWidth = 3 * 200 / d; c.strokeStyle = '#10100c'; c.stroke(P_BODY);
+    c.restore();
+  }
+
+  function draw() {
+    box.innerHTML = '';
+    const cv = document.createElement('canvas'); cv.className = 'full'; box.appendChild(cv);
+    const {x: c, W, H} = Kit.fitCanvas(cv);
+    const [bx0, by0, bx1, by1] = U.bounds, uw = bx1 - bx0, uh = by1 - by0;
+    // The map as wide as the card leaves after a margin, lower down when the measures need the room above it.
+    const s = Math.min((W - 14) / uw, (H - 76) / uh), kmPx = U.kmPerUnit / s;
+    const ox = W / 2 - (bx0 + uw / 2) * s, oy = H / 2 - (by0 + uh / 2) * s + (ended ? 14 : 0);
+    V = {W, H, s, kmPx, ox, oy, drawn: [W, H], left: ox + bx0 * s, right: ox + bx1 * s, top: oy + by0 * s, bottom: oy + by1 * s};
+    V.cx = ox + (bx0 + uw * .5) * s; V.cy = oy + (by0 + uh * .52) * s;
+    // The first guess on the slider: as wide as the USA, or as wide as fits whole in the room the card has.
+    if (!touched && !ended) { const fit = Math.floor((H - 12) * kmPx / USA * 20) / 20; input.value = Math.min(1, fit); setRatio(+input.value, true); }
+    paint(c);
+    const svg = Kit.mk('svg', {class: 'full', 'aria-hidden': 'true'}, box); Kit.fitSvg(svg); V.svg = svg;
+    if (ended) measures(false);
+  }
+  function paint(c) {
+    c = c || box.querySelector('canvas').getContext('2d');
+    const {W, H, s, ox, oy} = V;
+    c.clearRect(0, 0, W, H);
+    c.save(); c.translate(ox, oy); c.scale(s, s);
+    c.fillStyle = '#2B5CFF'; c.fill(US_PATH);
+    c.lineJoin = 'round'; c.lineWidth = 2 / s; c.strokeStyle = '#ffffff'; c.stroke(US_PATH);
+    c.restore();
+    // Pluto on top, at the size it is given: its true size is 2,377 km on the map's own scale.
+    pluto(c, V.cx, V.cy, ratio * USA / V.kmPx);
+    // The country's outline over Pluto too, so both always show.
+    c.save(); c.translate(ox, oy); c.scale(s, s); c.globalAlpha = .9; c.lineWidth = 2.2 / s; c.strokeStyle = '#ffffff'; c.setLineDash([6 / s, 5 / s]); c.stroke(US_PATH); c.restore();
+  }
+  // Two measures, drawn at the card's real size: the country's width above it, Pluto's across it.
+  function measures(anim) {
+    const {svg, left, right, top, cx, cy, kmPx} = V, d = PLUTO / kmPx, fs = Math.max(13, Math.min(16, V.W / 24));
+    const g = Kit.mk('g', {}, svg), y = Math.max(fs + 14, top - 6);
+    const line = (x1, y1, x2, y2, col) => { Kit.mk('line', {x1, y1, x2, y2, stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round'}, g); [x1, x2].forEach(x => Kit.mk('line', {x1: x, y1: y1 - 6, x2: x, y2: y1 + 6, stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round'}, g)); };
+    const wide = USA / kmPx, l = cx - wide / 2;
+    line(l, y, l + wide, y, '#ffffff');
+    const t1 = Kit.mk('text', {x: cx, y: y - 10, 'text-anchor': 'middle', fill: '#fff', 'font-size': fs}, g); t1.textContent = 'USA, coast to coast · about 4,500 km';
+    line(cx - d / 2, cy, cx + d / 2, cy, '#10100c');
+    const t2 = Kit.mk('text', {x: cx, y: cy + d / 2 + fs + 8, 'text-anchor': 'middle', fill: '#f3d9b5', 'font-size': fs * 1.05}, g); t2.textContent = 'Pluto · 2,377 km';
+    if (anim && !Kit.calm) gsap.from(g, {opacity: 0, duration: .5});
+  }
+
+  function setRatio(r, quiet) { ratio = r; val.textContent = r.toFixed(r < 1 ? 2 : 1).replace(/0$/, '') + '× the USA'; if (V && !quiet) paint(); }
+  input.addEventListener('input', () => { touched = true; setRatio(+input.value); });
+
+  Kit.$('pgo').addEventListener('click', () => {
+    if (ended) return;
+    guess = ratio; Kit.haptic('medium');
+    const close = Math.abs(guess - TRUE) <= .1;
+    const g = guess.toFixed(2).replace(/0$/, '');
+    Kit.hide('pguess');
+    const say = Kit.$('psay');
+    say.innerHTML = `<b>About half as wide as the USA.</b> Pluto is smaller than our Moon, too. You guessed ${g}×; it’s ${TRUE.toFixed(2)}×.`;
+    Kit.show('psay'); ended = true; Kit.$('p').classList.add('ended');
+    document.querySelector('#p .tag').textContent = 'TRUE SCALE';
+    Kit.answer({choice: g + '× the USA', correct: close});
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      draw(); box.querySelector('svg').innerHTML = '';
+      const o = {r: guess};
+      const done = () => { ratio = TRUE; paint(); measures(true); Kit.done(); };
+      if (Kit.calm) return done();
+      gsap.to(o, {r: TRUE, duration: 1.3, ease: 'power3.inOut', onUpdate: () => { ratio = o.r; paint(); }, onComplete: done});
+    }));
+  });
+
+  new ResizeObserver(() => { const r = box.getBoundingClientRect(); if (V && r.width > 1 && (Math.abs(r.width - V.drawn[0]) > 1 || Math.abs(r.height - V.drawn[1]) > 1)) draw(); }).observe(box);
+  Kit.onShow.p = () => draw();
+  Kit.play.p = async () => {
+    input.value = 1.4; input.dispatchEvent(new Event('input'));
+    await new Promise(r => setTimeout(r, 300));
+    Kit.$('pgo').click();
+    await new Promise(r => setTimeout(r, 2200));
+  };
+})();
+Kit.deck();
+</script>

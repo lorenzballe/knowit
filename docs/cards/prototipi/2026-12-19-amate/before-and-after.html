@@ -1,0 +1,131 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Before and after</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* New format · Before and after: one place, one big drawing that the reader drags from then to now,
+   with the one cause sitting between the two ends of the slider. */
+.nav{display:none}
+.card .label{font-size:max(1.6cqh,12px)}.card .tag{font-size:max(1.3cqh,12px)}
+.card .src{font-size:max(1.42cqh,12px)}.card .say{font-size:max(2.15cqh,13px)}
+.card .keep{font-size:max(2.05cqh,13.5px)}.card .keep b{font-size:max(1.35cqh,12px)}
+.card .q{font-size:max(3.15cqh,18.5px)}
+.card .in{gap:max(1.8cqh,10px)}
+.scene{border-radius:max(2.6cqh,16px);overflow:hidden;box-shadow:inset 0 0 0 max(.35cqh,2.5px) var(--k)}
+.slide{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:2.6cqw;row-gap:2px}
+.slide .yr[data-t="0"]{grid-row:2;grid-column:1}.slide .track{grid-row:2;grid-column:2}.slide .yr[data-t="1"]{grid-row:2;grid-column:3}
+.yr{font:900 max(2.3cqh,15px)/1 var(--display);border:0;background:none;color:var(--k);cursor:pointer;min-width:44px;min-height:44px;padding:0}
+.track{position:relative;height:52px;display:flex;align-items:center}
+.track input{position:relative;z-index:2;-webkit-appearance:none;appearance:none;width:100%;height:52px;background:transparent;margin:0;cursor:grab;touch-action:none}
+.track input::-webkit-slider-runnable-track{height:7px;border-radius:9px;background:var(--k)}
+.track input::-moz-range-track{height:7px;border-radius:9px;background:var(--k)}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-19.5px;border-radius:50%;background:#fff;border:3.5px solid var(--k);box-sizing:border-box;box-shadow:0 4px 10px #0003;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5' fill='none' stroke='%2310100c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:24px;background-repeat:no-repeat;background-position:center}
+.track input::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:#fff;border:3.5px solid var(--k);box-sizing:border-box}
+.cause{grid-row:1;grid-column:2;justify-self:center;position:relative;display:flex;align-items:center;gap:5px;font:800 12px/1 var(--body);letter-spacing:.1em;background:var(--c);color:var(--k);padding:6px 9px;border-radius:99px;box-shadow:inset 0 0 0 2.5px var(--k);white-space:nowrap;transition:opacity .2s}
+.cause svg{width:16px;height:16px;flex:none}
+.cause::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;margin-left:-4.5px;background:var(--c);border-right:2.5px solid var(--k);border-bottom:2.5px solid var(--k);transform:rotate(45deg)}
+.cause b{font-weight:600;letter-spacing:.02em}
+</style>
+<div class="app">
+  <div class="top"><h1>Before and after</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="aral" style="--c:#00D451;--k:#10100c;--edge:#007a2f" data-kind="Before and after">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18C6 10 12 4 20 4c0 8-6 14-14 14z M4 20L15 9"/></svg><span class="t">Nature</span><span class="tag">DRAG</span></div>
+        <h2 class="q" id="aralQ">Moynaq, Uzbekistan, was a fishing port on the Aral Sea.</h2>
+        <div class="stagebox scene"><svg class="full" id="aralSvg" aria-label="The harbour of Moynaq with a fishing boat, from 1960 to 2014"></svg></div>
+        <div class="slide">
+          <span class="cause" id="aralC"><svg viewBox="0 0 24 24"><circle cx="8" cy="10" r="4.2" fill="#fff" stroke="#10100c" stroke-width="2"/><circle cx="16" cy="10" r="4.2" fill="#fff" stroke="#10100c" stroke-width="2"/><circle cx="12" cy="15" r="4.2" fill="#fff" stroke="#10100c" stroke-width="2"/><path d="M12 19v4" stroke="#10100c" stroke-width="2.2" stroke-linecap="round"/></svg><b>the cause:</b>&nbsp;COTTON</span>
+          <button class="yr" data-t="0">1960</button>
+          <div class="track"><input type="range" id="aralR" min="0" max="1000" value="0" aria-label="Year, from 1960 to 2014"></div>
+          <button class="yr" data-t="1">2014</button>
+        </div>
+        <p class="say" id="aralS">Drag the year forward and watch the harbour.</p>
+        <div class="keep gone" id="aralK"><b>WHAT TO KEEP</b>Nothing happened to the sea. Something happened to its rivers.</div>
+        <div class="foot gone" id="aralFoot"><span class="src">Source · NASA Earth Observatory, "World of Change: Shrinking Aral Sea"</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, mk = Kit.mk, INK = '#10100c';
+  const SKY = '#F3F0E2', SEA = '#1F6FE0', SEA2 = '#4C93F0', SAND = '#EECB7A', DUNE = '#DDB262';
+  let t = 0, done = false;
+  const lerp = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const mix = (c1, c2, k) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = p(c1), B = p(c2); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], k)).toString(16).padStart(2, '0')).join(''); };
+  function text(g, x, y, s, size, fill, o = {}) {
+    const e = mk('text', {x, y, fill, 'font-size': size, 'font-family': o.family || 'Figtree', 'font-weight': o.weight || 800, 'text-anchor': o.anchor || 'start', 'letter-spacing': o.ls || 0}, g);
+    e.textContent = s; return e;
+  }
+  // A small fishing trawler, side view, drawn around its waterline at (0,0), length L.
+  function boat(g, L, hull) {
+    const d = L * .16, sw = Math.max(2.5, L * .016);
+    mk('line', {x1: -L * .05, y1: -d * .9, x2: -L * .05, y2: -L * .52, stroke: INK, 'stroke-width': sw * 1.2, 'stroke-linecap': 'round'}, g);
+    mk('line', {x1: -L * .05, y1: -L * .5, x2: L * .4, y2: -d * .9, stroke: INK, 'stroke-width': sw * .7}, g);
+    mk('line', {x1: -L * .05, y1: -L * .5, x2: -L * .44, y2: -d * .9, stroke: INK, 'stroke-width': sw * .7}, g);
+    mk('rect', {x: -L * .3, y: -d * 2.2, width: L * .3, height: d * 1.35, rx: d * .15, fill: '#fff', stroke: INK, 'stroke-width': sw}, g);
+    for (let i = 0; i < 2; i++) mk('rect', {x: -L * .26 + i * L * .12, y: -d * 1.95, width: L * .08, height: d * .5, rx: d * .08, fill: INK}, g);
+    mk('path', {d: `M${-L * .5} ${-d * .9} L${L * .5} ${-d * 1.15} L${L * .38} ${d} L${-L * .4} ${d} Z`, fill: hull, stroke: INK, 'stroke-width': sw, 'stroke-linejoin': 'round'}, g);
+    mk('line', {x1: -L * .47, y1: -d * .5, x2: L * .48, y2: -d * .7, stroke: '#ffffff99', 'stroke-width': sw * .9}, g);
+  }
+  function draw() {
+    const svg = $('aralSvg'); svg.innerHTML = '';
+    const {W, H} = Kit.fitSvg(svg);
+    const e = t * t * (3 - 2 * t);
+    const hz = H * .36, shore = lerp(H * .9, hz + 3, e);
+    mk('rect', {x: 0, y: 0, width: W, height: H, fill: SKY}, svg);
+    // Ground first, then the sea over it down to the shoreline of that year.
+    mk('rect', {x: 0, y: hz, width: W, height: H - hz, fill: SAND}, svg);
+    if (e > .35) { const g = mk('g', {opacity: clamp((e - .35) / .4, 0, 1)}, svg);
+      for (const [fx, fy, s] of [[.1, .55, 1], [.82, .5, .8], [.2, .9, 1.3], [.9, .86, 1.1]]) mk('ellipse', {cx: W * fx, cy: H * fy, rx: W * .12 * s, ry: H * .022 * s, fill: DUNE}, g);
+      for (const [fx, fy] of [[.16, .62], [.86, .7], [.08, .8]]) { const x = W * fx, y = H * fy, s = Math.min(W, H) * .03; mk('path', {d: `M${x - s} ${y} l${s * .5} ${-s * 1.3} M${x} ${y} v${-s * 1.6} M${x + s} ${y} l${-s * .5} ${-s * 1.3}`, stroke: '#7a8a3a', 'stroke-width': 2.4, 'stroke-linecap': 'round'}, g); }
+    }
+    mk('rect', {x: 0, y: hz, width: W, height: shore - hz, fill: SEA}, svg);
+    // A few calm wave marks on the water, while there is water.
+    if (shore - hz > H * .1) for (let i = 0; i < 5; i++) { const y = lerp(hz + 8, shore - 8, (i + .5) / 5), x = W * ((i * .37) % 1) * .8 + W * .05, s = W * .07; mk('path', {d: `M${x} ${y} q${s / 2} ${-s * .25} ${s} 0`, fill: 'none', stroke: SEA2, 'stroke-width': 2.5, 'stroke-linecap': 'round'}, svg); }
+    // The pier: its posts stood in water, then in sand.
+    { const py = H * .76, pw = W * .3, ph = Math.max(6, H * .028), sw = 2.5;
+      for (let i = 0; i < 4; i++) { const x = pw * (i + .5) / 4; mk('rect', {x: x - ph * .45, y: py, width: ph * .9, height: H * .2, fill: '#6b4a2e', stroke: INK, 'stroke-width': sw}, svg); }
+      if (shore > py + ph * 1.6) mk('rect', {x: 0, y: py + ph * 1.6, width: pw + ph, height: shore - py - ph * 1.6, fill: SEA, opacity: .55}, svg);
+      mk('rect', {x: -sw, y: py, width: pw + sw, height: ph, fill: '#8a6240', stroke: INK, 'stroke-width': sw}, svg); }
+    // The boat stays where it was moored; the water leaves it.
+    const L = Math.min(W * .56, H * .9), bx = W * .56, wl = H * .72, d = L * .16;
+    const dry = clamp((wl + d - shore) / (d * 3), 0, 1);
+    const g = mk('g', {transform: `translate(${bx} ${wl + dry * d * .55}) rotate(${-6 * dry})`}, svg);
+    boat(g, L, mix('#24467a', '#a4522a', e));
+    // While it floats, the water covers its keel.
+    if (shore > wl) mk('rect', {x: bx - L * .6, y: wl + 1, width: L * 1.2, height: Math.min(shore, H) - wl, fill: SEA}, svg);
+    if (dry > .6) mk('ellipse', {cx: bx, cy: wl + d * 1.55, rx: L * .45, ry: d * .25, fill: '#00000022'}, svg);
+    // The year, big.
+    const ys = Math.min(H * .2, W * .2);
+    text(svg, W * .06, ys * 1.05, String(Math.round(1960 + 54 * t)), ys, INK, {family: 'Fraunces', weight: 900});
+    if (e > .85) { const lab = Math.max(12, Math.min(14, W * .038)); text(svg, W * .94, hz - lab * .7, 'THE SEA: 100+ KM →', lab, INK, {anchor: 'end', ls: lab * .08}); mk('rect', {x: 0, y: hz - 1, width: W, height: 3, fill: SEA}, svg); }
+    mk('line', {x1: 0, x2: W, y1: hz, y2: hz, stroke: INK, 'stroke-width': 2.5}, svg);
+  }
+  function set(v) {
+    t = clamp(v, 0, 1); $('aralR').value = Math.round(t * 1000);
+    draw();
+    if (t >= .5 && !done) $('aralS').innerHTML = '<b>Why:</b> from the 1960s, the Soviet Union diverted the sea\'s two rivers to water cotton.';
+    if (t >= .99 && !done) finish();
+  }
+  function finish() {
+    done = true;
+    Kit.answer({choice: 'dragged to 2014', correct: true});
+    $('aralQ').textContent = 'Now the water is over 100 km away.';
+    $('aralS').innerHTML = '<b>Why:</b> from the 1960s, the Soviet Union diverted the sea\'s two rivers to water cotton.';
+    Kit.show('aralK'); Kit.show('aralFoot');
+    requestAnimationFrame(draw);
+  }
+  $('aralR').addEventListener('input', e => set(e.target.value / 1000));
+  document.querySelectorAll('.yr').forEach(b => b.onclick = () => { const o = {v: t}; gsap.to(o, {v: +b.dataset.t, duration: 1.4, ease: 'power1.inOut', onUpdate: () => set(o.v)}); });
+  Kit.onShow.aral = draw;
+  Kit.play.aral = async () => { const o = {v: 0}; await new Promise(r => gsap.to(o, {v: 1, duration: 1, onUpdate: () => set(o.v), onComplete: r})); set(1); };
+})();
+Kit.deck();
+</script>

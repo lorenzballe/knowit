@@ -1,0 +1,161 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Astute · The map</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<script src="nemo-geo.js"></script>
+<style>
+/* Format "The map": the globe fills the card; the reader taps where they think it is, then the true place and why. */
+.say{font-size:max(2.15cqh,13px)}.src{font-size:max(1.42cqh,12px)}.label{font-size:max(1.6cqh,12px)}.tag{font-size:max(1.3cqh,12px)}
+.keep{font-size:max(2.05cqh,13px)}.keep b{font-size:max(1.35cqh,12px)}
+.keep{background:color-mix(in srgb,#000 16%,transparent)}
+#mbox{margin-inline:-7.5cqw;touch-action:manipulation;cursor:crosshair}
+#mbox.done{cursor:default}
+#mbox svg text{font-family:var(--body);font-weight:800;pointer-events:none;paint-order:stroke;stroke:#1a3cc4;stroke-width:4px;stroke-linejoin:round}
+#mbox svg text.onland{stroke:#f2f1ec}
+.keep.gone~.foot{display:none}
+#msay{min-height:2.84em}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <button class="nav" id="prev" aria-label="Previous card">←</button>
+    <button class="nav" id="next" aria-label="Next card">→</button>
+
+    <article class="card" id="m" style="--c:#2B5CFF;--k:#ffffff;--edge:#152f8f" data-kind="The map">
+      <div class="in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="t">Space</span><span class="tag">TAP THE MAP</span></div>
+        <h2 class="q">Tap the spot in the ocean that is farthest from any land.</h2>
+        <div class="stagebox" id="mbox" aria-label="Map of the South Pacific. Tap the water."></div>
+        <p class="say" id="msay">This side of the globe is almost all water. Take a guess.</p>
+        <div class="keep gone" id="mk"><b>WHAT TO KEEP</b>The nearest people out there are often astronauts: the Space Station passes about 400 km overhead.</div>
+        <div class="foot"><span class="src">Source · NOAA Ocean Service, “What is Point Nemo?”; Natural Earth map data</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script>
+(() => {
+  const G = window.NEMO, KM = 6371.0088, RADIUS = 2688;
+  const OCEAN = '#1a3cc4', LAND = '#f2f1ec', INK = '#10100c', GOLD = '#FFD21F';
+  const box = Kit.$('mbox'), say = Kit.$('msay');
+  let tap = null, revealed = false, V = null;
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+
+  // Before the answer, the whole water hemisphere, as large as the card allows (its sides run off the edge).
+  // After it, closer: the ring and its three specks of land fill the room the words leave.
+  // Before the answer, the whole water hemisphere, as large as the card allows (its sides run off the edge).
+  // After it, closer: the ring and its three specks of land fill the room the words leave (and the guess stays in sight).
+  const view = (W, H, close) => {
+    const k0 = Math.min(W * .56, H * .5 - 2) / 1000; if (!close) return k0;
+    const far = tap ? Math.max(470, Math.abs(tap[0]) * H / W + 40, Math.abs(tap[1]) + 40, Math.abs(tap[0]) + 40) : 470;
+    return Math.max(k0, Math.min((H / 2 - 4) / far, W / 2 / Math.max(470, Math.abs(tap ? tap[0] : 0) + 40)));
+  };
+  const LAND_PATH = new Path2D(G.land), hit = document.createElement('canvas').getContext('2d');
+  function draw(anim) {
+    box.innerHTML = '';
+    // The globe and its land are painted on a canvas (they run past the card's edges); marks and words sit on an SVG above.
+    const cv = document.createElement('canvas'); cv.className = 'full'; box.appendChild(cv);
+    const {x: c, W, H} = Kit.fitCanvas(cv);
+    const k = view(W, H, revealed), R = 1000 * k, cx = W / 2, cy = H / 2;
+    c.save(); c.translate(cx, cy); c.scale(k, k);
+    c.beginPath(); c.arc(0, 0, 1000, 0, Math.PI * 2); c.fillStyle = OCEAN; c.fill(); c.save(); c.clip();
+    c.fillStyle = LAND; c.fill(LAND_PATH); c.lineWidth = 1.7 / k; c.lineJoin = 'round'; c.strokeStyle = INK; c.stroke(LAND_PATH); c.restore();
+    c.beginPath(); c.arc(0, 0, 1000, 0, Math.PI * 2); c.lineWidth = 3 / k; c.stroke(); c.restore();
+    const svg = Kit.mk('svg', {class: 'full', role: 'img'}, box);
+    Kit.fitSvg(svg);
+    V = {W, H, R, k, cx, cy, drawn: [W, H]};
+    const world = Kit.mk('g', {transform: `translate(${cx} ${cy}) scale(${k})`}, svg); V.world = world;
+    V.fx = Kit.mk('g', {}, world);
+    V.labels = Kit.mk('g', {}, svg);
+    // Three names to find your way; they make room once the answer comes.
+    const P = (x, y) => [cx + x * k, cy + y * k];
+    const fs = Math.max(12.5, Math.min(15, W / 26));
+    V.fs = fs;
+    const name = (txt, x, y, anchor, fill) => { const [px, py] = P(x, y); const t = Kit.mk('text', {x: px, y: py, 'text-anchor': anchor, fill, 'font-size': fs}, V.labels); t.textContent = txt; return t; };
+    V.names = [name('New Zealand', -640, 80, 'start', '#fff'), name('South America', 585, -130, 'end', '#fff'), name('Antarctica', 40, 690, 'middle', INK)]; V.names[2].classList.add('onland');
+    if (tap) placeTap(false);
+    if (revealed) reveal(!!anim);
+    box.classList.toggle('done', revealed);
+  }
+
+  const toUnit = (px, py) => [(px - V.cx) / V.k, (py - V.cy) / V.k];
+  const onLand = (x, y) => hit.isPointInPath(LAND_PATH, x, y);
+
+  function placeTap(anim) {
+    const [x, y] = tap, r = 24;
+    const g = Kit.mk('g', {id: 'mpin', transform: `translate(${x} ${y})`}, V.fx);
+    Kit.mk('circle', {r: r * 1.0, fill: '#fff', stroke: INK, 'stroke-width': 2.6, 'vector-effect': 'non-scaling-stroke'}, g);
+    Kit.mk('circle', {r: r * .38, fill: INK}, g);
+    const [px, py] = [V.cx + x * V.k, V.cy + y * V.k];
+    const t = Kit.mk('text', {id: 'myou', x: Math.min(V.W - 20, Math.max(20, px)), y: Math.max(V.fs + 2, py - 24 * V.k - 8), 'text-anchor': 'middle', fill: '#fff', 'font-size': V.fs}, V.labels); t.textContent = 'You';
+    if (anim && !Kit.calm) gsap.from(g, {scale: 0, svgOrigin: `${x} ${y}`, duration: .45, ease: 'back.out(2)'});
+  }
+
+  function reveal(anim) {
+    const fx = V.fx, kR = RADIUS / KM * 1000; // radius of the circle in units (orthographic, centred: sin of the arc)
+    V.names.forEach(n => n.remove());
+    // The ring of 2,688 km: it touches land in three places and nowhere else.
+    const fill = Kit.mk('path', {d: G.circle, fill: '#ffffff', 'fill-opacity': .13}, fx);
+    const ring = Kit.mk('path', {d: G.circle, fill: 'none', stroke: GOLD, 'stroke-width': 3.4, 'vector-effect': 'non-scaling-stroke'}, fx);
+    const isl = Object.values(G.pts).map(([x, y]) => { const g = Kit.mk('g', {}, fx); Kit.mk('circle', {cx: x, cy: y, r: 22, fill: GOLD, stroke: INK, 'stroke-width': 2.4, 'vector-effect': 'non-scaling-stroke'}, g); return g; });
+    // The radius, drawn to whichever speck of land lies farthest from the reader's guess, so the two never meet.
+    const [dx, dy] = Object.values(G.pts).sort((a, b) => Math.hypot(b[0] / 2 - tap[0], b[1] / 2 - tap[1]) - Math.hypot(a[0] / 2 - tap[0], a[1] / 2 - tap[1]))[0];
+    const ray = Kit.mk('line', {x1: 0, y1: 0, x2: dx * .95, y2: dy * .95, stroke: GOLD, 'stroke-width': 2.6, 'stroke-dasharray': '7 6', 'vector-effect': 'non-scaling-stroke'}, fx);
+    const nemo = Kit.mk('g', {}, fx);
+    Kit.mk('circle', {r: 34, fill: GOLD, stroke: INK, 'stroke-width': 3, 'vector-effect': 'non-scaling-stroke'}, nemo);
+    Kit.mk('circle', {r: 11, fill: INK}, nemo);
+    // Words at the card's real size, beside the drawing's marks.
+    const {cx, cy, k, fs} = V;
+    const tN = Kit.mk('text', {x: cx + 46 * k, y: cy + 8 * k + fs * .35, fill: '#fff', 'font-size': fs * 1.08}, V.labels); tN.textContent = 'Point Nemo';
+    const tK = Kit.mk('text', {x: cx + dx / 2 * k + (dx > 100 ? 4 : -10), y: cy + dy / 2 * k + (dx > 100 ? fs + 4 : fs * .35), 'text-anchor': dx > 100 ? 'start' : 'end', fill: GOLD, 'font-size': fs}, V.labels); tK.textContent = '2,688 km';
+    const pin = document.getElementById('mpin'); if (pin) fx.appendChild(pin);
+    // A guess drawn close to Point Nemo would sit on its name: the name moves to the other side.
+    const you = document.getElementById('myou');
+    if (you && tap && Math.hypot(tap[0], tap[1]) < 260) you.setAttribute('y', cy + tap[1] * k + 24 * k + fs + 6);
+    if (!anim || Kit.calm) return;
+    const L = ring.getTotalLength();
+    gsap.timeline()
+      .from(nemo, {scale: 0, svgOrigin: '0 0', duration: .5, ease: 'back.out(2)'})
+      .from(tN, {opacity: 0, duration: .3}, '<.2')
+      .fromTo(ring, {strokeDasharray: L, strokeDashoffset: L}, {strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut'}, '+=.1')
+      .from(fill, {opacity: 0, duration: .6}, '<.4')
+      .from(isl.map(g => g), {scale: 0, transformOrigin: '50% 50%', duration: .35, stagger: .15, ease: 'back.out(2.5)'}, '-=.3')
+      .from(ray, {opacity: 0, duration: .3})
+      .from(tK, {opacity: 0, duration: .3}, '<');
+  }
+
+  box.addEventListener('click', e => {
+    if (revealed || !V) return;
+    const r = box.getBoundingClientRect(), [x, y] = toUnit(e.clientX - r.left, e.clientY - r.top);
+    const rho = Math.hypot(x, y) / 1000;
+    if (rho >= .98) { say.innerHTML = 'Tap on the globe, on the water.'; return; }
+    if (onLand(x, y)) { say.innerHTML = '<b>That’s land.</b> Try the water.'; Kit.haptic('light'); return; }
+    tap = [x, y]; revealed = true; Kit.haptic('medium');
+    placeTap(true);
+    // On this map, centred on Point Nemo, the distance from the centre is the true distance on the globe.
+    const off = KM * Math.asin(Math.min(1, rho));
+    const near = off < 300;
+    setTimeout(() => {
+      box.classList.add('done'); document.querySelector('#m .tag').textContent = 'POINT NEMO';
+      say.innerHTML = near ? `<b>Spot on: Point Nemo,</b> 2,688 km from the nearest land. You were ${fmt(off)} km off.`
+        : `<b>Point Nemo:</b> 2,688 km from the nearest land, three specks of it. You were ${fmt(off)} km off.`;
+      Kit.show('mk');
+      requestAnimationFrame(() => requestAnimationFrame(() => draw(true)));
+      Kit.answer({choice: `${fmt(off)} km from Point Nemo`, correct: near});
+      Kit.done();
+    }, Kit.calm ? 0 : 500);
+  });
+
+  // The map watches its own room: drawn again whenever the words around it change its size.
+  new ResizeObserver(() => { const r = box.getBoundingClientRect(); if (V && r.width > 1 && (Math.abs(r.width - V.drawn[0]) > 1 || Math.abs(r.height - V.drawn[1]) > 1)) draw(); }).observe(box);
+  Kit.onShow.m = () => draw();
+  Kit.play.m = async () => {
+    const r = box.getBoundingClientRect();
+    box.dispatchEvent(new MouseEvent('click', {bubbles: true, clientX: r.left + V.cx - 260 * V.k, clientY: r.top + V.cy - 180 * V.k}));
+    await new Promise(res => setTimeout(res, 3200));
+  };
+})();
+Kit.deck();
+</script>

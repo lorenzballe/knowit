@@ -1,0 +1,160 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Turn the cipher wheel</title>
+<link rel="stylesheet" href="../../kit/fonts.css">
+<link rel="stylesheet" href="../../kit/astute-card.css">
+<link rel="stylesheet" href="g.css">
+<script src="../../kit/vendor/gsap.min.js"></script>
+<style>
+/* Turn the cipher wheel: a line in Caesar's cipher and a big two-ring wheel. Turning the inner ring
+   re-reads the line, letter by letter, until it is Latin. The card counts the keys you tried. */
+#c4 .q{font-size:max(3.4cqh,18px)}
+.msg{display:flex;flex-direction:column;gap:.6cqh}
+.line{display:flex;justify-content:space-between}
+.line span{flex:1;text-align:center;font:900 var(--fs,30px)/1 var(--display);letter-spacing:0}
+.line span.sp{flex:.55}
+.line.ct span{color:var(--k)}
+.line.pt span{font-weight:800;opacity:.45}
+.line.pt.ok span{opacity:1}
+.mean{font:italic 700 max(2.1cqh,13.5px)/1.2 var(--display);margin:0}
+#c4 .stagebox{cursor:grab}
+#c4 .stagebox:active{cursor:grabbing}
+#c4 svg.full{overflow:visible}
+.done .do{display:none}
+#c4 .keep sup{font-size:12px;line-height:0}
+</style>
+<div class="app">
+  <div class="top"><h1>Today</h1><div class="dots" id="dots"></div><div class="kind" id="kind"></div></div>
+  <div class="stage">
+    <article class="card" id="c4" style="--c:#FFB000;--k:#10100c;--edge:#a06c00" data-kind="Turn the dial">
+      <div class="in" id="c4in">
+        <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14 M5 21h14 M7 3c0 6 10 12 10 18 M17 3c0 6-10 12-10 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">History</span><span class="tag" id="c4tag">TURN</span></div>
+        <h2 class="q" id="c4q">Julius Caesar wrote his secrets like this. Turn the wheel to read one.</h2>
+        <div class="msg" id="c4m" aria-live="polite">
+          <div class="line ct" id="c4ct"></div>
+          <div class="line pt" id="c4pt"></div>
+          <p class="mean gone" id="c4mean">“I came, I saw, I conquered.”</p>
+        </div>
+        <div class="stagebox gest" id="c4b"><svg class="full" id="c4svg" role="img" aria-label="A cipher wheel: an outer ring of letters and an inner ring you can turn"></svg></div>
+        <div class="do" id="c4do"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66 M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx" id="c4tx">Turn the inner ring with your finger</span><button class="me" id="c4me">Show me</button></div>
+        <p class="say gone" id="c4s"></p>
+        <div class="keep gone" id="c4k"><b>WHAT TO KEEP</b>His cipher has 25 keys. Today's has 2<sup>128</sup>: at a billion tries a second, a trillion times the age of the universe.</div>
+        <div class="foot"><span class="src">Source · Suetonius, <i>Life of Julius Caesar</i> 56 · enciphered for this card</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script src="../../kit/astute-card.js"></script>
+<script src="g.js"></script>
+<script>
+(() => {
+  const AB = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', KEY = 3, PLAIN = 'VENI VIDI VICI';
+  const CIPHER = [...PLAIN].map(c => c === ' ' ? ' ' : AB[(AB.indexOf(c) + KEY) % 26]).join('');
+  const svg = Kit.$('c4svg'), box = Kit.$('c4b'), STEP = 360 / 26;
+  let rot = 0, state = 'turn', tried = new Set([0]), ghost = null, D = null, dwell = 0;
+  const shift = () => ((Math.round(rot / STEP) % 26) + 26) % 26;
+
+  // The two lines, letter over letter.
+  const cells = el => [...CIPHER].map(c => { const s = document.createElement('span'); if (c === ' ') s.className = 'sp'; el.appendChild(s); return s; });
+  const ct = cells(Kit.$('c4ct')), pt = cells(Kit.$('c4pt'));
+  [...CIPHER].forEach((c, i) => ct[i].textContent = c === ' ' ? '' : c);
+  function decode() {
+    const s = shift();
+    [...CIPHER].forEach((c, i) => { pt[i].textContent = c === ' ' ? '' : AB[(AB.indexOf(c) - s + 26) % 26]; });
+    if (D) D.hub.textContent = s;
+  }
+  // The lines as large as the column holds.
+  function fitLines() {
+    const m = Kit.$('c4m'), w = m.clientWidth, n = CIPHER.replace(/ /g, '').length + 2 * .55;
+    m.style.setProperty('--fs', Math.min(w / n * 1.25, Kit.$('c4').clientHeight * (state === 'done' ? .052 : .062)) + 'px');
+  }
+
+  function draw() {
+    const {W, H} = Kit.fitSvg(svg); svg.innerHTML = '';
+    const R = Math.min(W, H) / 2 * .97, cx = W / 2, cy = H / 2, mk = (t, a, p = svg) => Kit.mk(t, a, p);
+    const fo = Math.max(12, R * .135), fi = Math.max(12, Math.min(R * .115, 2 * Math.PI * R * .61 / 26 * .6)), ri = Math.max(R * .61, 71), rd = Math.min(R * .78, ri + Math.max(R * .1, 9));
+    // Outer ring: the letters as written, fixed.
+    mk('circle', {cx, cy, r: R, fill: '#10100c'});
+    const at = (a, r) => [cx + Math.sin(a * Math.PI / 180) * r, cy - Math.cos(a * Math.PI / 180) * r];
+    for (let i = 0; i < 26; i++) { const a = i * STEP, [x, y] = at(a, (R + rd) / 2), t = mk('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#FFB000', 'font-family': 'Fraunces, serif', 'font-weight': 900, 'font-size': fo}); t.textContent = AB[i];
+      mk('line', {x1: cx, y1: cy - R * .985, x2: cx, y2: cy - R * .955, stroke: '#FFB000', 'stroke-opacity': .5, 'stroke-width': 1.5, transform: `rotate(${a + STEP / 2},${cx},${cy})`}); }
+    // Inner disc: the letters as meant, turning.
+    const disc = mk('g', {});
+    mk('circle', {cx, cy, r: rd, fill: '#FFF3D6'}, disc);
+    const letters = [];
+    for (let i = 0; i < 26; i++) { const a = i * STEP, t = mk('text', {'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#10100c', 'font-family': 'Fraunces, serif', 'font-weight': 800, 'font-size': fi}); t.textContent = AB[i]; letters.push(t);
+      mk('line', {x1: cx, y1: cy - rd + 1, x2: cx, y2: cy - ri + (rd - ri) * .9, stroke: '#10100c', 'stroke-opacity': .12, 'stroke-width': 1, transform: `rotate(${a + STEP / 2},${cx},${cy})`}, disc); }
+    // Grips, so it looks like something to turn.
+    for (let i = 0; i < 6; i++) mk('circle', {cx, cy: cy - R * .405, r: R * .033, fill: '#10100c', 'fill-opacity': .18, transform: `rotate(${i * 60 + 30},${cx},${cy})`}, disc);
+    // The hub says the key: how far the inner ring has turned.
+    mk('circle', {cx, cy, r: R * .29, fill: '#10100c'});
+    const hub = mk('text', {x: cx, y: cy - R * .06, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: '#FFB000', 'font-family': 'Fraunces, serif', 'font-weight': 900, 'font-size': R * .2});
+    const kl = mk('text', {x: cx, y: cy + R * .215, 'text-anchor': 'middle', fill: '#FFB000', 'fill-opacity': .75, 'font-family': 'Figtree, sans-serif', 'font-weight': 800, 'font-size': Math.max(12, R * .075), 'letter-spacing': '.12em'}); kl.textContent = 'KEY';
+    // The window at the top: one letter as written over the letter it means.
+    // The window rides with the inner A: the letter above it is the key (Suetonius: D for A).
+    const win = mk('g', {}); mk('rect', {x: cx - R * .1, y: cy - R * .995, width: R * .2, height: R * .5, rx: R * .08, fill: 'none', stroke: '#fff', 'stroke-width': 3}, win);
+    D = {disc, win, hub, cx, cy, R, ri, letters, at}; spin(); decode();
+  }
+  // The ring turns; its letters ride round it standing upright, so they read at every angle.
+  const spin = () => { if (!D) return; D.disc.setAttribute('transform', `rotate(${rot},${D.cx},${D.cy})`); D.win.setAttribute('transform', `rotate(${rot},${D.cx},${D.cy})`);
+    D.letters.forEach((t, i) => { const [x, y] = D.at(i * STEP + rot, D.ri); t.setAttribute('x', x); t.setAttribute('y', y); }); };
+
+  // The finger: a circular drag round the centre turns the inner ring; let go and it clicks to a letter.
+  let grab = null;
+  const angle = e => { const r = svg.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - D.cy, e.clientX - r.left - D.cx) * 180 / Math.PI; };
+  function turnTo(a) {
+    let d = a - grab.last; if (d > 180) d -= 360; if (d < -180) d += 360; grab.last = a;
+    rot += d; spin(); const before = shift(); decode(); tried.add(shift());
+    if (shift() === KEY) { if (!dwell) dwell = performance.now(); else if (performance.now() - dwell > 600) settle(); } else dwell = 0;
+  }
+  function settle() {
+    grab = null; dwell = 0;
+    const to = Math.round(rot / STEP) * STEP;
+    const fin = () => { rot = to; spin(); decode(); if (shift() === KEY) solved(false); else if (tried.size >= 9) { Kit.$('c4tx').textContent = 'Stop when the bottom line is Latin'; Kit.$('c4me').classList.add('nudge'); } };
+    if (typeof gsap === 'undefined' || Kit.calm) return fin();
+    const o = {r: rot}; gsap.to(o, {r: to, duration: .25, ease: 'back.out(3)', onUpdate: () => { rot = o.r; spin(); }, onComplete: fin});
+  }
+  box.addEventListener('pointerdown', e => { if (state !== 'turn' || !D) return; if (ghost) { ghost.kill(); ghost = null; } box.setPointerCapture?.(e.pointerId); grab = {last: angle(e)}; });
+  box.addEventListener('pointermove', e => { if (grab && state === 'turn') turnTo(angle(e)); });
+  const up = () => { if (grab && state === 'turn') settle(); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  G.hold(box);
+
+  function solved(shown) {
+    if (state !== 'turn') return; state = 'done';
+    if (ghost) { ghost.kill(); ghost = null; }
+    const n = tried.size;
+    Kit.$('c4in').classList.add('done'); Kit.$('c4tag').textContent = 'BROKEN';
+    Kit.$('c4pt').classList.add('ok'); Kit.show('c4mean'); Kit.hide('c4ct');
+    Kit.$('c4q').textContent = shown ? 'A became D: every letter moved three along.' : `A became D. You broke it in ${n} tries.`;
+    Kit.$('c4s').innerHTML = '<b>His cipher has only 25 keys.</b> Today\'s has 2<sup>128</sup>: at a billion tries a second, a trillion times the age of the universe.';
+    Kit.show('c4k');
+    Kit.answer({choice: shown ? 'shown' : `${n} keys tried`, correct: null}); Kit.done();
+    requestAnimationFrame(() => { fitLines(); draw();
+      if (typeof gsap !== 'undefined' && !Kit.calm) gsap.from('#c4pt span', {y: -8, duration: .35, stagger: .03, ease: 'back.out(2)'}); });
+  }
+  Kit.$('c4me').addEventListener('click', () => {
+    if (state !== 'turn') return; if (ghost) { ghost.kill(); ghost = null; }
+    let to = Math.round(rot / STEP) * STEP; const s = shift(); let d = KEY - s; if (d > 13) d -= 26; if (d < -13) d += 26; to += d * STEP;
+    const o = {r: rot}; if (typeof gsap === 'undefined' || Kit.calm) { rot = to; spin(); decode(); return solved(true); }
+    gsap.to(o, {r: to, duration: 1.1, ease: 'power2.inOut', onUpdate: () => { rot = o.r; spin(); decode(); }, onComplete: () => solved(true)});
+  });
+
+  function size() { fitLines(); draw(); }
+  Kit.onShow.c4 = size; new ResizeObserver(size).observe(box);
+  document.fonts && document.fonts.ready.then(size);
+  decode();
+
+  // The ghost: a finger on the inner ring, turning it back two letters, then letting go.
+  Kit.onEnter.c4 = () => {
+    const pts = () => { const r = D.R * .56, out = []; for (let a = -60; a >= -92; a -= 4) out.push([D.cx + Math.cos(a * Math.PI / 180) * r, D.cy + Math.sin(a * Math.PI / 180) * r]); return out.reverse().map(([x, y]) => [x, y]); };
+    let started = false;
+    ghost = G.ghost(box, () => { const r = D.R * .56, out = []; for (let a = -40; a >= -72; a -= 4) out.push([D.cx + Math.cos(a * Math.PI / 180) * r + 12, D.cy + Math.sin(a * Math.PI / 180) * r + 14]); return out; },
+      (x, y, d) => { if (state !== 'turn') return; const a = Math.atan2(y - 14 - D.cy, x - 12 - D.cx) * 180 / Math.PI;
+        if (d === true) { if (!started) { started = true; grab = {last: a}; } else turnTo(a); } else if (d === 'end' && grab) { settle(); tried = new Set([shift()]); } },
+      {dur: 1.1, delay: .9});
+    ghost.run();
+  };
+  Kit.play.c4 = async () => { rot = KEY * STEP; spin(); decode(); tried = new Set([0, 1, 2, 3]); solved(false); };
+})();
+Kit.deck();
+</script>
