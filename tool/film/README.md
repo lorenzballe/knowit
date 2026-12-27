@@ -1,23 +1,23 @@
 # The launch film
 
-67 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+69 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
 | `onboarding_film.dart` | the real welcome, frame by frame: `FILM_OUT=dir flutter test tool/film/onboarding_film.dart` |
-| `new_cards/make.py` | the bank the film is shot from: the app's cards, six drawn for the film (`new_cards/*.js`) and a slower gesture for six |
+| `new_cards/make.py` | the bank the film is shot from: the app's cards, six drawn for the film (`new_cards/*.js`) and a slower gesture for seven |
 | `cards.cjs` | one card playing itself, frame by frame: `BANK=<that bank> SHORT=1 SC=3.5 PRE=h_ node cards.cjs <card id>` |
 | `reels.py` | the real films of the opening, fetched and cut to the shape of a phone (`r/`) |
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects>` |
 | `wall.py` | the 70 cards of the wall, only those the owner kept, in the order of the colour wheel (`a/x/`, `wall.json`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 67` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 69` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
 | `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
 
 Work in a folder outside the project holding `clips/` (JPEG frames in `h_<id>`, and the same at 520x861 in `s_<id>` for the scenes with many cards), `r/` and `a/` (GSAP with
-its plugins, the fonts, the site's `sprite.svg`, the launch A, the store screenshots and
+its plugins, the fonts (Fraunces, Figtree, Instrument Serif italic, all open licence), the site's `sprite.svg`, the launch A, the store screenshots and
 `x/`, the stills `wall.py` picks). Render in pieces, join them, then add `score.wav`.
 
 Only cards the owner chose are shown. The six in `new_cards/` (Art, Cinema, Music,
