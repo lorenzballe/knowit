@@ -631,9 +631,11 @@ test('a picked card weighs more inside its subject, and the subject no more than
 
 test('the first week leans to the drawn cards, and every day opens on a drawing when it holds one', () => {
   const snapshot = { topicWeights: { science: 1, space: 0.8, history: 0.6 }, pickedTopics: ['science', 'space', 'history', 'thinking'] };
+  // Enough readers for the average to say something: with thirty, a few cards retired from the bank could turn it round.
+  const readers = 200;
   const drawnIn = (done: number) => {
     let total = 0;
-    for (let r = 0; r < 30; r++) {
+    for (let r = 0; r < readers; r++) {
       const completed = Array.from({ length: done }, (_, i) => shiftDate(DAY, i - done));
       const d = dealDay(bank, profileOf({ ...snapshot, completedDates: completed }), DAY, `reader-${r}`);
       assert.equal(d.day, done);
@@ -641,7 +643,7 @@ test('the first week leans to the drawn cards, and every day opens on a drawing 
       const reads = d.cards.filter((c) => !asks(c));
       if (reads.some(drawn)) assert.ok(drawn(d.cards[0]), `reader-${r} after ${done} days opens on a drawing: ${d.cards.map((c) => c.id).join(', ')}`);
     }
-    return total / 30;
+    return total / readers;
   };
   const first = drawnIn(0);
   const later = drawnIn(SHOWCASE_DAYS);
