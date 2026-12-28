@@ -10429,4 +10429,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Books & courses';
+
+  @override
+  String get craftingFive => 'Choosing your first five…';
 }

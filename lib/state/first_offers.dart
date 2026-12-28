@@ -21,7 +21,9 @@
 ///   the crueller number. An evening taken by something else moves it to
 ///   the next day finished, three more at most ([kFirstOfferMoreDays]);
 ///   after that it is gone. It says "Your first week" of a week and "Your
-///   first days" of anything else ([FirstOfferNumbers.isWeek]).
+///   first days" of anything else ([FirstOfferNumbers.isWeek]). A reader
+///   who was given the gift ([AppState.giftFrom]) never sees it: the page at
+///   the gift's end says the same of the same days.
 /// - **The month** comes at the end of a day finished thirty days or more
 ///   after the install, up to the forty-fourth, to a reader with seven days
 ///   of reading at least, and two weeks at least after the week's page.
@@ -288,6 +290,7 @@ FirstOffer? firstOfferWindow(AppState app) {
   final int last = first + kFirstOfferMoreDays;
   if (read < first || read > last) return null;
   if (!app.firstWeekOfferOn || app.firstWeekOfferedOn != null) return null;
+  if (app.giftFrom != null) return null;
   return FirstOffer.week;
 }
 

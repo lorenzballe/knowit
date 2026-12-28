@@ -10504,4 +10504,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Boeken & cursussen';
+
+  @override
+  String get craftingFive => 'Je eerste vijf worden gekozen…';
 }

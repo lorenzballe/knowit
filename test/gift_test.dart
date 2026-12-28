@@ -1,5 +1,7 @@
 // The new reader's gift, behind the server's switch `trial.reverse`, off
-// as built (lib/state/gift.dart): Astute+ for fourteen days, held on the
+// as built (lib/state/gift.dart): Astute+ for the days it was given for,
+// here the fourteen a gift with no number of its own lasts (seven, and the
+// first day it belongs to, are in first_day_model_test.dart), held on the
 // phone, where the first run would offer the trial; one quiet line in its
 // last two days and the thirteenth's nudge; the morning after it, what the
 // days came to, then the paywall. Never against the store's plan, and held
@@ -34,6 +36,7 @@ import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 
+import 'past_the_light.dart';
 import 'profile_settings_door.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
@@ -205,6 +208,7 @@ Future<AppState> _throughTheOnboarding(
     await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
     await _settle(tester);
   }
+  await pastTheLight(tester);
   return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
 }
 

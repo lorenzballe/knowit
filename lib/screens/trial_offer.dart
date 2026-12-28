@@ -14,7 +14,12 @@ part of 'paywall_screen.dart';
 // never to a reader who already has Astute+ (trialOfferDue).
 //
 // It is the paywall's, drawn with the paywall's own pieces: the three
-// lights, the headline with its one painted word, the perks in their tiles.
+// lights, the hand of things it opens, the headline with its one painted
+// word, the three things it adds, and the free days with their dates.
+//
+// With `trial.firstDay` (AppState.kFirstDayFlag) a reader who leaves it by
+// "Continue for free" is given the gift next (lib/screens/gift_pages.dart),
+// which this page never says: a reader is not taught to wait for it.
 
 /// Whether the first run may put the offer now: the switch is on for this
 /// reader, Astute+ is not already theirs, the offer has not been put today,
@@ -30,6 +35,12 @@ bool trialOfferDue(AppState app, {Subscription? store}) {
       s.yearly != null &&
       s.trialDays != null;
 }
+
+/// Whether the screen is one of the smallest: an iPhone SE of the first
+/// kind, or a phone set to show everything larger.
+bool _tinyPhone(BuildContext context) =>
+    MediaQuery.sizeOf(context).height - MediaQuery.paddingOf(context).vertical <
+    600;
 
 /// The offer, as a step of the first run. [onDone] is called once, as the
 /// reader leaves it: by "Continue for free"; after the trial has started
@@ -55,6 +66,9 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
 
   /// The day the screen went up, which the trial's days are counted from.
   final DateTime _opened = DateTime.now();
+
+  /// The card in the hand over the words, the same while the page is up.
+  late final Pill? _card = _showCard(context, widget.app);
 
   Subscription get _store => Subscription.instance;
 
@@ -207,86 +221,108 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
             MediaQuery.paddingOf(context).vertical <
         700;
 
-    // The paywall's badge, as wide as its word: there is no cross beside
-    // it, the way out is the button at the foot.
-    final Widget badge = Row(
-      children: [
-        Container(
-          height: 34,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: p.inverse,
-            borderRadius: BorderRadius.circular(99),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: dark ? 0.4 : 0.12),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Text(
-            l.plusNameCaps,
-            style: AppText.label(
-              size: 12,
-              weight: FontWeight.w700,
-              spacing: 2.4,
-              height: 1,
-              color: p.onInverse,
-            ),
-          ),
-        ),
-      ],
-    );
-
     // Three things a reader can feel in the free days: every card of the
     // day chosen for them, the assistant on any card, and every path and
     // book whole. Said as the paywall says them, without its "new": to a
     // reader on their first day, all of it is.
+    final bool ai = cardAiOn(
+      widget.app,
+      Localizations.localeOf(context).languageCode,
+    );
     final List<_Feature> perks = [
       (glyph: _Glyph.five, title: l.perkOwnFiveTitle, sub: l.perkOwnFiveLine),
-      (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
+      if (ai) (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
       (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
     ];
+    final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);
+    // On the smallest phones the three things step aside, so the days and
+    // the price are on the screen with the button that starts them.
+    final bool tiny = _tinyPhone(context);
 
-    final Widget body = Padding(
+    final Widget headline = _Headline(
+      key: const ValueKey('trial-offer-headline'),
+      text: l.trialOfferTitle,
+      mark: l.trialOfferMark,
+      size: short ? 32 : 36,
+    );
+    Widget line(double size) => Text(
+      l.trialOfferLine,
+      key: const ValueKey('trial-offer-line'),
+      style: AppText.body(
+        size: size,
+        weight: FontWeight.w500,
+        height: 1.38,
+        color: p.ink.withValues(alpha: 0.7),
+      ),
+    );
+    Widget freeDays({required bool dense}) => _TrialDays(
+      key: const ValueKey('trial-offer-days'),
+      from: _opened,
+      days: days,
+      price: price,
+      remind: _canRemind,
+      dense: dense,
+    );
+    final Widget plain = Padding(
       padding: const EdgeInsets.only(bottom: 22),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(height: short ? 8 : 14),
-          _Headline(
-            key: const ValueKey('trial-offer-headline'),
-            text: l.trialOfferTitle,
-            mark: l.trialOfferMark,
-            size: short ? 32 : 36,
-          ),
-          Padding(
-            padding: EdgeInsets.only(top: short ? 6 : 8),
-            child: Text(
-              l.trialOfferLine,
-              key: const ValueKey('trial-offer-line'),
-              style: AppText.body(
-                size: short ? 13.5 : 14.5,
-                height: 1.38,
-                color: p.ink.withValues(alpha: 0.62),
-              ),
-            ),
-          ),
+          headline,
+          SizedBox(height: short ? 6 : 8),
+          line(short ? 13.5 : 14.5),
           SizedBox(height: short ? 16 : 22),
           _FeatureList(features: perks),
           SizedBox(height: short ? 16 : 22),
-          _TrialDays(
-            key: const ValueKey('trial-offer-days'),
-            from: _opened,
-            days: days,
-            price: price,
-            remind: _canRemind,
-          ),
+          freeDays(dense: false),
         ],
       ),
     );
+
+    /// The page in the [room] over the buttons: the paywall's first screen,
+    /// the hand of things over the words, and the free days with their dates
+    /// where the paywall has its plans — one plan here, so nothing to pick.
+    Widget body(double room) {
+      if (!oneScreen) return plain;
+      if (!shows) return _FitDown(height: room, child: plain);
+      return _FitDown(
+        height: room,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 10),
+          child: _FirstFold(
+            height: math.max(0, room - 18),
+            short: short,
+            most: math.min(
+              kPaywallShowTall.value.toDouble(),
+              _ShowHand.tallestOn(MediaQuery.sizeOf(context).width),
+            ),
+            hand: _ShowHand(
+              key: const ValueKey('trial-offer-show'),
+              card: _card,
+            ),
+            words: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                headline,
+                SizedBox(height: short ? 6 : 10),
+                line(short ? 14.5 : 15.5),
+                if (!tiny) ...[
+                  SizedBox(height: short ? 9 : 15),
+                  _ShowPoints(
+                    key: const ValueKey('trial-offer-points'),
+                    points: perks,
+                    short: short,
+                  ),
+                ],
+              ],
+            ),
+            plans: freeDays(dense: true),
+            more: const SizedBox.shrink(),
+          ),
+        ),
+      );
+    }
 
     final List<Widget> foot = [
       SizedBox(height: short ? 8 : 12),
@@ -350,15 +386,17 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  badge,
+                  // There is no cross: the way out is the button at the
+                  // foot. With the hand over the words the badge would only
+                  // say the headline's last word again.
+                  if (!shows || !oneScreen)
+                    Row(children: [_PlusBadge(dark: dark)]),
                   Expanded(
                     child: LayoutBuilder(
                       builder: (context, room) => _FadeFoot(
                         child: SingleChildScrollView(
                           key: const ValueKey('trial-offer-scroll'),
-                          child: oneScreen
-                              ? _FitDown(height: room.maxHeight, child: body)
-                              : body,
+                          child: body(room.maxHeight),
                         ),
                       ),
                     ),

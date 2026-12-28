@@ -10566,4 +10566,7 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get booksAndCourses =>
       _words.text('booksAndCourses') ?? _base.booksAndCourses;
+
+  @override
+  String get craftingFive => _words.text('craftingFive') ?? _base.craftingFive;
 }

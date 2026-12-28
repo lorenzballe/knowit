@@ -9916,4 +9916,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get booksAndCourses => '本とコース';
+
+  @override
+  String get craftingFive => '最初の5枚を選んでいます…';
 }

@@ -246,8 +246,10 @@ class _ShowHand extends StatelessWidget {
     child: IgnorePointer(
       child: LayoutBuilder(
         builder: (context, box) => OverflowBox(
-          // To the screen's edges, past the page's own margins.
-          maxWidth: MediaQuery.sizeOf(context).width,
+          // To the screen's edges, past the page's own margins; never under
+          // the page's own width, which is wider than a small phone's screen
+          // where the page is laid out large and made smaller to fit.
+          maxWidth: math.max(box.minWidth, MediaQuery.sizeOf(context).width),
           child: _hand(context, box.maxHeight),
         ),
       ),

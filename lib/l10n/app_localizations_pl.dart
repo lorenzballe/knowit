@@ -11180,4 +11180,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Książki i kursy';
+
+  @override
+  String get craftingFive => 'Wybieram twoje pierwsze pięć…';
 }

@@ -9912,4 +9912,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get booksAndCourses => '书和课程';
+
+  @override
+  String get craftingFive => '正在为你挑选最初的五张…';
 }

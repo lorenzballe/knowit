@@ -44,9 +44,9 @@ bought. Firestore's free quota is
 | trial | RevenueCat says the store's free trial or a week given (a friend's week, a promotional grant); or the phone says Astute+ and RevenueCat holds nothing, which is the gift, a reviewer's code, a developer's build or a phone that lies | 10 questions a day; the day's five heard; 24 parts a day |
 | plus | RevenueCat says Astute+ bought | 30 questions a day; 15 cards heard; 60 parts a day |
 
-A phone that says Astute+ with nothing RevenueCat can show gets the gift's
-fourteen days and one day of grace **once**, from the first time the server
-sees it (`readers/{uid}/plan/gift`); after that it is the free plan, whatever
+A phone that says Astute+ with nothing RevenueCat can show gets a window of
+fourteen days, the longest gift the server covers, and one day of grace
+**once**, from the first time the server sees it (`readers/{uid}/plan/gift`); after that it is the free plan, whatever
 the phone goes on saying. RevenueCat's answer is kept with the account
 (`readers/{uid}/plan/store`) for six hours while Astute+ is held and for a
 minute while it is not, so a purchase is heard of on the next ask. When
@@ -143,10 +143,13 @@ with a salt that never leaves it, and nothing of it is written down.
 
 ## The gift
 
-The new reader's gift (`trial.reverse`) lives on the phone: Astute+ for
-fourteen days, with nothing bought, the first day kept in the account's
-backup, and the phone remembering that it gave one (`giftGiven`, kept
-through a sign-out). What that means, until this build:
+The new reader's gift lives on the phone: Astute+ for `trial.giftDays` days
+(seven since 28 December 2026, fourteen before), with nothing bought, its
+first day and its length kept in the account's backup, and the phone
+remembering that it gave one (`giftGiven`, kept through a sign-out). With
+`trial.firstDay` it goes, on the first day, to every reader who says no to
+the trial; with `trial.reverse` alone, to some of them. What that means,
+until this build:
 
 - the server could not tell the gift from Astute+ bought, nor either from a
   phone that only says so;
@@ -157,14 +160,16 @@ The cheapest sound fix, now in place: the server opens a gift's window
 itself, once per account, the first time it sees that account use a paid
 call while holding nothing (`readers/{uid}/plan/gift`), for fifteen days, and
 counts it for the address it was first seen from, that month
-(`giftAddresses/{hash}`). Past `gift.perAddressMonth` (5) windows from one
-address in a month, a new account there gets no window: its answers and its
-audio are the free plan's, and Go deeper says "With Astute+". Deleting the
-account takes its window with it, as privacy requires, but not the address's
-count, so starting again is counted against the address like any new
-account. The phone keeps its gift as it always
-did (a gift given is never taken back), and nothing it holds that costs
-nothing changes.
+(`giftAddresses/{hash}`). Past `gift.perAddressMonth` windows from one
+address in a month (30 since 28 December 2026, `remote/app.json`: nearly
+every new reader is given the days now, and a school, an office or a phone
+operator is one address; 5 where the document says nothing), a new account
+there gets no window: its answers and its audio are the free plan's, and Go
+deeper says "With Astute+". Deleting the account takes its window with it, as
+privacy requires, but not the address's count, so starting again is counted
+against the address like any new account. The phone keeps its gift as it
+always did (a gift given is never taken back), and nothing it holds that
+costs nothing changes.
 
 What it does not do. A phone's own id is lost with the app on a reinstall,
 so a limit "per phone" that the phone sends would add nothing to `giftGiven`;
@@ -252,7 +257,7 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `voice.trialPerDay` | 30 | the same on a trial |
 | `voice.plusPerDay` | 60 | the same on Astute+ |
 | `audio.perAddressDayChars` | 30000 | new audio for every account on one address |
-| `gift.perAddressMonth` | 5 | gift windows from one address in a month |
+| `gift.perAddressMonth` | 5 (30 set in `remote/app.json`) | gift windows from one address in a month |
 | `deal.serverTaste` | 12 | no money: how far a reader's taste moves the cards dealt (docs/REMOTE.md) |
 | `deal.serverBest` | 12 | no money: how many times more one of the best cards is dealt (docs/REMOTE.md) |
 | `deal.serverGood` | 6 | no money: the same for a good card |

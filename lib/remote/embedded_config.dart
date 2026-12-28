@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "ef979f097cada497",
+ "hash": "b6b05b1eb09fec2d",
  "app": {
   "gate": null,
   "flags": {
@@ -14,6 +14,7 @@ const String kEmbeddedRemote = r'''
    "firstRun.skips": false,
    "firstRun.skills": false,
    "trial.late": true,
+   "trial.firstDay": true,
    "offer.firstWeek": true,
    "offer.firstMonth": true,
    "cardAi": true,
@@ -38,6 +39,9 @@ const String kEmbeddedRemote = r'''
   "tunables": {
    "review.streakDays": 3,
    "trial.giftDay": 7,
+   "trial.giftDays": 7,
+   "explore.freeCards": 20,
+   "gift.perAddressMonth": 30,
    "consent.offerDay": 2,
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5,

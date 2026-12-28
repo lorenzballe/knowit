@@ -10555,4 +10555,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Livres et cours';
+
+  @override
+  String get craftingFive => 'Je choisis tes cinq premières…';
 }

@@ -49,6 +49,7 @@ class ReaderSnapshot {
     this.place,
     this.placeRemovedAt,
     this.giftFrom,
+    this.giftDays,
     this.giftEndSaid,
   });
 
@@ -143,6 +144,10 @@ class ReaderSnapshot {
   /// the gift is given once and never bought, and it is held to its date.
   final String? giftFrom;
 
+  /// How many days that gift lasts, where it was kept with it; null for a
+  /// gift from before it was (AppState.kGiftDays).
+  final int? giftDays;
+
   /// The day the gift's end was said, so it is said once whichever phone
   /// says it.
   final String? giftEndSaid;
@@ -196,6 +201,7 @@ class ReaderSnapshot {
     if (placeRemovedAt != null)
       'placeRemovedAt': placeRemovedAt!.toUtc().toIso8601String(),
     'giftFrom': ?giftFrom,
+    'giftDays': ?giftDays,
     'giftEndSaid': ?giftEndSaid,
   };
 
@@ -339,6 +345,10 @@ class ReaderSnapshot {
           ? DateTime.tryParse(raw['placeRemovedAt'] as String)
           : null,
       giftFrom: _dayKey(raw['giftFrom']),
+      giftDays: switch (raw['giftDays']) {
+        final int d when d > 0 && d <= 60 => d,
+        _ => null,
+      },
       giftEndSaid: _dayKey(raw['giftEndSaid']),
     );
   }
@@ -353,6 +363,16 @@ String? _earlier(String? a, String? b) {
   if (a == null) return b;
   if (b == null) return a;
   return a.compareTo(b) <= 0 ? a : b;
+}
+
+/// How long the gift a merge keeps lasts: as long as the phone that gave it
+/// first said.
+int? _giftDaysOf(ReaderSnapshot local, ReaderSnapshot remote) {
+  if (local.giftFrom == remote.giftFrom) {
+    return local.giftDays ?? remote.giftDays;
+  }
+  final String? kept = _earlier(local.giftFrom, remote.giftFrom);
+  return kept == local.giftFrom ? local.giftDays : remote.giftDays;
 }
 
 /// Where the reader lives, of two records of it: whichever phone heard
@@ -548,6 +568,8 @@ ReaderSnapshot mergeSnapshots(ReaderSnapshot local, ReaderSnapshot remote) {
     // A gift was given on whichever phone gave it first, and runs from that
     // day: a second phone neither starts another nor moves its end.
     giftFrom: _earlier(local.giftFrom, remote.giftFrom),
+    // And for as long as the phone that gave it first said.
+    giftDays: _giftDaysOf(local, remote),
     giftEndSaid: _earlier(local.giftEndSaid, remote.giftEndSaid),
   );
 }

@@ -138,6 +138,7 @@ class AppState extends ChangeNotifier {
   /// The new reader's gift of Astute+ (see [giftFrom]): its first day, the
   /// phone's own memory that it gave one, and the day its end was said.
   static const _kGiftFrom = 'knowit.giftFrom';
+  static const _kGiftDaysKept = 'knowit.giftDays';
   static const _kGiftGiven = 'knowit.giftGiven';
   static const _kGiftEndShownOn = 'knowit.giftEndShownOn';
 
@@ -560,8 +561,27 @@ class AppState extends ChangeNotifier {
 
   // ── The new reader's gift (`trial.reverse`, lib/state/gift.dart) ──────
 
-  /// How long the gift lasts: two weeks, from the first run.
+  /// How long a gift lasts when nothing says otherwise: two weeks, which is
+  /// what every gift was before its length was the server's
+  /// ([kGiftDaysKnob]) and was kept with it ([giftDays]).
   static const int kGiftDays = 14;
+
+  /// How long a gift given from now on lasts (`trial.giftDays`); 0 gives
+  /// none. Read once, as the gift is given: a reader's days never change
+  /// under them.
+  static const RemoteNumber kGiftDaysKnob = RemoteNumber(
+    'trial.giftDays',
+    fallback: kGiftDays,
+    min: 0,
+    max: 30,
+  );
+
+  /// The days this reader's gift was given for; null with no gift, or with
+  /// one from before the length was kept.
+  int? _giftDaysKept;
+
+  /// How many days this reader's gift lasts.
+  int get giftDays => _giftDaysKept ?? kGiftDays;
 
   /// The first day of the gift, as a date key; null for a reader who never
   /// had one. The reader's, so it travels in the backup and a new phone
@@ -576,21 +596,21 @@ class AppState extends ChangeNotifier {
   /// until it has been.
   String? giftEndShownOn;
 
-  /// The first day after the gift: day fifteen, when the free plan is back.
+  /// The first day after the gift, when the free plan is back.
   DateTime? get giftEndsOn {
     final DateTime? from = _dateOf(giftFrom);
     return from == null
         ? null
-        : DateTime(from.year, from.month, from.day + kGiftDays);
+        : DateTime(from.year, from.month, from.day + giftDays);
   }
 
-  /// The gift's last day, the fourteenth.
+  /// The gift's last day.
   DateTime? get giftLastDay {
     final DateTime? ends = giftEndsOn;
     return ends == null ? null : DateTime(ends.year, ends.month, ends.day - 1);
   }
 
-  /// Whether the gift covers [day]: one of its fourteen days.
+  /// Whether the gift covers [day]: one of its days.
   bool giftCovers(DateTime day) {
     final DateTime? ends = giftEndsOn;
     if (ends == null) return false;
@@ -1056,6 +1076,7 @@ class AppState extends ChangeNotifier {
     giftFrom = _dateOf(_prefs.getString(_kGiftFrom)) == null
         ? null
         : _prefs.getString(_kGiftFrom);
+    _giftDaysKept = giftFrom == null ? null : _prefs.getInt(_kGiftDaysKept);
     giftGiven = (_prefs.getBool(_kGiftGiven) ?? false) || giftFrom != null;
     giftEndShownOn = _prefs.getString(_kGiftEndShownOn);
     sixthDealtOn = _prefs.getString(_kSixthDealtOn);
@@ -3917,10 +3938,10 @@ class AppState extends ChangeNotifier {
 
   /// The new reader's gift (`trial.reverse`): where the first run would
   /// offer the trial, after its one card, a new reader is given Astute+ for
-  /// [kGiftDays] days instead, held on the phone, with no purchase and no
-  /// card; two days before the end one quiet line says so, and the morning
-  /// after it, what the fourteen days came to and what goes back to free
-  /// (lib/state/gift.dart). Off as built: the first run is what
+  /// some days instead ([kGiftDaysKnob]), held on the phone, with no
+  /// purchase and no card; two days before the end one quiet line says so,
+  /// and the morning after it, what the days came to and what goes back to
+  /// free (lib/state/gift.dart). Off as built: the first run is what
   /// `trial.firstRun` makes it. A gift given is never taken back by the
   /// switch.
   static const RemoteFlag kReverseTrialFlag = RemoteFlag(
@@ -3928,8 +3949,27 @@ class AppState extends ChangeNotifier {
     fallback: false,
   );
 
+  /// Astute+ on the first day (`trial.firstDay`), the owner's model of 28
+  /// December 2026: the first run ends on one real card, then the offer
+  /// whole, with the way out as plain as the way in; and a reader who says
+  /// no, or whom the store has nothing to offer, is given the gift, every
+  /// one of them. When its days are over the offer comes back with their own
+  /// numbers. Nearly eight trials in ten of an app like this one start on
+  /// the day it is installed, and no page waited there.
+  ///
+  /// It stands over `trial.late` and `trial.reverse`, which are the model
+  /// before it and what a build without this switch still follows; off, they
+  /// hold again. Off as built, on in remote/app.json.
+  static const RemoteFlag kFirstDayFlag = RemoteFlag(
+    'trial.firstDay',
+    fallback: false,
+  );
+
+  /// Whether Astute+ is offered, and then given, on the first day.
+  bool get firstDayOn => kFirstDayFlag.on(_here);
+
   /// Whether the server has the new reader's gift on for this reader.
-  bool get reverseTrialOn => kReverseTrialFlag.on(_here);
+  bool get reverseTrialOn => firstDayOn || kReverseTrialFlag.on(_here);
 
   /// The answers by Claude: the assistant in Go deeper and the weekly coach
   /// in Your journey, both Astute+'s (a free reader sees them locked). Off
@@ -3991,8 +4031,7 @@ class AppState extends ChangeNotifier {
   bool get inviteOn => kInviteFlag.on(_here);
 
   /// Whether the first run plays a card and offers the trial after it.
-  bool get firstRunTrialOn =>
-      kFirstRunTrialFlag.on(_here) && !kTrialLateFlag.on(_here);
+  bool get firstRunTrialOn => kFirstRunTrialFlag.on(_here) && !trialLateOn;
 
   /// The full offer of Astute+ waits for the end of a day after the first
   /// (`trial.late`): with it on, the first run's trial offer is not put on
@@ -4004,7 +4043,9 @@ class AppState extends ChangeNotifier {
     fallback: true,
   );
 
-  bool get trialLateOn => kTrialLateFlag.on(_here);
+  /// Whether the offer waits for a day after the first: never where the
+  /// first day has it ([firstDayOn]).
+  bool get trialLateOn => !firstDayOn && kTrialLateFlag.on(_here);
 
   /// The finished day the page with the full offer comes on
   /// (`trial.offerDay`): the second, as built. It was the seventh, and many
@@ -5787,22 +5828,25 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Gives the new reader Astute+ for [kGiftDays] days from today, held on
-  /// the phone: nothing bought, nothing to cancel, and nothing the store
+  /// Gives the new reader Astute+ for [kGiftDaysKnob] days from today, held
+  /// on the phone: nothing bought, nothing to cancel, and nothing the store
   /// knows of (lib/state/gift.dart says who is given it, and when). Once a
   /// reader, and once a phone.
   Future<void> startGift() async {
-    if (giftFrom != null || giftGiven) return;
+    final int days = kGiftDaysKnob.value;
+    if (giftFrom != null || giftGiven || days <= 0) return;
     giftFrom = dateKey(today);
+    _giftDaysKept = days;
     giftGiven = true;
     await _prefs.setString(_kGiftFrom, giftFrom!);
+    await _prefs.setInt(_kGiftDaysKept, days);
     await _prefs.setBool(_kGiftGiven, true);
     // Said to the server now: the days it deals and the answers by Claude
     // are given on it.
     Trace.instance.plus = isPlus;
     unawaited(Trace.instance.sayPresence());
     Analytics.capture('gift started', {
-      'days': kGiftDays,
+      'days': days,
       'ends_on': dateKey(giftEndsOn!),
     });
     notifyListeners();
@@ -5886,6 +5930,7 @@ class AppState extends ChangeNotifier {
     name = 'You';
     _paid = false;
     giftFrom = null;
+    _giftDaysKept = null;
     giftEndShownOn = null;
     sixthDealtOn = null;
     sixthSaid = null;
@@ -6473,6 +6518,7 @@ class AppState extends ChangeNotifier {
     place: place,
     placeRemovedAt: placeRemovedAt,
     giftFrom: giftFrom,
+    giftDays: giftFrom == null ? null : _giftDaysKept,
     giftEndSaid: giftEndShownOn,
   );
 
@@ -6527,6 +6573,7 @@ class AppState extends ChangeNotifier {
     // The gift as the account has it: from its first day on whichever phone
     // gave it, so a second phone keeps those days and gives no more.
     giftFrom = s.giftFrom;
+    _giftDaysKept = giftFrom == null ? null : s.giftDays;
     giftEndShownOn = s.giftEndSaid;
     giftGiven = giftGiven || giftFrom != null;
     // A place removed on another phone stops this one reading it again; a
@@ -6591,6 +6638,12 @@ class AppState extends ChangeNotifier {
     } else {
       await _prefs.setString(_kGiftFrom, gift);
       await _prefs.setBool(_kGiftGiven, true);
+    }
+    final int? giftFor = _giftDaysKept;
+    if (giftFor == null) {
+      await _prefs.remove(_kGiftDaysKept);
+    } else {
+      await _prefs.setInt(_kGiftDaysKept, giftFor);
     }
     final String? giftEnd = giftEndShownOn;
     if (giftEnd != null) await _prefs.setString(_kGiftEndShownOn, giftEnd);

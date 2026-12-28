@@ -36,6 +36,7 @@ import 'package:astuto/explore/blocks/core/books_block.dart'
 import 'package:astuto/explore/blocks/core/chapter_head.dart' show kChapterSize;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
 import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
+import 'package:astuto/screens/crafting_screen.dart';
 import 'package:astuto/screens/explore_screen.dart' show kExploreDoors;
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart'
@@ -310,6 +311,7 @@ final List<Object> _declared = [
   AppState.kPlaceAskFlag,
   AppState.kReviewAskFlag,
   AppState.kFirstRunTrialFlag,
+  AppState.kFirstDayFlag,
   AppState.kReverseTrialFlag,
   AppState.kTrialLateFlag,
   AppState.kFirstWeekOfferFlag,
@@ -353,6 +355,10 @@ final List<Object> _declared = [
   AppState.kTrialDayKnob,
   AppState.kConsentDayKnob,
   AppState.kGiftDayKnob,
+  AppState.kGiftDaysKnob,
+  CraftingScreen.kMs,
+  CraftingScreen.kThick,
+  CraftingScreen.kLook,
   AppState.kHandoverKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,

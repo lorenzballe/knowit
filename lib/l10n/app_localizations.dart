@@ -14606,6 +14606,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Books & courses'**
   String get booksAndCourses;
+
+  /// The one line on the empty screen between the first run's last question and the first card, while a light runs round the edge: the day's first five cards are being chosen for this reader. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing your first five…'**
+  String get craftingFive;
 }
 
 class _AppLocalizationsDelegate

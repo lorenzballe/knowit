@@ -9960,4 +9960,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get booksAndCourses => '책과 코스';
+
+  @override
+  String get craftingFive => '첫 다섯 장을 고르는 중…';
 }

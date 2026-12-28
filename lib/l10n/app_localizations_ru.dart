@@ -11142,4 +11142,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Книги и курсы';
+
+  @override
+  String get craftingFive => 'Выбираю твои первые пять…';
 }
