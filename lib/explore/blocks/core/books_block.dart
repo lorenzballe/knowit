@@ -843,10 +843,15 @@ class _BookTile extends StatelessWidget {
     required this.onTap,
     this.width = rowWidth,
     this.line = false,
+    this.dashes = true,
     this.boxes,
     this.heard = false,
     this.about,
   });
+
+  /// Whether room is kept for the dashes: in the library, only in a row with
+  /// a book begun, so the others have their titles right under their covers.
+  final bool dashes;
 
   /// Whether it can be heard ([BookCover.canListen]).
   final bool heard;
@@ -1017,14 +1022,16 @@ class _BookTile extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: _underCover),
               // In the library, a book not begun shows no dashes: only the
-              // books under way carry them (the room is kept, so the row's
-              // titles still start on one line).
-              Opacity(
-                opacity: line && read == 0 ? 0 : 1,
-                child: BookProgress(of: book.cards.length, read: read),
-              ),
+              // books under way carry them (beside one, the room is kept, so
+              // the row's titles still start on one line).
+              if (dashes) ...[
+                const SizedBox(height: _underCover),
+                Opacity(
+                  opacity: line && read == 0 ? 0 : 1,
+                  child: BookProgress(of: book.cards.length, read: read),
+                ),
+              ],
               const SizedBox(height: _underDashes),
               if (marked)
                 Padding(
@@ -2025,7 +2032,7 @@ class LibraryShelves {
   /// groups, a book stands in the first it belongs to: the ones that train
   /// [skill], the reader's own, then each skill they chose, then the rest.
   /// [picked] narrows them to one chip's. Under the week's book itself, the
-  /// week's does not come first again ([weekFirst]).
+  /// week's comes last, not first again ([weekFirst]).
   static LibraryShelves of(
     AppLocalizations l,
     AppState app, {
@@ -2037,12 +2044,13 @@ class LibraryShelves {
   }) {
     final int across = acrossOf(width);
     final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
-    final String? first = weekFirst ? weekly : null;
+    final Iterable<CardBook> weeks = turn.where((b) => b.id == weekly);
     final List<CardBook> every = [
-      ...turn.where((b) => b.id == first),
+      if (weekFirst) ...weeks,
       ...favouring([
         for (final CardBook b in turn)
-          if (b.id != first) b,
+          if (b.id != weekly) b,
+        if (!weekFirst) ...weeks,
       ], app.aims),
     ];
     final bool forYou = every.any((b) => isBookFor(b, app.aims));
@@ -2175,6 +2183,10 @@ class LibraryItem extends StatelessWidget {
     final List<CardBook> row = item as List<CardBook>;
     final int across = LibraryShelves.acrossOf(width);
     final double cover = LibraryShelves.coverOf(width);
+    final List<int> read = [
+      for (final CardBook b in row)
+        b.cards.where((p) => app.seenIds.contains(p.id)).length,
+    ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
@@ -2188,10 +2200,9 @@ class LibraryItem extends StatelessWidget {
                 heard: BookCover.canListen(app, row[c]),
                 width: cover,
                 line: true,
+                dashes: read.any((n) => n > 0),
                 boxes: _BookTile.boxesOf(context, row, cover, marked: weekly),
-                read: row[c].cards
-                    .where((p) => app.seenIds.contains(p.id))
-                    .length,
+                read: read[c],
                 weekly: row[c].id == weekly,
                 locked: !app.isPlus && row[c].id != weekly,
                 onTap: () => openBookPage(context, app, row[c], weekly: weekly),

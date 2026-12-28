@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/data/books.dart';
+import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/explore/blocks/core/library_block.dart';
@@ -89,7 +90,9 @@ void main() {
     expect(
       tester.getTopLeft(find.byKey(_off)).dx,
       lessThan(
-        tester.getTopLeft(find.byKey(const ValueKey('subject-Thinking-off'))).dx,
+        tester
+            .getTopLeft(find.byKey(const ValueKey('subject-Thinking-off')))
+            .dx,
       ),
     );
     expect(tester.getBottomRight(find.byKey(_off)).dx, lessThan(390));
@@ -102,8 +105,14 @@ void main() {
     expect(_section('three'), findsNothing);
     expect(_section('learn-courses'), findsOneWidget);
     // On Explore itself: no page opened over it, the tab bar still there.
-    expect(find.byKey(const ValueKey('explore-chips')).hitTestable(), findsOneWidget);
-    expect(find.byKey(const ValueKey('tab-Explore')).hitTestable(), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('explore-chips')).hitTestable(),
+      findsOneWidget,
+    );
+    expect(
+      find.byKey(const ValueKey('tab-Explore')).hitTestable(),
+      findsOneWidget,
+    );
     expect(find.byType(LibraryScreen), findsNothing);
     expect(find.byType(MiniCoursesScreen), findsNothing);
 
@@ -159,11 +168,20 @@ void main() {
           for (final CardBook b in row) b.first.topic,
     };
     expect(subjects().length, greaterThan(1));
-    final String subject = tester
+    final LibraryShelves shelves = tester
         .widget<LibraryChips>(find.byType(LibraryChips))
-        .shelves
-        .subjects
-        .first;
+        .shelves;
+    // The week's book stands at the top of the page: the library has it too,
+    // and does not begin with it again.
+    final List<String> every = [
+      for (final Object row in shelves.items)
+        if (row is List<CardBook>)
+          for (final CardBook b in row) b.id,
+    ];
+    final String weekly = bookOfTheWeek(PillBank.live, DateTime.now())!;
+    expect(every, contains(weekly));
+    expect(every.first, isNot(weekly));
+    final String subject = shelves.subjects.first;
     await tester.tap(find.byKey(ValueKey('library-subject-$subject')));
     await _settle(tester);
     expect(subjects(), {subject});
@@ -233,7 +251,11 @@ void main() {
             'title': {'en': 'To read'},
             'icon': 'book',
             'sections': [
-              {'id': 'only-courses', 'block': 'learn', 'formats': ['mini']},
+              {
+                'id': 'only-courses',
+                'block': 'learn',
+                'formats': ['mini'],
+              },
             ],
           },
           {

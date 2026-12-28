@@ -19,10 +19,11 @@ import 'package:astuto/theme.dart';
 
 import 'core_harness.dart';
 
-Future<AppState> _app({bool plus = false}) async {
+Future<AppState> _app({bool plus = false, List<String> seen = const []}) async {
   SharedPreferences.setMockInitialValues({
     'knowit.onboarded': true,
     'knowit.plus': plus,
+    'knowit.seenIds': seen,
   });
   final app = AppState();
   await app.init();
@@ -222,12 +223,10 @@ void main() {
     expect(find.textContaining(books[2].book.title), findsOneWidget);
   });
 
-  testWidgets('the library shows every book at once, the week\'s first', (
-    tester,
-  ) async {
-    final AppState app = await _app();
+  /// The library, the week's book the first of the turn, on a page tall
+  /// enough for every row of covers.
+  Future<List<CardBook>> library(WidgetTester tester, AppState app) async {
     final List<CardBook> books = booksOf(PillBank.live, today: app.today);
-    // Tall enough for every row of covers, so the grid builds them all.
     tester.view.physicalSize = Size(
       402,
       320.0 * ((books.length + 2) ~/ 3) + 400,
@@ -243,37 +242,59 @@ void main() {
       ),
     );
     await tester.pump();
+    return books;
+  }
+
+  /// Where [of] a tile of the first row starts, and its title.
+  double topIn(WidgetTester tester, CardBook b, Finder of) => tester
+      .getRect(
+        find
+            .descendant(of: find.byKey(ValueKey('book-${b.id}')), matching: of)
+            .last,
+      )
+      .top;
+
+  testWidgets('the library shows every book at once, the week\'s first, '
+      'their titles right under the covers', (tester) async {
+    final List<CardBook> books = await library(tester, await _app());
     expect(find.text('All the books'), findsOneWidget);
     for (final CardBook b in books) {
       expect(find.byKey(ValueKey('book-${b.id}')), findsOneWidget);
     }
-    // In the first row the week's book says so under its dashes, and the
-    // others keep that line's room, so the titles start on one line.
-    expect(find.byKey(const ValueKey('book-weekly')), findsOneWidget);
-    final List<double> dashes = [], titles = [];
-    for (final CardBook b in books.take(3)) {
-      final Finder tile = find.byKey(ValueKey('book-${b.id}'));
-      dashes.add(
-        tester
-            .getRect(
-              find.descendant(of: tile, matching: find.byType(BookProgress)),
-            )
-            .top,
-      );
-      titles.add(
-        tester
-            .getRect(
-              find.descendant(of: tile, matching: find.text(b.book.title)).last,
-            )
-            .top,
-      );
-    }
-    expect(dashes.toSet(), hasLength(1), reason: '$dashes');
-    expect(titles.toSet(), hasLength(1), reason: '$titles');
-    expect(
-      tester.getRect(find.byKey(const ValueKey('book-weekly'))).top,
-      greaterThan(dashes.first),
+    expect(find.byType(BookProgress), findsNothing);
+    // In the first row the week's book says so, and the others keep that
+    // line's room, so the titles start on one line.
+    final Finder weekly = find.byKey(const ValueKey('book-weekly'));
+    expect(weekly, findsOneWidget);
+    final Set<double> titles = {
+      for (final CardBook b in books.take(3))
+        topIn(tester, b, find.text(b.book.title)),
+    };
+    expect(titles, hasLength(1));
+    expect(tester.getRect(weekly).top, lessThan(titles.first));
+  });
+
+  testWidgets('in the library, a row with a book begun has its dashes, on one '
+      'line, over the titles', (tester) async {
+    final CardBook begun = booksOf(PillBank.live, today: DateTime.now())[1];
+    final List<CardBook> books = await library(
+      tester,
+      await _app(seen: [begun.cards.first.id]),
     );
+    final int row = books.indexWhere((b) => b.id == begun.id) ~/ 3;
+    final List<CardBook> beside = books.skip(row * 3).take(3).toList();
+    expect(find.byType(BookProgress), findsNWidgets(beside.length));
+    final Set<double> dashes = {
+      for (final CardBook b in beside)
+        topIn(tester, b, find.byType(BookProgress)),
+    };
+    final Set<double> titles = {
+      for (final CardBook b in beside)
+        topIn(tester, b, find.text(b.book.title)),
+    };
+    expect(dashes, hasLength(1));
+    expect(titles, hasLength(1));
+    expect(dashes.first, lessThan(titles.first));
   });
 
   test('a book is read from the card file', () {
