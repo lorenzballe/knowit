@@ -27,10 +27,11 @@ final _shot = GlobalKey();
 /// The five cards of the film, as the bank has them, without their page: what is left is the
 /// question, set by the app.
 const _five = {
-  'science-zero-g-smoke': 'science',
-  'technology-eshima-rigid-frame': 'technology',
-  'space-corona-outshone': 'space',
-  'human_body-dream-switch': 'human_body',
+  'philosophy-erase-the-dream': 'philosophy',
+  'maths-stack-the-books': 'maths',
+  'history-caesar-cipher-wheel': 'history',
+  'food-cut-the-farmland': 'food',
+  'art-turn-the-ambassadors': 'art',
 };
 
 Pill _bank(String id, String topic, [Map<String, Object?> patch = const {}]) {
@@ -105,22 +106,7 @@ void main() {
   testWidgets('the question side', (tester) async {
     phone(tester);
     final List<Pill> cards = [
-      for (final e in _five.entries) _bank(e.key, e.value),
-      // The new Art card of the film, not in the bank yet (new_cards/art.js).
-      _bank('art-florence-5', 'art', {
-        'id': 'new-art',
-        'question': (jsonDecode(
-          File('tool/film/new_cards/art.js')
-              .readAsStringSync()
-              .split('/*---*/')
-              .first,
-        ) as Map)['q'],
-        'kind': 'read',
-        'options': null,
-        'correct': null,
-        'trap': null,
-        'scene': null,
-      }),
+      for (final e in _five.entries) _bank(e.key, e.value, {'kind': 'read'}),
     ];
     for (final Pill pill in cards) {
       await tester.pumpWidget(

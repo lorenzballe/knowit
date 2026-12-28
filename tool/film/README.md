@@ -14,8 +14,9 @@
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> A`, after `shot.cjs`, which writes the film's own times in `times.json` |
-| `wall.py` | the 73 cards of the wall, five of them hard ones with their ring: only those the owner kept, each at its cleanest moment, in the order of the colour wheel (`a/x/`, `wall.json`, whose order is `DB` in `film.js`). It stops if a card he put aside comes back |
+| `wall.py` | the 80 pictures of the wall (53 cards, two of them hard ones with their ring): only cards whose drawing the owner kept, each at its cleanest moment, in the order of the colour wheel (`a/x/`, `wall.json`, whose order is `DB` in `film.js`). It reads his choices from `../oggi/scelte.json`, a copy of `docs/cards/scelte-owner.json`, and stops if a card he threw comes back |
 | `near.py` | the same for the bigger faces of the falling cards (`a/near/`) |
+| `dial.py` | Caesar's dial going dark, twenty frames after the card's own 130: the way into the Sun (`clips/h_film-caesar/`) |
 | `mark.py`, `icon.cjs` | the app's A cut out of its icon, and the tile behind the last card (`a/mark-a.png`, `a/icon.jpg`) |
 | `prev.sh`, `prev.cjs` | a quick look at the whole film in about six minutes: `bash prev.sh 102` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
@@ -25,13 +26,26 @@ Work in a folder outside the project holding `clips/` (JPEG frames in `h_<id>`, 
 its plugins, the fonts (Fraunces, Figtree, Homemade Apple, all open licence), the site's `sprite.svg`, the launch A, the store screenshots and
 `x/`, the stills `wall.py` picks). Render in pieces, join them, then add `score.wav`.
 
-Only cards the owner chose are shown. The six in `new_cards/` (Art, Cinema, Music,
-Language, Pop culture, Nature; Nature is no longer shown) are not in the app's bank yet: they have to go in before
-the film goes out. The Language one is the third drawn for that subject and he has not judged it yet: the word for
-crisis taken apart. Its question is already in the bank (`language-chinese-characters-9`), its characters are
-outlines of Noto Serif SC Black (open licence).
+Only cards the owner chose are shown. Of the six in `new_cards/` three are still in the film (Cinema, Language, Pop
+culture: he kept no drawing for those subjects) and they are not in the app's bank yet: they have to go in before the
+film goes out. The Language one he has not judged yet: the word for crisis taken apart. Its question is already in the
+bank (`language-chinese-characters-9`), its characters are outlines of Noto Serif SC Black (open licence).
 
 What the film says must stay true: every question comes from a card of the app.
+
+## The cut with the cards kept on 28 December 2026 (102 s)
+
+That day the owner went through all 1,272 cards and kept 515; 29 of the cut below were among the thrown ones. This is the
+same film, second for second, with only cards he kept. The cut below is commit 3edc77143, whole, if he wants it back.
+
+The five that turn over (`HERO`) are new, and the words beside each do what its card does: "Erase everything." is rubbed
+out down to the i, "Hang a book in mid-air." slides out book by book, "Crack Caesar's code." runs back through the
+alphabet, "Slice up the Earth." is cut in two, "Find the skull." is a smear until it is seen from the right place.
+`score.py` plays each of them, under the beat. The lens then goes into Caesar's dial, which is the eclipse.
+
+The five cards are in `main` from c5f0c60e4 on: run `faces.dart` there. The pages were photographed on e2037c362, the
+first app with that day's choices; there the path Critical thinking has eleven steps, and the film still walks the ten it
+had, because the walk is on the beat.
 
 ## The cut of 28 December 2026, evening (102 s)
 

@@ -141,6 +141,19 @@ for j in range(5):note(61.05+j*.07,j+2,.26,(j-2)*.35)
 def tock(g=1,p=1):t=T(.16);return (np.sin(2*np.pi*(430*p*t+1.6*(1-np.exp(-t*60))))*np.exp(-t*42)+lp(hp(rng.standard_normal(len(t)),1200),6000)*np.exp(-t*160)*.55)*g
 def thud():t=T(.7);return np.sin(2*np.pi*(52*t+2.6*(1-np.exp(-t*26))))*np.exp(-t*6.5)+lp(rng.standard_normal(len(t)),900)*np.exp(-t*34)*.5
 def leaf(p):t=T(.11);return lp(hp(rng.standard_normal(len(t)),1300*p),7000)*np.exp(-((t-.03)/.016)**2)
+# the words do what they say, and are heard doing it. quiet: they sit under the beat
+def rub(d,r=8):t=T(d);return lp(hp(rng.standard_normal(len(t)),700),3000)*np.abs(np.sin(np.pi*r*t))**.7*np.minimum(1,np.minimum(t,d-t)*30)
+put(fx,rub(.46,9),33.36,.10,.35);put(fx,rub(.40,10),33.78,.20,-.35)
+for i in range(16):x=T(.03);put(fx,np.sin(2*np.pi*(2600+1500*rng.random())*x)*np.exp(-x*190),33.95+.55*rng.random()**1.3,.07,-.6*rng.random())
+def shove():t=T(.16);return lp(hp(rng.standard_normal(len(t)),260),1500)*np.exp(-((t-.05)/.035)**2)+.8*np.sin(2*np.pi*170*t)*np.exp(-np.maximum(0,t-.11)*60)*(t>.11)
+for i,x in enumerate((35.30,35.55,35.80,36.05)):put(fx,shove(),x,.30+.03*i,-.3+.2*i);note(x+.11,1+i,.13,-.3+.2*i)
+def tick(p=1):t=T(.05);return np.sin(2*np.pi*(1500*p*t+.5*(1-np.exp(-t*220))))*np.exp(-t*130)+lp(hp(rng.standard_normal(len(t)),2500),9000)*np.exp(-t*420)*.5
+for i in range(12):put(fx,tick(1+.05*(i%4)),36.42+.80*(i/12)**1.15,.15*(1-i/16),-.5+.05*i)                 # the letters go down the alphabet
+for i in range(20):put(fx,tick(.72),37.24+.96*(1-(1-i/20)**1.5),.17,.45)                                       # the dial
+def slice_():t=T(.26);n=rng.standard_normal(len(t));return hp(lp(n,9000),3400)*np.exp(-((t-.07)/.040)**2)+.5*hp(n,6000)*np.exp(-np.maximum(0,t-.09)*22)*(t>.09)
+put(fx,slice_(),39.31,.34,-.1);put(drum,thud(),39.40,.22)
+def glide(m,d,k):t=T(d);u=np.clip(t/d,0,1);u=u*u*(3-2*u);return np.sin(2*np.pi*np.cumsum(f(m-k*(1-u)))/SR)*np.sin(np.pi*np.clip(t/d,0,1))**1.2
+c=CH[chord(int((41-17)//2))];[put(wet,glide(c[j]+12,1.15,k),40.47,.07,p) for j,k,p in((0,9,-.5),(1,-7,.5),(2,5,0))]   # out of tune until you stand in the right place
 # twenty become one: seventy cards into one hand, round the wheel of notes, and the last one lands on the bar
 for r in range(70):
     x=29.60+.78*(r/69)**.85+.34;put(fx,leaf(.7+.6*rng.random()),x,.34,(1 if r%2 else -1)*(1-r/70)*.7)

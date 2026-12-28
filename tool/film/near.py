@@ -1,46 +1,35 @@
-# the bigger faces of the falling cards, in the order they fall, each at the moment named here: a/near/. only cards the owner kept
-import os
+# the bigger faces of the falling cards, in the order they fall, each at the moment named here: a/near/. only cards the owner kept (and the three made for the film)
+# they start one step further on the colour wheel, so that the last to fall is space and the one that turns over is philosophy
+import os,json
 from PIL import Image
-S='''economics-hormuz-oil-cut 90
-sport-ancient-2 110
+S='''sport-ancient-2 112
 nature-longest-straw 150
-science-zero-g-smoke 118
+science-rock-restoration 84
 maths-knot-tricolorability 84
 new-crisis 100
-technology-eshima-rigid-frame 30
-space-corona-outshone 110
+technology-rotor-sail 92
+space-graphene-space-elevator 112
 philosophy-zeno-4 330
 new-cinema 230
-psychology-stranger-distance 96
-new-music 220
+psychology-e-on-forehead 126
+music-piano-1 230
 weird_facts-covered-ferris-wheel 66
-new-art 297
+art-turn-the-ambassadors 72
 new-pop 150
-human_body-dream-switch 104
-medicine-eclipse-blind-spot 72
-food-shark-fin-soup 75
-history-franklin-cannon-shutters 80
-life-jerks-dont-climb 130
-economics-resource-curse-flask 90
-sport-ancient-2 90
-nature-longest-straw 90
-science-zero-g-smoke 73
-maths-windows-of-order 135
+human_body-dream-switch 75
+medicine-eclipse-blind-spot 60
+food-cut-the-farmland 80
+history-caesar-cipher-wheel 100
+life-jerks-dont-climb 186
+economics-home-or-office 60
+sport-ancient-2 98
+nature-glass-co2-savings 84
+science-quasi-crystal-icosahedrons 60
+maths-stack-the-books 100
 new-crisis 215
-technology-micromouse-navigation-speed 61
-space-corona-outshone 120
-philosophy-zeno-4 200
-cinema-cgi-7 120
-psychology-stroop-other-way 30
-music-piano-1 120
-weird_facts-air-holds-you-up 90
-art-florence-5 100
-new-pop 240
-human_body-radiation-breaks-dna 60
-medicine-eclipse-blind-spot 56
-food-shark-fin-soup 60
-history-franklin-cannon-shutters 62
-life-jerks-dont-climb 90'''.splitlines()
-os.makedirs('a/near',exist_ok=True)
+technology-induction-magnetic-field 76
+space-gps-relativity-clocks 109
+philosophy-erase-the-dream 82'''.splitlines()
+KEPT=json.load(open('../oggi/scelte.json'))['loved'];assert not [l for l in S if l.split()[0] not in KEPT and l[:4]!='new-']
 for i,l in enumerate(S):
     d,f=l.split();Image.open(f'clips/h_{d}/f{int(f):05d}.jpg').convert('RGB').resize((640,1060),Image.LANCZOS).save(f'a/near/{i:02d}.jpg',quality=93)

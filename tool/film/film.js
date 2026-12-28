@@ -94,10 +94,10 @@ const s2=scene(8,15.5);
  {const say='There was a cat...',R=rnd(12),at=[];let q=9.45;[...say].forEach((ch,i)=>{if(i===15)q=10.80;at.push(q);q+=i>=15?.22:(.050+.062*R())*(ch===' '?1.55:1)*(i===5?1.6:1)});window.CATK=at;keyed(s2,say,at,9.0,12.0,8,15.5)}
  const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,12.45,14.1,15.5);tick(8,15.5,t=>show(b,t<12.4?0:1-part(t,15.28,15.48)))}
 
-const LEN={"space-hundred-billion-galaxies": 285, "space-red-moon-eclipse": 250, "food-shark-fin-soup": 223, "life-permanent-time-choice": 244, "human_body-dream-switch": 282, "medicine-eclipse-blind-spot": 260, "technology-yellow-button-anomaly": 273, "food-estimated-weight-mark": 247, "new-cinema": 400, "economics-gulf-idle-fleet": 195, "new-art": 429, "economics-resource-curse-flask": 158, "new-pop": 400, "weird_facts-air-holds-you-up": 264, "science-knotted-molecule": 247, "new-music": 414, "weird_facts-covered-ferris-wheel": 116, "history-franklin-cannon-shutters": 214, "science-glass-fused-rock": 206, "nature-nacre-two-components": 194, "science-blue-aerogel": 202, "psychology-stroop-other-way": 264, "economics-hormuz-oil-cut": 117, "maths-collatz-peak": 331, "technology-sky-airspace-blocks": 211, "new-language": 400, "space-frozen-horizon-light": 178, "space-corona-outshone": 262, "language-lost-scripts-3": 247, "science-zero-g-smoke": 160, "life-jerks-dont-climb": 286, "music-piano-1": 316, "cinema-cgi-7": 250, "space-bones-in-orbit": 368, "nature-longest-straw": 184, "maths-mercator-russia": 239, "new-nature": 400, "history-atmosphere-fusion-fire": 183, "psychology-stranger-distance": 155, "art-florence-5": 231, "human_body-radiation-breaks-dna": 286, "pop_culture-denim-6": 291, "philosophy-zeno-4": 523, "sport-ancient-2": 244, "technology-eshima-rigid-frame": 217, "new-crisis": 295, "nature-mariana-trench-depth": 188, "maths-knot-tricolorability": 220, "life-48-hour-shelter": 263, "technology-centrifugal-clutch": 186, "weird_facts-skin-of-aerogel": 214};
+const LEN={"economics-home-or-office":172,"sport-ancient-2":169,"nature-longest-straw":184,"science-quasi-crystal-icosahedrons":148,"maths-knot-tricolorability":220,"new-crisis":296,"technology-induction-magnetic-field":122,"space-graphene-space-elevator":216,"philosophy-zeno-4":523,"new-cinema":400,"psychology-e-on-forehead":213,"music-piano-1":339,"weird_facts-covered-ferris-wheel":116,"art-turn-the-ambassadors":201,"new-pop":400,"human_body-dream-switch":207,"medicine-eclipse-blind-spot":185,"food-shark-fin-soup":223,"history-caesar-cipher-wheel":213,"life-jerks-dont-climb":211};
 const mapOf=(x,a)=>t=>Math.min(LEN[x[0]],keys(...x[1])(t-a));
 // one card a subject, in the order of the colour wheel
-const TW=[['economics-hormuz-oil-cut',[[0,69],[.9,80],[1.4,90]]],['sport-ancient-2',[[0,78],[1.4,134]]],['nature-longest-straw',[[0,76],[1.4,150]]],['science-zero-g-smoke',[[0,69],[.2,76],[.9,112],[1.4,150]]],['maths-knot-tricolorability',[[0,62],[.5,66],[1.1,86],[1.5,100]]],['new-crisis',[[0,112],[.35,120],[1.1,205],[1.45,214]]],['technology-eshima-rigid-frame',[[0,56],[.4,64],[1.5,190]]],['space-corona-outshone',[[0,66],[1.4,128]]],['philosophy-zeno-4',[[0,292],[1.4,402]]],['new-cinema',[[0,110],[1.3,280]]],['psychology-stranger-distance',[[0,76],[1.3,111]]],['new-music',[[0,76],[1.4,280]]],['weird_facts-covered-ferris-wheel',[[0,58],[.6,74],[1.4,100]]],['new-art',[[0,80],[1.3,300]]],['new-pop',[[0,80],[1.3,266]]],['human_body-dream-switch',[[0,60],[1.4,104]]],['medicine-eclipse-blind-spot',[[0,56],[1.4,120]]],['food-shark-fin-soup',[[0,58],[1.5,110]]],['history-franklin-cannon-shutters',[[0,62],[.6,72],[1.2,100]]],['life-jerks-dont-climb',[[0,72],[1.4,140]]]];
+const TW=[['economics-home-or-office',[[0,56],[1.4,69]]],['sport-ancient-2',[[0,84],[1.4,132]]],['nature-longest-straw',[[0,76],[1.4,150]]],['science-quasi-crystal-icosahedrons',[[0,56],[0.5,69],[0.7,84],[1.5,146]]],['maths-knot-tricolorability',[[0,62],[0.5,66],[1.1,86],[1.5,100]]],['new-crisis',[[0,112],[0.35,120],[1.1,205],[1.45,214]]],['technology-induction-magnetic-field',[[0,62],[0.9,82],[1.3,87]]],['space-graphene-space-elevator',[[0,69],[1.4,148]]],['philosophy-zeno-4',[[0,292],[1.4,402]]],['new-cinema',[[0,110],[1.3,280]]],['psychology-e-on-forehead',[[0,64],[0.4,84],[0.75,92],[1.4,132]]],['music-piano-1',[[0,76],[1.4,300]]],['weird_facts-covered-ferris-wheel',[[0,58],[0.6,74],[1.4,100]]],['art-turn-the-ambassadors',[[0,66],[1.4,126]]],['new-pop',[[0,80],[1.3,266]]],['human_body-dream-switch',[[0,60],[1.4,106]]],['medicine-eclipse-blind-spot',[[0,56],[0.6,66],[1.4,73]]],['food-shark-fin-soup',[[0,58],[1.5,110]]],['history-caesar-cipher-wheel',[[0,66],[1.4,126]]],['life-jerks-dont-climb',[[0,72],[1.4,190]]]];
 
 /* ═══ 3 · Astute: the app's own mark, a hand of twenty cards, made of the real ones ═══ */
 const s3=scene(15.5,21.5);
@@ -129,15 +129,15 @@ const s7=scene(38,46);
 const s8=scene(46,52);
 {const O=el(s8,'','position:absolute;inset:0;overflow:hidden;z-index:1'),g=el(O,'','position:absolute;left:960px;top:540px;width:0;height:0');
  const W=196,HH=325,AN=6.1,R=2000,row=[[],[]];
- const DB=[["w00", null], ["w01", "#FFE600"], ["w02", null], ["w03", null], ["w04", null], ["w05", null], ["w06", null], ["w07", null], ["w08", null], ["w09", null], ["w10", null], ["w11", null], ["w12", null], ["w13", null], ["w14", null], ["w15", null], ["w16", null], ["w17", null], ["w18", "#0FA06E"], ["w19", null], ["w20", null], ["w21", null], ["w22", null], ["w23", null], ["w24", null], ["w25", null], ["w26", null], ["w27", null], ["w28", null], ["w29", null], ["w30", null], ["w31", null], ["w32", null], ["w33", null], ["w34", null], ["w35", null], ["w36", "#8B5CFF"], ["w37", null], ["w38", null], ["w39", null], ["w40", null], ["w41", null], ["w42", null], ["w43", null], ["w44", null], ["w45", null], ["w46", null], ["w47", null], ["w48", null], ["w49", null], ["w50", null], ["w51", null], ["w52", null], ["w53", null], ["w54", null], ["w55", null], ["w56", "#FF3B30"], ["w57", null], ["w58", null], ["w59", null], ["w60", null], ["w61", null], ["w62", "#FFB400"], ["w63", null], ["w64", null], ["w65", null], ["w66", null], ["w67", null], ["w68", null], ["w69", null], ["w70", null], ["w71", null], ["w72", null]];DB.forEach(([f,c],i)=>row[i%2].push(el(g,`<img src="a/x/${f}.jpg" style="display:block;width:${W}px;height:${HH}px">${c?`<u style="position:absolute;inset:0;border:5px solid ${c};border-radius:22px"></u>`:''}`,`position:absolute;left:${-W/2}px;top:${-HH/2}px;border-radius:22px;overflow:hidden;backface-visibility:hidden`)));
- // twenty become one: from the greens on, all round the wheel of colours, every card falls into the same hand. the last one is the first question
+ const DB=[["w00", null], ["w01", null], ["w02", null], ["w03", null], ["w04", null], ["w05", null], ["w06", null], ["w07", null], ["w08", null], ["w09", null], ["w10", null], ["w11", null], ["w12", null], ["w13", null], ["w14", null], ["w15", null], ["w16", null], ["w17", null], ["w18", null], ["w19", null], ["w20", null], ["w21", null], ["w22", null], ["w23", null], ["w24", null], ["w25", null], ["w26", null], ["w27", null], ["w28", null], ["w29", null], ["w30", null], ["w31", null], ["w32", null], ["w33", null], ["w34", null], ["w35", null], ["w36", null], ["w37", null], ["w38", null], ["w39", null], ["w40", null], ["w41", null], ["w42", null], ["w43", null], ["w44", null], ["w45", null], ["w46", null], ["w47", null], ["w48", null], ["w49", null], ["w50", null], ["w51", null], ["w52", null], ["w53", null], ["w54", null], ["w55", null], ["w56", null], ["w57", null], ["w58", null], ["w59", null], ["w60", null], ["w61", null], ["w62", null], ["w63", "#FFE600"], ["w64", null], ["w65", null], ["w66", null], ["w67", null], ["w68", null], ["w69", null], ["w70", null], ["w71", null], ["w72", null], ["w73", "#00E093"], ["w74", null], ["w75", null], ["w76", null], ["w77", null], ["w78", null], ["w79", null]];DB.forEach(([f,c],i)=>row[i%2].push(el(g,`<img src="a/x/${f}.jpg" style="display:block;width:${W}px;height:${HH}px">${c?`<u style="position:absolute;inset:0;border:5px solid ${c};border-radius:22px"></u>`:''}`,`position:absolute;left:${-W/2}px;top:${-HH/2}px;border-radius:22px;overflow:hidden;backface-visibility:hidden`)));
+ // twenty become one: all round the wheel of colours, every card falls into the same hand. the last one is the first question
  const T=f=>46+(f-26.5)/.75,N=DB.length,Z=rnd(5),MX=DB.map(()=>[Z()*2-1,Z()*2-1]);
  tick(46,52,t=>{const e=E.out(part(t,46,46.9)),u=t-46,sq=1-part(t,T(30.66),T(30.88));DB.forEach((_,n)=>{const k=n%2,d=row[k][n>>1],s=k?1:-1,o=k?25-u*2.1-(1-e)*6:9+u*2.1+(1-e)*6,r=(n+N-16)%N,a=T(29.60+.78*Math.pow(r/(N-1),.85)),v=E.io(part(t,a,a+.60)),q=Math.max(-9.6,Math.min(9.6,(n>>1)-o));
    if(v<=0&&Math.abs(q)>8.8){d.style.display='none';return}d.style.display='block';
    d.style.zIndex=v>0?r+1:0;
    tr(d,`perspective(2000px) translateY(${lerp(s*(352+(1-e)*420),210,v)}px) translateZ(${R}px) rotateY(${-q*AN*(1-v)}deg) translateZ(${-R}px) rotateY(${-19.48*v}deg) rotateZ(${(MX[n][0]*24*Math.sin(Math.PI*v)+MX[n][1]*3.4*v)*sq}deg) scale(${lerp(1,3.9,v)})`)})});
  // it stands exactly where the picture in depth will find it a moment later: same lens, same edge
- const w=818.2,h=1354.6,P=el(s8,'','position:absolute;inset:0;perspective:2330px;overflow:hidden;z-index:2'),F=el(P,[-20,-12,-4,4,12,19.5].map(z=>`<i style="position:absolute;inset:0;border-radius:84px;background:#acacac;will-change:transform;transform:translateZ(${z}px)"></i>`).join('')+'<img src="a/q/science-zero-g-smoke.jpg" style="position:absolute;inset:0;width:100%;height:100%;border-radius:84px;will-change:transform;transform:translateZ(20.3px);filter:brightness(.945)" decoding="sync">',`position:absolute;left:${960-w/2}px;top:${750-h/2}px;width:${w}px;height:${h}px;transform-style:preserve-3d`);
+ const w=818.2,h=1354.6,P=el(s8,'','position:absolute;inset:0;perspective:2330px;overflow:hidden;z-index:2'),F=el(P,[-20,-12,-4,4,12,19.5].map(z=>`<i style="position:absolute;inset:0;border-radius:84px;background:#acacac;will-change:transform;transform:translateZ(${z}px)"></i>`).join('')+'<img src="a/q/philosophy-erase-the-dream.jpg" style="position:absolute;inset:0;width:100%;height:100%;border-radius:84px;will-change:transform;transform:translateZ(20.3px);filter:brightness(.945)" decoding="sync">',`position:absolute;left:${960-w/2}px;top:${750-h/2}px;width:${w}px;height:${h}px;transform-style:preserve-3d`);
  tick(46,52,t=>{const v=Math.pow(part(t,T(30.40),T(30.98)),2.6);show(F,v>0?1:.001);tr(F,v<=0?'none':`translate3d(${lerp(-1750,0,v)}px,${lerp(-420,0,v)}px,${lerp(420,0,v)}px) rotateY(${lerp(46,-19.48,v)}deg) rotateZ(${-12*Math.sin(Math.PI*v)}deg) scale(${lerp(.5,1,v)})`)});
  const a=H(s8,'Twenty subjects.|*One* sharp mind.',null,398,136);inn(a,46.75,{s:.12});tl.to([...ws(a)].slice(0,2),{opacity:0,duration:.25},T(29.62));tl.to([...ws(a)].slice(2),{opacity:0,duration:.2},T(29.98))}
 
@@ -308,21 +308,22 @@ void main(){float th=c.y+a.x*c.z;vec3 p=vec3(cos(th)*c.x,yy,sin(th)*c.x);vec4 q=
 const HERO=(()=>{
  const V=GL.V,S=2.7,ST=[31,33,35,37,39],CX=.64,TH=.030,EM=300;
  const A=[
-  {id:'science-zero-g-smoke',    t:['Switch off','gravity.'],  map:[[-.6,60],[.15,73],[.95,112],[2,150]]},
-  {id:'technology-eshima-rigid-frame',t:['Drive into the sky.'],map:[[-.6,0],[2.2,66]]},
-  {id:'space-corona-outshone',   t:['Move','the Moon.'],       map:[[-.6,60],[.2,66],[1.05,99],[1.5,110],[2.2,118]]},
-  {id:'new-art',                 t:['Raise','a cathedral.'],   map:[[-.6,66],[.0,70],[1.55,290],[1.9,297]]},
-  {id:'human_body-dream-switch', t:['Catch','a dream.'],       map:[[-.6,43],[.25,56],[1.4,104],[2,108]]}];
+  {id:'philosophy-erase-the-dream',t:['Erase','everything.'],map:[[-.6,60],[.35,69],[1.05,122],[1.30,190],[1.60,246],[2,262]]},
+  {id:'maths-stack-the-books',   t:['Hang a book','in mid-air.'],map:[[-.6,60],[.22,69],[1.25,128],[1.6,160],[2,172]]},
+  {id:'film-caesar',             t:['Crack','Caesar’s','code.'],map:[[-.6,60],[.20,69],[1.20,122],[2,130],[7.60,130],[7.84,140],[7.93,141],[8.06,150]]},
+  {id:'food-cut-the-farmland',   t:['Slice up','the Earth.'], map:[[-.6,60],[.30,69],[.48,78],[.85,100],[1.45,138],[2,150]]},
+  {id:'art-turn-the-ambassadors',t:['Find','the skull.'],    map:[[-.6,60],[.20,69],[1.15,120],[2,140]]}];
  const cx=document.createElement('canvas').getContext('2d');const font=px=>{cx.font=`600 ${px}px Fraunces`;cx.letterSpacing='-0.028em'};
  const G=new Map();                                              // every letter is cut once
  const glyph=ch=>{if(G.has(ch))return G.get(ch);font(EM);const w=cx.measureText(ch).width+EM*.16,h=EM*1.3,s=GL.sheet(w,h,x=>{x.font=`600 ${EM}px Fraunces`;x.textBaseline='alphabetic';x.fillStyle='#fff';x.fillText(ch,EM*.08,EM*.98)});s.W=w/EM;s.H=1.3;G.set(ch,s);return s};
  // a line of loose letters: where each one stands, from the left
  const line=(txt,size,x0,y0)=>{const o=[];font(EM);[...txt].forEach((ch,i)=>{if(ch===' ')return;const a=cx.measureText(txt.slice(0,i+1)).width-cx.measureText(ch).width,g=glyph(ch);o.push({ch,i,s:g,sz:size,x:x0+(a/EM-.08+g.W/2)*size,y:y0+.33*size})});o.w=cx.measureText(txt).width/EM*size;o.n=txt.length;return o};
- let L=[],END=null;
+ let L=[],END=null,CUT=[];const LX=-1.055;
  const R=rnd(77),RN=[...Array(200)].map(()=>[R()*2-1,R()*2-1,R()*2-1,R()]);
- async function load(){const LX=-1.055;for(let i=0;i<5;i++)GL.put(GL.FV[i],1,await GL.img('a/q/'+A[i].id+'.jpg'));   // the question is on the other side of the card
+ async function load(){for(let i=0;i<5;i++)GL.put(GL.FV[i],1,await GL.img('a/q/'+A[i].id+'.jpg'));   // the question is on the other side of the card
 
-  A.forEach((a,i)=>{let sz=.262;if(i===1){sz=.186;L.push(line(a.t[0],sz,0,0));return}const l1=line(a.t[1],sz,LX,.045),l0=line(a.t[0],sz,LX,.045+sz*1.02);l0.forEach(g=>g.up=1);L.push([...l0,...l1])});
+  A.forEach((a,i)=>{const N=a.t.length,sz=N>2?.225:.262;L.push(a.t.flatMap((q,k)=>{const l=line(q,sz,LX,(N>2?.02:.045)+sz*1.02*(N-1-k));l.forEach(g=>{g.ln=k;g.fx=(g.x-LX)/l.w});return l}))});
+  CUT=L[3].map(g=>half(g));
   END=line('All before breakfast.',.300,0,.02)}
  // the lens goes from one to the next; the strongest of the move falls on the beat
  const glide=E.glide,camX=t=>{let x=CX;ST.forEach((s,i)=>x=lerp(x,i*S,i?glide(part(t,s-.74,s+.34)):E.io(part(t,s-.12,s+.85))));return x};
@@ -331,42 +332,48 @@ const HERO=(()=>{
  const view=t=>{const j=glide(part(t,...GO)),dv=E.in(part(t,...DIVE)),i=Math.max(0,ST.findIndex((s,k)=>t<(ST[k+1]??99)-.4)),u=t-ST[i],o=1-E.io(part(t,30.35,31.7)),o2=E.sine(part(t,29,30.7));
    let x=lerp(camX(t),MID,j),d=lerp(3.02-.035*cl(u,0,2),5.05-.10*part(t,41.75,42.3),j),y=lerp(.50,.80,j),ty=lerp(.485,.745,j),yaw=lerp(-.105+.030*cl(u,-.4,2),0,j);
    if(t<31.75){const e=E.io(part(t,30.15,30.95)),k=E.io(part(t,30.9,31.75));d=lerp(lerp(1.72-.05*o2,2.62,e),d,k);y=lerp(lerp(.655,.50,e),y,k);ty=lerp(lerp(.655,.478,e),ty,k);yaw=lerp(lerp(.16,.02,o2),yaw,k);if(t>29)d*=1-.022*Math.sin((t-29)*24)*Math.exp(-(t-29)*8)}   // it has just landed
-   const f=2330,M=[MID,.47+.4705*1,f/3939.4],k=Math.pow(M[2]/5,dv);if(dv>0){d=5*k-.0;const q=cl((1-k)/(1-M[2]/5));y=lerp(.80,M[1]-.0279,q);ty=lerp(.745,M[1]-.0279,q)}
+   const f=2330,M=[MID-.0003*.604,.47+.3874,f*.2580/402],k=Math.pow(M[2]/5,dv),up=110*M[2]/f;if(dv>0){d=5*k-.0;const q=cl((1-k)/(1-M[2]/5));y=lerp(.80,M[1]-up,q);ty=lerp(.745,M[1]-up,q)}
    return{eye:[x+Math.sin(yaw)*d,y,Math.cos(yaw)*d],at:[x,ty,0],f,d,x,j,dv,i,u}};
- const GO=[40.62,41.75],DIVE=[42.16,43.02],MID=2*S;                 // together, then into the Moon
- const put=(o,i,x,y,z,o2={})=>o.push([i.s,{x,z,y,w:i.s.W*i.sz*(o2.k??1),h:i.s.H*i.sz*(o2.k??1),th:.050*(o2.k??1),n:o2.n??12,yaw:o2.yaw||0,pitch:o2.pitch||0,roll:o2.roll||0,piv:.5,dim:o2.dim??1}]);
+ const GO=[40.62,41.75],DIVE=[42.16,43.02],MID=2*S;                 // together, then into Caesar’s dial, which becomes the Sun
+ const put=(o,i,x,y,z,o2={})=>o.push([i.s,{x,z,y,w:i.s.W*i.sz*(o2.kx??1),h:i.s.H*i.sz*(o2.ky??1),th:.050*(o2.k??1),n:o2.n??12,yaw:o2.yaw||0,pitch:o2.pitch||0,roll:o2.roll||0,piv:.5,dim:o2.dim??1}]);
+ // one stroke goes through both lines: what is left of it, and what is right of it
+ const cutX=y=>-.50+(y-.30)*-.16,half=g=>[1,-1].map(sd=>{const w=g.s.W*EM,h=1.3*EM,px=y=>(cutX(g.y+(.5*h-y)/EM*g.sz)-g.x)/g.sz*EM+w/2,a=px(0),b=px(h);if(sd>0?Math.min(a,b)<=0:Math.max(a,b)>=w)return null;
+  if(sd>0?Math.max(a,b)>=w&&Math.min(a,b)>=w:Math.min(a,b)<=0&&Math.max(a,b)<=0)return g.s;const c=GL.sheet(w,h,x=>{x.beginPath();x.moveTo(sd>0?0:w,0);x.lineTo(a,0);x.lineTo(b,h);x.lineTo(sd>0?0:w,h);x.closePath();x.clip();x.font=`600 ${EM}px Fraunces`;x.textBaseline='alphabetic';x.fillStyle='#fff';x.fillText(g.ch,EM*.08,EM*.98)});c.W=g.s.W;c.H=1.3;return c});
+ // Caesar's own trick: every letter a few places along the alphabet, coming back one place at a time
+ const caesar=(ch,k)=>{const c=ch.charCodeAt(0),b=c>96&&c<123?97:c>64&&c<91?65:0;return b?String.fromCharCode(b+((c-b+k)%26+26)%26):ch};
  // each word in its own way. u = seconds since its beat
+ const rise=(g,u,a=-.40,k=.012)=>E.o3(part(u,a+(g.i+g.ln*4)*k,a+.40+(g.i+g.ln*4)*k));
  const MOVES=[
-  (o,g,k,u,X)=>{const r=RN[k],v=Math.max(0,u-.62-.22*r[3]-(g.up?.10:0)),q=v*v/(v+.35);const c=E.o3(part(u,-.02+g.i*.012,.40+g.i*.012));put(o,g,X+g.x+r[0]*.05*q-.10*(1-c),g.y+q*(.20+.10*r[3]),.03*r[2]*q,{roll:r[0]*q*.75,yaw:r[1]*q*.9,pitch:r[2]*q*.5,dim:c})},
-  (o,g,k,u,X,L)=>{// one road: flat, up, and level at the top. every letter drives along it
-   const e=E.out(part(u,-.55+g.i*.030,.72+g.i*.030)),s=(g.x-L.w)*1+1.60-(1-e)*2.4+.045*Math.max(0,u),p=road(s);if(p[0]<-1.75)return;
-   // over the top the road is level again, first letter first, and the line can be read straight
-   const q=(L.length-1-g.i)*.017,c=E.io(part(u,.20+q,.70+q));put(o,g,X+lerp(p[0]+Math.sin(-p[2])*.33*g.sz,g.x-1.055,c),lerp(p[1]+Math.cos(p[2])*.33*g.sz,.40+.33*g.sz,c)+.05*Math.sin(Math.PI*c),0,{roll:p[2]*(1-c)})},
-  (o,g,k,u,X,L)=>{const oo=L.filter(q=>q.ch==='o'&&!q.up),me=oo.indexOf(g);let x=X+g.x,z=0;if(me===0){const e=E.io(part(u,.25,.95))-E.io(part(u,1.38,1.85));x+=(oo[1].x-oo[0].x)*e;z=.10*Math.min(1,e*4)}const nt=night(u),e=E.out(part(u,-.55+g.i*.02,.35+g.i*.02));put(o,g,x+(1-e)*.7,g.y,z,{dim:(me===1?1:1-.86*nt)})},
-  (o,g,k,u,X)=>{const e=E.out(part(u,-.30+Math.abs(g.x+.45)*.42+(g.up?.18:0),.75+Math.abs(g.x+.45)*.42+(g.up?.18:0)));put(o,g,X+g.x,g.y-(1-e)*.78,0)},
-  (o,g,k,u,X)=>{const r=RN[k+40],e=E.io(part(u,-.45,.80+.2*r[3])),w=1-e;put(o,g,X+g.x+r[0]*.55*w+.010*Math.sin(u*2+k),g.y+(.18+.25*r[1])*w+.012*Math.sin(u*2.3+k*1.7),r[2]*.9*w,{roll:r[0]*.9*w+.03*Math.sin(u*1.9+k),yaw:r[1]*1.1*w})}];
- // the bridge: length along it -> x, y, slope
- const RD=(()=>{const P=[],f=x=>{const v=Math.max(0,x+.78);return .95*v*v/(v+.42)};let s=0,x=-3.2,y=0;const h=.004;while(x<1.2){P.push([s,x,y]);const y2=f(x+h);s+=Math.hypot(h,y2-y);x+=h;y=y2}const i0=P.findIndex(p=>p[1]>=-1.16);const o=P[i0][0];P.forEach(p=>p[0]-=o);return P})();
- const road=s=>{const h=(RD[RD.length-1][0]-RD[0][0])/(RD.length-1);let i=Math.max(0,Math.min(RD.length-8,Math.floor((s-RD[0][0])/h)));while(i<RD.length-8&&RD[i+1][0]<s)i++;while(i>0&&RD[i][0]>s)i--;const a=RD[i],b=RD[i+1],f=(s-a[0])/(b[0]-a[0]),c=RD[Math.min(RD.length-1,i+7)],d=RD[Math.max(0,i-6)];return[lerp(a[1],b[1],f),lerp(a[2],b[2],f),Math.atan2(c[2]-d[2],c[1]-d[1])]};
- const night=u=>part(u,.80,1.05)*(1-part(u,1.45,1.85));
+  // rubbed out from side to side, a line at a time. the i stays, as it does on the card
+  (o,g,k,u,X)=>{const c=rise(g,u,.02),me=g.ch==='i',a=g.ln?.94+.22*(1-g.fx):.80+.14*g.fx,q=me?0:part(u,a,a+.07),r=RN[k%200];
+   if(q<1)put(o,g,X+g.x-.10*(1-c),g.y,0,{dim:c*(1-q)});
+   if(!me&&u>a&&u<a+.75)for(let n=0;n<3;n++){const z=RN[(k*7+n*31)%200],v=u-a,b={s:glyph('.'),sz:.06+.09*z[3]};put(o,b,X+g.x+z[0]*.07+z[1]*.34*v,g.y+.17*RN[(k*13+n*17+5)%200][3]+(.16+.20*z[3])*v-1.35*v*v,.05+.12*z[2]*v,{n:4,k:1,roll:z[0]*6*v,dim:1-part(v,.45,.75)})}},
+  // two books in a pile. the one on top goes out over the edge, a step at a time
+  (o,g,k,u,X)=>{const a=g.ln?-.52:-.34,e=part(u,a,a+.30),st=[.30,.55,.80,1.05].reduce((s,q)=>s+E.out(part(u,q,q+.20)),0)/4;if(e<=0)return;const y=(1-E.in(e))*1.1,b=.020*Math.sin(Math.PI*part(u,a+.30,a+.44));put(o,g,X+g.x+(g.ln?-.0:.11*st),g.y+y+b,0)},
+  // from Caesar's letters to ours
+  (o,g,k,u,X)=>{const a=-.55+(g.i+g.ln*3)*.045,n=Math.max(0,Math.ceil(7-(u-a)*15)),q=u<a?caesar(g.ch,7+(k%5)):caesar(g.ch,n),s=glyph(q),c=part(u,a-.25,a-.05);put(o,{s,sz:g.sz},X+g.x+(s.W-g.s.W)*0,g.y+(n&&u>a?.012*Math.sin(((u-a)*15%1)*Math.PI):0),0,{dim:c*(n?.62:1)})},
+  // cut in two with the card
+  (o,g,k,u,X)=>{const c=rise(g,u),e=E.out(part(u,.34,.62))*(1+.10*part(u,.6,2));CUT[g.k].forEach((s,n)=>{if(!s)return;const d=n?1:-1;put(o,{s,sz:g.sz},X+g.x-.10*(1-c)+d*.034*e,g.y-d*.030*e,n?.012*e:0,{dim:c,roll:-d*.012*e})})},
+  // a smear, until you stand in the right place
+  (o,g,k,u,X)=>{const e=E.io(part(u,-.50,.62)),st=lerp(6.5,1,e),fl=lerp(.16,1,e),a=lerp(.34,0,e),x=(g.x-LX)*st,y=(g.y-.17)*fl;put(o,g,X+LX+x*Math.cos(a)-y*Math.sin(a)-(1-e)*1.4,.17+y*Math.cos(a)+x*Math.sin(a)-(1-e)*.30,-.25*(1-e),{kx:st,ky:fl,roll:a,dim:part(u,-.55,-.30)})}];
  const stations=t=>A.map((a,i)=>i).filter(i=>t>=40.4||Math.abs(i*S-camX(t))<S*1.02);
  return{ST,A,load,DIVE,
   // the pictures the cards need at this second
   view,faces:t=>stations(t).map(i=>[i,'h_'+A[i].id,Math.round(keys(...A[i].map)(t-ST[i]))]),
   draw(t){V.dust=0;V.vig=.35;V.gain=1;V.near=.05;V.far=40;V.glo=.8;V.ink=0;V.A=null;V.expo=1;V.roll=0;V.upv=[0,1,0];V.mirF=.95;V.fog=[7,.12];V.spot=[0,0,0,0];
    const w=view(t),{d,x,j,dv,i,u}=w;V.f=w.f;V.eye=w.eye;V.at=w.at;
-   const fz=i===4&&t<40.5?lerp(1.5,0,E.io(part(u,-.35,.75))):0;V.F=Math.max(.3,d-fz);V.ap=lerp(i===4?.050:.020,.010,j)*(1-dv*.999);
-   GL.setCam(V.j);const cuts=[],nt=t>=34.6&&t<37.4?night(t-35):0;
-   A.forEach((a,n)=>{const v=t-ST[n];if(j<=0&&Math.abs(n*S-x)>S*1.05)return;const lift=n===0?.10*Math.pow(Math.max(0,v-.7),1.6)*(1-part(t,33.2,33.6)):0;
-     let cxn=n*S+CX,yw=-.155+.05*cl(v,-.5,2),yy=lift,rl=n===0?.05*Math.pow(Math.max(0,v-.8),1.4)*(1-part(t,33.2,33.6)):0;const g=glide(part(t,GO[0]+.03*Math.abs(n-2),GO[1]+.03*Math.abs(n-2)));cxn=lerp(cxn,MID+(n-2)*.688,g);yw=lerp(yw,0,g);yy=lerp(yy,.47,E.back(g));
+   V.F=d;V.ap=lerp(.020,.010,j)*(1-dv*.999);
+   GL.setCam(V.j);const cuts=[];
+   A.forEach((a,n)=>{const v=t-ST[n];if(j<=0&&Math.abs(n*S-x)>S*1.05)return;
+     let cxn=n*S+CX,yw=-.155+.05*cl(v,-.5,2),yy=0,rl=0;const g=glide(part(t,GO[0]+.03*Math.abs(n-2),GO[1]+.03*Math.abs(n-2)));cxn=lerp(cxn,MID+(n-2)*.688,g);yw=lerp(yw,0,g);yy=lerp(yy,.47,E.back(g));
      // every card comes with its question to us, and turns on the beat; together they turn once more, one after the other
      const tn=turn(v),sp=E.io(part(t,40.78+n*.075,41.62+n*.075)),lf=Math.sin(Math.PI*cl(tn)),yT=yw-Math.PI*(1-tn)+2*Math.PI*sp;yy+=.035*lf+.05*Math.sin(Math.PI*sp);
      GL.push(cxn,yy,.22*lf,yT,0,.604,1,TH,200+n*100,201+n*100,0,(dv>0?1-(n===2?part(t,42.93,43.10):part(t,42.80,42.90)):1),1,1,1,rl)});
    // the words
-   if(t<41.1)L.forEach((l,n)=>{const v=t-ST[n];if(v<-1.1||Math.abs(n*S-x)>S*1.1)return;const sink=n===4?E.in(part(t,40.55,41.0)):E.in(part(t,40.36,40.72));const o=[];l.forEach((g,k)=>MOVES[n](o,g,k+n*22,v,n*S,l));if(sink>0)o.forEach(c=>c[1].y-=sink*.9);cuts.push(...o)});
+   if(t<41.1)L.forEach((l,n)=>{l.forEach((g,k)=>g.k=k);const v=t-ST[n];if(v<-1.1||Math.abs(n*S-x)>S*1.1)return;const sink=n===4?E.in(part(t,40.55,41.0)):E.in(part(t,40.36,40.72));const o=[];l.forEach((g,k)=>MOVES[n](o,g,k+n*22,v,n*S,l));if(sink>0)o.forEach(c=>c[1].y-=sink*.9);cuts.push(...o)});
    if(t>40.9){const w=END.w;END.forEach((g,k)=>{const e=E.out(part(t,41.02+g.i*.022,41.75+g.i*.022));if(e>0)put(cuts,g,MID-w/2+g.x,g.y-(1-e)*.5,.55,{n:14,dim:1-part(t,42.5,42.8)})})}
    V.expoCard=1;GL.pass(cuts,false);
-   // night falls while we go in: the drawn Moon becomes the real one
+   // everything round the dial goes dark while we go in: the drawn circle becomes the real one
    const s=part(t,42.93,43.10);if(s>0){V.dust=s;V.gain=lerp(1,1.5,s);V.vig=lerp(.35,.15,s);GL.sky.sun([960,430,402,0],[960,430,402*1.035,1],[s,0],t,true)}}}})();
 
 /* ═══ the Sun, and the day it goes out ═══ */
@@ -427,9 +434,9 @@ const TX={fall:67+MORE,answer:'The Sun could be gone already.'};let DOM=null;con
   ang[NR-1]=0;for(let i=NR-2;i>=0;i--){const d=gaps[i],h=run[i][3],D=run[i+1][2]-run[i][2],rest=lean(d,h,0,D);if(i>m)ang[i]=0;else if(i===m){const u=(t-T[i])/(T[i+1]-T[i]);ang[i]=rest*(i<1||i===NR-2?Math.pow(u,2.1):kickf(u))}else ang[i]=i===NR-2?rest:lean(d,h,ang[i+1],D)}
   const P=o.P,sol=E.io(part(t,X0-.50,X0-.06)),cd=E.sine(part(t,X0+1.7,X0+2.9))*(1-E.sine(part(t,FT+.42,FT+1.10)));for(let i=0;i<NR-1;i++){const r=run[i];if(P!==undefined&&(i<P-22||i>P+34))continue;const nx=ang[i-1]||0,v0=i>4&&nx>.35?Math.cos(nx-ang[i])-DD*Math.sin(Math.max(0,ang[i])):0;
    if(r[4]){const s=r[4];cuts.push([s,{x:r[0],z:r[1]-(i?0:.5*(1-sol)*.11),w:s.W,h:s.H,th:i?.13:lerp(.003,.11,sol),n:i?20:16,pitch:ang[i],dim:(i?part(t,T[i]-.20,T[i]+.03):lerp(1.16,1,sol))*(1-.86*part(t,T[i+1]-.14,T[i+1]+.16))}])}
-   else if(cd>.004){const k=r[5],c=SLIN[k%20];GL.push(r[0],0,r[1],r[2],ang[i],CW,1,TH,100+k%40,-1,v0,cd,c[0],c[1],c[2],0)}}
+   else if(cd>.004){const k=r[5],c=SLIN[(k+1)%20];GL.push(r[0],0,r[1],r[2],ang[i],CW,1,TH,100+k,-1,v0,cd,c[0],c[1],c[2],0)}}
   // the last one. it shivers when it is touched; then it turns, and its back is the app
-  {const u=part(t,FT,FT+FD),tn=u<.4?.5*Math.pow(u/.4,2):.5+.5*TURN((u-.4)/.6),v=Math.max(0,t-T[NR-1]),k=E.io(part(tn,.22,.78)),W2=lerp(CW,ICON,k),H2=lerp(1,ICON,k),c=SLIN[(N-1)%20].map(q=>lerp(q,1,k));
+  {const u=part(t,FT,FT+FD),tn=u<.4?.5*Math.pow(u/.4,2):.5+.5*TURN((u-.4)/.6),v=Math.max(0,t-T[NR-1]),k=E.io(part(tn,.22,.78)),W2=lerp(CW,ICON,k),H2=lerp(1,ICON,k),c=SLIN[N%20].map(q=>lerp(q,1,k));
    const near=E.sine(part(t,X0+4,X0+8));if(o.last!==0)GL.push(END[0],.5-H2/2+.03*Math.sin(Math.PI*cl(tn)),END[1],Math.PI*tn,-.05*Math.exp(-5*v)*Math.sin(19*v),W2,H2,TH,700,701,t<FT?.05*part(v,0,.02):0,lerp(cd>.004||t>FT?1:0,1.173,k)*(t<FT?E.sine(part(t,X0+1.7,X0+2.9))*lerp(.55,1,near):1),c[0],c[1],c[2],0)}
   GL.pass(cuts,false)};
  return DOMf};
@@ -612,7 +619,7 @@ void main(){vec3 N=normalize(vN);bool fr=dot(N,eyeR-vP)>0.;vec2 u=vU;if(!fr)u.x=
 const D1=DUR+1;
 // ── the picture in depth: which one, at which second
 const FVN={},UP=new Map();const up=async(i,l,u)=>{const k=i+'.'+l;if(FVN[k]===u)return 0;FVN[k]=u;let im=UP.get(u);if(!im){im=await(u[0]==='h'?frame(...u.split('#')):GL.img(u));if(u[0]!=='h'){UP.set(u,im);if(UP.size>12)UP.delete(UP.keys().next().value)}}GL.put(GL.FV[i],l,im);return 1};
-const LAST=()=>{const[i,id,f]=HERO.faces(36.9).find(a=>a[0]===2);return id+'#'+f};
+const LAST=()=>{const[i,id,f]=HERO.faces(31.2).find(a=>a[0]===0);return id+'#'+f};
 window.GLS=async(t,k,n,M,shut)=>{
  const on=t>=31&&t<79||t>=66.35+MORE&&t<DOM.FT+1.2;GL.cv.style.display=on?'block':'none';if(!on)return;
  if(t<45.1){for(const[i,id,f]of HERO.faces(t-2))if(await up(i,0,id+'#'+f))GL.mips(GL.FV[i]);return GL.frame(t,k,n,M,shut,ts=>HERO.draw(ts-2))}
@@ -692,5 +699,5 @@ const WARP=[[0,0],[15.5,15.5],[19.5,21.5],[26.5,29.5],[31,35.5],[999,1003.5]];wi
   await Promise.all(wait);await Promise.all(clips.map(async c=>{if(t<c.a||t>=c.b)return;const n=Math.round(c.map(t));if(c.last===n)return;c.g.imageSmoothingQuality='high';c.g.drawImage(await frame(c.src?c.src(t):c.id,n),0,0,c.w,c.h);c.last=n}))};
 window.ready=(async()=>{await Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('600 40px Figtree'),document.fonts.load('800 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
  const n2=i=>String(i).padStart(2,'0'),load=async(A,n,u)=>{for(let i=0;i<n;i+=10)await Promise.all([...Array(Math.min(10,n-i))].map(async(_,j)=>GL.put(A,i+j,await GL.img(u(i+j)))));GL.mips(A)};
- await load(GL.FB,40,i=>`a/near/${n2(i)}.jpg`);await HERO.load();await SKY.load();await REST.load();DOM=makeDOM();
+ await load(GL.FB,28,i=>`a/near/${n2(i)}.jpg`);await HERO.load();await SKY.load();await REST.load();DOM=makeDOM();
  window.TIMES={cat:CATK,typed:TYPED,run:DOM.T,turn:DOM.FT}})();
