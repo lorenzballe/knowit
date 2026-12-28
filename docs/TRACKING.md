@@ -35,7 +35,7 @@ will find in six months.
   Play. Sezione 2.
 - **Cosa non va mai da nessuna parte:** quello che il lettore scrive o
   cerca, il nome, l'email, i codici amico. Nelle registrazioni di PostHog
-  tutto il testo è nascosto. L'interruttore *Profilo → Dati di utilizzo*
+  tutto il testo è nascosto. L'interruttore *Profilo → Impostazioni → Dati di utilizzo*
   spegne tutto PostHog, eventi nuovi compresi.
 - **Quanto pesa.** Un lettore assiduo (6 aperture al giorno, le 5 carte,
   3 visite in Esplora con 8 carte aperte e una storia vista fino in fondo)
@@ -114,7 +114,7 @@ These hold at every call site, old and new.
   after a no; what is stamped on every event and who the
   reader is are kept on the phone and said when a yes starts it. Kept as
   `knowit.analytics` with `knowit.analytics.asked`; an old switch turned off
-  counts as a no, an old default of on as no answer. *Profile → Usage data*
+  counts as a no, an old default of on as no answer. *Profile → Settings → Usage data*
   is the same answer, and survives a sign-out. The trace is not
   measurement: it is the personalisation the reader uses the app for, and
   the privacy policy says so.
@@ -422,6 +422,7 @@ is in its card facts.
 | `explore scrolled` | Explore goes a tenth further down | `depth` | | T:`xd` only |
 | `card read elsewhere` | a card is read for the first time outside the day | card facts | it is never dealt again | P, T:`read` |
 | `explore filtered` | a subject chip, or a subject in a strip of them on the page | `subject` | | P, T:`xf` |
+| `explore door opened` | Courses or Books in the row at the top of Explore | `door` (`courses`, `books`) | | P |
 | `explore noted` **new** | something a reader did in a section of Explore that nothing else records — a reaction, a bet, a stance — said by the section's block (`ExploreHost.note`) | `shelf` (the section's id), `block`, `noted` (what the block calls it), and the block's own facts: `pill_id` and the rest. What the families call it: purpose `thats me`, `life topics`, `trick spotted`, `read or do`; bets `bet laid`, `bet revealed`; shapes `turned`, `paged`, `raised`, `expanded`, `collapsed`; screens `expert picked`, `subject picked`, `asked`, `asked forgotten`, `why`, `why again`, `chain picked`, `era picked`, `stance`, `said` — none carries words the reader typed | what the server-placed sections are used for, one event for every block | P, T:`xn` |
 | `explore search opened`, `explore search closed` | the search field | `had_query` | | P |
 | `explore searched` | a search returns | `query_length`, `words`, `results` — never the text | | P, T:`xs` |
@@ -543,14 +544,14 @@ a yes on the sheet leads to the system's prompt.
 | `place answered` | the sheet is answered, or swiped away | `choice` (`yes`, `not_now`) | P |
 | `location permission answered` | the system's prompt, put after a yes | `granted`, `precise` (iOS: the precise position or the approximate one; Android: always `false`, since only the approximate one is asked for; absent when not granted) | P |
 | `place set` | a place is read and kept: after a yes, from Profile's "Use my location now", by the weekly read when the reader has moved, or after the permission was given in the phone's settings | `country`, `region` (as `place_region`, §4), `city`, `changed` (the place kept is not the one kept before; none before counts as a change), `from` (`day done`, `explore`, `profile`, `refresh`, `settings`) | P, T:`place` |
-| `place removed` | Profile → Where you live → Remove, and the account deleted | `$unset`: `place_country`, `place_region`, `place_city`, which PostHog takes off the profile | P, T:`unplace` |
+| `place removed` | Profile → Settings → Where you live → Remove, and the account deleted | `$unset`: `place_country`, `place_region`, `place_city`, which PostHog takes off the profile | P, T:`unplace` |
 
 The weekly read (`AppState.refreshPlaceIfDue`) that finds the reader where
 they were says nothing. **No event, property, profile field or trace field
 ever carries a latitude or a longitude**, raw or rounded: the point stays in
 the backup's `place`, rounded to a tenth of a degree, and
 `test/place_capture_test.dart` fails if one reaches the sink or the trace.
-Like every event, all five stop with *Profile → Usage data*.
+Like every event, all five stop with *Profile → Settings → Usage data*.
 
 ### 6.13 The server's word: the document, the gate, experiments
 

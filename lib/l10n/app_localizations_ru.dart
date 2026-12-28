@@ -9043,7 +9043,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileGuideTitle => 'Здесь ты настраиваешь Astute';
 
   @override
-  String get profileGuideLine => 'Твои темы, навыки и напоминание — чуть ниже.';
+  String get profileGuideLine =>
+      'Темы и навыки ниже. Напоминание — за шестерёнкой.';
 
   @override
   String get profileGuideClose => 'Закрыть';
@@ -9606,7 +9607,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'В любой момент в подписках твоего магазина: на iPhone в Настройках, под твоим именем, затем Подписки; на Android в Play Маркете, в разделе Платежи и подписки. Или через «Управлять подпиской» в Профиле.';
+      'В любой момент в подписках твоего магазина: на iPhone в Настройках, под твоим именем, затем Подписки; на Android в Play Маркете, в разделе Платежи и подписки. Или в приложении: Профиль → Настройки → Управлять подпиской.';
 
   @override
   String get paywallFaqBeginnerQ => 'Подходит ли новичкам?';
@@ -9641,11 +9642,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => 'Полный доступ: все карточки, курсы и книги';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'День $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'Мы напомним';
@@ -10783,7 +10779,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'То, что ты пишешь, уходит в Claude, ИИ компании Anthropic, без твоего имени. Для заметки недели уходят и твои цифры за неделю. Передумать можно в любой момент в Профиле.';
+      'То, что ты пишешь, уходит в Claude, ИИ компании Anthropic, без твоего имени. Для заметки недели уходят и твои цифры за неделю. Передумать можно в любой момент: Профиль → Настройки.';
 
   @override
   String get aiWordsYes => 'Да, отправить';
@@ -11069,4 +11065,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Первый курс бесплатный.';
+
+  @override
+  String get settingsTitle => 'Настройки';
 }

@@ -592,14 +592,17 @@ class ProfileTraining extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Flexible(child: Eyebrow(l.trainingTitle)),
-                Text(
-                  l.edit,
-                  style: AppText.body(
-                    size: 12.5,
-                    weight: FontWeight.w500,
-                    color: p.link,
+                // Nothing picked, nothing to edit: the box says "Choose
+                // skills" itself.
+                if (picked.isNotEmpty)
+                  Text(
+                    l.edit,
+                    style: AppText.body(
+                      size: 12.5,
+                      weight: FontWeight.w500,
+                      color: p.link,
+                    ),
                   ),
-                ),
               ],
             ),
             const SizedBox(height: 11),

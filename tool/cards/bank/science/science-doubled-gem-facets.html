@@ -17,17 +17,17 @@
 <article class="card" id="card" data-topic="science" data-kind="Drag · see">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">BIREFRINGENCE</span></div>
-    <h2 class="q">What happens when you look at a gemstone through a magnifying glass?</h2>
+    <h2 class="q">Why do some gems look doubled under a magnifying glass?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic" aria-label="A cut gemstone seen from above, and a magnifying glass you can drag"></svg>
       <div id="why" class="gone">
         <p class="big">Every main edge doubles.</p>
-        <p class="body">Many gems split each ray of light in two, on slightly different paths: birefringence. Under a lens, every edge shows twice.</p>
+        <p class="body">Zircon and moissanite split each ray of light in two, on slightly different paths: birefringence. A diamond doesn’t, so doubled edges can give a fake away.</p>
       </div>
     </div>
     <p class="say" id="say">Drag the magnifying glass over the gem.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Under a lens, birefringence makes a gem's facet edges look doubled.</div>
-    <div class="foot"><span class="src">Source · Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Doubled edges under a lens mean a stone that splits light. A diamond never does.</div>
+    <div class="foot"><span class="src">Source · American Gem Society, “Under the Scope: A Diamond Simulant”</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -165,7 +165,8 @@ Kit.play.card = async () => {
   const sx = r.left + G.cx + rel.x * G.R, sy = r.top + G.cy + rel.y * G.R;
   const ev = (t, x, y) => pic.dispatchEvent(new PointerEvent(t, {clientX: x, clientY: y, pointerId: 1, bubbles: true}));
   ev('pointerdown', sx, sy);
-  const ex = r.left + G.cx + G.R * 0.1, ey = r.top + G.cy + G.R * 0.05;
+  // The lens rests on the facets, not on the bare table in the middle, where there is no edge to double.
+  const ex = r.left + G.cx + G.R * 0.36, ey = r.top + G.cy + G.R * 0.2;
   for (let i = 1; i <= 10; i++) ev('pointermove', sx + (ex - sx) * i / 10, sy + (ey - sy) * i / 10);
   ev('pointerup', ex, ey);
   await new Promise(r => setTimeout(r, 900));

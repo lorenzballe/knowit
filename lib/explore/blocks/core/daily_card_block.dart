@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../data/pill_bank.dart';
+import '../../../data/topics.dart' show inkOn;
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
 import '../../../theme.dart';
@@ -603,16 +604,26 @@ class _Figure extends StatelessWidget {
 }
 
 /// What a figure counts, and under it, in the lit dots' colour, the part of
-/// it they are.
+/// it they are. On paper a light colour is no colour for letters: those
+/// words are ink, with the colour under them as a marker leaves it.
 class NumberLines extends StatelessWidget {
   const NumberLines({
     super.key,
     required this.item,
     this.align = TextAlign.start,
+    this.ink = Colors.white,
+    this.marked = false,
   });
 
   final DailyItem item;
   final TextAlign align;
+  final Color ink;
+
+  /// Whether the lit words are marked rather than coloured.
+  final bool marked;
+
+  /// How far the marker runs past the words, each side.
+  static const double marker = 9;
 
   static TextStyle get style => AppText.body(
     size: 18,
@@ -621,25 +632,52 @@ class NumberLines extends StatelessWidget {
     color: Colors.white,
   );
 
+  static const TextStyle _strong = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontVariations: [FontVariation('wght', 700)],
+  );
+
   @override
   Widget build(BuildContext context) {
+    final Color accent = item.colour('accent', const Color(0xFFFFE600));
+    final String? lit = item.text('lit');
+    final TextStyle base = style.copyWith(color: ink);
+    if (marked && lit != null) {
+      return Column(
+        crossAxisAlignment: switch (align) {
+          TextAlign.center => CrossAxisAlignment.center,
+          _ => CrossAxisAlignment.start,
+        },
+        children: [
+          Text(item.text('line') ?? '', textAlign: align, style: base),
+          const SizedBox(height: 5),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: accent,
+              borderRadius: BorderRadius.circular(7),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(marker, 2, marker, 3),
+              child: Text(
+                lit,
+                textAlign: align,
+                style: base.merge(_strong).copyWith(color: inkOn(accent)),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
     return Text.rich(
       textAlign: align,
       TextSpan(
         text: item.text('line'),
         children: [
-          if (item.text('lit') case final String lit)
-            TextSpan(
-              text: '\n$lit',
-              style: TextStyle(
-                fontWeight: FontWeight.w700,
-                fontVariations: const [FontVariation('wght', 700)],
-                color: item.colour('accent', const Color(0xFFFFE600)),
-              ),
-            ),
+          if (lit != null)
+            TextSpan(text: '\n$lit', style: _strong.copyWith(color: accent)),
         ],
       ),
-      style: style,
+      style: base,
     );
   }
 }

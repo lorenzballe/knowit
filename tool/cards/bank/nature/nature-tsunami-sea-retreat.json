@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "What is the main early warning sign of a tsunami?",
-  "answer": "The main early warning sign of a tsunami is a sudden retreat of the sea, which exposes the seabed and leaves boats stranded. It is practically the only real advance warning, and it comes about five minutes before the wave.",
-  "move": "If the sea suddenly retreats, leave the beach: the wave is about five minutes away.",
+  "question": "The sea suddenly pulls back from the beach. What does it mean?",
+  "answer": "A tsunami may be minutes away: get to high ground at once. Not every tsunami pulls the sea back first, so a long, strong earthquake or a roar from the sea is a warning too.",
+  "move": "By the sea, a long quake, a roar or a draining beach all mean the same: climb now, don't wait.",
   "keywords": [
     "tsunami",
     "seabed",
@@ -29,10 +29,10 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A calm beach scene with a slider for watching the sea in the minutes before a tsunami wave. The question asks what the main early warning sign of a tsunami is, with choices: Calm, Sea retreats, or Wave."
+    "label": "A calm beach scene with a slider for watching the sea in the minutes before a tsunami wave: calm, then the sea retreats, then the wave. The question asks what it means when the sea suddenly pulls back."
   },
-  "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
-  "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=937s",
+  "source": "American Geosciences Institute, tsunami warning signs",
+  "reference": "https://www.americangeosciences.org/critical-issues/faq/what-are-natural-warning-signs-tsunami",
   "written": "2026-11-03",
   "pick": 2
 }

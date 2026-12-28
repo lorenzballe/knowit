@@ -52,6 +52,10 @@ const bool _full = bool.fromEnvironment('TOUR_FULL');
 /// 0 for today; 8 for every weekday's at once, to see them all.
 const int _weekday = int.fromEnvironment('TOUR_WEEKDAY');
 
+/// Milliseconds more to wait before each picture, for a drawing that takes
+/// its time to finish (the day's number lights its dots one by one).
+const int _wait = int.fromEnvironment('TOUR_WAIT');
+
 /// The phones, each with its insets.
 const Map<String, (Size, EdgeInsets)> _phones = {
   'se': (Size(375, 667), EdgeInsets.only(top: 20)),
@@ -374,6 +378,9 @@ void main() {
         '${_weekday == 0 ? '' : '-day$_weekday'}'
         '${_full ? '-full' : ''}';
     Future<void> take(String shot) async {
+      for (int ms = 0; ms < _wait; ms += 100) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       await _decodeShown(tester);
       await expectLater(
         find.byType(MaterialApp).first,

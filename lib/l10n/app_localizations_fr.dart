@@ -8513,7 +8513,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Tes sujets, compétences et rappel, juste en dessous.';
+      'Sujets et compétences juste en dessous. Le rappel, derrière l’engrenage.';
 
   @override
   String get profileGuideClose => 'Fermer';
@@ -9064,7 +9064,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'Quand tu veux, dans les abonnements de ton store : sur iPhone dans Réglages, sous ton nom, puis Abonnements ; sur Android dans le Play Store, sous Paiements et abonnements. Ou depuis Gérer l’abonnement dans ton Profil.';
+      'Quand tu veux, dans les abonnements de ton store : sur iPhone dans Réglages, sous ton nom, puis Abonnements ; sur Android dans le Play Store, sous Paiements et abonnements. Ou dans l’app : Profil → Réglages → Gérer l\'abonnement.';
 
   @override
   String get paywallFaqBeginnerQ => 'Est-ce pour les débutants ?';
@@ -9100,11 +9100,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paywallTlTodayLine =>
       'Accès complet : chaque carte, cours et livre';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'Jour $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'On te prévient';
@@ -10217,7 +10212,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Ce que tu écris va à Claude, l’IA d’Anthropic, sans ton nom. Pour la note de la semaine, tes chiffres y vont aussi. Change d’avis quand tu veux, dans Profil.';
+      'Ce que tu écris va à Claude, l’IA d’Anthropic, sans ton nom. Pour la note de la semaine, tes chiffres y vont aussi. Change d’avis quand tu veux : Profil → Réglages.';
 
   @override
   String get aiWordsYes => 'Oui, envoyer';
@@ -10491,4 +10486,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Ton premier cours est gratuit.';
+
+  @override
+  String get settingsTitle => 'Réglages';
 }

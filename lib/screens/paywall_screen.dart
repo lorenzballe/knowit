@@ -32,7 +32,7 @@ import '../data/goals.dart' show Goal;
 import '../data/paywall_reviews.dart';
 import '../data/levels.dart' show LevelMemory;
 import '../data/pill_bank.dart' show PillBank;
-import '../data/pills_repository.dart' show dateKey, dealableOn;
+import '../data/pills_repository.dart' show dateKey, dayShift, dealableOn;
 import '../data/topics.dart' show TopicStyle, kTopicOrder, kTopics;
 import '../data/video_cards.dart' show videoCardOf;
 import '../measure/screens.dart' show ScreenPresence;
@@ -223,14 +223,18 @@ enum PaywallVariant {
 /// they are on average and how often they are right, in whole percent, and
 /// the signed gap between the two, positive when more sure than right.
 ({int sure, int right, double gap})? _readerNumbers(AppState app) {
-  final double? gap = app.overconfidence;
+  final int? gap = app.overconfidencePoints;
   final said = app.sureAgainstRight;
   if (app.calibratedAnswers < kCalibrationFloor ||
       gap == null ||
       said == null) {
     return null;
   }
-  return (sure: said.sure.round(), right: said.right.round(), gap: gap);
+  return (
+    sure: said.sure.round(),
+    right: said.right.round(),
+    gap: gap.toDouble(),
+  );
 }
 
 /// What a door opens on: the headline, the words in it painted in the
@@ -395,7 +399,7 @@ Future<void> showPurchaseSuccess(
       : DateTime(now.year, now.month + 1, now.day);
   final String locale = Localizations.localeOf(context).toString();
   String day(DateTime d) => formatDay(DateFormat.MMMd(locale), d);
-  final String? end = days == null ? null : day(now.add(Duration(days: days)));
+  final String? end = days == null ? null : day(dayShift(now, days));
   final String name = app.name.trim();
   final String? first = name.isEmpty || name == 'You'
       ? null
@@ -1082,7 +1086,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     final Widget top = _topRow(context, quiet: true);
     final String locale = Localizations.localeOf(context).toString();
-    final DateTime target = _today.add(const Duration(days: _pathDays));
+    final DateTime target = dayShift(_today, _pathDays);
 
     // The outcome, with a day on it: sharper by a month eight weeks from
     // today, the plan it takes under it, made of the reader's own subjects
@@ -1159,6 +1163,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
         _SectionTitle(l.paywallTrialHowTitle),
         _FoldTimeline(
           key: const ValueKey('paywall-timeline'),
+          today: _today,
           days: trialDays,
           remind: _canRemind,
         ),
@@ -1217,7 +1222,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 ? l.paywallCancelBefore(
                     formatDay(
                       DateFormat.MMMMd(locale),
-                      _today.add(Duration(days: trialDays)),
+                      dayShift(_today, trialDays),
                     ),
                   )
                 : l.cancelAnyTime,
@@ -1434,7 +1439,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
   /// pill's day are this many days from today.
   static const int _pathDays = 56;
 
-  /// Today, at midnight, so a day added to it is a day.
+  /// Today, at midnight. A day is added to it with [dayShift], on the
+  /// calendar: fourteen times 24 hours fall a day short of the day they mean
+  /// when the clocks go back.
   DateTime get _today {
     final DateTime now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
@@ -3709,8 +3716,15 @@ class _Reviews extends StatelessWidget {
 /// nearly over, where the app cannot send one), and the day the plan
 /// starts. Filled dots joined by a soft line; no outlines.
 class _FoldTimeline extends StatelessWidget {
-  const _FoldTimeline({super.key, required this.days, required this.remind});
+  const _FoldTimeline({
+    super.key,
+    required this.today,
+    required this.days,
+    required this.remind,
+  });
 
+  /// The day the free days would start.
+  final DateTime today;
   final int days;
   final bool remind;
 
@@ -3720,13 +3734,16 @@ class _FoldTimeline extends StatelessWidget {
     final p = context.p;
     final List<Color> hues = p.isDark ? _perkHues : _perkHuesOnPaper;
     final int warn = math.max(1, days - AppState.kTrialWarningDays);
+    // By their dates, as the line over the button says the last of them:
+    // "Day 12" asks the reader to count, "January 8" does not.
+    final DateFormat dates = DateFormat.MMMMd(
+      Localizations.localeOf(context).toString(),
+    );
+    String on(int day) => formatDay(dates, dayShift(today, day));
     final steps = [
       (l.paywallTlToday, l.paywallTlTodayLine),
-      (
-        l.paywallTlDay(warn),
-        remind ? l.paywallTlRemindLine : l.paywallTlAlmostLine,
-      ),
-      (l.paywallTlDay(days), l.paywallTlStartLine),
+      (on(warn), remind ? l.paywallTlRemindLine : l.paywallTlAlmostLine),
+      (on(days), l.paywallTlStartLine),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

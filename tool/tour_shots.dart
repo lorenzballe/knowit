@@ -1785,6 +1785,14 @@ void main() {
     final _Roll roll = _Roll('explore-subject');
     await _openExplore(tester);
     final Finder chip = _keyed('subject-Economics-off');
+    await tester.scrollUntilVisible(
+      chip,
+      60,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore-chips')),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tester.tap(chip.first, warnIfMissed: false);
     await _settle(tester, 20);
     await _scrollTour(tester, roll, 'Esplora · Economia');
@@ -1796,6 +1804,14 @@ void main() {
     final _Roll roll = _Roll('explore-thinking');
     await _openExplore(tester);
     final Finder chip = _keyed('subject-Thinking-off');
+    await tester.scrollUntilVisible(
+      chip,
+      60,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore-chips')),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tester.tap(chip.first, warnIfMissed: false);
     await _settle(tester, 20);
     await _scrollTour(tester, roll, 'Esplora · Thinking');

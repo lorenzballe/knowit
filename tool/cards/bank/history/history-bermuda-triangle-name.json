@@ -7,12 +7,12 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Who coined the name “Bermuda Triangle”, and when?",
-  "answer": "In 1964, journalist Edward Van Winkle Jones kept claiming that strange things happened in the area, all from one mysterious cause. That year another newspaper, citing Jones, introduced the name \"Bermuda Triangle\", and the legend was born. The name was born in print, not out at sea.",
+  "answer": "Vincent Gaddis, in February 1964. Back in 1950 a reporter, E. V. W. Jones, had listed ships and planes lost there as one mystery. Then Gaddis wrote “The Deadly Bermuda Triangle” for the magazine Argosy, and the legend had its name. It was born in print, not out at sea.",
   "move": "The “Bermuda Triangle” was born in print in 1964, not out at sea.",
   "keywords": [
     "bermuda triangle",
-    "edward van winkle jones",
-    "1964 newspaper",
+    "vincent gaddis",
+    "argosy",
     "legend",
     "name origin"
   ],
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A photo of a 1964 newspaper headline with the words 'Bermuda Triangle' in bold. The question asks who coined the name Bermuda Triangle, and when. A press-and-hold button shows the legend forming."
+    "label": "A printed page forms as you hold a button: first the losses at sea, each on its own, then a 1950 newspaper that makes them one mystery, then a 1964 magazine headline with the words Bermuda Triangle."
   },
-  "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
-  "reference": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=238s",
+  "source": "Gaddis, Argosy, February 1964",
+  "reference": "https://en.wikipedia.org/wiki/Vincent_Gaddis (The Deadly Bermuda Triangle, Argosy, February 1964); https://www.physics.smu.edu/pseudo/BermudaTriangle/ (E. V. W. Jones, Associated Press, 17 September 1950)",
   "written": "2026-11-03"
 }

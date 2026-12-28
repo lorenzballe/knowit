@@ -62,7 +62,9 @@ The gate refuses a card outside these without reading it.
 
 1. `question`: 6–25 words, ends with `?` (a `number` card may be an
    instruction ending in `.`). **Never contains the answer.**
-2. `answer`: 30–55 words. Over 60 the card is discarded.
+2. `answer`: 30–55 words. Over 60 the card is discarded. It is what the
+   listening reads aloud, so it stands on its own: no "drag the slider", no
+   "you saw it", nothing that needs the drawing.
 3. `move`: **one sentence**, 8–15 words. No quotation marks. Never "remember that".
 4. `trap`: one sentence, 6–14 words.
 5. `options`: 2 or 3, **never 4**; each 1–8 words; exactly one correct.
@@ -79,6 +81,11 @@ The gate refuses a card outside these without reading it.
    book's Open Library page (`…, 2011, https://openlibrary.org/works/…`). The
    reader's Open the original follows it; a citation with no link is a card
    nobody can check.
+   A video is where an idea came from, never the only ground for a fact: a
+   number, a date, a record or a "why" is read again in a written source (the
+   study, the agency, the museum), and that is the one the back names. Found
+   in December 2026, reading the 430 cards that had only a video behind them:
+   one in six was wrong, out of date, or said more than the evidence does.
 9. No exclamation marks. No emoji. Never "Did you know".
 
 ## 3. The question

@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "What happens when you look at a gemstone through a magnifying glass?",
-  "answer": "Looking at a gemstone through a magnifying glass makes every main edge appear doubled. Many gems split each ray of light into two rays that take slightly different paths. So under the lens, the stone's fundamental faces show up twice. This is called birefringence.",
-  "move": "Under a lens, birefringence makes a gem's facet edges look doubled.",
+  "question": "Why do some gems look doubled under a magnifying glass?",
+  "answer": "Some gems, like zircon and moissanite, split each ray of light into two that take slightly different paths, so under a lens every edge shows twice. A diamond doesn't do it, so doubled edges can give a fake away. It is called birefringence.",
+  "move": "Doubled edges under a lens mean a stone that splits light. A diamond never does.",
   "keywords": [
     "birefringence",
     "gemstone",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A magnifying glass dragged over a gemstone. Each main facet edge appears as two overlapping outlines of the same facet. Drag the glass over the gem to see the doubled edges."
+    "label": "A magnifying glass dragged over a gemstone. Under the glass each main facet edge appears twice, as two overlapping outlines. Asks why some gems look doubled. Drag the glass over the gem to see it."
   },
-  "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
-  "reference": "https://www.youtube.com/watch?v=5RAJM6Yi5wc",
+  "source": "American Gem Society, “Under the Scope: A Diamond Simulant”",
+  "reference": "https://www.americangemsociety.org/under-the-scope-a-diamond-simulant/",
   "written": "2026-11-03"
 }

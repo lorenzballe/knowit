@@ -170,6 +170,13 @@ def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict
     return shelf(*own, words=words, source=source, sized=True)
 
 
+def feed(section: dict) -> list[str]:
+    problems = shelf("chapter")(section) + _chapter(section)
+    if section.get("chapter") is True and "title" not in section:
+        problems.append("a chapter's head is its name: the feed needs a `title`")
+    return problems
+
+
 def books(section: dict) -> list[str]:
     problems = shelf("library", "givesWay", "lines")(section)
     lines = section.get("lines", {})
@@ -405,8 +412,15 @@ def single(section: dict) -> list[str]:
 
 
 def text(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | {"text", "kind", "by", "subject", "style"})
+    problems = _fields(section, WORDS | {"text", "kind", "by", "subject", "style", "chapter", "line"})
     problems += _words(section, "text", required=True)
+    problems += _chapter(section)
+    if section.get("chapter") is True and section.get("kind") != "headline":
+        problems.append("a chapter's head is a headline (`kind`): older builds read it as one")
+    if "line" in section:
+        problems += _words(section, "line")
+        if section.get("chapter") is not True:
+            problems.append("`line` stands under a chapter's head, and the text opens none (`chapter`: true)")
     problems += _choice(section, "kind", {"headline", "paragraph", "quote"}, "headline, paragraph or quote")
     if "by" in section:
         problems += _words(section, "by")
@@ -419,6 +433,13 @@ def text(section: dict) -> list[str]:
         if "align" in style and style["align"] not in ("start", "center"):
             problems.append("style `align` is start or center")
     return problems
+
+
+def _chapter(section: dict) -> list[str]:
+    """`chapter`: the section's head is a chapter's (chapter_head.dart)."""
+    if "chapter" in section and not isinstance(section["chapter"], bool):
+        return ["`chapter` is true or false"]
+    return []
 
 
 def _subject(section: dict) -> list[str]:
@@ -581,7 +602,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # The top of the page: the day's cards in a mosaic, two large and four small.
     "cover": cover,
     # The whole bank in the day's order, for as long as the reader scrolls: it deals its own.
-    "feed": shelf(),
+    "feed": feed,
     # The reader's own: their day, a minute's play, how far they have gone
     # in each subject, and more like what they saved. Each works out its
     # own and reads no `source`.

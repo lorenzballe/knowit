@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How can one bending part act as a clutch that engages only at speed?",
-  "answer": "Spinning flings the heavy outer parts outward, and because the arms bend, they swing out further the faster it goes. Fast enough, they press on the drum and drag it round, a centrifugal clutch like the one that engages a chainsaw's chain. The speed slider shows the gap to the drum closing as speed rises.",
+  "answer": "Spinning flings the heavy outer parts outward, and because the arms bend, they swing out further the faster it goes. Fast enough, they press on the drum and drag it round. That is a centrifugal clutch, the kind that sets a chainsaw's chain moving.",
   "move": "A part that bends can switch itself on: spin it fast and it grabs.",
   "keywords": [
     "centrifugal clutch",

@@ -250,6 +250,15 @@ void main() {
         size(Size(phone.value.width, 16000), 1);
         await openAsReader(tester, paper: paper);
         await take('$name-full');
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('subject-Economics-off')),
+          60,
+          scrollable: find.descendant(
+            of: find.byKey(const ValueKey('explore-chips')),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await settle(tester);
         await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
         await settle(tester);
         await take('$name-economics');
@@ -569,9 +578,7 @@ void main() {
   );
   void speak(WidgetTester tester) {
     tester.platformDispatcher.localeTestValue = const Locale(challengesLang);
-    tester.platformDispatcher.localesTestValue = const [
-      Locale(challengesLang),
-    ];
+    tester.platformDispatcher.localesTestValue = const [Locale(challengesLang)];
     addTearDown(tester.platformDispatcher.clearLocaleTestValue);
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
   }

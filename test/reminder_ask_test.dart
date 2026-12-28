@@ -1,5 +1,6 @@
 import 'package:astuto/widgets/time_sheet.dart';
 import 'package:flutter/cupertino.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -32,6 +33,8 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/fit_text.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 import 'package:astuto/widgets/reminder_ask.dart';
+
+import 'profile_settings_door.dart';
 
 /// The question about notifications, asked the app's way: a sheet that asks
 /// when, at a quiet moment, before the system's one prompt asks whether —
@@ -703,6 +706,8 @@ void main() {
         ),
       );
       await _settle(tester);
+      // The nudge is on the page behind the gear.
+      await openProfileSettings(tester);
     }
 
     testWidgets('a tap on it opens the clock, and the time picked is kept', (
@@ -1865,7 +1870,6 @@ List<String> _cut(WidgetTester tester) {
   }
   return out;
 }
-
 
 /// Turns the time sheet's wheel to [hour]:[minute] and taps its Done.
 Future<void> _pickOnSheet(WidgetTester tester, int hour, int minute) async {

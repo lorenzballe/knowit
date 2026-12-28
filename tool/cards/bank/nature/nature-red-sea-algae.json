@@ -7,8 +7,8 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why is the Red Sea called red, when it looks blue?",
-  "answer": "The Red Sea takes its name from a tiny cyanobacterium called Trichodesmium. In some periods of the year, especially summer, it blooms massively. Its reddish-pink mats float on the water and colour it, which is the most scientific explanation for the name.",
-  "move": "The Red Sea is named after algae that tint it reddish-pink.",
+  "answer": "Most likely because of a tiny cyanobacterium called Trichodesmium. Now and then it blooms, and its floating mats tint the water reddish. It is the favourite explanation, not the only one: some scholars think red once meant south.",
+  "move": "The Red Sea may owe its name to algae that now and then tint it red.",
   "keywords": [
     "red sea",
     "trichodesmium",
@@ -30,8 +30,8 @@
     "touch": "taps",
     "label": "Titled Why the Red Sea is red. Asks why the sea is called red when it looks blue. Shows the sea with a prompt to tap it six times to let the algae bloom, and the water turns pink."
   },
-  "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
-  "reference": "https://www.youtube.com/watch?v=6_AkkpTNgLY&t=2s",
+  "source": "Live Science, “Is the Red Sea really red?”",
+  "reference": "https://www.livescience.com/32112-is-the-red-sea-really-red.html",
   "written": "2026-11-03",
   "pick": 1
 }

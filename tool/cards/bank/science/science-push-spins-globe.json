@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How does pushing a globe make it spin like Earth?",
-  "answer": "Your push lands away from the axis, so it makes a torque: a twist. Torque gives angular acceleration, so every push adds spin. Earth turns the same way, from a torque of its own.",
+  "question": "Why does pushing a globe make it spin?",
+  "answer": "Your push lands away from the axis, so it makes a torque, a twist, and every push adds spin. Earth needs no push: it still carries the spin of the cloud of gas and dust it formed from.",
   "move": "A force off the axis makes a torque, and torque speeds up spin.",
   "keywords": [
     "globe",
@@ -29,10 +29,10 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A hand pushes a globe away from its axis, with arrows showing the torque and the spin that builds up. Asks how pushing the globe makes it spin like Earth. Tap the globe to push it and watch the spin grow."
+    "label": "A hand pushes a globe away from its axis, with arrows showing the torque and the spin that builds up. Asks why pushing the globe makes it spin. Tap the globe to push it and watch the spin grow."
   },
-  "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
-  "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ",
+  "source": "Live Science, “Why Does the Earth Rotate?”",
+  "reference": "https://www.livescience.com/63408-why-does-earth-rotate.html",
   "written": "2026-11-03",
   "pick": 1
 }

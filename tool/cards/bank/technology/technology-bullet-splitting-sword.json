@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why can a Japanese sword slice a bullet in half?",
-  "answer": "The sword is made of high-carbon steel with a layered grain. This makes the edge very hard, and it stays sharp, so it parts the bullet's core instead of giving way.",
+  "answer": "Because the bullet is the soft one. Its core is lead, one of the softest metals we use, while the sword's edge is hard, sharp steel. So the edge parts the lead instead of giving way.",
   "move": "A blade cuts what is softer than its edge, so hardness is everything.",
   "keywords": [
     "japanese-sword",
@@ -31,7 +31,7 @@
     "touch": "taps",
     "label": "Two blades seen from above, edges turned toward an incoming bullet. A control fires at both blades so the reader can watch the cut in slow motion. The page asks why a Japanese sword can slice a bullet in half."
   },
-  "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
-  "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA",
+  "source": "Royal Society of Chemistry; Veritasium, YouTube, 2024",
+  "reference": "https://periodic-table.rsc.org/element/82/lead · https://www.youtube.com/watch?v=Tt6WQYtefXA",
   "written": "2026-11-03"
 }

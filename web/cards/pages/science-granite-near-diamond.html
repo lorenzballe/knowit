@@ -3,7 +3,7 @@
 <!-- Look: a page from a printed geology book on the card's dark green. A plain hardness scale with two flat filled columns, a flat granite lump with big crystals (white quartz, pink feldspar, dark mica) and a diamond drawn in one flat blue with its facet lines, both with bold dark outlines.
      Interaction: flip the switch and a crystal flies off that stone along a curved arrow, lands in its column and fills it to its rung: granite's quartz to 7, diamond to 10.
      Wow: with both up, a dolerite ball swings in on an arc and pounds the granite in bursts of dust. The caption turns to "5 mm per hour". -->
-<title>Granite, nearly diamond</title>
+<title>Granite against diamond</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
@@ -34,8 +34,8 @@
       </div>
     </div>
     <p class="say" id="say">Flip the switch to send each stone up the hardness scale.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Granite's quartz is a 7, just below diamond's 10: nearly diamond-hard.</div>
-    <div class="foot"><span class="src">Source · Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The hardness scale only puts things in order: from 7 to 10, hardness grows about 15 times.</div>
+    <div class="foot"><span class="src">Source · Veritasium, YouTube, 2014; Mohs, absolute hardness</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -246,7 +246,7 @@ gsap.registerPlugin(MotionPathPlugin, DrawSVGPlugin);
 
   function reveal() {
     revealed = true;
-    say.innerHTML = 'Granite is packed with quartz, a <b>7</b> on the hardness scale, just below diamond\'s <b>10</b>. To cut a trench in it, Egyptian workers smashed dolerite rock into it over and over, gaining about <b>5 mm an hour</b>.';
+    say.innerHTML = 'Granite is packed with quartz, a <b>7</b> to diamond\'s <b>10</b>. It looks close, but the scale only ranks: measured, diamond is about <b>15 times</b> as hard. Granite is hard enough: pounding a trench in it with dolerite gained Egyptian workers about <b>5 mm an hour</b>.';
     Kit.$('card').classList.add('told'); Kit.show('keep'); Kit.haptic('success');
     // Let the board redraw at its new size first, then swing the dolerite.
     setTimeout(() => { hammered = true; pound(false); }, Kit.calm ? 0 : 520);

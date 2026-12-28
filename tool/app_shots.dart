@@ -172,6 +172,15 @@ void main() {
     await settle(tester);
     await shoot(tester, 'top');
 
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('subject-Economics-off')),
+      60,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore-chips')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await settle(tester);
     await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
     await settle(tester);
     await tester.tap(find.byKey(const ValueKey('top-month-off')));

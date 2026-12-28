@@ -256,6 +256,14 @@ void main() {
     tester,
   ) async {
     await start(tester, Brightness.dark);
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('subject-Economics-off')),
+      60,
+      scrollable: find.descendant(
+        of: find.byKey(const ValueKey('explore-chips')),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tapKey(tester, 'subject-Economics-off');
     final ScrollPosition page = Scrollable.of(
       tester.element(find.byKey(const ValueKey('three-step-0'))),

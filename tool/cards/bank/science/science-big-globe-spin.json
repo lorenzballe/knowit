@@ -6,8 +6,8 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "computation",
-  "question": "A globe twice as wide, same mass: how many pushes to spin as fast?",
-  "answer": "The answer is 4 pushes. Twice the radius puts the same mass twice as far from the axis, and spin inertia grows with the radius squared. So each push speeds the big globe only a quarter as much, so four pushes match the small globe's spin.",
+  "question": "A globe twice as wide, same mass: how many twists of the axle to spin it as fast?",
+  "answer": "Four. Twice the radius puts the same mass twice as far from the axis, and spin inertia grows with the radius squared. So the same twist of the axle speeds the big globe only a quarter as much, and it takes four to match the small one.",
   "move": "Double the size, four times as hard to spin up fast.",
   "keywords": [
     "globe",
@@ -29,7 +29,7 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A card asking: a globe twice as wide, same mass, how many pushes to spin as fast as the small globe that got one push? Choices: 2, 4, 8. Revealed answer: 4 pushes, because spin inertia scales with radius squared."
+    "label": "A globe twice as wide with the same mass: how many twists of the axle to spin as fast as the small globe that got one? Choices: 2, 4, 8. The answer is 4, because spin inertia grows with the radius squared."
   },
   "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
   "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=121s",

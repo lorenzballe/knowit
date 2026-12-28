@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why did Russia call Crimea “theirs” after giving it away?",
-  "answer": "In 1954 the transfer of Crimea from Russia to Ukraine was symbolic, because both were inside the same Union. When the Union dissolved, Crimea became a real loss of the peninsula that controls the Black Sea. Russia always meant to get it back and took it in 2014.",
+  "question": "Why did giving Crimea away cost Moscow nothing in 1954?",
+  "answer": "Because Russia and Ukraine were in the same Union, so the gift was symbolic. When the Union broke up in 1991, the line on the map became a border. In 1994 Russia promised to respect it; in 2014 it took Crimea by force.",
   "move": "A border drawn as a gesture inside one state turns real when that state breaks up.",
   "keywords": [
     "crimea",
@@ -29,10 +29,10 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A timeline of Crimea's administrative status with a draggable marker. The question asks why Russia called Crimea 'theirs' after giving it away in 1954. The view of Crimea changes as the marker moves along the years."
+    "label": "A timeline of Crimea with a draggable marker: before 1954, the gift of 1954, the end of the USSR, 2014. The question asks why giving Crimea away cost Moscow nothing in 1954. The map changes as the marker moves."
   },
-  "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
-  "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=328s",
+  "source": "Budapest Memorandum, 1994; UN General Assembly, 2014",
+  "reference": "https://en.wikipedia.org/wiki/Budapest_Memorandum; https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_68/262; https://en.wikipedia.org/wiki/1954_transfer_of_Crimea",
   "written": "2026-11-03",
   "pick": 1
 }

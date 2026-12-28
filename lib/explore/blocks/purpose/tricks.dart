@@ -9,7 +9,7 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../../../data/topics.dart' show TopicStyle, kTopics;
+import '../../../data/topics.dart' show TopicStyle, kTopics, quieter;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../theme.dart';
@@ -818,7 +818,7 @@ class KeepBox extends StatelessWidget {
                     weight: FontWeight.w700,
                     spacing: 1.2,
                     height: 1,
-                    color: ink.withValues(alpha: 0.66),
+                    color: quieter(ink),
                   ),
                 ),
               ),

@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "04023a06e85f7baa",
+ "hash": "99264ddbe48b6c24",
  "app": {
   "gate": null,
   "flags": {
@@ -2209,6 +2209,78 @@ const String kEmbeddedRemote = r'''
     ]
    },
    {
+    "id": "line-of-day",
+    "block": "line-of-day",
+    "title": {
+     "en": "Line of the day",
+     "it": "La frase del giorno",
+     "de": "Der Satz des Tages",
+     "es": "La frase del día",
+     "fr": "La phrase du jour",
+     "pt": "A frase do dia",
+     "nl": "De zin van de dag",
+     "pl": "Zdanie dnia",
+     "ru": "Фраза дня",
+     "tr": "Günün sözü",
+     "ja": "今日のひとこと",
+     "ko": "오늘의 한 줄",
+     "zh": "每日一句"
+    },
+    "subtitle": {
+     "en": "Every line checked against where it was first written.",
+     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
+     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
+     "es": "Cada frase comprobada donde se escribió por primera vez.",
+     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
+     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
+     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
+     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
+     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
+     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
+     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
+     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
+     "zh": "每一句都对照过它最初写下的地方。"
+    }
+   },
+   {
+    "_": "The page's second chapter: what waits for a longer moment. Above it, the day's things; under it, courses, books, what founders read and the skills; the feed's own head is the third.",
+    "id": "longer",
+    "block": "text",
+    "kind": "headline",
+    "chapter": true,
+    "gap": 48,
+    "text": {
+     "en": "When you have fifteen minutes",
+     "it": "Quando hai un quarto d'ora",
+     "de": "Wenn du eine Viertelstunde hast",
+     "es": "Cuando tienes un cuarto de hora",
+     "fr": "Quand tu as un quart d'heure",
+     "pt": "Quando tens um quarto de hora",
+     "nl": "Als je een kwartier hebt",
+     "pl": "Gdy masz kwadrans",
+     "ru": "Когда есть пятнадцать минут",
+     "tr": "On beş dakikan olduğunda",
+     "ja": "15分あるときに",
+     "ko": "15분이 있을 때",
+     "zh": "当你有十五分钟"
+    },
+    "line": {
+     "en": "Courses and books: one idea, from start to finish.",
+     "it": "Corsi e libri: un'idea, dall'inizio alla fine.",
+     "de": "Kurse und Bücher: eine Idee, von Anfang bis Ende.",
+     "es": "Cursos y libros: una idea, de principio a fin.",
+     "fr": "Cours et livres : une idée, du début à la fin.",
+     "pt": "Cursos e livros: uma ideia, do princípio ao fim.",
+     "nl": "Cursussen en boeken: één idee, van begin tot eind.",
+     "pl": "Kursy i książki: jedna myśl, od początku do końca.",
+     "ru": "Курсы и книги: одна мысль от начала до конца.",
+     "tr": "Kurslar ve kitaplar: tek bir fikir, baştan sona.",
+     "ja": "コースと本。ひとつの考えを、最初から最後まで。",
+     "ko": "코스와 책. 하나의 생각을 처음부터 끝까지.",
+     "zh": "课程与书籍：一个想法，从头到尾。"
+    }
+   },
+   {
     "id": "learn-for-1",
     "block": "learn-for",
     "index": 0,
@@ -2249,45 +2321,6 @@ const String kEmbeddedRemote = r'''
      "zh": "选一样，把它学好。"
     },
     "limit": 12
-   },
-   {
-    "id": "founders",
-    "block": "founders",
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
-   },
-   {
-    "id": "hard",
-    "block": "hard"
    },
    {
     "id": "books",
@@ -2494,37 +2527,76 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
-    "id": "line-of-day",
-    "block": "line-of-day",
+    "id": "founders",
+    "block": "founders",
     "title": {
-     "en": "Line of the day",
-     "it": "La frase del giorno",
-     "de": "Der Satz des Tages",
-     "es": "La frase del día",
-     "fr": "La phrase du jour",
-     "pt": "A frase do dia",
-     "nl": "De zin van de dag",
-     "pl": "Zdanie dnia",
-     "ru": "Фраза дня",
-     "tr": "Günün sözü",
-     "ja": "今日のひとこと",
-     "ko": "오늘의 한 줄",
-     "zh": "每日一句"
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
     },
     "subtitle": {
-     "en": "Every line checked against where it was first written.",
-     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
-     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
-     "es": "Cada frase comprobada donde se escribió por primera vez.",
-     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
-     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
-     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
-     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
-     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
-     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
-     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
-     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
-     "zh": "每一句都对照过它最初写下的地方。"
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
+   },
+   {
+    "id": "hard",
+    "block": "hard"
+   },
+   {
+    "id": "skills",
+    "block": "skills",
+    "title": {
+     "en": "Skills",
+     "it": "Abilità",
+     "es": "Habilidades",
+     "fr": "Compétences",
+     "de": "Fähigkeiten",
+     "pt": "Habilidades",
+     "nl": "Vaardigheden",
+     "pl": "Umiejętności",
+     "ru": "Навыки",
+     "tr": "Beceriler",
+     "ja": "スキル",
+     "ko": "스킬",
+     "zh": "技能"
+    },
+    "subtitle": {
+     "en": "The cards, books and courses of each.",
+     "it": "Le carte, i libri e i corsi di ognuna.",
+     "es": "Las cartas, los libros y los cursos de cada una.",
+     "fr": "Les cartes, les livres et les cours de chacune.",
+     "de": "Karten, Bücher und Kurse zu jeder.",
+     "pt": "As cartas, os livros e os cursos de cada uma.",
+     "nl": "De kaarten, boeken en cursussen van elk.",
+     "pl": "Karty, książki i kursy do każdej z nich.",
+     "ru": "Карточки, книги и курсы по каждому.",
+     "tr": "Her birinin kartları, kitapları ve kursları.",
+     "ja": "それぞれのカード、本、コース。",
+     "ko": "스킬별 카드, 책, 강좌.",
+     "zh": "每项技能的卡片、书籍和课程。"
     }
    },
    {
@@ -2708,40 +2780,6 @@ const String kEmbeddedRemote = r'''
        ]
       }
      ]
-    }
-   },
-   {
-    "id": "skills",
-    "block": "skills",
-    "title": {
-     "en": "Skills",
-     "it": "Abilità",
-     "es": "Habilidades",
-     "fr": "Compétences",
-     "de": "Fähigkeiten",
-     "pt": "Habilidades",
-     "nl": "Vaardigheden",
-     "pl": "Umiejętności",
-     "ru": "Навыки",
-     "tr": "Beceriler",
-     "ja": "スキル",
-     "ko": "스킬",
-     "zh": "技能"
-    },
-    "subtitle": {
-     "en": "The cards, books and courses of each.",
-     "it": "Le carte, i libri e i corsi di ognuna.",
-     "es": "Las cartas, los libros y los cursos de cada una.",
-     "fr": "Les cartes, les livres et les cours de chacune.",
-     "de": "Karten, Bücher und Kurse zu jeder.",
-     "pt": "As cartas, os livros e os cursos de cada uma.",
-     "nl": "De kaarten, boeken en cursussen van elk.",
-     "pl": "Karty, książki i kursy do każdej z nich.",
-     "ru": "Карточки, книги и курсы по каждому.",
-     "tr": "Her birinin kartları, kitapları ve kursları.",
-     "ja": "それぞれのカード、本、コース。",
-     "ko": "스킬별 카드, 책, 강좌.",
-     "zh": "每项技能的卡片、书籍和课程。"
     }
    },
    {
@@ -3226,6 +3264,8 @@ const String kEmbeddedRemote = r'''
    {
     "id": "feed",
     "block": "feed",
+    "chapter": true,
+    "gap": 48,
     "title": {
      "en": "Keep exploring",
      "it": "Continua a esplorare",
@@ -3450,7 +3490,6 @@ const String kEmbeddedRemote = r'''
     "space-point-nemo",
     "science-globe-spin-inertia",
     "pop_culture-denim-6",
-    "history-rag-paper-scroll",
     "thinking-rotten-cake-no",
     "psychology-the-open-door",
     "science-uranium-critical-mass",

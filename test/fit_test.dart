@@ -124,7 +124,9 @@ void main() {
       ro.text.visitChildren((span) => !(marked = span is PlaceholderSpan));
       if (marked) {
         final Size wants = ro.getDryLayout(
-          BoxConstraints(maxWidth: ro.softWrap ? ro.size.width : double.infinity),
+          BoxConstraints(
+            maxWidth: ro.softWrap ? ro.size.width : double.infinity,
+          ),
         );
         if (how == null && wants.height > ro.size.height + 0.5) how = 'height';
         if (how == null && !ro.softWrap && wants.width > ro.size.width + 0.5) {
@@ -266,6 +268,14 @@ void main() {
           app: plusEmpty,
           account: account,
           onSignedOut: () {},
+        ),
+        // What the gear at the top of Profile opens.
+        'profile-settings': ProfileSettingsScreen(
+          profile: ProfileScreen(
+            app: app,
+            account: account,
+            onSignedOut: () {},
+          ),
         ),
         'saved': SavedScreen(app: app, onBackToToday: () {}),
         'liked': SavedScreen(

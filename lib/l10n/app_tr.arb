@@ -1927,7 +1927,7 @@
   "profileTipSkills": "Beceriler",
   "profileTipReminder": "Hatırlatıcı",
   "profileGuideTitle": "Astute'u burada kendine göre ayarla",
-  "profileGuideLine": "Konuların, becerilerin ve hatırlatıcın hemen aşağıda.",
+  "profileGuideLine": "Konular ve beceriler aşağıda. Hatırlatıcı dişli çarkta.",
   "profileGuideClose": "Kapat",
   "learnTitle": "Öğren",
   "learnLine": "On dakikadan bir saate: vaktine göre seç.",
@@ -2061,7 +2061,7 @@
  "paywallFaqForgetQ": "İptal etmeyi unutursam?",
  "paywallFaqForgetA": "Telefonun Astute’un bildirim göndermesine izin veriyorsa, ücretsiz deneme bitmeden iki gün önce sana hatırlatırız. Yine de ücret alınırsa Apple’dan veya Google’dan iade isteyebilirsin.",
  "paywallFaqCancelQ": "Nasıl iptal ederim?",
- "paywallFaqCancelA": "İstediğin zaman, mağazanın abonelikler bölümünden: iPhone’da Ayarlar’da adının altında, sonra Abonelikler; Android’de Play Store’da Ödemeler ve abonelikler altında. Ya da Profil’indeki Aboneliği yönet ile.",
+ "paywallFaqCancelA": "İstediğin zaman, mağazanın abonelikler bölümünden: iPhone’da Ayarlar’da adının altında, sonra Abonelikler; Android’de Play Store’da Ödemeler ve abonelikler altında. Ya da uygulamada: Profil → Ayarlar → Aboneliği yönet.",
  "paywallFaqBeginnerQ": "Yeni başlayanlar için mi?",
  "paywallFaqBeginnerA": "Evet. Kartlar senin seviyende başlar ve cevaplarını takip eder, her kart kendini açıklar. Ön bilgi gerekmez.",
  "paywallFaqMissQ": "Bir günü kaçırırsam?",
@@ -2072,7 +2072,6 @@
  "paywallLangItalian": "İtalyanca",
  "paywallTlToday": "Bugün",
  "paywallTlTodayLine": "Tam erişim: her kart, kurs ve kitap açık",
- "paywallTlDay": "{day}. gün",
  "paywallTlRemindLine": "Sana hatırlatırız",
  "paywallTlAlmostLine": "Denemen bitmek üzere",
  "paywallTlStartLine": "En az 24 saat önce iptal etmediysen planın başlar",
@@ -2335,7 +2334,7 @@
   "lessonUpNext": "Sırada · Ders {n} / {total}",
   "firstDayOfGoal": "{n} / {goal}",
   "aiWordsTitle": "Bunu Claude’a gönderelim mi?",
-  "aiWordsBody": "Yazdıkların, adın olmadan Anthropic’in yapay zekâsı Claude’a gider. Haftalık not için o haftaki sayıların da gider. Fikrini istediğin zaman Profil’den değiştirebilirsin.",
+  "aiWordsBody": "Yazdıkların, adın olmadan Anthropic’in yapay zekâsı Claude’a gider. Haftalık not için o haftaki sayıların da gider. Fikrini istediğin zaman değiştirebilirsin: Profil → Ayarlar.",
   "aiWordsYes": "Evet, gönder",
   "aiWordsRow": "Yapay zekâya sorular",
   "aiWordsRowLine": "Asistana yazdıkların ve haftalık not için sayıların Anthropic’in yapay zekâsı Claude’a gider. Adın asla gitmez.",
@@ -2403,5 +2402,6 @@
   "firstDaysBest": "Şimdiye kadarki en iyi kart",
   "firstOfferPlusLineAi": "Beş kartın hepsi senin için seçilir, bütün kurslar, 15 dakikada kitaplar ve her kart için bir asistan.",
   "skillsAskLine": "Keşfet’te bunun için kartlar ve kitaplar bulacaksın. İstediğin zaman Profil’den değiştirebilirsin.",
-  "sixthCourseFree": "İlk kursun ücretsiz."
+  "sixthCourseFree": "İlk kursun ücretsiz.",
+  "settingsTitle": "Ayarlar"
 }

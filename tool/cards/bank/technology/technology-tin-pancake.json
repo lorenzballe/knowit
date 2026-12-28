@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "To make the light that prints chips, a laser hits each tin drop twice, microseconds apart. Why not once?",
-  "answer": "The card asks why a laser hits each tin drop twice rather than once. The drop is 25 µm across and flies at 70 m/s, and two infrared pulses, microseconds apart, wait for it. A weak pulse shapes the target and a strong one fires, 50,000 times a second.",
+  "answer": "Because one strong pulse would catch only a sliver of the round drop. A weak pulse comes first and flattens the drop into a wide, thin pancake. Microseconds later the strong one hits all of it and turns it into a plasma that gives off the light. It happens 50,000 times a second.",
   "move": "A weak pulse shapes the target, a strong one fires: 50,000 times a second.",
   "keywords": [
     "tin-droplet",

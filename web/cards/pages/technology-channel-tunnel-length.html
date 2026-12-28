@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: technology-channel-tunnel-length -->
-<title>Astute free card: 39 km under the sea</title>
+<title>Astute free card: 38 km under the sea</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
@@ -13,14 +13,14 @@
 <article class="card" id="card" data-topic="technology" data-kind="Drag · cross-section">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">ENGINEERING</span></div>
-    <h2 class="q">How long is the Eurotunnel's stretch under the sea, and why does it matter?</h2>
+    <h2 class="q">How far does the Channel Tunnel run under the sea?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic" aria-label="Cross-section of the Channel: England, the sea, the rock below and the tunnel to France"></svg>
     </div>
     <p class="say" id="say">Drag the drill from England to France and watch the kilometres pile up.</p>
-    <p class="body gone" id="why"><b>No rail tunnel runs longer under the sea.</b> It took seven years and about 4,000 workers following one plan. Their secret weapon: the seabed's geology.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The Eurotunnel runs 39 km under the sea: the longest undersea rail stretch on Earth.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021).</span></div>
+    <p class="body gone" id="why"><b>No tunnel on Earth runs longer under the sea.</b> It took six years and some 13,000 workers. Their secret weapon was a layer of chalk under the seabed: soft to dig, and almost watertight.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The Channel Tunnel runs 38 km under the sea, the longest undersea stretch of any tunnel.</div>
+    <div class="foot"><span class="src">Source · Getlink</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -45,7 +45,7 @@ function geo(W, H, fs) {
   const ys = Math.min(Y(.9), H - fs * 1.55);
   return {W, H, x0, x1, L0, R0, sea, yT, bed, Y, top, ys, tight};
 }
-const km = x => Math.max(0, Math.min(39, (x - G.L0) / (G.R0 - G.L0) * 39));
+const km = x => Math.max(0, Math.min(38, (x - G.L0) / (G.R0 - G.L0) * 38));
 
 Kit.onShow.card = () => {
   const {W, H, f} = Kit.fitSvg(svg);
@@ -76,10 +76,10 @@ Kit.onShow.card = () => {
   G.lit = mk('polyline', {fill: 'none', stroke: '#ffd34d', 'stroke-width': Math.max(H * .008, 2), 'stroke-linecap': 'round'});
   // km scale under the undersea section
   mk('line', {x1: L0, y1: ys, x2: R0, y2: ys, stroke: 'var(--k)', 'stroke-width': 2});
-  [0, 10, 20, 30, 39].forEach(k => {
-    const x = L0 + (R0 - L0) * k / 39;
+  [0, 10, 20, 30, 38].forEach(k => {
+    const x = L0 + (R0 - L0) * k / 38;
     mk('line', {x1: x, y1: ys - 5, x2: x, y2: ys + 5, stroke: 'var(--k)', 'stroke-width': 2});
-    if (k !== 30) lab(x, ys + fs * 1.25, k === 39 ? '39 km' : String(k), k === 39 ? 'end' : k === 0 ? 'start' : 'middle', Math.max(fs * .75, 12), 700);
+    if (k !== 30) lab(x, ys + fs * 1.25, k === 38 ? '38 km' : String(k), k === 38 ? 'end' : k === 0 ? 'start' : 'middle', Math.max(fs * .75, 12), 700);
   });
   // readout
   G.read = lab(W / 2, tight ? top : top * .4, '', 'middle', fs * 1.7, 800);
@@ -101,7 +101,7 @@ function render() {
   G.lit.setAttribute('points', pts.join(' '));
   G.drill.setAttribute('transform', `translate(${xe},${yT(xe)})`);
   const k = km(xe);
-  G.read.textContent = (k >= 39 ? '39' : k.toFixed(1)) + ' km';
+  G.read.textContent = (k >= 38 ? '38' : k.toFixed(1)) + ' km';
 }
 
 function setFromEvent(e) {

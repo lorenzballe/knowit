@@ -12,11 +12,17 @@
 /// "7 u 8", "u 11 h".
 ///
 /// A string built round a number cannot know which number it will be
-/// given, so the phrase is mended once it is built: [elideBeforeNumbers],
-/// or `l.elided(…)` with the strings of the language in use.
+/// given, so the phrase is mended once it is built: every string that takes
+/// something is, on its way out of the app's own strings
+/// (lib/l10n/remote_localizations.dart), dates as much as shares: "prima
+/// dell’11 gennaio". A phrase put together outside them is mended with
+/// [elideBeforeNumbers], or `l.elided(…)`.
 library;
 
 import 'app_localizations.dart';
+
+/// Whether [language] bends the word before a number to it.
+bool mendsNumbers(String language) => language == 'it' || language == 'es';
 
 /// [text] in [language] (`it`, `es`, …), with each article or conjunction
 /// before a number in the form that number takes. Any other language, or

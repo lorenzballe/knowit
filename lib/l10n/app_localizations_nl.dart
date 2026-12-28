@@ -8468,7 +8468,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Je vakken, vaardigheden en herinnering, direct hieronder.';
+      'Vakken en vaardigheden hieronder. De herinnering achter het tandwiel.';
 
   @override
   String get profileGuideClose => 'Sluiten';
@@ -9019,7 +9019,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'Wanneer je wilt, bij de abonnementen van je store: op iPhone in Instellingen, onder je naam, dan Abonnementen; op Android in de Play Store, onder Betalingen en abonnementen. Of via Abonnement beheren in je Profiel.';
+      'Wanneer je wilt, bij de abonnementen van je store: op iPhone in Instellingen, onder je naam, dan Abonnementen; op Android in de Play Store, onder Betalingen en abonnementen. Of in de app: Profiel → Instellingen → Abonnement beheren.';
 
   @override
   String get paywallFaqBeginnerQ => 'Is het voor beginners?';
@@ -9055,11 +9055,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywallTlTodayLine =>
       'Volledige toegang: elke kaart, cursus en elk boek';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'Dag $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'We herinneren je';
@@ -10166,7 +10161,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Wat je schrijft gaat naar Claude, de AI van Anthropic, zonder je naam. Voor de weeknotitie gaan ook je cijfers van de week mee. Je kunt dit altijd wijzigen in Profiel.';
+      'Wat je schrijft gaat naar Claude, de AI van Anthropic, zonder je naam. Voor de weeknotitie gaan ook je cijfers van de week mee. Je kunt dit altijd wijzigen: Profiel → Instellingen.';
 
   @override
   String get aiWordsYes => 'Ja, stuur maar';
@@ -10440,4 +10435,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Je eerste cursus is gratis.';
+
+  @override
+  String get settingsTitle => 'Instellingen';
 }

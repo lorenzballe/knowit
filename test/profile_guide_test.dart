@@ -101,7 +101,11 @@ void main() {
       }
 
       cue.start();
-      final Finder spots = find.byType(GuideSpot, skipOffstage: false);
+      // By their turn: the wheel, last to be lit, is at the head of the page.
+      Finder spotOf(int turn) => find.byWidgetPredicate(
+        (w) => w is GuideSpot && w.guide != null && w.order == turn,
+        skipOffstage: false,
+      );
       final Finder banner = find.byKey(const ValueKey('profile-guide'));
       Duration elapsed = Duration.zero;
       for (int i = 0; i < 3; i++) {
@@ -112,7 +116,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 20));
           elapsed += const Duration(milliseconds: 20);
         }
-        final Finder spot = spots.at(i);
+        final Finder spot = spotOf(i);
         final Rect r = _rect(tester, spot);
         final Rect lit = r.inflate(kGuideHalo);
         // Inside the screen, clear of the line over the page.

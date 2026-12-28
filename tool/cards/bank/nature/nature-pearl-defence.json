@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "Why does an oyster make a pearl?",
-  "answer": "A pearl is a defence, not a gift. A foreign body, like a grain of sand, gets in and irritates the oyster's soft flesh, so the oyster coats it in nacre, layer after layer, until the intruder is sealed off.",
+  "answer": "A pearl is a defence, not a gift. When a parasite bores in or the oyster's soft flesh is hurt, it coats the spot in nacre, layer after layer, until it is sealed off. It is rarely a grain of sand.",
   "move": "A pearl is an oyster walling off an intruder.",
   "keywords": [
     "oyster",
@@ -31,8 +31,8 @@
     "label": "Question card asking why an oyster makes a pearl, with three choices: to store food for hard times, to seal off something that irritates it, or to attract a mate. A prompt asks the reader to pick a reason and then say how sure they are.",
     "graded": false
   },
-  "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=3RiQ05xqWwY&t=78s",
+  "source": "LibreTexts Gemology, “Pearl”",
+  "reference": "https://geo.libretexts.org/Bookshelves/Geology/Gemology/16%3A_Gemstones/16.51%3A_Pearl",
   "written": "2026-11-03",
   "pick": 2
 }

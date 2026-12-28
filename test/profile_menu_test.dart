@@ -236,15 +236,50 @@ Widget _host(
   );
 }
 
-final Finder _list = find
+/// The rows on the page behind the gear, not on Profile.
+const Set<String> _apart = {
+  'place-row',
+  'profile-sound',
+  'profile-plan',
+  'profile-sign-out',
+  'profile-signing-in',
+  'profile-keep-streak',
+  'profile-how',
+  'profile-privacy',
+  'profile-terms',
+  'profile-usage',
+  'profile-delete',
+};
+
+bool get _onSettings =>
+    find.byType(ProfileSettingsScreen).evaluate().isNotEmpty;
+
+/// The list of the page in front: Profile's, or its settings'.
+Finder get _list => find
     .descendant(
-      of: find.byType(ProfileScreen),
+      of: _onSettings
+          ? find.byType(ProfileSettingsScreen)
+          : find.byType(ProfileScreen),
       matching: find.byType(Scrollable),
     )
     .first;
 
-/// The row with [key], brought on screen.
+/// Behind the gear at the top of Profile, or back from there.
+Future<void> _settings(WidgetTester tester, {required bool open}) async {
+  if (_onSettings == open) return;
+  if (open) {
+    tester.state<ScrollableState>(_list).position.jumpTo(0);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('profile-settings')));
+  } else {
+    tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+  }
+  await _settle(tester);
+}
+
+/// The row with [key], brought on screen, on whichever page it is.
 Future<Finder> _row(WidgetTester tester, String key) async {
+  await _settings(tester, open: _apart.contains(key));
   final Finder row = find.byKey(ValueKey(key));
   await tester.scrollUntilVisible(row, 200, scrollable: _list);
   await _settle(tester);
@@ -428,6 +463,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('place-not-now')));
       await _settle(tester);
 
+      await _settings(tester, open: false);
       final AppState kept = await _app(tester, place: _modena);
       await tester.pumpWidget(_host(kept));
       await _settle(tester);
@@ -840,6 +876,13 @@ void main() {
         await _settle(tester);
         final AppLocalizations l = lookupAppLocalizations(locale);
         for (var step = 0; step < 14; step++) {
+          findings.addAll(cut().map((s) => '[$locale] cut: "$s"'));
+          await tester.drag(_list, const Offset(0, -300));
+          await _settle(tester);
+        }
+        // The page behind the gear, the same.
+        await _settings(tester, open: true);
+        for (var step = 0; step < 8; step++) {
           findings.addAll(cut().map((s) => '[$locale] cut: "$s"'));
           await tester.drag(_list, const Offset(0, -300));
           await _settle(tester);

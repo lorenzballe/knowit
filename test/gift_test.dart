@@ -26,7 +26,6 @@ import 'package:astuto/models/reminder.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/first_card_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
-import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/gift.dart';
@@ -34,6 +33,8 @@ import 'package:astuto/sync/reader_snapshot.dart';
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
+
+import 'profile_settings_door.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
@@ -852,17 +853,9 @@ void main() {
       await _settle(tester, 20);
       await tester.tap(find.byKey(const ValueKey('tab-Profile')));
       await _settle(tester);
+      await openProfileSettings(tester);
       final Finder row = find.byKey(const ValueKey('profile-plan'));
-      await tester.scrollUntilVisible(
-        row,
-        200,
-        scrollable: find
-            .descendant(
-              of: find.byType(ProfileScreen),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
+      await tester.scrollUntilVisible(row, 200, scrollable: settingsList);
       await _settle(tester);
       expect(
         find.descendant(

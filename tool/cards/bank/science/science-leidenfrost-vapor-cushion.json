@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How can a hot ball sit in water without water touching it?",
-  "answer": "A hot enough ball sits on water without touching it. The gap between the hot ball and the water is so large that the water flash boils the instant it comes near. The resulting vapor makes a layer around the ball, so the liquid never reaches the solid.",
+  "answer": "The ball is so much hotter than the water that the water flashes to steam the instant it comes near. The steam makes a layer around the ball, so the liquid never reaches it.",
   "move": "Hot enough, a solid wraps itself in its own cushion of vapor.",
   "keywords": [
     "leidenfrost",

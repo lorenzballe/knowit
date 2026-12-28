@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How long is the Eurotunnel's stretch under the sea, and why does it matter?",
-  "answer": "The Eurotunnel runs 39 km under the sea, and no rail tunnel in the world has a longer stretch beneath the sea. Digging that far took seven years and about 4,000 workers following one plan. Their secret weapon was the geology below the seabed.",
-  "move": "The Eurotunnel runs 39 km under the sea: the longest undersea rail stretch on Earth.",
+  "question": "How far does the Channel Tunnel run under the sea?",
+  "answer": "About 38 km, the longest undersea stretch of any tunnel on Earth. Digging it took six years and some 13,000 workers. Their secret weapon was a layer of chalk under the seabed: soft to dig, and almost watertight.",
+  "move": "The Channel Tunnel runs 38 km under the sea, the longest undersea stretch of any tunnel.",
   "keywords": [
     "eurotunnel",
     "english_channel",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A drill is dragged from England to France across a map of the English Channel, and kilometres pile up as it moves. The reader watches the undersea stretch of the Eurotunnel add up to 39 km."
+    "label": "A drill is dragged from England to France under the English Channel, and the kilometres pile up as it moves, up to 38 km under the sea."
   },
-  "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=1i1Z63xL3MQ&t=19s",
+  "source": "Getlink",
+  "reference": "https://www.getlinkgroup.com/uk/the-channel-tunnel/; https://en.wikipedia.org/wiki/Channel_Tunnel (37.9 km under the sea; chalk marl; about 13,000 workers at the peak)",
   "written": "2026-11-03"
 }

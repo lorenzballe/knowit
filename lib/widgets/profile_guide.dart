@@ -53,12 +53,14 @@ class GuideCue extends ValueNotifier<int?> {
   void start() {
     _cancel();
     arrivals++;
-    value = null;
-    notifyListeners();
     for (int i = 0; i < 3; i++) {
       _steps.add(Timer(kGuideArrive + kGuideStep * i, () => value = i));
     }
     _steps.add(Timer(kGuideArrive + kGuideStep * 3, () => value = null));
+    value = null;
+    // Told last, with its turns set: Profile keeps every section built
+    // while there are any ([running]).
+    notifyListeners();
   }
 
   /// Puts the guide away where it is: no more turns, nothing lit, nothing
@@ -128,6 +130,7 @@ class _GuideSpotState extends State<GuideSpot>
     vsync: this,
     duration: const Duration(milliseconds: 1700),
   );
+
   @override
   void initState() {
     super.initState();

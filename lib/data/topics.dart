@@ -70,6 +70,13 @@ const List<Color> kSpectrum = [
 Color inkOn(Color colour) =>
     colour.computeLuminance() > 0.34 ? const Color(0xFF10100C) : Colors.white;
 
+/// [ink], quieter: a label, a count, the line under a question on a card's
+/// colour. White thins out on a strong colour long before black does (two
+/// thirds of it on the pink of Art stood off by 2 to 1), so it is let go of
+/// much less.
+Color quieter(Color ink) =>
+    ink.withValues(alpha: ink.computeLuminance() < 0.5 ? 0.66 : 0.92);
+
 /// A subject colour fit to be read as text, an icon or a dot on [ground].
 ///
 /// On a dark ground the colour is returned as it is. On a light one the pale

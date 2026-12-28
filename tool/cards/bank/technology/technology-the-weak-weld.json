@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "conditional",
   "question": "Senna's steering column snapped. Where exactly did it break?",
-  "answer": "The steering column snapped at the joint in the middle (B), at the weld. The column had been lengthened so the wheel stuck out further, and the weld was made with a less resistant material, so it gave way.",
+  "answer": "At the joint in the middle, at the weld. The column had been lengthened so that the wheel stuck out further, and the weld was made with a less resistant material, so it gave way.",
   "move": "A joint is only as strong as the material holding it together.",
   "keywords": [
     "ayrton_senna",

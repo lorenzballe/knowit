@@ -244,7 +244,8 @@ It stands last: the checker refuses a section after it, which could never be
 reached. A build that meets a feed anywhere else draws its first round of
 bands, thirteen cards.
 
-Fields: `title`, `subtitle`. No `source`: it is the whole bank.
+Fields: `title`, `subtitle`, `chapter` (its head as a chapter's, see `text`).
+No `source`: it is the whole bank.
 
 ```json
 {"id": "feed", "block": "feed",
@@ -262,7 +263,14 @@ colour), a `paragraph` (the default) or a `quote` (with its mark in
 `subject`'s colour and who said it under it).
 
 Fields: `text` (required, one string or one per language), `kind`, `by` (a
-quote's), `subject` (a subject's key), `style.align` (`start` or `center`).
+quote's), `subject` (a subject's key), `style.align` (`start` or `center`),
+`chapter` and `line`.
+
+With `"chapter": true` a headline opens a **chapter** of the page: a thin rule
+across it, the words large (`explore.chapterSize`), and `line` under them.
+Explore has two: what waits for a longer moment (courses, books, skills), and
+the feed, whose own head is one with the same key. A build from before them
+draws the headline against its rule, without the line.
 
 ```json
 {"id": "sunday-quote", "block": "text", "kind": "quote", "subject": "science",

@@ -8,7 +8,7 @@
   "principle": "none",
   "question": "Why would a stopped Earth wipe out all life?",
   "answer": "In the hot core, charged particles turn with the Earth, and moving charges make a magnetic field. Stop the spin and that field fades, so cosmic rays reach the ground and damage the DNA of every living thing.",
-  "move": "Earth’s spin powers the magnetic shield that keeps cosmic rays off our DNA.",
+  "move": "Earth's spin powers the magnetic shield that keeps cosmic rays off our DNA.",
   "keywords": [
     "earth",
     "magnetic field",
@@ -34,5 +34,6 @@
   "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
   "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=479s",
   "written": "2026-11-03",
-  "pick": 1
+  "pick": 1,
+  "disabled": true
 }

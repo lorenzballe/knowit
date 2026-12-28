@@ -227,7 +227,7 @@ def render(template: dict, members: dict[str, Member]) -> str:
             tail = ", () => {" + ", ".join(shown) + "}"
         lines.append(
             f"  String {member.name}({params}) => "
-            f"_words.format('{member.name}', localeName, {{{args}}}{tail}) ?? _base.{member.name}({call});"
+            f"elided(_words.format('{member.name}', localeName, {{{args}}}{tail}) ?? _base.{member.name}({call}));"
         )
         lines.append("")
     header = [
@@ -244,11 +244,14 @@ def render(template: dict, members: dict[str, Member]) -> str:
     header += [
         "import '../remote/remote_strings.dart';",
         "import 'app_localizations.dart';",
+        "import 'elision.dart';",
         "",
         "/// The build's own strings, with the server's words in their place",
         "/// wherever the remote document has some for this language. Made by",
         "/// withRemoteWords (lib/l10n/l10n.dart), once per document and language;",
-        "/// every string it does not have words for is [_base]'s own.",
+        "/// every string it does not have words for is [_base]'s own. A string that",
+        "/// takes something has its articles mended to the number they come before",
+        "/// (lib/l10n/elision.dart).",
         "class RemoteLocalizations extends AppLocalizations {",
         "  RemoteLocalizations(this._base, this._words) : super(_base.localeName);",
         "",

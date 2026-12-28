@@ -8,8 +8,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:astuto/l10n/app_localizations.dart';
-import 'package:astuto/l10n/elision.dart';
+import 'package:astuto/l10n/l10n.dart';
 
 String it(String text) => elideBeforeNumbers(text, 'it');
 
@@ -156,4 +155,25 @@ void main() {
       expect(es.elided(es.journeyOrDocumentaries(8)), 'u 8 h de documentales');
     },
   );
+
+  test('every string of the app that takes a date or a number is mended on '
+      'its way out, whether the server has words or not', () {
+    final AppLocalizations it = withRemoteWords(
+      lookupAppLocalizations(const Locale('it')),
+    );
+    expect(
+      it.paywallCancelBefore('11 gennaio'),
+      'Disdici 24 ore prima dell’11 gennaio e non paghi',
+    );
+    expect(
+      it.paywallCancelBefore('10 gennaio'),
+      'Disdici 24 ore prima del 10 gennaio e non paghi',
+    );
+    expect(it.weekSheetOf('8 marzo'), 'Settimana dall’8 marzo');
+    expect(it.weekSheetOf('1º marzo'), 'Settimana dal 1º marzo');
+    expect(it.saidSure(80), 'sicuro all’80%');
+    // The languages whose articles do not bend keep the build's own.
+    final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
+    expect(withRemoteWords(en).saidSure(80), en.saidSure(80));
+  });
 }

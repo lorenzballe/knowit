@@ -8292,7 +8292,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Konuların, becerilerin ve hatırlatıcın hemen aşağıda.';
+      'Konular ve beceriler aşağıda. Hatırlatıcı dişli çarkta.';
 
   @override
   String get profileGuideClose => 'Kapat';
@@ -8838,7 +8838,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone’da Ayarlar’da adının altında, sonra Abonelikler; Android’de Play Store’da Ödemeler ve abonelikler altında. Ya da Profil’indeki Aboneliği yönet ile.';
+      'İstediğin zaman, mağazanın abonelikler bölümünden: iPhone’da Ayarlar’da adının altında, sonra Abonelikler; Android’de Play Store’da Ödemeler ve abonelikler altında. Ya da uygulamada: Profil → Ayarlar → Aboneliği yönet.';
 
   @override
   String get paywallFaqBeginnerQ => 'Yeni başlayanlar için mi?';
@@ -8873,11 +8873,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => 'Tam erişim: her kart, kurs ve kitap açık';
-
-  @override
-  String paywallTlDay(int day) {
-    return '$day. gün';
-  }
 
   @override
   String get paywallTlRemindLine => 'Sana hatırlatırız';
@@ -9960,7 +9955,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Yazdıkların, adın olmadan Anthropic’in yapay zekâsı Claude’a gider. Haftalık not için o haftaki sayıların da gider. Fikrini istediğin zaman Profil’den değiştirebilirsin.';
+      'Yazdıkların, adın olmadan Anthropic’in yapay zekâsı Claude’a gider. Haftalık not için o haftaki sayıların da gider. Fikrini istediğin zaman değiştirebilirsin: Profil → Ayarlar.';
 
   @override
   String get aiWordsYes => 'Evet, gönder';
@@ -10198,4 +10193,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'İlk kursun ücretsiz.';
+
+  @override
+  String get settingsTitle => 'Ayarlar';
 }

@@ -8484,7 +8484,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Deine Fächer, Fähigkeiten und Erinnerung, gleich darunter.';
+      'Fächer und Fähigkeiten gleich darunter. Die Erinnerung hinter dem Zahnrad.';
 
   @override
   String get profileGuideClose => 'Schließen';
@@ -9036,7 +9036,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'Jederzeit in den Abos deines Stores: auf dem iPhone in Einstellungen, unter deinem Namen, dann Abonnements; auf Android im Play Store unter Zahlungen und Abos. Oder über Abo verwalten in deinem Profil.';
+      'Jederzeit in den Abos deines Stores: auf dem iPhone in Einstellungen, unter deinem Namen, dann Abonnements; auf Android im Play Store unter Zahlungen und Abos. Oder in der App: Profil → Einstellungen → Abo verwalten.';
 
   @override
   String get paywallFaqBeginnerQ => 'Ist es für Anfänger?';
@@ -9072,11 +9072,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywallTlTodayLine =>
       'Voller Zugang: jede Karte, jeder Kurs, jedes Buch';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'Tag $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'Wir erinnern dich';
@@ -10185,7 +10180,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Was du schreibst, geht an Claude, die KI von Anthropic, ohne deinen Namen. Für die Wochennotiz gehen auch deine Zahlen der Woche mit. Im Profil kannst du es jederzeit ändern.';
+      'Was du schreibst, geht an Claude, die KI von Anthropic, ohne deinen Namen. Für die Wochennotiz gehen auch deine Zahlen der Woche mit. Du kannst es jederzeit ändern: Profil → Einstellungen.';
 
   @override
   String get aiWordsYes => 'Ja, senden';
@@ -10461,4 +10456,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Dein erster Kurs ist gratis.';
+
+  @override
+  String get settingsTitle => 'Einstellungen';
 }

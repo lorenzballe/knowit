@@ -268,7 +268,7 @@ class _GuessCardState extends State<GuessCard> {
                           height: 1,
                           spacing: -4,
                           color: ink.withValues(
-                            alpha: said == null && _at == null ? .38 : 1,
+                            alpha: said == null && _at == null ? .56 : 1,
                           ),
                         ).copyWith(
                           fontFeatures: const [FontFeature.tabularFigures()],

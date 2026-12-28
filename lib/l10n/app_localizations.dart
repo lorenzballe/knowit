@@ -11679,10 +11679,10 @@ abstract class AppLocalizations {
   /// **'Here\'s where you tune Astute'**
   String get profileGuideTitle;
 
-  /// Profile, arriving from the Profile tip: one line under the title pointing at the subjects, skills and reminder sections lit below.
+  /// Profile, arriving from the Profile tip: one line under the title pointing at the subjects and skills lit below, and at the reminder, behind the gear at the top of the page.
   ///
   /// In en, this message translates to:
-  /// **'Your subjects, skills and reminder, right below.'**
+  /// **'Your subjects and skills below. Your reminder behind the gear.'**
   String get profileGuideLine;
 
   /// Profile, arriving from the Profile tip: accessibility label of the button that closes the line at the top.
@@ -12486,7 +12486,7 @@ abstract class AppLocalizations {
   /// Paywall: paywallFaqCancelA
   ///
   /// In en, this message translates to:
-  /// **'Any time, in your store’s subscriptions: on iPhone in Settings, under your name, then Subscriptions; on Android in the Play Store, under Payments & subscriptions. Or from Manage subscription in your Profile.'**
+  /// **'Any time, in your store’s subscriptions: on iPhone in Settings, under your name, then Subscriptions; on Android in the Play Store, under Payments & subscriptions. Or in the app: Profile → Settings → Manage subscription.'**
   String get paywallFaqCancelA;
 
   /// Paywall: paywallFaqBeginnerQ
@@ -12548,12 +12548,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Full access: every card, course and book unlocked'**
   String get paywallTlTodayLine;
-
-  /// No description provided for @paywallTlDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Day {day}'**
-  String paywallTlDay(int day);
 
   /// No description provided for @paywallTlRemindLine.
   ///
@@ -14124,7 +14118,7 @@ abstract class AppLocalizations {
   /// Under aiWordsTitle: who reads it, that the name never goes, what else the yes covers, and where the answer is changed (Profile, tabProfile's word).
   ///
   /// In en, this message translates to:
-  /// **'What you write goes to Claude, Anthropic’s AI, without your name. For the weekly note, your week’s numbers do too. Change your mind any time, in Profile.'**
+  /// **'What you write goes to Claude, Anthropic’s AI, without your name. For the weekly note, your week’s numbers do too. Change your mind any time: Profile → Settings.'**
   String get aiWordsBody;
 
   /// The yes to aiWordsTitle. The no is consentNo.
@@ -14534,6 +14528,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your first course is free.'**
   String get sixthCourseFree;
+
+  /// The page behind the gear at the top of Profile, and the gear itself for a screen reader: the reminder, the look, the sound, the plan, the policy and the terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
 }
 
 class _AppLocalizationsDelegate

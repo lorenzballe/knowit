@@ -251,6 +251,7 @@ The knobs this build reads:
 | `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
 | `widget.ask` | switch | on | — | the sheet that offers the home-screen widget after the second finished day; off, it is never put (the widget stays in the phone's own gallery) | `AppState.shouldAskForWidget` |
 | `comeback` | switch | on | — | the come-back screen on the morning after a streak lapsed; off, the app opens straight on Today | `AppState.shouldShowComeback` |
+| `explore.doors` | list of names | courses, books | `books`, `courses` | the ways straight to every course and every book in the row at the top of Explore, between All and the subjects, in this order; `[]` takes them away | `kExploreDoors` (lib/screens/explore_screen.dart) |
 | `firstDays.formats` | list of names | beauty, draw, hold, match, music, poll, rank, sample, slider, timeline | `beauty`, `clues`, `count`, `diagram`, `draw`, `hold`, `match`, `music`, `poll`, `rank`, `sample`, `slider`, `sort`, `story`, `timeline`, `translate`, `trick`, `why` | the formats the app draws by itself that count as drawn in a new reader's first days, as a page does: a card in one of them may stand in the opening the server names (`onboarding.opening`) and is dealt among the drawings on days four to seven; `[]` leaves those days to the pages, as they were | `kFirstDaysFormats` (lib/data/pills_repository.dart) |
 | `deal.best` | number | 12 | 1 to 60 | how many times more one of the best cards (`"pick": 2` in the bank) is dealt than any other of its subject, every day; 1 deals them alike | `kBestWeight` (lib/data/pills_repository.dart) |
 | `deal.good` | number | 6 | 1 to 60 | the same for a good card (`"pick": 1`) | `kGoodWeight` (lib/data/pills_repository.dart) |
@@ -371,6 +372,7 @@ The knobs this build reads:
 | `done.wordsShort` | number | 360 | 130 to 480 | the largest an answer of a few words is set, the same way | `lib/screens/today_done_view.dart` |
 | `done.wordsHead` | number | 100 | 80 to 170 | the headline of a finished day's card in words, in hundredths of a drawn card's own | `TodayDoneView.kWordsHead` (lib/screens/today_done_view.dart) |
 | `books.coverLock` | number | 0 | 0 to 1 | 1: a book not paid for shows a lock on its cover; 0: no lock there (its first ideas are free; the lock stays inside) | `LibraryScreen.kCoverLock` (lib/explore/blocks/core/books_block.dart) |
+| `explore.chapterSize` | number | 30 | 22 to 40 | how large the head of a chapter of Explore is set, in points: a section of `remote/explore.json` with `"chapter": true` (a `text` headline, or the feed) | `kChapterSize` (lib/explore/blocks/core/chapter_head.dart) |
 | `explore.seeAllCards` | number | 60 | 0 to 200 | the most cards the page behind See all on a shelf of cards holds; 0 takes See all off those shelves | `CardsSeeAll.kMost` (lib/explore/blocks/core/cards_see_all.dart) |
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageBooks` | number | 8 | 0 to 12 | how many books a skill's page shows before See all; 0 shows none | `SkillScreen.kPageBooks` (lib/screens/skills_hub_screen.dart) |
@@ -578,6 +580,9 @@ numbers through the very NumberFormat the arb names. That is every piece of
 ICU the arb files use. The one they do not, a date or time argument
 (`{d, date, ::yMd}`), is refused by the checker rather than said differently
 from the build.
+
+Type quotes and apostrophes straight, as the keyboard gives them: the two
+typefaces draw them turned (`tool/fonts/quotes.py`).
 
 `tool/remote/parts/strings.py` checks the part: a file per language, named
 for one of the thirteen; keys of the template only; no empty words; the very
@@ -1124,11 +1129,17 @@ message. Taps, showings and ×s go to PostHog as `message shown`,
 
 #### `profile` — Profile's sections
 
-`{"order": [...], "hidden": [...], "titles": {id: words}}`. The sections:
-`top` (the score and the week), `messages`, `plus` (the offer), `library`,
-`cards`, `topics`, `takeaways`, `learn`, `calibration`, `nudge`,
-`appearance`, `more`, `invite`, `account`, `about`. Named ones come first in that
-order, the rest after as built. `account` and `about` (the plan, signing
+`{"order": [...], "hidden": [...], "titles": {id: words}, "settings": [...]}`.
+The sections: `top` (the score and the week), `messages`, `plus` (the
+offer), `library`, `cards` (Saved and Liked), `notes` (the archive and the
+notes), `topics`, `takeaways`, `learn`, `calibration`, `invite` (friends),
+`nudge`, `appearance`, `more` (the place and the sound), `account`, `about`.
+Named ones come first in that order, the rest after as built.
+
+`settings` names the sections kept on a page of their own, behind the gear at
+the top of Profile; left out, `nudge`, `appearance`, `more`, `account` and
+`about`. An empty list (`[]`) puts them all back on Profile and takes the gear
+away. `top` never goes there. `account` and `about` (the plan, signing
 out, privacy, terms) can be moved but never hidden; deleting the account
 always stays last. Heads that take other words: `appearance`, `topics`,
 `calibration`, `nudge`, `library`, `cards`, `account`, `about`.

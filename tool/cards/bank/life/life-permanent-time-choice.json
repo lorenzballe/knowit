@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "conditional",
-  "question": "In 2019 an EU vote targeted summer time. What did it abolish?",
-  "answer": "The EU vote of 4 March 2019 did not abolish summer time. It abolished the twice-yearly switch between summer and winter time. Each country may keep one of them all year.",
-  "move": "The EU ended the twice-yearly switch, not summer time: each country picks one hour for good.",
+  "question": "In 2019 the EU Parliament voted on our clocks. What did it want to end?",
+  "answer": "The switch between summer and winter time, not summer time itself. In March 2019 the European Parliament voted 410 to 192 to let each country keep one hour all year. The governments never agreed on it, so the clocks still change twice a year.",
+  "move": "Parliament said yes in 2019, but the governments never agreed: the clocks still change twice a year.",
   "keywords": [
     "eu",
     "daylight-saving-time",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Multiple-choice quiz titled 'Abolished: the switch'. It says that in 2019 an EU vote targeted summer time and asks what the vote abolished. Options: summer time itself, the switch between the two, or winter time."
+    "label": "Multiple-choice quiz. In 2019 the EU Parliament voted on the clocks: what did it want to end? Options: summer time itself, the switch between the two, or winter time. Two round glasses, summer and winter, trade an hour back and forth."
   },
-  "source": "Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022)",
-  "reference": "https://www.youtube.com/watch?v=Fu6AT5WLgJg&t=263s",
+  "source": "European Parliament, 2019; Euronews, 2026",
+  "reference": "https://www.europarl.europa.eu/news/en/press-room/20190321IPR32107/parliament-backs-proposal-to-end-switch-between-summer-and-winter-time-in-2021 (26 March 2019, 410 votes to 192, 51 abstentions); https://www.euronews.com/2026/10/22/eu-planned-to-scrap-clock-changes-why-are-they-still-happening",
   "written": "2026-11-04"
 }

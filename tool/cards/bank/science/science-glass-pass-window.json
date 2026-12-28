@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why is glass transparent to light but not to UV rays?",
-  "answer": "Light comes in many frequencies, and a material lets only some of them through. Glass lets visible light pass, so it looks clear. Ultraviolet lies outside that window, so glass stops it.",
+  "question": "Why does glass let light in but stop the UV that burns you?",
+  "answer": "Light comes in many frequencies, and a material lets only some of them through. Glass passes visible light, so it looks clear, and most of the UV just past violet, called UV-A. It stops UV-B, the kind that burns skin.",
   "move": "Transparent is never absolute: it always means \"transparent to which frequencies\".",
   "keywords": [
     "glass",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Question: why is glass clear to visible light but not to UV rays? A colour bar of light frequencies: drag along it to see visible light pass through glass, then go past violet to see ultraviolet get stopped."
+    "label": "Question: why does glass let light in but stop the UV that burns you? A colour bar of light frequencies: drag along it to see visible light and UV-A pass through glass, then go to the end to see UV-B get stopped."
   },
-  "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=QB4WuTk_ja8&t=275s",
+  "source": "Duarte et al., 2009, on glass and ultraviolet",
+  "reference": "https://pubmed.ncbi.nlm.nih.gov/19614895/",
   "written": "2026-11-03"
 }

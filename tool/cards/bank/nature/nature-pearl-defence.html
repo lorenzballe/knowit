@@ -25,12 +25,12 @@
         <button class="opt" data-i="1">To seal off something that irritates it</button>
         <button class="opt" data-i="2">To attract a mate</button>
       </div>
-      <div id="why" class="gone"><p class="big">It's a defence, not a gift.</p><p class="body">A foreign body, like a grain of sand, gets in and irritates the oyster's soft flesh. So the oyster coats it in nacre, layer after layer, until the intruder is sealed off.</p></div>
+      <div id="why" class="gone"><p class="big">It's a defence, not a gift.</p><p class="body">It is rarely a grain of sand. Far more often a parasite bores in, or the soft flesh is hurt. The oyster coats the spot in nacre, layer after layer, until it is sealed off.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Pick a reason.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A pearl is an oyster walling off an intruder.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)</span></div>
+    <div class="foot"><span class="src">Source · LibreTexts Gemology, “Pearl”</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -92,7 +92,7 @@ function draw(){
   G.shine = Kit.mk('ellipse', {cx: px - r1 * .35, cy: py - r1 * .4, rx: r1 * .28, ry: r1 * .16, fill: '#fff', opacity: 0, transform: `rotate(-30 ${px - r1 * .35} ${py - r1 * .4})`}, svg);
 
   if (phase === 'done') setEnd();
-  else { gsap.set(G.upper, {rotation: -22, svgOrigin: `${hx} ${hy}`}); cap('A grain of sand drifts close…'); }
+  else { gsap.set(G.upper, {rotation: -22, svgOrigin: `${hx} ${hy}`}); cap('Something tiny drifts close…'); }
 }
 
 function setEnd(){
@@ -108,7 +108,7 @@ function playStory(){
   phase = 'done';
   if (Kit.calm) { setEnd(); return; }
   tl = gsap.timeline({onComplete: () => { tl = null; }});
-  tl.call(cap, ['A grain slips inside the shell'])
+  tl.call(cap, ['It slips inside the shell'])
     .to(G.grain, {x: G.px - G.g0.x, y: G.py - G.g0.y, rotation: 220, transformOrigin: '50% 50%', duration: 1.2, ease: 'power2.inOut'})
     .to(G.upper, {rotation: -3, svgOrigin: `${G.hx} ${G.hy}`, duration: .7, ease: 'power2.inOut'}, '-=.4')
     .call(cap, ['It irritates the soft flesh'])

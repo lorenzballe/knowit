@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What actually made Apollo 13's oxygen tank explode?",
-  "answer": "Shorted fan cables inside the oxygen tank caught fire after a misreading sensor switched the stirrer fan on. The fire's gas drove pressure up until the tank burst and damaged the second tank.",
+  "answer": "Shorted fan cables caught fire inside the tank. After an odd sensor reading, the crew was asked to switch on the fan that stirs the oxygen. Its damaged wiring short-circuited and burned, and the gas drove the pressure up until the tank burst and damaged the second one.",
   "move": "Apollo 13's blast began as a tiny electrical fault: a short in a fan's cables.",
   "keywords": [
     "apollo_13",

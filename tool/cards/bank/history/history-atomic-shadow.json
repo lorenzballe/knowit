@@ -7,8 +7,8 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What is the “atomic shadow”?",
-  "answer": "The flash hit the ground at about 4,000 °C in an instant, and people within half a kilometre were vaporized. For that instant their bodies blocked the heat, so their outline stayed printed on concrete or asphalt. That outline is the atomic shadow.",
-  "move": "The shadow is the person: the only trace the flash left.",
+  "answer": "The outline of someone who stood between the flash and a wall. In an instant the light bleached stone and concrete all around. Where a person stood, their body took the heat, so the wall behind them stayed dark. The shadow is the wall’s old colour.",
+  "move": "The shadow is the wall’s old colour: the flash bleached everything around it.",
   "keywords": [
     "hiroshima",
     "atomic bomb",
@@ -31,8 +31,8 @@
     "touch": "drags",
     "label": "A wall with a dark human silhouette burned into it, the rest of the wall intact. The reader drags a person along the wall, then presses Flash to see the outline the heat leaves behind."
   },
-  "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=578s",
+  "source": "Hiroshima Peace Memorial Museum; Live Science",
+  "reference": "https://www.livescience.com/nuclear-bomb-wwii-shadows.html; https://en.wikipedia.org/wiki/Human_Shadow_Etched_in_Stone",
   "written": "2026-11-03",
   "pick": 1
 }

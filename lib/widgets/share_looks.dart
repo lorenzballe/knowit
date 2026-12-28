@@ -672,8 +672,7 @@ class _LightCover extends StatelessWidget {
             head + 10 + m.height(hero.question, _questionStyle(s), width) + 1;
 
         // The first question as large as it can be with the four keeping a
-        // comfortable size; failing that, a readable one; failing that, the
-        // first as small as it goes and the four below their floor.
+        // comfortable size; failing that, a readable one.
         double heroSize = heroLo;
         _RowsPlan? rows;
         for (final double floor in [good, lo]) {
@@ -707,18 +706,36 @@ class _LightCover extends StatelessWidget {
           }
           if (rows != null) break;
         }
-        rows ??= _RowsPlan.fit(
-          context,
-          m,
-          rest,
-          width,
-          room - heroHeight(heroLo) - ruleMin,
-          hi: lo,
-          good: lo,
-          lo: lo,
-          gapMin: gapMin,
-          lead: lead,
-        );
+        // Five of the longest questions there are: the first gives way a
+        // half step at a time, down to the size of the others, so nothing
+        // runs off the picture.
+        if (rows == null) {
+          while (heroSize > lo &&
+              !_RowsPlan.fitsAt(
+                context,
+                m,
+                rest,
+                width,
+                room - heroHeight(heroSize) - ruleMin,
+                lo,
+                gapMin: gapMin,
+                lead: lead,
+              )) {
+            heroSize -= 0.5;
+          }
+          rows = _RowsPlan.fit(
+            context,
+            m,
+            rest,
+            width,
+            room - heroHeight(heroSize) - ruleMin,
+            hi: lo,
+            good: lo,
+            lo: lo,
+            gapMin: gapMin,
+            lead: lead,
+          );
+        }
         final double top = heroHeight(heroSize);
         double left = room - top - ruleMin - rows.height;
         final _RowsPlan list = rows.opened(left * 0.6, gapMax);

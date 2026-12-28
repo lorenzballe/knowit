@@ -21,7 +21,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../remote/knobs.dart';
-import '../../data/topics.dart' show legibleOn;
+import '../../data/topics.dart' show legibleOn, quieter;
 import '../../data/explore_mix.dart' show minutesFor;
 import '../../data/video_cards.dart';
 import '../../l10n/l10n.dart';
@@ -227,7 +227,7 @@ class TileLook {
       icon: 15,
       tick: 14,
       label: true,
-      labelSize: 9,
+      labelSize: 12,
       labelGap: 7,
       questionGap: 12,
       min: 12,
@@ -244,7 +244,7 @@ class TileLook {
       icon: 17,
       tick: 16,
       label: true,
-      labelSize: 10,
+      labelSize: 12,
       labelGap: 8,
       questionGap: 14,
       min: 14,
@@ -304,7 +304,7 @@ class TileLook {
           ? 14
           : 17,
       label: box.width >= 150,
-      labelSize: box.width >= 260 ? 10 : 9,
+      labelSize: 12,
       labelGap: box.width >= 260 ? 8 : 7,
       questionGap: tiny ? 4 : (side * 0.06).clamp(5, 16).roundToDouble(),
       min: min,
@@ -333,8 +333,8 @@ class TileLook {
   TextStyle labelStyle(Pill pill) => AppText.label(
     size: labelSize,
     weight: FontWeight.w700,
-    spacing: labelSize >= 10 ? 1.3 : 1.2,
-    color: pill.ink.withValues(alpha: 0.66),
+    spacing: 1.1,
+    color: quieter(pill.ink),
   );
 
   /// How long the card takes, in the foot.
@@ -342,7 +342,7 @@ class TileLook {
     size: 12,
     weight: FontWeight.w700,
     spacing: 1.2,
-    color: pill.ink.withValues(alpha: 0.66),
+    color: quieter(pill.ink),
   );
 
   /// The line to keep, in the foot of a card read.
@@ -615,11 +615,18 @@ class TileBody extends StatelessWidget {
                         fit: plays == null && !tick
                             ? FlexFit.loose
                             : FlexFit.tight,
-                        child: Text(
-                          subject,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: look.labelStyle(pill).copyWith(color: accent),
+                        // Never cut: a long name on a narrow tile is set
+                        // a little smaller instead ("MENSCHLICHER KÖRPER").
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            subject,
+                            maxLines: 1,
+                            style: look
+                                .labelStyle(pill)
+                                .copyWith(color: accent),
+                          ),
                         ),
                       ),
                       if (tick) ...[

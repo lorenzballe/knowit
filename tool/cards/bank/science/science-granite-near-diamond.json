@@ -7,8 +7,8 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How does granite's hardness compare to diamond's?",
-  "answer": "Granite is nearly as hard as diamond. Its quartz rates 7 on the hardness scale, just below diamond's 10. Flipping the switch sends each stone up the scale to compare them.",
-  "move": "Granite's quartz is a 7, just below diamond's 10: nearly diamond-hard.",
+  "answer": "Closer in rank than in fact. Granite is packed with quartz, a 7 on the hardness scale, and diamond is a 10. But the scale only puts minerals in order: measured, diamond is about 15 times as hard as quartz.",
+  "move": "The hardness scale only puts things in order: from 7 to 10, hardness grows about 15 times.",
   "keywords": [
     "granite",
     "diamond",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Two stones, granite and diamond, are shown on a hardness scale. A flip switch sends each stone up the scale. The question asks how granite's hardness compares to diamond's."
+    "label": "Two stones, granite and diamond, under a hardness scale from 1 to 10. A switch sends each stone up the scale: 7 and 10. The reveal says the scale only ranks, and that diamond is about 15 times as hard."
   },
-  "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
-  "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=231s",
+  "source": "Veritasium, YouTube, 2014; Mohs, absolute hardness",
+  "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=231s (the trench, 5 mm an hour); https://en.wikipedia.org/wiki/Mohs_scale (absolute hardness: quartz 100, diamond 1,500)",
   "written": "2026-11-03"
 }

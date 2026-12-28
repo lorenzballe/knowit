@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "estimation",
   "question": "The Messina Bridge would hang in one span. How long, against today's record?",
-  "answer": "The longest single span today is about 1,900 m. To cross the Strait in one leap, Messina would need 3,300 m: more than 1 km longer. Read as a ratio, that is about 1.7 times the record.",
+  "answer": "The longest single span today is Turkey’s 1915 Çanakkale Bridge, 2,023 m. To cross the Strait in one leap, Messina would need 3,300 m: more than 1 km longer. Read as a ratio, that is about 1.6 times the record.",
   "move": "Read any leap past a record as a ratio first.",
   "keywords": [
     "messina-bridge",
@@ -30,8 +30,8 @@
     "touch": "drags",
     "label": "A bridge-span comparison. The reader drags a red tower outward to where a single span across the Strait of Messina would end, then turns the card to see how that span compares with the longest span today."
   },
-  "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
-  "reference": "https://www.youtube.com/watch?v=-Jcz-q5tih4&t=441s",
+  "source": "Stretto di Messina, 2026; list of longest suspension bridges",
+  "reference": "https://strettodimessina.it/web/wp-content/uploads/2026/07/SDM-Press-Kit-ITA-LUGLIO-26.pdf (single span of 3,300 m); https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans (1915 Çanakkale Bridge, 2,023 m, 2022)",
   "written": "2026-11-07",
   "pick": 1
 }

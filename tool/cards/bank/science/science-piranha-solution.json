@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "What is the most corrosive substance for organic matter?",
-  "answer": "Piranha solution is sulfuric acid mixed with hydrogen peroxide. When a piece of mandarin goes in, the fruit first turns into black carbon. Then the carbon leaves as carbon dioxide gas, so it literally vaporizes.",
+  "question": "Which mix can turn a piece of mandarin into gas?",
+  "answer": "Piranha solution: sulfuric acid mixed with hydrogen peroxide. The fruit first turns into black carbon, then the carbon leaves as carbon dioxide gas, until the fruit is gone.",
   "move": "Piranha doesn't just eat organic matter: it turns it into gas.",
   "keywords": [
     "piranha solution",

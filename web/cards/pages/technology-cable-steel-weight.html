@@ -24,20 +24,20 @@
 <article class="card" id="card" data-topic="technology" data-kind="Pick one · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">BRIDGE STEEL</span></div>
-    <h2 class="q">How much steel is in one main cable of the Messina bridge?</h2>
+    <h2 class="q">How much steel would one main cable of the Messina Bridge hold?</h2>
     <div class="stagebox" id="stage">
       <div id="picbox"><svg id="pic"></svg></div>
       <div id="opts">
-        <button class="opt" data-i="0">1,300 t</button>
-        <button class="opt" data-i="1">13,000 t</button>
-        <button class="opt" data-i="2">130,000 t</button>
+        <button class="opt" data-i="0">4,200 t</button>
+        <button class="opt" data-i="1">42,000 t</button>
+        <button class="opt" data-i="2">420,000 t</button>
       </div>
-      <div id="why" class="gone"><p class="big">13,000 tons</p><p class="body">Each strand is 127 wires 5.4 mm thick, and many strands make one cable: 13,000 tons.</p></div>
+      <div id="why" class="gone"><p class="big">About 42,000 tons</p><p class="body">Each strand is 127 wires 5.4 mm thick, and 349 strands make one cable, over 5 km long. The project has four of them.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Pick a weight.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Thin wires, bundled by the thousand, make a 13,000-ton cable.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023).</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Thin wires, bundled by the thousand, make a 42,000-ton cable.</div>
+    <div class="foot"><span class="src">Source · Stretto di Messina, project figures, 2025 and 2026</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -96,12 +96,12 @@ function draw(){
   const ly = L.cy + Math.max(L.rs, L.rc) + fs * 1.5;
   const t1 = Kit.mk('text', {class: 'lab', x: L.p1.x, y: ly, 'text-anchor': 'middle', 'font-size': fs}, c); t1.textContent = '1 strand';
   const t1b = Kit.mk('text', {class: 'lab', x: L.p1.x, y: ly + fs * 1.35, 'text-anchor': 'middle', 'font-size': fs}, c); t1b.textContent = '127 wires';
-  const t2 = Kit.mk('text', {class: 'lab', x: L.cx, y: ly, 'text-anchor': 'middle', 'font-size': fs}, c); t2.textContent = 'many strands';
+  const t2 = Kit.mk('text', {class: 'lab', x: L.cx, y: ly, 'text-anchor': 'middle', 'font-size': fs}, c); t2.textContent = '349 strands';
   const t2b = Kit.mk('text', {class: 'lab', x: L.cx, y: ly + fs * 1.35, 'text-anchor': 'middle', 'font-size': fs}, c); t2b.textContent = '= 1 main cable';
   const ns = L.ns;
   const ny = Math.min(H - ns * 0.25, Math.max(ly + fs * 1.35 + ns * 1.3, H * 0.9));
   const n = Kit.mk('text', {class: 'num', id: 'num', x: W / 2, y: ny, 'text-anchor': 'middle', 'font-size': ns}, c);
-  n.textContent = '13,000 t of steel';
+  n.textContent = '42,000 t of steel';
 }
 
 function grow(){
@@ -114,7 +114,7 @@ function grow(){
   gsap.from('#cable .sh', {opacity: 0, duration: .3, delay: .6, stagger: el => 0}, );
   svg.querySelectorAll('#cable .sh').forEach(el => gsap.from(el, {opacity: 0, scale: 0, transformOrigin: '50% 50%', duration: .35, delay: .7 + (+el.dataset.ring) * .15, ease: 'back.out(2)'}));
   const o = {v: 0}, num = svg.querySelector('#num');
-  gsap.to(o, {v: 13000, duration: 1.6, delay: .9, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(o.v).toLocaleString('en-US') + ' t of steel'; }});
+  gsap.to(o, {v: 42000, duration: 1.6, delay: .9, ease: 'power2.out', onUpdate: () => { num.textContent = Math.round(o.v).toLocaleString('en-US') + ' t of steel'; }});
 }
 
 const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {

@@ -8,11 +8,14 @@ import 'package:intl/intl.dart' as intl;
 
 import '../remote/remote_strings.dart';
 import 'app_localizations.dart';
+import 'elision.dart';
 
 /// The build's own strings, with the server's words in their place
 /// wherever the remote document has some for this language. Made by
 /// withRemoteWords (lib/l10n/l10n.dart), once per document and language;
-/// every string it does not have words for is [_base]'s own.
+/// every string it does not have words for is [_base]'s own. A string that
+/// takes something has its articles mended to the number they come before
+/// (lib/l10n/elision.dart).
 class RemoteLocalizations extends AppLocalizations {
   RemoteLocalizations(this._base, this._words) : super(_base.localeName);
 
@@ -35,30 +38,35 @@ class RemoteLocalizations extends AppLocalizations {
   String get tabProfile => _words.text('tabProfile') ?? _base.tabProfile;
 
   @override
-  String couldNotSignInCarryOn(String label) =>
-      _words.format('couldNotSignInCarryOn', localeName, {'label': label}) ??
-      _base.couldNotSignInCarryOn(label);
+  String couldNotSignInCarryOn(String label) => elided(
+    _words.format('couldNotSignInCarryOn', localeName, {'label': label}) ??
+        _base.couldNotSignInCarryOn(label),
+  );
 
   @override
-  String streakDays(int n) =>
-      _words.format('streakDays', localeName, {'n': n}) ?? _base.streakDays(n);
+  String streakDays(int n) => elided(
+    _words.format('streakDays', localeName, {'n': n}) ?? _base.streakDays(n),
+  );
 
   @override
   String get freezeKeptStreak =>
       _words.text('freezeKeptStreak') ?? _base.freezeKeptStreak;
 
   @override
-  String countWord(String n) =>
-      _words.format('countWord', localeName, {'n': n}) ?? _base.countWord(n);
+  String countWord(String n) => elided(
+    _words.format('countWord', localeName, {'n': n}) ?? _base.countWord(n),
+  );
 
   @override
-  String dayTitle(int n) =>
-      _words.format('dayTitle', localeName, {'n': n}) ?? _base.dayTitle(n);
+  String dayTitle(int n) => elided(
+    _words.format('dayTitle', localeName, {'n': n}) ?? _base.dayTitle(n),
+  );
 
   @override
-  String shelfEyebrow(String word) =>
-      _words.format('shelfEyebrow', localeName, {'word': word}) ??
-      _base.shelfEyebrow(word);
+  String shelfEyebrow(String word) => elided(
+    _words.format('shelfEyebrow', localeName, {'word': word}) ??
+        _base.shelfEyebrow(word),
+  );
 
   @override
   String get tapToFlip => _words.text('tapToFlip') ?? _base.tapToFlip;
@@ -82,39 +90,43 @@ class RemoteLocalizations extends AppLocalizations {
   String get share => _words.text('share') ?? _base.share;
 
   @override
-  String cardOf(int k, int n) =>
-      _words.format('cardOf', localeName, {'k': k, 'n': n}) ??
-      _base.cardOf(k, n);
+  String cardOf(int k, int n) => elided(
+    _words.format('cardOf', localeName, {'k': k, 'n': n}) ?? _base.cardOf(k, n),
+  );
 
   @override
-  String tomorrowsFiveOpenIn(String when) =>
-      _words.format('tomorrowsFiveOpenIn', localeName, {'when': when}) ??
-      _base.tomorrowsFiveOpenIn(when);
+  String tomorrowsFiveOpenIn(String when) => elided(
+    _words.format('tomorrowsFiveOpenIn', localeName, {'when': when}) ??
+        _base.tomorrowsFiveOpenIn(when),
+  );
 
   @override
-  String topicOpensTomorrow(String topic, String when) =>
-      _words.format('topicOpensTomorrow', localeName, {
-        'topic': topic,
-        'when': when,
-      }) ??
-      _base.topicOpensTomorrow(topic, when);
+  String topicOpensTomorrow(String topic, String when) => elided(
+    _words.format('topicOpensTomorrow', localeName, {
+          'topic': topic,
+          'when': when,
+        }) ??
+        _base.topicOpensTomorrow(topic, when),
+  );
 
   @override
   String get exploreTodaysBest =>
       _words.text('exploreTodaysBest') ?? _base.exploreTodaysBest;
 
   @override
-  String magicUnlock(int days) =>
-      _words.format('magicUnlock', localeName, {'days': days}) ??
-      _base.magicUnlock(days);
+  String magicUnlock(int days) => elided(
+    _words.format('magicUnlock', localeName, {'days': days}) ??
+        _base.magicUnlock(days),
+  );
 
   @override
   String get getPlus => _words.text('getPlus') ?? _base.getPlus;
 
   @override
-  String nothingInYet(String subject) =>
-      _words.format('nothingInYet', localeName, {'subject': subject}) ??
-      _base.nothingInYet(subject);
+  String nothingInYet(String subject) => elided(
+    _words.format('nothingInYet', localeName, {'subject': subject}) ??
+        _base.nothingInYet(subject),
+  );
 
   @override
   String get here => _words.text('here') ?? _base.here;
@@ -127,26 +139,28 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('sameForEveryone') ?? _base.sameForEveryone;
 
   @override
-  String becauseSitsAtFull(String name) =>
-      _words.format('becauseSitsAtFull', localeName, {'name': name}) ??
-      _base.becauseSitsAtFull(name);
+  String becauseSitsAtFull(String name) => elided(
+    _words.format('becauseSitsAtFull', localeName, {'name': name}) ??
+        _base.becauseSitsAtFull(name),
+  );
 
   @override
   String get olderFromTurnedUp =>
       _words.text('olderFromTurnedUp') ?? _base.olderFromTurnedUp;
 
   @override
-  String moreOn(String name) =>
-      _words.format('moreOn', localeName, {'name': name}) ?? _base.moreOn(name);
+  String moreOn(String name) => elided(
+    _words.format('moreOn', localeName, {'name': name}) ?? _base.moreOn(name),
+  );
 
   @override
   String get subjectReadMost =>
       _words.text('subjectReadMost') ?? _base.subjectReadMost;
 
   @override
-  String monthOf(String name) =>
-      _words.format('monthOf', localeName, {'name': name}) ??
-      _base.monthOf(name);
+  String monthOf(String name) => elided(
+    _words.format('monthOf', localeName, {'name': name}) ?? _base.monthOf(name),
+  );
 
   @override
   String get somewhereToStart =>
@@ -157,13 +171,15 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('searchEveryCard') ?? _base.searchEveryCard;
 
   @override
-  String nothingForYet(String query) =>
-      _words.format('nothingForYet', localeName, {'query': query}) ??
-      _base.nothingForYet(query);
+  String nothingForYet(String query) => elided(
+    _words.format('nothingForYet', localeName, {'query': query}) ??
+        _base.nothingForYet(query),
+  );
 
   @override
-  String matching(int n) =>
-      _words.format('matching', localeName, {'n': n}) ?? _base.matching(n);
+  String matching(int n) => elided(
+    _words.format('matching', localeName, {'n': n}) ?? _base.matching(n),
+  );
 
   @override
   String get all => _words.text('all') ?? _base.all;
@@ -172,29 +188,32 @@ class RemoteLocalizations extends AppLocalizations {
   String get theArchive => _words.text('theArchive') ?? _base.theArchive;
 
   @override
-  String results(int n) =>
-      _words.format('results', localeName, {'n': n}) ?? _base.results(n);
+  String results(int n) => elided(
+    _words.format('results', localeName, {'n': n}) ?? _base.results(n),
+  );
 
   @override
-  String cardsTapADay(int n) =>
-      _words.format('cardsTapADay', localeName, {'n': n}) ??
-      _base.cardsTapADay(n);
+  String cardsTapADay(int n) => elided(
+    _words.format('cardsTapADay', localeName, {'n': n}) ??
+        _base.cardsTapADay(n),
+  );
 
   @override
   String get whatYouHaveCovered =>
       _words.text('whatYouHaveCovered') ?? _base.whatYouHaveCovered;
 
   @override
-  String searchNCards(int n) =>
-      _words.format('searchNCards', localeName, {'n': n}) ??
-      _base.searchNCards(n);
+  String searchNCards(int n) => elided(
+    _words.format('searchNCards', localeName, {'n': n}) ??
+        _base.searchNCards(n),
+  );
 
   @override
   String get cancel => _words.text('cancel') ?? _base.cancel;
 
   @override
   String nCards(int n) =>
-      _words.format('nCards', localeName, {'n': n}) ?? _base.nCards(n);
+      elided(_words.format('nCards', localeName, {'n': n}) ?? _base.nCards(n));
 
   @override
   String get yesterday => _words.text('yesterday') ?? _base.yesterday;
@@ -204,9 +223,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('noPillsMatchFilter') ?? _base.noPillsMatchFilter;
 
   @override
-  String nothingForTryTopic(String query) =>
-      _words.format('nothingForTryTopic', localeName, {'query': query}) ??
-      _base.nothingForTryTopic(query);
+  String nothingForTryTopic(String query) => elided(
+    _words.format('nothingForTryTopic', localeName, {'query': query}) ??
+        _base.nothingForTryTopic(query),
+  );
 
   @override
   String get saved => _words.text('saved') ?? _base.saved;
@@ -223,9 +243,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('nothingKeptYet') ?? _base.nothingKeptYet;
 
   @override
-  String nInTopic(int n, String topic) =>
-      _words.format('nInTopic', localeName, {'n': n, 'topic': topic}) ??
-      _base.nInTopic(n, topic);
+  String nInTopic(int n, String topic) => elided(
+    _words.format('nInTopic', localeName, {'n': n, 'topic': topic}) ??
+        _base.nInTopic(n, topic),
+  );
 
   @override
   String get keepTheOnesYoullUse =>
@@ -246,14 +267,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('nothingThisWeekYet') ?? _base.nothingThisWeekYet;
 
   @override
-  String keptDaysOfSeven(int days) =>
-      _words.format('keptDaysOfSeven', localeName, {'days': days}) ??
-      _base.keptDaysOfSeven(days);
+  String keptDaysOfSeven(int days) => elided(
+    _words.format('keptDaysOfSeven', localeName, {'days': days}) ??
+        _base.keptDaysOfSeven(days),
+  );
 
   @override
-  String daysOfSevenFiveKeeps(int days) =>
-      _words.format('daysOfSevenFiveKeeps', localeName, {'days': days}) ??
-      _base.daysOfSevenFiveKeeps(days);
+  String daysOfSevenFiveKeeps(int days) => elided(
+    _words.format('daysOfSevenFiveKeeps', localeName, {'days': days}) ??
+        _base.daysOfSevenFiveKeeps(days),
+  );
 
   @override
   String get howSureAgainstHowRight =>
@@ -271,118 +294,138 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('whereThisIsGoing') ?? _base.whereThisIsGoing;
 
   @override
-  String ofNRight(int n) =>
-      _words.format('ofNRight', localeName, {'n': n}) ?? _base.ofNRight(n);
+  String ofNRight(int n) => elided(
+    _words.format('ofNRight', localeName, {'n': n}) ?? _base.ofNRight(n),
+  );
 
   @override
   String get sayHowSureOnMore =>
       _words.text('sayHowSureOnMore') ?? _base.sayHowSureOnMore;
 
   @override
-  String confidenceOff(int gap) =>
-      _words.format('confidenceOff', localeName, {'gap': gap}) ??
-      _base.confidenceOff(gap);
+  String confidenceOff(int gap) => elided(
+    _words.format('confidenceOff', localeName, {'gap': gap}) ??
+        _base.confidenceOff(gap),
+  );
 
   @override
-  String confidenceClosing(int gap, int before) =>
-      _words.format('confidenceClosing', localeName, {
-        'gap': gap,
-        'before': before,
-      }) ??
-      _base.confidenceClosing(gap, before);
+  String confidenceClosing(int gap, int before) => elided(
+    _words.format('confidenceClosing', localeName, {
+          'gap': gap,
+          'before': before,
+        }) ??
+        _base.confidenceClosing(gap, before),
+  );
 
   @override
-  String confidenceOpened(int gap, int before) =>
-      _words.format('confidenceOpened', localeName, {
-        'gap': gap,
-        'before': before,
-      }) ??
-      _base.confidenceOpened(gap, before);
+  String confidenceOpened(int gap, int before) => elided(
+    _words.format('confidenceOpened', localeName, {
+          'gap': gap,
+          'before': before,
+        }) ??
+        _base.confidenceOpened(gap, before),
+  );
 
   @override
-  String nextRung(String name) =>
-      _words.format('nextRung', localeName, {'name': name}) ??
-      _base.nextRung(name);
+  String nextRung(String name) => elided(
+    _words.format('nextRung', localeName, {'name': name}) ??
+        _base.nextRung(name),
+  );
 
   @override
-  String youSaidPercentSure(int n) =>
-      _words.format('youSaidPercentSure', localeName, {'n': n}) ??
-      _base.youSaidPercentSure(n);
+  String youSaidPercentSure(int n) => elided(
+    _words.format('youSaidPercentSure', localeName, {'n': n}) ??
+        _base.youSaidPercentSure(n),
+  );
 
   @override
-  String rungName(String id) =>
-      _words.format('rungName', localeName, {'id': id}) ?? _base.rungName(id);
+  String rungName(String id) => elided(
+    _words.format('rungName', localeName, {'id': id}) ?? _base.rungName(id),
+  );
 
   @override
-  String rungClaim(String id) =>
-      _words.format('rungClaim', localeName, {'id': id}) ?? _base.rungClaim(id);
+  String rungClaim(String id) => elided(
+    _words.format('rungClaim', localeName, {'id': id}) ?? _base.rungClaim(id),
+  );
 
   @override
-  String stepRead(int n) =>
-      _words.format('stepRead', localeName, {'n': n}) ?? _base.stepRead(n);
+  String stepRead(int n) => elided(
+    _words.format('stepRead', localeName, {'n': n}) ?? _base.stepRead(n),
+  );
 
   @override
-  String stepAnswer(int n) =>
-      _words.format('stepAnswer', localeName, {'n': n}) ?? _base.stepAnswer(n);
+  String stepAnswer(int n) => elided(
+    _words.format('stepAnswer', localeName, {'n': n}) ?? _base.stepAnswer(n),
+  );
 
   @override
-  String stepJudge(int n) =>
-      _words.format('stepJudge', localeName, {'n': n}) ?? _base.stepJudge(n);
+  String stepJudge(int n) => elided(
+    _words.format('stepJudge', localeName, {'n': n}) ?? _base.stepJudge(n),
+  );
 
   @override
-  String stepHold(int n) =>
-      _words.format('stepHold', localeName, {'n': n}) ?? _base.stepHold(n);
+  String stepHold(int n) => elided(
+    _words.format('stepHold', localeName, {'n': n}) ?? _base.stepHold(n),
+  );
 
   @override
-  String stepGap(int gap, int target) =>
-      _words.format('stepGap', localeName, {'gap': gap, 'target': target}) ??
-      _base.stepGap(gap, target);
+  String stepGap(int gap, int target) => elided(
+    _words.format('stepGap', localeName, {'gap': gap, 'target': target}) ??
+        _base.stepGap(gap, target),
+  );
 
   @override
-  String stepBeforeJudged(int n) =>
-      _words.format('stepBeforeJudged', localeName, {'n': n}) ??
-      _base.stepBeforeJudged(n);
+  String stepBeforeJudged(int n) => elided(
+    _words.format('stepBeforeJudged', localeName, {'n': n}) ??
+        _base.stepBeforeJudged(n),
+  );
 
   @override
-  String stepThenRung(String step, String name) =>
-      _words.format('stepThenRung', localeName, {'step': step, 'name': name}) ??
-      _base.stepThenRung(step, name);
+  String stepThenRung(String step, String name) => elided(
+    _words.format('stepThenRung', localeName, {'step': step, 'name': name}) ??
+        _base.stepThenRung(step, name),
+  );
 
   @override
-  String rungOfTotal(int at, int of) =>
-      _words.format('rungOfTotal', localeName, {'at': at, 'of': of}) ??
-      _base.rungOfTotal(at, of);
+  String rungOfTotal(int at, int of) => elided(
+    _words.format('rungOfTotal', localeName, {'at': at, 'of': of}) ??
+        _base.rungOfTotal(at, of),
+  );
 
   @override
-  String scoreLevel(String id) =>
-      _words.format('scoreLevel', localeName, {'id': id}) ??
-      _base.scoreLevel(id);
+  String scoreLevel(String id) => elided(
+    _words.format('scoreLevel', localeName, {'id': id}) ?? _base.scoreLevel(id),
+  );
 
   @override
   String get levelUpTitle => _words.text('levelUpTitle') ?? _base.levelUpTitle;
 
   @override
-  String levelUpGain(String skill, String n) =>
-      _words.format('levelUpGain', localeName, {'skill': skill, 'n': n}) ??
-      _base.levelUpGain(skill, n);
+  String levelUpGain(String skill, String n) => elided(
+    _words.format('levelUpGain', localeName, {'skill': skill, 'n': n}) ??
+        _base.levelUpGain(skill, n),
+  );
 
   @override
-  String levelUpAnswers(int n) =>
-      _words.format('levelUpAnswers', localeName, {'n': n}) ??
-      _base.levelUpAnswers(n);
+  String levelUpAnswers(int n) => elided(
+    _words.format('levelUpAnswers', localeName, {'n': n}) ??
+        _base.levelUpAnswers(n),
+  );
 
   @override
   String get levelLabel => _words.text('levelLabel') ?? _base.levelLabel;
 
   @override
-  String levelPointsTo(int n, String level) =>
-      _words.format('levelPointsTo', localeName, {'n': n, 'level': level}) ??
-      _base.levelPointsTo(n, level);
+  String levelPointsTo(int n, String level) => elided(
+    _words.format('levelPointsTo', localeName, {'n': n, 'level': level}) ??
+        _base.levelPointsTo(n, level),
+  );
 
   @override
-  String levelAnswersTo(int n, String level) =>
-      _words.format('levelAnswersTo', localeName, {'n': n, 'level': level}) ??
-      _base.levelAnswersTo(n, level);
+  String levelAnswersTo(int n, String level) => elided(
+    _words.format('levelAnswersTo', localeName, {'n': n, 'level': level}) ??
+        _base.levelAnswersTo(n, level),
+  );
 
   @override
   String get levelTop => _words.text('levelTop') ?? _base.levelTop;
@@ -411,9 +454,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('deleteAccountQuestion') ?? _base.deleteAccountQuestion;
 
   @override
-  String deleteAccountBody(String store) =>
-      _words.format('deleteAccountBody', localeName, {'store': store}) ??
-      _base.deleteAccountBody(store);
+  String deleteAccountBody(String store) => elided(
+    _words.format('deleteAccountBody', localeName, {'store': store}) ??
+        _base.deleteAccountBody(store),
+  );
 
   @override
   String get deleteAccountConfirm =>
@@ -435,9 +479,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('signedInRecordOnAccount') ?? _base.signedInRecordOnAccount;
 
   @override
-  String couldNotSignInWith(String label) =>
-      _words.format('couldNotSignInWith', localeName, {'label': label}) ??
-      _base.couldNotSignInWith(label);
+  String couldNotSignInWith(String label) => elided(
+    _words.format('couldNotSignInWith', localeName, {'label': label}) ??
+        _base.couldNotSignInWith(label),
+  );
 
   @override
   String get signInNotAvailableBuild =>
@@ -462,32 +507,36 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('profileTodayFive') ?? _base.profileTodayFive;
 
   @override
-  String profileTodayOf(int read, int of) =>
-      _words.format('profileTodayOf', localeName, {'read': read, 'of': of}) ??
-      _base.profileTodayOf(read, of);
+  String profileTodayOf(int read, int of) => elided(
+    _words.format('profileTodayOf', localeName, {'read': read, 'of': of}) ??
+        _base.profileTodayOf(read, of),
+  );
 
   @override
-  String profileTodayToRead(int n) =>
-      _words.format('profileTodayToRead', localeName, {'n': n}) ??
-      _base.profileTodayToRead(n);
+  String profileTodayToRead(int n) => elided(
+    _words.format('profileTodayToRead', localeName, {'n': n}) ??
+        _base.profileTodayToRead(n),
+  );
 
   @override
   String get profileJourneyScores =>
       _words.text('profileJourneyScores') ?? _base.profileJourneyScores;
 
   @override
-  String profileInARowLabel(int n) =>
-      _words.format('profileInARowLabel', localeName, {'n': n}) ??
-      _base.profileInARowLabel(n);
+  String profileInARowLabel(int n) => elided(
+    _words.format('profileInARowLabel', localeName, {'n': n}) ??
+        _base.profileInARowLabel(n),
+  );
 
   @override
   String get profileWeekTitle =>
       _words.text('profileWeekTitle') ?? _base.profileWeekTitle;
 
   @override
-  String profileWeekPoints(int n) =>
-      _words.format('profileWeekPoints', localeName, {'n': n}) ??
-      _base.profileWeekPoints(n);
+  String profileWeekPoints(int n) => elided(
+    _words.format('profileWeekPoints', localeName, {'n': n}) ??
+        _base.profileWeekPoints(n),
+  );
 
   @override
   String get appearance => _words.text('appearance') ?? _base.appearance;
@@ -527,9 +576,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get dailyNudge => _words.text('dailyNudge') ?? _base.dailyNudge;
 
   @override
-  String everyDayAt(String time) =>
-      _words.format('everyDayAt', localeName, {'time': time}) ??
-      _base.everyDayAt(time);
+  String everyDayAt(String time) => elided(
+    _words.format('everyDayAt', localeName, {'time': time}) ??
+        _base.everyDayAt(time),
+  );
 
   @override
   String get yourFivePillsBeforeCoffee =>
@@ -544,9 +594,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get nudgeOff => _words.text('nudgeOff') ?? _base.nudgeOff;
 
   @override
-  String nudgeOnEveryDayAt(String time) =>
-      _words.format('nudgeOnEveryDayAt', localeName, {'time': time}) ??
-      _base.nudgeOnEveryDayAt(time);
+  String nudgeOnEveryDayAt(String time) => elided(
+    _words.format('nudgeOnEveryDayAt', localeName, {'time': time}) ??
+        _base.nudgeOnEveryDayAt(time),
+  );
 
   @override
   String get nudgeOnSystemSaidNo =>
@@ -558,7 +609,7 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String savedN(int n) =>
-      _words.format('savedN', localeName, {'n': n}) ?? _base.savedN(n);
+      elided(_words.format('savedN', localeName, {'n': n}) ?? _base.savedN(n));
 
   @override
   String get yourCards => _words.text('yourCards') ?? _base.yourCards;
@@ -651,9 +702,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('signInWithGoogle') ?? _base.signInWithGoogle;
 
   @override
-  String acrossNAnswersHowSure(int n) =>
-      _words.format('acrossNAnswersHowSure', localeName, {'n': n}) ??
-      _base.acrossNAnswersHowSure(n);
+  String acrossNAnswersHowSure(int n) => elided(
+    _words.format('acrossNAnswersHowSure', localeName, {'n': n}) ??
+        _base.acrossNAnswersHowSure(n),
+  );
 
   @override
   String get perfectlyCalibratedLine =>
@@ -669,33 +721,37 @@ class RemoteLocalizations extends AppLocalizations {
       _base.confidenceMatchesAccuracy;
 
   @override
-  String overconfidentBy(int points) =>
-      _words.format('overconfidentBy', localeName, {'points': points}) ??
-      _base.overconfidentBy(points);
+  String overconfidentBy(int points) => elided(
+    _words.format('overconfidentBy', localeName, {'points': points}) ??
+        _base.overconfidentBy(points),
+  );
 
   @override
-  String underconfidentBy(int points) =>
-      _words.format('underconfidentBy', localeName, {'points': points}) ??
-      _base.underconfidentBy(points);
+  String underconfidentBy(int points) => elided(
+    _words.format('underconfidentBy', localeName, {'points': points}) ??
+        _base.underconfidentBy(points),
+  );
 
   @override
-  String saidPercent(int n) =>
-      _words.format('saidPercent', localeName, {'n': n}) ??
-      _base.saidPercent(n);
+  String saidPercent(int n) => elided(
+    _words.format('saidPercent', localeName, {'n': n}) ?? _base.saidPercent(n),
+  );
 
   @override
-  String rightPercentOf(int pct, int right, int count) =>
-      _words.format('rightPercentOf', localeName, {
-        'pct': pct,
-        'right': right,
-        'count': count,
-      }) ??
-      _base.rightPercentOf(pct, right, count);
+  String rightPercentOf(int pct, int right, int count) => elided(
+    _words.format('rightPercentOf', localeName, {
+          'pct': pct,
+          'right': right,
+          'count': count,
+        }) ??
+        _base.rightPercentOf(pct, right, count),
+  );
 
   @override
-  String moreOfThisToCome(int n) =>
-      _words.format('moreOfThisToCome', localeName, {'n': n}) ??
-      _base.moreOfThisToCome(n);
+  String moreOfThisToCome(int n) => elided(
+    _words.format('moreOfThisToCome', localeName, {'n': n}) ??
+        _base.moreOfThisToCome(n),
+  );
 
   @override
   String get seeEveryPrincipleWithPlus =>
@@ -703,28 +759,32 @@ class RemoteLocalizations extends AppLocalizations {
       _base.seeEveryPrincipleWithPlus;
 
   @override
-  String moreBeingTracked(int n) =>
-      _words.format('moreBeingTracked', localeName, {'n': n}) ??
-      _base.moreBeingTracked(n);
+  String moreBeingTracked(int n) => elided(
+    _words.format('moreBeingTracked', localeName, {'n': n}) ??
+        _base.moreBeingTracked(n),
+  );
 
   @override
   String get shareMyRecord =>
       _words.text('shareMyRecord') ?? _base.shareMyRecord;
 
   @override
-  String lastCallsAgainstFirst(int n) =>
-      _words.format('lastCallsAgainstFirst', localeName, {'n': n}) ??
-      _base.lastCallsAgainstFirst(n);
+  String lastCallsAgainstFirst(int n) => elided(
+    _words.format('lastCallsAgainstFirst', localeName, {'n': n}) ??
+        _base.lastCallsAgainstFirst(n),
+  );
 
   @override
-  String closedByPoints(int n) =>
-      _words.format('closedByPoints', localeName, {'n': n}) ??
-      _base.closedByPoints(n);
+  String closedByPoints(int n) => elided(
+    _words.format('closedByPoints', localeName, {'n': n}) ??
+        _base.closedByPoints(n),
+  );
 
   @override
-  String openedByPoints(int n) =>
-      _words.format('openedByPoints', localeName, {'n': n}) ??
-      _base.openedByPoints(n);
+  String openedByPoints(int n) => elided(
+    _words.format('openedByPoints', localeName, {'n': n}) ??
+        _base.openedByPoints(n),
+  );
 
   @override
   String get holdingSteady =>
@@ -736,11 +796,11 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String firstN(int n) =>
-      _words.format('firstN', localeName, {'n': n}) ?? _base.firstN(n);
+      elided(_words.format('firstN', localeName, {'n': n}) ?? _base.firstN(n));
 
   @override
   String lastN(int n) =>
-      _words.format('lastN', localeName, {'n': n}) ?? _base.lastN(n);
+      elided(_words.format('lastN', localeName, {'n': n}) ?? _base.lastN(n));
 
   @override
   String get trackingMoreClosely =>
@@ -761,21 +821,23 @@ class RemoteLocalizations extends AppLocalizations {
   String get spotOn => _words.text('spotOn') ?? _base.spotOn;
 
   @override
-  String pointsOver(int n) =>
-      _words.format('pointsOver', localeName, {'n': n}) ?? _base.pointsOver(n);
+  String pointsOver(int n) => elided(
+    _words.format('pointsOver', localeName, {'n': n}) ?? _base.pointsOver(n),
+  );
 
   @override
-  String pointsUnder(int n) =>
-      _words.format('pointsUnder', localeName, {'n': n}) ??
-      _base.pointsUnder(n);
+  String pointsUnder(int n) => elided(
+    _words.format('pointsUnder', localeName, {'n': n}) ?? _base.pointsUnder(n),
+  );
 
   @override
   String get plusNameCaps => _words.text('plusNameCaps') ?? _base.plusNameCaps;
 
   @override
-  String trialDaysFree(int days) =>
-      _words.format('trialDaysFree', localeName, {'days': days}) ??
-      _base.trialDaysFree(days);
+  String trialDaysFree(int days) => elided(
+    _words.format('trialDaysFree', localeName, {'days': days}) ??
+        _base.trialDaysFree(days),
+  );
 
   @override
   String get seeThePlans => _words.text('seeThePlans') ?? _base.seeThePlans;
@@ -785,31 +847,36 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('recordStartsToday') ?? _base.recordStartsToday;
 
   @override
-  String dayWord(int n) =>
-      _words.format('dayWord', localeName, {'n': n}) ?? _base.dayWord(n);
+  String dayWord(int n) => elided(
+    _words.format('dayWord', localeName, {'n': n}) ?? _base.dayWord(n),
+  );
 
   @override
-  String pillReadWord(int n) =>
-      _words.format('pillReadWord', localeName, {'n': n}) ??
-      _base.pillReadWord(n);
+  String pillReadWord(int n) => elided(
+    _words.format('pillReadWord', localeName, {'n': n}) ??
+        _base.pillReadWord(n),
+  );
 
   @override
-  String nPillsRead(int n) =>
-      _words.format('nPillsRead', localeName, {'n': n}) ?? _base.nPillsRead(n);
+  String nPillsRead(int n) => elided(
+    _words.format('nPillsRead', localeName, {'n': n}) ?? _base.nPillsRead(n),
+  );
 
   @override
-  String nWeeksKept(int n) =>
-      _words.format('nWeeksKept', localeName, {'n': n}) ?? _base.nWeeksKept(n);
+  String nWeeksKept(int n) => elided(
+    _words.format('nWeeksKept', localeName, {'n': n}) ?? _base.nWeeksKept(n),
+  );
 
   @override
-  String nComingBack(int n) =>
-      _words.format('nComingBack', localeName, {'n': n}) ??
-      _base.nComingBack(n);
+  String nComingBack(int n) => elided(
+    _words.format('nComingBack', localeName, {'n': n}) ?? _base.nComingBack(n),
+  );
 
   @override
-  String nFreezesInHand(int n) =>
-      _words.format('nFreezesInHand', localeName, {'n': n}) ??
-      _base.nFreezesInHand(n);
+  String nFreezesInHand(int n) => elided(
+    _words.format('nFreezesInHand', localeName, {'n': n}) ??
+        _base.nFreezesInHand(n),
+  );
 
   @override
   String get freePlan => _words.text('freePlan') ?? _base.freePlan;
@@ -826,33 +893,38 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('comebackStillYours') ?? _base.comebackStillYours;
 
   @override
-  String bestStreakStillRecord(int n) =>
-      _words.format('bestStreakStillRecord', localeName, {'n': n}) ??
-      _base.bestStreakStillRecord(n);
+  String bestStreakStillRecord(int n) => elided(
+    _words.format('bestStreakStillRecord', localeName, {'n': n}) ??
+        _base.bestStreakStillRecord(n),
+  );
 
   @override
-  String stillMostKeptTopic(String topic) =>
-      _words.format('stillMostKeptTopic', localeName, {'topic': topic}) ??
-      _base.stillMostKeptTopic(topic);
+  String stillMostKeptTopic(String topic) => elided(
+    _words.format('stillMostKeptTopic', localeName, {'topic': topic}) ??
+        _base.stillMostKeptTopic(topic),
+  );
 
   @override
-  String cardsDueBackToday(int n) =>
-      _words.format('cardsDueBackToday', localeName, {'n': n}) ??
-      _base.cardsDueBackToday(n);
+  String cardsDueBackToday(int n) => elided(
+    _words.format('cardsDueBackToday', localeName, {'n': n}) ??
+        _base.cardsDueBackToday(n),
+  );
 
   @override
   String get startAgainWithTodaysFive =>
       _words.text('startAgainWithTodaysFive') ?? _base.startAgainWithTodaysFive;
 
   @override
-  String moveMyReminderTo(String time) =>
-      _words.format('moveMyReminderTo', localeName, {'time': time}) ??
-      _base.moveMyReminderTo(time);
+  String moveMyReminderTo(String time) => elided(
+    _words.format('moveMyReminderTo', localeName, {'time': time}) ??
+        _base.moveMyReminderTo(time),
+  );
 
   @override
-  String dailyNudgeMovedTo(String time) =>
-      _words.format('dailyNudgeMovedTo', localeName, {'time': time}) ??
-      _base.dailyNudgeMovedTo(time);
+  String dailyNudgeMovedTo(String time) => elided(
+    _words.format('dailyNudgeMovedTo', localeName, {'time': time}) ??
+        _base.dailyNudgeMovedTo(time),
+  );
 
   @override
   String get reminderAskTitle =>
@@ -946,9 +1018,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get placeRemove => _words.text('placeRemove') ?? _base.placeRemove;
 
   @override
-  String placeSetTo(String place) =>
-      _words.format('placeSetTo', localeName, {'place': place}) ??
-      _base.placeSetTo(place);
+  String placeSetTo(String place) => elided(
+    _words.format('placeSetTo', localeName, {'place': place}) ??
+        _base.placeSetTo(place),
+  );
 
   @override
   String get placeRemoved => _words.text('placeRemoved') ?? _base.placeRemoved;
@@ -989,32 +1062,36 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('placeSettingsOpen') ?? _base.placeSettingsOpen;
 
   @override
-  String trialWarningTitle(int days) =>
-      _words.format('trialWarningTitle', localeName, {'days': days}) ??
-      _base.trialWarningTitle(days);
+  String trialWarningTitle(int days) => elided(
+    _words.format('trialWarningTitle', localeName, {'days': days}) ??
+        _base.trialWarningTitle(days),
+  );
 
   @override
-  String trialWarningBody(String date, String price, String path) =>
-      _words.format('trialWarningBody', localeName, {
-        'date': date,
-        'price': price,
-        'path': path,
-      }) ??
-      _base.trialWarningBody(date, price, path);
+  String trialWarningBody(String date, String price, String path) => elided(
+    _words.format('trialWarningBody', localeName, {
+          'date': date,
+          'price': price,
+          'path': path,
+        }) ??
+        _base.trialWarningBody(date, price, path),
+  );
 
   @override
-  String trialEndsNotice(int days) =>
-      _words.format('trialEndsNotice', localeName, {'days': days}) ??
-      _base.trialEndsNotice(days);
+  String trialEndsNotice(int days) => elided(
+    _words.format('trialEndsNotice', localeName, {'days': days}) ??
+        _base.trialEndsNotice(days),
+  );
 
   @override
   String get trialNoticeManage =>
       _words.text('trialNoticeManage') ?? _base.trialNoticeManage;
 
   @override
-  String subjectsInTheMix(int n, int total) =>
-      _words.format('subjectsInTheMix', localeName, {'n': n, 'total': total}) ??
-      _base.subjectsInTheMix(n, total);
+  String subjectsInTheMix(int n, int total) => elided(
+    _words.format('subjectsInTheMix', localeName, {'n': n, 'total': total}) ??
+        _base.subjectsInTheMix(n, total),
+  );
 
   @override
   String get mixLeaveOut => _words.text('mixLeaveOut') ?? _base.mixLeaveOut;
@@ -1029,15 +1106,17 @@ class RemoteLocalizations extends AppLocalizations {
   String get lovesLine => _words.text('lovesLine') ?? _base.lovesLine;
 
   @override
-  String lovesCount(int n) =>
-      _words.format('lovesCount', localeName, {'n': n}) ?? _base.lovesCount(n);
+  String lovesCount(int n) => elided(
+    _words.format('lovesCount', localeName, {'n': n}) ?? _base.lovesCount(n),
+  );
 
   @override
   String get skipsTitle => _words.text('skipsTitle') ?? _base.skipsTitle;
 
   @override
-  String skipsFull(int n) =>
-      _words.format('skipsFull', localeName, {'n': n}) ?? _base.skipsFull(n);
+  String skipsFull(int n) => elided(
+    _words.format('skipsFull', localeName, {'n': n}) ?? _base.skipsFull(n),
+  );
 
   @override
   String get lovesFull => _words.text('lovesFull') ?? _base.lovesFull;
@@ -1066,19 +1145,21 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('fivePillsADayPick') ?? _base.fivePillsADayPick;
 
   @override
-  String startWithNTopics(int n) =>
-      _words.format('startWithNTopics', localeName, {'n': n}) ??
-      _base.startWithNTopics(n);
+  String startWithNTopics(int n) => elided(
+    _words.format('startWithNTopics', localeName, {'n': n}) ??
+        _base.startWithNTopics(n),
+  );
 
   @override
-  String saveNTopics(int n) =>
-      _words.format('saveNTopics', localeName, {'n': n}) ??
-      _base.saveNTopics(n);
+  String saveNTopics(int n) => elided(
+    _words.format('saveNTopics', localeName, {'n': n}) ?? _base.saveNTopics(n),
+  );
 
   @override
-  String pickAtLeastN(int n) =>
-      _words.format('pickAtLeastN', localeName, {'n': n}) ??
-      _base.pickAtLeastN(n);
+  String pickAtLeastN(int n) => elided(
+    _words.format('pickAtLeastN', localeName, {'n': n}) ??
+        _base.pickAtLeastN(n),
+  );
 
   @override
   String get swipeToSeeMore =>
@@ -1153,21 +1234,23 @@ class RemoteLocalizations extends AppLocalizations {
   String get signInNotNow => _words.text('signInNotNow') ?? _base.signInNotNow;
 
   @override
-  String subjectName(String topic) =>
-      _words.format('subjectName', localeName, {'topic': topic}) ??
-      _base.subjectName(topic);
+  String subjectName(String topic) => elided(
+    _words.format('subjectName', localeName, {'topic': topic}) ??
+        _base.subjectName(topic),
+  );
 
   @override
   String get cardsInEnglishNote =>
       _words.text('cardsInEnglishNote') ?? _base.cardsInEnglishNote;
 
   @override
-  String termsLine(String terms, String privacy) =>
-      _words.format('termsLine', localeName, {
-        'terms': terms,
-        'privacy': privacy,
-      }) ??
-      _base.termsLine(terms, privacy);
+  String termsLine(String terms, String privacy) => elided(
+    _words.format('termsLine', localeName, {
+          'terms': terms,
+          'privacy': privacy,
+        }) ??
+        _base.termsLine(terms, privacy),
+  );
 
   @override
   String get termsLineTerms =>
@@ -1188,9 +1271,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('widgetFootPlain') ?? _base.widgetFootPlain;
 
   @override
-  String widgetFootStreak(int n) =>
-      _words.format('widgetFootStreak', localeName, {'n': n}) ??
-      _base.widgetFootStreak(n);
+  String widgetFootStreak(int n) => elided(
+    _words.format('widgetFootStreak', localeName, {'n': n}) ??
+        _base.widgetFootStreak(n),
+  );
 
   @override
   String get widgetFootDone =>
@@ -1205,9 +1289,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('widgetFiveTitle') ?? _base.widgetFiveTitle;
 
   @override
-  String widgetFiveRead(int n) =>
-      _words.format('widgetFiveRead', localeName, {'n': n}) ??
-      _base.widgetFiveRead(n);
+  String widgetFiveRead(int n) => elided(
+    _words.format('widgetFiveRead', localeName, {'n': n}) ??
+        _base.widgetFiveRead(n),
+  );
 
   @override
   String get widgetFiveDone =>
@@ -1230,22 +1315,25 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('dayStreakCaps') ?? _base.dayStreakCaps;
 
   @override
-  String sourceLabel(String source) =>
-      _words.format('sourceLabel', localeName, {'source': source}) ??
-      _base.sourceLabel(source);
+  String sourceLabel(String source) => elided(
+    _words.format('sourceLabel', localeName, {'source': source}) ??
+        _base.sourceLabel(source),
+  );
 
   @override
-  String sourceLabelKind(String kind, String source) =>
-      _words.format('sourceLabelKind', localeName, {
-        'kind': kind,
-        'source': source,
-      }) ??
-      _base.sourceLabelKind(kind, source);
+  String sourceLabelKind(String kind, String source) => elided(
+    _words.format('sourceLabelKind', localeName, {
+          'kind': kind,
+          'source': source,
+        }) ??
+        _base.sourceLabelKind(kind, source),
+  );
 
   @override
-  String deeperFootLabel(String source) =>
-      _words.format('deeperFootLabel', localeName, {'source': source}) ??
-      _base.deeperFootLabel(source);
+  String deeperFootLabel(String source) => elided(
+    _words.format('deeperFootLabel', localeName, {'source': source}) ??
+        _base.deeperFootLabel(source),
+  );
 
   @override
   String get sourceKindPaper =>
@@ -1291,21 +1379,23 @@ class RemoteLocalizations extends AppLocalizations {
   String get plusIsActive => _words.text('plusIsActive') ?? _base.plusIsActive;
 
   @override
-  String tryFreeThen(int days, String price, String suffix) =>
-      _words.format('tryFreeThen', localeName, {
-        'days': days,
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.tryFreeThen(days, price, suffix);
+  String tryFreeThen(int days, String price, String suffix) => elided(
+    _words.format('tryFreeThen', localeName, {
+          'days': days,
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.tryFreeThen(days, price, suffix),
+  );
 
   @override
-  String subscribeFor(String price, String suffix) =>
-      _words.format('subscribeFor', localeName, {
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.subscribeFor(price, suffix);
+  String subscribeFor(String price, String suffix) => elided(
+    _words.format('subscribeFor', localeName, {
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.subscribeFor(price, suffix),
+  );
 
   @override
   String get paywallRecordTitle =>
@@ -1320,28 +1410,31 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallRecordLine') ?? _base.paywallRecordLine;
 
   @override
-  String paywallRecordOver(int sure, int right) =>
-      _words.format('paywallRecordOver', localeName, {
-        'sure': sure,
-        'right': right,
-      }) ??
-      _base.paywallRecordOver(sure, right);
+  String paywallRecordOver(int sure, int right) => elided(
+    _words.format('paywallRecordOver', localeName, {
+          'sure': sure,
+          'right': right,
+        }) ??
+        _base.paywallRecordOver(sure, right),
+  );
 
   @override
-  String paywallRecordUnder(int sure, int right) =>
-      _words.format('paywallRecordUnder', localeName, {
-        'sure': sure,
-        'right': right,
-      }) ??
-      _base.paywallRecordUnder(sure, right);
+  String paywallRecordUnder(int sure, int right) => elided(
+    _words.format('paywallRecordUnder', localeName, {
+          'sure': sure,
+          'right': right,
+        }) ??
+        _base.paywallRecordUnder(sure, right),
+  );
 
   @override
-  String paywallRecordEven(int sure, int right) =>
-      _words.format('paywallRecordEven', localeName, {
-        'sure': sure,
-        'right': right,
-      }) ??
-      _base.paywallRecordEven(sure, right);
+  String paywallRecordEven(int sure, int right) => elided(
+    _words.format('paywallRecordEven', localeName, {
+          'sure': sure,
+          'right': right,
+        }) ??
+        _base.paywallRecordEven(sure, right),
+  );
 
   @override
   String get paywallOutcomeTitle =>
@@ -1414,22 +1507,24 @@ class RemoteLocalizations extends AppLocalizations {
   String get threeTitle => _words.text('threeTitle') ?? _base.threeTitle;
 
   @override
-  String threeStep(int n, int total) =>
-      _words.format('threeStep', localeName, {'n': n, 'total': total}) ??
-      _base.threeStep(n, total);
+  String threeStep(int n, int total) => elided(
+    _words.format('threeStep', localeName, {'n': n, 'total': total}) ??
+        _base.threeStep(n, total),
+  );
 
   @override
   String get threeSame => _words.text('threeSame') ?? _base.threeSame;
 
   @override
-  String threeYouSaid(String guess) =>
-      _words.format('threeYouSaid', localeName, {'guess': guess}) ??
-      _base.threeYouSaid(guess);
+  String threeYouSaid(String guess) => elided(
+    _words.format('threeYouSaid', localeName, {'guess': guess}) ??
+        _base.threeYouSaid(guess),
+  );
 
   @override
-  String threePoints(int n) =>
-      _words.format('threePoints', localeName, {'n': n}) ??
-      _base.threePoints(n);
+  String threePoints(int n) => elided(
+    _words.format('threePoints', localeName, {'n': n}) ?? _base.threePoints(n),
+  );
 
   @override
   String get threeNext => _words.text('threeNext') ?? _base.threeNext;
@@ -1445,46 +1540,53 @@ class RemoteLocalizations extends AppLocalizations {
   String get threeYou => _words.text('threeYou') ?? _base.threeYou;
 
   @override
-  String whyMissing(String move) =>
-      _words.format('whyMissing', localeName, {'move': move}) ??
-      _base.whyMissing(move);
+  String whyMissing(String move) => elided(
+    _words.format('whyMissing', localeName, {'move': move}) ??
+        _base.whyMissing(move),
+  );
 
   @override
-  String whyMoveAgain(String move) =>
-      _words.format('whyMoveAgain', localeName, {'move': move}) ??
-      _base.whyMoveAgain(move);
+  String whyMoveAgain(String move) => elided(
+    _words.format('whyMoveAgain', localeName, {'move': move}) ??
+        _base.whyMoveAgain(move),
+  );
 
   @override
   String get whyAgain => _words.text('whyAgain') ?? _base.whyAgain;
 
   @override
-  String whyGoal(String goal) =>
-      _words.format('whyGoal', localeName, {'goal': goal}) ??
-      _base.whyGoal(goal);
+  String whyGoal(String goal) => elided(
+    _words.format('whyGoal', localeName, {'goal': goal}) ?? _base.whyGoal(goal),
+  );
 
   @override
-  String whyLiked(int n) =>
-      _words.format('whyLiked', localeName, {'n': n}) ?? _base.whyLiked(n);
+  String whyLiked(int n) => elided(
+    _words.format('whyLiked', localeName, {'n': n}) ?? _base.whyLiked(n),
+  );
 
   @override
-  String whyHard(String subject) =>
-      _words.format('whyHard', localeName, {'subject': subject}) ??
-      _base.whyHard(subject);
+  String whyHard(String subject) => elided(
+    _words.format('whyHard', localeName, {'subject': subject}) ??
+        _base.whyHard(subject),
+  );
 
   @override
-  String whyLevel(String subject) =>
-      _words.format('whyLevel', localeName, {'subject': subject}) ??
-      _base.whyLevel(subject);
+  String whyLevel(String subject) => elided(
+    _words.format('whyLevel', localeName, {'subject': subject}) ??
+        _base.whyLevel(subject),
+  );
 
   @override
-  String whyGentle(String subject) =>
-      _words.format('whyGentle', localeName, {'subject': subject}) ??
-      _base.whyGentle(subject);
+  String whyGentle(String subject) => elided(
+    _words.format('whyGentle', localeName, {'subject': subject}) ??
+        _base.whyGentle(subject),
+  );
 
   @override
-  String whyYourSubject(String subject) =>
-      _words.format('whyYourSubject', localeName, {'subject': subject}) ??
-      _base.whyYourSubject(subject);
+  String whyYourSubject(String subject) => elided(
+    _words.format('whyYourSubject', localeName, {'subject': subject}) ??
+        _base.whyYourSubject(subject),
+  );
 
   @override
   String get whyRandom => _words.text('whyRandom') ?? _base.whyRandom;
@@ -1493,35 +1595,40 @@ class RemoteLocalizations extends AppLocalizations {
   String get whyTitle => _words.text('whyTitle') ?? _base.whyTitle;
 
   @override
-  String whyTrains(String move) =>
-      _words.format('whyTrains', localeName, {'move': move}) ??
-      _base.whyTrains(move);
+  String whyTrains(String move) => elided(
+    _words.format('whyTrains', localeName, {'move': move}) ??
+        _base.whyTrains(move),
+  );
 
   @override
   String whyMet(int n) =>
-      _words.format('whyMet', localeName, {'n': n}) ?? _base.whyMet(n);
+      elided(_words.format('whyMet', localeName, {'n': n}) ?? _base.whyMet(n));
 
   @override
-  String whyRight(int n) =>
-      _words.format('whyRight', localeName, {'n': n}) ?? _base.whyRight(n);
+  String whyRight(int n) => elided(
+    _words.format('whyRight', localeName, {'n': n}) ?? _base.whyRight(n),
+  );
 
   @override
-  String whyLevelRow(String subject) =>
-      _words.format('whyLevelRow', localeName, {'subject': subject}) ??
-      _base.whyLevelRow(subject);
+  String whyLevelRow(String subject) => elided(
+    _words.format('whyLevelRow', localeName, {'subject': subject}) ??
+        _base.whyLevelRow(subject),
+  );
 
   @override
-  String whyLevelWord(String level) =>
-      _words.format('whyLevelWord', localeName, {'level': level}) ??
-      _base.whyLevelWord(level);
+  String whyLevelWord(String level) => elided(
+    _words.format('whyLevelWord', localeName, {'level': level}) ??
+        _base.whyLevelWord(level),
+  );
 
   @override
   String get whyLastMetRow =>
       _words.text('whyLastMetRow') ?? _base.whyLastMetRow;
 
   @override
-  String whyDaysAgo(int n) =>
-      _words.format('whyDaysAgo', localeName, {'n': n}) ?? _base.whyDaysAgo(n);
+  String whyDaysAgo(int n) => elided(
+    _words.format('whyDaysAgo', localeName, {'n': n}) ?? _base.whyDaysAgo(n),
+  );
 
   @override
   String get whyGoalRow => _words.text('whyGoalRow') ?? _base.whyGoalRow;
@@ -1561,21 +1668,24 @@ class RemoteLocalizations extends AppLocalizations {
   String get searchByKind => _words.text('searchByKind') ?? _base.searchByKind;
 
   @override
-  String kindName(String kind) =>
-      _words.format('kindName', localeName, {'kind': kind}) ??
-      _base.kindName(kind);
+  String kindName(String kind) => elided(
+    _words.format('kindName', localeName, {'kind': kind}) ??
+        _base.kindName(kind),
+  );
 
   @override
-  String kindCards(int n) =>
-      _words.format('kindCards', localeName, {'n': n}) ?? _base.kindCards(n);
+  String kindCards(int n) => elided(
+    _words.format('kindCards', localeName, {'n': n}) ?? _base.kindCards(n),
+  );
 
   @override
   String get areaUsefulFor =>
       _words.text('areaUsefulFor') ?? _base.areaUsefulFor;
 
   @override
-  String areaPaths(int n) =>
-      _words.format('areaPaths', localeName, {'n': n}) ?? _base.areaPaths(n);
+  String areaPaths(int n) => elided(
+    _words.format('areaPaths', localeName, {'n': n}) ?? _base.areaPaths(n),
+  );
 
   @override
   String get areaMoves => _words.text('areaMoves') ?? _base.areaMoves;
@@ -1588,28 +1698,32 @@ class RemoteLocalizations extends AppLocalizations {
   String get pathKicker => _words.text('pathKicker') ?? _base.pathKicker;
 
   @override
-  String pathMeta(String subject, int n, int minutes) =>
-      _words.format('pathMeta', localeName, {
-        'subject': subject,
-        'n': n,
-        'minutes': minutes,
-      }) ??
-      _base.pathMeta(subject, n, minutes);
+  String pathMeta(String subject, int n, int minutes) => elided(
+    _words.format('pathMeta', localeName, {
+          'subject': subject,
+          'n': n,
+          'minutes': minutes,
+        }) ??
+        _base.pathMeta(subject, n, minutes),
+  );
 
   @override
-  String pathPartOf(int part, int parts) =>
-      _words.format('pathPartOf', localeName, {'part': part, 'parts': parts}) ??
-      _base.pathPartOf(part, parts);
+  String pathPartOf(int part, int parts) => elided(
+    _words.format('pathPartOf', localeName, {'part': part, 'parts': parts}) ??
+        _base.pathPartOf(part, parts),
+  );
 
   @override
-  String pathTrains(String moves) =>
-      _words.format('pathTrains', localeName, {'moves': moves}) ??
-      _base.pathTrains(moves);
+  String pathTrains(String moves) => elided(
+    _words.format('pathTrains', localeName, {'moves': moves}) ??
+        _base.pathTrains(moves),
+  );
 
   @override
-  String pathReadOf(int n, int total) =>
-      _words.format('pathReadOf', localeName, {'n': n, 'total': total}) ??
-      _base.pathReadOf(n, total);
+  String pathReadOf(int n, int total) => elided(
+    _words.format('pathReadOf', localeName, {'n': n, 'total': total}) ??
+        _base.pathReadOf(n, total),
+  );
 
   @override
   String get pathFreeTag => _words.text('pathFreeTag') ?? _base.pathFreeTag;
@@ -1618,9 +1732,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get pathStart => _words.text('pathStart') ?? _base.pathStart;
 
   @override
-  String pathContinueAt(int n) =>
-      _words.format('pathContinueAt', localeName, {'n': n}) ??
-      _base.pathContinueAt(n);
+  String pathContinueAt(int n) => elided(
+    _words.format('pathContinueAt', localeName, {'n': n}) ??
+        _base.pathContinueAt(n),
+  );
 
   @override
   String get pathContinue => _words.text('pathContinue') ?? _base.pathContinue;
@@ -1656,14 +1771,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get pathFreeLine => _words.text('pathFreeLine') ?? _base.pathFreeLine;
 
   @override
-  String pathNextPart(int n) =>
-      _words.format('pathNextPart', localeName, {'n': n}) ??
-      _base.pathNextPart(n);
+  String pathNextPart(int n) => elided(
+    _words.format('pathNextPart', localeName, {'n': n}) ??
+        _base.pathNextPart(n),
+  );
 
   @override
-  String pathDeeperLine(int n) =>
-      _words.format('pathDeeperLine', localeName, {'n': n}) ??
-      _base.pathDeeperLine(n);
+  String pathDeeperLine(int n) => elided(
+    _words.format('pathDeeperLine', localeName, {'n': n}) ??
+        _base.pathDeeperLine(n),
+  );
 
   @override
   String get pathAgain => _words.text('pathAgain') ?? _base.pathAgain;
@@ -1673,22 +1790,25 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('subjectKicker') ?? _base.subjectKicker;
 
   @override
-  String subjectReadOf(int n, int total) =>
-      _words.format('subjectReadOf', localeName, {'n': n, 'total': total}) ??
-      _base.subjectReadOf(n, total);
+  String subjectReadOf(int n, int total) => elided(
+    _words.format('subjectReadOf', localeName, {'n': n, 'total': total}) ??
+        _base.subjectReadOf(n, total),
+  );
 
   @override
-  String subjectRight(int right, int answered) =>
-      _words.format('subjectRight', localeName, {
-        'right': right,
-        'answered': answered,
-      }) ??
-      _base.subjectRight(right, answered);
+  String subjectRight(int right, int answered) => elided(
+    _words.format('subjectRight', localeName, {
+          'right': right,
+          'answered': answered,
+        }) ??
+        _base.subjectRight(right, answered),
+  );
 
   @override
-  String subjectToNext(int n, int level) =>
-      _words.format('subjectToNext', localeName, {'n': n, 'level': level}) ??
-      _base.subjectToNext(n, level);
+  String subjectToNext(int n, int level) => elided(
+    _words.format('subjectToNext', localeName, {'n': n, 'level': level}) ??
+        _base.subjectToNext(n, level),
+  );
 
   @override
   String get subjectLevel => _words.text('subjectLevel') ?? _base.subjectLevel;
@@ -1701,23 +1821,26 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('subjectNextLine') ?? _base.subjectNextLine;
 
   @override
-  String subjectInside(String subject) =>
-      _words.format('subjectInside', localeName, {'subject': subject}) ??
-      _base.subjectInside(subject);
+  String subjectInside(String subject) => elided(
+    _words.format('subjectInside', localeName, {'subject': subject}) ??
+        _base.subjectInside(subject),
+  );
 
   @override
   String get journeySubjectsTap =>
       _words.text('journeySubjectsTap') ?? _base.journeySubjectsTap;
 
   @override
-  String moveName(String move) =>
-      _words.format('moveName', localeName, {'move': move}) ??
-      _base.moveName(move);
+  String moveName(String move) => elided(
+    _words.format('moveName', localeName, {'move': move}) ??
+        _base.moveName(move),
+  );
 
   @override
-  String moveLine(String move) =>
-      _words.format('moveLine', localeName, {'move': move}) ??
-      _base.moveLine(move);
+  String moveLine(String move) => elided(
+    _words.format('moveLine', localeName, {'move': move}) ??
+        _base.moveLine(move),
+  );
 
   @override
   String get threeSend => _words.text('threeSend') ?? _base.threeSend;
@@ -1726,9 +1849,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get threeWhy => _words.text('threeWhy') ?? _base.threeWhy;
 
   @override
-  String threeYesterday(int score) =>
-      _words.format('threeYesterday', localeName, {'score': score}) ??
-      _base.threeYesterday(score);
+  String threeYesterday(int score) => elided(
+    _words.format('threeYesterday', localeName, {'score': score}) ??
+        _base.threeYesterday(score),
+  );
 
   @override
   String get fiveTitle => _words.text('fiveTitle') ?? _base.fiveTitle;
@@ -1740,50 +1864,58 @@ class RemoteLocalizations extends AppLocalizations {
   String get fiveDone => _words.text('fiveDone') ?? _base.fiveDone;
 
   @override
-  String dailyOf(int max) =>
-      _words.format('dailyOf', localeName, {'max': max}) ?? _base.dailyOf(max);
+  String dailyOf(int max) => elided(
+    _words.format('dailyOf', localeName, {'max': max}) ?? _base.dailyOf(max),
+  );
 
   @override
-  String dailyPickRight(String answer) =>
-      _words.format('dailyPickRight', localeName, {'answer': answer}) ??
-      _base.dailyPickRight(answer);
+  String dailyPickRight(String answer) => elided(
+    _words.format('dailyPickRight', localeName, {'answer': answer}) ??
+        _base.dailyPickRight(answer),
+  );
 
   @override
-  String dailyPickWrong(String answer) =>
-      _words.format('dailyPickWrong', localeName, {'answer': answer}) ??
-      _base.dailyPickWrong(answer);
+  String dailyPickWrong(String answer) => elided(
+    _words.format('dailyPickWrong', localeName, {'answer': answer}) ??
+        _base.dailyPickWrong(answer),
+  );
 
   @override
-  String dailyYourPick(String answer) =>
-      _words.format('dailyYourPick', localeName, {'answer': answer}) ??
-      _base.dailyYourPick(answer);
+  String dailyYourPick(String answer) => elided(
+    _words.format('dailyYourPick', localeName, {'answer': answer}) ??
+        _base.dailyYourPick(answer),
+  );
 
   @override
-  String dailyBetter(int pct, int n) =>
-      _words.format('dailyBetter', localeName, {'pct': pct, 'n': n}) ??
-      _base.dailyBetter(pct, n);
+  String dailyBetter(int pct, int n) => elided(
+    _words.format('dailyBetter', localeName, {'pct': pct, 'n': n}) ??
+        _base.dailyBetter(pct, n),
+  );
 
   @override
-  String dailyPlayers(int n) =>
-      _words.format('dailyPlayers', localeName, {'n': n}) ??
-      _base.dailyPlayers(n);
+  String dailyPlayers(int n) => elided(
+    _words.format('dailyPlayers', localeName, {'n': n}) ??
+        _base.dailyPlayers(n),
+  );
 
   @override
-  String dailyFirst(int n) =>
-      _words.format('dailyFirst', localeName, {'n': n}) ?? _base.dailyFirst(n);
+  String dailyFirst(int n) => elided(
+    _words.format('dailyFirst', localeName, {'n': n}) ?? _base.dailyFirst(n),
+  );
 
   @override
   String get dailyCounting =>
       _words.text('dailyCounting') ?? _base.dailyCounting;
 
   @override
-  String dailyAverage(int right, int total, String avg) =>
-      _words.format('dailyAverage', localeName, {
-        'right': right,
-        'total': total,
-        'avg': avg,
-      }) ??
-      _base.dailyAverage(right, total, avg);
+  String dailyAverage(int right, int total, String avg) => elided(
+    _words.format('dailyAverage', localeName, {
+          'right': right,
+          'total': total,
+          'avg': avg,
+        }) ??
+        _base.dailyAverage(right, total, avg),
+  );
 
   @override
   String get dailyUncounted =>
@@ -1793,32 +1925,37 @@ class RemoteLocalizations extends AppLocalizations {
   String get dailyEach => _words.text('dailyEach') ?? _base.dailyEach;
 
   @override
-  String dailyItemRight(int pct) =>
-      _words.format('dailyItemRight', localeName, {'pct': pct}) ??
-      _base.dailyItemRight(pct);
+  String dailyItemRight(int pct) => elided(
+    _words.format('dailyItemRight', localeName, {'pct': pct}) ??
+        _base.dailyItemRight(pct),
+  );
 
   @override
-  String dailyItemGuess(String guess) =>
-      _words.format('dailyItemGuess', localeName, {'guess': guess}) ??
-      _base.dailyItemGuess(guess);
+  String dailyItemGuess(String guess) => elided(
+    _words.format('dailyItemGuess', localeName, {'guess': guess}) ??
+        _base.dailyItemGuess(guess),
+  );
 
   @override
   String get dailyItemFew => _words.text('dailyItemFew') ?? _base.dailyItemFew;
 
   @override
-  String fiveYesterday(int score) =>
-      _words.format('fiveYesterday', localeName, {'score': score}) ??
-      _base.fiveYesterday(score);
+  String fiveYesterday(int score) => elided(
+    _words.format('fiveYesterday', localeName, {'score': score}) ??
+        _base.fiveYesterday(score),
+  );
 
   @override
-  String fiveShareHead(String date) =>
-      _words.format('fiveShareHead', localeName, {'date': date}) ??
-      _base.fiveShareHead(date);
+  String fiveShareHead(String date) => elided(
+    _words.format('fiveShareHead', localeName, {'date': date}) ??
+        _base.fiveShareHead(date),
+  );
 
   @override
-  String fiveChallengeLine(int right) =>
-      _words.format('fiveChallengeLine', localeName, {'right': right}) ??
-      _base.fiveChallengeLine(right);
+  String fiveChallengeLine(int right) => elided(
+    _words.format('fiveChallengeLine', localeName, {'right': right}) ??
+        _base.fiveChallengeLine(right),
+  );
 
   @override
   String get fiveChallengeAll =>
@@ -1829,29 +1966,32 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('fiveChallengeInvite') ?? _base.fiveChallengeInvite;
 
   @override
-  String threeShareHeadIn(String subject, String date) =>
-      _words.format('threeShareHeadIn', localeName, {
-        'subject': subject,
-        'date': date,
-      }) ??
-      _base.threeShareHeadIn(subject, date);
+  String threeShareHeadIn(String subject, String date) => elided(
+    _words.format('threeShareHeadIn', localeName, {
+          'subject': subject,
+          'date': date,
+        }) ??
+        _base.threeShareHeadIn(subject, date),
+  );
 
   @override
-  String dailyShareScore(int score, int max, int day) =>
-      _words.format('dailyShareScore', localeName, {
-        'score': score,
-        'max': max,
-        'day': day,
-      }) ??
-      _base.dailyShareScore(score, max, day);
+  String dailyShareScore(int score, int max, int day) => elided(
+    _words.format('dailyShareScore', localeName, {
+          'score': score,
+          'max': max,
+          'day': day,
+        }) ??
+        _base.dailyShareScore(score, max, day),
+  );
 
   @override
-  String dailyShareScoreAlone(int score, int max) =>
-      _words.format('dailyShareScoreAlone', localeName, {
-        'score': score,
-        'max': max,
-      }) ??
-      _base.dailyShareScoreAlone(score, max);
+  String dailyShareScoreAlone(int score, int max) => elided(
+    _words.format('dailyShareScoreAlone', localeName, {
+          'score': score,
+          'max': max,
+        }) ??
+        _base.dailyShareScoreAlone(score, max),
+  );
 
   @override
   String get skillsTitle => _words.text('skillsTitle') ?? _base.skillsTitle;
@@ -1874,9 +2014,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('skillMarkKicker') ?? _base.skillMarkKicker;
 
   @override
-  String skillMarkLabel(String skill) =>
-      _words.format('skillMarkLabel', localeName, {'skill': skill}) ??
-      _base.skillMarkLabel(skill);
+  String skillMarkLabel(String skill) => elided(
+    _words.format('skillMarkLabel', localeName, {'skill': skill}) ??
+        _base.skillMarkLabel(skill),
+  );
 
   @override
   String get skillMarkBody =>
@@ -1905,9 +2046,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get trainingPick => _words.text('trainingPick') ?? _base.trainingPick;
 
   @override
-  String trainingMore(int n) =>
-      _words.format('trainingMore', localeName, {'n': n}) ??
-      _base.trainingMore(n);
+  String trainingMore(int n) => elided(
+    _words.format('trainingMore', localeName, {'n': n}) ??
+        _base.trainingMore(n),
+  );
 
   @override
   String get aimTitle => _words.text('aimTitle') ?? _base.aimTitle;
@@ -1916,13 +2058,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get aimLine => _words.text('aimLine') ?? _base.aimLine;
 
   @override
-  String aimWeek(int n) =>
-      _words.format('aimWeek', localeName, {'n': n}) ?? _base.aimWeek(n);
+  String aimWeek(int n) => elided(
+    _words.format('aimWeek', localeName, {'n': n}) ?? _base.aimWeek(n),
+  );
 
   @override
-  String answersRightOf(int right, int n) =>
-      _words.format('answersRightOf', localeName, {'right': right, 'n': n}) ??
-      _base.answersRightOf(right, n);
+  String answersRightOf(int right, int n) => elided(
+    _words.format('answersRightOf', localeName, {'right': right, 'n': n}) ??
+        _base.answersRightOf(right, n),
+  );
 
   @override
   String get aimOpen => _words.text('aimOpen') ?? _base.aimOpen;
@@ -1945,14 +2089,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('strengthsLine') ?? _base.strengthsLine;
 
   @override
-  String strengthsFew(String skills) =>
-      _words.format('strengthsFew', localeName, {'skills': skills}) ??
-      _base.strengthsFew(skills);
+  String strengthsFew(String skills) => elided(
+    _words.format('strengthsFew', localeName, {'skills': skills}) ??
+        _base.strengthsFew(skills),
+  );
 
   @override
-  String strengthsPractice(String skill) =>
-      _words.format('strengthsPractice', localeName, {'skill': skill}) ??
-      _base.strengthsPractice(skill);
+  String strengthsPractice(String skill) => elided(
+    _words.format('strengthsPractice', localeName, {'skill': skill}) ??
+        _base.strengthsPractice(skill),
+  );
 
   @override
   String get strengthsBest =>
@@ -2006,14 +2152,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get focusLine => _words.text('focusLine') ?? _base.focusLine;
 
   @override
-  String focusLast(String skill) =>
-      _words.format('focusLast', localeName, {'skill': skill}) ??
-      _base.focusLast(skill);
+  String focusLast(String skill) => elided(
+    _words.format('focusLast', localeName, {'skill': skill}) ??
+        _base.focusLast(skill),
+  );
 
   @override
-  String focusNext(String skill) =>
-      _words.format('focusNext', localeName, {'skill': skill}) ??
-      _base.focusNext(skill);
+  String focusNext(String skill) => elided(
+    _words.format('focusNext', localeName, {'skill': skill}) ??
+        _base.focusNext(skill),
+  );
 
   @override
   String get focusResult => _words.text('focusResult') ?? _base.focusResult;
@@ -2026,9 +2174,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('focusMarkBody') ?? _base.focusMarkBody;
 
   @override
-  String focusShelf(String skill) =>
-      _words.format('focusShelf', localeName, {'skill': skill}) ??
-      _base.focusShelf(skill);
+  String focusShelf(String skill) => elided(
+    _words.format('focusShelf', localeName, {'skill': skill}) ??
+        _base.focusShelf(skill),
+  );
 
   @override
   String get focusShelfLine =>
@@ -2041,21 +2190,24 @@ class RemoteLocalizations extends AppLocalizations {
   String get scoreTitle => _words.text('scoreTitle') ?? _base.scoreTitle;
 
   @override
-  String scoreWeek(String n) =>
-      _words.format('scoreWeek', localeName, {'n': n}) ?? _base.scoreWeek(n);
+  String scoreWeek(String n) => elided(
+    _words.format('scoreWeek', localeName, {'n': n}) ?? _base.scoreWeek(n),
+  );
 
   @override
   String get scoreStart => _words.text('scoreStart') ?? _base.scoreStart;
 
   @override
-  String scoreMoveLabel(String name, String n) =>
-      _words.format('scoreMoveLabel', localeName, {'name': name, 'n': n}) ??
-      _base.scoreMoveLabel(name, n);
+  String scoreMoveLabel(String name, String n) => elided(
+    _words.format('scoreMoveLabel', localeName, {'name': name, 'n': n}) ??
+        _base.scoreMoveLabel(name, n),
+  );
 
   @override
-  String scoreAnswers(int n) =>
-      _words.format('scoreAnswers', localeName, {'n': n}) ??
-      _base.scoreAnswers(n);
+  String scoreAnswers(int n) => elided(
+    _words.format('scoreAnswers', localeName, {'n': n}) ??
+        _base.scoreAnswers(n),
+  );
 
   @override
   String get videoKicker => _words.text('videoKicker') ?? _base.videoKicker;
@@ -2078,14 +2230,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('skillsRowTitle') ?? _base.skillsRowTitle;
 
   @override
-  String skillName(String key) =>
-      _words.format('skillName', localeName, {'key': key}) ??
-      _base.skillName(key);
+  String skillName(String key) => elided(
+    _words.format('skillName', localeName, {'key': key}) ??
+        _base.skillName(key),
+  );
 
   @override
-  String skillLine(String key) =>
-      _words.format('skillLine', localeName, {'key': key}) ??
-      _base.skillLine(key);
+  String skillLine(String key) => elided(
+    _words.format('skillLine', localeName, {'key': key}) ??
+        _base.skillLine(key),
+  );
 
   @override
   String get perkFiveShort =>
@@ -2110,40 +2264,45 @@ class RemoteLocalizations extends AppLocalizations {
   String get trialToday => _words.text('trialToday') ?? _base.trialToday;
 
   @override
-  String trialReminder(int day) =>
-      _words.format('trialReminder', localeName, {'day': day}) ??
-      _base.trialReminder(day);
+  String trialReminder(int day) => elided(
+    _words.format('trialReminder', localeName, {'day': day}) ??
+        _base.trialReminder(day),
+  );
 
   @override
-  String trialCharge(int day, String price, String plan) =>
-      _words.format('trialCharge', localeName, {
-        'day': day,
-        'price': price,
-        'plan': plan,
-      }) ??
-      _base.trialCharge(day, price, plan);
+  String trialCharge(int day, String price, String plan) => elided(
+    _words.format('trialCharge', localeName, {
+          'day': day,
+          'price': price,
+          'plan': plan,
+        }) ??
+        _base.trialCharge(day, price, plan),
+  );
 
   @override
-  String chargedTodayRenews(String price, String suffix) =>
-      _words.format('chargedTodayRenews', localeName, {
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.chargedTodayRenews(price, suffix);
+  String chargedTodayRenews(String price, String suffix) => elided(
+    _words.format('chargedTodayRenews', localeName, {
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.chargedTodayRenews(price, suffix),
+  );
 
   @override
-  String renewsAfterFree(int days, String price, String suffix) =>
-      _words.format('renewsAfterFree', localeName, {
-        'days': days,
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.renewsAfterFree(days, price, suffix);
+  String renewsAfterFree(int days, String price, String suffix) => elided(
+    _words.format('renewsAfterFree', localeName, {
+          'days': days,
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.renewsAfterFree(days, price, suffix),
+  );
 
   @override
-  String cancelHow(String where) =>
-      _words.format('cancelHow', localeName, {'where': where}) ??
-      _base.cancelHow(where);
+  String cancelHow(String where) => elided(
+    _words.format('cancelHow', localeName, {'where': where}) ??
+        _base.cancelHow(where),
+  );
 
   @override
   String get cancelWhereIos =>
@@ -2154,14 +2313,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('cancelWhereAndroid') ?? _base.cancelWhereAndroid;
 
   @override
-  String storeAsking(String store) =>
-      _words.format('storeAsking', localeName, {'store': store}) ??
-      _base.storeAsking(store);
+  String storeAsking(String store) => elided(
+    _words.format('storeAsking', localeName, {'store': store}) ??
+        _base.storeAsking(store),
+  );
 
   @override
-  String storeUnreachable(String store) =>
-      _words.format('storeUnreachable', localeName, {'store': store}) ??
-      _base.storeUnreachable(store);
+  String storeUnreachable(String store) => elided(
+    _words.format('storeUnreachable', localeName, {'store': store}) ??
+        _base.storeUnreachable(store),
+  );
 
   @override
   String get storeUnreachableLine =>
@@ -2216,14 +2377,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get perYear => _words.text('perYear') ?? _base.perYear;
 
   @override
-  String aMonth(String price) =>
-      _words.format('aMonth', localeName, {'price': price}) ??
-      _base.aMonth(price);
+  String aMonth(String price) => elided(
+    _words.format('aMonth', localeName, {'price': price}) ??
+        _base.aMonth(price),
+  );
 
   @override
-  String savePercent(int n) =>
-      _words.format('savePercent', localeName, {'n': n}) ??
-      _base.savePercent(n);
+  String savePercent(int n) => elided(
+    _words.format('savePercent', localeName, {'n': n}) ?? _base.savePercent(n),
+  );
 
   @override
   String get perMonth => _words.text('perMonth') ?? _base.perMonth;
@@ -2252,13 +2414,14 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('privacyPolicy') ?? _base.privacyPolicy;
 
   @override
-  String planPrice(String label, String price, String per) =>
-      _words.format('planPrice', localeName, {
-        'label': label,
-        'price': price,
-        'per': per,
-      }) ??
-      _base.planPrice(label, price, per);
+  String planPrice(String label, String price, String per) => elided(
+    _words.format('planPrice', localeName, {
+          'label': label,
+          'price': price,
+          'per': per,
+        }) ??
+        _base.planPrice(label, price, per),
+  );
 
   @override
   String get pickASideNoRightAnswer =>
@@ -2281,36 +2444,41 @@ class RemoteLocalizations extends AppLocalizations {
   String get verdictWrong => _words.text('verdictWrong') ?? _base.verdictWrong;
 
   @override
-  String verdictSure(int pct) =>
-      _words.format('verdictSure', localeName, {'pct': pct}) ??
-      _base.verdictSure(pct);
+  String verdictSure(int pct) => elided(
+    _words.format('verdictSure', localeName, {'pct': pct}) ??
+        _base.verdictSure(pct),
+  );
 
   @override
-  String verdictYouSaid(String given) =>
-      _words.format('verdictYouSaid', localeName, {'given': given}) ??
-      _base.verdictYouSaid(given);
+  String verdictYouSaid(String given) => elided(
+    _words.format('verdictYouSaid', localeName, {'given': given}) ??
+        _base.verdictYouSaid(given),
+  );
 
   @override
-  String verdictYouSaidSure(String given, int pct) =>
-      _words.format('verdictYouSaidSure', localeName, {
-        'given': given,
-        'pct': pct,
-      }) ??
-      _base.verdictYouSaidSure(given, pct);
+  String verdictYouSaidSure(String given, int pct) => elided(
+    _words.format('verdictYouSaidSure', localeName, {
+          'given': given,
+          'pct': pct,
+        }) ??
+        _base.verdictYouSaidSure(given, pct),
+  );
 
   @override
-  String verdictRightIs(String answer) =>
-      _words.format('verdictRightIs', localeName, {'answer': answer}) ??
-      _base.verdictRightIs(answer);
+  String verdictRightIs(String answer) => elided(
+    _words.format('verdictRightIs', localeName, {'answer': answer}) ??
+        _base.verdictRightIs(answer),
+  );
 
   @override
-  String verdictRightWithin(String answer, String low, String high) =>
-      _words.format('verdictRightWithin', localeName, {
-        'answer': answer,
-        'low': low,
-        'high': high,
-      }) ??
-      _base.verdictRightWithin(answer, low, high);
+  String verdictRightWithin(String answer, String low, String high) => elided(
+    _words.format('verdictRightWithin', localeName, {
+          'answer': answer,
+          'low': low,
+          'high': high,
+        }) ??
+        _base.verdictRightWithin(answer, low, high),
+  );
 
   @override
   String get giveMeANudge => _words.text('giveMeANudge') ?? _base.giveMeANudge;
@@ -2351,21 +2519,24 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('reviewTapForWhy') ?? _base.reviewTapForWhy;
 
   @override
-  String reviewYouSaid(String answer) =>
-      _words.format('reviewYouSaid', localeName, {'answer': answer}) ??
-      _base.reviewYouSaid(answer);
+  String reviewYouSaid(String answer) => elided(
+    _words.format('reviewYouSaid', localeName, {'answer': answer}) ??
+        _base.reviewYouSaid(answer),
+  );
 
   @override
-  String difficultyLabel(String id) =>
-      _words.format('difficultyLabel', localeName, {'id': id}) ??
-      _base.difficultyLabel(id);
+  String difficultyLabel(String id) => elided(
+    _words.format('difficultyLabel', localeName, {'id': id}) ??
+        _base.difficultyLabel(id),
+  );
 
   @override
-  String commitBeforeYouTurn(String difficulty) =>
-      _words.format('commitBeforeYouTurn', localeName, {
-        'difficulty': difficulty,
-      }) ??
-      _base.commitBeforeYouTurn(difficulty);
+  String commitBeforeYouTurn(String difficulty) => elided(
+    _words.format('commitBeforeYouTurn', localeName, {
+          'difficulty': difficulty,
+        }) ??
+        _base.commitBeforeYouTurn(difficulty),
+  );
 
   @override
   String get yourAnswer => _words.text('yourAnswer') ?? _base.yourAnswer;
@@ -2379,9 +2550,9 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('howSureAreYou') ?? _base.howSureAreYou;
 
   @override
-  String percentSure(int n) =>
-      _words.format('percentSure', localeName, {'n': n}) ??
-      _base.percentSure(n);
+  String percentSure(int n) => elided(
+    _words.format('percentSure', localeName, {'n': n}) ?? _base.percentSure(n),
+  );
 
   @override
   String get inOneLineWhy => _words.text('inOneLineWhy') ?? _base.inOneLineWhy;
@@ -2417,32 +2588,36 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('whatTheOtherSideSays') ?? _base.whatTheOtherSideSays;
 
   @override
-  String theTrap(String trap) =>
-      _words.format('theTrap', localeName, {'trap': trap}) ??
-      _base.theTrap(trap);
+  String theTrap(String trap) => elided(
+    _words.format('theTrap', localeName, {'trap': trap}) ?? _base.theTrap(trap),
+  );
 
   @override
-  String youTookTheSide(String side) =>
-      _words.format('youTookTheSide', localeName, {'side': side}) ??
-      _base.youTookTheSide(side);
+  String youTookTheSide(String side) => elided(
+    _words.format('youTookTheSide', localeName, {'side': side}) ??
+        _base.youTookTheSide(side),
+  );
 
   @override
-  String atPercentSure(int n) =>
-      _words.format('atPercentSure', localeName, {'n': n}) ??
-      _base.atPercentSure(n);
+  String atPercentSure(int n) => elided(
+    _words.format('atPercentSure', localeName, {'n': n}) ??
+        _base.atPercentSure(n),
+  );
 
   @override
-  String youGotThisOne(String sure) =>
-      _words.format('youGotThisOne', localeName, {'sure': sure}) ??
-      _base.youGotThisOne(sure);
+  String youGotThisOne(String sure) => elided(
+    _words.format('youGotThisOne', localeName, {'sure': sure}) ??
+        _base.youGotThisOne(sure),
+  );
 
   @override
-  String youSaidAnswer(String answer, String sure) =>
-      _words.format('youSaidAnswer', localeName, {
-        'answer': answer,
-        'sure': sure,
-      }) ??
-      _base.youSaidAnswer(answer, sure);
+  String youSaidAnswer(String answer, String sure) => elided(
+    _words.format('youSaidAnswer', localeName, {
+          'answer': answer,
+          'sure': sure,
+        }) ??
+        _base.youSaidAnswer(answer, sure),
+  );
 
   @override
   String get swipeForTheNextOne =>
@@ -2467,17 +2642,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get lastOne => _words.text('lastOne') ?? _base.lastOne;
 
   @override
-  String deckEndTitle(String word) =>
-      _words.format('deckEndTitle', localeName, {'word': word}) ??
-      _base.deckEndTitle(word);
+  String deckEndTitle(String word) => elided(
+    _words.format('deckEndTitle', localeName, {'word': word}) ??
+        _base.deckEndTitle(word),
+  );
 
   @override
   String get deckEndAgain => _words.text('deckEndAgain') ?? _base.deckEndAgain;
 
   @override
-  String indexOfN(int i, int n) =>
-      _words.format('indexOfN', localeName, {'i': i, 'n': n}) ??
-      _base.indexOfN(i, n);
+  String indexOfN(int i, int n) => elided(
+    _words.format('indexOfN', localeName, {'i': i, 'n': n}) ??
+        _base.indexOfN(i, n),
+  );
 
   @override
   String get couldNotRenderCard =>
@@ -2502,27 +2679,31 @@ class RemoteLocalizations extends AppLocalizations {
   String get shareMyDay => _words.text('shareMyDay') ?? _base.shareMyDay;
 
   @override
-  String climbedTo(String rung) =>
-      _words.format('climbedTo', localeName, {'rung': rung}) ??
-      _base.climbedTo(rung);
+  String climbedTo(String rung) => elided(
+    _words.format('climbedTo', localeName, {'rung': rung}) ??
+        _base.climbedTo(rung),
+  );
 
   @override
-  String rightOfAsked(int right, int asked) =>
-      _words.format('rightOfAsked', localeName, {
-        'right': right,
-        'asked': asked,
-      }) ??
-      _base.rightOfAsked(right, asked);
+  String rightOfAsked(int right, int asked) => elided(
+    _words.format('rightOfAsked', localeName, {
+          'right': right,
+          'asked': asked,
+        }) ??
+        _base.rightOfAsked(right, asked),
+  );
 
   @override
-  String saidSure(int sure) =>
-      _words.format('saidSure', localeName, {'sure': sure}) ??
-      _base.saidSure(sure);
+  String saidSure(int sure) => elided(
+    _words.format('saidSure', localeName, {'sure': sure}) ??
+        _base.saidSure(sure),
+  );
 
   @override
-  String cardsCameBack(int n) =>
-      _words.format('cardsCameBack', localeName, {'n': n}) ??
-      _base.cardsCameBack(n);
+  String cardsCameBack(int n) => elided(
+    _words.format('cardsCameBack', localeName, {'n': n}) ??
+        _base.cardsCameBack(n),
+  );
 
   @override
   String get cameBack => _words.text('cameBack') ?? _base.cameBack;
@@ -2532,15 +2713,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('holdACardYouLike') ?? _base.holdACardYouLike;
 
   @override
-  String likedToday(int n) =>
-      _words.format('likedToday', localeName, {'n': n}) ?? _base.likedToday(n);
+  String likedToday(int n) => elided(
+    _words.format('likedToday', localeName, {'n': n}) ?? _base.likedToday(n),
+  );
 
   @override
   String get liked => _words.text('liked') ?? _base.liked;
 
   @override
   String likedN(int n) =>
-      _words.format('likedN', localeName, {'n': n}) ?? _base.likedN(n);
+      elided(_words.format('likedN', localeName, {'n': n}) ?? _base.likedN(n));
 
   @override
   String get nothingLikedYet =>
@@ -2580,68 +2762,76 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('nudgeBookTitle') ?? _base.nudgeBookTitle;
 
   @override
-  String nudgeBookBody(String title, String author, int minutes) =>
-      _words.format('nudgeBookBody', localeName, {
-        'title': title,
-        'author': author,
-        'minutes': minutes,
-      }) ??
-      _base.nudgeBookBody(title, author, minutes);
+  String nudgeBookBody(String title, String author, int minutes) => elided(
+    _words.format('nudgeBookBody', localeName, {
+          'title': title,
+          'author': author,
+          'minutes': minutes,
+        }) ??
+        _base.nudgeBookBody(title, author, minutes),
+  );
 
   @override
   String get nudgeFreezeTitle =>
       _words.text('nudgeFreezeTitle') ?? _base.nudgeFreezeTitle;
 
   @override
-  String nudgeFreezeBody(String question) =>
-      _words.format('nudgeFreezeBody', localeName, {'question': question}) ??
-      _base.nudgeFreezeBody(question);
+  String nudgeFreezeBody(String question) => elided(
+    _words.format('nudgeFreezeBody', localeName, {'question': question}) ??
+        _base.nudgeFreezeBody(question),
+  );
 
   @override
   String get nudgeSureTitle =>
       _words.text('nudgeSureTitle') ?? _base.nudgeSureTitle;
 
   @override
-  String nudgeSureBody(String question, int sure) =>
-      _words.format('nudgeSureBody', localeName, {
-        'question': question,
-        'sure': sure,
-      }) ??
-      _base.nudgeSureBody(question, sure);
+  String nudgeSureBody(String question, int sure) => elided(
+    _words.format('nudgeSureBody', localeName, {
+          'question': question,
+          'sure': sure,
+        }) ??
+        _base.nudgeSureBody(question, sure),
+  );
 
   @override
-  String nudgeTwoWeeksTitle(int read) =>
-      _words.format('nudgeTwoWeeksTitle', localeName, {'read': read}) ??
-      _base.nudgeTwoWeeksTitle(read);
+  String nudgeTwoWeeksTitle(int read) => elided(
+    _words.format('nudgeTwoWeeksTitle', localeName, {'read': read}) ??
+        _base.nudgeTwoWeeksTitle(read),
+  );
 
   @override
-  String nudgeTwoWeeksBody(int gap, String question) =>
-      _words.format('nudgeTwoWeeksBody', localeName, {
-        'gap': gap,
-        'question': question,
-      }) ??
-      _base.nudgeTwoWeeksBody(gap, question);
+  String nudgeTwoWeeksBody(int gap, String question) => elided(
+    _words.format('nudgeTwoWeeksBody', localeName, {
+          'gap': gap,
+          'question': question,
+        }) ??
+        _base.nudgeTwoWeeksBody(gap, question),
+  );
 
   @override
-  String nudgeTwoWeeksBodyNoGap(int answered, String question) =>
-      _words.format('nudgeTwoWeeksBodyNoGap', localeName, {
-        'answered': answered,
-        'question': question,
-      }) ??
-      _base.nudgeTwoWeeksBodyNoGap(answered, question);
+  String nudgeTwoWeeksBodyNoGap(int answered, String question) => elided(
+    _words.format('nudgeTwoWeeksBodyNoGap', localeName, {
+          'answered': answered,
+          'question': question,
+        }) ??
+        _base.nudgeTwoWeeksBodyNoGap(answered, question),
+  );
 
   @override
   String get yourJourney => _words.text('yourJourney') ?? _base.yourJourney;
 
   @override
-  String journeySince(int days) =>
-      _words.format('journeySince', localeName, {'days': days}) ??
-      _base.journeySince(days);
+  String journeySince(int days) => elided(
+    _words.format('journeySince', localeName, {'days': days}) ??
+        _base.journeySince(days),
+  );
 
   @override
-  String journeySinceMark(String n) =>
-      _words.format('journeySinceMark', localeName, {'n': n}) ??
-      _base.journeySinceMark(n);
+  String journeySinceMark(String n) => elided(
+    _words.format('journeySinceMark', localeName, {'n': n}) ??
+        _base.journeySinceMark(n),
+  );
 
   @override
   String get thePath => _words.text('thePath') ?? _base.thePath;
@@ -2650,25 +2840,28 @@ class RemoteLocalizations extends AppLocalizations {
   String get youAreHere => _words.text('youAreHere') ?? _base.youAreHere;
 
   @override
-  String reachedOn(String date) =>
-      _words.format('reachedOn', localeName, {'date': date}) ??
-      _base.reachedOn(date);
+  String reachedOn(String date) => elided(
+    _words.format('reachedOn', localeName, {'date': date}) ??
+        _base.reachedOn(date),
+  );
 
   @override
-  String readSoFar(int n, int of) =>
-      _words.format('readSoFar', localeName, {'n': n, 'of': of}) ??
-      _base.readSoFar(n, of);
+  String readSoFar(int n, int of) => elided(
+    _words.format('readSoFar', localeName, {'n': n, 'of': of}) ??
+        _base.readSoFar(n, of),
+  );
 
   @override
   String nRead(int n) =>
-      _words.format('nRead', localeName, {'n': n}) ?? _base.nRead(n);
+      elided(_words.format('nRead', localeName, {'n': n}) ?? _base.nRead(n));
 
   @override
   String get topLevel => _words.text('topLevel') ?? _base.topLevel;
 
   @override
-  String plusNToday(int n) =>
-      _words.format('plusNToday', localeName, {'n': n}) ?? _base.plusNToday(n);
+  String plusNToday(int n) => elided(
+    _words.format('plusNToday', localeName, {'n': n}) ?? _base.plusNToday(n),
+  );
 
   @override
   String get bySubject => _words.text('bySubject') ?? _base.bySubject;
@@ -2677,13 +2870,14 @@ class RemoteLocalizations extends AppLocalizations {
   String get pts => _words.text('pts') ?? _base.pts;
 
   @override
-  String nStillWithYou(int n) =>
-      _words.format('nStillWithYou', localeName, {'n': n}) ??
-      _base.nStillWithYou(n);
+  String nStillWithYou(int n) => elided(
+    _words.format('nStillWithYou', localeName, {'n': n}) ??
+        _base.nStillWithYou(n),
+  );
 
   @override
   String nMoves(int n) =>
-      _words.format('nMoves', localeName, {'n': n}) ?? _base.nMoves(n);
+      elided(_words.format('nMoves', localeName, {'n': n}) ?? _base.nMoves(n));
 
   @override
   String get scoreStartsToday =>
@@ -2720,12 +2914,13 @@ class RemoteLocalizations extends AppLocalizations {
   String get consentYes => _words.text('consentYes') ?? _base.consentYes;
 
   @override
-  String consentChangeLater(String profile, String setting) =>
-      _words.format('consentChangeLater', localeName, {
-        'profile': profile,
-        'setting': setting,
-      }) ??
-      _base.consentChangeLater(profile, setting);
+  String consentChangeLater(String profile, String setting) => elided(
+    _words.format('consentChangeLater', localeName, {
+          'profile': profile,
+          'setting': setting,
+        }) ??
+        _base.consentChangeLater(profile, setting),
+  );
 
   @override
   String get genresTitle => _words.text('genresTitle') ?? _base.genresTitle;
@@ -2753,20 +2948,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get insideGenre => _words.text('insideGenre') ?? _base.insideGenre;
 
   @override
-  String nOfSixOn(int n, int total) =>
-      _words.format('nOfSixOn', localeName, {'n': n, 'total': total}) ??
-      _base.nOfSixOn(n, total);
+  String nOfSixOn(int n, int total) => elided(
+    _words.format('nOfSixOn', localeName, {'n': n, 'total': total}) ??
+        _base.nOfSixOn(n, total),
+  );
 
   @override
   String get offInYourMix => _words.text('offInYourMix') ?? _base.offInYourMix;
 
   @override
-  String continueGenresOn(int on, int total) =>
-      _words.format('continueGenresOn', localeName, {
-        'on': on,
-        'total': total,
-      }) ??
-      _base.continueGenresOn(on, total);
+  String continueGenresOn(int on, int total) => elided(
+    _words.format('continueGenresOn', localeName, {'on': on, 'total': total}) ??
+        _base.continueGenresOn(on, total),
+  );
 
   @override
   String get mixRarely => _words.text('mixRarely') ?? _base.mixRarely;
@@ -2819,9 +3013,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('topOfTheMonth') ?? _base.topOfTheMonth;
 
   @override
-  String topIn(String subject) =>
-      _words.format('topIn', localeName, {'subject': subject}) ??
-      _base.topIn(subject);
+  String topIn(String subject) => elided(
+    _words.format('topIn', localeName, {'subject': subject}) ??
+        _base.topIn(subject),
+  );
 
   @override
   String get topLineWeek => _words.text('topLineWeek') ?? _base.topLineWeek;
@@ -2836,8 +3031,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get topMonth => _words.text('topMonth') ?? _base.topMonth;
 
   @override
-  String topReaders(int n) =>
-      _words.format('topReaders', localeName, {'n': n}) ?? _base.topReaders(n);
+  String topReaders(int n) => elided(
+    _words.format('topReaders', localeName, {'n': n}) ?? _base.topReaders(n),
+  );
 
   @override
   String get topPicksTitle =>
@@ -2854,9 +3050,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('lovedSinceTheStart') ?? _base.lovedSinceTheStart;
 
   @override
-  String lovedIn(String subject) =>
-      _words.format('lovedIn', localeName, {'subject': subject}) ??
-      _base.lovedIn(subject);
+  String lovedIn(String subject) => elided(
+    _words.format('lovedIn', localeName, {'subject': subject}) ??
+        _base.lovedIn(subject),
+  );
 
   @override
   String get lovedLine => _words.text('lovedLine') ?? _base.lovedLine;
@@ -3064,9 +3261,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('themePuzzlesLine') ?? _base.themePuzzlesLine;
 
   @override
-  String weekRecapMore(int n) =>
-      _words.format('weekRecapMore', localeName, {'n': n}) ??
-      _base.weekRecapMore(n);
+  String weekRecapMore(int n) => elided(
+    _words.format('weekRecapMore', localeName, {'n': n}) ??
+        _base.weekRecapMore(n),
+  );
 
   @override
   String get weekReviewTitle =>
@@ -3099,20 +3297,20 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('successWelcome') ?? _base.successWelcome;
 
   @override
-  String successWelcomeNamed(String name) =>
-      _words.format('successWelcomeNamed', localeName, {'name': name}) ??
-      _base.successWelcomeNamed(name);
+  String successWelcomeNamed(String name) => elided(
+    _words.format('successWelcomeNamed', localeName, {'name': name}) ??
+        _base.successWelcomeNamed(name),
+  );
 
   @override
   String get successWelcomeTomorrow =>
       _words.text('successWelcomeTomorrow') ?? _base.successWelcomeTomorrow;
 
   @override
-  String successWelcomeTomorrowNamed(String name) =>
-      _words.format('successWelcomeTomorrowNamed', localeName, {
-        'name': name,
-      }) ??
-      _base.successWelcomeTomorrowNamed(name);
+  String successWelcomeTomorrowNamed(String name) => elided(
+    _words.format('successWelcomeTomorrowNamed', localeName, {'name': name}) ??
+        _base.successWelcomeTomorrowNamed(name),
+  );
 
   @override
   String get successFiveCards =>
@@ -3123,27 +3321,30 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('successArchive') ?? _base.successArchive;
 
   @override
-  String successPlanName(String plan) =>
-      _words.format('successPlanName', localeName, {'plan': plan}) ??
-      _base.successPlanName(plan);
+  String successPlanName(String plan) => elided(
+    _words.format('successPlanName', localeName, {'plan': plan}) ??
+        _base.successPlanName(plan),
+  );
 
   @override
-  String successFreeUntil(String date, String price, String suffix) =>
-      _words.format('successFreeUntil', localeName, {
-        'date': date,
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.successFreeUntil(date, price, suffix);
+  String successFreeUntil(String date, String price, String suffix) => elided(
+    _words.format('successFreeUntil', localeName, {
+          'date': date,
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.successFreeUntil(date, price, suffix),
+  );
 
   @override
-  String successRenewsLine(String date, String price, String suffix) =>
-      _words.format('successRenewsLine', localeName, {
-        'date': date,
-        'price': price,
-        'suffix': suffix,
-      }) ??
-      _base.successRenewsLine(date, price, suffix);
+  String successRenewsLine(String date, String price, String suffix) => elided(
+    _words.format('successRenewsLine', localeName, {
+          'date': date,
+          'price': price,
+          'suffix': suffix,
+        }) ??
+        _base.successRenewsLine(date, price, suffix),
+  );
 
   @override
   String get successReceipt =>
@@ -3153,22 +3354,25 @@ class RemoteLocalizations extends AppLocalizations {
   String get letsStart => _words.text('letsStart') ?? _base.letsStart;
 
   @override
-  String successFootFirstCharge(String date) =>
-      _words.format('successFootFirstCharge', localeName, {'date': date}) ??
-      _base.successFootFirstCharge(date);
+  String successFootFirstCharge(String date) => elided(
+    _words.format('successFootFirstCharge', localeName, {'date': date}) ??
+        _base.successFootFirstCharge(date),
+  );
 
   @override
-  String successFootRenews(String date) =>
-      _words.format('successFootRenews', localeName, {'date': date}) ??
-      _base.successFootRenews(date);
+  String successFootRenews(String date) => elided(
+    _words.format('successFootRenews', localeName, {'date': date}) ??
+        _base.successFootRenews(date),
+  );
 
   @override
   String get tryToday => _words.text('tryToday') ?? _base.tryToday;
 
   @override
-  String minutesShort(int n) =>
-      _words.format('minutesShort', localeName, {'n': n}) ??
-      _base.minutesShort(n);
+  String minutesShort(int n) => elided(
+    _words.format('minutesShort', localeName, {'n': n}) ??
+        _base.minutesShort(n),
+  );
 
   @override
   String get sideOr => _words.text('sideOr') ?? _base.sideOr;
@@ -3268,9 +3472,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('sceneYourGuess') ?? _base.sceneYourGuess;
 
   @override
-  String sceneNOfM(int n, int m) =>
-      _words.format('sceneNOfM', localeName, {'n': n, 'm': m}) ??
-      _base.sceneNOfM(n, m);
+  String sceneNOfM(int n, int m) => elided(
+    _words.format('sceneNOfM', localeName, {'n': n, 'm': m}) ??
+        _base.sceneNOfM(n, m),
+  );
 
   @override
   String get reportProblem =>
@@ -3321,127 +3526,147 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyPointsOff') ?? _base.journeyPointsOff;
 
   @override
-  String journeyOffNotYet(int n) =>
-      _words.format('journeyOffNotYet', localeName, {'n': n}) ??
-      _base.journeyOffNotYet(n);
+  String journeyOffNotYet(int n) => elided(
+    _words.format('journeyOffNotYet', localeName, {'n': n}) ??
+        _base.journeyOffNotYet(n),
+  );
 
   @override
   String get journeyYourScore =>
       _words.text('journeyYourScore') ?? _base.journeyYourScore;
 
   @override
-  String journeyPointsUnit(int n) =>
-      _words.format('journeyPointsUnit', localeName, {'n': n}) ??
-      _base.journeyPointsUnit(n);
+  String journeyPointsUnit(int n) => elided(
+    _words.format('journeyPointsUnit', localeName, {'n': n}) ??
+        _base.journeyPointsUnit(n),
+  );
 
   @override
-  String journeyGainedIn(String n) =>
-      _words.format('journeyGainedIn', localeName, {'n': n}) ??
-      _base.journeyGainedIn(n);
+  String journeyGainedIn(String n) => elided(
+    _words.format('journeyGainedIn', localeName, {'n': n}) ??
+        _base.journeyGainedIn(n),
+  );
 
   @override
-  String journeyWeekSoFar(int n) =>
-      _words.format('journeyWeekSoFar', localeName, {'n': n}) ??
-      _base.journeyWeekSoFar(n);
+  String journeyWeekSoFar(int n) => elided(
+    _words.format('journeyWeekSoFar', localeName, {'n': n}) ??
+        _base.journeyWeekSoFar(n),
+  );
 
   @override
-  String journeyWeekOf(int n, String date) =>
-      _words.format('journeyWeekOf', localeName, {'n': n, 'date': date}) ??
-      _base.journeyWeekOf(n, date);
+  String journeyWeekOf(int n, String date) => elided(
+    _words.format('journeyWeekOf', localeName, {'n': n, 'date': date}) ??
+        _base.journeyWeekOf(n, date),
+  );
 
   @override
-  String journeyCards(int n) =>
-      _words.format('journeyCards', localeName, {'n': n}) ??
-      _base.journeyCards(n);
+  String journeyCards(int n) => elided(
+    _words.format('journeyCards', localeName, {'n': n}) ??
+        _base.journeyCards(n),
+  );
 
   @override
-  String journeyScoreCaption(String date) =>
-      _words.format('journeyScoreCaption', localeName, {'date': date}) ??
-      _base.journeyScoreCaption(date);
+  String journeyScoreCaption(String date) => elided(
+    _words.format('journeyScoreCaption', localeName, {'date': date}) ??
+        _base.journeyScoreCaption(date),
+  );
 
   @override
-  String journeyLevelOf(int n, int of) =>
-      _words.format('journeyLevelOf', localeName, {'n': n, 'of': of}) ??
-      _base.journeyLevelOf(n, of);
+  String journeyLevelOf(int n, int of) => elided(
+    _words.format('journeyLevelOf', localeName, {'n': n, 'of': of}) ??
+        _base.journeyLevelOf(n, of),
+  );
 
   @override
-  String journeyStepFrom(String what, String rung) =>
-      _words.format('journeyStepFrom', localeName, {
-        'what': what,
-        'rung': rung,
-      }) ??
-      _base.journeyStepFrom(what, rung);
+  String journeyStepFrom(String what, String rung) => elided(
+    _words.format('journeyStepFrom', localeName, {
+          'what': what,
+          'rung': rung,
+        }) ??
+        _base.journeyStepFrom(what, rung),
+  );
 
   @override
-  String journeyToGoCards(int n) =>
-      _words.format('journeyToGoCards', localeName, {'n': n}) ??
-      _base.journeyToGoCards(n);
+  String journeyToGoCards(int n) => elided(
+    _words.format('journeyToGoCards', localeName, {'n': n}) ??
+        _base.journeyToGoCards(n),
+  );
 
   @override
-  String journeyToGoAnswers(int n) =>
-      _words.format('journeyToGoAnswers', localeName, {'n': n}) ??
-      _base.journeyToGoAnswers(n);
+  String journeyToGoAnswers(int n) => elided(
+    _words.format('journeyToGoAnswers', localeName, {'n': n}) ??
+        _base.journeyToGoAnswers(n),
+  );
 
   @override
-  String journeyToGoSure(int n) =>
-      _words.format('journeyToGoSure', localeName, {'n': n}) ??
-      _base.journeyToGoSure(n);
+  String journeyToGoSure(int n) => elided(
+    _words.format('journeyToGoSure', localeName, {'n': n}) ??
+        _base.journeyToGoSure(n),
+  );
 
   @override
-  String journeyToGoHeld(int n) =>
-      _words.format('journeyToGoHeld', localeName, {'n': n}) ??
-      _base.journeyToGoHeld(n);
+  String journeyToGoHeld(int n) => elided(
+    _words.format('journeyToGoHeld', localeName, {'n': n}) ??
+        _base.journeyToGoHeld(n),
+  );
 
   @override
-  String journeyToGoPoints(int n) =>
-      _words.format('journeyToGoPoints', localeName, {'n': n}) ??
-      _base.journeyToGoPoints(n);
+  String journeyToGoPoints(int n) => elided(
+    _words.format('journeyToGoPoints', localeName, {'n': n}) ??
+        _base.journeyToGoPoints(n),
+  );
 
   @override
   String get journeyWorth => _words.text('journeyWorth') ?? _base.journeyWorth;
 
   @override
-  String journeyBooks(int n) =>
-      _words.format('journeyBooks', localeName, {'n': n}) ??
-      _base.journeyBooks(n);
+  String journeyBooks(int n) => elided(
+    _words.format('journeyBooks', localeName, {'n': n}) ??
+        _base.journeyBooks(n),
+  );
 
   @override
-  String journeyOrDocumentaries(int h) =>
-      _words.format('journeyOrDocumentaries', localeName, {'h': h}) ??
-      _base.journeyOrDocumentaries(h);
+  String journeyOrDocumentaries(int h) => elided(
+    _words.format('journeyOrDocumentaries', localeName, {'h': h}) ??
+        _base.journeyOrDocumentaries(h),
+  );
 
   @override
-  String journeyToFirstBook(int n) =>
-      _words.format('journeyToFirstBook', localeName, {'n': n}) ??
-      _base.journeyToFirstBook(n);
+  String journeyToFirstBook(int n) => elided(
+    _words.format('journeyToFirstBook', localeName, {'n': n}) ??
+        _base.journeyToFirstBook(n),
+  );
 
   @override
   String get journeyInARow =>
       _words.text('journeyInARow') ?? _base.journeyInARow;
 
   @override
-  String journeyDays(int n) =>
-      _words.format('journeyDays', localeName, {'n': n}) ??
-      _base.journeyDays(n);
+  String journeyDays(int n) => elided(
+    _words.format('journeyDays', localeName, {'n': n}) ?? _base.journeyDays(n),
+  );
 
   @override
-  String journeyBestActive(int best, int active, int days) =>
-      _words.format('journeyBestActive', localeName, {
-        'best': best,
-        'active': active,
-        'days': days,
-      }) ??
-      _base.journeyBestActive(best, active, days);
+  String journeyBestActive(int best, int active, int days) => elided(
+    _words.format('journeyBestActive', localeName, {
+          'best': best,
+          'active': active,
+          'days': days,
+        }) ??
+        _base.journeyBestActive(best, active, days),
+  );
 
   @override
-  String journeySubjectsOf(int n, int of) =>
-      _words.format('journeySubjectsOf', localeName, {'n': n, 'of': of}) ??
-      _base.journeySubjectsOf(n, of);
+  String journeySubjectsOf(int n, int of) => elided(
+    _words.format('journeySubjectsOf', localeName, {'n': n, 'of': of}) ??
+        _base.journeySubjectsOf(n, of),
+  );
 
   @override
-  String journeySubjectsDashed(String month) =>
-      _words.format('journeySubjectsDashed', localeName, {'month': month}) ??
-      _base.journeySubjectsDashed(month);
+  String journeySubjectsDashed(String month) => elided(
+    _words.format('journeySubjectsDashed', localeName, {'month': month}) ??
+        _base.journeySubjectsDashed(month),
+  );
 
   @override
   String get journeySubjects =>
@@ -3460,52 +3685,60 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyHardNow') ?? _base.journeyHardNow;
 
   @override
-  String journeyHardThen(String v, String month) =>
-      _words.format('journeyHardThen', localeName, {'v': v, 'month': month}) ??
-      _base.journeyHardThen(v, month);
+  String journeyHardThen(String v, String month) => elided(
+    _words.format('journeyHardThen', localeName, {'v': v, 'month': month}) ??
+        _base.journeyHardThen(v, month),
+  );
 
   @override
   String get journeyReadingTime =>
       _words.text('journeyReadingTime') ?? _base.journeyReadingTime;
 
   @override
-  String journeyHoursMinutes(int h, String m) =>
-      _words.format('journeyHoursMinutes', localeName, {'h': h, 'm': m}) ??
-      _base.journeyHoursMinutes(h, m);
+  String journeyHoursMinutes(int h, String m) => elided(
+    _words.format('journeyHoursMinutes', localeName, {'h': h, 'm': m}) ??
+        _base.journeyHoursMinutes(h, m),
+  );
 
   @override
-  String journeyMinutes(int m) =>
-      _words.format('journeyMinutes', localeName, {'m': m}) ??
-      _base.journeyMinutes(m);
+  String journeyMinutes(int m) => elided(
+    _words.format('journeyMinutes', localeName, {'m': m}) ??
+        _base.journeyMinutes(m),
+  );
 
   @override
-  String journeyMinAWeek(int now, int was) =>
-      _words.format('journeyMinAWeek', localeName, {'now': now, 'was': was}) ??
-      _base.journeyMinAWeek(now, was);
+  String journeyMinAWeek(int now, int was) => elided(
+    _words.format('journeyMinAWeek', localeName, {'now': now, 'was': was}) ??
+        _base.journeyMinAWeek(now, was),
+  );
 
   @override
-  String journeyMinThisWeek(int m) =>
-      _words.format('journeyMinThisWeek', localeName, {'m': m}) ??
-      _base.journeyMinThisWeek(m);
+  String journeyMinThisWeek(int m) => elided(
+    _words.format('journeyMinThisWeek', localeName, {'m': m}) ??
+        _base.journeyMinThisWeek(m),
+  );
 
   @override
-  String journeyPointsOffFrom(int was) =>
-      _words.format('journeyPointsOffFrom', localeName, {'was': was}) ??
-      _base.journeyPointsOffFrom(was);
+  String journeyPointsOffFrom(int was) => elided(
+    _words.format('journeyPointsOffFrom', localeName, {'was': was}) ??
+        _base.journeyPointsOffFrom(was),
+  );
 
   @override
-  String journeyRungOrLess(String rung, int n) =>
-      _words.format('journeyRungOrLess', localeName, {'rung': rung, 'n': n}) ??
-      _base.journeyRungOrLess(rung, n);
+  String journeyRungOrLess(String rung, int n) => elided(
+    _words.format('journeyRungOrLess', localeName, {'rung': rung, 'n': n}) ??
+        _base.journeyRungOrLess(rung, n),
+  );
 
   @override
   String get journeyRightWhenSure =>
       _words.text('journeyRightWhenSure') ?? _base.journeyRightWhenSure;
 
   @override
-  String journeyFromIn(String v, String month) =>
-      _words.format('journeyFromIn', localeName, {'v': v, 'month': month}) ??
-      _base.journeyFromIn(v, month);
+  String journeyFromIn(String v, String month) => elided(
+    _words.format('journeyFromIn', localeName, {'v': v, 'month': month}) ??
+        _base.journeyFromIn(v, month),
+  );
 
   @override
   String get journeyMovesTitle =>
@@ -3528,44 +3761,50 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyFillsAsYouRead') ?? _base.journeyFillsAsYouRead;
 
   @override
-  String journeyOfN(int n) =>
-      _words.format('journeyOfN', localeName, {'n': n}) ?? _base.journeyOfN(n);
+  String journeyOfN(int n) => elided(
+    _words.format('journeyOfN', localeName, {'n': n}) ?? _base.journeyOfN(n),
+  );
 
   @override
-  String journeyNewest(String name) =>
-      _words.format('journeyNewest', localeName, {'name': name}) ??
-      _base.journeyNewest(name);
+  String journeyNewest(String name) => elided(
+    _words.format('journeyNewest', localeName, {'name': name}) ??
+        _base.journeyNewest(name),
+  );
 
   @override
-  String journeyStillWithYou(int n) =>
-      _words.format('journeyStillWithYou', localeName, {'n': n}) ??
-      _base.journeyStillWithYou(n);
+  String journeyStillWithYou(int n) => elided(
+    _words.format('journeyStillWithYou', localeName, {'n': n}) ??
+        _base.journeyStillWithYou(n),
+  );
 
   @override
-  String journeyRecallDays(int right, int of, int days) =>
-      _words.format('journeyRecallDays', localeName, {
-        'right': right,
-        'of': of,
-        'days': days,
-      }) ??
-      _base.journeyRecallDays(right, of, days);
+  String journeyRecallDays(int right, int of, int days) => elided(
+    _words.format('journeyRecallDays', localeName, {
+          'right': right,
+          'of': of,
+          'days': days,
+        }) ??
+        _base.journeyRecallDays(right, of, days),
+  );
 
   @override
-  String journeyRecallWeeks(int right, int of, int weeks) =>
-      _words.format('journeyRecallWeeks', localeName, {
-        'right': right,
-        'of': of,
-        'weeks': weeks,
-      }) ??
-      _base.journeyRecallWeeks(right, of, weeks);
+  String journeyRecallWeeks(int right, int of, int weeks) => elided(
+    _words.format('journeyRecallWeeks', localeName, {
+          'right': right,
+          'of': of,
+          'weeks': weeks,
+        }) ??
+        _base.journeyRecallWeeks(right, of, weeks),
+  );
 
   @override
-  String journeyActiveDays(int active, int days) =>
-      _words.format('journeyActiveDays', localeName, {
-        'active': active,
-        'days': days,
-      }) ??
-      _base.journeyActiveDays(active, days);
+  String journeyActiveDays(int active, int days) => elided(
+    _words.format('journeyActiveDays', localeName, {
+          'active': active,
+          'days': days,
+        }) ??
+        _base.journeyActiveDays(active, days),
+  );
 
   @override
   String get journeyMostlyMorning =>
@@ -3588,16 +3827,21 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyInTime') ?? _base.journeyInTime;
 
   @override
-  String journeyYears(int n) =>
-      _words.format('journeyYears', localeName, {
-        'n': n,
-      }, () => {'n': intl.NumberFormat.decimalPattern(localeName).format(n)}) ??
-      _base.journeyYears(n);
+  String journeyYears(int n) => elided(
+    _words.format(
+          'journeyYears',
+          localeName,
+          {'n': n},
+          () => {'n': intl.NumberFormat.decimalPattern(localeName).format(n)},
+        ) ??
+        _base.journeyYears(n),
+  );
 
   @override
-  String journeyFromEra(String era) =>
-      _words.format('journeyFromEra', localeName, {'era': era}) ??
-      _base.journeyFromEra(era);
+  String journeyFromEra(String era) => elided(
+    _words.format('journeyFromEra', localeName, {'era': era}) ??
+        _base.journeyFromEra(era),
+  );
 
   @override
   String get journeyEraAncient =>
@@ -3628,14 +3872,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyInPlace') ?? _base.journeyInPlace;
 
   @override
-  String journeyRegions(int n) =>
-      _words.format('journeyRegions', localeName, {'n': n}) ??
-      _base.journeyRegions(n);
+  String journeyRegions(int n) => elided(
+    _words.format('journeyRegions', localeName, {'n': n}) ??
+        _base.journeyRegions(n),
+  );
 
   @override
-  String journeyPlacesAndSpace(String list) =>
-      _words.format('journeyPlacesAndSpace', localeName, {'list': list}) ??
-      _base.journeyPlacesAndSpace(list);
+  String journeyPlacesAndSpace(String list) => elided(
+    _words.format('journeyPlacesAndSpace', localeName, {'list': list}) ??
+        _base.journeyPlacesAndSpace(list),
+  );
 
   @override
   String get journeyRegionAmericas =>
@@ -3666,31 +3912,35 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyTopics') ?? _base.journeyTopics;
 
   @override
-  String journeyMet(int n) =>
-      _words.format('journeyMet', localeName, {'n': n}) ?? _base.journeyMet(n);
+  String journeyMet(int n) => elided(
+    _words.format('journeyMet', localeName, {'n': n}) ?? _base.journeyMet(n),
+  );
 
   @override
-  String journeyTopicsMost(int n, String subject) =>
-      _words.format('journeyTopicsMost', localeName, {
-        'n': n,
-        'subject': subject,
-      }) ??
-      _base.journeyTopicsMost(n, subject);
+  String journeyTopicsMost(int n, String subject) => elided(
+    _words.format('journeyTopicsMost', localeName, {
+          'n': n,
+          'subject': subject,
+        }) ??
+        _base.journeyTopicsMost(n, subject),
+  );
 
   @override
   String get journeyWords => _words.text('journeyWords') ?? _base.journeyWords;
 
   @override
-  String journeyNew(int n) =>
-      _words.format('journeyNew', localeName, {'n': n}) ?? _base.journeyNew(n);
+  String journeyNew(int n) => elided(
+    _words.format('journeyNew', localeName, {'n': n}) ?? _base.journeyNew(n),
+  );
 
   @override
   String get anotherOne => _words.text('anotherOne') ?? _base.anotherOne;
 
   @override
-  String answerIs(String said) =>
-      _words.format('answerIs', localeName, {'said': said}) ??
-      _base.answerIs(said);
+  String answerIs(String said) => elided(
+    _words.format('answerIs', localeName, {'said': said}) ??
+        _base.answerIs(said),
+  );
 
   @override
   String get answeredAlready =>
@@ -3701,7 +3951,7 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String betN(int n) =>
-      _words.format('betN', localeName, {'n': n}) ?? _base.betN(n);
+      elided(_words.format('betN', localeName, {'n': n}) ?? _base.betN(n));
 
   @override
   String get betWord => _words.text('betWord') ?? _base.betWord;
@@ -3714,53 +3964,60 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('biggerYouGotIt') ?? _base.biggerYouGotIt;
 
   @override
-  String cameBackAfterDays(int n) =>
-      _words.format('cameBackAfterDays', localeName, {'n': n}) ??
-      _base.cameBackAfterDays(n);
+  String cameBackAfterDays(int n) => elided(
+    _words.format('cameBackAfterDays', localeName, {'n': n}) ??
+        _base.cameBackAfterDays(n),
+  );
 
   @override
   String get cameBackAfterWeek =>
       _words.text('cameBackAfterWeek') ?? _base.cameBackAfterWeek;
 
   @override
-  String cameBackAfterWeeks(int n) =>
-      _words.format('cameBackAfterWeeks', localeName, {'n': n}) ??
-      _base.cameBackAfterWeeks(n);
+  String cameBackAfterWeeks(int n) => elided(
+    _words.format('cameBackAfterWeeks', localeName, {'n': n}) ??
+        _base.cameBackAfterWeeks(n),
+  );
 
   @override
   String get check => _words.text('check') ?? _base.check;
 
   @override
-  String closerDone(String said, int right, int steps) =>
-      _words.format('closerDone', localeName, {
-        'said': said,
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.closerDone(said, right, steps);
+  String closerDone(String said, int right, int steps) => elided(
+    _words.format('closerDone', localeName, {
+          'said': said,
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.closerDone(said, right, steps),
+  );
 
   @override
-  String closerNoLess(String v) =>
-      _words.format('closerNoLess', localeName, {'v': v}) ??
-      _base.closerNoLess(v);
+  String closerNoLess(String v) => elided(
+    _words.format('closerNoLess', localeName, {'v': v}) ??
+        _base.closerNoLess(v),
+  );
 
   @override
-  String closerNoMore(String v) =>
-      _words.format('closerNoMore', localeName, {'v': v}) ??
-      _base.closerNoMore(v);
+  String closerNoMore(String v) => elided(
+    _words.format('closerNoMore', localeName, {'v': v}) ??
+        _base.closerNoMore(v),
+  );
 
   @override
   String get closerStart => _words.text('closerStart') ?? _base.closerStart;
 
   @override
-  String closerYesLess(String v) =>
-      _words.format('closerYesLess', localeName, {'v': v}) ??
-      _base.closerYesLess(v);
+  String closerYesLess(String v) => elided(
+    _words.format('closerYesLess', localeName, {'v': v}) ??
+        _base.closerYesLess(v),
+  );
 
   @override
-  String closerYesMore(String v) =>
-      _words.format('closerYesMore', localeName, {'v': v}) ??
-      _base.closerYesMore(v);
+  String closerYesMore(String v) => elided(
+    _words.format('closerYesMore', localeName, {'v': v}) ??
+        _base.closerYesMore(v),
+  );
 
   @override
   String get didYouKnow => _words.text('didYouKnow') ?? _base.didYouKnow;
@@ -3776,12 +4033,13 @@ class RemoteLocalizations extends AppLocalizations {
   String get dykAgain => _words.text('dykAgain') ?? _base.dykAgain;
 
   @override
-  String dykKnew(int n) =>
-      _words.format('dykKnew', localeName, {'n': n}) ?? _base.dykKnew(n);
+  String dykKnew(int n) => elided(
+    _words.format('dykKnew', localeName, {'n': n}) ?? _base.dykKnew(n),
+  );
 
   @override
   String dykNew(int n) =>
-      _words.format('dykNew', localeName, {'n': n}) ?? _base.dykNew(n);
+      elided(_words.format('dykNew', localeName, {'n': n}) ?? _base.dykNew(n));
 
   @override
   String get eraShortAncient =>
@@ -3823,26 +4081,29 @@ class RemoteLocalizations extends AppLocalizations {
   String get hardBadge => _words.text('hardBadge') ?? _base.hardBadge;
 
   @override
-  String hidesIn(String where) =>
-      _words.format('hidesIn', localeName, {'where': where}) ??
-      _base.hidesIn(where);
+  String hidesIn(String where) => elided(
+    _words.format('hidesIn', localeName, {'where': where}) ??
+        _base.hidesIn(where),
+  );
 
   @override
   String get howSure => _words.text('howSure') ?? _base.howSure;
 
   @override
-  String inRange(int pts, String said) =>
-      _words.format('inRange', localeName, {'pts': pts, 'said': said}) ??
-      _base.inRange(pts, said);
+  String inRange(int pts, String said) => elided(
+    _words.format('inRange', localeName, {'pts': pts, 'said': said}) ??
+        _base.inRange(pts, said),
+  );
 
   @override
-  String inYourMoves(int n) =>
-      _words.format('inYourMoves', localeName, {'n': n}) ??
-      _base.inYourMoves(n);
+  String inYourMoves(int n) => elided(
+    _words.format('inYourMoves', localeName, {'n': n}) ?? _base.inYourMoves(n),
+  );
 
   @override
-  String itIs(String said) =>
-      _words.format('itIs', localeName, {'said': said}) ?? _base.itIs(said);
+  String itIs(String said) => elided(
+    _words.format('itIs', localeName, {'said': said}) ?? _base.itIs(said),
+  );
 
   @override
   String get knewIt => _words.text('knewIt') ?? _base.knewIt;
@@ -3854,14 +4115,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get lookFirst => _words.text('lookFirst') ?? _base.lookFirst;
 
   @override
-  String minutesLabel(int n) =>
-      _words.format('minutesLabel', localeName, {'n': n}) ??
-      _base.minutesLabel(n);
+  String minutesLabel(int n) => elided(
+    _words.format('minutesLabel', localeName, {'n': n}) ??
+        _base.minutesLabel(n),
+  );
 
   @override
-  String missedRange(String said) =>
-      _words.format('missedRange', localeName, {'said': said}) ??
-      _base.missedRange(said);
+  String missedRange(String said) => elided(
+    _words.format('missedRange', localeName, {'said': said}) ??
+        _base.missedRange(said),
+  );
 
   @override
   String get modeBigger => _words.text('modeBigger') ?? _base.modeBigger;
@@ -3886,12 +4149,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('monthShelfLine') ?? _base.monthShelfLine;
 
   @override
-  String moodMeta(int cards, int minutes) =>
-      _words.format('moodMeta', localeName, {
-        'cards': cards,
-        'minutes': minutes,
-      }) ??
-      _base.moodMeta(cards, minutes);
+  String moodMeta(int cards, int minutes) => elided(
+    _words.format('moodMeta', localeName, {
+          'cards': cards,
+          'minutes': minutes,
+        }) ??
+        _base.moodMeta(cards, minutes),
+  );
 
   @override
   String get moodTime => _words.text('moodTime') ?? _base.moodTime;
@@ -3906,8 +4170,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get more => _words.text('more') ?? _base.more;
 
   @override
-  String moreOrLess(String v) =>
-      _words.format('moreOrLess', localeName, {'v': v}) ?? _base.moreOrLess(v);
+  String moreOrLess(String v) => elided(
+    _words.format('moreOrLess', localeName, {'v': v}) ?? _base.moreOrLess(v),
+  );
 
   @override
   String get moveComparedToWhat =>
@@ -3921,9 +4186,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get askingTitle => _words.text('askingTitle') ?? _base.askingTitle;
 
   @override
-  String askingIn(String subject) =>
-      _words.format('askingIn', localeName, {'subject': subject}) ??
-      _base.askingIn(subject);
+  String askingIn(String subject) => elided(
+    _words.format('askingIn', localeName, {'subject': subject}) ??
+        _base.askingIn(subject),
+  );
 
   @override
   String get askingLine => _words.text('askingLine') ?? _base.askingLine;
@@ -3936,9 +4202,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('moveSamplingLine') ?? _base.moveSamplingLine;
 
   @override
-  String nOfM(int at, int of) =>
-      _words.format('nOfM', localeName, {'at': at, 'of': of}) ??
-      _base.nOfM(at, of);
+  String nOfM(int at, int of) => elided(
+    _words.format('nOfM', localeName, {'at': at, 'of': of}) ??
+        _base.nOfM(at, of),
+  );
 
   @override
   String get newMove => _words.text('newMove') ?? _base.newMove;
@@ -3963,9 +4230,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get pickOneFirst => _words.text('pickOneFirst') ?? _base.pickOneFirst;
 
   @override
-  String rangeWidth(int w, int pts) =>
-      _words.format('rangeWidth', localeName, {'w': w, 'pts': pts}) ??
-      _base.rangeWidth(w, pts);
+  String rangeWidth(int w, int pts) => elided(
+    _words.format('rangeWidth', localeName, {'w': w, 'pts': pts}) ??
+        _base.rangeWidth(w, pts),
+  );
 
   @override
   String get rightLastTime =>
@@ -3985,9 +4253,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get seriesGrowth => _words.text('seriesGrowth') ?? _base.seriesGrowth;
 
   @override
-  String seriesMeta(int n, int m) =>
-      _words.format('seriesMeta', localeName, {'n': n, 'm': m}) ??
-      _base.seriesMeta(n, m);
+  String seriesMeta(int n, int m) => elided(
+    _words.format('seriesMeta', localeName, {'n': n, 'm': m}) ??
+        _base.seriesMeta(n, m),
+  );
 
   @override
   String get seriesOdds => _words.text('seriesOdds') ?? _base.seriesOdds;
@@ -3996,17 +4265,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get seriesRetold => _words.text('seriesRetold') ?? _base.seriesRetold;
 
   @override
-  String seriesStrand(String name) =>
-      _words.format('seriesStrand', localeName, {'name': name}) ??
-      _base.seriesStrand(name);
+  String seriesStrand(String name) => elided(
+    _words.format('seriesStrand', localeName, {'name': name}) ??
+        _base.seriesStrand(name),
+  );
 
   @override
   String get seriesStudies =>
       _words.text('seriesStudies') ?? _base.seriesStudies;
 
   @override
-  String showAllN(int n) =>
-      _words.format('showAllN', localeName, {'n': n}) ?? _base.showAllN(n);
+  String showAllN(int n) => elided(
+    _words.format('showAllN', localeName, {'n': n}) ?? _base.showAllN(n),
+  );
 
   @override
   String get showFewer => _words.text('showFewer') ?? _base.showFewer;
@@ -4015,8 +4286,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get sixtyAgain => _words.text('sixtyAgain') ?? _base.sixtyAgain;
 
   @override
-  String sixtyIn(int s) =>
-      _words.format('sixtyIn', localeName, {'s': s}) ?? _base.sixtyIn(s);
+  String sixtyIn(int s) => elided(
+    _words.format('sixtyIn', localeName, {'s': s}) ?? _base.sixtyIn(s),
+  );
 
   @override
   String get sixtyLine => _words.text('sixtyLine') ?? _base.sixtyLine;
@@ -4025,17 +4297,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get sixtyPerfect => _words.text('sixtyPerfect') ?? _base.sixtyPerfect;
 
   @override
-  String sixtyScore(int n) =>
-      _words.format('sixtyScore', localeName, {'n': n}) ?? _base.sixtyScore(n);
+  String sixtyScore(int n) => elided(
+    _words.format('sixtyScore', localeName, {'n': n}) ?? _base.sixtyScore(n),
+  );
 
   @override
   String get sixtySecondsFor =>
       _words.text('sixtySecondsFor') ?? _base.sixtySecondsFor;
 
   @override
-  String sixtySecondsLeft(int s) =>
-      _words.format('sixtySecondsLeft', localeName, {'s': s}) ??
-      _base.sixtySecondsLeft(s);
+  String sixtySecondsLeft(int s) => elided(
+    _words.format('sixtySecondsLeft', localeName, {'s': s}) ??
+        _base.sixtySecondsLeft(s),
+  );
 
   @override
   String get sixtyStart => _words.text('sixtyStart') ?? _base.sixtyStart;
@@ -4047,16 +4321,18 @@ class RemoteLocalizations extends AppLocalizations {
   String get sixtyTitle => _words.text('sixtyTitle') ?? _base.sixtyTitle;
 
   @override
-  String slideOff(int n) =>
-      _words.format('slideOff', localeName, {'n': n}) ?? _base.slideOff(n);
+  String slideOff(int n) => elided(
+    _words.format('slideOff', localeName, {'n': n}) ?? _base.slideOff(n),
+  );
 
   @override
   String get stakeLabel => _words.text('stakeLabel') ?? _base.stakeLabel;
 
   @override
-  String stepOf(int at, int of) =>
-      _words.format('stepOf', localeName, {'at': at, 'of': of}) ??
-      _base.stepOf(at, of);
+  String stepOf(int at, int of) => elided(
+    _words.format('stepOf', localeName, {'at': at, 'of': of}) ??
+        _base.stepOf(at, of),
+  );
 
   @override
   String get surpriseMe => _words.text('surpriseMe') ?? _base.surpriseMe;
@@ -4071,38 +4347,44 @@ class RemoteLocalizations extends AppLocalizations {
   String get tfRight => _words.text('tfRight') ?? _base.tfRight;
 
   @override
-  String tfWrong(String side) =>
-      _words.format('tfWrong', localeName, {'side': side}) ??
-      _base.tfWrong(side);
+  String tfWrong(String side) => elided(
+    _words.format('tfWrong', localeName, {'side': side}) ?? _base.tfWrong(side),
+  );
 
   @override
-  String theAnswer(String said) =>
-      _words.format('theAnswer', localeName, {'said': said}) ??
-      _base.theAnswer(said);
+  String theAnswer(String said) => elided(
+    _words.format('theAnswer', localeName, {'said': said}) ??
+        _base.theAnswer(said),
+  );
 
   @override
-  String leanHint(String or) =>
-      _words.format('leanHint', localeName, {'or': or}) ?? _base.leanHint(or);
+  String leanHint(String or) => elided(
+    _words.format('leanHint', localeName, {'or': or}) ?? _base.leanHint(or),
+  );
 
   @override
-  String leanHow(String level) =>
-      _words.format('leanHow', localeName, {'level': level}) ??
-      _base.leanHow(level);
+  String leanHow(String level) => elided(
+    _words.format('leanHow', localeName, {'level': level}) ??
+        _base.leanHow(level),
+  );
 
   @override
-  String leanSays(String side, String how) =>
-      _words.format('leanSays', localeName, {'side': side, 'how': how}) ??
-      _base.leanSays(side, how);
+  String leanSays(String side, String how) => elided(
+    _words.format('leanSays', localeName, {'side': side, 'how': how}) ??
+        _base.leanSays(side, how),
+  );
 
   @override
-  String leanTook(String side) =>
-      _words.format('leanTook', localeName, {'side': side}) ??
-      _base.leanTook(side);
+  String leanTook(String side) => elided(
+    _words.format('leanTook', localeName, {'side': side}) ??
+        _base.leanTook(side),
+  );
 
   @override
-  String leanVerdict(String says) =>
-      _words.format('leanVerdict', localeName, {'says': says}) ??
-      _base.leanVerdict(says);
+  String leanVerdict(String says) => elided(
+    _words.format('leanVerdict', localeName, {'says': says}) ??
+        _base.leanVerdict(says),
+  );
 
   @override
   String get spotTitle => _words.text('spotTitle') ?? _base.spotTitle;
@@ -4198,33 +4480,34 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('unmaskCorrected') ?? _base.unmaskCorrected;
 
   @override
-  String unmaskTrickTruncated(String from) =>
-      _words.format('unmaskTrickTruncated', localeName, {'from': from}) ??
-      _base.unmaskTrickTruncated(from);
+  String unmaskTrickTruncated(String from) => elided(
+    _words.format('unmaskTrickTruncated', localeName, {'from': from}) ??
+        _base.unmaskTrickTruncated(from),
+  );
 
   @override
-  String unmaskTrickZoomed(String low, String high) =>
-      _words.format('unmaskTrickZoomed', localeName, {
-        'low': low,
-        'high': high,
-      }) ??
-      _base.unmaskTrickZoomed(low, high);
+  String unmaskTrickZoomed(String low, String high) => elided(
+    _words.format('unmaskTrickZoomed', localeName, {
+          'low': low,
+          'high': high,
+        }) ??
+        _base.unmaskTrickZoomed(low, high),
+  );
 
   @override
-  String unmaskTrickWide(String low, String high) =>
-      _words.format('unmaskTrickWide', localeName, {
-        'low': low,
-        'high': high,
-      }) ??
-      _base.unmaskTrickWide(low, high);
+  String unmaskTrickWide(String low, String high) => elided(
+    _words.format('unmaskTrickWide', localeName, {'low': low, 'high': high}) ??
+        _base.unmaskTrickWide(low, high),
+  );
 
   @override
-  String unmaskTrickWindow(String shown, String all) =>
-      _words.format('unmaskTrickWindow', localeName, {
-        'shown': shown,
-        'all': all,
-      }) ??
-      _base.unmaskTrickWindow(shown, all);
+  String unmaskTrickWindow(String shown, String all) => elided(
+    _words.format('unmaskTrickWindow', localeName, {
+          'shown': shown,
+          'all': all,
+        }) ??
+        _base.unmaskTrickWindow(shown, all),
+  );
 
   @override
   String get unmaskTrickTotals =>
@@ -4254,30 +4537,34 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('wrongLastTime') ?? _base.wrongLastTime;
 
   @override
-  String youLose(int n) =>
-      _words.format('youLose', localeName, {'n': n}) ?? _base.youLose(n);
+  String youLose(int n) => elided(
+    _words.format('youLose', localeName, {'n': n}) ?? _base.youLose(n),
+  );
 
   @override
   String youWin(int n) =>
-      _words.format('youWin', localeName, {'n': n}) ?? _base.youWin(n);
+      elided(_words.format('youWin', localeName, {'n': n}) ?? _base.youWin(n));
 
   @override
   String get yourPick => _words.text('yourPick') ?? _base.yourPick;
 
   @override
-  String placeNearYou(String place) =>
-      _words.format('placeNearYou', localeName, {'place': place}) ??
-      _base.placeNearYou(place);
+  String placeNearYou(String place) => elided(
+    _words.format('placeNearYou', localeName, {'place': place}) ??
+        _base.placeNearYou(place),
+  );
 
   @override
-  String placeYourRegion(String place) =>
-      _words.format('placeYourRegion', localeName, {'place': place}) ??
-      _base.placeYourRegion(place);
+  String placeYourRegion(String place) => elided(
+    _words.format('placeYourRegion', localeName, {'place': place}) ??
+        _base.placeYourRegion(place),
+  );
 
   @override
-  String placeYourCountry(String place) =>
-      _words.format('placeYourCountry', localeName, {'place': place}) ??
-      _base.placeYourCountry(place);
+  String placeYourCountry(String place) => elided(
+    _words.format('placeYourCountry', localeName, {'place': place}) ??
+        _base.placeYourCountry(place),
+  );
 
   @override
   String get sundayOneMore =>
@@ -4303,9 +4590,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('gateUpdateTitle') ?? _base.gateUpdateTitle;
 
   @override
-  String gateUpdateLine(String store) =>
-      _words.format('gateUpdateLine', localeName, {'store': store}) ??
-      _base.gateUpdateLine(store);
+  String gateUpdateLine(String store) => elided(
+    _words.format('gateUpdateLine', localeName, {'store': store}) ??
+        _base.gateUpdateLine(store),
+  );
 
   @override
   String get gateUpdateButton =>
@@ -4316,9 +4604,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('gateSoftTitle') ?? _base.gateSoftTitle;
 
   @override
-  String gateSoftLine(String store) =>
-      _words.format('gateSoftLine', localeName, {'store': store}) ??
-      _base.gateSoftLine(store);
+  String gateSoftLine(String store) => elided(
+    _words.format('gateSoftLine', localeName, {'store': store}) ??
+        _base.gateSoftLine(store),
+  );
 
   @override
   String get gateSoftLater =>
@@ -4341,20 +4630,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('gatePauseStill') ?? _base.gatePauseStill;
 
   @override
-  String purposeReadOrDoCount(int toDo, int toRead) =>
-      _words.format('purposeReadOrDoCount', localeName, {
-        'toDo': toDo,
-        'toRead': toRead,
-      }) ??
-      _base.purposeReadOrDoCount(toDo, toRead);
+  String purposeReadOrDoCount(int toDo, int toRead) => elided(
+    _words.format('purposeReadOrDoCount', localeName, {
+          'toDo': toDo,
+          'toRead': toRead,
+        }) ??
+        _base.purposeReadOrDoCount(toDo, toRead),
+  );
 
   @override
-  String purposeShelfCount(int toDo, int toRead) =>
-      _words.format('purposeShelfCount', localeName, {
-        'toDo': toDo,
-        'toRead': toRead,
-      }) ??
-      _base.purposeShelfCount(toDo, toRead);
+  String purposeShelfCount(int toDo, int toRead) => elided(
+    _words.format('purposeShelfCount', localeName, {
+          'toDo': toDo,
+          'toRead': toRead,
+        }) ??
+        _base.purposeShelfCount(toDo, toRead),
+  );
 
   @override
   String get purposeFilterToRead =>
@@ -4365,14 +4656,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeFilterToDo') ?? _base.purposeFilterToDo;
 
   @override
-  String purposeVerb(String verb) =>
-      _words.format('purposeVerb', localeName, {'verb': verb}) ??
-      _base.purposeVerb(verb);
+  String purposeVerb(String verb) => elided(
+    _words.format('purposeVerb', localeName, {'verb': verb}) ??
+        _base.purposeVerb(verb),
+  );
 
   @override
-  String purposeVerbRead(int n) =>
-      _words.format('purposeVerbRead', localeName, {'n': n}) ??
-      _base.purposeVerbRead(n);
+  String purposeVerbRead(int n) => elided(
+    _words.format('purposeVerbRead', localeName, {'n': n}) ??
+        _base.purposeVerbRead(n),
+  );
 
   @override
   String get purposeCommitNote =>
@@ -4399,24 +4692,28 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeMoveKicker') ?? _base.purposeMoveKicker;
 
   @override
-  String purposeMoveNew(int points) =>
-      _words.format('purposeMoveNew', localeName, {'points': points}) ??
-      _base.purposeMoveNew(points);
+  String purposeMoveNew(int points) => elided(
+    _words.format('purposeMoveNew', localeName, {'points': points}) ??
+        _base.purposeMoveNew(points),
+  );
 
   @override
-  String purposeMoveName(String move) =>
-      _words.format('purposeMoveName', localeName, {'move': move}) ??
-      _base.purposeMoveName(move);
+  String purposeMoveName(String move) => elided(
+    _words.format('purposeMoveName', localeName, {'move': move}) ??
+        _base.purposeMoveName(move),
+  );
 
   @override
-  String purposeMoveLine(String move) =>
-      _words.format('purposeMoveLine', localeName, {'move': move}) ??
-      _base.purposeMoveLine(move);
+  String purposeMoveLine(String move) => elided(
+    _words.format('purposeMoveLine', localeName, {'move': move}) ??
+        _base.purposeMoveLine(move),
+  );
 
   @override
-  String purposeMoveAsk(String move) =>
-      _words.format('purposeMoveAsk', localeName, {'move': move}) ??
-      _base.purposeMoveAsk(move);
+  String purposeMoveAsk(String move) => elided(
+    _words.format('purposeMoveAsk', localeName, {'move': move}) ??
+        _base.purposeMoveAsk(move),
+  );
 
   @override
   String get purposeStepAbove =>
@@ -4427,17 +4724,19 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeStepAboveLine') ?? _base.purposeStepAboveLine;
 
   @override
-  String purposeThinTitle(String subject) =>
-      _words.format('purposeThinTitle', localeName, {'subject': subject}) ??
-      _base.purposeThinTitle(subject);
+  String purposeThinTitle(String subject) => elided(
+    _words.format('purposeThinTitle', localeName, {'subject': subject}) ??
+        _base.purposeThinTitle(subject),
+  );
 
   @override
-  String purposeThinLine(int percent, String subject) =>
-      _words.format('purposeThinLine', localeName, {
-        'percent': percent,
-        'subject': subject,
-      }) ??
-      _base.purposeThinLine(percent, subject);
+  String purposeThinLine(int percent, String subject) => elided(
+    _words.format('purposeThinLine', localeName, {
+          'percent': percent,
+          'subject': subject,
+        }) ??
+        _base.purposeThinLine(percent, subject),
+  );
 
   @override
   String get purposeOtherSide =>
@@ -4448,23 +4747,26 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeOtherSideLine') ?? _base.purposeOtherSideLine;
 
   @override
-  String purposeYouSaid(String side) =>
-      _words.format('purposeYouSaid', localeName, {'side': side}) ??
-      _base.purposeYouSaid(side);
+  String purposeYouSaid(String side) => elided(
+    _words.format('purposeYouSaid', localeName, {'side': side}) ??
+        _base.purposeYouSaid(side),
+  );
 
   @override
-  String purposeCaseFor(String side) =>
-      _words.format('purposeCaseFor', localeName, {'side': side}) ??
-      _base.purposeCaseFor(side);
+  String purposeCaseFor(String side) => elided(
+    _words.format('purposeCaseFor', localeName, {'side': side}) ??
+        _base.purposeCaseFor(side),
+  );
 
   @override
   String get purposeMechanism =>
       _words.text('purposeMechanism') ?? _base.purposeMechanism;
 
   @override
-  String purposeMovingUpdated(String date) =>
-      _words.format('purposeMovingUpdated', localeName, {'date': date}) ??
-      _base.purposeMovingUpdated(date);
+  String purposeMovingUpdated(String date) => elided(
+    _words.format('purposeMovingUpdated', localeName, {'date': date}) ??
+        _base.purposeMovingUpdated(date),
+  );
 
   @override
   String get purposeMovingYears =>
@@ -4482,9 +4784,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeWhyLine') ?? _base.purposeWhyLine;
 
   @override
-  String purposeWhyBand(int n) =>
-      _words.format('purposeWhyBand', localeName, {'n': n}) ??
-      _base.purposeWhyBand(n);
+  String purposeWhyBand(int n) => elided(
+    _words.format('purposeWhyBand', localeName, {'n': n}) ??
+        _base.purposeWhyBand(n),
+  );
 
   @override
   String get purposeMe => _words.text('purposeMe') ?? _base.purposeMe;
@@ -4498,9 +4801,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeMeFooter') ?? _base.purposeMeFooter;
 
   @override
-  String purposeMeMarked(int n) =>
-      _words.format('purposeMeMarked', localeName, {'n': n}) ??
-      _base.purposeMeMarked(n);
+  String purposeMeMarked(int n) => elided(
+    _words.format('purposeMeMarked', localeName, {'n': n}) ??
+        _base.purposeMeMarked(n),
+  );
 
   @override
   String get purposeAboutYou =>
@@ -4550,24 +4854,28 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposeArgumentLine') ?? _base.purposeArgumentLine;
 
   @override
-  String purposeKeepHeading(String n) =>
-      _words.format('purposeKeepHeading', localeName, {'n': n}) ??
-      _base.purposeKeepHeading(n);
+  String purposeKeepHeading(String n) => elided(
+    _words.format('purposeKeepHeading', localeName, {'n': n}) ??
+        _base.purposeKeepHeading(n),
+  );
 
   @override
-  String purposeLifeAbout(String topic) =>
-      _words.format('purposeLifeAbout', localeName, {'topic': topic}) ??
-      _base.purposeLifeAbout(topic);
+  String purposeLifeAbout(String topic) => elided(
+    _words.format('purposeLifeAbout', localeName, {'topic': topic}) ??
+        _base.purposeLifeAbout(topic),
+  );
 
   @override
-  String purposeLifeQuestion(String topic) =>
-      _words.format('purposeLifeQuestion', localeName, {'topic': topic}) ??
-      _base.purposeLifeQuestion(topic);
+  String purposeLifeQuestion(String topic) => elided(
+    _words.format('purposeLifeQuestion', localeName, {'topic': topic}) ??
+        _base.purposeLifeQuestion(topic),
+  );
 
   @override
-  String purposeLifeChip(String topic) =>
-      _words.format('purposeLifeChip', localeName, {'topic': topic}) ??
-      _base.purposeLifeChip(topic);
+  String purposeLifeChip(String topic) => elided(
+    _words.format('purposeLifeChip', localeName, {'topic': topic}) ??
+        _base.purposeLifeChip(topic),
+  );
 
   @override
   String get purposeLifeAsk =>
@@ -4606,19 +4914,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('purposePlayedFooter') ?? _base.purposePlayedFooter;
 
   @override
-  String purposeOf(int n, int of) =>
-      _words.format('purposeOf', localeName, {'n': n, 'of': of}) ??
-      _base.purposeOf(n, of);
+  String purposeOf(int n, int of) => elided(
+    _words.format('purposeOf', localeName, {'n': n, 'of': of}) ??
+        _base.purposeOf(n, of),
+  );
 
   @override
-  String purposeSetRead(int n, int of) =>
-      _words.format('purposeSetRead', localeName, {'n': n, 'of': of}) ??
-      _base.purposeSetRead(n, of);
+  String purposeSetRead(int n, int of) => elided(
+    _words.format('purposeSetRead', localeName, {'n': n, 'of': of}) ??
+        _base.purposeSetRead(n, of),
+  );
 
   @override
-  String purposeSetDone(int n) =>
-      _words.format('purposeSetDone', localeName, {'n': n}) ??
-      _base.purposeSetDone(n);
+  String purposeSetDone(int n) => elided(
+    _words.format('purposeSetDone', localeName, {'n': n}) ??
+        _base.purposeSetDone(n),
+  );
 
   @override
   String get purposeComplete =>
@@ -4659,22 +4970,25 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsRangeLine') ?? _base.betsRangeLine;
 
   @override
-  String betsRangeWidth(int w, int pts) =>
-      _words.format('betsRangeWidth', localeName, {'w': w, 'pts': pts}) ??
-      _base.betsRangeWidth(w, pts);
+  String betsRangeWidth(int w, int pts) => elided(
+    _words.format('betsRangeWidth', localeName, {'w': w, 'pts': pts}) ??
+        _base.betsRangeWidth(w, pts),
+  );
 
   @override
   String get betsBet => _words.text('betsBet') ?? _base.betsBet;
 
   @override
-  String betsInRange(int pts, String said) =>
-      _words.format('betsInRange', localeName, {'pts': pts, 'said': said}) ??
-      _base.betsInRange(pts, said);
+  String betsInRange(int pts, String said) => elided(
+    _words.format('betsInRange', localeName, {'pts': pts, 'said': said}) ??
+        _base.betsInRange(pts, said),
+  );
 
   @override
-  String betsMissedRange(String said) =>
-      _words.format('betsMissedRange', localeName, {'said': said}) ??
-      _base.betsMissedRange(said);
+  String betsMissedRange(String said) => elided(
+    _words.format('betsMissedRange', localeName, {'said': said}) ??
+        _base.betsMissedRange(said),
+  );
 
   @override
   String get betsYourGuess =>
@@ -4688,18 +5002,20 @@ class RemoteLocalizations extends AppLocalizations {
   String get betsOpenCard => _words.text('betsOpenCard') ?? _base.betsOpenCard;
 
   @override
-  String betsWalletSays(int n) =>
-      _words.format('betsWalletSays', localeName, {'n': n}) ??
-      _base.betsWalletSays(n);
+  String betsWalletSays(int n) => elided(
+    _words.format('betsWalletSays', localeName, {'n': n}) ??
+        _base.betsWalletSays(n),
+  );
 
   @override
   String get betsSlipTitle =>
       _words.text('betsSlipTitle') ?? _base.betsSlipTitle;
 
   @override
-  String betsSlipToday(String points) =>
-      _words.format('betsSlipToday', localeName, {'points': points}) ??
-      _base.betsSlipToday(points);
+  String betsSlipToday(String points) => elided(
+    _words.format('betsSlipToday', localeName, {'points': points}) ??
+        _base.betsSlipToday(points),
+  );
 
   @override
   String get betsSlipEmpty =>
@@ -4714,23 +5030,26 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsSlipTipThrice') ?? _base.betsSlipTipThrice;
 
   @override
-  String betsSlipTipTimes(int times) =>
-      _words.format('betsSlipTipTimes', localeName, {'times': times}) ??
-      _base.betsSlipTipTimes(times);
+  String betsSlipTipTimes(int times) => elided(
+    _words.format('betsSlipTipTimes', localeName, {'times': times}) ??
+        _base.betsSlipTipTimes(times),
+  );
 
   @override
-  String betsSlipNarrow(int right, int n) =>
-      _words.format('betsSlipNarrow', localeName, {'right': right, 'n': n}) ??
-      _base.betsSlipNarrow(right, n);
+  String betsSlipNarrow(int right, int n) => elided(
+    _words.format('betsSlipNarrow', localeName, {'right': right, 'n': n}) ??
+        _base.betsSlipNarrow(right, n),
+  );
 
   @override
-  String betsSlipSure(int right, int n, int pct) =>
-      _words.format('betsSlipSure', localeName, {
-        'right': right,
-        'n': n,
-        'pct': pct,
-      }) ??
-      _base.betsSlipSure(right, n, pct);
+  String betsSlipSure(int right, int n, int pct) => elided(
+    _words.format('betsSlipSure', localeName, {
+          'right': right,
+          'n': n,
+          'pct': pct,
+        }) ??
+        _base.betsSlipSure(right, n, pct),
+  );
 
   @override
   String get betsRight => _words.text('betsRight') ?? _base.betsRight;
@@ -4739,45 +5058,47 @@ class RemoteLocalizations extends AppLocalizations {
   String get betsWrong => _words.text('betsWrong') ?? _base.betsWrong;
 
   @override
-  String betsOneIn(String n) =>
-      _words.format('betsOneIn', localeName, {'n': n}) ?? _base.betsOneIn(n);
+  String betsOneIn(String n) => elided(
+    _words.format('betsOneIn', localeName, {'n': n}) ?? _base.betsOneIn(n),
+  );
 
   @override
   String get betsOneInLabel =>
       _words.text('betsOneInLabel') ?? _base.betsOneInLabel;
 
   @override
-  String betsScore(int right, int steps) =>
-      _words.format('betsScore', localeName, {
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.betsScore(right, steps);
+  String betsScore(int right, int steps) => elided(
+    _words.format('betsScore', localeName, {'right': right, 'steps': steps}) ??
+        _base.betsScore(right, steps),
+  );
 
   @override
-  String betsScoreSentence(int right, int steps) =>
-      _words.format('betsScoreSentence', localeName, {
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.betsScoreSentence(right, steps);
+  String betsScoreSentence(int right, int steps) => elided(
+    _words.format('betsScoreSentence', localeName, {
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.betsScoreSentence(right, steps),
+  );
 
   @override
   String get betsStakeTitle =>
       _words.text('betsStakeTitle') ?? _base.betsStakeTitle;
 
   @override
-  String betsStakeLine(int points) =>
-      _words.format('betsStakeLine', localeName, {'points': points}) ??
-      _base.betsStakeLine(points);
+  String betsStakeLine(int points) => elided(
+    _words.format('betsStakeLine', localeName, {'points': points}) ??
+        _base.betsStakeLine(points),
+  );
 
   @override
   String get betsStakeLabel =>
       _words.text('betsStakeLabel') ?? _base.betsStakeLabel;
 
   @override
-  String betsBetN(int n) =>
-      _words.format('betsBetN', localeName, {'n': n}) ?? _base.betsBetN(n);
+  String betsBetN(int n) => elided(
+    _words.format('betsBetN', localeName, {'n': n}) ?? _base.betsBetN(n),
+  );
 
   @override
   String get betsPickFirst =>
@@ -4788,17 +5109,20 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsNotEnough') ?? _base.betsNotEnough;
 
   @override
-  String betsWin(int n) =>
-      _words.format('betsWin', localeName, {'n': n}) ?? _base.betsWin(n);
+  String betsWin(int n) => elided(
+    _words.format('betsWin', localeName, {'n': n}) ?? _base.betsWin(n),
+  );
 
   @override
-  String betsLose(int n) =>
-      _words.format('betsLose', localeName, {'n': n}) ?? _base.betsLose(n);
+  String betsLose(int n) => elided(
+    _words.format('betsLose', localeName, {'n': n}) ?? _base.betsLose(n),
+  );
 
   @override
-  String betsYouWereSure(int pct) =>
-      _words.format('betsYouWereSure', localeName, {'pct': pct}) ??
-      _base.betsYouWereSure(pct);
+  String betsYouWereSure(int pct) => elided(
+    _words.format('betsYouWereSure', localeName, {'pct': pct}) ??
+        _base.betsYouWereSure(pct),
+  );
 
   @override
   String get betsFriendTitle =>
@@ -4813,9 +5137,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsFriendNote') ?? _base.betsFriendNote;
 
   @override
-  String betsFriendNoteSaid(String said) =>
-      _words.format('betsFriendNoteSaid', localeName, {'said': said}) ??
-      _base.betsFriendNoteSaid(said);
+  String betsFriendNoteSaid(String said) => elided(
+    _words.format('betsFriendNoteSaid', localeName, {'said': said}) ??
+        _base.betsFriendNoteSaid(said),
+  );
 
   @override
   String get betsFriendSend =>
@@ -4848,13 +5173,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get betsSpotOn => _words.text('betsSpotOn') ?? _base.betsSpotOn;
 
   @override
-  String betsCloseEnough(String by) =>
-      _words.format('betsCloseEnough', localeName, {'by': by}) ??
-      _base.betsCloseEnough(by);
+  String betsCloseEnough(String by) => elided(
+    _words.format('betsCloseEnough', localeName, {'by': by}) ??
+        _base.betsCloseEnough(by),
+  );
 
   @override
-  String betsOffBy(String by) =>
-      _words.format('betsOffBy', localeName, {'by': by}) ?? _base.betsOffBy(by);
+  String betsOffBy(String by) => elided(
+    _words.format('betsOffBy', localeName, {'by': by}) ?? _base.betsOffBy(by),
+  );
 
   @override
   String get betsYou => _words.text('betsYou') ?? _base.betsYou;
@@ -4892,33 +5219,38 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsBiggerFoot') ?? _base.betsBiggerFoot;
 
   @override
-  String betsBiggerScore(int right, int n) =>
-      _words.format('betsBiggerScore', localeName, {'right': right, 'n': n}) ??
-      _base.betsBiggerScore(right, n);
+  String betsBiggerScore(int right, int n) => elided(
+    _words.format('betsBiggerScore', localeName, {'right': right, 'n': n}) ??
+        _base.betsBiggerScore(right, n),
+  );
 
   @override
   String get betsCloserTitle =>
       _words.text('betsCloserTitle') ?? _base.betsCloserTitle;
 
   @override
-  String betsCloserLine(String steps) =>
-      _words.format('betsCloserLine', localeName, {'steps': steps}) ??
-      _base.betsCloserLine(steps);
+  String betsCloserLine(String steps) => elided(
+    _words.format('betsCloserLine', localeName, {'steps': steps}) ??
+        _base.betsCloserLine(steps),
+  );
 
   @override
-  String betsCloserStart(String steps) =>
-      _words.format('betsCloserStart', localeName, {'steps': steps}) ??
-      _base.betsCloserStart(steps);
+  String betsCloserStart(String steps) => elided(
+    _words.format('betsCloserStart', localeName, {'steps': steps}) ??
+        _base.betsCloserStart(steps),
+  );
 
   @override
-  String betsMoreOrLess(String v) =>
-      _words.format('betsMoreOrLess', localeName, {'v': v}) ??
-      _base.betsMoreOrLess(v);
+  String betsMoreOrLess(String v) => elided(
+    _words.format('betsMoreOrLess', localeName, {'v': v}) ??
+        _base.betsMoreOrLess(v),
+  );
 
   @override
-  String betsStepOf(int at, int of) =>
-      _words.format('betsStepOf', localeName, {'at': at, 'of': of}) ??
-      _base.betsStepOf(at, of);
+  String betsStepOf(int at, int of) => elided(
+    _words.format('betsStepOf', localeName, {'at': at, 'of': of}) ??
+        _base.betsStepOf(at, of),
+  );
 
   @override
   String get betsMore => _words.text('betsMore') ?? _base.betsMore;
@@ -4927,38 +5259,44 @@ class RemoteLocalizations extends AppLocalizations {
   String get betsLess => _words.text('betsLess') ?? _base.betsLess;
 
   @override
-  String betsCloserYesMore(String v) =>
-      _words.format('betsCloserYesMore', localeName, {'v': v}) ??
-      _base.betsCloserYesMore(v);
+  String betsCloserYesMore(String v) => elided(
+    _words.format('betsCloserYesMore', localeName, {'v': v}) ??
+        _base.betsCloserYesMore(v),
+  );
 
   @override
-  String betsCloserYesLess(String v) =>
-      _words.format('betsCloserYesLess', localeName, {'v': v}) ??
-      _base.betsCloserYesLess(v);
+  String betsCloserYesLess(String v) => elided(
+    _words.format('betsCloserYesLess', localeName, {'v': v}) ??
+        _base.betsCloserYesLess(v),
+  );
 
   @override
-  String betsCloserNoMore(String v) =>
-      _words.format('betsCloserNoMore', localeName, {'v': v}) ??
-      _base.betsCloserNoMore(v);
+  String betsCloserNoMore(String v) => elided(
+    _words.format('betsCloserNoMore', localeName, {'v': v}) ??
+        _base.betsCloserNoMore(v),
+  );
 
   @override
-  String betsCloserNoLess(String v) =>
-      _words.format('betsCloserNoLess', localeName, {'v': v}) ??
-      _base.betsCloserNoLess(v);
+  String betsCloserNoLess(String v) => elided(
+    _words.format('betsCloserNoLess', localeName, {'v': v}) ??
+        _base.betsCloserNoLess(v),
+  );
 
   @override
-  String betsCloserExact(String said) =>
-      _words.format('betsCloserExact', localeName, {'said': said}) ??
-      _base.betsCloserExact(said);
+  String betsCloserExact(String said) => elided(
+    _words.format('betsCloserExact', localeName, {'said': said}) ??
+        _base.betsCloserExact(said),
+  );
 
   @override
-  String betsCloserDone(String said, int right, int steps) =>
-      _words.format('betsCloserDone', localeName, {
-        'said': said,
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.betsCloserDone(said, right, steps);
+  String betsCloserDone(String said, int right, int steps) => elided(
+    _words.format('betsCloserDone', localeName, {
+          'said': said,
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.betsCloserDone(said, right, steps),
+  );
 
   @override
   String get betsMagnitudeTitle =>
@@ -4973,9 +5311,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('betsMagnitudeRight') ?? _base.betsMagnitudeRight;
 
   @override
-  String betsMagnitudeOff(int n) =>
-      _words.format('betsMagnitudeOff', localeName, {'n': n}) ??
-      _base.betsMagnitudeOff(n);
+  String betsMagnitudeOff(int n) => elided(
+    _words.format('betsMagnitudeOff', localeName, {'n': n}) ??
+        _base.betsMagnitudeOff(n),
+  );
 
   @override
   String get betsDayTitle => _words.text('betsDayTitle') ?? _base.betsDayTitle;
@@ -4994,19 +5333,22 @@ class RemoteLocalizations extends AppLocalizations {
   String get betsLockIn => _words.text('betsLockIn') ?? _base.betsLockIn;
 
   @override
-  String betsItIs(String said) =>
-      _words.format('betsItIs', localeName, {'said': said}) ??
-      _base.betsItIs(said);
+  String betsItIs(String said) => elided(
+    _words.format('betsItIs', localeName, {'said': said}) ??
+        _base.betsItIs(said),
+  );
 
   @override
-  String betsPointsOff(int n) =>
-      _words.format('betsPointsOff', localeName, {'n': n}) ??
-      _base.betsPointsOff(n);
+  String betsPointsOff(int n) => elided(
+    _words.format('betsPointsOff', localeName, {'n': n}) ??
+        _base.betsPointsOff(n),
+  );
 
   @override
-  String screensQuoted(String text) =>
-      _words.format('screensQuoted', localeName, {'text': text}) ??
-      _base.screensQuoted(text);
+  String screensQuoted(String text) => elided(
+    _words.format('screensQuoted', localeName, {'text': text}) ??
+        _base.screensQuoted(text),
+  );
 
   @override
   String get screensExpertTitle =>
@@ -5091,12 +5433,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensDotsLine') ?? _base.screensDotsLine;
 
   @override
-  String screensDotsMeets(int subjects, int cards) =>
-      _words.format('screensDotsMeets', localeName, {
-        'subjects': subjects,
-        'cards': cards,
-      }) ??
-      _base.screensDotsMeets(subjects, cards);
+  String screensDotsMeets(int subjects, int cards) => elided(
+    _words.format('screensDotsMeets', localeName, {
+          'subjects': subjects,
+          'cards': cards,
+        }) ??
+        _base.screensDotsMeets(subjects, cards),
+  );
 
   @override
   String get screensDotsWhere =>
@@ -5123,9 +5466,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensAskClear') ?? _base.screensAskClear;
 
   @override
-  String screensAskFound(int n) =>
-      _words.format('screensAskFound', localeName, {'n': n}) ??
-      _base.screensAskFound(n);
+  String screensAskFound(int n) => elided(
+    _words.format('screensAskFound', localeName, {'n': n}) ??
+        _base.screensAskFound(n),
+  );
 
   @override
   String get screensAskNone =>
@@ -5180,9 +5524,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensWhyAsk') ?? _base.screensWhyAsk;
 
   @override
-  String screensWhyBottom(int n) =>
-      _words.format('screensWhyBottom', localeName, {'n': n}) ??
-      _base.screensWhyBottom(n);
+  String screensWhyBottom(int n) => elided(
+    _words.format('screensWhyBottom', localeName, {'n': n}) ??
+        _base.screensWhyBottom(n),
+  );
 
   @override
   String get screensWhyAgain =>
@@ -5197,23 +5542,26 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensWhyHolesLine') ?? _base.screensWhyHolesLine;
 
   @override
-  String screensWhyCount(int n) =>
-      _words.format('screensWhyCount', localeName, {'n': n}) ??
-      _base.screensWhyCount(n);
+  String screensWhyCount(int n) => elided(
+    _words.format('screensWhyCount', localeName, {'n': n}) ??
+        _base.screensWhyCount(n),
+  );
 
   @override
   String get screensWhyDeeper =>
       _words.text('screensWhyDeeper') ?? _base.screensWhyDeeper;
 
   @override
-  String screensWhySource(String source) =>
-      _words.format('screensWhySource', localeName, {'source': source}) ??
-      _base.screensWhySource(source);
+  String screensWhySource(String source) => elided(
+    _words.format('screensWhySource', localeName, {'source': source}) ??
+        _base.screensWhySource(source),
+  );
 
   @override
-  String screensWhyDepth(int at, int of) =>
-      _words.format('screensWhyDepth', localeName, {'at': at, 'of': of}) ??
-      _base.screensWhyDepth(at, of);
+  String screensWhyDepth(int at, int of) => elided(
+    _words.format('screensWhyDepth', localeName, {'at': at, 'of': of}) ??
+        _base.screensWhyDepth(at, of),
+  );
 
   @override
   String get screensTimeTitle =>
@@ -5321,14 +5669,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensMindAgain') ?? _base.screensMindAgain;
 
   @override
-  String screensMindLevel(String level) =>
-      _words.format('screensMindLevel', localeName, {'level': level}) ??
-      _base.screensMindLevel(level);
+  String screensMindLevel(String level) => elided(
+    _words.format('screensMindLevel', localeName, {'level': level}) ??
+        _base.screensMindLevel(level),
+  );
 
   @override
-  String screensMindToward(int n) =>
-      _words.format('screensMindToward', localeName, {'n': n}) ??
-      _base.screensMindToward(n);
+  String screensMindToward(int n) => elided(
+    _words.format('screensMindToward', localeName, {'n': n}) ??
+        _base.screensMindToward(n),
+  );
 
   @override
   String get screensMindSame =>
@@ -5347,12 +5697,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensMindFirst') ?? _base.screensMindFirst;
 
   @override
-  String screensMindChanged(int changed, int total) =>
-      _words.format('screensMindChanged', localeName, {
-        'changed': changed,
-        'total': total,
-      }) ??
-      _base.screensMindChanged(changed, total);
+  String screensMindChanged(int changed, int total) => elided(
+    _words.format('screensMindChanged', localeName, {
+          'changed': changed,
+          'total': total,
+        }) ??
+        _base.screensMindChanged(changed, total),
+  );
 
   @override
   String get screensMindFoot =>
@@ -5379,9 +5730,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensSayDone') ?? _base.screensSayDone;
 
   @override
-  String screensSayWeek(int n) =>
-      _words.format('screensSayWeek', localeName, {'n': n}) ??
-      _base.screensSayWeek(n);
+  String screensSayWeek(int n) => elided(
+    _words.format('screensSayWeek', localeName, {'n': n}) ??
+        _base.screensSayWeek(n),
+  );
 
   @override
   String get screensSayCounts =>
@@ -5424,14 +5776,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('screensFrontTomorrow') ?? _base.screensFrontTomorrow;
 
   @override
-  String exploreDayRead(int read, int of) =>
-      _words.format('exploreDayRead', localeName, {'read': read, 'of': of}) ??
-      _base.exploreDayRead(read, of);
+  String exploreDayRead(int read, int of) => elided(
+    _words.format('exploreDayRead', localeName, {'read': read, 'of': of}) ??
+        _base.exploreDayRead(read, of),
+  );
 
   @override
-  String exploreDayLeft(int n) =>
-      _words.format('exploreDayLeft', localeName, {'n': n}) ??
-      _base.exploreDayLeft(n);
+  String exploreDayLeft(int n) => elided(
+    _words.format('exploreDayLeft', localeName, {'n': n}) ??
+        _base.exploreDayLeft(n),
+  );
 
   @override
   String get exploreDayDone =>
@@ -5454,9 +5808,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('challengesLine') ?? _base.challengesLine;
 
   @override
-  String challengesPage(int n, int of) =>
-      _words.format('challengesPage', localeName, {'n': n, 'of': of}) ??
-      _base.challengesPage(n, of);
+  String challengesPage(int n, int of) => elided(
+    _words.format('challengesPage', localeName, {'n': n, 'of': of}) ??
+        _base.challengesPage(n, of),
+  );
 
   @override
   String get gamePlay => _words.text('gamePlay') ?? _base.gamePlay;
@@ -5481,23 +5836,22 @@ class RemoteLocalizations extends AppLocalizations {
   String get gameNext => _words.text('gameNext') ?? _base.gameNext;
 
   @override
-  String sixtyShareHead(String date) =>
-      _words.format('sixtyShareHead', localeName, {'date': date}) ??
-      _base.sixtyShareHead(date);
+  String sixtyShareHead(String date) => elided(
+    _words.format('sixtyShareHead', localeName, {'date': date}) ??
+        _base.sixtyShareHead(date),
+  );
 
   @override
-  String sixtyShareScore(int n, int of, int s) =>
-      _words.format('sixtyShareScore', localeName, {
-        'n': n,
-        'of': of,
-        's': s,
-      }) ??
-      _base.sixtyShareScore(n, of, s);
+  String sixtyShareScore(int n, int of, int s) => elided(
+    _words.format('sixtyShareScore', localeName, {'n': n, 'of': of, 's': s}) ??
+        _base.sixtyShareScore(n, of, s),
+  );
 
   @override
-  String sixtySecondsLeftLabel(int s) =>
-      _words.format('sixtySecondsLeftLabel', localeName, {'s': s}) ??
-      _base.sixtySecondsLeftLabel(s);
+  String sixtySecondsLeftLabel(int s) => elided(
+    _words.format('sixtySecondsLeftLabel', localeName, {'s': s}) ??
+        _base.sixtySecondsLeftLabel(s),
+  );
 
   @override
   String get gameReview => _words.text('gameReview') ?? _base.gameReview;
@@ -5509,29 +5863,30 @@ class RemoteLocalizations extends AppLocalizations {
   String get gameContinue => _words.text('gameContinue') ?? _base.gameContinue;
 
   @override
-  String gameShareHead(String game, String date) =>
-      _words.format('gameShareHead', localeName, {
-        'game': game,
-        'date': date,
-      }) ??
-      _base.gameShareHead(game, date);
+  String gameShareHead(String game, String date) => elided(
+    _words.format('gameShareHead', localeName, {'game': game, 'date': date}) ??
+        _base.gameShareHead(game, date),
+  );
 
   @override
-  String gameShareScore(int n, int of) =>
-      _words.format('gameShareScore', localeName, {'n': n, 'of': of}) ??
-      _base.gameShareScore(n, of);
+  String gameShareScore(int n, int of) => elided(
+    _words.format('gameShareScore', localeName, {'n': n, 'of': of}) ??
+        _base.gameShareScore(n, of),
+  );
 
   @override
-  String gameCardsToday(int n) =>
-      _words.format('gameCardsToday', localeName, {'n': n}) ??
-      _base.gameCardsToday(n);
+  String gameCardsToday(int n) => elided(
+    _words.format('gameCardsToday', localeName, {'n': n}) ??
+        _base.gameCardsToday(n),
+  );
 
   @override
   String get gameAllRight => _words.text('gameAllRight') ?? _base.gameAllRight;
 
   @override
-  String gamePoints(int n) =>
-      _words.format('gamePoints', localeName, {'n': n}) ?? _base.gamePoints(n);
+  String gamePoints(int n) => elided(
+    _words.format('gamePoints', localeName, {'n': n}) ?? _base.gamePoints(n),
+  );
 
   @override
   String get gameSeeResult =>
@@ -5571,14 +5926,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get inOrderCheck => _words.text('inOrderCheck') ?? _base.inOrderCheck;
 
   @override
-  String inOrderPlaced(int n) =>
-      _words.format('inOrderPlaced', localeName, {'n': n}) ??
-      _base.inOrderPlaced(n);
+  String inOrderPlaced(int n) => elided(
+    _words.format('inOrderPlaced', localeName, {'n': n}) ??
+        _base.inOrderPlaced(n),
+  );
 
   @override
-  String inOrderYours(int n) =>
-      _words.format('inOrderYours', localeName, {'n': n}) ??
-      _base.inOrderYours(n);
+  String inOrderYours(int n) => elided(
+    _words.format('inOrderYours', localeName, {'n': n}) ??
+        _base.inOrderYours(n),
+  );
 
   @override
   String get inOrderPerfect =>
@@ -5596,41 +5953,46 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('whatYearRules') ?? _base.whatYearRules;
 
   @override
-  String whatYearPoints(int n, int of) =>
-      _words.format('whatYearPoints', localeName, {'n': n, 'of': of}) ??
-      _base.whatYearPoints(n, of);
+  String whatYearPoints(int n, int of) => elided(
+    _words.format('whatYearPoints', localeName, {'n': n, 'of': of}) ??
+        _base.whatYearPoints(n, of),
+  );
 
   @override
   String get whatYearPerfect =>
       _words.text('whatYearPerfect') ?? _base.whatYearPerfect;
 
   @override
-  String whatYearOffInAll(int n) =>
-      _words.format('whatYearOffInAll', localeName, {'n': n}) ??
-      _base.whatYearOffInAll(n);
+  String whatYearOffInAll(int n) => elided(
+    _words.format('whatYearOffInAll', localeName, {'n': n}) ??
+        _base.whatYearOffInAll(n),
+  );
 
   @override
-  String whatYearSaid(String guess, int points) =>
-      _words.format('whatYearSaid', localeName, {
-        'guess': guess,
-        'points': points,
-      }) ??
-      _base.whatYearSaid(guess, points);
+  String whatYearSaid(String guess, int points) => elided(
+    _words.format('whatYearSaid', localeName, {
+          'guess': guess,
+          'points': points,
+        }) ??
+        _base.whatYearSaid(guess, points),
+  );
 
   @override
-  String whatYearOff(int n) =>
-      _words.format('whatYearOff', localeName, {'n': n}) ??
-      _base.whatYearOff(n);
+  String whatYearOff(int n) => elided(
+    _words.format('whatYearOff', localeName, {'n': n}) ?? _base.whatYearOff(n),
+  );
 
   @override
-  String whatYearEarlier(int n) =>
-      _words.format('whatYearEarlier', localeName, {'n': n}) ??
-      _base.whatYearEarlier(n);
+  String whatYearEarlier(int n) => elided(
+    _words.format('whatYearEarlier', localeName, {'n': n}) ??
+        _base.whatYearEarlier(n),
+  );
 
   @override
-  String whatYearLater(int n) =>
-      _words.format('whatYearLater', localeName, {'n': n}) ??
-      _base.whatYearLater(n);
+  String whatYearLater(int n) => elided(
+    _words.format('whatYearLater', localeName, {'n': n}) ??
+        _base.whatYearLater(n),
+  );
 
   @override
   String get whatYearDial => _words.text('whatYearDial') ?? _base.whatYearDial;
@@ -5652,19 +6014,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('beforeAfterAfter') ?? _base.beforeAfterAfter;
 
   @override
-  String beforeAfterAsk(String year) =>
-      _words.format('beforeAfterAsk', localeName, {'year': year}) ??
-      _base.beforeAfterAsk(year);
+  String beforeAfterAsk(String year) => elided(
+    _words.format('beforeAfterAsk', localeName, {'year': year}) ??
+        _base.beforeAfterAsk(year),
+  );
 
   @override
-  String beforeAfterSaidBefore(String year) =>
-      _words.format('beforeAfterSaidBefore', localeName, {'year': year}) ??
-      _base.beforeAfterSaidBefore(year);
+  String beforeAfterSaidBefore(String year) => elided(
+    _words.format('beforeAfterSaidBefore', localeName, {'year': year}) ??
+        _base.beforeAfterSaidBefore(year),
+  );
 
   @override
-  String beforeAfterSaidAfter(String year) =>
-      _words.format('beforeAfterSaidAfter', localeName, {'year': year}) ??
-      _base.beforeAfterSaidAfter(year);
+  String beforeAfterSaidAfter(String year) => elided(
+    _words.format('beforeAfterSaidAfter', localeName, {'year': year}) ??
+        _base.beforeAfterSaidAfter(year),
+  );
 
   @override
   String get beforeAfterStart =>
@@ -5675,9 +6040,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('beforeAfterPerfect') ?? _base.beforeAfterPerfect;
 
   @override
-  String biggerPairsToday(int n) =>
-      _words.format('biggerPairsToday', localeName, {'n': n}) ??
-      _base.biggerPairsToday(n);
+  String biggerPairsToday(int n) => elided(
+    _words.format('biggerPairsToday', localeName, {'n': n}) ??
+        _base.biggerPairsToday(n),
+  );
 
   @override
   String get sixtySkill => _words.text('sixtySkill') ?? _base.sixtySkill;
@@ -5773,33 +6139,38 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('challengeTime') ?? _base.challengeTime;
 
   @override
-  String challengeSeconds(int s) =>
-      _words.format('challengeSeconds', localeName, {'s': s}) ??
-      _base.challengeSeconds(s);
+  String challengeSeconds(int s) => elided(
+    _words.format('challengeSeconds', localeName, {'s': s}) ??
+        _base.challengeSeconds(s),
+  );
 
   @override
   String get challengePersonalBest =>
       _words.text('challengePersonalBest') ?? _base.challengePersonalBest;
 
   @override
-  String challengeAboveChance(int n, int of) =>
-      _words.format('challengeAboveChance', localeName, {'n': n, 'of': of}) ??
-      _base.challengeAboveChance(n, of);
+  String challengeAboveChance(int n, int of) => elided(
+    _words.format('challengeAboveChance', localeName, {'n': n, 'of': of}) ??
+        _base.challengeAboveChance(n, of),
+  );
 
   @override
-  String challengeAtChance(int n, int of) =>
-      _words.format('challengeAtChance', localeName, {'n': n, 'of': of}) ??
-      _base.challengeAtChance(n, of);
+  String challengeAtChance(int n, int of) => elided(
+    _words.format('challengeAtChance', localeName, {'n': n, 'of': of}) ??
+        _base.challengeAtChance(n, of),
+  );
 
   @override
-  String challengeBelowChance(int n, int of) =>
-      _words.format('challengeBelowChance', localeName, {'n': n, 'of': of}) ??
-      _base.challengeBelowChance(n, of);
+  String challengeBelowChance(int n, int of) => elided(
+    _words.format('challengeBelowChance', localeName, {'n': n, 'of': of}) ??
+        _base.challengeBelowChance(n, of),
+  );
 
   @override
-  String sixtyUnanswered(int n) =>
-      _words.format('sixtyUnanswered', localeName, {'n': n}) ??
-      _base.sixtyUnanswered(n);
+  String sixtyUnanswered(int n) => elided(
+    _words.format('sixtyUnanswered', localeName, {'n': n}) ??
+        _base.sixtyUnanswered(n),
+  );
 
   @override
   String get challengeAgain =>
@@ -5818,43 +6189,48 @@ class RemoteLocalizations extends AppLocalizations {
   String get biggerAsk => _words.text('biggerAsk') ?? _base.biggerAsk;
 
   @override
-  String biggerRight(String big, String small) =>
-      _words.format('biggerRight', localeName, {'big': big, 'small': small}) ??
-      _base.biggerRight(big, small);
+  String biggerRight(String big, String small) => elided(
+    _words.format('biggerRight', localeName, {'big': big, 'small': small}) ??
+        _base.biggerRight(big, small),
+  );
 
   @override
-  String biggerWrong(String big, String small) =>
-      _words.format('biggerWrong', localeName, {'big': big, 'small': small}) ??
-      _base.biggerWrong(big, small);
+  String biggerWrong(String big, String small) => elided(
+    _words.format('biggerWrong', localeName, {'big': big, 'small': small}) ??
+        _base.biggerWrong(big, small),
+  );
 
   @override
   String get closerRules => _words.text('closerRules') ?? _base.closerRules;
 
   @override
-  String closerDoneSteps(String said, int right, int steps) =>
-      _words.format('closerDoneSteps', localeName, {
-        'said': said,
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.closerDoneSteps(said, right, steps);
+  String closerDoneSteps(String said, int right, int steps) => elided(
+    _words.format('closerDoneSteps', localeName, {
+          'said': said,
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.closerDoneSteps(said, right, steps),
+  );
 
   @override
-  String closerExactSteps(String said, int right, int steps) =>
-      _words.format('closerExactSteps', localeName, {
-        'said': said,
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.closerExactSteps(said, right, steps);
+  String closerExactSteps(String said, int right, int steps) => elided(
+    _words.format('closerExactSteps', localeName, {
+          'said': said,
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.closerExactSteps(said, right, steps),
+  );
 
   @override
-  String closerStepsRight(int right, int steps) =>
-      _words.format('closerStepsRight', localeName, {
-        'right': right,
-        'steps': steps,
-      }) ??
-      _base.closerStepsRight(right, steps);
+  String closerStepsRight(int right, int steps) => elided(
+    _words.format('closerStepsRight', localeName, {
+          'right': right,
+          'steps': steps,
+        }) ??
+        _base.closerStepsRight(right, steps),
+  );
 
   @override
   String get magnitudeRules =>
@@ -5864,50 +6240,59 @@ class RemoteLocalizations extends AppLocalizations {
   String get rangeRules => _words.text('rangeRules') ?? _base.rangeRules;
 
   @override
-  String rangeOption(int w, int pts) =>
-      _words.format('rangeOption', localeName, {'w': w, 'pts': pts}) ??
-      _base.rangeOption(w, pts);
+  String rangeOption(int w, int pts) => elided(
+    _words.format('rangeOption', localeName, {'w': w, 'pts': pts}) ??
+        _base.rangeOption(w, pts),
+  );
 
   @override
-  String rangeIn(String said, int pts) =>
-      _words.format('rangeIn', localeName, {'said': said, 'pts': pts}) ??
-      _base.rangeIn(said, pts);
+  String rangeIn(String said, int pts) => elided(
+    _words.format('rangeIn', localeName, {'said': said, 'pts': pts}) ??
+        _base.rangeIn(said, pts),
+  );
 
   @override
-  String rangeOut(String said) =>
-      _words.format('rangeOut', localeName, {'said': said}) ??
-      _base.rangeOut(said);
+  String rangeOut(String said) => elided(
+    _words.format('rangeOut', localeName, {'said': said}) ??
+        _base.rangeOut(said),
+  );
 
   @override
-  String stakeRules(int points) =>
-      _words.format('stakeRules', localeName, {'points': points}) ??
-      _base.stakeRules(points);
+  String stakeRules(int points) => elided(
+    _words.format('stakeRules', localeName, {'points': points}) ??
+        _base.stakeRules(points),
+  );
 
   @override
-  String stakeWon(int n) =>
-      _words.format('stakeWon', localeName, {'n': n}) ?? _base.stakeWon(n);
+  String stakeWon(int n) => elided(
+    _words.format('stakeWon', localeName, {'n': n}) ?? _base.stakeWon(n),
+  );
 
   @override
-  String stakeLost(int n) =>
-      _words.format('stakeLost', localeName, {'n': n}) ?? _base.stakeLost(n);
+  String stakeLost(int n) => elided(
+    _words.format('stakeLost', localeName, {'n': n}) ?? _base.stakeLost(n),
+  );
 
   @override
   String get numberRules => _words.text('numberRules') ?? _base.numberRules;
 
   @override
-  String tfRightIs(String side) =>
-      _words.format('tfRightIs', localeName, {'side': side}) ??
-      _base.tfRightIs(side);
+  String tfRightIs(String side) => elided(
+    _words.format('tfRightIs', localeName, {'side': side}) ??
+        _base.tfRightIs(side),
+  );
 
   @override
-  String tfWrongIs(String side) =>
-      _words.format('tfWrongIs', localeName, {'side': side}) ??
-      _base.tfWrongIs(side);
+  String tfWrongIs(String side) => elided(
+    _words.format('tfWrongIs', localeName, {'side': side}) ??
+        _base.tfWrongIs(side),
+  );
 
   @override
-  String inOrderTold(int n, int of) =>
-      _words.format('inOrderTold', localeName, {'n': n, 'of': of}) ??
-      _base.inOrderTold(n, of);
+  String inOrderTold(int n, int of) => elided(
+    _words.format('inOrderTold', localeName, {'n': n, 'of': of}) ??
+        _base.inOrderTold(n, of),
+  );
 
   @override
   String get whatYearYours =>
@@ -5918,22 +6303,24 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('whatYearExactly') ?? _base.whatYearExactly;
 
   @override
-  String beforeAfterRight(String side, String year, String above) =>
-      _words.format('beforeAfterRight', localeName, {
-        'side': side,
-        'year': year,
-        'above': above,
-      }) ??
-      _base.beforeAfterRight(side, year, above);
+  String beforeAfterRight(String side, String year, String above) => elided(
+    _words.format('beforeAfterRight', localeName, {
+          'side': side,
+          'year': year,
+          'above': above,
+        }) ??
+        _base.beforeAfterRight(side, year, above),
+  );
 
   @override
-  String beforeAfterWrong(String side, String year, String above) =>
-      _words.format('beforeAfterWrong', localeName, {
-        'side': side,
-        'year': year,
-        'above': above,
-      }) ??
-      _base.beforeAfterWrong(side, year, above);
+  String beforeAfterWrong(String side, String year, String above) => elided(
+    _words.format('beforeAfterWrong', localeName, {
+          'side': side,
+          'year': year,
+          'above': above,
+        }) ??
+        _base.beforeAfterWrong(side, year, above),
+  );
 
   @override
   String get challengeAnswer =>
@@ -5956,19 +6343,19 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('challengeLeftToday') ?? _base.challengeLeftToday;
 
   @override
-  String exploreSubjectLevel(String subject, int n) =>
-      _words.format('exploreSubjectLevel', localeName, {
-        'subject': subject,
-        'n': n,
-      }) ??
-      _base.exploreSubjectLevel(subject, n);
+  String exploreSubjectLevel(String subject, int n) => elided(
+    _words.format('exploreSubjectLevel', localeName, {
+          'subject': subject,
+          'n': n,
+        }) ??
+        _base.exploreSubjectLevel(subject, n),
+  );
 
   @override
-  String exploreBecauseSaved(String question) =>
-      _words.format('exploreBecauseSaved', localeName, {
-        'question': question,
-      }) ??
-      _base.exploreBecauseSaved(question);
+  String exploreBecauseSaved(String question) => elided(
+    _words.format('exploreBecauseSaved', localeName, {'question': question}) ??
+        _base.exploreBecauseSaved(question),
+  );
 
   @override
   String get todaySeeAgain =>
@@ -6030,9 +6417,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get shareDayTurn => _words.text('shareDayTurn') ?? _base.shareDayTurn;
 
   @override
-  String shareDaySure(int n) =>
-      _words.format('shareDaySure', localeName, {'n': n}) ??
-      _base.shareDaySure(n);
+  String shareDaySure(int n) => elided(
+    _words.format('shareDaySure', localeName, {'n': n}) ??
+        _base.shareDaySure(n),
+  );
 
   @override
   String get shareDayHeadline =>
@@ -6051,14 +6439,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('shareFormatStory') ?? _base.shareFormatStory;
 
   @override
-  String crowdGotRight(int n) =>
-      _words.format('crowdGotRight', localeName, {'n': n}) ??
-      _base.crowdGotRight(n);
+  String crowdGotRight(int n) => elided(
+    _words.format('crowdGotRight', localeName, {'n': n}) ??
+        _base.crowdGotRight(n),
+  );
 
   @override
-  String crowdGotWrong(int n) =>
-      _words.format('crowdGotWrong', localeName, {'n': n}) ??
-      _base.crowdGotWrong(n);
+  String crowdGotWrong(int n) => elided(
+    _words.format('crowdGotWrong', localeName, {'n': n}) ??
+        _base.crowdGotWrong(n),
+  );
 
   @override
   String get challengeFriend =>
@@ -6069,13 +6459,15 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('challengeLine') ?? _base.challengeLine;
 
   @override
-  String pathFree(int n) =>
-      _words.format('pathFree', localeName, {'n': n}) ?? _base.pathFree(n);
+  String pathFree(int n) => elided(
+    _words.format('pathFree', localeName, {'n': n}) ?? _base.pathFree(n),
+  );
 
   @override
-  String pathMoreTitle(int n) =>
-      _words.format('pathMoreTitle', localeName, {'n': n}) ??
-      _base.pathMoreTitle(n);
+  String pathMoreTitle(int n) => elided(
+    _words.format('pathMoreTitle', localeName, {'n': n}) ??
+        _base.pathMoreTitle(n),
+  );
 
   @override
   String get pathMoreLine => _words.text('pathMoreLine') ?? _base.pathMoreLine;
@@ -6139,9 +6531,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('widgetAskNotNow') ?? _base.widgetAskNotNow;
 
   @override
-  String pathCardOf(int n, int total) =>
-      _words.format('pathCardOf', localeName, {'n': n, 'total': total}) ??
-      _base.pathCardOf(n, total);
+  String pathCardOf(int n, int total) => elided(
+    _words.format('pathCardOf', localeName, {'n': n, 'total': total}) ??
+        _base.pathCardOf(n, total),
+  );
 
   @override
   String get pathDoorNext => _words.text('pathDoorNext') ?? _base.pathDoorNext;
@@ -6179,9 +6572,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get rereadWrong => _words.text('rereadWrong') ?? _base.rereadWrong;
 
   @override
-  String betsDayShareLine(int off) =>
-      _words.format('betsDayShareLine', localeName, {'off': off}) ??
-      _base.betsDayShareLine(off);
+  String betsDayShareLine(int off) => elided(
+    _words.format('betsDayShareLine', localeName, {'off': off}) ??
+        _base.betsDayShareLine(off),
+  );
 
   @override
   String get playTheCard => _words.text('playTheCard') ?? _base.playTheCard;
@@ -6206,9 +6600,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyMostMissed') ?? _base.journeyMostMissed;
 
   @override
-  String journeyRightShare(String pct) =>
-      _words.format('journeyRightShare', localeName, {'pct': pct}) ??
-      _base.journeyRightShare(pct);
+  String journeyRightShare(String pct) => elided(
+    _words.format('journeyRightShare', localeName, {'pct': pct}) ??
+        _base.journeyRightShare(pct),
+  );
 
   @override
   String get journeyChangedMind =>
@@ -6219,14 +6614,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyNewToYou') ?? _base.journeyNewToYou;
 
   @override
-  String journeyReactedOf(int n) =>
-      _words.format('journeyReactedOf', localeName, {'n': n}) ??
-      _base.journeyReactedOf(n);
+  String journeyReactedOf(int n) => elided(
+    _words.format('journeyReactedOf', localeName, {'n': n}) ??
+        _base.journeyReactedOf(n),
+  );
 
   @override
-  String journeyKnewAlready(int n) =>
-      _words.format('journeyKnewAlready', localeName, {'n': n}) ??
-      _base.journeyKnewAlready(n);
+  String journeyKnewAlready(int n) => elided(
+    _words.format('journeyKnewAlready', localeName, {'n': n}) ??
+        _base.journeyKnewAlready(n),
+  );
 
   @override
   String get storyLabTitle =>
@@ -6274,9 +6671,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get coachRead => _words.text('coachRead') ?? _base.coachRead;
 
   @override
-  String storyHeadlineSure(int n) =>
-      _words.format('storyHeadlineSure', localeName, {'n': n}) ??
-      _base.storyHeadlineSure(n);
+  String storyHeadlineSure(int n) => elided(
+    _words.format('storyHeadlineSure', localeName, {'n': n}) ??
+        _base.storyHeadlineSure(n),
+  );
 
   @override
   String get storyBetter => _words.text('storyBetter') ?? _base.storyBetter;
@@ -6285,74 +6683,85 @@ class RemoteLocalizations extends AppLocalizations {
   String get storyWorse => _words.text('storyWorse') ?? _base.storyWorse;
 
   @override
-  String storyHeadlineStreak(int n) =>
-      _words.format('storyHeadlineStreak', localeName, {'n': n}) ??
-      _base.storyHeadlineStreak(n);
+  String storyHeadlineStreak(int n) => elided(
+    _words.format('storyHeadlineStreak', localeName, {'n': n}) ??
+        _base.storyHeadlineStreak(n),
+  );
 
   @override
-  String storyHeadlineStrong(String subject, String pct) =>
-      _words.format('storyHeadlineStrong', localeName, {
-        'subject': subject,
-        'pct': pct,
-      }) ??
-      _base.storyHeadlineStrong(subject, pct);
+  String storyHeadlineStrong(String subject, String pct) => elided(
+    _words.format('storyHeadlineStrong', localeName, {
+          'subject': subject,
+          'pct': pct,
+        }) ??
+        _base.storyHeadlineStrong(subject, pct),
+  );
 
   @override
-  String storyHeadlineRead(int n) =>
-      _words.format('storyHeadlineRead', localeName, {'n': n}) ??
-      _base.storyHeadlineRead(n);
+  String storyHeadlineRead(int n) => elided(
+    _words.format('storyHeadlineRead', localeName, {'n': n}) ??
+        _base.storyHeadlineRead(n),
+  );
 
   @override
-  String storyHeadlineReadWeek(int n, int week) =>
-      _words.format('storyHeadlineReadWeek', localeName, {
-        'n': n,
-        'week': week,
-      }) ??
-      _base.storyHeadlineReadWeek(n, week);
+  String storyHeadlineReadWeek(int n, int week) => elided(
+    _words.format('storyHeadlineReadWeek', localeName, {
+          'n': n,
+          'week': week,
+        }) ??
+        _base.storyHeadlineReadWeek(n, week),
+  );
 
   @override
-  String storyHeadlineReadAllWeek(int n) =>
-      _words.format('storyHeadlineReadAllWeek', localeName, {'n': n}) ??
-      _base.storyHeadlineReadAllWeek(n);
+  String storyHeadlineReadAllWeek(int n) => elided(
+    _words.format('storyHeadlineReadAllWeek', localeName, {'n': n}) ??
+        _base.storyHeadlineReadAllWeek(n),
+  );
 
   @override
-  String storySaidRight(String sure, String right) =>
-      _words.format('storySaidRight', localeName, {
-        'sure': sure,
-        'right': right,
-      }) ??
-      _base.storySaidRight(sure, right);
+  String storySaidRight(String sure, String right) => elided(
+    _words.format('storySaidRight', localeName, {
+          'sure': sure,
+          'right': right,
+        }) ??
+        _base.storySaidRight(sure, right),
+  );
 
   @override
-  String storySaidRightToGo(int n) =>
-      _words.format('storySaidRightToGo', localeName, {'n': n}) ??
-      _base.storySaidRightToGo(n);
+  String storySaidRightToGo(int n) => elided(
+    _words.format('storySaidRightToGo', localeName, {'n': n}) ??
+        _base.storySaidRightToGo(n),
+  );
 
   @override
-  String storyOverconfident(String subject, int points) =>
-      _words.format('storyOverconfident', localeName, {
-        'subject': subject,
-        'points': points,
-      }) ??
-      _base.storyOverconfident(subject, points);
+  String storyOverconfident(String subject, int points) => elided(
+    _words.format('storyOverconfident', localeName, {
+          'subject': subject,
+          'points': points,
+        }) ??
+        _base.storyOverconfident(subject, points),
+  );
 
   @override
   String get storyUnlock => _words.text('storyUnlock') ?? _base.storyUnlock;
 
   @override
-  String storyPracticeMisses(int n) =>
-      _words.format('storyPracticeMisses', localeName, {'n': n}) ??
-      _base.storyPracticeMisses(n);
+  String storyPracticeMisses(int n) => elided(
+    _words.format('storyPracticeMisses', localeName, {'n': n}) ??
+        _base.storyPracticeMisses(n),
+  );
 
   @override
-  String storyPracticeChanged(int n) =>
-      _words.format('storyPracticeChanged', localeName, {'n': n}) ??
-      _base.storyPracticeChanged(n);
+  String storyPracticeChanged(int n) => elided(
+    _words.format('storyPracticeChanged', localeName, {'n': n}) ??
+        _base.storyPracticeChanged(n),
+  );
 
   @override
-  String storyPracticeBlind(String subject) =>
-      _words.format('storyPracticeBlind', localeName, {'subject': subject}) ??
-      _base.storyPracticeBlind(subject);
+  String storyPracticeBlind(String subject) => elided(
+    _words.format('storyPracticeBlind', localeName, {'subject': subject}) ??
+        _base.storyPracticeBlind(subject),
+  );
 
   @override
   String get storyPracticeNone =>
@@ -6363,19 +6772,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('storyFirstCard') ?? _base.storyFirstCard;
 
   @override
-  String storyReached(String level) =>
-      _words.format('storyReached', localeName, {'level': level}) ??
-      _base.storyReached(level);
+  String storyReached(String level) => elided(
+    _words.format('storyReached', localeName, {'level': level}) ??
+        _base.storyReached(level),
+  );
 
   @override
-  String storyBestStreak(int n) =>
-      _words.format('storyBestStreak', localeName, {'n': n}) ??
-      _base.storyBestStreak(n);
+  String storyBestStreak(int n) => elided(
+    _words.format('storyBestStreak', localeName, {'n': n}) ??
+        _base.storyBestStreak(n),
+  );
 
   @override
-  String storyCardsRead(int n) =>
-      _words.format('storyCardsRead', localeName, {'n': n}) ??
-      _base.storyCardsRead(n);
+  String storyCardsRead(int n) => elided(
+    _words.format('storyCardsRead', localeName, {'n': n}) ??
+        _base.storyCardsRead(n),
+  );
 
   @override
   String get storyToday => _words.text('storyToday') ?? _base.storyToday;
@@ -6384,9 +6796,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get storySeePath => _words.text('storySeePath') ?? _base.storySeePath;
 
   @override
-  String exploreFreshCards(int n) =>
-      _words.format('exploreFreshCards', localeName, {'n': n}) ??
-      _base.exploreFreshCards(n);
+  String exploreFreshCards(int n) => elided(
+    _words.format('exploreFreshCards', localeName, {'n': n}) ??
+        _base.exploreFreshCards(n),
+  );
 
   @override
   String get exploreUpToDate =>
@@ -6440,9 +6853,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('mathsDailyAnother') ?? _base.mathsDailyAnother;
 
   @override
-  String goalShelf(String goal) =>
-      _words.format('goalShelf', localeName, {'goal': goal}) ??
-      _base.goalShelf(goal);
+  String goalShelf(String goal) => elided(
+    _words.format('goalShelf', localeName, {'goal': goal}) ??
+        _base.goalShelf(goal),
+  );
 
   @override
   String get goalDecide => _words.text('goalDecide') ?? _base.goalDecide;
@@ -6486,9 +6900,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('goalHealthLine') ?? _base.goalHealthLine;
 
   @override
-  String mathsDailyStreak(int n) =>
-      _words.format('mathsDailyStreak', localeName, {'n': n}) ??
-      _base.mathsDailyStreak(n);
+  String mathsDailyStreak(int n) => elided(
+    _words.format('mathsDailyStreak', localeName, {'n': n}) ??
+        _base.mathsDailyStreak(n),
+  );
 
   @override
   String get deeperYourTake =>
@@ -6541,19 +6956,20 @@ class RemoteLocalizations extends AppLocalizations {
   String get deeperPaused => _words.text('deeperPaused') ?? _base.deeperPaused;
 
   @override
-  String newsOutlets(int n) =>
-      _words.format('newsOutlets', localeName, {'n': n}) ??
-      _base.newsOutlets(n);
+  String newsOutlets(int n) => elided(
+    _words.format('newsOutlets', localeName, {'n': n}) ?? _base.newsOutlets(n),
+  );
 
   @override
-  String newsHoursAgo(int n) =>
-      _words.format('newsHoursAgo', localeName, {'n': n}) ??
-      _base.newsHoursAgo(n);
+  String newsHoursAgo(int n) => elided(
+    _words.format('newsHoursAgo', localeName, {'n': n}) ??
+        _base.newsHoursAgo(n),
+  );
 
   @override
-  String newsDaysAgo(int n) =>
-      _words.format('newsDaysAgo', localeName, {'n': n}) ??
-      _base.newsDaysAgo(n);
+  String newsDaysAgo(int n) => elided(
+    _words.format('newsDaysAgo', localeName, {'n': n}) ?? _base.newsDaysAgo(n),
+  );
 
   @override
   String get newsWorld => _words.text('newsWorld') ?? _base.newsWorld;
@@ -6650,13 +7066,15 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('bookOfTheWeek') ?? _base.bookOfTheWeek;
 
   @override
-  String bookIdeas(int n) =>
-      _words.format('bookIdeas', localeName, {'n': n}) ?? _base.bookIdeas(n);
+  String bookIdeas(int n) => elided(
+    _words.format('bookIdeas', localeName, {'n': n}) ?? _base.bookIdeas(n),
+  );
 
   @override
-  String bookMoreTitle(int n) =>
-      _words.format('bookMoreTitle', localeName, {'n': n}) ??
-      _base.bookMoreTitle(n);
+  String bookMoreTitle(int n) => elided(
+    _words.format('bookMoreTitle', localeName, {'n': n}) ??
+        _base.bookMoreTitle(n),
+  );
 
   @override
   String get bookMoreLine => _words.text('bookMoreLine') ?? _base.bookMoreLine;
@@ -6665,9 +7083,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get bookMoreGo => _words.text('bookMoreGo') ?? _base.bookMoreGo;
 
   @override
-  String bookMinutes(int n) =>
-      _words.format('bookMinutes', localeName, {'n': n}) ??
-      _base.bookMinutes(n);
+  String bookMinutes(int n) => elided(
+    _words.format('bookMinutes', localeName, {'n': n}) ?? _base.bookMinutes(n),
+  );
 
   @override
   String get bookStart => _words.text('bookStart') ?? _base.bookStart;
@@ -6701,17 +7119,19 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('bookDoneTitle') ?? _base.bookDoneTitle;
 
   @override
-  String bookDoneLine(int ideas, int minutes) =>
-      _words.format('bookDoneLine', localeName, {
-        'ideas': ideas,
-        'minutes': minutes,
-      }) ??
-      _base.bookDoneLine(ideas, minutes);
+  String bookDoneLine(int ideas, int minutes) => elided(
+    _words.format('bookDoneLine', localeName, {
+          'ideas': ideas,
+          'minutes': minutes,
+        }) ??
+        _base.bookDoneLine(ideas, minutes),
+  );
 
   @override
-  String bookDoneCount(int count) =>
-      _words.format('bookDoneCount', localeName, {'count': count}) ??
-      _base.bookDoneCount(count);
+  String bookDoneCount(int count) => elided(
+    _words.format('bookDoneCount', localeName, {'count': count}) ??
+        _base.bookDoneCount(count),
+  );
 
   @override
   String get bookDoneNext => _words.text('bookDoneNext') ?? _base.bookDoneNext;
@@ -6720,53 +7140,60 @@ class RemoteLocalizations extends AppLocalizations {
   String get bookDoneGo => _words.text('bookDoneGo') ?? _base.bookDoneGo;
 
   @override
-  String bookRetold(String title, String author) =>
-      _words.format('bookRetold', localeName, {
-        'title': title,
-        'author': author,
-      }) ??
-      _base.bookRetold(title, author);
+  String bookRetold(String title, String author) => elided(
+    _words.format('bookRetold', localeName, {
+          'title': title,
+          'author': author,
+        }) ??
+        _base.bookRetold(title, author),
+  );
 
   @override
   String get foundersTitle =>
       _words.text('foundersTitle') ?? _base.foundersTitle;
 
   @override
-  String founderBookCount(int n) =>
-      _words.format('founderBookCount', localeName, {'n': n}) ??
-      _base.founderBookCount(n);
+  String founderBookCount(int n) => elided(
+    _words.format('founderBookCount', localeName, {'n': n}) ??
+        _base.founderBookCount(n),
+  );
 
   @override
   String get founderTheirBooks =>
       _words.text('founderTheirBooks') ?? _base.founderTheirBooks;
 
   @override
-  String founderRole(String id, String role) =>
-      _words.format('founderRole', localeName, {'id': id, 'role': role}) ??
-      _base.founderRole(id, role);
+  String founderRole(String id, String role) => elided(
+    _words.format('founderRole', localeName, {'id': id, 'role': role}) ??
+        _base.founderRole(id, role),
+  );
 
   @override
-  String founderWhere(String id, String where) =>
-      _words.format('founderWhere', localeName, {'id': id, 'where': where}) ??
-      _base.founderWhere(id, where);
+  String founderWhere(String id, String where) => elided(
+    _words.format('founderWhere', localeName, {'id': id, 'where': where}) ??
+        _base.founderWhere(id, where),
+  );
 
   @override
-  String founderAbout(String name) =>
-      _words.format('founderAbout', localeName, {'name': name}) ??
-      _base.founderAbout(name);
+  String founderAbout(String name) => elided(
+    _words.format('founderAbout', localeName, {'name': name}) ??
+        _base.founderAbout(name),
+  );
 
   @override
-  String founderPhoto(String author, String licence) =>
-      _words.format('founderPhoto', localeName, {
-        'author': author,
-        'licence': licence,
-      }) ??
-      _base.founderPhoto(author, licence);
+  String founderPhoto(String author, String licence) => elided(
+    _words.format('founderPhoto', localeName, {
+          'author': author,
+          'licence': licence,
+        }) ??
+        _base.founderPhoto(author, licence),
+  );
 
   @override
-  String founderAlso(String names) =>
-      _words.format('founderAlso', localeName, {'names': names}) ??
-      _base.founderAlso(names);
+  String founderAlso(String names) => elided(
+    _words.format('founderAlso', localeName, {'names': names}) ??
+        _base.founderAlso(names),
+  );
 
   @override
   String get firstCardTitle =>
@@ -6797,14 +7224,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('trialStepTodayLine') ?? _base.trialStepTodayLine;
 
   @override
-  String trialStepDay(int day) =>
-      _words.format('trialStepDay', localeName, {'day': day}) ??
-      _base.trialStepDay(day);
+  String trialStepDay(int day) => elided(
+    _words.format('trialStepDay', localeName, {'day': day}) ??
+        _base.trialStepDay(day),
+  );
 
   @override
-  String trialStepReminderLine(int days) =>
-      _words.format('trialStepReminderLine', localeName, {'days': days}) ??
-      _base.trialStepReminderLine(days);
+  String trialStepReminderLine(int days) => elided(
+    _words.format('trialStepReminderLine', localeName, {'days': days}) ??
+        _base.trialStepReminderLine(days),
+  );
 
   @override
   String get trialStepChargeLine =>
@@ -6831,29 +7260,34 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallChargedToday') ?? _base.paywallChargedToday;
 
   @override
-  String paywallGoalTitle(String goal) =>
-      _words.format('paywallGoalTitle', localeName, {'goal': goal}) ??
-      _base.paywallGoalTitle(goal);
+  String paywallGoalTitle(String goal) => elided(
+    _words.format('paywallGoalTitle', localeName, {'goal': goal}) ??
+        _base.paywallGoalTitle(goal),
+  );
 
   @override
-  String paywallGoalMark(String goal) =>
-      _words.format('paywallGoalMark', localeName, {'goal': goal}) ??
-      _base.paywallGoalMark(goal);
+  String paywallGoalMark(String goal) => elided(
+    _words.format('paywallGoalMark', localeName, {'goal': goal}) ??
+        _base.paywallGoalMark(goal),
+  );
 
   @override
-  String paywallMadeLine(String subjects) =>
-      _words.format('paywallMadeLine', localeName, {'subjects': subjects}) ??
-      _base.paywallMadeLine(subjects);
+  String paywallMadeLine(String subjects) => elided(
+    _words.format('paywallMadeLine', localeName, {'subjects': subjects}) ??
+        _base.paywallMadeLine(subjects),
+  );
 
   @override
-  String subjectsTwo(String a, String b) =>
-      _words.format('subjectsTwo', localeName, {'a': a, 'b': b}) ??
-      _base.subjectsTwo(a, b);
+  String subjectsTwo(String a, String b) => elided(
+    _words.format('subjectsTwo', localeName, {'a': a, 'b': b}) ??
+        _base.subjectsTwo(a, b),
+  );
 
   @override
-  String subjectsThree(String a, String b, String c) =>
-      _words.format('subjectsThree', localeName, {'a': a, 'b': b, 'c': c}) ??
-      _base.subjectsThree(a, b, c);
+  String subjectsThree(String a, String b, String c) => elided(
+    _words.format('subjectsThree', localeName, {'a': a, 'b': b, 'c': c}) ??
+        _base.subjectsThree(a, b, c),
+  );
 
   @override
   String get firstWeekTitle =>
@@ -6864,9 +7298,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstMonthTitle') ?? _base.firstMonthTitle;
 
   @override
-  String firstOfferDays(int n) =>
-      _words.format('firstOfferDays', localeName, {'n': n}) ??
-      _base.firstOfferDays(n);
+  String firstOfferDays(int n) => elided(
+    _words.format('firstOfferDays', localeName, {'n': n}) ??
+        _base.firstOfferDays(n),
+  );
 
   @override
   String get firstWeekBest =>
@@ -6877,14 +7312,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstMonthBest') ?? _base.firstMonthBest;
 
   @override
-  String firstOfferBestWhy(String why) =>
-      _words.format('firstOfferBestWhy', localeName, {'why': why}) ??
-      _base.firstOfferBestWhy(why);
+  String firstOfferBestWhy(String why) => elided(
+    _words.format('firstOfferBestWhy', localeName, {'why': why}) ??
+        _base.firstOfferBestWhy(why),
+  );
 
   @override
-  String firstOfferTrialTitle(int days) =>
-      _words.format('firstOfferTrialTitle', localeName, {'days': days}) ??
-      _base.firstOfferTrialTitle(days);
+  String firstOfferTrialTitle(int days) => elided(
+    _words.format('firstOfferTrialTitle', localeName, {'days': days}) ??
+        _base.firstOfferTrialTitle(days),
+  );
 
   @override
   String get firstOfferPlusLine =>
@@ -6961,9 +7398,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('listenNextCard') ?? _base.listenNextCard;
 
   @override
-  String summaryReadIn(int minutes) =>
-      _words.format('summaryReadIn', localeName, {'minutes': minutes}) ??
-      _base.summaryReadIn(minutes);
+  String summaryReadIn(int minutes) => elided(
+    _words.format('summaryReadIn', localeName, {'minutes': minutes}) ??
+        _base.summaryReadIn(minutes),
+  );
 
   @override
   String get summaryContinue =>
@@ -6973,19 +7411,22 @@ class RemoteLocalizations extends AppLocalizations {
   String get summaryAgain => _words.text('summaryAgain') ?? _base.summaryAgain;
 
   @override
-  String summaryPartOf(int part, int of) =>
-      _words.format('summaryPartOf', localeName, {'part': part, 'of': of}) ??
-      _base.summaryPartOf(part, of);
+  String summaryPartOf(int part, int of) => elided(
+    _words.format('summaryPartOf', localeName, {'part': part, 'of': of}) ??
+        _base.summaryPartOf(part, of),
+  );
 
   @override
-  String summaryMinutesLeft(int n) =>
-      _words.format('summaryMinutesLeft', localeName, {'n': n}) ??
-      _base.summaryMinutesLeft(n);
+  String summaryMinutesLeft(int n) => elided(
+    _words.format('summaryMinutesLeft', localeName, {'n': n}) ??
+        _base.summaryMinutesLeft(n),
+  );
 
   @override
-  String summaryListenFor(int minutes) =>
-      _words.format('summaryListenFor', localeName, {'minutes': minutes}) ??
-      _base.summaryListenFor(minutes);
+  String summaryListenFor(int minutes) => elided(
+    _words.format('summaryListenFor', localeName, {'minutes': minutes}) ??
+        _base.summaryListenFor(minutes),
+  );
 
   @override
   String get summaryPause => _words.text('summaryPause') ?? _base.summaryPause;
@@ -7018,9 +7459,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('summaryContents') ?? _base.summaryContents;
 
   @override
-  String summaryDoneTitle(String title) =>
-      _words.format('summaryDoneTitle', localeName, {'title': title}) ??
-      _base.summaryDoneTitle(title);
+  String summaryDoneTitle(String title) => elided(
+    _words.format('summaryDoneTitle', localeName, {'title': title}) ??
+        _base.summaryDoneTitle(title),
+  );
 
   @override
   String get summaryDoneLine =>
@@ -7039,9 +7481,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('summaryGateTitle') ?? _base.summaryGateTitle;
 
   @override
-  String summaryGateLine(int parts) =>
-      _words.format('summaryGateLine', localeName, {'parts': parts}) ??
-      _base.summaryGateLine(parts);
+  String summaryGateLine(int parts) => elided(
+    _words.format('summaryGateLine', localeName, {'parts': parts}) ??
+        _base.summaryGateLine(parts),
+  );
 
   @override
   String get summaryNeedsNetwork =>
@@ -7113,35 +7556,37 @@ class RemoteLocalizations extends AppLocalizations {
   String get inviteSend => _words.text('inviteSend') ?? _base.inviteSend;
 
   @override
-  String inviteRules(int cap) =>
-      _words.format('inviteRules', localeName, {'cap': cap}) ??
-      _base.inviteRules(cap);
+  String inviteRules(int cap) => elided(
+    _words.format('inviteRules', localeName, {'cap': cap}) ??
+        _base.inviteRules(cap),
+  );
 
   @override
-  String inviteWeeksSoFar(int n, int cap) =>
-      _words.format('inviteWeeksSoFar', localeName, {'n': n, 'cap': cap}) ??
-      _base.inviteWeeksSoFar(n, cap);
+  String inviteWeeksSoFar(int n, int cap) => elided(
+    _words.format('inviteWeeksSoFar', localeName, {'n': n, 'cap': cap}) ??
+        _base.inviteWeeksSoFar(n, cap),
+  );
 
   @override
-  String inviteCapped(int cap) =>
-      _words.format('inviteCapped', localeName, {'cap': cap}) ??
-      _base.inviteCapped(cap);
+  String inviteCapped(int cap) => elided(
+    _words.format('inviteCapped', localeName, {'cap': cap}) ??
+        _base.inviteCapped(cap),
+  );
 
   @override
-  String inviteMessage(String code, String link) =>
-      _words.format('inviteMessage', localeName, {
-        'code': code,
-        'link': link,
-      }) ??
-      _base.inviteMessage(code, link);
+  String inviteMessage(String code, String link) => elided(
+    _words.format('inviteMessage', localeName, {'code': code, 'link': link}) ??
+        _base.inviteMessage(code, link),
+  );
 
   @override
-  String inviteMessageCapped(String code, String link) =>
-      _words.format('inviteMessageCapped', localeName, {
-        'code': code,
-        'link': link,
-      }) ??
-      _base.inviteMessageCapped(code, link);
+  String inviteMessageCapped(String code, String link) => elided(
+    _words.format('inviteMessageCapped', localeName, {
+          'code': code,
+          'link': link,
+        }) ??
+        _base.inviteMessageCapped(code, link),
+  );
 
   @override
   String get inviteCodeTitle =>
@@ -7188,66 +7633,73 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('inviteSuccessPlan') ?? _base.inviteSuccessPlan;
 
   @override
-  String inviteSuccessUntil(String date) =>
-      _words.format('inviteSuccessUntil', localeName, {'date': date}) ??
-      _base.inviteSuccessUntil(date);
+  String inviteSuccessUntil(String date) => elided(
+    _words.format('inviteSuccessUntil', localeName, {'date': date}) ??
+        _base.inviteSuccessUntil(date),
+  );
 
   @override
   String get inviteSuccessFoot =>
       _words.text('inviteSuccessFoot') ?? _base.inviteSuccessFoot;
 
   @override
-  String inviteEarned(int n) =>
-      _words.format('inviteEarned', localeName, {'n': n}) ??
-      _base.inviteEarned(n);
+  String inviteEarned(int n) => elided(
+    _words.format('inviteEarned', localeName, {'n': n}) ??
+        _base.inviteEarned(n),
+  );
 
   @override
   String get firstDayTitle =>
       _words.text('firstDayTitle') ?? _base.firstDayTitle;
 
   @override
-  String firstDayRight(int right, int total) =>
-      _words.format('firstDayRight', localeName, {
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDayRight(right, total);
+  String firstDayRight(int right, int total) => elided(
+    _words.format('firstDayRight', localeName, {
+          'right': right,
+          'total': total,
+        }) ??
+        _base.firstDayRight(right, total),
+  );
 
   @override
   String get firstDayRemind =>
       _words.text('firstDayRemind') ?? _base.firstDayRemind;
 
   @override
-  String firstDayReminded(String time) =>
-      _words.format('firstDayReminded', localeName, {'time': time}) ??
-      _base.firstDayReminded(time);
+  String firstDayReminded(String time) => elided(
+    _words.format('firstDayReminded', localeName, {'time': time}) ??
+        _base.firstDayReminded(time),
+  );
 
   @override
-  String firstDaySureEven(int sure, int right, int total) =>
-      _words.format('firstDaySureEven', localeName, {
-        'sure': sure,
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDaySureEven(sure, right, total);
+  String firstDaySureEven(int sure, int right, int total) => elided(
+    _words.format('firstDaySureEven', localeName, {
+          'sure': sure,
+          'right': right,
+          'total': total,
+        }) ??
+        _base.firstDaySureEven(sure, right, total),
+  );
 
   @override
-  String firstDaySureUnder(int sure, int right, int total) =>
-      _words.format('firstDaySureUnder', localeName, {
-        'sure': sure,
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDaySureUnder(sure, right, total);
+  String firstDaySureUnder(int sure, int right, int total) => elided(
+    _words.format('firstDaySureUnder', localeName, {
+          'sure': sure,
+          'right': right,
+          'total': total,
+        }) ??
+        _base.firstDaySureUnder(sure, right, total),
+  );
 
   @override
-  String firstDaySureOver(int sure, int right, int total) =>
-      _words.format('firstDaySureOver', localeName, {
-        'sure': sure,
-        'right': right,
-        'total': total,
-      }) ??
-      _base.firstDaySureOver(sure, right, total);
+  String firstDaySureOver(int sure, int right, int total) => elided(
+    _words.format('firstDaySureOver', localeName, {
+          'sure': sure,
+          'right': right,
+          'total': total,
+        }) ??
+        _base.firstDaySureOver(sure, right, total),
+  );
 
   @override
   String get firstDayOpensTomorrow =>
@@ -7262,60 +7714,68 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('earlyReadingTag') ?? _base.earlyReadingTag;
 
   @override
-  String earlyReadingAll(int level, int n) =>
-      _words.format('earlyReadingAll', localeName, {'level': level, 'n': n}) ??
-      _base.earlyReadingAll(level, n);
+  String earlyReadingAll(int level, int n) => elided(
+    _words.format('earlyReadingAll', localeName, {'level': level, 'n': n}) ??
+        _base.earlyReadingAll(level, n),
+  );
 
   @override
-  String earlyReadingNone(int level, int n) =>
-      _words.format('earlyReadingNone', localeName, {'level': level, 'n': n}) ??
-      _base.earlyReadingNone(level, n);
+  String earlyReadingNone(int level, int n) => elided(
+    _words.format('earlyReadingNone', localeName, {'level': level, 'n': n}) ??
+        _base.earlyReadingNone(level, n),
+  );
 
   @override
-  String earlyReadingSome(int level, int n, int right) =>
-      _words.format('earlyReadingSome', localeName, {
-        'level': level,
-        'n': n,
-        'right': right,
-      }) ??
-      _base.earlyReadingSome(level, n, right);
+  String earlyReadingSome(int level, int n, int right) => elided(
+    _words.format('earlyReadingSome', localeName, {
+          'level': level,
+          'n': n,
+          'right': right,
+        }) ??
+        _base.earlyReadingSome(level, n, right),
+  );
 
   @override
   String get journeyClearEyebrow =>
       _words.text('journeyClearEyebrow') ?? _base.journeyClearEyebrow;
 
   @override
-  String journeyClearBlind(String subject) =>
-      _words.format('journeyClearBlind', localeName, {'subject': subject}) ??
-      _base.journeyClearBlind(subject);
+  String journeyClearBlind(String subject) => elided(
+    _words.format('journeyClearBlind', localeName, {'subject': subject}) ??
+        _base.journeyClearBlind(subject),
+  );
 
   @override
-  String journeyClearStrong(String subject) =>
-      _words.format('journeyClearStrong', localeName, {'subject': subject}) ??
-      _base.journeyClearStrong(subject);
+  String journeyClearStrong(String subject) => elided(
+    _words.format('journeyClearStrong', localeName, {'subject': subject}) ??
+        _base.journeyClearStrong(subject),
+  );
 
   @override
-  String journeyClearShare(String pct, int n) =>
-      _words.format('journeyClearShare', localeName, {'pct': pct, 'n': n}) ??
-      _base.journeyClearShare(pct, n);
+  String journeyClearShare(String pct, int n) => elided(
+    _words.format('journeyClearShare', localeName, {'pct': pct, 'n': n}) ??
+        _base.journeyClearShare(pct, n),
+  );
 
   @override
-  String journeyClearMemoryDays(int days, int right, int of) =>
-      _words.format('journeyClearMemoryDays', localeName, {
-        'days': days,
-        'right': right,
-        'of': of,
-      }) ??
-      _base.journeyClearMemoryDays(days, right, of);
+  String journeyClearMemoryDays(int days, int right, int of) => elided(
+    _words.format('journeyClearMemoryDays', localeName, {
+          'days': days,
+          'right': right,
+          'of': of,
+        }) ??
+        _base.journeyClearMemoryDays(days, right, of),
+  );
 
   @override
-  String journeyClearMemoryWeeks(int weeks, int right, int of) =>
-      _words.format('journeyClearMemoryWeeks', localeName, {
-        'weeks': weeks,
-        'right': right,
-        'of': of,
-      }) ??
-      _base.journeyClearMemoryWeeks(weeks, right, of);
+  String journeyClearMemoryWeeks(int weeks, int right, int of) => elided(
+    _words.format('journeyClearMemoryWeeks', localeName, {
+          'weeks': weeks,
+          'right': right,
+          'of': of,
+        }) ??
+        _base.journeyClearMemoryWeeks(weeks, right, of),
+  );
 
   @override
   String get journeyClearBlindNotYet =>
@@ -7326,9 +7786,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyClearStrongNotYet') ?? _base.journeyClearStrongNotYet;
 
   @override
-  String journeyClearSureNotYet(int n) =>
-      _words.format('journeyClearSureNotYet', localeName, {'n': n}) ??
-      _base.journeyClearSureNotYet(n);
+  String journeyClearSureNotYet(int n) => elided(
+    _words.format('journeyClearSureNotYet', localeName, {'n': n}) ??
+        _base.journeyClearSureNotYet(n),
+  );
 
   @override
   String get journeyClearMemoryNotYet =>
@@ -7339,26 +7800,29 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('journeyPreviewDoor') ?? _base.journeyPreviewDoor;
 
   @override
-  String weekSheetOf(String date) =>
-      _words.format('weekSheetOf', localeName, {'date': date}) ??
-      _base.weekSheetOf(date);
+  String weekSheetOf(String date) => elided(
+    _words.format('weekSheetOf', localeName, {'date': date}) ??
+        _base.weekSheetOf(date),
+  );
 
   @override
-  String weekSheetRightValue(int right, int n) =>
-      _words.format('weekSheetRightValue', localeName, {
-        'right': right,
-        'n': n,
-      }) ??
-      _base.weekSheetRightValue(right, n);
+  String weekSheetRightValue(int right, int n) => elided(
+    _words.format('weekSheetRightValue', localeName, {
+          'right': right,
+          'n': n,
+        }) ??
+        _base.weekSheetRightValue(right, n),
+  );
 
   @override
   String get weekSheetRightLabel =>
       _words.text('weekSheetRightLabel') ?? _base.weekSheetRightLabel;
 
   @override
-  String weekSheetAcross(int n) =>
-      _words.format('weekSheetAcross', localeName, {'n': n}) ??
-      _base.weekSheetAcross(n);
+  String weekSheetAcross(int n) => elided(
+    _words.format('weekSheetAcross', localeName, {'n': n}) ??
+        _base.weekSheetAcross(n),
+  );
 
   @override
   String get weekSheetOverLabel =>
@@ -7373,9 +7837,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('weekSheetAccount') ?? _base.weekSheetAccount;
 
   @override
-  String giftTitle(int days) =>
-      _words.format('giftTitle', localeName, {'days': days}) ??
-      _base.giftTitle(days);
+  String giftTitle(int days) => elided(
+    _words.format('giftTitle', localeName, {'days': days}) ??
+        _base.giftTitle(days),
+  );
 
   @override
   String get giftMark => _words.text('giftMark') ?? _base.giftMark;
@@ -7391,41 +7856,46 @@ class RemoteLocalizations extends AppLocalizations {
   String get giftStart => _words.text('giftStart') ?? _base.giftStart;
 
   @override
-  String giftEndsSoon(int days) =>
-      _words.format('giftEndsSoon', localeName, {'days': days}) ??
-      _base.giftEndsSoon(days);
+  String giftEndsSoon(int days) => elided(
+    _words.format('giftEndsSoon', localeName, {'days': days}) ??
+        _base.giftEndsSoon(days),
+  );
 
   @override
-  String giftPlanUntil(String date) =>
-      _words.format('giftPlanUntil', localeName, {'date': date}) ??
-      _base.giftPlanUntil(date);
+  String giftPlanUntil(String date) => elided(
+    _words.format('giftPlanUntil', localeName, {'date': date}) ??
+        _base.giftPlanUntil(date),
+  );
 
   @override
   String get giftEndEyebrow =>
       _words.text('giftEndEyebrow') ?? _base.giftEndEyebrow;
 
   @override
-  String giftEndTitle(int days) =>
-      _words.format('giftEndTitle', localeName, {'days': days}) ??
-      _base.giftEndTitle(days);
+  String giftEndTitle(int days) => elided(
+    _words.format('giftEndTitle', localeName, {'days': days}) ??
+        _base.giftEndTitle(days),
+  );
 
   @override
   String get giftEndDaysLabel =>
       _words.text('giftEndDaysLabel') ?? _base.giftEndDaysLabel;
 
   @override
-  String giftEndBackRight(int n) =>
-      _words.format('giftEndBackRight', localeName, {'n': n}) ??
-      _base.giftEndBackRight(n);
+  String giftEndBackRight(int n) => elided(
+    _words.format('giftEndBackRight', localeName, {'n': n}) ??
+        _base.giftEndBackRight(n),
+  );
 
   @override
   String get giftLossTitle =>
       _words.text('giftLossTitle') ?? _base.giftLossTitle;
 
   @override
-  String giftLossRandom(int n) =>
-      _words.format('giftLossRandom', localeName, {'n': n}) ??
-      _base.giftLossRandom(n);
+  String giftLossRandom(int n) => elided(
+    _words.format('giftLossRandom', localeName, {'n': n}) ??
+        _base.giftLossRandom(n),
+  );
 
   @override
   String get giftLossMisses =>
@@ -7438,54 +7908,59 @@ class RemoteLocalizations extends AppLocalizations {
   String get giftKeep => _words.text('giftKeep') ?? _base.giftKeep;
 
   @override
-  String sixthRandomToday(int n) =>
-      _words.format('sixthRandomToday', localeName, {'n': n}) ??
-      _base.sixthRandomToday(n);
+  String sixthRandomToday(int n) => elided(
+    _words.format('sixthRandomToday', localeName, {'n': n}) ??
+        _base.sixthRandomToday(n),
+  );
 
   @override
   String get sixthRandomTodayPlus =>
       _words.text('sixthRandomTodayPlus') ?? _base.sixthRandomTodayPlus;
 
   @override
-  String sixthRandomTomorrow(int n) =>
-      _words.format('sixthRandomTomorrow', localeName, {'n': n}) ??
-      _base.sixthRandomTomorrow(n);
+  String sixthRandomTomorrow(int n) => elided(
+    _words.format('sixthRandomTomorrow', localeName, {'n': n}) ??
+        _base.sixthRandomTomorrow(n),
+  );
 
   @override
   String get sixthRandomTomorrowPlus =>
       _words.text('sixthRandomTomorrowPlus') ?? _base.sixthRandomTomorrowPlus;
 
   @override
-  String sixthSureWrong(String sure) =>
-      _words.format('sixthSureWrong', localeName, {'sure': sure}) ??
-      _base.sixthSureWrong(sure);
+  String sixthSureWrong(String sure) => elided(
+    _words.format('sixthSureWrong', localeName, {'sure': sure}) ??
+        _base.sixthSureWrong(sure),
+  );
 
   @override
   String get sixthSureWrongPlus =>
       _words.text('sixthSureWrongPlus') ?? _base.sixthSureWrongPlus;
 
   @override
-  String sixthMisses(int n) =>
-      _words.format('sixthMisses', localeName, {'n': n}) ??
-      _base.sixthMisses(n);
+  String sixthMisses(int n) => elided(
+    _words.format('sixthMisses', localeName, {'n': n}) ?? _base.sixthMisses(n),
+  );
 
   @override
   String get sixthMissesPlus =>
       _words.text('sixthMissesPlus') ?? _base.sixthMissesPlus;
 
   @override
-  String sixthLevel(String subject, int right, int of) =>
-      _words.format('sixthLevel', localeName, {
-        'subject': subject,
-        'right': right,
-        'of': of,
-      }) ??
-      _base.sixthLevel(subject, right, of);
+  String sixthLevel(String subject, int right, int of) => elided(
+    _words.format('sixthLevel', localeName, {
+          'subject': subject,
+          'right': right,
+          'of': of,
+        }) ??
+        _base.sixthLevel(subject, right, of),
+  );
 
   @override
-  String sixthLevelPlus(String subject) =>
-      _words.format('sixthLevelPlus', localeName, {'subject': subject}) ??
-      _base.sixthLevelPlus(subject);
+  String sixthLevelPlus(String subject) => elided(
+    _words.format('sixthLevelPlus', localeName, {'subject': subject}) ??
+        _base.sixthLevelPlus(subject),
+  );
 
   @override
   String get paywallScience =>
@@ -7508,69 +7983,75 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('exploreCapTitle') ?? _base.exploreCapTitle;
 
   @override
-  String exploreCapLine(int n) =>
-      _words.format('exploreCapLine', localeName, {'n': n}) ??
-      _base.exploreCapLine(n);
+  String exploreCapLine(int n) => elided(
+    _words.format('exploreCapLine', localeName, {'n': n}) ??
+        _base.exploreCapLine(n),
+  );
 
   @override
   String get exploreCapPlus =>
       _words.text('exploreCapPlus') ?? _base.exploreCapPlus;
 
   @override
-  String todayLineSure(int right, int asked, int sure) =>
-      _words.format('todayLineSure', localeName, {
-        'right': right,
-        'asked': asked,
-        'sure': sure,
-      }) ??
-      _base.todayLineSure(right, asked, sure);
+  String todayLineSure(int right, int asked, int sure) => elided(
+    _words.format('todayLineSure', localeName, {
+          'right': right,
+          'asked': asked,
+          'sure': sure,
+        }) ??
+        _base.todayLineSure(right, asked, sure),
+  );
 
   @override
-  String todayLineRight(int right, int asked) =>
-      _words.format('todayLineRight', localeName, {
-        'right': right,
-        'asked': asked,
-      }) ??
-      _base.todayLineRight(right, asked);
+  String todayLineRight(int right, int asked) => elided(
+    _words.format('todayLineRight', localeName, {
+          'right': right,
+          'asked': asked,
+        }) ??
+        _base.todayLineRight(right, asked),
+  );
 
   @override
   String get todayLineRead =>
       _words.text('todayLineRead') ?? _base.todayLineRead;
 
   @override
-  String todayLineFirstSubject(String subject) =>
-      _words.format('todayLineFirstSubject', localeName, {
-        'subject': subject,
-      }) ??
-      _base.todayLineFirstSubject(subject);
+  String todayLineFirstSubject(String subject) => elided(
+    _words.format('todayLineFirstSubject', localeName, {'subject': subject}) ??
+        _base.todayLineFirstSubject(subject),
+  );
 
   @override
-  String freezeSavedLine(int days) =>
-      _words.format('freezeSavedLine', localeName, {'days': days}) ??
-      _base.freezeSavedLine(days);
+  String freezeSavedLine(int days) => elided(
+    _words.format('freezeSavedLine', localeName, {'days': days}) ??
+        _base.freezeSavedLine(days),
+  );
 
   @override
-  String freezeCoversLine(int n) =>
-      _words.format('freezeCoversLine', localeName, {'n': n}) ??
-      _base.freezeCoversLine(n);
+  String freezeCoversLine(int n) => elided(
+    _words.format('freezeCoversLine', localeName, {'n': n}) ??
+        _base.freezeCoversLine(n),
+  );
 
   @override
   String get streakMomentEyebrow =>
       _words.text('streakMomentEyebrow') ?? _base.streakMomentEyebrow;
 
   @override
-  String streakMomentUnit(int n) =>
-      _words.format('streakMomentUnit', localeName, {'n': n}) ??
-      _base.streakMomentUnit(n);
+  String streakMomentUnit(int n) => elided(
+    _words.format('streakMomentUnit', localeName, {'n': n}) ??
+        _base.streakMomentUnit(n),
+  );
 
   @override
   String get streakMomentWeek =>
       _words.text('streakMomentWeek') ?? _base.streakMomentWeek;
 
   @override
-  String streakMomentNext(int next) =>
-      _words.format('streakMomentNext', localeName, {'next': next}) ??
-      _base.streakMomentNext(next);
+  String streakMomentNext(int next) => elided(
+    _words.format('streakMomentNext', localeName, {'next': next}) ??
+        _base.streakMomentNext(next),
+  );
 
   @override
   String get deeperWatchMore =>
@@ -7596,9 +8077,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('introThirtyLine') ?? _base.introThirtyLine;
 
   @override
-  String introNotifyWhen(String time) =>
-      _words.format('introNotifyWhen', localeName, {'time': time}) ??
-      _base.introNotifyWhen(time);
+  String introNotifyWhen(String time) => elided(
+    _words.format('introNotifyWhen', localeName, {'time': time}) ??
+        _base.introNotifyWhen(time),
+  );
 
   @override
   String get introNotifyLine =>
@@ -7735,9 +8217,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('personalTimeLine') ?? _base.personalTimeLine;
 
   @override
-  String personalMinutes(int minutes) =>
-      _words.format('personalMinutes', localeName, {'minutes': minutes}) ??
-      _base.personalMinutes(minutes);
+  String personalMinutes(int minutes) => elided(
+    _words.format('personalMinutes', localeName, {'minutes': minutes}) ??
+        _base.personalMinutes(minutes),
+  );
 
   @override
   String get personalTime2Line =>
@@ -7776,9 +8259,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('personalGoalTitle') ?? _base.personalGoalTitle;
 
   @override
-  String personalGoalLine(int minutes) =>
-      _words.format('personalGoalLine', localeName, {'minutes': minutes}) ??
-      _base.personalGoalLine(minutes);
+  String personalGoalLine(int minutes) => elided(
+    _words.format('personalGoalLine', localeName, {'minutes': minutes}) ??
+        _base.personalGoalLine(minutes),
+  );
 
   @override
   String get personalGoalUnit =>
@@ -7789,9 +8273,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('personalGoalPopular') ?? _base.personalGoalPopular;
 
   @override
-  String personalGoalCommit(int days) =>
-      _words.format('personalGoalCommit', localeName, {'days': days}) ??
-      _base.personalGoalCommit(days);
+  String personalGoalCommit(int days) => elided(
+    _words.format('personalGoalCommit', localeName, {'days': days}) ??
+        _base.personalGoalCommit(days),
+  );
 
   @override
   String get personalGoalMeaning3 =>
@@ -7828,9 +8313,10 @@ class RemoteLocalizations extends AppLocalizations {
       _base.personalGoalMeaning30Line;
 
   @override
-  String personalGoalCards(int count) =>
-      _words.format('personalGoalCards', localeName, {'count': count}) ??
-      _base.personalGoalCards(count);
+  String personalGoalCards(int count) => elided(
+    _words.format('personalGoalCards', localeName, {'count': count}) ??
+        _base.personalGoalCards(count),
+  );
 
   @override
   String get paywallWhyWorkTitle =>
@@ -7857,30 +8343,31 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallWhyImpressMark') ?? _base.paywallWhyImpressMark;
 
   @override
-  String streakGoalKept(int goal) =>
-      _words.format('streakGoalKept', localeName, {'goal': goal}) ??
-      _base.streakGoalKept(goal);
+  String streakGoalKept(int goal) => elided(
+    _words.format('streakGoalKept', localeName, {'goal': goal}) ??
+        _base.streakGoalKept(goal),
+  );
 
   @override
-  String streakGoalToGo(int goal, int left) =>
-      _words.format('streakGoalToGo', localeName, {
-        'goal': goal,
-        'left': left,
-      }) ??
-      _base.streakGoalToGo(goal, left);
+  String streakGoalToGo(int goal, int left) => elided(
+    _words.format('streakGoalToGo', localeName, {'goal': goal, 'left': left}) ??
+        _base.streakGoalToGo(goal, left),
+  );
 
   @override
   String get moreLikeThis => _words.text('moreLikeThis') ?? _base.moreLikeThis;
 
   @override
-  String moreOfSubject(String subject) =>
-      _words.format('moreOfSubject', localeName, {'subject': subject}) ??
-      _base.moreOfSubject(subject);
+  String moreOfSubject(String subject) => elided(
+    _words.format('moreOfSubject', localeName, {'subject': subject}) ??
+        _base.moreOfSubject(subject),
+  );
 
   @override
-  String lessOfSubject(String subject) =>
-      _words.format('lessOfSubject', localeName, {'subject': subject}) ??
-      _base.lessOfSubject(subject);
+  String lessOfSubject(String subject) => elided(
+    _words.format('lessOfSubject', localeName, {'subject': subject}) ??
+        _base.lessOfSubject(subject),
+  );
 
   @override
   String get notifPreTitle =>
@@ -7897,14 +8384,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('notifPreNotNow') ?? _base.notifPreNotNow;
 
   @override
-  String placePillNear(String place) =>
-      _words.format('placePillNear', localeName, {'place': place}) ??
-      _base.placePillNear(place);
+  String placePillNear(String place) => elided(
+    _words.format('placePillNear', localeName, {'place': place}) ??
+        _base.placePillNear(place),
+  );
 
   @override
-  String placePillIn(String place) =>
-      _words.format('placePillIn', localeName, {'place': place}) ??
-      _base.placePillIn(place);
+  String placePillIn(String place) => elided(
+    _words.format('placePillIn', localeName, {'place': place}) ??
+        _base.placePillIn(place),
+  );
 
   @override
   String get newsAllOfToday =>
@@ -7936,19 +8425,20 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('newsListenAll') ?? _base.newsListenAll;
 
   @override
-  String newsMinutes(int n) =>
-      _words.format('newsMinutes', localeName, {'n': n}) ??
-      _base.newsMinutes(n);
+  String newsMinutes(int n) => elided(
+    _words.format('newsMinutes', localeName, {'n': n}) ?? _base.newsMinutes(n),
+  );
 
   @override
-  String newsDeskToday(String desk) =>
-      _words.format('newsDeskToday', localeName, {'desk': desk}) ??
-      _base.newsDeskToday(desk);
+  String newsDeskToday(String desk) => elided(
+    _words.format('newsDeskToday', localeName, {'desk': desk}) ??
+        _base.newsDeskToday(desk),
+  );
 
   @override
-  String newsStories(int n) =>
-      _words.format('newsStories', localeName, {'n': n}) ??
-      _base.newsStories(n);
+  String newsStories(int n) => elided(
+    _words.format('newsStories', localeName, {'n': n}) ?? _base.newsStories(n),
+  );
 
   @override
   String get newsSeeAll => _words.text('newsSeeAll') ?? _base.newsSeeAll;
@@ -8034,8 +8524,9 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('learnMiniDuration') ?? _base.learnMiniDuration;
 
   @override
-  String learnLevel(int n) =>
-      _words.format('learnLevel', localeName, {'n': n}) ?? _base.learnLevel(n);
+  String learnLevel(int n) => elided(
+    _words.format('learnLevel', localeName, {'n': n}) ?? _base.learnLevel(n),
+  );
 
   @override
   String get learnCoursesTitle =>
@@ -8046,12 +8537,13 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('learnCoursesLine') ?? _base.learnCoursesLine;
 
   @override
-  String learnCourseDuration(int n, int minutes) =>
-      _words.format('learnCourseDuration', localeName, {
-        'n': n,
-        'minutes': minutes,
-      }) ??
-      _base.learnCourseDuration(n, minutes);
+  String learnCourseDuration(int n, int minutes) => elided(
+    _words.format('learnCourseDuration', localeName, {
+          'n': n,
+          'minutes': minutes,
+        }) ??
+        _base.learnCourseDuration(n, minutes),
+  );
 
   @override
   String get learnBooksTitle =>
@@ -8081,18 +8573,20 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('learnCourseKicker') ?? _base.learnCourseKicker;
 
   @override
-  String coverMiniLabel(int n) =>
-      _words.format('coverMiniLabel', localeName, {'n': n}) ??
-      _base.coverMiniLabel(n);
+  String coverMiniLabel(int n) => elided(
+    _words.format('coverMiniLabel', localeName, {'n': n}) ??
+        _base.coverMiniLabel(n),
+  );
 
   @override
   String get coverCourseLabel =>
       _words.text('coverCourseLabel') ?? _base.coverCourseLabel;
 
   @override
-  String signingInWithMethod(String method) =>
-      _words.format('signingInWithMethod', localeName, {'method': method}) ??
-      _base.signingInWithMethod(method);
+  String signingInWithMethod(String method) => elided(
+    _words.format('signingInWithMethod', localeName, {'method': method}) ??
+        _base.signingInWithMethod(method),
+  );
 
   @override
   String get signInVeilDone =>
@@ -8109,9 +8603,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get tfRightShort => _words.text('tfRightShort') ?? _base.tfRightShort;
 
   @override
-  String tfWrongShort(String side) =>
-      _words.format('tfWrongShort', localeName, {'side': side}) ??
-      _base.tfWrongShort(side);
+  String tfWrongShort(String side) => elided(
+    _words.format('tfWrongShort', localeName, {'side': side}) ??
+        _base.tfWrongShort(side),
+  );
 
   @override
   String get fiveIntroHead =>
@@ -8126,32 +8621,37 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('fiveIntroMinutes') ?? _base.fiveIntroMinutes;
 
   @override
-  String fiveIntroPoints(int max) =>
-      _words.format('fiveIntroPoints', localeName, {'max': max}) ??
-      _base.fiveIntroPoints(max);
+  String fiveIntroPoints(int max) => elided(
+    _words.format('fiveIntroPoints', localeName, {'max': max}) ??
+        _base.fiveIntroPoints(max),
+  );
 
   @override
-  String fiveIntroPlayers(int n) =>
-      _words.format('fiveIntroPlayers', localeName, {'n': n}) ??
-      _base.fiveIntroPlayers(n);
+  String fiveIntroPlayers(int n) => elided(
+    _words.format('fiveIntroPlayers', localeName, {'n': n}) ??
+        _base.fiveIntroPlayers(n),
+  );
 
   @override
-  String fiveIntroStreak(int n) =>
-      _words.format('fiveIntroStreak', localeName, {'n': n}) ??
-      _base.fiveIntroStreak(n);
+  String fiveIntroStreak(int n) => elided(
+    _words.format('fiveIntroStreak', localeName, {'n': n}) ??
+        _base.fiveIntroStreak(n),
+  );
 
   @override
   String get fiveStart => _words.text('fiveStart') ?? _base.fiveStart;
 
   @override
-  String fiveResume(int n, int total) =>
-      _words.format('fiveResume', localeName, {'n': n, 'total': total}) ??
-      _base.fiveResume(n, total);
+  String fiveResume(int n, int total) => elided(
+    _words.format('fiveResume', localeName, {'n': n, 'total': total}) ??
+        _base.fiveResume(n, total),
+  );
 
   @override
-  String fiveVerdict(String right) =>
-      _words.format('fiveVerdict', localeName, {'right': right}) ??
-      _base.fiveVerdict(right);
+  String fiveVerdict(String right) => elided(
+    _words.format('fiveVerdict', localeName, {'right': right}) ??
+        _base.fiveVerdict(right),
+  );
 
   @override
   String get fiveReview => _words.text('fiveReview') ?? _base.fiveReview;
@@ -8160,9 +8660,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get fiveScore => _words.text('fiveScore') ?? _base.fiveScore;
 
   @override
-  String paywallFreeFirst(int n) =>
-      _words.format('paywallFreeFirst', localeName, {'n': n}) ??
-      _base.paywallFreeFirst(n);
+  String paywallFreeFirst(int n) => elided(
+    _words.format('paywallFreeFirst', localeName, {'n': n}) ??
+        _base.paywallFreeFirst(n),
+  );
 
   @override
   String get xwTitle => _words.text('xwTitle') ?? _base.xwTitle;
@@ -8189,14 +8690,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwEvergreen => _words.text('xwEvergreen') ?? _base.xwEvergreen;
 
   @override
-  String xwWordCount(int count) =>
-      _words.format('xwWordCount', localeName, {'count': count}) ??
-      _base.xwWordCount(count);
+  String xwWordCount(int count) => elided(
+    _words.format('xwWordCount', localeName, {'count': count}) ??
+        _base.xwWordCount(count),
+  );
 
   @override
-  String xwStoryCount(int count) =>
-      _words.format('xwStoryCount', localeName, {'count': count}) ??
-      _base.xwStoryCount(count);
+  String xwStoryCount(int count) => elided(
+    _words.format('xwStoryCount', localeName, {'count': count}) ??
+        _base.xwStoryCount(count),
+  );
 
   @override
   String get xwAcross => _words.text('xwAcross') ?? _base.xwAcross;
@@ -8205,12 +8708,13 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwDown => _words.text('xwDown') ?? _base.xwDown;
 
   @override
-  String xwClueHead(int number, String direction) =>
-      _words.format('xwClueHead', localeName, {
-        'number': number,
-        'direction': direction,
-      }) ??
-      _base.xwClueHead(number, direction);
+  String xwClueHead(int number, String direction) => elided(
+    _words.format('xwClueHead', localeName, {
+          'number': number,
+          'direction': direction,
+        }) ??
+        _base.xwClueHead(number, direction),
+  );
 
   @override
   String get xwClues => _words.text('xwClues') ?? _base.xwClues;
@@ -8252,14 +8756,15 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwWholeGrid => _words.text('xwWholeGrid') ?? _base.xwWholeGrid;
 
   @override
-  String xwOff(int count) =>
-      _words.format('xwOff', localeName, {'count': count}) ??
-      _base.xwOff(count);
+  String xwOff(int count) => elided(
+    _words.format('xwOff', localeName, {'count': count}) ?? _base.xwOff(count),
+  );
 
   @override
-  String xwCheckOff(int count) =>
-      _words.format('xwCheckOff', localeName, {'count': count}) ??
-      _base.xwCheckOff(count);
+  String xwCheckOff(int count) => elided(
+    _words.format('xwCheckOff', localeName, {'count': count}) ??
+        _base.xwCheckOff(count),
+  );
 
   @override
   String get xwCheckFine => _words.text('xwCheckFine') ?? _base.xwCheckFine;
@@ -8268,17 +8773,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwCheckEmpty => _words.text('xwCheckEmpty') ?? _base.xwCheckEmpty;
 
   @override
-  String xwChecked(int count) =>
-      _words.format('xwChecked', localeName, {'count': count}) ??
-      _base.xwChecked(count);
+  String xwChecked(int count) => elided(
+    _words.format('xwChecked', localeName, {'count': count}) ??
+        _base.xwChecked(count),
+  );
 
   @override
   String get xwMarked => _words.text('xwMarked') ?? _base.xwMarked;
 
   @override
-  String xwSolved(String time) =>
-      _words.format('xwSolved', localeName, {'time': time}) ??
-      _base.xwSolved(time);
+  String xwSolved(String time) => elided(
+    _words.format('xwSolved', localeName, {'time': time}) ??
+        _base.xwSolved(time),
+  );
 
   @override
   String get xwClean => _words.text('xwClean') ?? _base.xwClean;
@@ -8287,9 +8794,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwFromNews => _words.text('xwFromNews') ?? _base.xwFromNews;
 
   @override
-  String xwHelped(int count) =>
-      _words.format('xwHelped', localeName, {'count': count}) ??
-      _base.xwHelped(count);
+  String xwHelped(int count) => elided(
+    _words.format('xwHelped', localeName, {'count': count}) ??
+        _base.xwHelped(count),
+  );
 
   @override
   String get xwTime => _words.text('xwTime') ?? _base.xwTime;
@@ -8304,13 +8812,14 @@ class RemoteLocalizations extends AppLocalizations {
   String get xwStories => _words.text('xwStories') ?? _base.xwStories;
 
   @override
-  String xwSquare(int row, int column, String letter) =>
-      _words.format('xwSquare', localeName, {
-        'row': row,
-        'column': column,
-        'letter': letter,
-      }) ??
-      _base.xwSquare(row, column, letter);
+  String xwSquare(int row, int column, String letter) => elided(
+    _words.format('xwSquare', localeName, {
+          'row': row,
+          'column': column,
+          'letter': letter,
+        }) ??
+        _base.xwSquare(row, column, letter),
+  );
 
   @override
   String get xwEmpty => _words.text('xwEmpty') ?? _base.xwEmpty;
@@ -8323,22 +8832,25 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('newsWeekTitle') ?? _base.newsWeekTitle;
 
   @override
-  String newsWeekInMinutes(int n) =>
-      _words.format('newsWeekInMinutes', localeName, {'n': n}) ??
-      _base.newsWeekInMinutes(n);
+  String newsWeekInMinutes(int n) => elided(
+    _words.format('newsWeekInMinutes', localeName, {'n': n}) ??
+        _base.newsWeekInMinutes(n),
+  );
 
   @override
-  String newsWeekCount(int stories, int themes) =>
-      _words.format('newsWeekCount', localeName, {
-        'stories': stories,
-        'themes': themes,
-      }) ??
-      _base.newsWeekCount(stories, themes);
+  String newsWeekCount(int stories, int themes) => elided(
+    _words.format('newsWeekCount', localeName, {
+          'stories': stories,
+          'themes': themes,
+        }) ??
+        _base.newsWeekCount(stories, themes),
+  );
 
   @override
-  String newsWeekSoFar(int n) =>
-      _words.format('newsWeekSoFar', localeName, {'n': n}) ??
-      _base.newsWeekSoFar(n);
+  String newsWeekSoFar(int n) => elided(
+    _words.format('newsWeekSoFar', localeName, {'n': n}) ??
+        _base.newsWeekSoFar(n),
+  );
 
   @override
   String get newsWeekListen =>
@@ -8367,9 +8879,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get newsWeekOpen => _words.text('newsWeekOpen') ?? _base.newsWeekOpen;
 
   @override
-  String storyCardKind(int n) =>
-      _words.format('storyCardKind', localeName, {'n': n}) ??
-      _base.storyCardKind(n);
+  String storyCardKind(int n) => elided(
+    _words.format('storyCardKind', localeName, {'n': n}) ??
+        _base.storyCardKind(n),
+  );
 
   @override
   String get storyCardPlay =>
@@ -8481,18 +8994,20 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('sharpenTakeawayKept') ?? _base.sharpenTakeawayKept;
 
   @override
-  String sharpenReviewEyebrow(String title) =>
-      _words.format('sharpenReviewEyebrow', localeName, {'title': title}) ??
-      _base.sharpenReviewEyebrow(title);
+  String sharpenReviewEyebrow(String title) => elided(
+    _words.format('sharpenReviewEyebrow', localeName, {'title': title}) ??
+        _base.sharpenReviewEyebrow(title),
+  );
 
   @override
   String get sharpenTakeawaysProfile =>
       _words.text('sharpenTakeawaysProfile') ?? _base.sharpenTakeawaysProfile;
 
   @override
-  String paywallTrustLine(String date) =>
-      _words.format('paywallTrustLine', localeName, {'date': date}) ??
-      _base.paywallTrustLine(date);
+  String paywallTrustLine(String date) => elided(
+    _words.format('paywallTrustLine', localeName, {'date': date}) ??
+        _base.paywallTrustLine(date),
+  );
 
   @override
   String get paywallRemindNote =>
@@ -8563,11 +9078,12 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallReviewSource') ?? _base.paywallReviewSource;
 
   @override
-  String paywallReviewTranslated(String language) =>
-      _words.format('paywallReviewTranslated', localeName, {
-        'language': language,
-      }) ??
-      _base.paywallReviewTranslated(language);
+  String paywallReviewTranslated(String language) => elided(
+    _words.format('paywallReviewTranslated', localeName, {
+          'language': language,
+        }) ??
+        _base.paywallReviewTranslated(language),
+  );
 
   @override
   String get paywallLangItalian =>
@@ -8582,11 +9098,6 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallTlTodayLine') ?? _base.paywallTlTodayLine;
 
   @override
-  String paywallTlDay(int day) =>
-      _words.format('paywallTlDay', localeName, {'day': day}) ??
-      _base.paywallTlDay(day);
-
-  @override
   String get paywallTlRemindLine =>
       _words.text('paywallTlRemindLine') ?? _base.paywallTlRemindLine;
 
@@ -8599,37 +9110,42 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('paywallTlStartLine') ?? _base.paywallTlStartLine;
 
   @override
-  String paywallHeroTitle(String month) =>
-      _words.format('paywallHeroTitle', localeName, {'month': month}) ??
-      _base.paywallHeroTitle(month);
+  String paywallHeroTitle(String month) => elided(
+    _words.format('paywallHeroTitle', localeName, {'month': month}) ??
+        _base.paywallHeroTitle(month),
+  );
 
   @override
-  String paywallHeroPlan(String subjects) =>
-      _words.format('paywallHeroPlan', localeName, {'subjects': subjects}) ??
-      _base.paywallHeroPlan(subjects);
+  String paywallHeroPlan(String subjects) => elided(
+    _words.format('paywallHeroPlan', localeName, {'subjects': subjects}) ??
+        _base.paywallHeroPlan(subjects),
+  );
 
   @override
   String get paywallHeroPlanPlain =>
       _words.text('paywallHeroPlanPlain') ?? _base.paywallHeroPlanPlain;
 
   @override
-  String paywallFinishBy(String date) =>
-      _words.format('paywallFinishBy', localeName, {'date': date}) ??
-      _base.paywallFinishBy(date);
+  String paywallFinishBy(String date) => elided(
+    _words.format('paywallFinishBy', localeName, {'date': date}) ??
+        _base.paywallFinishBy(date),
+  );
 
   @override
   String get paywallBilledMonthly =>
       _words.text('paywallBilledMonthly') ?? _base.paywallBilledMonthly;
 
   @override
-  String paywallCancelBefore(String date) =>
-      _words.format('paywallCancelBefore', localeName, {'date': date}) ??
-      _base.paywallCancelBefore(date);
+  String paywallCancelBefore(String date) => elided(
+    _words.format('paywallCancelBefore', localeName, {'date': date}) ??
+        _base.paywallCancelBefore(date),
+  );
 
   @override
-  String paywallTryFor(String price) =>
-      _words.format('paywallTryFor', localeName, {'price': price}) ??
-      _base.paywallTryFor(price);
+  String paywallTryFor(String price) => elided(
+    _words.format('paywallTryFor', localeName, {'price': price}) ??
+        _base.paywallTryFor(price),
+  );
 
   @override
   String get paywallContinue =>
@@ -8659,9 +9175,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get libraryTitle => _words.text('libraryTitle') ?? _base.libraryTitle;
 
   @override
-  String libraryBooks(int n) =>
-      _words.format('libraryBooks', localeName, {'n': n}) ??
-      _base.libraryBooks(n);
+  String libraryBooks(int n) => elided(
+    _words.format('libraryBooks', localeName, {'n': n}) ??
+        _base.libraryBooks(n),
+  );
 
   @override
   String get libraryMyList =>
@@ -8692,9 +9209,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('libraryBrowseBooks') ?? _base.libraryBrowseBooks;
 
   @override
-  String libraryProfileValue(int n) =>
-      _words.format('libraryProfileValue', localeName, {'n': n}) ??
-      _base.libraryProfileValue(n);
+  String libraryProfileValue(int n) => elided(
+    _words.format('libraryProfileValue', localeName, {'n': n}) ??
+        _base.libraryProfileValue(n),
+  );
 
   @override
   String get bookAddToList =>
@@ -8713,14 +9231,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('bookRemovedFromList') ?? _base.bookRemovedFromList;
 
   @override
-  String sjKicker(String subject) =>
-      _words.format('sjKicker', localeName, {'subject': subject}) ??
-      _base.sjKicker(subject);
+  String sjKicker(String subject) => elided(
+    _words.format('sjKicker', localeName, {'subject': subject}) ??
+        _base.sjKicker(subject),
+  );
 
   @override
-  String sjIdeasIn(int n, String subject) =>
-      _words.format('sjIdeasIn', localeName, {'n': n, 'subject': subject}) ??
-      _base.sjIdeasIn(n, subject);
+  String sjIdeasIn(int n, String subject) => elided(
+    _words.format('sjIdeasIn', localeName, {'n': n, 'subject': subject}) ??
+        _base.sjIdeasIn(n, subject),
+  );
 
   @override
   String get sjRight => _words.text('sjRight') ?? _base.sjRight;
@@ -8738,17 +9258,19 @@ class RemoteLocalizations extends AppLocalizations {
   String get sjWeeksLine => _words.text('sjWeeksLine') ?? _base.sjWeeksLine;
 
   @override
-  String sjWeeksEmpty(String subject) =>
-      _words.format('sjWeeksEmpty', localeName, {'subject': subject}) ??
-      _base.sjWeeksEmpty(subject);
+  String sjWeeksEmpty(String subject) => elided(
+    _words.format('sjWeeksEmpty', localeName, {'subject': subject}) ??
+        _base.sjWeeksEmpty(subject),
+  );
 
   @override
   String get sjCourses => _words.text('sjCourses') ?? _base.sjCourses;
 
   @override
-  String sjLessons(int done, int total) =>
-      _words.format('sjLessons', localeName, {'done': done, 'total': total}) ??
-      _base.sjLessons(done, total);
+  String sjLessons(int done, int total) => elided(
+    _words.format('sjLessons', localeName, {'done': done, 'total': total}) ??
+        _base.sjLessons(done, total),
+  );
 
   @override
   String get sjContinue => _words.text('sjContinue') ?? _base.sjContinue;
@@ -8763,56 +9285,63 @@ class RemoteLocalizations extends AppLocalizations {
   String get sjFinished => _words.text('sjFinished') ?? _base.sjFinished;
 
   @override
-  String sjReviewDue(int n) =>
-      _words.format('sjReviewDue', localeName, {'n': n}) ??
-      _base.sjReviewDue(n);
+  String sjReviewDue(int n) => elided(
+    _words.format('sjReviewDue', localeName, {'n': n}) ?? _base.sjReviewDue(n),
+  );
 
   @override
   String get sjReviewLine => _words.text('sjReviewLine') ?? _base.sjReviewLine;
 
   @override
-  String sjLockedTitle(String subject) =>
-      _words.format('sjLockedTitle', localeName, {'subject': subject}) ??
-      _base.sjLockedTitle(subject);
+  String sjLockedTitle(String subject) => elided(
+    _words.format('sjLockedTitle', localeName, {'subject': subject}) ??
+        _base.sjLockedTitle(subject),
+  );
 
   @override
-  String sjLockedLine(String subject) =>
-      _words.format('sjLockedLine', localeName, {'subject': subject}) ??
-      _base.sjLockedLine(subject);
+  String sjLockedLine(String subject) => elided(
+    _words.format('sjLockedLine', localeName, {'subject': subject}) ??
+        _base.sjLockedLine(subject),
+  );
 
   @override
   String get sjUnlock => _words.text('sjUnlock') ?? _base.sjUnlock;
 
   @override
-  String sjEntryStart(String subject) =>
-      _words.format('sjEntryStart', localeName, {'subject': subject}) ??
-      _base.sjEntryStart(subject);
+  String sjEntryStart(String subject) => elided(
+    _words.format('sjEntryStart', localeName, {'subject': subject}) ??
+        _base.sjEntryStart(subject),
+  );
 
   @override
-  String sjEntryLevel(int level) =>
-      _words.format('sjEntryLevel', localeName, {'level': level}) ??
-      _base.sjEntryLevel(level);
+  String sjEntryLevel(int level) => elided(
+    _words.format('sjEntryLevel', localeName, {'level': level}) ??
+        _base.sjEntryLevel(level),
+  );
 
   @override
-  String sjEntryRight(int pct) =>
-      _words.format('sjEntryRight', localeName, {'pct': pct}) ??
-      _base.sjEntryRight(pct);
+  String sjEntryRight(int pct) => elided(
+    _words.format('sjEntryRight', localeName, {'pct': pct}) ??
+        _base.sjEntryRight(pct),
+  );
 
   @override
-  String coursesIndexLine(int subjects, int courses) =>
-      _words.format('coursesIndexLine', localeName, {
-        'subjects': subjects,
-        'courses': courses,
-      }) ??
-      _base.coursesIndexLine(subjects, courses);
+  String coursesIndexLine(int subjects, int courses) => elided(
+    _words.format('coursesIndexLine', localeName, {
+          'subjects': subjects,
+          'courses': courses,
+        }) ??
+        _base.coursesIndexLine(subjects, courses),
+  );
 
   @override
-  String coursesSubjectLine(int courses, int lessons) =>
-      _words.format('coursesSubjectLine', localeName, {
-        'courses': courses,
-        'lessons': lessons,
-      }) ??
-      _base.coursesSubjectLine(courses, lessons);
+  String coursesSubjectLine(int courses, int lessons) => elided(
+    _words.format('coursesSubjectLine', localeName, {
+          'courses': courses,
+          'lessons': lessons,
+        }) ??
+        _base.coursesSubjectLine(courses, lessons),
+  );
 
   @override
   String get voiceLimitEyebrow =>
@@ -8839,19 +9368,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('voiceLimitPlusTitle') ?? _base.voiceLimitPlusTitle;
 
   @override
-  String voiceLimitPlusBody(String when) =>
-      _words.format('voiceLimitPlusBody', localeName, {'when': when}) ??
-      _base.voiceLimitPlusBody(when);
+  String voiceLimitPlusBody(String when) => elided(
+    _words.format('voiceLimitPlusBody', localeName, {'when': when}) ??
+        _base.voiceLimitPlusBody(when),
+  );
 
   @override
-  String voiceLimitAtTime(String time) =>
-      _words.format('voiceLimitAtTime', localeName, {'time': time}) ??
-      _base.voiceLimitAtTime(time);
+  String voiceLimitAtTime(String time) => elided(
+    _words.format('voiceLimitAtTime', localeName, {'time': time}) ??
+        _base.voiceLimitAtTime(time),
+  );
 
   @override
-  String voiceLimitTomorrowAt(String time) =>
-      _words.format('voiceLimitTomorrowAt', localeName, {'time': time}) ??
-      _base.voiceLimitTomorrowAt(time);
+  String voiceLimitTomorrowAt(String time) => elided(
+    _words.format('voiceLimitTomorrowAt', localeName, {'time': time}) ??
+        _base.voiceLimitTomorrowAt(time),
+  );
 
   @override
   String get voiceLimitOk => _words.text('voiceLimitOk') ?? _base.voiceLimitOk;
@@ -8905,40 +9437,47 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('lessonKindWatch') ?? _base.lessonKindWatch;
 
   @override
-  String coursesCount(int n) =>
-      _words.format('coursesCount', localeName, {'n': n}) ??
-      _base.coursesCount(n);
+  String coursesCount(int n) => elided(
+    _words.format('coursesCount', localeName, {'n': n}) ??
+        _base.coursesCount(n),
+  );
 
   @override
-  String lessonsCount(int n) =>
-      _words.format('lessonsCount', localeName, {'n': n}) ??
-      _base.lessonsCount(n);
+  String lessonsCount(int n) => elided(
+    _words.format('lessonsCount', localeName, {'n': n}) ??
+        _base.lessonsCount(n),
+  );
 
   @override
-  String partsCount(int n) =>
-      _words.format('partsCount', localeName, {'n': n}) ?? _base.partsCount(n);
+  String partsCount(int n) => elided(
+    _words.format('partsCount', localeName, {'n': n}) ?? _base.partsCount(n),
+  );
 
   @override
-  String lessonsDoneOf(int done, int total) =>
-      _words.format('lessonsDoneOf', localeName, {
-        'done': done,
-        'total': total,
-      }) ??
-      _base.lessonsDoneOf(done, total);
+  String lessonsDoneOf(int done, int total) => elided(
+    _words.format('lessonsDoneOf', localeName, {
+          'done': done,
+          'total': total,
+        }) ??
+        _base.lessonsDoneOf(done, total),
+  );
 
   @override
-  String doneOf(int done, int total) =>
-      _words.format('doneOf', localeName, {'done': done, 'total': total}) ??
-      _base.doneOf(done, total);
+  String doneOf(int done, int total) => elided(
+    _words.format('doneOf', localeName, {'done': done, 'total': total}) ??
+        _base.doneOf(done, total),
+  );
 
   @override
-  String hoursLabel(int h) =>
-      _words.format('hoursLabel', localeName, {'h': h}) ?? _base.hoursLabel(h);
+  String hoursLabel(int h) => elided(
+    _words.format('hoursLabel', localeName, {'h': h}) ?? _base.hoursLabel(h),
+  );
 
   @override
-  String hoursMinutesLabel(int h, int m) =>
-      _words.format('hoursMinutesLabel', localeName, {'h': h, 'm': m}) ??
-      _base.hoursMinutesLabel(h, m);
+  String hoursMinutesLabel(int h, int m) => elided(
+    _words.format('hoursMinutesLabel', localeName, {'h': h, 'm': m}) ??
+        _base.hoursMinutesLabel(h, m),
+  );
 
   @override
   String get courseStart => _words.text('courseStart') ?? _base.courseStart;
@@ -8948,9 +9487,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('courseStartAgain') ?? _base.courseStartAgain;
 
   @override
-  String courseContinueLesson(int n) =>
-      _words.format('courseContinueLesson', localeName, {'n': n}) ??
-      _base.courseContinueLesson(n);
+  String courseContinueLesson(int n) => elided(
+    _words.format('courseContinueLesson', localeName, {'n': n}) ??
+        _base.courseContinueLesson(n),
+  );
 
   @override
   String get courseListenRest =>
@@ -8961,13 +9501,15 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('courseListenAll') ?? _base.courseListenAll;
 
   @override
-  String coursePart(int n) =>
-      _words.format('coursePart', localeName, {'n': n}) ?? _base.coursePart(n);
+  String coursePart(int n) => elided(
+    _words.format('coursePart', localeName, {'n': n}) ?? _base.coursePart(n),
+  );
 
   @override
-  String lessonNumberA11y(String title, int n) =>
-      _words.format('lessonNumberA11y', localeName, {'title': title, 'n': n}) ??
-      _base.lessonNumberA11y(title, n);
+  String lessonNumberA11y(String title, int n) => elided(
+    _words.format('lessonNumberA11y', localeName, {'title': title, 'n': n}) ??
+        _base.lessonNumberA11y(title, n),
+  );
 
   @override
   String get lessonDoneA11y =>
@@ -8982,9 +9524,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('lessonLockedFirst') ?? _base.lessonLockedFirst;
 
   @override
-  String lessonOfTotal(int n, int total) =>
-      _words.format('lessonOfTotal', localeName, {'n': n, 'total': total}) ??
-      _base.lessonOfTotal(n, total);
+  String lessonOfTotal(int n, int total) => elided(
+    _words.format('lessonOfTotal', localeName, {'n': n, 'total': total}) ??
+        _base.lessonOfTotal(n, total),
+  );
 
   @override
   String get lessonFinishCourse =>
@@ -9010,9 +9553,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('renewCancelAndroid') ?? _base.renewCancelAndroid;
 
   @override
-  String learnForShelf(String skill) =>
-      _words.format('learnForShelf', localeName, {'skill': skill}) ??
-      _base.learnForShelf(skill);
+  String learnForShelf(String skill) => elided(
+    _words.format('learnForShelf', localeName, {'skill': skill}) ??
+        _base.learnForShelf(skill),
+  );
 
   @override
   String get learnForLine => _words.text('learnForLine') ?? _base.learnForLine;
@@ -9040,8 +9584,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get slotWatch => _words.text('slotWatch') ?? _base.slotWatch;
 
   @override
-  String slotHead(int n) =>
-      _words.format('slotHead', localeName, {'n': n}) ?? _base.slotHead(n);
+  String slotHead(int n) => elided(
+    _words.format('slotHead', localeName, {'n': n}) ?? _base.slotHead(n),
+  );
 
   @override
   String get messageHide => _words.text('messageHide') ?? _base.messageHide;
@@ -9076,29 +9621,33 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('crowdSidesTitle') ?? _base.crowdSidesTitle;
 
   @override
-  String crowdRight(int pct) =>
-      _words.format('crowdRight', localeName, {'pct': pct}) ??
-      _base.crowdRight(pct);
+  String crowdRight(int pct) => elided(
+    _words.format('crowdRight', localeName, {'pct': pct}) ??
+        _base.crowdRight(pct),
+  );
 
   @override
-  String crowdAnswers(int n, String count) =>
-      _words.format('crowdAnswers', localeName, {'n': n, 'count': count}) ??
-      _base.crowdAnswers(n, count);
+  String crowdAnswers(int n, String count) => elided(
+    _words.format('crowdAnswers', localeName, {'n': n, 'count': count}) ??
+        _base.crowdAnswers(n, count),
+  );
 
   @override
-  String crowdPlayers(int n, String count) =>
-      _words.format('crowdPlayers', localeName, {'n': n, 'count': count}) ??
-      _base.crowdPlayers(n, count);
+  String crowdPlayers(int n, String count) => elided(
+    _words.format('crowdPlayers', localeName, {'n': n, 'count': count}) ??
+        _base.crowdPlayers(n, count),
+  );
 
   @override
-  String crowdFewSoFar(int n, String count) =>
-      _words.format('crowdFewSoFar', localeName, {'n': n, 'count': count}) ??
-      _base.crowdFewSoFar(n, count);
+  String crowdFewSoFar(int n, String count) => elided(
+    _words.format('crowdFewSoFar', localeName, {'n': n, 'count': count}) ??
+        _base.crowdFewSoFar(n, count),
+  );
 
   @override
-  String crowdPct(int pct) =>
-      _words.format('crowdPct', localeName, {'pct': pct}) ??
-      _base.crowdPct(pct);
+  String crowdPct(int pct) => elided(
+    _words.format('crowdPct', localeName, {'pct': pct}) ?? _base.crowdPct(pct),
+  );
 
   @override
   String get crowdYou => _words.text('crowdYou') ?? _base.crowdYou;
@@ -9112,19 +9661,22 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('crowdAnswerMark') ?? _base.crowdAnswerMark;
 
   @override
-  String crowdMedian(String value) =>
-      _words.format('crowdMedian', localeName, {'value': value}) ??
-      _base.crowdMedian(value);
+  String crowdMedian(String value) => elided(
+    _words.format('crowdMedian', localeName, {'value': value}) ??
+        _base.crowdMedian(value),
+  );
 
   @override
-  String crowdAverage(String value) =>
-      _words.format('crowdAverage', localeName, {'value': value}) ??
-      _base.crowdAverage(value);
+  String crowdAverage(String value) => elided(
+    _words.format('crowdAverage', localeName, {'value': value}) ??
+        _base.crowdAverage(value),
+  );
 
   @override
-  String crowdSameSide(int pct) =>
-      _words.format('crowdSameSide', localeName, {'pct': pct}) ??
-      _base.crowdSameSide(pct);
+  String crowdSameSide(int pct) => elided(
+    _words.format('crowdSameSide', localeName, {'pct': pct}) ??
+        _base.crowdSameSide(pct),
+  );
 
   @override
   String get crowdTooLow => _words.text('crowdTooLow') ?? _base.crowdTooLow;
@@ -9133,36 +9685,41 @@ class RemoteLocalizations extends AppLocalizations {
   String get crowdTooHigh => _words.text('crowdTooHigh') ?? _base.crowdTooHigh;
 
   @override
-  String subjLevelNode(int n) =>
-      _words.format('subjLevelNode', localeName, {'n': n}) ??
-      _base.subjLevelNode(n);
+  String subjLevelNode(int n) => elided(
+    _words.format('subjLevelNode', localeName, {'n': n}) ??
+        _base.subjLevelNode(n),
+  );
 
   @override
-  String subjLevelToNext(int n, int next) =>
-      _words.format('subjLevelToNext', localeName, {'n': n, 'next': next}) ??
-      _base.subjLevelToNext(n, next);
+  String subjLevelToNext(int n, int next) => elided(
+    _words.format('subjLevelToNext', localeName, {'n': n, 'next': next}) ??
+        _base.subjLevelToNext(n, next),
+  );
 
   @override
-  String subjLevelRead(String subject) =>
-      _words.format('subjLevelRead', localeName, {'subject': subject}) ??
-      _base.subjLevelRead(subject);
+  String subjLevelRead(String subject) => elided(
+    _words.format('subjLevelRead', localeName, {'subject': subject}) ??
+        _base.subjLevelRead(subject),
+  );
 
   @override
   String get subjLevelDone =>
       _words.text('subjLevelDone') ?? _base.subjLevelDone;
 
   @override
-  String subjLevelUpLine(String subject, int n) =>
-      _words.format('subjLevelUpLine', localeName, {
-        'subject': subject,
-        'n': n,
-      }) ??
-      _base.subjLevelUpLine(subject, n);
+  String subjLevelUpLine(String subject, int n) => elided(
+    _words.format('subjLevelUpLine', localeName, {
+          'subject': subject,
+          'n': n,
+        }) ??
+        _base.subjLevelUpLine(subject, n),
+  );
 
   @override
-  String subjLevelUpTitle(String tier) =>
-      _words.format('subjLevelUpTitle', localeName, {'tier': tier}) ??
-      _base.subjLevelUpTitle(tier);
+  String subjLevelUpTitle(String tier) => elided(
+    _words.format('subjLevelUpTitle', localeName, {'tier': tier}) ??
+        _base.subjLevelUpTitle(tier),
+  );
 
   @override
   String get subjLevelUpGo =>
@@ -9184,47 +9741,52 @@ class RemoteLocalizations extends AppLocalizations {
   String get subjTier5 => _words.text('subjTier5') ?? _base.subjTier5;
 
   @override
-  String cardLevelChip(int n) =>
-      _words.format('cardLevelChip', localeName, {'n': n}) ??
-      _base.cardLevelChip(n);
+  String cardLevelChip(int n) => elided(
+    _words.format('cardLevelChip', localeName, {'n': n}) ??
+        _base.cardLevelChip(n),
+  );
 
   @override
-  String dayEndKicker(String day, int n) =>
-      _words.format('dayEndKicker', localeName, {'day': day, 'n': n}) ??
-      _base.dayEndKicker(day, n);
+  String dayEndKicker(String day, int n) => elided(
+    _words.format('dayEndKicker', localeName, {'day': day, 'n': n}) ??
+        _base.dayEndKicker(day, n),
+  );
 
   @override
-  String dayEndAll(String w, int n) =>
-      _words.format('dayEndAll', localeName, {'w': w, 'n': n}) ??
-      _base.dayEndAll(w, n);
+  String dayEndAll(String w, int n) => elided(
+    _words.format('dayEndAll', localeName, {'w': w, 'n': n}) ??
+        _base.dayEndAll(w, n),
+  );
 
   @override
-  String dayEndSome(int read, int n) =>
-      _words.format('dayEndSome', localeName, {'read': read, 'n': n}) ??
-      _base.dayEndSome(read, n);
+  String dayEndSome(int read, int n) => elided(
+    _words.format('dayEndSome', localeName, {'read': read, 'n': n}) ??
+        _base.dayEndSome(read, n),
+  );
 
   @override
-  String dayEndRowLevel(int n) =>
-      _words.format('dayEndRowLevel', localeName, {'n': n}) ??
-      _base.dayEndRowLevel(n);
+  String dayEndRowLevel(int n) => elided(
+    _words.format('dayEndRowLevel', localeName, {'n': n}) ??
+        _base.dayEndRowLevel(n),
+  );
 
   @override
-  String dayEndNextLine(int n, String subject) =>
-      _words.format('dayEndNextLine', localeName, {
-        'n': n,
-        'subject': subject,
-      }) ??
-      _base.dayEndNextLine(n, subject);
+  String dayEndNextLine(int n, String subject) => elided(
+    _words.format('dayEndNextLine', localeName, {'n': n, 'subject': subject}) ??
+        _base.dayEndNextLine(n, subject),
+  );
 
   @override
-  String dayEndNextTier(String tier) =>
-      _words.format('dayEndNextTier', localeName, {'tier': tier}) ??
-      _base.dayEndNextTier(tier);
+  String dayEndNextTier(String tier) => elided(
+    _words.format('dayEndNextTier', localeName, {'tier': tier}) ??
+        _base.dayEndNextTier(tier),
+  );
 
   @override
-  String dayEndNextLevel(int n) =>
-      _words.format('dayEndNextLevel', localeName, {'n': n}) ??
-      _base.dayEndNextLevel(n);
+  String dayEndNextLevel(int n) => elided(
+    _words.format('dayEndNextLevel', localeName, {'n': n}) ??
+        _base.dayEndNextLevel(n),
+  );
 
   @override
   String get dayEndGo => _words.text('dayEndGo') ?? _base.dayEndGo;
@@ -9238,9 +9800,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('improvingKicker') ?? _base.improvingKicker;
 
   @override
-  String improvingTitle(String subject) =>
-      _words.format('improvingTitle', localeName, {'subject': subject}) ??
-      _base.improvingTitle(subject);
+  String improvingTitle(String subject) => elided(
+    _words.format('improvingTitle', localeName, {'subject': subject}) ??
+        _base.improvingTitle(subject),
+  );
 
   @override
   String get improvingTitleAll =>
@@ -9251,9 +9814,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('improvingOutOf') ?? _base.improvingOutOf;
 
   @override
-  String improvingDelta(int n, String day) =>
-      _words.format('improvingDelta', localeName, {'n': n, 'day': day}) ??
-      _base.improvingDelta(n, day);
+  String improvingDelta(int n, String day) => elided(
+    _words.format('improvingDelta', localeName, {'n': n, 'day': day}) ??
+        _base.improvingDelta(n, day),
+  );
 
   @override
   String get improvingCaption =>
@@ -9268,9 +9832,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('improvingAlso') ?? _base.improvingAlso;
 
   @override
-  String improvingRowOutOf(int n) =>
-      _words.format('improvingRowOutOf', localeName, {'n': n}) ??
-      _base.improvingRowOutOf(n);
+  String improvingRowOutOf(int n) => elided(
+    _words.format('improvingRowOutOf', localeName, {'n': n}) ??
+        _base.improvingRowOutOf(n),
+  );
 
   @override
   String get improvingGo => _words.text('improvingGo') ?? _base.improvingGo;
@@ -9280,14 +9845,16 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('weekGoalKicker') ?? _base.weekGoalKicker;
 
   @override
-  String weekGoalTitle(String w) =>
-      _words.format('weekGoalTitle', localeName, {'w': w}) ??
-      _base.weekGoalTitle(w);
+  String weekGoalTitle(String w) => elided(
+    _words.format('weekGoalTitle', localeName, {'w': w}) ??
+        _base.weekGoalTitle(w),
+  );
 
   @override
-  String weekGoalNeed(int n) =>
-      _words.format('weekGoalNeed', localeName, {'n': n}) ??
-      _base.weekGoalNeed(n);
+  String weekGoalNeed(int n) => elided(
+    _words.format('weekGoalNeed', localeName, {'n': n}) ??
+        _base.weekGoalNeed(n),
+  );
 
   @override
   String get weekGoalFull => _words.text('weekGoalFull') ?? _base.weekGoalFull;
@@ -9301,18 +9868,19 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('weekGoalToday') ?? _base.weekGoalToday;
 
   @override
-  String weekGoalRun(int n) =>
-      _words.format('weekGoalRun', localeName, {'n': n}) ??
-      _base.weekGoalRun(n);
+  String weekGoalRun(int n) => elided(
+    _words.format('weekGoalRun', localeName, {'n': n}) ?? _base.weekGoalRun(n),
+  );
 
   @override
   String get weekGoalRunNext =>
       _words.text('weekGoalRunNext') ?? _base.weekGoalRunNext;
 
   @override
-  String weekGoalJollies(int n) =>
-      _words.format('weekGoalJollies', localeName, {'n': n}) ??
-      _base.weekGoalJollies(n);
+  String weekGoalJollies(int n) => elided(
+    _words.format('weekGoalJollies', localeName, {'n': n}) ??
+        _base.weekGoalJollies(n),
+  );
 
   @override
   String get weekGoalJollyHow =>
@@ -9322,9 +9890,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get weekGoalGo => _words.text('weekGoalGo') ?? _base.weekGoalGo;
 
   @override
-  String weekGoalNudgeTitle(int n) =>
-      _words.format('weekGoalNudgeTitle', localeName, {'n': n}) ??
-      _base.weekGoalNudgeTitle(n);
+  String weekGoalNudgeTitle(int n) => elided(
+    _words.format('weekGoalNudgeTitle', localeName, {'n': n}) ??
+        _base.weekGoalNudgeTitle(n),
+  );
 
   @override
   String get weekGoalNudgeBody =>
@@ -9343,34 +9912,38 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('lessHintTitle') ?? _base.lessHintTitle;
 
   @override
-  String lessHintBody(String subject) =>
-      _words.format('lessHintBody', localeName, {'subject': subject}) ??
-      _base.lessHintBody(subject);
+  String lessHintBody(String subject) => elided(
+    _words.format('lessHintBody', localeName, {'subject': subject}) ??
+        _base.lessHintBody(subject),
+  );
 
   @override
   String get lessHintOk => _words.text('lessHintOk') ?? _base.lessHintOk;
 
   @override
-  String lessToast(String subject) =>
-      _words.format('lessToast', localeName, {'subject': subject}) ??
-      _base.lessToast(subject);
+  String lessToast(String subject) => elided(
+    _words.format('lessToast', localeName, {'subject': subject}) ??
+        _base.lessToast(subject),
+  );
 
   @override
   String get lessToastWhen =>
       _words.text('lessToastWhen') ?? _base.lessToastWhen;
 
   @override
-  String understoodLess(String subject) =>
-      _words.format('understoodLess', localeName, {'subject': subject}) ??
-      _base.understoodLess(subject);
+  String understoodLess(String subject) => elided(
+    _words.format('understoodLess', localeName, {'subject': subject}) ??
+        _base.understoodLess(subject),
+  );
 
   @override
-  String understoodMonth(int after, int before) =>
-      _words.format('understoodMonth', localeName, {
-        'after': after,
-        'before': before,
-      }) ??
-      _base.understoodMonth(after, before);
+  String understoodMonth(int after, int before) => elided(
+    _words.format('understoodMonth', localeName, {
+          'after': after,
+          'before': before,
+        }) ??
+        _base.understoodMonth(after, before),
+  );
 
   @override
   String get understoodOk => _words.text('understoodOk') ?? _base.understoodOk;
@@ -9384,22 +9957,25 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('suggestEyebrow') ?? _base.suggestEyebrow;
 
   @override
-  String suggestLine(int n, String genre) =>
-      _words.format('suggestLine', localeName, {'n': n, 'genre': genre}) ??
-      _base.suggestLine(n, genre);
+  String suggestLine(int n, String genre) => elided(
+    _words.format('suggestLine', localeName, {'n': n, 'genre': genre}) ??
+        _base.suggestLine(n, genre),
+  );
 
   @override
-  String suggestMore(String genre) =>
-      _words.format('suggestMore', localeName, {'genre': genre}) ??
-      _base.suggestMore(genre);
+  String suggestMore(String genre) => elided(
+    _words.format('suggestMore', localeName, {'genre': genre}) ??
+        _base.suggestMore(genre),
+  );
 
   @override
   String get suggestNo => _words.text('suggestNo') ?? _base.suggestNo;
 
   @override
-  String suggestDone(String genre) =>
-      _words.format('suggestDone', localeName, {'genre': genre}) ??
-      _base.suggestDone(genre);
+  String suggestDone(String genre) => elided(
+    _words.format('suggestDone', localeName, {'genre': genre}) ??
+        _base.suggestDone(genre),
+  );
 
   @override
   String get skillsHubTitle =>
@@ -9413,9 +9989,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get skillsHubTop => _words.text('skillsHubTop') ?? _base.skillsHubTop;
 
   @override
-  String skillsHubWeek(String n) =>
-      _words.format('skillsHubWeek', localeName, {'n': n}) ??
-      _base.skillsHubWeek(n);
+  String skillsHubWeek(String n) => elided(
+    _words.format('skillsHubWeek', localeName, {'n': n}) ??
+        _base.skillsHubWeek(n),
+  );
 
   @override
   String get skillsHubPick =>
@@ -9425,9 +10002,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get skillMoves => _words.text('skillMoves') ?? _base.skillMoves;
 
   @override
-  String skillMoveRead(int n) =>
-      _words.format('skillMoveRead', localeName, {'n': n}) ??
-      _base.skillMoveRead(n);
+  String skillMoveRead(int n) => elided(
+    _words.format('skillMoveRead', localeName, {'n': n}) ??
+        _base.skillMoveRead(n),
+  );
 
   @override
   String get skillCards => _words.text('skillCards') ?? _base.skillCards;
@@ -9482,9 +10060,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('firstMirrorTitle') ?? _base.firstMirrorTitle;
 
   @override
-  String firstMirrorLoves(String subjects) =>
-      _words.format('firstMirrorLoves', localeName, {'subjects': subjects}) ??
-      _base.firstMirrorLoves(subjects);
+  String firstMirrorLoves(String subjects) => elided(
+    _words.format('firstMirrorLoves', localeName, {'subjects': subjects}) ??
+        _base.firstMirrorLoves(subjects),
+  );
 
   @override
   String get firstMirrorOpen =>
@@ -9520,8 +10099,9 @@ class RemoteLocalizations extends AppLocalizations {
   String get goalsLine => _words.text('goalsLine') ?? _base.goalsLine;
 
   @override
-  String goalStep(int n) =>
-      _words.format('goalStep', localeName, {'n': n}) ?? _base.goalStep(n);
+  String goalStep(int n) => elided(
+    _words.format('goalStep', localeName, {'n': n}) ?? _base.goalStep(n),
+  );
 
   @override
   String get goalFirst => _words.text('goalFirst') ?? _base.goalFirst;
@@ -9550,9 +10130,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get goalFreeLine => _words.text('goalFreeLine') ?? _base.goalFreeLine;
 
   @override
-  String goalScore(int n, int m) =>
-      _words.format('goalScore', localeName, {'n': n, 'm': m}) ??
-      _base.goalScore(n, m);
+  String goalScore(int n, int m) => elided(
+    _words.format('goalScore', localeName, {'n': n, 'm': m}) ??
+        _base.goalScore(n, m),
+  );
 
   @override
   String get goalBefore => _words.text('goalBefore') ?? _base.goalBefore;
@@ -9629,14 +10210,16 @@ class RemoteLocalizations extends AppLocalizations {
   String get newsAskNote => _words.text('newsAskNote') ?? _base.newsAskNote;
 
   @override
-  String lessonUpNext(int n, int total) =>
-      _words.format('lessonUpNext', localeName, {'n': n, 'total': total}) ??
-      _base.lessonUpNext(n, total);
+  String lessonUpNext(int n, int total) => elided(
+    _words.format('lessonUpNext', localeName, {'n': n, 'total': total}) ??
+        _base.lessonUpNext(n, total),
+  );
 
   @override
-  String firstDayOfGoal(String n, String goal) =>
-      _words.format('firstDayOfGoal', localeName, {'n': n, 'goal': goal}) ??
-      _base.firstDayOfGoal(n, goal);
+  String firstDayOfGoal(String n, String goal) => elided(
+    _words.format('firstDayOfGoal', localeName, {'n': n, 'goal': goal}) ??
+        _base.firstDayOfGoal(n, goal),
+  );
 
   @override
   String get aiWordsTitle => _words.text('aiWordsTitle') ?? _base.aiWordsTitle;
@@ -9663,9 +10246,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('perkListenLine') ?? _base.perkListenLine;
 
   @override
-  String paywallFiveDiff(int n) =>
-      _words.format('paywallFiveDiff', localeName, {'n': n}) ??
-      _base.paywallFiveDiff(n);
+  String paywallFiveDiff(int n) => elided(
+    _words.format('paywallFiveDiff', localeName, {'n': n}) ??
+        _base.paywallFiveDiff(n),
+  );
 
   @override
   String get paywallListenTitle =>
@@ -9734,9 +10318,9 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('playerNothingNext') ?? _base.playerNothingNext;
 
   @override
-  String playerItems(int n) =>
-      _words.format('playerItems', localeName, {'n': n}) ??
-      _base.playerItems(n);
+  String playerItems(int n) => elided(
+    _words.format('playerItems', localeName, {'n': n}) ?? _base.playerItems(n),
+  );
 
   @override
   String get playerAutoplay =>
@@ -9774,9 +10358,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('playerSleepTimer') ?? _base.playerSleepTimer;
 
   @override
-  String playerStopsIn(String time) =>
-      _words.format('playerStopsIn', localeName, {'time': time}) ??
-      _base.playerStopsIn(time);
+  String playerStopsIn(String time) => elided(
+    _words.format('playerStopsIn', localeName, {'time': time}) ??
+        _base.playerStopsIn(time),
+  );
 
   @override
   String get playerSleepLine =>
@@ -9799,9 +10384,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('playerHourUnit') ?? _base.playerHourUnit;
 
   @override
-  String playerMinutesSaid(int n) =>
-      _words.format('playerMinutesSaid', localeName, {'n': n}) ??
-      _base.playerMinutesSaid(n);
+  String playerMinutesSaid(int n) => elided(
+    _words.format('playerMinutesSaid', localeName, {'n': n}) ??
+        _base.playerMinutesSaid(n),
+  );
 
   @override
   String get playerHourSaid =>
@@ -9820,9 +10406,10 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('playerEndPartShort') ?? _base.playerEndPartShort;
 
   @override
-  String playerLessonIn(int n, String course) =>
-      _words.format('playerLessonIn', localeName, {'n': n, 'course': course}) ??
-      _base.playerLessonIn(n, course);
+  String playerLessonIn(int n, String course) => elided(
+    _words.format('playerLessonIn', localeName, {'n': n, 'course': course}) ??
+        _base.playerLessonIn(n, course),
+  );
 
   @override
   String get courseInProgress =>
@@ -9844,47 +10431,54 @@ class RemoteLocalizations extends AppLocalizations {
       _words.text('recordCardHead') ?? _base.recordCardHead;
 
   @override
-  String recordSaid(String pct) =>
-      _words.format('recordSaid', localeName, {'pct': pct}) ??
-      _base.recordSaid(pct);
+  String recordSaid(String pct) => elided(
+    _words.format('recordSaid', localeName, {'pct': pct}) ??
+        _base.recordSaid(pct),
+  );
 
   @override
-  String recordRight(String pct) =>
-      _words.format('recordRight', localeName, {'pct': pct}) ??
-      _base.recordRight(pct);
+  String recordRight(String pct) => elided(
+    _words.format('recordRight', localeName, {'pct': pct}) ??
+        _base.recordRight(pct),
+  );
 
   @override
-  String recordEven(int n) =>
-      _words.format('recordEven', localeName, {'n': n}) ?? _base.recordEven(n);
+  String recordEven(int n) => elided(
+    _words.format('recordEven', localeName, {'n': n}) ?? _base.recordEven(n),
+  );
 
   @override
-  String recordOver(int n) =>
-      _words.format('recordOver', localeName, {'n': n}) ?? _base.recordOver(n);
+  String recordOver(int n) => elided(
+    _words.format('recordOver', localeName, {'n': n}) ?? _base.recordOver(n),
+  );
 
   @override
-  String recordUnder(int n) =>
-      _words.format('recordUnder', localeName, {'n': n}) ??
-      _base.recordUnder(n);
+  String recordUnder(int n) => elided(
+    _words.format('recordUnder', localeName, {'n': n}) ?? _base.recordUnder(n),
+  );
 
   @override
-  String recordCalls(int n) =>
-      _words.format('recordCalls', localeName, {'n': n}) ??
-      _base.recordCalls(n);
+  String recordCalls(int n) => elided(
+    _words.format('recordCalls', localeName, {'n': n}) ?? _base.recordCalls(n),
+  );
 
   @override
-  String recordMissing(String what) =>
-      _words.format('recordMissing', localeName, {'what': what}) ??
-      _base.recordMissing(what);
+  String recordMissing(String what) => elided(
+    _words.format('recordMissing', localeName, {'what': what}) ??
+        _base.recordMissing(what),
+  );
 
   @override
   String recordShareWords(String calls, int said, int right, String verdict) =>
-      _words.format('recordShareWords', localeName, {
-        'calls': calls,
-        'said': said,
-        'right': right,
-        'verdict': verdict,
-      }) ??
-      _base.recordShareWords(calls, said, right, verdict);
+      elided(
+        _words.format('recordShareWords', localeName, {
+              'calls': calls,
+              'said': said,
+              'right': right,
+              'verdict': verdict,
+            }) ??
+            _base.recordShareWords(calls, said, right, verdict),
+      );
 
   @override
   String get notifyDailyName =>
@@ -9921,4 +10515,8 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get sixthCourseFree =>
       _words.text('sixthCourseFree') ?? _base.sixthCourseFree;
+
+  @override
+  String get settingsTitle =>
+      _words.text('settingsTitle') ?? _base.settingsTitle;
 }

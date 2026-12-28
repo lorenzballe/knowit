@@ -6,8 +6,8 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "conditional",
-  "question": "The Tsar Bomba has two parts. Which one goes off first?",
-  "answer": "The plutonium sphere goes first. Its explosive layers crush the plutonium core until its nuclei split in fission. That blast ignites the hydrogen in the surrounding cylinder, whose nuclei fuse in the second stage.",
+  "question": "A hydrogen bomb has two parts. Which one goes off first?",
+  "answer": "The plutonium sphere goes first. Its explosive layers crush the core until its nuclei split, which is fission. That blast ignites the hydrogen in the cylinder, whose nuclei fuse. The Tsar Bomba, the most powerful ever, had a third stage.",
   "move": "Fission is the match; hydrogen fusion is the fire it lights.",
   "keywords": [
     "tsar bomba",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A cross-section view of the Tsar Bomba asks which part explodes first: the plutonium sphere or the hydrogen cylinder. The reader taps the part they think goes off first."
+    "label": "A cross-section view of a hydrogen bomb asks which part explodes first: the plutonium sphere or the hydrogen cylinder. The reader taps the part they think goes off first."
   },
-  "source": "Geopop, “Bomba Zar in 3D: ecco come funziona l’arma atomica più potente mai realizzata” (YouTube, 2024)",
-  "reference": "https://www.youtube.com/watch?v=tesv0xoNhCo&t=289s",
+  "source": "Bulletin of the Atomic Scientists, 2021",
+  "reference": "https://thebulletin.org/2021/11/the-untold-story-of-the-worlds-biggest-nuclear-bomb/",
   "written": "2026-11-03"
 }

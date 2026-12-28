@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../../data/card_pages.dart' show kCardsBase;
+import '../../../data/topics.dart' show inkOn;
 import '../../../theme.dart';
 import '../../../widgets/web/card_thumb.dart';
 import 'daily_card_block.dart';
@@ -310,12 +311,17 @@ class DailyButton extends StatelessWidget {
     super.key,
     required this.onTap,
     this.quiet = false,
+    this.onPage = false,
     this.wide = 12,
   });
 
   final String label;
   final VoidCallback onTap;
   final bool quiet;
+
+  /// Whether it stands on the page rather than on a card: then it is the
+  /// page's own reverse, ink on paper and paper on the night.
+  final bool onPage;
 
   /// The room beside its word.
   final double wide;
@@ -335,6 +341,8 @@ class DailyButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: quiet
               ? Colors.white.withValues(alpha: .2)
+              : onPage
+              ? context.p.inverse
               : const Color(0xFFF2F1EC),
           borderRadius: BorderRadius.circular(27),
         ),
@@ -346,7 +354,11 @@ class DailyButton extends StatelessWidget {
             weight: FontWeight.w700,
             height: 1.15,
             spacing: -.2,
-            color: quiet ? Colors.white : const Color(0xFF0A0A0C),
+            color: quiet
+                ? Colors.white
+                : onPage
+                ? context.p.onInverse
+                : const Color(0xFF0A0A0C),
           ),
         ),
       ),
@@ -569,13 +581,23 @@ class DailyPhoto extends StatelessWidget {
 /// for every part of the whole, the part it speaks of lighting up from the
 /// middle.
 class NumberArt extends StatelessWidget {
-  const NumberArt({super.key, required this.item, this.tag, this.ground});
+  const NumberArt({
+    super.key,
+    required this.item,
+    this.tag,
+    this.ground,
+    this.onPaper = false,
+  });
 
   final DailyItem item;
   final String? tag;
 
   /// The colour of the dots not lit; white on a coloured card.
   final Color? ground;
+
+  /// Whether the marks stand on the light page: the lit ones are then ink on
+  /// a disc of their colour, which alone would fade into the paper.
+  final bool onPaper;
 
   static String? _shape(Object? v) =>
       v is String && (v == 'bottle' || kDailyShapes.containsKey(v)) ? v : null;
@@ -628,6 +650,7 @@ class NumberArt extends StatelessWidget {
           colour: item.colour('accent', const Color(0xFFFFE600)),
           paced: pace > 0,
           ground: ground ?? Colors.white,
+          onPaper: onPaper,
           shape: _shape(dots['shape']),
           litShape: _shape(dots['litShape']),
         ),
@@ -659,6 +682,7 @@ class DotsPainter extends CustomPainter {
     required this.colour,
     this.paced = false,
     this.ground = Colors.white,
+    this.onPaper = false,
     this.shape,
     this.litShape,
   });
@@ -666,7 +690,7 @@ class DotsPainter extends CustomPainter {
   final int count, lit;
   final double t;
   final Color colour, ground;
-  final bool paced;
+  final bool paced, onPaper;
   final String? shape, litShape;
 
   static const double _golden = 2.399963229728653;
@@ -758,7 +782,8 @@ class DotsPainter extends CustomPainter {
     final double mark = shape == null
         ? math.min(9, step * .4) / .3 * .82
         : math.min(34, step * 1.62);
-    for (int i = count - 1; i >= 0; i--) {
+    // Where a mark stands, how much of it has come, and how lit it is.
+    (Offset, double, double) place(int i) {
       final double r = step * math.sqrt(i + .5);
       // Everyone comes in from the middle outward, then the lit catch.
       final double here = paced
@@ -766,7 +791,6 @@ class DotsPainter extends CustomPainter {
           : Curves.easeOutCubic.transform(
               ((t * 2.2 - r / radius) / .9).clamp(0, 1),
             );
-      if (here <= 0) continue;
       final Offset at =
           middle +
           Offset(math.cos(i * _golden), math.sin(i * _golden)) *
@@ -779,6 +803,27 @@ class DotsPainter extends CustomPainter {
             ? ((t - from) * lit).clamp(0, 1)
             : ((t - .42 - from * .42) / .16).clamp(0, 1);
       }
+      return (at, here, on);
+    }
+
+    void disc(Offset at, double on, double alpha) => canvas.drawCircle(
+      at,
+      mark * (.62 + .4 * (1 - on)),
+      Paint()..color = colour.withValues(alpha: alpha * on),
+    );
+
+    // On paper the discs are solid: all of them first, or each would cover
+    // the mark beside it.
+    if (onPaper) {
+      for (int i = math.min(lit, count) - 1; i >= 0; i--) {
+        final (Offset at, double here, double on) = place(i);
+        if (here > 0 && on > 0) disc(at, on, 1);
+      }
+    }
+    final Color caught = onPaper ? inkOn(colour) : colour;
+    for (int i = count - 1; i >= 0; i--) {
+      final (Offset at, double here, double on) = place(i);
+      if (here <= 0) continue;
       if (on < 1) {
         _mark(
           canvas,
@@ -789,17 +834,15 @@ class DotsPainter extends CustomPainter {
         );
       }
       if (on <= 0) continue;
-      canvas.drawCircle(
-        at,
-        mark * (.62 + .4 * (1 - on)),
-        Paint()..color = colour.withValues(alpha: .2 * on),
-      );
+      if (!onPaper) disc(at, on, .2);
       _mark(
         canvas,
         litShape ?? shape,
         at,
         mark * (shape == null ? 1.36 : 1.12),
-        Color.lerp(Colors.white, colour, on)!.withValues(alpha: on),
+        Color.lerp(onPaper ? caught : Colors.white, caught, on)!.withValues(
+          alpha: on,
+        ),
       );
     }
   }
@@ -809,6 +852,8 @@ class DotsPainter extends CustomPainter {
       old.t != t ||
       old.count != count ||
       old.lit != lit ||
+      old.onPaper != onPaper ||
+      old.ground != ground ||
       old.colour != colour ||
       old.shape != shape ||
       old.litShape != litShape;

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../data/themed_shelves.dart';
+import '../data/topics.dart' show quieter;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
 import '../state/explore_play.dart';
@@ -543,7 +544,7 @@ class _SideCardState extends State<_SideCard> with TickerProviderStateMixin {
         weight: FontWeight.w700,
         spacing: 1.2,
         height: 1.3,
-        color: pill.ink.withValues(alpha: 0.66),
+        color: quieter(pill.ink),
       ),
     );
   }

@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why is the Dark Web almost completely untraceable?",
-  "answer": "Darknet traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last one, so IP tracing never reaches you.",
-  "move": "Many encrypted hops, each knowing only its neighbours: nobody sees the whole path.",
+  "question": "Why is the Dark Web so hard to trace?",
+  "answer": "Its traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours, so no single relay sees the whole path. It isn't perfect: by timing the traffic, police have unmasked at least one user.",
+  "move": "Many encrypted hops, each knowing only its neighbours: no single relay sees the whole path.",
   "keywords": [
     "dark web",
     "onion routing",
@@ -31,7 +31,7 @@
     "touch": "drags",
     "label": "An interactive card titled Dark Web. A wrapped message can be dragged onto relay 1, then the reader tries to trace it back through several relays. The trail breaks at every hop, showing why the path is hard to follow."
   },
-  "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
-  "reference": "https://www.youtube.com/watch?v=vW8FrJywMhA&t=214s",
+  "source": "SecurityWeek, on Tor and the German police, 2024",
+  "reference": "https://www.securityweek.com/tor-responds-to-reports-of-german-police-deanonymizing-users/",
   "written": "2026-11-03"
 }

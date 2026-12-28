@@ -68,6 +68,13 @@ class ProfileTest(unittest.TestCase):
         self.assertTrue(_said(p, "colour: is not a key"), p)
         self.assertTrue(_said(p, "has no head to rename"), p)
 
+    def test_what_goes_behind_the_gear(self):
+        self.assertEqual(profile.check({"settings": ["nudge", "account"]}), [])
+        self.assertEqual(profile.check({"settings": []}), [])
+        p = profile.check({"settings": ["top", "gears"]})
+        self.assertTrue(_said(p, "'top' stays on Profile"), p)
+        self.assertTrue(_said(p, "'gears' is not one of"), p)
+
     def test_layouts_by_audience(self):
         self.assertEqual(profile.check({"layouts": [{"audience": {"plus": False}, "order": ["plus"]},
                                                     {"order": ["top"]}]}), [])

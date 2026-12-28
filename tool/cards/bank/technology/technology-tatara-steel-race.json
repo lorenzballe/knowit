@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "Why do the best Japanese swords still need tatara steel?",
-  "answer": "The mill wins the race, but every bit of its steel is the same. The tatara, lit one night a year in Shimane as it was 1300 years ago, gives a carbon spread and impurities that mass production can't copy. That uneven, impure character is why the best Japanese swords still need tatara steel.",
+  "answer": "The mill wins the race, but every bit of its steel is the same. The tatara, lit a few times each winter in Shimane for three days and nights, gives a carbon spread and impurities that mass production can't copy. That uneven character is what the best Japanese swords still need.",
   "move": "Faster and more uniform is not always better steel.",
   "keywords": [
     "tatara",
@@ -29,11 +29,11 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A modern steel mill and the ancient tatara furnace of Shimane, with its smiths in white, race to make steel: the mill turns out identical grey bars fast, the tatara slowly a pile of pieces of every shade, darker with more carbon. The page asks why the best Japanese swords still need tatara steel.",
+    "label": "A modern steel mill and the ancient tatara furnace of Shimane, with its smiths in white, race to make steel: the mill turns out identical grey bars fast, the tatara slowly a pile of pieces of every shade, darker with more carbon.",
     "graded": false
   },
-  "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
-  "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=52s",
+  "source": "Veritasium (YouTube, 2024); NBTHK, Nittoho Tatara",
+  "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=52s; https://www.touken.or.jp/english/explanation/informationcorner.html (lit in winter); https://www.mlit.go.jp/tagengo-db/en/R5-00264.html (three operations each winter, three days and three nights each)",
   "written": "2026-11-03",
   "pick": 2
 }

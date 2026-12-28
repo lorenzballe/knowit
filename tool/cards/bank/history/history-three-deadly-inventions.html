@@ -209,7 +209,7 @@ function build() {
     // the answer: each side named with what it did
     const L = mk('g', {}, root), R = mk('g', {}, root);
     const lines = (g, x, anchor, rows) => rows.forEach(([txt, col, wt], i) => { const t = mk('text', {x, y: fs * 1.05 + i * fs * 1.28, 'text-anchor': anchor, fill: col, 'font-family': 'var(--body)', 'font-weight': wt, 'font-size': fs}, g); t.textContent = txt; });
-    lines(L, 2, 'start', [['Harmed millions', RED_T, 800], ['lead in the air:', INK, 600], ['lower IQ, more crime', INK, 600], ['a hole in the ozone', INK, 600]]);
+    lines(L, 2, 'start', [['Harmed millions', RED_T, 800], ['lead in the air:', INK, 600], ['lower IQ, maybe crime', INK, 600], ['a hole in the ozone', INK, 600]]);
     lines(R, W - 2, 'end', [['Killed only him', RED_T, 800], ['strangled by', INK, 600], ['its ropes', INK, 600]]);
     // the two inventions that went round the world, standing at its foot either side of the torn pole
     // (too small to read on a small phone, they stay out: the words beside the world name them)

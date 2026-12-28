@@ -12,10 +12,12 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/l10n/dates.dart' show formatDay;
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -210,8 +212,23 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(find.text(_en.paywallTlDay(12)), findsOneWidget);
-      expect(find.text(_en.paywallTlDay(14)), findsOneWidget);
+      // The two days by their dates, for a reader to put on a calendar.
+      final DateTime now = DateTime.now();
+      for (final int day in [12, 14]) {
+        expect(
+          find.descendant(
+            of: timeline,
+            matching: find.text(
+              formatDay(
+                DateFormat.MMMMd('en'),
+                DateTime(now.year, now.month, now.day + day),
+              ),
+            ),
+          ),
+          findsOneWidget,
+          reason: 'day $day',
+        );
+      }
       expect(
         find.descendant(
           of: under,

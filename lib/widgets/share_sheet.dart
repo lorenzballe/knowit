@@ -8,6 +8,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
 import '../analytics.dart';
+import '../data/topics.dart' show quieter;
 import '../models/pill.dart';
 import '../theme.dart';
 import '../utils/share_image.dart';
@@ -310,7 +311,7 @@ class _ShareCard extends StatelessWidget {
                     style: AppText.label(
                       size: 10.5,
                       spacing: 1.6,
-                      color: onCard.withValues(alpha: 0.66),
+                      color: quieter(onCard),
                     ),
                   ),
                 ),

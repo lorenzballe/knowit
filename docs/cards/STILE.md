@@ -63,6 +63,7 @@ Qui c'è libertà, anzi va usata:
 - **La prima frase della risposta è la risposta.** Poi il perché. Poi un caso o un numero che lo rende vivo.
 - **Parole al livello della persona:** semplici per chi parte da zero, precise e tecniche per chi sa già (vedi il `livello` in `FORMATI.md`).
 - **Immagini concrete invece di concetti astratti:** "un camion di sabbia" invece di "una grande quantità".
+- **Virgolette e apostrofi dritti**, quelli della tastiera. A girarli come in un libro ci pensa il carattere (`tool/fonts/quotes.py`), nell'app, sulle carte e sul sito.
 
 ### I numeri
 - Sempre **con una scala**: "1 su 1.000", "come lo stadio di San Siro pieno 3 volte", "più di quanto guadagni in un anno".
