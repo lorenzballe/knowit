@@ -221,6 +221,7 @@
   "search.held": {"type": "count", "default": 80, "min": 0, "max": 200},
   "path.cardSeconds": {"type": "count", "default": 35, "min": 10, "max": 90},
   "path.titleSize": {"type": "count", "default": 30, "min": 22, "max": 42},
+  "column.width": {"type": "count", "default": 460, "min": 390, "max": 700},
   "skills.atPath": {"type": "count", "default": 1, "min": 0, "max": 9},
   "skills.atToday": {"type": "count", "default": 0, "min": 0, "max": 9},
   "skills.atMoves": {"type": "count", "default": 2, "min": 0, "max": 9},

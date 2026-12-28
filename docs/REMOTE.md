@@ -387,6 +387,7 @@ The knobs this build reads:
 | `search.held` | number | 80 | 0 to 200 | when the search asks for a page of Explore by its name ("books", "courses"), how many of its courses and books stand under its row, one by one; 0, the row alone | `kSearchHeld` (lib/paths/path_search.dart) |
 | `path.cardSeconds` | number | 35 | 10 to 90 | how long a card takes, in seconds, for the minutes a path says of its steps and chapters | `kPathCardSeconds` (lib/paths/paths.dart) |
 | `path.titleSize` | number | 30 | 22 to 42 | how large what a path promises is set over it, in points | `kPathTitleSize` (lib/paths/path_view.dart) |
+| `column.width` | number | 460 | 390 to 700 | how wide the app stands, in points, on a screen wider than a phone's: a column in the middle of a tablet, or of the web page at a desk. A phone fills its screen whatever this says | `kColumnWidth` (lib/main.dart) |
 | `skills.atPath` | number | 1 | 0 to 9 | where the skill's path stands on its page, the lowest first; 0 leaves it out | `SkillScreen.kAtPath` (lib/screens/skills_hub_screen.dart) |
 | `skills.atToday` | number | 0 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.atMoves` | number | 2 | 0 to 9 | where What it trains stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtMoves` (lib/screens/skills_hub_screen.dart) |
