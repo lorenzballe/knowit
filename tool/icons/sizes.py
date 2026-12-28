@@ -80,12 +80,15 @@ def rounded(img):
 
 
 def maskable(master, size):
-    """Full-bleed ground with the artwork shrunk into the safe area."""
-    ground = Image.new("RGBA", (size, size), master.getpixel((2, 2)))
+    """The mark shrunk into the safe area. The ground runs full bleed: it is
+    the master's own left edge, where the A never reaches, drawn across, so
+    the light from above falls over the whole icon and no box shows."""
+    ground = master.crop((2, 0, 3, master.height)).resize((size, size), Image.LANCZOS)
+    letter = Image.open(SOURCE / "fan20-letter.png").convert("L")
     inner = round(size * MASKABLE_INSET)
-    art = master.resize((inner, inner), Image.LANCZOS)
     offset = (size - inner) // 2
-    ground.paste(art, (offset, offset), art)
+    ink = Image.new("RGBA", (inner, inner), master.getpixel((master.width // 2, round(master.height * 0.2))))
+    ground.paste(ink, (offset, offset), letter.resize((inner, inner), Image.LANCZOS))
     return ground
 
 
