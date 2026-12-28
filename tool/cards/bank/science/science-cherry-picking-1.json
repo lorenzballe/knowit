@@ -143,5 +143,6 @@
   "source": "NASA GISTEMP v4; Lewandowsky et al., BAMS, 2016",
   "source_kind": "statistics",
   "reference": "https://data.giss.nasa.gov/gistemp/",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

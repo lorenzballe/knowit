@@ -65,5 +65,5 @@
   "source_kind": "arithmetic",
   "reference": "Water: 4.18 kJ per kg per degree; petrol: about 32 MJ (8.9 kWh) per litre; assumptions: 6 L per 100 km, a 4,000 mAh 3.85 V phone battery with charger losses, a 10 W LED for 5 hours, 8 L a minute of shower water warmed by 25 degrees",
   "written": "2026-10-07",
-  "pick": 1
+  "disabled": true
 }

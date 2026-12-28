@@ -75,5 +75,6 @@
   "source": "CDC, National Youth Tobacco Survey, 2000–2019",
   "source_kind": "statistics",
   "reference": "CDC, Tobacco Product Use Among Middle and High School Students, United States, 2011–2019, MMWR reports on the National Youth Tobacco Survey; Wang et al., MMWR 68(50), 2019",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

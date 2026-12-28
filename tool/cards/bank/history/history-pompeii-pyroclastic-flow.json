@@ -35,5 +35,5 @@
   "source": "Luongo et al., 2003",
   "reference": "https://pages.mtu.edu/~raman/papers2/Luongo2JVGR.pdf (Luongo, G. et al., Impact of the AD 79 explosive eruption on Pompeii, II, 2003); https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
   "written": "2026-11-03",
-  "pick": 1
+  "disabled": true
 }

@@ -60,5 +60,6 @@
   "source": "Petersen and Wulf, Photodermatol Photoimmunol Photomed, 2014",
   "source_kind": "paper",
   "reference": "Petersen B, Wulf HC, Application of sunscreen: theory and reality, Photodermatology, Photoimmunology & Photomedicine, 2014",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

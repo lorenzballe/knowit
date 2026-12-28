@@ -61,5 +61,6 @@
   "source": "US FDA, Use of the Term Natural",
   "source_kind": "institution",
   "reference": "https://www.fda.gov/food/food-labeling-nutrition/use-term-natural-food-labeling",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

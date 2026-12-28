@@ -69,5 +69,6 @@
   "source": "OPERA Collaboration, Journal of High Energy Physics, 2012",
   "source_kind": "paper",
   "reference": "OPERA Collaboration, Measurement of the neutrino velocity with the OPERA detector in the CNGS beam, Journal of High Energy Physics, 2012",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

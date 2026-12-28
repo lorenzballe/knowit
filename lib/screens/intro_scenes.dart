@@ -47,11 +47,11 @@ const double kIntroNameHeight = 34;
 /// before the network is there. test/intro_test.dart holds them to the
 /// bank and to the files.
 const List<String> kIntroCards = [
-  'psychology-stroop-other-way',
-  'space-bones-in-orbit',
-  'nature-mosquito-blood-eggs',
-  'history-baia-sunken-city',
-  'medicine-mri-field-strength',
+  'psychology-midas-touch',
+  'philosophy-erase-the-dream',
+  'nature-longest-straw',
+  'history-caesar-cipher-wheel',
+  'human_body-egg-breaks-spell',
 ];
 
 /// Where the front of [card] ships.
@@ -61,11 +61,11 @@ String introCardAsset(String card) => 'assets/welcome/$card.webp';
 const double kIntroCardRatio = 915 / 1515;
 
 /// The card the second scene asks how sure of, its subject and its
-/// question as the bank has them.
-const String kIntroSureCard = 'science-fourth-power-glow';
-const String kIntroSureSubject = 'science';
+/// question as the bank has them, its apostrophe set as in a book.
+const String kIntroSureCard = 'technology-louvre-blind-spots';
+const String kIntroSureSubject = 'technology';
 const String kIntroSureQuestion =
-    'Steel made a little hotter radiates how much more heat?';
+    'How many rooms in the Louvre’s Richelieu wing have no camera?';
 
 /// What the second scene says was said, and how often it was right: an
 /// example, as the chart on the site is one, and the common one — sure at
@@ -75,13 +75,14 @@ const int kIntroRightOfTen = 7;
 
 /// The card the third scene turns over, its subject, its question, what to
 /// keep and its source, as the bank has them: the opener of a first day.
-const String kIntroSourceCard = 'nature-mosquito-blood-eggs';
+const String kIntroSourceCard = 'nature-longest-straw';
 const String kIntroSourceSubject = 'nature';
-const String kIntroSourceQuestion =
-    'What does a female mosquito actually live on?';
+const String kIntroSourceQuestion = 'How long can a drinking straw be?';
 const String kIntroSourceMove =
-    'Mosquitoes bite to make eggs, not to feed themselves.';
-const String kIntroSource = 'CDC, “DPDx – Malaria: Anopheles biology” (2024)';
+    'A straw only lets the air push, and the air gives up at 10.3 m. '
+    'Trees pull.';
+const String kIntroSource =
+    'Koch et al., Nature, 2004; Guinness World Records, 2019';
 
 /// The question on the last scene's card, tomorrow's: an economics card,
 /// as the card's colour says, and a hard one.

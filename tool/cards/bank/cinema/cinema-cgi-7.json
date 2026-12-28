@@ -39,6 +39,6 @@
   "quote": "Monsters University required 100 million computer hours to generate. That’s 29 hours per frame performed at Pixar’s on-campus processor farm in Emeryville, CA.",
   "written": "2026-09-27",
   "checked": "2026-12-28",
-  "pick": 2,
-  "simply": "You get a bigger toy box, and you just buy more toys, so tidying up takes as long as before. Pixar's computers got much faster, and its artists filled the time with fur, light and shadows."
+  "simply": "You get a bigger toy box, and you just buy more toys, so tidying up takes as long as before. Pixar's computers got much faster, and its artists filled the time with fur, light and shadows.",
+  "disabled": true
 }

@@ -722,8 +722,10 @@ List<Pill> forTheTime(
   required int minutes,
   required int day,
 }) {
+  // Only cards that fit in the time by themselves: one minute is never empty
+  // because the day dealt it longer ones.
   final candidates = dealCards(
-    pool.where((p) => _inTone(tone, p)),
+    pool.where((p) => _inTone(tone, p) && minutesFor(p) <= minutes),
     salt: 'mood-${tone.name}',
     day: day,
     count: 24,

@@ -74,5 +74,6 @@
   "source": "NHS medicines guidance; Lyon et al., 2006",
   "source_kind": "institution",
   "reference": "NHS, Can I drink alcohol while taking antibiotics?; NHS, Ciprofloxacin: how and when to take it; NHS, Paracetamol for adults; Lyon et al., Stability profiles of drug products extended beyond labeled expiration dates, Journal of Pharmaceutical Sciences 95:1549, 2006; Lilja et al., Clin Pharmacol Ther 64:477, 1998; FDA, Don't Be Tempted to Use Expired Medicines",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

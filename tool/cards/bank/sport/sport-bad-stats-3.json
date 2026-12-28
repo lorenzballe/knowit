@@ -70,5 +70,6 @@
   "source": "IOC Paris 2024 medal table; national population estimates",
   "source_kind": "institution",
   "reference": "https://olympics.com/en/olympic-games/paris-2024/medals",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -41,5 +41,5 @@
   "reference": "https://spaceplace.nasa.gov/seasons/en/",
   "quote": "Compared with how far away the Sun is, this change in Earth's distance throughout the year does not make much difference to our weather.",
   "written": "2026-12-27",
-  "pick": 2
+  "disabled": true
 }

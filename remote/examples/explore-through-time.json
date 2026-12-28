@@ -21,14 +21,14 @@
           "ago": 2400000000,
           "label": {"en": "Air to breathe", "it": "Aria da respirare"},
           "when": {"en": "2.4 billion years ago", "it": "2,4 miliardi di anni fa"},
-          "source": {"ids": ["space-deep-time-1"]}
+          "source": {"ids": ["nature-rainforests-x1"]}
         },
         {
           "id": "asteroid",
           "ago": 66000000,
           "label": {"en": "The asteroid", "it": "L’asteroide"},
           "when": {"en": "66 million years ago", "it": "66 milioni di anni fa"},
-          "source": {"ids": ["nature-dinosaurs-2", "nature-dinosaurs-1"]}
+          "source": {"ids": ["nature-dinosaurs-2", "nature-dinosaurs-5"]}
         },
         {
           "id": "our-species",

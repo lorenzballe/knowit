@@ -28,7 +28,7 @@
     "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (a person, a number, a side to pick, a hard one, a story or an estimate, by weekday), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
     {
       "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
@@ -753,24 +753,6 @@
           }
         },
         {
-          "card": "maths-fermi-5",
-          "figure": "250",
-          "line": "babies are born every minute.",
-          "lit": "Stay a minute and watch them arrive.",
-          "colour": "#D0006F",
-          "accent": "#FFE600",
-          "story": [
-            "The UN counts about 132 million births in 2023. A year has 525,600 minutes, so that makes about 250 a minute, four every second.",
-            "You could have worked it out without looking anything up: 8 billion people, about 16 births a year for every thousand of them, and you land close."
-          ],
-          "dots": {
-            "count": 250,
-            "lit": 250,
-            "pace": 60,
-            "shape": "baby"
-          }
-        },
-        {
           "card": "science-recycling-claims-2",
           "figure": "9%",
           "line": "of the plastic thrown away up to 2015 was recycled.",
@@ -1136,7 +1118,8 @@
       "subjectPages": false,
       "audience": {
         "weekdays": [
-          2
+          2,
+          7
         ]
       },
       "items": [
@@ -1542,117 +1525,6 @@
       ]
     },
     {
-      "id": "daily-story",
-      "block": "daily-card",
-      "kind": "story",
-      "look": "row",
-      "start": "2026-12-28",
-      "title": {
-        "en": "True stories",
-        "it": "Storie vere",
-        "de": "Wahre Geschichten",
-        "es": "Historias reales",
-        "fr": "Histoires vraies",
-        "pt": "Histórias verdadeiras",
-        "nl": "Ware verhalen",
-        "pl": "Prawdziwe historie",
-        "ru": "Правдивые истории",
-        "tr": "Gerçek hikâyeler",
-        "ja": "本当にあった話",
-        "ko": "실화",
-        "zh": "真实故事"
-      },
-      "subtitle": {
-        "en": "Things that really happened.",
-        "it": "Cose successe davvero.",
-        "de": "Dinge, die wirklich passiert sind.",
-        "es": "Cosas que pasaron de verdad.",
-        "fr": "Des choses vraiment arrivées.",
-        "pt": "Coisas que aconteceram mesmo.",
-        "nl": "Dingen die echt gebeurd zijn.",
-        "pl": "Rzeczy, które naprawdę się wydarzyły.",
-        "ru": "То, что случилось на самом деле.",
-        "tr": "Gerçekten yaşanmış şeyler.",
-        "ja": "実際に起きたこと。",
-        "ko": "실제로 일어난 일.",
-        "zh": "真正发生过的事。"
-      },
-      "subjectPages": false,
-      "audience": {
-        "weekdays": [
-          7
-        ]
-      },
-      "items": [
-        {
-          "card": "cinema-unfinished-6",
-          "question": "A great director was given unlimited money. There is no film.",
-          "image": "daily/s-inferno.webp",
-          "colour": "#160B05"
-        },
-        {
-          "card": "medicine-doctors-who-were-right-1",
-          "question": "Lemons had beaten scurvy. Then it came back.",
-          "image": "daily/s-scurvy.webp",
-          "colour": "#140C06"
-        },
-        {
-          "card": "space-reusable-boosters-6",
-          "question": "The seals came back damaged. Every flight landed safely.",
-          "image": "daily/s-shuttle.webp",
-          "colour": "#050B1C"
-        },
-        {
-          "card": "medicine-germ-theory-3",
-          "question": "A professor drank cholera to prove it was harmless.",
-          "image": "daily/s-cholera.webp",
-          "colour": "#100A06"
-        },
-        {
-          "card": "life-big-choices-1",
-          "question": "20,000 people let a coin decide their lives.",
-          "image": "daily/s-coin.webp",
-          "colour": "#0B0D18"
-        },
-        {
-          "card": "history-clothes-4",
-          "question": "Merchants were banned from silk. So they hid it.",
-          "image": "daily/s-silk.webp",
-          "colour": "#1A0208"
-        },
-        {
-          "card": "nature-recent-losses-7",
-          "question": "They brought in a snail to eat a snail.",
-          "image": "daily/s-tahiti.webp",
-          "colour": "#08120F"
-        },
-        {
-          "card": "economics-corruption-2",
-          "question": "No one could fine a diplomat. Some still paid.",
-          "image": "daily/s-diplomats.webp",
-          "colour": "#0B0D14"
-        },
-        {
-          "card": "nature-pests-1",
-          "question": "The more they sprayed, the more pests came.",
-          "image": "daily/s-spray.webp",
-          "colour": "#0A0808"
-        },
-        {
-          "card": "history-british-6",
-          "question": "A census ranked people by caste. Everyone wanted a new answer.",
-          "image": "daily/s-india.webp",
-          "colour": "#1A0D06"
-        },
-        {
-          "card": "weird_facts-odd-fines-6",
-          "question": "In Rome, a slap cost 25 coins. Forever.",
-          "image": "daily/s-slap.webp",
-          "colour": "#0B0B0D"
-        }
-      ]
-    },
-    {
       "id": "daily-estimate",
       "block": "daily-card",
       "kind": "estimate",
@@ -1779,16 +1651,6 @@
           "unit": "%"
         },
         {
-          "card": "life-friendship-2",
-          "question": "How many hours together before someone new becomes a close friend?",
-          "value": 200,
-          "line": "Hours simply spent together. Jeffrey Hall followed people who had just moved to a new city.",
-          "colour": "#00B8A0",
-          "unit": "hours",
-          "high": 500,
-          "step": 5
-        },
-        {
           "card": "life-boredom-1",
           "question": "Alone for 15 minutes with nothing but a shock button, how many men pressed it?",
           "value": 67,
@@ -1867,32 +1729,12 @@
           "unit": "%"
         },
         {
-          "card": "maths-projections-3",
-          "question": "On a flat map Greenland looks as big as Africa. How many would fit inside it?",
-          "value": 14,
-          "line": "The Mercator map stretches whatever lies near the poles.",
-          "colour": "#00C46A",
-          "unit": "Greenlands",
-          "low": 1,
-          "high": 40
-        },
-        {
           "card": "pop_culture-forums-4",
           "question": "In a large online community, how many people never post anything?",
           "value": 90,
           "line": "About 9% post now and then. The last 1% write most of what you read.",
           "colour": "#8A4DFF",
           "unit": "%"
-        },
-        {
-          "card": "medicine-detox-1",
-          "question": "How much blood plasma do your kidneys filter every day?",
-          "value": 180,
-          "line": "With no detox product at all. Two million tiny filters do it, and take almost all of it back.",
-          "colour": "#E32B2B",
-          "unit": "litres",
-          "high": 400,
-          "step": 5
         },
         {
           "card": "human_body-neurons-2",

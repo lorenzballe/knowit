@@ -70,5 +70,6 @@
   "source": "Kahneman, Knetsch & Thaler, AER, 1986",
   "source_kind": "paper",
   "reference": "Kahneman, Knetsch & Thaler, Fairness as a constraint on profit seeking, American Economic Review 76 (1986): 728-741; Akerlof, Dickens & Perry, Brookings Papers on Economic Activity, 1996",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

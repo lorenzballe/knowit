@@ -358,7 +358,7 @@ class DrawnOnTheFirstScreen(unittest.TestCase):
         # Never caught by a thumb scrolling past: no pointer till woken.
         self.assertRegex(css, r"\.dlive \{[^}]*pointer-events: none")
         # Italian too: the Italian page is the English one said again.
-        self.assertIn('{ p: "space-nearest-day", ', read("it/index.html"))
+        self.assertIn(f'{{ p: "{hero_pool.PAGES[0]}", ', read("it/index.html"))
 
 
 class SocialLinks(unittest.TestCase):

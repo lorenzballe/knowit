@@ -59,5 +59,6 @@
   "source": "Imperial War Museums, Malins and the Somme film",
   "source_kind": "institution",
   "reference": "https://www.iwm.org.uk/history/geoffrey-malins-and-the-battle-of-the-somme-film",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

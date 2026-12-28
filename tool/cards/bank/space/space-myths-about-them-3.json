@@ -74,5 +74,6 @@
   "source": "Giddings & Mangano, Physical Review D, 2008",
   "source_kind": "paper",
   "reference": "doi:10.1103/PhysRevD.78.035009",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

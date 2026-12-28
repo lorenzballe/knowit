@@ -62,5 +62,6 @@
   "source": "Misra & Enge, Global Positioning System, 2006",
   "source_kind": "book",
   "reference": "Misra & Enge, Global Positioning System: Signals, Measurements, and Performance, 2nd edition, Ganga-Jamuna Press, 2006; https://www.gps.gov/systems/gps/space/",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

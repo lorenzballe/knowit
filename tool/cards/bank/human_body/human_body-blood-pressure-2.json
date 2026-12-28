@@ -38,5 +38,6 @@
   "source": "Prospective Studies Collaboration, The Lancet, 2002",
   "source_kind": "paper",
   "reference": "Lewington S, Clarke R, Qizilbash N, Peto R, Collins R, Age-specific relevance of usual blood pressure to vascular mortality, The Lancet, 2002",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

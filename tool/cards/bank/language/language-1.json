@@ -36,6 +36,6 @@
     "touch": "drags",
     "label": "Six speech bubbles, one a language: huh, eh, hein, he, ha. Drag to bring them together: they become one word."
   },
-  "pick": 2,
-  "checked": "2026-12-28"
+  "checked": "2026-12-28",
+  "disabled": true
 }

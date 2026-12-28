@@ -74,5 +74,6 @@
   "source": "RHS, Watering houseplants",
   "source_kind": "institution",
   "reference": "https://www.rhs.org.uk/plants/types/houseplants (Royal Horticultural Society, houseplant care: watering and root rot)",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

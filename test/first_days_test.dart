@@ -459,13 +459,14 @@ void main() {
           read.addAll(_ids(five));
           if (day > 0) continue;
           // The first morning above all: it opens on one of the opening's
-          // drawings, holds at least three of them, and no subject twice
-          // where the mix has room for five.
+          // drawings, holds at least three of them (two for a reader of one
+          // subject, whose drawings kept may all be ones to read), and no
+          // subject twice where the mix has room for five.
           final Set<String> chosen = {for (final c in kFirstDays) c.id};
           expect(chosen, contains(five.first.id), reason: at);
           expect(
             five.where((p) => chosen.contains(p.id)),
-            hasLength(greaterThanOrEqualTo(3)),
+            hasLength(greaterThanOrEqualTo(subjects.length > 2 ? 3 : 2)),
             reason: at,
           );
           if (subjects.length >= kPillsPerDay + 1) {
@@ -501,7 +502,7 @@ void main() {
 
     test('two cards telling one story never both reach a reader', () {
       final _Choice both = (
-        mix: _only(['history', 'science']),
+        mix: _only(['economics', 'psychology']),
         genresOff: const <String>{},
       );
       final Set<String> read = {};
@@ -513,8 +514,8 @@ void main() {
       // One of the two, never both: the reader met the story once.
       expect(
         read.intersection({
-          'history-baia-sunken-city',
-          'science-bradyseism-breathing-ground',
+          'economics-slot-payback',
+          'psychology-slot-reward-loop',
         }),
         hasLength(1),
       );
@@ -708,9 +709,9 @@ void main() {
     late Map<String, List<String>> days;
 
     setUp(() {
-      live =
-          jsonDecode(File('remote/onboarding.json').readAsStringSync())
-              as Map<String, Object?>;
+      live = jsonDecode(
+        File('remote/onboarding.json').readAsStringSync(),
+      ) as Map<String, Object?>;
       days = {
         for (final MapEntry<String, Object?> e
             in (live['opening']! as Map<String, Object?>).entries)
@@ -718,11 +719,7 @@ void main() {
       };
       Remote.adopt(
         RemoteConfig.parse(
-          jsonEncode({
-            'schema': 1,
-            'hash': 'live-opening',
-            'onboarding': live,
-          }),
+          jsonEncode({'schema': 1, 'hash': 'live-opening', 'onboarding': live}),
         ),
       );
     });

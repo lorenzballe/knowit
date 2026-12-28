@@ -36,6 +36,6 @@
     "touch": "drags",
     "label": "A record turning, its song drawn as a ring of bars around it. Drag through the decades: the short, quiet bars grow until every bar is as loud as the loudest."
   },
-  "pick": 2,
-  "checked": "2026-12-28"
+  "checked": "2026-12-28",
+  "disabled": true
 }

@@ -74,5 +74,6 @@
   "source": "Hewish, Bell et al., Nature, 1968",
   "source_kind": "paper",
   "reference": "Hewish, Bell, Pilkington, Scott & Collins, Observation of a rapidly pulsating radio source, Nature 217:709-713, 1968, doi:10.1038/217709a0",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

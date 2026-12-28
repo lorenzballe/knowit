@@ -57,5 +57,6 @@
   "source": "European Commission, Regulation (EU) 2018/1981",
   "source_kind": "institution",
   "reference": "Commission Implementing Regulation (EU) 2018/1981 renewing the approval of the active substances copper compounds, Official Journal of the European Union, 2018",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

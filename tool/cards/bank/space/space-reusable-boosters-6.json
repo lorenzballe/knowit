@@ -100,5 +100,6 @@
   "source": "Rogers Commission, 1986; Vaughan, 1996",
   "source_kind": "institution",
   "reference": "Presidential Commission on the Space Shuttle Challenger Accident, Report to the President, Washington DC, 1986; Diane Vaughan, The Challenger Launch Decision: Risky Technology, Culture, and Deviance at NASA, University of Chicago Press, 1996",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -30,5 +30,6 @@
   "source": "USDA ERS, Food Dollar Series",
   "source_kind": "statistics",
   "reference": "Canning, A Revised and Expanded Food Dollar Series, USDA Economic Research Service, ERR-114, 2011",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

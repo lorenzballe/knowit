@@ -61,5 +61,6 @@
   "source": "CMA, 2018; FCA PS21/5, 2021",
   "source_kind": "institution",
   "reference": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/766795/Loyalty_Penalty.pdf",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

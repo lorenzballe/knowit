@@ -53,5 +53,5 @@
       "340,800 drops: pi = 3.138. Six true places would take tens of trillions."
     ]
   },
-  "pick": 1
+  "disabled": true
 }

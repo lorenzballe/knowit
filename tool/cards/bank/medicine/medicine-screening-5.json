@@ -66,5 +66,6 @@
   "source": "PolitiFact, 2015; USPSTF cervical screening, 2012",
   "source_kind": "news_archive",
   "reference": "PolitiFact, Chart shown at Planned Parenthood hearing is misleading and 'ethically wrong', 1 October 2015; US Preventive Services Task Force, Screening for Cervical Cancer, recommendation statement, 2012",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

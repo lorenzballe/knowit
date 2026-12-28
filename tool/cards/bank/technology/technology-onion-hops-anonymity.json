@@ -34,5 +34,5 @@
   "source": "SecurityWeek, on Tor and the German police, 2024",
   "reference": "https://www.securityweek.com/tor-responds-to-reports-of-german-police-deanonymizing-users/",
   "written": "2026-11-03",
-  "pick": 1
+  "disabled": true
 }

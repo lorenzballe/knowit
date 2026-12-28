@@ -28,6 +28,8 @@ import 'package:astuto/widgets/explore/story_cover.dart';
 import 'package:astuto/widgets/explore/story_player.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 
+import 'stories_back.dart';
+
 Future<void> _loadFonts() async {
   const faces = {
     'Fraunces': 'assets/fonts/Fraunces.ttf',
@@ -59,9 +61,10 @@ DateTime _storyDay() {
 void main() {
   setUpAll(_loadFonts);
   setUp(() {
-    PillBank.reset();
+    PillBank.adopt(bankWithStories);
     resetCalendar();
   });
+  tearDown(PillBank.reset);
 
   test('a story day comes some days, not every day', () {
     int on = 0;
@@ -119,27 +122,27 @@ void main() {
 
   test('an Astute+ day, all the reader\'s own, still gets its story', () {
     final List<Pill> five = _plain.take(5).toList();
-    final Deal deal = Deal(
-      cards: five,
-      own: {for (final Pill p in five) p.id},
-    );
+    final Deal deal = Deal(cards: five, own: {for (final Pill p in five) p.id});
     final Deal told = withDayStory(deal, _storyDay());
     final Pill story = told.cards.singleWhere(isStoryCard);
     expect(told.own, contains(story.id));
     expect(told.own.length, 5);
   });
 
-  test('a day dealt on the phone has at most one story, on story days', () async {
-    for (int i = 0; i < 6; i++) {
-      final DateTime at = DateTime(2026, 12, 1 + i, 9);
-      SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
-      final AppState app = AppState(clock: () => at);
-      await app.init();
-      final int n = app.todaysDeck.where(isStoryCard).length;
-      expect(n, lessThanOrEqualTo(1));
-      if (storyDayOn(at)) expect(n, 1, reason: '$at');
-    }
-  });
+  test(
+    'a day dealt on the phone has at most one story, on story days',
+    () async {
+      for (int i = 0; i < 6; i++) {
+        final DateTime at = DateTime(2026, 12, 1 + i, 9);
+        SharedPreferences.setMockInitialValues({'knowit.onboarded': true});
+        final AppState app = AppState(clock: () => at);
+        await app.init();
+        final int n = app.todaysDeck.where(isStoryCard).length;
+        expect(n, lessThanOrEqualTo(1));
+        if (storyDayOn(at)) expect(n, 1, reason: '$at');
+      }
+    },
+  );
 
   group('on Today', () {
     Future<AppState> withStory() async {
@@ -167,7 +170,9 @@ void main() {
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             theme: buildAstutoTheme(Brightness.dark),
-            home: Scaffold(body: SafeArea(child: TodayScreen(app: app))),
+            home: Scaffold(
+              body: SafeArea(child: TodayScreen(app: app)),
+            ),
           ),
         ),
       );
@@ -197,9 +202,8 @@ void main() {
               format: ui.ImageByteFormat.png,
             );
             await Directory(dir).create(recursive: true);
-            await File(
-              '$dir/today-story-card-${phone.width.round()}.png',
-            ).writeAsBytes(png!.buffer.asUint8List());
+            await File('$dir/today-story-card-${phone.width.round()}.png')
+                .writeAsBytes(png!.buffer.asUint8List());
           });
         }
 
@@ -224,14 +228,20 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
         final StoryScene s = app.todaysDeck[0].scene! as StoryScene;
         final Size screen = phone;
-        for (int i = 0; i < 12 && find.byKey(const ValueKey('story-end')).evaluate().isEmpty; i++) {
+        for (
+          int i = 0;
+          i < 12 && find.byKey(const ValueKey('story-end')).evaluate().isEmpty;
+          i++
+        ) {
           final Finder pick = find.byKey(ValueKey('story-option-${s.answer}'));
           if (pick.evaluate().isNotEmpty) {
             await tester.tap(pick);
             await tester.pump();
             await tester.pump(const Duration(seconds: 1));
           } else {
-            await tester.tapAt(Offset(screen.width * 0.85, screen.height * 0.3));
+            await tester.tapAt(
+              Offset(screen.width * 0.85, screen.height * 0.3),
+            );
             await tester.pump();
             await tester.pump(const Duration(milliseconds: 300));
           }

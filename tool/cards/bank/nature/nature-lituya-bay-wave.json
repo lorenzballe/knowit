@@ -34,9 +34,9 @@
   "source": "Miller, US Geological Survey, 1960",
   "reference": "https://pubs.usgs.gov/publication/pp354C (Giant waves in Lituya Bay, Alaska: forest destroyed up to 1,720 feet, 524 m)",
   "written": "2026-11-03",
-  "pick": 2,
   "simply": "Drop a big stone into a full bath and the water jumps up the wall. In a narrow bay in Alaska the stone was a piece of a mountain, and the wall was the mountain on the other side.",
   "why": "Most tsunamis start when the sea floor moves, and in the open sea they are low and long. A landslide into a narrow bay works differently: the wave is local, sudden and very high. That is why fjords and mountain lakes are watched too.",
   "source_kind": "institution",
-  "checked": "2026-12-28"
+  "checked": "2026-12-28",
+  "disabled": true
 }

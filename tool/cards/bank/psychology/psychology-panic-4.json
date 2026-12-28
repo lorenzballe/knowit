@@ -69,5 +69,6 @@
   "source": "S&P Dow Jones Indices, S&P 500 closes",
   "source_kind": "statistics",
   "reference": "S&P Dow Jones Indices, S&P 500 daily closing levels, 31 July to 9 August 2024, and 2024 year-end close (5,881.63, against 4,769.83 at the end of 2023)",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

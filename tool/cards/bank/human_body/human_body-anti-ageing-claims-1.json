@@ -56,5 +56,6 @@
   "source": "Bos and Meinardi, Experimental Dermatology, 2000",
   "source_kind": "paper",
   "reference": "Bos JD, Meinardi MM, The 500 Dalton rule for the skin penetration of chemical compounds and drugs, Experimental Dermatology, 2000",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

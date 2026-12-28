@@ -37,5 +37,6 @@
   "source": "Dahlhamer et al., CDC MMWR, 2018",
   "source_kind": "statistics",
   "reference": "https://www.cdc.gov/mmwr/volumes/67/wr/pdfs/mm6736a2-H.pdf",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

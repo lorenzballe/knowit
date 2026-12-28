@@ -15,7 +15,7 @@ A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
 subject, `economics.pricing_tricks`), a course (`course:<id>`), or cards
 named one by one with a title of their own:
 
-    {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-because", …]}
+    {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-airport-tells", …]}
 
 The app (lib/paths/) passes over what it cannot find, and what a path does
 not name goes in "Go deeper", after its last chapter, by itself. A subject
@@ -45,7 +45,7 @@ choose by hand. After them, and in a step not named here, the app goes from
 the easiest, the best and the drawn first (`partsOf`, lib/explore/blocks/core/
 paths_block.dart).
 
-    "first": {"science.chemistry_at_home": ["science-shade-balls", "science-vinegar-eats-eggshell"]}
+    "first": {"science.chemistry_at_home": ["science-cleaning-1", "science-cleaning-2"]}
 """
 from __future__ import annotations
 

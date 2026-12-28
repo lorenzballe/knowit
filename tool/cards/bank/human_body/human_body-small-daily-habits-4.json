@@ -74,5 +74,6 @@
   "source": "Cochrane reviews; Sacks et al., NEJM, 2001",
   "source_kind": "paper",
   "reference": "Worthington et al., Home use of interdental cleaning devices, Cochrane 2019; Valtin, Am J Physiol 283:R993, 2002; Sacks et al., DASH-Sodium, NEJM 344:3-10, 2001; Sievert et al., BMJ 364:l42, 2019; Sherrington et al., Exercise for preventing falls in older people, Cochrane 2019; Shrestha et al., Workplace interventions for reducing sitting at work, Cochrane 2018",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

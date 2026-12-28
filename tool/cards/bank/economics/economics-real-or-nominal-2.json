@@ -63,5 +63,6 @@
   "source": "GOV.UK, Income Tax rates and allowances",
   "source_kind": "institution",
   "reference": "https://www.gov.uk/income-tax-rates; arithmetic: (31,500 − 12,570) × 20% = £3,786 against (30,000 − 12,570) × 20% = £3,486",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

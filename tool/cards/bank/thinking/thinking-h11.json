@@ -36,5 +36,6 @@
   "source": "Exponential decay, arithmetic",
   "source_kind": "arithmetic",
   "reference": "Rowland & Tozer, Clinical Pharmacokinetics and Pharmacodynamics, Lippincott Williams & Wilkins, 2011",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

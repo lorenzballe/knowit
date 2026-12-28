@@ -51,5 +51,6 @@
   "source": "BBC News, 2010; coin-toss arithmetic",
   "source_kind": "news_archive",
   "reference": "BBC News, World Cup oracle Paul the octopus dies, 26 October 2010",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

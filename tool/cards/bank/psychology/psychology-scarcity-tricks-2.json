@@ -56,5 +56,6 @@
   "source": "Competition and Markets Authority, online hotel booking",
   "source_kind": "institution",
   "reference": "https://www.gov.uk/cma-cases/online-hotel-booking",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

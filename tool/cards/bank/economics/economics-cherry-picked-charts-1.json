@@ -81,5 +81,6 @@
   "source": "S&P Dow Jones Indices, S&P 500 closing levels",
   "source_kind": "statistics",
   "reference": "https://www.spglobal.com/spdji/en/indices/equity/sp-500/",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

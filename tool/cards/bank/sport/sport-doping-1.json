@@ -110,5 +110,6 @@
   "source": "USADA, Reasoned Decision, 2012",
   "source_kind": "primary_document",
   "reference": "U.S. Anti-Doping Agency, Reasoned Decision of the United States Anti-Doping Agency on Disqualification and Ineligibility, Lance Armstrong, 2012; arithmetic: 49/40 = 1.225, 49/46 = 1.065",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

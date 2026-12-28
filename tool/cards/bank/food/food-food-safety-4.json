@@ -74,5 +74,6 @@
   "source": "US FDA, Bad Bug Book, 2012",
   "source_kind": "institution",
   "reference": "US Food and Drug Administration, Bad Bug Book, 2nd edition, 2012, chapter Scombrotoxin, https://www.fda.gov/food/foodborne-pathogens/bad-bug-book-second-edition",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

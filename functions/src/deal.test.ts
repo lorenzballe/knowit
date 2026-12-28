@@ -57,14 +57,14 @@ test('the hashes are the phone\'s, bit for bit', () => {
 
 test('the shelves that turn over are the phone\'s, card for card', () => {
   assert.deepEqual(pickedCards(bank, DAY, 6).map((c) => c.id), [
-    'space-point-nemo', 'sport-ancient-2', 'economics-home-or-office', 'weird_facts-bermuda-not-top-ten', 'technology-backlash-pin-hole', 'thinking-rotten-cake-no',
+    'space-gps-relativity-clocks', 'sport-ancient-2', 'economics-slot-payback', 'weird_facts-marble-football-fields', 'technology-messina-record-span', 'thinking-the-blame-trap',
   ]);
   assert.deepEqual(pickedCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-1', 'economics-home-or-office', 'nature-malaria-smell-trick', 'technology-the-weak-weld', 'thinking-one-word', 'medicine-heart-period-doubling',
+    'language-italian-9', 'economics-slot-payback', 'nature-glass-co2-savings', 'technology-messina-record-span', 'thinking-the-blame-trap', 'medicine-headline-18-percent',
   ]);
   // Reference values printed by askingPills (lib/data/pills_repository.dart).
   assert.deepEqual(askingCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-double-negatives-3', 'economics-flies-window', 'nature-malaria-smell-trick', 'technology-the-weak-weld', 'thinking-bell-or-tail', 'medicine-headline-18-percent',
+    'language-language-change-3', 'economics-averages-that-mislead-2', 'nature-bees-1', 'technology-messina-record-span', 'thinking-h10', 'medicine-headline-18-percent',
   ]);
 });
 
@@ -446,12 +446,12 @@ function held(n: number, readers: number, topic?: string, skip = 0): Map<string,
 }
 
 test('Explore for everybody: real readers only, the closed days only, a card whole on every shelf', () => {
-  const closed = new Map([['science-1', 500], ...held(6, 4, 'history')]);
+  const closed = new Map([['science-cleaning-1', 500], ...held(6, 4, 'history')]);
   const tallies: Tallies = new Map([[shiftDate(DAY, -2), closed], [DAY, new Map([['space-2', 999]])]]);
   const totals = new Map([['thinking-4', 4000], ...held(6, 9, 'art')]);
   const doc = buildGlobalExplore(bank, tallies, totals, DAY, NOW);
   assert.equal(doc.readersOnly, true);
-  assert.equal(doc.topWeek[0].id, 'science-1');
+  assert.equal(doc.topWeek[0].id, 'science-cleaning-1');
   assert.equal(doc.topWeek[0].readers, 500, 'the count is the readers\' and nothing else');
   assert.deepEqual(doc.topWeek.map((r) => r.id).sort(), [...closed.keys()].sort(), 'no card nobody held');
   assert.ok(!doc.topWeek.some((r) => r.id === 'space-2'), 'today is still open');
@@ -589,13 +589,13 @@ test('a news card is dealt up to its expiry day and never after', () => {
 });
 
 test('a free card is dealt like any card, its page marks it, and it is never the question of the day', () => {
-  const page = bank.byId.get('space-nearest-day');
-  assert.ok(page && page.kind === 'page' && page.web?.page?.startsWith('pages/space-nearest-day.html?v='), 'the card names its page, which travels alone');
+  const page = bank.byId.get('maths-mercator-russia');
+  assert.ok(page && page.kind === 'page' && page.web?.page?.startsWith('pages/maths-mercator-russia.html?v='), 'the card names its page, which travels alone');
   assert.equal(page.web?.html, undefined, 'the page is not inside the card');
   assert.ok(graded(page) && bank.live.includes(page), 'marked by its page, and dealt');
   assert.equal(graded({ ...page, web: { ...page.web, graded: false } }), false, 'a page that marks nothing');
   // A native kind with a web face keeps its own way of being marked.
-  const face = bank.byId.get('history-challenger-missing-flights');
+  const face = bank.byId.get('philosophy-zeno-4');
   assert.ok(face && face.kind === 'pickOne' && face.web?.page && graded(face));
   // Past the calendar, a Thinking page is passed over for the question of the day.
   const thinking = { ...page, id: 'thinking-page-x', topic: 'thinking' };
@@ -606,8 +606,13 @@ test('a free card is dealt like any card, its page marks it, and it is never the
 // ── Drawn cards: the app at its best, first ─────────────────────────────
 
 test('a picked card weighs more inside its subject, and the subject no more than it did', () => {
-  const cards = bank.live.filter((c) => c.topic === 'science' || c.topic === 'music');
-  const pickOf = (c: typeof cards[0]) => c.pick ?? 0;
+  const live = bank.live.filter((c) => c.topic === 'science' || c.topic === 'music');
+  const page = live.find((c) => c.topic === 'science' && drawn(c)) as typeof live[0];
+  const words = live.find((c) => c.topic === 'science' && !drawn(c)) as typeof live[0];
+  // One of each kind there is to weigh, whatever the bank holds today: a good
+  // drawing, the best words, and a drawing nobody picked.
+  const cards = [...live, { ...page, id: 'x-good', pick: 1 }, { ...words, id: 'x-best', pick: 2 }, { ...page, id: 'x-dull', pick: 0 }] as typeof live;
+  const pickOf = (c: typeof live[0]) => c.pick ?? 0;
   for (const day of [0, SHOWCASE_DAYS - 1, SHOWCASE_DAYS, undefined]) {
     const early = (day ?? SHOWCASE_DAYS) < SHOWCASE_DAYS;
     const w = cardWeights(cards, day);
@@ -617,7 +622,7 @@ test('a picked card weighs more inside its subject, and the subject no more than
       assert.ok(Math.abs(total - own.length) < 1e-6, `${topic} on day ${day}: weighs ${total}, as its ${own.length} cards did`);
     }
     const science = cards.filter((c) => c.topic === 'science');
-    const plain = science.find((c) => pickOf(c) === 0) as typeof cards[0];
+    const plain = science.find((c) => pickOf(c) === 0 && !drawn(c)) as typeof cards[0];
     for (const [pick, base] of [[2, BEST_WEIGHT], [1, GOOD_WEIGHT]] as const) {
       const d = science.find((c) => pickOf(c) === pick && drawn(c)) as typeof cards[0];
       assert.ok(Math.abs(w(d) / w(plain) - base * (early ? SHOWCASE_DRAWN : DRAWN_WEIGHT)) < 1e-6, `day ${day}: pick ${pick}`);
@@ -647,7 +652,8 @@ test('the first week leans to the drawn cards, and every day opens on a drawing 
   };
   const first = drawnIn(0);
   const later = drawnIn(SHOWCASE_DAYS);
-  assert.ok(first >= 2.5, `the first morning holds ${first} drawn cards on average`);
+  // Two of five at least, on four subjects: the drawn cards are the few the owner kept, and grow again with the new ones.
+  assert.ok(first >= 2, `the first morning holds ${first} drawn cards on average`);
   assert.ok(later >= 1 && later < first, `a week in, ${later} a day: fewer, still more than words alone would leave`);
   // The mix is the reader's: a subject with no drawings is dealt as often in the first week as after it.
   const mixed = { topicWeights: { science: 1, music: 1 }, pickedTopics: ['science', 'music', 'thinking'] };

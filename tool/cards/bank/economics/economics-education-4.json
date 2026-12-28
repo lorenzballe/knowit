@@ -62,5 +62,6 @@
   "source": "NCES graduation rates; NAEP 12th grade, 2019",
   "source_kind": "statistics",
   "reference": "National Center for Education Statistics, Public High School Graduation Rates (adjusted cohort graduation rate, 2010–11 to 2018–19), Condition of Education; NAEP 2019 Mathematics and Reading, Grade 12; Hanushek & Woessmann, The Knowledge Capital of Nations, MIT Press, 2015",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

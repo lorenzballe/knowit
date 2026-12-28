@@ -7,10 +7,10 @@
 /// first day was dealt before the onboarding had been answered, so every
 /// new reader of a date got the same five whatever they had chosen.
 ///
-/// These are the best cards the bank has for a first impression, judged
-/// against docs/cards/SCOPO.md and CRITERI.md: a question that stops you in
-/// two seconds, a big drawing that fills the card on both sides, one thing
-/// to do with it, a real source, nothing dark. Fifteen make the opening a
+/// These are the cards the owner kept, one by one, when every drawn card of
+/// the bank was put to them on 28 December 2026
+/// (docs/cards/scelte-owner.json, `loved`): a card thrown out there never
+/// stands here, however it scores against docs/cards/CRITERI.md. Fifteen make the opening a
 /// reader who leaned nowhere is dealt, five a day in the order read; the
 /// others are the best of a subject, for a reader who held that subject
 /// above the rest.
@@ -96,8 +96,7 @@ class FirstCard {
 ///
 /// Each day is two cards to read and three that ask, two of those with a
 /// right answer, five subjects, read in this order: a drawing first, then
-/// a question, by turns. The two to read each day are the drawings the
-/// owner named as the level (ESEMPI, lessons 5 and 6). With the opening's
+/// a question, by turns. With the opening's
 /// own shape off (`opening.asks`), a day takes two that ask and three to
 /// read, from the same list in the same order. The subjects' own close the
 /// list. Every one was clear in tool/cards/card_check.cjs on three phones
@@ -106,150 +105,188 @@ class FirstCard {
 const List<FirstCard> kFirstDays = [
   // Day 1.
   FirstCard(
-    'nature-mosquito-blood-eggs',
-    day: 1,
-    why:
-        'The opener: a question almost everyone answers wrong. Blood, says '
-        'nearly everyone; she lives on nectar and bites only to make eggs.',
-  ),
-  FirstCard(
-    'food-estimated-weight-mark',
-    day: 1,
-    why:
-        'The ℮ on a packet in every kitchen: a question with a right answer, '
-        'then sixty packs weighed. A sum the reader can check in a shop.',
-  ),
-  FirstCard(
-    'thinking-hidden-popcorn',
-    day: 1,
-    why:
-        'A myth about the reader, tried on the reader: the flash as short as '
-        'Vicary claimed. Pratkanis and Karremans on the back.',
-  ),
-  FirstCard(
-    'psychology-stroop-other-way',
-    day: 1,
-    why:
-        'An experiment done on yourself before answering, then Stroop\'s own '
-        '1935 numbers: reading runs by itself.',
-  ),
-  FirstCard(
-    'science-feeling-heat-flow',
-    day: 1,
-    why:
-        'Two things in every room, and everybody swears one is colder. '
-        'Touched, then measured: both the same, the hand feels heat leaving.',
-  ),
-  // Day 2.
-  FirstCard(
     'nature-longest-straw',
-    day: 2,
+    day: 1,
     why:
-        'Nobody sucks a drink up a straw: the air pushes, and gives up at '
-        '10.3 m; trees pull. Hand-inked, the style the owner approved.',
+        'Nobody sucks a drink up a straw: the air pushes, and gives up '
+        'at 10.3 m.',
   ),
   FirstCard(
-    'science-bermuda-gas-myth',
-    day: 2,
+    'history-caesar-cipher-wheel',
+    day: 1,
     why:
-        'A famous mystery undone by one date from the US Geological Survey; '
-        'what to keep is a way of thinking.',
+        'A wheel to turn, and a message two thousand years old comes '
+        'out in Latin everyone knows.',
   ),
   FirstCard(
-    'medicine-mri-field-strength',
-    day: 2,
+    'psychology-midas-touch',
+    day: 1,
     why:
-        'An MRI counted in Earths, ten times more at every tap up to a '
-        'common scanner\'s 30,000: one of the drawings the owner named as '
-        'the level.',
-  ),
-  FirstCard(
-    'life-jerks-dont-climb',
-    day: 2,
-    why:
-        'A bet on people at work, settled by a 14-year study (PNAS, 2020) '
-        'with its limits said.',
+        'A waiter\'s hand on a shoulder, and the bill: a question about '
+        'everyday life with an answer nobody expects, on the drawing '
+        'the owner put on the first day.',
   ),
   FirstCard(
     'maths-mercator-russia',
+    day: 1,
+    why:
+        'The map on every classroom wall is wrong, and it is felt with '
+        'a finger: Russia slid over Africa shrinks to its true size.',
+  ),
+  FirstCard(
+    'technology-messina-record-span',
+    day: 1,
+    why:
+        'One leap of 3,300 metres beside the longest bridge there is: a '
+        'number in the news, turned into something to measure by eye.',
+  ),
+  // Day 2.
+  FirstCard(
+    'thinking-random-end-cooperation',
     day: 2,
     why:
-        'The map on every classroom wall is wrong, and it is felt with a '
-        'finger: Russia slid over Africa shrinks to its true size.',
+        'Why people keep their word when nobody knows which round is '
+        'the last.',
+  ),
+  FirstCard(
+    'art-turn-the-ambassadors',
+    day: 2,
+    why:
+        'A smear on the floor of a famous painting that turns into a '
+        'skull: the reader\'s own hand finds it.',
+  ),
+  FirstCard(
+    'technology-induction-magnetic-field',
+    day: 2,
+    why: 'The hob in the kitchen, explained: the pot is the heater.',
+  ),
+  FirstCard(
+    'science-kepler-water-units',
+    day: 2,
+    why: 'A snowflake read two centuries before atoms were known.',
+  ),
+  FirstCard(
+    'weird_facts-marble-football-fields',
+    day: 2,
+    why:
+        'The strange: a city clad in marble, and why 692 football '
+        'fields is a square only 26 a side.',
   ),
   // Day 3.
   FirstCard(
-    'science-bradyseism-breathing-ground',
+    'human_body-egg-breaks-spell',
     day: 3,
     why:
-        'The owner\'s ideal drawing (ESEMPI, lesson 5): a coast that rises '
-        'and sinks over centuries, run with one finger.',
-    twin: 'history-baia-sunken-city',
+        'What the egg does the moment one sperm is in: a beginning '
+        'everyone had, and few have seen.',
   ),
   FirstCard(
-    'space-bones-in-orbit',
+    'philosophy-erase-the-dream',
     day: 3,
     why:
-        'Space through the body: the guess dragged into a bone, then 1–2% a '
-        'month, ten times osteoporosis.',
+        'Rub out the whole room with a finger, and find the one thing '
+        'that will not go. Descartes felt before he is named.',
   ),
   FirstCard(
-    'technology-hoover-dam-blocks',
+    'sport-ancient-2',
     day: 3,
     why:
-        'A why with a picture: concrete cools from the outside in, so the '
-        'dam was cut into blocks. Pour it each way and watch the heat.',
+        'Olympic long jumpers who jumped with stones in their hands, '
+        'tested in Nature (2002).',
   ),
   FirstCard(
-    'thinking-fukushima-radiation-toll',
+    'technology-louvre-blind-spots',
     day: 3,
     why:
-        'A guess against the record: one death from radiation, over 15,000 '
-        'from the wave. What we fear is not what kills.',
+        'The Louvre after the theft: most of a wing with no camera, '
+        'guessed first.',
   ),
   FirstCard(
-    'nature-everest-underwater',
+    'maths-two-tiles-never',
     day: 3,
-    why:
-        'A guess with a right answer: Everest dragged down onto the deepest '
-        'seabed, its summit still over 2 km under (NOAA).',
+    why: 'Two tiles that can cover a floor for ever and never repeat.',
   ),
-  // The subjects' own, for a reader who held these highest.
+  // The subjects' own.
   FirstCard(
-    'space-frozen-horizon-light',
+    'economics-home-or-office',
     day: 0,
     why:
-        'Space: drop things into a black hole and watch them freeze at its '
-        'edge. Redrawn to the house style.',
+        'Work: home or office, a side to take, with a good study on '
+        'each.',
   ),
   FirstCard(
-    'history-baia-sunken-city',
+    'maths-stack-the-books',
     day: 0,
     why:
-        'History: the Roman town under the sea, bold and full width; the '
-        'same story as the bradyseism card, so never with it.',
-    twin: 'science-bradyseism-breathing-ground',
+        'Maths by hand: books slid over the edge until the top one '
+        'hangs in mid-air.',
   ),
   FirstCard(
-    'history-weighing-the-air',
+    'psychology-spotlight',
     day: 0,
     why:
-        'History: Pascal\'s bet that air has weight, climbed in 1648; the '
-        'guess dragged up the tube, Périer\'s own numbers on the back.',
+        'The embarrassing T-shirt: about half as many people notice as '
+        'you think.',
   ),
   FirstCard(
-    'history-glass-that-fell',
+    'life-jerks-dont-climb',
     day: 0,
     why:
-        'History read in a rock: trinitite\'s two faces say the sand melted '
-        'in the air. Eby et al. (2010) on the back.',
+        'A bet on people at work, settled by a 14-year study (PNAS, '
+        '2020) with its limits said.',
   ),
   FirstCard(
-    'human_body-alcohol-heat-loss',
+    'medicine-eclipse-blind-spot',
     day: 0,
     why:
-        'The body: a drink warms the skin and cools the core; one more drink '
-        'at a tap, both thermometers moving.',
+        'Six seconds of looking at an eclipse, and the black spot it '
+        'left.',
+  ),
+  FirstCard(
+    'space-gravity-delay',
+    day: 0,
+    why: 'The Sun gone, and eight minutes in which nothing changes.',
+  ),
+  FirstCard(
+    'space-gps-relativity-clocks',
+    day: 0,
+    why: 'The clocks that find your street are set wrong on purpose.',
+  ),
+  FirstCard(
+    'space-graphene-space-elevator',
+    day: 0,
+    why: 'A cable to the sky, and the one material that might hold it.',
+  ),
+  FirstCard(
+    'thinking-eyes-dont-tell',
+    day: 0,
+    why:
+        'The rule about eyes and lies that everyone has heard, and that '
+        'fails every test.',
+  ),
+  FirstCard(
+    'human_body-dream-switch',
+    day: 0,
+    why:
+        'The place at the back of the brain that comes on with every '
+        'dream.',
+  ),
+  FirstCard(
+    'food-shark-fin-soup',
+    day: 0,
+    why: 'The price of one bowl of soup, and what it does to the sea.',
+  ),
+  FirstCard(
+    'weird_facts-air-holds-you-up',
+    day: 0,
+    why: 'The air under you weighs in too: a pump, a jar and a scale.',
+  ),
+  FirstCard(
+    'psychology-seven-percent',
+    day: 0,
+    why:
+        'The 93% of every body-language course, and the two small '
+        'studies it was made from.',
   ),
   FirstCard(
     'psychology-effort-means-learning',
@@ -259,89 +296,32 @@ const List<FirstCard> kFirstDays = [
         'Astute means to teach.',
   ),
   FirstCard(
-    'weird_facts-marble-football-fields',
-    day: 0,
-    why:
-        'The strange: a city clad in marble, and why 692 football fields is '
-        'a square only 26 a side.',
-  ),
-  FirstCard(
-    'sport-ancient-2',
-    day: 0,
-    why:
-        'Sport: Olympic long jumpers who jumped with stones in their hands, '
-        'tested in Nature (2002). Its subject\'s only drawn card.',
-  ),
-  FirstCard(
-    'pop_culture-denim-6',
-    day: 0,
-    why:
-        'Pop culture: denim leaves the dye yellow-green and turns blue in '
-        'the air, held up by the reader.',
-  ),
-  FirstCard(
-    'thinking-two-four-seven',
-    day: 0,
-    why:
-        'Thinking: the rule a doubling guess can never crack. Confirmation '
-        'bias felt before it is named. A day of the opening until three asked.',
-  ),
-  FirstCard(
     'maths-knot-tricolorability',
     day: 0,
     why:
-        'Maths as play: a three-colour test that tells two knots apart, on a '
-        'big red knot. A day of the opening until three asked.',
-  ),
-  FirstCard(
-    'technology-induction-magnetic-field',
-    day: 0,
-    why:
-        'The hob in the kitchen, explained: the pot is the heater. A day of '
-        'the opening until three asked.',
-  ),
-  // The six subjects a reader who loved them used to open on words.
-  FirstCard(
-    'art-florence-5',
-    day: 0,
-    why:
-        'Art: the hoist that raised Florence\'s dome, and the oxen that never '
-        'had to turn round.',
+        'Maths as play: a three-colour test that tells two knots apart, '
+        'on a big red knot.',
   ),
   FirstCard(
     'music-piano-1',
     day: 0,
     why:
-        'Music: a piano tuned well is tuned wrong on purpose, because its '
-        'strings are stiff.',
+        'Music: a piano tuned well is tuned wrong on purpose, because '
+        'its strings are stiff.',
   ),
   FirstCard(
-    'cinema-cgi-7',
+    'psychology-slot-reward-loop',
     day: 0,
-    why:
-        'Cinema: Pixar\'s computers grew faster for eighteen years, and a '
-        'frame still takes hours.',
-  ),
-  FirstCard(
-    'language-lost-scripts-3',
-    day: 0,
-    why:
-        'Language: the fire that burnt the palaces baked their paperwork, so '
-        'we can read it.',
-  ),
-  FirstCard(
-    'philosophy-erase-the-dream',
-    day: 0,
-    why:
-        'Philosophy: rub out the whole room with a finger, and find the one '
-        'thing that will not go. Descartes felt before he is named.',
+    twin: 'economics-slot-payback',
+    why: 'The slot machine from the inside: why the lights keep you there.',
   ),
   FirstCard(
     'economics-slot-payback',
     day: 0,
+    twin: 'psychology-slot-reward-loop',
     why:
-        'Money: how much of what goes into the slot machines comes back, '
-        'guessed with a finger, from the state\'s own figures.',
+        'Money: how much of what goes into the slot machines comes '
+        'back, guessed with a finger, from the state\'s own figures.',
   ),
 ];
 
@@ -553,10 +533,13 @@ List<Pill> firstWeekFor(
 
   final Random rng = Random(editionOf(date) * 7907 + 13);
   List<Pill> tier(int pick) {
-    final List<Pill> cards = [
-      for (final Pill p in PillBank.cards)
-        if (p.pick == pick && fits(p)) p,
-    ]..sort((a, b) => a.id.compareTo(b.id))..shuffle(rng);
+    final List<Pill> cards =
+        [
+            for (final Pill p in PillBank.cards)
+              if (p.pick == pick && fits(p)) p,
+          ]
+          ..sort((a, b) => a.id.compareTo(b.id))
+          ..shuffle(rng);
     final List<(int, Pill)> order = [...cards.indexed];
     order.sort((a, b) {
       final int byClaim = held(b.$2).compareTo(held(a.$2));

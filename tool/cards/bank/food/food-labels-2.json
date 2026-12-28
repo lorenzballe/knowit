@@ -58,5 +58,6 @@
   "source": "US Code of Federal Regulations, 21 CFR 101.9",
   "source_kind": "primary_document",
   "reference": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-A/section-101.9",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

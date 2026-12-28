@@ -57,5 +57,6 @@
   "source": "USDA Agricultural Research Service, 2012",
   "source_kind": "institution",
   "reference": "US Department of Agriculture Agricultural Research Service, Oxygen Radical Absorbance Capacity (ORAC) of Selected Foods, Release 2 (2010), withdrawn 2012",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

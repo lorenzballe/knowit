@@ -10,7 +10,7 @@ day's deck holds, in what order, and how each is shown.
        "cards": [
          {"id": "video-eratosthenes", "present": "video"},
          {"dealt": true},
-         {"id": "economics-corruption-2", "present": "story"},
+         {"id": "sport-ancient-2", "present": "story"},
          {"dealt": true, "present": "full",
           "cover": {"title": {"en": "…", "it": "…"}, "button": {"en": "Begin"}}},
          {"dealt": true}]}]}

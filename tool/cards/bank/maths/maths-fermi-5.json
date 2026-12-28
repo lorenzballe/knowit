@@ -60,5 +60,6 @@
   "source": "United Nations, World Population Prospects 2024",
   "source_kind": "statistics",
   "reference": "United Nations, World Population Prospects 2024, estimates of births in 2023",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

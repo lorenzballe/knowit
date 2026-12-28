@@ -80,7 +80,7 @@ class PathsTest(unittest.TestCase):
     def test_what_a_step_opens_on(self):
         def first(by):
             return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "first": by}))
-        balls, shell = "science-shade-balls", "science-vinegar-eats-eggshell"
+        balls, shell = "science-cleaning-1", "science-cleaning-2"
         self.assertEqual(first({"science.chemistry_at_home": [balls], "science.chemistry_at_home/2": [shell]}), "")
         self.assertIn("is not one of the theme's cards", first({"economics.pricing_tricks": [balls]}))
         self.assertIn("already opens", first({"science.chemistry_at_home": [balls], "science.chemistry_at_home/2": [balls]}))

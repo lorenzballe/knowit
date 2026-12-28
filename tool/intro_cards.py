@@ -25,11 +25,11 @@ OUT = ROOT / "assets" / "welcome"
 # kIntroCards, left to right across the fan: the wheel's colours from violet
 # round to red, the opener of a first day in the middle.
 CARDS = [
-    "psychology-stroop-other-way",
-    "space-bones-in-orbit",
-    "nature-mosquito-blood-eggs",
-    "history-baia-sunken-city",
-    "medicine-mri-field-strength",
+    "psychology-midas-touch",
+    "philosophy-erase-the-dream",
+    "nature-longest-straw",
+    "history-caesar-cipher-wheel",
+    "human_body-egg-breaks-spell",
 ]
 
 WIDTH = 480

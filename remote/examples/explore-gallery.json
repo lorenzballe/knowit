@@ -178,7 +178,7 @@
       "size": "m",
       "title": {"en": "One card, across the page", "it": "Una carta, a tutta pagina"},
       "subtitle": "hero · m · by id",
-      "source": {"ids": ["space-moon-dust-3"]}
+      "source": {"ids": ["space-landing-sites-4"]}
     },
     {
       "id": "gallery-hero-l",
@@ -326,7 +326,7 @@
       "size": "s",
       "title": {"en": "Counting down", "it": "Il conto alla rovescia"},
       "subtitle": "countdown · with its cards",
-      "source": {"ids": ["science-relativity-2", "space-moon-dust-3", "space-myths-about-them-2", "space-landing-sites-1"]}
+      "source": {"ids": ["science-relativity-2", "space-landing-sites-4", "space-myths-about-them-2", "space-landing-sites-1"]}
     },
     {
       "id": "gallery-subjects-s",

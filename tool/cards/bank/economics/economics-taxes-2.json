@@ -79,5 +79,5 @@
   "source_kind": "institution",
   "reference": "https://www.gov.uk/income-tax-rates",
   "written": "2026-10-03",
-  "pick": 1
+  "disabled": true
 }

@@ -30,8 +30,94 @@ final List<Map<String, Object?>> _rows = [
     if (s is Map<String, Object?> && s['block'] == 'daily-card') s,
 ];
 
-Map<String, Object?> _of(String kind) =>
-    _rows.singleWhere((s) => s['kind'] == kind);
+/// The true stories' row, as it was published until 28 December 2026: the
+/// owner threw its stories out, and the row comes back with those written
+/// next. The app still draws it, and its cards still open where held.
+const Map<String, Object?> _trueStories = {
+  'id': 'daily-story',
+  'block': 'daily-card',
+  'kind': 'story',
+  'look': 'row',
+  'start': '2026-12-28',
+  'title': {'en': 'True stories'},
+  'subtitle': {'en': 'Things that really happened.'},
+  'subjectPages': false,
+  'items': [
+    {
+      'card': 'cinema-unfinished-6',
+      'question':
+          'A great director was given unlimited money. There is no film.',
+      'image': 'daily/s-inferno.webp',
+      'colour': '#160B05',
+    },
+    {
+      'card': 'medicine-doctors-who-were-right-1',
+      'question': 'Lemons had beaten scurvy. Then it came back.',
+      'image': 'daily/s-scurvy.webp',
+      'colour': '#140C06',
+    },
+    {
+      'card': 'space-reusable-boosters-6',
+      'question': 'The seals came back damaged. Every flight landed safely.',
+      'image': 'daily/s-shuttle.webp',
+      'colour': '#050B1C',
+    },
+    {
+      'card': 'medicine-germ-theory-3',
+      'question': 'A professor drank cholera to prove it was harmless.',
+      'image': 'daily/s-cholera.webp',
+      'colour': '#100A06',
+    },
+    {
+      'card': 'life-big-choices-1',
+      'question': '20,000 people let a coin decide their lives.',
+      'image': 'daily/s-coin.webp',
+      'colour': '#0B0D18',
+    },
+    {
+      'card': 'history-clothes-4',
+      'question': 'Merchants were banned from silk. So they hid it.',
+      'image': 'daily/s-silk.webp',
+      'colour': '#1A0208',
+    },
+    {
+      'card': 'nature-recent-losses-7',
+      'question': 'They brought in a snail to eat a snail.',
+      'image': 'daily/s-tahiti.webp',
+      'colour': '#08120F',
+    },
+    {
+      'card': 'economics-corruption-2',
+      'question': 'No one could fine a diplomat. Some still paid.',
+      'image': 'daily/s-diplomats.webp',
+      'colour': '#0B0D14',
+    },
+    {
+      'card': 'nature-pests-1',
+      'question': 'The more they sprayed, the more pests came.',
+      'image': 'daily/s-spray.webp',
+      'colour': '#0A0808',
+    },
+    {
+      'card': 'history-british-6',
+      'question':
+          'A census ranked people by caste. Everyone wanted a new answer.',
+      'image': 'daily/s-india.webp',
+      'colour': '#1A0D06',
+    },
+    {
+      'card': 'weird_facts-odd-fines-6',
+      'question': 'In Rome, a slap cost 25 coins. Forever.',
+      'image': 'daily/s-slap.webp',
+      'colour': '#0B0B0D',
+    },
+  ],
+};
+
+Map<String, Object?> _of(String kind) => _rows.singleWhere(
+  (s) => s['kind'] == kind,
+  orElse: () => kind == 'story' ? _trueStories : const {},
+);
 
 /// The row of [kind] with its item [i] only, on any day.
 ExploreSection _one(String kind, [int i = 0, String? look]) => sectionsOf([
@@ -55,7 +141,10 @@ void main() {
   });
 
   test('one a day, every day of the week, and none twice on a day', () {
-    expect({for (final s in _rows) s['kind']}, kDailyKinds);
+    // Every kind but the true stories, out until there are new ones.
+    expect({
+      for (final s in _rows) s['kind'],
+    }, kDailyKinds.difference({'story'}));
     final List<int> days = [for (final s in _rows) ...weekdaysOf(s['audience'])]
       ..sort();
     expect(days, [1, 2, 3, 4, 5, 6, 7]);

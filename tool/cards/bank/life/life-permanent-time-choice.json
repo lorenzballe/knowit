@@ -33,5 +33,6 @@
   },
   "source": "European Parliament, 2019; Euronews, 2026",
   "reference": "https://www.europarl.europa.eu/news/en/press-room/20190321IPR32107/parliament-backs-proposal-to-end-switch-between-summer-and-winter-time-in-2021 (26 March 2019, 410 votes to 192, 51 abstentions); https://www.euronews.com/2026/10/22/eu-planned-to-scrap-clock-changes-why-are-they-still-happening",
-  "written": "2026-11-04"
+  "written": "2026-11-04",
+  "disabled": true
 }

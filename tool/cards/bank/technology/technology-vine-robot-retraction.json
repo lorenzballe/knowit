@@ -43,5 +43,5 @@
   "quote": "when reversal of the growth process is attempted by retracting the internal body material from the base, the robot body often responds by buckling rather than inverting the body material, making control of tip motion and force impossible",
   "written": "2026-11-03",
   "checked": "2026-12-27",
-  "pick": 2
+  "disabled": true
 }

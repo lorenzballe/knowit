@@ -84,5 +84,5 @@
   "source_kind": "institution",
   "reference": "US Department of Agriculture, USDA Table of Nutrient Retention Factors, Release 6, 2007",
   "written": "2026-09-26",
-  "pick": 1
+  "disabled": true
 }

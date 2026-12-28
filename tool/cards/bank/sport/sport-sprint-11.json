@@ -60,5 +60,6 @@
   "source": "World Athletics 100 m record progression",
   "source_kind": "institution",
   "reference": "World Athletics, men's 100 metres world record progression (electronic timing): Hines 9.95 (1968), Lewis 9.92 (1988), Greene 9.79 (1999), Bolt 9.58 (2009)",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

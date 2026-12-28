@@ -60,5 +60,6 @@
   "source": "FCA, PPI complaints deadline report, 2020",
   "source_kind": "institution",
   "reference": "https://www.fca.org.uk/publication/ppi/payment-protection-insurance-complaints-deadline-final-report.pdf",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

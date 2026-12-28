@@ -64,5 +64,5 @@
   "source_kind": "paper",
   "reference": "US Bureau of Labor Statistics, Historical CPI-U, annual averages 1929-1933 (17.1, 16.7, 15.2, 13.7, 13.0); Fisher, The Debt-Deflation Theory of Great Depressions, Econometrica, 1933",
   "written": "2026-09-26",
-  "pick": 1
+  "disabled": true
 }

@@ -57,5 +57,6 @@
   "source": "Media Matters, 2012; US Census Bureau SIPP",
   "source_kind": "news_archive",
   "reference": "Media Matters for America, on Fox Business's 'Welfare vs. Full Time Jobs' graphic, 2012; US Census Bureau, Survey of Income and Program Participation, people in households receiving means-tested benefits, 2011",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

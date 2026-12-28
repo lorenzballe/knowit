@@ -74,5 +74,6 @@
   "source": "BBC News, 2007; Yale Beinecke Library, 2021",
   "source_kind": "news_archive",
   "reference": "BBC News, Garden shed art forger jailed, 16 November 2007",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

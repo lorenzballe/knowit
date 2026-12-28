@@ -154,5 +154,6 @@
   "source": "CLSI EP28-A3c, reference intervals standard",
   "source_kind": "standard",
   "reference": "Clinical and Laboratory Standards Institute, EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory, 2008",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

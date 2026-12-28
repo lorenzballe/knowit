@@ -143,8 +143,8 @@ class HonestyTest(unittest.TestCase):
         self.assertEqual(FACTS["cards"], len(live))
 
     def test_more_drawn_cards_than_the_bank_has(self):
-        said = re.search(r"More than \d+ cards are drawn", LISTING).group(0)
-        found = problems(swapped(said, f"More than {FACTS['drawn'] + 100} cards are drawn"))
+        # The listing says no number today; the day it says one again it is the bank's.
+        found = problems(swapped("Some cards are drawn", f"More than {FACTS['drawn'] + 100} cards are drawn"))
         self.assertTrue(any("drawn" in p for p in found), found)
 
     def test_the_hours_before_the_free_days_end(self):

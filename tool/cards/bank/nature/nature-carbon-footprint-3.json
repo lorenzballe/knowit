@@ -57,5 +57,6 @@
   "source": "European Environment Agency, electricity emission intensity",
   "source_kind": "institution",
   "reference": "European Environment Agency, Greenhouse gas emission intensity of electricity generation in Europe, indicator assessment, 2023",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -36,5 +36,5 @@
   "reference": "https://www.onion-router.net/History.html",
   "written": "2026-11-03",
   "checked": "2026-12-28",
-  "pick": 2
+  "disabled": true
 }

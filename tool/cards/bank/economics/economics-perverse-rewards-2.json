@@ -59,5 +59,6 @@
   "source": "Wells Fargo, SEC filing, August 2017",
   "source_kind": "company",
   "reference": "https://www.sec.gov/Archives/edgar/data/0000072971/000007297117000428/wfcexhibit99108312017.htm",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

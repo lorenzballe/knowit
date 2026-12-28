@@ -43,5 +43,5 @@
   "quote": "The induced radioactivity decayed very quickly with time. In fact, nearly 80% of the above-mentioned doses were released within a day, about 10% between days 2 and 5, and the remaining 10% from day 6 afterward.",
   "written": "2026-11-03",
   "checked": "2026-12-27",
-  "pick": 2
+  "disabled": true
 }

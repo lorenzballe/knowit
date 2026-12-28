@@ -127,5 +127,6 @@
   "source": "NASA GISTEMP v4; Tierney et al., Nature, 2020",
   "source_kind": "statistics",
   "reference": "https://data.giss.nasa.gov/gistemp/",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

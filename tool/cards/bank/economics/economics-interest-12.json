@@ -73,5 +73,6 @@
   "source": "Bank of England, Bank Rate history",
   "source_kind": "institution",
   "reference": "Bank of England, Official Bank Rate history (0.1% March 2020 to December 2021; 5.25% August 2023; cuts August 2024 to August 2025); mortgage payments by the standard annuity formula",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }
