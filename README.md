@@ -2270,6 +2270,11 @@ These are declared in the UI rather than faked:
   (Improvy 1.16.0 (40) and 1.17.0 (49) were refused that way). With a key
   kept in Codemagic as `CERTIFICATE_PRIVATE_KEY`, group `signing`, Secret,
   the same certificate is reused and nothing is revoked.
+- **A build started from here.** Optional. The builds are started by hand on
+  Codemagic; with its API token kept as `CODEMAGIC_API_TOKEN` in the
+  repository's Actions secrets, *App build (Codemagic)* in the Actions tab
+  starts the same one, from main, and is green once it is on TestFlight
+  (`.github/workflows/app-build.yml`, `tool/release/codemagic.py`).
 - **The App Group in the developer portal.** The widget target, its
   entitlements and the signing are all in the tree, but the group
   `group.com.astuto.app` has to be registered and ticked on both App IDs
