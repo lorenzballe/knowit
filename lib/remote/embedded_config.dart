@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "791553b115615a4f",
+ "hash": "ef979f097cada497",
  "app": {
   "gate": null,
   "flags": {
@@ -43,7 +43,11 @@ const String kEmbeddedRemote = r'''
    "crowd.dailyMin": 5,
    "done.tallMost": 125,
    "done.flipLift": 10,
-   "done.fillMost": 100
+   "done.fillMost": 100,
+   "deal.best": 60,
+   "deal.good": 40,
+   "deal.serverBest": 60,
+   "deal.serverGood": 40
   },
   "experiments": {
    "push.firstAsk": {
@@ -3899,7 +3903,7 @@ const String kEmbeddedRemote = r'''
     "economics-home-or-office"
    ],
    "3": [
-    "human_body-alcohol-heat-loss",
+    "human_body-egg-breaks-spell",
     "psychology-torch-in-the-dark",
     "history-first-plastic-plant",
     "weird_facts-bermuda-not-top-ten",
@@ -3913,36 +3917,36 @@ const String kEmbeddedRemote = r'''
     "history-franklin-cannon-shutters",
     "space-point-nemo",
     "science-globe-spin-inertia",
-    "pop_culture-denim-6",
+    "pop_culture-2",
     "thinking-rotten-cake-no",
     "psychology-the-open-door",
     "science-uranium-critical-mass",
     "thinking-generous-tit-tat",
-    "psychology-stroop-other-way",
+    "psychology-stranger-distance",
     "maths-mercator-russia",
     "nature-everest-underwater",
-    "medicine-mri-field-strength",
+    "medicine-eclipse-blind-spot",
     "technology-hoover-dam-blocks",
     "life-jerks-dont-climb",
     "food-estimated-weight-mark",
     "nature-mosquito-blood-eggs",
     "science-bradyseism-breathing-ground",
     "space-frozen-horizon-light",
-    "history-glass-that-fell",
+    "history-dark-web-origin",
     "weird_facts-marble-football-fields",
     "nature-longest-straw",
-    "thinking-hidden-popcorn",
-    "history-baia-sunken-city",
+    "thinking-weight-of-disproof",
+    "history-disarm-in-steps",
     "history-weighing-the-air",
-    "psychology-effort-means-learning",
+    "psychology-confidence-trap",
     "technology-induction-magnetic-field",
     "maths-knot-tricolorability",
     "thinking-two-four-seven",
     "art-florence-5",
     "music-piano-1",
     "cinema-cgi-7",
-    "language-lost-scripts-3",
-    "economics-slot-payback"
+    "language-1",
+    "economics-resource-curse-flask"
    ]
   }
  },

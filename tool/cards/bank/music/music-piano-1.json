@@ -6,7 +6,7 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why is a well-tuned piano deliberately out of tune with the textbook octave?",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
   "answer": "Because its strings are stiff. A stiff string's overtones run slightly sharp of whole-number multiples, so tuners widen each octave to match them. The stretch adds up: the top notes sit tens of cents sharp of strict equal temperament, a cent being a hundredth of a semitone. A purely mathematical tuning can sound out of tune.",
   "move": "When the parts are imperfect, tune them to each other, not to the ideal.",
   "ask": "When the parts are not perfect, do I tune them to each other instead of to the ideal?",
@@ -30,14 +30,15 @@
   "figure": "none",
   "web": {
     "kit": 1,
-    "touch": "taps",
-    "label": "Two octaves to play on a piano, a textbook one exactly two to one and a tuner's one a little wider. Each plays as sound and draws its loudness as a ribbon: one wobbles, one is steady. Then a curve over the keyboard shows the stretch."
+    "touch": "drags",
+    "label": "The eighty-eight strings of a piano over its keyboard, a bead on each. Drag along the keys to tune them: the beads leave the straight textbook line and settle on a curve."
   },
   "source": "Jaatinen and Pätynen, J. Acoust. Soc. Am., 2022",
   "source_kind": "paper",
   "reference": "https://doi.org/10.1121/10.0013572",
   "quote": "All other tones are tuned so that deviation from the mathematical scale increases with distance from the tuning center.",
   "written": "2026-09-26",
-  "checked": "2026-12-27",
-  "pick": 1
+  "checked": "2026-12-28",
+  "pick": 2,
+  "simply": "A piano string is a stiff wire, not a soft thread. When it sings, its high voices come out a little too high. So the tuner stretches the notes to match those voices, and the whole piano sounds right."
 }

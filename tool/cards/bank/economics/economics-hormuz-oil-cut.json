@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What would a prolonged total closure of Hormuz cut from global oil supply?",
-  "answer": "With the strait open, tankers pass and the world gets all its oil. A big share of the world's oil sails through this one narrow strait, so a long block would stop 15–20% of global supply from reaching buyers. Brent has already hit almost $94 a barrel, up 8%.",
+  "answer": "With the strait open, tankers pass and the world gets all its oil. A big share of the world's oil sails through this one narrow strait, so a long block would stop 15–20% of global supply from reaching buyers.",
   "move": "One strait carries up to a fifth of the world's oil.",
   "keywords": [
     "strait of hormuz",
@@ -34,5 +34,5 @@
   "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
   "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=1549s",
   "written": "2026-11-03",
-  "disabled": true
+  "pick": 2
 }

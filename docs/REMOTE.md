@@ -381,6 +381,7 @@ The knobs this build reads:
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
 | `path.freeSteps` | number | 1 | 0 to 40 | how many steps of cards of every path are open to everyone, whole, from its first; the others open on their first cards (`path.freeCards`). The courses among its steps keep their own rule, and a chapter's check opens once its steps are done | `kPathFreeSteps` (lib/paths/paths.dart) |
 | `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
+| `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others go from easy to hard; 0 keeps every ten from easy to hard. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
 | `search.books` | number | 3 | 0 to 20 | how many books a search by a title or a writer shows, over the cards | `kSearchBooks` (lib/paths/path_search.dart) |
@@ -543,6 +544,9 @@ paid for.
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
 | `deal.serverTaste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves the cards the server deals them (functions/src/taste.ts): 0 learns nothing; set it with the phone's `deal.taste` |
+| `deal.serverBest` | number | 12 | 1 to 60 | the phone's `deal.best`, for the days the server deals (functions/src/deal.ts); set the two together |
+| `deal.serverGood` | number | 6 | 1 to 60 | the phone's `deal.good`, the same way |
+| `deal.serverDrawn` | number | 3 | 1 to 10 | the phone's `deal.drawn`, the same way |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 
@@ -1432,8 +1436,9 @@ there has every one.
      {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
 ```
 
-A step is ten cards of a theme, from the easiest (`pricing_tricks`; `/2` and
-`/3` are the ten after them; in a skill the theme comes with its subject), a
+A step is ten cards of a theme, two of its best and then from the easiest
+(`path.openers`; `pricing_tricks`; `/2` and `/3` are the ten after them; in a
+skill the theme comes with its subject), a
 course (`course:<id>`), or cards named one by one with a title of their own
 (`{"id", "title", "cards"}`). The checker (`tool/remote/parts/paths.py`) says
 what each may hold. The app adds by itself the check at a chapter's end
@@ -1442,6 +1447,15 @@ deeper: the parts of its themes the path does not name. What it cannot find
 it passes over, and a subject or a skill left out has the path the app makes
 of its themes. What the reader did is kept by step, never by place: chapters
 and steps can move without anybody losing theirs.
+
+`first` names the cards a ten opens on, by theme and part, where the app's own
+choice is not the right one. They stand first in the order given, and the
+others follow.
+
+```json
+{"first": {"economics.pricing_tricks": ["economics-slot-payback"],
+           "economics.pricing_tricks/2": ["economics-anchoring-6"]}}
+```
 
 `find` is what Explore's search finds them by besides their names: the words
 people type, by language, under the path (`space`, `skill.persuade`), the

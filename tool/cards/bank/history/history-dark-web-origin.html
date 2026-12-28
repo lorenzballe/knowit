@@ -26,20 +26,20 @@
 <article class="card" id="card" data-topic="history" data-kind="Guess the year · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">DARK WEB</span></div>
-    <h2 class="q">When did the US government create the Dark Web, and why?</h2>
+    <h2 class="q">When did the US Navy start building what became the Dark Web?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic"></svg>
-      <div id="why" class="gone"><p class="body">In 1998, with the internet growing exponentially, the US government needed a network that was secure, anonymous and secret. Intelligence could travel through it without being intercepted.</p></div>
+      <div id="why" class="gone"><p class="body">In 1995 the US Naval Research Laboratory began onion routing: messages hop through relays, wrapped in layers, so no one watching can tell who is talking to whom. In 2002 it became Tor, which the Dark Web runs on.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag along the timeline to guess the year.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The Dark Web began as a US government tunnel for passing intelligence unseen.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022).</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The Dark Web began as a US Navy project for passing intelligence unseen.</div>
+    <div class="foot"><span class="src">Source · US Naval Research Laboratory, onion-router.net</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const Y0 = 1970, Y1 = 2010, REAL = 1998;
+const Y0 = 1970, Y1 = 2010, REAL = 1995;
 let guess = null, revealed = false, armed = false, G = null, tweens = [];
 const svg = Kit.$('pic');
 
@@ -49,7 +49,7 @@ const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
   Kit.answer({choice: String(guess), correct: ok, sure: pct});
   revealed = true;
   Kit.hide('say'); Kit.show('why');
-  sure.grade(ok, pct, `${guess}, ${ok ? 'close' : 'off'}: it was 1998`);
+  sure.grade(ok, pct, `${guess}, ${ok ? 'close' : 'off'}: it was 1995`);
   Kit.show('keep');
   Kit.haptic('success');
   draw(true);
@@ -95,7 +95,7 @@ function draw(animate){
     const rx = xOf(REAL), ry = yOf((REAL - Y0)/(Y1 - Y0));
     Kit.mk('line', {x1: rx, y1: fs*4.1, x2: rx, y2: cBot, class: 'real'}, realG);
     Kit.mk('circle', {cx: rx, cy: ry, r: 5, class: 'solid'}, realG);
-    Kit.mk('text', {x: lx(rx), y: fs*3.8, class: 'lab', 'font-size': fs*1.05, 'text-anchor': 'middle'}, realG).textContent = '1998 · mid-boom';
+    Kit.mk('text', {x: lx(rx), y: fs*3.8, class: 'lab', 'font-size': fs*1.05, 'text-anchor': 'middle'}, realG).textContent = '1995';
   }
 
   // scene: gov computer → line → agents, with an eavesdropper
@@ -160,7 +160,7 @@ function setFrom(clientX){
 let dragging = false;
 svg.addEventListener('pointerdown', e => { if (revealed) return; dragging = true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} setFrom(e.clientX); });
 svg.addEventListener('pointermove', e => { if (dragging) setFrom(e.clientX); });
-const up = () => { if (!dragging) return; dragging = false; if (guess !== null && !armed){ armed = true; sure.on(); Kit.$('say').textContent = 'Drag again to adjust, then say how sure.'; } };
+const up = () => { if (!dragging) return; dragging = false; if (guess !== null && !armed){ armed = true; sure.on(); if (sure.asks) Kit.$('say').textContent = 'Drag again to adjust, then say how sure.'; } };
 svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
 
 Kit.onShow.card = () => draw(false);

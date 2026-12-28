@@ -215,6 +215,7 @@
   "skills.pageCourses": {"type": "count", "default": 8, "min": 0, "max": 12},
   "path.freeSteps": {"type": "count", "default": 1, "min": 0, "max": 40},
   "path.freeCards": {"type": "count", "default": 2, "min": 1, "max": 9},
+  "path.openers": {"type": "count", "default": 2, "min": 0, "max": 5},
   "path.questions": {"type": "count", "default": 5, "min": 0, "max": 10},
   "search.paths": {"type": "count", "default": 3, "min": 0, "max": 8},
   "search.books": {"type": "count", "default": 3, "min": 0, "max": 20},

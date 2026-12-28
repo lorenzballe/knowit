@@ -121,7 +121,7 @@ function fromEvent(e) {
 const sv = Kit.$('sv');
 sv.addEventListener('pointerdown', e => { if (revealed || !G) return; drag = true; try { sv.setPointerCapture(e.pointerId); } catch (_) {} const v = fromEvent(e); if (v !== d) Kit.haptic('selection'); setD(v); });
 sv.addEventListener('pointermove', e => { if (!drag) return; const v = fromEvent(e); if (v !== d) { setD(v); if (v % 5 === 0) Kit.haptic('selection'); } });
-const up = () => { if (!drag) return; drag = false; if (!moved) { moved = true; sure.on(); Kit.$('say').textContent = 'Happy with your band? Say how sure you are.'; } };
+const up = () => { if (!drag) return; drag = false; if (!moved) { moved = true; sure.on(); if (sure.asks) Kit.$('say').textContent = 'Happy with your band? Say how sure you are.'; } };
 sv.addEventListener('pointerup', up); sv.addEventListener('pointercancel', up);
 
 Kit.onShow.card = () => draw();

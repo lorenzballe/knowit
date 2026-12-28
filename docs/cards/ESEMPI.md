@@ -112,3 +112,29 @@ Guardate a occhio, una per una, la prima e l'ultima schermata delle 472 carte di
 4. **Niente posto vuoto tenuto da parte** per quello che arriva dopo: la fila "How sure are you?" si vede spenta dall'inizio, la spiegazione prende il suo spazio quando arriva.
 5. **Una scritta ha sempre il suo spazio:** se il disegno è troppo basso per tutte, le meno importanti non si disegnano, non si sovrappongono e non si tagliano.
 6. **La fonte e "Go deeper" arrivano con la risposta**, mai prima.
+
+## Lezione 9: più stilizzate sono, meglio è (28 dicembre 2026)
+
+Il proprietario, davanti alle carte che avevo messo per prime: "tu scegli ancora le carte sbagliate…
+più della metà delle carte non è che sono sbagliate, sono brutte… le carte belle sono quelle che si
+sono inventate nelle versioni iniziali". E sul metro: "in generale più stilizzate sono, meglio è".
+
+Cosa era successo: un modello aveva dato i voti a gusto suo. Su 99 carte che il proprietario aveva
+scelto, 39 erano state ritirate, e il voto più alto lo portavano 291 carte di solo testo.
+
+Cosa hanno in comune quelle che sceglie:
+
+- **una cosa sola, grande, in mezzo**: un mappamondo, una siringa, una cupola, un'onda;
+- **forme piatte e nette**: nero, bianco e un colore solo, sul colore pieno della materia;
+- **omini da cartello stradale** quando serve una persona, piccoli accanto alla cosa grande;
+- **pochissime parole sul disegno**, spesso nessuna.
+
+Cosa non sono: grafici, griglie, punti, sezioni tecniche con le etichette, tele vuote, tante parole
+piccole. Una carta così può essere giusta e restare in fondo.
+
+Regole che ne vengono:
+
+1. **Il voto più alto lo dà lui.** Chi fa le carte può proporre (`pick` 1), mai decidere.
+2. **Prima di togliere una carta si guarda se l'ha scelta lui.** Si toglie solo se è falsa.
+3. **Una carta nuova parte dalla figura**: se non si riesce a dire in una riga qual è la cosa grande
+   in mezzo, la carta non è pronta per essere disegnata.

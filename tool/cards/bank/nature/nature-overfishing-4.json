@@ -79,5 +79,6 @@
   "source": "Schaefer, IATTC Bulletin, 1954",
   "source_kind": "paper",
   "reference": "Schaefer, Some aspects of the dynamics of populations important to the management of the commercial marine fisheries, Bulletin of the Inter-American Tropical Tuna Commission 1(2):27-56, 1954 (yearly growth proportional to N(1 - N/K))",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

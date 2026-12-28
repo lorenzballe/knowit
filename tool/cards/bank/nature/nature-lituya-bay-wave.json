@@ -3,12 +3,12 @@
   "topic": "nature",
   "genre": "nature.systems_thinking",
   "strand": "nature.systems_thinking.chain_reactions",
-  "kind": "page",
-  "difficulty": "medium",
+  "kind": "read",
+  "difficulty": "easy",
   "principle": "none",
-  "question": "How high did the 1958 tsunami in Lituya Bay, Alaska, reach?",
-  "answer": "It reached 524 metres up a slope. An earthquake shook a mass of rock into the bay, and the water ran up the mountainside facing it, stripping the forest. No higher tsunami has been recorded.",
-  "move": "The highest tsunami on record, 524 m up a slope, came from rock falling into a bay.",
+  "question": "How high did the tallest wave ever recorded climb?",
+  "answer": "It climbed 524 metres up a mountainside, well above the top of the Eiffel Tower. In 1958 an earthquake shook a mass of rock into Lituya Bay, Alaska. The water ran up the slope facing it and stripped the forest. No higher tsunami has been recorded.",
+  "move": "The tallest tsunami on record came from rock falling into a bay.",
   "keywords": [
     "tsunami",
     "lituya bay",
@@ -29,11 +29,14 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A wave-height guessing game. The page shows a tsunami wave, and the reader drags its crest upward to the height they think the 1958 Lituya Bay, Alaska wave reached.",
-    "graded": false
+    "label": "A narrow Alaskan bay between mountains, with the Eiffel Tower drawn beside it for size. Drag to raise the wave."
   },
   "source": "Miller, US Geological Survey, 1960",
   "reference": "https://pubs.usgs.gov/publication/pp354C (Giant waves in Lituya Bay, Alaska: forest destroyed up to 1,720 feet, 524 m)",
   "written": "2026-11-03",
-  "pick": 1
+  "pick": 2,
+  "simply": "Drop a big stone into a full bath and the water jumps up the wall. In a narrow bay in Alaska the stone was a piece of a mountain, and the wall was the mountain on the other side.",
+  "why": "Most tsunamis start when the sea floor moves, and in the open sea they are low and long. A landslide into a narrow bay works differently: the wave is local, sudden and very high. That is why fjords and mountain lakes are watched too.",
+  "source_kind": "institution",
+  "checked": "2026-12-28"
 }

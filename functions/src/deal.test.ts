@@ -57,14 +57,14 @@ test('the hashes are the phone\'s, bit for bit', () => {
 
 test('the shelves that turn over are the phone\'s, card for card', () => {
   assert.deepEqual(pickedCards(bank, DAY, 6).map((c) => c.id), [
-    'space-landing-sites-3', 'sport-streaks-2', 'economics-anchoring-6', 'weird_facts-local-bans-6', 'technology-backlash-pin-hole', 'thinking-h2',
+    'space-point-nemo', 'sport-ancient-2', 'economics-home-or-office', 'weird_facts-bermuda-not-top-ten', 'technology-backlash-pin-hole', 'thinking-rotten-cake-no',
   ]);
   assert.deepEqual(pickedCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-spin-2', 'economics-anchoring-6', 'nature-everest-underwater', 'technology-charging-4', 'thinking-h2', 'medicine-symptoms-9',
+    'language-1', 'economics-home-or-office', 'nature-malaria-smell-trick', 'technology-the-weak-weld', 'thinking-one-word', 'medicine-heart-period-doubling',
   ]);
   // Reference values printed by askingPills (lib/data/pills_repository.dart).
   assert.deepEqual(askingCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-nordic-2', 'economics-averages-that-mislead-2', 'nature-everest-underwater', 'technology-charging-4', 'thinking-h12', 'medicine-placebo-4',
+    'language-double-negatives-3', 'economics-flies-window', 'nature-malaria-smell-trick', 'technology-the-weak-weld', 'thinking-bell-or-tail', 'medicine-headline-18-percent',
   ]);
 });
 

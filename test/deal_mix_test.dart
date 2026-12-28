@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/topics.dart';
@@ -66,7 +67,19 @@ void main() {
       'more than it did', () {
     final String science = kTopics['science']!.name;
     final String music = kTopics['music']!.name;
+    // The bank's best are drawn, all of them, since the marks are the
+    // owner's own choices: the best card of words alone is made up here.
+    final Pill words = cardFromJson({
+      ...cardToJson(
+        PillBank.cards.firstWhere(
+          (p) => p.topic == science && !p.hasPage && !drawnForFirstDays(p),
+        ),
+      ),
+      'id': 'science-best-in-words',
+      'pick': 2,
+    });
     final List<Pill> cards = [
+      words,
       for (final p in PillBank.cards)
         if (p.topic == science || p.topic == music) p,
     ];

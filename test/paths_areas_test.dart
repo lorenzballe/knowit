@@ -104,9 +104,11 @@ void main() {
       final (Genre g, String key) = deepTheme();
       final List<CardPath> parts = partsOf(g, key, PillBank.live);
       expect(parts, hasLength(kPathParts));
+      // Past the best ones each ten opens on (`path.openers`).
       final List<int> levels = [
         for (final CardPath part in parts)
-          for (final Pill p in part.cards) p.difficulty.index,
+          for (final Pill p in part.cards.skip(kPathOpeners.value))
+            p.difficulty.index,
       ];
       expect(levels, orderedEquals([...levels]..sort()));
       for (final (int i, CardPath part) in parts.indexed) {

@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why did records get louder for thirty years?",
-  "answer": "Because louder sounds better in a first comparison, so each release pushed the level up — flattening the quiet parts until the dynamics were gone. Streaming ended the incentive by normalising loudness on playback, so a squashed master now just sounds squashed.",
+  "answer": "Because louder sounds better in a first comparison. Each release pushed its level up to stand out from the last, and the quiet parts were flattened until everything was equally loud. Streaming took the prize away: it plays every song at about the same loudness, so a squashed record now just sounds squashed.",
   "move": "When everyone escalates to be heard, only a change in the referee ends the race.",
   "ask": "Where am I turning up the volume just to be heard, when I should change the rules?",
   "keywords": [
@@ -28,5 +28,14 @@
   "figure": "none",
   "source": "Vickers, Audio Engineering Society, 2010",
   "source_kind": "paper",
-  "reference": "Vickers, The Loudness War: Background, Speculation and Recommendations, Audio Engineering Society Convention Paper 8175, 2010"
+  "reference": "Vickers, The Loudness War: Background, Speculation and Recommendations, Audio Engineering Society Convention Paper 8175, 2010",
+  "simply": "In a noisy room one person speaks up, so the next one shouts, and soon everybody is shouting and nobody is heard better. Records did that for years. Then the players began setting the volume for everyone.",
+  "why": "Prices, packaging, headlines and adverts escalate the same way: each one gains for a moment by shouting a little more. Asking everybody to stop rarely works. The race ends when whoever sets the rules stops rewarding the shout.",
+  "web": {
+    "kit": 1,
+    "touch": "drags",
+    "label": "A record turning, its song drawn as a ring of bars around it. Drag through the decades: the short, quiet bars grow until every bar is as loud as the loudest."
+  },
+  "pick": 2,
+  "checked": "2026-12-28"
 }

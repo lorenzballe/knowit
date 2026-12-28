@@ -74,5 +74,6 @@
   "source": "US Census Bureau; Malthus, Essay on Population, 1798",
   "source_kind": "statistics",
   "reference": "US Census Bureau, decennial census counts 1790-2000 (3.9, 9.6, 23.2, 50.2, 92.2, 132.2, 203.2, 281.4 million); Malthus, An Essay on the Principle of Population, J. Johnson, London, 1798",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

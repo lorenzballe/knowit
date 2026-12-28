@@ -6,15 +6,15 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "When did the US government create the Dark Web, and why?",
-  "answer": "In 1998, with the internet growing exponentially, the US government needed a network that was secure, anonymous and secret. Intelligence could travel through it without being intercepted. The Dark Web began as that government tunnel for passing intelligence unseen.",
-  "move": "The Dark Web began as a US government tunnel for passing intelligence unseen.",
+  "question": "When did the US Navy start building what became the Dark Web?",
+  "answer": "In 1995 the US Naval Research Laboratory began work on onion routing: messages hop through relays, wrapped in layers, so no one watching can tell who is talking to whom. It was meant to protect intelligence traffic. In 2002 it became Tor, the network the Dark Web runs on.",
+  "move": "The Dark Web began as a US Navy project for passing intelligence unseen.",
   "keywords": [
     "dark web",
-    "us government",
-    "internet",
-    "intelligence",
-    "1998"
+    "onion routing",
+    "tor",
+    "us navy",
+    "1995"
   ],
   "era": "twentieth",
   "region": "americas",
@@ -29,11 +29,12 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A timeline you drag to guess the year the US government created the Dark Web. The question asks when it was created and why, with a credit to the source video.",
+    "label": "A timeline you drag to guess the year the US Navy began the work that became the Dark Web.",
     "graded": false
   },
-  "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
-  "reference": "https://www.youtube.com/watch?v=vW8FrJywMhA&t=391s",
+  "source": "US Naval Research Laboratory, onion-router.net",
+  "reference": "https://www.onion-router.net/History.html",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-28",
+  "pick": 2
 }

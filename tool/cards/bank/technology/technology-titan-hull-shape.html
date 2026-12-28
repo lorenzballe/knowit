@@ -124,7 +124,7 @@ svg.addEventListener('pointerdown', e => {
   if (!pick && G) {
     pick = y < G.hit.split ? 'sphere' : 'cylinder';
     Kit.haptic('selection'); render(); sure.on();
-    Kit.$('say').textContent = 'Now say how sure you are.';
+    if (sure.asks) Kit.$('say').textContent = 'Now say how sure you are.';
     return;
   }
   if (!armed) return;

@@ -105,13 +105,22 @@ Queste cose spesso indicano una carta debole, ma **non sempre**. Si decide guard
 
 ## Le carte migliori per prime (`pick`)
 
-Il 23 dicembre 2026 tutte le carte sono state riguardate una per una. Le brutte sono ritirate
-(`"disabled": true`, nessun file cancellato). Ogni carta viva porta il suo voto:
+Il voto dice una cosa sola: quanto la carta è **bella per il proprietario**. Non lo mette un
+modello a gusto suo: il 23 dicembre 2026 lo aveva fatto, e aveva ritirato quattro su dieci delle
+carte che il proprietario amava (lezione 9 di `ESEMPI.md`). Dal 28 dicembre:
 
-- `"pick": 2`: tra le migliori. Chi inizia vede quasi solo queste nella prima settimana.
-- `"pick": 1`: buona. Viene prima delle altre della sua materia.
-- senza `pick`: vera e corretta, ma nessuno la aprirebbe per prima.
+- `"pick": 2`: l'ha scelta il proprietario (il suo elenco, i suoi voti), o ha la mano di quelle
+  e lui l'ha vista. Chi inizia vede quasi solo queste nella prima settimana.
+- `"pick": 1`: stilizzata come quelle, a giudizio di chi la fa, oppure uno dei dieci formati che
+  il proprietario ama. Viene prima delle altre della sua materia.
+- senza `pick`: vera e corretta, ma non bella. Tutte le carte di solo testo stanno qui: escono
+  solo quando quelle belle della materia sono finite.
+
+Le ritirate portano `"disabled": true`: nessun file cancellato, si torna indietro con una riga.
+Una carta scelta dal proprietario non si ritira mai per gusto: solo se quello che dice non è vero.
 
 Una carta nuova si vota solo dopo averla **guardata** (fronte e retro). Una carta con una frase
 ancora in `tool/cards/UNVERIFIED.md` non si vota: `check.py` lo rifiuta. Quanto pesano i voti si
-cambia dal server: `deal.best`, `deal.good`, `deal.drawn` (docs/REMOTE.md).
+cambia dal server: `deal.best`, `deal.good`, `deal.drawn` per il telefono, gli stessi con `server`
+davanti per i giorni preparati dal server (docs/REMOTE.md). Ogni tappa di un percorso si apre su due
+di queste (`path.openers`).

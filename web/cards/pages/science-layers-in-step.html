@@ -183,7 +183,7 @@
   const release = () => {
     if (!held) return; held = false;
     if (st.phase === 'guess') { st.phase = 'sure'; sure.on(); }
-    say.innerHTML = `You say <b>${st.guess}%</b>. Drag again to change it, or say how sure you are.`;
+    say.innerHTML = `You say <b>${st.guess}%</b>. Drag again to change it${sure.asks ? ', or say how sure you are' : ''}.`;
     Kit.haptic('selection');
   };
   svg.addEventListener('pointerup', release); svg.addEventListener('pointercancel', release);

@@ -21,6 +21,7 @@
   "retention.improving": false
  },
  "tunables": {"review.streakDays": 3, "trial.giftDay": 7, "consent.offerDay": 2, "crowd.minAnswers": 30, "crowd.dailyMin": 5,
-    "done.tallMost": 125, "done.flipLift": 10, "done.fillMost": 100},
+    "done.tallMost": 125, "done.flipLift": 10, "done.fillMost": 100,
+    "deal.best": 60, "deal.good": 40, "deal.serverBest": 60, "deal.serverGood": 40},
  "experiments": {"push.firstAsk": {"variants": ["firstDay"]}}
 }

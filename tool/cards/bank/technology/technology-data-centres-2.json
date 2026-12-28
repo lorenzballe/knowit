@@ -62,5 +62,6 @@
   "source": "Uptime Institute Global Data Center Surveys",
   "source_kind": "institution",
   "reference": "Uptime Institute, Global Data Center Survey results, 2007-2024 (average PUE 2.5 in 2007, 1.7 in 2014, 1.58 in 2018, 1.55 in 2022, 1.56 in 2024), https://uptimeinstitute.com/resources/research-and-reports/uptime-institute-global-data-center-survey-results-2024",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

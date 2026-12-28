@@ -134,7 +134,7 @@ import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from 
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
 import { type Presence, setTastePower } from './profile.js';
-import { setQuality } from './deal.js';
+import { setMarkWeights, setQuality } from './deal.js';
 import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneLapsed, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
 import { currentQuality, currentWithheld, runScorecard, withheld } from './scorecard.js';
 
@@ -151,6 +151,7 @@ async function dealingBank(): Promise<Bank> {
   const [bank, ids, quality, tuned] = await Promise.all([currentBank(), currentWithheld(db), currentQuality(db), knobs()]);
   setQuality(quality);
   setTastePower(tuned.number('deal.serverTaste'));
+  setMarkWeights({ best: tuned.number('deal.serverBest'), good: tuned.number('deal.serverGood'), drawn: tuned.number('deal.serverDrawn') });
   if (!dealing || dealing.bank !== bank || dealing.ids !== ids) dealing = { bank, ids, out: withheld(bank, ids) };
   return dealing.out;
 }

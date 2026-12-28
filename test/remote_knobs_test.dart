@@ -77,7 +77,7 @@ import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart'
-    show kPathFreeCards;
+    show kPathFreeCards, kPathOpeners;
 import 'package:astuto/main.dart' show kColumnWidth;
 import 'package:astuto/paths/path_view.dart' show kPathTitleSize;
 import 'package:astuto/paths/path_search.dart'
@@ -149,6 +149,7 @@ final List<Object> _declared = [
   kExploreDoors,
   kPathFreeSteps,
   kPathFreeCards,
+  kPathOpeners,
   kPathQuestions,
   kSearchPaths,
   kSearchBooks,

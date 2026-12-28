@@ -52,5 +52,6 @@
       "34,080 drops: pi = 3.13. Ten times his work, one decimal right.",
       "340,800 drops: pi = 3.138. Six true places would take tens of trillions."
     ]
-  }
+  },
+  "pick": 1
 }

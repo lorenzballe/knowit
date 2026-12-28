@@ -77,6 +77,21 @@ class PathsTest(unittest.TestCase):
         self.assertIn("more than a word", small({"en": ["get better"]}))
         self.assertIn("1 to 120 words", small({"en": []}))
 
+    def test_what_a_step_opens_on(self):
+        def first(by):
+            return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "first": by}))
+        balls, shell = "science-shade-balls", "science-vinegar-eats-eggshell"
+        self.assertEqual(first({"science.chemistry_at_home": [balls], "science.chemistry_at_home/2": [shell]}), "")
+        self.assertIn("is not one of the theme's cards", first({"economics.pricing_tricks": [balls]}))
+        self.assertIn("already opens", first({"science.chemistry_at_home": [balls], "science.chemistry_at_home/2": [balls]}))
+        self.assertIn("already opens", first({"science.chemistry_at_home": [balls, balls]}))
+        self.assertIn("is a theme with its subject", first({"chemistry_at_home": [balls]}))
+        self.assertIn("is a theme with its subject", first({"science.chemistry_at_home/1": [balls]}))
+        self.assertIn("step(s) of ten", first({"economics.inequality/3": ["economics-2"]}))
+        self.assertIn("1 to 10 cards", first({"science.chemistry_at_home": []}))
+        self.assertIn("is not in", first({"science.chemistry_at_home": ["none"]}))
+        self.assertIn("is an object", first([balls]))
+
 
 if __name__ == "__main__":
     unittest.main()

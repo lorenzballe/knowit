@@ -254,6 +254,9 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `audio.perAddressDayChars` | 30000 | new audio for every account on one address |
 | `gift.perAddressMonth` | 5 | gift windows from one address in a month |
 | `deal.serverTaste` | 12 | no money: how far a reader's taste moves the cards dealt (docs/REMOTE.md) |
+| `deal.serverBest` | 12 | no money: how many times more one of the best cards is dealt (docs/REMOTE.md) |
+| `deal.serverGood` | 6 | no money: the same for a good card |
+| `deal.serverDrawn` | 3 | no money: the same again when the card is a drawing |
 | `audio.elevenlabs` | off | the voice: off, Google Cloud Text-to-Speech (no key); on, ElevenLabs with its key and plan |
 | `appCheck.enforce` | off | the paid calls ask for App Check |
 
