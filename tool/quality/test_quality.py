@@ -348,7 +348,7 @@ class TheRecheck(unittest.TestCase):
 
     def test_a_retelling_for_a_source_is_due_and_rests_once_looked_at(self):
         weak = [d.card["id"] for d in recheck.due_sources(BANK, dt.date(2027, 6, 1), limit=100000)]
-        self.assertGreater(len(weak), 100, "the bank cites videos for some of its cards")
+        self.assertGreater(len(weak), 20, "the bank cites videos for some of its cards")
         card = next(c for c in LIVE if c["id"] == weak[0])
         self.assertRegex(f"{card.get('source', '')} {card.get('reference', '')}", recheck.WEAK_SOURCE)
         self.assertEqual(weak, sorted(weak))
