@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "5075dce36624a578",
+ "hash": "dc3d522dab632dff",
  "app": {
   "gate": null,
   "flags": {
@@ -445,7 +445,7 @@
   "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (a person, a number, a side to pick, a hard one, a story or an estimate, by weekday), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
    {
-    "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
+    "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
     "id": "learn",
     "icon": "book",
     "title": {
@@ -462,6 +462,121 @@
      "ja": "本とコース",
      "ko": "책과 코스",
      "zh": "书和课程"
+    },
+    "find": {
+     "en": [
+      "books",
+      "book",
+      "courses",
+      "course",
+      "lessons",
+      "library",
+      "reading"
+     ],
+     "it": [
+      "libri",
+      "libro",
+      "corsi",
+      "corso",
+      "lezioni",
+      "libreria",
+      "lettura"
+     ],
+     "de": [
+      "bücher",
+      "buch",
+      "kurse",
+      "kurs",
+      "lektionen",
+      "bibliothek",
+      "lesen"
+     ],
+     "es": [
+      "libros",
+      "libro",
+      "cursos",
+      "curso",
+      "lecciones",
+      "biblioteca",
+      "lectura"
+     ],
+     "fr": [
+      "livres",
+      "livre",
+      "cours",
+      "leçons",
+      "bibliothèque",
+      "lecture"
+     ],
+     "pt": [
+      "livros",
+      "livro",
+      "cursos",
+      "curso",
+      "lições",
+      "biblioteca",
+      "leitura"
+     ],
+     "nl": [
+      "boeken",
+      "boek",
+      "cursussen",
+      "cursus",
+      "lessen",
+      "bibliotheek",
+      "lezen"
+     ],
+     "pl": [
+      "książki",
+      "książka",
+      "kursy",
+      "kurs",
+      "lekcje",
+      "biblioteka",
+      "czytanie"
+     ],
+     "ru": [
+      "книги",
+      "книга",
+      "курсы",
+      "курс",
+      "уроки",
+      "библиотека",
+      "чтение"
+     ],
+     "tr": [
+      "kitaplar",
+      "kitap",
+      "kurslar",
+      "kurs",
+      "dersler",
+      "kütüphane",
+      "okuma"
+     ],
+     "ja": [
+      "本",
+      "書籍",
+      "コース",
+      "講座",
+      "レッスン",
+      "読書"
+     ],
+     "ko": [
+      "책",
+      "도서",
+      "코스",
+      "강의",
+      "레슨",
+      "독서"
+     ],
+     "zh": [
+      "书",
+      "书籍",
+      "课程",
+      "课",
+      "图书",
+      "阅读"
+     ]
     },
     "sections": [
      {
@@ -8049,7 +8164,11 @@
      "sell",
      "selling",
      "sales",
-     "marketing"
+     "marketing",
+     "ask for a raise",
+     "convince",
+     "persuade",
+     "influence"
     ],
     "it": [
      "negoziare",
@@ -8057,69 +8176,113 @@
      "trattativa",
      "vendere",
      "vendite",
-     "marketing"
+     "marketing",
+     "chiedere un aumento",
+     "convincere",
+     "persuadere",
+     "influenzare"
     ],
     "de": [
      "verhandeln",
      "verkaufen",
      "verkauf",
-     "marketing"
+     "marketing",
+     "überzeugen",
+     "überreden",
+     "beeinflussen",
+     "gehalt verhandeln"
     ],
     "es": [
      "negociar",
      "vender",
      "ventas",
-     "marketing"
+     "marketing",
+     "convencer",
+     "persuadir",
+     "influir",
+     "pedir un aumento"
     ],
     "fr": [
      "négocier",
      "vendre",
      "vente",
-     "marketing"
+     "marketing",
+     "convaincre",
+     "persuader",
+     "influencer",
+     "demander une augmentation"
     ],
     "ja": [
      "交渉",
      "営業",
-     "マーケティング"
+     "マーケティング",
+     "説得",
+     "納得させる",
+     "給料交渉"
     ],
     "ko": [
      "협상",
      "영업",
-     "마케팅"
+     "마케팅",
+     "설득",
+     "영향력",
+     "연봉 협상"
     ],
     "nl": [
      "onderhandelen",
      "verkopen",
      "verkoop",
-     "marketing"
+     "marketing",
+     "overtuigen",
+     "overhalen",
+     "beïnvloeden",
+     "loonsverhoging vragen"
     ],
     "pl": [
      "negocjować",
      "negocjacje",
      "sprzedaż",
-     "marketing"
+     "marketing",
+     "przekonać",
+     "przekonywać",
+     "wpływać",
+     "poprosić o podwyżkę"
     ],
     "pt": [
      "negociar",
      "vender",
      "vendas",
-     "marketing"
+     "marketing",
+     "convencer",
+     "persuadir",
+     "influenciar",
+     "pedir um aumento"
     ],
     "ru": [
      "переговоры",
      "продажи",
-     "маркетинг"
+     "маркетинг",
+     "убедить",
+     "убеждать",
+     "влиять",
+     "попросить повышение"
     ],
     "tr": [
      "müzakere",
      "pazarlık",
      "satış",
-     "pazarlama"
+     "pazarlama",
+     "ikna etmek",
+     "etkilemek",
+     "zam istemek"
     ],
     "zh": [
      "谈判",
      "销售",
-     "营销"
+     "营销",
+     "说服",
+     "影响",
+     "谈加薪"
     ]
    },
    "skill.talk": {
@@ -8132,7 +8295,10 @@
      "conversation",
      "listen",
      "write",
-     "writing"
+     "writing",
+     "talk to people",
+     "shy",
+     "small talk"
     ],
     "it": [
      "parlare",
@@ -8141,7 +8307,10 @@
      "presentazione",
      "conversazione",
      "ascoltare",
-     "scrivere"
+     "scrivere",
+     "parlare con le persone",
+     "timido",
+     "timidezza"
     ],
     "de": [
      "reden",
@@ -8150,7 +8319,10 @@
      "präsentation",
      "gespräch",
      "zuhören",
-     "schreiben"
+     "schreiben",
+     "mit menschen reden",
+     "schüchtern",
+     "smalltalk"
     ],
     "es": [
      "hablar",
@@ -8159,7 +8331,10 @@
      "presentación",
      "conversación",
      "escuchar",
-     "escribir"
+     "escribir",
+     "hablar con la gente",
+     "tímido",
+     "timidez"
     ],
     "fr": [
      "parler",
@@ -8168,7 +8343,11 @@
      "présentation",
      "conversation",
      "écouter",
-     "écrire"
+     "écrire",
+     "prendre la parole",
+     "timide",
+     "timidité",
+     "parler aux gens"
     ],
     "ja": [
      "話し方",
@@ -8176,14 +8355,19 @@
      "聞く",
      "プレゼン",
      "スピーチ",
-     "書く"
+     "書く",
+     "話すのが苦手",
+     "人見知り",
+     "雑談"
     ],
     "ko": [
      "말하기",
      "대화",
      "듣기",
      "발표",
-     "글쓰기"
+     "글쓰기",
+     "말 잘하는 법",
+     "수줍음"
     ],
     "nl": [
      "spreken",
@@ -8192,7 +8376,10 @@
      "presentatie",
      "gesprek",
      "luisteren",
-     "schrijven"
+     "schrijven",
+     "praten met mensen",
+     "verlegen",
+     "smalltalk"
     ],
     "pl": [
      "mówić",
@@ -8201,7 +8388,10 @@
      "prezentacja",
      "rozmowa",
      "słuchać",
-     "pisać"
+     "pisać",
+     "rozmowa z ludźmi",
+     "nieśmiały",
+     "nieśmiałość"
     ],
     "pt": [
      "falar",
@@ -8210,7 +8400,10 @@
      "apresentação",
      "conversa",
      "ouvir",
-     "escrever"
+     "escrever",
+     "falar com pessoas",
+     "tímido",
+     "timidez"
     ],
     "ru": [
      "говорить",
@@ -8219,7 +8412,10 @@
      "презентация",
      "разговор",
      "слушать",
-     "писать"
+     "писать",
+     "общаться",
+     "стеснительный",
+     "застенчивость"
     ],
     "tr": [
      "konuşma",
@@ -8227,14 +8423,19 @@
      "sunum",
      "sohbet",
      "dinlemek",
-     "yazmak"
+     "yazmak",
+     "insanlarla konuşmak",
+     "utangaç"
     ],
     "zh": [
      "说话",
      "演讲",
      "对话",
      "倾听",
-     "写作"
+     "写作",
+     "聊天",
+     "害羞",
+     "社交"
     ]
    },
    "skill.talk/ta-hard": {
@@ -8436,7 +8637,11 @@
      "exams",
      "school",
      "remember",
-     "memorize"
+     "memorize",
+     "learn faster",
+     "homework",
+     "remember names",
+     "learning tips"
     ],
     "it": [
      "studiare",
@@ -8446,7 +8651,11 @@
      "scuola",
      "ricordare",
      "memorizzare",
-     "imparare"
+     "imparare",
+     "imparare in fretta",
+     "compiti",
+     "ricordare i nomi",
+     "metodo di studio"
     ],
     "de": [
      "lernen",
@@ -8454,7 +8663,11 @@
      "klausur",
      "schule",
      "merken",
-     "auswendig"
+     "auswendig",
+     "schneller lernen",
+     "hausaufgaben",
+     "namen merken",
+     "lerntipps"
     ],
     "es": [
      "estudiar",
@@ -8463,7 +8676,11 @@
      "escuela",
      "recordar",
      "memorizar",
-     "aprender"
+     "aprender",
+     "aprender rápido",
+     "deberes",
+     "recordar nombres",
+     "técnicas de estudio"
     ],
     "fr": [
      "étudier",
@@ -8471,19 +8688,31 @@
      "examen",
      "école",
      "apprendre",
-     "mémoriser"
+     "mémoriser",
+     "apprendre vite",
+     "devoirs",
+     "retenir les noms",
+     "méthode de travail"
     ],
     "ja": [
      "勉強",
      "試験",
      "覚える",
-     "学校"
+     "学校",
+     "早く覚える",
+     "宿題",
+     "名前を覚える",
+     "勉強法"
     ],
     "ko": [
      "공부",
      "시험",
      "암기",
-     "학교"
+     "학교",
+     "빨리 외우기",
+     "숙제",
+     "이름 외우기",
+     "공부법"
     ],
     "nl": [
      "studeren",
@@ -8491,14 +8720,22 @@
      "tentamen",
      "school",
      "onthouden",
-     "leren"
+     "leren",
+     "sneller leren",
+     "huiswerk",
+     "namen onthouden",
+     "studietips"
     ],
     "pl": [
      "nauka",
      "uczyć",
      "egzamin",
      "szkoła",
-     "zapamiętać"
+     "zapamiętać",
+     "szybka nauka",
+     "praca domowa",
+     "zapamiętać imiona",
+     "uczyć się szybciej"
     ],
     "pt": [
      "estudar",
@@ -8507,14 +8744,22 @@
      "escola",
      "lembrar",
      "memorizar",
-     "aprender"
+     "aprender",
+     "aprender depressa",
+     "trabalhos de casa",
+     "lembrar nomes",
+     "técnicas de estudo"
     ],
     "ru": [
      "учёба",
      "учиться",
      "экзамен",
      "школа",
-     "запомнить"
+     "запомнить",
+     "быстро учиться",
+     "домашнее задание",
+     "запоминать имена",
+     "методы учёбы"
     ],
     "tr": [
      "ders",
@@ -8522,13 +8767,22 @@
      "sınav",
      "okul",
      "öğrenmek",
-     "hatırlamak"
+     "hatırlamak",
+     "hızlı öğrenmek",
+     "ödev",
+     "isim hatırlamak",
+     "ders çalışma"
     ],
     "zh": [
      "学习",
      "考试",
      "背书",
-     "记住"
+     "记住",
+     "学得快",
+     "作业",
+     "记名字",
+     "学习方法",
+     "学习技巧"
     ]
    },
    "course:body-sleep": {
@@ -8625,68 +8879,109 @@
     "en": [
      "dream",
      "dreaming",
-     "nightmare"
+     "nightmare",
+     "insomnia",
+     "nap",
+     "tired"
     ],
     "it": [
      "dormire",
      "sogno",
      "sogni",
-     "incubo"
+     "incubo",
+     "insonnia",
+     "pisolino",
+     "stanchezza",
+     "stanco"
     ],
     "de": [
      "schlafen",
      "traum",
-     "albtraum"
+     "albtraum",
+     "schlaflosigkeit",
+     "nickerchen",
+     "müde"
     ],
     "es": [
      "dormir",
      "soñar",
-     "pesadilla"
+     "pesadilla",
+     "insomnio",
+     "siesta",
+     "cansancio"
     ],
     "fr": [
      "dormir",
      "rêve",
-     "cauchemar"
+     "cauchemar",
+     "insomnie",
+     "sieste",
+     "fatigue"
     ],
     "ja": [
      "夢",
      "眠り",
-     "悪夢"
+     "悪夢",
+     "不眠",
+     "昼寝",
+     "眠れない"
     ],
     "ko": [
      "꿈",
      "잠",
-     "악몽"
+     "악몽",
+     "불면증",
+     "낮잠",
+     "피곤"
     ],
     "nl": [
      "slapen",
      "droom",
-     "nachtmerrie"
+     "nachtmerrie",
+     "slapeloosheid",
+     "dutje",
+     "moe"
     ],
     "pl": [
      "spać",
      "sny",
-     "koszmar"
+     "koszmar",
+     "bezsenność",
+     "drzemka",
+     "zmęczenie"
     ],
     "pt": [
      "dormir",
      "sonhar",
-     "pesadelo"
+     "pesadelo",
+     "insónia",
+     "sesta",
+     "cansaço"
     ],
     "ru": [
      "спать",
      "сны",
-     "кошмар"
+     "кошмар",
+     "бессонница",
+     "дневной сон",
+     "усталость"
     ],
     "tr": [
      "uyumak",
      "rüya",
-     "kabus"
+     "kabus",
+     "uykusuzluk",
+     "şekerleme",
+     "yorgunluk"
     ],
     "zh": [
      "梦",
      "睡觉",
-     "噩梦"
+     "噩梦",
+     "失眠",
+     "睡",
+     "睡不着",
+     "午睡"
     ]
    },
    "human_body.stress_and_the_body": {
@@ -8696,7 +8991,10 @@
      "worry",
      "panic",
      "burnout",
-     "calm"
+     "calm",
+     "relax",
+     "relaxation",
+     "breathing"
     ],
     "it": [
      "ansia",
@@ -8705,21 +9003,31 @@
      "preoccupazioni",
      "panico",
      "burnout",
-     "calma"
+     "calma",
+     "calmarsi",
+     "rilassarsi",
+     "respirazione"
     ],
     "de": [
      "angst",
      "sorgen",
      "panik",
      "burnout",
-     "ruhe"
+     "ruhe",
+     "entspannen",
+     "entspannung",
+     "beruhigen",
+     "atmen"
     ],
     "es": [
      "ansiedad",
      "preocupación",
      "estrés",
      "pánico",
-     "calma"
+     "calma",
+     "relajarse",
+     "calmarse",
+     "respiración"
     ],
     "fr": [
      "anxiété",
@@ -8727,60 +9035,87 @@
      "inquiétude",
      "panique",
      "burn-out",
-     "calme"
+     "calme",
+     "se détendre",
+     "se calmer",
+     "respiration"
     ],
     "ja": [
      "不安",
      "ストレス",
      "パニック",
-     "燃え尽き"
+     "燃え尽き",
+     "リラックス",
+     "落ち着く",
+     "呼吸"
     ],
     "ko": [
      "불안",
      "스트레스",
      "걱정",
-     "번아웃"
+     "번아웃",
+     "진정",
+     "휴식",
+     "호흡"
     ],
     "nl": [
      "angst",
      "zorgen",
      "paniek",
      "burn-out",
-     "rust"
+     "rust",
+     "ontspannen",
+     "kalmeren",
+     "ademhaling"
     ],
     "pl": [
      "lęk",
      "stres",
      "niepokój",
      "panika",
-     "spokój"
+     "spokój",
+     "uspokoić",
+     "relaks",
+     "oddech"
     ],
     "pt": [
      "ansiedade",
      "preocupação",
      "stress",
      "pânico",
-     "calma"
+     "calma",
+     "relaxar",
+     "acalmar",
+     "respiração"
     ],
     "ru": [
      "тревога",
      "стресс",
      "паника",
      "выгорание",
-     "спокойствие"
+     "спокойствие",
+     "расслабиться",
+     "успокоиться",
+     "дыхание"
     ],
     "tr": [
      "kaygı",
      "endişe",
      "stres",
      "panik",
-     "tükenmişlik"
+     "tükenmişlik",
+     "rahatlamak",
+     "sakinleşmek",
+     "nefes"
     ],
     "zh": [
      "焦虑",
      "压力",
      "恐慌",
-     "倦怠"
+     "倦怠",
+     "放松",
+     "冷静",
+     "呼吸"
     ]
    },
    "psychology.emotions": {
@@ -8791,21 +9126,28 @@
      "sad",
      "sadness",
      "fear",
-     "jealousy"
+     "jealousy",
+     "overthinking",
+     "overthink",
+     "worrying"
     ],
     "it": [
      "sentimenti",
      "rabbia",
      "tristezza",
      "paura",
-     "gelosia"
+     "gelosia",
+     "pensare troppo",
+     "rimuginare"
     ],
     "de": [
      "gefühle",
      "wut",
      "trauer",
      "traurig",
-     "eifersucht"
+     "eifersucht",
+     "grübeln",
+     "zu viel nachdenken"
     ],
     "es": [
      "sentimientos",
@@ -8813,34 +9155,43 @@
      "rabia",
      "tristeza",
      "miedo",
-     "celos"
+     "celos",
+     "pensar demasiado",
+     "dar vueltas"
     ],
     "fr": [
      "sentiments",
      "colère",
      "tristesse",
      "peur",
-     "jalousie"
+     "jalousie",
+     "trop réfléchir",
+     "ruminer"
     ],
     "ja": [
      "怒り",
      "悲しみ",
      "恐れ",
-     "嫉妬"
+     "嫉妬",
+     "考えすぎ"
     ],
     "ko": [
      "감정",
      "분노",
      "슬픔",
      "두려움",
-     "질투"
+     "질투",
+     "생각이 많다",
+     "걱정"
     ],
     "nl": [
      "gevoelens",
      "boosheid",
      "woede",
      "verdriet",
-     "jaloezie"
+     "jaloezie",
+     "piekeren",
+     "te veel denken"
     ],
     "pl": [
      "uczucia",
@@ -8848,14 +9199,18 @@
      "gniew",
      "smutek",
      "strach",
-     "zazdrość"
+     "zazdrość",
+     "nadmierne myślenie",
+     "zamartwianie"
     ],
     "pt": [
      "sentimentos",
      "raiva",
      "tristeza",
      "medo",
-     "ciúme"
+     "ciúme",
+     "pensar demais",
+     "remoer"
     ],
     "ru": [
      "чувства",
@@ -8863,77 +9218,98 @@
      "злость",
      "грусть",
      "страх",
-     "ревность"
+     "ревность",
+     "слишком много думать",
+     "накручивать"
     ],
     "tr": [
      "duygular",
      "öfke",
      "üzüntü",
      "korku",
-     "kıskançlık"
+     "kıskançlık",
+     "çok düşünmek",
+     "kuruntu"
     ],
     "zh": [
      "情绪",
      "愤怒",
      "悲伤",
      "恐惧",
-     "嫉妒"
+     "嫉妒",
+     "想太多",
+     "胡思乱想"
     ]
    },
    "psychology.happiness_research": {
     "en": [
      "happy",
-     "joy"
+     "joy",
+     "happier"
     ],
     "it": [
      "felice",
      "felicità",
-     "gioia"
+     "gioia",
+     "felici",
+     "contento"
     ],
     "de": [
      "glücklich",
      "glück",
      "freude",
-     "zufriedenheit"
+     "zufriedenheit",
+     "glücklicher"
     ],
     "es": [
      "feliz",
      "felicidad",
-     "alegría"
+     "alegría",
+     "felices",
+     "contento"
     ],
     "fr": [
      "heureux",
      "bonheur",
-     "joie"
+     "joie",
+     "heureuse",
+     "content"
     ],
     "ja": [
      "幸せ",
      "幸福",
-     "喜び"
+     "喜び",
+     "幸せになる"
     ],
     "ko": [
      "행복",
-     "기쁨"
+     "기쁨",
+     "행복해지기"
     ],
     "nl": [
      "gelukkig",
      "geluk",
-     "blij"
+     "blij",
+     "gelukkiger"
     ],
     "pl": [
      "szczęśliwy",
      "szczęście",
-     "radość"
+     "radość",
+     "szczęśliwszy"
     ],
     "pt": [
      "feliz",
      "felicidade",
-     "alegria"
+     "alegria",
+     "felizes",
+     "contente"
     ],
     "ru": [
      "счастье",
      "счастливый",
-     "радость"
+     "радость",
+     "счастливее"
     ],
     "tr": [
      "mutlu",
@@ -8942,7 +9318,8 @@
     ],
     "zh": [
      "快乐",
-     "幸福"
+     "幸福",
+     "开心"
     ]
    },
    "psychology.motivation": {
@@ -9024,26 +9401,42 @@
      "confidence",
      "self-esteem",
      "self-confidence",
-     "impostor syndrome"
+     "impostor syndrome",
+     "confident",
+     "insecure",
+     "insecurity"
     ],
     "it": [
      "autostima",
      "fiducia in sé",
-     "insicurezza"
+     "insicurezza",
+     "sicuro",
+     "sicura",
+     "sicurezza",
+     "insicuro"
     ],
     "de": [
      "selbstvertrauen",
      "selbstbewusstsein",
-     "selbstwert"
+     "selbstwert",
+     "selbstsicher",
+     "unsicher",
+     "unsicherheit"
     ],
     "es": [
      "autoestima",
      "confianza",
-     "inseguridad"
+     "inseguridad",
+     "seguro",
+     "segura",
+     "inseguro"
     ],
     "fr": [
      "confiance en soi",
-     "estime de soi"
+     "estime de soi",
+     "confiant",
+     "confiante",
+     "sûr de soi"
     ],
     "ja": [
      "自信",
@@ -9055,28 +9448,39 @@
     ],
     "nl": [
      "zelfvertrouwen",
-     "onzekerheid"
+     "onzekerheid",
+     "zelfverzekerd",
+     "onzeker"
     ],
     "pl": [
      "pewność siebie",
-     "samoocena"
+     "samoocena",
+     "pewny siebie",
+     "niepewność"
     ],
     "pt": [
      "autoestima",
      "confiança",
-     "insegurança"
+     "insegurança",
+     "confiante",
+     "inseguro"
     ],
     "ru": [
      "уверенность",
-     "самооценка"
+     "самооценка",
+     "уверенный",
+     "неуверенность"
     ],
     "tr": [
      "özgüven",
-     "özsaygı"
+     "özsaygı",
+     "özgüvenli",
+     "güvensiz"
     ],
     "zh": [
      "自信",
-     "自尊"
+     "自尊",
+     "不自信"
     ]
    },
    "psychology.resist_persuasion": {
@@ -9163,7 +9567,12 @@
      "friendship",
      "dating",
      "marriage",
-     "family"
+     "family",
+     "make friends",
+     "lonely",
+     "loneliness",
+     "breakup",
+     "divorce"
     ],
     "it": [
      "amore",
@@ -9171,7 +9580,11 @@
      "amici",
      "amicizia",
      "famiglia",
-     "matrimonio"
+     "matrimonio",
+     "fare amicizia",
+     "solitudine",
+     "separazione",
+     "divorzio"
     ],
     "de": [
      "liebe",
@@ -9179,7 +9592,12 @@
      "freundschaft",
      "familie",
      "partnerschaft",
-     "ehe"
+     "ehe",
+     "freunde finden",
+     "einsam",
+     "einsamkeit",
+     "trennung",
+     "scheidung"
     ],
     "es": [
      "amor",
@@ -9187,7 +9605,11 @@
      "amigos",
      "amistad",
      "familia",
-     "matrimonio"
+     "matrimonio",
+     "hacer amigos",
+     "soledad",
+     "ruptura",
+     "divorcio"
     ],
     "fr": [
      "amour",
@@ -9195,20 +9617,32 @@
      "amis",
      "amitié",
      "famille",
-     "mariage"
+     "mariage",
+     "se faire des amis",
+     "solitude",
+     "rupture",
+     "divorce"
     ],
     "ja": [
      "恋愛",
      "友達",
      "家族",
-     "結婚"
+     "結婚",
+     "友達を作る",
+     "孤独",
+     "別れ",
+     "離婚"
     ],
     "ko": [
      "사랑",
      "연애",
      "친구",
      "가족",
-     "결혼"
+     "결혼",
+     "친구 사귀기",
+     "외로움",
+     "이별",
+     "이혼"
     ],
     "nl": [
      "liefde",
@@ -9216,7 +9650,11 @@
      "vriendschap",
      "familie",
      "gezin",
-     "huwelijk"
+     "huwelijk",
+     "vrienden maken",
+     "eenzaam",
+     "eenzaamheid",
+     "scheiding"
     ],
     "pl": [
      "miłość",
@@ -9224,7 +9662,11 @@
      "przyjaźń",
      "rodzina",
      "związek",
-     "małżeństwo"
+     "małżeństwo",
+     "poznać ludzi",
+     "samotność",
+     "rozstanie",
+     "rozwód"
     ],
     "pt": [
      "amor",
@@ -9232,14 +9674,22 @@
      "amigos",
      "amizade",
      "família",
-     "casamento"
+     "casamento",
+     "fazer amigos",
+     "solidão",
+     "separação",
+     "divórcio"
     ],
     "ru": [
      "любовь",
      "друзья",
      "дружба",
      "семья",
-     "брак"
+     "брак",
+     "найти друзей",
+     "одиночество",
+     "расставание",
+     "развод"
     ],
     "tr": [
      "aşk",
@@ -9247,14 +9697,22 @@
      "arkadaş",
      "arkadaşlık",
      "aile",
-     "evlilik"
+     "evlilik",
+     "arkadaş edinmek",
+     "yalnızlık",
+     "ayrılık",
+     "boşanma"
     ],
     "zh": [
      "爱情",
      "恋爱",
      "朋友",
      "家庭",
-     "婚姻"
+     "婚姻",
+     "交朋友",
+     "孤独",
+     "分手",
+     "离婚"
     ]
    },
    "life.work_and_career": {
@@ -9265,7 +9723,12 @@
      "interview",
      "job interview",
      "office",
-     "colleagues"
+     "colleagues",
+     "career",
+     "cv",
+     "get a job",
+     "promotion",
+     "new job"
     ],
     "it": [
      "lavoro",
@@ -9273,7 +9736,11 @@
      "colloquio",
      "ufficio",
      "colleghi",
-     "carriera"
+     "carriera",
+     "curriculum",
+     "trovare lavoro",
+     "cambiare lavoro",
+     "promozione"
     ],
     "de": [
      "arbeit",
@@ -9282,7 +9749,11 @@
      "gehalt",
      "bewerbung",
      "büro",
-     "kollegen"
+     "kollegen",
+     "karriere",
+     "lebenslauf",
+     "beförderung",
+     "jobwechsel"
     ],
     "es": [
      "trabajo",
@@ -9291,7 +9762,11 @@
      "salario",
      "entrevista",
      "oficina",
-     "compañeros"
+     "compañeros",
+     "carrera",
+     "currículum",
+     "ascenso",
+     "buscar trabajo"
     ],
     "fr": [
      "travail",
@@ -9299,14 +9774,21 @@
      "salaire",
      "entretien",
      "bureau",
-     "collègues"
+     "collègues",
+     "carrière",
+     "cv",
+     "promotion",
+     "trouver un travail"
     ],
     "ja": [
      "仕事",
      "給料",
      "転職",
      "面接",
-     "職場"
+     "職場",
+     "キャリア",
+     "履歴書",
+     "昇進"
     ],
     "ko": [
      "직장",
@@ -9314,7 +9796,11 @@
      "월급",
      "연봉",
      "면접",
-     "취업"
+     "취업",
+     "경력",
+     "이력서",
+     "승진",
+     "이직"
     ],
     "nl": [
      "werk",
@@ -9322,14 +9808,21 @@
      "salaris",
      "sollicitatie",
      "kantoor",
-     "collega"
+     "collega",
+     "carrière",
+     "cv",
+     "promotie",
+     "baan zoeken"
     ],
     "pl": [
      "praca",
      "pensja",
      "zarobki",
      "kariera",
-     "biuro"
+     "biuro",
+     "cv",
+     "awans",
+     "szukanie pracy"
     ],
     "pt": [
      "trabalho",
@@ -9337,7 +9830,10 @@
      "salário",
      "carreira",
      "entrevista",
-     "escritório"
+     "escritório",
+     "currículo",
+     "promoção",
+     "procurar emprego"
     ],
     "ru": [
      "работа",
@@ -9345,7 +9841,10 @@
      "карьера",
      "собеседование",
      "офис",
-     "коллеги"
+     "коллеги",
+     "резюме",
+     "повышение",
+     "поиск работы"
     ],
     "tr": [
      "iş",
@@ -9353,7 +9852,10 @@
      "kariyer",
      "mülakat",
      "meslek",
-     "ofis"
+     "ofis",
+     "özgeçmiş",
+     "terfi",
+     "iş bulmak"
     ],
     "zh": [
      "工作",
@@ -9361,7 +9863,10 @@
      "职业",
      "面试",
      "同事",
-     "办公室"
+     "办公室",
+     "简历",
+     "升职",
+     "找工作"
     ]
    },
    "life/li-time": {
@@ -9920,32 +10425,47 @@
      "business",
      "startup",
      "company",
-     "entrepreneur"
+     "entrepreneur",
+     "start a business",
+     "founder",
+     "founders"
     ],
     "it": [
      "business",
      "startup",
      "azienda",
      "impresa",
-     "imprenditore"
+     "imprenditore",
+     "aprire un'azienda",
+     "mettersi in proprio",
+     "fondatori"
     ],
     "de": [
      "unternehmen",
      "firma",
      "startup",
-     "gründer"
+     "gründer",
+     "unternehmen gründen",
+     "selbstständig",
+     "gründen"
     ],
     "es": [
      "empresa",
      "negocio",
      "startup",
-     "emprendedor"
+     "emprendedor",
+     "montar un negocio",
+     "emprender",
+     "fundadores"
     ],
     "fr": [
      "entreprise",
      "startup",
      "entrepreneur",
-     "business"
+     "business",
+     "créer une entreprise",
+     "entreprendre",
+     "fondateurs"
     ],
     "ja": [
      "ビジネス",
@@ -9955,42 +10475,53 @@
     "ko": [
      "비즈니스",
      "창업",
-     "회사"
+     "회사",
+     "사업"
     ],
     "nl": [
      "bedrijf",
      "startup",
      "ondernemer",
-     "ondernemen"
+     "ondernemen",
+     "bedrijf beginnen"
     ],
     "pl": [
      "biznes",
      "firma",
      "startup",
-     "przedsiębiorca"
+     "przedsiębiorca",
+     "założyć firmę",
+     "własna firma"
     ],
     "pt": [
      "empresa",
      "negócio",
      "startup",
-     "empreendedor"
+     "empreendedor",
+     "abrir um negócio",
+     "empreender",
+     "fundadores"
     ],
     "ru": [
      "бизнес",
      "компания",
      "стартап",
-     "предприниматель"
+     "предприниматель",
+     "открыть бизнес",
+     "свой бизнес"
     ],
     "tr": [
      "şirket",
      "girişim",
-     "girişimci"
+     "girişimci",
+     "iş kurmak"
     ],
     "zh": [
      "商业",
      "公司",
      "创业",
-     "企业家"
+     "企业家",
+     "生意"
     ]
    },
    "economics.read_money_news": {
@@ -10173,71 +10704,89 @@
      "lies",
      "lying",
      "liar",
-     "deception"
+     "deception",
+     "liars",
+     "lie detector"
     ],
     "it": [
      "bugia",
      "bugie",
      "mentire",
-     "bugiardo"
+     "bugiardo",
+     "qualcuno mente",
+     "bugiardi",
+     "chi mente"
     ],
     "de": [
      "lüge",
      "lügen",
-     "lügner"
+     "lügner",
+     "jemand lügt",
+     "lügen erkennen"
     ],
     "es": [
      "mentira",
      "mentiras",
      "mentir",
-     "mentiroso"
+     "mentiroso",
+     "alguien miente"
     ],
     "fr": [
      "mensonge",
      "mensonges",
      "mentir",
-     "menteur"
+     "menteur",
+     "quelqu'un ment"
     ],
     "ja": [
      "嘘",
-     "うそ"
+     "うそ",
+     "嘘つき",
+     "嘘を見抜く"
     ],
     "ko": [
-     "거짓말"
+     "거짓말",
+     "거짓말쟁이"
     ],
     "nl": [
      "leugen",
      "leugens",
      "liegen",
-     "leugenaar"
+     "leugenaar",
+     "iemand liegt"
     ],
     "pl": [
      "kłamstwo",
      "kłamstwa",
      "kłamać",
-     "kłamca"
+     "kłamca",
+     "ktoś kłamie"
     ],
     "pt": [
      "mentira",
      "mentiras",
      "mentir",
-     "mentiroso"
+     "mentiroso",
+     "alguém mente"
     ],
     "ru": [
      "ложь",
      "врать",
      "обман",
-     "лжец"
+     "лжец",
+     "кто-то врёт"
     ],
     "tr": [
      "yalan",
      "yalanlar",
-     "yalancı"
+     "yalancı",
+     "yalan söylemek"
     ],
     "zh": [
      "谎言",
      "撒谎",
-     "说谎"
+     "说谎",
+     "骗子"
     ]
    },
    "skill.critical": {
@@ -10974,7 +11523,12 @@
      "bake",
      "baking",
      "bread",
-     "chef"
+     "chef",
+     "eggs",
+     "pasta",
+     "chocolate",
+     "pizza",
+     "salt"
     ],
     "it": [
      "cucinare",
@@ -10982,14 +11536,25 @@
      "ricetta",
      "forno",
      "pane",
-     "chef"
+     "chef",
+     "uova",
+     "pasta",
+     "cioccolato",
+     "pizza",
+     "sale"
     ],
     "de": [
      "kochen",
      "rezepte",
      "rezept",
      "backen",
-     "brot"
+     "brot",
+     "eier",
+     "pasta",
+     "nudeln",
+     "schokolade",
+     "pizza",
+     "salz"
     ],
     "es": [
      "cocinar",
@@ -10997,7 +11562,12 @@
      "recetas",
      "receta",
      "hornear",
-     "pan"
+     "pan",
+     "huevos",
+     "pasta",
+     "chocolate",
+     "pizza",
+     "sal"
     ],
     "fr": [
      "cuisiner",
@@ -11005,24 +11575,44 @@
      "recettes",
      "recette",
      "pâtisserie",
-     "pain"
+     "pain",
+     "œufs",
+     "pâtes",
+     "chocolat",
+     "pizza",
+     "sel"
     ],
     "ja": [
      "料理",
      "レシピ",
-     "パン"
+     "パン",
+     "卵",
+     "パスタ",
+     "チョコレート",
+     "ピザ",
+     "塩"
     ],
     "ko": [
      "요리",
      "레시피",
-     "빵"
+     "빵",
+     "달걀",
+     "파스타",
+     "초콜릿",
+     "피자",
+     "소금"
     ],
     "nl": [
      "koken",
      "recepten",
      "recept",
      "bakken",
-     "brood"
+     "brood",
+     "eieren",
+     "pasta",
+     "chocolade",
+     "pizza",
+     "zout"
     ],
     "pl": [
      "gotować",
@@ -11031,7 +11621,12 @@
      "przepis",
      "piec",
      "pieczenie",
-     "chleb"
+     "chleb",
+     "jajka",
+     "makaron",
+     "czekolada",
+     "pizza",
+     "sól"
     ],
     "pt": [
      "cozinhar",
@@ -11039,27 +11634,47 @@
      "receitas",
      "receita",
      "forno",
-     "pão"
+     "pão",
+     "ovos",
+     "massa",
+     "chocolate",
+     "pizza",
+     "sal"
     ],
     "ru": [
      "готовить",
      "рецепты",
      "рецепт",
      "выпечка",
-     "хлеб"
+     "хлеб",
+     "яйца",
+     "паста",
+     "шоколад",
+     "пицца",
+     "соль"
     ],
     "tr": [
      "yemek yapmak",
      "yemek pişirmek",
      "tarif",
      "tarifler",
-     "ekmek"
+     "ekmek",
+     "yumurta",
+     "makarna",
+     "çikolata",
+     "pizza",
+     "tuz"
     ],
     "zh": [
      "做饭",
      "烹饪",
      "食谱",
-     "面包"
+     "面包",
+     "鸡蛋",
+     "意大利面",
+     "巧克力",
+     "披萨",
+     "盐"
     ]
    },
    "human_body/bo-care": {
@@ -12197,88 +12812,137 @@
      "paintings",
      "museum",
      "sculpture",
-     "drawing"
+     "drawing",
+     "painter",
+     "painters",
+     "gallery",
+     "artist",
+     "artists"
     ],
     "it": [
      "pittura",
      "quadri",
      "museo",
      "scultura",
-     "disegno"
+     "disegno",
+     "dipinto",
+     "dipinti",
+     "quadro",
+     "pittore",
+     "pittori",
+     "artisti",
+     "galleria"
     ],
     "de": [
      "malerei",
      "gemälde",
      "museum",
      "skulptur",
-     "zeichnen"
+     "zeichnen",
+     "bild",
+     "bilder",
+     "maler",
+     "malen",
+     "künstler",
+     "galerie"
     ],
     "es": [
      "pintura",
      "cuadros",
      "museo",
      "escultura",
-     "dibujo"
+     "dibujo",
+     "pintor",
+     "pintores",
+     "pintar",
+     "artistas",
+     "galería"
     ],
     "fr": [
      "peinture",
      "tableaux",
      "musée",
      "sculpture",
-     "dessin"
+     "dessin",
+     "peintre",
+     "peintres",
+     "peindre",
+     "artistes",
+     "galerie"
     ],
     "ja": [
      "絵画",
      "美術館",
      "彫刻",
-     "絵"
+     "絵",
+     "画家"
     ],
     "ko": [
      "그림",
      "미술",
      "미술관",
-     "조각"
+     "조각",
+     "화가"
     ],
     "nl": [
      "schilderen",
      "schilderij",
      "museum",
      "beeldhouwen",
-     "tekenen"
+     "tekenen",
+     "schilderijen",
+     "schilder",
+     "kunstenaar"
     ],
     "pl": [
      "malarstwo",
      "obrazy",
      "muzeum",
      "rzeźba",
-     "rysunek"
+     "rysunek",
+     "obraz",
+     "malarz",
+     "artyści"
     ],
     "pt": [
      "pintura",
      "quadros",
      "museu",
      "escultura",
-     "desenho"
+     "desenho",
+     "quadro",
+     "pintor",
+     "pintores",
+     "pintar",
+     "artistas"
     ],
     "ru": [
      "живопись",
      "картины",
      "музей",
      "скульптура",
-     "рисунок"
+     "рисунок",
+     "картина",
+     "художник",
+     "галерея"
     ],
     "tr": [
      "resim",
      "tablo",
      "müze",
      "heykel",
-     "çizim"
+     "çizim",
+     "ressam",
+     "sanatçı"
     ],
     "zh": [
      "绘画",
      "画",
      "博物馆",
-     "雕塑"
+     "雕塑",
+     "画家",
+     "美术馆",
+     "艺术家"
     ]
    },
    "music": {
@@ -12479,7 +13143,16 @@
      "government",
      "war",
      "wars",
-     "dictator"
+     "dictator",
+     "election",
+     "elections",
+     "democracy",
+     "president",
+     "king",
+     "kings",
+     "world war",
+     "ww2",
+     "empires"
     ],
     "it": [
      "politica",
@@ -12487,7 +13160,13 @@
      "governo",
      "guerra",
      "guerre",
-     "dittatore"
+     "dittatore",
+     "elezioni",
+     "democrazia",
+     "presidente",
+     "impero",
+     "imperi",
+     "guerra mondiale"
     ],
     "de": [
      "politik",
@@ -12495,7 +13174,14 @@
      "regierung",
      "krieg",
      "kriege",
-     "diktator"
+     "diktator",
+     "wahl",
+     "wahlen",
+     "demokratie",
+     "präsident",
+     "könig",
+     "weltkrieg",
+     "reiche"
     ],
     "es": [
      "política",
@@ -12503,7 +13189,14 @@
      "gobierno",
      "guerra",
      "guerras",
-     "dictador"
+     "dictador",
+     "elecciones",
+     "democracia",
+     "presidente",
+     "rey",
+     "reyes",
+     "guerra mundial",
+     "imperios"
     ],
     "fr": [
      "politique",
@@ -12511,26 +13204,51 @@
      "gouvernement",
      "guerre",
      "guerres",
-     "dictateur"
+     "dictateur",
+     "élection",
+     "élections",
+     "démocratie",
+     "président",
+     "roi",
+     "rois",
+     "guerre mondiale",
+     "empires"
     ],
     "ja": [
      "政治",
      "権力",
      "戦争",
-     "独裁"
+     "独裁",
+     "選挙",
+     "民主主義",
+     "大統領",
+     "王",
+     "世界大戦",
+     "帝国"
     ],
     "ko": [
      "정치",
      "권력",
      "전쟁",
-     "독재"
+     "독재",
+     "선거",
+     "민주주의",
+     "대통령",
+     "제국",
+     "세계대전"
     ],
     "nl": [
      "politiek",
      "macht",
      "regering",
      "oorlog",
-     "dictator"
+     "dictator",
+     "verkiezingen",
+     "democratie",
+     "president",
+     "koning",
+     "wereldoorlog",
+     "rijken"
     ],
     "pl": [
      "polityka",
@@ -12538,7 +13256,13 @@
      "rząd",
      "wojna",
      "wojny",
-     "dyktator"
+     "dyktator",
+     "wybory",
+     "demokracja",
+     "prezydent",
+     "król",
+     "wojna światowa",
+     "imperia"
     ],
     "pt": [
      "política",
@@ -12546,14 +13270,27 @@
      "governo",
      "guerra",
      "guerras",
-     "ditador"
+     "ditador",
+     "eleições",
+     "democracia",
+     "presidente",
+     "rei",
+     "reis",
+     "guerra mundial",
+     "impérios"
     ],
     "ru": [
      "политика",
      "власть",
      "война",
      "войны",
-     "диктатор"
+     "диктатор",
+     "выборы",
+     "демократия",
+     "президент",
+     "король",
+     "мировая война",
+     "империи"
     ],
     "tr": [
      "siyaset",
@@ -12561,14 +13298,26 @@
      "iktidar",
      "hükümet",
      "savaş",
-     "diktatör"
+     "diktatör",
+     "seçim",
+     "seçimler",
+     "demokrasi",
+     "kral",
+     "dünya savaşı",
+     "imparatorluklar"
     ],
     "zh": [
      "政治",
      "权力",
      "政府",
      "战争",
-     "独裁"
+     "独裁",
+     "选举",
+     "民主",
+     "总统",
+     "国王",
+     "世界大战",
+     "帝国"
     ]
    },
    "technology/te-phone": {
@@ -12576,156 +13325,166 @@
      "smartphone",
      "phone",
      "mobile",
-     "battery"
+     "battery",
+     "phones"
     ],
     "it": [
      "smartphone",
      "telefono",
      "cellulare",
      "telefonino",
-     "batteria"
+     "batteria",
+     "telefoni"
     ],
     "de": [
      "smartphone",
      "handy",
      "telefon",
-     "akku"
+     "akku",
+     "handys"
     ],
     "es": [
      "móvil",
      "teléfono",
      "celular",
-     "batería"
+     "batería",
+     "móviles"
     ],
     "fr": [
      "smartphone",
      "téléphone",
      "portable",
-     "batterie"
+     "batterie",
+     "téléphones"
     ],
     "ja": [
      "スマホ",
      "携帯",
-     "電池"
+     "電池",
+     "携帯電話"
     ],
     "ko": [
      "스마트폰",
      "핸드폰",
-     "배터리"
+     "배터리",
+     "휴대폰"
     ],
     "nl": [
      "smartphone",
      "telefoon",
      "mobiel",
-     "batterij"
+     "batterij",
+     "telefoons"
     ],
     "pl": [
      "smartfon",
      "telefon",
      "komórka",
-     "bateria"
+     "bateria",
+     "telefony"
     ],
     "pt": [
      "telemóvel",
      "telefone",
-     "bateria"
+     "bateria",
+     "telemóveis"
     ],
     "ru": [
      "смартфон",
      "телефон",
-     "батарея"
+     "батарея",
+     "телефоны"
     ],
     "tr": [
      "telefon",
      "akıllı telefon",
      "cep telefonu",
-     "pil"
+     "pil",
+     "telefonlar"
     ],
     "zh": [
      "手机",
-     "电池"
+     "电池",
+     "智能手机"
     ]
    },
    "psychology.attention": {
     "en": [
-     "smartphone",
-     "phone",
+     "phone addiction",
+     "screen time",
      "notifications",
      "multitasking",
      "distracted"
     ],
     "it": [
-     "smartphone",
-     "telefono",
-     "cellulare",
+     "dipendenza dal telefono",
+     "tempo davanti allo schermo",
      "notifiche",
      "multitasking"
     ],
     "de": [
-     "smartphone",
-     "handy",
-     "telefon",
+     "handysucht",
+     "bildschirmzeit",
      "benachrichtigungen",
      "multitasking"
     ],
     "es": [
-     "móvil",
-     "teléfono",
-     "celular",
+     "adicción al móvil",
+     "tiempo de pantalla",
      "notificaciones",
      "multitarea"
     ],
     "fr": [
-     "smartphone",
-     "téléphone",
-     "portable",
+     "addiction au téléphone",
+     "temps d'écran",
      "notifications",
      "multitâche"
     ],
     "ja": [
-     "スマホ",
+     "スマホ依存",
      "通知",
-     "マルチタスク"
+     "マルチタスク",
+     "注意"
     ],
     "ko": [
-     "스마트폰",
-     "핸드폰",
+     "스마트폰 중독",
      "알림",
-     "멀티태스킹"
+     "멀티태스킹",
+     "집중"
     ],
     "nl": [
-     "smartphone",
-     "telefoon",
-     "mobiel",
+     "telefoonverslaving",
+     "schermtijd",
      "meldingen",
      "multitasken"
     ],
     "pl": [
-     "smartfon",
-     "telefon",
-     "komórka",
+     "uzależnienie od telefonu",
+     "czas przed ekranem",
      "powiadomienia",
      "wielozadaniowość"
     ],
     "pt": [
-     "telemóvel",
-     "telefone",
+     "vício do telemóvel",
+     "tempo de ecrã",
      "notificações",
      "multitarefa"
     ],
     "ru": [
-     "смартфон",
-     "телефон",
+     "зависимость от телефона",
+     "экранное время",
      "уведомления",
      "многозадачность"
     ],
     "tr": [
-     "telefon",
-     "akıllı telefon",
-     "bildirimler"
+     "telefon bağımlılığı",
+     "ekran süresi",
+     "bildirimler",
+     "çoklu görev"
     ],
     "zh": [
-     "手机",
+     "手机上瘾",
+     "屏幕时间",
      "通知",
      "一心多用"
     ]
@@ -12737,7 +13496,12 @@
      "loans",
      "mortgage",
      "interest",
-     "interest rates"
+     "interest rates",
+     "inflation",
+     "bank",
+     "banks",
+     "cash",
+     "credit card"
     ],
     "it": [
      "debiti",
@@ -12746,20 +13510,35 @@
      "prestiti",
      "mutuo",
      "interessi",
-     "tassi"
+     "tassi",
+     "inflazione",
+     "banca",
+     "banche",
+     "contanti",
+     "carta di credito"
     ],
     "de": [
      "schulden",
      "kredit",
      "hypothek",
-     "zinsen"
+     "zinsen",
+     "inflation",
+     "bank",
+     "banken",
+     "bargeld",
+     "kreditkarte"
     ],
     "es": [
      "deudas",
      "deuda",
      "préstamo",
      "hipoteca",
-     "intereses"
+     "intereses",
+     "inflación",
+     "banco",
+     "bancos",
+     "efectivo",
+     "tarjeta de crédito"
     ],
     "fr": [
      "dettes",
@@ -12767,26 +13546,44 @@
      "crédit",
      "prêt",
      "prêt immobilier",
-     "taux d’intérêt"
+     "taux d’intérêt",
+     "inflation",
+     "banque",
+     "banques",
+     "espèces",
+     "carte de crédit"
     ],
     "ja": [
      "借金",
      "ローン",
      "住宅ローン",
-     "金利"
+     "金利",
+     "インフレ",
+     "銀行",
+     "現金",
+     "クレジットカード"
     ],
     "ko": [
      "빚",
      "대출",
      "금리",
-     "이자"
+     "이자",
+     "인플레이션",
+     "은행",
+     "현금",
+     "신용카드"
     ],
     "nl": [
      "schulden",
      "schuld",
      "lening",
      "hypotheek",
-     "rente"
+     "rente",
+     "inflatie",
+     "bank",
+     "banken",
+     "contant geld",
+     "creditcard"
     ],
     "pl": [
      "długi",
@@ -12794,32 +13591,56 @@
      "kredyt",
      "pożyczka",
      "hipoteka",
-     "odsetki"
+     "odsetki",
+     "inflacja",
+     "bank",
+     "banki",
+     "gotówka",
+     "karta kredytowa"
     ],
     "pt": [
      "dívidas",
      "dívida",
      "empréstimo",
      "crédito",
-     "juros"
+     "juros",
+     "inflação",
+     "banco",
+     "bancos",
+     "dinheiro vivo",
+     "cartão de crédito"
     ],
     "ru": [
      "долги",
      "долг",
      "кредит",
      "ипотека",
-     "проценты"
+     "проценты",
+     "инфляция",
+     "банк",
+     "банки",
+     "наличные",
+     "кредитная карта"
     ],
     "tr": [
      "borç",
      "kredi",
-     "faiz"
+     "faiz",
+     "enflasyon",
+     "banka",
+     "bankalar",
+     "nakit",
+     "kredi kartı"
     ],
     "zh": [
      "债务",
      "贷款",
      "房贷",
-     "利率"
+     "利率",
+     "通货膨胀",
+     "银行",
+     "现金",
+     "信用卡"
     ]
    },
    "skill.persuade/catch-on": {
@@ -12905,7 +13726,4000 @@
      "品牌",
      "爆红"
     ]
+   },
+   "skill.lead/le-work": {
+    "en": [
+     "meeting",
+     "meetings",
+     "teamwork"
+    ],
+    "it": [
+     "riunione",
+     "riunioni",
+     "lavoro di squadra"
+    ],
+    "de": [
+     "besprechung",
+     "besprechungen",
+     "meetings",
+     "teamarbeit"
+    ],
+    "es": [
+     "reunión",
+     "reuniones",
+     "trabajo en equipo"
+    ],
+    "fr": [
+     "réunion",
+     "réunions",
+     "travail d'équipe"
+    ],
+    "ja": [
+     "会議",
+     "チームワーク"
+    ],
+    "ko": [
+     "회의",
+     "팀워크"
+    ],
+    "nl": [
+     "vergadering",
+     "vergaderingen",
+     "vergaderen",
+     "samenwerken"
+    ],
+    "pl": [
+     "zebranie",
+     "zebrania",
+     "spotkania",
+     "praca zespołowa"
+    ],
+    "pt": [
+     "reunião",
+     "reuniões",
+     "trabalho de equipa"
+    ],
+    "ru": [
+     "совещание",
+     "совещания",
+     "командная работа"
+    ],
+    "tr": [
+     "toplantı",
+     "toplantılar",
+     "ekip çalışması"
+    ],
+    "zh": [
+     "会议",
+     "开会",
+     "团队合作"
+    ]
+   },
+   "psychology.habits": {
+    "en": [
+     "bad habits",
+     "habit"
+    ],
+    "it": [
+     "cattive abitudini",
+     "abitudine",
+     "vizi"
+    ],
+    "de": [
+     "schlechte gewohnheiten",
+     "gewohnheit"
+    ],
+    "es": [
+     "malos hábitos",
+     "hábito",
+     "vicios"
+    ],
+    "fr": [
+     "mauvaises habitudes",
+     "habitude"
+    ],
+    "ja": [
+     "悪い習慣",
+     "習慣"
+    ],
+    "ko": [
+     "나쁜 습관",
+     "습관"
+    ],
+    "nl": [
+     "slechte gewoontes",
+     "gewoonte"
+    ],
+    "pl": [
+     "złe nawyki",
+     "nawyk"
+    ],
+    "pt": [
+     "maus hábitos",
+     "hábito",
+     "vícios"
+    ],
+    "ru": [
+     "вредные привычки",
+     "привычка"
+    ],
+    "tr": [
+     "kötü alışkanlıklar",
+     "alışkanlık"
+    ],
+    "zh": [
+     "坏习惯",
+     "习惯"
+    ]
+   },
+   "weird_facts/we-places": {
+    "en": [
+     "travel",
+     "travelling",
+     "trip",
+     "holiday",
+     "vacation",
+     "places",
+     "countries"
+    ],
+    "it": [
+     "viaggio",
+     "viaggi",
+     "viaggiare",
+     "vacanza",
+     "vacanze",
+     "luoghi",
+     "paesi"
+    ],
+    "de": [
+     "reise",
+     "reisen",
+     "urlaub",
+     "orte",
+     "länder"
+    ],
+    "es": [
+     "viaje",
+     "viajes",
+     "viajar",
+     "vacaciones",
+     "lugares",
+     "países"
+    ],
+    "fr": [
+     "voyage",
+     "voyages",
+     "voyager",
+     "vacances",
+     "lieux",
+     "pays"
+    ],
+    "ja": [
+     "旅行",
+     "旅",
+     "場所",
+     "国"
+    ],
+    "ko": [
+     "여행",
+     "휴가",
+     "장소",
+     "나라"
+    ],
+    "nl": [
+     "reis",
+     "reizen",
+     "vakantie",
+     "plekken",
+     "landen"
+    ],
+    "pl": [
+     "podróż",
+     "podróże",
+     "podróżować",
+     "wakacje",
+     "miejsca",
+     "kraje"
+    ],
+    "pt": [
+     "viagem",
+     "viagens",
+     "viajar",
+     "férias",
+     "lugares",
+     "países"
+    ],
+    "ru": [
+     "путешествие",
+     "путешествия",
+     "отпуск",
+     "места",
+     "страны"
+    ],
+    "tr": [
+     "seyahat",
+     "gezi",
+     "tatil",
+     "yerler",
+     "ülkeler"
+    ],
+    "zh": [
+     "旅行",
+     "旅游",
+     "度假",
+     "地方",
+     "国家"
+    ]
+   },
+   "history.maps_and_borders": {
+    "en": [
+     "geography",
+     "countries",
+     "capitals",
+     "continents"
+    ],
+    "it": [
+     "geografia",
+     "paesi",
+     "stati",
+     "capitali",
+     "continenti"
+    ],
+    "de": [
+     "geografie",
+     "erdkunde",
+     "länder",
+     "hauptstädte",
+     "kontinente"
+    ],
+    "es": [
+     "geografía",
+     "países",
+     "capitales",
+     "continentes"
+    ],
+    "fr": [
+     "géographie",
+     "pays",
+     "capitales",
+     "continents"
+    ],
+    "ja": [
+     "地理",
+     "国",
+     "首都",
+     "大陸"
+    ],
+    "ko": [
+     "지리",
+     "나라",
+     "수도",
+     "대륙"
+    ],
+    "nl": [
+     "aardrijkskunde",
+     "geografie",
+     "landen",
+     "hoofdsteden",
+     "continenten"
+    ],
+    "pl": [
+     "geografia",
+     "kraje",
+     "stolice",
+     "kontynenty"
+    ],
+    "pt": [
+     "geografia",
+     "países",
+     "capitais",
+     "continentes"
+    ],
+    "ru": [
+     "география",
+     "страны",
+     "столицы",
+     "континенты"
+    ],
+    "tr": [
+     "coğrafya",
+     "ülkeler",
+     "başkentler",
+     "kıtalar"
+    ],
+    "zh": [
+     "地理",
+     "国家",
+     "首都",
+     "大洲"
+    ]
+   },
+   "philosophy.big_questions": {
+    "en": [
+     "religion",
+     "god",
+     "faith",
+     "soul",
+     "consciousness"
+    ],
+    "it": [
+     "religione",
+     "dio",
+     "fede",
+     "anima",
+     "coscienza"
+    ],
+    "de": [
+     "religion",
+     "gott",
+     "glaube",
+     "seele",
+     "bewusstsein"
+    ],
+    "es": [
+     "religión",
+     "dios",
+     "alma",
+     "conciencia"
+    ],
+    "fr": [
+     "religion",
+     "dieu",
+     "foi",
+     "âme",
+     "conscience"
+    ],
+    "ja": [
+     "宗教",
+     "神",
+     "信仰",
+     "魂",
+     "意識"
+    ],
+    "ko": [
+     "종교",
+     "신앙",
+     "영혼",
+     "의식"
+    ],
+    "nl": [
+     "religie",
+     "god",
+     "geloof",
+     "ziel",
+     "bewustzijn"
+    ],
+    "pl": [
+     "religia",
+     "bóg",
+     "wiara",
+     "dusza",
+     "świadomość"
+    ],
+    "pt": [
+     "religião",
+     "deus",
+     "alma",
+     "consciência"
+    ],
+    "ru": [
+     "религия",
+     "бог",
+     "вера",
+     "душа",
+     "сознание"
+    ],
+    "tr": [
+     "din",
+     "tanrı",
+     "inanç",
+     "ruh",
+     "bilinç"
+    ],
+    "zh": [
+     "宗教",
+     "上帝",
+     "信仰",
+     "灵魂",
+     "意识"
+    ]
+   },
+   "philosophy/ph-right": {
+    "en": [
+     "justice",
+     "crime",
+     "crimes",
+     "prison",
+     "punishment",
+     "rights"
+    ],
+    "it": [
+     "giustizia",
+     "crimine",
+     "crimini",
+     "reati",
+     "prigione",
+     "carcere",
+     "diritti"
+    ],
+    "de": [
+     "gerechtigkeit",
+     "verbrechen",
+     "gefängnis",
+     "strafe",
+     "rechte"
+    ],
+    "es": [
+     "justicia",
+     "crimen",
+     "delitos",
+     "cárcel",
+     "castigo",
+     "derechos"
+    ],
+    "fr": [
+     "justice",
+     "crime",
+     "crimes",
+     "prison",
+     "punition",
+     "droits"
+    ],
+    "ja": [
+     "正義",
+     "犯罪",
+     "刑務所",
+     "罰",
+     "権利"
+    ],
+    "ko": [
+     "정의",
+     "범죄",
+     "감옥",
+     "처벌",
+     "권리"
+    ],
+    "nl": [
+     "rechtvaardigheid",
+     "misdaad",
+     "gevangenis",
+     "straf",
+     "rechten"
+    ],
+    "pl": [
+     "sprawiedliwość",
+     "zbrodnia",
+     "przestępstwo",
+     "więzienie",
+     "kara",
+     "prawa człowieka"
+    ],
+    "pt": [
+     "justiça",
+     "crime",
+     "crimes",
+     "prisão",
+     "castigo",
+     "direitos"
+    ],
+    "ru": [
+     "справедливость",
+     "преступление",
+     "тюрьма",
+     "наказание",
+     "права"
+    ],
+    "tr": [
+     "adalet",
+     "suç",
+     "hapishane",
+     "ceza",
+     "haklar"
+    ],
+    "zh": [
+     "正义",
+     "犯罪",
+     "监狱",
+     "惩罚",
+     "权利"
+    ]
+   },
+   "weird_facts.strange_laws": {
+    "en": [
+     "law",
+     "laws"
+    ],
+    "it": [
+     "legge",
+     "leggi"
+    ],
+    "de": [
+     "gesetz",
+     "gesetze"
+    ],
+    "es": [
+     "ley",
+     "leyes"
+    ],
+    "fr": [
+     "loi",
+     "lois"
+    ],
+    "ja": [
+     "法律"
+    ],
+    "ko": [
+     "법",
+     "법률"
+    ],
+    "nl": [
+     "wet",
+     "wetten"
+    ],
+    "pl": [
+     "prawo",
+     "ustawy"
+    ],
+    "pt": [
+     "lei",
+     "leis"
+    ],
+    "ru": [
+     "закон",
+     "законы"
+    ],
+    "tr": [
+     "yasa",
+     "yasalar",
+     "kanun"
+    ],
+    "zh": [
+     "法律"
+    ]
+   },
+   "food.fermentation": {
+    "en": [
+     "wine",
+     "beer",
+     "cheese",
+     "yogurt",
+     "vinegar"
+    ],
+    "it": [
+     "vino",
+     "birra",
+     "formaggio",
+     "formaggi",
+     "yogurt",
+     "aceto"
+    ],
+    "de": [
+     "wein",
+     "bier",
+     "käse",
+     "joghurt",
+     "essig"
+    ],
+    "es": [
+     "vino",
+     "cerveza",
+     "queso",
+     "yogur",
+     "vinagre"
+    ],
+    "fr": [
+     "vin",
+     "bière",
+     "fromage",
+     "yaourt",
+     "vinaigre"
+    ],
+    "ja": [
+     "ワイン",
+     "ビール",
+     "チーズ",
+     "ヨーグルト",
+     "酢"
+    ],
+    "ko": [
+     "와인",
+     "맥주",
+     "치즈",
+     "요구르트",
+     "김치",
+     "식초"
+    ],
+    "nl": [
+     "wijn",
+     "bier",
+     "kaas",
+     "yoghurt",
+     "azijn"
+    ],
+    "pl": [
+     "wino",
+     "piwo",
+     "ser",
+     "jogurt",
+     "ocet"
+    ],
+    "pt": [
+     "vinho",
+     "cerveja",
+     "queijo",
+     "iogurte",
+     "vinagre"
+    ],
+    "ru": [
+     "вино",
+     "пиво",
+     "сыр",
+     "йогурт",
+     "уксус"
+    ],
+    "tr": [
+     "şarap",
+     "bira",
+     "peynir",
+     "yoğurt",
+     "sirke"
+    ],
+    "zh": [
+     "葡萄酒",
+     "啤酒",
+     "奶酪",
+     "酸奶",
+     "醋"
+    ]
+   },
+   "food.coffee": {
+    "en": [
+     "caffeine",
+     "espresso",
+     "tea"
+    ],
+    "it": [
+     "caffeina",
+     "espresso"
+    ],
+    "de": [
+     "koffein",
+     "espresso",
+     "tee"
+    ],
+    "es": [
+     "cafeína",
+     "espresso"
+    ],
+    "fr": [
+     "caféine",
+     "expresso",
+     "thé"
+    ],
+    "ja": [
+     "カフェイン",
+     "エスプレッソ",
+     "お茶"
+    ],
+    "ko": [
+     "카페인",
+     "에스프레소"
+    ],
+    "nl": [
+     "cafeïne",
+     "espresso",
+     "thee"
+    ],
+    "pl": [
+     "kofeina",
+     "espresso",
+     "herbata"
+    ],
+    "pt": [
+     "cafeína",
+     "expresso",
+     "chá"
+    ],
+    "ru": [
+     "кофеин",
+     "эспрессо",
+     "чай"
+    ],
+    "tr": [
+     "kafein",
+     "espresso",
+     "çay"
+    ],
+    "zh": [
+     "咖啡因",
+     "浓缩咖啡",
+     "茶"
+    ]
+   },
+   "economics.everyday_costs": {
+    "en": [
+     "house",
+     "home",
+     "buy a house",
+     "rent",
+     "bills",
+     "groceries"
+    ],
+    "it": [
+     "casa",
+     "comprare casa",
+     "affitto",
+     "bollette",
+     "spesa"
+    ],
+    "de": [
+     "haus",
+     "wohnung",
+     "haus kaufen",
+     "miete",
+     "rechnungen"
+    ],
+    "es": [
+     "casa",
+     "comprar casa",
+     "piso",
+     "alquiler",
+     "facturas"
+    ],
+    "fr": [
+     "maison",
+     "acheter une maison",
+     "appartement",
+     "loyer",
+     "factures"
+    ],
+    "ja": [
+     "家",
+     "家を買う",
+     "家賃",
+     "光熱費"
+    ],
+    "ko": [
+     "집",
+     "집 사기",
+     "월세",
+     "생활비"
+    ],
+    "nl": [
+     "huis",
+     "huis kopen",
+     "huur",
+     "rekeningen"
+    ],
+    "pl": [
+     "dom",
+     "mieszkanie",
+     "kupno mieszkania",
+     "czynsz",
+     "rachunki"
+    ],
+    "pt": [
+     "casa",
+     "comprar casa",
+     "renda",
+     "contas"
+    ],
+    "ru": [
+     "дом",
+     "квартира",
+     "купить квартиру",
+     "аренда",
+     "счета"
+    ],
+    "tr": [
+     "ev",
+     "ev almak",
+     "kira",
+     "faturalar"
+    ],
+    "zh": [
+     "房子",
+     "买房",
+     "房租",
+     "账单"
+    ]
+   },
+   "economics.work_and_wages": {
+    "en": [
+     "salary",
+     "salaries",
+     "wage",
+     "wages",
+     "pay rise",
+     "raise"
+    ],
+    "it": [
+     "stipendio",
+     "stipendi",
+     "salario",
+     "paga",
+     "aumento",
+     "busta paga"
+    ],
+    "de": [
+     "gehalt",
+     "gehälter",
+     "lohn",
+     "löhne",
+     "gehaltserhöhung"
+    ],
+    "es": [
+     "sueldo",
+     "sueldos",
+     "salario",
+     "salarios",
+     "aumento de sueldo"
+    ],
+    "fr": [
+     "salaire",
+     "salaires",
+     "paie",
+     "augmentation"
+    ],
+    "ja": [
+     "給料",
+     "賃金",
+     "昇給",
+     "年収"
+    ],
+    "ko": [
+     "월급",
+     "연봉",
+     "임금",
+     "급여 인상"
+    ],
+    "nl": [
+     "salaris",
+     "salarissen",
+     "loon",
+     "loonsverhoging"
+    ],
+    "pl": [
+     "pensja",
+     "pensje",
+     "płaca",
+     "wynagrodzenie",
+     "podwyżka"
+    ],
+    "pt": [
+     "salário",
+     "salários",
+     "ordenado",
+     "aumento"
+    ],
+    "ru": [
+     "зарплата",
+     "зарплаты",
+     "оклад",
+     "повышение зарплаты"
+    ],
+    "tr": [
+     "maaş",
+     "maaşlar",
+     "ücret",
+     "zam"
+    ],
+    "zh": [
+     "工资",
+     "薪水",
+     "加薪",
+     "收入"
+    ]
+   },
+   "economics.inequality": {
+    "en": [
+     "poverty",
+     "poor",
+     "billionaires",
+     "inequality"
+    ],
+    "it": [
+     "povertà",
+     "poveri",
+     "miliardari",
+     "disuguaglianza"
+    ],
+    "de": [
+     "armut",
+     "arm",
+     "milliardäre",
+     "ungleichheit"
+    ],
+    "es": [
+     "pobreza",
+     "pobres",
+     "multimillonarios",
+     "desigualdad"
+    ],
+    "fr": [
+     "pauvreté",
+     "pauvres",
+     "milliardaires",
+     "inégalités"
+    ],
+    "ja": [
+     "貧困",
+     "格差",
+     "億万長者"
+    ],
+    "ko": [
+     "빈곤",
+     "빈부격차",
+     "억만장자"
+    ],
+    "nl": [
+     "armoede",
+     "arm",
+     "miljardairs",
+     "ongelijkheid"
+    ],
+    "pl": [
+     "bieda",
+     "ubóstwo",
+     "miliarderzy",
+     "nierówność"
+    ],
+    "pt": [
+     "pobreza",
+     "pobres",
+     "bilionários",
+     "desigualdade"
+    ],
+    "ru": [
+     "бедность",
+     "бедные",
+     "миллиардеры",
+     "неравенство"
+    ],
+    "tr": [
+     "yoksulluk",
+     "yoksul",
+     "milyarderler",
+     "eşitsizlik"
+    ],
+    "zh": [
+     "贫困",
+     "贫富差距",
+     "亿万富翁"
+    ]
+   },
+   "skill.money": {
+    "en": [
+     "rich",
+     "get rich",
+     "make money",
+     "earn more",
+     "wealth"
+    ],
+    "it": [
+     "ricco",
+     "ricchi",
+     "diventare ricco",
+     "fare soldi",
+     "guadagnare",
+     "ricchezza"
+    ],
+    "de": [
+     "reich",
+     "reich werden",
+     "geld verdienen",
+     "reichtum"
+    ],
+    "es": [
+     "rico",
+     "hacerse rico",
+     "ganar dinero",
+     "riqueza"
+    ],
+    "fr": [
+     "riche",
+     "devenir riche",
+     "gagner de l'argent",
+     "richesse"
+    ],
+    "ja": [
+     "お金持ち",
+     "稼ぐ",
+     "貯金"
+    ],
+    "ko": [
+     "부자",
+     "돈 벌기",
+     "재산"
+    ],
+    "nl": [
+     "rijk",
+     "rijk worden",
+     "geld verdienen",
+     "rijkdom"
+    ],
+    "pl": [
+     "bogaty",
+     "zarabiać",
+     "zarobić",
+     "bogactwo"
+    ],
+    "pt": [
+     "rico",
+     "ficar rico",
+     "ganhar dinheiro",
+     "riqueza"
+    ],
+    "ru": [
+     "богатый",
+     "разбогатеть",
+     "заработать",
+     "богатство"
+    ],
+    "tr": [
+     "zengin",
+     "para kazanmak",
+     "zenginlik"
+    ],
+    "zh": [
+     "有钱",
+     "赚钱",
+     "致富",
+     "财富"
+    ]
+   },
+   "technology.batteries": {
+    "en": [
+     "car",
+     "cars",
+     "electric car",
+     "electric cars"
+    ],
+    "it": [
+     "auto",
+     "macchina",
+     "macchine",
+     "auto elettrica",
+     "auto elettriche"
+    ],
+    "de": [
+     "auto",
+     "autos",
+     "elektroauto",
+     "elektroautos"
+    ],
+    "es": [
+     "coche",
+     "coches",
+     "coche eléctrico",
+     "coches eléctricos"
+    ],
+    "fr": [
+     "voiture",
+     "voitures",
+     "voiture électrique",
+     "voitures électriques"
+    ],
+    "ja": [
+     "車",
+     "自動車",
+     "電気自動車"
+    ],
+    "ko": [
+     "자동차",
+     "전기차",
+     "배터리"
+    ],
+    "nl": [
+     "auto",
+     "auto's",
+     "elektrische auto"
+    ],
+    "pl": [
+     "samochód",
+     "samochody",
+     "samochód elektryczny"
+    ],
+    "pt": [
+     "carro",
+     "carros",
+     "carro elétrico",
+     "carros elétricos"
+    ],
+    "ru": [
+     "машина",
+     "автомобиль",
+     "электромобиль"
+    ],
+    "tr": [
+     "araba",
+     "arabalar",
+     "elektrikli araba"
+    ],
+    "zh": [
+     "汽车",
+     "电动车",
+     "电动汽车"
+    ]
+   },
+   "technology.the_internet": {
+    "en": [
+     "wifi",
+     "web",
+     "google",
+     "email",
+     "cables"
+    ],
+    "it": [
+     "wifi",
+     "web",
+     "google",
+     "email",
+     "cavi"
+    ],
+    "de": [
+     "wlan",
+     "wifi",
+     "web",
+     "google",
+     "e-mail"
+    ],
+    "es": [
+     "wifi",
+     "web",
+     "google",
+     "correo electrónico"
+    ],
+    "fr": [
+     "wifi",
+     "web",
+     "google",
+     "e-mail"
+    ],
+    "ja": [
+     "ネット",
+     "グーグル",
+     "メール"
+    ],
+    "ko": [
+     "와이파이",
+     "구글",
+     "이메일"
+    ],
+    "nl": [
+     "wifi",
+     "web",
+     "google",
+     "e-mail"
+    ],
+    "pl": [
+     "wifi",
+     "sieć",
+     "google",
+     "e-mail"
+    ],
+    "pt": [
+     "wifi",
+     "web",
+     "google",
+     "email"
+    ],
+    "ru": [
+     "вайфай",
+     "интернет",
+     "гугл",
+     "почта"
+    ],
+    "tr": [
+     "wifi",
+     "google",
+     "e-posta"
+    ],
+    "zh": [
+     "无线网",
+     "互联网",
+     "谷歌",
+     "邮件"
+    ]
+   },
+   "human_body.ageing": {
+    "en": [
+     "aging",
+     "old age",
+     "live longer",
+     "wrinkles",
+     "grey hair",
+     "hair"
+    ],
+    "it": [
+     "invecchiare",
+     "vecchiaia",
+     "vivere a lungo",
+     "rughe",
+     "capelli",
+     "capelli bianchi"
+    ],
+    "de": [
+     "altern",
+     "älter werden",
+     "länger leben",
+     "falten",
+     "haare",
+     "graue haare"
+    ],
+    "es": [
+     "envejecer",
+     "vejez",
+     "vivir más",
+     "arrugas",
+     "pelo",
+     "canas"
+    ],
+    "fr": [
+     "vieillir",
+     "vieillesse",
+     "vivre longtemps",
+     "rides",
+     "cheveux",
+     "cheveux blancs"
+    ],
+    "ja": [
+     "老化",
+     "長生き",
+     "しわ",
+     "髪",
+     "白髪"
+    ],
+    "ko": [
+     "노화",
+     "장수",
+     "주름",
+     "머리카락",
+     "흰머리"
+    ],
+    "nl": [
+     "ouder worden",
+     "langer leven",
+     "rimpels",
+     "haar",
+     "grijs haar"
+    ],
+    "pl": [
+     "starość",
+     "starzeć się",
+     "żyć dłużej",
+     "zmarszczki",
+     "włosy",
+     "siwe włosy"
+    ],
+    "pt": [
+     "envelhecer",
+     "velhice",
+     "viver mais",
+     "rugas",
+     "cabelo",
+     "cabelos brancos"
+    ],
+    "ru": [
+     "старость",
+     "стареть",
+     "жить дольше",
+     "морщины",
+     "волосы",
+     "седина"
+    ],
+    "tr": [
+     "yaşlanmak",
+     "yaşlılık",
+     "uzun yaşamak",
+     "kırışıklık",
+     "saç",
+     "beyaz saç"
+    ],
+    "zh": [
+     "衰老",
+     "变老",
+     "长寿",
+     "皱纹",
+     "头发",
+     "白发"
+    ]
+   },
+   "human_body.health_claims": {
+    "en": [
+     "supplements",
+     "vitamin",
+     "vitamins",
+     "detox"
+    ],
+    "it": [
+     "integratori",
+     "vitamina",
+     "vitamine",
+     "detox"
+    ],
+    "de": [
+     "nahrungsergänzung",
+     "vitamin",
+     "vitamine",
+     "detox"
+    ],
+    "es": [
+     "suplementos",
+     "vitamina",
+     "vitaminas",
+     "detox"
+    ],
+    "fr": [
+     "compléments alimentaires",
+     "vitamine",
+     "vitamines",
+     "détox"
+    ],
+    "ja": [
+     "サプリ",
+     "ビタミン",
+     "デトックス"
+    ],
+    "ko": [
+     "영양제",
+     "비타민",
+     "디톡스"
+    ],
+    "nl": [
+     "supplementen",
+     "vitamine",
+     "vitamines",
+     "detox"
+    ],
+    "pl": [
+     "suplementy",
+     "witamina",
+     "witaminy",
+     "detoks"
+    ],
+    "pt": [
+     "suplementos",
+     "vitamina",
+     "vitaminas",
+     "detox"
+    ],
+    "ru": [
+     "добавки",
+     "витамин",
+     "витамины",
+     "детокс"
+    ],
+    "tr": [
+     "takviye",
+     "vitamin",
+     "vitaminler",
+     "detoks"
+    ],
+    "zh": [
+     "保健品",
+     "维生素",
+     "排毒"
+    ]
+   },
+   "human_body.gut": {
+    "en": [
+     "stomach",
+     "digestion",
+     "bloating",
+     "probiotics"
+    ],
+    "it": [
+     "stomaco",
+     "digestione",
+     "pancia",
+     "gonfiore",
+     "probiotici"
+    ],
+    "de": [
+     "magen",
+     "verdauung",
+     "bauch",
+     "darm",
+     "probiotika"
+    ],
+    "es": [
+     "estómago",
+     "digestión",
+     "barriga",
+     "intestino",
+     "probióticos"
+    ],
+    "fr": [
+     "estomac",
+     "digestion",
+     "ventre",
+     "intestin",
+     "probiotiques"
+    ],
+    "ja": [
+     "胃",
+     "消化",
+     "お腹",
+     "腸内環境"
+    ],
+    "ko": [
+     "소화",
+     "위장",
+     "장 건강",
+     "유산균"
+    ],
+    "nl": [
+     "maag",
+     "spijsvertering",
+     "buik",
+     "darmen",
+     "probiotica"
+    ],
+    "pl": [
+     "żołądek",
+     "trawienie",
+     "brzuch",
+     "jelita",
+     "probiotyki"
+    ],
+    "pt": [
+     "estômago",
+     "digestão",
+     "barriga",
+     "intestino",
+     "probióticos"
+    ],
+    "ru": [
+     "желудок",
+     "пищеварение",
+     "живот",
+     "кишечник",
+     "пробиотики"
+    ],
+    "tr": [
+     "mide",
+     "sindirim",
+     "karın",
+     "bağırsak",
+     "probiyotik"
+    ],
+    "zh": [
+     "肠胃",
+     "消化",
+     "肚子",
+     "益生菌"
+    ]
+   },
+   "human_body.senses": {
+    "en": [
+     "eyes",
+     "ears",
+     "sight",
+     "hearing",
+     "smell",
+     "taste"
+    ],
+    "it": [
+     "occhi",
+     "orecchie",
+     "vista",
+     "udito",
+     "olfatto",
+     "gusto"
+    ],
+    "de": [
+     "augen",
+     "ohren",
+     "sehen",
+     "hören",
+     "riechen",
+     "geschmack"
+    ],
+    "es": [
+     "ojos",
+     "oídos",
+     "vista",
+     "oído",
+     "olfato",
+     "gusto"
+    ],
+    "fr": [
+     "yeux",
+     "oreilles",
+     "vue",
+     "ouïe",
+     "odorat",
+     "goût"
+    ],
+    "ja": [
+     "目",
+     "耳",
+     "視力",
+     "聴覚",
+     "嗅覚",
+     "味覚"
+    ],
+    "ko": [
+     "시력",
+     "청각",
+     "후각",
+     "미각"
+    ],
+    "nl": [
+     "ogen",
+     "oren",
+     "zicht",
+     "gehoor",
+     "reuk",
+     "smaak"
+    ],
+    "pl": [
+     "oczy",
+     "uszy",
+     "wzrok",
+     "słuch",
+     "węch",
+     "smak"
+    ],
+    "pt": [
+     "olhos",
+     "ouvidos",
+     "visão",
+     "audição",
+     "olfato",
+     "paladar"
+    ],
+    "ru": [
+     "глаза",
+     "уши",
+     "зрение",
+     "слух",
+     "обоняние",
+     "вкус"
+    ],
+    "tr": [
+     "gözler",
+     "kulaklar",
+     "görme",
+     "işitme",
+     "koku",
+     "tat"
+    ],
+    "zh": [
+     "眼睛",
+     "耳朵",
+     "视力",
+     "听觉",
+     "嗅觉",
+     "味觉"
+    ]
+   },
+   "medicine.diagnosis": {
+    "en": [
+     "symptom",
+     "symptoms",
+     "cancer",
+     "blood test",
+     "screening"
+    ],
+    "it": [
+     "sintomo",
+     "sintomi",
+     "tumore",
+     "tumori",
+     "cancro",
+     "analisi del sangue"
+    ],
+    "de": [
+     "symptom",
+     "symptome",
+     "krebs",
+     "bluttest",
+     "vorsorge"
+    ],
+    "es": [
+     "síntoma",
+     "síntomas",
+     "cáncer",
+     "análisis de sangre"
+    ],
+    "fr": [
+     "symptôme",
+     "symptômes",
+     "cancer",
+     "prise de sang",
+     "dépistage"
+    ],
+    "ja": [
+     "症状",
+     "がん",
+     "血液検査",
+     "検診"
+    ],
+    "ko": [
+     "증상",
+     "암",
+     "혈액검사",
+     "검진"
+    ],
+    "nl": [
+     "symptomen",
+     "kanker",
+     "bloedonderzoek"
+    ],
+    "pl": [
+     "objaw",
+     "objawy",
+     "rak",
+     "badanie krwi"
+    ],
+    "pt": [
+     "sintoma",
+     "sintomas",
+     "cancro",
+     "análises ao sangue"
+    ],
+    "ru": [
+     "симптом",
+     "симптомы",
+     "рак",
+     "анализ крови"
+    ],
+    "tr": [
+     "belirti",
+     "belirtiler",
+     "kanser",
+     "kan testi"
+    ],
+    "zh": [
+     "症状",
+     "癌症",
+     "验血",
+     "体检"
+    ]
+   },
+   "medicine.antibiotics": {
+    "en": [
+     "cold",
+     "flu",
+     "infection",
+     "infections",
+     "bacteria"
+    ],
+    "it": [
+     "raffreddore",
+     "influenza",
+     "infezione",
+     "infezioni",
+     "batteri"
+    ],
+    "de": [
+     "erkältung",
+     "grippe",
+     "infektion",
+     "infektionen",
+     "bakterien"
+    ],
+    "es": [
+     "resfriado",
+     "gripe",
+     "infección",
+     "infecciones",
+     "bacterias"
+    ],
+    "fr": [
+     "rhume",
+     "grippe",
+     "infection",
+     "infections",
+     "bactéries"
+    ],
+    "ja": [
+     "風邪",
+     "インフルエンザ",
+     "感染",
+     "細菌"
+    ],
+    "ko": [
+     "감기",
+     "독감",
+     "감염",
+     "세균"
+    ],
+    "nl": [
+     "verkoudheid",
+     "griep",
+     "infectie",
+     "infecties",
+     "bacteriën"
+    ],
+    "pl": [
+     "przeziębienie",
+     "grypa",
+     "infekcja",
+     "infekcje",
+     "bakterie"
+    ],
+    "pt": [
+     "constipação",
+     "gripe",
+     "infeção",
+     "infeções",
+     "bactérias"
+    ],
+    "ru": [
+     "простуда",
+     "грипп",
+     "инфекция",
+     "инфекции",
+     "бактерии"
+    ],
+    "tr": [
+     "soğuk algınlığı",
+     "grip",
+     "enfeksiyon",
+     "bakteri"
+    ],
+    "zh": [
+     "感冒",
+     "流感",
+     "感染",
+     "细菌"
+    ]
+   },
+   "medicine.pain": {
+    "en": [
+     "headache",
+     "migraine",
+     "back pain",
+     "painkillers"
+    ],
+    "it": [
+     "mal di testa",
+     "emicrania",
+     "mal di schiena",
+     "antidolorifici"
+    ],
+    "de": [
+     "kopfschmerzen",
+     "migräne",
+     "rückenschmerzen",
+     "schmerzmittel"
+    ],
+    "es": [
+     "dolor de cabeza",
+     "migraña",
+     "dolor de espalda",
+     "analgésicos"
+    ],
+    "fr": [
+     "mal de tête",
+     "migraine",
+     "mal de dos",
+     "antidouleurs"
+    ],
+    "ja": [
+     "頭痛",
+     "片頭痛",
+     "腰痛",
+     "痛み止め"
+    ],
+    "ko": [
+     "두통",
+     "편두통",
+     "허리 통증",
+     "진통제"
+    ],
+    "nl": [
+     "hoofdpijn",
+     "migraine",
+     "rugpijn",
+     "pijnstillers"
+    ],
+    "pl": [
+     "ból głowy",
+     "migrena",
+     "ból pleców",
+     "leki przeciwbólowe"
+    ],
+    "pt": [
+     "dor de cabeça",
+     "enxaqueca",
+     "dor de costas",
+     "analgésicos"
+    ],
+    "ru": [
+     "головная боль",
+     "мигрень",
+     "боль в спине",
+     "обезболивающее"
+    ],
+    "tr": [
+     "baş ağrısı",
+     "migren",
+     "sırt ağrısı",
+     "ağrı kesici"
+    ],
+    "zh": [
+     "头痛",
+     "偏头痛",
+     "背痛",
+     "止痛药"
+    ]
+   },
+   "medicine.judge_a_treatment": {
+    "en": [
+     "placebo",
+     "homeopathy",
+     "side effects"
+    ],
+    "it": [
+     "placebo",
+     "omeopatia",
+     "effetti collaterali"
+    ],
+    "de": [
+     "placebo",
+     "homöopathie",
+     "nebenwirkungen"
+    ],
+    "es": [
+     "placebo",
+     "homeopatía",
+     "efectos secundarios"
+    ],
+    "fr": [
+     "placebo",
+     "homéopathie",
+     "effets secondaires"
+    ],
+    "ja": [
+     "プラセボ",
+     "偽薬",
+     "副作用"
+    ],
+    "ko": [
+     "플라시보",
+     "위약",
+     "부작용"
+    ],
+    "nl": [
+     "placebo",
+     "homeopathie",
+     "bijwerkingen"
+    ],
+    "pl": [
+     "placebo",
+     "homeopatia",
+     "skutki uboczne"
+    ],
+    "pt": [
+     "placebo",
+     "homeopatia",
+     "efeitos secundários"
+    ],
+    "ru": [
+     "плацебо",
+     "гомеопатия",
+     "побочные эффекты"
+    ],
+    "tr": [
+     "plasebo",
+     "homeopati",
+     "yan etkiler"
+    ],
+    "zh": [
+     "安慰剂",
+     "顺势疗法",
+     "副作用"
+    ]
+   },
+   "medicine.public_health": {
+    "en": [
+     "smoking",
+     "quit smoking",
+     "cigarettes",
+     "alcohol",
+     "drinking"
+    ],
+    "it": [
+     "fumo",
+     "fumare",
+     "smettere di fumare",
+     "sigarette",
+     "alcol"
+    ],
+    "de": [
+     "rauchen",
+     "zigaretten",
+     "alkohol"
+    ],
+    "es": [
+     "fumar",
+     "dejar de fumar",
+     "tabaco",
+     "cigarrillos",
+     "alcohol"
+    ],
+    "fr": [
+     "fumer",
+     "arrêter de fumer",
+     "tabac",
+     "cigarettes",
+     "alcool"
+    ],
+    "ja": [
+     "喫煙",
+     "禁煙",
+     "タバコ",
+     "お酒"
+    ],
+    "ko": [
+     "흡연",
+     "금연",
+     "담배",
+     "음주"
+    ],
+    "nl": [
+     "roken",
+     "stoppen met roken",
+     "sigaretten",
+     "alcohol"
+    ],
+    "pl": [
+     "palenie",
+     "rzucić palenie",
+     "papierosy",
+     "alkohol"
+    ],
+    "pt": [
+     "fumar",
+     "deixar de fumar",
+     "tabaco",
+     "cigarros",
+     "álcool"
+    ],
+    "ru": [
+     "курение",
+     "бросить курить",
+     "сигареты",
+     "алкоголь"
+    ],
+    "tr": [
+     "sigara",
+     "sigarayı bırakmak",
+     "alkol"
+    ],
+    "zh": [
+     "吸烟",
+     "戒烟",
+     "香烟",
+     "喝酒"
+    ]
+   },
+   "nature.animal_senses": {
+    "en": [
+     "dog",
+     "dogs",
+     "cat",
+     "cats",
+     "pets"
+    ],
+    "it": [
+     "cane",
+     "cani",
+     "gatto",
+     "gatti",
+     "animali domestici"
+    ],
+    "de": [
+     "hund",
+     "hunde",
+     "katze",
+     "katzen",
+     "haustiere"
+    ],
+    "es": [
+     "perro",
+     "perros",
+     "gato",
+     "gatos",
+     "mascotas"
+    ],
+    "fr": [
+     "chien",
+     "chiens",
+     "chat",
+     "chats"
+    ],
+    "ja": [
+     "犬",
+     "猫",
+     "ペット"
+    ],
+    "ko": [
+     "강아지",
+     "고양이",
+     "반려동물"
+    ],
+    "nl": [
+     "hond",
+     "honden",
+     "kat",
+     "katten",
+     "huisdieren"
+    ],
+    "pl": [
+     "pies",
+     "psy",
+     "kot",
+     "koty",
+     "zwierzęta domowe"
+    ],
+    "pt": [
+     "cão",
+     "cães",
+     "gato",
+     "gatos",
+     "animais de estimação"
+    ],
+    "ru": [
+     "собака",
+     "собаки",
+     "кошка",
+     "кошки",
+     "питомцы"
+    ],
+    "tr": [
+     "köpek",
+     "köpekler",
+     "kedi",
+     "kediler"
+    ],
+    "zh": [
+     "狗",
+     "猫",
+     "宠物"
+    ]
+   },
+   "nature.oceans": {
+    "en": [
+     "fish",
+     "shark",
+     "sharks",
+     "whale",
+     "whales",
+     "beach"
+    ],
+    "it": [
+     "pesce",
+     "pesci",
+     "squalo",
+     "squali",
+     "balena",
+     "balene",
+     "spiaggia"
+    ],
+    "de": [
+     "fisch",
+     "fische",
+     "hai",
+     "haie",
+     "wale",
+     "strand"
+    ],
+    "es": [
+     "pez",
+     "peces",
+     "tiburón",
+     "tiburones",
+     "ballena",
+     "ballenas",
+     "playa"
+    ],
+    "fr": [
+     "poisson",
+     "poissons",
+     "requin",
+     "requins",
+     "baleine",
+     "baleines",
+     "plage"
+    ],
+    "ja": [
+     "魚",
+     "サメ",
+     "クジラ",
+     "海"
+    ],
+    "ko": [
+     "물고기",
+     "상어",
+     "고래",
+     "바다"
+    ],
+    "nl": [
+     "vis",
+     "vissen",
+     "haai",
+     "haaien",
+     "walvis",
+     "strand"
+    ],
+    "pl": [
+     "ryba",
+     "ryby",
+     "rekin",
+     "rekiny",
+     "wieloryb",
+     "plaża"
+    ],
+    "pt": [
+     "peixe",
+     "peixes",
+     "tubarão",
+     "tubarões",
+     "baleia",
+     "baleias",
+     "praia"
+    ],
+    "ru": [
+     "рыба",
+     "рыбы",
+     "акула",
+     "акулы",
+     "киты",
+     "море"
+    ],
+    "tr": [
+     "balık",
+     "balıklar",
+     "köpek balığı",
+     "balina",
+     "plaj"
+    ],
+    "zh": [
+     "鱼",
+     "鲨鱼",
+     "鲸鱼",
+     "大海"
+    ]
+   },
+   "nature.insects": {
+    "en": [
+     "bee",
+     "bees",
+     "ants",
+     "spider",
+     "spiders",
+     "mosquito",
+     "mosquitoes",
+     "butterflies"
+    ],
+    "it": [
+     "api",
+     "formica",
+     "formiche",
+     "ragno",
+     "ragni",
+     "zanzara",
+     "zanzare",
+     "farfalle"
+    ],
+    "de": [
+     "biene",
+     "bienen",
+     "ameise",
+     "ameisen",
+     "spinne",
+     "spinnen",
+     "mücken",
+     "schmetterlinge"
+    ],
+    "es": [
+     "abeja",
+     "abejas",
+     "hormiga",
+     "hormigas",
+     "araña",
+     "arañas",
+     "mosquitos",
+     "mariposas"
+    ],
+    "fr": [
+     "abeille",
+     "abeilles",
+     "fourmi",
+     "fourmis",
+     "araignée",
+     "araignées",
+     "moustiques",
+     "papillons"
+    ],
+    "ja": [
+     "蜂",
+     "アリ",
+     "クモ",
+     "蚊",
+     "蝶"
+    ],
+    "ko": [
+     "꿀벌",
+     "개미",
+     "거미",
+     "모기",
+     "나비"
+    ],
+    "nl": [
+     "bijen",
+     "mier",
+     "mieren",
+     "spin",
+     "spinnen",
+     "muggen",
+     "vlinders"
+    ],
+    "pl": [
+     "pszczoła",
+     "pszczoły",
+     "mrówka",
+     "mrówki",
+     "pająk",
+     "pająki",
+     "komary",
+     "motyle"
+    ],
+    "pt": [
+     "abelha",
+     "abelhas",
+     "formiga",
+     "formigas",
+     "aranha",
+     "aranhas",
+     "mosquitos",
+     "borboletas"
+    ],
+    "ru": [
+     "пчела",
+     "пчёлы",
+     "муравей",
+     "муравьи",
+     "паук",
+     "пауки",
+     "комары",
+     "бабочки"
+    ],
+    "tr": [
+     "arı",
+     "arılar",
+     "karınca",
+     "karıncalar",
+     "örümcek",
+     "sivrisinek",
+     "kelebek"
+    ],
+    "zh": [
+     "蜜蜂",
+     "蚂蚁",
+     "蜘蛛",
+     "蚊子",
+     "蝴蝶"
+    ]
+   },
+   "nature.weather": {
+    "en": [
+     "rain",
+     "storm",
+     "storms",
+     "lightning",
+     "thunder",
+     "snow",
+     "wind"
+    ],
+    "it": [
+     "pioggia",
+     "temporale",
+     "temporali",
+     "fulmine",
+     "fulmini",
+     "neve",
+     "vento"
+    ],
+    "de": [
+     "regen",
+     "gewitter",
+     "sturm",
+     "blitz",
+     "donner",
+     "schnee",
+     "wind"
+    ],
+    "es": [
+     "lluvia",
+     "tormenta",
+     "tormentas",
+     "rayo",
+     "trueno",
+     "nieve",
+     "viento"
+    ],
+    "fr": [
+     "pluie",
+     "orage",
+     "tempête",
+     "foudre",
+     "tonnerre",
+     "neige",
+     "vent"
+    ],
+    "ja": [
+     "天気",
+     "雨",
+     "嵐",
+     "雷",
+     "雪",
+     "台風"
+    ],
+    "ko": [
+     "날씨",
+     "폭풍",
+     "번개",
+     "바람",
+     "태풍"
+    ],
+    "nl": [
+     "regen",
+     "onweer",
+     "storm",
+     "bliksem",
+     "donder",
+     "sneeuw",
+     "wind"
+    ],
+    "pl": [
+     "deszcz",
+     "burza",
+     "burze",
+     "piorun",
+     "śnieg",
+     "wiatr"
+    ],
+    "pt": [
+     "chuva",
+     "tempestade",
+     "trovoada",
+     "relâmpago",
+     "neve",
+     "vento"
+    ],
+    "ru": [
+     "дождь",
+     "гроза",
+     "буря",
+     "молния",
+     "гром",
+     "снег",
+     "ветер"
+    ],
+    "tr": [
+     "yağmur",
+     "fırtına",
+     "şimşek",
+     "yıldırım",
+     "rüzgar"
+    ],
+    "zh": [
+     "天气",
+     "下雨",
+     "暴风雨",
+     "闪电",
+     "下雪",
+     "台风"
+    ]
+   },
+   "nature/na-connect": {
+    "en": [
+     "volcano",
+     "volcanoes",
+     "earthquake",
+     "earthquakes",
+     "tsunami"
+    ],
+    "it": [
+     "vulcano",
+     "vulcani",
+     "terremoto",
+     "terremoti",
+     "tsunami"
+    ],
+    "de": [
+     "vulkan",
+     "vulkane",
+     "erdbeben",
+     "tsunami"
+    ],
+    "es": [
+     "volcán",
+     "volcanes",
+     "terremoto",
+     "terremotos",
+     "tsunami"
+    ],
+    "fr": [
+     "volcan",
+     "volcans",
+     "tremblement de terre",
+     "séisme",
+     "tsunami"
+    ],
+    "ja": [
+     "火山",
+     "地震",
+     "津波"
+    ],
+    "ko": [
+     "화산",
+     "지진",
+     "쓰나미"
+    ],
+    "nl": [
+     "vulkaan",
+     "vulkanen",
+     "aardbeving",
+     "aardbevingen",
+     "tsunami"
+    ],
+    "pl": [
+     "wulkan",
+     "wulkany",
+     "trzęsienie ziemi",
+     "tsunami"
+    ],
+    "pt": [
+     "vulcão",
+     "vulcões",
+     "terramoto",
+     "sismo",
+     "tsunami"
+    ],
+    "ru": [
+     "вулкан",
+     "вулканы",
+     "землетрясение",
+     "цунами"
+    ],
+    "tr": [
+     "yanardağ",
+     "volkan",
+     "deprem",
+     "depremler",
+     "tsunami"
+    ],
+    "zh": [
+     "火山",
+     "地震",
+     "海啸"
+    ]
+   },
+   "nature.trees_and_forests": {
+    "en": [
+     "tree",
+     "garden",
+     "gardening",
+     "flower",
+     "flowers"
+    ],
+    "it": [
+     "albero",
+     "alberi",
+     "giardino",
+     "giardinaggio",
+     "fiore",
+     "fiori"
+    ],
+    "de": [
+     "baum",
+     "bäume",
+     "garten",
+     "gärtnern",
+     "blumen"
+    ],
+    "es": [
+     "árbol",
+     "árboles",
+     "jardín",
+     "jardinería",
+     "flores"
+    ],
+    "fr": [
+     "arbre",
+     "arbres",
+     "jardin",
+     "jardinage",
+     "fleurs"
+    ],
+    "ja": [
+     "木",
+     "森",
+     "ガーデニング",
+     "花"
+    ],
+    "ko": [
+     "나무",
+     "정원",
+     "원예",
+     "꽃"
+    ],
+    "nl": [
+     "boom",
+     "bomen",
+     "tuin",
+     "tuinieren",
+     "bloemen"
+    ],
+    "pl": [
+     "drzewo",
+     "drzewa",
+     "ogród",
+     "ogrodnictwo",
+     "kwiaty"
+    ],
+    "pt": [
+     "árvore",
+     "árvores",
+     "jardim",
+     "jardinagem",
+     "flores"
+    ],
+    "ru": [
+     "дерево",
+     "деревья",
+     "садоводство",
+     "цветы"
+    ],
+    "tr": [
+     "ağaç",
+     "ağaçlar",
+     "bahçe",
+     "bahçecilik",
+     "çiçekler"
+    ],
+    "zh": [
+     "树木",
+     "森林",
+     "花园",
+     "园艺",
+     "花"
+    ]
+   },
+   "art.photography": {
+    "en": [
+     "photo",
+     "photos",
+     "camera",
+     "pictures"
+    ],
+    "it": [
+     "foto",
+     "fotografare",
+     "fotocamera",
+     "macchina fotografica"
+    ],
+    "de": [
+     "foto",
+     "fotos",
+     "kamera",
+     "fotografieren"
+    ],
+    "es": [
+     "foto",
+     "fotos",
+     "cámara",
+     "hacer fotos"
+    ],
+    "fr": [
+     "photo",
+     "photos",
+     "appareil photo",
+     "photographier"
+    ],
+    "ja": [
+     "写真",
+     "カメラ"
+    ],
+    "ko": [
+     "사진",
+     "카메라"
+    ],
+    "nl": [
+     "foto",
+     "foto's",
+     "camera",
+     "fotograferen"
+    ],
+    "pl": [
+     "zdjęcie",
+     "zdjęcia",
+     "aparat",
+     "fotografować"
+    ],
+    "pt": [
+     "foto",
+     "fotos",
+     "câmara",
+     "fotografar"
+    ],
+    "ru": [
+     "фото",
+     "фотографии",
+     "камера",
+     "фотографировать"
+    ],
+    "tr": [
+     "fotoğraf",
+     "fotoğraflar",
+     "kamera"
+    ],
+    "zh": [
+     "照片",
+     "相机",
+     "拍照"
+    ]
+   },
+   "music.instruments": {
+    "en": [
+     "piano",
+     "guitar",
+     "violin",
+     "drums",
+     "orchestra",
+     "play music"
+    ],
+    "it": [
+     "pianoforte",
+     "chitarra",
+     "violino",
+     "orchestra",
+     "suonare",
+     "strumenti"
+    ],
+    "de": [
+     "klavier",
+     "gitarre",
+     "geige",
+     "schlagzeug",
+     "orchester",
+     "instrument"
+    ],
+    "es": [
+     "piano",
+     "guitarra",
+     "violín",
+     "orquesta",
+     "tocar un instrumento"
+    ],
+    "fr": [
+     "piano",
+     "guitare",
+     "violon",
+     "orchestre",
+     "jouer d'un instrument"
+    ],
+    "ja": [
+     "ピアノ",
+     "ギター",
+     "バイオリン",
+     "楽器"
+    ],
+    "ko": [
+     "피아노",
+     "기타",
+     "바이올린",
+     "악기"
+    ],
+    "nl": [
+     "piano",
+     "gitaar",
+     "viool",
+     "drums",
+     "orkest",
+     "instrument"
+    ],
+    "pl": [
+     "fortepian",
+     "pianino",
+     "gitara",
+     "skrzypce",
+     "orkiestra",
+     "instrument"
+    ],
+    "pt": [
+     "piano",
+     "guitarra",
+     "violino",
+     "orquestra",
+     "tocar um instrumento"
+    ],
+    "ru": [
+     "пианино",
+     "гитара",
+     "скрипка",
+     "оркестр",
+     "инструмент"
+    ],
+    "tr": [
+     "piyano",
+     "gitar",
+     "keman",
+     "orkestra",
+     "enstrüman"
+    ],
+    "zh": [
+     "钢琴",
+     "吉他",
+     "小提琴",
+     "乐器"
+    ]
+   },
+   "pop_culture.tv": {
+    "en": [
+     "series",
+     "tv series",
+     "netflix",
+     "sitcom",
+     "reality"
+    ],
+    "it": [
+     "serie",
+     "serie tv",
+     "netflix",
+     "sitcom",
+     "reality"
+    ],
+    "de": [
+     "serie",
+     "serien",
+     "fernsehen",
+     "netflix",
+     "sitcom"
+    ],
+    "es": [
+     "serie",
+     "series",
+     "televisión",
+     "netflix",
+     "telecomedia"
+    ],
+    "fr": [
+     "série",
+     "séries",
+     "télévision",
+     "netflix",
+     "sitcom"
+    ],
+    "ja": [
+     "ドラマ",
+     "テレビ",
+     "番組",
+     "ネットフリックス"
+    ],
+    "ko": [
+     "드라마",
+     "텔레비전",
+     "넷플릭스",
+     "예능"
+    ],
+    "nl": [
+     "serie",
+     "series",
+     "televisie",
+     "netflix",
+     "sitcom"
+    ],
+    "pl": [
+     "serial",
+     "seriale",
+     "telewizja",
+     "netflix",
+     "sitcom"
+    ],
+    "pt": [
+     "série",
+     "séries",
+     "televisão",
+     "netflix",
+     "sitcom"
+    ],
+    "ru": [
+     "сериал",
+     "сериалы",
+     "телевизор",
+     "телевидение",
+     "нетфликс"
+    ],
+    "tr": [
+     "dizi",
+     "diziler",
+     "televizyon",
+     "netflix",
+     "sitcom"
+    ],
+    "zh": [
+     "电视剧",
+     "电视",
+     "综艺"
+    ]
+   },
+   "pop_culture/po-fame": {
+    "en": [
+     "celebrity",
+     "celebrities",
+     "famous people"
+    ],
+    "it": [
+     "celebrità",
+     "vip",
+     "personaggi famosi",
+     "famosi"
+    ],
+    "de": [
+     "promis",
+     "berühmtheiten",
+     "stars"
+    ],
+    "es": [
+     "famosos",
+     "celebridades"
+    ],
+    "fr": [
+     "célébrités",
+     "stars",
+     "people"
+    ],
+    "ja": [
+     "有名人",
+     "セレブ",
+     "芸能人"
+    ],
+    "ko": [
+     "연예인",
+     "유명인",
+     "셀럽"
+    ],
+    "nl": [
+     "beroemdheden",
+     "bekende mensen",
+     "sterren"
+    ],
+    "pl": [
+     "celebryci",
+     "gwiazdy",
+     "sławni ludzie"
+    ],
+    "pt": [
+     "famosos",
+     "celebridades"
+    ],
+    "ru": [
+     "знаменитости",
+     "известные люди"
+    ],
+    "tr": [
+     "ünlüler",
+     "ünlü"
+    ],
+    "zh": [
+     "名人",
+     "明星"
+    ]
+   },
+   "pop_culture.fashion": {
+    "en": [
+     "clothes",
+     "shoes",
+     "sneakers",
+     "style",
+     "jeans"
+    ],
+    "it": [
+     "vestiti",
+     "scarpe",
+     "sneakers",
+     "stile",
+     "jeans"
+    ],
+    "de": [
+     "kleidung",
+     "klamotten",
+     "schuhe",
+     "sneaker",
+     "stil",
+     "jeans"
+    ],
+    "es": [
+     "ropa",
+     "zapatos",
+     "zapatillas",
+     "estilo",
+     "vaqueros"
+    ],
+    "fr": [
+     "vêtements",
+     "chaussures",
+     "baskets",
+     "style"
+    ],
+    "ja": [
+     "服",
+     "靴",
+     "スニーカー",
+     "ファッション"
+    ],
+    "ko": [
+     "옷",
+     "신발",
+     "운동화",
+     "패션"
+    ],
+    "nl": [
+     "kleding",
+     "kleren",
+     "schoenen",
+     "sneakers",
+     "stijl"
+    ],
+    "pl": [
+     "ubrania",
+     "buty",
+     "sneakersy",
+     "styl",
+     "dżinsy"
+    ],
+    "pt": [
+     "roupa",
+     "roupas",
+     "sapatos",
+     "ténis",
+     "estilo"
+    ],
+    "ru": [
+     "одежда",
+     "обувь",
+     "кроссовки",
+     "стиль",
+     "джинсы"
+    ],
+    "tr": [
+     "kıyafet",
+     "giysi",
+     "ayakkabı",
+     "stil"
+    ],
+    "zh": [
+     "衣服",
+     "鞋子",
+     "球鞋",
+     "时尚"
+    ]
+   },
+   "history/hi-lived": {
+    "en": [
+     "egypt",
+     "pyramids",
+     "castles",
+     "knights",
+     "medieval"
+    ],
+    "it": [
+     "egitto",
+     "piramidi",
+     "castelli",
+     "cavalieri",
+     "medioevo"
+    ],
+    "de": [
+     "ägypten",
+     "pyramiden",
+     "burgen",
+     "ritter",
+     "mittelalter"
+    ],
+    "es": [
+     "egipto",
+     "pirámides",
+     "castillos",
+     "caballeros",
+     "edad media"
+    ],
+    "fr": [
+     "égypte",
+     "pyramides",
+     "châteaux",
+     "chevaliers",
+     "moyen âge"
+    ],
+    "ja": [
+     "エジプト",
+     "ピラミッド",
+     "城",
+     "騎士",
+     "中世"
+    ],
+    "ko": [
+     "이집트",
+     "피라미드",
+     "기사",
+     "중세"
+    ],
+    "nl": [
+     "egypte",
+     "piramides",
+     "kastelen",
+     "ridders",
+     "middeleeuwen"
+    ],
+    "pl": [
+     "egipt",
+     "piramidy",
+     "zamki",
+     "rycerze",
+     "średniowiecze"
+    ],
+    "pt": [
+     "egito",
+     "pirâmides",
+     "castelos",
+     "cavaleiros",
+     "idade média"
+    ],
+    "ru": [
+     "египет",
+     "пирамиды",
+     "замки",
+     "рыцари",
+     "средневековье"
+    ],
+    "tr": [
+     "mısır",
+     "piramitler",
+     "kaleler",
+     "şövalyeler",
+     "orta çağ"
+    ],
+    "zh": [
+     "埃及",
+     "金字塔",
+     "城堡",
+     "骑士",
+     "中世纪"
+    ]
+   },
+   "philosophy.ancient_thinkers": {
+    "en": [
+     "socrates",
+     "plato",
+     "aristotle",
+     "stoics",
+     "greece",
+     "philosophers"
+    ],
+    "it": [
+     "socrate",
+     "platone",
+     "aristotele",
+     "stoici",
+     "grecia",
+     "filosofi"
+    ],
+    "de": [
+     "sokrates",
+     "platon",
+     "aristoteles",
+     "stoiker",
+     "griechenland",
+     "philosophen"
+    ],
+    "es": [
+     "sócrates",
+     "platón",
+     "aristóteles",
+     "estoicos",
+     "grecia",
+     "filósofos"
+    ],
+    "fr": [
+     "socrate",
+     "platon",
+     "aristote",
+     "stoïciens",
+     "grèce",
+     "philosophes"
+    ],
+    "ja": [
+     "ソクラテス",
+     "プラトン",
+     "アリストテレス",
+     "ギリシャ",
+     "哲学者"
+    ],
+    "ko": [
+     "소크라테스",
+     "플라톤",
+     "아리스토텔레스",
+     "그리스",
+     "철학자"
+    ],
+    "nl": [
+     "socrates",
+     "plato",
+     "aristoteles",
+     "stoïcijnen",
+     "griekenland",
+     "filosofen"
+    ],
+    "pl": [
+     "sokrates",
+     "platon",
+     "arystoteles",
+     "stoicy",
+     "grecja",
+     "filozofowie"
+    ],
+    "pt": [
+     "sócrates",
+     "platão",
+     "aristóteles",
+     "estoicos",
+     "grécia",
+     "filósofos"
+    ],
+    "ru": [
+     "сократ",
+     "платон",
+     "аристотель",
+     "стоики",
+     "греция",
+     "философы"
+    ],
+    "tr": [
+     "sokrates",
+     "platon",
+     "aristoteles",
+     "stoacılar",
+     "yunanistan",
+     "filozoflar"
+    ],
+    "zh": [
+     "苏格拉底",
+     "柏拉图",
+     "亚里士多德",
+     "希腊",
+     "哲学家"
+    ]
+   },
+   "space.are_we_alone": {
+    "en": [
+     "alien",
+     "aliens",
+     "ufo"
+    ],
+    "it": [
+     "alieno",
+     "alieni",
+     "ufo",
+     "extraterrestri"
+    ],
+    "de": [
+     "aliens",
+     "außerirdische",
+     "ufo"
+    ],
+    "es": [
+     "extraterrestres",
+     "alienígenas",
+     "ovni"
+    ],
+    "fr": [
+     "extraterrestres",
+     "aliens",
+     "ovni"
+    ],
+    "ja": [
+     "宇宙人",
+     "エイリアン"
+    ],
+    "ko": [
+     "외계인"
+    ],
+    "nl": [
+     "aliens",
+     "buitenaards leven",
+     "ufo"
+    ],
+    "pl": [
+     "kosmici",
+     "obcy",
+     "ufo"
+    ],
+    "pt": [
+     "extraterrestres",
+     "alienígenas",
+     "ovni"
+    ],
+    "ru": [
+     "инопланетяне",
+     "нло"
+    ],
+    "tr": [
+     "uzaylı",
+     "uzaylılar",
+     "ufo"
+    ],
+    "zh": [
+     "外星人"
+    ]
+   },
+   "maths/ma-day": {
+    "en": [
+     "percentages",
+     "percentage",
+     "percent",
+     "mental maths"
+    ],
+    "it": [
+     "percentuali",
+     "percentuale",
+     "calcolo mentale"
+    ],
+    "de": [
+     "prozent",
+     "prozente",
+     "prozentrechnung",
+     "kopfrechnen"
+    ],
+    "es": [
+     "porcentaje",
+     "porcentajes",
+     "cálculo mental"
+    ],
+    "fr": [
+     "pourcentage",
+     "pourcentages",
+     "calcul mental"
+    ],
+    "ja": [
+     "パーセント",
+     "割合",
+     "暗算"
+    ],
+    "ko": [
+     "퍼센트",
+     "백분율",
+     "암산"
+    ],
+    "nl": [
+     "procent",
+     "procenten",
+     "percentages",
+     "hoofdrekenen"
+    ],
+    "pl": [
+     "procent",
+     "procenty",
+     "liczenie w pamięci"
+    ],
+    "pt": [
+     "percentagem",
+     "percentagens",
+     "cálculo mental"
+    ],
+    "ru": [
+     "процент",
+     "проценты",
+     "устный счёт"
+    ],
+    "tr": [
+     "yüzde",
+     "yüzdeler",
+     "zihinden hesap"
+    ],
+    "zh": [
+     "百分比",
+     "百分数",
+     "心算"
+    ]
+   },
+   "skill.decisions": {
+    "en": [
+     "decision making",
+     "decisions",
+     "decide",
+     "choose",
+     "choices",
+     "indecisive"
+    ],
+    "it": [
+     "decisioni",
+     "decisione",
+     "scegliere",
+     "scelta",
+     "scelte",
+     "indeciso"
+    ],
+    "de": [
+     "entscheidungen",
+     "entscheidung",
+     "wählen",
+     "entschlossen",
+     "unentschlossen"
+    ],
+    "es": [
+     "decisiones",
+     "decisión",
+     "elegir",
+     "elección",
+     "indeciso"
+    ],
+    "fr": [
+     "décisions",
+     "décision",
+     "choisir",
+     "choix",
+     "indécis"
+    ],
+    "ja": [
+     "決断",
+     "決める",
+     "選ぶ",
+     "選択",
+     "迷う"
+    ],
+    "ko": [
+     "결정",
+     "선택",
+     "고르기",
+     "우유부단"
+    ],
+    "nl": [
+     "beslissingen",
+     "beslissing",
+     "kiezen",
+     "keuze",
+     "keuzes"
+    ],
+    "pl": [
+     "decyzje",
+     "decyzja",
+     "wybierać",
+     "wybór",
+     "wybory życiowe"
+    ],
+    "pt": [
+     "decisões",
+     "decisão",
+     "escolher",
+     "escolha",
+     "indeciso"
+    ],
+    "ru": [
+     "решения",
+     "решение",
+     "выбирать",
+     "выбор",
+     "сомнения"
+    ],
+    "tr": [
+     "karar",
+     "kararlar",
+     "karar vermek",
+     "seçmek",
+     "tercih"
+    ],
+    "zh": [
+     "决定",
+     "选择",
+     "做决定",
+     "犹豫"
+    ]
    }
+  },
+  "small": {
+   "en": [
+    "better",
+    "best",
+    "good",
+    "well",
+    "learn",
+    "learning",
+    "improve",
+    "become",
+    "stop",
+    "start",
+    "quit",
+    "make",
+    "help",
+    "tips",
+    "advice",
+    "know",
+    "understand",
+    "read",
+    "faster",
+    "quickly",
+    "easily",
+    "less",
+    "things",
+    "want",
+    "need",
+    "feel",
+    "use",
+    "keep",
+    "try",
+    "find",
+    "don",
+    "doesn",
+    "isn",
+    "ask",
+    "tell",
+    "someone",
+    "something",
+    "making",
+    "getting",
+    "becoming",
+    "change",
+    "more",
+    "most"
+   ],
+   "it": [
+    "più",
+    "meno",
+    "meglio",
+    "migliore",
+    "migliori",
+    "migliorare",
+    "essere",
+    "avere",
+    "fare",
+    "stare",
+    "diventare",
+    "sapere",
+    "imparare",
+    "smettere",
+    "capire",
+    "leggere",
+    "bene",
+    "buono",
+    "buona",
+    "velocemente",
+    "veloce",
+    "fretta",
+    "iniziare",
+    "cominciare",
+    "aiuto",
+    "consigli",
+    "voglio",
+    "vorrei",
+    "riuscire",
+    "usare",
+    "trovare",
+    "cose",
+    "mio",
+    "mia",
+    "miei",
+    "mie",
+    "tuo",
+    "tua",
+    "suo",
+    "sua",
+    "sul",
+    "sulla",
+    "sui",
+    "sulle",
+    "nei",
+    "negli",
+    "nelle",
+    "dal",
+    "dalla",
+    "alla",
+    "allo",
+    "agli",
+    "alle",
+    "degli",
+    "tra",
+    "fra",
+    "anche",
+    "molto",
+    "troppo",
+    "tutti",
+    "tutto",
+    "questo",
+    "questa",
+    "quale",
+    "quanto",
+    "dell",
+    "nell",
+    "all",
+    "sull",
+    "qualcuno",
+    "qualcosa",
+    "cambiare",
+    "senza",
+    "diventa"
+   ],
+   "de": [
+    "mehr",
+    "weniger",
+    "besser",
+    "beste",
+    "gut",
+    "sein",
+    "haben",
+    "machen",
+    "werden",
+    "lernen",
+    "verbessern",
+    "verstehen",
+    "schnell",
+    "schneller",
+    "aufhören",
+    "anfangen",
+    "hilfe",
+    "tipps",
+    "wissen",
+    "lesen",
+    "will",
+    "möchte",
+    "können",
+    "kann",
+    "man",
+    "ich",
+    "mein",
+    "meine",
+    "meinen",
+    "dem",
+    "den",
+    "des",
+    "einen",
+    "einem",
+    "einer",
+    "auf",
+    "aus",
+    "bei",
+    "von",
+    "vom",
+    "zum",
+    "zur",
+    "sich",
+    "auch",
+    "über",
+    "unter",
+    "oder",
+    "aber",
+    "sehr",
+    "alle",
+    "jemand",
+    "etwas",
+    "ohne",
+    "ändern",
+    "wie",
+    "für",
+    "mit"
+   ],
+   "es": [
+    "más",
+    "menos",
+    "mejor",
+    "mejores",
+    "mejorar",
+    "ser",
+    "estar",
+    "tener",
+    "hacer",
+    "aprender",
+    "entender",
+    "bien",
+    "bueno",
+    "buena",
+    "rápido",
+    "dejar",
+    "empezar",
+    "ayuda",
+    "consejos",
+    "saber",
+    "leer",
+    "quiero",
+    "puedo",
+    "del",
+    "sin",
+    "sobre",
+    "muy",
+    "todo",
+    "todos",
+    "mis",
+    "sus",
+    "este",
+    "esta",
+    "cuando",
+    "donde",
+    "usar",
+    "encontrar",
+    "alguien",
+    "algo",
+    "cambiar"
+   ],
+   "fr": [
+    "plus",
+    "moins",
+    "mieux",
+    "meilleur",
+    "améliorer",
+    "être",
+    "avoir",
+    "faire",
+    "apprendre",
+    "comprendre",
+    "bien",
+    "vite",
+    "rapidement",
+    "arrêter",
+    "commencer",
+    "aide",
+    "conseils",
+    "savoir",
+    "lire",
+    "veux",
+    "devenir",
+    "mon",
+    "mes",
+    "ses",
+    "aux",
+    "par",
+    "sans",
+    "très",
+    "tout",
+    "tous",
+    "cette",
+    "quand",
+    "utiliser",
+    "trouver",
+    "quelqu",
+    "quelque",
+    "chose",
+    "changer"
+   ],
+   "ko": [
+    "더",
+    "잘",
+    "법",
+    "방법",
+    "좋은",
+    "하는",
+    "되는",
+    "하기",
+    "되기",
+    "배우기"
+   ],
+   "nl": [
+    "meer",
+    "minder",
+    "beter",
+    "beste",
+    "goed",
+    "hebben",
+    "maken",
+    "worden",
+    "leren",
+    "begrijpen",
+    "verbeteren",
+    "snel",
+    "sneller",
+    "stoppen",
+    "beginnen",
+    "hulp",
+    "tips",
+    "weten",
+    "lezen",
+    "wil",
+    "kan",
+    "mijn",
+    "jouw",
+    "deze",
+    "dit",
+    "dat",
+    "die",
+    "door",
+    "over",
+    "onder",
+    "uit",
+    "bij",
+    "ook",
+    "veel",
+    "alle",
+    "als",
+    "iemand",
+    "iets",
+    "zonder",
+    "veranderen"
+   ],
+   "pl": [
+    "lepiej",
+    "lepszy",
+    "uczyć",
+    "nauczyć",
+    "więcej",
+    "mniej",
+    "być",
+    "mieć",
+    "robić",
+    "zrobić",
+    "dobrze",
+    "dobry",
+    "szybciej",
+    "szybko",
+    "przestać",
+    "zacząć",
+    "pomoc",
+    "porady",
+    "wiedzieć",
+    "rozumieć",
+    "zrozumieć",
+    "czytać",
+    "chcę",
+    "się",
+    "jak",
+    "dla",
+    "nie",
+    "czy",
+    "oraz",
+    "mój",
+    "moja",
+    "moje",
+    "swój",
+    "jest",
+    "przez",
+    "bardzo",
+    "bez",
+    "ktoś",
+    "coś",
+    "zmienić"
+   ],
+   "pt": [
+    "mais",
+    "menos",
+    "melhor",
+    "melhores",
+    "melhorar",
+    "ser",
+    "estar",
+    "ter",
+    "fazer",
+    "aprender",
+    "entender",
+    "compreender",
+    "perceber",
+    "bem",
+    "bom",
+    "boa",
+    "rápido",
+    "depressa",
+    "parar",
+    "deixar",
+    "começar",
+    "ajuda",
+    "dicas",
+    "saber",
+    "ler",
+    "quero",
+    "posso",
+    "tornar",
+    "nos",
+    "nas",
+    "sem",
+    "sobre",
+    "muito",
+    "tudo",
+    "todos",
+    "meu",
+    "minha",
+    "seu",
+    "sua",
+    "quando",
+    "onde",
+    "usar",
+    "encontrar",
+    "alguém",
+    "algo",
+    "mudar"
+   ],
+   "ru": [
+    "лучше",
+    "лучший",
+    "больше",
+    "меньше",
+    "быть",
+    "стать",
+    "делать",
+    "сделать",
+    "хорошо",
+    "научиться",
+    "учиться",
+    "понять",
+    "понимать",
+    "быстрее",
+    "быстро",
+    "перестать",
+    "начать",
+    "помощь",
+    "советы",
+    "знать",
+    "читать",
+    "хочу",
+    "улучшить",
+    "как",
+    "что",
+    "это",
+    "для",
+    "или",
+    "при",
+    "без",
+    "мой",
+    "моя",
+    "мои",
+    "свой",
+    "свои",
+    "очень",
+    "все",
+    "почему",
+    "где",
+    "когда",
+    "кто",
+    "изменить"
+   ],
+   "tr": [
+    "daha",
+    "iyi",
+    "nasıl",
+    "olmak",
+    "yapmak",
+    "etmek",
+    "öğrenmek",
+    "hızlı",
+    "bırakmak",
+    "başlamak",
+    "yardım",
+    "bilmek",
+    "anlamak",
+    "okumak",
+    "istiyorum",
+    "için",
+    "çok",
+    "gibi",
+    "bir",
+    "neden",
+    "nedir",
+    "ile",
+    "ama",
+    "veya",
+    "benim",
+    "kendi",
+    "güzel",
+    "birisi",
+    "şey",
+    "değiştirmek"
+   ],
+   "ja": [
+    "を",
+    "の",
+    "に",
+    "が",
+    "は",
+    "で",
+    "と",
+    "も",
+    "する",
+    "した",
+    "したい",
+    "しない",
+    "すれば",
+    "なる",
+    "なりたい",
+    "ため",
+    "ための",
+    "方法",
+    "やり方",
+    "仕方",
+    "コツ",
+    "改善",
+    "上手",
+    "上手く",
+    "上手に",
+    "うまく",
+    "よく",
+    "良く",
+    "良い",
+    "よい",
+    "もっと",
+    "より",
+    "とは",
+    "って",
+    "どうやって",
+    "どうすれば",
+    "どう",
+    "なぜ",
+    "何",
+    "ます",
+    "ますか",
+    "です",
+    "ですか",
+    "知りたい",
+    "学ぶ",
+    "学び",
+    "学びたい",
+    "勉強",
+    "理解",
+    "簡単",
+    "簡単に",
+    "早く",
+    "速く",
+    "やめる",
+    "やめたい",
+    "始める",
+    "おすすめ",
+    "増やす",
+    "減らす",
+    "苦手",
+    "自分",
+    "変える",
+    "持つ"
+   ],
+   "zh": [
+    "如何",
+    "怎么",
+    "怎样",
+    "怎么样",
+    "为什么",
+    "什么",
+    "是什么",
+    "方法",
+    "技巧",
+    "提高",
+    "提升",
+    "改善",
+    "更好",
+    "更好地",
+    "更好的",
+    "得更好",
+    "得更",
+    "得好",
+    "最好",
+    "好的",
+    "学习",
+    "学会",
+    "我想",
+    "想要",
+    "我要",
+    "我的",
+    "我们",
+    "的",
+    "吗",
+    "呢",
+    "可以",
+    "变得",
+    "成为",
+    "开始",
+    "停止",
+    "避免",
+    "了解",
+    "知道",
+    "理解",
+    "关于",
+    "帮助",
+    "建议",
+    "更快",
+    "更",
+    "一个",
+    "自己"
+   ]
   }
  }
 }

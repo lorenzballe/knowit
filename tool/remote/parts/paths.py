@@ -30,6 +30,13 @@ course (`course:body-sleep`) they lead to:
 
 A reader is answered by the words of their language and by the English ones:
 a "chef" is a cook in English and the boss in German.
+
+`small` is what a search passes over, by language: the words people wrap a
+thing in when they ask for help with it ("get *better* at chess"). Typed
+alone, or with nothing else, they are looked for like any other. Where a
+script sets no space between the words, they are taken out of what was typed.
+
+    "small": {"en": ["better", "learn"], "it": ["meglio", "imparare"]}
 """
 from __future__ import annotations
 
@@ -50,6 +57,9 @@ STEP = 10
 PARTS = 3
 
 LINE, TITLE, NAME = 90, 60, 60
+
+# The words a search passes over, for one language.
+SMALL = 120
 
 
 @lru_cache(maxsize=1)
@@ -171,27 +181,28 @@ def _find(find, doc) -> list[str]:
     for target, by in find.items():
         if target not in known:
             out.append(f"find: {target!r} is no path, chapter, theme or course of these paths")
-        if not isinstance(by, dict) or "en" not in by:
-            out.append(f"find.{target}: is lists of words by language, English among them")
-            continue
-        for lang, words in by.items():
-            where = f"find.{target}.{lang}"
-            if lang not in kit.LANGUAGES:
-                out.append(f"{where}: is not one of the app's languages ({kit.listed(kit.LANGUAGES)})")
-            if not isinstance(words, list) or not 1 <= len(words) <= 20 \
-                    or not all(isinstance(w, str) and 1 <= len(w.strip()) <= 40 for w in words):
-                out.append(f"{where}: is a list of 1 to 20 words, of 40 letters at the most")
-            elif len({w.strip().lower() for w in words}) != len(words):
-                out.append(f"{where}: has a word twice")
+        out += kit.lookups(by, f"find.{target}")
+    return out
+
+
+def _small(small) -> list[str]:
+    out = kit.lookups(small, "small", most=SMALL)
+    if not out:
+        out = [
+            f"small.{lang}: {w!r} is more than a word, and a search passes over words"
+            for lang, said in small.items() for w in said if " " in w.strip()
+        ]
     return out
 
 
 def check(doc) -> list[str]:
     if doc is None:
         return []
-    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find"}:
-        return ["is {\"subjects\", \"skills\", \"find\"}"]
+    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find", "small"}:
+        return ["is {\"subjects\", \"skills\", \"find\", \"small\"}"]
     out = _find(doc.get("find", {}), doc)
+    if "small" in doc:
+        out += _small(doc["small"])
     for key, known in (("subjects", subjects()), ("skills", skills())):
         group = doc.get(key, {})
         if not isinstance(group, dict):

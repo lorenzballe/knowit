@@ -15,6 +15,7 @@ import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/explore/blocks/core/library_block.dart';
 import 'package:astuto/main.dart';
+import 'package:astuto/paths/path_search.dart' show FoundRow;
 import 'package:astuto/remote/remote.dart';
 
 import 'core_harness.dart' show loadFonts;
@@ -220,6 +221,49 @@ void main() {
     await _settle(tester, 16);
     expect(find.byKey(_on).hitTestable(), findsOneWidget);
     expect(_section('learn-courses'), findsOneWidget);
+  });
+
+  testWidgets('the search finds it by its name: the page is the first answer, '
+      'and a tap puts the search away and lights its chip', (tester) async {
+    await _explore(tester);
+    Future<void> ask(String words) async {
+      await tester.tap(find.byKey(const ValueKey('explore-search')));
+      await _settle(tester);
+      await tester.enterText(find.byType(TextField).first, words);
+      await _settle(tester);
+    }
+
+    const ValueKey<String> row = ValueKey('search-page-learn');
+    // What it holds stands under it: the books for "books", the courses for
+    // "courses".
+    List<String> found() => [
+      for (final FoundRow r in tester.widgetList<FoundRow>(
+        find.byType(FoundRow),
+      ))
+        (r.key! as ValueKey<String>).value,
+    ];
+    await ask('books');
+    expect(found().first, row.value);
+    expect(found().length, greaterThan(3));
+    expect(found().skip(1), everyElement(startsWith('search-book-')));
+    await tester.enterText(find.byType(TextField).first, 'courses');
+    await _settle(tester);
+    expect(found().first, row.value);
+    expect(found()[1], startsWith('search-path-course:'));
+    await tester.tap(find.byKey(row));
+    await _settle(tester);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.byKey(_on), findsOneWidget);
+    expect(_section('learn-courses'), findsOneWidget);
+
+    // Asked for from the page itself, it stays: no second tap on its chip.
+    await ask('courses');
+    await tester.tap(find.byKey(row));
+    await _settle(tester);
+    expect(find.byKey(_on), findsOneWidget);
+
+    await ask('zebra stripes');
+    expect(find.byKey(row), findsNothing);
   });
 
   testWidgets('the row brings a far chip to its middle as it is lit', (

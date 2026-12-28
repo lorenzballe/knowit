@@ -21,6 +21,7 @@ import '../explore/blocks/core/goal_block.dart' show withAimShelf;
 import '../explore/catalogue.dart' show kExploreBlocks;
 import '../data/pill_bank.dart' show PillBank;
 import '../data/profile_marks.dart' show ProfileMarks;
+import '../data/book_areas.dart' show favouring;
 import '../data/books.dart' show CardBook, bookOfTheWeek, booksOf;
 import '../data/skills.dart' show Skill;
 import '../explore/blocks/core/books_block.dart'
@@ -660,12 +661,7 @@ class ExploreScreenState extends State<ExploreScreen>
                 Analytics.capture('explore search closed', {
                   'had_query': _query.trim().isNotEmpty,
                 });
-                _field.clear();
-                setState(() {
-                  _searching = false;
-                  _query = '';
-                  _kind = null;
-                });
+                _closeSearch();
               },
               onChanged: _typed,
             ),
@@ -925,33 +921,37 @@ class ExploreScreenState extends State<ExploreScreen>
       // the cards by kind (prototype A7).
       return _start(context);
     }
-    // The paths' answers first: a way through what was asked for, before
-    // the cards that mention it.
+    // The page of Explore it is the name of; then the paths' answers, a way
+    // through what was asked for before the cards that mention it; then the
+    // page that is only near it, and the books.
     final List<PathFound> paths = pathsFound(asked, widget.app, context.l10n);
+    final List<ExplorePage> pages = _pagesFor(asked);
+    final List<ExplorePage> named = _pagesFor(asked, itself: true);
     final List<Pill> rows = _cardsFor(asked, paths);
     final List<CardBook> books = _booksFor(asked);
-    if (rows.isEmpty && books.isEmpty && paths.isEmpty) {
+    final List<Widget> firsts = [
+      for (final ExplorePage page in named) ...[
+        _pageFound(context, page),
+        ..._held(context, page, asked),
+      ],
+      for (final PathFound found in paths)
+        PathFoundRow(app: widget.app, found: found),
+      for (final ExplorePage page in pages)
+        if (!named.contains(page)) _pageFound(context, page),
+      if (named.isEmpty)
+        for (final CardBook book in books) _bookFound(context, book),
+    ];
+    if (rows.isEmpty && firsts.isEmpty) {
       return _start(context, nothing: context.l10n.nothingForYet(asked));
     }
-    final int over = paths.length + books.length, head = over + 1;
+    final int over = firsts.length, head = over + 1;
     return ListView.builder(
       key: const ValueKey('search-found'),
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       itemCount: head + rows.length,
       itemBuilder: (context, i) {
-        if (i < paths.length) {
-          return PathFoundRow(app: widget.app, found: paths[i]);
-        }
-        if (i < over) {
-          final CardBook book = books[i - paths.length];
-          return _BookFound(
-            book: book,
-            heard: BookCover.canListen(widget.app, book),
-            onTap: () =>
-                openBookPage(context, widget.app, book, from: 'search'),
-          );
-        }
+        if (i < over) return firsts[i];
         if (i == over) {
           if (rows.isEmpty) return const SizedBox.shrink();
           return Padding(
@@ -974,13 +974,13 @@ class ExploreScreenState extends State<ExploreScreen>
   /// The cards a search lists under what it found on the paths ([paths]):
   /// those that hold the words [asked], then the ones of those paths.
   ///
-  /// The cards are in English. In another language, where a path answered
-  /// the reader's own word, a card holds that word by chance unless it is
-  /// the very same: "soldi" is money, and no soldier.
+  /// The cards are in English. In another language, where a path or a page
+  /// answered the reader's own word, a card holds that word by chance unless
+  /// it is the very same: "soldi" is money, and no soldier.
   List<Pill> _cardsFor(String asked, List<PathFound> paths) {
     final bool whole =
-        paths.isNotEmpty &&
-        Localizations.localeOf(context).languageCode != 'en';
+        Localizations.localeOf(context).languageCode != 'en' &&
+        (paths.isNotEmpty || _pagesFor(asked).isNotEmpty);
     List<Pill> found({Iterable<Pill>? from}) =>
         searchPills(asked, home: widget.app.place, from: from, whole: whole);
     final Set<String> had = {};
@@ -996,6 +996,91 @@ class ExploreScreenState extends State<ExploreScreen>
     ].where((p) => had.add(p.id)).toList();
   }
 
+  /// The pages of Explore that [asked] names ("books", for Books & courses);
+  /// with [itself], only those it says nothing more than.
+  List<ExplorePage> _pagesFor(String asked, {bool itself = false}) => [
+    for (final ExplorePage page in _pages)
+      if (asksFor(
+        asked,
+        [
+          page.title(language) ?? context.l10n.booksAndCourses,
+          ?page.title('en'),
+          ...page.find(language),
+        ],
+        context.l10n,
+        itself: itself,
+      ))
+        page,
+  ];
+
+  /// A [page] among the answers, as its chip looks when it is lit: the
+  /// search closes and Explore turns to it.
+  Widget _pageFound(BuildContext context, ExplorePage page) {
+    final Palette p = context.p;
+    return FoundRow(
+      key: ValueKey('search-page-${page.id}'),
+      picture: FoundRow.tile(
+        colour: p.inverse,
+        mark: ProfileMark(_markOf(page), size: 24, color: p.onInverse),
+      ),
+      title: page.title(language) ?? context.l10n.booksAndCourses,
+      line: page.line(language) ?? '',
+      onTap: () {
+        _closeSearch();
+        if (page.id != _page) _turnTo(page.id);
+        // The shelves are laid out again once the search has gone.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _list.hasClients) _list.jumpTo(0);
+        });
+      },
+    );
+  }
+
+  /// What the [page] that was [asked] for by its name holds, one by one:
+  /// for "courses" every course, for "books" every book, those of the
+  /// reader's own areas first, and for the page's own name both.
+  List<Widget> _held(BuildContext context, ExplorePage page, String asked) {
+    final AppLocalizations l = context.l10n;
+    bool says(String word) => asksFor(asked, [word], l, itself: true);
+    bool holds(String block) => page.sections.any((s) => s.block == block);
+    final bool courses = says(l.learnCoursesTitle) || says('courses');
+    final bool books = says(l.learnBooksTitle) || says('books');
+    return [
+      if (holds('learn') && (courses || !books))
+        for (final PathFound course in coursesFound())
+          PathFoundRow(app: widget.app, found: course),
+      if (holds('library') && (books || !courses))
+        for (final CardBook book in favouring(
+          booksOf(PillBank.live, today: widget.app.today),
+          widget.app.aims,
+        ))
+          _bookFound(context, book),
+    ].take(kSearchHeld.value).toList();
+  }
+
+  Widget _bookFound(BuildContext context, CardBook book) => FoundRow(
+    key: ValueKey('search-book-${book.id}'),
+    picture: BookCover(
+      book: book,
+      width: FoundRow.wide,
+      listenMark: BookCover.canListen(widget.app, book),
+    ),
+    title: book.book.title,
+    line: book.book.author,
+    onTap: () => openBookPage(context, widget.app, book, from: 'search'),
+  );
+
+  /// The search put away, nothing typed in it.
+  void _closeSearch() {
+    _field.clear();
+    _focus.unfocus();
+    setState(() {
+      _searching = false;
+      _query = '';
+      _kind = null;
+    });
+  }
+
   /// The books whose title or author holds every word [asked], three at most.
   List<CardBook> _booksFor(String asked) {
     final List<String> words = asked.toLowerCase().split(RegExp(r'\s+'));
@@ -1006,7 +1091,7 @@ class ExploreScreenState extends State<ExploreScreen>
           '${b.book.title} ${b.book.author}'.toLowerCase().contains,
         ))
           b,
-    ].take(3).toList();
+    ].take(kSearchBooks.value).toList();
   }
 
   /// Before anything is typed, or when nothing was found ([nothing]): words
@@ -1229,63 +1314,9 @@ class ExploreScreenState extends State<ExploreScreen>
   }
 }
 
-/// A book a search found: its cover, its title, who wrote it.
-class _BookFound extends StatelessWidget {
-  const _BookFound({
-    required this.book,
-    required this.heard,
-    required this.onTap,
-  });
-
-  final bool heard;
-
-  final CardBook book;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: ValueKey('search-book-${book.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: Row(
-            children: [
-              BookCover(book: book, width: 52, listenMark: heard),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      book.book.title,
-                      style: AppText.body(
-                        size: 16,
-                        weight: FontWeight.w600,
-                        height: 1.25,
-                        color: p.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      book.book.author,
-                      style: AppText.body(size: 13.5, color: p.inkMuted),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right_rounded, color: p.inkMuted),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+/// The mark of a [page] of Explore, on its chip and where a search finds it.
+String _markOf(ExplorePage page) =>
+    page.icon == 'course' ? ProfileMarks.course : ProfileMarks.book;
 
 /// The search, open: the field over every card, and the way out of it.
 class _Head extends StatelessWidget {
@@ -1482,11 +1513,7 @@ class _SubjectRowState extends State<_SubjectRow> {
           on: page.id == widget.page,
           colour: p.inverse,
           ink: p.onInverse,
-          mark: (ink) => ProfileMark(
-            page.icon == 'course' ? ProfileMarks.course : ProfileMarks.book,
-            size: 15,
-            color: ink,
-          ),
+          mark: (ink) => ProfileMark(_markOf(page), size: 15, color: ink),
           onTap: () => widget.onPage(page.id),
         ),
       for (final String door in kExploreDoors.value)

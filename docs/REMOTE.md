@@ -383,6 +383,8 @@ The knobs this build reads:
 | `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
+| `search.books` | number | 3 | 0 to 20 | how many books a search by a title or a writer shows, over the cards | `kSearchBooks` (lib/paths/path_search.dart) |
+| `search.held` | number | 80 | 0 to 200 | when the search asks for a page of Explore by its name ("books", "courses"), how many of its courses and books stand under its row, one by one; 0, the row alone | `kSearchHeld` (lib/paths/path_search.dart) |
 | `path.cardSeconds` | number | 35 | 10 to 90 | how long a card takes, in seconds, for the minutes a path says of its steps and chapters | `kPathCardSeconds` (lib/paths/paths.dart) |
 | `path.titleSize` | number | 30 | 22 to 42 | how large what a path promises is set over it, in points | `kPathTitleSize` (lib/paths/path_view.dart) |
 | `skills.atPath` | number | 1 | 0 to 9 | where the skill's path stands on its page, the lowest first; 0 leaves it out | `SkillScreen.kAtPath` (lib/screens/skills_hub_screen.dart) |
@@ -641,7 +643,7 @@ Beside `sections`, the part may say:
 | `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
 | `rota` | the rota's `order` and how many a day (`perDay`), and the id of the section they come after (`after`; without it, spread down the page) |
 | `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
-| `pages` | pages of Explore of its own, each a chip after All that stays lit while the page changes under it (Books & courses): `id`, `title` (its chip), `icon` (`book` or `course`), `audience`, `sections` read as Explore's own. Without the key the app has its own Books & courses; `[]` takes it away |
+| `pages` | pages of Explore of its own, each a chip after All that stays lit while the page changes under it (Books & courses): `id`, `title` (its chip), `find` (lists of words by language, what else the search finds it by: "books", "courses"; typed alone, the search lists under it the books or the courses it holds), `icon` (`book` or `course`), `audience`, `sections` read as Explore's own. Without the key the app has its own Books & courses; `[]` takes it away |
 
 docs/explore/core.md ("Themed rows from the server", "Size and style",
 "Special themes") has the fields and a worked example of each. Builds before
@@ -1454,6 +1456,19 @@ The cards are in English only, so for a reader of another language these are
 what makes a search in their own words find anything: a word that finds
 nothing is one to add here. Under the paths' answers the search lists the
 cards that hold the word, then the ones those paths are made of.
+
+`small` is what the search passes over, by language: what people wrap a thing
+in when they ask for help with it.
+
+```json
+{"small": {"en": ["better", "learn", "stop"], "it": ["meglio", "imparare", "più"]}}
+```
+
+"How to sleep better" is about sleep; "learn", typed alone, is looked for like
+any other word, and so is a phrase of `find` made of small words only
+("imparare in fretta"). Where a script sets no space between the words, they
+are taken out of what was typed (睡眠を改善する方法 is about 睡眠). A search that
+answers beside the point because of a word of no weight is one to add here.
 
 ## What founders read (`remote/people.json`)
 

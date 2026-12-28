@@ -264,7 +264,8 @@ Future<void> _ask(
   );
 }
 
-/// A row of short bars, one a step, the ones behind the reader full.
+/// A row of short bars, one a step, the ones behind the reader full; one only
+/// just begun has a whole dot at its start, and no splinter of colour.
 class PathBars extends StatelessWidget {
   const PathBars({
     super.key,
@@ -283,6 +284,10 @@ class PathBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BorderRadius round = BorderRadius.circular(height / 2);
+    Widget fill() => Container(
+      height: height,
+      decoration: BoxDecoration(color: colour, borderRadius: round),
+    );
     return ExcludeSemantics(
       child: Row(
         children: [
@@ -293,19 +298,18 @@ class PathBars extends StatelessWidget {
                 borderRadius: round,
                 child: ColoredBox(
                   color: track,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    widthFactor: 1,
-                    child: FractionallySizedBox(
-                      widthFactor: share.clamp(0, 1).toDouble(),
-                      child: Container(
-                        height: height,
-                        decoration: BoxDecoration(
-                          color: colour,
-                          borderRadius: round,
+                  child: Stack(
+                    children: [
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        widthFactor: 1,
+                        child: FractionallySizedBox(
+                          widthFactor: share.clamp(0, 1).toDouble(),
+                          child: fill(),
                         ),
                       ),
-                    ),
+                      if (share > 0) SizedBox(width: height, child: fill()),
+                    ],
                   ),
                 ),
               ),

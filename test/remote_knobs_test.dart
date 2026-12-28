@@ -79,7 +79,8 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart'
     show kPathFreeCards;
 import 'package:astuto/paths/path_view.dart' show kPathTitleSize;
-import 'package:astuto/paths/path_search.dart' show kSearchPaths;
+import 'package:astuto/paths/path_search.dart'
+    show kSearchBooks, kSearchHeld, kSearchPaths;
 import 'package:astuto/paths/paths.dart'
     show kPathCardSeconds, kPathFreeSteps, kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
@@ -149,6 +150,8 @@ final List<Object> _declared = [
   kPathFreeCards,
   kPathQuestions,
   kSearchPaths,
+  kSearchBooks,
+  kSearchHeld,
   kPathCardSeconds,
   kPathTitleSize,
   SkillScreen.kAtPath,

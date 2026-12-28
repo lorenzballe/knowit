@@ -7,6 +7,7 @@
 library;
 
 import 'package:astuto/courses/course_progress.dart';
+import 'package:astuto/courses/courses.dart';
 import 'package:astuto/data/genre_names.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/data/topics.dart';
@@ -39,20 +40,23 @@ Future<void> _settle(WidgetTester tester, [int times = 10]) async {
   }
 }
 
-/// The build's own document, with [find] for the words people type.
-void _adoptFinders(Map<String, Object?> find) => Remote.adopt(
-  RemoteConfig(
-    hash: 'words-${find.hashCode}',
-    schema: kRemoteSchema,
-    parts: {
-      ...Remote.embedded.parts,
-      'paths': {
-        ...Remote.embedded.parts['paths']! as Map<String, Object?>,
-        'find': find,
-      },
-    },
-  ),
-);
+/// The build's own document, with [find] for the words people type and
+/// [small] for those a search passes over.
+void _adoptFinders(Map<String, Object?> find, {Map<String, Object?>? small}) =>
+    Remote.adopt(
+      RemoteConfig(
+        hash: 'words-${find.hashCode}',
+        schema: kRemoteSchema,
+        parts: {
+          ...Remote.embedded.parts,
+          'paths': {
+            ...Remote.embedded.parts['paths']! as Map<String, Object?>,
+            'find': find,
+            'small': ?small,
+          },
+        },
+      ),
+    );
 
 /// Explore, its search open, with [asked] typed in it.
 Future<void> _search(
@@ -256,6 +260,124 @@ void main() {
       expect(ids('zorbing quuxing'), ['space', 'skill.money']);
       expect(ids('how to get better at zorbing'), ['space']);
       expect(ids('zorbing blorp'), ['space']);
+    });
+
+    test('the small words of the document are passed over, in the reader\'s '
+        'language and in English; alone, they are looked for', () async {
+      final AppState app = await readyApp();
+      _adoptFinders(
+        {
+          'space': {
+            'en': ['zorbing'],
+          },
+          'skill.money': {
+            'en': ['gleeb'],
+            'it': ['frulla in fretta'],
+          },
+          'skill.talk': {
+            'en': ['quax'],
+            'it': ['spiff'],
+          },
+        },
+        small: {
+          'en': ['gleeb'],
+          'it': ['frulla', 'fretta', 'spiff'],
+        },
+      );
+      List<String> ids(String asked, [String language = 'en']) => [
+        for (final PathFound f in pathsFound(asked, app, _in(language))) f.id,
+      ];
+      expect(ids('gleeb zorbing'), ['space']);
+      expect(ids('gleeb'), ['skill.money']);
+      expect(ids('spiff zorbing', 'it'), ['space']);
+      expect(ids('gleeb zorbing', 'it'), ['space']);
+      // Small words are all there is: the phrase they make, with one more in
+      // it, and not what each of them finds.
+      expect(ids('frulla spiff in fretta', 'it'), ['skill.money']);
+    });
+
+    test('the closest and no more: what only begins as a word typed whole does '
+        'is no answer to it, nor what has six letters of it', () async {
+      final AppState app = await readyApp();
+      _adoptFinders({
+        'space': {
+          'en': ['zorb'],
+          'de': ['quuxxabcdefgh'],
+        },
+        'skill.money': {
+          'en': ['zorbiton'],
+          'de': ['quuxxa'],
+        },
+      });
+      List<String> ids(String asked, [String language = 'en']) => [
+        for (final PathFound f in pathsFound(asked, app, _in(language))) f.id,
+      ];
+      expect(ids('zorb'), ['space']);
+      expect(ids('zorbi'), ['skill.money'], reason: 'as it is being typed');
+      expect(ids('quuxxabcdefghi', 'de'), ['space']);
+    });
+
+    test('where no space stands between the words: what was typed holds the '
+        'name, or is cut at the small words; one character is a word of its '
+        'own', () async {
+      final AppState app = await readyApp();
+      _adoptFinders(
+        {
+          'space': {
+            'en': ['zorbing'],
+            'ja': ['飛行船'],
+            'ko': ['비행선'],
+          },
+          'skill.money': {
+            'en': ['quuxing'],
+            'ja': ['風車の旅'],
+            'zh': ['风车'],
+          },
+          'skill.talk': {
+            'en': ['gleeb'],
+            'ja': ['凧あげ'],
+          },
+        },
+        small: {
+          'en': ['better'],
+          'ja': ['を', 'の', '作る', '方法'],
+          'ko': ['만들기'],
+          'zh': ['如何', '的'],
+        },
+      );
+      List<String> ids(String asked, String language) => [
+        for (final PathFound f in pathsFound(asked, app, _in(language))) f.id,
+      ];
+      expect(ids('飛行船を作る方法', 'ja'), ['space']);
+      expect(ids('飛行船操縦', 'ja'), ['space']);
+      expect(ids('風車を作る方法', 'ja'), ['skill.money']);
+      expect(ids('凧', 'ja'), isEmpty);
+      expect(ids('如何作风车', 'zh'), ['skill.money']);
+      expect(ids('비행선만들기', 'ko'), ['space']);
+    });
+
+    test('every course is on a subject\'s path, each once', () {
+      expect(
+        coursesFound().map((f) => (f.step! as LessonsStep).course.id).toSet(),
+        kCourses.map((c) => c.id).toSet(),
+      );
+      expect(coursesFound(), hasLength(kCourses.length));
+    });
+
+    test('a page of Explore is asked for by its name and by its words', () {
+      final AppLocalizations it = _in('it');
+      const List<String> names = ['Libri e corsi', 'Books & courses', 'libri'];
+      expect(asksFor('libri', names, it, itself: true), isTrue);
+      expect(asksFor('Books & courses', names, it, itself: true), isTrue);
+      expect(asksFor('libri di storia', names, it), isTrue);
+      expect(asksFor('libri di storia', names, it, itself: true), isFalse);
+      expect(asksFor('course', names, it), isTrue, reason: 'in any form');
+      expect(asksFor('libro', names, it, itself: true), isTrue);
+      expect(asksFor('corso', names, it), isTrue);
+      expect(asksFor('corsa', names, it), isFalse, reason: 'another word');
+      for (final String no in const ['storia', 'e', '', 'librarsi']) {
+        expect(asksFor(no, names, it), isFalse, reason: no);
+      }
     });
 
     test('every word the document says to find leads somewhere, in every '

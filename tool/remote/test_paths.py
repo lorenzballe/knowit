@@ -69,6 +69,14 @@ class PathsTest(unittest.TestCase):
         self.assertIn("1 to 20 words", find("economics", {"en": []}))
         self.assertIn("a word twice", find("economics", {"en": ["money", "Money"]}))
 
+    def test_the_words_a_search_passes_over(self):
+        def small(by):
+            return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "small": by}))
+        self.assertEqual(small({"en": ["better", "learn"], "it": ["meglio"]}), "")
+        self.assertIn("English among them", small({"it": ["meglio"]}))
+        self.assertIn("more than a word", small({"en": ["get better"]}))
+        self.assertIn("1 to 120 words", small({"en": []}))
+
 
 if __name__ == "__main__":
     unittest.main()

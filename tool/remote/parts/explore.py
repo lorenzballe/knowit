@@ -477,7 +477,7 @@ def check_replaced(by, where: str) -> list[str]:
     ]
 
 
-PAGE_KEYS = {"id", "title", "icon", "audience", "sections"}
+PAGE_KEYS = {"id", "title", "icon", "audience", "sections", "find"}
 PAGE_ICONS = {"book", "course"}
 
 
@@ -509,6 +509,10 @@ def check_pages(pages, page_ids: set[str]) -> list[str]:
             problems.append(f"{where}: needs a `title`, what its chip says")
         problems += check_words(page.get("title"), where, "title")
         problems += check_audience(page.get("audience"), where)
+        if "find" in page:
+            from parts import kit  # which reads parts.app, which reads this
+
+            problems += kit.lookups(page["find"], f"{where}: `find`")
         if page.get("icon") not in PAGE_ICONS:
             problems.append(f"{where}: `icon` is one of {', '.join(sorted(PAGE_ICONS))}")
         own = page.get("sections")

@@ -116,9 +116,7 @@ class ExploreSection {
   /// name only reads nothing there, and keeps the section.
   String? replacedBy({required bool subjectPage}) {
     final Object? raw = json['replacedBy'];
-    final Object? by = raw is Map
-        ? raw[subjectPage ? 'subject' : 'all']
-        : raw;
+    final Object? by = raw is Map ? raw[subjectPage ? 'subject' : 'all'] : raw;
     return by is String && by.isNotEmpty ? by : null;
   }
 
@@ -157,6 +155,19 @@ class ExplorePage {
   /// What its chip says, in [language], when the document gives it.
   String? title(String language) =>
       ExploreSection(id: id, block: 'page', json: json).title(language);
+
+  /// The line it opens with, in [language]: what its first section says.
+  String? line(String language) => sections.firstOrNull?.text('line', language);
+
+  /// What a search finds it by besides its [title], in [language] and in
+  /// English (`find`, by language).
+  List<String> find(String language) => switch (json['find']) {
+    final Map<Object?, Object?> by => [
+      for (final String l in {language, 'en'})
+        if (by[l] case final List<Object?> words) ...words.whereType<String>(),
+    ],
+    _ => const [],
+  };
 
   /// The mark on its chip, by name.
   String? get icon {

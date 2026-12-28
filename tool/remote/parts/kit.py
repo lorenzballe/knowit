@@ -168,5 +168,23 @@ def layouts(doc, part: str, check_layout) -> list[str]:
     return problems
 
 
+def lookups(by, where: str, most: int = 20) -> list[str]:
+    """Words a search finds something by: lists of them by language, English
+    among them, as every reader is answered by the English ones too."""
+    if not isinstance(by, dict) or "en" not in by:
+        return [f"{where}: is lists of words by language, English among them"]
+    out = []
+    for lang, said in by.items():
+        here = f"{where}.{lang}"
+        if lang not in LANGUAGES:
+            out.append(f"{here}: is not one of the app's languages ({listed(LANGUAGES)})")
+        if not isinstance(said, list) or not 1 <= len(said) <= most \
+                or not all(isinstance(w, str) and 1 <= len(w.strip()) <= 40 for w in said):
+            out.append(f"{here}: is a list of 1 to {most} words, of 40 letters at the most")
+        elif len({w.strip().lower() for w in said}) != len(said):
+            out.append(f"{here}: has a word twice")
+    return out
+
+
 def at(where: str, key: str) -> str:
     return f"{where}.{key}" if where else key

@@ -176,6 +176,11 @@ class PagesTest(unittest.TestCase):
         del bare["title"]
         self.assertTrue(one(self.said(bare), "needs a `title`"))
 
+    def test_the_words_a_search_finds_a_page_by(self):
+        self.assertEqual(self.said(self.page(find={"en": ["books"], "it": ["libri"]})), [])
+        self.assertTrue(one(self.said(self.page(find=["books"])), "English among them"))
+        self.assertTrue(one(self.said(self.page(find={"en": []})), "1 to 20 words"))
+
     def test_a_pages_sections_are_read_as_explores_own(self):
         got = self.said(self.page(sections=[{"id": "a", "block": "no-such-block"}]))
         self.assertTrue(one(got, "page 'learn'"), got)
