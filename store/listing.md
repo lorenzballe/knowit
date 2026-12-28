@@ -57,7 +57,7 @@ A habit that stays small
 Five cards and you are done for the day. One notification a day, with a question from your cards; a streak with freezes for the day you forget; and widgets for your home screen.
 
 Free, with no ads
-Every morning you get five cards: two chosen for you and three at random from your subjects. Explore, your score, your level and how well you know yourself are free too. There are no ads.
+Every morning you get five cards: two chosen for you and three at random from your subjects. Also free: 20 more cards a day in Explore, your score, your level and how well you know yourself. There are no ads.
 
 Astute+
 All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note on you every week; an assistant that explains any card, then tests you on it; every path, every course and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel at least 24 hours before they end and you pay nothing.
@@ -114,7 +114,7 @@ Un'abitudine che resta piccola
 Cinque carte e per oggi hai finito. Una notifica al giorno, con una domanda dalle tue carte; una serie di giorni con i jolly per il giorno in cui te ne dimentichi; e i widget per la schermata Home.
 
 Gratis, senza pubblicità
-Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Esplora, il punteggio, il livello e quanto ti conosci sono gratis anche loro. Non c'è pubblicità.
+Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Gratis anche altre 20 carte al giorno in Esplora, il punteggio, il livello e quanto ti conosci. Non c'è pubblicità.
 
 Astute+
 Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota su di te ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni percorso, ogni corso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici almeno 24 ore prima che finiscano, non paghi nulla.
@@ -171,7 +171,7 @@ Eine Gewohnheit, die klein bleibt
 Fünf Karten, und du bist für heute fertig. Eine Benachrichtigung am Tag, mit einer Frage aus deinen Karten; eine Serie mit Jokern für den Tag, an dem du es vergisst; und Widgets für deinen Startbildschirm.
 
 Kostenlos, ohne Werbung
-Jeden Morgen bekommst du fünf Karten: zwei für dich ausgewählt und drei zufällig aus deinen Fächern. Entdecken, deine Punktzahl, dein Level und wie gut du dich selbst kennst sind ebenfalls kostenlos. Es gibt keine Werbung.
+Jeden Morgen bekommst du fünf Karten: zwei für dich ausgewählt und drei zufällig aus deinen Fächern. Ebenfalls kostenlos: 20 weitere Karten am Tag in Entdecken, deine Punktzahl, dein Level und wie gut du dich selbst kennst. Es gibt keine Werbung.
 
 Astute+
 Alle fünf Karten jeden Tag für dich ausgewählt, auf deinem Niveau, und die, die du verfehlst, kommen wieder, bis sie sitzen. Deine Reise, Woche für Woche; jede Woche eine Notiz zu dir; ein Assistent, der dir jede Karte erklärt und dich dann prüft; jeder Weg, jeder Kurs und jedes Buch ganz; jeder Tag, den du gelesen hast. Das Jahresabo beginnt mit 14 Tagen gratis: Kündigst du mindestens 24 Stunden vor deren Ende, zahlst du nichts.
@@ -228,7 +228,7 @@ Un hábito que sigue siendo pequeño
 Cinco cartas y has terminado por hoy. Una notificación al día, con una pregunta de tus cartas; una racha con comodines para el día que se te olvida; y widgets para tu pantalla de inicio.
 
 Gratis, sin anuncios
-Cada mañana tienes cinco cartas: dos elegidas para ti y tres al azar de tus temas. Explorar, tu puntuación, tu nivel y lo bien que te conoces también son gratis. No hay anuncios.
+Cada mañana tienes cinco cartas: dos elegidas para ti y tres al azar de tus temas. También gratis: otras 20 cartas al día en Explorar, tu puntuación, tu nivel y lo bien que te conoces. No hay anuncios.
 
 Astute+
 Las cinco cartas elegidas para ti cada día, a tu nivel, y las que fallas vuelven hasta que se quedan. Tu viaje, semana a semana; una nota sobre ti cada semana; un asistente que te explica cualquier carta y luego te pone a prueba; cada camino, cada curso y cada libro completos; todos los días que has leído. El plan anual empieza con 14 días gratis: si cancelas al menos 24 horas antes de que acaben, no pagas nada.
@@ -285,7 +285,7 @@ Une habitude qui reste petite
 Cinq cartes et c'est fini pour aujourd'hui. Une notification par jour, avec une question tirée de tes cartes ; une série avec des jokers pour le jour où tu oublies ; et des widgets pour ton écran d'accueil.
 
 Gratuit, sans pub
-Chaque matin tu as cinq cartes : deux choisies pour toi et trois au hasard parmi tes sujets. Explorer, ton score, ton niveau et à quel point tu te connais sont gratuits aussi. Il n'y a pas de publicité.
+Chaque matin tu as cinq cartes : deux choisies pour toi et trois au hasard parmi tes sujets. Gratuits aussi : 20 cartes de plus par jour dans Explorer, ton score, ton niveau et à quel point tu te connais. Il n'y a pas de publicité.
 
 Astute+
 Les cinq cartes choisies pour toi chaque jour, à ton niveau, et celles que tu rates reviennent jusqu'à ce qu'elles restent. Ton voyage, semaine après semaine ; une note sur toi chaque semaine ; un assistant qui t'explique n'importe quelle carte, puis te met à l'épreuve ; chaque chemin, chaque cours et chaque livre en entier ; tous les jours que tu as lus. L'abonnement annuel commence par 14 jours gratuits : si tu annules au moins 24 heures avant la fin, tu ne paies rien.
@@ -342,7 +342,7 @@ Um hábito que se mantém pequeno
 Cinco cartas e acabaste por hoje. Uma notificação por dia, com uma pergunta das tuas cartas; uma sequência com proteções para o dia em que te esqueces; e widgets para o teu ecrã principal.
 
 Grátis, sem anúncios
-Todas as manhãs tens cinco cartas: duas escolhidas para ti e três ao acaso dos teus temas. Explorar, a tua pontuação, o teu nível e quão bem te conheces também são grátis. Não há anúncios.
+Todas as manhãs tens cinco cartas: duas escolhidas para ti e três ao acaso dos teus temas. Também grátis: mais 20 cartas por dia em Explorar, a tua pontuação, o teu nível e quão bem te conheces. Não há anúncios.
 
 Astute+
 Todas as cinco cartas escolhidas para ti todos os dias, ao teu nível, e as que falhas voltam até ficarem. A tua viagem, semana a semana; uma nota sobre ti todas as semanas; um assistente que te explica qualquer carta e depois te põe à prova; cada caminho, cada curso e cada livro inteiros; todos os dias que leste. O plano anual começa com 14 dias grátis: se cancelares pelo menos 24 horas antes de acabarem, não pagas nada.

@@ -150,25 +150,26 @@ final DateTime _now = DateTime.now();
 String _back(int days) =>
     dateKey(DateTime(_now.year, _now.month, _now.day - days));
 
-/// The first card anyone sees in the store: a globe to tap, for the spot in
-/// the ocean farthest from any land.
-const String _first = 'space-point-nemo';
+/// The first card anyone sees in the store: all the farmland on Earth, to
+/// cut where the share that feeds animals ends.
+const String _first = 'food-cut-the-farmland';
 
-/// A drawn card played through: an MRI's field counted in Earths, ten more
-/// at every tap, to a hundred thousand.
-const String _played = 'medicine-mri-field-strength';
+/// A drawn card played through: Holbein's two ambassadors turned until the
+/// smear at their feet is a skull.
+const String _played = 'art-turn-the-ambassadors';
 
-/// A card in words, answered at 80% and turned over: what a 30% chance of
-/// rain is a chance of.
-const String _words = 'nature-forecasting-3';
+/// A card in words, answered at 80% and turned over: the planet closest to
+/// Earth, averaged over time.
+const String _words = 'space-distances-2';
 
-/// A morning's five, each of another subject.
+/// A morning's five, each of another subject, all of them cards the owner
+/// kept (docs/cards/scelte-owner.json).
 const List<String> _five = [
   _first,
   _words,
-  'food-estimated-weight-mark',
+  'psychology-midas-touch',
   'maths-stack-the-books',
-  'history-weighing-the-air',
+  'history-caesar-cipher-wheel',
 ];
 
 /// The drawn cards shown played through: their page's end, as its picture.

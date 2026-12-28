@@ -82,7 +82,7 @@ A habit that stays small
 Five cards and you are done for the day. One notification a day, with a question from your cards; a streak with freezes for the day you forget; and widgets for your home screen.
 
 Free, with no ads
-Every morning you get five cards: two chosen for you and three at random from your subjects. Explore, your score, your level and how well you know yourself are free too. There are no ads.
+Every morning you get five cards: two chosen for you and three at random from your subjects. Also free: 20 more cards a day in Explore, your score, your level and how well you know yourself. There are no ads.
 
 Astute+
 All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note on you every week; an assistant that explains any card, then tests you on it; every path, every course and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel at least 24 hours before they end and you pay nothing.
@@ -133,7 +133,7 @@ Un'abitudine che resta piccola
 Cinque carte e per oggi hai finito. Una notifica al giorno, con una domanda dalle tue carte; una serie di giorni con i jolly per il giorno in cui te ne dimentichi; e i widget per la schermata Home.
 
 Gratis, senza pubblicità
-Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Esplora, il punteggio, il livello e quanto ti conosci sono gratis anche loro. Non c'è pubblicità.
+Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Gratis anche altre 20 carte al giorno in Esplora, il punteggio, il livello e quanto ti conosci. Non c'è pubblicità.
 
 Astute+
 Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota su di te ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni percorso, ogni corso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici almeno 24 ore prima che finiscano, non paghi nulla.

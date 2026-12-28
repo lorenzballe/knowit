@@ -138,6 +138,7 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
         "minutes": minutes,
         "languages": len(list((root / "lib/l10n").glob("app_*.arb"))),
         "path_cards": const("lib/explore/blocks/core/paths_block.dart", "kPathLength"),
+        "explore_cards": free_in_explore(root),
         "lessons": lessons(root),
         "sure": (min(levels), max(levels)),
         "score": per_day * 100,
@@ -146,6 +147,14 @@ def app_facts(root: Path = ROOT) -> dict[str, object]:
         "card_languages": languages,
         "flags": {**live_flags(root), **live_shelves(root)},
     }
+
+
+def free_in_explore(root: Path = ROOT) -> int:
+    """How many cards a day Explore gives without Astute+, where that is set
+    live: remote/app.json, or the app's own number where that says nothing."""
+    declared = json.loads((root / "tool/remote/parts/app_knobs.json").read_text(encoding="utf-8"))["tunables"]
+    live = json.loads((root / "remote/app.json").read_text(encoding="utf-8")).get("tunables") or {}
+    return int(live.get("explore.freeCards", declared["explore.freeCards"]["default"]))
 
 
 def lessons(root: Path = ROOT) -> int:
@@ -195,6 +204,7 @@ CLAIMS = {
         (r"\b(\w+) cards and you are done\b", "per_day"),
         (r"\b(\w+) cards:", "per_day"),
         (r"\ball (\w+) cards\b", "per_day"),
+        (r"\b(\w+) more cards a day in Explore\b", "explore_cards"),
         (r"\b(\w+) chosen for you\b", "own_free"),
         (r"\b(\w+) at random\b", "at_random"),
         (r"\b(\w+) days free\b", "trial_days"),
@@ -211,7 +221,8 @@ CLAIMS = {
     "it": [
         (r"\b(\w+) materie\b", "subjects"),
         (r"\bmaterie che scegli(?: tu)?, tra (\w+)\b", "subjects"),
-        (r"\b(\w+) carte (?:al giorno|ogni mattina|ogni giorno)\b", "per_day"),
+        (r"(?<!altre )\b(\w+) carte (?:al giorno|ogni mattina|ogni giorno)\b", "per_day"),
+        (r"\baltre (\w+) carte al giorno in Esplora\b", "explore_cards"),
         (r"\b(?:ti dà|hai) (\w+) carte\b", "per_day"),
         (r"\b(\w+) carte e per oggi\b", "per_day"),
         (r"\bogni giorno: (\w+) carte\b", "per_day"),
@@ -236,7 +247,7 @@ FLOORS = {
 }
 SURE = {"en": r"\bfrom (\d+)% to (\d+)%", "it": r"\bdal (\d+)% al (\d+)%"}
 # What each Google Play description has to say.
-REQUIRED = ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours", "minutes")
+REQUIRED = ("subjects", "per_day", "own_free", "at_random", "explore_cards", "trial_days", "cancel_hours", "minutes")
 IN_ENGLISH = {"en": r"\bcards are in English\b", "it": r"\bcarte[^.]{0,20}\bsono in inglese\b",
               "de": r"\bKarten sind[^.]{0,20}\bauf Englisch\b", "es": r"\bcartas[^.]{0,20}\bestán en inglés\b",
               "fr": r"\bcartes sont en anglais\b", "pt": r"\bcartas[^.]{0,20}\bestão em inglês\b"}
@@ -360,8 +371,8 @@ def others(all_fields: dict[str, dict[str, str]], facts: dict[str, object]) -> l
     cards' English."""
     found = []
     lo, hi = facts["sure"]
-    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "trial_days", "cancel_hours",
-                                  "minutes", "languages", "path_cards", "score")}
+    allowed = {facts[k] for k in ("subjects", "per_day", "own_free", "at_random", "explore_cards", "trial_days",
+                                  "cancel_hours", "minutes", "languages", "path_cards", "score")}
     allowed |= {facts["languages"] - 1, *range(lo, hi + 1, 10)}
     for lang, got in all_fields.items():
         if lang in CLAIMS:
