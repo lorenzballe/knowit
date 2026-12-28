@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Style: the crowd that does the maths. One thousand people on a plain, backlit; every tap is a year, and half of them fall.
+     1,000 / 32 = 31.25 expected five-year streaks from luck alone (Taleb, Fooled by Randomness, 2001). -->
+<title>The crowd</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><script src="kit/vendor/gsap.min.js"></script>
+<style>
+#plain{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:pointer}
+.in{pointer-events:none}.in .foot,.in .keep,.in button{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.35cqh,18px);position:relative}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 2.1cqh);font:900 max(6.1cqh,31px)/1 var(--display);letter-spacing:-.03em;margin:0;opacity:0}
+.tapme{position:absolute;left:28px;bottom:26px;font:800 max(2.35cqh,14px)/1 var(--body);background:#fff;color:#10100c;border:0;border-radius:99px;padding:0 max(5cqw,18px);height:44px;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:9px}
+.tapme:active{transform:scale(.97)}
+.tapme i{display:flex;gap:4px}.tapme i b{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #10100c}.tapme i b.on{background:#10100c}
+.kit-app .card .keep{background:#FFF9C4}
+</style>
+<article class="card" id="card" data-topic="economics" data-kind="Crowd">
+  <canvas id="plain" aria-label="A thousand people standing on a plain, thinning out"></canvas>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">TAP A YEAR</span></div>
+    <h2 class="q" id="q">1,000 traders pick stocks by pure luck. Each year half of them beat the market. How many do it five years running?</h2>
+    <p id="head">31 perfect records.<br>No skill at all.</p>
+    <div class="stagebox"></div>
+    <button class="tapme" id="go"><span id="gol">A year goes by</span><i id="dots"><b></b><b></b><b></b><b></b><b></b></i></button>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Among enough players, luck alone produces stars with spotless records.</div>
+    <div class="foot gone" id="foot"><span class="src">Source · Taleb, Fooled by Randomness</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const INK = '#10100c', SUN = '#FFE600', PALE = '#FFF9C4', AMBER = '#F7B500', GROUND = '#FFDD00', N = 1000, SKY = new URLSearchParams(location.search).get('sky') || '', LEFT = [1000, 500, 250, 125, 63, 31];
+  const cv = Kit.$('plain'), $ = Kit.$; let x, W, H, year = 0, busy = false, people = [], st = {n: 1000, low: 0, up: 0};
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  // ---- one person, a unit tall, feet at 0,0: the City's own, in overcoats ----
+  // Every part is wound the same way, so parts that overlap stay one shape; the collar runs the other way, and opens.
+  const FLIP = new DOMMatrix([-1, 0, 0, 1, 0, 0]), join = (...ds) => { const p = new Path2D(); for (const d of ds) d[0] === '~' ? p.addPath(new Path2D(d.slice(1)), FLIP) : p.addPath(new Path2D(d)); return p; };
+  const hat = '~M-.118 -.925Q0 -.9 .118 -.925Q.122 -.905 .1 -.9Q0 -.88 -.1 -.9Q-.122 -.905 -.118 -.925ZM-.07 -.905C-.075 -.985 -.035 -1.005 0 -1.005S.075 -.985 .07 -.905Z';
+  const face = 'M-.06 -.9C-.064 -.83 -.032 -.795 0 -.795S.064 -.83 .06 -.9Z', bare = '~M0 -.965C.045 -.965 .066 -.93 .062 -.885C.058 -.83 .03 -.8 0 -.8S-.058 -.83 -.062 -.885C-.066 -.93 -.045 -.965 0 -.965Z', bob = '~M0 -.975C.06 -.975 .085 -.93 .083 -.87L.088 -.79Q.05 -.775 .036 -.79H-.036Q-.05 -.775 -.088 -.79L-.083 -.87C-.085 -.93 -.06 -.975 0 -.975Z';
+  const neck = '~M-.03 -.83H.03V-.77H-.03Z', collar = 'M-.026 -.772H.026L0 -.69Z', coat = 'M-.035 -.788C-.1 -.77 -.148 -.762 -.158 -.7L-.184 -.425Q-.182 -.395 -.156 -.392Q-.13 -.392 -.126 -.42L-.112 -.585L-.136 -.262Q0 -.245 .136 -.262L.112 -.585L.126 -.42Q.13 -.392 .156 -.392Q.182 -.395 .184 -.425L.158 -.7C.148 -.762 .1 -.77 .035 -.788Z';
+  const trench = 'M-.035 -.788C-.09 -.77 -.128 -.76 -.138 -.7L-.168 -.44Q-.166 -.41 -.142 -.41Q-.12 -.41 -.115 -.44L-.095 -.6L-.082 -.565L-.142 -.245Q0 -.225 .142 -.245L.082 -.565L.095 -.6L.115 -.44Q.12 -.41 .142 -.41Q.166 -.41 .168 -.44L.138 -.7C.128 -.76 .09 -.77 .035 -.788Z';
+  const legs = 'M-.098 -.28L-.09 -.03Q-.12 -.018 -.122 0H-.024L-.01 -.28ZM.01 -.28L.024 0H.122Q.12 -.018 .09 -.03L.098 -.28Z', slim = 'M-.082 -.27L-.066 -.03Q-.088 -.018 -.09 0H-.024L-.008 -.27ZM.008 -.27L.024 0H.09Q.088 -.018 .066 -.03L.082 -.27Z';
+  const bag = 'M.06 -.4V-.225H.275V-.4H.21Q.167 -.45 .125 -.4Z', stick = 'M.15 -.43L.192 0H.214L.18 -.43Z';
+  const KINDS = [join(hat, face, neck, coat, legs, collar), join(bob, neck, trench, slim, collar), join(hat, face, neck, coat, legs, bag, collar), join(bare, neck, coat, legs, collar), join(hat, face, neck, coat, legs, stick)];
+  const TINY = join('~M-.075 -.9a.075 .085 0 1 0 .15 0a.075 .085 0 1 0 -.15 0Z', '~M-.12 -.94H.12V-.905H-.12Z', '~M-.15 -.77H.15L.14 -.26H.09L.075 0H-.075L-.09 -.26H-.14Z');
+  // ---- where they stand: rows going back, the camera a little above their heads ----
+  let hor, cx, sunR, fl;
+  function lay() {
+    const f = Kit.fitCanvas(cv); x = f.x; W = f.W; H = f.H; cx = W / 2; hor = H * .475; sunR = Math.max(60, hor - (Kit.$('q').offsetTop + Kit.$('q').offsetHeight) - 14);
+    seed = 11; people = []; const rows = 34, z0 = 1, z1 = 11.5, deep = H - 78 - hor; let k = 0; fl = deep * z0;
+    // rows closer together as they go back, more people in each: a thousand in all
+    const w = []; let sum = 0; for (let r = 0; r < rows; r++) { const t = r / (rows - 1), z = 1 / ((1 / z0) + (1 / z1 - 1 / z0) * Math.pow(t, .72)); w.push(z); sum += z; }
+    let left = N; for (let r = 0; r < rows; r++) { const z = w[r], n = r === rows - 1 ? left : Math.round(N * z / sum); left -= n; for (let c = 0; c < n; c++) { const X = ((c + .5 + (r % 2 ? .25 : -.25)) / n - .5) * (1.16) + (rnd() - .5) * .55 / n, zz = z * (1 + (rnd() - .5) * .05); people.push({X, z: zz, k: Math.floor(rnd() * 100), s: .93 + rnd() * .14, d: rnd(), i: k++, on: 1}); } }
+    people.sort((a, b) => b.z - a.z);
+    for (const p of people) { p.y = hor + fl / p.z; p.x = cx + p.X * W * 1.02; p.h = fl / p.z * .27 * p.s * (1 + .2 * (p.z - 1) / 10); }
+    // who falls, and when: the thirty-one left are spread over the plain that stays in sight at the end
+    const ks = $('keep'), fs = $('foot'), go = $('go'), was = [ks, fs, go].map(e => e.className); ks.classList.remove('gone'); fs.classList.remove('gone'); go.classList.add('gone'); const floor = ks.offsetTop - 8; [ks, fs, go].forEach((e, i) => e.className = was[i]);
+    const seen = people.filter(p => p.y > hor + H * .03 && p.y < floor && p.x > 24 && p.x < W - 24), last = []; let tries = 0, gap = W * .13;
+    while (last.length < 31 && tries++ < 60000) { const p = seen[Math.floor(rnd() * seen.length)]; if (last.includes(p)) continue; const g = gap * (.35 + 1.1 * (p.y - hor) / (floor - hor)); if (last.every(q => Math.hypot(q.x - p.x, (q.y - p.y) * 2.1) > g)) last.push(p); if (tries % 700 === 0) gap *= .93; }
+    const rest = people.filter(p => !last.includes(p)); for (let i = rest.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    let a = 0; for (let y = 1; y <= 5; y++) { const n = LEFT[y - 1] - LEFT[y]; for (let i = 0; i < n; i++) rest[a++].out = y; } last.forEach(p => p.out = 9);
+    for (const p of people) p.on = p.out > year ? 1 : 0;
+  }
+  function person(p, L) {
+    const k = p.on; if (k <= .02) return; const h = p.h, y = p.y, dx = (p.x - cx) / (fl / p.z), len = h * L * k;
+    // the shadow, from the feet away from the sun
+    const ex = p.x + dx * len * 1.0, ey = y + len, w = h * .125, g = 1 + len / (fl / p.z) * .9; x.fillStyle = AMBER; x.beginPath(); x.moveTo(p.x - w, y); x.lineTo(p.x + w, y); x.lineTo(ex + w * g, ey); x.quadraticCurveTo(ex + dx * w, ey + w * 1.5 * g, ex - w * g, ey); x.fill();
+  }
+  function body(p) { const k = p.on; if (k <= .02) return; x.save(); x.translate(p.x, p.y); x.scale(p.h * (p.k & 1 ? 1 : -1), p.h * k); const f = p.h < 11 ? TINY : KINDS[p.k < 38 ? 0 : p.k < 62 ? 1 : p.k < 76 ? 2 : p.k < 86 ? 4 : 3]; x.lineJoin = 'round'; x.lineWidth = Math.min(1.5, .35 + p.h * .03) * 2 / p.h; x.strokeStyle = GROUND; x.stroke(f); x.fill(f); x.restore(); }
+  function draw() {
+    x.clearRect(0, 0, W, H); const L = 1.1 + st.low * 1.5;
+    // the low sun, and the number standing on the horizon
+    if (SKY) { x.fillStyle = SKY; x.fillRect(0, 0, W, hor); } x.fillStyle = SKY ? SUN : PALE; x.beginPath(); x.arc(cx, hor + sunR * st.low * .34, sunR, 0, 7); x.fill();
+    const g = x.createLinearGradient(0, hor, 0, H); g.addColorStop(0, '#FFD400'); g.addColorStop(.5, SUN); x.fillStyle = g; x.fillRect(0, hor, W, H - hor);
+    for (const p of people) person(p, L);
+    x.fillStyle = INK; const t = st.n >= 999.5 ? '1,000' : String(Math.round(st.n)); let fs = H * .205; x.font = `900 ${fs}px Fraunces`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const wide = x.measureText('1,000').width; if (wide > W * .8) { fs *= W * .8 / wide; x.font = `900 ${fs}px Fraunces`; }
+    x.save(); x.beginPath(); x.rect(0, 0, W, hor + 1); x.clip(); x.fillText(t, cx, hor + fs * .012); x.restore();
+    x.fillStyle = INK; for (const p of people) body(p);
+  }
+  const still = () => Kit.calm || typeof gsap === 'undefined';
+  function step() {
+    if (busy || year >= 5) return; year++; Kit.haptic('light'); [...$('dots').children].forEach((b, i) => b.classList.toggle('on', i < year)); const out = people.filter(p => p.out === year), to = LEFT[year];
+    if (still()) { out.forEach(p => p.on = 0); st.n = to; st.low = year / 5; draw(); if (year === 5) end(); return; }
+    busy = true; const T = gsap.timeline({onUpdate: draw, onComplete: () => { busy = false; if (year === 5) end(); }});
+    T.to(st, {low: year / 5, duration: 1.1, ease: 'power2.inOut'}, 0).to(st, {n: to, duration: .95, ease: 'power2.out'}, 0);
+    for (const p of out) T.to(p, {on: 0, duration: .34 + p.d * .1, ease: 'power2.in'}, .02 + Math.abs(p.X) * .5 + p.d * .22);
+  }
+  function end() {
+    Kit.answer({choice: '31', correct: null}); $('go').classList.add('gone'); $('tag').textContent = 'FIVE YEARS ON'; const show = ['keep', 'foot'].map($); show.forEach(e => e.classList.remove('gone'));
+    if (still()) { $('q').style.opacity = 0; $('head').style.opacity = 1; return; }
+    gsap.to('#q', {opacity: 0, duration: .25}); gsap.fromTo('#head', {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: .5, delay: .2, ease: 'power3.out'}); gsap.fromTo(show, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, delay: .45, stagger: .1, ease: 'power2.out'});
+  }
+  cv.addEventListener('click', step); $('go').addEventListener('click', step);
+  Kit.onShow.card = () => { lay(); draw(); };
+  Kit.play.card = async () => { for (let i = 0; i < 5; i++) { step(); await new Promise(r => setTimeout(r, Kit.calm ? 60 : 1500)); } };
+  window.tappe = [async () => { step(); return 1500; }, async () => { step(); await new Promise(r => setTimeout(r, 1500)); step(); return 1500; }, async () => { step(); await new Promise(r => setTimeout(r, 1500)); step(); return 2600; }];
+})();
+Kit.single();
+</script>
+</html>

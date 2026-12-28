@@ -109,12 +109,16 @@ Il voto dice una cosa sola: quanto la carta è **bella per il proprietario**. No
 modello a gusto suo: il 23 dicembre 2026 lo aveva fatto, e aveva ritirato quattro su dieci delle
 carte che il proprietario amava (lezione 9 di `ESEMPI.md`). Dal 28 dicembre:
 
-- `"pick": 2`: l'ha scelta il proprietario (il suo elenco, i suoi voti), o ha la mano di quelle
-  e lui l'ha vista. Chi inizia vede quasi solo queste nella prima settimana.
-- `"pick": 1`: stilizzata come quelle, a giudizio di chi la fa, oppure uno dei dieci formati che
-  il proprietario ama. Viene prima delle altre della sua materia.
-- senza `pick`: vera e corretta, ma non bella. Tutte le carte di solo testo stanno qui: escono
-  solo quando quelle belle della materia sono finite.
+- `"pick": 2`: una carta con il disegno che il proprietario ha tenuto quando le ha guardate tutte
+  (61, in `docs/cards/scelte-owner.json`), o che sceglierà dopo. Chi inizia vede quasi solo queste
+  nella prima settimana.
+- `"pick": 1`: una domanda senza disegno che ha tenuto (454; quelle con una frase ancora da
+  verificare aspettano senza voto). Viene prima delle altre della sua materia.
+- senza `pick`: vera e corretta, mai scelta. Tutte le carte di solo testo stanno qui: escono solo
+  quando quelle scelte della materia sono finite.
+
+Una carta nuova parte da uno stile che ha approvato (lezione 10 di `ESEMPI.md`) e riceve il voto solo
+dopo che l'ha vista lui.
 
 Le ritirate portano `"disabled": true`: nessun file cancellato, si torna indietro con una riga.
 Una carta scelta dal proprietario non si ritira mai per gusto: solo se quello che dice non è vero.

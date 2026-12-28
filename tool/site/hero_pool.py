@@ -49,7 +49,7 @@ IDS = [
     'cinema-film-preservation-2', 'cinema-reviews-3', 'cinema-editing-2', 'cinema-foley-7',
     'economics-averages-that-mislead-2', 'economics-charm-prices-5', 'economics-measuring-it-1', 'economics-printing-cash-3',
     'food-food-waste-1', 'food-meat-2', 'food-potatoes-5',
-    'history-straight-lines-8', 'history-bologna-1', 'history-roads-3', 'history-lost-countries-4', 'history-roads-1',
+    'history-straight-lines-8', 'history-british-7', 'history-roads-3', 'history-lost-countries-4', 'history-roads-1',
     'human_body-circulation-7', 'human_body-circulation-4', 'human_body-neurons-2',
     'language-dialects-4', 'language-how-they-form-5', 'language-gendered-nouns-3', 'language-language-change-3',
     'life-starting-again-3', 'life-mornings-2', 'life-practice-that-works-3',
@@ -87,7 +87,7 @@ def card(id_: str) -> dict:
     if len(found) != 1:
         raise SystemExit(f'{id_}: not in the bank')
     d = json.loads(found[0].read_text())
-    if d.get('kind') != 'pickOne' or d.get('mature') or d.get('disabled'):
+    if d.get('kind') != 'pickOne' or d.get('mature') or d.get('disabled') or d.get('place') or d.get('book'):
         raise SystemExit(f'{id_}: not a question the app deals')
     return d
 

@@ -14,11 +14,14 @@ import 'package:astuto/models/pill.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/unmask_chart.dart';
 
+import '../stories_back.dart';
 import 'core_harness.dart';
 
 void main() {
   setUpAll(loadFonts);
 
+  // The bank deals none since the owner's choice of 28 December 2026.
+  PillBank.adopt(bankWith('trick'));
   final List<Pill> charts = PillBank.cards.where(canUnmask).toList();
   TrickScene scene(Pill p) => p.scene as TrickScene;
 

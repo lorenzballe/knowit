@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Style: the real work, and one thing missing from it. Hokusai's own print (Metropolitan Museum of Art, public domain)
+     before its blue block; the finger is the printer's pad. Prussian blue: made in Berlin about 1706; cheap in Japan from
+     about 1829, supplied through Canton; the Fuji series advertised with it for New Year 1831 (H. D. Smith II, 2005). -->
+<title>The blue</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><script src="kit/vendor/gsap.min.js"></script>
+<style>
+#print{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none}
+.in{pointer-events:none}.in .foot,.in .keep{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.4cqh,18.5px);position:relative}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 1.7cqh);font:900 max(7.6cqh,37px)/.95 var(--display);letter-spacing:-.035em;margin:0;opacity:0}
+#sum{font:600 max(2.35cqh,14px)/1.36 var(--body);margin:0;text-wrap:pretty}
+.hint{position:absolute;left:28px;right:130px;bottom:30px;font:700 14px/1.3 var(--body);margin:0}
+.kit-app .card .keep{background:#fff;color:#6b0047}.kit-app .card .keep b{opacity:.75}
+</style>
+<article class="card" id="card" data-topic="art" data-kind="The real work">
+  <canvas id="print" data-drag aria-label="Hokusai's Great Wave, printed without its blue"></canvas>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">PRINT IT</span></div>
+    <h2 class="q" id="q">Hokusai’s Great Wave is the image of Japan. Where was its famous blue invented?</h2>
+    <p id="head">In Berlin,<br>about 1706.</p>
+    <div class="stagebox"></div>
+    <p class="hint" id="hint">Rub the paper to print the blue.</p>
+    <p id="sum" class="gone">Prussian blue became cheap in Japan only around 1829. The Wave came out about 1831.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>A style can begin with a drop in the price of one material.</div>
+    <div class="foot gone" id="foot"><span class="src">Source · Smith, Hokusai and His Age, 2005</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, cv = $('print'), IW = 1110, IH = 1169, A = new Image(), B = new Image(); let x, W, H, box, done = false, ready = 0, dirty = true;
+  const mk2 = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, MS = .5, mask = mk2(IW * MS, IH * MS), m = mask.getContext('2d'), blue = mk2(IW, IH), b = blue.getContext('2d'), all = mk2(IW, IH), a = all.getContext('2d');
+  // ---- where the blue goes, on a coarse grid, to know when enough of it is down ----
+  const GX = 22, GY = 23; let need = [], down = new Set();
+  function where() { const c = mk2(GX, GY), g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(A, 0, 0, GX, GY); const p = g.getImageData(0, 0, GX, GY).data; need = []; for (let i = 0; i < GX * GY; i++) if (p[i * 4 + 2] > p[i * 4] + 26) need.push(i); }
+  // ---- the printer's pad: round, and never quite even ----
+  const pad = mk2(120, 120); { const g = pad.getContext('2d'), r = g.createRadialGradient(60, 60, 14, 60, 60, 60); r.addColorStop(0, 'rgba(0,0,0,.62)'); r.addColorStop(.62, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 120, 120); g.globalCompositeOperation = 'destination-out'; g.lineWidth = 1.1; for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(0,0,0,${.16 + .1 * (i % 3)})`; g.beginPath(); g.arc(60, 60, 12 + i * 5.2, i * 1.3, i * 1.3 + 4.1); g.stroke(); } }
+  function stamp(ix, iy, r) { const s = r * 2 * MS; m.save(); m.translate(ix * MS, iy * MS); m.rotate((ix * 7 + iy * 3) % 6.28); m.drawImage(pad, -s / 2, -s / 2, s, s); m.restore(); const cx = ix / IW * GX, cy = iy / IH * GY, q = r * .72 / IW * GX; for (const i of need) if (Math.hypot(i % GX + .5 - cx, Math.floor(i / GX) + .5 - cy) < q) down.add(i); dirty = true; }
+  function rub(x0, y0, x1, y1, r) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(d / (r * .22))); for (let i = 1; i <= n; i++) stamp(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, r); }
+  function paint() {
+    if (dirty) { b.globalCompositeOperation = 'source-over'; b.clearRect(0, 0, IW, IH); b.drawImage(mask, 0, 0, IW, IH); b.globalCompositeOperation = 'source-in'; b.drawImage(A, 0, 0); a.drawImage(B, 0, 0); a.drawImage(blue, 0, 0); dirty = false; }
+    x.clearRect(0, 0, W, H); const v = view(); x.drawImage(all, v.sx, v.sy, v.sw, v.sh, box.l, box.t, box.w, box.h);
+  }
+  // the part of the sheet that fills the box: the claw, and Fuji under it
+  const view = () => { const k = box.w / box.h; let sw = IW, sh = IW / k; if (sh > IH) { sh = IH; sw = IH * k; } return {sw, sh, sx: (IW - sw) * .4, sy: (IH - sh) * .5}; };
+  const front = () => { const t = $('q').offsetTop + $('q').offsetHeight + 16; return {l: 0, t, w: W, h: H - 82 - t}; };
+  const back = () => { const t = $('head').offsetTop + $('head').offsetHeight + 16; return {l: 0, t, w: W, h: $('sum').offsetTop - 15 - t}; };
+  const at = e => { const r = cv.getBoundingClientRect(), v = view(); return [v.sx + (e.clientX - r.left - box.l) / box.w * v.sw, v.sy + (e.clientY - r.top - box.t) / box.h * v.sh]; };
+  let from = null, raf = 0; const ask = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); };
+  cv.addEventListener('pointerdown', e => { if (done || ready < 2) return; cv.setPointerCapture(e.pointerId); from = at(e); stamp(...from, 118); ask(); Kit.haptic('selection'); });
+  cv.addEventListener('pointermove', e => { if (!from || done) return; const p = at(e); rub(...from, ...p, 118); from = p; ask(); if (down.size > need.length * .5) end(p); });
+  const up = () => { from = null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  function end(p) {
+    if (done) return; done = true; Kit.haptic('success'); Kit.answer({choice: 'printed', correct: null}); $('tag').textContent = 'PRUSSIAN BLUE'; const [px, py] = p || [IW * .4, IH * .5];
+    $('hint').classList.add('gone'); const rows = ['sum', 'keep', 'foot'].map($); rows.forEach(e => e.classList.remove('gone')); const to = back(); $('q').style.opacity = 0;
+    if (Kit.calm || typeof gsap === 'undefined') { m.fillStyle = '#000'; m.fillRect(0, 0, mask.width, mask.height); dirty = true; box = to; $('head').style.opacity = 1; paint(); return; }
+    const o = {r: 60, ...box}; gsap.to(o, {r: 1500, duration: 1.15, ease: 'power2.in', onUpdate: () => { const g = m.createRadialGradient(px * MS, py * MS, o.r * MS * .72, px * MS, py * MS, o.r * MS); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); m.fillStyle = g; m.fillRect(0, 0, mask.width, mask.height); dirty = true; paint(); }});
+    gsap.to(o, {t: to.t, h: to.h, duration: .85, delay: .75, ease: 'power3.inOut', onUpdate: () => { box = {l: 0, t: o.t, w: W, h: o.h}; paint(); }});
+    gsap.fromTo('#head', {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .55, delay: 1.15, ease: 'power3.out'}); gsap.fromTo(rows, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, delay: 1.4, stagger: .1, ease: 'power2.out'});
+  }
+  // a first stroke is already down, so the sheet says what to do
+  function begin() { where(); for (const s of [[150, 330, 430, 235], [190, 420, 470, 330]]) rub(...s, 105); if (x) { dirty = true; paint(); } }
+  Kit.onShow.card = () => { const f = Kit.fitCanvas(cv); x = f.x; W = f.W; H = f.H; box = done ? back() : front(); if (ready === 2) paint(); };
+  Kit.play.card = async () => { for (let i = 0; i < 9; i++) { rub(120 + (i % 2) * 800, 300 + i * 90, 920 - (i % 2) * 800, 340 + i * 90, 118); paint(); await new Promise(r => setTimeout(r, 60)); } end([500, 700]); await new Promise(r => setTimeout(r, Kit.calm ? 200 : 2300)); };
+  window.tappe = [async () => { for (const s of [[230, 520, 520, 470], [120, 640, 480, 760], [420, 820, 1000, 1000]]) { rub(...s, 118); } paint(); return 300; }, async () => { end([500, 700]); return 2600; }];
+  for (const [i, u] of [[A, 'onda.webp'], [B, 'onda-senza.webp']]) { i.onload = () => { if (++ready === 2) begin(); }; i.src = u; }
+})();
+Kit.single();
+</script>
+</html>

@@ -1,17 +1,18 @@
-// The bank with its retired stories dealt again.
+// The bank with a retired format dealt again: the stories, the charts that
+// mislead.
 //
-// The owner threw out every true story written to be played on 28 December
-// 2026 (docs/cards/scelte-owner.json): the stories that are written later
-// take their place. The way a story is dealt, opened and played stays in
-// the app, and its tests stand on the stories that were, laid back into a
-// copy of the bank.
+// The owner threw out every true story written to be played, and every chart
+// that misleads, on 28 December 2026 (docs/cards/scelte-owner.json): the ones
+// that are made later take their place. The way each is dealt, opened and
+// played stays in the app, and its tests stand on the cards that were, laid
+// back into a copy of the bank.
 import 'dart:convert';
 
 import 'package:astuto/data/embedded_bank.dart';
 import 'package:astuto/data/pill_bank.dart';
 
 /// The bank the app ships, every retired card of [scene] dealt again.
-BankBundle _again(String scene) {
+BankBundle bankWith(String scene) {
   final Map<String, Object?> doc =
       jsonDecode(kEmbeddedBank) as Map<String, Object?>;
   return BankBundle.parse(
@@ -32,4 +33,4 @@ BankBundle _again(String scene) {
 }
 
 /// Parsed once for a test file: the bank is large.
-final BankBundle bankWithStories = _again('story');
+final BankBundle bankWithStories = bankWith('story');

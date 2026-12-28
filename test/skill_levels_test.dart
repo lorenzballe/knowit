@@ -39,7 +39,11 @@ void main() {
   });
 
   test("a skill's genres are genres the bank has, so none is misspelt", () {
-    final Set<String> genres = {for (final Pill p in bank) p.genre};
+    // The retired ones too: a genre whose cards the owner threw out waits for
+    // the ones that are made next.
+    final Set<String> genres = {
+      for (final Pill p in PillBank.current.cards) p.genre,
+    };
     for (final Skill s in Skill.values) {
       for (final String g in s.genres) {
         expect(genres, contains(g), reason: '${s.name}: $g');
@@ -49,7 +53,7 @@ void main() {
 
   test('a card is marked by the picked skill it trains most closely, of two '
       'as close the first; none when it trains none of them', () {
-    final Pill decision = bank.firstWhere(
+    final Pill decision = PillBank.current.cards.firstWhere(
       (p) => p.genre == 'history.decisions_that_changed_history',
     );
     // A genre of Better decisions, a subject of General knowledge.

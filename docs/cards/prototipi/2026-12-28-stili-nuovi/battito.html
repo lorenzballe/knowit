@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Style: op art. Two sets of rings, one for each string; where they fall out of step the white swells. The number of
+     swells between the middle and the rim is the gap between the strings, and it is what the ear hears, wahs a second.
+     Beat rate = the difference of the two frequencies (Rossing, Moore & Wheeler, The Science of Sound, 2002, ch. 8). -->
+<title>The wobble</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><script src="kit/vendor/gsap.min.js"></script>
+<style>
+#rings{position:absolute;inset:0;width:100%;height:100%}
+.in{pointer-events:none}.in .foot,.in .keep,.peg{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.4cqh,18.5px);position:relative}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 2.1cqh);font:900 max(6.4cqh,33px)/.98 var(--display);letter-spacing:-.03em;margin:0;opacity:0}
+#sum{font:600 max(2.35cqh,14px)/1.36 var(--body);margin:0;text-wrap:pretty}
+.peg{position:absolute;left:28px;right:28px;bottom:78px;height:52px;touch-action:none;cursor:grab}
+.rail{position:absolute;left:0;right:0;top:25px;height:2.5px;border-radius:2px;background:#fff}
+.stop{position:absolute;left:0;top:14px;width:2.5px;height:24px;background:#fff;border-radius:2px}
+.knob{position:absolute;top:0;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:#fff;color:#8a14c4;display:grid;place-items:center;font:900 17px/1 var(--display);letter-spacing:-.02em}
+.hint{position:absolute;left:28px;right:130px;bottom:30px;font:700 14px/1.3 var(--body);margin:0}
+.kit-app .card .keep{background:#fff;color:#4b0a6b}.kit-app .card .keep b{opacity:.75}
+</style>
+<article class="card" id="card" data-topic="music" data-kind="Op art">
+  <canvas id="rings" aria-label="Two sets of rings, swelling where they fall out of step"></canvas>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">TUNE IT</span></div>
+    <h2 class="q" id="q">Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?</h2>
+    <p id="head">The gap<br>between them.</p>
+    <div class="stagebox"></div>
+    <div class="peg" id="peg" data-drag><div class="rail"></div><div class="stop"></div><div class="knob" id="knob">223</div></div>
+    <p class="hint" id="hint">Slide until the wobble stops. Best&nbsp;with&nbsp;sound.</p>
+    <p id="sum" class="gone">223 against 220 swells 3 times a second. Players turn the peg until the wobble stops.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>To match two things closely, watch their mismatch, not either one.</div>
+    <div class="foot gone" id="foot"><span class="src">Source · Rossing et al., The Science of Sound, 2002</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, cv = $('rings'), LOW = 220, TOP = 224; INK = '#10100c'; let x, W, H, cx, cy, R, hz = 223, phase = 0, done = false, raf = 0, last = 0, held = 0, lay2 = 0;
+  // ---- the guitar, a hundred centimetres long in units of a millimetre; its sound hole is the middle of the rings ----
+  const HOLE = 690, FLIP = new DOMMatrix([-1, 0, 0, 1, 0, 0]);
+  const half = 'M0 1000C112 1000 194 956 194 866C194 774 122 756 122 706C122 664 143 652 143 606C143 540 84 512 27 508L22 176C30 168 40 150 38 128L34 20C32 4 18 8 0 6Z';
+  const guitar = new Path2D(half); guitar.addPath(new Path2D(half), FLIP); let G = {s: .33, a: .86};
+  const lay = () => { const f = Kit.fitCanvas(cv); x = f.x; W = f.W; H = f.H; R = W * .515; cx = W / 2 - 7; const top = $('q').offsetTop + $('q').offsetHeight + 7, bot = H - 78 - 58; cy = (top + bot) / 2; R = Math.max(R, (bot - top) / 2 + 6); if ((bot - top) / 2 < R) R = Math.max(W * .3, (bot - top) / 2); G.s = R / 152 * .315; place(); };
+  // ---- the two sets of rings: white where one of them is, and not the other ----
+  function rings(n, ph) { const p = new Path2D(), pitch = R / n; let a = []; for (let k = -1; k < n + 2; k++) { const r0 = (k + ph) * pitch, r1 = (k + ph + .5) * pitch; for (const r of [r0, r1]) a.push(Math.min(R, Math.max(0, r))); } for (const r of a) if (r > 0) { p.moveTo(cx + r, cy); p.arc(cx, cy, r, 0, 7); } return p; }
+  function draw() {
+    x.clearRect(0, 0, W, H); const n = 15, g = hz - LOW; x.fillStyle = '#fff';
+    x.globalCompositeOperation = 'source-over'; x.fill(rings(n, .25), 'evenodd');
+    x.globalCompositeOperation = 'xor'; x.fill(rings(n + g, 1 + (phase % 1)), 'evenodd'); x.globalCompositeOperation = 'source-over';
+    // the guitar over them, and the two strings still ringing
+    const S = '#C13AFF'; x.save(); x.translate(cx, cy); x.rotate(G.a); x.scale(G.s, G.s); x.translate(0, -HOLE); x.fillStyle = INK; x.fill(guitar);
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(0, HOLE, 56, 0, 7); x.fill(); x.fillStyle = INK; x.beginPath(); x.arc(0, HOLE, 47, 0, 7); x.fill();
+    x.fillStyle = S; for (let i = 0; i < 6; i++) { const y = 34 + (i >> 1) * 38, o = i % 2 ? 1 : -1; x.beginPath(); x.arc(o * 20, y, 6.5, 0, 7); x.fill(); x.fillStyle = INK; x.fillRect(o > 0 ? 36 : -58, y - 6, 22, 12); x.beginPath(); x.ellipse(o * 60, y, 11, 14, 0, 0, 7); x.fill(); x.fillStyle = S; }
+    x.fillStyle = '#fff'; x.fillRect(-24, 170, 48, 7); x.fillRect(-66, 842, 132, 22); x.fillStyle = S; for (let i = 1; i < 15; i++) { const y = 172 + 674 * (1 - Math.pow(2, -i / 12)); if (y < 560) x.fillRect(-23, y, 46, 3.4); }
+    const wob = held && !done ? Math.abs(Math.cos(Math.PI * phase)) : 0; x.strokeStyle = '#fff'; x.lineWidth = 6.5; for (const o of [-11, 11]) { x.beginPath(); x.moveTo(o, 172); x.quadraticCurveTo(o + (o > 0 ? 1 : -1) * wob * 22, 510, o, 846); x.stroke(); }
+    x.restore();
+  }
+  const place = () => { const w = $('peg').offsetWidth; $('knob').style.left = (26 + (w - 52) * (hz - LOW) / (TOP - LOW)) + 'px'; $('knob').textContent = Math.round(hz); };
+  function tick(t) { raf = requestAnimationFrame(tick); const dt = Math.min(.05, (t - (last || t)) / 1000); last = t; const g = hz - LOW; phase -= g * dt; if (g < .06 && held && !done) { lay2 += dt; if (lay2 > .55) end(); } else lay2 = 0; draw(); }
+  // ---- the sound: two plain strings, the second as many cycles above the first as the knob says ----
+  let ac, oa, ob, gain; function sound(on) {
+    try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.gain.value = 0; const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; gain.connect(lp); lp.connect(ac.destination); [oa, ob] = [LOW, hz].map(f => { const o = ac.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.connect(gain); o.start(); return o; }); } ac.resume(); gain.gain.cancelScheduledValues(ac.currentTime); gain.gain.setTargetAtTime(on ? .16 : 0, ac.currentTime, on ? .05 : .25); } catch (e) {} }
+  const peg = $('peg'); let from = null;
+  const set = v => { hz = Math.max(LOW, Math.min(TOP, v)); if (hz - LOW < .09) hz = LOW; if (ob) ob.frequency.setTargetAtTime(hz, ac.currentTime, .02); place(); };
+  peg.addEventListener('pointerdown', e => { if (done) return; peg.setPointerCapture(e.pointerId); const b = peg.getBoundingClientRect(), v = LOW + (e.clientX - b.left - 26) / (b.width - 52) * (TOP - LOW); if (Math.abs(v - hz) / (TOP - LOW) * (b.width - 52) > 36) set(v); from = [e.clientX, hz]; held = 1; sound(true); });
+  peg.addEventListener('pointermove', e => { if (!from || done) return; const was = Math.round(hz); set(from[1] + (e.clientX - from[0]) / (peg.offsetWidth - 52) * (TOP - LOW)); if (Math.round(hz) !== was) Kit.haptic('selection'); });
+  const up = () => { from = null; if (!done) sound(false); }; peg.addEventListener('pointerup', up); peg.addEventListener('pointercancel', up);
+  function end() {
+    if (done) return; done = true; set(LOW); Kit.haptic('success'); Kit.answer({choice: 'in tune', correct: null}); setTimeout(() => sound(false), 900);
+    ['peg', 'hint'].forEach(i => $(i).classList.add('gone')); $('tag').textContent = 'IN TUNE'; const rows = ['sum', 'keep', 'foot'].map($); rows.forEach(e => e.classList.remove('gone')); const top = $('head').offsetTop + $('head').offsetHeight + 14, bot = $('sum').offsetTop - 14;
+    const to = {cy: (top + bot) / 2, R: Math.min(W * .515, (bot - top) / 2 + 4)}; $('q').style.opacity = 0;
+    if (Kit.calm || typeof gsap === 'undefined') { cy = to.cy; R = to.R; G.s = R / 152 * .315; $('head').style.opacity = 1; draw(); return; }
+    const o = {cy, R}; gsap.to(o, {...to, duration: .8, ease: 'power3.inOut', onUpdate: () => { cy = o.cy; R = o.R; G.s = R / 152 * .315; }});
+    gsap.fromTo('#head', {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: .5, delay: .3}); gsap.fromTo(rows, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, delay: .55, stagger: .1, ease: 'power2.out'});
+  }
+  Kit.onShow.card = () => { if (!done) lay(); draw(); if (!raf && !Kit.calm) raf = requestAnimationFrame(tick); };
+  Kit.onHide.card = () => { cancelAnimationFrame(raf); raf = 0; sound(false); };
+  Kit.play.card = async () => { for (let i = 0; i <= 20; i++) { set(223 - 3 * i / 20); await new Promise(r => setTimeout(r, 40)); } held = 1; end(); await new Promise(r => setTimeout(r, 1500)); };
+  window.tappe = [() => { set(221.2); return 700; }, async () => { set(220); end(); return 1700; }];
+})();
+Kit.single();
+</script>
+</html>
