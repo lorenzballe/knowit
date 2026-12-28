@@ -117,6 +117,9 @@ class GiftNumbers {
     required this.cards,
     required this.backRight,
     required this.random,
+    this.right = 0,
+    this.asked = 0,
+    this.subjects = 0,
     this.gapWas,
     this.gap,
   });
@@ -128,8 +131,21 @@ class GiftNumbers {
   /// Cards first read in the gift's days, wherever they were read.
   final int cards;
 
+  /// Questions answered in the gift's days, and how many of them right.
+  final int right;
+  final int asked;
+
+  /// How many subjects the cards read in its days were about.
+  final int subjects;
+
+  /// Whether the right answers are worth saying: a few of them at least, and
+  /// no fewer than were wrong.
+  bool get rightSaid => asked >= 5 && right * 2 >= asked;
+
   /// How far off the reader's sureness ran, in points, the first day of the
-  /// gift it could be said and at its end; null under the floor.
+  /// gift it could be said and at its end; null under the floor. Kept for the
+  /// numbers and not said on the page: nobody reads "12 points off" at the
+  /// moment they are asked to pay.
   final double? gapWas;
   final double? gap;
 
@@ -159,10 +175,20 @@ class GiftNumbers {
       was = app.confidenceGapOn(day);
       if (was != null) break;
     }
+    final Set<String> read = {
+      for (final String day in days) ...?app.readDays[day],
+    };
+    final List<Judgement> said = [
+      for (final Judgement j in app.judgements)
+        if (inGift.contains(j.on)) j,
+    ];
     return GiftNumbers(
       days: app.completedDates.where(inGift.contains).toSet().length,
       of: app.giftDays,
-      cards: <String>{for (final String day in days) ...?app.readDays[day]}
+      cards: read.length,
+      asked: said.length,
+      right: said.where((j) => j.correct).length,
+      subjects: {for (final String id in read) ?PillBank.byId(id)?.topic}
           .length,
       gapWas: was,
       gap: days.isEmpty ? null : app.confidenceGapOn(days.last),
@@ -183,6 +209,9 @@ class GiftNumbers {
     days: math.max(1, of - 1),
     of: of,
     cards: math.max(5, of * 5 - 8),
+    asked: of * 3,
+    right: of * 2,
+    subjects: 11,
     gapWas: 17,
     gap: 12,
     backRight: 7,

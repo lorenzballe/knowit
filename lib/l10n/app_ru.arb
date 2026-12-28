@@ -2416,5 +2416,8 @@
   "yourPaths": "Твои пути",
   "everyPath": "Все пути",
   "booksAndCourses": "Книги и курсы",
-  "craftingFive": "Выбираю твои первые пять…"
+  "craftingFive": "Выбираю твои первые пять…",
+  "giftEndRight": "верных ответов",
+  "giftEndSubjects": "{n, plural, =1{тема} few{темы} many{тем} other{темы}}",
+  "giftLossBooks": "Одна бесплатная книга в неделю и твой первый курс. Остальное — в Astute+."
 }

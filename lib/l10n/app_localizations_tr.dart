@@ -10261,4 +10261,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get craftingFive => 'İlk beş kartın seçiliyor…';
+
+  @override
+  String get giftEndRight => 'doğru cevap';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: 'konu');
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks =>
+      'Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır.';
 }

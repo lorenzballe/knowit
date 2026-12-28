@@ -2416,5 +2416,8 @@
   "yourPaths": "Tus caminos",
   "everyPath": "Todos los caminos",
   "booksAndCourses": "Libros y cursos",
-  "craftingFive": "Eligiendo tus primeras cinco…"
+  "craftingFive": "Eligiendo tus primeras cinco…",
+  "giftEndRight": "respuestas acertadas",
+  "giftEndSubjects": "{n, plural, =1{tema} other{temas}}",
+  "giftLossBooks": "Un libro gratis por semana y tu primer curso. Los demás se quedan en Astute+."
 }

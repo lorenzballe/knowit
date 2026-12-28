@@ -10569,4 +10569,17 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get craftingFive => _words.text('craftingFive') ?? _base.craftingFive;
+
+  @override
+  String get giftEndRight => _words.text('giftEndRight') ?? _base.giftEndRight;
+
+  @override
+  String giftEndSubjects(int n) => elided(
+    _words.format('giftEndSubjects', localeName, {'n': n}) ??
+        _base.giftEndSubjects(n),
+  );
+
+  @override
+  String get giftLossBooks =>
+      _words.text('giftLossBooks') ?? _base.giftLossBooks;
 }

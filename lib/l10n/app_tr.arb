@@ -2416,5 +2416,8 @@
   "yourPaths": "Yolların",
   "everyPath": "Bütün yollar",
   "booksAndCourses": "Kitaplar ve kurslar",
-  "craftingFive": "İlk beş kartın seçiliyor…"
+  "craftingFive": "İlk beş kartın seçiliyor…",
+  "giftEndRight": "doğru cevap",
+  "giftEndSubjects": "{n, plural, other{konu}}",
+  "giftLossBooks": "Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır."
 }

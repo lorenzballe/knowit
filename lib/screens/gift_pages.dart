@@ -710,6 +710,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
       Analytics.capture('gift end shown', {
         'days_read': _numbers.days,
         'cards_read': _numbers.cards,
+        'asked': _numbers.asked,
+        'right': _numbers.right,
+        'subjects': _numbers.subjects,
         'has_gap': _numbers.gap != null,
         'gap_moved': _numbers.gapMoved,
         'back_right': _numbers.backRight,
@@ -785,10 +788,12 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
       Localizations.localeOf(context).languageCode,
     );
     final List<Color> hues = dark ? _perkHues : _perkHuesOnPaper;
+    // The paywall's own three points, said as what goes: the five chosen, the
+    // books and the courses, the assistant (where there is none, the misses).
     final List<String> lost = [
       l.giftLossRandom(n.random),
-      l.giftLossMisses,
-      if (ai) l.giftLossAsk,
+      l.giftLossBooks,
+      ai ? l.giftLossAsk : l.giftLossMisses,
     ];
 
     final Widget body = Padding(
@@ -969,9 +974,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
 }
 
 /// The gift's numbers, two to a row between hairlines, as the first week's
-/// page sets its own: the cards read, the days read of its days, how far
-/// off the reader's sureness ran and from where, and the moves missed and
-/// then got right. A number the app cannot say is left out.
+/// page sets its own: the cards read, the days read of its days, the answers
+/// right, and the moves missed and then got right; the subjects read where
+/// one of those cannot be said.
 class _GiftFigures extends StatelessWidget {
   const _GiftFigures({
     required this.numbers,
@@ -989,6 +994,34 @@ class _GiftFigures extends StatelessWidget {
     final p = context.p;
     final String locale = Localizations.localeOf(context).toString();
     final GiftNumbers n = numbers;
+    // Two more after the cards and the days, the first two that can be said:
+    // the answers right, the mistakes put right, the subjects.
+    final List<_OfferFigure> more = [
+      if (n.rightSaid)
+        (
+          key: 'right',
+          value: '${n.right}/${n.asked}',
+          label: l.giftEndRight,
+          note: null,
+          word: false,
+        ),
+      if (n.backRight > 0)
+        (
+          key: 'back',
+          value: '${n.backRight}',
+          label: l.giftEndBackRight(n.backRight),
+          note: null,
+          word: false,
+        ),
+      if (n.subjects > 1)
+        (
+          key: 'subjects',
+          value: '${n.subjects}',
+          label: l.giftEndSubjects(n.subjects),
+          note: null,
+          word: false,
+        ),
+    ];
     final List<_OfferFigure> figures = [
       (
         key: 'cards',
@@ -1004,24 +1037,7 @@ class _GiftFigures extends StatelessWidget {
         note: null,
         word: false,
       ),
-      if (n.gap case final double gap)
-        (
-          key: 'gap',
-          value: '${gap.round()}',
-          label: n.gapMoved
-              ? l.journeyPointsOffFrom(n.gapWas!.round())
-              : l.journeyPointsOff,
-          note: null,
-          word: false,
-        ),
-      if (n.backRight > 0)
-        (
-          key: 'back',
-          value: '${n.backRight}',
-          label: l.giftEndBackRight(n.backRight),
-          note: null,
-          word: false,
-        ),
+      ...more.take(2),
     ];
     final BorderSide rule = BorderSide(color: p.line);
     final EdgeInsets row = EdgeInsets.symmetric(

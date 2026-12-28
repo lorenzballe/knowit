@@ -7850,8 +7850,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: 'misses, then right',
-      one: 'miss, then right',
+      other: 'mistakes put right',
+      one: 'mistake put right',
     );
     return '$_temp0';
   }
@@ -10432,4 +10432,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get craftingFive => 'Choosing your first five…';
+
+  @override
+  String get giftEndRight => 'answers right';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'subjects',
+      one: 'subject',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks =>
+      'One free book a week and your first course. The others stay with Astute+.';
 }

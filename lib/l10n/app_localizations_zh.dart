@@ -9915,4 +9915,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get craftingFive => '正在为你挑选最初的五张…';
+
+  @override
+  String get giftEndRight => '答对的题';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '主题');
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks => '每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。';
 }

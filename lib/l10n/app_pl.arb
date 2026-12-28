@@ -2416,5 +2416,8 @@
   "yourPaths": "Twoje ścieżki",
   "everyPath": "Wszystkie ścieżki",
   "booksAndCourses": "Książki i kursy",
-  "craftingFive": "Wybieram twoje pierwsze pięć…"
+  "craftingFive": "Wybieram twoje pierwsze pięć…",
+  "giftEndRight": "trafnych odpowiedzi",
+  "giftEndSubjects": "{n, plural, =1{temat} few{tematy} many{tematów} other{tematów}}",
+  "giftLossBooks": "Jedna darmowa książka tygodniowo i twój pierwszy kurs. Reszta zostaje w Astute+."
 }
