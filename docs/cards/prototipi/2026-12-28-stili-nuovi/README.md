@@ -13,6 +13,11 @@ non le ha giudicate lui. Ognuna si apre da sola nel browser, con il kit accanto 
 | `luna.html` | Stampa a puntini | un inchiostro solo, come un manifesto, da una foto vera | giri la Luna | `space-landing-sites-4` |
 | `battito.html` | Illusione ottica | linee che pulsano, e il suono fa la stessa cosa | accordi la chitarra | Rossing, *The Science of Sound*, 2002 |
 
+**I voti del proprietario** (28 dicembre, sera): **sì** a Moltitudine e Sagoma; **così così** Opera vera,
+La parola recita, Stampa a puntini e Illusione ottica; nessun no. Le due promosse sono disegnate da zero con
+forme piatte e nere sul colore: una folla, un albero. Le altre partono da una foto, da un'opera, da una
+parola o da linee che si muovono. La lettura è nostra, il perché non l'ha detto.
+
 **Regole comuni a tutte**: una figura sola che occupa tutta la carta, disegnata dal codice o presa da
 un'opera vera; un colore pieno, il nero o il bianco, al massimo un accento; la domanda in alto, il gesto
 nell'etichetta; niente fila "How sure are you?"; alla fine la figura si sposta, la risposta prende il posto
