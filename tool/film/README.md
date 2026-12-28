@@ -27,3 +27,11 @@ the film goes out.
 What the film says must stay true: every question comes from a card of the app, and the only store named is Google Play.
 
 The hard cards of the double row are the ringed pictures in `web/cards/thumbs/large` (`hard.py`). The four cards seen from inside (straw, eclipse, jerks, one word) are filmed five times their size: `SHORT=1 SC=5 PRE=x_ node cards6.cjs <id>`, with `pointerdown` taken out of the events that draw a finger.
+
+## Two endings (28 December 2026)
+
+The first 31.5 seconds are the same. `film.js` (73 s) goes on with the tree of light and Adelson's checkerboard
+(card `art-light-2`; `board.py` draws it, and prints that the two tiles are one grey). `film_face.js` (55 s) goes on
+with a face of light (card `philosophy-identity-2`; `face.py` makes its points from MediaPipe's canonical face model,
+Apache 2.0). The music for each: `score.py <sfx folder> A` or `B`. `WARP` in the clock says how the scenes' own times
+become the film's: that is where a scene is made quicker.

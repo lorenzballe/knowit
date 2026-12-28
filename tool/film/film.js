@@ -1,6 +1,6 @@
 gsap.registerPlugin(CustomEase,DrawSVGPlugin,MotionPathPlugin);
 CustomEase.create('snap','M0,0 C0.16,1 0.3,1 1,1');CustomEase.create('glide','M0,0 C0.2,0 0,1 1,1');
-const DUR=85,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
+const DUR=73,film=document.getElementById('film'),tl=gsap.timeline({paused:true});
 const SUB=[['economics','Economics','#FFE600',1],['sport','Sport','#A6FF00',1],['nature','Nature','#00D451',1],['science','Science','#00E5A0',1],['maths','Maths','#0E9A70',0],['language','Language','#00D9D9',1],['technology','Technology','#00A6FF',1],['space','Space','#2B5CFF',0],['philosophy','Philosophy','#4C6FFF',0],['cinema','Cinema','#6E3AFF',0],['psychology','Psychology','#9B5CFF',0],['music','Music','#C13AFF',0],['weird_facts','Weird facts','#E040FB',0],['art','Art','#FF00A8',0],['pop_culture','Pop culture','#FF3D7F',0],['human_body','Human body','#FF2D5F',0],['medicine','Medicine','#FF3B30',0],['food','Food','#FF7A1A',1],['history','History','#FFB000',1],['life','Life','#FFC49B',1]];
 const INK='#10100c',CREAM='#F2F1EC';
 const icon=(name,size,col,sw=1.9,css='')=>`<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" style="${css}"><path d="${ICONS[name]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -84,19 +84,14 @@ const rc=new Map();async function rframe(id,n){const u=`r/${id}/${String(n+1).pa
 /* ═══ 2 · the question that has no answer ═══ */
 const s2=scene(8,15.5);
 {const a=H(s2,'Name one thing|you learned.',null,230,150);inn(a,8.1,{s:.1});tl.to(a,{opacity:0,y:-30,duration:.3,ease:'power2.in'},12.0);
- // the one thing that comes to mind, in somebody's own hand, and nothing after it
- const an=el(s2,'<span>There was a cat</span><b>.</b><b>.</b><b>.</b>','position:absolute;left:0;width:1920px;top:640px;text-align:center;font:400 104px/1.9 Pen;color:#e6e2d8;white-space:nowrap'),aw=an.firstChild,ad=[...an.querySelectorAll('b')];aw.style.cssText='display:inline-block;padding:0 14px';ad.forEach(d=>d.style.cssText='font-weight:400;padding-left:10px');
- tick(8,15.5,t=>{aw.style.clipPath=`inset(-20% ${101-103*part(t,9.6,10.65)}% -20% -2%)`;ad.forEach((d,i)=>show(d,t>=10.85+i*.25?1:0));show(an,1-part(t,12.0,12.3));tr(an,`translateY(${-30*E.in(part(t,12.0,12.3))}px)`)});
+ // the one thing that comes to mind: half remembered, and gone before it is in focus
+ const an=el(s2,['There','was','a','cat…'].map(w=>`<span class="w">${w}</span>`).join(''),'position:absolute;left:0;width:1920px;top:640px;text-align:center;font-size:124px;color:#8f8c85','h'),aw=[...an.querySelectorAll('.w')];
+ tick(8,15.5,t=>aw.forEach((d,i)=>{const a=E.io(part(t,9.6+i*.3,10.25+i*.3)),z=E.in(part(t,11.55+(3-i)*.09,12.05+(3-i)*.09));d.style.filter=`blur(${(1-a)*22+z*26}px)`;show(d,a*(1-z))}));
  const b=typed(s2,'So we built an app|that makes you *think.*',null,390,150,12.45,14.1,15.5);tick(8,15.5,t=>show(b,t<12.4?0:1-part(t,15.28,15.48)))}
 
 // A tree made of light: grown branch by branch, then given back to the air it came from.
-const Tree=(()=>{const r=rnd(11),g=()=>{let u=0;for(let i=0;i<4;i++)u+=r();return(u-2)*.87};const P=[];
- const V=(x,y,z)=>[x,y,z],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(...a),nor=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
- const tips=[];(function grow(p,d,L,w,t,k){const n=9;let q=p,dir=d;for(let i=0;i<n;i++){dir=nor(add(dir,[g()*.16,g()*.10+.035,g()*.16]));const q2=add(q,dir,L/n),m=Math.max(5,Math.round((k<2?900:k<4?170:k<6?46:15)*L*Math.sqrt(w)*2.2));for(let j=0;j<m;j++){const u=r(),a=r()*6.283,ww=w*(1-.32*(i+u)/n),s=Math.cos(a)*ww,c=Math.sin(a)*ww,b=add(q,add(q2,q,-1),u);P.push([b[0]+s,b[1],b[2]+c,t+(i+u)/n*L*.21,.42+.7*r(),0,k])}q=q2}
-   const te=t+L*.21;if(k>=5)tips.push([q,te]);if(k>=7)return;const kids=k<1?4:k<5?3:2,off=r()*6.283;for(let i=0;i<kids;i++){const a=off+i/kids*6.283+g()*.35,sp=k<1?.62:.55+.2*r(),nd=nor([dir[0]*(1-sp*.4)+Math.cos(a)*sp,dir[1]*(1-sp*.4)+.10,dir[2]*(1-sp*.4)+Math.sin(a)*sp]);grow(q,nd,L*(.70+.12*r()),w*.60,te,k+1)}})([0,0,0],[0,1,0],1.25,.125,0,0);
- // roots
- for(let i=0;i<9;i++){let a=i/9*6.283+g()*.3,q=[0,.03,0];for(let j=0;j<46;j++){a+=g()*.13;const st=.032;q=[q[0]+Math.cos(a)*st,q[1]-.006-.012*r(),q[2]+Math.sin(a)*st];for(let e=0;e<8;e++)P.push([q[0]+g()*.018*(1-j/50),q[1]+g()*.014,q[2]+g()*.018,.02+j*.006,.25+.45*r(),0,1])}}
- const nl=Math.min(62000/tips.length,40);for(const [q,t] of tips)for(let j=0;j<nl;j++){const s=.085+.12*r();P.push([q[0]+g()*s*1.25,q[1]+g()*s,q[2]+g()*s*1.25,t+.02+.22*r(),.28+.8*r()*r(),1,8])}
+const Cloud=build=>{const r=rnd(11),g=()=>{let u=0;for(let i=0;i<4;i++)u+=r();return(u-2)*.87};const P=[];
+ build(P,r,g);
  let ym=0,tm=0;for(const p of P){ym=Math.max(ym,p[1]);tm=Math.max(tm,p[3])}
  const N=P.length,F=new Float32Array(N*12);P.forEach((p,i)=>{const o=i*12;F[o]=p[0]/ym;F[o+1]=p[1]/ym;F[o+2]=p[2]/ym;F[o+3]=p[3]/tm;F[o+4]=p[4];F[o+5]=p[5];F[o+6]=r();F[o+7]=r();F[o+8]=g();F[o+9]=g();F[o+10]=g();F[o+11]=p[6]});
  const WW=1920,HH=1080,B=new Float32Array(WW*HH*3),c=document.createElement('canvas');c.width=WW;c.height=HH;const x=c.getContext('2d'),im=x.createImageData(WW,HH),D=im.data;for(let i=3;i<D.length;i+=4)D[i]=255;
@@ -105,6 +100,7 @@ const Tree=(()=>{const r=rnd(11),g=()=>{let u=0;for(let i=0;i<4;i++)u+=r();retur
   for(let i=0;i<N;i++){const o=i*12;const b=F[o+3]*.93,gr=(grow-b)/.07;if(gr<=0)continue;const k=Math.min(1,gr),e=1-(1-k)**3,s1=F[o+6],s2=F[o+7];let X=F[o],Y=F[o+1],Z=F[o+2];
    // comes in from the air around it, settles where it belongs
    const fr=(1-e)*.5;X+=F[o+8]*fr;Y+=F[o+9]*fr*.6;Z+=F[o+10]*fr;
+   if(s.jit>0){const w=s.jit*(.3+.7*s1);X+=F[o+8]*w;Y+=F[o+9]*w*.55;Z+=F[o+10]*w*.6}
    if(air>0){const dl=.45*(1-Y)*.6+s1*.28,a=Math.max(0,Math.min(1,(air-dl)/(1-.55))),q=a*a*(3-2*a)*1.0,sw=3.2*q*(.4+s2),d=q*(1.1+1.5*s1);const ax=X+F[o+8]*d+.35*q*Math.sin(Y*7+s1*6+air*4),az=Z+F[o+10]*d;X=ax*Math.cos(sw*.35)-az*Math.sin(sw*.35);Z=ax*Math.sin(sw*.35)+az*Math.cos(sw*.35);Y+=F[o+9]*d*.55+q*.34*s2}
    const xr=X*cr-Z*sr,zr=X*sr+Z*cr,pz=1/(1+zr*.26);let sx=cx+xr*H*pz,sy=cy-(Y-.5)*H*pz+zr*H*.05;let I=F[o+4]*lum*k*(.55+.75*Math.max(0,.5-zr*.55));
    let R,G,Bl;if(F[o+5]){R=.62;G=1;Bl=.60}else{R=1;G=.86;Bl=.62}if(air>0){const w=Math.min(1,air*1.4);R+=(.75-R)*w;G+=(.95-G)*w;Bl+=(1-Bl)*w}
@@ -113,9 +109,17 @@ const Tree=(()=>{const r=rnd(11),g=()=>{let u=0;for(let i=0;i<4;i++)u+=r();retur
    const xi=Math.floor(sx),yi=Math.floor(sy);if(xi<1||yi<1||xi>=WW-2||yi>=HH-2)continue;const fx=sx-xi,fy=sy-yi;
    for(let m=0;m<4;m++){const wx=m&1?fx:1-fx,wy=m>>1?fy:1-fy,w=wx*wy*I,z=((yi+(m>>1))*WW+xi+(m&1))*3;B[z]+=R*w;B[z+1]+=G*w;B[z+2]+=Bl*w}}
   for(let i=0,j=0;i<B.length;i+=3,j+=4){const a=B[i],b=B[i+1],d=B[i+2];if(a+b+d===0){D[j]=D[j+1]=D[j+2]=0;continue}D[j]=255*Math.pow(1-Math.exp(-a),.4545);D[j+1]=255*Math.pow(1-Math.exp(-b),.4545);D[j+2]=255*Math.pow(1-Math.exp(-d),.4545)}x.putImageData(im,0,0);return c}
- return{N,draw}})();
-function treeLayer(p){const d=el(p,'<canvas width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>','position:absolute;inset:0'),g=d.firstChild.getContext('2d');const s1=document.createElement('canvas');s1.width=480;s1.height=270;const sg=s1.getContext('2d');const st={grow:0,air:0,ring:0,rot:0,cx:1330,cy:545,H:960,lum:.5,hue:0,spin:0,RR:285,a:1};
- return{d,st,put(){const c=Tree.draw(st);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.filter='none';g.drawImage(c,0,0);sg.filter='blur(3px)';sg.globalCompositeOperation='copy';sg.drawImage(c,0,0,480,270);g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.imageSmoothingQuality='high';g.drawImage(s1,0,0,1920,1080);sg.filter='blur(14px)';sg.drawImage(c,0,0,480,270);g.globalAlpha=.5;g.drawImage(s1,0,0,1920,1080);d.style.opacity=st.a}}}
+ return{N,draw}};
+const Tree=Cloud((P,r,g)=>{
+ const V=(x,y,z)=>[x,y,z],add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(...a),nor=a=>{const l=len(a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
+ const tips=[];(function grow(p,d,L,w,t,k){const n=9;let q=p,dir=d;for(let i=0;i<n;i++){dir=nor(add(dir,[g()*.16,g()*.10+.035,g()*.16]));const q2=add(q,dir,L/n),m=Math.max(5,Math.round((k<2?900:k<4?170:k<6?46:15)*L*Math.sqrt(w)*2.2));for(let j=0;j<m;j++){const u=r(),a=r()*6.283,ww=w*(1-.32*(i+u)/n),s=Math.cos(a)*ww,c=Math.sin(a)*ww,b=add(q,add(q2,q,-1),u);P.push([b[0]+s,b[1],b[2]+c,t+(i+u)/n*L*.21,.42+.7*r(),0,k])}q=q2}
+   const te=t+L*.21;if(k>=5)tips.push([q,te]);if(k>=7)return;const kids=k<1?4:k<5?3:2,off=r()*6.283;for(let i=0;i<kids;i++){const a=off+i/kids*6.283+g()*.35,sp=k<1?.62:.55+.2*r(),nd=nor([dir[0]*(1-sp*.4)+Math.cos(a)*sp,dir[1]*(1-sp*.4)+.10,dir[2]*(1-sp*.4)+Math.sin(a)*sp]);grow(q,nd,L*(.70+.12*r()),w*.60,te,k+1)}})([0,0,0],[0,1,0],1.25,.125,0,0);
+ // roots
+ for(let i=0;i<9;i++){let a=i/9*6.283+g()*.3,q=[0,.03,0];for(let j=0;j<46;j++){a+=g()*.13;const st=.032;q=[q[0]+Math.cos(a)*st,q[1]-.006-.012*r(),q[2]+Math.sin(a)*st];for(let e=0;e<8;e++)P.push([q[0]+g()*.018*(1-j/50),q[1]+g()*.014,q[2]+g()*.018,.02+j*.006,.25+.45*r(),0,1])}}
+ const nl=Math.min(62000/tips.length,40);for(const [q,t] of tips)for(let j=0;j<nl;j++){const s=.085+.12*r();P.push([q[0]+g()*s*1.25,q[1]+g()*s,q[2]+g()*s*1.25,t+.02+.22*r(),.28+.8*r()*r(),1,8])}
+});
+function treeLayer(p,Tree_=Tree){const d=el(p,'<canvas width="1920" height="1080" style="position:absolute;left:0;top:0"></canvas>','position:absolute;inset:0'),g=d.firstChild.getContext('2d');const s1=document.createElement('canvas');s1.width=480;s1.height=270;const sg=s1.getContext('2d');const st={grow:0,air:0,ring:0,rot:0,cx:1330,cy:545,H:960,lum:.5,hue:0,spin:0,RR:285,a:1};
+ return{d,st,put(){const c=Tree_.draw(st);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.filter='none';g.drawImage(c,0,0);sg.filter='blur(3px)';sg.globalCompositeOperation='copy';sg.drawImage(c,0,0,480,270);g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.imageSmoothingQuality='high';g.drawImage(s1,0,0,1920,1080);sg.filter='blur(14px)';sg.drawImage(c,0,0,480,270);g.globalAlpha=.5;g.drawImage(s1,0,0,1920,1080);d.style.opacity=st.a}}}
 
 const LEN={"space-hundred-billion-galaxies": 285, "space-red-moon-eclipse": 250, "food-shark-fin-soup": 223, "life-permanent-time-choice": 244, "human_body-dream-switch": 282, "medicine-eclipse-blind-spot": 260, "technology-yellow-button-anomaly": 273, "food-estimated-weight-mark": 247, "new-cinema": 400, "economics-gulf-idle-fleet": 195, "new-art": 429, "economics-resource-curse-flask": 158, "new-pop": 400, "weird_facts-air-holds-you-up": 264, "science-knotted-molecule": 247, "new-music": 414, "weird_facts-covered-ferris-wheel": 116, "history-franklin-cannon-shutters": 214, "science-glass-fused-rock": 206, "nature-nacre-two-components": 194, "science-blue-aerogel": 202, "psychology-stroop-other-way": 264, "economics-hormuz-oil-cut": 117, "maths-collatz-peak": 331, "technology-sky-airspace-blocks": 211, "new-language": 400, "space-frozen-horizon-light": 178, "space-corona-outshone": 262, "language-lost-scripts-3": 247, "science-zero-g-smoke": 160, "life-jerks-dont-climb": 286, "music-piano-1": 316, "cinema-cgi-7": 250, "space-bones-in-orbit": 368, "nature-longest-straw": 184, "maths-mercator-russia": 239, "new-nature": 400, "history-atmosphere-fusion-fire": 183, "psychology-stranger-distance": 155, "art-florence-5": 231, "human_body-radiation-breaks-dna": 286, "pop_culture-denim-6": 291, "philosophy-zeno-4": 523, "sport-ancient-2": 244, "technology-eshima-rigid-frame": 217, "new-huh": 325, "nature-mariana-trench-depth": 188, "maths-knot-tricolorability": 220, "life-48-hour-shelter": 263, "technology-centrifugal-clutch": 186, "weird_facts-skin-of-aerogel": 214};
 const WALL=["economics", "economics", "economics", "economics", "sport", "sport", "nature", "nature", "science", "science", "science", "science", "science", "science", "science", "science", "maths", "maths", "maths", "maths", "language", "language", "technology", "technology", "technology", "technology", "space", "space", "space", "space", "space", "space", "space", "space", "philosophy", "cinema", "cinema", "psychology", "psychology", "psychology", "music", "music", "weird_facts", "weird_facts", "weird_facts", "art", "art", "pop_culture", "pop_culture", "human_body", "human_body", "human_body", "human_body", "medicine", "medicine", "medicine", "medicine", "food", "food", "history", "history", "history", "life", "life", "thinking", "thinking", "thinking", "thinking", "thinking", "thinking"];
@@ -156,8 +160,10 @@ const s8=scene(46,52);
 
 
 })(...moved(-16.5));
+const OFF=6,DI=DUR+OFF;
+
 /* ═══ 6 · the tree: a thing everybody is sure of ═══ */
-const s6=scene(35.5,59);
+const s6=scene(35.5,57.2);
 {const O=35.5,TR=treeLayer(s6),st=TR.st;Object.assign(st,{cx:1330,cy:545,H:930,lum:.4});
  const sd=el(s6,'','position:absolute;left:1325px;top:-55px;width:10px;height:10px;border-radius:50%;background:#fff6dc');
  tl.fromTo(sd,{y:-60},{y:1045,duration:.8,ease:'power2.in'},O+.05).to(sd,{opacity:0,duration:.15},O+.85);
@@ -177,45 +183,42 @@ const s6=scene(35.5,59);
  tl.to(st,{cx:1350,cy:535,H:930,lum:.42,duration:.9,ease:'glide'},O+11);
  const hw=H(s6,'95% of its|dry mass was never|in the ground.',120,330,116);inn(hw,O+11.9,{d:.6});out(hw,O+14.2);
  tl.to(st,{air:1,duration:3.7,ease:'power1.in'},O+12).to(st,{H:1250,cx:1150,duration:3.7,ease:'power2.in'},O+12);
- tl.to(st,{lum:.2,duration:.6},O+15.4);
- const ar=H(s6,'It was the air.',null,400,230,'line-height:1.2');inn(ar,O+15.4,{s:.09});out(ar,O+17.4);
- const u1=H(s6,'You weren’t just wrong.',null,395,130,'line-height:1.2');inn(u1,O+17.8,{s:.06});dim(u1,O+18.9);
- const u2=H(s6,'You were *sure.*',null,555,170,'line-height:1.2');inn(u2,O+19,{s:.14});out(u1,O+20.7);out(u2,O+20.75);
- const we=H(s6,'What else|are you sure about?',null,370,160);inn(we,O+21.2,{s:.09});out(we,O+23.2);
- tl.to(st,{a:0,duration:.4},O+23.05);
- tick(35.5,59,()=>TR.put())}
+ tl.to(st,{lum:.2,duration:.6},51);
+ const ar=H(s6,'The air.',null,250,430,'line-height:1.3');inn(ar,51,{s:.05,y:40,d:.4});tl.fromTo(ar,{scale:1.35},{scale:1,duration:.55,ease:'snap'},51).to(ar,{scale:.95,duration:1.3,ease:'none'},51.6);out(ar,52.65);
+ const u1=H(s6,'You weren’t just wrong.',null,395,130,'line-height:1.2');inn(u1,52.95,{s:.05});dim(u1,53.8);
+ const u2=H(s6,'You were *sure.*',null,555,170,'line-height:1.2');inn(u2,53.9,{s:.1});out(u1,55.3);out(u2,55.35);
+ const we=H(s6,'This time, just look.',null,455,140,'line-height:1.2');inn(we,55.65,{s:.06});out(we,56.85);
+ tl.to(st,{a:0,duration:.4},56.7);
+ tick(35.5,57.2,()=>TR.put())}
 
-/* ═══ 7 · four questions and what they come to, seen from inside the card ═══ */
-const s7b=scene(58.7,73.4);
-{const ss=x=>x*x*x*(x*(6*x-15)+10),A=el(s7b,'','position:absolute;inset:0;perspective:2200px;overflow:hidden');
- // a camera on a card: at each time, the point of the card it looks at (x, y, the card being 366 wide), how large, how far off the screen's middle it is, and how it is turned
- const cam=(d,K)=>t=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const a=K[i],b=K[i+1],u=ss(part(t,a[0],b[0])),v=a.map((x,j)=>lerp(x,b[j],u)),w=Math.sin(t*1.3)*.8,z=Math.cos(t*1.05)*.6;tr(d,`translate3d(${960+v[4]}px,${540+v[5]}px,0) rotateX(${v[6]+z}deg) rotateY(${v[7]+w}deg) rotateZ(${v[8]}deg) scale(${v[3]/2.5}) translate(${-v[1]*2.5}px,${-v[2]*2.5}px)`)};
- // each: the card, its frames, the height of the middle of its question, the middle of its drawing, and how close to look at it
- [['nature-longest-straw',[[0,70],[1.0,74],[1.6,90],[2.3,140],[2.8,164],[3.7,184]],62,225,2.3,'Past 10 metres,|no human can|drink from it.',124],['medicine-eclipse-blind-spot',[[0,16],[1.2,24],[1.75,70],[1.95,92],[3.7,184]],58,200,2.5,'Six seconds.|Damaged for life.',118],['life-jerks-dont-climb',[[0,62],[1.3,72],[1.6,86],[3.7,205]],62,225,2.5,'It’s a tie.|Jerks gain|nothing.',150],['thinking-one-word',[[0,3],[1.1,12],[2.2,44],[3.0,100]],58,215,2.5,'Memory is rebuilt,|not replayed.',102]].forEach(([id,fr,yq,yd,S,ans,z],i)=>{
-  const a=59+i*3.5,b=a+3.5,dir=i%2?-1:1,d=el(A,'<canvas width="1830" height="3030" style="width:915px;height:1515px;display:block"></canvas>','position:absolute;left:0;top:0;width:915px;height:1515px;transform-origin:0 0;border-radius:60px;overflow:hidden','card'),c=d.firstChild;
-  clips.push({c,g:c.getContext('2d'),id:'x_'+id,a:a-.3,b:b+.3,map:t=>keys(...fr)(t-a),w:1830,h:3030,last:-1});
-  const go=cam(d,[[a-.3,175,yq+60,4.6,0,1700,20,dir*16,dir*-7],[a+.3,180,yq+22,4.7,0,0,5,dir*7,dir*-1.6],[a+1.15,184,yq+26,4.7,0,0,5,dir*4,dir*-1],[a+1.85,183,yd,S,470,0,6,-13,1.6],[b-.3,183,yd,S*1.05,460,0,4,-9,1],[b+.3,183,yd,S*1.05,460,-1800,-16,-16,6]]);
-  const h=H(s7b,ans,120,0,z);h.style.top=540-ans.split('|').length*z*.53+'px';inn(h,a+1.75,{s:.09});out(h,b-.35);
-  d.style.display='none';tick(58.7,73.4,t=>{const on=t>=a-.3&&t<b+.3;d.style.display=on?'block':'none';if(on)go(t)})})}
-
-/* ═══ 8 · the question of the beginning, asked again: this time there is an answer ═══ */
-const s8b=scene(73,77.2);
-{const h=H(s8b,'Name one thing|you learned.',null,230,150);inn(h,73.25);const an=el(s8b,'Trees are mostly made of air.','position:absolute;left:0;width:1920px;top:640px;text-align:center;font:400 96px/1.9 Pen;color:#e6e2d8;white-space:nowrap');
- tick(73,77.2,t=>{an.style.clipPath=`inset(-20% ${91-86*part(t,74.4,75.9)}% -20% 0)`;show(an,t<74.4?0:1-part(t,76.8,77.05))});out(h,76.75)}
+/* ═══ 7 · two tiles of one grey: knowing it does not stop you seeing it wrong ═══ */
+const s7b=scene(56.9,71.2);
+{const QA=[[933.49,954.82],[1087.19,870.09],[979,760.73],[829.78,836.14]],QB=[[882.17,662.86],[1016.65,600.11],[925.96,518.02],[795.01,574.76]];
+ const RA=[[580,660],[1340,660],[1340,430],[580,430]],RB=[[580,430],[1340,430],[1340,200],[580,200]];
+ const G=el(s7b,'<img src="a/board.png" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><svg width="1920" height="1080" style="position:absolute;left:0;top:0;overflow:visible"><polygon fill="#6b6b6b" stroke="#6b6b6b" stroke-width=".6"/><polygon fill="#6b6b6b" stroke="#6b6b6b" stroke-width=".6"/><text text-anchor="middle" font-family="Figtree" font-weight="800" fill="#10100c">A</text><text text-anchor="middle" font-family="Figtree" font-weight="800" fill="#10100c">B</text></svg>','position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 560px'),bd=G.firstChild,pg=[...G.querySelectorAll('polygon')],tx=[...G.querySelectorAll('text')];
+ tick(56.9,71.2,t0=>{const t=t0-OFF,io=E.io,m=io(part(t,55.7,56.8))-io(part(t,58.9,59.8)),i=E.out(part(t,51,52.1)),gone=E.in(part(t,62,62.5));
+  tr(G,`translate(${lerp(360,0,m)}px,${(1-i)*160}px) scale(${lerp(.87+.008*(t-51),1,m)})`);show(G,part(t,51,51.35)*(1-gone));
+  show(bd,1-part(t,55.1,55.6)+part(t,59.4,60));
+  [[QA,RA],[QB,RB]].forEach(([q,w],k)=>{const p=q.map((c,n)=>[lerp(c[0],w[n][0],m),lerp(c[1],w[n][1],m)]);pg[k].setAttribute('points',p.map(c=>c.join()).join(' '));const x=p.reduce((s,c)=>s+c[0],0)/4,y=p.reduce((s,c)=>s+c[1],0)/4,z=lerp(k?44:54,70,m);tx[k].setAttribute('x',x);tx[k].setAttribute('y',y+z*.35);tx[k].setAttribute('font-size',z);show(tx[k],1-part(t,57.1,57.4)+part(t,58.8,59.1))})});
+ const q=H(s7b,'Which square|is darker?',130,400,116);inn(q,57.5);out(q,59.35);
+ const q2=H(s7b,'A.',130,330,230,'line-height:1.2');inn(q2,59.6,{y:120});out(q2,61.1);const q3=H(s7b,'Obviously.',136,620,72,'color:#b3afa5');inn(q3,60.15);out(q3,61.1);
+ const q4=H(s7b,'The same grey.',null,770,140,'line-height:1.2');inn(q4,63.1,{s:.07});out(q4,64.75);
+ const q5=H(s7b,'Now you know.|And you still|see it *wrong.*',130,350,102);inn(q5,65.7,{s:.1});out(q5,68);
+ const q6=H(s7b,'What else|looks obvious?',null,350,170);inn(q6,68.6,{s:.09});out(q6,70.75)}
 
 /* ═══ 9 · the dust of the tree gathers, and is the app's mark ═══ */
-const s9=scene(77,DUR+1);
-{const T2=treeLayer(s9),q=T2.st;Object.assign(q,{grow:1.2,air:1,rot:2.6,cx:960,cy:540,H:1250,lum:.3,a:0,RR:212});tl.to(q,{a:1,duration:.35},77.05).to(q,{ring:1,duration:1.75,ease:'power2.inOut'},77.15).to(q,{lum:.5,duration:1.2},77.6).to(q,{a:0,duration:.45},79);
- tick(77,79.6,t=>{q.spin=.22*(t-77);T2.put()});
- const w=wheel(s9);tick(77,DUR+1,t=>{Object.assign(w.st,{open:1,ring:1,spin:.22*(t-77),s:1.8,R:212,A:part(t,79,79.4),a:part(t,78.85,79.15)});w.d.style.top=lerp(540,340,E.io(part(t,79.3,80.2)))+'px';w.put()});
- const n=H(s9,'Astute',null,585,180);inn(n,79.7);const l=H(s9,'Don’t just be sure. Be astute.',null,800,60,'color:#e6e2d8');inn(l,80.6,{s:.06});
- const g=el(s9,'<svg width="38" height="42" viewBox="0 0 38 42" style="position:static"><path d="M3 2.5v37L22 21z" fill="#00D2FF"/><path d="M3 2.5L22 21l6-6z" fill="#00F076"/><path d="M3 39.5L22 21l6 6z" fill="#FF3A44"/><path d="M28 15l7 4.3c1.4.9 1.4 2.5 0 3.4L28 27l-6-6z" fill="#FFD500"/></svg><span>Free on Google Play</span>','position:absolute;left:750px;top:922px;width:420px;height:90px;gap:18px;background:#F2F1EC;color:#10100c;font-size:34px','pill');tl.fromTo(g,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.7,ease:'snap'},81.6);
- const k=el(s9,'','position:absolute;inset:0;background:#000;z-index:99');tick(77,DUR+1,t=>show(k,part(t,84.2,84.9)))}
+const s9=scene(71,DI+1);
+{const T2=treeLayer(s9,Tree),q=T2.st;Object.assign(q,{grow:1.2,air:1,rot:2.6,cx:960,cy:540,H:1250,lum:.3,a:0,RR:212});tl.to(q,{a:1,duration:.35},71.05).to(q,{ring:1,duration:1.75,ease:'power2.inOut'},71.15).to(q,{lum:.5,duration:1.2},71.6).to(q,{a:0,duration:.45},73);
+ tick(71,73.6,t=>{q.spin=.22*(t-71);T2.put()});
+ const w=wheel(s9);tick(71,DI+1,t=>{Object.assign(w.st,{open:1,ring:1,spin:.22*(t-71),s:1.8,R:212,A:part(t,73,73.4),a:part(t,72.85,73.15)});w.d.style.top=lerp(540,340,E.io(part(t,73.3,74.2)))+'px';w.put()});
+ const n=H(s9,'Astute',null,585,180);inn(n,73.7);const l=H(s9,'Don’t just be sure. Be astute.',null,800,60,'color:#e6e2d8');inn(l,74.6,{s:.06});
+ const g=el(s9,'<svg width="38" height="42" viewBox="0 0 38 42" style="position:static"><path d="M3 2.5v37L22 21z" fill="#00D2FF"/><path d="M3 2.5L22 21l6-6z" fill="#00F076"/><path d="M3 39.5L22 21l6 6z" fill="#FF3A44"/><path d="M28 15l7 4.3c1.4.9 1.4 2.5 0 3.4L28 27l-6-6z" fill="#FFD500"/></svg><span>Free on Google Play</span>','position:absolute;left:750px;top:922px;width:420px;height:90px;gap:18px;background:#F2F1EC;color:#10100c;font-size:34px','pill');tl.fromTo(g,{y:60,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.7,ease:'snap'},75.6);
+ const k=el(s9,'','position:absolute;inset:0;background:#000;z-index:99');tick(71,DI+1,t=>show(k,part(t,78.2,78.9)))}
 
 /* ═══ grain, and the clock ═══ */
 {const c=document.createElement('canvas');c.id='grain';c.width=1200;c.height=750;const g=c.getContext('2d'),d=g.createImageData(1200,750),r=rnd(1);for(let i=0;i<d.data.length;i+=4){const v=r()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}g.putImageData(d,0,0);film.appendChild(c)}
 window.DUR=DUR;
-window.seek=async t=>{const wait=[];tl.seek(Math.min(t,DUR-.001),false);for(const [d,a,b] of scenes)d.style.display=t>=a&&t<b?'block':'none';for(const k of ticks){const [a,b,f]=k,w=t<a?-1:t<b?0:1;if(w&&k.at===w)continue;k.at=w;const r=f(w<0?a:w?b-1e-4:t);if(r)wait.push(r)}
-  const fr=Math.floor(t*30+.001);document.getElementById('grain').style.transform=`translate(${(fr*97)%200-100}px,${(fr*61)%200-100}px)`;
+const WARP=[[0,0],[15.5,15.5],[19.5,21.5],[26.5,29.5],[31.5,35.5],[41,47],[45,51],[999,1005]];window.seek=async t0=>{const t=keys(...WARP)(Math.min(t0,DUR-.001)),wait=[];tl.seek(t,false);for(const [d,a,b] of scenes)d.style.display=t>=a&&t<b?'block':'none';for(const k of ticks){const [a,b,f]=k,w=t<a?-1:t<b?0:1;if(w&&k.at===w)continue;k.at=w;const r=f(w<0?a:w?b-1e-4:t);if(r)wait.push(r)}
+  const fr=Math.floor(t0*30+.001);document.getElementById('grain').style.transform=`translate(${(fr*97)%200-100}px,${(fr*61)%200-100}px)`;
   await Promise.all(wait);await Promise.all(clips.map(async c=>{if(t<c.a||t>=c.b)return;const n=Math.round(c.map(t));if(c.last===n)return;c.g.imageSmoothingQuality='high';c.g.drawImage(await frame(c.src?c.src(t):c.id,n),0,0,c.w,c.h);c.last=n}))};
 window.ready=Promise.all([document.fonts.load('600 40px Fraunces'),document.fonts.load('40px Pen'),document.fonts.load('600 40px Figtree'),...[...document.images].map(i=>i.decode().catch(()=>{}))]);
