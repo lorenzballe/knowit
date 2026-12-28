@@ -32,8 +32,8 @@
   align-items: center;
   gap: 12px;
   margin: 0 0 20px;
-  font: 700 11px/1 var(--font-text);
-  letter-spacing: .16em;
+  font: 700 12px/1 var(--font-text);
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--cream-60);
 }
@@ -42,8 +42,8 @@
 .eyebrow.center::before { display: none; }
 .h2 {
   margin: 0 0 20px;
-  font: 500 clamp(36px, 4.8vw, 64px)/1.02 var(--font-display);
-  letter-spacing: -.025em;
+  font: 500 clamp(42px, 5.4vw, 72px)/1 var(--font-display);
+  letter-spacing: -.03em;
   font-variation-settings: 'opsz' 144;
   text-wrap: balance;
 }
@@ -367,8 +367,9 @@
   pointer-events: none;
 }
 
-/* The screen, in the app's own points: 402 by 874, as on the phone. */
-.ios {
+/* The screen, in the app's own points: 402 by 874, as on the phone. A div's
+   and never the page's own: <html> is .ios too, on an iPhone. */
+div.ios {
   position: absolute;
   left: 0;
   top: 0;
@@ -382,7 +383,7 @@
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }
-:where(.ios) p { margin: 0; }
+:where(div.ios) p { margin: 0; }
 .ios-status { position: absolute; z-index: 3; left: 0; top: 0; right: 0; display: flex; gap: 154px; padding: 21px 24px 19px; pointer-events: none; }
 .ios-status > span { flex: 1; height: 22px; display: flex; align-items: center; justify-content: center; }
 .ios-time { padding-top: 1.5px; font: 590 17px/22px -apple-system, 'SF Pro Text', var(--font-text); letter-spacing: -.2px; }
@@ -892,11 +893,6 @@
 
 /* ── Inside: the screens in a row ───────────────────────────────────── */
 
-.gallery { --row-pad: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); padding-top: 48px; }
-.shot { flex: 0 0 auto; margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.shot .device { --w: min(224px, 62vw); }
-.shot figcaption { margin: 0; font: 600 14px/1.3 var(--font-text); color: var(--cream-70); display: flex; align-items: center; gap: 10px; }
-.shot figcaption b { font: 500 13px/1 var(--font-display); font-variation-settings: 'opsz' 144; color: var(--cream-40); }
 
 /* ── Widgets ────────────────────────────────────────────────────────── */
 
@@ -913,24 +909,14 @@
 .widgets-home img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
 .widgets-lock { position: absolute; right: -8px; bottom: 0; width: 64%; aspect-ratio: 900 / 560; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(242, 241, 236, .12); }
 .widgets-lock img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
-.widget-list { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
-.widget-list li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--hairline); font: 400 15px/1.5 var(--font-text); color: var(--cream-70); }
-.widget-list li:last-child { border-bottom: 1px solid var(--hairline); }
-.widget-list b { display: block; font-weight: 600; color: var(--cream); }
-.widget-list i { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(242, 241, 236, .06); border: 1px solid rgba(242, 241, 236, .1); }
-.widget-list svg { width: 16px; height: 16px; }
-
 /* ── Explore and Your journey ───────────────────────────────────────── */
 
-/* What a section holds, a line each, ruled as the widgets' list is but
-   closer, so nine of them stand beside one phone. */
-.feature-list { list-style: none; margin: 28px 0 0; padding: 0; max-width: 520px; }
-.feature-list li { display: flex; gap: 14px; align-items: flex-start; padding: 13px 0; border-top: 1px solid var(--hairline); font: 400 15px/1.5 var(--font-text); color: var(--cream-70); }
-.feature-list li:last-child { border-bottom: 1px solid var(--hairline); }
-.feature-list b { display: block; font-weight: 600; color: var(--cream); }
-.feature-list i { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(242, 241, 236, .06); border: 1px solid rgba(242, 241, 236, .1); }
-.feature-list svg { width: 16px; height: 16px; }
-.feature-list + .sub { margin-top: 22px; }
+/* What a section holds, said large, with air round it and no more than a
+   line under each. */
+.holds { margin: 48px 0 0; display: grid; gap: 34px; max-width: 460px; }
+.holds dt { font: 500 clamp(27px, 2.5vw, 34px)/1.1 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; text-wrap: balance; }
+.holds dd { margin: 8px 0 0; font: 400 17px/1.5 var(--font-text); color: var(--cream-70); text-wrap: pretty; }
+.holds + .sub { margin-top: 44px; }
 /* The phone beside them, in a light of its own. */
 .feature-art, .journey-art { position: relative; display: flex; justify-content: center; }
 .feature-art::before, .journey-art::before { content: ""; position: absolute; inset: -8% -10%; background: radial-gradient(closest-side, rgba(45, 224, 210, .2), transparent 72%); pointer-events: none; }
@@ -953,6 +939,69 @@
 @media (min-width: 1100px) {
   .journey-art .device, .pair-art .device { --w: 316px; }
   .journey-art .device.behind, .pair-art .device.behind { --w: 276px; margin-top: 76px; }
+}
+
+/* ── Books and courses ──────────────────────────────────────────────── */
+
+/* The courses' covers in an arc, as if on the rim of a wheel whose middle is
+   far below: --i is a cover's place on it, --by how far the page has turned
+   it (main.js, with the scroll). Its two ends go out of the screen. */
+.learn { overflow: clip; }
+.covers { --w: clamp(176px, 21vw, 264px); --r: calc(var(--w) * 6.2); --step: 10.6deg; position: relative; height: calc(var(--w) * 1.86); margin: 56px 0 0; }
+.cover {
+  position: absolute; left: 50%; top: calc(var(--w) * .06); width: var(--w); aspect-ratio: 800 / 1196; margin: 0 0 0 calc(var(--w) / -2);
+  border-radius: calc(var(--w) * .1); overflow: hidden; background: var(--c);
+  transform-origin: 50% var(--r);
+  transform: rotate(calc((var(--i) + var(--wheel, 0)) * var(--step)));
+  box-shadow: 0 0 0 1px rgba(242, 241, 236, .08), 0 40px 70px -36px rgba(0, 0, 0, .9);
+}
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+.cover figcaption { position: absolute; left: 9%; right: 9%; top: 6.5%; font: 600 calc(var(--w) * .117)/1.08 var(--font-display); font-variation-settings: 'opsz' 40; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+/* What each takes, in figures. */
+.figures { margin: clamp(40px, 5vw, 72px) auto 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 40px clamp(48px, 8vw, 120px); }
+.figures dt { font: 500 clamp(56px, 6vw, 84px)/.95 var(--font-display); font-variation-settings: 'opsz' 144; letter-spacing: -.045em; white-space: nowrap; }
+.figures dd { margin: 12px 0 0; max-width: 210px; font: 400 17px/1.45 var(--font-text); color: var(--cream-70); text-wrap: balance; }
+.figures + .sub { margin: 48px auto 0; text-align: center; }
+@media (max-width: 760px) {
+  .figures { grid-template-columns: auto; justify-content: start; gap: 36px; }
+  .figures dd { max-width: 320px; margin-top: 8px; }
+  .figures + .sub { text-align: left; margin-top: 44px; }
+}
+
+/* ── Play one now ───────────────────────────────────────────────────── */
+
+.play { position: relative; padding-block: clamp(40px, 6vw, 96px) clamp(88px, 10vw, 150px); overflow: clip; }
+.play-in { display: grid; justify-items: center; gap: 40px clamp(56px, 9vw, 140px); }
+.play-say { text-align: center; }
+.play .h2 { font-size: clamp(58px, 8.6vw, 116px); line-height: .94; letter-spacing: -.04em; margin-bottom: 18px; }
+.play .lede { margin-inline: auto; }
+/* The subject of the card in front, and on to the next. */
+.play-next { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; padding: 6px 6px 6px 20px; border: 1px solid var(--hairline-strong); border-radius: 999px; background: rgba(242, 241, 236, .05); color: var(--cream); font: 600 17px/1 var(--font-text); cursor: pointer; }
+.play-next span { display: inline-flex; align-items: center; gap: 10px; min-width: 116px; text-align: left; }
+.play-next b { font-weight: 600; }
+.play-next .mark { width: 20px; height: 20px; flex: none; }
+.play-next i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--cream); color: var(--night); transition: transform .3s var(--ease); }
+.play-next i svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .play-next:hover i { transform: translateX(3px); } }
+/* The pile: the card in front whole, the edges of the next two under it. */
+.play-pile { position: relative; width: min(366px, 100%); aspect-ratio: 366 / 630; margin-bottom: 30px; }
+.play-card { position: absolute; inset: 0; margin: 0; border-radius: 34px; overflow: hidden; background: var(--c); z-index: calc(10 - var(--o)); transform: translateY(calc(var(--o) * 15px)) scale(calc(1 - var(--o) * .05)); transform-origin: 50% 100%; transition: transform .55s var(--ease), opacity .3s ease; }
+.play-card:not(.front)::after { content: ""; position: absolute; inset: 0; background: var(--c); }
+.play-card.off { z-index: 20; transform: translate(-130%, 4%) rotate(-14deg); opacity: 0; }
+.play-card img { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block; pointer-events: none; }
+.play-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; color-scheme: normal; background: transparent; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.play-card.live iframe { opacity: 1; }
+.play-card.front.awake iframe { pointer-events: auto; }
+/* On a touch screen the first tap wakes the card, so that a thumb scrolling
+   the page is never caught by it: said on the card's lower edge, clear of
+   the words at its foot. */
+.play-tap { position: absolute; left: 50%; bottom: -24px; z-index: 30; transform: translateX(-50%); padding: 13px 20px; border-radius: 999px; background: rgba(10, 10, 12, .9); color: var(--cream); font: 600 15px/1 var(--font-text); white-space: nowrap; pointer-events: none; transition: opacity .25s ease; }
+.play-pile.awake .play-tap { opacity: 0; }
+@media (hover: hover) { .play-tap { display: none; } .play-card.front iframe { pointer-events: auto; } }
+@media (min-width: 937px) {
+  .play-in { grid-template-columns: minmax(0, 1fr) 366px; align-items: center; justify-items: start; }
+  .play-say { text-align: left; }
+  .play .lede { margin-inline: 0; }
 }
 
 /* ── The science ────────────────────────────────────────────────────── */
@@ -1100,7 +1149,22 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 /* ── The last word ──────────────────────────────────────────────────── */
 
 .cta { padding-block: clamp(112px, 14vw, 200px) clamp(96px, 12vw, 160px); text-align: center; overflow: hidden; }
-.cta .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.cta .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 36px; width: 100%; max-width: min(940px, calc(100% - 2 * var(--gutter))); padding: clamp(96px, 11vw, 150px) clamp(20px, 4vw, 56px) clamp(84px, 9vw, 120px); border-radius: clamp(40px, 5vw, 64px); background: #050507; }
+/* The light round the edge, the one the app opens with: lit all the way
+   round, with two brighter stretches that travel (lib/widgets/magic_edge.dart
+   has its colours). It runs only while it is in sight (main.js). */
+@property --lit { syntax: '<angle>'; inherits: false; initial-value: 40deg; }
+@keyframes lit { to { --lit: 400deg; } }
+.edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.edge::before, .edge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.edge::before { box-shadow: inset 0 0 0 1.5px rgba(143, 216, 255, .5), inset 0 0 26px 1px rgba(0, 102, 255, .6), inset 0 0 90px 4px rgba(10, 60, 255, .3); }
+.edge::after {
+  box-shadow: inset 0 0 0 2px #8FD8FF, inset 0 0 12px 2px #5CC4FF, inset 0 0 40px 8px #0066FF, inset 0 0 120px 18px rgba(10, 60, 255, .8);
+  -webkit-mask-image: conic-gradient(from var(--lit), transparent, #000 15%, #000 24%, transparent 42%, transparent 52%, #000 68%, #000 76%, transparent 94%);
+  mask-image: conic-gradient(from var(--lit), transparent, #000 15%, #000 24%, transparent 42%, transparent 52%, #000 68%, #000 76%, transparent 94%);
+  animation: lit 9s linear infinite paused;
+}
+.edge.on::after { animation-play-state: running; }
 .cta h2 { margin: 0; font: 500 clamp(48px, 8vw, 120px)/.96 var(--font-display); letter-spacing: -.035em; font-variation-settings: 'opsz' 144; text-wrap: balance; }
 .get { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
 .qr { display: flex; align-items: center; gap: 16px; text-align: left; padding-left: 28px; border-left: 1px solid rgba(242, 241, 236, .14); }
@@ -1110,12 +1174,12 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 .qr p { margin: 0; font: 500 14px/1.45 var(--font-text); color: var(--cream-70); }
 .qr p b { display: block; font-weight: 600; color: var(--cream); }
 @media (max-width: 767px) { .qr { display: none; } }
-.cta .fine { margin: 0; font: 500 13px/1 var(--font-text); color: var(--cream-50); }
+.cta .fine { margin: 0; font: 500 14px/1.45 var(--font-text); color: var(--cream-60); text-wrap: balance; }
 
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; filter: none; }
   .js .w > span, .js .rise-in { animation: none; }
-  .float, .shimmer, .plan-plus::before, .orb, .orb-bob, .pill-end, .light, .scroll-cue i::after, .hero-device { animation: none; }
+  .edge::after, .float, .shimmer, .plan-plus::before, .orb, .orb-bob, .pill-end, .light, .scroll-cue i::after, .hero-device { animation: none; }
   .hero-glow, .orb-card, .orb-back > *, .pill, .pill-turn, .pill-pick, .pill-sure, .pill-line span { transition: none; }
   .pill[data-step="turned"] .pill-lift, .pill-back.in .pill-verdict, .pill-back.in .pill-move::after, .spark { animation: none; }
   .pill-back [data-r], .pill-a .wd { opacity: 1; transform: none; filter: none; transition: none; }

@@ -291,6 +291,16 @@ class Links(unittest.TestCase):
         target = SITE / path.lstrip("/")
         return target.with_name(target.name + ".html") if not target.suffix else target
 
+    def test_what_the_page_says_of_the_phone_styles_nothing_by_itself(self):
+        """<html> carries .ios, .android or .desktop (and .js): a rule on one
+        of them alone would lay out the whole page on that phone, as the drawn
+        phone's own .ios once did, 402 points wide on every iPhone."""
+        for sheet in sorted((SITE / 'assets').glob('*.css')):
+            css = re.sub(r'/\*.*?\*/', '', sheet.read_text(encoding='utf-8'), flags=re.S)
+            for rule in re.findall(r'([^{}]+)\{', css):
+                for one in rule.split(','):
+                    self.assertNotIn(one.strip(), {'.ios', '.android', '.desktop', '.js'}, f'{sheet.name}: {rule.strip()[:80]}')
+
     def test_every_link_and_source_on_every_page_resolves(self):
         for page in PAGES:
             text = page.read_text(encoding="utf-8")

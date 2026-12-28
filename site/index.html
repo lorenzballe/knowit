@@ -520,6 +520,28 @@
   </div>
 </section>
 
+<!-- ── Play one now ─────────────────────────────────────────────────────
+     Cards of the app, played here as the app plays them: each one's own
+     page over its picture (assets/main.js), the next one's edge under it. -->
+<section class="play" id="play" aria-labelledby="play-title">
+  <div class="wrap play-in">
+    <div class="play-say">
+      <h2 class="h2" id="play-title" data-reveal>Play one now.</h2>
+      <p class="lede" data-reveal style="--d:70ms">Cut it, turn it, rub it out. Then see why.</p>
+      <button type="button" class="play-next" data-play-next data-reveal style="--d:140ms" aria-label="Next card"><span><svg class="mark" aria-hidden="true"><use href="#subject-food"/></svg><b data-play-name>Food</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.5L18 12l-5.5 5.5"/></svg></i></button>
+    </div>
+    <div class="play-pile" data-play data-reveal style="--d:120ms">
+        <figure class="play-card front" data-page="/cards/pages/food-cut-the-farmland.html" data-mark="#subject-food" data-t-subject="Food" style="--c:#FF7A1A; --o:0"><img src="/cards/thumbs/large/food-cut-the-farmland-front.webp" width="366" height="606" alt="A Food card to play: all the farmland on Earth, to cut where the share that feeds animals ends" loading="lazy" decoding="async"></figure>
+        <figure class="play-card" data-page="/cards/pages/art-turn-the-ambassadors.html" data-mark="#subject-art" data-t-subject="Art" style="--c:#FF00A8; --o:1"><img src="/cards/thumbs/large/art-turn-the-ambassadors-front.webp" width="366" height="606" alt="An Art card to play: Holbein’s two ambassadors, to turn until the smear on the floor is something" loading="lazy" decoding="async"></figure>
+        <figure class="play-card" data-page="/cards/pages/history-caesar-cipher-wheel.html" data-mark="#subject-history" data-t-subject="History" style="--c:#FFB000; --o:2"><img src="/cards/thumbs/large/history-caesar-cipher-wheel-front.webp" width="366" height="606" alt="A History card to play: Caesar’s cipher on a wheel, to turn until the words are Latin" loading="lazy" decoding="async"></figure>
+        <figure class="play-card" data-page="/cards/pages/philosophy-erase-the-dream.html" data-mark="#subject-philosophy" data-t-subject="Philosophy" style="--c:#4C6FFF; --o:3"><img src="/cards/thumbs/large/philosophy-erase-the-dream-front.webp" width="366" height="606" alt="A Philosophy card to play: a man by the fire, perhaps a dream, to rub out until only what is certain is left" loading="lazy" decoding="async"></figure>
+        <figure class="play-card" data-page="/cards/pages/maths-stack-the-books.html" data-mark="#subject-maths" data-t-subject="Maths" style="--c:#0E9A70; --o:3"><img src="/cards/thumbs/large/maths-stack-the-books-front.webp" width="366" height="606" alt="A Maths card to play: a pile of books on the edge of a table, to slide out over it" loading="lazy" decoding="async"></figure>
+        <figure class="play-card" data-page="/cards/pages/medicine-headline-18-percent.html" data-mark="#subject-medicine" data-t-subject="Medicine" style="--c:#FF3B30; --o:3"><img src="/cards/thumbs/large/medicine-headline-18-percent-front.webp" width="366" height="606" alt="A Medicine card to play: a headline on bacon and cancer, with one misleading word to find" loading="lazy" decoding="async"></figure>
+      <span class="play-tap" aria-hidden="true">Tap to play</span>
+    </div>
+  </div>
+</section>
+
 <section class="five" id="today" hidden aria-labelledby="five-title">
   <div class="wrap row-head">
     <p class="five-when" data-reveal><span class="live-dot" aria-hidden="true"></span><span>Today’s challenge</span><span class="sep" aria-hidden="true">·</span><span id="five-date"></span><span class="sep" aria-hidden="true">·</span><span id="five-next"></span></p>
@@ -564,7 +586,7 @@
       <p>From your subjects. Some are drawings you can play with.</p>
       <div class="peek">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-today.webp" width="840" height="1826" alt="Today: the first of five cards, a Technology card with a drawing of the steep Eshima Ohashi bridge, asking how long and tall it is and why it is special" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-today.webp" width="840" height="1826" alt="Today: the first of five cards, a History card with Caesar’s cipher on a wheel, to turn until it is Latin" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -588,7 +610,7 @@
       <p>Then see whether you were right to be.</p>
       <div class="peek foot">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-sure.webp" width="840" height="1826" alt="A Nature card answered: a forecast's 30 per cent chance of rain, the answer picked, and How sure are you? from 50 to 90 per cent" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-sure.webp" width="840" height="1826" alt="A Space card answered: which planet is closest to Earth, averaged over time, the answer picked, and How sure are you? from 50 to 90 per cent" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -600,7 +622,7 @@
       <p>The answer and what to keep. At its foot, Go deeper and Why this card.</p>
       <div class="peek foot">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-words.webp" width="840" height="1826" alt="A Nature card turned over: Right, at 80 per cent sure, the answer on what a chance of rain means, the trap, what to keep, and Go deeper and Why this card at its foot" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-words.webp" width="840" height="1826" alt="A Space card turned over: Right, at 80 per cent sure, the answer with its three distances as bars, the trap, what to keep, and Go deeper and Why this card at its foot" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -633,7 +655,7 @@
       <p>The day ends on tomorrow’s first subject and when it comes. A streak, with a day off to spare for the evening you forget.</p>
       <div class="peek">
         <div class="device" style="--w:230px">
-          <img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="The day done: the five read, a Space card with a globe to tap at the front, tomorrow’s first subject and when it comes, and the way to Your journey" loading="lazy" decoding="async">
+          <img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="The day done: the five read, a Philosophy card with a dream to rub out at the front, tomorrow’s first subject and when it comes, and the way to Your journey" loading="lazy" decoding="async">
           <i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i>
         </div>
       </div>
@@ -766,45 +788,41 @@
     <div>
       <p class="eyebrow" data-reveal>Explore</p>
       <h2 class="h2" data-reveal style="--d:70ms">When the five are done.</h2>
-      <p class="lede" data-reveal style="--d:140ms">The middle tab reads like a paper: the same top every morning for everyone, something new every day, and most of it free.</p>
-      <ul class="feature-list" data-reveal style="--d:200ms">
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="3.4" height="12" rx="1.2"/><rect x="10.3" y="6" width="3.4" height="12" rx="1.2"/><rect x="17.1" y="6" width="3.4" height="12" rx="1.2"/></svg></i><span><b>Today’s challenge</b>Five questions from five subjects, the same for everyone today. Lock them in, then see how you did beside everyone who played.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></svg></i><span><b>The news, a story to a card</b>What happened these days and why it matters, written from the reports of several outlets, which every story lists.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 17c-1.8-.9-2.8-2.6-2.8-4.6 0-2.7 1.6-4.6 4.3-5.6M15.5 17c-1.8-.9-2.8-2.6-2.8-4.6 0-2.7 1.6-4.6 4.3-5.6"/></svg></i><span><b>Line of the day</b>One line, checked against where it was first written.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/></svg></i><span><b>Skills</b>Critical thinking, better decisions, money and nine more. Open one for the cards, the books and the courses that train it.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M9 3v4M15 3v4"/></svg></i><span><b>Something new every day</b>A number to remember, a question with no right answer, a guess, a person worth knowing: one a day, the same for everyone.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.3 4.7 5.2.8-3.8 3.7.9 5.2L12 16l-4.6 2.4.9-5.2-3.8-3.7 5.2-.8z"/></svg></i><span><b>Worth your time</b>The top of the week counts real readers only. Until there are enough of them, the shelf shows Astute’s own picks and says so.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="12" height="13" rx="3"/><path d="M4.5 8.5v8a3.5 3.5 0 0 0 3.5 3.5h7.5"/></svg></i><span><b>Keep exploring</b>Under it all, more cards in every shape: drawings to play with, guesses, numbers and true stories.</span></li>
-      </ul>
+      <p class="lede" data-reveal style="--d:140ms">Pick a subject and follow it, a short step at a time, to the check at the end.</p>
+      <dl class="holds" data-reveal style="--d:200ms">
+        <div><dt>A path for every subject</dt><dd>Ten cards a step. The first step is free.</dd></div>
+        <div><dt>Today’s challenge</dt><dd>Five questions, the same for everyone. Up to 500 points.</dd></div>
+        <div><dt>The news, a story to a card</dt><dd>What happened and why, with the outlets that reported it.</dd></div>
+      </dl>
     </div>
     <div class="feature-art pair-art" data-reveal style="--d:120ms">
-      <div class="device behind"><img class="screen" src="/assets/app-news.webp" width="840" height="1826" alt="The latest news on Explore, a story to a card: Europe's Hera probe and the asteroid NASA hit in 2022, and Astute’s picks under it" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <div class="device"><img class="screen" src="/assets/app-explore.webp" width="840" height="1826" alt="Explore: Today’s challenge at the top, five questions from five subjects, the same for everyone today, and Astute’s picks under it" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
+      <div class="device behind"><img class="screen" src="/assets/app-explore.webp" width="840" height="1826" alt="Explore: Today’s challenge at the top, five questions from five subjects, the same for everyone today, and your paths under it" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
+      <div class="device"><img class="screen" src="/assets/app-path.webp" width="840" height="1826" alt="The Economics path, See through prices, money and the news: chapter 1 of 4, two steps done, the third four cards in, a course and a check still to come" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
     </div>
   </div>
 </section>
 
 <!-- ── Learn ────────────────────────────────────────────────────────── -->
-<section class="section ruled" id="learn">
+<section class="section ruled learn" id="learn">
   <div class="lights lights-soft" aria-hidden="true"><div class="light y" style="left:-22%; top:-4%"></div><div class="light v" style="right:-30%; bottom:-34%; left:auto"></div></div>
-  <div class="wrap split rel">
-    <div>
-      <p class="eyebrow" data-reveal>Learn</p>
-      <h2 class="h2" data-reveal style="--d:70ms">Books and courses, by the time you have.</h2>
-      <p class="lede" data-reveal style="--d:140ms">A lesson when you have two minutes, a whole book when you have fifteen.</p>
-      <ul class="feature-list" data-reveal style="--d:200ms">
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l8-3 8 3-8 3z"/><path d="M7 9v5c0 1.5 2.2 3 5 3s5-1.5 5-3V9"/></svg></i><span><b>Courses</b>Pick one thing and get good at it: four short lessons, each with its question, then a check on all of it.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19"/></svg></i><span><b>Books</b>The big ideas of a bestseller in five cards. One book is free every week.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 1 7.5 18H19"/></svg></i><span><b>A book in fifteen minutes</b>A whole book, to read or to listen to, in about a quarter of an hour.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4v16M9.5 4v16"/><path d="M14 5l4.5 1.2-3.8 14-4.4-1.2z"/></svg></i><span><b>Your library</b>The books you saved for later, the ones you started and the ones you finished, on one shelf.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></i><span><b>What founders read</b>Books that founders and investors have recommended in public, in their own words, with where they said them.</span></li>
-      </ul>
-      <p class="sub" data-reveal style="--d:260ms">Your first course is free, all of it, and so is the book of the week. Every course and every book, whole, come with Astute<span class="plus-sign">+</span>.</p>
-    </div>
-    <div class="feature-art pair-art left" data-reveal style="--d:120ms">
-      <div class="device behind"><img class="screen" src="/assets/app-learn.webp" width="840" height="1826" alt="The courses, each with its cover: Never fall for a price trick, Read any number, How we know the universe, Decide better" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <div class="device"><img class="screen" src="/assets/app-books.webp" width="840" height="1826" alt="Books on Explore: the book of the week, Thinking in Bets, free this week, and a shelf of covers under it" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-    </div>
+  <div class="wrap center rel">
+    <h2 class="h2" data-reveal>Books and courses, by the time you have.</h2>
+  </div>
+  <div class="covers" data-covers data-reveal style="--d:120ms">
+    <figure class="cover" style="--i:-2.5; --c:#8C1D3F"><img src="/assets/covers/body-sleep.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">Get a good night’s sleep</figcaption></figure>
+    <figure class="cover" style="--i:-1.5; --c:#E2480F"><img src="/assets/covers/economics-price-tricks.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">Never fall for a price trick</figcaption></figure>
+    <figure class="cover" style="--i:-0.5; --c:#1463EC"><img src="/assets/covers/maths-read-numbers.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">Read any number</figcaption></figure>
+    <figure class="cover" style="--i:0.5; --c:#3B2FC9"><img src="/assets/covers/space-how-we-know.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">How we know the universe</figcaption></figure>
+    <figure class="cover" style="--i:1.5; --c:#7B34E0"><img src="/assets/covers/psychology-decide-better.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">Decide better</figcaption></figure>
+    <figure class="cover" style="--i:2.5; --c:#0A8A50"><img src="/assets/covers/economics-money-grows.webp" width="560" height="837" alt="" loading="lazy" decoding="async"><figcaption class="cover-t">How money grows</figcaption></figure>
+  </div>
+  <div class="wrap rel">
+      <dl class="figures" data-reveal style="--d:200ms">
+        <div><dt>2 min</dt><dd>A lesson, with its question.</dd></div>
+        <div><dt>5 cards</dt><dd>The big ideas of a bestseller.</dd></div>
+        <div><dt>15 min</dt><dd>A whole book, to read or to hear.</dd></div>
+      </dl>
+    <p class="sub" data-reveal style="--d:260ms">Your first course is free, all of it, and so is the book of the week. The others come with Astute<span class="plus-sign">+</span>.</p>
   </div>
 </section>
 
@@ -815,16 +833,13 @@
     <div>
       <p class="eyebrow" data-reveal>Your journey</p>
       <h2 class="h2" data-reveal style="--d:70ms">A score that starts at 0.</h2>
-      <p class="lede" data-reveal style="--d:140ms">Every answer moves your Astute score, and a hard card got right moves it most. There is no top.</p>
-      <ul class="feature-list" data-reveal style="--d:200ms">
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h4v-4h4v-4h4V7h4"/></svg></i><span><b>Levels</b>Seven of them, from Curiosity to Acumen. Each one is told once, on the day you reach it, after the day’s cards.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></i><span><b>Skills</b>Pick what you want to get better at, such as numbers and statistics or spotting fakes. Every card that trains a skill moves its score.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V10M12 19V5M18 19v-7"/></svg></i><span><b>How sure against how right</b>Week by week, with the reasoning moves you keep missing.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-4 4v-4.2A2.5 2.5 0 0 1 5 12.5z"/></svg></i><span><b>A note on you, every week</b>You ask, and an AI model writes it from your week’s numbers: where you slipped, and what to practise next.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/><path d="M12 4v2M20 12h-2"/></svg></i><span><b>A journey for each subject</b>Your accuracy in it, your last eight weeks, its courses and books, and the ideas to review before they fade.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M6 13v5a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-5"/></svg></i><span><b>Yours to send</b>The day’s five as a picture, and a new level when you reach one.</span></li>
-      </ul>
-      <p class="sub" data-reveal style="--d:260ms">Your score is on your profile on every plan, and every new level is told. Your journey, week by week, a journey for each subject and the weekly note on you come with Astute<span class="plus-sign">+</span>.</p>
+      <p class="lede" data-reveal style="--d:140ms">Every answer moves it, and a hard card got right moves it most. There is no top.</p>
+      <dl class="holds" data-reveal style="--d:200ms">
+        <div><dt>Seven levels</dt><dd>From Curiosity to Acumen.</dd></div>
+        <div><dt>A score for each skill</dt><dd>Pick what to get better at. Every card that trains it moves it.</dd></div>
+        <div><dt>How sure, against how right</dt><dd>Week by week, with the traps you keep falling for.</dd></div>
+      </dl>
+      <p class="sub" data-reveal style="--d:260ms">The score is free. Your journey week by week, and the weekly note on you, come with Astute<span class="plus-sign">+</span>.</p>
     </div>
     <div class="journey-art" data-reveal style="--d:120ms">
       <div class="device behind"><img class="screen" src="/assets/app-subject.webp" width="840" height="1826" alt="Your Space journey: 40 ideas learned in Space, the level Expert, 76 per cent right, your last eight weeks, and the card to read next" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
@@ -958,73 +973,13 @@
   </ul>
 </section>
 
-<!-- ── Inside the app ───────────────────────────────────────────────── -->
-<section class="section ruled" id="inside">
-  <div class="lights lights-soft" aria-hidden="true"><div class="light t" style="right:-20%; top:-10%"></div><div class="light v" style="left:-26%; bottom:-34%"></div></div>
-  <div class="wrap row-head">
-    <p class="eyebrow" data-reveal>Inside</p>
-    <h2 class="h2" data-reveal style="--d:70ms">The app, screen by screen.</h2>
-    <p class="lede" data-reveal style="--d:140ms">A card of the day and its answer, what is under it, the finished day, the news, books and courses, a subject’s journey and your profile.</p>
-    <div class="row-nav" data-hide-mobile><button type="button" class="row-btn" data-row="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="row-btn" data-row="next" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-  </div>
-  <div class="row gallery" data-scroll-row data-reveal-group>
-    <figure class="shot" data-reveal style="--d:0ms">
-      <div class="device"><img class="screen" src="/assets/app-today.webp" width="840" height="1826" alt="Today: the first of five cards, a drawing of the Eshima Ohashi bridge, with a button to build it a piece at a time" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>01</b>Today</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:70ms">
-      <div class="device"><img class="screen" src="/assets/app-flipped.webp" width="840" height="1826" alt="The answer: a drawn card turned over, a thousand ships idle in the Gulf worth over 25 billion dollars, what it means, what to keep and the source" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>02</b>The answer</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:140ms">
-      <div class="device"><img class="screen" src="/assets/app-deeper.webp" width="840" height="1826" alt="Go deeper on a card about a stock tip that is right ten weeks in a row: the idea explained simply, and why it matters, which is part of Astute+" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>03</b>Go deeper</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:210ms">
-      <div class="device"><img class="screen" src="/assets/app-day-done.webp" width="840" height="1826" alt="The day done: the five read, a Space card with a globe to tap at the front, tomorrow’s first subject and when it comes, and the way to Your journey" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>04</b>Day done</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:280ms">
-      <div class="device"><img class="screen" src="/assets/app-news.webp" width="840" height="1826" alt="The latest news on Explore, a story to a card: Europe's Hera probe and the asteroid NASA hit in 2022, and Astute’s picks" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>05</b>The news</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:350ms">
-      <div class="device"><img class="screen" src="/assets/app-learn.webp" width="840" height="1826" alt="The courses: six covers, from price tricks and numbers to sleep and money" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>06</b>Courses</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:420ms">
-      <div class="device"><img class="screen" src="/assets/app-books.webp" width="840" height="1826" alt="Books: the book of the week, free this week, and a shelf of covers" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>07</b>Books</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:490ms">
-      <div class="device"><img class="screen" src="/assets/app-subject.webp" width="840" height="1826" alt="Your Space journey: ideas learned, the level in Space, how often right, the last eight weeks and the card to read next" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>08</b>Your subject</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:560ms">
-      <div class="device"><img class="screen" src="/assets/app-level.webp" width="840" height="1826" alt="A new level, Judgement, reached at an Astute score of 158, with the skill that rose most this week" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>09</b>New level</figcaption>
-    </figure>
-    <figure class="shot" data-reveal style="--d:630ms">
-      <div class="device"><img class="screen" src="/assets/app-profile.webp" width="840" height="1826" alt="The profile: an Astute score of 237, up 82 this week, the way to Your journey, the week's days read and the Astute+ plans" loading="lazy" decoding="async"><i class="island"></i><i class="glare"></i><i class="side r"></i><i class="side l1"></i><i class="side l2"></i><i class="side l3"></i></div>
-      <figcaption><b>10</b>Profile</figcaption>
-    </figure>
-  </div>
-  <div class="row-dots" data-row-dots aria-hidden="true"></div>
-</section>
-
 <!-- ── Widgets ──────────────────────────────────────────────────────── -->
 <section class="section ruled" id="widgets">
   <div class="wrap split">
     <div>
       <p class="eyebrow" data-reveal>Widgets</p>
       <h2 class="h2" data-reveal style="--d:70ms">On your home screen.</h2>
-      <p class="lede" data-reveal style="--d:140ms">Today's card on your home screen, your streak on your lock screen, and how far through the day you are. Every card on them opens itself in the app.</p>
-      <ul class="widget-list" data-reveal style="--d:200ms">
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h5"/></svg></i><span><b>Today's card</b>The next of today's cards, before you open the app.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8" opacity=".35"/><path d="M12 4a8 8 0 0 1 8 8"/></svg></i><span><b>Your streak</b>A number on the home screen, a ring on the lock screen.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h8"/></svg></i><span><b>Today's five</b>How far through the day you are, at a glance.</span></li>
-        <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="7.5" height="7.5" rx="2"/><rect x="13" y="4" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></svg></i><span><b>Today's shelf</b>Cards from the top of Explore, the same for everyone, and only today.</span></li>
-      </ul>
+      <p class="lede" data-reveal style="--d:140ms">Today’s card on your home screen, your streak on your lock screen. A tap opens the card in the app.</p>
     </div>
     <div class="widgets-art" data-reveal style="--d:120ms">
       <div class="widgets-home">
@@ -1084,7 +1039,7 @@
         <ul class="feats">
           <li>Five cards every morning</li>
           <li>Two chosen for you, three at random from your subjects</li>
-          <li>Explore, with Today’s challenge and the news</li>
+          <li>Explore: 20 cards a day, Today’s challenge and the news</li>
           <li>Your score and your level</li>
           <li>The book of the week, whole</li>
           <li>A week of the days you’ve read</li>
@@ -1098,7 +1053,7 @@
             <span class="badge save">Save 62%</span>
             <span class="head"><span class="pick-dot" aria-hidden="true"></span>Yearly</span>
             <span class="amount"><b>€44.99</b><span>/yr</span></span>
-            <span class="per">€3.75 a month · 14 days free</span>
+            <span class="per">€3.75 a month</span>
           </button>
           <button type="button" class="pick" data-plan="monthly" aria-pressed="false">
             <span class="head"><span class="pick-dot" aria-hidden="true"></span>Monthly</span>
@@ -1132,7 +1087,7 @@
     <div class="faq" data-reveal style="--d:140ms">
       <div class="faq-item open" data-faq-item>
         <h3><button type="button" class="faq-q" data-faq aria-expanded="true" aria-controls="faq-1"><span>Is Astute free?</span><span class="faq-icon" data-faq-icon aria-hidden="true"></span></button></h3>
-        <div data-faq-panel id="faq-1"><div><p class="faq-a">Yes. Every morning you get five cards: two chosen for you and three at random from the subjects you picked. Explore is free too, with Today’s challenge and the news, and so are your score, your level and a week of the days you’ve read. Astute+ makes all five cards yours, and adds your journey, a weekly note on you, an assistant on every card, every course and book whole, and every day you’ve read.</p></div></div>
+        <div data-faq-panel id="faq-1"><div><p class="faq-a">Yes. Every morning you get five cards: two chosen for you and three at random from the subjects you picked. Explore is free too, 20 cards a day, with Today’s challenge and the news, and so are your score, your level and a week of the days you’ve read. Astute+ makes all five cards yours, and adds your journey, a weekly note on you, an assistant on every card, every course and book whole, and every day you’ve read.</p></div></div>
       </div>
       <div class="faq-item" data-faq-item>
         <h3><button type="button" class="faq-q" data-faq aria-expanded="false" aria-controls="faq-2"><span>How do the two free weeks work, and how do I cancel?</span><span class="faq-icon" data-faq-icon aria-hidden="true"></span></button></h3>
@@ -1173,6 +1128,7 @@
 <!-- ── The last word ────────────────────────────────────────────────── -->
 <section class="section cta" id="download">
   <div class="wrap">
+    <div class="edge" data-edge aria-hidden="true"></div>
     <h2 data-reveal style="--d:70ms">Two minutes.<br>Every morning.</h2>
     <div class="get" data-reveal style="--d:140ms">
       <div class="stores large center"><!-- @stores --><a class="store store-app-store store-soon" href="/get#notify" aria-label="App Store: coming soon. Be told the day it is there"><svg viewBox="0 0 119.66407 40" width="156" height="52" aria-hidden="true" focusable="false"><use href="#badge-app-store"/></svg><span class="soon" aria-hidden="true">Coming soon</span></a><a class="store store-google-play" href="https://play.google.com/store/apps/details?id=com.astuto.app" aria-label="Get it on Google Play"><svg viewBox="-0.11 0 239.17 70.87" width="175" height="52" aria-hidden="true" focusable="false"><use href="#badge-google-play"/></svg></a><!-- /@stores --></div>

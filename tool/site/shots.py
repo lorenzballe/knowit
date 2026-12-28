@@ -39,6 +39,7 @@ SHOTS = {
     'explore': ('app-explore', PHONE),
     'learn': ('app-learn', PHONE),
     'books': ('app-books', PHONE),
+    'path': ('app-path', PHONE),
     'subject': ('app-subject', PHONE),
     'explore-news': ('app-news', PHONE),
     'journey': ('app-journey', PHONE),
