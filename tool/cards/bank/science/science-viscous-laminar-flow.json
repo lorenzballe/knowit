@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why does honey pour in smooth layers while water turns turbulent?",
-  "answer": "Honey stays smooth because the Reynolds number weighs speed, density and pipe size against viscosity. With those three held the same, raising viscosity lowers the number, so the flow stays laminar instead of turning turbulent. The page compares two fluids in the same pipe at the same speed.",
+  "answer": "Honey stays smooth because its thickness wins over its motion. The Reynolds number weighs speed, density and pipe size against viscosity: raise the viscosity and the number drops, so the flow slides in layers instead of tumbling.",
   "move": "More viscous means a lower Reynolds number: smooth, parallel layers.",
   "keywords": [
     "honey",

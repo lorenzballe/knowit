@@ -24,13 +24,13 @@
       <svg id="pic" aria-label="A newspaper page with a map of the sea"></svg>
       <button id="press"><span class="bar" id="bar"></span><span class="lab" id="lab">Hold to run the press</span></button>
       <div id="why" class="gone">
-        <p class="big">A newspaper, in 1964</p>
-        <p class="body">Journalist Edward Van Winkle Jones kept claiming that strange things happened there, all from one mysterious cause. In ’64 another newspaper, citing Jones, introduced the name “Bermuda Triangle”, and the legend was born.</p>
+        <p class="big">A magazine writer, in 1964</p>
+        <p class="body">In 1950 a reporter, E. V. W. Jones, listed ships and planes lost there as one mystery. In February 1964 Vincent Gaddis gave the place its name in the magazine Argosy, and the legend was born.</p>
       </div>
     </div>
     <p class="say" id="say">Hold the button and watch the legend form.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The “Bermuda Triangle” was born in print in 1964, not out at sea.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Cosa c'è di vero nel "mistero" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025).</span></div>
+    <div class="foot"><span class="src">Source · Gaddis, Argosy, February 1964</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -83,7 +83,7 @@ Kit.onShow.card=()=>{
 function draw(){
   const p=P.p, g=G; if(!g) return;
   Kit.$('bar').style.width=(p*100)+'%';
-  g.mast.textContent='THE NEWSPAPER · '+(p>=.58?'1964':'19··');
+  g.mast.textContent=p>=.58?'ARGOSY · 1964':'THE NEWSPAPER · 1950';
   g.dots.forEach((d,i)=>d.setAttribute('opacity',seg(p,DOTS[i][2],DOTS[i][2]+.04)));
   const lk=seg(p,.32,.45)*(1-seg(p,.6,.72));
   g.links.forEach(l=>l.setAttribute('opacity',lk*.8));
@@ -100,8 +100,8 @@ function draw(){
   g.bars[1].setAttribute('opacity',n>A.length?0:1);
   const s=seg(p,.95,1); g.stamp.setAttribute('opacity',s);
   g.cap.textContent = p<.3?'Ships and planes lost, each on its own.'
-    : p<.58?'Jones: one mysterious cause behind them all.'
-    : '’64: another paper, citing Jones, names it.';
+    : p<.58?'1950: a reporter makes them one mystery.'
+    : '’64: a magazine gives the place a name.';
 }
 
 function done(){

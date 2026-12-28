@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/topics.dart' show quieter;
 import '../../models/scene.dart';
 import '../../theme.dart';
 
@@ -364,7 +365,7 @@ class _BeautySceneViewState extends State<BeautySceneView>
                       size: compact ? 12 : 13,
                       weight: FontWeight.w500,
                       height: 1.3,
-                      color: ink.withValues(alpha: 0.66),
+                      color: quieter(ink),
                     ),
                   ),
                 ),

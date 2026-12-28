@@ -43,6 +43,7 @@ import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/video_card.dart' show VideoCardHero, videoHeroTag;
 import '../../explore_block.dart';
+import 'chapter_head.dart';
 import 'feed_cap.dart';
 import 'layout.dart';
 import 'shelves.dart';
@@ -802,9 +803,20 @@ class FeedBlock extends ExploreBlock
       );
     }
     if (bands.isEmpty) return null;
+    final String? title = section.title(host.language);
+    final String? line = section.subtitle(host.language);
+    if (title != null && opensChapter(section)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _FeedChapter(title: title, line: line),
+          ...bands,
+        ],
+      );
+    }
     return SectionFrame(
-      title: section.title(host.language),
-      line: section.subtitle(host.language),
+      title: title,
+      line: line,
       child: Column(children: bands),
     );
   }
@@ -818,6 +830,21 @@ class FeedBlock extends ExploreBlock
     key: ValueKey('feed-${section.id}'),
     host: host,
     section: section,
+  );
+}
+
+/// The feed's name as the page's last chapter, with the room its first band
+/// wants under it.
+class _FeedChapter extends StatelessWidget {
+  const _FeedChapter({required this.title, required this.line});
+
+  final String title;
+  final String? line;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 18),
+    child: ChapterHead(title: title, line: line),
   );
 }
 
@@ -893,7 +920,13 @@ class _FeedSliverState extends State<FeedSliver> {
           if (title == null && line == null) return const SizedBox.shrink();
           return host.watch(
             section,
-            SectionFrame(title: title, line: line, child: const SizedBox()),
+            title != null && opensChapter(section)
+                ? _FeedChapter(title: title, line: line)
+                : SectionFrame(
+                    title: title,
+                    line: line,
+                    child: const SizedBox(),
+                  ),
           );
         }
         // The day's end of the flow, where the next band would have been.

@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: science-glass-pass-window -->
-<title>Why glass lets light through but not UV</title>
+<title>What glass lets through</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
@@ -14,23 +14,24 @@
 <article class="card" id="card" data-topic="science" data-kind="Explore · slide">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">LIGHT &amp; GLASS</span></div>
-    <h2 class="q">Why is glass transparent to light but not to UV rays?</h2>
+    <h2 class="q">Why does glass let light in but stop the UV that burns you?</h2>
     <div class="stagebox" id="stage"><svg id="lab"></svg></div>
-    <div id="why" class="gone"><p class="body">Light comes in many frequencies, and a material lets only some of them through. Glass lets visible light pass, so it looks clear. Ultraviolet is outside its window, so it is stopped.</p></div>
-    <p class="say" id="say">Drag along the colour bar: try visible light, then go past violet.</p>
+    <div id="why" class="gone"><p class="body">Light comes in many frequencies, and a material lets only some of them through. Glass passes visible light, so it looks clear, and most UV-A too. It stops UV-B, the kind that burns skin.</p></div>
+    <p class="say" id="say">Drag along the colour bar: try visible light, then go past violet, to the very end.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Transparent is never absolute: it always means "transparent to which frequencies".</div>
-    <div class="foot"><span class="src">Source · Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021).</span></div>
+    <div class="foot"><span class="src">Source · Duarte et al., 2009, on glass and ultraviolet</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
 const VIS = 0.7;           // fraction of the bar that is visible light; the rest is UV
+const UVA = 0.85;          // up to here UV-A, which ordinary glass mostly passes; past it UV-B, which it stops
 let F = 0.12, seenVis = false, seenUV = false, done = false, dash = 0;
 let G = null;              // current geometry and elements
 
 function col(f){ return f <= VIS ? `hsl(${Math.round(f/VIS*275)},100%,38%)` : '#5b2fb0'; }
 function nameOf(f){
-  if (f > VIS) return 'Ultraviolet';
+  if (f > VIS) return f > UVA ? 'UV-B' : 'UV-A';
   const h = f/VIS;
   return h < .12 ? 'Red light' : h < .24 ? 'Orange light' : h < .34 ? 'Yellow light' : h < .55 ? 'Green light' : h < .76 ? 'Blue light' : 'Violet light';
 }
@@ -38,19 +39,19 @@ function nameOf(f){
 function draw(){
   if (!G) return;
   const {beam, rest, refl, face, spot, read, handle, x0, x1, gL, gR, sx, scrX, by, f} = G;
-  const c = col(F), uv = F > VIS;
+  const c = col(F), uv = F > UVA, uva = F > VIS && !uv;
   beam.setAttribute('x2', gL);
   beam.setAttribute('stroke', c);
-  beam.setAttribute('stroke-dasharray', uv ? `${f*.5} ${f*.7}` : `${f*1.2} ${f*.35}`);
+  beam.setAttribute('stroke-dasharray', uv || uva ? `${f*.5} ${f*.7}` : `${f*1.2} ${f*.35}`);
   rest.setAttribute('stroke', c);
-  rest.style.opacity = uv ? 0 : 1;
+  rest.style.opacity = uv ? 0 : uva ? .7 : 1;
   refl.setAttribute('stroke', c);
   refl.style.opacity = uv ? .9 : 0;
   face.style.opacity = uv ? 1 : 0;
   face.setAttribute('fill', c);
   spot.setAttribute('fill', c);
-  spot.style.opacity = uv ? 0 : 1;
-  read.textContent = `${nameOf(F)} · ${uv ? 'blocked by the glass' : 'goes through'}`;
+  spot.style.opacity = uv ? 0 : uva ? .7 : 1;
+  read.textContent = `${nameOf(F)} · ${uv ? 'stopped by the glass' : uva ? 'mostly goes through' : 'goes through'}`;
   read.setAttribute('fill', uv ? '#a3002f' : '#10100c');
   handle.setAttribute('cx', x0 + F*(x1-x0));
   handle.setAttribute('fill', c);
@@ -60,7 +61,7 @@ function setF(v, fromReader){
   F = Math.max(0, Math.min(1, v));
   if (fromReader){
     if (F < VIS - .04) seenVis = true;
-    if (F > VIS + .04) seenUV = true;
+    if (F > UVA + .03) seenUV = true;
   }
   draw();
   if (seenVis && seenUV && !done) finish();
@@ -94,8 +95,7 @@ Kit.onShow.card = () => {
   const defs = Kit.mk('defs', {}, svg);
   const gr = Kit.mk('linearGradient', {id: 'spec', x1: 0, x2: 1, y1: 0, y2: 0}, defs);
   for (let i = 0; i <= 10; i++) Kit.mk('stop', {offset: i/10*VIS, 'stop-color': `hsl(${i*27.5},100%,58%)`}, gr);
-  Kit.mk('stop', {offset: VIS + .001, 'stop-color': '#4b2d86'}, gr);
-  Kit.mk('stop', {offset: 1, 'stop-color': '#24163f'}, gr);
+  for (const [at, c] of [[VIS + .001, '#5b3a9c'], [UVA, '#4b2d86'], [UVA + .001, '#2a1a4a'], [1, '#1c1133']]) Kit.mk('stop', {offset: at, 'stop-color': c}, gr);
   const gl = Kit.mk('filter', {id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%'}, defs);
   Kit.mk('feGaussianBlur', {stdDeviation: f*.2, result: 'b'}, gl);
   const m = Kit.mk('feMerge', {}, gl); Kit.mk('feMergeNode', {in: 'b'}, m); Kit.mk('feMergeNode', {in: 'SourceGraphic'}, m);
@@ -128,18 +128,19 @@ Kit.onShow.card = () => {
   // spectrum bar = the control
   const x0 = W*.06, x1 = W*.94, th = f*1.1;
   Kit.mk('rect', {x: x0, y: trY - th/2, width: x1 - x0, height: th, rx: th/2, fill: 'url(#spec)'}, svg);
-  const xv = x0 + VIS*(x1-x0);
+  const xv = x0 + VIS*(x1-x0), xa = x0 + UVA*(x1-x0);
   t((x0 + xv)/2, regY, 'VISIBLE', {}).style.fill = ink;
-  t((xv + x1)/2, regY, 'ULTRAVIOLET', {}).style.fill = ink;
+  t((xv + xa)/2, regY, 'UV-A', {}).style.fill = ink;
+  t((xa + x1)/2, regY, 'UV-B', {}).style.fill = ink;
   if (!low) { const ax = t(W/2, axisY, 'lower frequency  →  higher frequency', {fs: f*.9}); ax.style.fill = ink; ax.style.opacity = .7; }
 
   // the pass window, revealed at the end
   const win = Kit.mk('g', {}, svg);
   win.style.opacity = done ? 1 : 0;
   const wb = winY + .45*f;
-  const p = Kit.mk('path', {d: `M${x0+2},${trY - th/2 - 3} V${wb} H${xv-2} V${trY - th/2 - 3}`, fill: 'none', 'stroke-width': 2}, win);
+  const p = Kit.mk('path', {d: `M${x0+2},${trY - th/2 - 3} V${wb} H${xa-2} V${trY - th/2 - 3}`, fill: 'none', 'stroke-width': 2}, win);
   p.style.stroke = ink;
-  const wt = Kit.mk('text', {x: (x0 + xv)/2, y: winY, 'text-anchor': 'middle'}, win);
+  const wt = Kit.mk('text', {x: (x0 + xa)/2, y: winY, 'text-anchor': 'middle'}, win);
   wt.textContent = "glass's pass window"; wt.style.font = `700 ${f*.95}px var(--body)`; wt.style.fill = ink;
 
   const handle = Kit.mk('circle', {cy: trY, r: th*.85, stroke: '#ffffff', 'stroke-width': 3}, svg);
@@ -172,7 +173,7 @@ Kit.onEnter.card = () => {
 Kit.play.card = async () => {
   const w = ms => new Promise(r => setTimeout(r, ms));
   setF(.4, true); await w(200);
-  setF(.88, true); await w(700);
+  setF(.94, true); await w(700);
 };
 // Drawn again at the size it now has when the answer takes room from it: never shrunk whole into a corner.
 // Left too little room to draw again (a small phone), it keeps the drawing it has, shown smaller, whole: on the smallest phone under 150 px, where this drawing's labels would crowd.

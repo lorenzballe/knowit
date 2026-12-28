@@ -8465,7 +8465,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileGuideLine =>
-      'Tus temas, habilidades y recordatorio, justo debajo.';
+      'Temas y habilidades, aquí debajo. El recordatorio, en el engranaje.';
 
   @override
   String get profileGuideClose => 'Cerrar';
@@ -9015,7 +9015,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'Cuando quieras, en las suscripciones de tu tienda: en iPhone, en Ajustes, bajo tu nombre, luego Suscripciones; en Android, en Play Store, en Pagos y suscripciones. O desde Gestionar suscripción en tu Perfil.';
+      'Cuando quieras, en las suscripciones de tu tienda: en iPhone, en Ajustes, bajo tu nombre, luego Suscripciones; en Android, en Play Store, en Pagos y suscripciones. O en la app: Perfil → Ajustes → Gestionar suscripción.';
 
   @override
   String get paywallFaqBeginnerQ => '¿Es para principiantes?';
@@ -9050,11 +9050,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => 'Acceso completo: cada carta, curso y libro';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'Día $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'Te avisamos';
@@ -10159,7 +10154,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Lo que escribes va a Claude, la IA de Anthropic, sin tu nombre. Para la nota semanal van también tus números de la semana. Cambia de idea cuando quieras, en tu Perfil.';
+      'Lo que escribes va a Claude, la IA de Anthropic, sin tu nombre. Para la nota semanal van también tus números de la semana. Cambia de idea cuando quieras: Perfil → Ajustes.';
 
   @override
   String get aiWordsYes => 'Sí, mándalo';
@@ -10433,4 +10428,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Tu primer curso es gratis.';
+
+  @override
+  String get settingsTitle => 'Ajustes';
 }

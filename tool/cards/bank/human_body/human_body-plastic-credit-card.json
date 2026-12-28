@@ -6,14 +6,14 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How much plastic does an average person ingest each week?",
-  "answer": "An average person ingests about 5 grams of plastic each week, roughly the weight of a credit card. It arrives as tiny bits that end up in what we eat and drink. Each meal adds only a crumb, but the crumbs add up over the week.",
-  "move": "We swallow about 5 g of plastic a week, a credit card's worth, mostly through food and drink.",
+  "question": "They say we eat a credit card of plastic a week. Do we?",
+  "answer": "No. Going by what has been measured in food, water and air, an adult takes in about 4 millionths of a gram of plastic a week. The famous 5 grams came from a 2019 estimate that later studies found far too high. At the measured rate, filling a credit card would take over 20,000 years.",
+  "move": "There is plastic in our food, but a week of it weighs millionths of a gram, not a credit card.",
   "keywords": [
     "plastic",
     "microplastics",
     "food",
-    "drink",
+    "myth",
     "credit-card"
   ],
   "era": "recent",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A week strip labelled MON to SUN with a credit-card shape that fills as you drag through meals. It asks how much plastic an average person ingests each week, and the reveal says about 5 grams."
+    "label": "A week strip labelled MON to SUN over the outline of a credit card. Drag through the meals of a week: a single speck lands in the card, and the counter ends at about 4 millionths of a gram, not the 5 grams of the famous claim."
   },
-  "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=Lgr3FBt_QM8&t=207s",
+  "source": "Mohamed Nor et al., 2021; Pletz, 2022",
+  "reference": "https://doaj.org/article/c0413ccf4d294cd4942c3d710f5d938a (Pletz, M., Ingested microplastics: do humans eat one credit card per week?, 2022: median 4.1 micrograms a week, from Mohamed Nor et al., 2021); https://fullfact.org/health/credit-card-microplastic-week/",
   "written": "2026-11-03"
 }

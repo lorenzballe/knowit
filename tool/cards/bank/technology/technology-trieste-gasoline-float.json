@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why did the Trieste carry 85,000 litres of gasoline just to float?",
-  "answer": "The Trieste carried 85,000 litres of gasoline because gasoline is lighter than seawater, litre for litre. Swapping that much water for fuel, plus the two air tanks, made the float push up harder than the steel pulled down. Dragging to swap seawater for gasoline in the float shows the effect.",
+  "answer": "Because gasoline is lighter than seawater, litre for litre, and unlike air it hardly shrinks under pressure. Filling the float with it made it push up harder than the steel cabin pulled down.",
   "move": "Anything lighter than water, held in a tank, lifts what it’s tied to.",
   "keywords": [
     "trieste",

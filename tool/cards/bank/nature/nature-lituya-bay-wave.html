@@ -2,7 +2,7 @@
 <!-- slug: nature-lituya-bay-wave -->
 <!-- Look: a flat cut-paper cross-section of Lituya Bay. The fjord walls are two flat tints of the card ink, the sea is a flat band, the wave curls in solid shapes, and the house is a small ink cut-out. One meaning colour, magenta, marks the real wave.
      Interaction: drag the crest to bet the wave's height. The d3 scale zooms out as you lift, so the house shrinks under your bet. Then say how sure you are.
-     Wow: the axis morphs out to 600 m, a magenta 525 m wave rises behind your bet with a splash and a jolt, and the house is a speck circled in magenta. -->
+     Wow: the axis morphs out to 600 m, a magenta 524 m wave rises behind your bet with a splash and a jolt, and the house is a speck circled in magenta. -->
 <title>The tallest wave</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -26,15 +26,15 @@
 <article class="card" id="card" data-topic="nature" data-kind="Drag your bet · how sure">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">MAKE A BET</span></div>
-    <h2 class="q">How tall was the 1958 tsunami in Lituya Bay, Alaska?</h2>
+    <h2 class="q">How high did the 1958 tsunami in Lituya Bay, Alaska, reach?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic" role="img" aria-label="A teal wave beside a small house, a scale in metres on the right. Drag the crest to set your bet."></svg>
     </div>
     <div id="sure"></div>
     <p class="say" id="say"><b>Drag the wave's crest</b> up to where you think it reached.</p>
-    <div id="why" class="gone"><p class="body">An earthquake dropped landslides into the bay. They pushed up a wave <b>525 m</b> tall.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The tallest tsunami on record, 525 m, came from landslides falling into a bay.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021).</span></div>
+    <div id="why" class="gone"><p class="body">An earthquake shook a mass of rock into the bay. The water ran <b>524 m</b> up the slope facing it.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The highest tsunami on record, 524 m up a slope, came from rock falling into a bay.</div>
+    <div class="foot"><span class="src">Source · Miller, US Geological Survey, 1960</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -43,7 +43,7 @@
   const svg = Kit.$('pic'), say = Kit.$('say');
   const K = 'var(--k)', C = 'var(--c)', T = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
   const PINK = '#c4006e', PINKD = '#8a004d', FOAM = '#fbf7ee';
-  const REAL = 525, HOUSE_M = 8;
+  const REAL = 524, HOUSE_M = 8;
   const S = {frac: .3, D: 98, g: 29, grow: 1, house: 1, real: 0, ring: 0};
   const Dof = f => 40 * Math.pow(20, f);
   let W = 0, H = 0, fs = 13, big = 27, GY = 0, TOP = 0, E = {}, armed = false, done = false, touched = false, dragging = false, tl = null, lastBand = -1, seaX = 0;

@@ -19,9 +19,11 @@ import '../explore/blocks/core/quick_games_block.dart'
 import '../explore/blocks/core/goal_block.dart' show withAimShelf;
 import '../explore/catalogue.dart' show kExploreBlocks;
 import '../data/pill_bank.dart' show PillBank;
-import '../data/books.dart' show CardBook, booksOf;
+import '../data/profile_marks.dart' show ProfileMarks;
+import '../data/books.dart' show CardBook, bookOfTheWeek, booksOf;
 import '../data/skills.dart' show Skill;
-import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../explore/blocks/core/books_block.dart'
+    show BookCover, openBookPage, openLibrary;
 import '../widgets/foot_fade.dart';
 import '../widgets/training.dart' show pickedSkills;
 import 'skills_hub_screen.dart' show SkillScreen;
@@ -29,11 +31,13 @@ import '../explore/daily_rows.dart';
 import '../explore/explore_event.dart';
 import '../explore/blocks/core/event_block.dart' show EventWash;
 import '../widgets/explore/section_look.dart' show colourOf;
+import '../explore/blocks/core/learn_block.dart' show openMiniCourses;
 import '../explore/blocks/core/learn_for_block.dart' show learnForSections;
 import '../explore/endless_deck.dart';
 import '../explore/blocks/core/shelves.dart';
 import '../explore/explore_block.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart' show RemoteNames;
 import '../remote/remote.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -49,6 +53,7 @@ import '../widgets/pull_refresh.dart';
 import '../widgets/explore/section_page.dart';
 import '../widgets/explore/story_player.dart';
 import '../widgets/premium.dart';
+import '../widgets/profile_menu.dart' show ProfileMark;
 import '../widgets/share_sheet.dart';
 import '../widgets/subject_icon.dart';
 import 'subject_home_screen.dart' show SubjectJourneyEntry;
@@ -489,6 +494,24 @@ class ExploreScreenState extends State<ExploreScreen>
   void openPlans(String from) =>
       requirePlus(context, widget.app, () {}, source: from);
 
+  /// A door of the row at the top, tapped: the page its shelf's See all
+  /// opens.
+  void _openDoor(String door) {
+    Analytics.capture('explore door opened', {'door': door});
+    // What is opened from there was not opened from a shelf.
+    _sight.forgetTouch();
+    switch (door) {
+      case 'books':
+        openLibrary(
+          context,
+          widget.app,
+          weekly: bookOfTheWeek(PillBank.live, widget.app.today),
+        );
+      case 'courses':
+        openMiniCourses(context, widget.app);
+    }
+  }
+
   /// A subject chosen from a section, as its chip at the top chooses it —
   /// the lit one again clears it — and the page taken back to its top,
   /// where the narrowed shelves begin.
@@ -626,6 +649,7 @@ class ExploreScreenState extends State<ExploreScreen>
         // said it again.
         head: _SubjectRow(
           selected: _subject,
+          onDoor: _openDoor,
           onSearch: () {
             Analytics.capture('explore search opened');
             // What is opened from the search was not opened from a shelf.
@@ -1277,7 +1301,19 @@ class _Head extends StatelessWidget {
 /// How tall the row of the lens and the subjects is.
 const double _headRow = 50;
 
-/// Every subject, across the top, narrowing every shelf at once.
+/// The ways straight to a kind of thing, between All and the subjects: every
+/// course, every book. Both shelves stand three screens down the page, and a
+/// reader who came for them had no other way (owner, 28 December 2026). Each
+/// opens the page its shelf's See all does. Which, and in which order, is the
+/// server's to say; an empty list takes them away.
+const RemoteNames kExploreDoors = RemoteNames(
+  'explore.doors',
+  fallback: ['courses', 'books'],
+  of: ['books', 'courses'],
+);
+
+/// Every subject, across the top, narrowing every shelf at once, after the
+/// lens, All and the doors ([kExploreDoors]).
 ///
 /// The mark keeps the subject's colour even when the chip is not chosen,
 /// which is what makes the row readable as a palette rather than as a row
@@ -1287,9 +1323,13 @@ class _SubjectRow extends StatelessWidget {
     required this.selected,
     required this.onPick,
     required this.onSearch,
+    required this.onDoor,
   });
 
   final String? selected;
+
+  /// One of [kExploreDoors], tapped.
+  final ValueChanged<String> onDoor;
 
   /// The lens at the head of the row: the search over every card.
   final VoidCallback onSearch;
@@ -1309,18 +1349,25 @@ class _SubjectRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<String> doors = kExploreDoors.value;
     return SizedBox(
       height: 50,
       child: ListView.separated(
+        key: const ValueKey('explore-chips'),
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         // "All" first, so the way back to everything is a chip and not
         // the knowledge that tapping the lit one again clears it.
-        itemCount: subjects.length + 2,
+        itemCount: subjects.length + 2 + doors.length,
         separatorBuilder: (_, _) => const SizedBox(width: 7),
         itemBuilder: (context, i) {
           if (i == 0) return _Lens(onTap: onSearch);
           i -= 1;
+          if (i > 0 && i <= doors.length) {
+            final String door = doors[i - 1];
+            return _Door(door: door, onTap: () => onDoor(door));
+          }
+          if (i > doors.length) i -= doors.length;
           final MixSubject? subject = i == 0 ? null : subjects[i - 1];
           final bool on = subject == null
               ? selected == null
@@ -1395,6 +1442,60 @@ class _SubjectRow extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+/// A way straight to every course or every book: a chip of the row like a
+/// subject's, its mark in the ink, for it is no subject.
+class _Door extends StatelessWidget {
+  const _Door({required this.door, required this.onTap});
+
+  final String door;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color ink = context.p.ink;
+    return Semantics(
+      key: ValueKey('explore-door-$door'),
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            height: 36,
+            padding: const EdgeInsets.symmetric(horizontal: 13),
+            decoration: BoxDecoration(
+              color: ink.withValues(alpha: 0.06),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ProfileMark(
+                  door == 'books' ? ProfileMarks.book : ProfileMarks.course,
+                  size: 15,
+                  color: ink,
+                ),
+                const SizedBox(width: 7),
+                Text(
+                  door == 'books'
+                      ? context.l10n.learnBooksTitle
+                      : context.l10n.learnCoursesTitle,
+                  style: AppText.body(
+                    size: 12.5,
+                    weight: FontWeight.w600,
+                    color: ink.withValues(alpha: 0.62),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

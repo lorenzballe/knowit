@@ -16,12 +16,12 @@
 <article class="card" id="card" data-topic="science" data-kind="Guess · drag the marker">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">FUSION</span></div>
-    <h2 class="q">How can one machine be the hottest and coldest place in the universe?</h2>
+    <h2 class="q">How can one machine be hotter than the Sun's core and colder than Pluto?</h2>
     <div class="stagebox" id="stage"><svg id="pic"></svg></div>
     <div id="sure"></div>
     <p class="say" id="say">The plasma is 150 million °C. Drag the marker: how cold must its magnets be?</p>
     <div id="why" class="gone"><p class="big">−269 °C</p><p class="body">At 150 million degrees no material can hold the plasma, so magnets hold it floating inside the hollow ring. Those superconducting magnets keep their magnetic properties only when chilled to −269 °C.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>In ITER, the hottest thing is held in place by the coldest thing.</div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>In ITER, 150 million degrees are held in place by magnets at −269 °C.</div>
     <div class="foot"><span class="src">Source · Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019).</span></div>
   </div>
 </article>
@@ -48,7 +48,8 @@ function draw(){
   const {W, H, f} = Kit.fitSvg(svg);
   const fs = Math.max(f, 12);
 
-  const compact = H < fs*11;
+  // Below this the two lines over the ring leave it no room: they go, and the ring keeps its size.
+  const compact = H < fs*13;
   const tiny = H < fs*7.5;
   const pad = Math.max(fs*1.6, 22);
   const scaleY = H - fs*2.3;

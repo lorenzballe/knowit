@@ -7,8 +7,8 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "How many galaxies are thought to exist in the observable universe?",
-  "answer": "As far as we know, the observable universe holds about 100 billion galaxies, roughly as many as the stars in our own galaxy. Each of those galaxies has billions of stars of its own.",
-  "move": "About 100 billion galaxies: as many as the stars in our galaxy.",
+  "answer": "At least 100 billion, about as many as the stars in our own galaxy, and each has billions of stars of its own. One count from 2016 adds the galaxies too faint to see, and reaches 2 trillion.",
+  "move": "At least 100 billion galaxies, perhaps 2 trillion.",
   "keywords": [
     "galaxies",
     "stars",
@@ -31,8 +31,8 @@
     "label": "Asks how many galaxies exist in the observable universe. You drag to zoom out across a space view until you think you see every galaxy.",
     "graded": false
   },
-  "source": "Veritasium, “How Far Away is the Moon? (The Scale of the Universe)” (YouTube, 2011)",
-  "reference": "https://www.youtube.com/watch?v=Bz9D6xba9Og",
+  "source": "Conselice et al., 2016",
+  "reference": "https://www.nottingham.ac.uk/news/pressreleases/2016/october/there-are-at-least-two-trillion-galaxies-in-the-universe-ten-times-more-than-previously-thought.aspx (earlier counts of 100 to 200 billion; up to 2 trillion with those too faint to see)",
   "written": "2026-11-03",
   "pick": 1
 }

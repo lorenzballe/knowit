@@ -29,6 +29,10 @@ import 'remote.dart';
 class RemoteWords {
   RemoteWords._(this.language, this._raw);
 
+  /// No words at all: the build's own strings, still said the way [language]
+  /// says a number after an article (lib/l10n/elision.dart).
+  RemoteWords.none(this.language) : _raw = const {};
+
   /// The words [config] has for [language], or null when it has none.
   static RemoteWords? of(RemoteConfig config, String language) {
     final Object? all = config['strings'];

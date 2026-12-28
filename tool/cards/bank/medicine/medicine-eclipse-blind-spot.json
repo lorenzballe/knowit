@@ -6,8 +6,8 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "A 20-year-old stared at the 2017 eclipse. How long until permanent damage?",
-  "answer": "Six seconds was enough. The eclipse burned the centre of her retina for good (solar retinopathy), leaving a scotoma: a black spot right where she looks.",
+  "question": "A woman looked up at the 2017 eclipse. How long was each look that scarred her eye?",
+  "answer": "About six seconds. A woman in her 20s looked up a few times with nothing over her eyes, and the Sun burned the centre of her retina. It left a scotoma, a black spot right where she looks.",
   "move": "Never look at the sun with the naked eye: seconds can scar the retina for life.",
   "keywords": [
     "eclipse",
@@ -29,11 +29,11 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A draggable pin on a time scale asks how long a 20-year-old stared at the 2017 eclipse, followed by a choice of how sure you are. The reveal states that six seconds was enough to leave a permanent black spot in her central vision.",
+    "label": "A draggable pin on a time scale asks how long each look at the 2017 eclipse was, then how sure you are. The reveal says that looks of about six seconds left a black spot in the centre of her sight.",
     "graded": false
   },
-  "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
-  "reference": "https://www.youtube.com/watch?v=7CUTjOwAU4w&t=30s",
+  "source": "Wu et al., JAMA Ophthalmology, 2017",
+  "reference": "https://www.mountsinai.org/about/newsroom/2017/mount-sinai-researchers-use-breakthrough-technology-to-further-understand-eye-damage-from-eclipse; https://www.space.com/39023-solar-eclipse-retinopathy-cell-damage.html (a woman in her 20s, about 6 seconds several times without protection)",
   "written": "2026-11-04",
   "pick": 2
 }

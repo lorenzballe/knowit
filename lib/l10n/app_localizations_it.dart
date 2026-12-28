@@ -8464,7 +8464,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profileGuideTitle => 'Qui regoli Astute come vuoi';
 
   @override
-  String get profileGuideLine => 'Materie, abilità e promemoria, qui sotto.';
+  String get profileGuideLine =>
+      'Materie e abilità qui sotto. Il promemoria dietro l’ingranaggio.';
 
   @override
   String get profileGuideClose => 'Chiudi';
@@ -9015,7 +9016,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'Quando vuoi, negli abbonamenti del tuo store: su iPhone in Impostazioni, sotto il tuo nome, poi Abbonamenti; su Android nel Play Store, in Pagamenti e abbonamenti. Oppure da Gestisci abbonamento nel tuo Profilo.';
+      'Quando vuoi, negli abbonamenti del tuo store: su iPhone in Impostazioni, sotto il tuo nome, poi Abbonamenti; su Android nel Play Store, in Pagamenti e abbonamenti. Oppure nell’app: Profilo → Impostazioni → Gestisci abbonamento.';
 
   @override
   String get paywallFaqBeginnerQ => 'È adatto ai principianti?';
@@ -9051,11 +9052,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get paywallTlTodayLine =>
       'Accesso completo: ogni carta, corso e libro sbloccato';
-
-  @override
-  String paywallTlDay(int day) {
-    return 'Giorno $day';
-  }
 
   @override
   String get paywallTlRemindLine => 'Ti avvisiamo';
@@ -10146,7 +10142,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      'Quello che scrivi va a Claude, l’IA di Anthropic, senza il tuo nome. Per la nota della settimana ci vanno anche i tuoi numeri. Cambi idea quando vuoi, dal Profilo.';
+      'Quello che scrivi va a Claude, l’IA di Anthropic, senza il tuo nome. Per la nota della settimana ci vanno anche i tuoi numeri. Cambi idea quando vuoi: Profilo → Impostazioni.';
 
   @override
   String get aiWordsYes => 'Sì, mandalo';
@@ -10420,4 +10416,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get sixthCourseFree => 'Il tuo primo corso è gratis.';
+
+  @override
+  String get settingsTitle => 'Impostazioni';
 }

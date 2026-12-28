@@ -11,6 +11,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../data/topics.dart' show quieter;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
@@ -613,7 +614,7 @@ class TopPlaced extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color sub = pill.ink.withValues(alpha: 0.66);
+    final Color sub = quieter(pill.ink);
     // Keyed apart, so the readers' list and Astute's picks are never taken
     // for each other, by a test or by anything else.
     final String kind = rank == null ? 'picks' : 'top';

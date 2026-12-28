@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: technology-messina-bridge-span -->
-<!-- Thought to carry: size a leap against the record as a ratio. 3,300 m is not "a bit longer" than 1,900 m: it is 1.7 times.
+<!-- Thought to carry: size a leap against the record as a ratio. 3,300 m is not "a bit longer" than 2,023 m: it is 1.6 times.
      Front: today's record suspension bridge drawn to scale, and a second bridge below it on the same scale. The scale runs to about
      3.5 times the record, so there is visible room to drag. The reader drags the red far tower out to where Messina's single span
      would have to end. It starts short of the record at 1,200 m, so every guess is a deliberate drag. Then the reader sets how sure
      they are, then turns the card.
-     Back: the true 3,300 m span, its deck dropping in 100 m at a time. The record lies on it as a solid slate ghost. 1× and 1.7× sit
-     at the towers, +1,400 m is bracketed and the reader's red tower is marked. The takeaway uses the reader's own ratio and confidence.
-     Headline states the ratio plainly (1.7 times), not "nearly twice".
-     Facts from the video only: record about 1,900 m; Messina would need 3,300 m, more than 1 km longer. -->
+     Back: the true 3,300 m span, its deck dropping in 100 m at a time. The record lies on it as a solid slate ghost. 1× and 1.6× sit
+     at the towers, +1,277 m is bracketed and the reader's red tower is marked. The takeaway uses the reader's own ratio and confidence.
+     Headline states the ratio plainly (1.6 times), not "nearly twice".
+     Record: the 1915 Çanakkale Bridge, 2,023 m, since 2022; Messina would need 3,300 m, 1,277 m more. -->
 <title>One span across the Strait</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
@@ -60,11 +60,11 @@
         <button class="go" id="go" type="button" disabled>Turn the card</button>
       </section>
       <section class="face back" aria-hidden="true">
-        <p class="big">About 1.7 times the record</p>
-        <div class="stagebox"><svg id="pic2" role="img" aria-label="The 3,300 metre Messina span drawn to scale, 1.7 times the 1,900 metre record laid on it, the 1,400 metres beyond bracketed, and your guess marked."></svg></div>
-        <p class="body">The longest single span today is about <span class="nb">1,900 m</span>. To cross the Strait in one leap, Messina would need <span class="nb">3,300 m</span>: more than <span class="nb">1 km</span> longer.</p>
+        <p class="big">About 1.6 times the record</p>
+        <div class="stagebox"><svg id="pic2" role="img" aria-label="The 3,300 metre Messina span drawn to scale, 1.6 times the 2,023 metre record laid on it, the 1,277 metres beyond bracketed, and your guess marked."></svg></div>
+        <p class="body">The longest single span today is Turkey’s 1915 Çanakkale Bridge, <span class="nb">2,023 m</span>. To cross the Strait in one leap, Messina would need <span class="nb">3,300 m</span>: more than <span class="nb">1 km</span> longer.</p>
         <div class="keep"><b>WHAT TO KEEP</b> <span id="keepTxt">Read any leap past a record as a ratio first.</span></div>
-        <div class="foot"><span class="src">Source · Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020).</span></div>
+        <div class="foot"><span class="src">Source · Stretto di Messina, 2026; list of longest suspension bridges</span></div>
       </section>
     </div>
   </div>
@@ -77,7 +77,7 @@ const Turn = {
     Kit.haptic('light'); document.dispatchEvent(new Event('turned')); }
 };
 (() => {
-  const RECORD = 1900, TRUE = 3300, MIN = 600, MAX = 6600, START = 1200;   // MAX: about 3.5 times the record
+  const RECORD = 2023, TRUE = 3300, MIN = 600, MAX = 6600, START = 1200;   // MAX: over three times the record
   const INK = '#13252d', MUTE = '#4d6670', SEA = '#bcd8dd', GHOST = '#7f9ea8', RED = '#a3271c';
   const svg = Kit.$('pic'), svg2 = Kit.$('pic2'), go = Kit.$('go'), say = Kit.$('say'), sureEl = Kit.$('sure');
   let guess = START, touched = false, pick = null, answered = false, turned = false, built = false;
@@ -124,7 +124,7 @@ const Turn = {
     // The record, on the shared scale.
     sea(svg, W, G.y1);
     bridge(svg, x0, x0 + RECORD * s, G.y1, T, INK);
-    txt(svg, pad, G.y1 - T - 14, 'Longest single span today: 1,900\u00a0m', {'font-size': fs, 'font-weight': 700, fill: INK});
+    txt(svg, pad, G.y1 - T - 14, 'Longest single span today: 2,023\u00a0m', {'font-size': fs, 'font-weight': 700, fill: INK});
     sea(svg, W, G.y2);
     G.mine = Kit.mk('g', {}, svg);
     paintMine();
@@ -178,7 +178,7 @@ const Turn = {
     sure.grade(ok, pick, `${fmt(guess)}, ${ok ? 'right' : 'off by ' + fmt(err)}`);
     const cal = ok ? (pick >= 70 ? 'Close, and rightly sure.' : 'Close: you could have been surer.')
                    : (pick >= 70 ? `Off by ${fmt(err)}: too sure for that miss.` : `Off by ${fmt(err)}, and your doubt was fair.`);
-    Kit.$('keepTxt').innerHTML = `<span data-you>You guessed ${ratio(guess)} the record, ${pick}% sure; it is 1.7×. ${cal}</span> Read any leap past a record as a ratio first.`;
+    Kit.$('keepTxt').innerHTML = `<span data-you>You guessed ${ratio(guess)} the record, ${pick}% sure; it is 1.6×. ${cal}</span> Read any leap past a record as a ratio first.`;
     setTimeout(() => Turn.over(), Kit.calm ? 0 : 350);
   });
 
@@ -206,7 +206,7 @@ const Turn = {
     Kit.mk('path', {d: `M${x0},${yd - T} Q${(x0 + xr) / 2},${2 * (yd - 3) - (yd - T)} ${xr},${yd - T}`, fill: 'none', stroke: GHOST, 'stroke-width': 2.4}, gh);
     Kit.mk('rect', {x: xr - 2.5, y: yd - T, width: 5, height: T + 10, fill: GHOST}, gh);
     const rl = txt(gh, xr, yB, null, {'text-anchor': 'middle', 'font-size': fs, fill: INK});
-    tsp(rl, '1× ', {'font-weight': 800}); tsp(rl, 'record, 1,900\u00a0m', {'font-weight': 600});
+    tsp(rl, '1× ', {'font-weight': 800}); tsp(rl, 'record, 2,023\u00a0m', {'font-weight': 600});
     const rw = clampX(rl, xr), rRight = +rl.getAttribute('x') + rw / 2;
 
     // Beat 2: Messina, its deck laid 100 m at a time.
@@ -216,14 +216,14 @@ const Turn = {
     const ends = [Kit.mk('line', {x1: x0 - back, x2: x0, y1: yd, y2: yd, stroke: INK, 'stroke-width': 3.2}, m),
                   Kit.mk('line', {x1: xt, x2: xt + back, y1: yd, y2: yd, stroke: INK, 'stroke-width': 3.2}, m)];
 
-    // Beat 3: the ratio at the far tower, the 1,400 m beyond the record, and the reader's own tower.
+    // Beat 3: the ratio at the far tower, the 1,277 m beyond the record, and the reader's own tower.
     const notes = Kit.mk('g', {}, svg2);
     const ml = txt(notes, xt, yA, null, {'text-anchor': 'middle', 'font-size': fs, fill: INK});
-    tsp(ml, '1.7× ', {'font-weight': 800}); tsp(ml, 'Messina, 3,300\u00a0m', {'font-weight': 600});
+    tsp(ml, '1.6× ', {'font-weight': 800}); tsp(ml, 'Messina, 3,300\u00a0m', {'font-weight': 600});
     clampX(ml, xt);
     if (rRight < xt - 4) Kit.mk('line', {x1: xt, x2: xt, y1: yA + 5, y2: yd - T - 3, stroke: INK, 'stroke-width': 1}, notes);
     Kit.mk('path', {d: `M${xr},${yb - 5} V${yb} H${xt} V${yb - 5}`, fill: 'none', stroke: INK, 'stroke-width': 1.6}, notes);
-    const pl = txt(notes, (xr + xt) / 2, yl, '+1,400\u00a0m', {'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: INK});
+    const pl = txt(notes, (xr + xt) / 2, yl, '+1,277\u00a0m', {'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: INK});
     clampX(pl, (xr + xt) / 2);
     Kit.mk('rect', {x: xg - 1.5, y: yd - T, width: 3, height: T + 14, fill: RED}, notes);
     Kit.mk('line', {x1: xg, x2: xg, y1: yd + 14, y2: yg - fs * .35, stroke: RED, 'stroke-width': 1.5}, notes);

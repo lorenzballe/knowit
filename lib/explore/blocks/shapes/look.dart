@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 
 import '../../../data/explore_mix.dart';
 import '../../../data/themed_shelves.dart';
+import '../../../data/topics.dart' show quieter;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../theme.dart';
@@ -208,7 +209,7 @@ class ShapeHead extends StatelessWidget {
 
   /// The style of the subject's name, on [pill] or in [ink].
   static TextStyle _label(Pill pill, Color? ink) =>
-      tileLabel(ink == null ? subOn(pill) : ink.withValues(alpha: 0.66));
+      tileLabel(ink == null ? subOn(pill) : quieter(ink));
 
   /// How tall the head of [pill] stands, [width] wide, set as a head with
   /// these words would set it — for a shape that makes room for its

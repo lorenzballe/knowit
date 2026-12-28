@@ -48,7 +48,10 @@ import '../widgets/segmented.dart';
 import '../widgets/sign_in_sheet.dart';
 import '../widgets/subject_icon.dart';
 import '../widgets/top_edge.dart' show UnderStatusBar;
+import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
+import '../widgets/fit_text.dart';
+import '../measure/screens.dart' show ScreenView;
 import 'archive_screen.dart';
 import 'saved_screen.dart';
 import 'reader_library_screen.dart' show libraryBooks, openReaderLibrary;
@@ -168,8 +171,15 @@ class ProfileScreen extends StatelessWidget {
       // The phone keeps an account of its own, so what happens next still
       // has somewhere to be written.
       await account.ensureAnonymous(app);
-      onSignedOut();
+      if (context.mounted) _leave(context);
     }
+  }
+
+  /// Back to the first screen: the settings, when they are open over the
+  /// tabs, are put away first, or they would stay on top of it.
+  void _leave(BuildContext context) {
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    onSignedOut();
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -204,7 +214,7 @@ class ProfileScreen extends StatelessWidget {
         // new and empty one, so what happens next has somewhere to go.
         await account.ensureAnonymous(app);
         messenger?.showSnackBar(SnackBar(content: Text(l.accountDeleted)));
-        onSignedOut();
+        if (context.mounted) _leave(context);
       case DeleteOutcome.failed:
         messenger?.showSnackBar(
           SnackBar(content: Text(l.couldNotDeleteAccount)),
@@ -243,7 +253,7 @@ class ProfileScreen extends StatelessWidget {
       // puts onboarded back to false, which is what sends the root back to
       // the welcome screen.
       await app.signOut();
-      onSignedOut();
+      if (context.mounted) _leave(context);
     }
   }
 
@@ -277,12 +287,18 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final Set<String> apart = ProfileLayout.settings();
     // The list runs on under the status bar, going soft and dissolving into
     // the page there as Explore's shelves do, rather than being cut at a
     // line under the time.
-    final Widget page = FootFade(
+    Widget page({bool whole = false}) => FootFade(
       child: UnderStatusBar(
         child: ListView(
+          // Every section built while the guide goes round them, however far
+          // down the page its stops are: one not built is passed over.
+          scrollCacheExtent: whole
+              ? const ScrollCacheExtent.pixels(5000)
+              : null,
           // The foot clears a glass tab bar the list runs under, and the
           // small player while a book plays.
           padding: EdgeInsets.fromLTRB(
@@ -298,853 +314,28 @@ class ProfileScreen extends StatelessWidget {
             // The sections in the order the server gives them, or as built,
             // without those it hides: never the plan, the way out, the policy
             // or the terms (lib/remote/remote_screens.dart, ProfileLayout).
-            if (ProfileLayout.hidden().contains('top')) _TrialNotice(app: app),
-            for (final List<Widget> section in ProfileLayout.arrange<List<Widget>>([
-              (
-                'top',
-                <Widget>[
-                  if (_topMoved) const SizedBox(height: 26),
-                  // The record, not an identity. This screen used to open with a
-                  // circle of initials nobody typed, a name nobody set, and four
-                  // boxes reading zero; then with the streak, said twice, over a
-                  // line of five more numbers. It opens now on the number about the
-                  // reader — the Astute score, on either plan — with the way into
-                  // the journey that holds the rest of it, and the week, which goes
-                  // to Today's five (lib/widgets/profile_top.dart).
-                  ProfileTopView(app: app, onToday: onToday),
-                  _TrialNotice(app: app),
-                ],
-              ),
-              // A message from the server, when one is due here
-              // (lib/widgets/remote_message.dart): nothing otherwise.
-              (
-                'messages',
-                <Widget>[
-                  RemoteMessageSlot(
-                    app: app,
-                    place: 'profile',
-                    padding: const EdgeInsets.only(top: 20),
-                  ),
-                ],
-              ),
-              (
-                'plus',
-                <Widget>[
-                  // Under the reader's own record and above everything else: the
-                  // offer is about the record, so it reads as the next thing to say
-                  // rather than as the loudest thing on the screen. It is also the
-                  // only offer on the page — a second box lower down, selling the
-                  // same thing in different words, was the app asking twice.
-                  if (!app.isPlus) ...[
-                    const SizedBox(height: 20),
-                    _PlusCard(app: app),
-                  ],
-                ],
-              ),
-              (
-                'library',
-                <Widget>[
-                  // What is the reader's own, then the account, then how the app
-                  // works, and the way out at the very end. Every row says what is
-                  // behind it before it is opened — how many cards, how far back,
-                  // which city, which plan — where a list of bare labels made each
-                  // one a door to try.
-                  // Each row says its own name: no head over them unless the
-                  // server gives one (owner, 23 December 2026).
-                  ..._head(context, 'library', top: 30),
-                  // The reader's library: the books on their list, begun and read
-                  // whole, and the two card shelves, each with how many it holds.
-                  // A tile like the two shelves under it, not a row of the
-                  // list: it stood smaller than Saved and Liked, and plainer
-                  // (owner, 20 December 2026).
-                  ShelfRow(
-                    key: const ValueKey('profile-library'),
-                    mark: ProfileMarks.book,
-                    title: context.l10n.libraryTitle,
-                    hint: context.l10n.libraryEmptyMyList,
-                    books: libraryBooks(app),
-                    // Amber, the lamp a book is read by.
-                    tint: kSpectrum[17],
-                    ids: const [],
-                    onTap: () => openReaderLibrary(
-                      context,
-                      app,
-                      onBackToToday: () => _backToToday(context),
-                    ),
-                  ),
-                ],
-              ),
-              (
-                'cards',
-                <Widget>[
-                  ..._head(context, 'cards', top: 10),
-                  // Your own shelf, which is a thing you own and not a place to go
-                  // looking — so it lives here, with the rest of what is yours,
-                  // rather than taking one of three tabs. Shown as a hand of its own
-                  // cards, the newest on top.
-                  ShelfRow(
-                    key: const ValueKey('profile-saved'),
-                    mark: ProfileMarks.bookmark,
-                    title: context.l10n.saved,
-                    hint: context.l10n.emptySavedHint,
-                    tint: kSpectrum[8],
-                    ids: app.savedIds,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (routeContext) => Scaffold(
-                          backgroundColor: context.p.surface,
-                          body: SafeArea(
-                            child: SavedScreen(
-                              app: app,
-                              onBack: () => Navigator.of(routeContext).pop(),
-                              onBackToToday: () => _backToToday(routeContext),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  // And the other shelf: not what you want to find again, but
-                  // what you liked — which is also what the app deals more of.
-                  ShelfRow(
-                    key: const ValueKey('profile-liked'),
-                    mark: ProfileMarks.heart,
-                    title: context.l10n.liked,
-                    hint: context.l10n.emptyLikedHint,
-                    // Human body's red, whose heart the like is.
-                    tint: kSpectrum[14],
-                    ids: app.likedIds,
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (routeContext) => Scaffold(
-                          backgroundColor: context.p.surface,
-                          body: SafeArea(
-                            child: SavedScreen(
-                              app: app,
-                              shelf: Shelf.liked,
-                              onBack: () => Navigator.of(routeContext).pop(),
-                              onBackToToday: () => _backToToday(routeContext),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              (
-                'topics',
-                <Widget>[
-                  const SizedBox(height: 22),
-                  // The mix is everybody's: it is what the free day's cards are
-                  // dealt from, the reader's own and the ones at random, so gating
-                  // it would gate the one thing the free day has to show.
-                  //
-                  // The whole block opens the editor. "Edit" alone was a target
-                  // 24 points by 18, beside chips that looked like buttons and did
-                  // nothing; now the chips are the way in, and "Edit" says so.
-                  GuideSpot(
-                    guide: guide,
-                    order: 0,
-                    child: Semantics(
-                      container: true,
-                      button: true,
-                      label: context.l10n.yourTopics,
-                      hint: context.l10n.edit,
-                      excludeSemantics: true,
-                      child: GestureDetector(
-                        key: const ValueKey('profile-topics'),
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () => _editTopics(context),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Eyebrow(
-                                  _title(
-                                    context,
-                                    'topics',
-                                    context.l10n.yourTopics,
-                                  ),
-                                ),
-                                Text(
-                                  context.l10n.edit,
-                                  style: AppText.body(
-                                    size: 12.5,
-                                    weight: FontWeight.w500,
-                                    color: context.p.link,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 11),
-                            Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              // The first of them, in the onboarding's own order, the
-                              // ones in the mix before the ones out of it (dark), and how
-                              // many more there are: all twenty were a wall of its own on
-                              // a long page, and the editor has every one.
-                              children: profileTopics(app.pickedTopics)
-                                  .map((subject) {
-                                    final bool live = app.pickedTopics.contains(
-                                      subject.key,
-                                    );
-                                    final Color ink = live
-                                        ? inkOn(subject.color)
-                                        : context.p.ink.withValues(alpha: 0.34);
-                                    return Container(
-                                      padding: const EdgeInsets.fromLTRB(
-                                        10,
-                                        9,
-                                        13,
-                                        9,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: live
-                                            ? subject.color
-                                            : context.p.inverse.withValues(
-                                                alpha: 0.06,
-                                              ),
-                                        borderRadius: BorderRadius.circular(
-                                          999,
-                                        ),
-                                      ),
-                                      // The subject's own mark before its name, as on the
-                                      // mix it was chosen on: the colour says which one at
-                                      // a glance, the mark says it to anyone who does not
-                                      // remember the colours.
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          SubjectIcon(
-                                            subject: subject.name,
-                                            size: 14,
-                                            ink: ink,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Text(
-                                            context.l10n.subjectOf(
-                                              subject.name,
-                                            ),
-                                            style: AppText.body(
-                                              size: 12.5,
-                                              weight: FontWeight.w500,
-                                              color: ink,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  })
-                                  .followedBy([
-                                    if (profileTopicsMore(app.pickedTopics)
-                                        case final int more when more > 0)
-                                      Container(
-                                        key: const ValueKey(
-                                          'profile-topics-more',
-                                        ),
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 13,
-                                          vertical: 9,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color: context.p.inverse.withValues(
-                                            alpha: 0.06,
-                                          ),
-                                          borderRadius: BorderRadius.circular(
-                                            999,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          '+$more',
-                                          style: AppText.body(
-                                            size: 12.5,
-                                            weight: FontWeight.w600,
-                                            color: context.p.inkMuted,
-                                          ),
-                                        ),
-                                      ),
-                                  ])
-                                  .toList(),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              (
-                'takeaways',
-                <Widget>[
-                  // The lines kept at the end of books (lib/books/sharpen_view.dart).
-                  TakeawaysBox(app: app, titleOf: bookTitleOf),
-                ],
-              ),
-              (
-                'learn',
-                <Widget>[
-                  // Where the reader wants to be sharper is picked inside What to
-                  // learn now (lib/widgets/skills_sheet.dart): one place for the
-                  // training, opened from the box under this.
-                  // What the reader is training, under what they read: not a second
-                  // wall of coloured pills, but the skills picked with their levels;
-                  // or what What to learn's look the developer tools try puts here
-                  // (lib/widgets/learn_looks.dart), with the gap above it.
-                  LearnProfileBox(
-                    app: app,
-                    wrap: (box) =>
-                        GuideSpot(guide: guide, order: 1, child: box),
-                  ),
-                ],
-              ),
-              (
-                'calibration',
-                <Widget>[
-                  // Nothing to cover until something has been read: a list of
-                  // twenty subjects all reading zero is the same wall of nothing
-                  // the four tiles used to be. Under the topics, because it is the
-                  // topics, read.
-                  if (app.calibratedAnswers > 0) ...[
-                    const SizedBox(height: 22),
-                    Eyebrow(
-                      _title(
-                        context,
-                        'calibration',
-                        context.l10n.howWellYouKnowYourself,
-                      ),
-                    ),
-                    const SizedBox(height: 11),
-                    _Calibration(app: app),
-                    const SizedBox(height: 10),
-                    _ShareRecord(app: app),
-                  ],
-                ],
-              ),
-              (
-                'nudge',
-                <Widget>[
-                  // How well you know yourself is the one measurement kept down
-                  // here. Everything else the app counts — the level, the moves you
-                  // keep missing, the week in questions, whether the gap is closing
-                  // — is the journey, whose way in now sits under the score at the
-                  // top: a second button down here said the same thing twice.
-                  const SizedBox(height: 22),
-                  GuideSpot(
-                    guide: guide,
-                    order: 2,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Eyebrow(
-                          _title(context, 'nudge', context.l10n.dailyNudge),
-                        ),
-                        const SizedBox(height: 11),
-                        PaperCard(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18,
-                            vertical: 16,
-                          ),
-                          radius: 18,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                // The time is the reader's to move while the nudge is on:
-                                // a tap on it opens the clock.
-                                child: Semantics(
-                                  button: app.nudgeShownOn,
-                                  child: GestureDetector(
-                                    key: const ValueKey('nudge-time'),
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: app.nudgeShownOn
-                                        ? () => _pickNudgeTime(context)
-                                        : null,
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Row(
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                context.l10n.everyDayAt(
-                                                  clockTime(
-                                                    context,
-                                                    app.notifyTime,
-                                                  ),
-                                                ),
-                                                style: AppText.body(
-                                                  size: 14.5,
-                                                  weight: FontWeight.w500,
-                                                  height: 1.2,
-                                                  color: context.p.ink,
-                                                ),
-                                              ),
-                                            ),
-                                            if (app.nudgeShownOn) ...[
-                                              const SizedBox(width: 2),
-                                              Icon(
-                                                Icons.expand_more_rounded,
-                                                size: 18,
-                                                color: context.p.inkMuted,
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                        const SizedBox(height: 4),
-                                        // The first coffee only where the nudge comes
-                                        // before ten: the sheet now starts on the hour the
-                                        // reader reads at, and for most that is evening.
-                                        Text(
-                                          !remindersSupported
-                                              ? context
-                                                    .l10n
-                                                    .browserOnlySpeaksOpen
-                                              : app.notifyTime.compareTo(
-                                                          '10:00',
-                                                        ) <
-                                                        0 &&
-                                                    app.notifyTime.compareTo(
-                                                          '05:00',
-                                                        ) >=
-                                                        0
-                                              ? context
-                                                    .l10n
-                                                    .yourFivePillsBeforeCoffee
-                                              : context.l10n.reminderAskLine,
-                                          style: AppText.body(
-                                            size: 12,
-                                            height: 1.3,
-                                            color: context.p.inkMuted,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: 14),
-                              NudgeSwitch(
-                                value: app.nudgeShownOn,
-                                label: context.l10n.dailyNudge,
-                                onChanged: (v) async {
-                                  await app.setNotifications(v);
-                                  if (!context.mounted) return;
-                                  if (v &&
-                                      remindersSupported &&
-                                      !app.remindersLive) {
-                                    await offerNotificationSettings(context);
-                                    return;
-                                  }
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                      content: Text(
-                                        !v
-                                            ? context.l10n.nudgeOff
-                                            : app.remindersLive
-                                            ? context.l10n.nudgeOnEveryDayAt(
-                                                clockTime(
-                                                  context,
-                                                  app.notifyTime,
-                                                ),
-                                              )
-                                            : context.l10n.nudgeOnNeedsPhone,
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              (
-                'appearance',
-                <Widget>[
-                  // How the app looks, with the other settings, under what is the
-                  // reader's own: their books, their cards, their subjects.
-                  const SizedBox(height: 24),
-                  Eyebrow(
-                    _title(context, 'appearance', context.l10n.appearance),
-                  ),
-                  const SizedBox(height: 11),
-                  _ThemePicker(app: app),
-                ],
-              ),
-              (
-                'more',
-                <Widget>[
-                  const SizedBox(height: 10),
-                  ProfileBox(
-                    children: [
-                      // The archive, on either plan: a week of it on the free plan,
-                      // and the lock on everything before that, inside. Locked at
-                      // this door, the free week was never seen, and nor was the row
-                      // that says what Astute+ keeps.
-                      ProfileRow(
-                        key: const ValueKey('profile-archive'),
-                        mark: ProfileMarks.clock,
-                        label: context.l10n.archive,
-                        value: _archiveHolds(context, app),
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (routeContext) => ArchiveScreen(
-                              app: app,
-                              onBack: () => Navigator.of(routeContext).pop(),
-                            ),
-                          ),
-                        ),
-                      ),
-                      // The reader's notes on cards, each written on a card's own
-                      // page: all of them in one place.
-                      ProfileRow(
-                        key: const ValueKey('profile-notes'),
-                        mark: ProfileMarks.quill,
-                        label: context.l10n.notesTitle,
-                        value: app.notedIds.isEmpty
-                            ? null
-                            : '${app.notedIds.length}',
-                        onTap: () => NotesScreen.open(context, app),
-                      ),
-                      // Where the reader lives: the city kept, or off, and the way
-                      // to change either. Only where a place can be read, or one is
-                      // kept — the web has neither, and a switch that leads nowhere
-                      // is not one.
-                      if (PlaceFinder.instance.canAsk || app.place != null)
-                        _PlaceRow(app: app),
-                      const _SoundRow(),
-                    ],
-                  ),
-                ],
-              ),
-              (
-                'invite',
-                <Widget>[
-                  // Invita un amico, while the server has it on: a week of Astute+
-                  // for the reader and a friend, and the row for a friend's code.
-                  _InviteBox(app: app),
-                ],
-              ),
-              (
-                'account',
-                <Widget>[
-                  ProfileHeader(
-                    _title(context, 'account', context.l10n.accountSection),
-                  ),
-                  // The account changes under this screen — a sign-in that lands, a
-                  // sheet still up — and none of it is worth leaving the profile to
-                  // see.
-                  ListenableBuilder(
-                    listenable: account,
-                    builder: (context, _) => ProfileBox(
-                      children: [
-                        ProfileRow(
-                          key: const ValueKey('profile-plan'),
-                          mark: ProfileMarks.plan,
-                          label: context.l10n.manageSubscription,
-                          // The new reader's gift says itself, and until when: it is
-                          // Astute+, and nothing was bought.
-                          value: !app.paidPlus && app.onGift
-                              ? context.l10n.elided(
-                                  context.l10n.giftPlanUntil(
-                                    formatDay(
-                                      DateFormat.MMMd(
-                                        Localizations.localeOf(context)
-                                            .toString(),
-                                      ),
-                                      app.giftLastDay!,
-                                    ),
-                                  ),
-                                )
-                              : app.isPlus
-                              ? context.l10n.plusName
-                              : context.l10n.freePlan,
-                          // A subscriber wants to cancel, change plan or ask for a
-                          // refund, and none of that belongs on a screen built to
-                          // sell. RevenueCat's customer centre does all of it; the
-                          // paywall is for everyone else, a reader in their gift
-                          // included: there is nothing of theirs at the store.
-                          onTap: () {
-                            // Whether it is the gift rides on every event already
-                            // (on_gift).
-                            Analytics.capture('manage subscription opened', {
-                              'is_plus': app.isPlus,
-                            });
-                            app.paidPlus
-                                ? Subscription.instance.presentCustomerCenter()
-                                : Navigator.of(context).push(
-                                    MaterialPageRoute(
-                                      builder: (_) => PaywallScreen(
-                                        app: app,
-                                        source: app.onGift
-                                            ? 'gift'
-                                            : 'manage plan',
-                                      ),
-                                    ),
-                                  );
-                          },
-                        ),
-                        if (account.signedInForReal)
-                          ProfileRow(
-                            key: const ValueKey('profile-sign-out'),
-                            mark: ProfileMarks.exit,
-                            label: context.l10n.signOut,
-                            chevron: false,
-                            onTap: () => _confirmSignOut(context),
-                          )
-                        // While a sheet is up, say so and take no second tap. Two
-                        // flows at once cancel each other, so a reader tapping again
-                        // because nothing seemed to happen would end up with nothing.
-                        else if (account.busy)
-                          ProfileRow(
-                            key: const ValueKey('profile-signing-in'),
-                            mark: ProfileMarks.enter,
-                            label: context.l10n.signingIn,
-                            color: context.p.inkMuted,
-                            chevron: false,
-                            onTap: () {},
-                          )
-                        // What an account is for, rather than whose button it is:
-                        // the sheet behind the row has Apple and Google, and says
-                        // what goes wrong if anything does.
-                        else
-                          ProfileRow(
-                            key: const ValueKey('profile-keep-streak'),
-                            mark: ProfileMarks.enter,
-                            label: context.l10n.keepStreakOnNewPhone,
-                            onTap: () => _signIn(context),
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              (
-                'about',
-                <Widget>[
-                  ProfileHeader(
-                    _title(context, 'about', context.l10n.aboutSection),
-                  ),
-                  // Its answer is given elsewhere, on a card or in the
-                  // week's note, with this screen open under them.
-                  ValueListenableBuilder<bool?>(
-                    valueListenable: AiWords.answer,
-                    builder: (context, yes, _) => ProfileBox(
-                      children: [
-                        ProfileRow(
-                          key: const ValueKey('profile-how'),
-                          mark: ProfileMarks.quill,
-                          label: context.l10n.howPillsAreWritten,
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const HowScreen(),
-                            ),
-                          ),
-                        ),
-                        // What the reader agreed to, a tap away and not only on the
-                        // first screen: the privacy policy, and the terms — Apple's
-                        // licence on an iPhone, the site's own everywhere else.
-                        ProfileRow(
-                          key: const ValueKey('profile-privacy'),
-                          mark: ProfileMarks.shield,
-                          label: context.l10n.privacyPolicy,
-                          onTap: () => _openLegal('privacy', kPrivacyUrl),
-                        ),
-                        ProfileRow(
-                          key: const ValueKey('profile-terms'),
-                          mark: ProfileMarks.page,
-                          label: context.l10n.termsOfUse,
-                          onTap: () => _openLegal(
-                            'terms',
-                            termsUrlFor(Theme.of(context).platform),
-                          ),
-                        ),
-                        _UsageSwitch(app: app),
-                        if (yes != null) _AiWordsRow(yes: yes),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ]))
-              ...section,
-            // Deleting the account, for anyone who has one — the phone makes
-            // one of its own before anybody signs in, and that one holds a
-            // backup too. In a box of its own at the very end, in red: where a
-            // reader looking for it finds it, and where nobody trips on it.
-            ListenableBuilder(
-              listenable: account,
-              builder: (context, _) {
-                if (!account.signedIn) return const SizedBox.shrink();
-                return Padding(
-                  padding: const EdgeInsets.only(top: 26),
-                  child: ProfileBox(
-                    children: [
-                      ProfileRow(
-                        key: const ValueKey('profile-delete'),
-                        mark: ProfileMarks.bin,
-                        label: account.deleting
-                            ? context.l10n.deletingAccount
-                            : context.l10n.deleteAccount,
-                        color: context.p.alert,
-                        chevron: false,
-                        onTap: account.deleting
-                            ? () {}
-                            : () => _confirmDelete(context),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-            if (debugToolsOn) ...[
-              const SizedBox(height: 40),
-              const Eyebrow('Debug'),
-              const SizedBox(height: 6),
-              Text(
-                'Temporary, and visible in release builds on purpose — these '
-                'are needed on a real phone. Remove before anyone else has it.',
-                style: AppText.body(
-                  size: 12.5,
-                  height: 1.45,
-                  color: context.p.inkFaint,
+            // The way to the settings, and the notice of a trial's end, with
+            // the record the server hides or without it.
+            if (ProfileLayout.hidden().contains('top')) ...[
+              if (apart.isNotEmpty)
+                Align(
+                  alignment: AlignmentDirectional.topEnd,
+                  child: _gear(context),
                 ),
-              ),
-              const SizedBox(height: 10),
-              // The paywall as it ships, on any plan: a phone
-              // already on Astute+ has no locked door left to open it by.
-              _LinkRow(
-                key: const ValueKey('debug-open-paywall'),
-                label: 'Open the paywall',
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => PaywallScreen(app: app, source: 'debug'),
-                  ),
-                ),
-              ),
-              // The first week's page and the first month's, with sample
-              // numbers, on any plan: only looked at, nothing kept or
-              // counted (lib/state/first_offers.dart says when they come).
-              _LinkRow(
-                key: const ValueKey('debug-first-week'),
-                label: 'Preview: your first week',
-                onTap: () => Navigator.of(context, rootNavigator: true).push(
-                  FirstOfferScreen.route(app, FirstOffer.week, preview: true),
-                ),
-              ),
-              _LinkRow(
-                key: const ValueKey('debug-first-month'),
-                label: 'Preview: your first month',
-                onTap: () => Navigator.of(context, rootNavigator: true).push(
-                  FirstOfferScreen.route(app, FirstOffer.month, preview: true),
-                ),
-              ),
-              const SizedBox(height: 14),
-              // What the app actually knows about itself. "Nothing happens"
-              // is the least useful bug report there is, so it is replaced
-              // here by something that can be read off a screen.
-              _DebugLine('Firebase', Cloud.ready ? 'running' : 'NOT running'),
-              if (Cloud.failure != null) _DebugLine('Why', Cloud.failure!),
-              _DebugLine(
-                'Account',
-                account.signedInForReal
-                    ? 'signed in${account.email == null ? '' : ' · ${account.email}'}'
-                    : account.signedIn
-                    ? 'anonymous'
-                    : 'none',
-              ),
-              _DebugLine('Account id', account.uid ?? '—'),
-              // Whether the day came from the server, and whether what the
-              // reader does is reaching it: the two numbers that say the
-              // server is doing its job.
-              _DebugLine('Today dealt by', app.dealtBy),
-              _DebugLine(
-                'Trace',
-                '${Trace.instance.written} written · ${Trace.instance.waiting} waiting',
-              ),
-              _DebugLine(
-                'Explore',
-                Served.instance.lastExplore == null
-                    ? 'assembled here'
-                    : 'served${Served.instance.lastExplore!.fromCache ? ' (cached)' : ''} for ${Served.instance.lastExplore!.day}',
-              ),
-              // Which sign-in code this build carries, and which road the last
-              // attempt actually took. Between them a screenshot answers "is
-              // this the new build, and did it use the phone's own sheet" —
-              // which otherwise costs a round trip and a TestFlight install.
-              _DebugLine('Sign-in build', Identity.implementation),
-              _DebugLine('Last sign-in route', account.lastRoute ?? '—'),
-              if (account.lastError != null)
-                _DebugLine('Last auth error', account.lastError!),
-              _DebugLine(
-                'Store',
-                Subscription.instance.ready ? 'answered' : 'no answer',
-              ),
-              _DebugLine(
-                'Offering',
-                Subscription.instance.offering?.identifier ?? 'none',
-              ),
-              _DebugLine('Entitlement asked for', kPlusEntitlement),
-              // What the offering holds, as the store priced it: enough to
-              // check the whole RevenueCat and App Store setup from the phone —
-              // the product each plan sells, its price, and the free week.
-              _DebugLine('Yearly', _packageLine(Subscription.instance.yearly)),
-              _DebugLine(
-                'Monthly',
-                _packageLine(Subscription.instance.monthly),
-              ),
-              _DebugLine(
-                'Astute+ from the store',
-                Subscription.instance.isPlus ? 'active' : 'not active',
-              ),
-              _DebugLine(
-                'Analytics',
-                Analytics.ready
-                    ? (Analytics.collecting ? 'sending' : 'opted out')
-                    : 'NOT running',
-              ),
-              _DebugLine('Analytics host', kPostHogHost),
-              if (Analytics.failure != null)
-                _DebugLine('Why', Analytics.failure!),
-              const SizedBox(height: 10),
-              _LinkRow(
-                label: 'Wipe everything and restart',
-                onTap: () => _confirmReset(context),
-              ),
-              // Everything a confirmed purchase does, without the store:
-              // Astute+ turns on and the screen a purchase ends on opens.
-              _LinkRow(
-                label: 'Simulate a successful purchase',
-                onTap: () async {
-                  if (!app.isPlus) await app.startPlusTrial();
-                  if (!context.mounted) return;
-                  await showPurchaseSuccess(context, app, source: 'debug');
-                },
-              ),
-              _LinkRow(
-                label: app.isPlus ? 'Turn Astute+ off' : 'Turn Astute+ on',
-                onTap: () async {
-                  if (app.isPlus) {
-                    await app.endPlus();
-                  } else {
-                    await app.startPlusTrial();
-                  }
-                },
-              ),
+              _TrialNotice(app: app),
             ],
+            for (final List<Widget> section in _sections(
+              context,
+              (id) => !apart.contains(id),
+            ))
+              ...section,
+            if (apart.isEmpty) ..._foot(context),
           ],
         ),
       ),
     );
-    if (guide == null) return page;
+    final GuideCue? cue = guide;
+    if (cue == null) return page();
     // The guide's line, over the page under the status bar as the reader
     // arrives from the tip; nothing at any other time.
     return Stack(
@@ -1156,21 +347,959 @@ class ProfileScreen extends StatelessWidget {
             if (n.depth == 0 &&
                 n.metrics.axis == Axis.vertical &&
                 n.direction != ScrollDirection.idle) {
-              guide!.stop();
+              cue.stop();
             }
             return false;
           },
-          child: page,
+          child: ListenableBuilder(
+            listenable: cue,
+            builder: (context, _) => page(whole: cue.running),
+          ),
         ),
         Positioned(
           left: 16,
           right: 16,
           top: MediaQuery.paddingOf(context).top + 8,
-          child: GuideBanner(guide: guide),
+          child: GuideBanner(guide: cue),
         ),
       ],
     );
   }
+
+  /// The way to the settings.
+  Widget _gear(BuildContext context) => _Gear(
+    // The guide's third stop, while the reminder is behind it.
+    guide: ProfileLayout.settings().contains('nudge') ? guide : null,
+    onTap: () => ProfileSettingsScreen.open(context, this),
+  );
+
+  /// Profile's sections that [here] takes, each a run of widgets: in the
+  /// order the server gives them, or as built, without those it hides.
+  List<List<Widget>> _sections(
+    BuildContext context,
+    bool Function(String id) here,
+  ) => ProfileLayout.arrange<List<Widget>>([
+    for (final (String, List<Widget>) section in _built(context))
+      if (here(section.$1)) section,
+  ]);
+
+  /// Every section of Profile and of its settings, in the build's own order.
+  List<(String, List<Widget>)> _built(BuildContext context) => [
+    (
+      'top',
+      <Widget>[
+        if (_topMoved) const SizedBox(height: 26),
+        // The record, not an identity. This screen used to open with a
+        // circle of initials nobody typed, a name nobody set, and four
+        // boxes reading zero; then with the streak, said twice, over a
+        // line of five more numbers. It opens now on the number about the
+        // reader — the Astute score, on either plan — with the way into
+        // the journey that holds the rest of it, and the week, which goes
+        // to Today's five (lib/widgets/profile_top.dart).
+        if (ProfileLayout.settings().isEmpty)
+          ProfileTopView(app: app, onToday: onToday)
+        else
+          Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: ProfileTopView(app: app, onToday: onToday),
+              ),
+              PositionedDirectional(top: 0, end: 0, child: _gear(context)),
+            ],
+          ),
+        _TrialNotice(app: app),
+      ],
+    ),
+    // A message from the server, when one is due here
+    // (lib/widgets/remote_message.dart): nothing otherwise.
+    (
+      'messages',
+      <Widget>[
+        RemoteMessageSlot(
+          app: app,
+          place: 'profile',
+          padding: const EdgeInsets.only(top: 20),
+        ),
+      ],
+    ),
+    (
+      'plus',
+      <Widget>[
+        // Under the reader's own record and above everything else: the
+        // offer is about the record, so it reads as the next thing to say
+        // rather than as the loudest thing on the screen. It is also the
+        // only offer on the page — a second box lower down, selling the
+        // same thing in different words, was the app asking twice.
+        if (!app.isPlus) ...[const SizedBox(height: 20), _PlusCard(app: app)],
+      ],
+    ),
+    (
+      'library',
+      <Widget>[
+        // What is the reader's own, then the account, then how the app
+        // works, and the way out at the very end. Every row says what is
+        // behind it before it is opened — how many cards, how far back,
+        // which city, which plan — where a list of bare labels made each
+        // one a door to try.
+        // Each row says its own name: no head over them unless the
+        // server gives one (owner, 23 December 2026).
+        ..._head(context, 'library', top: 30),
+        // The reader's library: the books on their list, begun and read
+        // whole, and the two card shelves, each with how many it holds.
+        // A tile like the two shelves under it, not a row of the
+        // list: it stood smaller than Saved and Liked, and plainer
+        // (owner, 20 December 2026).
+        ShelfRow(
+          key: const ValueKey('profile-library'),
+          mark: ProfileMarks.book,
+          title: context.l10n.libraryTitle,
+          hint: context.l10n.libraryEmptyMyList,
+          books: libraryBooks(app),
+          // Amber, the lamp a book is read by.
+          tint: kSpectrum[17],
+          ids: const [],
+          onTap: () => openReaderLibrary(
+            context,
+            app,
+            onBackToToday: () => _backToToday(context),
+          ),
+        ),
+      ],
+    ),
+    (
+      'cards',
+      <Widget>[
+        ..._head(context, 'cards', top: 10),
+        // Your own shelf, which is a thing you own and not a place to go
+        // looking — so it lives here, with the rest of what is yours,
+        // rather than taking one of three tabs. Shown as a hand of its own
+        // cards, the newest on top.
+        ShelfRow(
+          key: const ValueKey('profile-saved'),
+          mark: ProfileMarks.bookmark,
+          title: context.l10n.saved,
+          hint: context.l10n.emptySavedHint,
+          tint: kSpectrum[8],
+          ids: app.savedIds,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (routeContext) => Scaffold(
+                backgroundColor: context.p.surface,
+                body: SafeArea(
+                  child: SavedScreen(
+                    app: app,
+                    onBack: () => Navigator.of(routeContext).pop(),
+                    onBackToToday: () => _backToToday(routeContext),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        // And the other shelf: not what you want to find again, but
+        // what you liked — which is also what the app deals more of.
+        ShelfRow(
+          key: const ValueKey('profile-liked'),
+          mark: ProfileMarks.heart,
+          title: context.l10n.liked,
+          hint: context.l10n.emptyLikedHint,
+          // Human body's red, whose heart the like is.
+          tint: kSpectrum[14],
+          ids: app.likedIds,
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (routeContext) => Scaffold(
+                backgroundColor: context.p.surface,
+                body: SafeArea(
+                  child: SavedScreen(
+                    app: app,
+                    shelf: Shelf.liked,
+                    onBack: () => Navigator.of(routeContext).pop(),
+                    onBackToToday: () => _backToToday(routeContext),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+    (
+      'notes',
+      <Widget>[
+        const SizedBox(height: 10),
+        ProfileBox(
+          children: [
+            // The archive, on either plan: a week of it on the free plan,
+            // and the lock on everything before that, inside. Locked at
+            // this door, the free week was never seen, and nor was the row
+            // that says what Astute+ keeps.
+            ProfileRow(
+              key: const ValueKey('profile-archive'),
+              mark: ProfileMarks.clock,
+              label: context.l10n.archive,
+              value: _archiveHolds(context, app),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (routeContext) => ArchiveScreen(
+                    app: app,
+                    onBack: () => Navigator.of(routeContext).pop(),
+                  ),
+                ),
+              ),
+            ),
+            // The reader's notes on cards, each written on a card's own
+            // page: all of them in one place.
+            ProfileRow(
+              key: const ValueKey('profile-notes'),
+              mark: ProfileMarks.quill,
+              label: context.l10n.notesTitle,
+              value: app.notedIds.isEmpty ? null : '${app.notedIds.length}',
+              onTap: () => NotesScreen.open(context, app),
+            ),
+          ],
+        ),
+      ],
+    ),
+    (
+      'topics',
+      <Widget>[
+        const SizedBox(height: 22),
+        // The mix is everybody's: it is what the free day's cards are
+        // dealt from, the reader's own and the ones at random, so gating
+        // it would gate the one thing the free day has to show.
+        //
+        // The whole block opens the editor. "Edit" alone was a target
+        // 24 points by 18, beside chips that looked like buttons and did
+        // nothing; now the chips are the way in, and "Edit" says so.
+        GuideSpot(
+          guide: guide,
+          order: 0,
+          child: Semantics(
+            container: true,
+            button: true,
+            label: context.l10n.yourTopics,
+            hint: context.l10n.edit,
+            excludeSemantics: true,
+            child: GestureDetector(
+              key: const ValueKey('profile-topics'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _editTopics(context),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Eyebrow(
+                        _title(context, 'topics', context.l10n.yourTopics),
+                      ),
+                      Text(
+                        context.l10n.edit,
+                        style: AppText.body(
+                          size: 12.5,
+                          weight: FontWeight.w500,
+                          color: context.p.link,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 11),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    // The first of them, in the onboarding's own order, the
+                    // ones in the mix before the ones out of it (dark), and how
+                    // many more there are: all twenty were a wall of its own on
+                    // a long page, and the editor has every one.
+                    children: profileTopics(app.pickedTopics)
+                        .map((subject) {
+                          final bool live = app.pickedTopics.contains(
+                            subject.key,
+                          );
+                          final Color ink = live
+                              ? inkOn(subject.color)
+                              : context.p.ink.withValues(alpha: 0.34);
+                          return Container(
+                            padding: const EdgeInsets.fromLTRB(10, 9, 13, 9),
+                            decoration: BoxDecoration(
+                              color: live
+                                  ? subject.color
+                                  : context.p.inverse.withValues(alpha: 0.06),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            // The subject's own mark before its name, as on the
+                            // mix it was chosen on: the colour says which one at
+                            // a glance, the mark says it to anyone who does not
+                            // remember the colours.
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SubjectIcon(
+                                  subject: subject.name,
+                                  size: 14,
+                                  ink: ink,
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  context.l10n.subjectOf(subject.name),
+                                  style: AppText.body(
+                                    size: 12.5,
+                                    weight: FontWeight.w500,
+                                    color: ink,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        })
+                        .followedBy([
+                          if (profileTopicsMore(app.pickedTopics)
+                              case final int more when more > 0)
+                            Container(
+                              key: const ValueKey('profile-topics-more'),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 13,
+                                vertical: 9,
+                              ),
+                              decoration: BoxDecoration(
+                                color: context.p.inverse.withValues(
+                                  alpha: 0.06,
+                                ),
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '+$more',
+                                style: AppText.body(
+                                  size: 12.5,
+                                  weight: FontWeight.w600,
+                                  color: context.p.inkMuted,
+                                ),
+                              ),
+                            ),
+                        ])
+                        .toList(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+    (
+      'takeaways',
+      <Widget>[
+        // The lines kept at the end of books (lib/books/sharpen_view.dart).
+        TakeawaysBox(app: app, titleOf: bookTitleOf),
+      ],
+    ),
+    (
+      'learn',
+      <Widget>[
+        // Where the reader wants to be sharper is picked inside What to
+        // learn now (lib/widgets/skills_sheet.dart): one place for the
+        // training, opened from the box under this.
+        // What the reader is training, under what they read: not a second
+        // wall of coloured pills, but the skills picked with their levels;
+        // or what What to learn's look the developer tools try puts here
+        // (lib/widgets/learn_looks.dart), with the gap above it.
+        LearnProfileBox(
+          app: app,
+          wrap: (box) => GuideSpot(guide: guide, order: 1, child: box),
+        ),
+      ],
+    ),
+    (
+      'calibration',
+      <Widget>[
+        // Nothing to cover until something has been read: a list of
+        // twenty subjects all reading zero is the same wall of nothing
+        // the four tiles used to be. Under the topics, because it is the
+        // topics, read.
+        if (app.calibratedAnswers > 0) ...[
+          const SizedBox(height: 22),
+          Eyebrow(
+            _title(context, 'calibration', context.l10n.howWellYouKnowYourself),
+          ),
+          const SizedBox(height: 11),
+          _Calibration(app: app),
+          const SizedBox(height: 10),
+          _ShareRecord(app: app),
+        ],
+      ],
+    ),
+    (
+      'invite',
+      <Widget>[
+        // Invita un amico, while the server has it on: a week of Astute+
+        // for the reader and a friend, and the row for a friend's code.
+        _InviteBox(app: app),
+      ],
+    ),
+    (
+      'nudge',
+      <Widget>[
+        // How well you know yourself is the one measurement kept down
+        // here. Everything else the app counts — the level, the moves you
+        // keep missing, the week in questions, whether the gap is closing
+        // — is the journey, whose way in now sits under the score at the
+        // top: a second button down here said the same thing twice.
+        const SizedBox(height: 22),
+        GuideSpot(
+          guide: guide,
+          order: 2,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Eyebrow(_title(context, 'nudge', context.l10n.dailyNudge)),
+              const SizedBox(height: 11),
+              PaperCard(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
+                radius: 18,
+                child: Row(
+                  children: [
+                    Expanded(
+                      // The time is the reader's to move while the nudge is on:
+                      // a tap on it opens the clock.
+                      child: Semantics(
+                        button: app.nudgeShownOn,
+                        child: GestureDetector(
+                          key: const ValueKey('nudge-time'),
+                          behavior: HitTestBehavior.opaque,
+                          onTap: app.nudgeShownOn
+                              ? () => _pickNudgeTime(context)
+                              : null,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      context.l10n.everyDayAt(
+                                        clockTime(context, app.notifyTime),
+                                      ),
+                                      style: AppText.body(
+                                        size: 14.5,
+                                        weight: FontWeight.w500,
+                                        height: 1.2,
+                                        color: context.p.ink,
+                                      ),
+                                    ),
+                                  ),
+                                  if (app.nudgeShownOn) ...[
+                                    const SizedBox(width: 2),
+                                    Icon(
+                                      Icons.expand_more_rounded,
+                                      size: 18,
+                                      color: context.p.inkMuted,
+                                    ),
+                                  ],
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              // The first coffee only where the nudge comes
+                              // before ten: the sheet now starts on the hour the
+                              // reader reads at, and for most that is evening.
+                              Text(
+                                !remindersSupported
+                                    ? context.l10n.browserOnlySpeaksOpen
+                                    : app.notifyTime.compareTo('10:00') < 0 &&
+                                          app.notifyTime.compareTo('05:00') >= 0
+                                    ? context.l10n.yourFivePillsBeforeCoffee
+                                    : context.l10n.reminderAskLine,
+                                style: AppText.body(
+                                  size: 12,
+                                  height: 1.3,
+                                  color: context.p.inkMuted,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    NudgeSwitch(
+                      value: app.nudgeShownOn,
+                      label: context.l10n.dailyNudge,
+                      onChanged: (v) async {
+                        await app.setNotifications(v);
+                        if (!context.mounted) return;
+                        if (v && remindersSupported && !app.remindersLive) {
+                          await offerNotificationSettings(context);
+                          return;
+                        }
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              !v
+                                  ? context.l10n.nudgeOff
+                                  : app.remindersLive
+                                  ? context.l10n.nudgeOnEveryDayAt(
+                                      clockTime(context, app.notifyTime),
+                                    )
+                                  : context.l10n.nudgeOnNeedsPhone,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+    (
+      'appearance',
+      <Widget>[
+        // How the app looks, with the other settings, under what is the
+        // reader's own: their books, their cards, their subjects.
+        const SizedBox(height: 24),
+        Eyebrow(_title(context, 'appearance', context.l10n.appearance)),
+        const SizedBox(height: 11),
+        _ThemePicker(app: app),
+      ],
+    ),
+    (
+      'more',
+      <Widget>[
+        // A group of its own: neither where the reader lives nor the sound
+        // is how the app looks, and close under that switch they read as it.
+        const SizedBox(height: 22),
+        ProfileBox(
+          children: [
+            // Where the reader lives: the city kept, or off, and the way
+            // to change either. Only where a place can be read, or one is
+            // kept — the web has neither, and a switch that leads nowhere
+            // is not one.
+            if (PlaceFinder.instance.canAsk || app.place != null)
+              _PlaceRow(app: app),
+            const _SoundRow(),
+          ],
+        ),
+      ],
+    ),
+    (
+      'account',
+      <Widget>[
+        ProfileHeader(_title(context, 'account', context.l10n.accountSection)),
+        // The account changes under this screen — a sign-in that lands, a
+        // sheet still up — and none of it is worth leaving the profile to
+        // see.
+        ListenableBuilder(
+          listenable: account,
+          builder: (context, _) => ProfileBox(
+            children: [
+              ProfileRow(
+                key: const ValueKey('profile-plan'),
+                mark: ProfileMarks.plan,
+                label: context.l10n.manageSubscription,
+                // The new reader's gift says itself, and until when: it is
+                // Astute+, and nothing was bought.
+                value: !app.paidPlus && app.onGift
+                    ? context.l10n.elided(
+                        context.l10n.giftPlanUntil(
+                          formatDay(
+                            DateFormat.MMMd(
+                              Localizations.localeOf(context).toString(),
+                            ),
+                            app.giftLastDay!,
+                          ),
+                        ),
+                      )
+                    : app.isPlus
+                    ? context.l10n.plusName
+                    : context.l10n.freePlan,
+                // A subscriber wants to cancel, change plan or ask for a
+                // refund, and none of that belongs on a screen built to
+                // sell. RevenueCat's customer centre does all of it; the
+                // paywall is for everyone else, a reader in their gift
+                // included: there is nothing of theirs at the store.
+                onTap: () {
+                  // Whether it is the gift rides on every event already
+                  // (on_gift).
+                  Analytics.capture('manage subscription opened', {
+                    'is_plus': app.isPlus,
+                  });
+                  app.paidPlus
+                      ? Subscription.instance.presentCustomerCenter()
+                      : Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) => PaywallScreen(
+                              app: app,
+                              source: app.onGift ? 'gift' : 'manage plan',
+                            ),
+                          ),
+                        );
+                },
+              ),
+              if (account.signedInForReal)
+                ProfileRow(
+                  key: const ValueKey('profile-sign-out'),
+                  mark: ProfileMarks.exit,
+                  label: context.l10n.signOut,
+                  chevron: false,
+                  onTap: () => _confirmSignOut(context),
+                )
+              // While a sheet is up, say so and take no second tap. Two
+              // flows at once cancel each other, so a reader tapping again
+              // because nothing seemed to happen would end up with nothing.
+              else if (account.busy)
+                ProfileRow(
+                  key: const ValueKey('profile-signing-in'),
+                  mark: ProfileMarks.enter,
+                  label: context.l10n.signingIn,
+                  color: context.p.inkMuted,
+                  chevron: false,
+                  onTap: () {},
+                )
+              // What an account is for, rather than whose button it is:
+              // the sheet behind the row has Apple and Google, and says
+              // what goes wrong if anything does.
+              else
+                ProfileRow(
+                  key: const ValueKey('profile-keep-streak'),
+                  mark: ProfileMarks.enter,
+                  label: context.l10n.keepStreakOnNewPhone,
+                  onTap: () => _signIn(context),
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+    (
+      'about',
+      <Widget>[
+        ProfileHeader(_title(context, 'about', context.l10n.aboutSection)),
+        // Its answer is given elsewhere, on a card or in the
+        // week's note, with this screen open under them.
+        ValueListenableBuilder<bool?>(
+          valueListenable: AiWords.answer,
+          builder: (context, yes, _) => ProfileBox(
+            children: [
+              ProfileRow(
+                key: const ValueKey('profile-how'),
+                mark: ProfileMarks.quill,
+                label: context.l10n.howPillsAreWritten,
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const HowScreen())),
+              ),
+              // What the reader agreed to, a tap away and not only on the
+              // first screen: the privacy policy, and the terms — Apple's
+              // licence on an iPhone, the site's own everywhere else.
+              ProfileRow(
+                key: const ValueKey('profile-privacy'),
+                mark: ProfileMarks.shield,
+                label: context.l10n.privacyPolicy,
+                onTap: () => _openLegal('privacy', kPrivacyUrl),
+              ),
+              ProfileRow(
+                key: const ValueKey('profile-terms'),
+                mark: ProfileMarks.page,
+                label: context.l10n.termsOfUse,
+                onTap: () => _openLegal(
+                  'terms',
+                  termsUrlFor(Theme.of(context).platform),
+                ),
+              ),
+              _UsageSwitch(app: app),
+              if (yes != null) _AiWordsRow(yes: yes),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ];
+
+  /// What always stands last, whatever the server says: deleting the
+  /// account, and the developer's tools where they are on. On the settings
+  /// page, or at the foot of Profile when it holds everything.
+  List<Widget> _foot(BuildContext context) => [
+    // Deleting the account, for anyone who has one — the phone makes
+    // one of its own before anybody signs in, and that one holds a
+    // backup too. In a box of its own at the very end, in red: where a
+    // reader looking for it finds it, and where nobody trips on it.
+    ListenableBuilder(
+      listenable: account,
+      builder: (context, _) {
+        if (!account.signedIn) return const SizedBox.shrink();
+        return Padding(
+          padding: const EdgeInsets.only(top: 26),
+          child: ProfileBox(
+            children: [
+              ProfileRow(
+                key: const ValueKey('profile-delete'),
+                mark: ProfileMarks.bin,
+                label: account.deleting
+                    ? context.l10n.deletingAccount
+                    : context.l10n.deleteAccount,
+                color: context.p.alert,
+                chevron: false,
+                onTap: account.deleting ? () {} : () => _confirmDelete(context),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+    if (debugToolsOn) ...[
+      const SizedBox(height: 40),
+      const Eyebrow('Debug'),
+      const SizedBox(height: 6),
+      Text(
+        'Temporary, and visible in release builds on purpose — these '
+        'are needed on a real phone. Remove before anyone else has it.',
+        style: AppText.body(
+          size: 12.5,
+          height: 1.45,
+          color: context.p.inkFaint,
+        ),
+      ),
+      const SizedBox(height: 10),
+      // The paywall as it ships, on any plan: a phone
+      // already on Astute+ has no locked door left to open it by.
+      _LinkRow(
+        key: const ValueKey('debug-open-paywall'),
+        label: 'Open the paywall',
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => PaywallScreen(app: app, source: 'debug'),
+          ),
+        ),
+      ),
+      // The first week's page and the first month's, with sample
+      // numbers, on any plan: only looked at, nothing kept or
+      // counted (lib/state/first_offers.dart says when they come).
+      _LinkRow(
+        key: const ValueKey('debug-first-week'),
+        label: 'Preview: your first week',
+        onTap: () => Navigator.of(
+          context,
+          rootNavigator: true,
+        ).push(FirstOfferScreen.route(app, FirstOffer.week, preview: true)),
+      ),
+      _LinkRow(
+        key: const ValueKey('debug-first-month'),
+        label: 'Preview: your first month',
+        onTap: () => Navigator.of(
+          context,
+          rootNavigator: true,
+        ).push(FirstOfferScreen.route(app, FirstOffer.month, preview: true)),
+      ),
+      const SizedBox(height: 14),
+      // What the app actually knows about itself. "Nothing happens"
+      // is the least useful bug report there is, so it is replaced
+      // here by something that can be read off a screen.
+      _DebugLine('Firebase', Cloud.ready ? 'running' : 'NOT running'),
+      if (Cloud.failure != null) _DebugLine('Why', Cloud.failure!),
+      _DebugLine(
+        'Account',
+        account.signedInForReal
+            ? 'signed in${account.email == null ? '' : ' · ${account.email}'}'
+            : account.signedIn
+            ? 'anonymous'
+            : 'none',
+      ),
+      _DebugLine('Account id', account.uid ?? '—'),
+      // Whether the day came from the server, and whether what the
+      // reader does is reaching it: the two numbers that say the
+      // server is doing its job.
+      _DebugLine('Today dealt by', app.dealtBy),
+      _DebugLine(
+        'Trace',
+        '${Trace.instance.written} written · ${Trace.instance.waiting} waiting',
+      ),
+      _DebugLine(
+        'Explore',
+        Served.instance.lastExplore == null
+            ? 'assembled here'
+            : 'served${Served.instance.lastExplore!.fromCache ? ' (cached)' : ''} for ${Served.instance.lastExplore!.day}',
+      ),
+      // Which sign-in code this build carries, and which road the last
+      // attempt actually took. Between them a screenshot answers "is
+      // this the new build, and did it use the phone's own sheet" —
+      // which otherwise costs a round trip and a TestFlight install.
+      _DebugLine('Sign-in build', Identity.implementation),
+      _DebugLine('Last sign-in route', account.lastRoute ?? '—'),
+      if (account.lastError != null)
+        _DebugLine('Last auth error', account.lastError!),
+      _DebugLine(
+        'Store',
+        Subscription.instance.ready ? 'answered' : 'no answer',
+      ),
+      _DebugLine(
+        'Offering',
+        Subscription.instance.offering?.identifier ?? 'none',
+      ),
+      _DebugLine('Entitlement asked for', kPlusEntitlement),
+      // What the offering holds, as the store priced it: enough to
+      // check the whole RevenueCat and App Store setup from the phone —
+      // the product each plan sells, its price, and the free week.
+      _DebugLine('Yearly', _packageLine(Subscription.instance.yearly)),
+      _DebugLine('Monthly', _packageLine(Subscription.instance.monthly)),
+      _DebugLine(
+        'Astute+ from the store',
+        Subscription.instance.isPlus ? 'active' : 'not active',
+      ),
+      _DebugLine(
+        'Analytics',
+        Analytics.ready
+            ? (Analytics.collecting ? 'sending' : 'opted out')
+            : 'NOT running',
+      ),
+      _DebugLine('Analytics host', kPostHogHost),
+      if (Analytics.failure != null) _DebugLine('Why', Analytics.failure!),
+      const SizedBox(height: 10),
+      _LinkRow(
+        label: 'Wipe everything and restart',
+        onTap: () => _confirmReset(context),
+      ),
+      // Everything a confirmed purchase does, without the store:
+      // Astute+ turns on and the screen a purchase ends on opens.
+      _LinkRow(
+        label: 'Simulate a successful purchase',
+        onTap: () async {
+          if (!app.isPlus) await app.startPlusTrial();
+          if (!context.mounted) return;
+          await showPurchaseSuccess(context, app, source: 'debug');
+        },
+      ),
+      _LinkRow(
+        label: app.isPlus ? 'Turn Astute+ off' : 'Turn Astute+ on',
+        onTap: () async {
+          if (app.isPlus) {
+            await app.endPlus();
+          } else {
+            await app.startPlusTrial();
+          }
+        },
+      ),
+    ],
+  ];
+}
+
+/// The way to the settings, at the top of Profile: a wheel, and nothing
+/// round it.
+class _Gear extends StatelessWidget {
+  const _Gear({required this.onTap, this.guide});
+
+  final VoidCallback onTap;
+  final GuideCue? guide;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: context.l10n.settingsTitle,
+    child: GestureDetector(
+      key: const ValueKey('profile-settings'),
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: SizedBox.square(
+        dimension: 44,
+        child: Align(
+          alignment: AlignmentDirectional.topEnd,
+          // Lit round the wheel itself, not round the room for a finger.
+          child: GuideSpot(
+            guide: guide,
+            order: 2,
+            child: ProfileMark(
+              ProfileMarks.gear,
+              size: 23,
+              color: context.p.inkMuted,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// What is set once and left alone — the reminder, the look, the sound, where
+/// the reader lives, the plan, the policy and the terms — on a page of its
+/// own behind the gear, as every app a reader knows has it. On Profile it
+/// was as long again as the page about the reader (owner, 28 December 2026).
+/// Which sections are here is the server's to say ([ProfileLayout.settings]).
+class ProfileSettingsScreen extends StatelessWidget {
+  const ProfileSettingsScreen({super.key, required this.profile});
+
+  /// The page these sections come from, with all it is handed.
+  final ProfileScreen profile;
+
+  static Future<void> open(BuildContext context, ProfileScreen profile) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ProfileSettingsScreen(profile: profile),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) => ScreenView(
+    name: 'settings',
+    child: Scaffold(
+      backgroundColor: context.p.surface,
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: BackHeaderPage(
+          side: 22,
+          header: Row(
+            children: [
+              BackCircle(onPressed: () => Navigator.of(context).maybePop()),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FitText(
+                  context.l10n.settingsTitle,
+                  maxLines: 1,
+                  minSize: 20,
+                  style: AppText.display(
+                    size: 27,
+                    weight: FontWeight.w600,
+                    height: 1,
+                    spacing: -0.8,
+                    color: context.p.ink,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          builder: (context, top) => ListenableBuilder(
+            listenable: Listenable.merge([profile.app, profile.account]),
+            builder: (context, _) {
+              final Set<String> here = ProfileLayout.settings();
+              return ListView(
+                key: const ValueKey('settings-list'),
+                padding: EdgeInsets.fromLTRB(
+                  22,
+                  top,
+                  22,
+                  24 + MediaQuery.paddingOf(context).bottom,
+                ),
+                children: [
+                  for (final List<Widget> section in profile._sections(
+                    context,
+                    here.contains,
+                  ))
+                    ...section,
+                  ...profile._foot(context),
+                ],
+              );
+            },
+          ),
+        ),
+      ),
+    ),
+  );
 }
 
 /// How many subjects Your topics shows on the profile, the rest counted in
@@ -1585,7 +1714,7 @@ class _Calibration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final buckets = app.calibration.toList();
-    final gap = app.overconfidence;
+    final int? gap = app.overconfidencePoints;
     // Under the floor, from the second answer said how sure, what those
     // answers came to so far, marked as a first reading: the card used to
     // say only how many more it wanted, ten of them after two.
@@ -1641,9 +1770,9 @@ class _Calibration extends StatelessWidget {
     );
   }
 
-  String _headline(BuildContext context, double? gap) {
+  String _headline(BuildContext context, int? gap) {
     if (gap == null) return context.l10n.notEnoughAnswersYet;
-    final points = gap.abs().round();
+    final int points = gap.abs();
     if (points <= 5) return context.l10n.confidenceMatchesAccuracy;
     return gap > 0
         ? context.l10n.overconfidentBy(points)

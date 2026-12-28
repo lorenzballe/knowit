@@ -2485,7 +2485,7 @@ class _CardButton extends StatelessWidget {
                 Icon(
                   icon,
                   size: size * 20 / 44,
-                  color: ink.withValues(alpha: 0.62),
+                  color: quieter(ink),
                 ),
           ),
         ),
@@ -2564,7 +2564,7 @@ class _HeartButtonState extends State<_HeartButton>
                     ? Icons.bookmark_rounded
                     : Icons.bookmark_border_rounded,
                 size: widget.size * 20 / 44,
-                color: widget.ink.withValues(alpha: 0.62),
+                color: quieter(widget.ink),
               ),
             ),
     );

@@ -28,6 +28,12 @@ void main() {
     expect(formatDay(DateFormat('EEE d MMM', 'fr'), first), 'mar. 1er déc.');
   });
 
+  test('the first of a month in Italian: "1º dicembre"', () {
+    expect(formatDay(DateFormat.MMMMd('it'), first), '1º dicembre');
+    expect(formatDay(DateFormat.MMMMEEEEd('it'), first), 'martedì 1º dicembre');
+    expect(formatDay(DateFormat.MMMMd('it'), second), '2 dicembre');
+  });
+
   test('any other day, and any other language, as the phone writes it', () {
     expect(formatDay(DateFormat.MMMMd('fr'), second), '2 décembre');
     expect(
@@ -42,7 +48,7 @@ void main() {
       formatDay(DateFormat('d MMMM y', 'fr'), DateTime(2031, 1, 31)),
       '31 janvier 2031',
     );
-    expect(formatDay(DateFormat.MMMMd('it'), first), '1 dicembre');
+    expect(formatDay(DateFormat.MMMMd('es'), first), '1 de diciembre');
     expect(formatDay(DateFormat.MMMMd('en'), first), 'December 1');
   });
 }

@@ -70,8 +70,9 @@ class RecordSummary {
     );
   }
 
-  /// Positive means overconfident — the usual direction.
-  double get gap => said - wasRight;
+  /// Between the two numbers as they are shown on the card, in points.
+  /// Positive means overconfident, the usual direction.
+  int get gap => said.round() - wasRight.round();
 
   /// Inside this band, the difference is noise rather than a habit.
   static const _band = 5;
@@ -80,7 +81,7 @@ class RecordSummary {
 
   /// The one line that carries the card, in the language of [l].
   String verdict(AppLocalizations l) {
-    final int points = gap.abs().round();
+    final int points = gap.abs();
     if (isCalibrated) return l.recordEven(points);
     return gap > 0 ? l.recordOver(points) : l.recordUnder(points);
   }

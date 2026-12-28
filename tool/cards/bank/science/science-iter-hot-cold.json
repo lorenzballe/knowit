@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "How can one machine be the hottest and coldest place in the universe?",
-  "answer": "At 150 million degrees, no material can hold the plasma, so magnets hold it floating inside the hollow ring. Those superconducting magnets keep their magnetic properties only when chilled to −269 °C. So in ITER, the hottest thing is held in place by the coldest thing.",
-  "move": "In ITER, the hottest thing is held in place by the coldest thing.",
+  "question": "How can one machine be hotter than the Sun's core and colder than Pluto?",
+  "answer": "At 150 million degrees, ten times the heat of the Sun’s core, no material can hold the plasma, so magnets keep it floating inside a hollow ring. Those magnets are superconducting and only work when chilled to −269 °C. The hottest thing is held in place by the coldest.",
+  "move": "In ITER, 150 million degrees are held in place by magnets at −269 °C.",
   "keywords": [
     "iter",
     "nuclear_fusion",

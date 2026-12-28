@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How big is the plastic island in the Pacific, compared to a country?",
-  "answer": "The Pacific plastic patch covers about as much ocean as France. Drag France onto the swirling haze, drawn at the same map scale, and it almost covers the patch edge to edge.",
+  "answer": "The Pacific plastic patch covers about as much ocean as France. It is not an island but a haze of pieces, most of them tiny, spread through the water.",
   "move": "The Pacific plastic patch spans an area roughly the size of France.",
   "keywords": [
     "pacific-garbage-patch",
@@ -32,5 +32,6 @@
   },
   "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
   "reference": "https://www.youtube.com/watch?v=Lgr3FBt_QM8",
-  "written": "2026-11-03"
+  "written": "2026-11-03",
+  "disabled": true
 }

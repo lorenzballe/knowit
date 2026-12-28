@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../data/topics.dart' show quieter;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
 import '../../theme.dart';
@@ -31,7 +32,7 @@ Color fillOn(Pill p) => p.ink.withValues(alpha: _darkInk(p.ink) ? 0.1 : 0.18);
 Color hairOn(Pill p) => p.ink.withValues(alpha: _darkInk(p.ink) ? 0.28 : 0.42);
 
 /// The card's ink, quieter: labels, counts, the line under a question.
-Color subOn(Pill p) => p.ink.withValues(alpha: 0.66);
+Color subOn(Pill p) => quieter(p.ink);
 
 /// Capitals, with Turkish's dotted capital I.
 String upper(BuildContext context, String text) =>

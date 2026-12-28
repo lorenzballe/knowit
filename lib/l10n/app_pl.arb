@@ -1927,7 +1927,7 @@
   "profileTipSkills": "Umiejętności",
   "profileTipReminder": "Przypomnienie",
   "profileGuideTitle": "Tutaj dopasujesz Astute do siebie",
-  "profileGuideLine": "Twoje tematy, umiejętności i przypomnienie, tuż poniżej.",
+  "profileGuideLine": "Tematy i umiejętności poniżej. Przypomnienie pod kółkiem zębatym.",
   "profileGuideClose": "Zamknij",
   "learnTitle": "Ucz się",
   "learnLine": "Od dziesięciu minut do godziny: wybierz według swojego czasu.",
@@ -2061,7 +2061,7 @@
  "paywallFaqForgetQ": "A jeśli zapomnę anulować?",
  "paywallFaqForgetA": "Jeśli telefon pozwala Astute wysyłać powiadomienia, przypomnimy ci dwa dni przed końcem darmowego okresu próbnego. Jeśli mimo to zostaniesz obciążony, możesz poprosić Apple lub Google o zwrot.",
  "paywallFaqCancelQ": "Jak anulować?",
- "paywallFaqCancelA": "W dowolnej chwili w subskrypcjach swojego sklepu: na iPhonie w Ustawieniach, pod swoim imieniem, potem Subskrypcje; na Androidzie w Sklepie Play, w Płatnościach i subskrypcjach. Albo przez Zarządzaj subskrypcją w Profilu.",
+ "paywallFaqCancelA": "W dowolnej chwili w subskrypcjach swojego sklepu: na iPhonie w Ustawieniach, pod swoim imieniem, potem Subskrypcje; na Androidzie w Sklepie Play, w Płatnościach i subskrypcjach. Albo w aplikacji: Profil → Ustawienia → Zarządzaj subskrypcją.",
  "paywallFaqBeginnerQ": "Czy to dla początkujących?",
  "paywallFaqBeginnerA": "Tak. Karty zaczynają się na twoim poziomie i podążają za twoimi odpowiedziami, a każda karta sama się tłumaczy. Nie potrzeba żadnych podstaw.",
  "paywallFaqMissQ": "A jeśli opuszczę dzień?",
@@ -2072,7 +2072,6 @@
  "paywallLangItalian": "włoskiego",
  "paywallTlToday": "Dziś",
  "paywallTlTodayLine": "Pełny dostęp: każda karta, kurs i książka",
- "paywallTlDay": "Dzień {day}",
  "paywallTlRemindLine": "Przypominamy ci",
  "paywallTlAlmostLine": "Okres próbny zaraz się kończy",
  "paywallTlStartLine": "Zaczyna się plan, chyba że anulujesz co najmniej 24 godziny wcześniej",
@@ -2335,7 +2334,7 @@
   "lessonUpNext": "Dalej · Lekcja {n} z {total}",
   "firstDayOfGoal": "{n} z {goal}",
   "aiWordsTitle": "Możemy wysłać to do Claude?",
-  "aiWordsBody": "To, co piszesz, trafia do Claude, AI firmy Anthropic, bez twojego imienia. Do notatki tygodnia trafiają też twoje liczby z tygodnia. Zmienisz to w każdej chwili w Profilu.",
+  "aiWordsBody": "To, co piszesz, trafia do Claude, AI firmy Anthropic, bez twojego imienia. Do notatki tygodnia trafiają też twoje liczby z tygodnia. Zmienisz to w każdej chwili: Profil → Ustawienia.",
   "aiWordsYes": "Tak, wyślij",
   "aiWordsRow": "Pytania do AI",
   "aiWordsRowLine": "To, co piszesz do asystenta, i twoje liczby do notatki tygodnia trafiają do Claude, AI firmy Anthropic. Nigdy twoje imię.",
@@ -2403,5 +2402,6 @@
   "firstDaysBest": "Najlepsza karta do tej pory",
   "firstOfferPlusLineAi": "Wszystkie pięć kart wybrane dla ciebie, wszystkie kursy, książki w 15 minut i asystent do każdej karty.",
   "skillsAskLine": "W zakładce Odkrywaj znajdziesz do tego karty i książki. Zmienisz to w każdej chwili w Profilu.",
-  "sixthCourseFree": "Pierwszy kurs jest za darmo."
+  "sixthCourseFree": "Pierwszy kurs jest za darmo.",
+  "settingsTitle": "Ustawienia"
 }

@@ -23,6 +23,7 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/debug_flags.dart';
 import 'package:astuto/l10n/l10n.dart';
 import 'package:astuto/main.dart';
+import 'package:astuto/retention/retention_live.dart' show RetentionEvening;
 import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/state/app_state.dart';
@@ -222,6 +223,10 @@ bool _whole(WidgetTester tester, Finder finder) {
 void main() {
   // "See again" is the server's to show (done.seeAgain, off as it ships):
   // these look at it where it is on.
+  // The day's end, which the app ships without, would follow the points told
+  // and stand over the shelf watched here, on the days whose cards tell few.
+  setUpAll(() => RetentionEvening.enabled = false);
+  tearDownAll(() => RetentionEvening.enabled = true);
   setUp(() => TodayDoneView.seeAgainForShots = true);
   tearDown(() => TodayDoneView.seeAgainForShots = null);
   setUpAll(_loadRealFonts);

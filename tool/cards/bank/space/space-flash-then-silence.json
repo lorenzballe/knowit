@@ -7,7 +7,7 @@
   "difficulty": "medium",
   "principle": "none",
   "question": "A meteor bursts 30 km up, brighter than the Sun. How long until its blast hits your window in Chelyabinsk?",
-  "answer": "The card asks how long a meteor's blast takes to reach a window in Chelyabinsk, after the meteor bursts 30 km up, brighter than the Sun. Its keep-note says a flash like that means the blast is still coming, so step back from the glass. Sources: Popova et al., Science, 2013; Borovička et al., A&A, 2016.",
+  "answer": "Two to three minutes. The light arrives at once, but the blast travels at the speed of sound, with some 40 km to go. In Chelyabinsk people went to the window to look, and the glass blew in: about 1,500 were hurt, nearly all by flying glass. After a flash like that, step back.",
   "move": "A flash like that means the blast is still coming: step back from the glass.",
   "keywords": [
     "meteor",

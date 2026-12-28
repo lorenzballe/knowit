@@ -1927,7 +1927,7 @@
   "profileTipSkills": "Habilidades",
   "profileTipReminder": "Recordatorio",
   "profileGuideTitle": "Aquí ajustas Astute a tu medida",
-  "profileGuideLine": "Tus temas, habilidades y recordatorio, justo debajo.",
+  "profileGuideLine": "Temas y habilidades, aquí debajo. El recordatorio, en el engranaje.",
   "profileGuideClose": "Cerrar",
   "learnTitle": "Aprende",
   "learnLine": "De diez minutos a una hora: elige según el tiempo que tengas.",
@@ -2061,7 +2061,7 @@
  "paywallFaqForgetQ": "¿Y si me olvido de cancelar?",
  "paywallFaqForgetA": "Si tu teléfono permite que Astute envíe notificaciones, te avisamos dos días antes de que termine la prueba gratuita. Si aun así se te cobra, puedes pedir el reembolso a Apple o a Google.",
  "paywallFaqCancelQ": "¿Cómo cancelo?",
- "paywallFaqCancelA": "Cuando quieras, en las suscripciones de tu tienda: en iPhone, en Ajustes, bajo tu nombre, luego Suscripciones; en Android, en Play Store, en Pagos y suscripciones. O desde Gestionar suscripción en tu Perfil.",
+ "paywallFaqCancelA": "Cuando quieras, en las suscripciones de tu tienda: en iPhone, en Ajustes, bajo tu nombre, luego Suscripciones; en Android, en Play Store, en Pagos y suscripciones. O en la app: Perfil → Ajustes → Gestionar suscripción.",
  "paywallFaqBeginnerQ": "¿Es para principiantes?",
  "paywallFaqBeginnerA": "Sí. Las cartas empiezan a tu nivel y siguen tus respuestas, y cada carta se explica sola. No hace falta saber nada antes.",
  "paywallFaqMissQ": "¿Y si me salto un día?",
@@ -2072,7 +2072,6 @@
  "paywallLangItalian": "italiano",
  "paywallTlToday": "Hoy",
  "paywallTlTodayLine": "Acceso completo: cada carta, curso y libro",
- "paywallTlDay": "Día {day}",
  "paywallTlRemindLine": "Te avisamos",
  "paywallTlAlmostLine": "Tu prueba está por terminar",
  "paywallTlStartLine": "Empieza tu plan, si no has cancelado al menos 24 horas antes",
@@ -2335,7 +2334,7 @@
   "lessonUpNext": "Siguiente · Lección {n} de {total}",
   "firstDayOfGoal": "{n} de {goal}",
   "aiWordsTitle": "¿Se lo mandamos a Claude?",
-  "aiWordsBody": "Lo que escribes va a Claude, la IA de Anthropic, sin tu nombre. Para la nota semanal van también tus números de la semana. Cambia de idea cuando quieras, en tu Perfil.",
+  "aiWordsBody": "Lo que escribes va a Claude, la IA de Anthropic, sin tu nombre. Para la nota semanal van también tus números de la semana. Cambia de idea cuando quieras: Perfil → Ajustes.",
   "aiWordsYes": "Sí, mándalo",
   "aiWordsRow": "Preguntas a la IA",
   "aiWordsRowLine": "Lo que escribes al asistente, y tus números para la nota semanal, van a Claude, la IA de Anthropic. Nunca tu nombre.",
@@ -2403,5 +2402,6 @@
   "firstDaysBest": "La mejor carta hasta ahora",
   "firstOfferPlusLineAi": "Las cinco cartas elegidas para ti, todos los cursos, libros en 15 minutos y un asistente para cada carta.",
   "skillsAskLine": "En Explorar encontrarás cartas y libros para ello. Puedes cambiarlo cuando quieras en Perfil.",
-  "sixthCourseFree": "Tu primer curso es gratis."
+  "sixthCourseFree": "Tu primer curso es gratis.",
+  "settingsTitle": "Ajustes"
 }

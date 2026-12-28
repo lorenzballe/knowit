@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why do some asteroids hit Earth before any telescope has seen them coming?",
-  "answer": "Asteroids can hit Earth before any telescope has seen them because the Sun's side of the sky is a blind spot. A ground telescope's circle of view does not cover that part of the sky. Switching to infrared changes what you can see, which the page invites you to compare.",
+  "answer": "Because the Sun's side of the sky is a blind spot. A telescope on the ground can't look that way, so an asteroid coming from there arrives unseen. An infrared telescope in space could watch it.",
   "move": "The Sun’s side of the sky is our blind spot.",
   "keywords": [
     "asteroids",

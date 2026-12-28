@@ -6,9 +6,9 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "What is the upper estimate for sharks killed each year due to unreported fishing?",
-  "answer": "Recorded fishing kills about 100 million sharks a year. Adding fishing nobody declares or registers, the toll could reach 270 million, almost three times the official count.",
-  "move": "Official shark catches may show barely a third of the sharks killed.",
+  "question": "How many sharks could fishing be killing each year?",
+  "answer": "The best estimate is about 100 million a year, counting sharks thrown back dead and catches never declared. So much goes unseen that the true toll could be anywhere from 63 to 273 million.",
+  "move": "Nobody can count them all: between 63 and 273 million sharks a year.",
   "keywords": [
     "sharks",
     "unreported fishing",
@@ -29,9 +29,9 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Stacked silhouettes of sharks compare about 100 million sharks recorded as killed each year with a possible 270 million once unreported fishing is counted. The reader drags over the sharks to guess the real yearly toll."
+    "label": "Stacked silhouettes of sharks, each standing for 10 million: the best estimate of about 100 million killed each year, and the possible 270 million. The reader drags over the sharks to guess how high the toll could be."
   },
-  "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
-  "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=504s",
+  "source": "Worm et al., Marine Policy, 2013",
+  "reference": "https://www.dal.ca/news/2013/03/08/unsustainable--dal-researchers-on-the-global-decline-in-sharks.html (Worm, B. et al., Global catches, exploitation rates and rebuilding options for sharks, 2013: about 100 million a year, range 63 to 273 million)",
   "written": "2026-11-03"
 }

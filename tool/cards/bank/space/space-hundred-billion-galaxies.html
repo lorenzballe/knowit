@@ -31,12 +31,12 @@
     <div class="stagebox" id="stage">
       <div id="viz"><canvas id="cv" tabindex="0" role="slider" aria-label="Your guess: how many galaxies there are" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0" aria-valuetext="1 galaxy"></canvas></div>
       <!-- The why joins the picture once the zoom has landed. -->
-      <div id="why" class="gone"><p class="body">About as many galaxies as our galaxy has stars, each with billions of its own.</p></div>
+      <div id="why" class="gone"><p class="body">At least as many as our galaxy has stars, each with billions of its own. One count adds those too faint to see, and reaches 2 trillion.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag to zoom out until you think you see every galaxy.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>About 100 billion galaxies.</div>
-    <div class="foot"><span class="src">Source · Veritasium, “How Far Away is the Moon? (The Scale of the Universe)” (YouTube, 2011)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>At least 100 billion galaxies, perhaps 2 trillion.</div>
+    <div class="foot"><span class="src">Source · Conselice et al., 2016</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -165,7 +165,9 @@ function layout() {
   const bandH = padT + fs.big * .95 + 5 + fs.cap * 1.2;
   const Hf = Math.max(40, Hw - bandH - 6);
   const U = Math.max(30, Math.min(W - 2 * pad, Hf));
-  const cx = W / 2, cy = Math.min(Hw - U / 2 - 3, bandH + 3 + Hf / 2);
+  // On a short picture the universe would sit on the caption: it moves beside the number instead.
+  const aside = S.landed && Hw - bandH - 6 < 40;
+  const cx = aside ? W - pad - U / 2 : W / 2, cy = aside ? Math.max(U / 2 + 3, bandH / 2) : Math.min(Hw - U / 2 - 3, bandH + 3 + Hf / 2);
   const R0 = .46 * U, yL = Hw + gap + fs.lab * 1.15 + 5 + th, xr0 = Math.max(th + 3, pad), xr1 = W - xr0;
   if (!SPR) SPR = [spiralSprite(96, '255,255,255', 11), spiralSprite(96, '226,236,255', 29), ellSprite(64, '255,255,255'), ellSprite(64, '244,248,255'), ellSprite(64, '243,182,63')];
   const mk = Math.round(R0) + '|' + dpr;

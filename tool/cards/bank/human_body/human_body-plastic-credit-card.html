@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- slug: human_body-plastic-credit-card -->
-<title>A credit card of plastic a week</title>
+<title>The credit card of plastic that never was</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
 <script src="kit/vendor/gsap.min.js"></script>
@@ -22,18 +22,18 @@
 <article class="card" id="card" data-topic="human_body" data-kind="Scrub · a week of meals">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">PLASTIC DIET</span></div>
-    <h2 class="q">How much plastic does an average person ingest each week?</h2>
+    <h2 class="q">They say we eat a credit card of plastic a week. Do we?</h2>
     <div class="stagebox" id="stage">
       <div id="pic"><svg id="svg"></svg></div>
       <div id="ctrl">
         <input data-drag type="range" id="scrub" min="0" max="70" step="1" value="0" aria-label="Days of the week">
         <div id="days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
       </div>
-      <div id="why" class="gone"><p class="big">About 5 g a week</p><p class="body">Tiny bits of plastic end up in what we eat and drink. Each meal adds only a crumb, but over a week the crumbs weigh about as much as a credit card.</p></div>
+      <div id="why" class="gone"><p class="big">No: about 4 millionths of a gram</p><p class="body">The famous 5 g came from a 2019 estimate that was far too high. Going by what was measured in food, water and air, filling this card would take you over 20,000 years.</p></div>
     </div>
-    <p class="say" id="say">Drag through the week, meal by meal, and watch the card fill.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>We swallow about 5 g of plastic a week, a credit card's worth, mostly through food and drink.</div>
-    <div class="foot"><span class="src">Source · Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)</span></div>
+    <p class="say" id="say">Drag through the week, meal by meal, and watch how much goes in.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>There is plastic in our food, but a week of it weighs millionths of a gram, not a credit card.</div>
+    <div class="foot"><span class="src">Source · Mohamed Nor et al., 2021; Pletz, 2022</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -102,11 +102,11 @@ function drawShort(svg, W, H, fs, big) {
 
 function update(anim) {
   if (!G) return;
-  const t = +scrub.value, n = Math.round(t / 70 * N);
+  const t = +scrub.value, n = t > 0 ? 1 : 0;   // a week of it is one speck, and even that is drawn far too big
   const day = Math.min(6, Math.floor(t / 10)), fr = (t - day * 10) / 10;
   const meal = t === 0 ? 'before breakfast' : fr < .34 ? 'breakfast' : fr < .67 ? 'lunch' : 'dinner';
   G.meal.textContent = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][day] + ' \u00b7 ' + (t === 70 ? 'end of the week' : meal);
-  G.count.textContent = (t * 5 / 70).toFixed(1) + ' g swallowed';
+  G.count.textContent = (t * 4.1 / 70).toFixed(1) + ' millionths of a gram';
   const fresh = [];
   dots.forEach((d, i) => {
     gsap.killTweensOf(d);

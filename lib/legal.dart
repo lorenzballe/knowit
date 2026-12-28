@@ -42,7 +42,7 @@ const Map<String, String> kPlacePolicy = {
       'Apple’s on iPhone, Google’s on Android — as it does for any app. '
       'PostHog receives your city at most, never a coordinate. This rests on '
       'your consent: you can remove it at any time in the app, under Profile '
-      '→ Where you live, and it is deleted with your account.',
+      '→ Settings → Where you live, and it is deleted with your account.',
   'it':
       'Dove vivi. Se lo consenti, Astute ti propone carte sul posto in cui '
       'vivi. Prima lo chiede, con una domanda sua e poi con quella del '
@@ -58,8 +58,8 @@ const Map<String, String> kPlacePolicy = {
       'quello di Apple su iPhone, quello di Google su Android — come fa per '
       'qualsiasi app. A PostHog arriva al massimo la città, mai una '
       'coordinata. Si basa sul tuo consenso: puoi rimuoverla in qualsiasi '
-      'momento nell’app, in Profilo → Dove vivi, e viene eliminata con il '
-      'tuo account.',
+      'momento nell’app, in Profilo → Impostazioni → Dove vivi, e viene '
+      'eliminata con il tuo account.',
 };
 
 /// Where each language's paragraph sits on the page.

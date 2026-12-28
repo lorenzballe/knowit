@@ -22,22 +22,24 @@
 <article class="card" id="card" data-topic="science" data-kind="Drag · time">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">FALLOUT</span></div>
-    <h2 class="q">What fraction of initial fallout radiation remains after about two weeks?</h2>
+    <h2 class="q">How much of the first fallout radiation is left after two days?</h2>
     <div class="stagebox" id="stage">
-      <div id="read"><span class="pc" id="pc">100%</span><span class="dy" id="dy">Day 0 · right after the blast</span></div>
-      <svg id="g" role="img" aria-label="A house over its cellar, a family sheltering in the cellar. Outside, the ground and the roof are dusted with fallout: 100 glowing specks, each one per cent of the radiation. Under it, fourteen days to drag across."></svg>
+      <div id="read"><span class="pc" id="pc">100%</span><span class="dy" id="dy">One hour after the blast</span></div>
+      <svg id="g" role="img" aria-label="A house over its cellar, a family sheltering in the cellar. Outside, the ground and the roof are dusted with fallout: 100 glowing specks, each one per cent of the radiation. Under it, two days to drag across."></svg>
     </div>
-    <p class="say" id="say">Drag across the picture to move time forward, day by day.</p>
+    <p class="say" id="say">Drag across the picture to move time forward, hour by hour.</p>
     <!-- The drawing says how much is left once the days have run: the why need not say it again. -->
-    <div id="why" class="gone"><p class="body">The fiercest radiation fades first. After about two weeks only about 1 % of the starting level remains: far safer, still not harmless. With enough food, a month under shelter is safer still.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Two weeks of shelter cuts fallout radiation to about 1 %.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022).</span></div>
+    <div id="why" class="gone"><p class="body">The fiercest radiation fades first: a tenth is left after 7 hours, a hundredth after two days, a thousandth after two weeks. The first hours under shelter are the ones that count most.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Each time the hours grow sevenfold, fallout drops to a tenth.</div>
+    <div class="foot"><span class="src">Source · Glasstone and Dolan, 1977; US Homeland Security</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const DAYS = 14, K = Math.log(100) / DAYS;
-const pct = d => 100 * Math.exp(-K * d);
+// Two days, counted from the first hour after the blast. The dose falls with the hours to the power of −1.2: a tenth
+// after 7 hours, a hundredth after 49, a thousandth after two weeks.
+const DAYS = 2;
+const pct = d => 100 * Math.pow(1 + d * 24, -1.2);
 let day = 0, done = false, G = null, down = false;
 // Flat colours with one meaning each: the fallout glowing yellow-green, gone grey once it has decayed; the house
 // white with a red roof; the earth in three sands; the cellar lit warm; the days ahead pale, the days run glowing.
@@ -152,13 +154,13 @@ function build() {
     // The days: a track whose top edge is the radiation falling, the days run glowing, a knob where time is.
     const xl = fs * 1.3, xr = W - fs * 1.3, tTop = sceneH + fs * 1.05, tBot = H - fs * 1.55;
     const X = d => xl + (xr - xl) * d / DAYS, Y = p => tBot - (tBot - tTop) * p / 100;
-    let curve = ''; for (let d = 0; d <= DAYS + 1e-6; d += .25) curve += (d ? 'L' : 'M') + X(d).toFixed(1) + ',' + Y(pct(d)).toFixed(1);
+    let curve = ''; for (let d = 0; d <= DAYS + 1e-6; d += .02) curve += (d ? 'L' : 'M') + X(d).toFixed(1) + ',' + Y(pct(d)).toFixed(1);
     const track = Kit.mk('g', {}, root);
     Kit.mk('path', {d: curve + `L${xr},${tBot} L${xl},${tBot} Z`, fill: WALL, stroke: INK, 'stroke-width': k * .8, 'stroke-linejoin': 'round'}, track);
     G.run = Kit.mk('path', {fill: GLOW, stroke: INK, 'stroke-width': k * .8, 'stroke-linejoin': 'round'}, track);
-    for (const d of [0, 7, 14]) {
+    for (const d of [0, 1, 2]) {
       Kit.mk('line', {x1: X(d), x2: X(d), y1: tBot, y2: tBot + fs * .35, stroke: INK, 'stroke-width': k * .8, 'stroke-linecap': 'round'}, track);
-      word(X(d), H - fs * .3, `day ${d}`, fs, {'text-anchor': d ? (d === 14 ? 'end' : 'middle') : 'start'});
+      word(X(d), H - fs * .3, d ? `day ${d}` : 'first hour', fs, {'text-anchor': d ? (d === DAYS ? 'end' : 'middle') : 'start'});
     }
     G.knob = Kit.mk('circle', {r: fs * .62, fill: WALL, stroke: INK, 'stroke-width': k}, track);
     Object.assign(G, {xl, xr, X, Y, tBot});
@@ -168,13 +170,13 @@ function build() {
     Kit.mk('circle', {cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: (rr * 2.6).toFixed(1), fill: 'none', stroke: INK, 'stroke-width': 1.8}, labels);
     // the number as big as the room left of the house allows, its line under it where the sky is tall enough
     let big = clamp(Math.min(gy * .4, W * .1), 15, 34);
-    const num = word(lx, 0, 'about 1 %', big, {'font-family': 'var(--display)', 'font-weight': 800});
+    const num = word(lx, 0, 'about 1%', big, {'font-family': 'var(--display)', 'font-weight': 800});
     try { const w = num.getComputedTextLength(); if (w > room) { big = Math.max(13, big * room / w); num.setAttribute('font-size', big.toFixed(1)); } } catch (e) {}
     const top = gy - rr * 2.7 - fs * .6, sub = top > big * 1.1 + fs * 1.55 + 4;
     const by = Math.max(big * .9, top - (sub ? fs * 1.55 + 4 : 0) - big * .22);
     num.setAttribute('y', by.toFixed(1));
     let line = null;
-    if (sub) { line = word(lx, by + big * .22 + fs * 1.25 + 4, 'left after two weeks', fs); try { if (line.getComputedTextLength() > room + fs) { line.remove(); line = null; } } catch (e) {} }
+    if (sub) { line = word(lx, by + big * .22 + fs * 1.25 + 4, 'left after two days', fs); try { if (line.getComputedTextLength() > room + fs) { line.remove(); line = null; } } catch (e) {} }
     // a thin line from the words down to the speck
     const ay = line ? by + big * .22 + fs * 1.6 + 4 : by + big * .3, ax = clamp(p.x, lx + 4, lx + room);
     if (p.y - rr * 2.7 - ay > 3) Kit.mk('path', {d: `M${ax.toFixed(1)},${ay.toFixed(1)} L${p.x.toFixed(1)},${(p.y - rr * 2.7).toFixed(1)}`, stroke: INK, 'stroke-width': 1.3}, labels);
@@ -185,14 +187,14 @@ function build() {
 function update(){
   const p = pct(day);
   Kit.$('pc').textContent = fmt(p);
-  const dd = Math.round(day);
-  Kit.$('dy').textContent = dd === 0 ? 'Day 0 · right after the blast' : `Day ${dd} · of the first level left`;
+  const hour = Math.round(1 + day * 24);
+  Kit.$('dy').textContent = hour === 1 ? 'One hour after the blast' : `Hour ${hour} · of the first level left`;
   if (!G) return;
   // As many specks still glow as there are per cent left: fast at first, then one by one.
   const n = Math.round(p);
   G.specks.forEach(s => { const on = s.rank < n; s.c.setAttribute('fill', on ? GLOW : DEAD); s.c.setAttribute('stroke-opacity', on ? 1 : .5); });
   if (G.run) {
-    let d = ''; for (let t = 0; t < day; t += .25) d += (t ? 'L' : 'M') + G.X(t).toFixed(1) + ',' + G.Y(pct(t)).toFixed(1);
+    let d = ''; for (let t = 0; t < day; t += .02) d += (t ? 'L' : 'M') + G.X(t).toFixed(1) + ',' + G.Y(pct(t)).toFixed(1);
     d += (day > 0 ? 'L' : 'M') + G.X(day).toFixed(1) + ',' + G.Y(pct(day)).toFixed(1);
     G.run.setAttribute('d', day > 0 ? d + `L${G.X(day).toFixed(1)},${G.tBot} L${G.xl},${G.tBot} Z` : '');
     G.knob.setAttribute('cx', G.X(day).toFixed(1)); G.knob.setAttribute('cy', G.Y(p).toFixed(1));
@@ -204,7 +206,7 @@ function finish(){
   Kit.haptic('success');
   // The days have run: the track and the readout give their room to the picture, which says what is left.
   Kit.hide('say'); Kit.hide('read'); Kit.show('why'); Kit.show('keep');
-  Kit.$('g').setAttribute('aria-label', 'Day 14: of the hundred specks of fallout round the house, one still glows. About 1 % of the first radiation is left; the family is still in the cellar.');
+  Kit.$('g').setAttribute('aria-label', 'Two days on: of the hundred specks of fallout round the house, one still glows. About 1% of the first radiation is left; the family is still in the cellar.');
   build();
   if (!Kit.calm && G) gsap.fromTo(G.last.c, {attr: {r: G.rr * 2.4}}, {attr: {r: G.rr}, duration: .7, ease: 'elastic.out(1,.5)'});
 }
@@ -215,9 +217,9 @@ function setFromX(cx){
   const x = (cx - r.left) * (G.W / r.width);
   let d = (x - G.xl) / (G.xr - G.xl) * DAYS;
   d = Math.max(0, Math.min(DAYS, d));
-  if (Math.round(d) !== Math.round(day) && d > day) Kit.haptic('selection');
+  if (Math.floor(d * 4) !== Math.floor(day * 4) && d > day) Kit.haptic('selection');
   day = Math.max(day, d);
-  if (day >= DAYS - 0.15) { finish(); return; }
+  if (day >= DAYS - 0.02) { finish(); return; }
   update();
 }
 

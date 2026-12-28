@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "How much steel is in one main cable of the Messina bridge?",
-  "answer": "The answer is 13,000 tons of steel in one main cable. Each strand is made of 127 steel wires, and each wire is 5.40 mm thick. Many strands are bundled into one main cable, and all that thin steel adds up to 13,000 tons.",
-  "move": "Thin wires, bundled in huge numbers, make one 13,000-ton cable.",
+  "question": "How much steel would one main cable of the Messina Bridge hold?",
+  "answer": "About 42,000 tons. Each strand is 127 steel wires 5.4 mm thick, and 349 strands make one cable: more than 44,000 wires, over 5 km long. The project has four cables like that, about 170,000 tons in all.",
+  "move": "Thin wires, bundled by the thousand, make a 42,000-ton cable.",
   "keywords": [
     "messina bridge",
     "main cable",
@@ -28,10 +28,10 @@
   "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz card asking how much steel is in one main cable of the Messina bridge. Choices: 1,300 t, 13,000 t, 130,000 t. The reader picks a weight and rates how sure they are.",
+    "label": "Quiz card asking how much steel one main cable of the Messina Bridge would hold. Choices: 4,200 t, 42,000 t, 420,000 t. The reveal shows a strand of 127 wires, then 349 strands making one cable of about 42,000 tons.",
     "graded": false
   },
-  "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
-  "reference": "https://www.youtube.com/watch?v=hdLF8GyPO_o&t=147s",
+  "source": "Stretto di Messina, project figures, 2025 and 2026",
+  "reference": "https://media.webuildgroup.com/sites/default/files/2025-08/20250808%20scheda%20media%20Ponte%20V12%20clean.pdf; https://strettodimessina.it/web/wp-content/uploads/2026/07/SDM-Press-Kit-ITA-LUGLIO-26.pdf (four cables of 44,323 wires of 5.40 mm, 5,320 m long, about 170,000 t in all)",
   "written": "2026-11-03"
 }

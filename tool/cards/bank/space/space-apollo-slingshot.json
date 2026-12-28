@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Why did Apollo 13 swing around the Moon to get home?",
-  "answer": "The Moon did the turning. Turning straight back would have needed the rocket's strong third-stage engines, which the explosion may have damaged. The LEM's weak thrusters could only nudge the aim, so the Moon's gravity swung the ship around and sped it home.",
+  "answer": "The Moon did the turning. Turning straight back needed the ship's one big engine, which the explosion may have damaged. The lunar module's smaller engine could only nudge the aim, so the Moon's gravity swung the ship around and sped it home.",
   "move": "Can't turn around? A small nudge lets the Moon's gravity swing you home.",
   "keywords": [
     "apollo 13",

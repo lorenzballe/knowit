@@ -7928,7 +7928,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifPreTitle => '你的五张，准时送达';
 
   @override
-  String get notifPreLine => '每天只有一条通知，带来等你的问题。可在“个人资料”中更改时间。';
+  String get notifPreLine => '每天只有一条通知，带来等你的问题。可在“我的”里更改时间。';
 
   @override
   String get notifPreYes => '开启';
@@ -8032,7 +8032,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileGuideTitle => '在这里调整 Astute';
 
   @override
-  String get profileGuideLine => '你的主题、技能和提醒就在下方。';
+  String get profileGuideLine => '主题和技能就在下方，提醒在齿轮里。';
 
   @override
   String get profileGuideClose => '关闭';
@@ -8530,7 +8530,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      '随时可在应用商店的订阅中取消：iPhone在设置中点你的名字，再点订阅；Android在Play商店的付款和订阅中。也可以在个人资料的管理订阅中取消。';
+      '随时可在应用商店的订阅中取消：iPhone在设置中点你的名字，再点订阅；Android在Play商店的付款和订阅中。也可以在应用里取消：我的 → 设置 → 管理订阅。';
 
   @override
   String get paywallFaqBeginnerQ => '适合初学者吗？';
@@ -8563,11 +8563,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => '完整权限：所有卡片、课程和书籍';
-
-  @override
-  String paywallTlDay(int day) {
-    return '第$day天';
-  }
 
   @override
   String get paywallTlRemindLine => '我们会提醒你';
@@ -9626,7 +9621,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      '你写的内容会发给 Anthropic 的 AI“Claude”，不带你的名字。写每周小结时，也会发送你这一周的数据。随时可以在“我的”里更改。';
+      '你写的内容会发给 Anthropic 的 AI“Claude”，不带你的名字。写每周小结时，也会发送你这一周的数据。随时可以在“我的 → 设置”里更改。';
 
   @override
   String get aiWordsYes => '可以，发送';
@@ -9858,4 +9853,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sixthCourseFree => '第一门课程免费。';
+
+  @override
+  String get settingsTitle => '设置';
 }

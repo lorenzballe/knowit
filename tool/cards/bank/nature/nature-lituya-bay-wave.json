@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "How tall was the 1958 tsunami in Lituya Bay, Alaska?",
-  "answer": "The 1958 tsunami in Lituya Bay, Alaska reached 525 m. An earthquake sent landslides into the bay, and they pushed up that wave. It is the tallest tsunami on record.",
-  "move": "The tallest tsunami on record, 525 m, came from landslides falling into a bay.",
+  "question": "How high did the 1958 tsunami in Lituya Bay, Alaska, reach?",
+  "answer": "It reached 524 metres up a slope. An earthquake shook a mass of rock into the bay, and the water ran up the mountainside facing it, stripping the forest. No higher tsunami has been recorded.",
+  "move": "The highest tsunami on record, 524 m up a slope, came from rock falling into a bay.",
   "keywords": [
     "tsunami",
     "lituya bay",
@@ -32,8 +32,8 @@
     "label": "A wave-height guessing game. The page shows a tsunami wave, and the reader drags its crest upward to the height they think the 1958 Lituya Bay, Alaska wave reached.",
     "graded": false
   },
-  "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
-  "reference": "https://www.youtube.com/watch?v=bEL4wbv_nOo&t=17s",
+  "source": "Miller, US Geological Survey, 1960",
+  "reference": "https://pubs.usgs.gov/publication/pp354C (Giant waves in Lituya Bay, Alaska: forest destroyed up to 1,720 feet, 524 m)",
   "written": "2026-11-03",
   "pick": 1
 }

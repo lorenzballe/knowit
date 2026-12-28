@@ -1927,7 +1927,7 @@
   "profileTipSkills": "Vaardigheden",
   "profileTipReminder": "Herinnering",
   "profileGuideTitle": "Hier stem je Astute af",
-  "profileGuideLine": "Je vakken, vaardigheden en herinnering, direct hieronder.",
+  "profileGuideLine": "Vakken en vaardigheden hieronder. De herinnering achter het tandwiel.",
   "profileGuideClose": "Sluiten",
   "learnTitle": "Leren",
   "learnLine": "Van tien minuten tot een uur: kies naar de tijd die je hebt.",
@@ -2061,7 +2061,7 @@
  "paywallFaqForgetQ": "Wat als ik vergeet op te zeggen?",
  "paywallFaqForgetA": "Als je telefoon Astute meldingen laat sturen, herinneren we je twee dagen voordat een gratis proefperiode afloopt. Word je toch belast, dan kun je Apple of Google om terugbetaling vragen.",
  "paywallFaqCancelQ": "Hoe zeg ik op?",
- "paywallFaqCancelA": "Wanneer je wilt, bij de abonnementen van je store: op iPhone in Instellingen, onder je naam, dan Abonnementen; op Android in de Play Store, onder Betalingen en abonnementen. Of via Abonnement beheren in je Profiel.",
+ "paywallFaqCancelA": "Wanneer je wilt, bij de abonnementen van je store: op iPhone in Instellingen, onder je naam, dan Abonnementen; op Android in de Play Store, onder Betalingen en abonnementen. Of in de app: Profiel → Instellingen → Abonnement beheren.",
  "paywallFaqBeginnerQ": "Is het voor beginners?",
  "paywallFaqBeginnerA": "Ja. De kaarten beginnen op jouw niveau en volgen je antwoorden, en elke kaart legt zichzelf uit. Voorkennis is niet nodig.",
  "paywallFaqMissQ": "Wat als ik een dag mis?",
@@ -2072,7 +2072,6 @@
  "paywallLangItalian": "Italiaans",
  "paywallTlToday": "Vandaag",
  "paywallTlTodayLine": "Volledige toegang: elke kaart, cursus en elk boek",
- "paywallTlDay": "Dag {day}",
  "paywallTlRemindLine": "We herinneren je",
  "paywallTlAlmostLine": "Je proefperiode is bijna voorbij",
  "paywallTlStartLine": "Je abonnement begint, tenzij je minstens 24 uur eerder hebt opgezegd",
@@ -2335,7 +2334,7 @@
   "lessonUpNext": "Hierna · Les {n} van {total}",
   "firstDayOfGoal": "{n} van {goal}",
   "aiWordsTitle": "Mag dit naar Claude?",
-  "aiWordsBody": "Wat je schrijft gaat naar Claude, de AI van Anthropic, zonder je naam. Voor de weeknotitie gaan ook je cijfers van de week mee. Je kunt dit altijd wijzigen in Profiel.",
+  "aiWordsBody": "Wat je schrijft gaat naar Claude, de AI van Anthropic, zonder je naam. Voor de weeknotitie gaan ook je cijfers van de week mee. Je kunt dit altijd wijzigen: Profiel → Instellingen.",
   "aiWordsYes": "Ja, stuur maar",
   "aiWordsRow": "Vragen aan AI",
   "aiWordsRowLine": "Wat je aan de assistent schrijft, en je cijfers voor de weeknotitie, gaan naar Claude, de AI van Anthropic. Nooit je naam.",
@@ -2403,5 +2402,6 @@
   "firstDaysBest": "De beste kaart tot nu toe",
   "firstOfferPlusLineAi": "Alle vijf kaarten voor jou gekozen, elke cursus, boeken in 15 minuten en een assistent bij elke kaart.",
   "skillsAskLine": "In Ontdek vind je er kaarten en boeken voor. Je past het altijd aan in je profiel.",
-  "sixthCourseFree": "Je eerste cursus is gratis."
+  "sixthCourseFree": "Je eerste cursus is gratis.",
+  "settingsTitle": "Instellingen"
 }

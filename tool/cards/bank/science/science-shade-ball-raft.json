@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How many shade balls must be trapped under you to keep you above water?",
-  "answer": "Each shade ball is almost half full of water, so underwater it holds up only about 300 g. It takes more than 260 of them, about 78 kg, to lift a person clear. The page asks how many must be trapped under the swimmer, and you drag shade balls under them to find out.",
+  "answer": "More than 260. Each shade ball is almost half full of water, so held under it pushes up with only about 300 g. It takes about 78 kg of push to lift a person clear.",
   "move": "A shade ball lifts only ~300 g, so standing on them takes 260+.",
   "keywords": [
     "shade balls",

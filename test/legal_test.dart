@@ -69,7 +69,7 @@ void main() {
       'you can say no',
       'Your exact position never leaves your phone',
       'PostHog receives your city at most, never a coordinate',
-      'Profile → Where you live',
+      'Profile → Settings → Where you live',
       'it is deleted with your account',
       'consent',
     ]) {
@@ -82,7 +82,7 @@ void main() {
       'puoi dire di no',
       'La tua posizione esatta non lascia mai il telefono',
       'A PostHog arriva al massimo la città, mai una coordinata',
-      'Profilo → Dove vivi',
+      'Profilo → Impostazioni → Dove vivi',
       'viene eliminata con il tuo account',
       'consenso',
     ]) {

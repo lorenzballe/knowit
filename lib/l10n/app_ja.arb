@@ -1927,7 +1927,7 @@
   "profileTipSkills": "スキル",
   "profileTipReminder": "リマインダー",
   "profileGuideTitle": "ここでAstuteを自分好みに",
-  "profileGuideLine": "分野、スキル、リマインダーはこのすぐ下です。",
+  "profileGuideLine": "分野とスキルはこの下、リマインダーは歯車の中です。",
   "profileGuideClose": "閉じる",
   "learnTitle": "学ぶ",
   "learnLine": "10分から1時間まで。使える時間で選ぼう。",
@@ -2061,7 +2061,7 @@
  "paywallFaqForgetQ": "解約を忘れたら？",
  "paywallFaqForgetA": "Astuteの通知が許可されていれば、無料体験が終わる2日前にお知らせします。それでも請求された場合は、AppleまたはGoogleに返金を申請できます。",
  "paywallFaqCancelQ": "解約方法は？",
- "paywallFaqCancelA": "いつでもストアのサブスクリプションから：iPhoneは設定でお名前、サブスクリプションの順に、AndroidはPlayストアのお支払いと定期購入から。プロフィールの「サブスクリプションを管理」からも可能です。",
+ "paywallFaqCancelA": "いつでもストアのサブスクリプションから：iPhoneは設定でお名前、サブスクリプションの順に、AndroidはPlayストアのお支払いと定期購入から。アプリでは「プロフィール → 設定 → サブスクリプションを管理」からも可能です。",
  "paywallFaqBeginnerQ": "初心者でも大丈夫？",
  "paywallFaqBeginnerA": "はい。カードはあなたのレベルから始まり、回答に合わせて変わります。どのカードにも解説があるので、予備知識は不要です。",
  "paywallFaqMissQ": "1日休んだら？",
@@ -2072,7 +2072,6 @@
  "paywallLangItalian": "イタリア語",
  "paywallTlToday": "今日",
  "paywallTlTodayLine": "フルアクセス：すべてのカード、コース、本",
- "paywallTlDay": "{day}日目",
  "paywallTlRemindLine": "お知らせします",
  "paywallTlAlmostLine": "無料体験がまもなく終了",
  "paywallTlStartLine": "24時間前までに解約していなければ、プランが始まります",
@@ -2335,7 +2334,7 @@
   "lessonUpNext": "次は · レッスン{n} / {total}",
   "firstDayOfGoal": "{n} / {goal}",
   "aiWordsTitle": "Claudeに送ってもいいですか？",
-  "aiWordsBody": "書いた内容は、Anthropic社のAI「Claude」に送られます。名前は送られません。週のメモには、その週の数字も送られます。プロフィールからいつでも変更できます。",
+  "aiWordsBody": "書いた内容は、Anthropic社のAI「Claude」に送られます。名前は送られません。週のメモには、その週の数字も送られます。「プロフィール → 設定」からいつでも変更できます。",
   "aiWordsYes": "はい、送ります",
   "aiWordsRow": "AIへの質問",
   "aiWordsRowLine": "アシスタントに書いた内容と、週のメモに使う数字は、Anthropic社のAI「Claude」に送られます。名前は送られません。",
@@ -2403,5 +2402,6 @@
   "firstDaysBest": "これまでのベストカード",
   "firstOfferPlusLineAi": "5枚すべてをあなたのために。すべてのコース、15分で読める本、そしてどのカードにもアシスタント。",
   "skillsAskLine": "「探す」に、それに合うカードと本が並びます。いつでもプロフィールで変えられます。",
-  "sixthCourseFree": "最初のコースは無料。"
+  "sixthCourseFree": "最初のコースは無料。",
+  "settingsTitle": "設定"
 }

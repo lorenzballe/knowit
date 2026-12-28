@@ -19,6 +19,7 @@ import '../../../widgets/subject_icon.dart';
 import '../../../widgets/web/web_surface.dart' show WebSurfaces;
 import '../../../widgets/web/web_surface_view.dart' show webSurface;
 import '../../explore_block.dart';
+import 'chapter_head.dart';
 import 'layout.dart';
 
 /// The blocks that are not cards, in the order docs/explore/core.md lists
@@ -48,7 +49,8 @@ Color? _subjectColour(ExploreSection section) {
 /// Words of the section's own, as a `headline`, a `paragraph` (the
 /// default) or a `quote`, with who said it (`by`) under a quote. `align`
 /// `start` or `center`; `subject` colours the mark of a quote and the rule
-/// beside a headline.
+/// beside a headline. With `chapter`, a headline opens a chapter of the page:
+/// the head of [ChapterHead], with the section's `line` under it.
 class TextBlock extends ExploreBlock with SectionLayout {
   const TextBlock();
 
@@ -63,6 +65,9 @@ class TextBlock extends ExploreBlock with SectionLayout {
   ) {
     final String? text = _said(section, host, 'text');
     if (text == null) return null;
+    if (opensChapter(section)) {
+      return ChapterHead(title: text, line: _said(section, host, 'line'));
+    }
     final bool centred = section.style['align'] == 'center';
     final TextAlign align = centred ? TextAlign.center : TextAlign.start;
     final CrossAxisAlignment cross = centred

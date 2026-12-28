@@ -3427,6 +3427,15 @@ class AppState extends ChangeNotifier {
     return said == null ? null : said.sure - said.right;
   }
 
+  /// [overconfidence] in whole points, as the two numbers it is the
+  /// distance between are shown: 69% sure and right 56% of the time is
+  /// thirteen everywhere. Rounded at the end instead, Profile said twelve
+  /// and the journey thirteen, of the same answers.
+  int? get overconfidencePoints {
+    final said = sureAgainstRight;
+    return said == null ? null : said.sure.round() - said.right.round();
+  }
+
   /// The two numbers [overconfidence] is the distance between, in percent:
   /// how sure the reader says they are, on average over every judgement,
   /// and how often they turned out right. Null under the same floor, for

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612271830,
- "built": "2026-12-27T18:30:36Z",
+ "version": 202612280227,
+ "built": "2026-12-28T02:27:21Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -32016,7 +32016,8 @@
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=129s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "economics-hidden-costs-1",
@@ -32458,7 +32459,8 @@
    },
    "source": "Geopop, “Guerra in Iran: a noi cosa cambia? Il perché degli aumenti di benzina, gasolio e bollette” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=Zfk7QT4zhZQ&t=357s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "economics-hyperinflation-1",
@@ -39852,7 +39854,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does cool, dark storage slow an apple's ripening?",
-   "answer": "In a cool, dark place an apple breathes slowly. Slower breathing means a slower metabolism, so ripening is delayed and the apple keeps for a long time. Dragging the slider lets time pass for both apples so you can compare them.",
+   "answer": "In a cool, dark place an apple breathes slowly. Slower breathing means a slower metabolism, so ripening is delayed and the apple keeps for a long time.",
    "move": "Cool and dark slows the apple's breath, so it ripens later.",
    "keywords": [
     "apple",
@@ -41216,7 +41218,8 @@
    },
    "source": "Geopop, “Controllate se la vostra prossima bottiglia di Coca-Cola ha la sigla CCHBC 70: ecco cosa significa” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=x3aSdfmYbZM",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "food-cheese-1",
@@ -53066,8 +53069,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What is the “atomic shadow”?",
-   "answer": "The flash hit the ground at about 4,000 °C in an instant, and people within half a kilometre were vaporized. For that instant their bodies blocked the heat, so their outline stayed printed on concrete or asphalt. That outline is the atomic shadow.",
-   "move": "The shadow is the person: the only trace the flash left.",
+   "answer": "The outline of someone who stood between the flash and a wall. In an instant the light bleached stone and concrete all around. Where a person stood, their body took the heat, so the wall behind them stayed dark. The shadow is the wall’s old colour.",
+   "move": "The shadow is the wall’s old colour: the flash bleached everything around it.",
    "keywords": [
     "hiroshima",
     "atomic bomb",
@@ -53089,15 +53092,15 @@
     "kit": 1,
     "touch": "drags",
     "label": "A wall with a dark human silhouette burned into it, the rest of the wall intact. The reader drags a person along the wall, then presses Flash to see the outline the heat leaves behind.",
-    "page": "pages/history-atomic-shadow.html?v=6e10e40a8cee",
-    "bytes": 7147,
+    "page": "pages/history-atomic-shadow.html?v=d1365196eb0e",
+    "bytes": 7049,
     "thumbs": {
-     "front": "thumbs/history-atomic-shadow-front.webp?v=357a29ffc882",
-     "back": "thumbs/history-atomic-shadow-back.webp?v=357a29ffc882"
+     "front": "thumbs/history-atomic-shadow-front.webp?v=90c5c12463b7",
+     "back": "thumbs/history-atomic-shadow-back.webp?v=90c5c12463b7"
     }
    },
-   "source": "Geopop, “Le due bombe atomiche che hanno cambiato il mondo: la ricostruzione 3D di Little Boy e Fat Man” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=o47-tXGxpv8&t=578s",
+   "source": "Hiroshima Peace Memorial Museum; Live Science",
+   "reference": "https://www.livescience.com/nuclear-bomb-wwii-shadows.html; https://en.wikipedia.org/wiki/Human_Shadow_Etched_in_Stone",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -53186,7 +53189,8 @@
    },
    "source": "Geopop, “Addio alla plastica monouso: origine e produzione del materiale che ha causato danni e inquinamento” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=MRju0pJp3mk&t=73s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-beccaria-deterrence",
@@ -53241,12 +53245,12 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Who coined the name “Bermuda Triangle”, and when?",
-   "answer": "In 1964, journalist Edward Van Winkle Jones kept claiming that strange things happened in the area, all from one mysterious cause. That year another newspaper, citing Jones, introduced the name \"Bermuda Triangle\", and the legend was born. The name was born in print, not out at sea.",
+   "answer": "Vincent Gaddis, in February 1964. Back in 1950 a reporter, E. V. W. Jones, had listed ships and planes lost there as one mystery. Then Gaddis wrote “The Deadly Bermuda Triangle” for the magazine Argosy, and the legend had its name. It was born in print, not out at sea.",
    "move": "The “Bermuda Triangle” was born in print in 1964, not out at sea.",
    "keywords": [
     "bermuda triangle",
-    "edward van winkle jones",
-    "1964 newspaper",
+    "vincent gaddis",
+    "argosy",
     "legend",
     "name origin"
    ],
@@ -53263,16 +53267,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A photo of a 1964 newspaper headline with the words 'Bermuda Triangle' in bold. The question asks who coined the name Bermuda Triangle, and when. A press-and-hold button shows the legend forming.",
-    "page": "pages/history-bermuda-triangle-name.html?v=b3a5ed95cab1",
-    "bytes": 9265,
+    "label": "A printed page forms as you hold a button: first the losses at sea, each on its own, then a 1950 newspaper that makes them one mystery, then a 1964 magazine headline with the words Bermuda Triangle.",
+    "page": "pages/history-bermuda-triangle-name.html?v=3b0bf856b2ee",
+    "bytes": 9129,
     "thumbs": {
-     "front": "thumbs/history-bermuda-triangle-name-front.webp?v=26e12b868c0a",
-     "back": "thumbs/history-bermuda-triangle-name-back.webp?v=26e12b868c0a"
+     "front": "thumbs/history-bermuda-triangle-name-front.webp?v=bf115908a05b",
+     "back": "thumbs/history-bermuda-triangle-name-back.webp?v=bf115908a05b"
     }
    },
-   "source": "Geopop, “Cosa c'è di vero nel \"mistero\" del triangolo delle Bermuda? Sfatiamo la leggenda analizzando i dati” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=r74bY24e5Mg&t=238s",
+   "source": "Gaddis, Argosy, February 1964",
+   "reference": "https://en.wikipedia.org/wiki/Vincent_Gaddis (The Deadly Bermuda Triangle, Argosy, February 1964); https://www.physics.smu.edu/pseudo/BermudaTriangle/ (E. V. W. Jones, Associated Press, 17 September 1950)",
    "written": "2026-11-03"
   },
   {
@@ -55593,8 +55597,8 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Why did Russia call Crimea “theirs” after giving it away?",
-   "answer": "In 1954 the transfer of Crimea from Russia to Ukraine was symbolic, because both were inside the same Union. When the Union dissolved, Crimea became a real loss of the peninsula that controls the Black Sea. Russia always meant to get it back and took it in 2014.",
+   "question": "Why did giving Crimea away cost Moscow nothing in 1954?",
+   "answer": "Because Russia and Ukraine were in the same Union, so the gift was symbolic. When the Union broke up in 1991, the line on the map became a border. In 1994 Russia promised to respect it; in 2014 it took Crimea by force.",
    "move": "A border drawn as a gesture inside one state turns real when that state breaks up.",
    "keywords": [
     "crimea",
@@ -55616,16 +55620,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A timeline of Crimea's administrative status with a draggable marker. The question asks why Russia called Crimea 'theirs' after giving it away in 1954. The view of Crimea changes as the marker moves along the years.",
-    "page": "pages/history-crimea-1954-gift.html?v=812d1fcccdde",
-    "bytes": 10815,
+    "label": "A timeline of Crimea with a draggable marker: before 1954, the gift of 1954, the end of the USSR, 2014. The question asks why giving Crimea away cost Moscow nothing in 1954. The map changes as the marker moves.",
+    "page": "pages/history-crimea-1954-gift.html?v=fd621c5826d9",
+    "bytes": 10693,
     "thumbs": {
-     "front": "thumbs/history-crimea-1954-gift-front.webp?v=ced461017076",
-     "back": "thumbs/history-crimea-1954-gift-back.webp?v=ced461017076"
+     "front": "thumbs/history-crimea-1954-gift-front.webp?v=82ed1ff7ab04",
+     "back": "thumbs/history-crimea-1954-gift-back.webp?v=82ed1ff7ab04"
     }
    },
-   "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=328s",
+   "source": "Budapest Memorandum, 1994; UN General Assembly, 2014",
+   "reference": "https://en.wikipedia.org/wiki/Budapest_Memorandum; https://en.wikipedia.org/wiki/United_Nations_General_Assembly_Resolution_68/262; https://en.wikipedia.org/wiki/1954_transfer_of_Crimea",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -57641,7 +57645,8 @@
    },
    "source": "Geopop, “Cos’è la valigetta nucleare e come funziona il lancio dell'atomica negli USA e nella Russia di Putin” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=l4RqFtMYvjo&t=107s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-granite-five-millimetres-5",
@@ -59556,7 +59561,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What is the primary tactical purpose of the 'Pistolero Walk'?",
-   "answer": "The Pistolero Walk keeps the right arm stiff and parked by the holster, so the pistol can come out as fast as possible in an emergency. The card says it comes from the KGB training manual, and that Putin learned it in Cold War Dresden, East Germany.",
+   "answer": "It keeps the right arm stiff and parked by the holster, so the pistol can come out as fast as possible. It is said to come from a KGB training manual; Putin, who still walks that way, served in Dresden, East Germany, during the Cold War.",
    "move": "The stiff right arm is a gun hand kept parked by the holster.",
    "keywords": [
     "putin",
@@ -59633,7 +59638,8 @@
    "source": "Geopop, “Crisi Ucraina-Russia: come e perché si è arrivati a una minaccia così concreta? I motivi geopolitici” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=BkJY93_hauY&t=73s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "history-kilogram-prefix",
@@ -62623,9 +62629,9 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "What volcanic event actually buried Pompeii?",
-   "answer": "Pompeii was buried by a pyroclastic flow: a burning cloud of ash, pumice and gas. In 79 AD, Vesuvius sent it racing down the slope at incredible speed, destroying everything. The material it carried then settled little by little until the whole city was covered.",
-   "move": "The cloud destroyed Pompeii; what it carried buried it.",
+   "question": "What finally destroyed Pompeii?",
+   "answer": "Pyroclastic flows: burning clouds of ash, pumice and gas. In 79 AD pumice had rained on the town for most of a day, until roofs gave way under it. Then the clouds raced down from Vesuvius, killed those who had stayed and covered what still stood.",
+   "move": "The pumice fell first; the burning clouds finished Pompeii.",
    "keywords": [
     "vesuvius",
     "pompeii",
@@ -62646,17 +62652,17 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Multiple-choice card asking what volcanic event actually buried Pompeii. Three options: a slow river of lava, a racing scorching cloud of ash, pumice and gas, or the ground cracking open and swallowing the city. A prompt below says to pick one, then watch Vesuvius in 79 AD.",
+    "label": "Multiple-choice card asking what finally destroyed Pompeii. Three options: a slow river of lava, a racing scorching cloud of ash, pumice and gas, or the ground cracking open. Pick one, then watch Vesuvius in 79 AD.",
     "graded": false,
-    "page": "pages/history-pompeii-pyroclastic-flow.html?v=cd1135a746d1",
-    "bytes": 8593,
+    "page": "pages/history-pompeii-pyroclastic-flow.html?v=b0b104b3d02d",
+    "bytes": 8506,
     "thumbs": {
-     "front": "thumbs/history-pompeii-pyroclastic-flow-front.webp?v=a943dc521ac2",
-     "back": "thumbs/history-pompeii-pyroclastic-flow-back.webp?v=a943dc521ac2"
+     "front": "thumbs/history-pompeii-pyroclastic-flow-front.webp?v=e95c07eebc97",
+     "back": "thumbs/history-pompeii-pyroclastic-flow-back.webp?v=e95c07eebc97"
     }
    },
-   "source": "Geopop, “PERCHÉ LE ANTICHE CITTÀ VENGONO SEPOLTE?” (YouTube, 2020)",
-   "reference": "https://www.youtube.com/watch?v=z_mawLbnXNQ&t=454s",
+   "source": "Luongo et al., 2003",
+   "reference": "https://pages.mtu.edu/~raman/papers2/Luongo2JVGR.pdf (Luongo, G. et al., Impact of the AD 79 explosive eruption on Pompeii, II, 2003); https://www.scientificamerican.com/blog/rosetta-stones/how-pompeii-perished/",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -62802,8 +62808,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What shape were the pyramids meant to stand for?",
-   "answer": "The pyramids were meant to stand for the sun's rays, because their sloping sides copy sunlight fanning down from the sky. When new, each pyramid had a shiny metallic top and smooth white sides, a sight to behold.",
-   "move": "A pyramid is sun rays in stone, fanning down from a shining tip.",
+   "answer": "The sun's rays: that is a leading idea, because the sloping sides copy sunlight fanning down from the sky. When new, a pyramid was cased in smooth white stone, and its tip may have been covered in gold.",
+   "move": "A pyramid may be sun rays in stone, fanning down from its tip.",
    "keywords": [
     "pyramids",
     "sunlight",
@@ -62824,15 +62830,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "A pyramid drawn without its smooth white sides or shiny top, shown as it looks today. The question asks what shape the pyramids were meant to stand for: add the smooth white sides, the sun's rays, or the sloping sides.",
-    "page": "pages/history-pyramid-sun-rays.html?v=790f0beffe3b",
-    "bytes": 8699,
+    "page": "pages/history-pyramid-sun-rays.html?v=bc106039aab7",
+    "bytes": 8700,
     "thumbs": {
-     "front": "thumbs/history-pyramid-sun-rays-front.webp?v=faa0361e4ef6",
-     "back": "thumbs/history-pyramid-sun-rays-back.webp?v=faa0361e4ef6"
+     "front": "thumbs/history-pyramid-sun-rays-front.webp?v=43db17494281",
+     "back": "thumbs/history-pyramid-sun-rays-back.webp?v=43db17494281"
     }
    },
-   "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
-   "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=305s",
+   "source": "Live Science, on the pyramids when new",
+   "reference": "https://www.livescience.com/how-egyptian-pyramids-originally-looked",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -62964,7 +62970,8 @@
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=AFEMHZioqJU&t=383s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "history-reggio-emilia-1",
@@ -65014,7 +65021,7 @@
    "difficulty": "hard",
    "principle": "none",
    "question": "One man's three inventions turned deadly. Which harmed millions, and which only him?",
-   "answer": "Leaded gas harmed the whole world by putting lead in the air, lowering IQ and raising crime. CFC Freon tore a hole in the ozone layer. The pulley bed lift tangled and strangled its inventor, killing only him.",
+   "answer": "Leaded gas harmed the whole world by putting lead in the air, which lowered IQ and may have raised crime. CFC Freon tore a hole in the ozone layer. The pulley bed lift tangled and strangled its inventor, killing only him.",
    "move": "A clever fix can work perfectly and still harm the whole world for decades.",
    "keywords": [
     "leaded gas",
@@ -65037,18 +65044,18 @@
     "touch": "taps",
     "label": "The whole world as a globe on one side, the inventor in his bed on the other, and his three inventions one at a time: a leaded-gas pump, a Freon fridge, a pulley bed lift. The reader taps who each one harmed. On the answer the globe takes a grey ring of lead and a torn ozone ring, and the lift's ropes close red round the man.",
     "graded": false,
-    "page": "pages/history-three-deadly-inventions.html?v=08cd532b6d88",
-    "bytes": 21438,
+    "page": "pages/history-three-deadly-inventions.html?v=37a6136874ba",
+    "bytes": 21439,
     "thumbs": {
-     "front": "thumbs/history-three-deadly-inventions-front.webp?v=b73ff1c54869",
-     "back": "thumbs/history-three-deadly-inventions-back.webp?v=b73ff1c54869",
+     "front": "thumbs/history-three-deadly-inventions-front.webp?v=e4c58b92edde",
+     "back": "thumbs/history-three-deadly-inventions-back.webp?v=e4c58b92edde",
      "ringed": {
-      "front": "thumbs/history-three-deadly-inventions-ringed-front.webp?v=2c687fe304bb",
-      "back": "thumbs/history-three-deadly-inventions-ringed-back.webp?v=2c687fe304bb"
+      "front": "thumbs/history-three-deadly-inventions-ringed-front.webp?v=67e715f1bd0e",
+      "back": "thumbs/history-three-deadly-inventions-ringed-back.webp?v=67e715f1bd0e"
      },
      "ringed_day": {
-      "front": "thumbs/history-three-deadly-inventions-ringed-day-front.webp?v=2c687fe304bb",
-      "back": "thumbs/history-three-deadly-inventions-ringed-day-back.webp?v=2c687fe304bb"
+      "front": "thumbs/history-three-deadly-inventions-ringed-day-front.webp?v=67e715f1bd0e",
+      "back": "thumbs/history-three-deadly-inventions-ringed-day-back.webp?v=67e715f1bd0e"
      }
     }
    },
@@ -65185,7 +65192,8 @@
    "source": "Geopop, “Titanic, la ricostruzione del naufragio della nave \"inaffondabile\" il cui relitto giace nell'Oceano” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=hR2yfGGHniY&t=485s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "history-towers-sway-30cm",
@@ -65567,7 +65575,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How high did the Vajont lake rise before Monte Toc gave way?",
-   "answer": "The lake was raised to 710 m while the slope of Monte Toc crept 2 cm a day. It was lowered to a safe level on 26 September, too late: on 9 October, 270 million m³ of rock broke away.",
+   "answer": "Up to 710 metres above the sea, while the slope of Monte Toc crept 2 cm a day. From 26 September the lake was let down to a safer level, too late: on 9 October, 270 million cubic metres of rock broke away.",
    "move": "At Vajont, lowering the water came after the mountain had already started to move.",
    "keywords": [
     "vajont",
@@ -65590,11 +65598,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Diagram of a dam and reservoir in a valley above a mountain slope. Drag up to raise the lake level, and see how high it rose before the slope of Monte Toc gave way.",
-    "page": "pages/history-vajont-lake-710.html?v=83a6d0d59564",
-    "bytes": 9672,
+    "page": "pages/history-vajont-lake-710.html?v=f079a37fca27",
+    "bytes": 9690,
     "thumbs": {
-     "front": "thumbs/history-vajont-lake-710-front.webp?v=1e66506d735a",
-     "back": "thumbs/history-vajont-lake-710-back.webp?v=1e66506d735a"
+     "front": "thumbs/history-vajont-lake-710-front.webp?v=5bffd94afd3f",
+     "back": "thumbs/history-vajont-lake-710-back.webp?v=5bffd94afd3f"
     }
    },
    "source": "Geopop, “Il disastro del Vajont: l’analisi geologica e la ricostruzione della tragedia del 9 ottobre 1963” (YouTube, 2021)",
@@ -65655,8 +65663,8 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Before Hong Kong's cage homes, how many crammed into Kowloon Walled City?",
-   "answer": "Until its demolition in 1994, Kowloon Walled City crammed in 50,000 people, one of the most densely populated places on the planet. Today's cage homes, where 220,000 people live, carry on that crowding.",
-   "move": "Cage homes have a precedent: 50,000 people in one walled block, until 1994.",
+   "answer": "By some counts 50,000 people lived in Kowloon Walled City, one of the most crowded places there has ever been, until it was cleared in 1992 and torn down. Today some 215,000 people in Hong Kong live in cut-up flats, and the smallest are cages.",
+   "move": "Cage homes have a precedent: 50,000 people in one walled block, until 1992.",
    "keywords": [
     "kowloon walled city",
     "cage homes",
@@ -65679,11 +65687,11 @@
     "touch": "drags",
     "label": "A horizontal scale with a draggable marker asks the reader to guess how many people lived in Kowloon Walled City, where each dot equals 100 people. Text links the walled city to Hong Kong's cage homes today.",
     "graded": false,
-    "page": "pages/history-walled-city-crowd.html?v=82e35ad9cc5e",
-    "bytes": 17871,
+    "page": "pages/history-walled-city-crowd.html?v=5037a65f4901",
+    "bytes": 17855,
     "thumbs": {
-     "front": "thumbs/history-walled-city-crowd-front.webp?v=af98dd5821db",
-     "back": "thumbs/history-walled-city-crowd-back.webp?v=af98dd5821db"
+     "front": "thumbs/history-walled-city-crowd-front.webp?v=d16c72a7e684",
+     "back": "thumbs/history-walled-city-crowd-back.webp?v=d16c72a7e684"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -74152,7 +74160,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How did leaded gasoline cause heart disease?",
-   "answer": "Lead hardens the arteries. This hardening is a quiet heart killer, linked to heart disease that has claimed millions of lives. Drag the Pb token into the artery's blood to see the wall move with each heartbeat.",
+   "answer": "Lead hardens the arteries, so they no longer give with each heartbeat. That hardening is a quiet killer, linked to the heart disease that has claimed millions of lives.",
    "move": "Leaded gasoline hardened arteries: a quiet heart killer of millions.",
    "keywords": [
     "lead",
@@ -77177,14 +77185,14 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "How much plastic does an average person ingest each week?",
-   "answer": "An average person ingests about 5 grams of plastic each week, roughly the weight of a credit card. It arrives as tiny bits that end up in what we eat and drink. Each meal adds only a crumb, but the crumbs add up over the week.",
-   "move": "We swallow about 5 g of plastic a week, a credit card's worth, mostly through food and drink.",
+   "question": "They say we eat a credit card of plastic a week. Do we?",
+   "answer": "No. Going by what has been measured in food, water and air, an adult takes in about 4 millionths of a gram of plastic a week. The famous 5 grams came from a 2019 estimate that later studies found far too high. At the measured rate, filling a credit card would take over 20,000 years.",
+   "move": "There is plastic in our food, but a week of it weighs millionths of a gram, not a credit card.",
    "keywords": [
     "plastic",
     "microplastics",
     "food",
-    "drink",
+    "myth",
     "credit-card"
    ],
    "era": "recent",
@@ -77200,16 +77208,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A week strip labelled MON to SUN with a credit-card shape that fills as you drag through meals. It asks how much plastic an average person ingests each week, and the reveal says about 5 grams.",
-    "page": "pages/human_body-plastic-credit-card.html?v=ad92397f238d",
-    "bytes": 8767,
+    "label": "A week strip labelled MON to SUN over the outline of a credit card. Drag through the meals of a week: a single speck lands in the card, and the counter ends at about 4 millionths of a gram, not the 5 grams of the famous claim.",
+    "page": "pages/human_body-plastic-credit-card.html?v=62b43a236fdf",
+    "bytes": 8789,
     "thumbs": {
-     "front": "thumbs/human_body-plastic-credit-card-front.webp?v=bff04df3a0de",
-     "back": "thumbs/human_body-plastic-credit-card-back.webp?v=bff04df3a0de"
+     "front": "thumbs/human_body-plastic-credit-card-front.webp?v=4c73c9d431a1",
+     "back": "thumbs/human_body-plastic-credit-card-back.webp?v=4c73c9d431a1"
     }
    },
-   "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=Lgr3FBt_QM8&t=207s",
+   "source": "Mohamed Nor et al., 2021; Pletz, 2022",
+   "reference": "https://doaj.org/article/c0413ccf4d294cd4942c3d710f5d938a (Pletz, M., Ingested microplastics: do humans eat one credit card per week?, 2022: median 4.1 micrograms a week, from Mohamed Nor et al., 2021); https://fullfact.org/health/credit-card-microplastic-week/",
    "written": "2026-11-03"
   },
   {
@@ -80697,7 +80705,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does a MotoGP crash compare to being thrown from a car?",
-   "answer": "Valentino Rossi describes a big MotoGP crash as like being thrown off a car roof at 150 km/h, with the roof open and the rider in riding leathers. The body leaves at the car's speed, and only the road can stop it. The reader can tap to raise the car's speed 30 km/h at a time and compare.",
+   "answer": "Valentino Rossi describes a big MotoGP crash as like being thrown off a car roof at 150 km/h in riding leathers. The body leaves at the car's speed, and only the road can stop it.",
    "move": "A MotoGP crash is your body meeting the road at motorway speed.",
    "keywords": [
     "valentino_rossi",
@@ -80817,7 +80825,8 @@
    "source": "Geopop, “Cosa succede se si beve troppa acqua? Cos’è l’iperidratazione e l’iponatriemia” (YouTube, 2025)",
    "reference": "https://www.youtube.com/watch?v=-ow81G5Nydw&t=298s",
    "written": "2026-11-03",
-   "pick": 2
+   "pick": 2,
+   "disabled": true
   },
   {
    "id": "human_body-water-overdose",
@@ -92823,8 +92832,8 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "What are the exact dimensions of a 'cage home'?",
-   "answer": "A cage home is a metal cage of 1.5 m², just big enough for a mattress. The cages are stacked on top of each other in tiny rooms, with one bathroom shared by about 20 people. More than 220,000 people in Hong Kong live this way.",
+   "question": "How big is a Hong Kong “cage home”?",
+   "answer": "About 1.5 square metres, just big enough for a mattress. The metal cages are stacked in tiny rooms, with one bathroom shared by about 20 people. They are the smallest of the cut-up homes where some 215,000 people in Hong Kong live.",
    "move": "A cage home is 1.5 m²: the bed is the whole home.",
    "keywords": [
     "hong kong",
@@ -92848,11 +92857,11 @@
     "touch": "drags",
     "label": "Interactive square grid of 1 m² tiles. Drag the corner to show the floor space you think one Hong Kong cage home gets, then see the actual 1.5 m² size.",
     "graded": false,
-    "page": "pages/life-cage-home-size.html?v=3a0118344707",
-    "bytes": 8037,
+    "page": "pages/life-cage-home-size.html?v=85d8eadb83d5",
+    "bytes": 8071,
     "thumbs": {
-     "front": "thumbs/life-cage-home-size-front.webp?v=1fca86fe3615",
-     "back": "thumbs/life-cage-home-size-back.webp?v=1fca86fe3615"
+     "front": "thumbs/life-cage-home-size-front.webp?v=7a613cf1e17e",
+     "back": "thumbs/life-cage-home-size-back.webp?v=7a613cf1e17e"
     }
    },
    "source": "Geopop, “Il fenomeno delle “case bara” di Hong Kong: come sono fatte e perché ci vivono 220 mila persone?” (YouTube, 2024)",
@@ -97295,9 +97304,9 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "conditional",
-   "question": "In 2019 an EU vote targeted summer time. What did it abolish?",
-   "answer": "The EU vote of 4 March 2019 did not abolish summer time. It abolished the twice-yearly switch between summer and winter time. Each country may keep one of them all year.",
-   "move": "The EU ended the twice-yearly switch, not summer time: each country picks one hour for good.",
+   "question": "In 2019 the EU Parliament voted on our clocks. What did it want to end?",
+   "answer": "The switch between summer and winter time, not summer time itself. In March 2019 the European Parliament voted 410 to 192 to let each country keep one hour all year. The governments never agreed on it, so the clocks still change twice a year.",
+   "move": "Parliament said yes in 2019, but the governments never agreed: the clocks still change twice a year.",
    "keywords": [
     "eu",
     "daylight-saving-time",
@@ -97318,16 +97327,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Multiple-choice quiz titled 'Abolished: the switch'. It says that in 2019 an EU vote targeted summer time and asks what the vote abolished. Options: summer time itself, the switch between the two, or winter time.",
-    "page": "pages/life-permanent-time-choice.html?v=f5c95d1bb433",
-    "bytes": 17883,
+    "label": "Multiple-choice quiz. In 2019 the EU Parliament voted on the clocks: what did it want to end? Options: summer time itself, the switch between the two, or winter time. Two round glasses, summer and winter, trade an hour back and forth.",
+    "page": "pages/life-permanent-time-choice.html?v=207094cc6356",
+    "bytes": 17832,
     "thumbs": {
-     "front": "thumbs/life-permanent-time-choice-front.webp?v=779725c84a8c",
-     "back": "thumbs/life-permanent-time-choice-back.webp?v=779725c84a8c"
+     "front": "thumbs/life-permanent-time-choice-front.webp?v=b511fa39559f",
+     "back": "thumbs/life-permanent-time-choice-back.webp?v=b511fa39559f"
     }
    },
-   "source": "Geopop, “Dall'ora legale all'ora solare: i pro e contro del cambio orario e perché si parla di abolizione” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=Fu6AT5WLgJg&t=263s",
+   "source": "European Parliament, 2019; Euronews, 2026",
+   "reference": "https://www.europarl.europa.eu/news/en/press-room/20190321IPR32107/parliament-backs-proposal-to-end-switch-between-summer-and-winter-time-in-2021 (26 March 2019, 410 votes to 192, 51 abstentions); https://www.euronews.com/2026/10/22/eu-planned-to-scrap-clock-changes-why-are-they-still-happening",
    "written": "2026-11-04"
   },
   {
@@ -104588,8 +104597,8 @@
    "kind": "page",
    "difficulty": "hard",
    "principle": "computation",
-   "question": "What is the central, unsolved problem in knot theory?",
-   "answer": "Knot B is the same knot as Knot A: it is Knot A, only moved around. Telling whether two knots are the same is the central, unsolved problem in knot theory. No systematic method was known for telling knots apart, and Alan Turing wrote that it might well be unsolvable.",
+   "question": "What is the central problem in knot theory?",
+   "answer": "Telling whether two knots are the same knot, only moved around. In 1954 Alan Turing wrote that it might well be unsolvable. It isn't: a method exists, but it is far too slow to use on a big knot.",
    "move": "Telling if two knots are the same has driven knot theory for over 150 years.",
    "keywords": [
     "knots",
@@ -104611,23 +104620,23 @@
     "kit": 1,
     "touch": "taps",
     "label": "Two knot diagrams, labeled Knot A and Knot B, with a question mark between them. The page asks whether they are the same knot, offering the choices 'Same knot' or 'Different knots', then asks the reader to bet and say how sure they are.",
-    "page": "pages/maths-knot-equivalence.html?v=4d7cb1245a89",
-    "bytes": 17072,
+    "page": "pages/maths-knot-equivalence.html?v=0904abdfbcfa",
+    "bytes": 17084,
     "thumbs": {
-     "front": "thumbs/maths-knot-equivalence-front.webp?v=7153416967bb",
-     "back": "thumbs/maths-knot-equivalence-back.webp?v=7153416967bb",
+     "front": "thumbs/maths-knot-equivalence-front.webp?v=c07fcc16ac9b",
+     "back": "thumbs/maths-knot-equivalence-back.webp?v=c07fcc16ac9b",
      "ringed": {
-      "front": "thumbs/maths-knot-equivalence-ringed-front.webp?v=9aa8a3aede8d",
-      "back": "thumbs/maths-knot-equivalence-ringed-back.webp?v=9aa8a3aede8d"
+      "front": "thumbs/maths-knot-equivalence-ringed-front.webp?v=ca43266a2827",
+      "back": "thumbs/maths-knot-equivalence-ringed-back.webp?v=ca43266a2827"
      },
      "ringed_day": {
-      "front": "thumbs/maths-knot-equivalence-ringed-day-front.webp?v=9aa8a3aede8d",
-      "back": "thumbs/maths-knot-equivalence-ringed-day-back.webp?v=9aa8a3aede8d"
+      "front": "thumbs/maths-knot-equivalence-ringed-day-front.webp?v=ca43266a2827",
+      "back": "thumbs/maths-knot-equivalence-ringed-day-back.webp?v=ca43266a2827"
      }
     }
    },
-   "source": "Veritasium, “The Insane Math Of Knot Theory” (YouTube, 2023)",
-   "reference": "https://www.youtube.com/watch?v=8DBhTXM_Br4&t=220s",
+   "source": "Marc Lackenby, “Elementary Knot Theory”, Oxford",
+   "reference": "https://people.maths.ox.ac.uk/lackenby/ekt11214.pdf",
    "written": "2026-11-03"
   },
   {
@@ -112171,12 +112180,12 @@
    "difficulty": "medium",
    "principle": "baseRate",
    "question": "Which drug kills the most people in the world?",
-   "answer": "Alcohol kills more people worldwide than heroin or cocaine, about 2.6 million deaths a year. That is roughly 1 death in every 20 on Earth. It tops the list because so many people drink it, it is legal and accepted, and its health harm is massive.",
-   "move": "The deadliest drug is the legal one almost everyone drinks.",
+   "answer": "Tobacco. It kills more than 7 million people a year, about 2 of every 20 deaths on Earth. Alcohol comes second with 2.6 million, and all the other drugs together take about 600,000. The two deadliest are the two sold in shops.",
+   "move": "The deadliest drugs are the legal ones: tobacco first, alcohol second.",
    "keywords": [
+    "tobacco",
     "alcohol",
     "heroin",
-    "cocaine",
     "drug deaths",
     "legal drugs"
    ],
@@ -112193,16 +112202,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz card asking which drug kills the most people in the world: heroin, cocaine, or alcohol. The reader picks one; the reveal says alcohol, with about 2.6 million deaths a year, roughly 1 death in every 20 on Earth.",
-    "page": "pages/medicine-deadliest-drug-alcohol.html?v=f1eb3444f122",
-    "bytes": 5192,
+    "label": "Quiz card asking which drug kills the most people in the world: heroin, alcohol or tobacco. Twenty figures stand for twenty deaths; the reveal fills two of them for tobacco, over 7 million deaths a year.",
+    "page": "pages/medicine-deadliest-drug-alcohol.html?v=652bfa8ca6c5",
+    "bytes": 5200,
     "thumbs": {
-     "front": "thumbs/medicine-deadliest-drug-alcohol-front.webp?v=626304d9be23",
-     "back": "thumbs/medicine-deadliest-drug-alcohol-back.webp?v=626304d9be23"
+     "front": "thumbs/medicine-deadliest-drug-alcohol-front.webp?v=f9cbeea09f05",
+     "back": "thumbs/medicine-deadliest-drug-alcohol-back.webp?v=f9cbeea09f05"
     }
    },
-   "source": "Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=EE4KyY3lTGg&t=52s",
+   "source": "World Health Organization, 2024 and 2025",
+   "reference": "https://www.who.int/news-room/fact-sheets/detail/tobacco (more than 7 million deaths a year); https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men (alcohol 2.6 million, other psychoactive drugs 0.6 million)",
    "written": "2026-11-03"
   },
   {
@@ -113203,8 +113212,8 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "A 20-year-old stared at the 2017 eclipse. How long until permanent damage?",
-   "answer": "Six seconds was enough. The eclipse burned the centre of her retina for good (solar retinopathy), leaving a scotoma: a black spot right where she looks.",
+   "question": "A woman looked up at the 2017 eclipse. How long was each look that scarred her eye?",
+   "answer": "About six seconds. A woman in her 20s looked up a few times with nothing over her eyes, and the Sun burned the centre of her retina. It left a scotoma, a black spot right where she looks.",
    "move": "Never look at the sun with the naked eye: seconds can scar the retina for life.",
    "keywords": [
     "eclipse",
@@ -113226,17 +113235,17 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A draggable pin on a time scale asks how long a 20-year-old stared at the 2017 eclipse, followed by a choice of how sure you are. The reveal states that six seconds was enough to leave a permanent black spot in her central vision.",
+    "label": "A draggable pin on a time scale asks how long each look at the 2017 eclipse was, then how sure you are. The reveal says that looks of about six seconds left a black spot in the centre of her sight.",
     "graded": false,
-    "page": "pages/medicine-eclipse-blind-spot.html?v=88e2121ee628",
-    "bytes": 23097,
+    "page": "pages/medicine-eclipse-blind-spot.html?v=a5ffaa122b7c",
+    "bytes": 23033,
     "thumbs": {
-     "front": "thumbs/medicine-eclipse-blind-spot-front.webp?v=c996a82599c6",
-     "back": "thumbs/medicine-eclipse-blind-spot-back.webp?v=c996a82599c6"
+     "front": "thumbs/medicine-eclipse-blind-spot-front.webp?v=33ef1a97038e",
+     "back": "thumbs/medicine-eclipse-blind-spot-back.webp?v=33ef1a97038e"
     }
    },
-   "source": "Geopop, “Non guardare mai il sole ad occhio nudo, si potrebbero avere danni alla retina, anche permanenti!” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=7CUTjOwAU4w&t=30s",
+   "source": "Wu et al., JAMA Ophthalmology, 2017",
+   "reference": "https://www.mountsinai.org/about/newsroom/2017/mount-sinai-researchers-use-breakthrough-technology-to-further-understand-eye-damage-from-eclipse; https://www.space.com/39023-solar-eclipse-retinopathy-cell-damage.html (a woman in her 20s, about 6 seconds several times without protection)",
    "written": "2026-11-04",
    "pick": 2
   },
@@ -118989,7 +118998,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Willpower alone: 4 in 100 smokers quit. With medication plus support, how many?",
-   "answer": "Willpower alone helps about 4 in 100 smokers quit. With medication plus behavioural support, up to 60 in 100 succeed, which is 15 times more. Behavioural support teaches you to spot when you are at risk of relapse, and the two together are what reach that success rate.",
+   "answer": "About 15 in 100, nearly four times as many. England's stop-smoking services pair medication with someone to talk to, who teaches you to spot when you are at risk of slipping. A year later 1 in 7 people was still off cigarettes, checked with a breath test. Most need more than one try.",
    "move": "To quit smoking, combine medication and support: willpower alone rarely works.",
    "keywords": [
     "smoking",
@@ -119011,16 +119020,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Quiz card asking how many of 100 smokers quit with medication plus support. Willpower alone is shown as 4 in 100. Tap a grid to enter a guess, then reveal the answer: up to 60 in 100.",
-    "page": "pages/medicine-quit-smoking-combo.html?v=ac94dd88d726",
-    "bytes": 7898,
+    "label": "Quiz card asking how many of 100 smokers quit with medication plus support. Willpower alone is shown as 4 in 100. Tap a grid to enter a guess, then reveal the answer: about 15 in 100.",
+    "page": "pages/medicine-quit-smoking-combo.html?v=cf86921e9b70",
+    "bytes": 7793,
     "thumbs": {
-     "front": "thumbs/medicine-quit-smoking-combo-front.webp?v=96c5ccfdcb6a",
-     "back": "thumbs/medicine-quit-smoking-combo-back.webp?v=96c5ccfdcb6a"
+     "front": "thumbs/medicine-quit-smoking-combo-front.webp?v=d103ebe8a752",
+     "back": "thumbs/medicine-quit-smoking-combo-back.webp?v=d103ebe8a752"
     }
    },
-   "source": "Geopop, “Il 96% delle persone non riesce a smettere di fumare da solo: perché e quali sono i metodi migliori” (YouTube, 2026)",
-   "reference": "https://www.youtube.com/watch?v=BqJhH7s_s74&t=353s",
+   "source": "Ferguson et al., 2005; Hughes et al., 2004",
+   "reference": "https://pubmed.ncbi.nlm.nih.gov/15755262/ (Ferguson, J. et al., The English smoking treatment services: one-year outcomes, 2005: 14.6% still off cigarettes at 52 weeks, by breath test); https://pubmed.ncbi.nlm.nih.gov/14678060/ (Hughes, J. R. et al., Shape of the relapse curve and long-term abstinence among untreated smokers, 2004: 3 to 5% of those who try alone)",
    "written": "2026-11-03"
   },
   {
@@ -137764,7 +137773,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why do we bare our teeth when we’re happy?",
-   "answer": "The page compares one bared-teeth face across four species: rhesus, Tonkean, chimp and human. Its reveal is that our smile likely began as \"don't hurt me\". Tolerant societies turned it into \"we're friends\".",
+   "answer": "Because our smile likely began as “don't hurt me”. Many monkeys bare their teeth to give in, not to attack. In tolerant societies the same face came to mean “we're friends”, and ours is one of those.",
    "move": "Our smile likely began as “don’t hurt me”. Tolerant societies made it “we’re friends”.",
    "keywords": [
     "smile",
@@ -142857,8 +142866,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What happens if faults on Etna's flank slip in the same instant?",
-   "answer": "If several faults on Etna's flank slipped in the same instant, the slope would lose its support all at once. The flank, or part of it, could then collapse. Faults usually move in an instant rather than creeping, so the collapse would come without slow warning.",
-   "move": "Faults slip in an instant, so a collapse would come without slow warning.",
+   "answer": "The slope would lose its support all at once, and part of it could collapse. Etna's flank already creeps towards the sea, a few centimetres a year; the danger would be several faults giving way together.",
+   "move": "Etna's flank creeps slowly. The danger would be many faults giving way at once.",
    "keywords": [
     "etna",
     "faults",
@@ -142880,15 +142889,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "A diagram of Mount Etna's flank with fault lines. Tapping adds one more fault slipping in the same instant, and the slope loses its support. The page asks what happens if faults slip together.",
-    "page": "pages/nature-etna-flank-collapse.html?v=debb765c8e06",
-    "bytes": 10351,
+    "page": "pages/nature-etna-flank-collapse.html?v=ecd6f7ac01b2",
+    "bytes": 10271,
     "thumbs": {
-     "front": "thumbs/nature-etna-flank-collapse-front.webp?v=6435e07bf237",
-     "back": "thumbs/nature-etna-flank-collapse-back.webp?v=6435e07bf237"
+     "front": "thumbs/nature-etna-flank-collapse-front.webp?v=2975699b0909",
+     "back": "thumbs/nature-etna-flank-collapse-back.webp?v=2975699b0909"
     }
    },
-   "source": "Geopop, “▶️ETNA: \"POSSIBILE COLLASSO GRAVITATIVO E TSUNAMI\". VUOI CAPIRE COSA SUCCEDE?” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=cwdZkSbbYhw&t=187s",
+   "source": "National Geographic, 2018",
+   "reference": "https://www.nationalgeographic.com/science/article/news-mount-etna-volcano-sliding-sea-gravity-geology",
    "written": "2026-11-03"
   },
   {
@@ -144357,7 +144366,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What is the maximum thickness of Greenland's ice sheet?",
-   "answer": "Greenland's ice sheet reaches about 3 km in places, in the middle, which is roughly ten 300 m towers stacked. Only the thin edge is free of ice, so that is where people can live. Flip between the coast and the interior to measure the ice.",
+   "answer": "Greenland's ice sheet reaches about 3 km in the middle, roughly ten 300 m towers stacked. Only the thin edge is free of ice, so that is where people live.",
    "move": "Greenland's ice is up to ~3 km thick, and it decides where people can live.",
    "keywords": [
     "greenland",
@@ -144583,9 +144592,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "What is the upper estimate for sharks killed each year due to unreported fishing?",
-   "answer": "Recorded fishing kills about 100 million sharks a year. Adding fishing nobody declares or registers, the toll could reach 270 million, almost three times the official count.",
-   "move": "Official shark catches may show barely a third of the sharks killed.",
+   "question": "How many sharks could fishing be killing each year?",
+   "answer": "The best estimate is about 100 million a year, counting sharks thrown back dead and catches never declared. So much goes unseen that the true toll could be anywhere from 63 to 273 million.",
+   "move": "Nobody can count them all: between 63 and 273 million sharks a year.",
    "keywords": [
     "sharks",
     "unreported fishing",
@@ -144606,16 +144615,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Stacked silhouettes of sharks compare about 100 million sharks recorded as killed each year with a possible 270 million once unreported fishing is counted. The reader drags over the sharks to guess the real yearly toll.",
-    "page": "pages/nature-hidden-shark-toll.html?v=ecd5f07d99ca",
-    "bytes": 6914,
+    "label": "Stacked silhouettes of sharks, each standing for 10 million: the best estimate of about 100 million killed each year, and the possible 270 million. The reader drags over the sharks to guess how high the toll could be.",
+    "page": "pages/nature-hidden-shark-toll.html?v=510e0a5e9c1a",
+    "bytes": 6808,
     "thumbs": {
-     "front": "thumbs/nature-hidden-shark-toll-front.webp?v=7c94f40fa1b5",
-     "back": "thumbs/nature-hidden-shark-toll-back.webp?v=7c94f40fa1b5"
+     "front": "thumbs/nature-hidden-shark-toll-front.webp?v=a6830ee36934",
+     "back": "thumbs/nature-hidden-shark-toll-back.webp?v=a6830ee36934"
     }
    },
-   "source": "Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=Q2DWcy6skUs&t=504s",
+   "source": "Worm et al., Marine Policy, 2013",
+   "reference": "https://www.dal.ca/news/2013/03/08/unsustainable--dal-researchers-on-the-global-decline-in-sharks.html (Worm, B. et al., Global catches, exploitation rates and rebuilding options for sharks, 2013: about 100 million a year, range 63 to 273 million)",
    "written": "2026-11-03"
   },
   {
@@ -145229,9 +145238,9 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "How tall was the 1958 tsunami in Lituya Bay, Alaska?",
-   "answer": "The 1958 tsunami in Lituya Bay, Alaska reached 525 m. An earthquake sent landslides into the bay, and they pushed up that wave. It is the tallest tsunami on record.",
-   "move": "The tallest tsunami on record, 525 m, came from landslides falling into a bay.",
+   "question": "How high did the 1958 tsunami in Lituya Bay, Alaska, reach?",
+   "answer": "It reached 524 metres up a slope. An earthquake shook a mass of rock into the bay, and the water ran up the mountainside facing it, stripping the forest. No higher tsunami has been recorded.",
+   "move": "The highest tsunami on record, 524 m up a slope, came from rock falling into a bay.",
    "keywords": [
     "tsunami",
     "lituya bay",
@@ -145254,15 +145263,15 @@
     "touch": "drags",
     "label": "A wave-height guessing game. The page shows a tsunami wave, and the reader drags its crest upward to the height they think the 1958 Lituya Bay, Alaska wave reached.",
     "graded": false,
-    "page": "pages/nature-lituya-bay-wave.html?v=baaacf3bb103",
-    "bytes": 18038,
+    "page": "pages/nature-lituya-bay-wave.html?v=57e7160886e4",
+    "bytes": 17968,
     "thumbs": {
-     "front": "thumbs/nature-lituya-bay-wave-front.webp?v=998e12f4de60",
-     "back": "thumbs/nature-lituya-bay-wave-back.webp?v=998e12f4de60"
+     "front": "thumbs/nature-lituya-bay-wave-front.webp?v=811a7c0411d5",
+     "back": "thumbs/nature-lituya-bay-wave-back.webp?v=811a7c0411d5"
     }
    },
-   "source": "Geopop, “Lo tsunami più alto del mondo - Alaska 1958, la simulazione dell'onda più grande mai registrata” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=bEL4wbv_nOo&t=17s",
+   "source": "Miller, US Geological Survey, 1960",
+   "reference": "https://pubs.usgs.gov/publication/pp354C (Giant waves in Lituya Bay, Alaska: forest destroyed up to 1,720 feet, 524 m)",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -145755,7 +145764,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What is the deepest point on Earth?",
-   "answer": "The deepest point found so far is Challenger Deep in the Mariana Trench, at 10,994 m. That is almost 11 km below sea level. Dragging the probe down to the trench floor shows how far that is.",
+   "answer": "The deepest point found so far is Challenger Deep in the Mariana Trench, at 10,994 m: almost 11 km below the surface of the sea.",
    "move": "Earth's deepest known spot, Challenger Deep, sits almost 11 km down.",
    "keywords": [
     "challenger_deep",
@@ -146516,7 +146525,8 @@
    "source": "Geopop, “La zanzara che ciuccia il sangue al microscopio: ha una maledetta proboscide a sei aghi” (YouTube, 2022)",
    "reference": "https://www.youtube.com/watch?v=pZcUFk1fcsg&t=351s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "nature-mosquito-six-needles",
@@ -146527,7 +146537,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What are the six needles inside a mosquito's proboscis doing?",
-   "answer": "Two dark-green divaricators pry the skin open, and two red saw-edged lancets cut like knives. A light-green stylet injects chemicals, and the blue syringe drinks the blood.",
+   "answer": "Two needles pry the skin open, and two more, edged like saws, cut into it. A fifth injects chemicals, and the last one drinks the blood.",
    "move": "A bite is a six-needle kit: open, cut, inject, drink.",
    "keywords": [
     "mosquito",
@@ -147886,7 +147896,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Why does an oyster make a pearl?",
-   "answer": "A pearl is a defence, not a gift. A foreign body, like a grain of sand, gets in and irritates the oyster's soft flesh, so the oyster coats it in nacre, layer after layer, until the intruder is sealed off.",
+   "answer": "A pearl is a defence, not a gift. When a parasite bores in or the oyster's soft flesh is hurt, it coats the spot in nacre, layer after layer, until it is sealed off. It is rarely a grain of sand.",
    "move": "A pearl is an oyster walling off an intruder.",
    "keywords": [
     "oyster",
@@ -147909,15 +147919,15 @@
     "touch": "taps",
     "label": "Question card asking why an oyster makes a pearl, with three choices: to store food for hard times, to seal off something that irritates it, or to attract a mate. A prompt asks the reader to pick a reason and then say how sure they are.",
     "graded": false,
-    "page": "pages/nature-pearl-defence.html?v=968866b3b197",
-    "bytes": 8816,
+    "page": "pages/nature-pearl-defence.html?v=68ac1c4d4231",
+    "bytes": 8772,
     "thumbs": {
-     "front": "thumbs/nature-pearl-defence-front.webp?v=de81f429b234",
-     "back": "thumbs/nature-pearl-defence-back.webp?v=de81f429b234"
+     "front": "thumbs/nature-pearl-defence-front.webp?v=fe59748836c9",
+     "back": "thumbs/nature-pearl-defence-back.webp?v=fe59748836c9"
     }
    },
-   "source": "Geopop, “Ostriche, come creano le perle e perché?” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=3RiQ05xqWwY&t=78s",
+   "source": "LibreTexts Gemology, “Pearl”",
+   "reference": "https://geo.libretexts.org/Bookshelves/Geology/Gemology/16%3A_Gemstones/16.51%3A_Pearl",
    "written": "2026-11-03",
    "pick": 2
   },
@@ -147930,7 +147940,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What can a hotter summer do to Yakutsk's buildings?",
-   "answer": "Yakutsk's buildings rest on frozen ground. Dragging the summer heat from 20 °C to recent peaks of 35–38 °C thaws that ground deeper. Thawed foundations can make buildings tilt, crack, or collapse.",
+   "answer": "Yakutsk's buildings rest on frozen ground. A usual summer day of 20 °C thaws only the top of it; recent peaks of 35 to 38 °C reach deeper. When the ground under the foundations thaws, buildings can tilt, crack or collapse.",
    "move": "Under Yakutsk, frozen ground is the foundation: thaw it deep and buildings tilt, crack, can collapse.",
    "keywords": [
     "yakutsk",
@@ -148441,7 +148451,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How big is the plastic island in the Pacific, compared to a country?",
-   "answer": "The Pacific plastic patch covers about as much ocean as France. Drag France onto the swirling haze, drawn at the same map scale, and it almost covers the patch edge to edge.",
+   "answer": "The Pacific plastic patch covers about as much ocean as France. It is not an island but a haze of pieces, most of them tiny, spread through the water.",
    "move": "The Pacific plastic patch spans an area roughly the size of France.",
    "keywords": [
     "pacific-garbage-patch",
@@ -148472,7 +148482,8 @@
    },
    "source": "Geopop, “L'ISOLA DI PLASTICA NELL'OCEANO PACIFICO - Cos'è e come si è formata la Great Pacific Garbage Patch” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=Lgr3FBt_QM8",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "nature-po-valley-basin",
@@ -149505,7 +149516,7 @@
    "difficulty": "medium",
    "principle": "confounding",
    "question": "Why is the area near the reactor called the Red Forest?",
-   "answer": "Radioactive fallout from the reactor landed so heavily on the nearby pines that every tree died. Their needles turned red, the way leaves turn in autumn, but the color came from radiation, not the season. The fire and the rusty metal and soil were other options, not the cause.",
+   "answer": "So much radioactive material landed near the reactor that every pine died. Their needles turned red, the way leaves do in autumn, but it was radiation, not the season.",
    "move": "Red here was not autumn: it was trees killed by radiation.",
    "keywords": [
     "chernobyl",
@@ -149549,8 +149560,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why is the Red Sea called red, when it looks blue?",
-   "answer": "The Red Sea takes its name from a tiny cyanobacterium called Trichodesmium. In some periods of the year, especially summer, it blooms massively. Its reddish-pink mats float on the water and colour it, which is the most scientific explanation for the name.",
-   "move": "The Red Sea is named after algae that tint it reddish-pink.",
+   "answer": "Most likely because of a tiny cyanobacterium called Trichodesmium. Now and then it blooms, and its floating mats tint the water reddish. It is the favourite explanation, not the only one: some scholars think red once meant south.",
+   "move": "The Red Sea may owe its name to algae that now and then tint it red.",
    "keywords": [
     "red sea",
     "trichodesmium",
@@ -149571,15 +149582,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "Titled Why the Red Sea is red. Asks why the sea is called red when it looks blue. Shows the sea with a prompt to tap it six times to let the algae bloom, and the water turns pink.",
-    "page": "pages/nature-red-sea-algae.html?v=60febac84aa5",
-    "bytes": 8797,
+    "page": "pages/nature-red-sea-algae.html?v=de99ad2a0500",
+    "bytes": 8786,
     "thumbs": {
-     "front": "thumbs/nature-red-sea-algae-front.webp?v=5ff0ca43f417",
-     "back": "thumbs/nature-red-sea-algae-back.webp?v=5ff0ca43f417"
+     "front": "thumbs/nature-red-sea-algae-front.webp?v=9f085d8ef15c",
+     "back": "thumbs/nature-red-sea-algae-back.webp?v=9f085d8ef15c"
     }
    },
-   "source": "Geopop, “IL Mar Rosso é un OCEANO!” (YouTube, 2018)",
-   "reference": "https://www.youtube.com/watch?v=6_AkkpTNgLY&t=2s",
+   "source": "Live Science, “Is the Red Sea really red?”",
+   "reference": "https://www.livescience.com/32112-is-the-red-sea-really-red.html",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -151762,9 +151773,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "What is the main early warning sign of a tsunami?",
-   "answer": "The main early warning sign of a tsunami is a sudden retreat of the sea, which exposes the seabed and leaves boats stranded. It is practically the only real advance warning, and it comes about five minutes before the wave.",
-   "move": "If the sea suddenly retreats, leave the beach: the wave is about five minutes away.",
+   "question": "The sea suddenly pulls back from the beach. What does it mean?",
+   "answer": "A tsunami may be minutes away: get to high ground at once. Not every tsunami pulls the sea back first, so a long, strong earthquake or a roar from the sea is a warning too.",
+   "move": "By the sea, a long quake, a roar or a draining beach all mean the same: climb now, don't wait.",
    "keywords": [
     "tsunami",
     "seabed",
@@ -151785,16 +151796,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A calm beach scene with a slider for watching the sea in the minutes before a tsunami wave. The question asks what the main early warning sign of a tsunami is, with choices: Calm, Sea retreats, or Wave.",
-    "page": "pages/nature-tsunami-sea-retreat.html?v=2a17e793a2d5",
-    "bytes": 10778,
+    "label": "A calm beach scene with a slider for watching the sea in the minutes before a tsunami wave: calm, then the sea retreats, then the wave. The question asks what it means when the sea suddenly pulls back.",
+    "page": "pages/nature-tsunami-sea-retreat.html?v=69e6ec37c544",
+    "bytes": 10587,
     "thumbs": {
-     "front": "thumbs/nature-tsunami-sea-retreat-front.webp?v=93d6a0b475c6",
-     "back": "thumbs/nature-tsunami-sea-retreat-back.webp?v=93d6a0b475c6"
+     "front": "thumbs/nature-tsunami-sea-retreat-front.webp?v=0fcdbe434337",
+     "back": "thumbs/nature-tsunami-sea-retreat-back.webp?v=0fcdbe434337"
     }
    },
-   "source": "Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=qTd62yuSOQM&t=937s",
+   "source": "American Geosciences Institute, tsunami warning signs",
+   "reference": "https://www.americangeosciences.org/critical-issues/faq/what-are-natural-warning-signs-tsunami",
    "written": "2026-11-03",
    "pick": 2
   },
@@ -152148,7 +152159,8 @@
    "source": "Geopop, “ACQUA ALTA VENEZIA:  L'ANALISI SCIENTIFICA DELLE CAUSE” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=j6YkctHvs9U&t=558s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "nature-vesuvius-1631-shape",
@@ -152365,7 +152377,8 @@
    "source": "Geopop, “LA FUTURA ERUZIONE DEL VESUVIO - animazione realistica per un messaggio di PREVENZIONE” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=JxXQOLGsJuM&t=216s",
    "written": "2026-11-08",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "nature-water-carves-caves",
@@ -152975,7 +152988,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What unusual summer temperatures have been recorded in Yakutsk?",
-   "answer": "Yakutsk's typical summer high is about +20 °C, but recent anomalies have reached +35 °C to +38 °C, unprecedented for the region. The page asks you to drag the mercury up and watch the frozen ground under the city.",
+   "answer": "Yakutsk's typical summer high is about 20 °C, but recent peaks have reached 35 to 38 °C, never seen before in the region. That heat works its way into the frozen ground the city stands on.",
    "move": "The world's coldest city now sees +38 °C summer spikes, and its frozen ground feels it.",
    "keywords": [
     "yakutsk",
@@ -153019,8 +153032,8 @@
    "difficulty": "hard",
    "principle": "none",
    "question": "What is the lowest temperature ever recorded in Yakutsk?",
-   "answer": "The lowest temperature ever recorded in Yakutsk is −63 °C, the coldest ever measured in a place where people live all year. Some residents leave their car engines running all night, because 20 minutes switched off would freeze everything.",
-   "move": "Yakutsk hit −63 °C: the coldest city people live in.",
+   "answer": "The lowest temperature on record in Yakutsk is −64.4 °C, in February 1891. No other big city has ever been that cold; only villages like Oymyakon have gone lower, to −67.7 °C. In deep winter some drivers leave the engine running all night.",
+   "move": "Yakutsk hit −64.4 °C: no other big city has been that cold.",
    "keywords": [
     "yakutsk",
     "siberia",
@@ -153041,25 +153054,25 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A thermometer you drag up or down to guess the lowest temperature ever recorded in Yakutsk. Its needle is stuck at -63 °C against a snowy skyline. The question asks for the record low.",
+    "label": "A thermometer you drag up or down to guess the lowest temperature ever recorded in Yakutsk, against a snowy skyline. The reveal takes it to −64.4 °C.",
     "graded": false,
-    "page": "pages/nature-yakutsk-record-cold.html?v=81ce3fb1abb9",
-    "bytes": 13112,
+    "page": "pages/nature-yakutsk-record-cold.html?v=b021a6a2dffb",
+    "bytes": 13063,
     "thumbs": {
-     "front": "thumbs/nature-yakutsk-record-cold-front.webp?v=fbfb3bd10bd3",
-     "back": "thumbs/nature-yakutsk-record-cold-back.webp?v=fbfb3bd10bd3",
+     "front": "thumbs/nature-yakutsk-record-cold-front.webp?v=0defb6f0f14a",
+     "back": "thumbs/nature-yakutsk-record-cold-back.webp?v=0defb6f0f14a",
      "ringed": {
-      "front": "thumbs/nature-yakutsk-record-cold-ringed-front.webp?v=d226e09ccceb",
-      "back": "thumbs/nature-yakutsk-record-cold-ringed-back.webp?v=d226e09ccceb"
+      "front": "thumbs/nature-yakutsk-record-cold-ringed-front.webp?v=e598fecb4a20",
+      "back": "thumbs/nature-yakutsk-record-cold-ringed-back.webp?v=e598fecb4a20"
      },
      "ringed_day": {
-      "front": "thumbs/nature-yakutsk-record-cold-ringed-day-front.webp?v=d226e09ccceb",
-      "back": "thumbs/nature-yakutsk-record-cold-ringed-day-back.webp?v=d226e09ccceb"
+      "front": "thumbs/nature-yakutsk-record-cold-ringed-day-front.webp?v=e598fecb4a20",
+      "back": "thumbs/nature-yakutsk-record-cold-ringed-day-back.webp?v=e598fecb4a20"
      }
     }
    },
-   "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=1s",
+   "source": "Guinness World Records; BBC Science Focus",
+   "reference": "https://www.guinnessworldrecords.com/world-records/lowest-temperature-inhabited (Oymyakon, −67.7 °C, 1933); https://www.sciencefocus.com/planet-earth/coldest-city-in-the-world (Yakutsk, −64.4 °C, February 1891)",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -179029,7 +179042,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "One view: saying no hurts less than quietly putting up with it. Agree?",
-   "answer": "A no can cost a job, a friend or your safety, and some of that never comes back. A swallowed yes keeps arguing with you every time it returns. Weigh the shaded areas, not the peaks.",
+   "answer": "A no can cost a job, a friend or your safety, and some of that never comes back. A swallowed yes keeps arguing with you every time it returns. Weigh what each one costs over time, not only its worst moment.",
    "move": "Weigh the shaded areas, not the peaks.",
    "keywords": [
     "saying no",
@@ -180161,7 +180174,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Draw a capital E on your forehead with a finger. Which way does it face?",
-   "answer": "Draw a capital E on your forehead and see which way it points. The card notes that, seen from behind your head, its right is your right, and that the E shows whose eyes you see through. Whether adding power flips it is still unproven.",
+   "answer": "It shows whose eyes you see through. Drawn so that you could read it from behind your head, the E looks backwards to anyone facing you; drawn for them, it is backwards to you. Some have claimed that feeling powerful flips it, but that is still unproven.",
    "move": "The E shows whose eyes you see through.",
    "keywords": [
     "forehead",
@@ -188385,7 +188398,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Does saying yes to a small favour make the big one easier?",
-   "answer": "The page asks whether saying yes to a small favour makes a big one easier, comparing a cold ask for a big lawn sign with a tiny safe-driving sign or a petition first. The reveal is that a small earlier yes can make the big ask easier. Notice the second knock.",
+   "answer": "Often, yes. People who first agreed to something tiny, like a small safe-driving sign or a petition, were then far more willing to put up a big, ugly sign in their front garden. So notice the second knock.",
    "move": "One small yes can become “I’m someone who says yes”.",
    "keywords": [
     "foot-in-the-door",
@@ -188619,7 +188632,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Is 93% of what we say really non-verbal?",
-   "answer": "Words carry 7% of a message, tone 38%, and face 55%, per two 1967 studies. Study 1 used single words in a tone that may clash; Study 2 used \"maybe\" in a tone beside a face. The card's point is narrower: it's about guessing a feeling from one word when word, tone and face disagree.",
+   "answer": "No. The famous split, words 7%, tone 38%, face 55%, comes from two 1967 studies about guessing a feeling from one word when word, tone and face disagree. It says nothing about ordinary talk, where the words carry the message.",
    "move": "7-38-55 is about guessing a feeling from one word when the word, the tone and the face disagree.",
    "keywords": [
     "mehrabian",
@@ -189163,7 +189176,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Why do flashing lights and frequent small wins keep players playing?",
-   "answer": "Flashing lights and frequent small wins train your brain to keep playing. The odds still always lose. Each spin costs one coin from your pocket.",
+   "answer": "Flashing lights and frequent small wins feel like progress, so your brain asks for one more spin. But every spin costs money, and over time the machine keeps more than it gives back.",
    "move": "Frequent small wins train your brain; the odds still always lose.",
    "why": "The sums are the Italian state's own, from the agency that licenses the machines (Libro Blu 2022): €33.8 billion staked on slots and video lottery terminals, €25.1 billion won back, €8.7 billion lost.",
    "keywords": [
@@ -189377,7 +189390,8 @@
    "source": "Veritasium, “Spinning Tube Trick” (YouTube, 2012)",
    "reference": "https://www.youtube.com/watch?v=wQTVcaA3PQw&t=18s",
    "written": "2026-11-03",
-   "pick": 2
+   "pick": 2,
+   "disabled": true
   },
   {
    "id": "psychology-spinning-tube-trick-1",
@@ -189522,7 +189536,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Does fame or wealth, by itself, give someone power over you?",
-   "answer": "One view: status gives no hold on you without leverage, meaning what someone can give or withhold that you need. Need nothing from them and their gold card is blank. The other view: status pulls with nothing given. Ask what exactly they could give or take away.",
+   "answer": "One view: status gives no hold on you without leverage, meaning something you need that they can give or withhold. Need nothing from them, and their fame or money has no grip. The other view: status pulls even with nothing given. Ask what exactly they could give or take away.",
    "move": "When someone important makes me shrink, what exactly could they give me, or take away?",
    "keywords": [
     "status",
@@ -194040,8 +194054,8 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "computation",
-   "question": "A globe twice as wide, same mass: how many pushes to spin as fast?",
-   "answer": "The answer is 4 pushes. Twice the radius puts the same mass twice as far from the axis, and spin inertia grows with the radius squared. So each push speeds the big globe only a quarter as much, so four pushes match the small globe's spin.",
+   "question": "A globe twice as wide, same mass: how many twists of the axle to spin it as fast?",
+   "answer": "Four. Twice the radius puts the same mass twice as far from the axis, and spin inertia grows with the radius squared. So the same twist of the axle speeds the big globe only a quarter as much, and it takes four to match the small one.",
    "move": "Double the size, four times as hard to spin up fast.",
    "keywords": [
     "globe",
@@ -194063,12 +194077,12 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A card asking: a globe twice as wide, same mass, how many pushes to spin as fast as the small globe that got one push? Choices: 2, 4, 8. Revealed answer: 4 pushes, because spin inertia scales with radius squared.",
-    "page": "pages/science-big-globe-spin.html?v=9a457cfb4bff",
-    "bytes": 9128,
+    "label": "A globe twice as wide with the same mass: how many twists of the axle to spin as fast as the small globe that got one? Choices: 2, 4, 8. The answer is 4, because spin inertia grows with the radius squared.",
+    "page": "pages/science-big-globe-spin.html?v=cddec03a3c92",
+    "bytes": 9156,
     "thumbs": {
-     "front": "thumbs/science-big-globe-spin-front.webp?v=583f241450ba",
-     "back": "thumbs/science-big-globe-spin-back.webp?v=583f241450ba"
+     "front": "thumbs/science-big-globe-spin-front.webp?v=e70c57157cf6",
+     "back": "thumbs/science-big-globe-spin-back.webp?v=e70c57157cf6"
     }
    },
    "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
@@ -194244,7 +194258,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why is aerogel blue, yet yellowish when you look through it?",
-   "answer": "Aerogel is glass foamed up to 99.8% air, with pores tens of nanometres wide, far smaller than a wave of light. Its sky-blue look comes from scattered light, and looking through it shows the yellowish light that is left, as at sunset. Drag your eye round the page to look through it.",
+   "answer": "Aerogel is glass foamed up to 99.8% air, with pores far smaller than a wave of light. They scatter blue light more than the rest, like the sky does, so it looks blue. Look through it and you see the yellowish light that is left, as at sunset.",
    "move": "Sky blue is scattered light; sunset orange is what is left.",
    "keywords": [
     "aerogel",
@@ -194903,7 +194917,8 @@
    "source": "Geopop, “L'uovo che rimbalza!” (YouTube, 2023)",
    "reference": "https://www.youtube.com/watch?v=CKE7qFWpADI&t=28s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "science-bradyseism-breathing-ground",
@@ -195442,7 +195457,7 @@
    "difficulty": "hard",
    "principle": "none",
    "question": "What is the Cerberus anticyclone, and how does it make a heat wave?",
-   "answer": "Cerberus is a subtropical anticyclone from Africa: a dome of high pressure that pushes air down. Sinking air can't build clouds, so the sun heats the ground hard, and the dome stays, producing a long heat wave. The card says it is not El Niño and that Cerberus moves north.",
+   "answer": "Cerberus was a dome of high pressure that came up from Africa and pushed the air down. Sinking air can't build clouds, so the Sun heats the ground hard, day after day, and the dome stays put: a long heat wave.",
    "move": "High pressure pushes air down: no clouds, full sun, lasting heat.",
    "keywords": [
     "cerberus",
@@ -198269,7 +198284,8 @@
    },
    "source": "Geopop, “Quali antizanzare funzionano meglio? Zampironi, spray: analizziamoli dal punto di vista chimico” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=GOtrvOVaCpk&t=248s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-delayed-club-jolt",
@@ -198496,9 +198512,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "What happens when you look at a gemstone through a magnifying glass?",
-   "answer": "Looking at a gemstone through a magnifying glass makes every main edge appear doubled. Many gems split each ray of light into two rays that take slightly different paths. So under the lens, the stone's fundamental faces show up twice. This is called birefringence.",
-   "move": "Under a lens, birefringence makes a gem's facet edges look doubled.",
+   "question": "Why do some gems look doubled under a magnifying glass?",
+   "answer": "Some gems, like zircon and moissanite, split each ray of light into two that take slightly different paths, so under a lens every edge shows twice. A diamond doesn't do it, so doubled edges can give a fake away. It is called birefringence.",
+   "move": "Doubled edges under a lens mean a stone that splits light. A diamond never does.",
    "keywords": [
     "birefringence",
     "gemstone",
@@ -198519,16 +198535,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A magnifying glass dragged over a gemstone. Each main facet edge appears as two overlapping outlines of the same facet. Drag the glass over the gem to see the doubled edges.",
-    "page": "pages/science-doubled-gem-facets.html?v=ce6cc8768f3a",
-    "bytes": 8315,
+    "label": "A magnifying glass dragged over a gemstone. Under the glass each main facet edge appears twice, as two overlapping outlines. Asks why some gems look doubled. Drag the glass over the gem to see it.",
+    "page": "pages/science-doubled-gem-facets.html?v=91d977768648",
+    "bytes": 8455,
     "thumbs": {
-     "front": "thumbs/science-doubled-gem-facets-front.webp?v=b8fb9d8f93f7",
-     "back": "thumbs/science-doubled-gem-facets-back.webp?v=b8fb9d8f93f7"
+     "front": "thumbs/science-doubled-gem-facets-front.webp?v=54c64d0fddbc",
+     "back": "thumbs/science-doubled-gem-facets-back.webp?v=54c64d0fddbc"
     }
    },
-   "source": "Geopop, “COME RICONOSCERE UN DIAMANTE FAKE” (YouTube, 2019)",
-   "reference": "https://www.youtube.com/watch?v=5RAJM6Yi5wc",
+   "source": "American Gem Society, “Under the Scope: A Diamond Simulant”",
+   "reference": "https://www.americangemsociety.org/under-the-scope-a-diamond-simulant/",
    "written": "2026-11-03"
   },
   {
@@ -198628,7 +198644,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "If Earth suddenly stopped spinning, how strong would the wind be?",
-   "answer": "At the equator, ground and air both race east at about 1700 km/h, so we feel no wind. Stop the ground and the air keeps going, producing winds 3 to 4 times stronger than the most intense recorded storms. Drag the slider to zero to stop Earth and watch the air.",
+   "answer": "At the equator, ground and air both race east at about 1,700 km/h, so we feel no wind. Stop the ground and the air keeps going: winds three to four times stronger than the most intense storms on record.",
    "move": "We feel no wind because the air spins with us. Stop the ground, and the air won't stop.",
    "keywords": [
     "earth",
@@ -199088,7 +199104,8 @@
    },
    "source": "Geopop, “LA SPIEGAZIONE DI TUTTI I TIPI DI ERUZIONE - Parte-2” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=7GaeRnYefws",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-eruption-forecast-odds",
@@ -199958,9 +199975,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "What fraction of initial fallout radiation remains after about two weeks?",
-   "answer": "The fiercest fallout radiation fades first. After about two weeks, only about 1 % of the starting level remains: far safer, but still not harmless. With enough food, a month under shelter is safer still.",
-   "move": "Two weeks of shelter cuts fallout radiation to about 1 %.",
+   "question": "How much of the first fallout radiation is left after two days?",
+   "answer": "About 1%. Fallout is fiercest at the start and fades fast: a tenth is left after 7 hours, a hundredth after two days, a thousandth after two weeks. So the first hours under shelter count the most.",
+   "move": "Each time the hours grow sevenfold, fallout drops to a tenth.",
    "keywords": [
     "fallout",
     "radiation",
@@ -199981,16 +199998,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A house over its cellar, a family sheltering in the cellar, the ground and roof outside dusted with 100 glowing specks of fallout. Drag across the picture to move forward day by day: the specks go out as the radiation falls from 100 % at day 0 toward about 1 % by day 14. The question asks what fraction of the initial radiation remains after about two weeks.",
-    "page": "pages/science-fallout-two-weeks.html?v=2c5d153c0fb1",
-    "bytes": 17809,
+    "label": "A house over its cellar, a family sheltering in the cellar, the ground and roof outside dusted with 100 glowing specks of fallout. Drag across the picture to move forward hour by hour: the specks go out as the radiation falls from 100% in the first hour to about 1% after two days.",
+    "page": "pages/science-fallout-two-weeks.html?v=917e1d9e625b",
+    "bytes": 17921,
     "thumbs": {
-     "front": "thumbs/science-fallout-two-weeks-front.webp?v=2ac198c0cd8c",
-     "back": "thumbs/science-fallout-two-weeks-back.webp?v=2ac198c0cd8c"
+     "front": "thumbs/science-fallout-two-weeks-front.webp?v=8056961050c7",
+     "back": "thumbs/science-fallout-two-weeks-back.webp?v=8056961050c7"
     }
    },
-   "source": "Geopop, “Come sopravvivere a un'esplosione nucleare: guida tecnica per salvarsi da un attacco (ipotetico)” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=VNWX06NkitE&t=466s",
+   "source": "Glasstone and Dolan, 1977; US Homeland Security",
+   "reference": "https://cdp.dhs.gov/shared/se/courses/default/AWR-923-W%2005122021%201.2-20210512144644/groups/394.html (the 7:10 rule: for every sevenfold increase in time the exposure rate falls by ten)",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -200003,7 +200020,7 @@
    "difficulty": "medium",
    "principle": "conditional",
    "question": "What happens to a rock layer where a fault cuts it?",
-   "answer": "The fault cuts the red unit in two, and one side slides down it. The layer stops at the fault and carries on lower down. Beyond the fault its base still dips; it is not flat.",
+   "answer": "The fault cuts the layer in two, and one side slides down it. So the layer stops at the fault and carries on lower down, still tilted as it was before.",
    "move": "A fault breaks a layer's continuity: offset, with a dipping base, not a flat one.",
    "keywords": [
     "fault",
@@ -200978,7 +200995,7 @@
    "difficulty": "medium",
    "principle": "estimation",
    "question": "In a flashover, the whole room ignites. How fast can it happen?",
-   "answer": "The correct answer is as little as ten seconds. A flashover sets everything that can burn in the room alight at once. It can build in about ten seconds, which leaves no time to get out, and it kills even experienced firefighters.",
+   "answer": "In as little as ten seconds. A flashover sets everything that can burn in the room alight at once, which leaves no time to get out. It kills even experienced firefighters.",
    "move": "In a flashover, escape time is counted in seconds, not minutes.",
    "keywords": [
     "flashover",
@@ -201974,8 +201991,8 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Why is glass transparent to light but not to UV rays?",
-   "answer": "Light comes in many frequencies, and a material lets only some of them through. Glass lets visible light pass, so it looks clear. Ultraviolet lies outside that window, so glass stops it.",
+   "question": "Why does glass let light in but stop the UV that burns you?",
+   "answer": "Light comes in many frequencies, and a material lets only some of them through. Glass passes visible light, so it looks clear, and most of the UV just past violet, called UV-A. It stops UV-B, the kind that burns skin.",
    "move": "Transparent is never absolute: it always means \"transparent to which frequencies\".",
    "keywords": [
     "glass",
@@ -201997,16 +202014,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Question: why is glass clear to visible light but not to UV rays? A colour bar of light frequencies: drag along it to see visible light pass through glass, then go past violet to see ultraviolet get stopped.",
-    "page": "pages/science-glass-pass-window.html?v=6b499f3fd4a3",
-    "bytes": 9892,
+    "label": "Question: why does glass let light in but stop the UV that burns you? A colour bar of light frequencies: drag along it to see visible light and UV-A pass through glass, then go to the end to see UV-B get stopped.",
+    "page": "pages/science-glass-pass-window.html?v=a8f5ad2ca84f",
+    "bytes": 10178,
     "thumbs": {
-     "front": "thumbs/science-glass-pass-window-front.webp?v=5b2612b5d4e5",
-     "back": "thumbs/science-glass-pass-window-back.webp?v=5b2612b5d4e5"
+     "front": "thumbs/science-glass-pass-window-front.webp?v=f1228ee4f100",
+     "back": "thumbs/science-glass-pass-window-back.webp?v=f1228ee4f100"
     }
    },
-   "source": "Geopop, “Come si produce il Vetro - Figo non lo sapevo” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=QB4WuTk_ja8&t=275s",
+   "source": "Duarte et al., 2009, on glass and ultraviolet",
+   "reference": "https://pubmed.ncbi.nlm.nih.gov/19614895/",
    "written": "2026-11-03"
   },
   {
@@ -202250,8 +202267,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does granite's hardness compare to diamond's?",
-   "answer": "Granite is nearly as hard as diamond. Its quartz rates 7 on the hardness scale, just below diamond's 10. Flipping the switch sends each stone up the scale to compare them.",
-   "move": "Granite's quartz is a 7, just below diamond's 10: nearly diamond-hard.",
+   "answer": "Closer in rank than in fact. Granite is packed with quartz, a 7 on the hardness scale, and diamond is a 10. But the scale only puts minerals in order: measured, diamond is about 15 times as hard as quartz.",
+   "move": "The hardness scale only puts things in order: from 7 to 10, hardness grows about 15 times.",
    "keywords": [
     "granite",
     "diamond",
@@ -202272,16 +202289,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Two stones, granite and diamond, are shown on a hardness scale. A flip switch sends each stone up the scale. The question asks how granite's hardness compares to diamond's.",
-    "page": "pages/science-granite-near-diamond.html?v=6283a0e2441e",
-    "bytes": 20808,
+    "label": "Two stones, granite and diamond, under a hardness scale from 1 to 10. A switch sends each stone up the scale: 7 and 10. The reveal says the scale only ranks, and that diamond is about 15 times as hard.",
+    "page": "pages/science-granite-near-diamond.html?v=5e6f5d5d4f25",
+    "bytes": 20872,
     "thumbs": {
-     "front": "thumbs/science-granite-near-diamond-front.webp?v=11abefd78715",
-     "back": "thumbs/science-granite-near-diamond-back.webp?v=11abefd78715"
+     "front": "thumbs/science-granite-near-diamond-front.webp?v=2800ab4c7317",
+     "back": "thumbs/science-granite-near-diamond-back.webp?v=2800ab4c7317"
     }
    },
-   "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
-   "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=231s",
+   "source": "Veritasium, YouTube, 2014; Mohs, absolute hardness",
+   "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=231s (the trench, 5 mm an hour); https://en.wikipedia.org/wiki/Mohs_scale (absolute hardness: quartz 100, diamond 1,500)",
    "written": "2026-11-03"
   },
   {
@@ -203947,7 +203964,7 @@
    "difficulty": "hard",
    "principle": "none",
    "question": "How much more energy did the impact release than the 2004 Sumatra earthquake?",
-   "answer": "The impact released an estimated 50,000 times the energy of the 2004 Sumatra earthquake, itself one of the strongest ever measured. It shook the whole planet for weeks. On the page, each dot stands for one Sumatra quake, so the impact would be equal to 50,000 dots.",
+   "answer": "An estimated 50,000 times more. The 2004 Sumatra earthquake was itself one of the strongest ever measured. The impact shook the whole planet for weeks.",
    "move": "A magnitude 9.1 megaquake is one speck next to the dinosaur-killing impact.",
    "keywords": [
     "asteroid",
@@ -205358,9 +205375,9 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "How can one machine be the hottest and coldest place in the universe?",
-   "answer": "At 150 million degrees, no material can hold the plasma, so magnets hold it floating inside the hollow ring. Those superconducting magnets keep their magnetic properties only when chilled to −269 °C. So in ITER, the hottest thing is held in place by the coldest thing.",
-   "move": "In ITER, the hottest thing is held in place by the coldest thing.",
+   "question": "How can one machine be hotter than the Sun's core and colder than Pluto?",
+   "answer": "At 150 million degrees, ten times the heat of the Sun’s core, no material can hold the plasma, so magnets keep it floating inside a hollow ring. Those magnets are superconducting and only work when chilled to −269 °C. The hottest thing is held in place by the coldest.",
+   "move": "In ITER, 150 million degrees are held in place by magnets at −269 °C.",
    "keywords": [
     "iter",
     "nuclear_fusion",
@@ -205382,11 +205399,11 @@
     "touch": "drags",
     "label": "Shows a ring-shaped reactor beside a thermometer running from deep blue (cold) to bright white (hot). Asks the reader to drag a marker to set how cold the superconducting magnets must be; the answer is −269 °C.",
     "graded": false,
-    "page": "pages/science-iter-hot-cold.html?v=00b9e3fdb93c",
-    "bytes": 10469,
+    "page": "pages/science-iter-hot-cold.html?v=8543957ea6f6",
+    "bytes": 10579,
     "thumbs": {
-     "front": "thumbs/science-iter-hot-cold-front.webp?v=ec70dbccf3de",
-     "back": "thumbs/science-iter-hot-cold-back.webp?v=ec70dbccf3de"
+     "front": "thumbs/science-iter-hot-cold-front.webp?v=86317ad2c66c",
+     "back": "thumbs/science-iter-hot-cold-back.webp?v=86317ad2c66c"
     }
    },
    "source": "Geopop, “Fusione nucleare, a che punto è la ricerca? L'eccellenza del progetto ITER” (YouTube, 2019)",
@@ -205822,7 +205839,8 @@
    },
    "source": "Geopop, “La spiegazione geologica della frana di Niscemi in Sicilia” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=v98N4kQ52io&t=780s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-lasers-1",
@@ -206258,7 +206276,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How can a hot ball sit in water without water touching it?",
-   "answer": "A hot enough ball sits on water without touching it. The gap between the hot ball and the water is so large that the water flash boils the instant it comes near. The resulting vapor makes a layer around the ball, so the liquid never reaches the solid.",
+   "answer": "The ball is so much hotter than the water that the water flashes to steam the instant it comes near. The steam makes a layer around the ball, so the liquid never reaches it.",
    "move": "Hot enough, a solid wraps itself in its own cushion of vapor.",
    "keywords": [
     "leidenfrost",
@@ -206333,7 +206351,8 @@
    "source": "Veritasium, “The Difference Between Mass and Weight” (YouTube, 2011)",
    "reference": "https://www.youtube.com/watch?v=_Z0X0yE8Ioc&t=158s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "science-light-energy-flow",
@@ -206440,7 +206459,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How much does natural gas shrink when it is turned into liquid?",
-   "answer": "Once chilled until it becomes liquid, natural gas takes about 600 times less room. So one LNG carrier can hold what 600 ships would carry as gas. Holding the button shows the gas cooling, turning liquid and moving into one ship.",
+   "answer": "Once chilled until it becomes liquid, natural gas takes about 600 times less room. So one ship can carry what would need 600 ships as gas.",
    "move": "Liquid gas is 600 times smaller, so one ship does the work of 600.",
    "keywords": [
     "natural gas",
@@ -206843,8 +206862,8 @@
    "difficulty": "medium",
    "principle": "estimation",
    "question": "How quickly did the Atlantic refill the dried-up Mediterranean?",
-   "answer": "When Gibraltar reopened at the start of the Pliocene, the Atlantic crashed into the dry Mediterranean basin through waterfalls bigger than any on Earth today. It filled the whole sea in about a hundred years, an instant in geology. The answer is one to two centuries, far shorter than the 10,000 or 100,000 years offered as guesses.",
-   "move": "The Mediterranean refilled in a geological instant: one or two centuries.",
+   "answer": "Perhaps in a few months to two years. About five million years ago the Atlantic cut its way through at Gibraltar, and nine tenths of the water may have poured in that fast. The sea could have risen more than ten metres a day.",
+   "move": "The Mediterranean may have refilled in under two years: one of the greatest floods ever.",
    "keywords": [
     "mediterranean",
     "atlantic",
@@ -206865,16 +206884,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz: how long the Atlantic took to refill the dried-up Mediterranean. Options: about 100,000 years, about 10,000 years, 1 to 2 centuries. The reader picks one, then watches Gibraltar open.",
-    "page": "pages/science-mediterranean-refill-speed.html?v=a2a3ebe02c71",
-    "bytes": 9555,
+    "label": "Quiz: how long the Atlantic took to refill the dried-up Mediterranean. Options: about 100,000 years, one or two centuries, months to two years. The reader picks one, then watches Gibraltar give way.",
+    "page": "pages/science-mediterranean-refill-speed.html?v=53d48624675f",
+    "bytes": 9579,
     "thumbs": {
-     "front": "thumbs/science-mediterranean-refill-speed-front.webp?v=b16d7eba4efc",
-     "back": "thumbs/science-mediterranean-refill-speed-back.webp?v=b16d7eba4efc"
+     "front": "thumbs/science-mediterranean-refill-speed-front.webp?v=2a14b289d798",
+     "back": "thumbs/science-mediterranean-refill-speed-back.webp?v=2a14b289d798"
     }
    },
-   "source": "Geopop, “IL MEDITERRANEO si prosciugò e ne abbiamo LE PROVE - Crisi di salinità del Messiniano” (YouTube, 2020)",
-   "reference": "https://www.youtube.com/watch?v=K3pwfIsKCjY&t=283s",
+   "source": "Garcia-Castellanos et al., Nature, 2009",
+   "reference": "https://www.nature.com/articles/nature08555 (Catastrophic flood of the Mediterranean after the Messinian salinity crisis: 90 per cent of the water in a few months to two years, peak rise of more than ten metres a day)",
    "written": "2026-11-03"
   },
   {
@@ -207600,7 +207619,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How does Fukushima's released water compare to the Pacific's natural radioactivity?",
-   "answer": "The natural radioactivity from Potassium-40 in the Pacific Ocean is millions of times higher than the total radioactivity of the entire Fukushima release. The page shows a drop of released water against the vast, naturally radioactive Pacific Ocean. Zooming out, each new square is 10× the last.",
+   "answer": "It is a drop in a sea that is already radioactive. The natural potassium-40 in the Pacific gives off millions of times more than the whole Fukushima release.",
    "move": "Don't ask \"is it radioactive?\" Ask \"how much, next to what is already there?\"",
    "keywords": [
     "fukushima",
@@ -207675,7 +207694,8 @@
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
    "reference": "https://www.youtube.com/watch?v=AFEMHZioqJU&t=319s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-patterson-clean-lab",
@@ -208377,7 +208397,7 @@
    "difficulty": "medium",
    "principle": "reflection",
    "question": "How does a tiny hole in paper make a picture of the sun?",
-   "answer": "Light travels in straight lines, so rays from the top of the sun cross the tiny hole and land low on the wall, while rays from the bottom land high. The round spot is therefore a real image of the sun, upside down. Light from the sun's red top edge lands at the bottom of the spot.",
+   "answer": "Light travels in straight lines, so rays from the top of the sun cross in the tiny hole and land low on the wall, while rays from the bottom land high. The round spot is a real picture of the sun, upside down.",
    "move": "A pinhole spot is an upside-down picture of the sun itself.",
    "keywords": [
     "pinhole",
@@ -208419,8 +208439,8 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "What is the most corrosive substance for organic matter?",
-   "answer": "Piranha solution is sulfuric acid mixed with hydrogen peroxide. When a piece of mandarin goes in, the fruit first turns into black carbon. Then the carbon leaves as carbon dioxide gas, so it literally vaporizes.",
+   "question": "Which mix can turn a piece of mandarin into gas?",
+   "answer": "Piranha solution: sulfuric acid mixed with hydrogen peroxide. The fruit first turns into black carbon, then the carbon leaves as carbon dioxide gas, until the fruit is gone.",
    "move": "Piranha doesn't just eat organic matter: it turns it into gas.",
    "keywords": [
     "piranha solution",
@@ -208443,11 +208463,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A glass beaker of clear liquid sits on a lab bench, with a piece of mandarin shown beside it, ready to drop in. The question asks: what is the most corrosive substance for organic matter? Tap the beaker to drop the fruit in.",
-    "page": "pages/science-piranha-solution.html?v=cc8fc356e518",
-    "bytes": 8349,
+    "page": "pages/science-piranha-solution.html?v=5e3d8a8bc907",
+    "bytes": 8342,
     "thumbs": {
-     "front": "thumbs/science-piranha-solution-front.webp?v=a4a14952a3a7",
-     "back": "thumbs/science-piranha-solution-back.webp?v=a4a14952a3a7"
+     "front": "thumbs/science-piranha-solution-front.webp?v=37f44eaccd61",
+     "back": "thumbs/science-piranha-solution-back.webp?v=37f44eaccd61"
     }
    },
    "source": "Geopop, “L’acido fluoroantimonico è il più forte del mondo: la differenza tra corrosività e acidità” (YouTube, 2023)",
@@ -210203,8 +210223,8 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "How does pushing a globe make it spin like Earth?",
-   "answer": "Your push lands away from the axis, so it makes a torque: a twist. Torque gives angular acceleration, so every push adds spin. Earth turns the same way, from a torque of its own.",
+   "question": "Why does pushing a globe make it spin?",
+   "answer": "Your push lands away from the axis, so it makes a torque, a twist, and every push adds spin. Earth needs no push: it still carries the spin of the cloud of gas and dust it formed from.",
    "move": "A force off the axis makes a torque, and torque speeds up spin.",
    "keywords": [
     "globe",
@@ -210226,16 +210246,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A hand pushes a globe away from its axis, with arrows showing the torque and the spin that builds up. Asks how pushing the globe makes it spin like Earth. Tap the globe to push it and watch the spin grow.",
-    "page": "pages/science-push-spins-globe.html?v=13bd728fea48",
-    "bytes": 9493,
+    "label": "A hand pushes a globe away from its axis, with arrows showing the torque and the spin that builds up. Asks why pushing the globe makes it spin. Tap the globe to push it and watch the spin grow.",
+    "page": "pages/science-push-spins-globe.html?v=5e7b9a81b2f7",
+    "bytes": 9472,
     "thumbs": {
-     "front": "thumbs/science-push-spins-globe-front.webp?v=60e868d149a1",
-     "back": "thumbs/science-push-spins-globe-back.webp?v=60e868d149a1"
+     "front": "thumbs/science-push-spins-globe-front.webp?v=748d006cb101",
+     "back": "thumbs/science-push-spins-globe-back.webp?v=748d006cb101"
     }
    },
-   "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
-   "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ",
+   "source": "Live Science, “Why Does the Earth Rotate?”",
+   "reference": "https://www.livescience.com/63408-why-does-earth-rotate.html",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -210248,8 +210268,8 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "When do earthquakes strike as the Campi Flegrei ground breathes?",
-   "answer": "At Campi Flegrei, earthquakes come only while the ground rises, a phase called positive bradyseism. While the ground sinks, there are none. Flip the switch to make the ground rise, then sink, to see this for yourself.",
-   "move": "Campi Flegrei shakes on the way up, never on the way down.",
+   "answer": "Almost only while it rises, a phase called positive bradyseism. The rising ground strains and cracks the rock. While it sinks, there are next to none.",
+   "move": "Campi Flegrei shakes on the way up, hardly ever on the way down.",
    "keywords": [
     "campi_flegrei",
     "bradyseism",
@@ -210270,15 +210290,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "A switch sets the ground at Campi Flegrei to rise or sink. Two counters show earthquakes in each phase, with rising at 0 and sinking at 0. The question asks when earthquakes strike as the ground breathes.",
-    "page": "pages/science-quakes-rising-ground.html?v=13f4cdbce2fe",
-    "bytes": 15330,
+    "page": "pages/science-quakes-rising-ground.html?v=9eacfc3b8f8e",
+    "bytes": 15287,
     "thumbs": {
-     "front": "thumbs/science-quakes-rising-ground-front.webp?v=641ec5c4efe1",
-     "back": "thumbs/science-quakes-rising-ground-back.webp?v=641ec5c4efe1"
+     "front": "thumbs/science-quakes-rising-ground-front.webp?v=de93757eb35e",
+     "back": "thumbs/science-quakes-rising-ground-back.webp?v=de93757eb35e"
     }
    },
-   "source": "Geopop, “Terremoti Campi Flegrei, la futura eruzione 3D e i possibili scenari - mini documentario” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=D3ftPHDNXPg&t=816s",
+   "source": "Italian Civil Protection, Q&A on the Campi Flegrei",
+   "reference": "https://rischi.protezionecivile.gov.it/en/volcanic/volcanoes-italy/phlegraean-fields/bradyseism-phlegraean-fields/qa/qa-about-volcanic-risk-and-bradyseism-phlegraean-fields/",
    "written": "2026-11-03"
   },
   {
@@ -212505,7 +212525,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why do geologists undo the faults in a broken rock section?",
-   "answer": "Two faults broke this rock and dropped it, shifting its layers out of their original shape. Undoing each fault's throw, like a puzzle, restores the undeformed state. Once restored, the clinoforms building out to the left become plain to see.",
+   "answer": "Faults shift a rock's layers out of their original shape. Undoing each slip, like a puzzle, brings that first shape back, and the way the layers were laid down becomes easy to read.",
    "move": "Undo the deformation first, and the original layers become easy to read.",
    "keywords": [
     "geology",
@@ -213475,7 +213495,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why does Sardinia have so few earthquakes, unlike the rest of Italy?",
-   "answer": "The Apennines are an active zone full of active faults, and when those faults slip, the ground shakes. Sardinia is a stable continental block with no active faults and no colliding plates, so it barely moves. The page lets you flip between the two regions to compare them underground.",
+   "answer": "The Apennines are full of active faults, and when those slip, the ground shakes. Sardinia is an old, stable block of continent, with no active faults and no plates colliding under it, so it barely moves.",
    "move": "Earthquakes need active faults: no active faults, almost no quakes.",
    "keywords": [
     "sardinia",
@@ -213738,7 +213758,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How many shade balls must be trapped under you to keep you above water?",
-   "answer": "Each shade ball is almost half full of water, so underwater it holds up only about 300 g. It takes more than 260 of them, about 78 kg, to lift a person clear. The page asks how many must be trapped under the swimmer, and you drag shade balls under them to find out.",
+   "answer": "More than 260. Each shade ball is almost half full of water, so held under it pushes up with only about 300 g. It takes about 78 kg of push to lift a person clear.",
    "move": "A shade ball lifts only ~300 g, so standing on them takes 260+.",
    "keywords": [
     "shade balls",
@@ -214462,7 +214482,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "A spinning wheel held by one end floats instead of falling. Does it get lighter?",
-   "answer": "A spinning wheel held by one end floats instead of falling. The weight's twist turns the spin sideways, so the wheel swings round instead of tipping.",
+   "answer": "No, it weighs just the same. Its weight still pulls down, but on a spinning wheel that pull turns the spin sideways, so the wheel swings round instead of tipping over.",
    "move": "The weight's twist turns the spin sideways, so it swings round instead of tipping.",
    "keywords": [
     "spinning wheel",
@@ -216506,8 +216526,8 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "conditional",
-   "question": "The Tsar Bomba has two parts. Which one goes off first?",
-   "answer": "The plutonium sphere goes first. Its explosive layers crush the plutonium core until its nuclei split in fission. That blast ignites the hydrogen in the surrounding cylinder, whose nuclei fuse in the second stage.",
+   "question": "A hydrogen bomb has two parts. Which one goes off first?",
+   "answer": "The plutonium sphere goes first. Its explosive layers crush the core until its nuclei split, which is fission. That blast ignites the hydrogen in the cylinder, whose nuclei fuse. The Tsar Bomba, the most powerful ever, had a third stage.",
    "move": "Fission is the match; hydrogen fusion is the fire it lights.",
    "keywords": [
     "tsar bomba",
@@ -216529,16 +216549,16 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A cross-section view of the Tsar Bomba asks which part explodes first: the plutonium sphere or the hydrogen cylinder. The reader taps the part they think goes off first.",
-    "page": "pages/science-tsar-bomba-stages.html?v=a17f1f40d8d2",
-    "bytes": 8425,
+    "label": "A cross-section view of a hydrogen bomb asks which part explodes first: the plutonium sphere or the hydrogen cylinder. The reader taps the part they think goes off first.",
+    "page": "pages/science-tsar-bomba-stages.html?v=b006a86c2188",
+    "bytes": 8396,
     "thumbs": {
-     "front": "thumbs/science-tsar-bomba-stages-front.webp?v=ffcf292207e3",
-     "back": "thumbs/science-tsar-bomba-stages-back.webp?v=ffcf292207e3"
+     "front": "thumbs/science-tsar-bomba-stages-front.webp?v=bc2c91d8a394",
+     "back": "thumbs/science-tsar-bomba-stages-back.webp?v=bc2c91d8a394"
     }
    },
-   "source": "Geopop, “Bomba Zar in 3D: ecco come funziona l’arma atomica più potente mai realizzata” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=tesv0xoNhCo&t=289s",
+   "source": "Bulletin of the Atomic Scientists, 2021",
+   "reference": "https://thebulletin.org/2021/11/the-untold-story-of-the-worlds-biggest-nuclear-bomb/",
    "written": "2026-11-03"
   },
   {
@@ -216682,8 +216702,8 @@
    "difficulty": "medium",
    "principle": "conditional",
    "question": "In a tunnel fire, which way does the smoke tend to drift?",
-   "answer": "Moving cars push the air ahead of them, so the tunnel's air flows in the direction the cars drive. The smoke rides that flow downstream, so it drifts with the traffic. That is why you should escape the other way, against the traffic.",
-   "move": "In a tunnel, smoke goes where the cars go: escape the other way.",
+   "answer": "With the traffic, when it all runs one way. Moving cars push the air ahead of them, and the smoke rides that flow. So stay on the clear side of the fire, leave the car and follow the green exit signs.",
+   "move": "In a one-way tunnel, smoke goes where the cars go. Leave the car and follow the green exit signs.",
    "keywords": [
     "tunnel",
     "smoke",
@@ -216705,15 +216725,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "A tunnel fire question asks which way smoke drifts: with the traffic, against the traffic, or nowhere, rising and spreading. Arrows show the traffic direction, and the reader bets on the smoke's direction.",
-    "page": "pages/science-tunnel-smoke-drift.html?v=cf4f995a96fc",
-    "bytes": 12870,
+    "page": "pages/science-tunnel-smoke-drift.html?v=41bd02b27034",
+    "bytes": 12871,
     "thumbs": {
-     "front": "thumbs/science-tunnel-smoke-drift-front.webp?v=8348f4491d76",
-     "back": "thumbs/science-tunnel-smoke-drift-back.webp?v=8348f4491d76"
+     "front": "thumbs/science-tunnel-smoke-drift-front.webp?v=668790e118a1",
+     "back": "thumbs/science-tunnel-smoke-drift-back.webp?v=668790e118a1"
     }
    },
-   "source": "Geopop, “Dove portano le uscite di emergenza delle gallerie autostradali? Quelle con le luci verdi” (YouTube, 2025)",
-   "reference": "https://www.youtube.com/watch?v=ZH5nAfBRtjQ&t=146s",
+   "source": "National Academies, “Smoke Control in Roadway Tunnels”",
+   "reference": "https://nap.nationalacademies.org/read/24729/chapter/5",
    "written": "2026-11-03"
   },
   {
@@ -216845,7 +216865,8 @@
    },
    "source": "Geopop, “Chernobyl non è finita: cosa è successo davvero dal 1986 a oggi” (YouTube, 2026)",
    "reference": "https://www.youtube.com/watch?v=ksyOBogBKvc&t=1400s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "science-ultrasound-repellents",
@@ -217207,7 +217228,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why does an eggshell disappear when you soak it in vinegar?",
-   "answer": "Vinegar's acid eats calcium carbonate: those bubbles are the shell turning into CO₂. Drag right across the scope to soak the egg for 48 hours, and watch the shell.",
+   "answer": "Because vinegar's acid eats calcium carbonate, which is what the shell is made of. The bubbles are the shell turning into CO₂. After about 48 hours only the soft skin is left.",
    "move": "Vinegar's acid eats calcium carbonate: those bubbles are the shell turning into CO₂.",
    "keywords": [
     "eggshell",
@@ -217251,7 +217272,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why does honey pour in smooth layers while water turns turbulent?",
-   "answer": "Honey stays smooth because the Reynolds number weighs speed, density and pipe size against viscosity. With those three held the same, raising viscosity lowers the number, so the flow stays laminar instead of turning turbulent. The page compares two fluids in the same pipe at the same speed.",
+   "answer": "Honey stays smooth because its thickness wins over its motion. The Reynolds number weighs speed, density and pipe size against viscosity: raise the viscosity and the number drops, so the flow slides in layers instead of tumbling.",
    "move": "More viscous means a lower Reynolds number: smooth, parallel layers.",
    "keywords": [
     "honey",
@@ -218839,7 +218860,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What actually made Apollo 13's oxygen tank explode?",
-   "answer": "Shorted fan cables inside the oxygen tank caught fire after a misreading sensor switched the stirrer fan on. The fire's gas drove pressure up until the tank burst and damaged the second tank.",
+   "answer": "Shorted fan cables caught fire inside the tank. After an odd sensor reading, the crew was asked to switch on the fan that stirs the oxygen. Its damaged wiring short-circuited and burned, and the gas drove the pressure up until the tank burst and damaged the second one.",
    "move": "Apollo 13's blast began as a tiny electrical fault: a short in a fan's cables.",
    "keywords": [
     "apollo_13",
@@ -218881,7 +218902,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why did Apollo 13 swing around the Moon to get home?",
-   "answer": "The Moon did the turning. Turning straight back would have needed the rocket's strong third-stage engines, which the explosion may have damaged. The LEM's weak thrusters could only nudge the aim, so the Moon's gravity swung the ship around and sped it home.",
+   "answer": "The Moon did the turning. Turning straight back needed the ship's one big engine, which the explosion may have damaged. The lunar module's smaller engine could only nudge the aim, so the Moon's gravity swung the ship around and sped it home.",
    "move": "Can't turn around? A small nudge lets the Moon's gravity swing you home.",
    "keywords": [
     "apollo 13",
@@ -218903,11 +218924,11 @@
     "kit": 1,
     "touch": "drags",
     "label": "Interactive diagram of Apollo 13's path around the Moon. An orange dot can be dragged to fire the lunar module's thrusters, then released, to show how a small nudge lets the Moon's gravity swing the ship home.",
-    "page": "pages/space-apollo-slingshot.html?v=cb39dfb70844",
-    "bytes": 11123,
+    "page": "pages/space-apollo-slingshot.html?v=e44aadd4d9d5",
+    "bytes": 11107,
     "thumbs": {
-     "front": "thumbs/space-apollo-slingshot-front.webp?v=fb580982c2c7",
-     "back": "thumbs/space-apollo-slingshot-back.webp?v=fb580982c2c7"
+     "front": "thumbs/space-apollo-slingshot-front.webp?v=cf4d51ab1ef7",
+     "back": "thumbs/space-apollo-slingshot-back.webp?v=cf4d51ab1ef7"
     }
    },
    "source": "Geopop, “Come si sono salvati gli astronauti durante la missione Apollo 13? La ricostruzione dell'incidente” (YouTube, 2025)",
@@ -222217,7 +222238,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "What would happen to Earth if it fell into a black hole?",
-   "answer": "Far from the black hole, Earth looks round because every part feels nearly the same pull. As you drag it closer, the pull on the near side grows much stronger than on the far side. Near the black hole, Earth is stretched into a thin stream.",
+   "answer": "Far from the black hole, Earth stays round, because every part feels nearly the same pull. Closer in, the pull on the near side grows much stronger than on the far side, and Earth is stretched into a thin stream.",
    "move": "Near a black hole, the near side is pulled so much harder that a planet becomes a thin stream.",
    "keywords": [
     "earth",
@@ -223666,7 +223687,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "A meteor bursts 30 km up, brighter than the Sun. How long until its blast hits your window in Chelyabinsk?",
-   "answer": "The card asks how long a meteor's blast takes to reach a window in Chelyabinsk, after the meteor bursts 30 km up, brighter than the Sun. Its keep-note says a flash like that means the blast is still coming, so step back from the glass. Sources: Popova et al., Science, 2013; Borovička et al., A&A, 2016.",
+   "answer": "Two to three minutes. The light arrives at once, but the blast travels at the speed of sound, with some 40 km to go. In Chelyabinsk people went to the window to look, and the glass blew in: about 1,500 were hurt, nearly all by flying glass. After a flash like that, step back.",
    "move": "A flash like that means the blast is still coming: step back from the glass.",
    "keywords": [
     "meteor",
@@ -224991,7 +225012,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "When will the universe reach heat death?",
-   "answer": "Heat death waits for the last black hole to evaporate, which takes over 10^100 years. By then the universe is in its most probable state, and time no longer has a direction. Tapping the card adds ten zeros to the years.",
+   "answer": "Not before the last black hole has evaporated, which takes over 10 to the power of 100 years: a 1 with a hundred zeros. By then the universe is in its most probable state, and time no longer has a direction.",
    "move": "Heat death waits for the last black hole: over 10 100 years.",
    "keywords": [
     "heat death",
@@ -225033,8 +225054,8 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "How many galaxies are thought to exist in the observable universe?",
-   "answer": "As far as we know, the observable universe holds about 100 billion galaxies, roughly as many as the stars in our own galaxy. Each of those galaxies has billions of stars of its own.",
-   "move": "About 100 billion galaxies: as many as the stars in our galaxy.",
+   "answer": "At least 100 billion, about as many as the stars in our own galaxy, and each has billions of stars of its own. One count from 2016 adds the galaxies too faint to see, and reaches 2 trillion.",
+   "move": "At least 100 billion galaxies, perhaps 2 trillion.",
    "keywords": [
     "galaxies",
     "stars",
@@ -225056,15 +225077,15 @@
     "touch": "drags",
     "label": "Asks how many galaxies exist in the observable universe. You drag to zoom out across a space view until you think you see every galaxy.",
     "graded": false,
-    "page": "pages/space-hundred-billion-galaxies.html?v=eb28ff64d2e3",
-    "bytes": 27708,
+    "page": "pages/space-hundred-billion-galaxies.html?v=6ac968701ae4",
+    "bytes": 27938,
     "thumbs": {
-     "front": "thumbs/space-hundred-billion-galaxies-front.webp?v=d1a31df0ee32",
-     "back": "thumbs/space-hundred-billion-galaxies-back.webp?v=d1a31df0ee32"
+     "front": "thumbs/space-hundred-billion-galaxies-front.webp?v=b0451609dd50",
+     "back": "thumbs/space-hundred-billion-galaxies-back.webp?v=b0451609dd50"
     }
    },
-   "source": "Veritasium, “How Far Away is the Moon? (The Scale of the Universe)” (YouTube, 2011)",
-   "reference": "https://www.youtube.com/watch?v=Bz9D6xba9Og",
+   "source": "Conselice et al., 2016",
+   "reference": "https://www.nottingham.ac.uk/news/pressreleases/2016/october/there-are-at-least-two-trillion-galaxies-in-the-universe-ten-times-more-than-previously-thought.aspx (earlier counts of 100 to 200 billion; up to 2 trillion with those too faint to see)",
    "written": "2026-11-03",
    "pick": 1
   },
@@ -230214,7 +230235,7 @@
    "principle": "none",
    "question": "Why would a stopped Earth wipe out all life?",
    "answer": "In the hot core, charged particles turn with the Earth, and moving charges make a magnetic field. Stop the spin and that field fades, so cosmic rays reach the ground and damage the DNA of every living thing.",
-   "move": "Earth’s spin powers the magnetic shield that keeps cosmic rays off our DNA.",
+   "move": "Earth's spin powers the magnetic shield that keeps cosmic rays off our DNA.",
    "keywords": [
     "earth",
     "magnetic field",
@@ -230246,7 +230267,8 @@
    "source": "Geopop, “E se per assurdo la Terra si fermasse e smettesse di ruotare? Ecco cosa accadrebbe” (YouTube, 2024)",
    "reference": "https://www.youtube.com/watch?v=OSECBud3lD4&t=479s",
    "written": "2026-11-03",
-   "pick": 1
+   "pick": 1,
+   "disabled": true
   },
   {
    "id": "space-spinoffs-1",
@@ -230877,7 +230899,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why do some asteroids hit Earth before any telescope has seen them coming?",
-   "answer": "Asteroids can hit Earth before any telescope has seen them because the Sun's side of the sky is a blind spot. A ground telescope's circle of view does not cover that part of the sky. Switching to infrared changes what you can see, which the page invites you to compare.",
+   "answer": "Because the Sun's side of the sky is a blind spot. A telescope on the ground can't look that way, so an asteroid coming from there arrives unseen. An infrared telescope in space could watch it.",
    "move": "The Sun’s side of the sky is our blind spot.",
    "keywords": [
     "asteroids",
@@ -246886,7 +246908,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why can a Japanese sword slice a bullet in half?",
-   "answer": "The sword is made of high-carbon steel with a layered grain. This makes the edge very hard, and it stays sharp, so it parts the bullet's core instead of giving way.",
+   "answer": "Because the bullet is the soft one. Its core is lead, one of the softest metals we use, while the sword's edge is hard, sharp steel. So the edge parts the lead instead of giving way.",
    "move": "A blade cuts what is softer than its edge, so hardness is everything.",
    "keywords": [
     "japanese-sword",
@@ -246909,15 +246931,15 @@
     "kit": 1,
     "touch": "taps",
     "label": "Two blades seen from above, edges turned toward an incoming bullet. A control fires at both blades so the reader can watch the cut in slow motion. The page asks why a Japanese sword can slice a bullet in half.",
-    "page": "pages/technology-bullet-splitting-sword.html?v=f894ab046d5d",
-    "bytes": 9155,
+    "page": "pages/technology-bullet-splitting-sword.html?v=1ec05a19fef1",
+    "bytes": 9120,
     "thumbs": {
-     "front": "thumbs/technology-bullet-splitting-sword-front.webp?v=efbc1111eccd",
-     "back": "thumbs/technology-bullet-splitting-sword-back.webp?v=efbc1111eccd"
+     "front": "thumbs/technology-bullet-splitting-sword-front.webp?v=690dc5f0dab7",
+     "back": "thumbs/technology-bullet-splitting-sword-back.webp?v=690dc5f0dab7"
     }
    },
-   "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA",
+   "source": "Royal Society of Chemistry; Veritasium, YouTube, 2024",
+   "reference": "https://periodic-table.rsc.org/element/82/lead · https://www.youtube.com/watch?v=Tt6WQYtefXA",
    "written": "2026-11-03"
   },
   {
@@ -246928,9 +246950,9 @@
    "kind": "page",
    "difficulty": "medium",
    "principle": "none",
-   "question": "How much steel is in one main cable of the Messina bridge?",
-   "answer": "The answer is 13,000 tons of steel in one main cable. Each strand is made of 127 steel wires, and each wire is 5.40 mm thick. Many strands are bundled into one main cable, and all that thin steel adds up to 13,000 tons.",
-   "move": "Thin wires, bundled in huge numbers, make one 13,000-ton cable.",
+   "question": "How much steel would one main cable of the Messina Bridge hold?",
+   "answer": "About 42,000 tons. Each strand is 127 steel wires 5.4 mm thick, and 349 strands make one cable: more than 44,000 wires, over 5 km long. The project has four cables like that, about 170,000 tons in all.",
+   "move": "Thin wires, bundled by the thousand, make a 42,000-ton cable.",
    "keywords": [
     "messina bridge",
     "main cable",
@@ -246950,17 +246972,17 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "Quiz card asking how much steel is in one main cable of the Messina bridge. Choices: 1,300 t, 13,000 t, 130,000 t. The reader picks a weight and rates how sure they are.",
+    "label": "Quiz card asking how much steel one main cable of the Messina Bridge would hold. Choices: 4,200 t, 42,000 t, 420,000 t. The reveal shows a strand of 127 wires, then 349 strands making one cable of about 42,000 tons.",
     "graded": false,
-    "page": "pages/technology-cable-steel-weight.html?v=e9adb9e78849",
-    "bytes": 8268,
+    "page": "pages/technology-cable-steel-weight.html?v=8c9d75604d34",
+    "bytes": 8241,
     "thumbs": {
-     "front": "thumbs/technology-cable-steel-weight-front.webp?v=a3daf4e4fc09",
-     "back": "thumbs/technology-cable-steel-weight-back.webp?v=a3daf4e4fc09"
+     "front": "thumbs/technology-cable-steel-weight-front.webp?v=8ea7feff00e3",
+     "back": "thumbs/technology-cable-steel-weight-back.webp?v=8ea7feff00e3"
     }
    },
-   "source": "Geopop, “Come sarà il Ponte sullo stretto di Messina? La ricostruzione 3D dai progetti originali” (YouTube, 2023)",
-   "reference": "https://www.youtube.com/watch?v=hdLF8GyPO_o&t=147s",
+   "source": "Stretto di Messina, project figures, 2025 and 2026",
+   "reference": "https://media.webuildgroup.com/sites/default/files/2025-08/20250808%20scheda%20media%20Ponte%20V12%20clean.pdf; https://strettodimessina.it/web/wp-content/uploads/2026/07/SDM-Press-Kit-ITA-LUGLIO-26.pdf (four cables of 44,323 wires of 5.40 mm, 5,320 m long, about 170,000 t in all)",
    "written": "2026-11-03"
   },
   {
@@ -247449,7 +247471,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How can one bending part act as a clutch that engages only at speed?",
-   "answer": "Spinning flings the heavy outer parts outward, and because the arms bend, they swing out further the faster it goes. Fast enough, they press on the drum and drag it round, a centrifugal clutch like the one that engages a chainsaw's chain. The speed slider shows the gap to the drum closing as speed rises.",
+   "answer": "Spinning flings the heavy outer parts outward, and because the arms bend, they swing out further the faster it goes. Fast enough, they press on the drum and drag it round. That is a centrifugal clutch, the kind that sets a chainsaw's chain moving.",
    "move": "A part that bends can switch itself on: spin it fast and it grabs.",
    "keywords": [
     "centrifugal clutch",
@@ -247491,9 +247513,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "How long is the Eurotunnel's stretch under the sea, and why does it matter?",
-   "answer": "The Eurotunnel runs 39 km under the sea, and no rail tunnel in the world has a longer stretch beneath the sea. Digging that far took seven years and about 4,000 workers following one plan. Their secret weapon was the geology below the seabed.",
-   "move": "The Eurotunnel runs 39 km under the sea: the longest undersea rail stretch on Earth.",
+   "question": "How far does the Channel Tunnel run under the sea?",
+   "answer": "About 38 km, the longest undersea stretch of any tunnel on Earth. Digging it took six years and some 13,000 workers. Their secret weapon was a layer of chalk under the seabed: soft to dig, and almost watertight.",
+   "move": "The Channel Tunnel runs 38 km under the sea, the longest undersea stretch of any tunnel.",
    "keywords": [
     "eurotunnel",
     "english_channel",
@@ -247514,16 +247536,16 @@
    "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A drill is dragged from England to France across a map of the English Channel, and kilometres pile up as it moves. The reader watches the undersea stretch of the Eurotunnel add up to 39 km.",
-    "page": "pages/technology-channel-tunnel-length.html?v=7d17447f3928",
-    "bytes": 9139,
+    "label": "A drill is dragged from England to France under the English Channel, and the kilometres pile up as it moves, up to 38 km under the sea.",
+    "page": "pages/technology-channel-tunnel-length.html?v=82375a3ff1ad",
+    "bytes": 9035,
     "thumbs": {
-     "front": "thumbs/technology-channel-tunnel-length-front.webp?v=836587116090",
-     "back": "thumbs/technology-channel-tunnel-length-back.webp?v=836587116090"
+     "front": "thumbs/technology-channel-tunnel-length-front.webp?v=7fd1c621ec25",
+     "back": "thumbs/technology-channel-tunnel-length-back.webp?v=7fd1c621ec25"
     }
    },
-   "source": "Geopop, “Tunnel della Manica: come è stato costruito l’Eurotunnel che collega Inghilterra e Francia?” (YouTube, 2021)",
-   "reference": "https://www.youtube.com/watch?v=1i1Z63xL3MQ&t=19s",
+   "source": "Getlink",
+   "reference": "https://www.getlinkgroup.com/uk/the-channel-tunnel/; https://en.wikipedia.org/wiki/Channel_Tunnel (37.9 km under the sea; chalk marl; about 13,000 workers at the peak)",
    "written": "2026-11-03"
   },
   {
@@ -250453,7 +250475,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Why do some Yakutsk drivers leave their engines running all night?",
-   "answer": "In Yakutsk, where the record low is −63°C, a switched-off engine can freeze in just 20 minutes. So some drivers never turn their engines off, not even at night, to avoid the damage. The reader is asked to drag a marker to guess how many minutes it takes, and the reveal is about 20 minutes.",
+   "answer": "In Yakutsk, where the record low is −64.4 °C, a switched-off engine can freeze in about 20 minutes. So some drivers never turn their engines off, not even at night, to avoid the damage.",
    "move": "At Yakutsk's cold, a parked engine freezes in about 20 minutes.",
    "keywords": [
     "yakutsk",
@@ -250477,11 +250499,11 @@
     "touch": "drags",
     "label": "Frozen cars card: asks why some Yakutsk drivers leave engines running at night. A draggable marker asks how many minutes a switched-off engine takes to freeze. The reveal is about 20 minutes.",
     "graded": false,
-    "page": "pages/technology-engines-freeze-yakutsk.html?v=3339bfa6c88f",
-    "bytes": 11403,
+    "page": "pages/technology-engines-freeze-yakutsk.html?v=65175b290efb",
+    "bytes": 11407,
     "thumbs": {
-     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=409c45d00d44",
-     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=409c45d00d44"
+     "front": "thumbs/technology-engines-freeze-yakutsk-front.webp?v=2be2d1605da3",
+     "back": "thumbs/technology-engines-freeze-yakutsk-back.webp?v=2be2d1605da3"
     }
    },
    "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
@@ -251654,7 +251676,8 @@
    },
    "source": "Veritasium, “Why No One Has Measured The Speed Of Light” (YouTube, 2020)",
    "reference": "https://www.youtube.com/watch?v=pTn6Ewhb27k&t=620s",
-   "written": "2026-11-07"
+   "written": "2026-11-07",
+   "disabled": true
   },
   {
    "id": "technology-graphene-bionic-limbs",
@@ -253905,7 +253928,7 @@
    "difficulty": "medium",
    "principle": "estimation",
    "question": "The Messina Bridge would hang in one span. How long, against today's record?",
-   "answer": "The longest single span today is about 1,900 m. To cross the Strait in one leap, Messina would need 3,300 m: more than 1 km longer. Read as a ratio, that is about 1.7 times the record.",
+   "answer": "The longest single span today is Turkey’s 1915 Çanakkale Bridge, 2,023 m. To cross the Strait in one leap, Messina would need 3,300 m: more than 1 km longer. Read as a ratio, that is about 1.6 times the record.",
    "move": "Read any leap past a record as a ratio first.",
    "keywords": [
     "messina-bridge",
@@ -253927,15 +253950,15 @@
     "kit": 1,
     "touch": "drags",
     "label": "A bridge-span comparison. The reader drags a red tower outward to where a single span across the Strait of Messina would end, then turns the card to see how that span compares with the longest span today.",
-    "page": "pages/technology-messina-record-span.html?v=fa89d3a17f71",
-    "bytes": 17959,
+    "page": "pages/technology-messina-record-span.html?v=a851972c84c3",
+    "bytes": 17933,
     "thumbs": {
-     "front": "thumbs/technology-messina-record-span-front.webp?v=feb5d6f2639b",
-     "back": "thumbs/technology-messina-record-span-back.webp?v=feb5d6f2639b"
+     "front": "thumbs/technology-messina-record-span-front.webp?v=ffaefa94e89b",
+     "back": "thumbs/technology-messina-record-span-back.webp?v=ffaefa94e89b"
     }
    },
-   "source": "Geopop, “Ponte sullo stretto di Messina: sarebbe un'assurdità dal punto di vista geologico ?” (YouTube, 2020)",
-   "reference": "https://www.youtube.com/watch?v=-Jcz-q5tih4&t=441s",
+   "source": "Stretto di Messina, 2026; list of longest suspension bridges",
+   "reference": "https://strettodimessina.it/web/wp-content/uploads/2026/07/SDM-Press-Kit-ITA-LUGLIO-26.pdf (single span of 3,300 m); https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans (1915 Çanakkale Bridge, 2,023 m, 2022)",
    "written": "2026-11-07",
    "pick": 1
   },
@@ -254168,8 +254191,8 @@
    "difficulty": "medium",
    "principle": "reflection",
    "question": "Why are some milk and juice cartons difficult to recycle?",
-   "answer": "The carton wall is three layers stuck together: paper, plastic and aluminium. Until recently these cartons were not recyclable, and some plants have only lately been equipped to take them. So recyclability depends on the plants as well as the material.",
-   "move": "Our reading: “recyclable” isn't settled by the material alone.",
+   "answer": "The carton wall is three layers stuck together: paper, plastic and aluminium. An ordinary paper mill can't pull them apart; it takes a plant equipped for it. So whether a carton gets recycled depends on where you live.",
+   "move": "“Recyclable” isn't settled by the material alone: it takes a plant nearby that can do it.",
    "keywords": [
     "milk carton",
     "recycling",
@@ -254191,11 +254214,11 @@
     "kit": 1,
     "touch": "taps",
     "label": "A cross-section of a milk carton wall. The reader taps what the wall is made of from four options: paper, plastic, aluminium, wax. The question asks why some milk and juice cartons are difficult to recycle.",
-    "page": "pages/technology-milk-carton-layers.html?v=a9274a39a1b0",
-    "bytes": 13754,
+    "page": "pages/technology-milk-carton-layers.html?v=b08d149f83af",
+    "bytes": 13716,
     "thumbs": {
-     "front": "thumbs/technology-milk-carton-layers-front.webp?v=d5532974379f",
-     "back": "thumbs/technology-milk-carton-layers-back.webp?v=d5532974379f"
+     "front": "thumbs/technology-milk-carton-layers-front.webp?v=104505992f93",
+     "back": "thumbs/technology-milk-carton-layers-back.webp?v=104505992f93"
     }
    },
    "source": "Geopop, “Il processo di riciclo della carta” (YouTube, 2021)",
@@ -254973,9 +254996,9 @@
    "kind": "read",
    "difficulty": "easy",
    "principle": "none",
-   "question": "Why is the Dark Web almost completely untraceable?",
-   "answer": "Darknet traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours. The site sees just the last one, so IP tracing never reaches you.",
-   "move": "Many encrypted hops, each knowing only its neighbours: nobody sees the whole path.",
+   "question": "Why is the Dark Web so hard to trace?",
+   "answer": "Its traffic hops through relays, wrapped in layers of encryption. Each relay peels one layer and knows only its neighbours, so no single relay sees the whole path. It isn't perfect: by timing the traffic, police have unmasked at least one user.",
+   "move": "Many encrypted hops, each knowing only its neighbours: no single relay sees the whole path.",
    "keywords": [
     "dark web",
     "onion routing",
@@ -254997,15 +255020,15 @@
     "kit": 1,
     "touch": "drags",
     "label": "An interactive card titled Dark Web. A wrapped message can be dragged onto relay 1, then the reader tries to trace it back through several relays. The trail breaks at every hop, showing why the path is hard to follow.",
-    "page": "pages/technology-onion-hops-anonymity.html?v=288c01fd182a",
-    "bytes": 13716,
+    "page": "pages/technology-onion-hops-anonymity.html?v=8e7ebd0f35f5",
+    "bytes": 13653,
     "thumbs": {
-     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=4896c118f428",
-     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=4896c118f428"
+     "front": "thumbs/technology-onion-hops-anonymity-front.webp?v=c4d5348c86ef",
+     "back": "thumbs/technology-onion-hops-anonymity-back.webp?v=c4d5348c86ef"
     }
    },
-   "source": "Geopop, “Dark Web: cos'è di preciso, dove si trova e chi l'ha creato? Spoiler: il governo USA” (YouTube, 2022)",
-   "reference": "https://www.youtube.com/watch?v=vW8FrJywMhA&t=214s",
+   "source": "SecurityWeek, on Tor and the German police, 2024",
+   "reference": "https://www.securityweek.com/tor-responds-to-reports-of-german-police-deanonymizing-users/",
    "written": "2026-11-03"
   },
   {
@@ -257376,7 +257399,8 @@
    },
    "source": "Geopop, “ENERGIE RINNOVABILI: SONO DAVVERO GREEN? Analisi con il Professore de La Sapienza” (YouTube, 2019)",
    "reference": "https://www.youtube.com/watch?v=VTtMdKzQn48&t=465s",
-   "written": "2026-11-03"
+   "written": "2026-11-03",
+   "disabled": true
   },
   {
    "id": "technology-static-load-floors",
@@ -257693,7 +257717,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "Why do the best Japanese swords still need tatara steel?",
-   "answer": "The mill wins the race, but every bit of its steel is the same. The tatara, lit one night a year in Shimane as it was 1300 years ago, gives a carbon spread and impurities that mass production can't copy. That uneven, impure character is why the best Japanese swords still need tatara steel.",
+   "answer": "The mill wins the race, but every bit of its steel is the same. The tatara, lit a few times each winter in Shimane for three days and nights, gives a carbon spread and impurities that mass production can't copy. That uneven character is what the best Japanese swords still need.",
    "move": "Faster and more uniform is not always better steel.",
    "keywords": [
     "tatara",
@@ -257715,17 +257739,17 @@
    "web": {
     "kit": 1,
     "touch": "taps",
-    "label": "A modern steel mill and the ancient tatara furnace of Shimane, with its smiths in white, race to make steel: the mill turns out identical grey bars fast, the tatara slowly a pile of pieces of every shade, darker with more carbon. The page asks why the best Japanese swords still need tatara steel.",
+    "label": "A modern steel mill and the ancient tatara furnace of Shimane, with its smiths in white, race to make steel: the mill turns out identical grey bars fast, the tatara slowly a pile of pieces of every shade, darker with more carbon.",
     "graded": false,
-    "page": "pages/technology-tatara-steel-race.html?v=382b80c14361",
-    "bytes": 22765,
+    "page": "pages/technology-tatara-steel-race.html?v=b8d357b9ba2c",
+    "bytes": 22746,
     "thumbs": {
-     "front": "thumbs/technology-tatara-steel-race-front.webp?v=eb138d27bdcb",
-     "back": "thumbs/technology-tatara-steel-race-back.webp?v=eb138d27bdcb"
+     "front": "thumbs/technology-tatara-steel-race-front.webp?v=f09a116e27b9",
+     "back": "thumbs/technology-tatara-steel-race-back.webp?v=f09a116e27b9"
     }
    },
-   "source": "Veritasium, “How Japanese Masters Turn Sand Into Swords” (YouTube, 2024)",
-   "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=52s",
+   "source": "Veritasium (YouTube, 2024); NBTHK, Nittoho Tatara",
+   "reference": "https://www.youtube.com/watch?v=Tt6WQYtefXA&t=52s; https://www.touken.or.jp/english/explanation/informationcorner.html (lit in winter); https://www.mlit.go.jp/tagengo-db/en/R5-00264.html (three operations each winter, three days and three nights each)",
    "written": "2026-11-03",
    "pick": 2
   },
@@ -258225,7 +258249,7 @@
    "difficulty": "medium",
    "principle": "conditional",
    "question": "Senna's steering column snapped. Where exactly did it break?",
-   "answer": "The steering column snapped at the joint in the middle (B), at the weld. The column had been lengthened so the wheel stuck out further, and the weld was made with a less resistant material, so it gave way.",
+   "answer": "At the joint in the middle, at the weld. The column had been lengthened so that the wheel stuck out further, and the weld was made with a less resistant material, so it gave way.",
    "move": "A joint is only as strong as the material holding it together.",
    "keywords": [
     "ayrton_senna",
@@ -258399,7 +258423,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "To make the light that prints chips, a laser hits each tin drop twice, microseconds apart. Why not once?",
-   "answer": "The card asks why a laser hits each tin drop twice rather than once. The drop is 25 µm across and flies at 70 m/s, and two infrared pulses, microseconds apart, wait for it. A weak pulse shapes the target and a strong one fires, 50,000 times a second.",
+   "answer": "Because one strong pulse would catch only a sliver of the round drop. A weak pulse comes first and flattens the drop into a wide, thin pancake. Microseconds later the strong one hits all of it and turns it into a plasma that gives off the light. It happens 50,000 times a second.",
    "move": "A weak pulse shapes the target, a strong one fires: 50,000 times a second.",
    "keywords": [
     "tin-droplet",
@@ -259622,7 +259646,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Why did the Trieste carry 85,000 litres of gasoline just to float?",
-   "answer": "The Trieste carried 85,000 litres of gasoline because gasoline is lighter than seawater, litre for litre. Swapping that much water for fuel, plus the two air tanks, made the float push up harder than the steel pulled down. Dragging to swap seawater for gasoline in the float shows the effect.",
+   "answer": "Because gasoline is lighter than seawater, litre for litre, and unlike air it hardly shrinks under pressure. Filling the float with it made it push up harder than the steel cabin pulled down.",
    "move": "Anything lighter than water, held in a tank, lifts what it’s tied to.",
    "keywords": [
     "trieste",
@@ -265323,7 +265347,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Can hypnosis bring back lost memories?",
-   "answer": "Hypnosis turns up how sure you feel, not how right you are, which is why many US courts bar or limit testimony \"refreshed\" by it. In the sketch, 16 of 60 drawings come to mind; the higher one floats, the surer it feels, and above the line you'd say \"I remember.\"",
+   "answer": "No. Hypnosis turns up how sure you feel, not how right you are. That is why many US courts bar or limit testimony “refreshed” by it.",
    "move": "Hypnosis turns up how sure you feel, not how right you are.",
    "keywords": [
     "hypnosis",
@@ -265403,7 +265427,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "One view: is doing nothing a guaranteed failure?",
-   "answer": "A coach claims that if you never try, you fail anyway, so trying can only add a chance. The card's counterpoint: waiting is not always a no, and when a mistake does lasting harm, preparing first beats leaping. Where you stand depends on how far you could fall.",
+   "answer": "It is one view: if you never try, you fail anyway, so trying can only add a chance. Here is the other side: waiting is not always a no, and when a mistake does lasting harm, preparing first beats leaping. Where you stand depends on how far you could fall.",
    "move": "It hangs on how far you could fall.",
    "keywords": [
     "inaction",
@@ -266263,7 +266287,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "One view: why not refuse bad treatment as fast as a rotten cake?",
-   "answer": "Diventare Strong argues bad treatment should be refused as fast as a rotten cake, since you never debate the cake. Every excuse you invent is work you do for someone else. But people are rarely as plain as a cake: an unclear slight may have a reason, and a fast no can be wrong.",
+   "answer": "One view says bad treatment should be refused as fast as a rotten cake, since you never debate the cake. Every excuse you invent is work you do for someone else. But people are rarely as plain as a cake: an unclear slight may have a reason, and a fast no can be wrong.",
    "move": "Am I still weighing this because it's unclear, or because saying no feels rude?",
    "keywords": [
     "rotten cake",
@@ -266287,11 +266311,11 @@
     "touch": "drags",
     "label": "A point-of-view card: drag a dot to show where you stand on refusing bad treatment as fast as a rotten cake. Pros and cons are listed, plus the question: am I still weighing this because it's unclear, or because saying no feels rude?",
     "graded": false,
-    "page": "pages/thinking-rotten-cake-no.html?v=8e999090366f",
-    "bytes": 19194,
+    "page": "pages/thinking-rotten-cake-no.html?v=efed436a925f",
+    "bytes": 19186,
     "thumbs": {
-     "front": "thumbs/thinking-rotten-cake-no-front.webp?v=6495238ffaf5",
-     "back": "thumbs/thinking-rotten-cake-no-back.webp?v=6495238ffaf5"
+     "front": "thumbs/thinking-rotten-cake-no-front.webp?v=20e5ee3c2030",
+     "back": "thumbs/thinking-rotten-cake-no-back.webp?v=20e5ee3c2030"
     }
    },
    "source": "Diventare Strong, “Come Smettere di Essere Troppo Buoni” (YouTube, 2021)",
@@ -266464,7 +266488,7 @@
    "difficulty": "medium",
    "principle": "none",
    "question": "How many of the 300,000 SAT takers wrote in about the error?",
-   "answer": "Only three of the 300,000 SAT takers wrote in about the error: Shivan Kartha, Bruce Taub and Doug Jungreis. Everyone else trusted the test over their own reasoning. The card's lesson is to speak up when an answer looks wrong.",
+   "answer": "Only three: Shivan Kartha, Bruce Taub and Doug Jungreis. Everyone else trusted the test over their own reasoning. When an answer looks wrong, say so.",
    "move": "If an answer looks wrong to you, say so: almost nobody else will.",
    "keywords": [
     "sat",
@@ -269388,7 +269412,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "How is meat sold at Yakutsk’s outdoor markets prepared for sale?",
-   "answer": "At Yakutsk's outdoor market, meat and fish are frozen solid, so a knife can't get in. To sell them, vendors cut them with a chainsaw. The cold turns market meat into wood, and you saw it.",
+   "answer": "At Yakutsk's outdoor markets, meat and fish are frozen so solid that a knife can't get in. So vendors cut them with a chainsaw, as if they were wood.",
    "move": "In Yakutsk the cold turns market meat into wood: you saw it.",
    "keywords": [
     "yakutsk",
@@ -274454,7 +274478,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "An ice-cube-sized block of aerogel weighs 1.6 g. How much surface is inside it?",
-   "answer": "An ice-cube-sized block of aerogel weighs 1.6 g, and its skin, laid flat, covers 5 cm². Melted down, its glass would be a 9 mm lump with the skin of a postage stamp, and aerogel is that glass split into beads. Splitting increases the surface exposed, which is why crushed ice melts faster than cubes.",
+   "answer": "Between 1,000 and 1,600 square metres: four to six tennis courts. Melted down, its glass would be a 9 mm lump with the skin of a postage stamp. Aerogel is that same glass split into beads far too small to see, and every split opens new surface. It is why crushed ice melts faster than cubes.",
    "move": "Pieces half as wide, twice the skin: why crushed ice melts faster than cubes.",
    "keywords": [
     "aerogel",
@@ -277409,7 +277433,8 @@
   "515": "thinking-z7",
   "516": "thinking-h21",
   "517": "thinking-c1",
-  "518": "thinking-z10"
+  "518": "thinking-z10",
+  "519": "thinking-z34"
  },
  "commons": {
   "1": [
@@ -277874,7 +277899,7 @@
   ],
   "47": [
    "human_body-plasticity-10",
-   "economics-gulf-idle-fleet",
+   "thinking-because",
    "philosophy-zeno-3",
    "psychology-why-we-dream-1",
    "technology-charging-7",
@@ -278093,7 +278118,7 @@
    "food-crust-6"
   ],
   "69": [
-   "history-kiev-cradle-rus",
+   "science-magnetic-stripes",
    "human_body-circulation-3",
    "art-lost-colour-4",
    "weird_facts-names-2",
@@ -278173,7 +278198,7 @@
    "sport-modern-7"
   ],
   "77": [
-   "history-titanic-propeller-lever",
+   "science-motogp-braking-zone",
    "life-mortality-1",
    "space-van-allen-donut",
    "philosophy-death-4",
@@ -278627,7 +278652,7 @@
    "philosophy-determinism-5",
    "space-corona-outshone",
    "technology-recycling-4",
-   "history-titanic-propeller-lever",
+   "weird_facts-wombats-1",
    "nature-night-vision-8",
    "pop_culture-memes-3",
    "science-rust-8"
@@ -279186,7 +279211,7 @@
    "music-mozart-3",
    "technology-training-1",
    "human_body-neurons-3",
-   "space-spin-magnetic-shield",
+   "thinking-hidden-popcorn",
    "nature-root-networks-1",
    "psychology-flow-6",
    "medicine-penicillin-1",
@@ -279223,7 +279248,7 @@
    "cinema-cgi-3"
   ],
   "182": [
-   "economics-gulf-idle-fleet",
+   "nature-1976-impossible-heatwave",
    "life-regret-1",
    "history-guilds-6",
    "space-martian-weather-2",
@@ -279509,7 +279534,7 @@
    "art-faces-3",
    "science-steel-6",
    "weird_facts-fastest-5",
-   "human_body-water-only-marathon",
+   "history-wet-sand-sled",
    "philosophy-arrow-of-time-4"
   ],
   "211": [
@@ -280264,7 +280289,7 @@
   ],
   "286": [
    "philosophy-stoics-1",
-   "psychology-spinning-tube",
+   "thinking-confusion-helps-memory",
    "language-prestige-accents-2",
    "economics-2",
    "weird_facts-names-2",
@@ -280569,7 +280594,7 @@
    "philosophy-fairness-4",
    "science-blue-aerogel",
    "music-silence-9",
-   "nature-venice-high-water",
+   "nature-red-sea-algae",
    "language-words-that-changed-meaning-1"
   ],
   "317": [
@@ -281408,12 +281433,12 @@
    "nature-bees-10",
    "science-3",
    "technology-refresh-rates-2",
-   "economics-gulf-idle-fleet",
+   "sport-diet-11",
    "weird_facts-twins-6",
    "science-plastics-2"
   ],
   "401": [
-   "science-bouncing-egg-bubbles",
+   "science-coincidences-1",
    "weird_facts-still-on-the-books-10",
    "sport-suits-3",
    "history-kilogram-prefix",
@@ -281945,7 +281970,7 @@
   "454": [
    "science-energy-3",
    "medicine-false-positives-3",
-   "psychology-spinning-tube",
+   "nature-mosquito-six-needles",
    "food-gut-health-claims-1",
    "cinema-fake-or-real-3",
    "language-spin-4",
@@ -281997,7 +282022,7 @@
    "nature-6",
    "science-pseudoscience-3",
    "psychology-memory-and-stress-2",
-   "history-kiev-cradle-rus",
+   "maths-pentagons-never-tile",
    "technology-steam-heavy-oil",
    "human_body-supplements-3",
    "space-distances-3"
@@ -282018,7 +282043,7 @@
    "music-hearing-4",
    "language-words-that-changed-meaning-1",
    "economics-inflation-2",
-   "history-bakelite-fossil-plastic",
+   "maths-flattening-a-sphere",
    "technology-chatbots-2",
    "sport-hot-hand-3"
   ],
@@ -282045,7 +282070,7 @@
   "464": [
    "science-vapor-lava-bubbles",
    "space-red-moon-eclipse",
-   "history-gold-codes-card",
+   "human_body-small-daily-habits-3",
    "thinking-weight-of-disproof",
    "food-beer-11",
    "music-sampling-3",
@@ -282083,7 +282108,7 @@
    "art-colour-and-mood-2"
   ],
   "468": [
-   "science-paper-plastic-cycles",
+   "thinking-confusion-helps-memory",
    "human_body-neurons-11",
    "technology-vine-robot-sand",
    "cinema-sequels-2",
@@ -282093,7 +282118,7 @@
    "space-moon-dust-10"
   ],
   "469": [
-   "economics-gulf-idle-fleet",
+   "thinking-hypnosis-recall",
    "science-piranha-solution",
    "space-extraordinary-claims-1",
    "food-tomatoes-2",
@@ -282197,7 +282222,7 @@
    "medicine-placebo-or-real-2",
    "psychology-framing-2",
    "history-glass-that-fell",
-   "nature-venice-high-water",
+   "human_body-thrown-from-car",
    "science-averages-2",
    "technology-battery-myths-1",
    "economics-geography-3"
@@ -282229,7 +282254,7 @@
    "cinema-marketing-1",
    "history-popular-mechanics-flaw",
    "technology-v1-decision-speed-1",
-   "human_body-water-only-marathon",
+   "philosophy-past-and-future-selves-2",
    "economics-plastic-glass-weight"
   ],
   "483": [
@@ -282283,7 +282308,7 @@
    "art-myths-about-genius-1"
   ],
   "488": [
-   "science-lifting-a-car",
+   "pop_culture-denim-2",
    "medicine-questions-to-ask-1",
    "history-vajont-lake-710",
    "music-hearing-4",
@@ -282413,7 +282438,7 @@
    "maths-book-how-not-to-be-wrong-1"
   ],
   "501": [
-   "history-titanic-propeller-lever",
+   "weird_facts-sneezes-7",
    "technology-charging-11",
    "nature-burning-plastic-waste",
    "life-risk-taking-4",
@@ -282468,7 +282493,7 @@
    "pop_culture-manufactured-fame-1",
    "space-apollo-slingshot",
    "thinking-weight-of-disproof",
-   "economics-hormuz-pipeline-shortfall",
+   "cinema-budgets-3",
    "food-book-salt-fat-acid-heat-1",
    "history-wet-sand-sled"
   ],
@@ -282591,6 +282616,16 @@
    "pop_culture-nostalgia-3",
    "human_body-collapse-outruns-brain",
    "economics-interest-2"
+  ],
+  "519": [
+   "thinking-book-factfulness-5",
+   "sport-book-moneyball-2",
+   "economics-buy-or-rent-3",
+   "music-hooks-1",
+   "language-japanese-1",
+   "science-exponential-growth-3",
+   "psychology-money-and-happiness-3",
+   "space-reusable-boosters-1"
   ]
  },
  "summaries": {

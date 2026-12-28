@@ -24,23 +24,23 @@
       <svg id="fig" aria-label="Twenty figures, each one a death somewhere in the world"></svg>
       <div id="opts">
         <button class="opt" data-i="0">Heroin</button>
-        <button class="opt" data-i="1">Cocaine</button>
-        <button class="opt" data-i="2">Alcohol</button>
+        <button class="opt" data-i="1">Alcohol</button>
+        <button class="opt" data-i="2">Tobacco</button>
       </div>
       <div id="why" class="gone">
-        <p class="big">Alcohol: 2.6 million deaths a year</p>
-        <p class="body">That is about 1 death in every 20 on Earth. It beats heroin and cocaine because so many people drink it, it is legal and accepted, and its harm to health is massive.</p>
+        <p class="big">Tobacco: over 7 million deaths a year</p>
+        <p class="body">That is about 2 deaths in every 20 on Earth. Alcohol comes second, with 2.6 million. All the other drugs together take about 600,000: the two deadliest are the two sold in shops.</p>
       </div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">These are 20 deaths. Pick the drug behind the most.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The deadliest drug is the legal one almost everyone drinks.</div>
-    <div class="foot"><span class="src">Source · Geopop, “La droga che uccide di più al mondo non è quella che pensi” (YouTube, 2025)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The deadliest drugs are the legal ones: tobacco first, alcohol second.</div>
+    <div class="foot"><span class="src">Source · World Health Organization, 2024 and 2025</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
-const RIGHT = 2, HIT = 12;
+const RIGHT = 2, HIT = [11, 12];
 let pick = -1, done = false, inner = [], cap = null;
 
 function draw(){
@@ -51,13 +51,13 @@ function draw(){
   const s = Math.min(cw, ch) * 0.44;
   cap = Kit.mk('text', {x: W / 2, y: f * 1.3, 'text-anchor': 'middle', 'dominant-baseline': 'middle', class: 'cap',
     style: `font-size:${Math.max(f, 13)}px;fill:var(--k)`}, svg);
-  cap.textContent = done ? '1 in 20 deaths: alcohol' : '20 deaths, anywhere';
+  cap.textContent = done ? '2 in 20 deaths: tobacco' : '20 deaths, anywhere';
   inner = [];
   for (let i = 0; i < 20; i++){
     const c = i % cols, r = Math.floor(i / cols);
     const g = Kit.mk('g', {transform: `translate(${cw * (c + .5)},${top + ch * (r + .5)})`}, svg);
-    const hit = done && i === HIT;
-    const op = done ? (hit ? 1 : .22) : .4;   // the one in twenty, in full ink among the others gone pale
+    const hit = done && HIT.includes(i);
+    const op = done ? (hit ? 1 : .22) : .4;   // the two in twenty, in full ink among the others gone pale
     const n = Kit.mk('g', {style: `opacity:${op}`}, g);
     Kit.mk('circle', {cx: 0, cy: -s * .55, r: s * .3, style: 'fill:var(--k)'}, n);
     Kit.mk('rect', {x: -s * .55, y: -s * .15, width: s * 1.1, height: s * 1.05, rx: s * .45, style: 'fill:var(--k)'}, n);
@@ -68,8 +68,8 @@ function draw(){
 function reveal(){
   done = true; draw();
   if (Kit.calm) return;
-  gsap.from(inner.filter((_, i) => i !== HIT), {opacity: .4, duration: .8, stagger: .02, ease: 'power2.out'});
-  gsap.from(inner[HIT], {scale: .4, transformOrigin: '50% 50%', duration: .7, delay: .3, ease: 'back.out(2.5)'});
+  gsap.from(inner.filter((_, i) => !HIT.includes(i)), {opacity: .4, duration: .8, stagger: .02, ease: 'power2.out'});
+  gsap.from(HIT.map(i => inner[i]), {scale: .4, transformOrigin: '50% 50%', duration: .7, delay: .3, ease: 'back.out(2.5)'});
   gsap.from(cap, {opacity: 0, y: -6, duration: .5, delay: .5});
 }
 

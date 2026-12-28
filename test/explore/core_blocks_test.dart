@@ -9,10 +9,12 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/card_blocks.dart';
+import 'package:astuto/explore/blocks/core/chapter_head.dart';
 import 'package:astuto/explore/blocks/core/other_blocks.dart';
 import 'package:astuto/explore/blocks/core_blocks.dart' as core;
 import 'package:astuto/explore/catalogue.dart';
@@ -443,6 +445,41 @@ void main() {
         find.byKey(const ValueKey('section-subject-history-off')),
       );
       expect(host.subjects, ['History']);
+    });
+
+    testWidgets('a chapter: a large title and its line, in the reader\'s '
+        'language, over any other head on the page', (tester) async {
+      final ExploreSection chapter = ExploreSection.fromJson({
+        'id': 'longer',
+        'block': 'text',
+        'kind': 'headline',
+        'chapter': true,
+        'text': {'en': 'When you have fifteen minutes', 'it': 'Con calma'},
+        'line': {'en': 'Courses and books.', 'it': 'Corsi e libri.'},
+      });
+      final AppState app = await readyApp();
+      await pumpSections(tester, CoreHost(app, language: 'it'), [
+        chapter,
+      ], locale: const Locale('it'));
+      expect(find.byType(ChapterHead), findsOneWidget);
+      expect(find.text('Corsi e libri.', findRichText: true), findsOneWidget);
+      final RenderParagraph title = tester.renderObject(
+        find.text('Con calma', findRichText: true),
+      );
+      expect(title.text.style!.fontSize, kChapterSize.fallback);
+      // Longer words, on the narrowest phone and set large, are never cut.
+      await pumpSections(
+        tester,
+        CoreHost(app),
+        [chapter],
+        size: const Size(320, 568),
+        text: 2,
+      );
+      expect(tester.takeException(), isNull);
+      expect(
+        find.text('When you have fifteen minutes', findRichText: true),
+        findsOneWidget,
+      );
     });
 
     testWidgets('words in the reader\'s language, or English, and nothing '

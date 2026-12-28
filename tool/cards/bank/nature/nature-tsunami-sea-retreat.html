@@ -19,16 +19,16 @@
 <article class="card" id="card" data-topic="nature" data-kind="Scrub · timeline">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">EARLY WARNING</span></div>
-    <h2 class="q">What is the main early warning sign of a tsunami?</h2>
+    <h2 class="q">The sea suddenly pulls back from the beach. What does it mean?</h2>
     <div class="stagebox" id="stage">
       <div id="pic"><svg id="sea" aria-label="A beach seen from the side: the sea pulls back, then the wave arrives"></svg></div>
       <input data-drag type="range" id="tl" min="0" max="1000" value="0" aria-label="Time">
       <div class="ticks"><span>Calm</span><span>Sea retreats</span><span>Wave</span></div>
     </div>
     <p class="say" id="say">Drag the slider: watch the sea in the minutes before the wave.</p>
-    <div id="why" class="gone"><p class="body">Before the first wave arrives, the sea suddenly pulls back. The seabed is exposed and boats are left stranded. It is practically the only real advance warning, and it comes about five minutes before the wave.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>If the sea suddenly retreats, leave the beach: the wave is about five minutes away.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Tsunami: come si forma e quando si parla di rischio maremoto” (YouTube, 2019).</span></div>
+    <div id="why" class="gone"><p class="body">A tsunami may be minutes away: get to high ground at once. Not every tsunami pulls the sea back first. A long, strong earthquake or a roar from the sea is a warning too.</p></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>By the sea, a long quake, a roar or a draining beach all mean the same: climb now, don’t wait.</div>
+    <div class="foot"><span class="src">Source · American Geosciences Institute, tsunami warning signs</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -120,8 +120,8 @@ function draw(){
   const ph = phaseOf(t);
   E.phase.textContent = PH[ph];
   if (t < .15) E.clock.textContent = '';
-  else if (t < .95){ const sec = Math.round(300*(.95 - t)/.8), m = Math.floor(sec/60), ss = String(sec%60).padStart(2,'0'); E.clock.textContent = `Wave in about ${m}:${ss}`; }
-  else E.clock.textContent = 'About 5 minutes after the retreat';
+  else if (t < .8) E.clock.textContent = 'The wave is minutes away';
+  else E.clock.textContent = '';
   if (ph !== lastPhase){ if (lastPhase >= 0) Kit.haptic('selection'); lastPhase = ph; }
 }
 

@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "A spinning wheel held by one end floats instead of falling. Does it get lighter?",
-  "answer": "A spinning wheel held by one end floats instead of falling. The weight's twist turns the spin sideways, so the wheel swings round instead of tipping.",
+  "answer": "No, it weighs just the same. Its weight still pulls down, but on a spinning wheel that pull turns the spin sideways, so the wheel swings round instead of tipping over.",
   "move": "The weight's twist turns the spin sideways, so it swings round instead of tipping.",
   "keywords": [
     "spinning wheel",

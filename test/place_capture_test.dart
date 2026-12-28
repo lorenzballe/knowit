@@ -43,6 +43,8 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 import 'package:astuto/widgets/place_ask.dart';
 
+import 'profile_settings_door.dart';
+
 /// Where the phone is, as precisely as a phone says it: the Ghirlandina's
 /// own square, to five decimals.
 const double _lat = 44.64712;
@@ -795,6 +797,7 @@ void main() {
       _tall(tester);
       await tester.pumpWidget(_profile(app));
       await _settle(tester);
+      await openProfileSettings(tester);
       // Off, as the row's value: what switching it on means is the sheet's
       // to say.
       expect(
@@ -1061,6 +1064,7 @@ void main() {
       _tall(tester);
       await tester.pumpWidget(_profile(app));
       await _settle(tester);
+      await openProfileSettings(tester);
       expect(find.text('Modena'), findsOneWidget);
       // The promise is the sheet's, where the choice is made, and no longer
       // a line under the row.
@@ -1596,13 +1600,15 @@ void main() {
       on.place = null;
       tester.view.physicalSize = const Size(360, 2600);
       await lay(
-        ProfileScreen(
-          app: on,
-          account: Account(
-            uidOverride: 'me',
-            boardsOverride: MemoryBoardStore(),
+        ProfileSettingsScreen(
+          profile: ProfileScreen(
+            app: on,
+            account: Account(
+              uidOverride: 'me',
+              boardsOverride: MemoryBoardStore(),
+            ),
+            onSignedOut: () {},
           ),
-          onSignedOut: () {},
         ),
         'profile, off',
       );

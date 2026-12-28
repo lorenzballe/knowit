@@ -17,15 +17,15 @@
 <article class="card" id="card" data-topic="nature" data-kind="Guess · build it">
   <div class="in">
     <div class="label"><svg></svg><span class="t"></span><span class="tag">SHARK FISHING</span></div>
-    <h2 class="q">What is the upper estimate for sharks killed each year due to unreported fishing?</h2>
+    <h2 class="q">How many sharks could fishing be killing each year?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic"></svg>
       <button id="go">Show the real estimate</button>
-      <div id="why" class="gone"><p class="body">Recorded fishing kills about 100 million sharks a year. Add the fishing nobody declares or registers, and the toll could reach 270 million: almost three times the official count.</p></div>
+      <div id="why" class="gone"><p class="body">The best estimate is about 100 million a year, counting those thrown back dead and never declared. So much goes unseen that the true toll could be anywhere from 63 to 273 million.</p></div>
     </div>
     <p class="say" id="say">Drag over the sharks to guess the real yearly toll.</p>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Official shark catches may show barely a third of the sharks killed.</div>
-    <div class="foot"><span class="src">Source · Geopop, “Mangiamo carne di squalo senza saperlo: l’Italia è il terzo importatore a livello mondiale” (YouTube, 2025)</span></div>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>Nobody can count them all: between 63 and 273 million sharks a year.</div>
+    <div class="foot"><span class="src">Source · Worm et al., Marine Policy, 2013</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
@@ -45,7 +45,7 @@ function paint() {
   });
   if (!head) return;
   head.textContent = revealed ? `Up to ${Math.round(count)} million sharks a year` : `Your guess: ${g * 10} million a year`;
-  leg2.textContent = revealed ? 'Red = unreported, up to +170 million' : 'Dashed = your guess · 1 shark = 10 million';
+  leg2.textContent = revealed ? 'Red = up to +170 million, if the count is low' : 'Dashed = your guess · 1 shark = 10 million';
 }
 
 Kit.onShow.card = () => {
@@ -63,7 +63,7 @@ Kit.onShow.card = () => {
   head = Kit.mk('text', {x: 0, y: f * 1.3, 'font-size': f * 1.25, 'font-weight': 800}, svg);
   head.style.fill = 'var(--k)';
   leg1 = Kit.mk('text', {x: 0, y: H - f * 2.2, 'font-size': Math.max(12, f * .95), 'font-weight': 600}, svg);
-  leg1.style.fill = 'var(--k)'; leg1.textContent = 'Solid = recorded, about 100 million';
+  leg1.style.fill = 'var(--k)'; leg1.textContent = 'Solid = best estimate, about 100 million';
   leg2 = Kit.mk('text', {x: 0, y: H - f * .6, 'font-size': Math.max(12, f * .95), 'font-weight': 600}, svg);
   leg2.style.fill = `color-mix(in srgb,${RED} 58%,var(--k))`;
   paint();

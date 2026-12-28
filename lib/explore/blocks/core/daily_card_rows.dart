@@ -80,6 +80,9 @@ class NumberOpen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color glow = item.colour('colour', const Color(0xFF2047F5));
+    final Palette p = context.p;
+    // Its words stand on the page itself: light on the night, ink on paper.
+    final Color ink = p.isDark ? Colors.white : p.ink;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onOpen,
@@ -112,7 +115,12 @@ class NumberOpen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    NumberArt(item: item, tag: tag, ground: _lit(glow, .62)),
+                    NumberArt(
+                      item: item,
+                      tag: tag,
+                      ground: _lit(glow, .62),
+                      onPaper: !p.isDark,
+                    ),
                   ],
                 ),
               ),
@@ -128,7 +136,7 @@ class NumberOpen extends StatelessWidget {
                   weight: FontWeight.w600,
                   height: 1,
                   spacing: -4.4,
-                  color: Colors.white,
+                  color: ink,
                 ),
               ),
             ),
@@ -151,15 +159,28 @@ class NumberOpen extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                         fontVariations: const [FontVariation('wght', 700)],
                       ),
-                      box.maxWidth,
-                    ),
+                      box.maxWidth - (p.isDark ? 0 : 2 * NumberLines.marker),
+                    ) +
+                    (p.isDark ? 0 : 2 * NumberLines.marker),
                   ),
-                  child: NumberLines(item: item, align: TextAlign.center),
+                  child: NumberLines(
+                    item: item,
+                    align: TextAlign.center,
+                    ink: ink,
+                    marked: !p.isDark,
+                  ),
                 ),
               ),
             ),
             const SizedBox(height: 20),
-            IntrinsicWidth(child: DailyButton(button, wide: 34, onTap: onOpen)),
+            IntrinsicWidth(
+              child: DailyButton(
+                button,
+                wide: 34,
+                onPage: true,
+                onTap: onOpen,
+              ),
+            ),
           ],
         ),
       ),

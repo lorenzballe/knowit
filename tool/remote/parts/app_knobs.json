@@ -67,6 +67,11 @@
   "deal.good": {"type": "count", "default": 6, "min": 1, "max": 60},
   "deal.drawn": {"type": "count", "default": 3, "min": 1, "max": 10},
   "deal.taste": {"type": "count", "default": 12, "min": 0, "max": 30},
+  "explore.doors": {
+   "type": "names",
+   "default": ["courses", "books"],
+   "of": ["books", "courses"]
+  },
   "firstDays.formats": {
    "type": "names",
    "default": ["beauty", "draw", "hold", "match", "music", "poll", "rank", "sample", "slider", "timeline"],
@@ -203,6 +208,7 @@
   "learn.merged": {"type": "count", "default": 1, "min": 0, "max": 1, "retired": true},
   "books.coverLock": {"type": "count", "default": 0, "min": 0, "max": 1},
   "explore.seeAllCards": {"type": "count", "default": 60, "min": 0, "max": 200},
+  "explore.chapterSize": {"type": "count", "default": 30, "min": 22, "max": 40},
   "skills.dayCards": {"type": "count", "default": 5, "min": 2, "max": 10},
   "skills.pageBooks": {"type": "count", "default": 8, "min": 0, "max": 12},
   "skills.pageCourses": {"type": "count", "default": 8, "min": 0, "max": 12},

@@ -20,6 +20,12 @@ abstract final class ProfileMarks {
       'M3.5 5.5c2.8-1 5.7-.8 8.5 1v13c-2.8-1.8-5.7-2-8.5-1z '
       'M20.5 5.5c-2.8-1-5.7-.8-8.5 1v13c2.8-1.8 5.7-2 8.5-1z';
 
+  /// A course: the cap at the end of one.
+  static const String course =
+      'M12 4.5L2.5 9.5 12 14.5l9.5-5z '
+      'M6.5 11.8v4.4c1.6 1.4 3.5 2.1 5.5 2.1s3.9-.7 5.5-2.1v-4.4 '
+      'M21.5 9.5v5.5';
+
   /// Begun: a page turning on.
   static const String started = 'M8 5.5v13l10-6.5z';
 
@@ -37,6 +43,20 @@ abstract final class ProfileMarks {
   static const String pin =
       'M12 22S4 15.6 4 10a8 8 0 0 1 16 0c0 5.6-8 12-8 12z '
       'M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
+
+  /// The settings: a wheel with eight teeth and its hub.
+  static const String gear =
+      'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0'
+      'l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1'
+      'a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73'
+      'l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25'
+      'a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18'
+      'a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73'
+      'l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5'
+      'a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38'
+      'a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4'
+      'a2 2 0 0 0-2-2z '
+      'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z';
 
   /// The plan: a rosette with a plus in it, Astute+'s.
   static const String plan =

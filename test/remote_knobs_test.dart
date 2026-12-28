@@ -33,8 +33,10 @@ import 'package:astuto/screens/purchase_success_screen.dart'
     show kSuccessConfetti, kSuccessMarks, kSuccessPace;
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show kOneList, kWholeRows;
+import 'package:astuto/explore/blocks/core/chapter_head.dart' show kChapterSize;
 import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
 import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
+import 'package:astuto/screens/explore_screen.dart' show kExploreDoors;
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/personalize_screen.dart'
     show FirstRunLights, kFirstRunLines;
@@ -134,6 +136,8 @@ RemoteContext _at({
 /// or the tests below say which is missing.
 final List<Object> _declared = [
   CardsSeeAll.kMost,
+  kChapterSize,
+  kExploreDoors,
   TodayDoneView.kRiseMost,
   TodayDoneView.kRiseOverHint,
   TodayDoneView.kSideBandMost,

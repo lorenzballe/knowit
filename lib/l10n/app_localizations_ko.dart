@@ -8073,7 +8073,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileGuideTitle => '여기서 Astute를 맞춤 설정하세요';
 
   @override
-  String get profileGuideLine => '주제, 스킬, 알림이 바로 아래에 있어요.';
+  String get profileGuideLine => '주제와 스킬은 아래에, 알림은 톱니바퀴 안에 있어요.';
 
   @override
   String get profileGuideClose => '닫기';
@@ -8572,7 +8572,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      '언제든 스토어의 구독에서: iPhone은 설정에서 이름, 구독 순으로, Android는 Play 스토어의 결제 및 정기 결제에서. 프로필의 구독 관리에서도 가능해요.';
+      '언제든 스토어의 구독에서: iPhone은 설정에서 이름, 구독 순으로, Android는 Play 스토어의 결제 및 정기 결제에서. 앱에서는 프로필 → 설정 → 구독 관리에서도 가능해요.';
 
   @override
   String get paywallFaqBeginnerQ => '초보자도 괜찮나요?';
@@ -8607,11 +8607,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => '전체 이용: 모든 카드, 코스, 책';
-
-  @override
-  String paywallTlDay(int day) {
-    return '$day일째';
-  }
 
   @override
   String get paywallTlRemindLine => '알려 드려요';
@@ -9673,7 +9668,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      '쓰신 내용은 이름 없이 Anthropic의 AI, Claude에게 전달돼요. 주간 노트에는 한 주의 숫자도 함께 가요. 언제든 프로필에서 바꿀 수 있어요.';
+      '쓰신 내용은 이름 없이 Anthropic의 AI, Claude에게 전달돼요. 주간 노트에는 한 주의 숫자도 함께 가요. 언제든 프로필 → 설정에서 바꿀 수 있어요.';
 
   @override
   String get aiWordsYes => '네, 보낼게요';
@@ -9906,4 +9901,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sixthCourseFree => '첫 코스는 무료예요.';
+
+  @override
+  String get settingsTitle => '설정';
 }

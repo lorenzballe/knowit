@@ -108,7 +108,8 @@ List<T> arrangeRemote<T>(
 // ── Profile ────────────────────────────────────────────────────────────
 
 /// Profile's sections, as the server orders, hides and names them
-/// (`profile`): `{"order": [...], "hidden": [...], "titles": {id: words}}`.
+/// (`profile`): `{"order": [...], "hidden": [...], "titles": {id: words},
+/// "settings": [...]}`.
 abstract final class ProfileLayout {
   /// Profile's sections, in the build's own order: what `order` and
   /// `hidden` name (lib/screens/profile_screen.dart builds each).
@@ -118,17 +119,41 @@ abstract final class ProfileLayout {
     'plus',
     'library',
     'cards',
+    'notes',
     'topics',
     'takeaways',
     'learn',
     'calibration',
+    'invite',
     'nudge',
     'appearance',
     'more',
-    'invite',
     'account',
     'about',
   ];
+
+  /// The sections kept off Profile, on a page of their own behind the gear
+  /// at its top (`settings`, a list of ids; an empty one puts them all back
+  /// on Profile): what is set once and left alone, which used to double the
+  /// length of the page about the reader.
+  static const Set<String> builtSettings = {
+    'nudge',
+    'appearance',
+    'more',
+    'account',
+    'about',
+  };
+
+  /// The ids behind the gear, as the server says or as built. The record at
+  /// the top of Profile, where the gear is, never goes behind it.
+  static Set<String> settings({RemoteContext? at}) {
+    final Object? given = remoteLayout('profile', at: at)?['settings'];
+    if (given is! List) return builtSettings;
+    return {
+      for (final String id in _strings(given))
+        if (id != 'top' && sections.contains(id)) id,
+    };
+  }
 
   /// What can never be hidden: the plan and the way to sign out, the
   /// privacy policy and the terms (and, after every section, deleting the

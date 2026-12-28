@@ -32,6 +32,8 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/ai_words_sheet.dart';
 import 'package:astuto/widgets/deeper_sheet.dart';
 
+import 'profile_settings_door.dart';
+
 /// What the app said to measurement.
 class _Said implements AnalyticsSink {
   final List<(String, Map<String, Object>)> events = [];
@@ -316,6 +318,7 @@ void main() {
       ),
     );
     await tester.pump(const Duration(milliseconds: 600));
+    await openProfileSettings(tester);
     // Never asked: no switch for a question the reader has not met.
     expect(row, findsNothing);
 

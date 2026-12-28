@@ -7,8 +7,8 @@
   "difficulty": "hard",
   "principle": "none",
   "question": "What is the lowest temperature ever recorded in Yakutsk?",
-  "answer": "The lowest temperature ever recorded in Yakutsk is −63 °C, the coldest ever measured in a place where people live all year. Some residents leave their car engines running all night, because 20 minutes switched off would freeze everything.",
-  "move": "Yakutsk hit −63 °C: the coldest city people live in.",
+  "answer": "The lowest temperature on record in Yakutsk is −64.4 °C, in February 1891. No other big city has ever been that cold; only villages like Oymyakon have gone lower, to −67.7 °C. In deep winter some drivers leave the engine running all night.",
+  "move": "Yakutsk hit −64.4 °C: no other big city has been that cold.",
   "keywords": [
     "yakutsk",
     "siberia",
@@ -29,11 +29,11 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A thermometer you drag up or down to guess the lowest temperature ever recorded in Yakutsk. Its needle is stuck at -63 °C against a snowy skyline. The question asks for the record low.",
+    "label": "A thermometer you drag up or down to guess the lowest temperature ever recorded in Yakutsk, against a snowy skyline. The reveal takes it to −64.4 °C.",
     "graded": false
   },
-  "source": "Geopop, “Qual è la città più fredda del mondo? Yakutsk, dove si vive anche a -63°C” (YouTube, 2022)",
-  "reference": "https://www.youtube.com/watch?v=0Mg2HR3KN1M&t=1s",
+  "source": "Guinness World Records; BBC Science Focus",
+  "reference": "https://www.guinnessworldrecords.com/world-records/lowest-temperature-inhabited (Oymyakon, −67.7 °C, 1933); https://www.sciencefocus.com/planet-earth/coldest-city-in-the-world (Yakutsk, −64.4 °C, February 1891)",
   "written": "2026-11-03",
   "pick": 1
 }

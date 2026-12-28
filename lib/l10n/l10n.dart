@@ -6,6 +6,7 @@ import '../data/topics.dart' show topicKeyForName;
 import '../remote/remote.dart';
 import '../remote/remote_strings.dart';
 import 'app_localizations.dart';
+import 'elision.dart' show mendsNumbers;
 import 'remote_localizations.dart';
 
 export 'app_localizations.dart';
@@ -24,8 +25,9 @@ extension L10nX on BuildContext {
 }
 
 /// The document the wrappers below were made for, and the wrapper for each
-/// language it has words for — null for a language it has none for, which
-/// is then the build's own strings, untouched.
+/// language it has words for, or whose articles bend to the number after
+/// them (Italian, Spanish) — null for any other, which is then the build's
+/// own strings, untouched.
 RemoteConfig? _wordsOf;
 final Map<String, AppLocalizations?> _wrapped = {};
 
@@ -43,7 +45,9 @@ AppLocalizations withRemoteWords(AppLocalizations base) {
   }
   final String language = base.localeName.split(RegExp('[_-]')).first;
   if (!_wrapped.containsKey(language)) {
-    final RemoteWords? words = RemoteWords.of(doc, language);
+    final RemoteWords? words =
+        RemoteWords.of(doc, language) ??
+        (mendsNumbers(language) ? RemoteWords.none(language) : null);
     _wrapped[language] = words == null
         ? null
         : RemoteLocalizations(base, words);

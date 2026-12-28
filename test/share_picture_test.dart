@@ -54,6 +54,13 @@ Map<String, List<Pill> Function()> _days() => {
     ])
       PillBank.byId(id)!,
   ],
+  // The five longest questions among the cards a reader can meet, whatever
+  // the bank holds by then: the worst day there is.
+  'longest dealt': () {
+    final List<Pill> all = [...PillBank.cards]
+      ..sort((a, b) => b.question.length.compareTo(a.question.length));
+    return all.take(kPillsPerDay).toList();
+  },
   // Five in words, the longest 149 letters (the app's deal for 2 December).
   'words': () => dealDay(
     date: DateTime(2026, 12, 2),

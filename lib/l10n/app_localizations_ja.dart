@@ -8035,7 +8035,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get profileGuideTitle => 'ここでAstuteを自分好みに';
 
   @override
-  String get profileGuideLine => '分野、スキル、リマインダーはこのすぐ下です。';
+  String get profileGuideLine => '分野とスキルはこの下、リマインダーは歯車の中です。';
 
   @override
   String get profileGuideClose => '閉じる';
@@ -8533,7 +8533,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallFaqCancelA =>
-      'いつでもストアのサブスクリプションから：iPhoneは設定でお名前、サブスクリプションの順に、AndroidはPlayストアのお支払いと定期購入から。プロフィールの「サブスクリプションを管理」からも可能です。';
+      'いつでもストアのサブスクリプションから：iPhoneは設定でお名前、サブスクリプションの順に、AndroidはPlayストアのお支払いと定期購入から。アプリでは「プロフィール → 設定 → サブスクリプションを管理」からも可能です。';
 
   @override
   String get paywallFaqBeginnerQ => '初心者でも大丈夫？';
@@ -8568,11 +8568,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallTlTodayLine => 'フルアクセス：すべてのカード、コース、本';
-
-  @override
-  String paywallTlDay(int day) {
-    return '$day日目';
-  }
 
   @override
   String get paywallTlRemindLine => 'お知らせします';
@@ -9629,7 +9624,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiWordsBody =>
-      '書いた内容は、Anthropic社のAI「Claude」に送られます。名前は送られません。週のメモには、その週の数字も送られます。プロフィールからいつでも変更できます。';
+      '書いた内容は、Anthropic社のAI「Claude」に送られます。名前は送られません。週のメモには、その週の数字も送られます。「プロフィール → 設定」からいつでも変更できます。';
 
   @override
   String get aiWordsYes => 'はい、送ります';
@@ -9862,4 +9857,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sixthCourseFree => '最初のコースは無料。';
+
+  @override
+  String get settingsTitle => '設定';
 }

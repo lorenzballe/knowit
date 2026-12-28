@@ -570,7 +570,7 @@ class FaceHead extends StatelessWidget {
       pill: pill,
       label: after == null ? name : '$name · $after',
       ink: ink,
-      labelInk: ink?.withValues(alpha: 0.66),
+      labelInk: ink == null ? null : quieter(ink!),
       trailing: trailing,
     );
   }
@@ -667,7 +667,7 @@ class ColourTile extends StatelessWidget {
                           size: 12,
                           weight: FontWeight.w700,
                           spacing: 1.2,
-                          color: ink.withValues(alpha: 0.66),
+                          color: quieter(ink),
                         ),
                       ),
                     ),

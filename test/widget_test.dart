@@ -65,6 +65,8 @@ import 'package:astuto/widgets/ui.dart';
 
 import 'shelves_explore.dart';
 
+import 'profile_settings_door.dart';
+
 /// Pumps a few frames so the async `SharedPreferences` load settles.
 
 Future<void> _settle(WidgetTester tester) async {
@@ -260,6 +262,23 @@ Future<void> _openSetting(WidgetTester tester, String label) async {
   fail('no settings row named $label');
 }
 
+/// A subject's chip of Explore's row, tapped: the doors and the lens stand
+/// before the subjects, so most of them are past the edge of the screen.
+Future<void> _tapChip(WidgetTester tester, String key) async {
+  final Finder row = find.descendant(
+    of: find.byKey(const ValueKey('explore-chips')),
+    matching: find.byType(Scrollable),
+  );
+  tester.state<ScrollableState>(row).position.jumpTo(0);
+  await tester.pump();
+  final Finder chip = find.byKey(ValueKey(key));
+  if (chip.hitTestable().evaluate().isEmpty) {
+    await tester.scrollUntilVisible(chip, 60, scrollable: row);
+    await _settle(tester);
+  }
+  await tester.tap(chip);
+}
+
 Future<void> _openProfile(WidgetTester tester) async {
   await tester.tap(find.byKey(const ValueKey('tab-Profile')));
   await _settle(tester);
@@ -272,7 +291,9 @@ Future<List<String>> _sectionOrder(
   WidgetTester tester,
   List<String> labels,
 ) async {
-  final list = _profileList;
+  final list = find.byType(ProfileSettingsScreen).evaluate().isNotEmpty
+      ? settingsList
+      : _profileList;
   final seen = <String, double>{};
   for (var step = 0; step < 16 && seen.length < labels.length; step++) {
     final double scrolled = tester.state<ScrollableState>(list).position.pixels;
@@ -466,9 +487,7 @@ void main() {
     expect(find.byType(IntroRibbon), findsOneWidget);
     expect(find.text('Five cards a day'), findsOneWidget);
     expect(
-      find.text(
-        'Answer, say how sure you are, find out if you were right.',
-      ),
+      find.text('Answer, say how sure you are, find out if you were right.'),
       findsOneWidget,
     );
     expect(find.text('Start'), findsOneWidget);
@@ -605,10 +624,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text(
-        'Good cards to start with.',
-        skipOffstage: false,
-      ),
+      find.text('Good cards to start with.', skipOffstage: false),
       findsOneWidget,
     );
     // Further down, a question from every subject.
@@ -691,17 +707,15 @@ void main() {
     await finger.up();
     await tester.pump();
 
-    await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
+    await _tapChip(tester, 'subject-Economics-off');
     await _settle(tester);
     expect(find.byKey(const ValueKey('subject-Economics-on')), findsOneWidget);
     expect(find.byKey(ValueKey('explore-${elsewhere.id}')), findsNothing);
 
     // "All" at the head of the row is the other way back.
-    expect(find.byKey(const ValueKey('subject-All-off')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('subject-All-off')));
+    await _tapChip(tester, 'subject-All-off');
     await _settle(tester);
     expect(find.byKey(const ValueKey('subject-All-on')), findsOneWidget);
-    expect(find.byKey(const ValueKey('subject-Economics-off')), findsOneWidget);
     expect(find.byKey(ValueKey('explore-${elsewhere.id}')), findsWidgets);
 
     // And the lens opens a field over the whole pool, with somewhere to go
@@ -809,7 +823,7 @@ void main() {
     );
 
     // A subject narrows the list like every other shelf, and names it.
-    await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
+    await _tapChip(tester, 'subject-Economics-off');
     await _settle(tester);
     expect(find.text('Top in Economics'), findsOneWidget);
     expect(find.byKey(ValueKey('top-${other.id}')), findsNothing);
@@ -1324,9 +1338,14 @@ void main() {
     test('a fortnight is planned, one question a day', () async {
       final t = build(granted: true);
       await t.app.init();
-      final plan = t.app.reminderPlan(
-        now: DateTime.now().subtract(const Duration(days: 1)),
-      );
+      // The questions alone: on some days of the week the plan holds a word
+      // about the week beside them.
+      final List<Reminder> plan = [
+        for (final Reminder r in t.app.reminderPlan(
+          now: DateTime.now().subtract(const Duration(days: 1)),
+        ))
+          if (r.id < 100) r,
+      ];
 
       // Today and fourteen more, each at the reader's hour, each with the
       // card that opens that day, dealt tonight the way that morning will
@@ -1447,10 +1466,7 @@ void main() {
       // The reminder quotes the card the morning opens on, the one the
       // widget shows then.
       final Pill lead = app.leadOn(DateTime.now());
-      expect(
-        lead.id,
-        app.todaysDeck.firstWhere((p) => !p.isAboutAPlace).id,
-      );
+      expect(lead.id, app.todaysDeck.firstWhere((p) => !p.isAboutAPlace).id);
 
       // The card's own colour and ink, so the widget draws it the way the
       // app does — as "#RRGGBB", which is all Swift and Kotlin need to read.
@@ -2279,7 +2295,7 @@ void main() {
     expect(find.text("Today's shelf"), findsOneWidget);
 
     // What a tab was left on survives the reader looking away from it.
-    await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
+    await _tapChip(tester, 'subject-Economics-off');
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('tab-Profile')));
     await _settle(tester);
@@ -2628,11 +2644,12 @@ void main() {
     await _settle(tester);
 
     await _openProfile(tester);
+    await openProfileSettings(tester);
     // The time as the phone writes one, as the reminder sheet does.
     await tester.scrollUntilVisible(
       find.text('Every day at 8:00 AM'),
       200,
-      scrollable: _profileList,
+      scrollable: settingsList,
     );
     await _settle(tester);
     expect(find.text('Every day at 8:00 AM'), findsOneWidget);
@@ -3881,27 +3898,25 @@ void main() {
       ProfileTop.week => 'LAST 7 DAYS',
       ProfileTop.board => 'YOUR RECORD',
     };
-    final order = await _sectionOrder(tester, [
-      top,
-      'YOUR TOPICS',
+    const List<String> apart = [
       'DAILY NUDGE',
       'APPEARANCE',
       'ACCOUNT',
       'ABOUT',
       'DEBUG',
-    ]);
-    expect(order, [
+    ];
+    expect(await _sectionOrder(tester, [top, 'YOUR TOPICS', ...apart]), [
       top,
       'YOUR TOPICS',
-      // Where the reader wants to see more clearly, beside the subjects:
-      // both decide what they are dealt.
-      'DAILY NUDGE',
-      'APPEARANCE',
-      'ACCOUNT',
-      'ABOUT',
-      'DEBUG',
     ]);
     expect(find.text('Upgrade'), findsNothing);
+
+    // What is set once and left alone stands behind the gear, the debug
+    // tools still last.
+    tester.state<ScrollableState>(_profileList).position.jumpTo(0);
+    await _settle(tester);
+    await openProfileSettings(tester);
+    expect(await _sectionOrder(tester, [top, 'YOUR TOPICS', ...apart]), apart);
   });
 
   group('The content pool', () {
@@ -4126,13 +4141,16 @@ void main() {
     expect(paletteOn('Profile').surface, onToday.surface);
 
     // And it can be changed, once, for all of it.
+    await openProfileSettings(tester);
     await tester.scrollUntilVisible(
       find.text('Light'),
       200,
-      scrollable: _profileList,
+      scrollable: settingsList,
     );
     await _settle(tester);
     await tester.tap(find.text('Light'));
+    await _settle(tester);
+    Navigator.of(tester.element(find.text('Light'))).pop();
     await _settle(tester);
 
     final prefs = await SharedPreferences.getInstance();
@@ -5509,7 +5527,33 @@ void main() {
       expect(buckets.single.actual, 25);
       expect(buckets.single.gap, 65);
       expect(app.overconfidence, 65);
+      expect(app.overconfidencePoints, 65);
       expect(app.calibratedAnswers, 12);
+    });
+
+    test('the points are the distance between the two numbers as they are '
+        'shown', () async {
+      SharedPreferences.setMockInitialValues(_installed());
+      final app = AppState();
+      await app.init();
+      expect(app.overconfidencePoints, isNull);
+      // Sure 68.75 on average (shown 69), right 9 times in 16: 56.25
+      // (shown 56). Thirteen between the two as a reader sees them, twelve
+      // and a half before.
+      final List<Pill> asked = PillBank.cards
+          .where((p) => p.challenge is PickOne)
+          .take(16)
+          .toList();
+      for (int i = 0; i < 16; i++) {
+        await app.recordAnswer(
+          asked[i].id,
+          i < 9 ? '${(asked[i].challenge! as PickOne).correct}' : 'rubbish',
+          confidence: i < 10 ? 70 : (i < 15 ? 65 : 75),
+        );
+      }
+      final said = app.sureAgainstRight!;
+      expect((said.sure.round(), said.right.round()), (69, 56));
+      expect(app.overconfidencePoints, 13);
     });
 
     test('a trend needs two full windows before it says anything', () async {
@@ -5580,7 +5624,8 @@ void main() {
       expect(RecordSummary.of(app).verdict(en), '40 points overconfident');
       // And in the reader's own language, not in English on their picture.
       expect(
-        RecordSummary.of(app).verdict(lookupAppLocalizations(const Locale('it'))),
+        RecordSummary.of(app)
+            .verdict(lookupAppLocalizations(const Locale('it'))),
         isNot(contains('overconfident')),
       );
 
@@ -5772,8 +5817,10 @@ void main() {
       await _settle(tester);
       await _openProfile(tester);
 
+      await openProfileSettings(tester);
+
       final wipe = find.text('Wipe everything and restart');
-      final list = _profileList;
+      final list = settingsList;
       await tester.scrollUntilVisible(wipe, 400, scrollable: list);
       // scrollUntilVisible stops the moment the row appears, which can leave
       // it under the floating tab bar, where the tap would land on the bar.
@@ -5800,11 +5847,13 @@ void main() {
       await _settle(tester);
       await _openProfile(tester);
 
-      // Turning the plan on adds panels above this row, so it has to be
+      await openProfileSettings(tester);
+
+      // Turning the plan on adds rows above this one, so it has to be
       // scrolled back into view each time rather than tapped where it was.
       Future<void> tapToggle(String label) async {
         final row = find.text(label);
-        final list = _profileList;
+        final list = settingsList;
         await tester.scrollUntilVisible(row, 300, scrollable: list);
         await tester.drag(list, const Offset(0, -160));
         await _settle(tester);
@@ -6067,10 +6116,7 @@ void main() {
       // The button, not the word centred in it.
       final Rect apple = tester.getRect(
         find
-            .ancestor(
-              of: find.text('Start'),
-              matching: find.byType(Container),
-            )
+            .ancestor(of: find.text('Start'), matching: find.byType(Container))
             .first,
       );
 

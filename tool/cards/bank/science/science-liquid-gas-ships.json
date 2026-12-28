@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "How much does natural gas shrink when it is turned into liquid?",
-  "answer": "Once chilled until it becomes liquid, natural gas takes about 600 times less room. So one LNG carrier can hold what 600 ships would carry as gas. Holding the button shows the gas cooling, turning liquid and moving into one ship.",
+  "answer": "Once chilled until it becomes liquid, natural gas takes about 600 times less room. So one ship can carry what would need 600 ships as gas.",
   "move": "Liquid gas is 600 times smaller, so one ship does the work of 600.",
   "keywords": [
     "natural gas",

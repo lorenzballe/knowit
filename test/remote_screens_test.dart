@@ -141,6 +141,20 @@ void main() {
       expect(shown, isNot(contains('takeaways')));
     });
 
+    test('what stands behind the gear: as built, as said, or nothing', () {
+      expect(ProfileLayout.settings(), ProfileLayout.builtSettings);
+      _take({
+        'profile': {
+          'settings': ['nudge', 'top', 'unknown'],
+        },
+      });
+      expect(ProfileLayout.settings(), {'nudge'});
+      _take({
+        'profile': {'settings': <String>[]},
+      });
+      expect(ProfileLayout.settings(), isEmpty);
+    });
+
     test('a title only where there is a head, in the reader\'s language', () {
       _take({
         'profile': {

@@ -8,6 +8,7 @@
 // does.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -198,6 +199,17 @@ final Finder _profileList = find
     )
     .first;
 
+/// The profile down to its foot, every section built on the way.
+Future<void> _toTheFoot(WidgetTester tester) async {
+  final ScrollPosition at = tester
+      .state<ScrollableState>(_profileList)
+      .position;
+  while (at.pixels < at.maxScrollExtent) {
+    at.jumpTo(math.min(at.pixels + 300, at.maxScrollExtent));
+    await tester.pump(const Duration(milliseconds: 60));
+  }
+}
+
 /// The profile, scrolled to [key]'s row and that row brought up past the
 /// tab bar that floats over the foot of the screen.
 Future<Finder> _profileRow(WidgetTester tester, String key) async {
@@ -385,11 +397,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('tab-Profile')));
       await _settle(tester);
-      await tester.scrollUntilVisible(
-        find.byKey(const ValueKey('profile-plan')),
-        300,
-        scrollable: _profileList,
-      );
+      await _toTheFoot(tester);
       await _settle(tester);
       expect(find.byKey(const ValueKey('profile-invite')), findsNothing);
       expect(find.byKey(const ValueKey('profile-invite-code')), findsNothing);
@@ -454,11 +462,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('tab-Profile')));
       await _settle(tester);
       // The box is asked for as it comes into view, and goes.
-      await tester.scrollUntilVisible(
-        find.byKey(const ValueKey('profile-plan')),
-        300,
-        scrollable: _profileList,
-      );
+      await _toTheFoot(tester);
       await _settle(tester);
       expect(server.asked, isNotEmpty);
       expect(Invites.instance.unconfigured, isTrue);
@@ -475,11 +479,7 @@ void main() {
       await _settle(tester);
       await tester.tap(find.byKey(const ValueKey('tab-Profile')));
       await _settle(tester);
-      await tester.scrollUntilVisible(
-        find.byKey(const ValueKey('profile-plan')),
-        300,
-        scrollable: _profileList,
-      );
+      await _toTheFoot(tester);
       expect(find.byKey(const ValueKey('profile-invite')), findsNothing);
       expect(server.asked, isEmpty);
     });

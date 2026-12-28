@@ -24,7 +24,8 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
 
 const bool _shots = bool.fromEnvironment('SHOTS');
-const String _dir = '/tmp/claude-0/s/601910392173/scratchpad/shots/subjectjourney';
+const String _dir =
+    '/tmp/claude-0/s/601910392173/scratchpad/shots/subjectjourney';
 final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
 
 Future<void> _loadFonts() async {
@@ -70,10 +71,9 @@ Map<String, Object> _reader({required bool plus, bool paper = false}) {
   for (int i = 0; i < read.length; i++) {
     // More each week, as a habit takes.
     final int ago = (i * i) % 52;
-    days.putIfAbsent(
-      dateKey(now.subtract(Duration(days: ago))),
-      () => [],
-    ).add(read[i].id);
+    days
+        .putIfAbsent(dateKey(now.subtract(Duration(days: ago))), () => [])
+        .add(read[i].id);
   }
   String right(Pill p) {
     for (final r in ['0', '1', '2', '3', 'true', 'false']) {
@@ -100,7 +100,10 @@ Map<String, Object> _reader({required bool plus, bool paper = false}) {
     'knowit.onboarded': true,
     'knowit.plus': plus,
     if (paper) 'knowit.theme': 'light',
-    'knowit.seenIds': [...read.map((p) => p.id), ...book.take(2).map((p) => p.id)],
+    'knowit.seenIds': [
+      ...read.map((p) => p.id),
+      ...book.take(2).map((p) => p.id),
+    ],
     'knowit.readDays': jsonEncode(days),
     'knowit.answersJson': jsonEncode(answers),
   };
@@ -189,7 +192,18 @@ void main() {
           find.byKey(const ValueKey('subject-journey-entry')),
           findsNothing,
         );
-        await tester.tap(find.byKey(const ValueKey('subject-Economics-off')));
+        // The doors to Courses and Books stand before the subjects.
+        final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
+        await tester.scrollUntilVisible(
+          chip,
+          60,
+          scrollable: find.descendant(
+            of: find.byKey(const ValueKey('explore-chips')),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await _settle(tester);
+        await tester.tap(chip);
         await _settle(tester);
         // Never first: the subject's shelves come before it. On a day
         // whose deal gives the subject few shelves it may already be in
@@ -277,28 +291,29 @@ void main() {
       await _shoot('page-plus-sections-$tone');
     });
 
-    testWidgets('the page on the free plan: veiled, one way to Astute+, $tone', (
-      tester,
-    ) async {
-      final AppState app = await _app(
-        tester,
-        _reader(plus: false, paper: paper),
-      );
-      await _pumpPage(
-        tester,
-        app,
-        brightness: paper ? Brightness.light : Brightness.dark,
-      );
-      expect(tester.takeException(), isNull);
-      // The reader's own number in the clear, the rest veiled.
-      expect(find.byKey(const ValueKey('subject-headline')), findsOneWidget);
-      expect(find.byKey(const ValueKey('subject-locked')), findsOneWidget);
-      expect(find.text(en.sjLockedTitle('Economics')), findsOneWidget);
-      await _shoot('page-locked-$tone');
-      await tester.tap(find.byKey(const ValueKey('subject-unlock-cta')));
-      await _settle(tester);
-      expect(find.byType(PaywallScreen), findsOneWidget);
-    });
+    testWidgets(
+      'the page on the free plan: veiled, one way to Astute+, $tone',
+      (tester) async {
+        final AppState app = await _app(
+          tester,
+          _reader(plus: false, paper: paper),
+        );
+        await _pumpPage(
+          tester,
+          app,
+          brightness: paper ? Brightness.light : Brightness.dark,
+        );
+        expect(tester.takeException(), isNull);
+        // The reader's own number in the clear, the rest veiled.
+        expect(find.byKey(const ValueKey('subject-headline')), findsOneWidget);
+        expect(find.byKey(const ValueKey('subject-locked')), findsOneWidget);
+        expect(find.text(en.sjLockedTitle('Economics')), findsOneWidget);
+        await _shoot('page-locked-$tone');
+        await tester.tap(find.byKey(const ValueKey('subject-unlock-cta')));
+        await _settle(tester);
+        expect(find.byType(PaywallScreen), findsOneWidget);
+      },
+    );
   }
 
   testWidgets('an empty subject says so, and fits', (tester) async {

@@ -142,10 +142,7 @@ void main() {
         await take('$name-${i.toString().padLeft(2, '0')}');
         if (list.position.pixels >= list.position.maxScrollExtent - 1) break;
         list.position.jumpTo(
-          (list.position.pixels + step).clamp(
-            0,
-            list.position.maxScrollExtent,
-          ),
+          (list.position.pixels + step).clamp(0, list.position.maxScrollExtent),
         );
         await _settle(tester);
       }
@@ -229,7 +226,14 @@ void main() {
       list.position.jumpTo(0);
       await _settle(tester);
       final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
-      await tester.ensureVisible(chip);
+      await tester.scrollUntilVisible(
+        chip,
+        60,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('explore-chips')),
+          matching: find.byType(Scrollable),
+        ),
+      );
       await _settle(tester);
       await tester.tap(chip);
       await _settle(tester, 20);

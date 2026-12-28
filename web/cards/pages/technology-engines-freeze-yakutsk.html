@@ -22,7 +22,7 @@
     <h2 class="q">Why do some Yakutsk drivers leave their engines running all night?</h2>
     <div class="stagebox" id="stage">
       <svg id="pic"></svg>
-      <div id="why" class="gone"><p class="big">About 20 minutes</p><p class="body">In Yakutsk's winter (record low: −63°C), a switched-off engine can freeze in just 20 minutes. So some drivers never turn it off, even at night.</p></div>
+      <div id="why" class="gone"><p class="big">About 20 minutes</p><p class="body">In Yakutsk's winter (record low: −64.4 °C), a switched-off engine can freeze in just 20 minutes. So some drivers never turn it off, even at night.</p></div>
     </div>
     <div id="sure"></div>
     <p class="say" id="say">Drag the marker: how many minutes until a switched-off engine freezes?</p>
@@ -140,7 +140,7 @@ function setGuess(m) {
 
 function update() {
   const {cx, cy, r} = R.clock;
-  if (!revealed) { R.ctext.textContent = '?'; R.wedge.setAttribute('d', ''); R.st1.textContent = '−63°C outside'; return; }
+  if (!revealed) { R.ctext.textContent = '?'; R.wedge.setAttribute('d', ''); R.st1.textContent = '−64 °C outside'; return; }
   const left = REAL * 60 * (1 - P), mm = Math.floor(left / 60), ss = Math.floor(left % 60);
   R.ctext.textContent = `${mm}:${String(ss).padStart(2, '0')}`;
   const a = 120 * (1 - P) * Math.PI / 180, rr = r * .9;

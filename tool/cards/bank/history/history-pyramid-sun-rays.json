@@ -7,8 +7,8 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "What shape were the pyramids meant to stand for?",
-  "answer": "The pyramids were meant to stand for the sun's rays, because their sloping sides copy sunlight fanning down from the sky. When new, each pyramid had a shiny metallic top and smooth white sides, a sight to behold.",
-  "move": "A pyramid is sun rays in stone, fanning down from a shining tip.",
+  "answer": "The sun's rays: that is a leading idea, because the sloping sides copy sunlight fanning down from the sky. When new, a pyramid was cased in smooth white stone, and its tip may have been covered in gold.",
+  "move": "A pyramid may be sun rays in stone, fanning down from its tip.",
   "keywords": [
     "pyramids",
     "sunlight",
@@ -30,8 +30,8 @@
     "touch": "taps",
     "label": "A pyramid drawn without its smooth white sides or shiny top, shown as it looks today. The question asks what shape the pyramids were meant to stand for: add the smooth white sides, the sun's rays, or the sloping sides."
   },
-  "source": "Veritasium, “How Were the Pyramids Built?” (YouTube, 2014)",
-  "reference": "https://www.youtube.com/watch?v=lotbZQ55SgU&t=305s",
+  "source": "Live Science, on the pyramids when new",
+  "reference": "https://www.livescience.com/how-egyptian-pyramids-originally-looked",
   "written": "2026-11-03",
   "pick": 1
 }
