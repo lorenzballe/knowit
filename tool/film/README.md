@@ -14,7 +14,8 @@
 | `film.js`, `film.css` | the film itself: scenes, words, the wall of cards, and the picture in depth (`GL`, WebGL2 in plain Chromium) |
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects> A`, after `shot.cjs`, which writes the film's own times in `times.json` |
-| `wall.py` | the 70 cards of the wall, only those the owner kept, in the order of the colour wheel (`a/x/`, `wall.json`) |
+| `wall.py` | the 73 cards of the wall, five of them hard ones with their ring: only those the owner kept, each at its cleanest moment, in the order of the colour wheel (`a/x/`, `wall.json`, whose order is `DB` in `film.js`). It stops if a card he put aside comes back |
+| `near.py` | the same for the bigger faces of the falling cards (`a/near/`) |
 | `mark.py`, `icon.cjs` | the app's A cut out of its icon, and the tile behind the last card (`a/mark-a.png`, `a/icon.jpg`) |
 | `prev.sh`, `prev.cjs` | a quick look at the whole film in about six minutes: `bash prev.sh 102` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
@@ -26,7 +27,9 @@ its plugins, the fonts (Fraunces, Figtree, Homemade Apple, all open licence), th
 
 Only cards the owner chose are shown. The six in `new_cards/` (Art, Cinema, Music,
 Language, Pop culture, Nature; Nature is no longer shown) are not in the app's bank yet: they have to go in before
-the film goes out.
+the film goes out. The Language one is the third drawn for that subject and he has not judged it yet: the word for
+crisis taken apart. Its question is already in the bank (`language-chinese-characters-9`), its characters are
+outlines of Noto Serif SC Black (open licence).
 
 What the film says must stay true: every question comes from a card of the app.
 
@@ -37,7 +40,7 @@ the opening ("Scroll this instead."); the phone opens on the twenty pages side b
 paths of the app, and one of them, Critical thinking, is walked step by step; the books stand along the road, The Black
 Swan opens, and fifteen minutes go by where at the start an hour did. The covers are their publishers'.
 
-At 29.6 the seventy cards become one, round the wheel of colours: the last is the first card that turns over (`T` in the
+At 29.6 the seventy-three cards become one, round the wheel of colours: the last is the first card that turns over (`T` in the
 belts). At 59 the lens moves on the verdict. Everything from "Name one thing you learned." on is 18 s later (`MORE`).
 
 ## The cut of 28 December 2026 (84 s)
@@ -53,7 +56,6 @@ it turns over, and behind it there is the app.
 film's own seconds.
 
 The Moon, Earth and star pictures (`a/sky/`) are NASA's, from the npm package three-globe 2.45.7 (MIT).
-The bigger faces of the falling cards (`a/near/`, 1281 pixels wide) are the last frame of the cards named in `DOM`.
 
 Three things to settle before it goes out: the store badges (publish only when the app is on the App Store too, or
 take that badge out); the cards of `new_cards/`, still not in the bank; the card about the Sun, which in the app is read

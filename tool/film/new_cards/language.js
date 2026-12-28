@@ -1,26 +1,38 @@
-{"id":"new-huh","topic":"language","base":"language-1","title":"The word every language shares","tag":"LISTEN IN","dur":7,"vh":336,
-"q":"Is there a word every language shares?","aria":"Six speech bubbles, one a language: huh, eh, hein, he, ha. Drag to bring them together: they become one word.",
-"say":"<b>Drag</b> to bring the languages together.","why":"<b>Possibly one: “Huh?”</b> Every language studied has its own, and they all sound alike, because every conversation needs a way to say: I missed that.",
-"keep":"A word can be alike everywhere because every conversation needs it.","src":"Dingemanse, Torreira & Enfield, PLOS ONE, 2013"}
+
+{
+"id": "new-crisis",
+"topic": "language",
+"base": "language-chinese-characters-9",
+"title": "The word for crisis, taken apart",
+"tag": "TAKE IT APART",
+"dur": 6,
+"vh": 366,
+"q": "Does the Chinese word for crisis really contain “opportunity”?",
+"aria": "Three Chinese characters on tiles. The first two together mean crisis. Drag: the second stays, a third joins it, and only then do they mean opportunity.",
+"say": "<b>Drag</b> the word along.",
+"why": "<b>No.</b> Its second half, <i>jī</i>, is the moment things turn, for better or worse. It takes another word, <i>jīhuì</i>, to say opportunity.",
+"keep": "Check what a part means in this whole, not in another one.",
+"src": "Mair, danger + opportunity ≠ crisis, Pinyin.info, 2009"
+}
 /*---*/
-  const EASE = u => u < .55 ? .6 * u / .55 : u < .62 ? .6 : u < .9 ? .6 + .4 * ss((u - .62) / .28) : 1;
-  const INK = '#10100c', back = u => { const v = u - 1; return 1 + 2.4 * v * v * v + 1.4 * v * v; };
-  // word, language, centre, half-width, half-height, tail side, dark
-  const B = [['Huh?', 'English', 82, 56, 72, 44, -1, 1], ['¿Eh?', 'Spanish', 236, 62, 62, 40, 1, 0], ['Hein?', 'French', 74, 164, 68, 42, -1, 0], ['Hè?', 'Dutch', 226, 168, 58, 42, 1, 1], ['Eh?', 'Italian', 86, 272, 58, 40, -1, 1], ['Ha?', 'Icelandic', 232, 276, 66, 42, 1, 0]];
-  const bubble = (x, y, w, h, s, c) => { const r = Math.min(w, h) * .92; g.fillStyle = c; g.beginPath(); g.roundRect(x - w, y - h, 2 * w, 2 * h, r); g.fill(); g.beginPath(); g.moveTo(x + s * w * .28, y + h - 6); g.quadraticCurveTo(x + s * w * .5, y + h + h * .22, x + s * w * .86, y + h + h * .4); g.quadraticCurveTo(x + s * w * .72, y + h * .9, x + s * w * .72, y + h * .5); g.closePath(); g.fill(); };
+  const EASE = u => u < .22 ? 0 : u < .80 ? ss((u - .22) / .58) : 1;
+  // the characters are drawn, not typed: outlines of Noto Serif SC Black (SIL Open Font License), one em = 100
+  const G = {a: 'M-27.5 -19.5H25.1L32.6 -29.7Q32.6 -29.7 34 -28.6Q35.4 -27.5 37.5 -25.7Q39.7 -24 42 -22Q44.3 -20 46.2 -18.2Q45.8 -16.6 43.3 -16.6H-27.5ZM-14.7 -6.4V-11.8V-12L0.4 -6.4H-1V30.4Q-1 31.4 -0.6 32Q-0.1 32.6 1.1 32.8Q2.4 33.1 4.6 33.1H19.5Q22.9 33.1 26 33Q29 33 30.6 32.9Q32.1 32.8 33.1 32.5Q34.1 32.2 34.8 31.5Q35.9 30.3 37.4 27.7Q38.8 25.1 40.6 21H41.6L42 31.6Q45.3 32.7 46.5 34Q47.7 35.2 47.7 37.2Q47.7 39.5 46.4 41.1Q45.1 42.7 41.9 43.7Q38.6 44.8 32.9 45.2Q27.1 45.7 18.1 45.7H3.3Q-3.5 45.7 -7.4 44.8Q-11.4 43.9 -13.1 41.2Q-14.7 38.7 -14.7 33.6ZM-9.8 -6.4H22.4V-3.5H-9.8ZM17.3 -6.4H16.3L22.9 -12.5L34.3 -3.1Q33.8 -2.5 32.9 -2.1Q32 -1.6 30.5 -1.5Q30.3 6.2 29.8 11.1Q29.3 15.9 28.1 18.6Q26.9 21.3 24.7 22.8Q22.6 24.2 19.8 24.9Q17 25.7 12.8 25.7Q12.8 22.9 12.5 20.6Q12.3 18.4 11.2 17.1Q10.2 15.8 8.5 14.8Q6.9 13.9 4.4 13.2V12.1Q5.7 12.2 7.4 12.3Q9.1 12.4 10.6 12.4Q12.2 12.5 13 12.5Q14.7 12.5 15.4 11.9Q16.3 11.1 16.7 6.7Q17.1 2.4 17.3 -6.4ZM-35 -19.5V-20.5L-32.5 -24L-18.7 -19.5H-20.8V-0.1Q-20.8 5.6 -21.6 12Q-22.3 18.5 -24.9 25Q-27.4 31.5 -32.7 37.4Q-38 43.2 -47 47.8L-47.7 47Q-41.9 40.1 -39.2 32.1Q-36.6 24.2 -35.8 15.9Q-35 7.6 -35 -0.1ZM-19.2 -35.5H13V-32.8H-22ZM6.1 -35.5H4.9L12.3 -42.9L24.9 -32Q24.3 -31.3 23.4 -31.1Q22.5 -30.8 20.9 -30.7Q17.9 -28.5 14.2 -26.2Q10.5 -24 6.6 -21.9Q2.7 -19.8 -1.1 -18.2H-2.2Q-0.6 -20.5 1 -23.8Q2.6 -27 3.9 -30.2Q5.3 -33.5 6.1 -35.5ZM-20.7 -47.8 -0.8 -43Q-1.1 -42 -1.9 -41.6Q-2.7 -41.2 -4.9 -41.4Q-9.5 -34.8 -16.1 -28.6Q-22.7 -22.4 -30.6 -17.4Q-38.4 -12.5 -46.9 -9.5L-47.5 -10.2Q-41.9 -14.4 -36.7 -20.5Q-31.4 -26.7 -27.2 -33.8Q-23 -40.9 -20.7 -47.8Z', b: 'M3.8 -37.9H29V-35.1H3.8ZM-2.6 -37.9V-38.9V-43.3L13.2 -37.9H11.1V-3.1Q11.1 4.1 10.3 11.2Q9.5 18.4 6.8 25Q4 31.7 -1.8 37.5Q-7.7 43.2 -17.9 47.8L-18.7 47.1Q-11.4 40.2 -8 32.3Q-4.6 24.4 -3.6 15.5Q-2.6 6.6 -2.6 -3ZM20.3 -37.9H19L25.8 -45.9L38.3 -35.6Q37.8 -34.9 36.9 -34.4Q36 -33.9 34.3 -33.6V29.5Q34.3 30.5 34.5 30.9Q34.8 31.4 35.3 31.4H36.2Q36.3 31.4 36.6 31.4Q37 31.4 37.2 31.4Q37.7 31.4 38.2 31.2Q38.8 31 39.2 30.4Q39.8 29.5 40.5 27.6Q41.2 25.8 41.9 23.4Q42.5 21.1 43.2 18.9H44L44.5 31.1Q46.8 32.4 47.5 33.6Q48.3 34.9 48.3 36.8Q48.3 40.6 44.9 42.6Q41.5 44.6 34.5 44.6H30.2Q26 44.6 23.9 43.5Q21.8 42.5 21 40Q20.3 37.6 20.3 33.5ZM-47.7 -22.1H-19.4L-13.5 -31.4Q-13.5 -31.4 -12.4 -30.3Q-11.2 -29.3 -9.7 -27.7Q-8.1 -26.1 -6.3 -24.3Q-4.5 -22.5 -3.2 -21Q-3.6 -19.4 -5.9 -19.4H-46.9ZM-34.7 -22.1H-20.5V-20.6Q-23.3 -7 -30 4.1Q-36.7 15.2 -47.3 23.8L-48.4 22.8Q-44.6 16.8 -41.9 9.4Q-39.2 2 -37.4 -6.1Q-35.7 -14.2 -34.7 -22.1ZM-33.6 -47.8 -16.2 -46.1Q-16.3 -45.1 -17 -44.3Q-17.8 -43.6 -19.9 -43.3V43.6Q-19.9 44.2 -21.5 45.1Q-23.2 46 -25.7 46.7Q-28.2 47.5 -30.8 47.5H-33.6ZM-19.9 -12.4Q-13.4 -10.6 -10 -8.1Q-6.6 -5.6 -5.5 -2.8Q-4.5 -0 -5.2 2.2Q-6 4.5 -7.9 5.8Q-9.8 7.1 -12.3 6.9Q-14.8 6.8 -17.3 4.4Q-17.1 1.5 -17.5 -1.4Q-18 -4.2 -18.8 -7Q-19.7 -9.8 -20.8 -11.9Z', c: 'M4 -39.1Q0.3 -33.3 -5.3 -27.5Q-11 -21.8 -17.9 -16.6Q-24.9 -11.5 -32.4 -7.3Q-40 -3.1 -47.5 -0.2L-48.1 -1.2Q-41.8 -5.4 -35.5 -11.1Q-29.2 -16.9 -23.7 -23.3Q-18.3 -29.8 -14.4 -36.1Q-10.6 -42.4 -9.1 -47.7L10.8 -42.7Q10.5 -41.7 9.4 -41.1Q8.2 -40.5 5.6 -40.3Q9 -35.8 14 -32.3Q19 -28.9 24.8 -26.3Q30.5 -23.7 36.5 -21.8Q42.5 -20 48 -18.6L48 -17.1Q43.5 -15.8 40.8 -11.9Q38 -8 37.3 -4.1Q30.2 -7.9 23.6 -12.9Q17.1 -18 12 -24.5Q6.9 -31 4 -39.1ZM7.9 16.4Q7.5 17.4 6 17.7Q4.5 18 1.9 17L5.4 16.7Q2.8 19 -1.6 21.6Q-6 24.1 -11.1 26.6Q-16.2 29.1 -21.4 31.2Q-26.7 33.2 -31.3 34.4V33.3H-24.8Q-25.2 39.6 -27 43.2Q-28.8 46.7 -31.3 47.6L-37.2 31.5Q-37.2 31.5 -35.6 31.2Q-34 30.8 -33 30.4Q-29.9 29.2 -26.3 26.4Q-22.8 23.6 -19.4 20.1Q-16 16.6 -13.2 13.1Q-10.5 9.6 -9.2 6.9ZM-34 32Q-30.1 32.1 -23.5 32.2Q-16.9 32.3 -8.4 32.3Q0.1 32.3 9.7 32.2Q19.3 32.1 29.2 32V33.4Q20.1 35.8 4.7 39Q-10.7 42.1 -30.8 45.5ZM12.8 -18.6Q12.8 -18.6 14.9 -17.1Q17 -15.6 19.8 -13.4Q22.5 -11.3 24.8 -9.3Q24.5 -7.7 22 -7.7H-24.1L-24.9 -10.5H6.2ZM30.7 -3.5Q30.7 -3.5 32.1 -2.4Q33.5 -1.4 35.6 0.3Q37.8 1.9 40.1 3.8Q42.5 5.6 44.5 7.3Q44 8.9 41.5 8.9H-41.9L-42.7 6.1H23ZM10 17.2Q20.3 19.4 26.8 23Q33.2 26.5 36.3 30.5Q39.5 34.5 40 38.2Q40.5 41.8 39 44.4Q37.5 46.9 34.6 47.5Q31.7 48.1 28 45.9Q26.5 42.3 24.3 38.5Q22.1 34.7 19.6 31.1Q17 27.4 14.4 24Q11.8 20.6 9.1 17.8Z'}, SH = {};
+  for (const k in G) SH[k] = new Path2D(G[k]);
+  const INK = '#10100c', TW = 150, TH = 200, STEP = 160, TOP = 14;
+  const TILES = [['danger', 'a', 0], ['turning point', 'b', 1], ['occasion', 'c', 0]], WORDS = ['crisis', 'opportunity'];
+  // the row runs off both sides of the card, so the third tile already shows its edge
+  Object.assign(cv.style, {inset: 'auto', top: 0, left: '-28px', width: 'calc(100% + 56px)', height: '100%'});
   function draw(p, t) {
-    const m = part(p, .62, .94), pull = ss(m);
-    B.forEach(([w, l, x, y, bw, bh, s, dark], i) => {
-      const a = part(p, i * .085, i * .085 + .13); if (a <= 0 && p < .01 && i) return;
-      const k = i || p > .001 ? back(Math.max(a, i ? 0 : .7)) : .92, X = mix(x, 155, pull), Y = mix(y, 160, pull) + Math.sin(t * 1.6 + i * 1.9) * 2.2 * (1 - pull);
-      g.save(); g.globalAlpha = 1 - part(m, .72, .96); g.translate(X, Y); g.scale(k * mix(1, .8, pull), k * mix(1, .8, pull));
-      bubble(0, 0, bw, bh, s, dark ? INK : '#fff');
-      txt(w, 0, 6, '900 37px Fraunces', dark ? '#fff' : INK, 'center'); txt(l, 0, 25, '700 12.5px Figtree', dark ? 'rgba(255,255,255,.72)' : 'rgba(16,16,12,.62)', 'center'); g.restore();
+    const s = p, mid = Math.sin(Math.PI * s), breathe = Math.sin(t * 1.7) * 1.6 * (1 - part(p, 0, .06));
+    TILES.forEach(([m, k, dark], i) => {
+      const x = 75 + STEP * (i - s) - breathe * (i === 2 ? 2.2 : 0), on = i === 1 ? 1 : i ? part(s, .25, .8) : 1 - part(s, .2, .75), z = i === 1 ? 1 + .045 * mid : mix(.94, 1, on);
+      g.save(); g.translate(x, TOP + TH / 2); g.scale(z, z);
+      g.globalAlpha = mix(.34, 1, on); g.fillStyle = dark ? INK : '#fff'; g.beginPath(); g.roundRect(-TW / 2, -TH / 2, TW, TH, 24); g.fill();
+      g.save(); g.translate(0, -15); g.scale(1.26, 1.26); g.fillStyle = dark ? '#fff' : INK; g.fill(SH[k]); g.restore();
+      txt(m, 0, TH / 2 - 17, '800 14.5px Figtree', dark ? 'rgba(255,255,255,.86)' : 'rgba(16,16,12,.72)', 'center'); g.restore();
     });
-    const f = part(m, .55, 1);
-    if (f > 0) {
-      const k = back(f); g.save(); g.translate(155, 150);
-      for (let i = 0; i < 3; i++) { const q = ((t * .45 + i / 3) % 1); g.globalAlpha = f * (1 - q) * .3; g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.ellipse(0, 0, 118 + q * 46, 88 + q * 46, 0, 0, 7); g.stroke(); }
-      g.globalAlpha = Math.min(1, f * 2.5); g.scale(k, k); bubble(0, 0, 132, 92, -1, INK); txt('Huh?', 0, 27, '900 92px Fraunces', '#fff', 'center'); g.restore();
-    }
+    // what the two in the middle say together
+    const y = TOP + TH + 16; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(2, y); g.lineTo(2, y + 6); g.quadraticCurveTo(2, y + 13, 9, y + 13); g.lineTo(301, y + 13); g.quadraticCurveTo(308, y + 13, 308, y + 6); g.lineTo(308, y); g.moveTo(155, y + 13); g.lineTo(155, y + 22); g.stroke();
+    WORDS.forEach((w, i) => { const u = i ? part(s, .52, .82) : 1 - part(s, .30, .56); if (u <= 0) return; g.save(); g.globalAlpha = ss(u); txt(w, 155, y + 72 + (i ? 1 : -1) * 16 * (1 - ss(u)), '900 50px Fraunces', INK, 'center'); g.restore(); });
   }
