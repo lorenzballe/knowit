@@ -4,7 +4,7 @@ name: Android bundle (unsigned for Play)
 # to. The upload key never comes here: the bundle is built with the debug
 # key (build.gradle.kts falls back to it without key.properties) and is
 # re-signed with the real upload key on the owner's computer before it goes
-# to Play.
+# to Play (tool/release/firma_android.sh; the steps, in store/GUIDA.md).
 #
 # Started by hand from the Actions tab, or by pushing a change to this file.
 # (Re-run to pick up main as it is.)
@@ -14,10 +14,10 @@ on:
     inputs:
       build_name:
         description: Version name (e.g. 1.0.1)
-        default: "1.0.1"
+        default: "1.0.3"
       build_number:
         description: Version code — higher than any already on Play
-        default: "2"
+        default: "10"
   push:
     branches: [main]
     paths:
@@ -28,8 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      BUILD_NAME: ${{ inputs.build_name || '1.0.1' }}
-      BUILD_NUMBER: ${{ inputs.build_number || '2' }}
+      BUILD_NAME: ${{ inputs.build_name || '1.0.3' }}
+      BUILD_NUMBER: ${{ inputs.build_number || '10' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,12 +38,13 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      # Pinned to the Flutter the bundle was last built with on the laptop.
-      # A newer stable asks for a newer Android Gradle Plugin than the
-      # project has, and refuses to build.
+      # Pinned to the Flutter the app is written and tested with: an older one
+      # misses things the code uses, a newer one may ask for newer Gradle,
+      # Android and Kotlin plugins than android/ has, and refuse to build.
+      # Raised together with android/settings.gradle.kts and the wrapper.
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.47.6"
+          flutter-version: "3.50.3"
           channel: stable
           cache: true
 

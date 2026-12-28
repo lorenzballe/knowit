@@ -440,7 +440,9 @@ class _StoryPlayerState extends State<StoryPlayer>
   }
 
   void _tapped(TapUpDetails d) {
-    if (d.globalPosition.dx < MediaQuery.sizeOf(context).width * 0.3) {
+    // Where it fell on the page, not in the window: on a tablet the page is a
+    // column in the middle of it.
+    if (d.localPosition.dx < MediaQuery.sizeOf(context).width * 0.3) {
       _back();
     } else {
       _next();

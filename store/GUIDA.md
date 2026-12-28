@@ -11,9 +11,9 @@ italiano, tedesco, spagnolo, francese, portoghese (Portogallo).
 - `<lingua>` è `en`, `it`, `de`, `es`, `fr` o `pt`.
 
 Le immagini sono numerate (01, 02…): caricale **in quest'ordine**. Sono
-otto per ogni dispositivo: Oggi, una carta da giocare, «Quanto sei
-sicuro?», la risposta col perché, i corsi, la sfida di oggi, i libri,
-il tuo viaggio.
+otto per ogni dispositivo: Oggi, una carta da giocare, il percorso di una
+materia, «Quanto sei sicuro?», la risposta col perché, i libri e i corsi,
+la sfida di oggi, il tuo viaggio.
 
 ## Le misure (dicembre 2026), già rispettate
 
@@ -55,8 +55,17 @@ ricontrolla misure e testi.
    tag: fino a 5 su quiz, cultura generale, apprendimento, scienza,
    rompicapo. Email: thebalecompany@gmail.com. Sito:
    https://astutetheapp.com
-4. **Note di rilascio** (quando carichi la versione) ← «What's New» /
-   «Novità» di ogni lingua (massimo 500 caratteri, già rispettato).
+4. **Il file dell'app** (Produzione → Crea nuova release). GitHub lo prepara,
+   la firma la metti tu, sul computer che ha la chiave di Google Play:
+   - su GitHub apri **Actions → Android bundle**, l'ultima riga con la
+     spunta verde, e in fondo alla pagina scarica **astute-aab-1.0.3-10**
+     (resta lì sette giorni; se non c'è più, «Run workflow» lo rifà);
+   - sul computer, nella cartella del progetto:
+     `bash tool/release/firma_android.sh`. Prende da solo l'ultimo file
+     scaricato, toglie la firma di prova, mette la tua e dice dove ha messo
+     il file da caricare;
+   - *Note di rilascio* ← «What's New» / «Novità» di ogni lingua (massimo
+     500 caratteri, già rispettato).
 5. **Contenuti dell'app** (menu in basso a sinistra):
    - *Norme sulla privacy:* https://astutetheapp.com/privacy
    - *Annunci:* **No, l'app non contiene annunci.**
@@ -74,7 +83,35 @@ ricontrolla misure e testi.
      «Famiglie».
    - *Sicurezza dei dati:* vedi la tabella più sotto.
    - *Eliminazione dell'account:* https://astutetheapp.com/delete-account
+   - *Servizi in primo piano* (foreground service): **nuovo dalla 1.0.3**,
+     perché ora lezioni e libri si ascoltano anche a schermo spento. Vedi i
+     testi qui sotto.
 6. **Panoramica della pubblicazione → Invia modifiche per la revisione.**
+
+### Servizi in primo piano: le risposte già scritte
+
+Tipo: **Media playback** (Riproduzione di contenuti multimediali). Caso
+d'uso: **Media playback**. Da incollare, in inglese:
+
+- *A cosa serve*
+
+  > When a reader presses play on a lesson or a book, Astute reads it aloud.
+  > The voice goes on with the screen locked or another app open, with play,
+  > pause and skip controls in the notification and on the lock screen. It
+  > starts only when the reader presses play, and stops when they pause it or
+  > close the player.
+
+- *Cosa succede se viene rimandato o interrotto*
+
+  > If it is deferred, the lesson does not start when the reader presses play.
+  > If it is interrupted, the voice stops in the middle of a sentence while
+  > the reader is walking or commuting with the phone in a pocket.
+
+- *Video* (Google lo vuole, come link): venti secondi girati su un telefono
+  Android. Apri una lezione, premi «Listen to this lesson», blocca lo schermo:
+  si vede il lettore sulla schermata di blocco e si sente la voce che
+  continua; premi pausa. Caricalo su YouTube come «Non in elenco» e incolla
+  il link.
 
 ## App Store Connect
 
@@ -142,7 +179,8 @@ l'eliminazione**. Nessun dato venduto, nessuna pubblicità.
 
 - **iPad:** sull'iPad l'app è la colonna del telefono al centro dello
   schermo, con il nero ai lati: gli screenshot iPad mostrano proprio questo,
-  com'è. Se non vuoi presentarla così, prima del primo invio si può rendere
+  com'è. Quanto è larga la colonna si cambia da remoto, senza una build
+  (`column.width`, da 390 a 700). Se non vuoi presentarla così, prima del primo invio si può rendere
   l'app solo per iPhone (dopo non si torna indietro), oppure dare all'app
   un'impaginazione per tablet.
 - **Le carte sono in inglese** in tutte le lingue: le schede lo dicono, e

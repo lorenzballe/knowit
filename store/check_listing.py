@@ -160,10 +160,11 @@ def live_shelves(root: Path = ROOT) -> dict[str, bool]:
     """The shelves of Explore the listing has named, and whether a reader of
     today's build meets them: in remote/explore.json, and not handed over to
     another ("replacedBy"). The ten-card paths became the courses in December
-    2026 and the short games went off, and the listing went on promising both."""
+    2026 and the short games went off, and the listing went on promising both;
+    a subject's path, later that month, is what the word means now."""
     sections = json.loads((root / "remote/explore.json").read_text(encoding="utf-8"))["sections"]
     shown = {s.get("block") for s in sections if not s.get("replacedBy")}
-    return {"explore.paths": "paths" in shown, "explore.games": "quick-games" in shown}
+    return {"explore.paths": bool(shown & {"path", "your-paths", "paths"}), "explore.games": "quick-games" in shown}
 
 
 def live_flags(root: Path = ROOT) -> dict[str, bool]:
@@ -253,8 +254,9 @@ FEATURES = {
     "share.challenge": {"en": [r"\bchallenge a friend\b"], "it": [r"\bsfid(?:a|are) un amico\b"],
                         "de": [r"\bFreund herauszufordern\b"], "es": [r"\bretar a un amigo\b"],
                         "fr": [r"\bd(?:é|e)fier un ami\b"], "pt": [r"\bdesafiar um amigo\b"]},
-    "explore.paths": {"en": [r"\bpaths?\b"], "it": [r"\bpercors[oi]\b"], "de": [r"\bpfade?n?\b"],
-                      "es": [r"\brutas?\b"], "fr": [r"\bparcours\b"], "pt": [r"\bpercursos?\b"]},
+    "explore.paths": {"en": [r"\bpaths?\b"], "it": [r"\bpercors[oi]\b"], "de": [r"\bpfade?n?\b", r"\bweg(?:es?)?\b"],
+                      "es": [r"\brutas?\b", r"\bcaminos?\b"], "fr": [r"\bparcours\b", r"\bchemins?\b"],
+                      "pt": [r"\bpercursos?\b", r"\bcaminhos?\b"]},
     "explore.games": {"en": [r"\bshort (?:challenges|games)\b"], "it": [r"\b(?:sfide|giochi) brevi\b"],
                       "de": [r"\bkurzen? (?:übungen|herausforderungen|spiele)\b"],
                       "es": [r"\b(?:desafíos|retos|juegos) (?:breves|cortos)\b"],

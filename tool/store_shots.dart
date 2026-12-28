@@ -18,8 +18,8 @@
 // sea farthest from land; a drawn card played through, the MRI counted in
 // Earths; a card
 // in words answered and asked how sure; the same answered at 80% and
-// turned over; Your journey; Explore at its top; its books, brought to the
-// top as a reader scrolling to them would stop; and the page of every course.
+// turned over; Your journey; Explore at its top; its page of books and
+// courses; and a subject's path, two steps in.
 //
 // The drawn cards are pages, which a test cannot run. Each is shown as its
 // own photograph, taken at the card's size on this phone by
@@ -30,7 +30,9 @@
 // ships (web/cards/thumbs/large/) stand in, in English.
 //
 // Nothing in them is made up about other readers: no crowd's counts and no
-// top list. The reader is made up, and only their own numbers are shown.
+// top list. The reader is made up, and only their own numbers are shown. Nor
+// does anyone's face sell the app: the row of what founders read is left out
+// of the page of books and courses, as the remote document may leave it out.
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
 import 'dart:convert';
@@ -51,6 +53,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -378,13 +381,15 @@ Widget _onPhone(Widget app, {bool fadeFoot = false}) => Directionality(
   ),
 );
 
-/// A screen of the app's own, alone, as a page pushed over it is.
+/// A screen of the app's own, alone, as a page pushed over it is: on a tablet,
+/// in the app's column like every other.
 Widget _page(Widget home) => MaterialApp(
   locale: _locale,
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   theme: buildAstutoTheme(Brightness.dark),
   debugShowCheckedModeBanner: false,
+  builder: (context, child) => PhoneFrame(child: child),
   home: home,
 );
 
@@ -416,29 +421,6 @@ Future<void> _decodeShown(WidgetTester tester) async {
     });
     await _settle(tester, 5);
   }
-}
-
-/// Explore's section [key], brought to the top of the screen, right under the
-/// status bar.
-Future<void> _scrollTo(WidgetTester tester, Key key) async {
-  final Finder down = find
-      .byWidgetPredicate(
-        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-      )
-      .first;
-  final Finder section = find.byKey(key);
-  final ScrollableState list = tester.state(down);
-  if (section.evaluate().isEmpty) {
-    list.position.jumpTo(0);
-    await _settle(tester, 4);
-    await tester.scrollUntilVisible(section, 300, scrollable: down);
-  }
-  await _settle(tester, 6);
-  list.position.jumpTo(
-    (list.position.pixels + tester.getRect(section.first).top - _insets.top - 6)
-        .clamp(0, list.position.maxScrollExtent),
-  );
-  await _settle(tester, 20);
 }
 
 /// The phone, held for [tester]: its size, its bars, Android, and the
@@ -503,6 +485,48 @@ Map<String, Object> _day(List<String> deck, {int read = 0}) => {
     ...deck.take(read),
   ],
 };
+
+/// The path photographed.
+const String _path = 'economics';
+
+/// A reader on Astute+ in the first chapter of [path]: two steps done, and
+/// four cards into the third.
+Map<String, Object> _onPath(LearnPath path) {
+  final List<CardsStep> steps = [
+    for (final PathStep s in path.chapters.first.steps)
+      if (s is CardsStep) s,
+  ];
+  final Map<String, Object> day = _day(_five, read: 2);
+  return {
+    ...day,
+    'knowit.plus': true,
+    'knowit.pathMarks': jsonEncode({
+      'follow:${path.id}':
+          '${_now.subtract(const Duration(days: 6)).millisecondsSinceEpoch ~/ 1000}',
+    }),
+    'knowit.seenIds': [
+      ...day['knowit.seenIds']! as List<String>,
+      for (final CardsStep s in steps.take(2)) ...s.cards.map((p) => p.id),
+      ...steps[2].cards.take(4).map((p) => p.id),
+    ],
+  };
+}
+
+/// [config] with no row of what founders read on Explore's pages.
+RemoteConfig _withoutFounders(RemoteConfig config) {
+  final Map<String, Object?> explore =
+      jsonDecode(jsonEncode(config.part('explore'))) as Map<String, Object?>;
+  for (final Object? page in explore['pages']! as List<Object?>) {
+    ((page! as Map<String, Object?>)['sections']! as List<Object?>).removeWhere(
+      (s) => (s! as Map<String, Object?>)['block'] == 'founders',
+    );
+  }
+  return RemoteConfig(
+    hash: '${config.hash}-store',
+    schema: config.schema,
+    parts: {...config.parts, 'explore': explore},
+  );
+}
 
 /// A reader twelve weeks in, on Astute+, as tool/site_shots.dart has them:
 /// what the phone would have written down, and each day's log.
@@ -758,30 +782,31 @@ void main() {
     await shoot(tester, 'shot-journey');
   });
 
-  testWidgets('6: explore at its top, its books, every course', (tester) async {
+  testWidgets('6: explore at its top, its books and courses', (tester) async {
     await open(tester, _day(_five, read: 2));
+    Remote.adopt(_withoutFounders(Remote.config));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
     await shoot(tester, 'shot-explore');
-    // Further down: the shelf brought to the top, under the status bar, as a
-    // reader scrolling to it would stop.
-    await _scrollTo(tester, const ValueKey('section-books'));
-    await shoot(tester, 'shot-books');
-    // And the page of every course, by its shelf's See all.
-    const Key courses = ValueKey('section-learn');
-    await _scrollTo(tester, courses);
-    final AppLocalizations l = AppLocalizations.of(
-      tester.element(find.byKey(courses).first),
-    );
-    await tester.tap(
-      find
-          .descendant(
-            of: find.byKey(courses),
-            matching: find.text(l.learnSeeAll),
-          )
-          .first,
-    );
+    await tester.tap(find.byKey(const ValueKey('page-learn-off')));
     await _settle(tester, 30);
-    await shoot(tester, 'shot-courses');
+    await shoot(tester, 'shot-learn');
+  });
+
+  testWidgets("7: a subject's path, two steps in", (tester) async {
+    // Opened once first, so the courses the path goes through are known.
+    await open(tester, _day(_five));
+    final LearnPath path = pathById(_path)!;
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, _onPath(path));
+    await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
+    await _settle(tester, 24);
+    // The chip is keyed by the subject's name, not by the path's key.
+    final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
+    await tester.ensureVisible(chip);
+    await _settle(tester, 6);
+    await tester.tap(chip);
+    await _settle(tester, 30);
+    await shoot(tester, 'shot-path');
   });
 }

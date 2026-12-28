@@ -389,17 +389,24 @@ class MiniDockCapsule extends StatelessWidget {
     VoidCallback leave,
   ) async {
     final BuildContext? under = BookPlayerRoom.navigator.currentContext;
-    if (under == null) return;
+    final RenderObject? room = BookPlayerRoom
+        .navigator
+        .currentState
+        ?.overlay
+        ?.context
+        .findRenderObject();
+    if (under == null || room is! RenderBox) return;
     HapticFeedback.mediumImpact();
     final l = context.l10n;
-    final Size screen = MediaQuery.sizeOf(context);
+    // Laid in the navigator's own room: on a tablet, the column in the middle.
+    final Offset here = room.globalToLocal(at);
     final bool? close = await showMenu<bool>(
       context: under,
       position: RelativeRect.fromLTRB(
-        at.dx,
-        at.dy - 56,
-        screen.width - at.dx,
-        screen.height - at.dy,
+        here.dx,
+        here.dy - 56,
+        room.size.width - here.dx,
+        room.size.height - here.dy,
       ),
       items: [
         PopupMenuItem<bool>(

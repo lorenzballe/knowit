@@ -352,7 +352,7 @@ class _AstutoAppState extends State<AstutoApp> {
       // document brings new ones.
       builder: (context, child) {
         DayGround.on = !context.p.isDark;
-        return _PhoneFrame(
+        return PhoneFrame(
           child: RemoteWordsScope(
             child: GateKeeper(
               app: _app,
@@ -374,26 +374,34 @@ class _AstutoAppState extends State<AstutoApp> {
   }
 }
 
-/// Astute is a phone app served from a web page, so on anything wider than a
-/// handset it sits in a centred column at handset width rather than stretching
-/// a card across a desktop monitor.
-class _PhoneFrame extends StatelessWidget {
-  final Widget? child;
-  const _PhoneFrame({required this.child});
+/// How wide the app stands on a screen wider than a phone's, in points: on a
+/// tablet, and on the web page at a desk.
+const RemoteNumber kColumnWidth = RemoteNumber(
+  'column.width',
+  fallback: 460,
+  min: 390,
+  max: 700,
+);
 
-  static const double _maxWidth = 460;
+/// Astute is a phone app served from a web page, so on anything wider than a
+/// handset it sits in a centred column ([kColumnWidth]) rather than stretching
+/// a card across a desktop monitor.
+class PhoneFrame extends StatelessWidget {
+  final Widget? child;
+  const PhoneFrame({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
     final content = child ?? const SizedBox.shrink();
-    final width = MediaQuery.sizeOf(context).width;
-    if (width <= _maxWidth) return content;
+    final double wide = kColumnWidth.value.toDouble();
+    final MediaQueryData media = MediaQuery.of(context);
+    if (media.size.width <= wide) return content;
 
     return ColoredBox(
       color: context.p.surface,
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _maxWidth),
+          constraints: BoxConstraints(maxWidth: wide),
           child: ClipRect(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -401,7 +409,13 @@ class _PhoneFrame extends StatelessWidget {
                   vertical: BorderSide(color: context.p.line),
                 ),
               ),
-              child: content,
+              // The column is the app's whole screen: what measures itself by
+              // the screen's width measures the column's. By the tablet's, a
+              // row of books ran 572 points out of an iPad's.
+              child: MediaQuery(
+                data: media.copyWith(size: Size(wide, media.size.height)),
+                child: content,
+              ),
             ),
           ),
         ),

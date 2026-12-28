@@ -24,6 +24,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../models/pill.dart';
+import '../../../utils/window.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../explore_block.dart';
 import 'feed_block.dart' show filmTile;
@@ -331,9 +332,8 @@ class _CoverMosaicState extends State<CoverMosaic>
   bool _onScreen() {
     final RenderObject? box = context.findRenderObject();
     if (box is! RenderBox || !box.attached || !box.hasSize) return false;
-    final Size screen = MediaQuery.sizeOf(context);
     final Rect shown = (box.localToGlobal(Offset.zero) & box.size).intersect(
-      Offset.zero & screen,
+      Offset.zero & windowSizeOf(context),
     );
     return shown.width > box.size.width * 0.6 && shown.height > 0;
   }

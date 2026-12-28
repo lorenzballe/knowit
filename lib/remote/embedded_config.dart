@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "dc3d522dab632dff",
+ "hash": "791553b115615a4f",
  "app": {
   "gate": null,
   "flags": {
@@ -674,11 +674,11 @@ const String kEmbeddedRemote = r'''
       },
       "subtitle": {
        "en": "Pick one thing and get good at it.",
-       "it": "Scegli una cosa e diventaci bravo.",
+       "it": "Scegli una cosa e imparala bene.",
        "de": "Such dir etwas aus und werd gut darin.",
-       "es": "Elige una cosa y hazte bueno en ella.",
-       "fr": "Choisis une chose et deviens bon.",
-       "pt": "Escolhe uma coisa e fica bom nela.",
+       "es": "Elige una cosa y domínala.",
+       "fr": "Choisis une chose et maîtrise-la.",
+       "pt": "Escolhe uma coisa e domina-a.",
        "nl": "Kies iets en word er goed in.",
        "pl": "Wybierz jedną rzecz i opanuj ją.",
        "ru": "Выбери одно и разберись как следует.",
@@ -2710,11 +2710,11 @@ const String kEmbeddedRemote = r'''
     },
     "subtitle": {
      "en": "Pick one thing and get good at it.",
-     "it": "Scegli una cosa e diventaci bravo.",
+     "it": "Scegli una cosa e imparala bene.",
      "de": "Such dir etwas aus und werd gut darin.",
-     "es": "Elige una cosa y hazte bueno en ella.",
-     "fr": "Choisis une chose et deviens bon.",
-     "pt": "Escolhe uma coisa e fica bom nela.",
+     "es": "Elige una cosa y domínala.",
+     "fr": "Choisis une chose et maîtrise-la.",
+     "pt": "Escolhe uma coisa e domina-a.",
      "nl": "Kies iets en word er goed in.",
      "pl": "Wybierz jedną rzecz i opanuj ją.",
      "ru": "Выбери одно и разберись как следует.",

@@ -72,6 +72,9 @@ More than 400 cards are drawn to be played. Turn a painting until the smear on i
 What your "sure" is worth
 Every time you say how sure you are, Astute keeps count. Your profile shows how often you are right when you say 70%, 80% or 90%: where you know more than you think, and where you are sure and wrong.
 
+A path for every subject
+Every subject has its path, and so do twelve skills, from critical thinking to money. Short chapters, a few steps each, in order: one theme at a time, then five questions at the end of the chapter, to see what stayed. You always know where you are and what comes next. The first step of every path is free.
+
 Explore, when your five are done
 Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Something new every day: a number to remember, a question with no right answer, a guess, a true story. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A maths problem a day. The big ideas of a bestseller in five cards, one book free every week. Short courses, five lessons each: the first you start is free.
 
@@ -82,7 +85,7 @@ Free, with no ads
 Every morning you get five cards: two chosen for you and three at random from your subjects. Explore, your score, your level and how well you know yourself are free too. There are no ads.
 
 Astute+
-All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note on you every week; an assistant that explains any card, then tests you on it; every course and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel at least 24 hours before they end and you pay nothing.
+All five cards chosen for you every day, at your level, and the ones you miss come back until they stick. Your journey, week by week; a note on you every week; an assistant that explains any card, then tests you on it; every path, every course and every book whole; every day you have read. The yearly plan starts with 14 days free: cancel at least 24 hours before they end and you pay nothing.
 
 How the cards are made
 An AI model writes every card ahead of time, and each one names where its facts come from, so you can check it. Most are read again by a second model acting as a critic, and what it cannot confirm goes on a list for a person to check. A card that enough readers flag as wrong stops being shown until someone has checked it.
@@ -120,6 +123,9 @@ Più di 400 carte sono disegnate per essere giocate. Gira un quadro finché la m
 Quanto vale il tuo «sono sicuro»
 Ogni volta che dici quanto sei sicuro, Astute tiene il conto. Nel profilo vedi quante volte hai ragione quando dici 70%, 80% o 90%: dove ne sai più di quanto pensi, e dove sei sicuro e sbagli.
 
+Un percorso per ogni materia
+Ogni materia ha il suo percorso, e ce l'hanno anche dodici abilità, dal pensiero critico ai soldi. Capitoli brevi, poche tappe ciascuno, in ordine: un tema alla volta e, alla fine del capitolo, cinque domande per vedere cosa ti è rimasto. Sai sempre dove sei e cosa viene dopo. La prima tappa di ogni percorso è gratis.
+
 Esplora, quando hai finito le tue cinque
 La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Una cosa nuova ogni giorno: un numero da ricordare, una domanda senza risposta giusta, una stima, una storia vera. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Un problema di matematica al giorno. Le grandi idee di un bestseller in cinque carte, un libro gratis ogni settimana. Corsi brevi, cinque lezioni l'uno: il primo che cominci è gratis.
 
@@ -130,7 +136,7 @@ Gratis, senza pubblicità
 Ogni mattina hai cinque carte: due scelte per te e tre a caso dalle tue materie. Esplora, il punteggio, il livello e quanto ti conosci sono gratis anche loro. Non c'è pubblicità.
 
 Astute+
-Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota su di te ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni corso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici almeno 24 ore prima che finiscano, non paghi nulla.
+Tutte e cinque le carte scelte per te ogni giorno, al tuo livello, e quelle che sbagli tornano finché non restano. Il tuo viaggio, settimana per settimana; una nota su di te ogni settimana; un assistente che ti spiega qualsiasi carta e poi ti mette alla prova; ogni percorso, ogni corso e ogni libro interi; tutti i giorni che hai letto. L'abbonamento annuale parte con 14 giorni gratis: se lo disdici almeno 24 ore prima che finiscano, non paghi nulla.
 
 Come nascono le carte
 Ogni carta è scritta in anticipo da un modello di intelligenza artificiale, e ognuna cita la fonte da cui vengono i fatti, così puoi controllarla. La maggior parte viene riletta da un secondo modello che fa da critico, e quello che non riesce a confermare finisce in una lista che controlla una persona. Una carta che abbastanza lettori segnalano come sbagliata smette di uscire finché qualcuno non l'ha verificata.
