@@ -58,69 +58,70 @@ TARGETS = [
 ]
 
 # The story, in the order the stores show it: what Astute is, the card you
-# play, the question no other quiz asks, the why, the courses, the day's
-# challenge, the books, and where it takes you.
-ORDER = ["today", "drawn", "sure", "answer", "courses", "explore", "books", "journey"]
+# play, the path that says where it leads (the first three are all a search
+# shows), the question no other quiz asks, the why, the books and courses,
+# the day's challenge, and who you become.
+ORDER = ["today", "drawn", "path", "sure", "answer", "learn", "explore", "journey"]
 
 CAPTIONS = {
     "en": {
         "today": ("Five cards a day. A little sharper.", "Real questions, from the subjects you choose."),
         "drawn": ("Cards you play, not just read.", "Tap, drag, and watch the answer happen."),
+        "path": ("A path for every subject.", "Short steps, in order. The first is free."),
         "sure": ("How sure are you?", "Say it before you see the answer."),
         "answer": ("Then see why.", "The answer, the trap and the source."),
-        "courses": ("Short courses. Five lessons each.", "Read or listen, a few minutes at a time."),
         "explore": ("Today’s challenge, the same for everyone.", "Five questions, up to 500 points."),
-        "books": ("Big books, in five cards.", "The ideas of bestsellers, in a few minutes."),
+        "learn": ("Big books. Short courses.", "Read or listen, a few minutes at a time."),
         "journey": ("Watch yourself get sharper.", "Your score and your skills, week by week, with Astute+."),
     },
     "it": {
         "today": ("Cinque carte al giorno. Un po’ più svegli.", "Domande vere, dalle materie che scegli tu."),
         "drawn": ("Carte da giocare, non solo da leggere.", "Tocchi, trascini, e la risposta prende forma."),
+        "path": ("Un percorso per ogni materia.", "Tappe brevi, in ordine. La prima è gratis."),
         "sure": ("Quanto sei sicuro?", "Dillo prima di vedere la risposta."),
         "answer": ("Poi scopri il perché.", "La risposta, la trappola e la fonte."),
-        "courses": ("Corsi brevi. Cinque lezioni l’uno.", "Da leggere o ascoltare, pochi minuti alla volta."),
         "explore": ("La sfida di oggi, uguale per tutti.", "Cinque domande, fino a 500 punti."),
-        "books": ("Grandi libri in cinque carte.", "Le idee dei bestseller, in pochi minuti."),
+        "learn": ("Grandi libri. Corsi brevi.", "Da leggere o ascoltare, pochi minuti alla volta."),
         "journey": ("Guarda quanto migliori.", "Il punteggio e le tue abilità, settimana per settimana, con Astute+."),
     },
     "de": {
         "today": ("Fünf Karten am Tag. Ein bisschen klüger.", "Echte Fragen aus den Fächern, die du wählst."),
         "drawn": ("Karten zum Spielen, nicht nur zum Lesen.", "Tippen, ziehen und die Antwort entstehen sehen."),
+        "path": ("Ein Weg für jedes Fach.", "Kurze Schritte, der Reihe nach. Der erste ist gratis."),
         "sure": ("Wie sicher bist du?", "Sag es, bevor du die Antwort siehst."),
         "answer": ("Dann erfährst du, warum.", "Die Antwort, die Falle und die Quelle."),
-        "courses": ("Kurze Kurse. Je fünf Lektionen.", "Zum Lesen oder Hören, immer nur ein paar Minuten."),
         "explore": ("Die Herausforderung des Tages, für alle gleich.", "Fünf Fragen, bis zu 500 Punkte."),
-        "books": ("Große Bücher in fünf Karten.", "Die Ideen von Bestsellern, in wenigen Minuten."),
+        "learn": ("Große Bücher. Kurze Kurse.", "Zum Lesen oder Hören, immer nur ein paar Minuten."),
         "journey": ("Sieh, wie du schärfer wirst.", "Deine Punktzahl und deine Fähigkeiten, Woche für Woche, mit Astute+."),
     },
     "es": {
         "today": ("Cinco cartas al día. Un poco más listo.", "Preguntas de verdad, de los temas que eliges."),
         "drawn": ("Cartas para jugar, no solo para leer.", "Toca, arrastra y mira cómo ocurre la respuesta."),
+        "path": ("Un camino para cada tema.", "Pasos cortos, en orden. El primero es gratis."),
         "sure": ("¿Cómo de seguro estás?", "Dilo antes de ver la respuesta."),
         "answer": ("Y luego, el porqué.", "La respuesta, la trampa y la fuente."),
-        "courses": ("Cursos cortos. Cinco lecciones cada uno.", "Para leer o escuchar, en pocos minutos."),
         "explore": ("El reto de hoy, igual para todos.", "Cinco preguntas, hasta 500 puntos."),
-        "books": ("Grandes libros en cinco cartas.", "Las ideas de los bestsellers, en pocos minutos."),
+        "learn": ("Grandes libros. Cursos cortos.", "Para leer o escuchar, en pocos minutos."),
         "journey": ("Mira cómo te vuelves más agudo.", "Tu puntuación y tus habilidades, semana a semana, con Astute+."),
     },
     "fr": {
         "today": ("Cinq cartes par jour. Un peu plus vif.", "De vraies questions, dans les sujets que tu choisis."),
         "drawn": ("Des cartes à jouer, pas seulement à lire.", "Touche, fais glisser, et regarde la réponse arriver."),
+        "path": ("Un chemin pour chaque sujet.", "De petites étapes, dans l’ordre. La première est gratuite."),
         "sure": ("À quel point es-tu sûr ?", "Dis-le avant de voir la réponse."),
         "answer": ("Puis découvre pourquoi.", "La réponse, le piège et la source."),
-        "courses": ("Des cours courts. Cinq leçons chacun.", "À lire ou à écouter, quelques minutes à la fois."),
         "explore": ("Le défi du jour, le même pour tous.", "Cinq questions, jusqu’à 500 points."),
-        "books": ("Les grands livres en cinq cartes.", "Les idées des best-sellers, en quelques minutes."),
+        "learn": ("De grands livres. Des cours courts.", "À lire ou à écouter, quelques minutes à la fois."),
         "journey": ("Regarde-toi progresser.", "Ton score et tes compétences, semaine après semaine, avec Astute+."),
     },
     "pt": {
         "today": ("Cinco cartas por dia. Um pouco mais esperto.", "Perguntas a sério, dos temas que escolhes."),
         "drawn": ("Cartas para jogar, não só para ler.", "Toca, arrasta e vê a resposta acontecer."),
+        "path": ("Um caminho para cada tema.", "Passos curtos, por ordem. O primeiro é grátis."),
         "sure": ("Quão seguro estás?", "Diz antes de veres a resposta."),
         "answer": ("Depois, descobre porquê.", "A resposta, a armadilha e a fonte."),
-        "courses": ("Cursos curtos. Cinco lições cada um.", "Para ler ou ouvir, poucos minutos de cada vez."),
         "explore": ("O desafio de hoje, igual para todos.", "Cinco perguntas, até 500 pontos."),
-        "books": ("Grandes livros em cinco cartas.", "As ideias dos best-sellers, em poucos minutos."),
+        "learn": ("Grandes livros. Cursos curtos.", "Para ler ou ouvir, poucos minutos de cada vez."),
         "journey": ("Vê-te ficar mais afiado.", "A tua pontuação e as tuas competências, semana a semana, com Astute+."),
     },
 }
@@ -377,6 +378,11 @@ def main(argv: list[str]) -> int:
                 pic = compose(Image.open(src), title, under, size, tablet)
                 assert pic.size == size, (pic.size, size)
                 save(pic, HERE / store / lang / folder / f"{n:02d}-{name}.jpg")
+            # The folder is loaded whole: nothing of an older story stays in it.
+            kept = {f"{n:02d}-{name}.jpg" for n, name in enumerate(ORDER, 1)}
+            for old in (HERE / store / lang / folder).glob("[0-9][0-9]-*.jpg"):
+                if old.name not in kept:
+                    old.unlink()
         faces = raw.parent / "faces" / lang / "android"
         if faces.exists():
             save(feature_graphic(lang, faces), HERE / "google-play" / lang / "feature-graphic.jpg")

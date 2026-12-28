@@ -210,7 +210,7 @@ class OtherLanguagesTest(unittest.TestCase):
         self.assertTrue(any("[pt]" in p and "Google Play refuses" in p for p in found), found)
 
     def test_whats_new_is_held_to_play_500(self):
-        found = problems(swapped("La primera versión de Astute.", "La primera versión de Astute. " + "x" * 500))
+        found = problems(swapped("Astute, toda nueva.", "Astute, toda nueva. " + "x" * 500))
         self.assertTrue(any("[es] What's New" in p and "500" in p for p in found), found)
 
 
