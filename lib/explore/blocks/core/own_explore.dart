@@ -386,6 +386,9 @@ const List<Map<String, Object?>> kOwnExplorePagesJson = [
   {
     'id': 'learn',
     'icon': 'book',
+    'find': {
+      'en': ['books', 'book', 'courses', 'course'],
+    },
     'sections': [
       {
         'id': 'learn-begun',

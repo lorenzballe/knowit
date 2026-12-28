@@ -31,7 +31,7 @@
   "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (a person, a number, a side to pick, a hard one, a story or an estimate, by weekday), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
     {
-      "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
+      "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
       "id": "learn",
       "icon": "book",
       "title": {
@@ -48,6 +48,21 @@
         "ja": "本とコース",
         "ko": "책과 코스",
         "zh": "书和课程"
+      },
+      "find": {
+        "en": ["books", "book", "courses", "course", "lessons", "library", "reading"],
+        "it": ["libri", "libro", "corsi", "corso", "lezioni", "libreria", "lettura"],
+        "de": ["bücher", "buch", "kurse", "kurs", "lektionen", "bibliothek", "lesen"],
+        "es": ["libros", "libro", "cursos", "curso", "lecciones", "biblioteca", "lectura"],
+        "fr": ["livres", "livre", "cours", "leçons", "bibliothèque", "lecture"],
+        "pt": ["livros", "livro", "cursos", "curso", "lições", "biblioteca", "leitura"],
+        "nl": ["boeken", "boek", "cursussen", "cursus", "lessen", "bibliotheek", "lezen"],
+        "pl": ["książki", "książka", "kursy", "kurs", "lekcje", "biblioteka", "czytanie"],
+        "ru": ["книги", "книга", "курсы", "курс", "уроки", "библиотека", "чтение"],
+        "tr": ["kitaplar", "kitap", "kurslar", "kurs", "dersler", "kütüphane", "okuma"],
+        "ja": ["本", "書籍", "コース", "講座", "レッスン", "読書"],
+        "ko": ["책", "도서", "코스", "강의", "레슨", "독서"],
+        "zh": ["书", "书籍", "课程", "课", "图书", "阅读"]
       },
       "sections": [
         {

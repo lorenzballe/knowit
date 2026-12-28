@@ -238,6 +238,33 @@ Map<String, Map<String, List<String>>> pathFinders() {
 
 (RemoteConfig, Map<String, Map<String, List<String>>>)? _finders;
 
+/// The small words of a search, by language: what people wrap a thing in
+/// when they ask for help with it ("learn", "better", "più"), which says what
+/// they want done, not what about. The document's `small`, or the build's.
+Map<String, List<String>> pathSmallWords() {
+  final RemoteConfig config = Remote.config;
+  if (_small
+      case (final RemoteConfig from, final Map<String, List<String>> made)
+      when identical(from, config)) {
+    return made;
+  }
+  Map<String, List<String>> made = const {};
+  for (final RemoteConfig c in {config, Remote.embedded}) {
+    if (c.part('paths')['small'] case final Map<Object?, Object?> all) {
+      made = {
+        for (final MapEntry(key: language, value: words) in all.entries)
+          if (language is String && words is List)
+            language: [...words.whereType<String>()],
+      };
+      break;
+    }
+  }
+  _small = (config, made);
+  return made;
+}
+
+(RemoteConfig, Map<String, List<String>>)? _small;
+
 /// Every path, the subjects' first, each in the order the app lists them.
 List<LearnPath> everySubjectPath() => [
   for (final String key in kTopics.keys) ?subjectPath(key),
