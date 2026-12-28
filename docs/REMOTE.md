@@ -743,7 +743,7 @@ examples in `remote/examples/today-*.json`.
   "cards": [
    {"id": "video-eratosthenes", "present": "video"},
    {"dealt": true},
-   {"id": "economics-corruption-2", "present": "story"},
+   {"id": "sport-ancient-2", "present": "story"},
    {"id": "cinema-foley-8", "present": "full",
     "cover": {"kicker": {"en": "Up close", "it": "Da vicino"},
               "button": {"en": "Open it", "it": "Aprila"}}},

@@ -301,6 +301,18 @@ class Links(unittest.TestCase):
                 for one in rule.split(','):
                     self.assertNotIn(one.strip(), {'.ios', '.android', '.desktop', '.js'}, f'{sheet.name}: {rule.strip()[:80]}')
 
+    def test_the_cards_played_on_the_page_are_in_the_app(self):
+        """The pile of "Play one now": each card has its page on the site and
+        is one a reader of the app can still meet, not one taken out."""
+        live = {c['id'] for c in json.loads((ROOT / 'web/cards/v2/cards.json').read_text(encoding='utf-8'))['cards']
+                if not c.get('disabled')}
+        for page in (SITE / 'index.html', SITE / 'it/index.html'):
+            pages = re.findall(r'data-page="([^"]+)"', page.read_text(encoding='utf-8'))
+            self.assertGreaterEqual(len(pages), 4, page)
+            for one in pages:
+                self.assertTrue((ROOT / 'web' / one.lstrip('/')).exists(), one)
+                self.assertIn(Path(one).stem, live)
+
     def test_every_link_and_source_on_every_page_resolves(self):
         for page in PAGES:
             text = page.read_text(encoding="utf-8")
