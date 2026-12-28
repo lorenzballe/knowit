@@ -112,7 +112,9 @@ void main() {
     test('the second scene asks the bank\'s question of a card that asks '
         'how sure, and the third shows a card\'s back as the bank has it', () {
       final sure = PillBank.byId(kIntroSureCard)!;
-      expect(sure.question, kIntroSureQuestion);
+      // The welcome sets its apostrophes as a book does; the bank's are
+      // typed.
+      expect(sure.question, kIntroSureQuestion.replaceAll('’', "'"));
       expect(topicKeyForName(sure.topic), kIntroSureSubject);
       expect(sure.isGraded, isTrue, reason: 'a card that asks how sure');
       expect(kIntroRightOfTen, lessThan(10));

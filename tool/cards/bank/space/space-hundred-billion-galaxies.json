@@ -34,5 +34,5 @@
   "source": "Conselice et al., 2016",
   "reference": "https://www.nottingham.ac.uk/news/pressreleases/2016/october/there-are-at-least-two-trillion-galaxies-in-the-universe-ten-times-more-than-previously-thought.aspx (earlier counts of 100 to 200 billion; up to 2 trillion with those too faint to see)",
   "written": "2026-11-03",
-  "pick": 1
+  "disabled": true
 }

@@ -83,5 +83,6 @@
   "source": "CDC NCHS, Mortality in the United States",
   "source_kind": "statistics",
   "reference": "Kochanek, Murphy, Xu & Arias, Mortality in the United States, 2023, NCHS Data Brief No. 521, 2024",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

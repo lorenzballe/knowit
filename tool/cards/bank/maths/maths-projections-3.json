@@ -61,5 +61,5 @@
   "source_kind": "news_archive",
   "reference": "https://news.fiu.edu/2017/03/a-different-world-map-makes-classroom-debut/110071",
   "written": "2026-10-17",
-  "pick": 2
+  "disabled": true
 }

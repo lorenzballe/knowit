@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Style: the words act. A full stop held for as long as the other person stays quiet. Usual gap between turns about 0.2 s
+     (Stivers et al., PNAS, 2009); a silence of four seconds already brings feelings of rejection (Koudenburg, Postmes and
+     Gordijn, J. Exp. Soc. Psychol., 2011); long gaps are awkward between strangers, not between friends (Templeton et al.,
+     Phil. Trans. R. Soc. B, 2023). The three full stops of the answer are to one scale. -->
+<title>The silence</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><script src="kit/vendor/gsap.min.js"></script>
+<style>
+.in{pointer-events:none}.in .foot,.in .keep{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.4cqh,18.5px);position:relative}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 2.1cqh);font:900 max(6.4cqh,33px)/.98 var(--display);letter-spacing:-.03em;margin:0;opacity:0}
+#sum{font:600 max(2.35cqh,14px)/1.36 var(--body);margin:0;text-wrap:pretty}
+/* the sentence, twice: in ink on the card, and in the card's colour inside the silence that covers it */
+.words{position:absolute;inset:0;font:900 max(15.4cqh,25cqw)/.84 var(--display);letter-spacing:-.05em;pointer-events:none}
+.words span{position:absolute;white-space:nowrap}
+#over{color:var(--c)}
+#hold{position:absolute;inset:0;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dot{position:absolute;left:0;top:0;border-radius:50%;background:var(--k);pointer-events:none;will-change:width,height}
+#pulse{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 2px var(--k);pointer-events:none}
+.hint{transition:opacity .2s;position:absolute;left:28px;right:130px;bottom:30px;font:700 14px/1.3 var(--body);margin:0}
+.mark{position:absolute;font:600 max(2.2cqh,13px)/1.25 var(--body);opacity:0;pointer-events:none;white-space:nowrap;transform:translateX(-50%);text-align:center}
+.mark b{display:block;font:900 max(3.9cqh,21px)/1 var(--display);letter-spacing:-.02em;margin-bottom:4px}
+.stop{position:absolute;border-radius:50%;background:var(--k);pointer-events:none}
+.kit-app .card .keep{background:#fff}
+</style>
+<article class="card" id="card" data-topic="life" data-kind="The word is the picture">
+  <div class="words" id="under"><span class="a">I love</span><span class="b">you</span></div>
+  <div id="dot"></div>
+  <div class="words" id="over"><span class="a">I love</span><span class="b">you</span></div>
+  <div id="pulse"></div>
+  <div class="stop gone" id="s0"></div><div class="stop gone" id="s1"></div>
+  <div class="mark" id="m0"><b>0.2 s</b>usual gap</div><div class="mark" id="m1"></div><div class="mark" id="m2"><b>4 s</b>rejection</div>
+  <div id="hold" data-drag role="button" aria-label="Press and hold the full stop"></div>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">HOLD IT</span></div>
+    <h2 class="q" id="q">You say something, and the other person goes quiet. How long before it feels like rejection?</h2>
+    <p id="head">After about<br>four seconds.</p>
+    <div class="stagebox"></div>
+    <p class="hint" id="hint">Press and hold the full stop.<br>Let go when it’s awkward.</p>
+    <p id="sum" class="gone">Between friends, though, long pauses are common and mark closeness.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The same signal can mean opposite things, depending on who sends it.</div>
+    <div class="foot gone" id="foot"><span class="src">Source · Koudenburg, 2011; Templeton, 2023</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, card = $('card'), dot = $('dot'), over = $('over'), REST = .2; let W, H, k = 36, at = [0, 0], r = 0, from = 0, raf = 0, done = false, yours = 0, buzz = 0;
+  const px = (e, o) => { for (const n in o) e.style[n] = o[n] + 'px'; };
+  const round = (e, cx, cy, R) => px(e, {left: cx - R, top: cy - R, width: 2 * R, height: 2 * R});
+  function grow(R) { r = R; $('hint').style.opacity = !done && at[1] + R > H - 74 ? 0 : 1; round(dot, ...at, R); over.style.clipPath = over.style.webkitClipPath = `circle(${R}px at ${at[0]}px ${at[1]}px)`; }
+  function lay() {
+    W = card.offsetWidth; H = card.offsetHeight; const top = $('q').offsetTop + $('q').offsetHeight, bot = H - 78, set = [...document.querySelectorAll('.words')];
+    const a0 = set[0].querySelector('.a'), b0 = set[0].querySelector('.b'); for (const w of set) w.style.fontSize = '100px';
+    const fs = Math.min((W - 40) / a0.offsetWidth * 100, (bot - top - 24) / 1.78); for (const w of set) w.style.fontSize = fs + 'px';
+    const y = top + (bot - top - fs * 1.74) * .5 - fs * .02, l = 20; for (const w of set) { px(w.querySelector('.a'), {left: l, top: y}); px(w.querySelector('.b'), {left: l, top: y + fs * .8}); }
+    // the full stop stands on the line, just after the last letter
+    k = W * .11; const R0 = Math.max(REST * k, fs * .088); at = [l + b0.offsetWidth + R0 + fs * .035, y + fs * .8 + fs * .742 - R0]; REST_R = R0;
+  }
+  let REST_R = 8, T0 = 0;
+  const secs = () => (performance.now() - from) / 1000, size = t => REST_R + Math.max(0, t - REST) * k;
+  function tick() { const t = secs(); grow(size(t)); if (Math.floor(t) > buzz) { buzz = Math.floor(t); Kit.haptic('light'); } if (t >= 5.2) return release(); raf = requestAnimationFrame(tick); }
+  function press(e) { if (done || raf) return; e && e.preventDefault(); if (e && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 90 && e.clientY < $('q').offsetTop + $('q').offsetHeight) return; if (e) try { $("hold").setPointerCapture(e.pointerId); } catch (_) {} from = performance.now(); buzz = 0; $('pulse').style.opacity = 0; pulse && pulse.kill(); tick(); }
+  function release() { if (!raf || done) return; cancelAnimationFrame(raf); raf = 0; const t = secs(); if (t < .45) { grow(REST_R); breathe(); return; } yours = t; end(); }
+  // ---- three silences to one scale, in a row, as three full stops: the usual gap, the reader's, and the one that hurts ----
+  function end() {
+    done = true; Kit.haptic('success'); Kit.answer({choice: yours.toFixed(1) + ' s', correct: null}); $('tag').textContent = 'TO SCALE'; $('hint').classList.add('gone'); $('hold').classList.add('gone'); const rows = ['sum', 'keep', 'foot'].map($); rows.forEach(e => e.classList.remove('gone')); $('q').style.opacity = 0; ['s0', 's1'].forEach(i => $(i).classList.remove('gone'));
+    $('m1').innerHTML = `<b>${yours.toFixed(1)} s</b>you`; const g = figure();
+    if (Kit.calm || typeof gsap === 'undefined') { document.querySelectorAll('.words').forEach(w => w.style.opacity = 0); place(g); ['head', 'm0', 'm1', 'm2'].forEach(i => $(i).style.opacity = 1); return; }
+    const o = {x: at[0], y: at[1], r}; gsap.to('.words', {opacity: 0, duration: .28}); place(g, true); gsap.set(['#s0', '#s1'], {scale: 0, transformOrigin: '50% 100%'});
+    gsap.to(o, {x: g.c[2].x, y: g.c[2].y, r: g.c[2].r, duration: .85, ease: 'power3.inOut', onUpdate: () => { at = [o.x, o.y]; grow(o.r); }});
+    gsap.to('#s1', {scale: 1, duration: .5, delay: .75, ease: 'back.out(1.5)'}); gsap.to('#s0', {scale: 1, duration: .4, delay: .95, ease: 'back.out(1.8)'}); gsap.to(['#m2', '#m1', '#m0'], {opacity: 1, duration: .35, delay: .85, stagger: .12});
+    gsap.fromTo('#head', {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: .5, delay: .4}); gsap.fromTo(rows, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, delay: 1.15, stagger: .1, ease: 'power2.out'});
+  }
+  function figure() {
+    const top = $('head').offsetTop + $('head').offsetHeight + 12, bot = $('sum').offsetTop - 14, t = [REST, Math.min(yours, 5.2), 4], names = [$('m0'), $('m1'), $('m2')], lw = names.map(e => e.offsetWidth), nh = names[2].offsetHeight + 8, gap = 14, room = W - 56 - 2 * gap;
+    let lo = 1, hi = 80; for (let i = 0; i < 30; i++) { const u = (lo + hi) / 2, w = t.reduce((s, v, i) => s + Math.max(2 * v * u, lw[i]), 0); (w > room || 2 * u * Math.max(4, t[1]) > bot - top - nh ? hi = u : lo = u); } const u = lo;
+    const w = t.map((v, i) => Math.max(2 * v * u, lw[i])), all = w.reduce((a, b) => a + b) + 2 * gap, tall = 2 * u * Math.max(4, t[1]) + nh, base = top + (bot - top - tall) / 2 + tall - nh; let x = (W - all) / 2; const c = t.map((v, i) => { const q = {x: x + w[i] / 2, y: base - v * u, r: Math.max(3, v * u)}; x += w[i] + gap; return q; });
+    return {c, base};
+  }
+  function place(g, ease) { round($('s0'), g.c[0].x, g.base - g.c[0].r, g.c[0].r); round($('s1'), g.c[1].x, g.c[1].y, g.c[1].r); if (!ease) { at = [g.c[2].x, g.c[2].y]; grow(g.c[2].r); } ['m0', 'm1', 'm2'].forEach((i, n) => px($(i), {left: g.c[n].x, top: g.base + 9})); }
+  let pulse; function breathe() { const p = $('pulse'); p.style.opacity = 1; if (Kit.calm || typeof gsap === 'undefined') { round(p, ...at, REST_R + 7); return; } const o = {t: 0}; pulse && pulse.kill(); pulse = gsap.to(o, {t: 1, duration: 1.9, repeat: -1, ease: 'power2.out', onUpdate: () => { round(p, ...at, REST_R + 3 + o.t * 26); p.style.opacity = (1 - o.t) * .9; }}); }
+  $('hold').addEventListener('pointerdown', press); addEventListener('pointerup', release); addEventListener('pointercancel', release); $('hold').addEventListener('contextmenu', e => e.preventDefault());
+  Kit.onShow.card = () => { if (done) { W = card.offsetWidth; H = card.offsetHeight; place(figure()); return; } lay(); grow(REST_R); breathe(); };
+  Kit.play.card = async () => { press(); await new Promise(r => setTimeout(r, 2700)); release(); await new Promise(r => setTimeout(r, Kit.calm ? 200 : 2000)); };
+  window.tappe = [async () => { press(); await new Promise(r => setTimeout(r, 2600)); cancelAnimationFrame(raf); return 60; }, async () => { raf = 1; release(); return 2300; }];
+})();
+Kit.single();
+</script>
+</html>

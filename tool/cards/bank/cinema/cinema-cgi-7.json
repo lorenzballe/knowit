@@ -3,20 +3,13 @@
   "topic": "cinema",
   "genre": "cinema.special_effects",
   "strand": "cinema.special_effects.cgi",
-  "kind": "pickOne",
-  "difficulty": "hard",
-  "principle": "counterfactual",
-  "question": "Pixar's computers grew vastly faster between Toy Story, 1995, and Monsters University, 2013. What happened to render time per frame?",
-  "options": [
-    "It fell to minutes",
-    "It fell to seconds",
-    "It stayed at hours"
-  ],
-  "correct": 2,
-  "answer": "It stayed at hours. A frame of Toy Story took about four hours to render in 1995 and about four minutes when the film was rendered again in 2009. A frame of Monsters University took 29 hours, because artists spent every gain on more hair, light bounces and detail. Graphics people call this Blinn's law.",
+  "kind": "read",
+  "difficulty": "easy",
+  "principle": "none",
+  "question": "Pixar’s computers grew vastly faster from 1995 to 2013. What happened to the wait for each frame?",
+  "answer": "It stayed at hours. A frame of Toy Story took about four hours to render in 1995; a frame of Monsters University took 29 hours in 2013. Artists spent every gain on more hair, light bounces and detail. Graphics people call it Blinn's law.",
   "move": "Faster tools save time only if the ambitions stay where they were.",
   "ask": "When a tool saves me time, do I use that time or just take on more?",
-  "trap": "Expecting faster machines to shorten the wait, as if the job stayed fixed.",
   "why": "The four hours and four minutes for Toy Story come from TechRadar, 2013. Faster machines did shorten the old job, but the next film is never the old job: Pixar's farm had grown to some 24,000 cores, and each frame asked more of them. The law is named after Jim Blinn, a pioneer of computer graphics.",
   "keywords": [
     "render farm",
@@ -38,12 +31,14 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Two film frames, 1995 and 2013, with 18 years of faster computers between them: the reader picks what happened to render time per frame, then says how sure. After, a slider runs the years while the frame fills with hair and light and the hours per frame go from 4 to 29."
+    "label": "One film frame. Drag the years from 1995 to 2013: computers climb, the frame fills with hair and light, the hours per frame stay."
   },
   "source": "Gizmodo on Monsters University, 2013",
   "source_kind": "news_archive",
   "reference": "https://gizmodo.com/it-takes-a-small-artistic-army-to-bring-a-pixar-film-to-5995279",
   "quote": "Monsters University required 100 million computer hours to generate. That’s 29 hours per frame performed at Pixar’s on-campus processor farm in Emeryville, CA.",
   "written": "2026-09-27",
-  "checked": "2026-12-27"
+  "checked": "2026-12-28",
+  "simply": "You get a bigger toy box, and you just buy more toys, so tidying up takes as long as before. Pixar's computers got much faster, and its artists filled the time with fur, light and shadows.",
+  "disabled": true
 }

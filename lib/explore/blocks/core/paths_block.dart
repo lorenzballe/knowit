@@ -5,8 +5,8 @@
 /// way a lock is not.
 ///
 /// A path is a genre of the bank (lib/data/genres.dart) with ten cards or
-/// more: its first ten, easy before hard, a card with a drawing before one
-/// without. The row turns over once a week, the same for every reader, and
+/// more: its first ten, opening on its best, then easy before hard
+/// ([partsOf]). The row turns over once a week, the same for every reader, and
 /// follows the subject Explore is narrowed to. Each tile says how many of
 /// its ten the reader has read; a tap opens the ten at full size, a card at
 /// a time, counted as read as they go.
@@ -22,6 +22,7 @@ import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../remote/knobs.dart';
+import '../../../remote/remote.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -50,6 +51,16 @@ int get kPathFree => kPathFreeCards.value;
 /// every whole ten it has, this many at most.
 const int kPathParts = 3;
 
+/// How many of its best cards every ten opens on, before the easy ones
+/// (`path.openers`): the first card met is a beautiful one. The hard ones
+/// wait for their place.
+const RemoteNumber kPathOpeners = RemoteNumber(
+  'path.openers',
+  fallback: 2,
+  min: 0,
+  max: 5,
+);
+
 /// One path: a genre, its subject's key, and its ten. A theme with twenty
 /// cards or more goes on in a second [part], with thirty in a third: the
 /// same theme, deeper, each part harder than the one before.
@@ -71,32 +82,99 @@ class CardPath {
   final int parts;
 }
 
-/// The parts of [genre], of subject [topicKey], from [bank]: its cards easy
-/// before hard and a card with a drawing before one without, in tens, a
-/// part for every whole ten, [kPathParts] at most. None for a theme of
-/// fewer than ten. A book's ideas are read in the book, not in a path.
+/// The parts of [genre], of subject [topicKey], from [bank]: its cards in
+/// tens, a part for every whole ten, [kPathParts] at most. A part opens on
+/// the cards the document names for it ([openingOf]) or, where it names
+/// none, on [kPathOpeners] of the theme's best that are not hard; the others
+/// follow easy before hard and, among cards as hard as each other, the best
+/// and the drawn first, two on the same thing never in a row while another
+/// as easy is waiting. None for a theme of fewer than ten. A book's ideas are read
+/// in the book, not in a path.
 List<CardPath> partsOf(Genre genre, String topicKey, List<Pill> bank) {
-  final List<Pill> cards = [...?cardsByGenre(bank)[genre.id]];
-  const Map<String, int> order = {'easy': 0, 'medium': 1, 'hard': 2};
-  cards.sort((a, b) {
-    final int byLevel = (order[a.difficulty.name] ?? 1).compareTo(
-      order[b.difficulty.name] ?? 1,
+  final Map<String, Pill> left = {
+    for (final Pill p in cardsByGenre(bank)[genre.id] ?? const <Pill>[])
+      p.id: p,
+  };
+  final int parts = (left.length ~/ kPathLength).clamp(0, kPathParts);
+  if (parts == 0) return const [];
+  final List<List<Pill>> tens = [
+    for (int part = 1; part <= parts; part++)
+      [
+        for (final String id in openingOf(genre.id, part).take(kPathLength))
+          ?left.remove(id),
+      ],
+  ];
+  int byLevel(Pill a, Pill b) =>
+      a.difficulty.index.compareTo(b.difficulty.index);
+  int byWorth(Pill a, Pill b) {
+    final int worth = _worth(b).compareTo(_worth(a));
+    return worth != 0 ? worth : b.pick.compareTo(a.pick);
+  }
+
+  int first(List<int> marks) =>
+      marks.firstWhere((m) => m != 0, orElse: () => 0);
+  final List<Pill> best =
+      [
+        for (final Pill p in left.values)
+          if (p.pick > 0 && p.difficulty != Difficulty.hard) p,
+      ]..sort(
+        (a, b) => first([byWorth(a, b), byLevel(a, b), a.id.compareTo(b.id)]),
+      );
+  for (final List<Pill> ten in tens) {
+    if (ten.isNotEmpty) continue;
+    for (final Pill p in best.take(kPathOpeners.value).toList()) {
+      ten.add(left.remove(p.id)!);
+      best.remove(p);
+    }
+  }
+  final List<Pill> rest = left.values.toList()
+    ..sort(
+      (a, b) => first([byLevel(a, b), byWorth(a, b), a.id.compareTo(b.id)]),
     );
-    if (byLevel != 0) return byLevel;
-    final int byPage = (b.hasPage ? 1 : 0).compareTo(a.hasPage ? 1 : 0);
-    return byPage != 0 ? byPage : a.id.compareTo(b.id);
-  });
-  final int parts = (cards.length ~/ kPathLength).clamp(0, kPathParts);
+  for (final List<Pill> ten in tens) {
+    while (ten.length < kPathLength) {
+      final String strand = ten.lastOrNull?.strand ?? '';
+      final int other = rest.indexWhere(
+        (p) =>
+            p.difficulty == rest.first.difficulty &&
+            (strand.isEmpty || p.strand != strand),
+      );
+      ten.add(rest.removeAt(other < 0 ? 0 : other));
+    }
+  }
   return [
-    for (int i = 0; i < parts; i++)
+    for (final (int i, List<Pill> ten) in tens.indexed)
       CardPath(
         genre: genre,
         topicKey: topicKey,
-        cards: cards.skip(i * kPathLength).take(kPathLength).toList(),
+        cards: ten,
         part: i + 1,
         parts: parts,
       ),
   ];
+}
+
+/// What a card is worth at the head of a part: how good it was judged
+/// ([Pill.pick]), and a drawing, the more so when the whole card is one.
+int _worth(Pill p) =>
+    p.pick +
+    (p.hasPage
+        ? 2
+        : p.scene != null || p.diagram != null || p.watch != null
+        ? 1
+        : 0);
+
+/// The cards part [part] of theme [genre] opens on, by id and in order: the
+/// ones the document names (`first` in remote/paths.json), or the build's
+/// where the document names none for any theme.
+List<String> openingOf(String genre, int part) {
+  for (final RemoteConfig c in {Remote.config, Remote.embedded}) {
+    if (c.part('paths')['first'] case final Map<Object?, Object?> all) {
+      final Object? ids = all[part == 1 ? genre : '$genre/$part'];
+      return [if (ids is List) ...ids.whereType<String>()];
+    }
+  }
+  return const [];
 }
 
 /// [bank]'s cards by theme, a book's ideas left out: counted once a bank.

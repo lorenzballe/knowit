@@ -65,5 +65,6 @@
   "source": "Box Office Mojo grosses; NATO average ticket prices",
   "source_kind": "statistics",
   "reference": "National Association of Theatre Owners, Annual Average U.S. Ticket Price, 2020",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

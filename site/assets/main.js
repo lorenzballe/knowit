@@ -719,6 +719,106 @@
   };
   $$('[data-scroll-row]').forEach(scrollRow);
 
+  // Play one now: cards of the app in a pile, each its picture until it is in
+  // front and the pile in sight; then its own page comes up over it, live.
+  // The button names the subject of the one in front and goes on to the next.
+  // Under a pointer that hovers the card is played at once; on a touch screen
+  // a first tap wakes it, and it sleeps again once it is out of sight.
+  const pile = $('[data-play]');
+  if (pile) {
+    const cards = $$('.play-card', pile);
+    const onward = $('[data-play-next]');
+    const n = cards.length;
+    let front = 0, near = !('IntersectionObserver' in window), ready = document.readyState === 'complete';
+    const saving = !!(navigator.connection && navigator.connection.saveData);
+    const live = asked => {
+      const card = cards[front];
+      if (card.querySelector('iframe') || (!asked && (!near || !ready || saving))) return;
+      const f = document.createElement('iframe');
+      f.title = $('img', card).alt;
+      f.setAttribute('scrolling', 'no');
+      f.setAttribute('allow', 'autoplay');
+      // Drawn a little after it loads: the picture stays under it till then.
+      f.addEventListener('load', () => setTimeout(() => card.classList.add('live'), still ? 0 : 450));
+      f.src = card.dataset.page;
+      card.appendChild(f);
+    };
+    const wake = on => {
+      pile.classList.toggle('awake', on);
+      cards.forEach((c, i) => c.classList.toggle('awake', on && i === front));
+    };
+    const lay = () => {
+      cards.forEach((c, i) => {
+        const o = (i - front + n) % n;
+        c.style.setProperty('--o', Math.min(o, 3));
+        c.classList.toggle('front', o === 0);
+        c.setAttribute('aria-hidden', String(o !== 0));
+      });
+      const c = cards[front];
+      if (onward) {
+        $('[data-play-name]', onward).textContent = c.dataset.tSubject;
+        $('use', onward).setAttribute('href', c.dataset.mark);
+      }
+      live();
+    };
+    // The one gone, round to the back of the pile, unseen: its picture alone
+    // again, so that it is dealt fresh when its turn comes round.
+    const back = card => {
+      card.style.transition = 'none';
+      card.classList.remove('off', 'live');
+      const img = $('img', card);
+      card.replaceChildren(img);
+      void card.offsetWidth;
+      card.style.transition = '';
+    };
+    if (onward) onward.addEventListener('click', () => {
+      const gone = cards[front];
+      wake(false);
+      front = (front + 1) % n;
+      if (still) { back(gone); lay(); return; }
+      gone.classList.add('off');
+      lay();
+      setTimeout(back, 560, gone);
+    });
+    pile.addEventListener('click', () => {
+      if (pile.classList.contains('awake')) return;
+      wake(true);
+      live(true);
+    });
+    if (!ready) window.addEventListener('load', () => { ready = true; live(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => es.forEach(en => {
+        near = en.isIntersecting;
+        if (near) live(); else wake(false);
+      }), { threshold: 0.15 }).observe(pile);
+    }
+    lay();
+  }
+
+  // The courses' covers turn a little as the page goes by; the light round
+  // the last words runs while it is in sight.
+  const covers = $('[data-covers]');
+  if (covers && !still) {
+    let asked = 0;
+    const turn = () => {
+      asked = 0;
+      const r = covers.getBoundingClientRect(), h = window.innerHeight;
+      if (r.bottom < -60 || r.top > h + 60) return;
+      // 1 as the arc comes in at the foot of the screen, -1 as it leaves at
+      // its top.
+      const at = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / ((h + r.height) / 2)));
+      covers.style.setProperty('--wheel', (at * 1.5).toFixed(3));
+    };
+    const ask = () => { if (!asked) asked = requestAnimationFrame(turn); };
+    window.addEventListener('scroll', ask, { passive: true });
+    window.addEventListener('resize', ask);
+    turn();
+  }
+  const edge = $('[data-edge]');
+  if (edge && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => edge.classList.toggle('on', en.isIntersecting))).observe(edge);
+  }
+
   // Today's five: the five questions at the top of Explore in the app, the
   // same on every phone today. The deploy deals them with the app's own deal
   // for the next four hundred days (tool/todays_five.dart): five/days.json

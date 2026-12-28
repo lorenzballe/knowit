@@ -658,10 +658,14 @@ class _OfferFigureCell extends StatelessWidget {
   const _OfferFigureCell({
     required this.figure,
     required this.short,
+    this.roomy = false,
     this.ink = Colors.white,
   });
 
   final _OfferFigure figure;
+
+  /// Two sizes up, on a page with little under it (the gift's end).
+  final bool roomy;
 
   /// A short phone: a size smaller, and the figure without its "8 of 10".
   final bool short;
@@ -684,7 +688,13 @@ class _OfferFigureCell extends StatelessWidget {
           minSize: f.word ? 16 : 18,
           wholeWords: true,
           style: AppText.display(
-            size: f.word ? (short ? 20 : 25) : (short ? 23 : 32),
+            size: f.word
+                ? (short ? 20 : 25)
+                : (short
+                      ? 23
+                      : roomy
+                      ? 42
+                      : 32),
             weight: FontWeight.w600,
             height: 1.08,
             spacing: f.word ? -0.4 : -0.7,
@@ -695,7 +705,7 @@ class _OfferFigureCell extends StatelessWidget {
         Text(
           f.label,
           style: AppText.label(
-            size: 14,
+            size: roomy ? 15 : 14,
             weight: FontWeight.w600,
             spacing: 0,
             height: 1.25,

@@ -30,6 +30,7 @@ import 'package:astuto/widgets/today_cover.dart';
 import 'package:astuto/widgets/video_card.dart';
 
 import 'explore/core_harness.dart' show loadFonts;
+import 'stories_back.dart';
 
 /// The day every test plays: not a story day, so the deal holds no story
 /// of its own to tell apart from one the server asked for.
@@ -682,6 +683,9 @@ void main() {
 
     testWidgets('a story card the deal gave, with nothing said, keeps the '
         'cover it always had', (tester) async {
+      final BankBundle dealt = PillBank.current;
+      PillBank.adopt(bankWithStories);
+      addTearDown(() => PillBank.adopt(dealt));
       final AppState app = await tester.runAsync(() => _open(_day)) as AppState;
       final Pill story = PillBank.cards.firstWhere(isStoryCard);
       app.todaysDeck = [story, ...app.todaysDeck.take(4)];

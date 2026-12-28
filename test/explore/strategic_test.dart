@@ -667,8 +667,10 @@ void main() {
       for (final CardPath path in week) {
         expect(path.cards, hasLength(kPathLength));
         expect(path.cards.map((p) => p.genre).toSet(), {path.genre.id});
+        // Past the best ones each ten opens on (`path.openers`).
         final List<int> levels = [
-          for (final p in path.cards) p.difficulty.index,
+          for (final p in path.cards.skip(kPathOpeners.value))
+            p.difficulty.index,
         ];
         expect(levels, orderedEquals([...levels]..sort()));
       }

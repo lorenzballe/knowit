@@ -25,6 +25,8 @@ import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 
+import 'past_the_light.dart';
+
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
 /// The store as the owner sets it: a year at €39.99 with two weeks free,
@@ -177,6 +179,7 @@ Future<AppState> _throughTheOnboarding(
     await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
     await _settle(tester);
   }
+  await pastTheLight(tester);
   return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
 }
 

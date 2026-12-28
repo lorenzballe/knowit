@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Style: a silhouette, and its negative underground. Tree and roots are grown, not drawn (space colonisation), and the
+     roots are to the crown's scale: up to 3.8 times as far from the trunk as the crown's edge (Gilman, J. Arboric., 1988:
+     1.7 to 3.8 by species), nearly all in the top metre of soil (Perry, 1982). The person is 1.75 m, the crown 10 m across. -->
+<title>The roots</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><script src="kit/vendor/gsap.min.js"></script><script src="albero.js"></script>
+<style>
+#wood{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.in{pointer-events:none}.in .foot,.in .keep{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.4cqh,18.5px);position:relative}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 2.1cqh);font:900 min(max(5.2cqh,29px),9cqw)/1 var(--display);letter-spacing:-.034em;margin:0;opacity:0}
+#sum{font:600 max(2.35cqh,14px)/1.36 var(--body);margin:0;text-wrap:pretty}
+.hint{position:absolute;left:28px;right:130px;bottom:30px;font:700 14px/1.3 var(--body);margin:0}
+.kit-app .card .keep{background:#fff}
+</style>
+<article class="card" id="card" data-topic="nature" data-kind="Silhouette">
+  <canvas id="wood" data-drag aria-label="A tree in silhouette, its roots growing under the ground"></canvas>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">PULL IT</span></div>
+    <h2 class="q" id="q">How far from the trunk do a tree’s roots reach?</h2>
+    <p id="head">Up to 3.8 times as far as the leaves.</p>
+    <div class="stagebox"></div>
+    <p class="hint" id="hint">Pull a root as far<br>as you think it goes.</p>
+    <p id="sum" class="gone">From 1.7 to 3.8 times the crown, by species, and nearly all in the top metre of soil.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>What is hidden rarely copies the shape of what shows.</div>
+    <div class="foot gone" id="foot"><span class="src">Source · Gilman, Journal of Arboriculture, 1988</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script>
+<script>
+(() => {
+  const $ = Kit.$, cv = $('wood'), T = window.TREE, INK = '#10100c', C = 125, FAR = 3.8; let x, W, H, view, reach = 26, hand = 26, side = 1, done = false, guess = 0, tree = null, from = false, marks = 0, raf = 0;
+  const G = () => getComputedStyle($('card')).getPropertyValue('--c').trim() || '#00D451';
+  // ---- the crown, once, on a sheet of its own ----
+  function plant() {
+    const k = 3, c = document.createElement('canvas'); c.width = 290 * k; c.height = 266 * k; const g = c.getContext('2d'); g.scale(k, k); g.translate(145, 256); g.strokeStyle = g.fillStyle = INK; g.lineCap = 'round';
+    for (let i = 1; i < T.bx.length; i++) { const p = T.bp[i]; g.lineWidth = Math.max(.7, (T.br[i] + T.br[p]) / 10); g.beginPath(); g.moveTo(T.bx[p] / 10, T.by[p] / 10); g.lineTo(T.bx[i] / 10, T.by[i] / 10); g.stroke(); }
+    g.beginPath(); g.moveTo(-26, 1); g.quadraticCurveTo(-13, -5, -11, -30); g.lineTo(11, -30); g.quadraticCurveTo(13, -5, 27, 1); g.closePath(); g.fill();
+    // leaves round every thin end, small enough that the sky comes through
+    let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; g.beginPath();
+    for (let i = 12; i < T.bx.length; i++) { if (T.br[i] > 13) continue; const n = T.br[i] < 7 ? 5 : 2; for (let j = 0; j < n; j++) { const a = rnd() * 6.283, d = 1 + rnd() * 7, X = T.bx[i] / 10 + Math.cos(a) * d, Y = T.by[i] / 10 + Math.sin(a) * d, r = 1.15 + rnd() * 1.75, t = rnd() * 3.14; g.moveTo(X + r * Math.cos(t), Y + r * Math.sin(t)); g.ellipse(X, Y, r, r * .55, t, 0, 7); } }
+    for (const [X0, Y0, q] of T.c) { const m = Math.round(q * q * .0145); for (let j = 0; j < m; j++) { const a = rnd() * 6.283, d = q / 10 * 1.12 * Math.pow(rnd(), .46), X = X0 / 10 + Math.cos(a) * d, Y = Y0 / 10 + Math.sin(a) * d * .78, r = 1.2 + rnd() * 1.9, t = rnd() * 3.14; g.moveTo(X + r * Math.cos(t), Y + r * Math.sin(t)); g.ellipse(X, Y, r, r * .56, t, 0, 7); } } g.fill();
+    // someone standing by it, for the size of things
+    g.save(); g.translate(-70, .6); g.scale(43, 43); const P = d => g.fill(new Path2D(d)); P('M0 -.985C.05 -.985 .07 -.945 .066 -.9C.06 -.845 .03 -.815 0 -.815S-.06 -.845 -.066 -.9C-.07 -.945 -.05 -.985 0 -.985Z'); P('M-.032 -.83H.032V-.74H-.032Z'); P('M-.035 -.788C-.1 -.77 -.148 -.762 -.158 -.7L-.184 -.425Q-.182 -.395 -.156 -.392Q-.13 -.392 -.126 -.42L-.112 -.585L-.136 -.262Q0 -.245 .136 -.262L.112 -.585L.126 -.42Q.13 -.392 .156 -.392Q.182 -.395 .184 -.425L.158 -.7C.148 -.762 .1 -.77 .035 -.788Z'); P('M-.098 -.28L-.09 -.03Q-.12 -.018 -.122 0H-.024L-.01 -.28ZM.01 -.28L.024 0H.122Q.12 -.018 .09 -.03L.098 -.28Z'); g.restore(); return c;
+  }
+  const BANDS = [[0, .5], [.5, .8], [.8, 1.2], [1.2, 1.8], [1.8, 2.6], [2.6, 3.6], [3.6, 5], [5, 9]];
+  function draw() {
+    const g = G(), v = view; x.clearRect(0, 0, W, H); x.fillStyle = INK; x.fillRect(0, v.y, W, v.d);
+    x.save(); x.translate(v.x, v.y); x.scale(v.s, v.s); x.drawImage(tree, -145, -256, 290, 266);
+    // the roots, as far as they have been pulled
+    x.strokeStyle = g; x.lineCap = 'round'; x.lineJoin = 'round';
+    for (const [lo, hi] of BANDS) { x.beginPath(); let w = 0, n = 0; for (let i = 1; i < T.rx.length; i++) { const r = T.rr[i] / 100; if (r < lo || r >= hi) continue; const p = T.rp[i], X = T.rx[i] / 10, X0 = T.rx[p] / 10, far = Math.abs(X), k = Math.min(1, (reach * T.re[i] / 100 - Math.abs(X0)) / 14); if (k <= 0) continue; const Y0 = T.ry[p] / 10, Y = T.ry[i] / 10; x.moveTo(X0, Y0 + 2); x.lineTo(X0 + (X - X0) * k, Y0 + (Y - Y0) * k + 2); w += r; n++; } if (n) { x.lineWidth = Math.max(w / n, .55 / v.s); x.stroke(); } }
+    x.restore();
+    if (!done) grip(g); else if (marks > 0) ruler(g);
+  }
+  function grip(g) {
+    const X = view.x + side * hand * view.s, Y = view.y + 27 * view.s, e = view.x + side * C * view.s; x.save();
+    x.strokeStyle = g; x.lineWidth = 2; x.setLineDash([2, 6]); x.lineCap = 'round'; x.beginPath(); for (const q of [view.x - C * view.s, view.x + C * view.s]) { x.moveTo(q, view.y + 8); x.lineTo(q, view.y + view.d - 8); } x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#fff'; x.beginPath(); x.arc(X, Y, 19, 0, 7); x.fill(); x.strokeStyle = INK; x.lineWidth = 2.6; x.lineJoin = 'round'; x.beginPath(); x.moveTo(X - 9, Y); x.lineTo(X + 9, Y); x.moveTo(X + 4, Y - 5); x.lineTo(X + 9, Y); x.lineTo(X + 4, Y + 5); x.moveTo(X - 4, Y - 5); x.lineTo(X - 9, Y); x.lineTo(X - 4, Y + 5); x.stroke(); x.restore();
+  }
+  function ruler(g) {
+    const v = view, low = H < 540, y = v.y + 66 * v.s + (low ? 11 : 16), u = C * v.s; x.save(); x.globalAlpha = marks; x.fillStyle = '#fff'; x.strokeStyle = '#fff'; x.lineWidth = 2; x.lineCap = 'round';
+    const tick = (q, name, big, al) => { x.beginPath(); x.moveTo(q, y - 7); x.lineTo(q, y + 1); x.stroke(); x.textAlign = al; x.textBaseline = 'top'; const o = al === 'right' ? 3 : al === 'left' ? -3 : 0; if (low) { x.font = '600 12.5px Figtree'; x.fillText(name + ' ' + big, q + o, y + 6); return; } x.font = '900 17px Fraunces'; x.fillText(big, q + o, y + 6); x.font = '600 12.5px Figtree'; x.fillText(name, q + o, y + 26); };
+    tick(v.x + FAR * u, 'the longest', '3.8×', 'right'); const q = v.x - Math.max(.2, guess) * u; tick(q, 'your guess', guess.toFixed(1) + '×', 'center'); x.restore();
+  }
+  const front = () => { const top = $('q').offsetTop + $('q').offsetHeight + 12, bot = H - 78, d = Math.max(84, H * .185), s = Math.min((W - 30) / 262, (bot - d - top) / 256); return {x: W / 2, y: bot - d, d, s}; };
+  const back = () => { const top = $('head').offsetTop + $('head').offsetHeight + 8, bot = $('sum').offsetTop - 14, s = Math.min((W / 2 - 12) / (C * FAR), (bot - top - (H < 540 ? 36 : 64)) / 318), d = 66 * s + (H < 540 ? 36 : 64); return {x: W / 2, y: bot - d, d, s: Math.min(s, (bot - d - top) / 252) || s}; };
+  const at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { if (done) return; const [X, Y] = at(e); if (Y < view.y - 12 || Y > view.y + view.d + 12) return; cv.setPointerCapture(e.pointerId); from = true; pull(X); });
+  function pull(X) { const d = X - view.x; if (Math.abs(d) > 6) side = Math.sign(d); hand = Math.max(18, Math.min(Math.abs(d) / view.s, (W / 2 - 14) / view.s)); if (!raf) raf = requestAnimationFrame(follow); }
+  function follow() { raf = 0; reach += (hand - reach) * .35; draw(); if (Math.abs(hand - reach) > .4) raf = requestAnimationFrame(follow); }
+  cv.addEventListener('pointermove', e => { if (from && !done) pull(at(e)[0]); });
+  const up = () => { if (!from || done) return; from = false; if (hand > 34) { reach = hand; end(); } }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', () => { from = false; });
+  function end() {
+    done = true; cancelAnimationFrame(raf); raf = 0; guess = hand / C; Kit.haptic('success'); Kit.answer({choice: guess.toFixed(1) + '×', correct: null}); $('tag').textContent = 'TO SCALE'; $('hint').classList.add('gone'); const rows = ['sum', 'keep', 'foot'].map($); rows.forEach(e => e.classList.remove('gone')); $('q').style.opacity = 0; const to = back();
+    if (Kit.calm || typeof gsap === 'undefined') { view = to; reach = C * FAR * 1.3; marks = 1; $('head').style.opacity = 1; draw(); return; }
+    const o = {...view, r: reach, m: 0}; gsap.to(o, {r: C * FAR * 1.3, duration: 1.9, ease: 'power2.inOut', onUpdate: () => { reach = o.r; draw(); }}); gsap.to(o, {...to, duration: 1.35, delay: .35, ease: 'power3.inOut', onUpdate: () => { view = {x: o.x, y: o.y, d: o.d, s: o.s}; }}); gsap.to(o, {m: 1, duration: .4, delay: 1.95, onUpdate: () => { marks = o.m; draw(); }});
+    gsap.fromTo('#head', {opacity: 0, y: 12}, {opacity: 1, y: 0, duration: .5, delay: 1.1}); gsap.fromTo(rows, {opacity: 0, y: 14}, {opacity: 1, y: 0, duration: .5, delay: 1.5, stagger: .1, ease: 'power2.out'});
+  }
+  Kit.onShow.card = () => { const f = Kit.fitCanvas(cv); x = f.x; W = f.W; H = f.H; tree = tree || plant(); view = done ? back() : front(); if (!done) reach = Math.max(reach, hand); draw(); };
+  Kit.play.card = async () => { for (let i = 0; i < 16; i++) { pull(view.x + 20 + i * 8); await new Promise(r => setTimeout(r, 30)); } reach = hand; end(); await new Promise(r => setTimeout(r, Kit.calm ? 200 : 2800)); };
+  window.tappe = [async () => { pull(view.x + 118); await new Promise(r => setTimeout(r, 500)); return 300; }, () => { reach = hand; end(); return 2800; }];
+})();
+Kit.single();
+</script>
+</html>

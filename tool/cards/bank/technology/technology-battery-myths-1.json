@@ -73,5 +73,6 @@
   "source": "Apple Support, iPhone battery usage",
   "source_kind": "company",
   "reference": "Apple, iPhone User Guide, battery usage and the Low Signal insight in Settings > Battery, 2024, https://support.apple.com/guide/iphone/",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

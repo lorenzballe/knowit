@@ -38,7 +38,7 @@ You can try it in the browser without an account: https://astutetheapp.com/app/ 
 
 Some details:
 
-- About 4,500 cards across 20 subjects. Around 470 are small drawings you play with: turn a painting until the smear on its floor shows what it is, or lengthen a straw until the air can no longer push the water up.
+- About 3,800 cards across 20 subjects. Around 60 are small drawings you play with: turn a painting until the smear on its floor shows what it is, or lengthen a straw until the air can no longer push the water up.
 - An AI model writes the cards ahead of time, each from a named source. Most of the drawn ones start from science explainer videos (Geopop and Veritasium), usually with a link to the minute where the point is made. A second model reviews most cards, and anything it cannot confirm goes on a list for a person to check. Readers can flag a card; a card flagged enough stops being dealt until someone has checked it.
 - The free plan is five cards a day (two picked for you, three at random from your subjects), plus Explore: today's challenge (five questions, the same for everyone), short estimation exercises, and a news digest with its sources. Astute+ is €44.99 a year with 14 days free: it picks all five at your level and shows your calibration week by week.
 - No ads, and no account needed. Signing in only moves your record to a new phone.

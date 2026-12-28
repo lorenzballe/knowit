@@ -73,5 +73,6 @@
   "source": "FCA ScamSmart",
   "source_kind": "institution",
   "reference": "Financial Conduct Authority, ScamSmart: avoid investment and pension scams, https://www.fca.org.uk/scamsmart ; BBC News, Martin Lewis drops Facebook lawsuit over fake ads, 23 January 2019",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

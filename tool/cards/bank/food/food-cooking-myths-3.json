@@ -73,5 +73,6 @@
   "source": "USDA, 2019; Zhang et al., PNAS, 2016",
   "source_kind": "institution",
   "reference": "USDA FSIS, Meal Preparation Experiment Related to Poultry Washing, 2019; USDA Table of Nutrient Retention Factors, Release 6, 2007; Zhang et al., PNAS 113:12580, 2016, doi:10.1073/pnas.1613910113",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

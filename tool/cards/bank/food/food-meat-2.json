@@ -57,5 +57,6 @@
   "source": "Ritchie & Roser, Our World in Data, 2024",
   "source_kind": "statistics",
   "reference": "https://ourworldindata.org/global-land-for-agriculture",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "pick": 1
 }

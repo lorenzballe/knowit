@@ -137,6 +137,12 @@ export const GOOD_WEIGHT = 6;
 /** How many times more a picked card with a drawing weighs past the first week than one of words alone (`deal.drawn`). */
 export const DRAWN_WEIGHT = 3;
 
+let marks = { best: BEST_WEIGHT, good: GOOD_WEIGHT, drawn: DRAWN_WEIGHT };
+/** The three as the remote document has them (`deal.serverBest`, `deal.serverGood`, `deal.serverDrawn`, knobs.ts). */
+export function setMarkWeights(to: { best: number; good: number; drawn: number }): void {
+  marks = to;
+}
+
 /** The reader's first days, counted by the days finished before them: the first impression. */
 export const SHOWCASE_DAYS = 7;
 
@@ -163,8 +169,8 @@ export function cardWeights(cards: Card[], day: number | undefined): (c: Card) =
   const raw = (c: Card): number => {
     const pick = c.pick ?? 0;
     if (pick <= 0) return 1;
-    const w = pick >= 2 ? BEST_WEIGHT : GOOD_WEIGHT;
-    return early ? w * (drawn(c) ? SHOWCASE_DRAWN : SHOWCASE_WORDS) : w * (drawn(c) ? DRAWN_WEIGHT : 1);
+    const w = pick >= 2 ? marks.best : marks.good;
+    return early ? w * (drawn(c) ? SHOWCASE_DRAWN : SHOWCASE_WORDS) : w * (drawn(c) ? marks.drawn : 1);
   };
   const sums = new Map<string, { n: number; w: number }>();
   for (const c of cards) {

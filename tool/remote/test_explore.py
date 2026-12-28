@@ -118,7 +118,7 @@ class SourceTest(unittest.TestCase):
         retired = next((cid for cid, c in explore.bank().items() if c["disabled"]), None)
         if retired:
             self.assertTrue(one(problems(self.section({"ids": [retired]})), "is retired"))
-        place = next(cid for cid, c in explore.bank().items() if c["place"])
+        place = next(cid for cid, c in explore.bank().items() if c["place"] and not c["disabled"])
         self.assertTrue(one(problems(self.section({"ids": [place]})), "is about a place"))
 
     def test_a_query_of_the_bank(self):

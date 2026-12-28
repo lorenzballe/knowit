@@ -80,5 +80,6 @@
   "source": "USDA FSIS; NHS; CDC",
   "source_kind": "institution",
   "reference": "USDA FSIS, Molds on Food: Are They Dangerous?; USDA FSIS, Freezing and Food Safety; NHS, Can reheating rice cause food poisoning?; CDC, Say No to Raw Dough; Food Standards Agency, Rare burgers and steaks; NHS, Foods to avoid in pregnancy",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

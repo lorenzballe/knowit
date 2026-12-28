@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "Why did the oxen lifting stone for Florence's cathedral dome never need turning round?",
-  "answer": "Because the hoist could reverse. Brunelleschi's hoist of about 1420 had gearing that could be shifted to wind the rope the other way, so animals walking the same circle could raise or lower a load. Turning a team between lifts would have cost time on every load. The dome rose at a steady walk.",
+  "question": "How do you raise Florence's dome when oxen only walk forward?",
+  "answer": "With a hoist that could reverse. Around 1420 Brunelleschi built gearing that could be shifted to wind the rope the other way, so oxen walking the same circle raised or lowered a load. Turning the team round between lifts would have cost time on every stone.",
   "move": "Before speeding up the work, look at the time lost between jobs.",
   "ask": "Where does my time vanish in the gaps between tasks rather than inside them?",
   "keywords": [
@@ -29,11 +29,14 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "Brunelleschi's ox hoist for Florence's dome: a pair of oxen walk a ring round an upright shaft that turns a rope drum and lifts a stone up the dome's wall. The reader drags round the ring to walk the oxen, then taps the gear to reverse the drum."
+    "label": "Florence's dome in section, built course by course while a pair of oxen walk in a ring and drive a hoist. Drag to walk them."
   },
   "source": "King, Brunelleschi's Dome, 2000",
   "source_kind": "book",
   "reference": "Ross King, Brunelleschi's Dome: The Story of the Great Cathedral in Florence, Chatto & Windus, 2000",
   "written": "2026-09-26",
-  "pick": 1
+  "simply": "Oxen are strong, but they only like to walk forward. Picture a merry-go-round with a switch: they keep walking the same way, you move the switch, and what was going up comes down.",
+  "why": "The slow part of a job is often not the work but the turning round between one piece and the next. Kitchens, workshops and offices get faster the same way: by cutting the gaps, not by pushing people to hurry.",
+  "checked": "2026-12-28",
+  "disabled": true
 }

@@ -47,18 +47,31 @@ void main() {
   group('a year that is a date', () {
     test('in, of, a month, or a thing of its year', () {
       for (final (String q, int year) in [
-        ('In 1990 McDonald\'s stopped frying in beef fat. What replaced it?',
-            1990),
-        ('Raiders of the Lost Ark was the biggest hit of 1981. Who turned it '
-            'down?', 1981),
-        ('In Strasbourg in February 1349, mobs turned on the Jews. Why?',
-            1349),
-        ('Greenspan warned of irrational exuberance in December 1996. '
-            'Where was the index?', 1996),
-        ('Chadwick\'s 1842 report said labourers died at 15. What does it '
-            'mean?', 1842),
-        ('A 2016 study put the number of galaxies at 2 trillion. What '
-            'next?', 2016),
+        (
+          'In 1990 McDonald\'s stopped frying in beef fat. What replaced it?',
+          1990,
+        ),
+        (
+          'Raiders of the Lost Ark was the biggest hit of 1981. Who turned it '
+              'down?',
+          1981,
+        ),
+        ('In Strasbourg in February 1349, mobs turned on the Jews. Why?', 1349),
+        (
+          'Greenspan warned of irrational exuberance in December 1996. '
+              'Where was the index?',
+          1996,
+        ),
+        (
+          'Chadwick\'s 1842 report said labourers died at 15. What does it '
+              'mean?',
+          1842,
+        ),
+        (
+          'A 2016 study put the number of galaxies at 2 trillion. What '
+              'next?',
+          2016,
+        ),
       ]) {
         final DatedLine? d = datedLineOf(_read(q));
         expect(d, isNotNull, reason: q);
@@ -72,17 +85,30 @@ void main() {
     test('said as a plain statement of what happened, the year taken out; '
         'a year asked about makes no moment', () {
       for (final (String q, String said) in [
-        ('In 1990 McDonald\'s stopped frying in beef fat. What replaced it?',
-            'McDonald\'s stopped frying in beef fat.'),
-        ('Raiders of the Lost Ark was the biggest hit of 1981. Who turned it '
-            'down?', 'Raiders of the Lost Ark was the biggest hit.'),
-        ('Greenspan warned of irrational exuberance in December 1996. '
-            'Where was the index?', 'Greenspan warned of irrational exuberance.'),
-        ('A 2016 study put the number of galaxies at 2 trillion. What '
-            'next?', 'A study put the number of galaxies at 2 trillion.'),
-        ('In an 1878 court case, Whistler was asked to justify his fee. '
-            'What did he say?',
-            'In a court case, Whistler was asked to justify his fee.'),
+        (
+          'In 1990 McDonald\'s stopped frying in beef fat. What replaced it?',
+          'McDonald\'s stopped frying in beef fat.',
+        ),
+        (
+          'Raiders of the Lost Ark was the biggest hit of 1981. Who turned it '
+              'down?',
+          'Raiders of the Lost Ark was the biggest hit.',
+        ),
+        (
+          'Greenspan warned of irrational exuberance in December 1996. '
+              'Where was the index?',
+          'Greenspan warned of irrational exuberance.',
+        ),
+        (
+          'A 2016 study put the number of galaxies at 2 trillion. What '
+              'next?',
+          'A study put the number of galaxies at 2 trillion.',
+        ),
+        (
+          'In an 1878 court case, Whistler was asked to justify his fee. '
+              'What did he say?',
+          'In a court case, Whistler was asked to justify his fee.',
+        ),
       ]) {
         expect(datedLineOf(_read(q))?.statement, said, reason: q);
       }
@@ -149,7 +175,7 @@ void main() {
     test('the bank has moments for many days of rounds', () {
       // Only the moments that make a plain statement: fewer than the cards
       // that name a year, and still months of rounds.
-      expect(lines.length, greaterThan(150));
+      expect(lines.length, greaterThan(120));
     });
 
     test('the same for everybody on a day, others the next day', () {
@@ -157,9 +183,7 @@ void main() {
       final TimeDeal b = TimeDeal([...lines.reversed], day: 400);
       final TimeDeal c = TimeDeal(lines, day: 401);
       for (final TimeGame g in TimeGame.values) {
-        final List<String> today = [
-          for (final d in a.round(g, 0)) d.pill.id,
-        ];
+        final List<String> today = [for (final d in a.round(g, 0)) d.pill.id];
         expect(today, hasLength(g.size));
         expect([for (final d in b.round(g, 0)) d.pill.id], today);
         expect([for (final d in c.round(g, 0)) d.pill.id], isNot(today));
@@ -201,8 +225,10 @@ void main() {
     });
 
     test('too few moments make no round', () {
-      expect(TimeDeal(lines.take(2).toList(), day: 1).round(TimeGame.order, 0),
-          isEmpty);
+      expect(
+        TimeDeal(lines.take(2).toList(), day: 1).round(TimeGame.order, 0),
+        isEmpty,
+      );
     });
   });
 

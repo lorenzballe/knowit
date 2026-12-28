@@ -34,6 +34,7 @@ import {
   VOICE_PLUS_PER_DAY,
   VOICE_TRIAL_PER_DAY,
 } from './limits.js';
+import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
 import { TASTE_POWER } from './profile.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
@@ -90,6 +91,10 @@ export const TUNABLES = {
   'gift.perAddressMonth': { default: 5, min: 0, max: 10_000 },
   /** How far a reader's liking moves the draw of their own cards (taste.ts), as the phone's `deal.taste` is on the phone: 0 learns nothing. */
   'deal.serverTaste': { default: TASTE_POWER, min: 0, max: 30 },
+  /** How many times more one of the best cards, a good one and a drawn one of them are dealt (deal.ts), as the phone's `deal.best`, `deal.good` and `deal.drawn`. */
+  'deal.serverBest': { default: BEST_WEIGHT, min: 1, max: 60 },
+  'deal.serverGood': { default: GOOD_WEIGHT, min: 1, max: 60 },
+  'deal.serverDrawn': { default: DRAWN_WEIGHT, min: 1, max: 10 },
 } as const satisfies Record<string, Tunable>;
 
 export type TunableName = keyof typeof TUNABLES;

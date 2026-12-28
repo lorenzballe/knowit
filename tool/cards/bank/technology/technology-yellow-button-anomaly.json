@@ -6,8 +6,8 @@
   "kind": "read",
   "difficulty": "easy",
   "principle": "none",
-  "question": "How did the camera car video reveal the steering failure?",
-  "answer": "Frame by frame, the yellow button on the steering wheel moves abnormally, dropping to the right. That movement signals a broken steering column.",
+  "question": "Ayrton Senna’s last corner: what did one yellow button give away?",
+  "answer": "Frame by frame, the yellow button on Ayrton Senna’s steering wheel leaves its circle and drops to the right. For the experts in the Italian trial, and for the courts, that meant the steering column had broken. Some in Formula 1 still doubt it was the cause.",
   "move": "A part that leaves the only path it can take means what holds it has broken.",
   "keywords": [
     "ayrton_senna",
@@ -34,5 +34,6 @@
   "source": "Geopop, “Com'è morto Ayrton Senna? La ricostruzione 3d dell'incidente al GP di Imola” (YouTube, 2024)",
   "reference": "https://www.youtube.com/watch?v=gh5UkpxPTFA&t=609s",
   "written": "2026-11-03",
-  "disabled": true
+  "checked": "2026-12-28",
+  "pick": 2
 }

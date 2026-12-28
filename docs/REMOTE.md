@@ -203,6 +203,7 @@ The knobs this build reads:
 | `place.ask` | switch | on | — | the place's sheet after a finished day (Explore and Profile still ask when the reader asks them to) | `AppState.shouldAskForPlace` |
 | `review.ask` | switch | on | — | the store's rating prompt | `AppState.shouldAskForReview` |
 | `trial.firstRun` | switch | off | — | the first run's free trial: after the onboarding, one real card, then the offer of the year's free days, then the day's five (never to a reader with Astute+, never twice a day, never without the store's own year on sale) | `trialOfferDue` (lib/screens/trial_offer.dart) |
+| `trial.firstDay` | switch | off | — | Astute+ on the first day (the owner's model, 28 December 2026): after the onboarding one real card, then the offer whole with its way out ("Continue for free"), then, for the reader who said no or whom the store had nothing to offer, the gift of `trial.giftDays` days, every one of them; the morning after the gift the offer comes back with their own numbers. Needs `trial.firstRun`; it stands over `trial.late` and `trial.reverse`, which a build from before it still follows. On in `remote/app.json`: turned off, the model before it is back | `AppState.firstDayOn` (lib/main.dart, lib/state/gift.dart) |
 | `trial.reverse` | switch | off | — | the new reader's gift: where the first run would offer the trial, after its one card, Astute+ given for fourteen days, held on the phone, with no purchase, no card and nothing to cancel; one quiet line on the finished day's shelf in its last two days, the thirteenth's nudge saying it to a reader with the nudge on, and the morning after it, before the five, what the days came to and what goes back to free, then the paywall. Never to a reader with Astute+, one the store ever held it for, or a phone or an account that had a gift; a gift given is never taken back by the switch | `giftDue` (lib/state/gift.dart) |
 | `offer.firstWeek` | switch | off | — | the first week's page: after the five on the seventh day the five are finished (up to the tenth), a reader on the free plan who never had a trial sees what the week came to in their own numbers, and the year's free days under them; once, never on Astute+, never without the store's year with free days for this reader, never on a day with another full-screen moment (a level wins), never on the evening of the reminder sheet or the rating prompt | `firstOfferDue` (lib/state/first_offers.dart) |
 | `offer.firstMonth` | switch | off | — | its twin: after the five on a day 30 to 44 days after the install, with seven days of reading at least and two weeks at least after the week's page, "Your first month", with the month's numbers; the same rules | `firstOfferDue` (lib/state/first_offers.dart) |
@@ -381,6 +382,7 @@ The knobs this build reads:
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
 | `path.freeSteps` | number | 1 | 0 to 40 | how many steps of cards of every path are open to everyone, whole, from its first; the others open on their first cards (`path.freeCards`). The courses among its steps keep their own rule, and a chapter's check opens once its steps are done | `kPathFreeSteps` (lib/paths/paths.dart) |
 | `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
+| `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others go from easy to hard; 0 keeps every ten from easy to hard. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
 | `search.books` | number | 3 | 0 to 20 | how many books a search by a title or a writer shows, over the cards | `kSearchBooks` (lib/paths/path_search.dart) |
@@ -445,8 +447,12 @@ The knobs this build reads:
 | `daily.claim` | number | 302 | 264 to 400 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
 | `trial.offerDay` | number | 2 | 2 to 30 | the finished day the first days' page (the full offer of Astute+) comes on, or one of the three after it when that evening is something else's. It says "Your first days"; of 7 to 10 days, "Your first week". A build before 28 December 2026 says the week whatever the day: with one of those still about, leave it out of the document, and each build uses its own | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
+| `trial.giftDays` | number | 14 | 0 to 30 | how many days the new reader's gift lasts (0: no gift). Read as the gift is given and kept with it, in the account's backup too, so a change never moves the end of a gift already given. A build from before 28 December 2026 always gives fourteen | `AppState.kGiftDaysKnob`, `AppState.giftDays` |
 | `consent.offerDay` | number | 2 | 2 to 30 | the finished day the question about usage data first waits on the shelf | `ConsentCard.due` |
 | `onboarding.handoverMs` | number | 1400 | 0 to 4000 | how long the end of the first run takes to turn from its dark steps into the app's own ground | `AppState.kHandoverKnob` (lib/main.dart) |
+| `onboarding.magicMs` | number | 3400 | 0 to 9000 | the light that rises from the foot and closes round the edge of the screen between the first run's last question and the first card, with one line in the middle: how long all of it takes (0: left out) | `CraftingScreen.kMs` (lib/screens/crafting_screen.dart) |
+| `onboarding.magicThick` | number | 100 | 40 to 300 | that light's thickness, in hundredths of the owner's picture | `CraftingScreen.kThick` |
+| `onboarding.magicLook` | number | 0 | 0 to 1 | that light's colours: 0 blue, as in the picture; 1 the app's whole spectrum | `CraftingScreen.kLook` |
 | `review.streakDays` | number | 7 | 3 to 60 | the days in a row that end in the rating prompt | `AppState.shouldAskForReview` |
 | `explore.freeCards` | number | 0 | 0 to 500 | the cards a reader on the free plan reads in a day beyond the day's five before Explore's endless flow ends on a calm card that names Astute+ (0: no end). A soft end: what is on the page stays open, and the shelves above it are as they were | `AppState.exploreCapped` (lib/explore/blocks/core/feed_cap.dart) |
 | `crowd.cards` | switch | on | — | how the other readers answered, on the back of a card once the reader has answered it and never before: a line under the answer ("How readers answered", "What others say" on a debate) opens it in the answer's place — the share who got it right, which option each took as filled bars with the reader's own and the right one picked out, where the numbers fell around the answer with the middle guess, the share who took the reader's side. Off: no line, no panel, and no "64% of readers got it right" beside the verdict. Counts from the scorecard (functions/src/scorecard.ts, crowdDetailOf: explore/crowd-{subject}, two days behind) | `CardCrowd.shows` (lib/sync/crowd.dart, lib/widgets/crowd_panel.dart) |
@@ -543,6 +549,9 @@ paid for.
 | `audio.perAddressDayChars` | number | 30000 | 0 to 10000000 | new characters read aloud in a day, Listen and books together, for every account on one network address |
 | `gift.perAddressMonth` | number | 5 | 0 to 10000 | gift windows the server opens in a month for accounts first seen on one network address (0: none) |
 | `deal.serverTaste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves the cards the server deals them (functions/src/taste.ts): 0 learns nothing; set it with the phone's `deal.taste` |
+| `deal.serverBest` | number | 12 | 1 to 60 | the phone's `deal.best`, for the days the server deals (functions/src/deal.ts); set the two together |
+| `deal.serverGood` | number | 6 | 1 to 60 | the phone's `deal.good`, the same way |
+| `deal.serverDrawn` | number | 3 | 1 to 10 | the phone's `deal.drawn`, the same way |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 
@@ -681,7 +690,7 @@ halves, a theme for a set).
 |---|---|
 | none | the whole bank, in the day's order |
 | `{"shelf": "today"}` | a shelf of the server's Explore as Explore deals it — `today`, `asking`, `topWeek`, `topMonth`, `loved`, `mine`, `forYou`, `local` — and the phone's own before the server has answered (`forYou` only from the server) |
-| `{"ids": ["space-moon-dust-3"]}` | those cards, in that order |
+| `{"ids": ["space-gravity-delay"]}` | those cards, in that order |
 | `{"query": {…}}` | the bank, worked out on the phone: `subjects` (keys), `formats` (`read`, `pickOne`, `number`, `estimate`, `debate`, `trueOrFalse`, `diagram`, or a scene's kind: `slider`, `story`…), `difficulty`, `unread`, `perSubject` (2), `limit` (12), `seed` — `day` (the default), `week` or `fixed`: the same pick on every phone for the same seed and section, apart from what each reader has read |
 | `{"mine": "saved"}` | the reader's own: `saved`, `liked` (newest first), `due` (came back to be answered) |
 
@@ -734,7 +743,7 @@ examples in `remote/examples/today-*.json`.
   "cards": [
    {"id": "video-eratosthenes", "present": "video"},
    {"dealt": true},
-   {"id": "economics-corruption-2", "present": "story"},
+   {"id": "sport-ancient-2", "present": "story"},
    {"id": "cinema-foley-8", "present": "full",
     "cover": {"kicker": {"en": "Up close", "it": "Da vicino"},
               "button": {"en": "Open it", "it": "Aprila"}}},
@@ -1432,8 +1441,9 @@ there has every one.
      {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
 ```
 
-A step is ten cards of a theme, from the easiest (`pricing_tricks`; `/2` and
-`/3` are the ten after them; in a skill the theme comes with its subject), a
+A step is ten cards of a theme, two of its best and then from the easiest
+(`path.openers`; `pricing_tricks`; `/2` and `/3` are the ten after them; in a
+skill the theme comes with its subject), a
 course (`course:<id>`), or cards named one by one with a title of their own
 (`{"id", "title", "cards"}`). The checker (`tool/remote/parts/paths.py`) says
 what each may hold. The app adds by itself the check at a chapter's end
@@ -1442,6 +1452,15 @@ deeper: the parts of its themes the path does not name. What it cannot find
 it passes over, and a subject or a skill left out has the path the app makes
 of its themes. What the reader did is kept by step, never by place: chapters
 and steps can move without anybody losing theirs.
+
+`first` names the cards a ten opens on, by theme and part, where the app's own
+choice is not the right one. They stand first in the order given, and the
+others follow.
+
+```json
+{"first": {"economics.pricing_tricks": ["economics-slot-payback"],
+           "economics.pricing_tricks/2": ["economics-anchoring-6"]}}
+```
 
 `find` is what Explore's search finds them by besides their names: the words
 people type, by language, under the path (`space`, `skill.persuade`), the

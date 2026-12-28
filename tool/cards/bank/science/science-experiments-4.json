@@ -43,5 +43,6 @@
   "source": "Young, Phil. Trans. Royal Society, 1804",
   "source_kind": "paper",
   "reference": "Young, The Bakerian Lecture: Experiments and calculations relative to physical optics, Philosophical Transactions of the Royal Society 94:1-16, 1804; Young, A Course of Lectures on Natural Philosophy, 1807",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

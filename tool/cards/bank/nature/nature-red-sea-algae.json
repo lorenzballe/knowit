@@ -33,5 +33,5 @@
   "source": "Live Science, “Is the Red Sea really red?”",
   "reference": "https://www.livescience.com/32112-is-the-red-sea-really-red.html",
   "written": "2026-11-03",
-  "pick": 1
+  "disabled": true
 }

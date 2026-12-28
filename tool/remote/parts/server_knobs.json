@@ -23,6 +23,9 @@
   "voice.plusPerDay": {"type": "count", "default": 60, "min": 0, "max": 2000},
   "audio.perAddressDayChars": {"type": "count", "default": 30000, "min": 0, "max": 10000000},
   "gift.perAddressMonth": {"type": "count", "default": 5, "min": 0, "max": 10000},
-  "deal.serverTaste": {"type": "count", "default": 12, "min": 0, "max": 30}
+  "deal.serverTaste": {"type": "count", "default": 12, "min": 0, "max": 30},
+  "deal.serverBest": {"type": "count", "default": 12, "min": 1, "max": 60},
+  "deal.serverGood": {"type": "count", "default": 6, "min": 1, "max": 60},
+  "deal.serverDrawn": {"type": "count", "default": 3, "min": 1, "max": 10}
  }
 }

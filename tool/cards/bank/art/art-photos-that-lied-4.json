@@ -70,5 +70,6 @@
   "source": "Conan Doyle, 1922; Cooper, 1990",
   "source_kind": "book",
   "reference": "Conan Doyle, The Coming of the Fairies, Hodder & Stoughton, 1922; Cooper, The Case of the Cottingley Fairies, Robert Hale, 1990",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

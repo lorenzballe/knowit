@@ -64,5 +64,5 @@
   "source_kind": "institution",
   "reference": "https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/running-time-of-binary-search",
   "written": "2026-10-17",
-  "pick": 2
+  "disabled": true
 }

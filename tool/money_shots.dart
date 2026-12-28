@@ -1,7 +1,9 @@
-// Photographs what Astute+ is sold with: the new reader's gift — its moment
-// in the first run (gift-*), the one quiet line in its last two days on the
-// finished day's shelf (two-days-*), the page the morning after it (gift-end-*)
-// and the paywall it opens (gift-end-paywall-*) — three evenings of the card
+// Photographs what Astute+ is sold with: the whole first day walked through
+// in the real app (walk-*); the first run's offer (offer-*); the new reader's
+// gift — its moment on its own (gift-*) and after the offer (gift-after-*),
+// the one quiet line in its last two days on the finished day's shelf
+// (two-days-*), the page the morning after it (gift-end-*) and the paywall it
+// opens (gift-end-paywall-*) — three evenings of the card
 // after the fifth, each saying one true thing (sixth-1, -2, -3), the
 // paywall with its two new lines (paywall-*, paywall-evidence-* with its
 // list at its end), the web's paywall (web-*) and
@@ -17,8 +19,8 @@
 // shelf's cards their pictures from web/cards/thumbs/; the paywall and the
 // gift's moment are pumped as the screens they are, the rest are the app
 // opened onto the day each shows. The store is a stand-in holding the plans
-// as the owner sets them — a year at €29,99 with fourteen days free, a month
-// at €3,99 — which the app reads as it reads the store's; on the web's
+// as the owner sets them — a year at €44,99 with fourteen days free, a month
+// at €9,99 — which the app reads as it reads the store's; on the web's
 // paywall, a store that never answers, as the web has none.
 //
 // ignore_for_file: invalid_use_of_visible_for_testing_member
@@ -89,8 +91,8 @@ Offering _onSale(Locale locale) {
       'com.astuto.app.plus.yearly',
       'Astute+',
       'Astute+',
-      29.99,
-      euros('29', '99'),
+      44.99,
+      euros('44', '99'),
       'EUR',
       introductoryPrice: IntroductoryPrice(
         0,
@@ -110,8 +112,8 @@ Offering _onSale(Locale locale) {
       'com.astuto.app.plus.monthly',
       'Astute+',
       'Astute+',
-      3.99,
-      euros('3', '99'),
+      9.99,
+      euros('9', '99'),
       'EUR',
     ),
     context,
@@ -128,6 +130,9 @@ Offering _onSale(Locale locale) {
 
 int _docs = 0;
 
+/// How many days the gift lasts, in these pictures as in remote/app.json.
+const int _gift = 7;
+
 /// The server's word for these pictures: the gift on, and Explore's end at
 /// twenty cards a day for the free plan.
 void _server() => Remote.adopt(
@@ -137,13 +142,13 @@ void _server() => Remote.adopt(
       'hash': 'money-shots-${_docs++}',
       'app': {
         'flags': {
-          'trial.reverse': true,
+          'trial.firstDay': true,
           'trial.firstRun': true,
           'cardAi': true,
           // SHOW=off: the opening before the hand of three things.
           'paywall.show': Platform.environment['SHOW'] != 'off',
         },
-        'tunables': {'explore.freeCards': 20},
+        'tunables': {'explore.freeCards': 20, 'trial.giftDays': _gift},
       },
       'strings': <String, Object?>{},
       'explore': null,
@@ -182,18 +187,20 @@ List<Pill> _graded(int n, {Set<String> not = const {}}) => PillBank.cards
     .take(n)
     .toList();
 
-/// Day 13 of the gift, its five read tonight: the shelf, and its line.
-Map<String, Object> _thirteenth(String theme) {
+/// The gift's last day but one, its five read tonight: the shelf, and its
+/// line.
+Map<String, Object> _lastButOne(String theme) {
   final List<String> five = _five();
   return {
     ..._reader(theme),
-    'knowit.installedOn': _ago(12),
-    'knowit.giftFrom': _ago(12),
+    'knowit.installedOn': _ago(_gift - 2),
+    'knowit.giftFrom': _ago(_gift - 2),
+    'knowit.giftDays': _gift,
     'knowit.giftGiven': true,
-    'knowit.streak': 13,
-    'knowit.bestStreak': 13,
+    'knowit.streak': _gift - 1,
+    'knowit.bestStreak': _gift - 1,
     'knowit.lastCompletionDate': _ago(0),
-    'knowit.completedDates': [for (int i = 12; i >= 0; i--) _ago(i)],
+    'knowit.completedDates': [for (int i = _gift - 2; i >= 0; i--) _ago(i)],
     'knowit.todayDate': _ago(0),
     'knowit.todayDeckIds': five,
     'knowit.todayIndex': kPillsPerDay,
@@ -201,23 +208,21 @@ Map<String, Object> _thirteenth(String theme) {
   };
 }
 
-/// The morning after the gift: fourteen days begun fourteen days ago,
-/// twelve of them read, 62 cards, how sure against how right measured on
-/// the sixth day 17 points off and 12 at the end.
-Map<String, Object> _fifteenth(String theme) {
+/// The morning after the gift: its seven days begun seven days ago, six of
+/// them read, 34 cards, how sure against how right measured on the third day
+/// 17 points off and 12 at the end.
+Map<String, Object> _morningAfter(String theme) {
   final Set<String> five = _five().toSet();
-  final List<Pill> cards = _graded(62, not: five);
-  final List<int> read = [for (int d = 1; d <= 14; d++) d]
-    ..remove(4)
-    ..remove(9);
+  final List<Pill> cards = _graded(34, not: five);
+  final List<int> read = [for (int d = 1; d <= _gift; d++) d]..remove(4);
   final Map<String, List<String>> readDays = {};
   for (int i = 0; i < cards.length; i++) {
     final int day = read[i % read.length];
-    readDays.putIfAbsent(_ago(15 - day), () => []).add(cards[i].id);
+    readDays.putIfAbsent(_ago(_gift + 1 - day), () => []).add(cards[i].id);
   }
-  // Twelve answers by the sixth day: four said 60% sure, one right; eight
-  // said 70%, five right. Then thirteen more by the fourteenth: four at
-  // 70%, all right; three at 80%, two right; six at 90%, all right.
+  // Twelve answers by the third day: four said 60% sure, one right; eight
+  // said 70%, five right. Then thirteen more by the seventh: four at 70%,
+  // all right; three at 80%, two right; six at 90%, all right.
   final List<Map<String, Object?>> said = [];
   int next = 0;
   void answer(int sure, int n, int right, List<int> days) {
@@ -226,25 +231,26 @@ Map<String, Object> _fifteenth(String theme) {
         'c': sure,
         'k': i < right,
         'p': cards[next++].id,
-        'd': _ago(15 - days[i % days.length]),
+        'd': _ago(_gift + 1 - days[i % days.length]),
       });
     }
   }
 
-  answer(60, 4, 1, [1, 2, 3, 5]);
-  answer(70, 8, 5, [1, 2, 3, 5, 6, 6, 2, 3]);
-  answer(70, 4, 4, [7, 8, 10, 11]);
-  answer(80, 3, 2, [12, 13, 14]);
-  answer(90, 6, 6, [10, 11, 12, 13, 14, 14]);
+  answer(60, 4, 1, [1, 1, 2, 3]);
+  answer(70, 8, 5, [1, 2, 2, 3, 3, 3, 1, 2]);
+  answer(70, 4, 4, [5, 5, 5, 6]);
+  answer(80, 3, 2, [6, 6, 7]);
+  answer(90, 6, 6, [5, 6, 6, 7, 7, 7]);
   return {
     ..._reader(theme),
-    'knowit.installedOn': _ago(14),
-    'knowit.giftFrom': _ago(14),
+    'knowit.installedOn': _ago(_gift),
+    'knowit.giftFrom': _ago(_gift),
+    'knowit.giftDays': _gift,
     'knowit.giftGiven': true,
-    'knowit.streak': 5,
-    'knowit.bestStreak': 5,
+    'knowit.streak': 3,
+    'knowit.bestStreak': 3,
     'knowit.lastCompletionDate': _ago(1),
-    'knowit.completedDates': [for (final int d in read) _ago(15 - d)],
+    'knowit.completedDates': [for (final int d in read) _ago(_gift + 1 - d)],
     'knowit.readDays': jsonEncode(readDays),
     'knowit.seenIds': [for (final Pill p in cards) p.id],
     'knowit.judgements': jsonEncode(said),
@@ -505,7 +511,7 @@ void main() {
   }
 
   /// A page's scrolling part taken to its end: the paywall's evidence over
-  /// the plans, the gift's fifteenth over its button.
+  /// the plans, the day after the gift over its button.
   Future<void> toTheFoot(WidgetTester tester) async {
     final ScrollableState list = tester.state<ScrollableState>(down());
     list.position.jumpTo(list.position.maxScrollExtent);
@@ -514,13 +520,13 @@ void main() {
 
   /// The morning after the gift, its page risen over the day, and the
   /// paywall "Keep Astute+" opens; for a reader who let the app notify
-  /// them, as most who read for fourteen days have.
+  /// them, as most who read every day have.
   Future<void> morningAfter(
     WidgetTester tester, {
     required String theme,
     required String name,
   }) async {
-    await openApp(tester, _fifteenth(theme));
+    await openApp(tester, _morningAfter(theme));
     await settle(tester, frames: 20);
     expect(find.byType(GiftEndScreen), findsOneWidget);
     tester
@@ -539,6 +545,72 @@ void main() {
     ('dark', Brightness.dark),
     ('light', Brightness.light),
   ]) {
+    // The first day as a new reader goes through it, in the app itself:
+    // the last question, the light, the first card, the offer, "Continue
+    // for free", the gift, the day's five.
+    testWidgets('walk-$theme', (tester) async {
+      phone(tester, locale);
+      // What is published, whole: its switches, and its opening cards.
+      Remote.adopt(Remote.embedded);
+      Future<void> now(String name) => expectLater(
+        find.byType(MaterialApp).first,
+        matchesGoldenFile('$out/walk-$theme-$name.png'),
+      );
+      await openApp(tester, {'knowit.theme': theme});
+      await tester.tap(find.byKey(const ValueKey('intro-start')).hitTestable());
+      await settle(tester);
+      await tester.tap(find.byKey(const ValueKey('personalize-skip')));
+      await settle(tester);
+      await now('01-question');
+      await tester.tap(find.byKey(const ValueKey('loves-done')));
+      await tester.pump();
+      int at = 0;
+      for (final int ms in const [60, 120, 200, 320, 700, 1100, 1800, 3000]) {
+        while (at < ms) {
+          await tester.pump(const Duration(milliseconds: 20));
+          at += 20;
+        }
+        await now('02-light-${'$ms'.padLeft(4, '0')}');
+      }
+      await settle(tester, frames: 24);
+      await decodeShown(tester);
+      await now('03-card');
+      final Rect deck = tester.getRect(find.byType(PillCardStack));
+      await tester.flingFrom(
+        Offset(deck.center.dx, deck.top + 90),
+        const Offset(-320, 0),
+        900,
+      );
+      await settle(tester, frames: 24);
+      await decodeShown(tester);
+      await now('04-offer');
+      await tester.tap(find.byKey(const ValueKey('trial-offer-free')));
+      await tester.pump();
+      await settle(tester, frames: 5);
+      await now('05-gift-opening');
+      await settle(tester, frames: 20);
+      await now('06-gift');
+      await tester.tap(find.byKey(const ValueKey('gift-start')));
+      await settle(tester, frames: 24);
+      await decodeShown(tester);
+      await now('07-today');
+      await leave(tester);
+    });
+
+    // The first day's offer, whole, after the first real card.
+    testWidgets('offer-$theme', (tester) async {
+      phone(tester, locale);
+      final AppState app = await reader({'knowit.theme': theme});
+      await alone(
+        tester,
+        TrialOfferScreen(app: app, onDone: () {}),
+        light: light,
+        lang: locale,
+      );
+      await shoot(tester, 'offer-$theme');
+      await leave(tester);
+    });
+
     testWidgets('gift-$theme', (tester) async {
       phone(tester, locale);
       final AppState app = await reader({'knowit.theme': theme});
@@ -552,9 +624,26 @@ void main() {
       await leave(tester);
     });
 
+    // And as it comes after the offer: the days held up, and no list.
+    testWidgets('gift-after-$theme', (tester) async {
+      phone(tester, locale);
+      final AppState app = await reader({
+        'knowit.theme': theme,
+        'knowit.trialOfferedOn': dateKey(DateTime.now()),
+      });
+      await alone(
+        tester,
+        GiftScreen(app: app, onDone: () {}),
+        light: light,
+        lang: locale,
+      );
+      await shoot(tester, 'gift-after-$theme');
+      await leave(tester);
+    });
+
     testWidgets('two-days-$theme', (tester) async {
       phone(tester, locale);
-      await openApp(tester, _thirteenth(theme));
+      await openApp(tester, _lastButOne(theme));
       await shoot(tester, 'two-days-$theme');
       await leave(tester);
     });
@@ -633,6 +722,19 @@ void main() {
     const Locale de = Locale('de');
     setUp(() => store(de));
 
+    testWidgets('de-320-offer', (tester) async {
+      phone(tester, de, small: true);
+      final AppState app = await reader({'knowit.theme': 'dark'});
+      await alone(
+        tester,
+        TrialOfferScreen(app: app, onDone: () {}),
+        light: Brightness.dark,
+        lang: de,
+      );
+      await shoot(tester, 'de-320-offer');
+      await leave(tester);
+    });
+
     testWidgets('de-320-gift', (tester) async {
       phone(tester, de, small: true);
       final AppState app = await reader({'knowit.theme': 'dark'});
@@ -643,15 +745,31 @@ void main() {
         lang: de,
       );
       await shoot(tester, 'de-320-gift');
-      // And scrolled to its foot: the fifteenth, over the button.
+      // And scrolled to its foot: the day it ends, over the button.
       await toTheFoot(tester);
       await shoot(tester, 'de-320-gift-foot');
       await leave(tester);
     });
 
+    testWidgets('de-320-gift-after', (tester) async {
+      phone(tester, de, small: true);
+      final AppState app = await reader({
+        'knowit.theme': 'dark',
+        'knowit.trialOfferedOn': dateKey(DateTime.now()),
+      });
+      await alone(
+        tester,
+        GiftScreen(app: app, onDone: () {}),
+        light: Brightness.dark,
+        lang: de,
+      );
+      await shoot(tester, 'de-320-gift-after');
+      await leave(tester);
+    });
+
     testWidgets('de-320-two-days', (tester) async {
       phone(tester, de, small: true);
-      await openApp(tester, _thirteenth('dark'));
+      await openApp(tester, _lastButOne('dark'));
       await shoot(tester, 'de-320-two-days');
       await leave(tester);
     });

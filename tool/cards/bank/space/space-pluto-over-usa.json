@@ -48,5 +48,5 @@
   "reference": "https://science.nasa.gov/dwarf-planets/pluto/facts/ (NASA, Pluto: Facts; the Moon's width from NASA, Moon Facts; the width of the 48 states from USGS, Elevations and Distances in the United States; the map from Natural Earth, 1:50m)",
   "quote": "Pluto is only about 1,400 miles wide. At that small size, Pluto is only about half the width of the United States.",
   "written": "2026-12-27",
-  "pick": 2
+  "disabled": true
 }

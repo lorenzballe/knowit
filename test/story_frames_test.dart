@@ -24,6 +24,8 @@ import 'package:astuto/widgets/explore/story_art.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/widgets/explore/story_player.dart';
 
+import 'stories_back.dart';
+
 Future<void> _loadFonts() async {
   const faces = {
     'Fraunces': 'assets/fonts/Fraunces.ttf',
@@ -70,8 +72,10 @@ Widget _host(Widget child) => RepaintBoundary(
   ),
 );
 
+/// The stories written to be played, those retired among them: one still
+/// opens where a reader holds it.
 List<Pill> get _stories => [
-  for (final Pill p in PillBank.live)
+  for (final Pill p in PillBank.cards)
     if (p.scene is StoryScene) p,
 ];
 
@@ -113,6 +117,8 @@ Future<void> _play(
 
 void main() {
   setUpAll(_loadFonts);
+  setUp(() => PillBank.adopt(bankWithStories));
+  tearDown(PillBank.reset);
 
   test('every story written to be played has a frame for every scene', () {
     expect(_stories, isNotEmpty);
@@ -144,7 +150,13 @@ void main() {
   });
 
   test('a painting written wrong is no painting, never a fault', () {
-    for (final Object? raw in [null, 3, 'x', <String, Object?>{}, {'image': 4}]) {
+    for (final Object? raw in [
+      null,
+      3,
+      'x',
+      <String, Object?>{},
+      {'image': 4},
+    ]) {
       expect(StoryPicture.parse(raw), isNull, reason: '$raw');
     }
   });

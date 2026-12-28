@@ -160,7 +160,7 @@ List<String> get kBestThemes {
 const List<String> _kBestThemes = [
   'psychology.other_people',
   'science.physics',
-  'history.decisions_that_changed_history',
+  'history.maps_and_borders',
   'medicine.public_health',
   'nature.systems_thinking',
   'technology.where_things_come_from',
@@ -175,7 +175,7 @@ const List<String> _kBestThemes = [
   'technology.old_machines',
   'science.cold_and_heat',
   'nature.weather',
-  'history.learn_from_the_past',
+  'history.revolutions',
 ];
 
 GoalPath? _read(Map<Object?, Object?> g) {

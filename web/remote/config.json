@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "791553b115615a4f",
+ "hash": "7b5e221d0581c77f",
  "app": {
   "gate": null,
   "flags": {
@@ -8,6 +8,7 @@
    "firstRun.skips": false,
    "firstRun.skills": false,
    "trial.late": true,
+   "trial.firstDay": true,
    "offer.firstWeek": true,
    "offer.firstMonth": true,
    "cardAi": true,
@@ -32,12 +33,19 @@
   "tunables": {
    "review.streakDays": 3,
    "trial.giftDay": 7,
+   "trial.giftDays": 7,
+   "explore.freeCards": 20,
+   "gift.perAddressMonth": 30,
    "consent.offerDay": 2,
    "crowd.minAnswers": 30,
    "crowd.dailyMin": 5,
    "done.tallMost": 125,
    "done.flipLift": 10,
-   "done.fillMost": 100
+   "done.fillMost": 100,
+   "deal.best": 60,
+   "deal.good": 40,
+   "deal.serverBest": 60,
+   "deal.serverGood": 40
   },
   "experiments": {
    "push.firstAsk": {
@@ -442,7 +450,7 @@
    "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (a person, a number, a side to pick, a hard one, a story or an estimate, by weekday), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
    {
     "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
@@ -1267,24 +1275,6 @@
       }
      },
      {
-      "card": "maths-fermi-5",
-      "figure": "250",
-      "line": "babies are born every minute.",
-      "lit": "Stay a minute and watch them arrive.",
-      "colour": "#D0006F",
-      "accent": "#FFE600",
-      "story": [
-       "The UN counts about 132 million births in 2023. A year has 525,600 minutes, so that makes about 250 a minute, four every second.",
-       "You could have worked it out without looking anything up: 8 billion people, about 16 births a year for every thousand of them, and you land close."
-      ],
-      "dots": {
-       "count": 250,
-       "lit": 250,
-       "pace": 60,
-       "shape": "baby"
-      }
-     },
-     {
       "card": "science-recycling-claims-2",
       "figure": "9%",
       "line": "of the plastic thrown away up to 2015 was recycled.",
@@ -1650,7 +1640,8 @@
     "subjectPages": false,
     "audience": {
      "weekdays": [
-      2
+      2,
+      7
      ]
     },
     "items": [
@@ -2056,117 +2047,6 @@
     ]
    },
    {
-    "id": "daily-story",
-    "block": "daily-card",
-    "kind": "story",
-    "look": "row",
-    "start": "2026-12-28",
-    "title": {
-     "en": "True stories",
-     "it": "Storie vere",
-     "de": "Wahre Geschichten",
-     "es": "Historias reales",
-     "fr": "Histoires vraies",
-     "pt": "Histórias verdadeiras",
-     "nl": "Ware verhalen",
-     "pl": "Prawdziwe historie",
-     "ru": "Правдивые истории",
-     "tr": "Gerçek hikâyeler",
-     "ja": "本当にあった話",
-     "ko": "실화",
-     "zh": "真实故事"
-    },
-    "subtitle": {
-     "en": "Things that really happened.",
-     "it": "Cose successe davvero.",
-     "de": "Dinge, die wirklich passiert sind.",
-     "es": "Cosas que pasaron de verdad.",
-     "fr": "Des choses vraiment arrivées.",
-     "pt": "Coisas que aconteceram mesmo.",
-     "nl": "Dingen die echt gebeurd zijn.",
-     "pl": "Rzeczy, które naprawdę się wydarzyły.",
-     "ru": "То, что случилось на самом деле.",
-     "tr": "Gerçekten yaşanmış şeyler.",
-     "ja": "実際に起きたこと。",
-     "ko": "실제로 일어난 일.",
-     "zh": "真正发生过的事。"
-    },
-    "subjectPages": false,
-    "audience": {
-     "weekdays": [
-      7
-     ]
-    },
-    "items": [
-     {
-      "card": "cinema-unfinished-6",
-      "question": "A great director was given unlimited money. There is no film.",
-      "image": "daily/s-inferno.webp",
-      "colour": "#160B05"
-     },
-     {
-      "card": "medicine-doctors-who-were-right-1",
-      "question": "Lemons had beaten scurvy. Then it came back.",
-      "image": "daily/s-scurvy.webp",
-      "colour": "#140C06"
-     },
-     {
-      "card": "space-reusable-boosters-6",
-      "question": "The seals came back damaged. Every flight landed safely.",
-      "image": "daily/s-shuttle.webp",
-      "colour": "#050B1C"
-     },
-     {
-      "card": "medicine-germ-theory-3",
-      "question": "A professor drank cholera to prove it was harmless.",
-      "image": "daily/s-cholera.webp",
-      "colour": "#100A06"
-     },
-     {
-      "card": "life-big-choices-1",
-      "question": "20,000 people let a coin decide their lives.",
-      "image": "daily/s-coin.webp",
-      "colour": "#0B0D18"
-     },
-     {
-      "card": "history-clothes-4",
-      "question": "Merchants were banned from silk. So they hid it.",
-      "image": "daily/s-silk.webp",
-      "colour": "#1A0208"
-     },
-     {
-      "card": "nature-recent-losses-7",
-      "question": "They brought in a snail to eat a snail.",
-      "image": "daily/s-tahiti.webp",
-      "colour": "#08120F"
-     },
-     {
-      "card": "economics-corruption-2",
-      "question": "No one could fine a diplomat. Some still paid.",
-      "image": "daily/s-diplomats.webp",
-      "colour": "#0B0D14"
-     },
-     {
-      "card": "nature-pests-1",
-      "question": "The more they sprayed, the more pests came.",
-      "image": "daily/s-spray.webp",
-      "colour": "#0A0808"
-     },
-     {
-      "card": "history-british-6",
-      "question": "A census ranked people by caste. Everyone wanted a new answer.",
-      "image": "daily/s-india.webp",
-      "colour": "#1A0D06"
-     },
-     {
-      "card": "weird_facts-odd-fines-6",
-      "question": "In Rome, a slap cost 25 coins. Forever.",
-      "image": "daily/s-slap.webp",
-      "colour": "#0B0B0D"
-     }
-    ]
-   },
-   {
     "id": "daily-estimate",
     "block": "daily-card",
     "kind": "estimate",
@@ -2293,16 +2173,6 @@
       "unit": "%"
      },
      {
-      "card": "life-friendship-2",
-      "question": "How many hours together before someone new becomes a close friend?",
-      "value": 200,
-      "line": "Hours simply spent together. Jeffrey Hall followed people who had just moved to a new city.",
-      "colour": "#00B8A0",
-      "unit": "hours",
-      "high": 500,
-      "step": 5
-     },
-     {
       "card": "life-boredom-1",
       "question": "Alone for 15 minutes with nothing but a shock button, how many men pressed it?",
       "value": 67,
@@ -2381,32 +2251,12 @@
       "unit": "%"
      },
      {
-      "card": "maths-projections-3",
-      "question": "On a flat map Greenland looks as big as Africa. How many would fit inside it?",
-      "value": 14,
-      "line": "The Mercator map stretches whatever lies near the poles.",
-      "colour": "#00C46A",
-      "unit": "Greenlands",
-      "low": 1,
-      "high": 40
-     },
-     {
       "card": "pop_culture-forums-4",
       "question": "In a large online community, how many people never post anything?",
       "value": 90,
       "line": "About 9% post now and then. The last 1% write most of what you read.",
       "colour": "#8A4DFF",
       "unit": "%"
-     },
-     {
-      "card": "medicine-detox-1",
-      "question": "How much blood plasma do your kidneys filter every day?",
-      "value": 180,
-      "line": "With no detox product at all. Two million tiny filters do it, and take almost all of it back.",
-      "colour": "#E32B2B",
-      "unit": "litres",
-      "high": 400,
-      "step": 5
      },
      {
       "card": "human_body-neurons-2",
@@ -3882,61 +3732,62 @@
     "psychology-midas-touch",
     "food-cut-the-farmland",
     "sport-ancient-2",
-    "space-pluto-over-usa",
-    "history-caesar-cipher-wheel"
+    "history-caesar-cipher-wheel",
+    "weird_facts-marble-football-fields"
    ],
    "2": [
-    "technology-vine-robot-retraction",
     "maths-stack-the-books",
     "thinking-random-end-cooperation",
     "medicine-headline-18-percent",
-    "economics-home-or-office"
+    "economics-home-or-office",
+    "technology-induction-magnetic-field"
    ],
    "3": [
-    "human_body-alcohol-heat-loss",
-    "psychology-torch-in-the-dark",
-    "history-first-plastic-plant",
-    "weird_facts-bermuda-not-top-ten",
-    "nature-aral-sea-harbour"
+    "human_body-egg-breaks-spell",
+    "maths-mercator-russia",
+    "philosophy-erase-the-dream",
+    "nature-longest-straw",
+    "psychology-spotlight"
    ],
    "more": [
-    "space-draw-the-orbit",
-    "philosophy-erase-the-dream",
-    "thinking-bell-or-tail",
-    "science-feeling-heat-flow",
-    "history-franklin-cannon-shutters",
-    "space-point-nemo",
-    "science-globe-spin-inertia",
-    "pop_culture-denim-6",
-    "thinking-rotten-cake-no",
-    "psychology-the-open-door",
-    "science-uranium-critical-mass",
-    "thinking-generous-tit-tat",
-    "psychology-stroop-other-way",
-    "maths-mercator-russia",
-    "nature-everest-underwater",
-    "medicine-mri-field-strength",
-    "technology-hoover-dam-blocks",
     "life-jerks-dont-climb",
-    "food-estimated-weight-mark",
-    "nature-mosquito-blood-eggs",
-    "science-bradyseism-breathing-ground",
-    "space-frozen-horizon-light",
-    "history-glass-that-fell",
-    "weird_facts-marble-football-fields",
-    "nature-longest-straw",
-    "thinking-hidden-popcorn",
-    "history-baia-sunken-city",
-    "history-weighing-the-air",
-    "psychology-effort-means-learning",
-    "technology-induction-magnetic-field",
-    "maths-knot-tricolorability",
-    "thinking-two-four-seven",
-    "art-florence-5",
+    "space-gravity-delay",
+    "weird_facts-air-holds-you-up",
     "music-piano-1",
-    "cinema-cgi-7",
-    "language-lost-scripts-3",
-    "economics-slot-payback"
+    "psychology-e-on-forehead",
+    "medicine-eclipse-blind-spot",
+    "technology-louvre-blind-spots",
+    "science-knotted-molecule",
+    "thinking-eyes-dont-tell",
+    "human_body-dream-switch",
+    "psychology-the-open-door",
+    "space-gps-relativity-clocks",
+    "maths-knot-tricolorability",
+    "economics-slot-payback",
+    "science-kepler-water-units",
+    "technology-micromouse-diagonal-cut-15",
+    "thinking-airport-tells",
+    "food-shark-fin-soup",
+    "psychology-seven-percent",
+    "space-graphene-space-elevator",
+    "technology-rotor-sail",
+    "science-gravel-third-friction",
+    "weird_facts-covered-ferris-wheel",
+    "psychology-who-holds-wheel",
+    "nature-glass-co2-savings",
+    "technology-messina-record-span",
+    "thinking-the-blame-trap",
+    "maths-two-tiles-never",
+    "science-rock-restoration",
+    "psychology-effort-means-learning",
+    "thinking-confusion-helps-memory",
+    "technology-micromouse-navigation-speed",
+    "maths-sandpile-any-size",
+    "psychology-slot-reward-loop",
+    "human_body-radiation-breaks-dna",
+    "science-quasi-crystal-icosahedrons",
+    "psychology-status-leverage",
+    "history-crimea-1954-gift"
    ]
   }
  },
@@ -3946,7 +3797,7 @@
   "themes": [
    "psychology.other_people",
    "science.physics",
-   "history.decisions_that_changed_history",
+   "history.maps_and_borders",
    "medicine.public_health",
    "nature.systems_thinking",
    "technology.where_things_come_from",
@@ -3961,7 +3812,7 @@
    "technology.old_machines",
    "science.cold_and_heat",
    "nature.weather",
-   "history.learn_from_the_past"
+   "history.revolutions"
   ],
   "goals": [
    {
@@ -5191,6 +5042,9 @@
        "everyday_life",
        "ancient_rome",
        "middle_ages"
+      ],
+      "books": [
+       "sapiens"
       ]
      },
      {
@@ -5212,36 +5066,87 @@
       },
       "steps": [
        "empires",
-       "maps_and_borders",
-       "revolutions"
+       "revolutions",
+       "revolutions/2"
       ],
       "books": [
        "guns-germs-and-steel"
       ]
      },
      {
-      "id": "hi-learn",
+      "id": "hi-maps",
       "title": {
-       "en": "What history teaches",
-       "it": "Che cosa insegna la storia",
-       "de": "Was die Geschichte lehrt",
-       "es": "Lo que enseña la historia",
-       "fr": "Ce que l’histoire enseigne",
-       "ja": "歴史が教えてくれること",
-       "ko": "역사가 가르쳐 주는 것",
-       "nl": "Wat de geschiedenis leert",
-       "pl": "Czego uczy historia",
-       "pt": "O que a história ensina",
-       "ru": "Чему учит история",
-       "tr": "Tarihin öğrettikleri",
-       "zh": "历史教会我们什么"
+       "en": "How the map was drawn",
+       "it": "Come è stata disegnata la mappa",
+       "de": "Wie die Karte entstand",
+       "es": "Cómo se dibujó el mapa",
+       "fr": "Comment la carte s’est dessinée",
+       "ja": "地図はどう描かれたか",
+       "ko": "지도는 어떻게 그려졌나",
+       "nl": "Hoe de kaart ontstond",
+       "pl": "Jak powstała mapa",
+       "pt": "Como se desenhou o mapa",
+       "ru": "Как рисовали карту",
+       "tr": "Harita nasıl çizildi",
+       "zh": "地图是怎样画成的"
       },
       "steps": [
-       "decisions_that_changed_history",
-       "learn_from_the_past"
-      ],
-      "books": [
-       "sapiens"
+       {
+        "id": "maps-that-lie",
+        "title": {
+         "en": "Maps that lie",
+         "it": "Mappe che ingannano",
+         "de": "Karten, die täuschen",
+         "es": "Mapas que engañan",
+         "fr": "Des cartes qui trompent",
+         "ja": "うそをつく地図",
+         "ko": "거짓말하는 지도",
+         "nl": "Kaarten die bedriegen",
+         "pl": "Mapy, które kłamią",
+         "pt": "Mapas que enganam",
+         "ru": "Карты, которые врут",
+         "tr": "Yalan söyleyen haritalar",
+         "zh": "会说谎的地图"
+        },
+        "cards": [
+         "history-old-maps-9",
+         "maths-mercator-russia",
+         "maths-projections-7",
+         "history-old-maps-5",
+         "maths-projections-4",
+         "maths-projections-5"
+        ]
+       },
+       {
+        "id": "borders-with-a-ruler",
+        "title": {
+         "en": "Borders drawn with a ruler",
+         "it": "Confini tracciati col righello",
+         "de": "Grenzen mit dem Lineal",
+         "es": "Fronteras trazadas con regla",
+         "fr": "Des frontières tracées à la règle",
+         "ja": "定規で引かれた国境",
+         "ko": "자로 그은 국경",
+         "nl": "Grenzen langs de liniaal",
+         "pl": "Granice od linijki",
+         "pt": "Fronteiras traçadas a régua",
+         "ru": "Границы по линейке",
+         "tr": "Cetvelle çizilen sınırlar",
+         "zh": "用尺子画出的国界"
+        },
+        "cards": [
+         "history-straight-lines-3",
+         "history-straight-lines-1",
+         "history-crimea-1954-gift",
+         "history-straight-lines-8",
+         "history-straight-lines-5",
+         "history-straight-lines-9",
+         "history-lost-countries-4",
+         "history-lost-countries-9",
+         "history-greenland-compact",
+         "history-straight-lines-10"
+        ]
+       }
       ]
      }
     ]
@@ -5678,8 +5583,7 @@
        "zh": "万物如何相连"
       },
       "steps": [
-       "systems_thinking",
-       "systems_thinking/2"
+       "systems_thinking"
       ],
       "books": [
        "silent-spring"
@@ -6324,7 +6228,35 @@
        "zh": "分辨疗法与谣传"
       },
       "steps": [
-       "judge_a_treatment",
+       {
+        "id": "judge-a-treatment",
+        "title": {
+         "en": "Judge a treatment",
+         "it": "Giudicare una cura",
+         "de": "Eine Behandlung beurteilen",
+         "es": "Juzgar un tratamiento",
+         "fr": "Juger un traitement",
+         "ja": "治療を見極める",
+         "ko": "치료법 판단하기",
+         "nl": "Een behandeling beoordelen",
+         "pl": "Jak ocenić leczenie",
+         "pt": "Avaliar um tratamento",
+         "ru": "Как оценить лечение",
+         "tr": "Bir tedaviyi değerlendirmek",
+         "zh": "评判一种疗法"
+        },
+        "cards": [
+         "medicine-screening-4",
+         "medicine-placebo-or-real-2",
+         "medicine-placebo-or-real-1",
+         "medicine-side-effects-1",
+         "medicine-placebo-or-real-3",
+         "medicine-alternative-medicine-2",
+         "medicine-screening-3",
+         "medicine-screening-2",
+         "medicine-alternative-medicine-3"
+        ]
+       },
        "medical_myths"
       ],
       "books": [
@@ -6950,8 +6882,7 @@
          "thinking-h5",
          "thinking-h6",
          "thinking-p1",
-         "thinking-9",
-         "thinking-bell-or-tail"
+         "thinking-9"
         ]
        }
       ],
@@ -6995,13 +6926,11 @@
          "zh": "你能识破谎言吗？"
         },
         "cards": [
-         "thinking-airport-tells",
          "thinking-eyes-dont-tell",
-         "thinking-because",
-         "thinking-hidden-popcorn",
-         "thinking-hypnosis-recall",
-         "thinking-one-word",
-         "thinking-easiest-to-fool"
+         "thinking-airport-tells",
+         "psychology-seven-percent",
+         "psychology-first-impressions-1",
+         "psychology-false-memories-1"
         ]
        },
        {
@@ -7022,14 +6951,12 @@
          "zh": "什么时候该信任别人"
         },
         "cards": [
-         "thinking-nice-strategies-win",
-         "thinking-generous-tit-tat",
          "thinking-random-end-cooperation",
-         "thinking-tester-probes-forgiveness",
-         "thinking-cool-down",
-         "thinking-the-blame-trap",
-         "thinking-rotten-cake-no",
-         "thinking-inaction-sure-failure"
+         "psychology-midas-touch",
+         "psychology-reciprocity-2",
+         "life-jerks-dont-climb",
+         "psychology-status-leverage",
+         "thinking-the-blame-trap"
         ]
        }
       ]
@@ -7070,15 +6997,14 @@
          "zh": "一个想法如何赢得信任"
         },
         "cards": [
-         "thinking-two-four-seven",
-         "thinking-power-of-no",
-         "thinking-weight-of-disproof",
          "thinking-confusion-helps-memory",
-         "thinking-vicious-cycle",
-         "thinking-effort-body-signs",
-         "thinking-three-letters",
-         "thinking-bermuda-per-ship",
-         "thinking-fukushima-radiation-toll"
+         "science-kepler-water-units",
+         "medicine-germ-theory-2",
+         "psychology-confirmation-5",
+         "weird_facts-names-3",
+         "philosophy-science-9",
+         "pop_culture-celebrity-4",
+         "medicine-placebo-6"
         ]
        },
        {
@@ -7183,7 +7109,8 @@
       },
       "steps": [
        "philosophy.knowledge",
-       "history.learn_from_the_past"
+       "human_body.health_claims",
+       "food.food_claims"
       ],
       "books": [
        "the-demon-haunted-world",
@@ -7236,7 +7163,7 @@
       },
       "steps": [
        "psychology.think_under_pressure",
-       "history.decisions_that_changed_history"
+       "sport.the_mind_in_sport"
       ]
      },
      {
@@ -7282,7 +7209,35 @@
        "zh": "关于健康的选择"
       },
       "steps": [
-       "medicine.judge_a_treatment",
+       {
+        "id": "judge-a-treatment",
+        "title": {
+         "en": "Judge a treatment",
+         "it": "Giudicare una cura",
+         "de": "Eine Behandlung beurteilen",
+         "es": "Juzgar un tratamiento",
+         "fr": "Juger un traitement",
+         "ja": "治療を見極める",
+         "ko": "치료법 판단하기",
+         "nl": "Een behandeling beoordelen",
+         "pl": "Jak ocenić leczenie",
+         "pt": "Avaliar um tratamento",
+         "ru": "Как оценить лечение",
+         "tr": "Bir tedaviyi değerlendirmek",
+         "zh": "评判一种疗法"
+        },
+        "cards": [
+         "medicine-screening-4",
+         "medicine-placebo-or-real-2",
+         "medicine-placebo-or-real-1",
+         "medicine-side-effects-1",
+         "medicine-placebo-or-real-3",
+         "medicine-alternative-medicine-2",
+         "medicine-screening-3",
+         "medicine-screening-2",
+         "medicine-alternative-medicine-3"
+        ]
+       },
        "human_body.your_body_your_choices",
        "food.eat_smarter"
       ]
@@ -7835,7 +7790,6 @@
       "steps": [
        "nature.evolution",
        "medicine.vaccines",
-       "medicine.judge_a_treatment",
        "medicine.public_health"
       ],
       "books": [
@@ -8015,7 +7969,6 @@
        "zh": "为众人做决定"
       },
       "steps": [
-       "history.decisions_that_changed_history",
        "sport.tactics",
        "philosophy.justice"
       ]
@@ -13951,7 +13904,7 @@
      "国家"
     ]
    },
-   "history.maps_and_borders": {
+   "thinking.borders-with-a-ruler": {
     "en": [
      "geography",
      "countries",
@@ -14032,6 +13985,81 @@
      "国家",
      "首都",
      "大洲"
+    ]
+   },
+   "thinking.maps-that-lie": {
+    "en": [
+     "map",
+     "maps",
+     "mercator",
+     "projection",
+     "atlas"
+    ],
+    "it": [
+     "mappa",
+     "mappe",
+     "mercatore",
+     "atlante"
+    ],
+    "de": [
+     "karte",
+     "karten",
+     "mercator",
+     "atlas"
+    ],
+    "es": [
+     "mapa",
+     "mapas",
+     "mercator",
+     "atlas"
+    ],
+    "fr": [
+     "carte",
+     "cartes",
+     "mercator",
+     "atlas"
+    ],
+    "ja": [
+     "地図",
+     "メルカトル"
+    ],
+    "ko": [
+     "지도",
+     "메르카토르"
+    ],
+    "nl": [
+     "kaart",
+     "kaarten",
+     "mercator",
+     "atlas"
+    ],
+    "pl": [
+     "mapa",
+     "mapy",
+     "merkator",
+     "atlas"
+    ],
+    "pt": [
+     "mapa",
+     "mapas",
+     "mercator",
+     "atlas"
+    ],
+    "ru": [
+     "карта",
+     "карты",
+     "меркатор",
+     "атлас"
+    ],
+    "tr": [
+     "harita",
+     "haritalar",
+     "merkator",
+     "atlas"
+    ],
+    "zh": [
+     "地图",
+     "墨卡托"
     ]
    },
    "philosophy.big_questions": {
@@ -15548,7 +15576,7 @@
      "止痛药"
     ]
    },
-   "medicine.judge_a_treatment": {
+   "thinking.judge-a-treatment": {
     "en": [
      "placebo",
      "homeopathy",

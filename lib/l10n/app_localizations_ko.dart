@@ -9960,4 +9960,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get booksAndCourses => '책과 코스';
+
+  @override
+  String get craftingFive => '첫 다섯 장을 고르는 중…';
+
+  @override
+  String get giftEndRight => '정답';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '주제');
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks => '무료는 매주 책 한 권과 첫 코스예요. 나머지는 Astute+에만 있어요.';
 }

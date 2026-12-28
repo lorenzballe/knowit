@@ -7,6 +7,8 @@ import 'package:astuto/data/themed_shelves.dart';
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/models/pill.dart';
 
+import 'stories_back.dart';
+
 void main() {
   final List<Pill> bank = PillBank.cards;
 
@@ -155,6 +157,13 @@ void main() {
   });
 
   group('true stories', () {
+    // The stories written to be played are all retired for now: they are laid
+    // back, for the shelf to be ready when there are new ones.
+    final List<Pill> bank = [
+      for (final Pill p in bankWithStories.cards)
+        if (!bankWithStories.retired.contains(p.id)) p,
+    ];
+
     Pill told(String question, String answer, {String era = 'twentieth'}) =>
         Pill(
           id: 't',

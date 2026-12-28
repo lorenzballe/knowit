@@ -58,5 +58,6 @@
         "note": "Over half of all cases, often from food handled by someone already ill."
       }
     ]
-  }
+  },
+  "disabled": true
 }

@@ -152,6 +152,25 @@ tool/site/fit_check.js <served site> <its five/>` opens every one, in both
 languages, and fails on any that would (it needs Playwright; how to run it
 is at its top).
 
+# Play one now
+
+Under the river of cards, `#play` deals six of the app's drawn cards in a
+pile. The one in front is played on the page: its own page
+(`/cards/pages/<id>.html`) comes up over its picture once it is in sight, the
+button names its subject and goes on to the next, and on a touch screen a
+first tap wakes it, so that a thumb scrolling by is never caught. A card is a
+`figure.play-card` in `site/index.html`, with its page, its subject and its
+colour; to change the six, change those lines and say their `alt` in
+`tool/site/lang/it.json`. They are cards the owner has kept
+(`docs/cards/scelte-owner.json`, `loved`).
+
+`#learn` shows the six courses' covers on an arc that turns a little as the
+page goes by: `python3 tool/site/covers.py` makes them again, lighter, from
+the app's own (`web/cards/courses/covers/`), into `site/assets/covers/`.
+
+The picture a link to the site shows, `site/assets/og.png`, is made by
+`node tool/site/og.cjs`, from the same words and three kept cards.
+
 # Today's challenge
 
 Under the first screen the site shows Today's challenge: the five questions

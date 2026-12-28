@@ -115,7 +115,7 @@ Fields: `source` (required), `size` (`m` 260, `l` 340 — the default — or `xl
 ```json
 {"id": "card-of-the-day", "block": "hero", "size": "xl",
  "title": {"en": "One to read slowly", "it": "Una da leggere con calma"},
- "source": {"ids": ["space-moon-dust-3"]}}
+ "source": {"ids": ["space-gravity-delay"]}}
 ```
 
 ### `banner`
@@ -296,7 +296,7 @@ the default — or `m`, for the row), `limit` (8).
 {"id": "eclipse", "block": "countdown", "to": "2027-08-02", "subject": "space",
  "label": {"en": "to the total eclipse over southern Spain", "it": "all'eclissi totale sul sud della Spagna"},
  "today": {"en": "The total eclipse over southern Spain is today", "it": "Oggi l'eclissi totale sul sud della Spagna"},
- "source": {"ids": ["science-relativity-2", "space-moon-dust-3"]},
+ "source": {"ids": ["science-relativity-2", "space-gravity-delay"]},
  "audience": {"until": "2027-08-02"}}
 ```
 
@@ -987,7 +987,7 @@ picked by hand, larger, on every phone from the next time Explore is read:
     "subtitle": {"en": "The first time, for things you use every day",
                  "it": "La prima volta delle cose di tutti i giorni"},
     "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
-                       "music-rhythm-11", "weird_facts-local-bans-6",
+                       "sport-ancient-2", "weird_facts-local-bans-6",
                        "art-synthetics-6"]},
     "size": "l"
   },
@@ -1089,7 +1089,7 @@ A worked example, Christmas week:
     {"id": "xmas-origins", "block": "origins", "size": "l",
      "title": {"en": "Where Christmas came from", "it": "Da dove viene il Natale"},
      "source": {"ids": ["economics-digital-money-1", "language-false-origins-3",
-                        "music-rhythm-11", "weird_facts-local-bans-6"]}}
+                        "sport-ancient-2", "weird_facts-local-bans-6"]}}
   ],
   "themes": {"surprise": {"title": {"en": "A card under the tree"}},
              "sixty": {"off": true}}

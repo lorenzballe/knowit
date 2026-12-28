@@ -35,7 +35,13 @@ ICON = ROOT / "ios" / "Runner" / "AppIcon.icon"
 APPICON = ROOT / "ios" / "Runner" / "Assets.xcassets" / "AppIcon.appiconset"
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 
-INK = np.array([19, 19, 21.0])       # the dark ground; the A on the light icon
+INK = np.array([19, 19, 21.0])       # the A on the light icon
+# The dark ground is lit from above (the owner's choice, 28 December 2026):
+# LIT at the top edge, falling to SHADE by the time it reaches FALL of the way
+# down, and SHADE from there on.
+LIT = np.array([43, 43, 46.0])
+SHADE = np.array([21, 21, 23.0])
+FALL = 0.62
 CREAM = np.array([244, 241, 234.0])  # the light ground; the A on the dark icon
 SIZE = 1024
 # The logo is now the A alone, cream on near-black, the same mark the launch
@@ -64,6 +70,18 @@ def load():
     if A_ALONE:
         keep = np.zeros_like(keep)
     return cards[..., :3], cards[..., 3] / 255 * keep, letter
+
+
+def lit_ground(size=SIZE, grain=True):
+    """The dark ground with its light from above. A few greys spread over
+    hundreds of pixels show as stripes, so each pixel is rounded up or down at
+    random (always the same way: the seed is fixed)."""
+    y = (np.arange(size) + 0.5) / size
+    t = np.clip(y / FALL, 0, 1)[:, None]
+    out = np.repeat((LIT * (1 - t) + SHADE * t)[:, None, :], size, axis=1)
+    if grain:
+        out = out + (np.random.default_rng(20).random((size, size, 1)) - 0.5)
+    return out
 
 
 def rgba(rgb, alpha):
@@ -98,10 +116,14 @@ def ios_icon(card_rgb, card_a, letter):
         r, g, b = (c / 255).tolist()
         return f"srgb:{r:.5f},{g:.5f},{b:.5f},1.00000"
 
+    lit = {
+        "linear-gradient": [colour(LIT), colour(SHADE)],
+        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": FALL}},
+    }
     doc = {
         "fill-specializations": [
-            {"value": {"solid": colour(INK if A_ALONE else CREAM)}},
-            {"appearance": "dark", "value": {"solid": colour(INK)}},
+            {"value": lit if A_ALONE else {"solid": colour(CREAM)}},
+            {"appearance": "dark", "value": lit},
         ],
         "groups": [
             {
@@ -157,16 +179,39 @@ def android(card_rgb, card_a, letter):
             canvas.paste(small, ((px - inner) // 2, (px - inner) // 2))
             canvas.save(folder / f"{name}.png", optimize=True)
 
-    r, g, b = INK.astype(int).tolist()
-    (RES / "values" / "ic_launcher_background.xml").write_text(
-        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-        f'    <color name="ic_launcher_background">#{r:02X}{g:02X}{b:02X}</color>\n</resources>\n')
+    # A launcher shows the middle 72 of the 108 points, so that is where the
+    # light starts and falls.
+    def hexa(c):
+        return "#%02X%02X%02X" % tuple(c.astype(int).tolist())
+
+    (RES / "drawable" / "ic_launcher_background.xml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/icons/fan20.py: the near-black ground, lit from above. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="54"
+                android:startY="18"
+                android:endX="54"
+                android:endY="{18 + 72 * FALL:g}"
+                android:startColor="{hexa(LIT)}"
+                android:endColor="{hexa(SHADE)}" />
+        </aapt:attr>
+    </path>
+</vector>
+""")
 
 
 def main():
     card_rgb, card_a, letter = load()
-    light = flat(INK, card_rgb, card_a, letter, CREAM) if A_ALONE else flat(CREAM, card_rgb, card_a, letter, INK)
-    dark = flat(INK, card_rgb, card_a, letter, CREAM)
+    dark = flat(lit_ground(), card_rgb, card_a, letter, CREAM)
+    light = dark if A_ALONE else flat(CREAM, card_rgb, card_a, letter, INK)
     light.save(SOURCE / "master-light.png", optimize=True)
     dark.save(SOURCE / "master-dark.png", optimize=True)
 

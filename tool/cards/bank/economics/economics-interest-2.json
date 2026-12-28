@@ -61,5 +61,6 @@
   "source": "US Supreme Court, Marquette v. First of Omaha",
   "source_kind": "primary_document",
   "reference": "Marquette National Bank of Minneapolis v. First of Omaha Service Corp., 439 U.S. 299 (1978)",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

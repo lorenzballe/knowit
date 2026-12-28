@@ -56,5 +56,6 @@
   "source": "Suez et al., Cell, 2018",
   "source_kind": "paper",
   "reference": "Suez, Zmora, Zilberman-Schapira et al., Post-antibiotic gut mucosal microbiome reconstitution is impaired by probiotics and improved by autologous FMT, Cell, 2018",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

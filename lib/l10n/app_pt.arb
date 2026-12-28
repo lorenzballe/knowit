@@ -2415,5 +2415,9 @@
   "pathCheckAgain": "Tentar outras perguntas",
   "yourPaths": "Os teus caminhos",
   "everyPath": "Todos os caminhos",
-  "booksAndCourses": "Livros e cursos"
+  "booksAndCourses": "Livros e cursos",
+  "craftingFive": "A escolher as tuas primeiras cinco…",
+  "giftEndRight": "respostas certas",
+  "giftEndSubjects": "{n, plural, =1{tema} other{temas}}",
+  "giftLossBooks": "Um livro grátis por semana e o teu primeiro curso. Os outros ficam no Astute+."
 }

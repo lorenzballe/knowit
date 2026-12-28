@@ -1,297 +1,89 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<!-- slug: nature-lituya-bay-wave -->
-<!-- Look: a flat cut-paper cross-section of Lituya Bay. The fjord walls are two flat tints of the card ink, the sea is a flat band, the wave curls in solid shapes, and the house is a small ink cut-out. One meaning colour, magenta, marks the real wave.
-     Interaction: drag the crest to bet the wave's height. The d3 scale zooms out as you lift, so the house shrinks under your bet. Then say how sure you are.
-     Wow: the axis morphs out to 600 m, a magenta 524 m wave rises behind your bet with a splash and a jolt, and the house is a speck circled in magenta. -->
 <title>The tallest wave</title>
 <link rel="stylesheet" href="kit/fonts.css">
 <link rel="stylesheet" href="kit/astute-card.css">
-<script src="kit/vendor/gsap.min.js"></script>
-<script src="kit/vendor/d3.min.js"></script>
-<style>
-#stage{display:flex;flex:1;min-height:0}
-#pic{flex:1;min-width:0;width:100%;height:100%;display:block;touch-action:none;cursor:ns-resize}
-#why{display:flex;flex-direction:column;gap:.6cqh}
-#why .body{font:500 max(1.9cqh,13px)/1.3 var(--body);overflow-wrap:anywhere}
-.mono{font-family:var(--mono)}
-.hand{font-family:var(--hand)}
-.lbl{font-family:var(--body);letter-spacing:0;text-transform:none}
-.halo{paint-order:stroke;stroke:var(--c);stroke-width:3.2px;stroke-linejoin:round}
-.hintg{animation:nudge 1.3s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(-5px)}}
-.foamA{animation:foam 1.6s linear infinite}
-@keyframes foam{to{stroke-dashoffset:-12}}
-.kit-calm .hintg,.kit-calm .foamA{animation:none}
-</style>
-<article class="card" id="card" data-topic="nature" data-kind="Drag your bet · how sure">
+<style>#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}.q,.say,.keep,.src{overflow-wrap:break-word}</style>
+<article class="card" id="card" data-topic="nature" data-kind="Drag">
   <div class="in">
-    <div class="label"><svg></svg><span class="t"></span><span class="tag">MAKE A BET</span></div>
-    <h2 class="q">How high did the 1958 tsunami in Lituya Bay, Alaska, reach?</h2>
-    <div class="stagebox" id="stage">
-      <svg id="pic" role="img" aria-label="A teal wave beside a small house, a scale in metres on the right. Drag the crest to set your bet."></svg>
-    </div>
-    <div id="sure"></div>
-    <p class="say" id="say"><b>Drag the wave's crest</b> up to where you think it reached.</p>
-    <div id="why" class="gone"><p class="body">An earthquake shook a mass of rock into the bay. The water ran <b>524 m</b> up the slope facing it.</p></div>
-    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The highest tsunami on record, 524 m up a slope, came from rock falling into a bay.</div>
+    <div class="label"><svg></svg><span class="t"></span><span class="tag">RAISE THE WAVE</span></div>
+    <h2 class="q">How high did the tallest wave ever recorded climb?</h2>
+    <div class="stagebox" id="stage"><canvas id="cv" data-drag tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="A narrow Alaskan bay between mountains, with the Eiffel Tower drawn beside it for size. Drag to raise the wave."></canvas></div>
+    <p class="say" id="say"><b>Drag</b> to raise the wave.</p>
+    <p class="say gone" id="why"><b>524 metres up a mountainside.</b> Lituya Bay, Alaska, 1958: an earthquake shook a mass of rock into the bay, and it pushed up the tallest tsunami on record.</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>The tallest tsunami on record came from rock falling into a bay.</div>
     <div class="foot"><span class="src">Source · Miller, US Geological Survey, 1960</span></div>
   </div>
 </article>
 <script src="kit/astute-card.js"></script>
 <script>
 (() => {
-  const svg = Kit.$('pic'), say = Kit.$('say');
-  const K = 'var(--k)', C = 'var(--c)', T = n => `color-mix(in srgb, var(--k) ${n}%, var(--c))`;
-  const PINK = '#c4006e', PINKD = '#8a004d', FOAM = '#fbf7ee';
-  const REAL = 524, HOUSE_M = 8;
-  const S = {frac: .3, D: 98, g: 29, grow: 1, house: 1, real: 0, ring: 0};
-  const Dof = f => 40 * Math.pow(20, f);
-  let W = 0, H = 0, fs = 13, big = 27, GY = 0, TOP = 0, E = {}, armed = false, done = false, touched = false, dragging = false, tl = null, lastBand = -1, seaX = 0;
-  const mk = (t, a, p) => Kit.mk(t, a, p);
-  const yOf = m => GY - (m / S.D) * (GY - TOP);
-  const fmt = g => g < 100 ? Math.round(g) : Math.round(g / 5) * 5;
-  const sync = () => { if (!done) { S.D = Dof(S.frac); S.g = S.frac * S.D; } render(); };
-  const GX = () => W * .38, RX = () => W * .44, HX = () => W * .72;
+  const cv = Kit.$('cv'), g = cv.getContext('2d'), VW = 310, VH = 340, DUR = 7;
+  const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), part = (v, a, b) => cl((v - a) / (b - a)), mix = (a, b, u) => a + (b - a) * u, ss = u => u * u * (3 - 2 * u);
+  const rnd = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rgb = (a, b, u) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], cl(u)))).join()})`;
+  const txt = (s, x, y, f, c, al = 'left') => { g.font = f; g.fillStyle = c; g.textAlign = al; g.fillText(s, x, y); };
+  let P = 0, T = 0, done = false, down = null;
 
-  function wave(cx, h) {
-    const w = Math.min(W * .62, Math.max(W * .34, h * 1.4)), t = GY - h, x0 = Math.max(-10, cx - w * .62);
-    return {w, t, body: `M-10,${GY + 2} L${x0},${GY} C${x0 + w * .3},${GY} ${cx - w * .26},${t} ${cx},${t} C${cx + w * .17},${t} ${cx + w * .27},${t + h * .1} ${cx + w * .22},${t + h * .24} C${cx + w * .15},${t + h * .13} ${cx + w * .06},${t + h * .2} ${cx + w * .07},${t + h * .45} C${cx + w * .08},${t + h * .75} ${cx + w * .18},${GY} ${cx + w * .3},${GY + 2} Z`,
-      barrel: `M${cx + w * .22},${t + h * .24} C${cx + w * .15},${t + h * .13} ${cx + w * .06},${t + h * .2} ${cx + w * .07},${t + h * .45} C${cx + w * .08},${t + h * .75} ${cx + w * .18},${GY} ${cx + w * .3},${GY + 2} L${cx + w * .12},${GY + 2} C${cx + w * .02},${GY - h * .2} ${cx - w * .02},${t + h * .5} ${cx + w * .04},${t + h * .3} C${cx + w * .08},${t + h * .18} ${cx + w * .16},${t + h * .17} ${cx + w * .22},${t + h * .24} Z`,
-      foam: `M${cx - w * .14},${t + h * .07} Q${cx},${t - 1} ${cx + w * .2},${t + h * .2}`};
+  const EASE = u => ss(part(u, .08, .92)), INK = '#0c1f17', S0 = 292, PX = 254 / 600, MAX = 524, rk = rnd(21), snow = [], drops = [], trees = [];
+  for (let i = 0; i < 46; i++) snow.push([rk(), rk(), rk()]); for (let i = 0; i < 90; i++) drops.push([rk(), rk(), rk(), rk()]); for (let i = 0; i < 120; i++) trees.push([rk(), rk(), rk()]);
+  const RID = [[110, 292], [134, 246], [150, 226], [166, 188], [184, 168], [200, 128], [216, 112], [232, 74], [246, 62], [262, 30], [276, 44], [290, 26], [310, 50]];
+  const ridge = x => { for (let i = 1; i < RID.length; i++) if (x <= RID[i][0]) return mix(RID[i - 1][1], RID[i][1], (x - RID[i - 1][0]) / (RID[i][0] - RID[i - 1][0])); return 50; };
+  const xAt = y => { let x = 110; while (x < 310 && ridge(x) > y) x++; return x; };
+  function draw(p, t) {
+    const m = MAX * p, wy = S0 - m * PX, up = Math.sin(p * Math.PI);
+    g.save(); g.beginPath(); g.roundRect(0, 0, 310, 340, 16); g.clip();
+    const sky = g.createLinearGradient(0, 0, 0, 300); sky.addColorStop(0, '#0a4a33'); sky.addColorStop(.6, '#12a35c'); sky.addColorStop(1, '#8df0b4'); g.fillStyle = sky; g.fillRect(0, 0, 310, 340);
+    g.fillStyle = '#fff6d8'; g.beginPath(); g.arc(176, 52, 17, 0, 7); g.fill(); g.fillStyle = 'rgba(255,246,216,.16)'; g.beginPath(); g.arc(176, 52, 28, 0, 7); g.fill();
+    // far peaks and the glacier
+    g.fillStyle = '#0f7a4b'; g.beginPath(); g.moveTo(0, 300); [[0, 176], [24, 150], [44, 168], [78, 116], [104, 150], [132, 104], [168, 158], [210, 120], [310, 190], [310, 300]].forEach(v => g.lineTo(...v)); g.fill();
+    g.fillStyle = '#d9ffe8'; for (const [a, b, c] of [[78, 116, 1], [132, 104, 1.15], [210, 120, .6]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(a + 15 * c, b + 19 * c); g.lineTo(a + 6 * c, b + 15 * c); g.lineTo(a, b + 24 * c); g.lineTo(a - 6 * c, b + 14 * c); g.lineTo(a - 14 * c, b + 20 * c); g.fill(); }
+    // the slope it climbed: rock, forest, snow
+    g.fillStyle = '#0b3b2a'; g.beginPath(); g.moveTo(110, 340); RID.forEach(v => g.lineTo(...v)); g.lineTo(310, 340); g.fill();
+    g.save(); g.clip(); g.fillStyle = '#145a3f'; for (const [a, b, c, d] of [[262, 30, 236, 200], [290, 26, 310, 210], [216, 112, 196, 260], [166, 188, 176, 300]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.lineTo(c + 26, d + 60); g.lineTo(a + 16, b + 40); g.fill(); }
+    g.fillStyle = '#fff'; g.beginPath(); g.moveTo(240, 66); g.lineTo(262, 28); g.lineTo(276, 42); g.lineTo(290, 24); g.lineTo(312, 48); g.lineTo(312, 74); g.lineTo(298, 60); g.lineTo(290, 80); g.lineTo(278, 60); g.lineTo(266, 84); g.lineTo(256, 62); g.fill();
+    for (const [a, b, c] of trees) { const x = 122 + a * 184, r = ridge(x), y = r + 10 + b * (300 - r); if (y < 104) continue; const h = 6 + c * 6; g.fillStyle = c > .5 ? '#1f8a5c' : '#0f6b45'; g.beginPath(); g.moveTo(x, y - h); g.lineTo(x + h * .34, y); g.lineTo(x - h * .34, y); g.fill(); }
+    g.restore();
+    // the Eiffel Tower, 330 m, for size
+    const E = 330 * PX, ex = 40, ey = S0; g.fillStyle = INK; g.strokeStyle = INK; g.beginPath(); g.moveTo(ex - 22, ey); g.quadraticCurveTo(ex - 5, ey - E * .36, ex - 1.6, ey - E * .9); g.lineTo(ex, ey - E); g.lineTo(ex + 1.6, ey - E * .9); g.quadraticCurveTo(ex + 5, ey - E * .36, ex + 22, ey); g.lineTo(ex + 13, ey); g.quadraticCurveTo(ex, ey - E * .24, ex - 13, ey); g.fill(); g.fillRect(ex - 15, ey - E * .19, 30, 3); g.fillRect(ex - 9, ey - E * .38, 18, 2.6); g.fillRect(ex - 3.4, ey - E * .87, 6.8, 2);
+    // the wave
+    const y = Math.min(wy, S0), xr = xAt(y), body = (o, c) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 340); g.lineTo(0, S0 + o + Math.sin(t * 2) * 1.2); g.bezierCurveTo(70, S0 + o + 3 * Math.sin(t * 2.2), mix(110, 120, p), S0 + o, mix(130, xr - 46, p), mix(S0, y + 60, ss(p)) + o); g.quadraticCurveTo(mix(140, xr - 22, p), y + 14 + o, xr + 3, y + o * .7); g.lineTo(312, y + 30); g.lineTo(312, 340); g.fill(); };
+    const wg = g.createLinearGradient(0, y, 0, 340); wg.addColorStop(0, '#e9fff7'); wg.addColorStop(.1, '#7fe3f2'); wg.addColorStop(.45, '#1f8fe0'); wg.addColorStop(1, '#0a3f9c');
+    g.save(); g.beginPath(); g.moveTo(0, 340); g.lineTo(0, 0); RID.forEach(v => g.lineTo(v[0], v[1])); g.lineTo(310, 0); g.lineTo(0, 0); g.restore();
+    // water lies in front of the slope up to its own height, following the rock
+    g.save(); g.beginPath(); g.rect(0, y - 40, 310, 380); g.clip(); body(0, wg); g.globalAlpha = .55; body(13, '#1668c8'); g.globalAlpha = .55; body(30, '#0c4aa8'); g.globalAlpha = 1;
+    g.strokeStyle = 'rgba(233,255,247,.6)'; g.lineWidth = 1.6; for (let i = 0; i < 6; i++) { const o = 14 + i * 13; g.beginPath(); g.moveTo(18 + i * 9, S0 + 4 + i * 6); g.bezierCurveTo(90, S0 + 2 + i * 6, mix(118, 128, p), S0 + i * 5, mix(140, xr - 36 + i * 5, p), mix(S0 + 4 + i * 6, y + 58 + o, ss(p))); g.stroke(); } g.restore();
+    // foam along its edge, and spray
+    if (p > .02) { const n = 26; for (let i = 0; i < n; i++) { const u = i / n, fx = mix(xr - 40 * p, 306, u * u), fy = i < 9 ? y + (9 - i) * 1.5 * p + 3 : y + mix(0, 30, (fx - xr) / (312 - xr + .1)); g.fillStyle = i % 3 ? '#fff' : '#d6fbf4'; g.beginPath(); g.arc(fx, fy + Math.sin(t * 5 + i) * 1.3, mix(3, 7.4 - 3.4 * u, cl(p * 2)) * (.8 + .35 * Math.sin(i * 2.3)), 0, 7); g.fill(); }
+      for (const [a, b, c, d] of drops) { const l = (t * (.5 + c * .5) + d) % 1, sx = xr - 34 + a * 60 - l * 26, sy = y + 4 - l * (26 + b * 46) * cl(p * 1.5) + l * l * 34; g.globalAlpha = (1 - l) * cl(p * 4); g.fillStyle = '#fff'; g.beginPath(); g.arc(sx, sy, .7 + c * 1.9, 0, 7); g.fill(); } g.globalAlpha = 1; }
+    g.fillStyle = '#fff'; g.strokeStyle = INK; const by = S0 + Math.sin(t * 2.2) * 2 - up * 3; g.fillStyle = INK; g.beginPath(); g.moveTo(80, by - 3); g.lineTo(98, by - 3); g.lineTo(95, by + 3); g.lineTo(84, by + 3); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(88, by - 4); g.lineTo(88, by - 19); g.lineTo(97, by - 5); g.fill();
+    // the measure
+    g.setLineDash([3, 4]); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(96, y); g.lineTo(xr - 4, y); g.stroke(); g.setLineDash([]);
+    g.restore();
+    txt(`${Math.round(m)} m`, 16, 46, '900 40px Fraunces', '#fff');
+    txt('Eiffel Tower, 330 m', 14, 326, '800 12.5px Figtree', '#fff');
   }
 
-  // the steep walls of the fjord, as a flat cut-paper silhouette
-  function ridge(base, hgt, seed, n) {
-    let d = `M-4,${base}`, s = seed;
-    const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-    let px = -4, py = base - hgt * .3;
-    d += ` L${px},${py}`;
-    for (let i = 1; i <= n; i++) {
-      const x = (i / n) * (W + 8) - 4, y = base - hgt * (i % 2 ? .5 + r() * .5 : .15 + r() * .3);
-      const mx = (px + x) / 2, my = Math.min(py, y) - hgt * .04;
-      d += ` Q${mx},${my} ${x},${y}`;
-      px = x; py = y;
+  function frame(now) {
+    T = now / 1000;
+    const b = cv.getBoundingClientRect(), d = devicePixelRatio || 1, w = Math.round(b.width * d), h = Math.round(b.height * d);
+    if (w > 40 && h > 40) {
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      const k = Math.min(w / VW, h / VH);
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
+      g.setTransform(k, 0, 0, k, (w - VW * k) / 2, (h - VH * k) / 2);
+      g.lineCap = g.lineJoin = 'round'; draw(P, Kit.calm ? 0 : T);
     }
-    return d + ` L${W + 4},${base} Z`;
+    requestAnimationFrame(frame);
   }
-
-  function layout() {
-    svg.innerHTML = '';
-    const f = Kit.fitSvg(svg); W = f.W; H = f.H;
-    if (W < 20 || H < 20) return;
-    fs = Math.max(12, Math.min(15, f.f || W / 26));
-    big = Math.max(fs * 1.5, Math.min(fs * 2.1, H * .075));
-    GY = H - Math.max(fs * 1.6, H * .09);
-    TOP = Math.max(fs * 2, Math.min(fs * 3.4, H * .26));
-    const defs = mk('defs', {}, svg);
-    // the sea: a flat band with small ripples that drift
-    E.seaPat = mk('pattern', {id: 'seaT', width: 8, height: 9, patternUnits: 'userSpaceOnUse'}, defs);
-    mk('rect', {width: 8, height: 9, style: `fill:${T(40)}`}, E.seaPat);
-    mk('path', {d: 'M1,5 q2,-2.2 4,0', fill: 'none', style: `stroke:${T(62)};stroke-width:1.5;stroke-linecap:round`}, E.seaPat);
-
-    // fjord walls of Lituya Bay, the far one paler
-    const hm = Math.min(H * .2, (GY - TOP) * .38);
-    mk('path', {d: ridge(GY, hm, 7, 7), style: `fill:${T(13)}`}, svg);
-    mk('path', {d: ridge(GY, hm * .72, 31, 9), style: `fill:${T(24)}`}, svg);
-
-    E.axis = mk('g', {}, svg);
-    E.pink = mk('g', {}, svg);
-    E.teal = mk('g', {}, svg);
-    E.top = mk('g', {}, svg);
-    E.lab = mk('g', {}, svg);
-
-    // the real wave, behind the bet
-    E.rLine = mk('line', {stroke: PINK, 'stroke-width': 1.6, 'stroke-dasharray': '6 4'}, E.pink);
-    E.rBody = mk('path', {fill: PINK, stroke: PINKD, 'stroke-width': 2, 'stroke-linejoin': 'round'}, E.pink);
-    E.rBar = mk('path', {fill: PINKD}, E.pink);
-    E.rFoam = mk('path', {class: 'foamA', fill: 'none', stroke: FOAM, 'stroke-width': 2.6, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round'}, E.pink);
-
-    // your bet wave, the house, the sea
-    E.gLine = mk('line', {'stroke-width': 1.4, 'stroke-dasharray': '4 4', style: `stroke:${K}`}, E.teal);
-    E.gBody = mk('path', {'stroke-width': 2, 'stroke-linejoin': 'round', style: `fill:${T(60)};stroke:${K}`}, E.teal);
-    E.gBar = mk('path', {style: `fill:${K}`}, E.teal);
-    E.gFoam = mk('path', {class: 'foamA', fill: 'none', stroke: FOAM, 'stroke-width': 2.4, 'stroke-dasharray': '1 5', 'stroke-linecap': 'round'}, E.teal);
-    E.house = mk('g', {}, E.teal);
-    mk('path', {d: 'M.5,0 L1.06,.44 L.94,.44 L.94,1 L.06,1 L.06,.44 L-.06,.44 Z M.7,.1 L.82,.1 L.82,.3 L.7,.2 Z', style: `fill:${K}`}, E.house);
-    mk('rect', {x: .42, y: .68, width: .16, height: .32, style: `fill:${C}`}, E.house);
-    E.win = mk('g', {}, E.teal);
-    mk('rect', {x: .16, y: .52, width: .2, height: .16, style: `fill:${C}`}, E.win); mk('rect', {x: .64, y: .52, width: .2, height: .16, style: `fill:${C}`}, E.win);
-    E.sea = mk('rect', {x: -4, y: GY, width: W + 8, height: H - GY + 4, fill: 'url(#seaT)'}, E.teal);
-    mk('line', {x1: 0, x2: W, y1: GY, y2: GY, 'stroke-width': 2, style: `stroke:${K}`}, E.teal);
-
-    // the ring round the house, and the splash
-    E.ring = mk('circle', {fill: 'none', stroke: PINK, 'stroke-width': 2.4}, E.top);
-    E.splash = mk('g', {}, E.top);
-
-    // labels
-    E.gPill = mk('rect', {style: 'display:none'}, E.lab);
-    E.gTag = mk('text', {class: 'lbl halo', 'font-size': fs, 'font-weight': 700, 'text-anchor': 'end', style: `fill:${K}`}, E.lab);
-    E.hLab = mk('text', {class: 'hand halo', 'font-size': fs * 1.15, style: `fill:${K}`}, E.lab);
-    E.rText = mk('text', {class: 'halo', style: `fill:color-mix(in srgb,${PINK} 78%,var(--k))`, 'font-size': big, 'font-weight': 800, 'text-anchor': 'middle', 'font-family': 'var(--display)'}, E.lab);
-    E.hint = mk('g', {class: 'hintg'}, E.lab);
-    E.hintP = mk('path', {fill: 'none', 'stroke-width': 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', style: `stroke:${K}`}, E.hint);
-    E.hintT = mk('text', {class: 'hand halo', 'font-size': fs * 1.15, 'text-anchor': 'start', style: `fill:${K}`}, E.hint);
-    if (touched) E.hint.style.display = 'none';
-
-    render();
-  }
-
-  function render() {
-    if (!E.axis || !W) return;
-    // where the house label sits once the house is a speck (axis ticks keep clear of it)
-    const hx = HX(), ringOn = S.ring > .02;
-    const hlX = hx + fs * 1.1 + 5, hlY = GY - fs * .3;
-    let hlW = 'a house'.length * fs * 1.15 * .58;
-    try { if (E.hLab.textContent) { const b = E.hLab.getBBox(); if (b.width) hlW = Math.max(hlW, b.width); } } catch (_) {}
-    const hlR = hlX + hlW + 4, hlT = hlY - fs * 1.15 - 4;
-
-    // axis on the right, re-ticked by the d3 scale, thinned so labels never touch
-    E.axis.innerHTML = '';
-    const sc = d3.scaleLinear([0, S.D], [GY, TOP]);
-    let ticks = [];
-    for (let k = Math.max(2, Math.floor((GY - TOP) / (fs * 3.4))); k >= 1; k--) {
-      ticks = sc.ticks(k).filter(m => m > 0);
-      if (ticks.length < 2 || Math.abs(sc(ticks[0]) - sc(ticks[1])) >= fs * 1.8) break;
-    }
-    if (ticks.length >= 2 && Math.abs(sc(ticks[0]) - sc(ticks[1])) < fs * 1.8) ticks = [ticks[ticks.length - 1]];
-    ticks.forEach(m => {
-      const yy = sc(m);
-      if (yy > GY - fs * .6) return;
-      const txt = `${m} m`, tR = W - fs * .75, tL = tR - txt.length * fs * .62 - 4;
-      if (ringOn && tL < hlR && yy + fs * .35 + 3 > hlT) return;
-      mk('line', {x1: W - fs * .55, x2: W, y1: yy, y2: yy, 'stroke-width': 1.6, style: `stroke:${K}`}, E.axis);
-      const t = mk('text', {x: tR, y: yy + fs * .35, 'text-anchor': 'end', 'font-size': fs, class: 'lbl halo', 'font-weight': 600, style: `fill:${K}`}, E.axis);
-      t.textContent = txt;
-    });
-    const axisL = W - fs * 4.6;
-
-    // your bet
-    const gx = GX(), gh = Math.max(0, GY - yOf(S.g * S.grow)), gw = wave(gx, gh);
-    E.gBody.setAttribute('d', gw.body); E.gBar.setAttribute('d', gw.barrel); E.gFoam.setAttribute('d', gw.foam);
-    // a bet taller than the truth turns to an outline, so the real wave shows through
-    const over = done && S.g > REAL && S.real > .5;
-    E.gBody.style.fillOpacity = over ? 0 : ''; E.gBar.style.opacity = over ? 0 : '';
-    E.gLine.setAttribute('x1', gx); E.gLine.setAttribute('x2', axisL); E.gLine.setAttribute('y1', gw.t); E.gLine.setAttribute('y2', gw.t);
-    const tagY = Math.min(GY - fs * .5, gw.t + fs * .35), tagX = gx - fs * .8, tagTxt = `bet: ${fmt(S.g)} m`;
-    E.gTag.setAttribute('x', tagX); E.gTag.setAttribute('y', tagY); E.gTag.textContent = tagTxt;
-    const tw = tagTxt.length * fs * .62;
-    E.gPill.setAttribute('x', tagX - tw - 4); E.gPill.setAttribute('y', tagY - fs * 1.02); E.gPill.setAttribute('width', tw + 8); E.gPill.setAttribute('height', fs * 1.4);
-    E.hintP.setAttribute('d', `M${gx},${gw.t - 8} v-${fs * 1.4} m-5,6 l5,-6 l5,6`);
-    E.hintT.setAttribute('x', gx + 8); E.hintT.setAttribute('y', gw.t - fs * .9); E.hintT.textContent = 'drag';
-
-    // the house, to scale
-    const hp = Math.max(3, GY - yOf(HOUSE_M)), hw = hp * 1.05, drop = (1 - S.house) * -H * .35;
-    const tr = `translate(${hx - hw / 2},${GY - hp + drop}) scale(${hw},${hp})`;
-    E.house.setAttribute('transform', tr); E.win.setAttribute('transform', tr);
-    E.house.setAttribute('opacity', S.house); E.win.setAttribute('opacity', S.house);
-    const rr = fs * 1.1 * Math.max(.01, S.ring);
-    E.hLab.textContent = 'a house';
-    if (ringOn) {
-      // a speck now: label sits beside the pink ring, clear of every line
-      E.hLab.setAttribute('text-anchor', 'start');
-      E.hLab.setAttribute('x', hlX); E.hLab.setAttribute('y', hlY);
-      E.hLab.setAttribute('opacity', Math.min(1, S.ring));
-    } else {
-      E.hLab.setAttribute('text-anchor', 'middle');
-      E.hLab.setAttribute('x', hx); E.hLab.setAttribute('y', GY - hp - fs * .7 + drop);
-      E.hLab.setAttribute('opacity', S.house * (done ? 0 : 1));
-    }
-    E.ring.setAttribute('cx', hx); E.ring.setAttribute('cy', GY - hp / 2); E.ring.setAttribute('r', rr); E.ring.setAttribute('opacity', Math.min(1, S.ring));
-
-    // the real wave
-    const rx = RX(), rh = Math.max(0, GY - yOf(S.real)), rw = wave(rx, rh), on = S.real > .5;
-    E.rBody.setAttribute('d', on ? rw.body : ''); E.rBar.setAttribute('d', on ? rw.barrel : ''); E.rFoam.setAttribute('d', on ? rw.foam : '');
-    E.rLine.setAttribute('x1', rx); E.rLine.setAttribute('x2', axisL); E.rLine.setAttribute('y1', rw.t); E.rLine.setAttribute('y2', rw.t);
-    E.rLine.setAttribute('opacity', on ? 1 : 0);
-    E.rText.textContent = on ? `${Math.round(S.real)} m` : '';
-    E.rText.setAttribute('x', rx); E.rText.setAttribute('y', Math.max(big * .8, rw.t - fs * .6));
-    E.rText.setAttribute('opacity', on ? 1 : 0);
-    // Under the real wave the bet's name leaves it, for its own line's free end: over the line, clear of the ring round
-    // the house, or under it where the wave's line runs just above.
-    const past = on && S.g < REAL;
-    E.gTag.setAttribute('text-anchor', past ? 'start' : 'end');
-    if (past) {
-      E.gTag.setAttribute('x', Math.min(rx + rw.w * .3 + fs * .5, axisL - tw));
-      E.gTag.setAttribute('y', gw.t - rw.t < fs * 1.7 ? gw.t + fs * 1.15 : Math.min(gw.t - fs * .45, GY - fs * 1.7));
-    }
-  }
-
-  function splash() {
-    if (!E.splash) return;
-    const cx = RX(), t = GY - (REAL / S.D) * (GY - TOP);
-    for (let i = 0; i < 18; i++) {
-      const c = mk('circle', {cx, cy: t, r: 1.5 + Kit.rnd() * 3.5, fill: i % 3 ? PINK : FOAM}, E.splash);
-      const a = -Math.PI * (.1 + Kit.rnd() * .8), d = fs * (2 + Kit.rnd() * 4);
-      gsap.fromTo(c, {attr: {cx, cy: t}, opacity: 1}, {attr: {cx: cx + Math.cos(a) * d * 1.4, cy: t + Math.sin(a) * d + fs * 2}, opacity: 0, duration: 1 + Kit.rnd() * .6, ease: 'power2.out', onComplete: () => c.remove()});
-    }
-    gsap.fromTo(svg, {x: -4}, {x: 0, duration: .9, ease: 'elastic.out(1,.25)'});
-    Kit.haptic('success');
-  }
-
-  function reveal() {
-    done = true;
-    const D1 = Math.max(S.g, REAL) * 1.16;
-    if (Kit.calm) { S.D = D1; S.real = REAL; S.ring = 1; render(); return; }
-    tl = gsap.timeline({onUpdate: render, onComplete: render})
-      .to(S, {D: D1, duration: 1.1, ease: 'expo.inOut'})
-      .to(S, {real: REAL, duration: 1.5, ease: 'power4.out'}, '-=.2')
-      .add(splash, '-=1.15')
-      .to(S, {ring: 1, duration: .7, ease: 'back.out(2.5)'}, '-=.7');
-  }
-
-  const sure = Kit.sure(Kit.$('sure'), 'How sure are you?', pct => {
-    const g = fmt(S.g), ok = Math.abs(g - REAL) <= 75;
-    Kit.answer({choice: `${g} m`, correct: ok, sure: pct});
-    Kit.hide('say'); Kit.show('why');
-    sure.grade(ok, pct, `${g} m, ${ok ? 'right' : 'wrong'}`);
-    Kit.show('keep');
-    reveal();
-  });
-
-  // ---------- the drag ----------
-  const fracFrom = e => { const r = svg.getBoundingClientRect(); const py = (e.clientY - r.top) * (H / r.height); return Math.max(.04, Math.min(.95, (GY - py) / (GY - TOP))); };
-  const goTo = v => {
-    gsap.to(S, {frac: v, duration: .16, ease: 'power3.out', overwrite: 'auto', onUpdate: sync});
-    const band = Math.floor(v * 10); if (band !== lastBand) { lastBand = band; Kit.haptic('selection'); }
-  };
-  svg.addEventListener('pointerdown', e => {
-    if (done) return; dragging = true;
-    try { svg.setPointerCapture(e.pointerId); } catch (_) {}
-    if (!touched) { touched = true; if (E.hint) gsap.to(E.hint, {opacity: 0, duration: .25, onComplete: () => { if (E.hint) E.hint.style.display = 'none'; }}); }
-    goTo(fracFrom(e));
-  });
-  svg.addEventListener('pointermove', e => { if (dragging && !done) goTo(fracFrom(e)); });
-  const end = () => {
-    if (!dragging) return; dragging = false;
-    if (!armed && !done) { armed = true; sure.on(); if (sure.asks) say.innerHTML = 'The higher you bet, the smaller the house. <b>Now say how sure you are.</b>'; }
-  };
-  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
-
-  // the sea drifts, gently
-  gsap.ticker.add((t, dt) => {
-    if (Kit.calm || !E.seaPat || !E.seaPat.isConnected) return;
-    seaX = (seaX + dt * .012) % 8;
-    E.seaPat.setAttribute('patternTransform', `translate(${seaX},0)`);
-  });
-
-  let rq = 0;
-  new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { if (E.axis) layout(); }); }).observe(Kit.$('stage'));
-  Kit.onShow.card = layout;
-  Kit.onEnter.card = () => {
-    if (Kit.calm) return;
-    gsap.timeline({onUpdate: render})
-      .from(S, {house: 0, duration: .8, ease: 'back.out(1.6)'})
-      .from(S, {grow: 0, duration: 1.4, ease: 'elastic.out(1,.45)'}, .25);
-  };
-  Kit.play.card = async () => {
-    const wait = ms => new Promise(r => setTimeout(r, ms));
-    const r = svg.getBoundingClientRect(), py = r.top + (GY - .55 * (GY - TOP)) * (r.height / H), px = r.left + r.width * .4;
-    const ev = t => svg.dispatchEvent(new PointerEvent(t, {clientX: px, clientY: py, pointerId: 1, bubbles: true}));
-    ev('pointerdown'); await wait(250); ev('pointerup'); await wait(100);
-    Kit.$('sure').querySelector('[data-v="80"]')?.click();
-    await wait(400); if (tl) tl.progress(1); await wait(200);
-  };
+  const set = p => { P = cl(p); cv.setAttribute('aria-valuenow', Math.round(P * 100)); if (P >= 1 && !done) { done = true; setTimeout(reveal, 900); } };
+  function reveal() { Kit.hide('say'); Kit.show('why'); Kit.show('keep'); Kit.haptic('success'); }
+  cv.addEventListener('pointerdown', e => { try { cv.setPointerCapture(e.pointerId); } catch (_) {} down = {x: e.clientX, p: P}; });
+  cv.addEventListener('pointermove', e => { if (down) set(down.p + (e.clientX - down.x) / (cv.getBoundingClientRect().width * .9)); });
+  for (const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, () => { down = null; });
+  cv.addEventListener('keydown', e => { const s = {ArrowRight: .05, ArrowLeft: -.05}[e.key]; if (s) { e.preventDefault(); set(P + s); } });
+  requestAnimationFrame(frame);
+  Kit.play.card = () => new Promise(r => { const t0 = performance.now(); const go = () => { const u = (performance.now() - t0) / 1000 / DUR; set(EASE(cl(u))); u < 1 ? requestAnimationFrame(go) : setTimeout(r, 1200); }; go(); });
+  Kit.single();
 })();
-Kit.single();
 </script>
 </html>

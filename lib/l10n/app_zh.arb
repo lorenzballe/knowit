@@ -2415,5 +2415,9 @@
   "pathCheckAgain": "试试别的题",
   "yourPaths": "你的路径",
   "everyPath": "所有路径",
-  "booksAndCourses": "书和课程"
+  "booksAndCourses": "书和课程",
+  "craftingFive": "正在为你挑选最初的五张…",
+  "giftEndRight": "答对的题",
+  "giftEndSubjects": "{n, plural, other{主题}}",
+  "giftLossBooks": "每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。"
 }

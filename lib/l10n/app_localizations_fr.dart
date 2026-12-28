@@ -10555,4 +10555,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Livres et cours';
+
+  @override
+  String get craftingFive => 'Je choisis tes cinq premières…';
+
+  @override
+  String get giftEndRight => 'réponses justes';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'sujets',
+      one: 'sujet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks =>
+      'Un livre gratuit par semaine et ton premier cours. Les autres restent avec Astute+.';
 }

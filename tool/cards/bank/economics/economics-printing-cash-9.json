@@ -36,5 +36,6 @@
   "source": "FRED, Federal Reserve Bank of St. Louis",
   "source_kind": "statistics",
   "reference": "Federal Reserve Bank of St. Louis, FRED series BOGMBASE and M2SL, 2025",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "pick": 1
 }

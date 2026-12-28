@@ -11142,4 +11142,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get booksAndCourses => 'Книги и курсы';
+
+  @override
+  String get craftingFive => 'Выбираю твои первые пять…';
+
+  @override
+  String get giftEndRight => 'верных ответов';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'темы',
+      many: 'тем',
+      few: 'темы',
+      one: 'тема',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks =>
+      'Одна бесплатная книга в неделю и твой первый курс. Остальное — в Astute+.';
 }

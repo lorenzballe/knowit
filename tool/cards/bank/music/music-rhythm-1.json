@@ -74,5 +74,6 @@
   "source": "Toussaint, Proceedings of Bridges, 2005",
   "source_kind": "paper",
   "reference": "Toussaint, The Euclidean algorithm generates traditional musical rhythms, Proceedings of BRIDGES: Mathematical Connections in Art, Music and Science, 2005",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "disabled": true
 }

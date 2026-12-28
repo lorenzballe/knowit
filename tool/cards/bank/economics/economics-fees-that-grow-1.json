@@ -121,5 +121,6 @@
   "source": "Arithmetic of compound fees",
   "source_kind": "arithmetic",
   "reference": "Effect of a 1% annual fee over 30 years, worked arithmetic, 2026",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "pick": 1
 }

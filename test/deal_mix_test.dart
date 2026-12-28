@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/topics.dart';
@@ -66,7 +67,47 @@ void main() {
       'more than it did', () {
     final String science = kTopics['science']!.name;
     final String music = kTopics['music']!.name;
+    // The bank's best are drawn, all of them, since the marks are the
+    // owner's own choices: the best card of words alone is made up here.
+    final Pill words = cardFromJson({
+      ...cardToJson(
+        PillBank.cards.firstWhere(
+          (p) => p.topic == science && !p.hasPage && !drawnForFirstDays(p),
+        ),
+      ),
+      'id': 'science-best-in-words',
+      'pick': 2,
+    });
+    // And a drawing nobody marked: every one that is dealt has been chosen.
+    final Pill unmarked = cardFromJson({
+      ...cardToJson(
+        PillBank.cards.firstWhere(
+          (p) => p.topic == science && p.hasPage && p.pick == 2,
+        ),
+      )..remove('pick'),
+      'id': 'science-drawn-and-unmarked',
+    });
+    final Pill good = cardFromJson({
+      ...cardToJson(unmarked),
+      'id': 'science-drawn-and-good',
+      'pick': 1,
+    });
+    // One of the app's own formats, marked: Science keeps two, unmarked while
+    // a claim of theirs is still to be checked.
+    final Pill own = cardFromJson({
+      ...cardToJson(
+        PillBank.cards.firstWhere(
+          (p) => p.topic == science && !p.hasPage && drawnForFirstDays(p),
+        ),
+      ),
+      'id': 'science-own-format-and-good',
+      'pick': 1,
+    });
     final List<Pill> cards = [
+      words,
+      unmarked,
+      good,
+      own,
       for (final p in PillBank.cards)
         if (p.topic == science || p.topic == music) p,
     ];
@@ -91,11 +132,17 @@ void main() {
       final double plain = w(one(0, page: false));
       expect(
         w(one(2, page: true)) / plain,
-        closeTo(kBestWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value), 1e-6),
+        closeTo(
+          kBestWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value),
+          1e-6,
+        ),
       );
       expect(
         w(one(1, page: true)) / plain,
-        closeTo(kGoodWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value), 1e-6),
+        closeTo(
+          kGoodWeight.value * (early ? kShowcaseDrawn : kDrawnWeight.value),
+          1e-6,
+        ),
       );
       expect(
         w(one(2, page: false)) / plain,
@@ -103,19 +150,17 @@ void main() {
       );
       // One of the app's own formats is drawn for a first week, and one of
       // words after it, as it always was.
-      final Pill ours = cards.firstWhere(
-        (p) =>
-            p.topic == science &&
-            p.pick == 2 &&
-            !p.hasPage &&
-            drawnForFirstDays(p),
+      expect(
+        w(own) / plain,
+        closeTo(kGoodWeight.value * (early ? kShowcaseDrawn : 1), 1e-6),
       );
       expect(
-        w(ours) / plain,
-        closeTo(kBestWeight.value * (early ? kShowcaseDrawn : 1), 1e-6),
+        w(one(0, page: true)),
+        closeTo(plain, 1e-9),
+        reason:
+            'an ugly '
+            'drawing is no better than words',
       );
-      expect(w(one(0, page: true)), closeTo(plain, 1e-9), reason: 'an ugly '
-          'drawing is no better than words');
     }
   });
 

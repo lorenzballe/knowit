@@ -65,5 +65,6 @@
   "source": "Beasley et al., Bell Labs inquiry report, 2002",
   "source_kind": "institution",
   "reference": "Beasley et al., Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schön and Coauthors, Lucent Technologies, 2002",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

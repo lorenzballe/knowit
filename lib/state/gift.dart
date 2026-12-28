@@ -1,35 +1,41 @@
-/// The new reader's gift of Astute+ (`trial.reverse`): all of it for
-/// fourteen days, held on the phone, with nothing bought, no card asked for
-/// and nothing to cancel. What Astute+ adds is only understood by using it
-/// for days, and the first run's offer of the store's trial asked for it
-/// after one card; the gift gives the days first and asks after them.
+/// The new reader's gift of Astute+ (`trial.firstDay`, and `trial.reverse`
+/// before it): all of it for some days, held on the phone, with nothing
+/// bought, no card asked for and nothing to cancel. What Astute+ adds is
+/// only understood by using it for days, and the first run's offer of the
+/// store's trial asked for it after one card; the gift gives the days first
+/// and asks after them.
 ///
 /// The rules, all here, where the tests hold them:
 ///
-/// - **Who.** A new reader, in the first run, where the first run would
-///   offer the trial after its one card ([giftDue]): the switch on for
-///   them, Astute+ not theirs already, the store never having held it for
-///   them (a trial or a plan, running or over), and neither this reader's
-///   account nor this phone having given a gift before. The web's preview
-///   is not a phone, and gives none.
-/// - **How long.** [AppState.kGiftDays] days from the first run's day: the
-///   fifteenth is the free plan's ([AppState.giftEndsOn]). Held to that
-///   date on every phone the reader signs in on: the account keeps the
-///   first day (ReaderSnapshot.giftFrom), a merge keeps the earlier, and a
-///   new phone neither starts another nor moves its end. A sign-out takes
-///   the gift with the reader, and the phone remembers it gave one.
+/// - **Who.** A new reader, in the first run: with `trial.firstDay`, one who
+///   said no to the offer after the first card, or whom the store had
+///   nothing to offer; with `trial.reverse` alone, one the switch is on
+///   for, in the offer's place ([giftDue]). Astute+ not theirs already, the
+///   store never having held it for them (a trial or a plan, running or
+///   over), and neither this reader's account nor this phone having given a
+///   gift before. The web's preview is not a phone, and gives none.
+/// - **How long.** The server's number as it is given
+///   ([AppState.kGiftDaysKnob], 0 for no gift at all), kept with it from
+///   then on ([AppState.giftDays]): the day after the last is the free
+///   plan's ([AppState.giftEndsOn]). Held to that date on every phone the
+///   reader signs in on: the account keeps the first day and the length
+///   (ReaderSnapshot.giftFrom), a merge keeps the earlier, and a new phone
+///   neither starts another nor moves its end. A sign-out takes the gift
+///   with the reader, and the phone remembers it gave one.
 /// - **Never against the store.** It is not a purchase and the store knows
 ///   nothing of it. A reader who buys in it has the plan and the store's
 ///   own free days ([AppState.paidPlus]); the gift's end is then not said.
 ///   The paywall sells to a reader in their gift as to any other.
 /// - **The last two days.** One quiet line, on the finished day's shelf
-///   ([AppState.giftDaysLeft]), and on the thirteenth, for a reader with the
-///   nudge on, that morning's nudge says it.
+///   ([AppState.giftDaysLeft]), and on the last day but one, for a reader
+///   with the nudge on, that morning's nudge says it.
 /// - **The end.** The first morning after it, before the five are begun,
-///   once, within [kGiftEndLastDays] of it: what the fourteen days came to,
+///   once, within [kGiftEndLastDays] of it: what its days came to,
 ///   in the reader's own numbers, and what goes back to the free plan; then
 ///   the paywall ([giftEndDue], lib/screens/gift_pages.dart).
 library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -50,6 +56,7 @@ bool giftDue(AppState app, {Subscription? store, bool web = kIsWeb}) {
   final Subscription s = store ?? Subscription.instance;
   return !web &&
       app.reverseTrialOn &&
+      AppState.kGiftDaysKnob.value > 0 &&
       !app.trialLateOn &&
       !app.onboarded &&
       app.giftFrom == null &&
@@ -62,12 +69,15 @@ bool giftDue(AppState app, {Subscription? store, bool web = kIsWeb}) {
 /// The gift held for later (`trial.late`, on as built): day one asks only
 /// for the reminder, and the gift is given instead at the end of the
 /// [AppState.kGiftDayKnob]th finished day (seven, as built), right after the
-/// five, on an evening nothing else full-screen rose.
+/// five, on an evening nothing else full-screen rose. With the offer and the
+/// gift on the first day (`trial.firstDay`) it still comes so to a reader
+/// who was here before that, whose first run asked them nothing.
 bool lateGiftDue(AppState app, {Subscription? store, bool web = kIsWeb}) {
   final Subscription s = store ?? Subscription.instance;
   return !web &&
       app.reverseTrialOn &&
-      app.trialLateOn &&
+      AppState.kGiftDaysKnob.value > 0 &&
+      (app.trialLateOn || (app.firstDayOn && app.trialOfferedOn == null)) &&
       app.onboarded &&
       app.dayClosed &&
       app.todayCompleted &&
@@ -107,6 +117,9 @@ class GiftNumbers {
     required this.cards,
     required this.backRight,
     required this.random,
+    this.right = 0,
+    this.asked = 0,
+    this.subjects = 0,
     this.gapWas,
     this.gap,
   });
@@ -118,8 +131,21 @@ class GiftNumbers {
   /// Cards first read in the gift's days, wherever they were read.
   final int cards;
 
+  /// Questions answered in the gift's days, and how many of them right.
+  final int right;
+  final int asked;
+
+  /// How many subjects the cards read in its days were about.
+  final int subjects;
+
+  /// Whether the right answers are worth saying: a few of them at least, and
+  /// no fewer than were wrong.
+  bool get rightSaid => asked >= 5 && right * 2 >= asked;
+
   /// How far off the reader's sureness ran, in points, the first day of the
-  /// gift it could be said and at its end; null under the floor.
+  /// gift it could be said and at its end; null under the floor. Kept for the
+  /// numbers and not said on the page: nobody reads "12 points off" at the
+  /// moment they are asked to pay.
   final double? gapWas;
   final double? gap;
 
@@ -140,7 +166,7 @@ class GiftNumbers {
     final List<String> days = from == null
         ? const []
         : [
-            for (int i = 0; i < AppState.kGiftDays; i++)
+            for (int i = 0; i < app.giftDays; i++)
               dateKey(DateTime(from.year, from.month, from.day + i)),
           ];
     final Set<String> inGift = days.toSet();
@@ -149,10 +175,20 @@ class GiftNumbers {
       was = app.confidenceGapOn(day);
       if (was != null) break;
     }
+    final Set<String> read = {
+      for (final String day in days) ...?app.readDays[day],
+    };
+    final List<Judgement> said = [
+      for (final Judgement j in app.judgements)
+        if (inGift.contains(j.on)) j,
+    ];
     return GiftNumbers(
       days: app.completedDates.where(inGift.contains).toSet().length,
-      of: AppState.kGiftDays,
-      cards: <String>{for (final String day in days) ...?app.readDays[day]}
+      of: app.giftDays,
+      cards: read.length,
+      asked: said.length,
+      right: said.where((j) => j.correct).length,
+      subjects: {for (final String id in read) ?PillBank.byId(id)?.topic}
           .length,
       gapWas: was,
       gap: days.isEmpty ? null : app.confidenceGapOn(days.last),
@@ -168,11 +204,14 @@ class GiftNumbers {
   }
 
   /// Numbers to look at the page with, from the developer tools and the
-  /// camera: a fortnight read most days.
-  factory GiftNumbers.sample() => const GiftNumbers(
-    days: 12,
-    of: AppState.kGiftDays,
-    cards: 62,
+  /// camera: the gift's days, read but for one.
+  factory GiftNumbers.sample({int of = AppState.kGiftDays}) => GiftNumbers(
+    days: math.max(1, of - 1),
+    of: of,
+    cards: math.max(5, of * 5 - 8),
+    asked: of * 3,
+    right: of * 2,
+    subjects: 11,
     gapWas: 17,
     gap: 12,
     backRight: 7,

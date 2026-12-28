@@ -78,5 +78,6 @@
   "source": "GOV.UK, Income Tax rates and Personal Allowances",
   "source_kind": "institution",
   "reference": "https://www.gov.uk/income-tax-rates",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

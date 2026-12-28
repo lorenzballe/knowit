@@ -2415,5 +2415,9 @@
   "pathCheckAgain": "Andere Fragen versuchen",
   "yourPaths": "Deine Wege",
   "everyPath": "Alle Wege",
-  "booksAndCourses": "Bücher & Kurse"
+  "booksAndCourses": "Bücher & Kurse",
+  "craftingFive": "Deine ersten fünf werden ausgewählt…",
+  "giftEndRight": "Antworten richtig",
+  "giftEndSubjects": "{n, plural, =1{Fach} other{Fächer}}",
+  "giftLossBooks": "Ein Buch pro Woche gratis und dein erster Kurs. Die anderen bleiben bei Astute+."
 }

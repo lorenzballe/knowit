@@ -106,7 +106,8 @@ void main() {
       'mix-move-sampling',
       'mix-move-compared',
       'mix-work',
-      'mix-unmask',
+      // Not the charts that mislead: the bank deals none since the owner's
+      // choice of 28 December 2026, and a shelf with nothing is not shown.
       'mix-how-sure',
       'mix-what-if',
       // Ways in by time, one card from anywhere, and something to use

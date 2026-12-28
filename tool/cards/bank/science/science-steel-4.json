@@ -39,5 +39,6 @@
   "source": "EN 1993-1-2, Eurocode 3 fire design",
   "source_kind": "standard",
   "reference": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures — Part 1-2: General rules — Structural fire design",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

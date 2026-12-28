@@ -3,7 +3,10 @@
   "topic": "philosophy",
   "genre": "philosophy.knowledge",
   "strand": "philosophy.knowledge.certainty",
-  "also": ["philosophy.knowledge.doubt", "philosophy.big_questions.what_is_real"],
+  "also": [
+    "philosophy.knowledge.doubt",
+    "philosophy.big_questions.what_is_real"
+  ],
   "kind": "page",
   "difficulty": "easy",
   "principle": "none",
@@ -17,7 +20,14 @@
     "Bertrand Russell: The word I says too much. Descartes should have stopped at this: there are thoughts. The I is convenient grammar, and no part of what he found."
   ],
   "reacts": true,
-  "keywords": ["descartes", "cogito ergo sum", "doubt", "dreaming", "certainty", "existence"],
+  "keywords": [
+    "descartes",
+    "cogito ergo sum",
+    "doubt",
+    "dreaming",
+    "certainty",
+    "existence"
+  ],
   "era": "early_modern",
   "region": "europe",
   "hook": "puzzle",
@@ -27,7 +37,9 @@
   "shelf_life": "evergreen",
   "mature": false,
   "language": "en",
-  "skills": ["critical"],
+  "skills": [
+    "critical"
+  ],
   "figure": "none",
   "web": {
     "kit": 2,
@@ -40,5 +52,6 @@
   "source_kind": "primary_document",
   "reference": "https://www.gutenberg.org/files/59/59-h/59-h.htm (part IV, translated by John Veitch; the fire, the winter gown, the paper and the hands are in his Meditations I, 1641, gutenberg.org/ebooks/70091; the objection is in the Stanford Encyclopedia of Philosophy, Descartes' Epistemology, 4.1, with Russell, 1945)",
   "quote": "whilst I thus wished to think that all was false, it was absolutely necessary that I, who thus thought, should be somewhat",
-  "written": "2026-12-27"
+  "written": "2026-12-27",
+  "pick": 2
 }

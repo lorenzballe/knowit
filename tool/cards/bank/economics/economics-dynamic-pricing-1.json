@@ -61,5 +61,6 @@
   "source": "Kahneman, Knetsch and Thaler, AER, 1986",
   "source_kind": "paper",
   "reference": "https://faculty.chicagobooth.edu/-/media/research/cdr/docs/thaler/fairness-as-a-constraint-on-profit-seeking.pdf",
-  "written": "2026-10-03"
+  "written": "2026-10-03",
+  "disabled": true
 }

@@ -75,7 +75,8 @@ Kit.onShow.card = () => {
   const r = Math.min(W * .12, H * .085);
   const cx = W * .34;
   const nodes = [{x: cx, y: H * .11}, {x: cx, y: H * .34}, {x: cx, y: H * .57}];
-  const outs = [{x: W * .15, y: H * .76, r: r * .82}, {x: W * .6, y: H * .76, r: r * .62}];
+  const oy = Math.min(H * .76, H - r * .82 - f * 3.3); // the two heaps keep room for their names on a small phone
+  const outs = [{x: W * .15, y: oy, r: r * .82}, {x: W * .6, y: oy, r: r * .62}];
   G = {W, H, f, r, nodes, outs, rings: [], subs: [], dots: []};
   const ink = 'var(--k)';
   const sw = Math.max(2.5, r * .06);
@@ -89,7 +90,7 @@ Kit.onShow.card = () => {
     Kit.mk('circle', {cx: o.x, cy: o.y, r: o.r, style: st({fill: 'var(--c)', stroke: j ? PURPLE : ink, 'stroke-width': sw})}, og);
     const t1 = Kit.mk('text', {x: o.x, y: o.y + o.r + f * 1.15, 'text-anchor': 'middle', style: st({font: `700 ${f}px var(--body)`, fill: ink})}, og);
     t1.textContent = j ? 'Morphine' : 'Codeine';
-    const t2 = Kit.mk('text', {x: o.x, y: o.y + o.r + f * 3.0, 'text-anchor': 'middle', style: st({font: `800 ${f * 1.2}px var(--display)`, fill: j ? PURPLE : ink})}, og);
+    const t2 = Kit.mk('text', {x: o.x, y: o.y + o.r + f * 2.8, 'text-anchor': 'middle', style: st({font: `800 ${f * 1.2}px var(--display)`, fill: j ? PURPLE : ink})}, og);
     t2.textContent = j ? '≈ 10%' : '≈ 90%';
   });
   // organs, drawn flat with one solid fill and one ink outline each

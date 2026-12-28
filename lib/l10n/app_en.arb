@@ -8971,7 +8971,7 @@
  "@giftEndDaysLabel": {
   "description": "That page: under a figure like 11/14, the days the five were finished of the gift's days."
  },
- "giftEndBackRight": "{n, plural, =1{miss, then right} other{misses, then right}}",
+ "giftEndBackRight": "{n, plural, =1{mistake put right} other{mistakes put right}}",
  "@giftEndBackRight": {
   "description": "That page: under a count, the moves the reader missed and then got right when they came back, in the gift's days.",
   "placeholders": {
@@ -10445,5 +10445,13 @@
   "everyPath": "Every path",
   "@everyPath": {"description": "The page of all the paths."},
   "booksAndCourses": "Books & courses",
-  "@booksAndCourses": {"description": "Explore’s place for the books and the courses, a word in the row of subjects."}
+  "@booksAndCourses": {"description": "Explore’s place for the books and the courses, a word in the row of subjects."},
+  "craftingFive": "Choosing your first five…",
+  "@craftingFive": {"description": "The one line on the empty screen between the first run's last question and the first card, while a light runs round the edge: the day's first five cards are being chosen for this reader. Two short lines at most."},
+  "giftEndRight": "answers right",
+  "@giftEndRight": {"description": "The page the morning after the gift: under a figure like 19/25, the answers got right of the questions answered in the gift's days."},
+  "giftEndSubjects": "{n, plural, =1{subject} other{subjects}}",
+  "@giftEndSubjects": {"description": "That page: under a count, how many of the twenty subjects the cards read in the gift's days were about.", "placeholders": {"n": {"type": "int"}}},
+  "giftLossBooks": "One free book a week and your first course. The others stay with Astute+.",
+  "@giftLossBooks": {"description": "That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s."}
 }

@@ -66,5 +66,6 @@
         "note": "Coke strips the oxygen from iron ore and leaves as CO₂."
       }
     ]
-  }
+  },
+  "disabled": true
 }

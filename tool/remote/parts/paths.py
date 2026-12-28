@@ -15,7 +15,7 @@ A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
 subject, `economics.pricing_tricks`), a course (`course:<id>`), or cards
 named one by one with a title of their own:
 
-    {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-because", …]}
+    {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-airport-tells", …]}
 
 The app (lib/paths/) passes over what it cannot find, and what a path does
 not name goes in "Go deeper", after its last chapter, by itself. A subject
@@ -37,6 +37,15 @@ alone, or with nothing else, they are looked for like any other. Where a
 script sets no space between the words, they are taken out of what was typed.
 
     "small": {"en": ["better", "learn"], "it": ["meglio", "imparare"]}
+
+`first` is what a step of ten opens on, by the step (`science.chemistry_at_home`,
+`science.chemistry_at_home/2`): up to ten of the theme's own cards, in order.
+The first two are what the free plan reads of a step, so they are the ones to
+choose by hand. After them, and in a step not named here, the app goes from
+the easiest, the best and the drawn first (`partsOf`, lib/explore/blocks/core/
+paths_block.dart).
+
+    "first": {"science.chemistry_at_home": ["science-cleaning-1", "science-cleaning-2"]}
 """
 from __future__ import annotations
 
@@ -195,14 +204,45 @@ def _small(small) -> list[str]:
     return out
 
 
+def _first(first) -> list[str]:
+    if not isinstance(first, dict):
+        return ["first: is an object, the cards each step of ten opens on"]
+    out, used = [], {}
+    for step, cards in first.items():
+        where = f"first.{step}"
+        m = THEME.match(step)
+        if not m or m[2] == "1":
+            out.append(f"{where}: is a theme with its subject, and /2 or /3 for the tens after the first")
+            continue
+        out += _step(step, where, None)[0]
+        if not isinstance(cards, list) or not 1 <= len(cards) <= STEP:
+            out.append(f"{where}: is a list of 1 to {STEP} cards")
+            continue
+        for c in cards:
+            known = bank().get(c) if isinstance(c, str) else None
+            if known is None:
+                out.append(f"{where}: {c!r} is not in tool/cards/bank/")
+            elif known["disabled"]:
+                out.append(f"{where}: {c} is retired")
+            elif known.get("genre") != m[1] or known["place"] or c in _ideas():
+                out.append(f"{where}: {c} is not one of the theme's cards")
+            elif c in used:
+                out.append(f"{where}: {c} already opens {used[c]}")
+            else:
+                used[c] = step
+    return out
+
+
 def check(doc) -> list[str]:
     if doc is None:
         return []
-    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find", "small"}:
-        return ["is {\"subjects\", \"skills\", \"find\", \"small\"}"]
+    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find", "small", "first"}:
+        return ["is {\"subjects\", \"skills\", \"find\", \"small\", \"first\"}"]
     out = _find(doc.get("find", {}), doc)
     if "small" in doc:
         out += _small(doc["small"])
+    if "first" in doc:
+        out += _first(doc["first"])
     for key, known in (("subjects", subjects()), ("skills", skills())):
         group = doc.get(key, {})
         if not isinstance(group, dict):

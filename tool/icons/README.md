@@ -34,7 +34,10 @@ The in-app mark follows the theme: `assets/brand/mark-*.png` ship in both and
 ## Ventaglio 20
 
 The icon is now the logo's A alone, cream on near-black (`A_ALONE` in
-`fan20.py`; the fan of twenty cards stays in its layers, off). `sizes.py` also
+`fan20.py`; the fan of twenty cards stays in its layers, off). Since
+28 December 2026 the ground is lit from above: `LIT` at the top edge, falling
+to `SHADE` over the first 62% (`FALL`), with a fixed grain so the few greys
+between them never show as stripes. The A has not moved. `sizes.py` also
 cuts the public site's icons (site/favicon.png, apple-touch-icon.png,
 icon.png, assets/icon.webp) and the paywall's success-icon.png.
 Its layers are in `source/fan20-*.png` (the cards, the A, and the A with its
@@ -55,5 +58,7 @@ iOS dark and tinted 1024s, and:
   asset catalogue's `AppIcon`, which stays with its light, dark and tinted
   entries for older iOS.
 - Android's adaptive icon (`mipmap-anydpi-v26/ic_launcher.xml`): the mark over
-  the near-black ground, sized into the safe circle, plus the monochrome layer
-  that Android 13 and later tint with the phone's theme.
+  the same lit ground (`drawable/ic_launcher_background.xml`, a vector, its
+  light counted from the 72 points a launcher shows), sized into the safe
+  circle, plus the monochrome layer that Android 13 and later tint with the
+  phone's theme.

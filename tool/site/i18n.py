@@ -26,9 +26,9 @@ the whole element again under its id ("#hero-title"). What a reader cannot
 see (comments, the scripts' code) is not said again, and nor are the
 chrome's blocks, which tool/site/chrome.py writes in every language itself.
 
-A card's own words (a question in the rows of subjects, class deck-q) are
-the card's, in English, as the app shows them until the cards are
-translated: kept, and marked lang="en".
+A card's own words (a question in the rows of subjects, class deck-q) and a
+course's title on its cover (class cover-t) are the app's, in English, as
+the app shows them until they are translated: kept, and marked lang="en".
 
 In the twin the links to the site's other pages go to their own language:
 /get to /it/get, the landing page's sections to /it/#how, the pages in both
@@ -61,7 +61,7 @@ WORD_ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'aria-roledescription
 # The metas whose content is words, by name or property.
 WORD_METAS = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # The classes whose words are a card's own, kept in the card's language.
-KEEP = {'deck-q', 'tq', 'topts'}
+KEEP = {'deck-q', 'tq', 'topts', 'cover-t'}
 # The pages in both languages at one address: a link to one goes to its half.
 BOTH = ('/privacy', '/terms', '/support', '/delete-account')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}

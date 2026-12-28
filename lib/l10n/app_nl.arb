@@ -2415,5 +2415,9 @@
   "pathCheckAgain": "Probeer andere vragen",
   "yourPaths": "Jouw paden",
   "everyPath": "Alle paden",
-  "booksAndCourses": "Boeken & cursussen"
+  "booksAndCourses": "Boeken & cursussen",
+  "craftingFive": "Je eerste vijf worden gekozen…",
+  "giftEndRight": "antwoorden goed",
+  "giftEndSubjects": "{n, plural, =1{vak} other{vakken}}",
+  "giftLossBooks": "Eén gratis boek per week en je eerste cursus. De andere blijven bij Astute+."
 }

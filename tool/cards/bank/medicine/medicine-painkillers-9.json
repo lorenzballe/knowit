@@ -61,5 +61,6 @@
   "source": "US Food and Drug Administration, 2006",
   "source_kind": "institution",
   "reference": "US Food and Drug Administration, Information for Healthcare Professionals: Concomitant Use of Ibuprofen and Aspirin, 2006",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "disabled": true
 }

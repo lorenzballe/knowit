@@ -157,5 +157,6 @@
   "source": "Dean & Barroso, Communications of the ACM, 2013",
   "source_kind": "paper",
   "reference": "Dean & Barroso, The Tail at Scale, Communications of the ACM 56(2), 2013",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "pick": 1
 }

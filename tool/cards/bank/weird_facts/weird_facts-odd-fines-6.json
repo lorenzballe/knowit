@@ -100,5 +100,6 @@
   "source": "Aulus Gellius, Attic Nights 20.1",
   "source_kind": "primary_document",
   "reference": "Aulus Gellius, Attic Nights, trans. Rolfe, Loeb Classical Library, Harvard University Press, 1927",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

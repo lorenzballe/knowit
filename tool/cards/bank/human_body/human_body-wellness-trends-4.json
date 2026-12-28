@@ -77,5 +77,6 @@
   "source": "Jones, Legal Medicine, 2010; Widmark, 1932",
   "source_kind": "paper",
   "reference": "Jones, Evidence-based survey of the elimination rates of alcohol in humans, Legal Medicine, 2010 (about 15 mg per 100 ml per hour, range 10 to 25); Widmark, Die theoretischen Grundlagen und die praktische Verwendbarkeit der gerichtlich-medizinischen Alkoholbestimmung, 1932; UK limits 80 mg per 100 ml (England and Wales), 50 (Scotland)",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

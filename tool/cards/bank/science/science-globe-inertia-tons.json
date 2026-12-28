@@ -6,9 +6,9 @@
   "kind": "page",
   "difficulty": "medium",
   "principle": "none",
-  "question": "How much inertia does the video's giant spinning globe have?",
-  "answer": "The video's giant spinning globe has an inertia of 2 to 12 tons. That much mass resists every change in speed, so you really feel it: you have to push hard just to make the globe spin faster.",
-  "move": "Inertia is resistance to speeding up: this globe's is 2–12 tons.",
+  "question": "A stone globe in Virginia turns at the push of a hand. How heavy is it?",
+  "answer": "It weighs 29 tons, and it still turns at the push of a hand. The globe rides on a thin film of water, so almost nothing rubs. But that much mass resists every change in speed: it starts slowly, and it stops just as slowly.",
+  "move": "Take the friction away and the mass is still there: slow to start, slow to stop.",
   "keywords": [
     "inertia",
     "spinning globe",
@@ -28,11 +28,12 @@
   "web": {
     "kit": 1,
     "touch": "drags",
-    "label": "A number line running from 2 tons to 12 tons, with a globe icon. It asks how much inertia the video's giant spinning globe has. The reader drags the globe along the line to their guess, in tons.",
+    "label": "A spinning stone globe above a line from 0 to 40 tons. Drag a small globe along the line to guess how heavy the real one is.",
     "graded": false
   },
-  "source": "Veritasium, “How Does The Earth Spin?” (YouTube, 2011)",
-  "reference": "https://www.youtube.com/watch?v=9zso7ChaQXQ&t=91s",
+  "source": "Science Museum of Virginia, Earth Kugel",
+  "reference": "https://en.wikipedia.org/wiki/Kugel_fountain",
   "written": "2026-11-03",
+  "checked": "2026-12-28",
   "disabled": true
 }

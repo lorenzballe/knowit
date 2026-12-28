@@ -8,7 +8,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:astuto/explore/blocks/core/daily_card_block.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
@@ -32,7 +31,9 @@ void main() {
   });
 
   for (final bool paper in [true, false]) {
-    for (final String kind in kDailyKinds) {
+    // The kinds Explore shows: it has no story to tell until new ones are
+    // written (28 December 2026).
+    for (final String kind in {for (final r in _rows) r['kind']! as String}) {
       testWidgets('$kind, ${paper ? 'on paper' : 'at night'}: every word can '
           'be told from what is behind it', (tester) async {
         final app = await readyApp();

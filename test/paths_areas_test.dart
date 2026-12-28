@@ -104,9 +104,11 @@ void main() {
       final (Genre g, String key) = deepTheme();
       final List<CardPath> parts = partsOf(g, key, PillBank.live);
       expect(parts, hasLength(kPathParts));
+      // Past the best ones each ten opens on (`path.openers`).
       final List<int> levels = [
         for (final CardPath part in parts)
-          for (final Pill p in part.cards) p.difficulty.index,
+          for (final Pill p in part.cards.skip(kPathOpeners.value))
+            p.difficulty.index,
       ];
       expect(levels, orderedEquals([...levels]..sort()));
       for (final (int i, CardPath part) in parts.indexed) {
@@ -218,7 +220,20 @@ void main() {
       });
       await settle(tester);
       expect(find.text(en.goalGoOn), findsOneWidget);
-      expect(find.byIcon(Icons.check_rounded), findsNWidgets(3));
+      // A mark on each card read, wherever the length of the questions puts it.
+      for (int i = 0; i < 3; i++) {
+        final Finder row = find.byKey(ValueKey('path-card-$i'));
+        await tester.scrollUntilVisible(
+          row,
+          60,
+          scrollable: find.byType(Scrollable).first,
+        );
+        expect(
+          find.descendant(of: row, matching: find.byIcon(Icons.check_rounded)),
+          findsOneWidget,
+          reason: '$i',
+        );
+      }
 
       await tester.runAsync(() async {
         for (final Pill p in first.cards) {

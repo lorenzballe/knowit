@@ -353,7 +353,7 @@
   function choose(i) {
     if (i < 0 || i === pick) return;
     pick = i; pickT = clock; Kit.haptic('selection');
-    say.innerHTML = `Route ${NAME[i]}: ${i ? 'longer, but only 3 turns' : 'shorter, but 9 turns'}. <b>How sure are you? Then they race.</b>`;
+    say.innerHTML = `Route ${NAME[i]}: ${i ? 'longer, but only 3 turns' : 'shorter, but 9 turns'}.${sure.asks ? ' <b>How sure are you? Then they race.</b>' : ''}`;
     if (!armed) { armed = true; sure.on(); }
   }
 

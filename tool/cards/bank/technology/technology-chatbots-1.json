@@ -63,5 +63,5 @@
   "source_kind": "paper",
   "reference": "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
   "written": "2026-09-26",
-  "pick": 2
+  "disabled": true
 }

@@ -11,22 +11,24 @@ one (bars, a split), and the line to keep. No hand drawings: the owner found
 the drawn ones looked cheap next to the phone, and asked for questions that
 make a reader sharp, set like a magazine's cover, with a clean chart or two.
 
-Each card is a question that asks (pickOne) and is dealt, chosen by eye in
-December 2026 for what makes a reader stop and want to answer (a surprising
-number, a fact that runs against intuition, an everyday mystery), a few to a
-subject, never rote trivia (no what year, who invented, where was it founded:
-the owner asked for questions to reason out, not to remember), and leaving out war, politics, death and the grim. Thirteen carry a
-chart, so that every day's five have one. Its words are the bank's own,
+Each card is a question that asks (pickOne) and is dealt, and one the owner
+kept on 28 December 2026, when every card of the kind was put to them one by
+one (docs/cards/scelte-owner.json): a card thrown out there never stands
+here. Seven are cards in words nobody has judged yet, for life, maths and
+music, where the owner kept too few of the kind. Among the kept, chosen by
+eye for what makes a reader stop and want to answer (a surprising number, a
+fact that runs against intuition, an everyday mystery), a few to a subject,
+never rote trivia, and leaving out war, politics, death and the grim. Eleven
+carry a chart, so that every day's five have one. Its words are the bank's own,
 copied here between `// @pool` and `// /@pool`; nothing is written by hand,
 and a card edited in the bank is written again here (or the check fails).
 The cards stay in English on the Italian page too, as the app deals them.
 
 And a few drawn ones (PAGES): the owner, seeing only type, asked for some of
-the bank's drawn and moving cards too, the best made, and to reason out: the
-Earth's orbit round the year, a coin rolling round a coin, a pinhole turning
-the Sun upside down. Not hand sketches (those he found cheap) but the
-bank's own pages, as polished as anything in the app, chosen by eye in
-December 2026 from their pictures, start and end. One is on the phone every
+the bank's drawn and moving cards too, the best made, and to reason out: a
+painting to turn on its side, Caesar's wheel, books slid out over an edge.
+Not hand sketches (those looked cheap) but the bank's own pages, all of them
+among the sixty-one drawn cards the owner kept. One is on the phone every
 day, in front; never around it. It is shown as the app shows it: first its
 picture (web/cards/thumbs/large, published at /cards/thumbs/), then the page
 itself (/cards/pages/<id>.html), live and playable, once it is in front and
@@ -43,35 +45,35 @@ PAGE = ROOT / 'site' / 'index.html'
 BANK = ROOT / 'tool' / 'cards' / 'bank'
 
 IDS = [
-    'art-lost-colour-10', 'art-museums-1', 'art-famous-fakes-1', 'art-who-gets-in-museums-1', 'art-street-art-1',
-    'cinema-hits-6', 'cinema-lighting-7', 'cinema-film-preservation-2',
-    'economics-too-good-to-be-true-3', 'economics-loyalty-traps-3', 'economics-averages-that-mislead-2', 'economics-charm-prices-5',
-    'food-emulsions-6', 'food-local-or-not-1', 'food-taste-and-smell-2', 'food-meat-2', 'food-food-waste-1',
-    'history-straight-lines-8', 'history-clothes-1',
-    'human_body-microbiome-6', 'human_body-digestion-4', 'human_body-circulation-7',
-    'language-who-invents-words-2', 'language-how-they-form-5', 'language-words-that-changed-meaning-2',
+    'art-museums-1', 'art-who-gets-in-museums-1', 'art-street-art-1', 'art-marble-9',
+    'cinema-film-preservation-2', 'cinema-reviews-3', 'cinema-editing-2', 'cinema-foley-7',
+    'economics-averages-that-mislead-2', 'economics-charm-prices-5', 'economics-measuring-it-1', 'economics-printing-cash-3',
+    'food-food-waste-1', 'food-meat-2', 'food-potatoes-5',
+    'history-straight-lines-8', 'history-british-7', 'history-roads-3', 'history-lost-countries-4', 'history-roads-1',
+    'human_body-circulation-7', 'human_body-circulation-4', 'human_body-neurons-2',
+    'language-dialects-4', 'language-how-they-form-5', 'language-gendered-nouns-3', 'language-language-change-3',
     'life-starting-again-3', 'life-mornings-2', 'life-practice-that-works-3',
-    'maths-paradoxes-6', 'maths-game-theory-7', 'maths-averages-6', 'maths-scaling-7',
-    'medicine-hospitals-4', 'medicine-scans-1',
-    'music-frequencies-9', 'music-hooks-7', 'music-one-hit-wonders-1',
-    'nature-seeing-like-an-animal-3', 'nature-unintended-fixes-2', 'nature-ants-1', 'nature-night-vision-5',
-    'philosophy-ship-of-theseus-3', 'philosophy-trust-and-experts-1',
-    'pop_culture-trends-3', 'pop_culture-memes-10', 'pop_culture-status-signals-1', 'pop_culture-forums-4', 'pop_culture-fast-fashion-8',
-    'psychology-gut-feelings-1', 'psychology-sunk-cost-3', 'psychology-streaks-1',
-    'science-averages-3', 'science-energy-1', 'science-pigments-2', 'science-optical-illusions-3', 'science-cherry-picking-2',
-    'space-distances-2', 'space-light-years-10', 'space-tides-7', 'space-living-on-mars-1',
-    'sport-balls-8', 'sport-streaks-2', 'sport-pressure-2',
-    'technology-refresh-rates-8', 'technology-limits-3',
-    'thinking-h6', 'thinking-s1', 'thinking-z11', 'thinking-z15',
-    'weird_facts-odd-fines-3', 'weird_facts-dates-10', 'weird_facts-goosebumps-4',
+    'maths-paradoxes-6', 'maths-game-theory-7', 'maths-averages-6',
+    'medicine-hospitals-4', 'medicine-scans-1', 'medicine-germ-theory-2',
+    'music-hooks-2', 'music-noise-and-health-3', 'music-one-hit-wonders-1',
+    'nature-ants-1', 'nature-rainforests-1', 'nature-currents-3', 'nature-night-vision-6', 'nature-forecasting-4',
+    'philosophy-ship-of-theseus-3', 'philosophy-certainty-7', 'philosophy-science-7',
+    'pop_culture-denim-3', 'pop_culture-fast-fashion-3', 'pop_culture-fast-fashion-8', 'pop_culture-forums-4', 'pop_culture-music-1',
+    'psychology-streaks-1', 'psychology-sunk-cost-3', 'psychology-sleep-stages-3',
+    'science-plastics-3', 'science-insulation-3', 'science-fire-4', 'science-plastics-4',
+    'space-distances-2', 'space-living-on-mars-1', 'space-launch-windows-1', 'space-star-death-7', 'space-colours-of-stars-1',
+    'sport-bad-stats-2', 'sport-marathon-10', 'sport-modern-9', 'sport-set-pieces-8',
+    'technology-refresh-rates-8', 'technology-chatbots-5', 'technology-lithium-4', 'technology-charging-10', 'technology-data-centres-8',
+    'thinking-h6', 'thinking-h3', 'thinking-h13', 'thinking-8', 'thinking-z31', 'thinking-h10',
+    'weird_facts-twins-5', 'weird_facts-tallest-3',
 ]
 
 # The drawn ones, as many as the days a round of the pool lasts, so that
-# every day has one: one a subject at most but space, the one he asked for.
+# every day has one: one a subject at most.
 PAGES = [
-    'space-nearest-day', 'maths-coin-rotation-paradox', 'science-pinhole-sun-image',
-    'science-hanging-wheel-precession', 'nature-everest-underwater', 'space-bones-in-orbit',
-    'history-straight-ramp-waste', 'psychology-spotlight',
+    'art-turn-the-ambassadors', 'history-caesar-cipher-wheel', 'maths-stack-the-books',
+    'food-cut-the-farmland', 'psychology-spotlight', 'technology-messina-record-span',
+    'science-kepler-water-units', 'medicine-eclipse-blind-spot', 'weird_facts-marble-football-fields',
 ]
 
 WEB = ROOT / 'web' / 'cards'
@@ -85,7 +87,7 @@ def card(id_: str) -> dict:
     if len(found) != 1:
         raise SystemExit(f'{id_}: not in the bank')
     d = json.loads(found[0].read_text())
-    if d.get('kind') != 'pickOne' or d.get('mature') or d.get('disabled'):
+    if d.get('kind') != 'pickOne' or d.get('mature') or d.get('disabled') or d.get('place') or d.get('book'):
         raise SystemExit(f'{id_}: not a question the app deals')
     return d
 

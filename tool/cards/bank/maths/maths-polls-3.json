@@ -60,5 +60,6 @@
   "source_kind": "institution",
   "reference": "https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/",
   "quote": "insufficient for reliably measuring a change in the horse race",
-  "written": "2026-10-17"
+  "written": "2026-10-17",
+  "disabled": true
 }

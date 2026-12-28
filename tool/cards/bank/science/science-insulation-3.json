@@ -40,5 +40,6 @@
   "source": "EN 673, glazing thermal transmittance calculation",
   "source_kind": "standard",
   "reference": "EN 673:2011, Glass in building — Determination of thermal transmittance (U value) — Calculation method",
-  "written": "2026-09-26"
+  "written": "2026-09-26",
+  "pick": 1
 }

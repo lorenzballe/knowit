@@ -63,9 +63,9 @@ import 'package:astuto/widgets/premium.dart';
 import 'package:astuto/widgets/profile_top.dart';
 import 'package:astuto/widgets/ui.dart';
 
-import 'shelves_explore.dart';
-
+import 'past_the_light.dart';
 import 'profile_settings_door.dart';
+import 'shelves_explore.dart';
 
 /// Pumps a few frames so the async `SharedPreferences` load settles.
 
@@ -534,6 +534,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
       await _settle(tester);
     }
+    await pastTheLight(tester);
 
     // And then the first day, straight away: no offer and no question
     // between the last question and the first card.
@@ -2411,6 +2412,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
       await _settle(tester);
     }
+    await pastTheLight(tester);
 
     // And the cards, straight after: nothing is sold to a reader who has
     // not seen a card yet, and nothing else is asked.
@@ -2454,6 +2456,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
       await _settle(tester);
     }
+    await pastTheLight(tester);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getStringList('knowit.loved'), ['history', 'art', 'music']);
   });
@@ -2486,6 +2489,7 @@ void main() {
       await _settle(tester);
     }
     expect(find.text('Pick the three you love'), findsNothing);
+    await pastTheLight(tester);
     expect(find.byType(PillCardStack), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('knowit.onboarded'), isTrue);

@@ -56,5 +56,6 @@
   "source": "US FDA, supplement claims guidance",
   "source_kind": "institution",
   "reference": "US Food and Drug Administration, Structure/function claims for dietary supplements under the Dietary Supplement Health and Education Act of 1994",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

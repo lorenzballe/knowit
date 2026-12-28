@@ -74,5 +74,6 @@
   "source": "FBI Uniform Crime Reports; Gallup crime polls",
   "source_kind": "statistics",
   "reference": "https://news.gallup.com/poll/1603/crime.aspx",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "disabled": true
 }

@@ -2415,5 +2415,9 @@
   "pathCheckAgain": "別の問いに挑む",
   "yourPaths": "あなたの道のり",
   "everyPath": "すべての道のり",
-  "booksAndCourses": "本とコース"
+  "booksAndCourses": "本とコース",
+  "craftingFive": "最初の5枚を選んでいます…",
+  "giftEndRight": "正解",
+  "giftEndSubjects": "{n, plural, other{分野}}",
+  "giftLossBooks": "無料は週に1冊の本と最初のコースだけ。ほかはAstute+専用です。"
 }

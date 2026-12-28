@@ -16,10 +16,10 @@
 // in tool/shots/site/ unless SHOTS says otherwise, to be looked at and not
 // kept.
 //
-// The cards in them are drawn ones where a card is shown, from the bank's
-// most beautiful drawings (tool/site/README.md): Today opens on the bridge
-// at Eshima; the answer is a drawn card turned over, the Gulf's idle ships;
-// the finished day's shelf leads with the point of the sea farthest from any land.
+// The cards in them are ones the owner kept (docs/cards/scelte-owner.json),
+// drawn where a card is shown: Today opens on Caesar's wheel; the answer is
+// Holbein's two ambassadors, turned until the smear is a skull; the finished
+// day's shelf leads with Descartes' dream, to rub out.
 // Explore is the document the build bundles, as it is on the day the
 // camera runs: Today's five at its top, and the latest news as cards, a
 // story to a card.
@@ -54,6 +54,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/retention/weekly_goal.dart' show weekKeyOf;
 import 'package:astuto/screens/journey_screen.dart';
@@ -85,36 +86,36 @@ final DateTime _now = DateTime.now();
 String _back(int days) =>
     dateKey(DateTime(_now.year, _now.month, _now.day - days));
 
-/// The first of a day's five, drawn, from the bank's most beautiful drawings
-/// (tool/site/README.md): the steep bridge at Eshima.
-const String _drawn = 'technology-eshima-rigid-frame';
+/// The first of a day's five, drawn: Caesar's cipher, a wheel to turn until
+/// it is Latin.
+const String _drawn = 'history-caesar-cipher-wheel';
 
-/// A card in words, to be answered and turned over: what a 30% chance of
-/// rain is a chance of.
-const String _words = 'nature-forecasting-3';
+/// A card in words, to be answered and turned over: the planet closest to
+/// Earth, averaged over time.
+const String _words = 'space-distances-2';
 
 /// A drawn card answered: the page turned to its back, its drawing as it
-/// ends, the answer and the line to keep — the thousand ships idle in the
-/// Gulf, and what they are worth.
-const String _answered = 'economics-gulf-idle-fleet';
+/// ends, the answer and the line to keep: Holbein's two ambassadors, and
+/// the skull between them.
+const String _answered = 'art-turn-the-ambassadors';
 
 /// A morning's five, drawn and in words, each of another subject.
 const List<String> _five = [
   _drawn,
   _words,
-  'food-estimated-weight-mark',
-  'space-bones-in-orbit',
-  'history-weighing-the-air',
+  'food-cut-the-farmland',
+  'philosophy-erase-the-dream',
+  'human_body-egg-breaks-spell',
 ];
 
-/// The five of a day already read, all drawn, the first the spot in the
-/// ocean farthest from any land.
+/// The five of a day already read, all drawn, the first Descartes' dream,
+/// to rub out.
 const List<String> _readFive = [
-  'space-point-nemo',
-  'thinking-hidden-popcorn',
-  'technology-hoover-dam-blocks',
-  'history-wet-sand-sled',
-  'science-bradyseism-breathing-ground',
+  'philosophy-erase-the-dream',
+  'food-cut-the-farmland',
+  'psychology-midas-touch',
+  'maths-stack-the-books',
+  'sport-ancient-2',
 ];
 
 /// The drawn cards shown turned over: their page's back, as its picture.
@@ -147,8 +148,10 @@ class _InstantKit extends CardKit {
   Future<String> page(String html, PageEnv env) => Future.value(html);
 }
 
-/// Every drawn card's page in its place as its own photograph, taken at the
-/// card's size on this phone (web/cards/thumbs/large/), its front.
+/// Every drawn card's page in its place as its own photograph: the one FACES
+/// has of it, taken at the card's size on this phone and in its language (378
+/// by 643, tool/store_shots.sh's `android`), else the app's own picture
+/// (web/cards/thumbs/large/).
 void _drawnPages() {
   CardKit.instance = _InstantKit();
   CardPages.instance = CardPages(
@@ -166,9 +169,19 @@ void _drawnPages() {
         final String? id = RegExp(r'<!-- site-shot ([^ ]+) -->')
             .firstMatch(surface.html ?? '')
             ?.group(1);
-        final String side = _turned.contains(id) ? 'back' : 'front';
+        if (id == null) return const SizedBox();
+        final bool end = _turned.contains(id);
+        final String? faces = Platform.environment['FACES'];
+        final File own = File('$faces/$id-medium-${end ? 'end' : 'start'}.png');
+        if (faces != null && own.existsSync()) {
+          return Image(
+            image: MemoryImage(own.readAsBytesSync()),
+            fit: BoxFit.fill,
+          );
+        }
+        final String side = end ? 'back' : 'front';
         final File face = File('web/cards/thumbs/large/$id-$side.webp');
-        if (id == null || !face.existsSync()) return const SizedBox();
+        if (!face.existsSync()) return const SizedBox();
         return Image(
           image: _picture(Uri.parse('/cards/thumbs/large/$id-$side.webp')),
           fit: BoxFit.fill,
@@ -470,6 +483,32 @@ Map<String, Object> _threeWeeks() {
     'knowit.todayDate': _back(0),
     'knowit.todayDeckIds': deck,
     'knowit.todayIndex': 3,
+  };
+}
+
+/// The path photographed.
+const String _path = 'economics';
+
+/// A reader on Astute+ in the first chapter of [path]: two steps done, and
+/// four cards into the third.
+Map<String, Object> _onPath(LearnPath path) {
+  final List<CardsStep> steps = [
+    for (final PathStep s in path.chapters.first.steps)
+      if (s is CardsStep) s,
+  ];
+  final Map<String, Object> day = _day(_five, read: 2);
+  return {
+    ...day,
+    'knowit.plus': true,
+    'knowit.pathMarks': jsonEncode({
+      'follow:${path.id}':
+          '${_now.subtract(const Duration(days: 6)).millisecondsSinceEpoch ~/ 1000}',
+    }),
+    'knowit.seenIds': [
+      ...day['knowit.seenIds']! as List<String>,
+      for (final CardsStep s in steps.take(2)) ...s.cards.map((p) => p.id),
+      ...steps[2].cards.take(4).map((p) => p.id),
+    ],
   };
 }
 
@@ -799,14 +838,16 @@ void main() {
     await shoot(tester, 'explore-news');
   });
 
-  // The courses, all of them, each with its cover: the page Explore's shelf
-  // opens. The shelf itself stands over the founders' photographs, which are
-  // no advertisement of ours.
+  // The courses, all of them, each with its cover: the page the shelf of
+  // Books & courses opens. The shelf itself stands over the founders'
+  // photographs, which are no advertisement of ours.
   testWidgets('the courses', (tester) async {
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
-    const Key courses = ValueKey('section-learn');
+    await tester.tap(find.byKey(const ValueKey('page-learn-off')));
+    await _settle(tester, 30);
+    const Key courses = ValueKey('section-learn-courses');
     await _scrollTo(tester, courses, 96);
     final AppLocalizations l = AppLocalizations.of(
       tester.element(find.byKey(courses).first),
@@ -823,14 +864,34 @@ void main() {
     await shoot(tester, 'learn');
   });
 
-  // Explore at Books in pills, their covers on the shelf.
+  // Explore's page of books and courses: the book of the week, free, and
+  // the courses' covers under it.
   testWidgets('explore, at the books', (tester) async {
     _edge = true;
     await open(tester, _day(_five, read: 2));
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 24);
-    await _scrollTo(tester, const ValueKey('section-books'), 96);
+    await tester.tap(find.byKey(const ValueKey('page-learn-off')));
+    await _settle(tester, 30);
     await shoot(tester, 'books');
+  });
+
+  // A subject's path on Explore, two steps in and four cards into the third.
+  testWidgets("a subject's path", (tester) async {
+    // Opened once first, so the courses the path goes through are known.
+    await open(tester, _day(_five));
+    final LearnPath path = pathById(_path)!;
+    await tester.pumpWidget(const SizedBox());
+    await open(tester, _onPath(path));
+    await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
+    await _settle(tester, 24);
+    // The chip is keyed by the subject's name, not by the path's key.
+    final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
+    await tester.ensureVisible(chip);
+    await _settle(tester, 6);
+    await tester.tap(chip);
+    await _settle(tester, 30);
+    await shoot(tester, 'path');
   });
 
   // A subject's journey: the reader twelve weeks in, in Space, the subject

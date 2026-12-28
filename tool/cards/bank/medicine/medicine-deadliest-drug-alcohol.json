@@ -33,5 +33,6 @@
   },
   "source": "World Health Organization, 2024 and 2025",
   "reference": "https://www.who.int/news-room/fact-sheets/detail/tobacco (more than 7 million deaths a year); https://www.who.int/news/item/25-06-2024-over-3-million-annual-deaths-due-to-alcohol-and-drug-use-majority-among-men (alcohol 2.6 million, other psychoactive drugs 0.6 million)",
-  "written": "2026-11-03"
+  "written": "2026-11-03",
+  "disabled": true
 }

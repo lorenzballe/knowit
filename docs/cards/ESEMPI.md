@@ -112,3 +112,62 @@ Guardate a occhio, una per una, la prima e l'ultima schermata delle 472 carte di
 4. **Niente posto vuoto tenuto da parte** per quello che arriva dopo: la fila "How sure are you?" si vede spenta dall'inizio, la spiegazione prende il suo spazio quando arriva.
 5. **Una scritta ha sempre il suo spazio:** se il disegno è troppo basso per tutte, le meno importanti non si disegnano, non si sovrappongono e non si tagliano.
 6. **La fonte e "Go deeper" arrivano con la risposta**, mai prima.
+
+## Lezione 9: più stilizzate sono, meglio è (28 dicembre 2026)
+
+Il proprietario, davanti alle carte che avevo messo per prime: "tu scegli ancora le carte sbagliate…
+più della metà delle carte non è che sono sbagliate, sono brutte… le carte belle sono quelle che si
+sono inventate nelle versioni iniziali". E sul metro: "in generale più stilizzate sono, meglio è".
+
+Cosa era successo: un modello aveva dato i voti a gusto suo. Su 99 carte che il proprietario aveva
+scelto, 39 erano state ritirate, e il voto più alto lo portavano 291 carte di solo testo.
+
+Cosa hanno in comune quelle che sceglie:
+
+- **una cosa sola, grande, in mezzo**: un mappamondo, una siringa, una cupola, un'onda;
+- **forme piatte e nette**: nero, bianco e un colore solo, sul colore pieno della materia;
+- **omini da cartello stradale** quando serve una persona, piccoli accanto alla cosa grande;
+- **pochissime parole sul disegno**, spesso nessuna.
+
+Cosa non sono: grafici, griglie, punti, sezioni tecniche con le etichette, tele vuote, tante parole
+piccole. Una carta così può essere giusta e restare in fondo.
+
+Regole che ne vengono:
+
+1. **Il voto più alto lo dà lui.** Chi fa le carte può proporre (`pick` 1), mai decidere.
+2. **Prima di togliere una carta si guarda se l'ha scelta lui.** Si toglie solo se è falsa.
+3. **Una carta nuova parte dalla figura**: se non si riesce a dire in una riga qual è la cosa grande
+   in mezzo, la carta non è pronta per essere disegnata.
+
+## Lezione 10: la scelta di tutte le carte, una per una (28 dicembre 2026)
+
+Il proprietario ha guardato tutte le 1.272 carte che non erano di sole parole e ha detto per ognuna
+"tieni" o "butta", severo apposta: 515 tenute, 757 buttate (`docs/cards/scelte-owner.json`). Di quelle
+1.272 solo 537 avevano un disegno: le altre 735 erano domande con le risposte o con un comando.
+
+| | Tenute | Buttate |
+|---|---|---|
+| con un disegno | 61 | 476 |
+| senza disegno (quiz, vero o falso, numero, tieni premuto…) | 454 | 281 |
+
+Buttare un disegno non è buttare la domanda: "alcune domande erano belle". Le carte buttate sono spente
+(`"disabled": true`), non cancellate, e **non si rifanno una per una**. E anche le tenute "non sono tutte
+perfette": per ora stanno ferme.
+
+**Cosa hanno in comune le 61 tenute con il disegno**
+
+1. **Una cosa sola, grande, che si riconosce da lontano**: un quadro, una ciotola, una ruota, un cervello,
+   un uovo, un nodo, un pianoforte, una testa, un occhio, una ruota panoramica, un titolo di giornale.
+2. **Forme piatte, colore pieno, nero netto e un solo accento.** Mai tono su tono.
+3. **Un gesto solo, chiaro, detto nell'etichetta in alto**, e il gesto porta alla risposta.
+4. **Domande su persone e cose di tutti i giorni**, poche parole sul disegno o nessuna.
+
+**Cosa hanno in comune le 476 buttate**: schemi da libro di scuola, tono su tono, tante scritte piccole, e
+sotto il disegno la fila "How sure are you?" con tre righe mezze trasparenti che lo schiacciano.
+
+**Formati**: restano forti il quiz a tre risposte, il vero o falso, il numero, "tieni premuto" (27 tenute,
+nessuna buttata); a metà sondaggio, classifica, cursore, assaggio, musica, bellezza, linea del tempo,
+conta; fuori ordina, indizi, traduci, perché, storia, disegna, trucco, abbina.
+
+**Cosa ne viene**: le carte nuove nascono da uno stile, non da una lista di domande. I primi sei stili di
+prova, da votare, sono in `docs/cards/prototipi/2026-12-28-stili-nuovi/`.

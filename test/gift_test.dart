@@ -1,5 +1,7 @@
 // The new reader's gift, behind the server's switch `trial.reverse`, off
-// as built (lib/state/gift.dart): Astute+ for fourteen days, held on the
+// as built (lib/state/gift.dart): Astute+ for the days it was given for,
+// here the fourteen a gift with no number of its own lasts (seven, and the
+// first day it belongs to, are in first_day_model_test.dart), held on the
 // phone, where the first run would offer the trial; one quiet line in its
 // last two days and the thirteenth's nudge; the morning after it, what the
 // days came to, then the paywall. Never against the store's plan, and held
@@ -34,6 +36,7 @@ import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
 
+import 'past_the_light.dart';
 import 'profile_settings_door.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
@@ -205,6 +208,7 @@ Future<AppState> _throughTheOnboarding(
     await tester.tap(find.byKey(const ValueKey('profile-skills-done')));
     await _settle(tester);
   }
+  await pastTheLight(tester);
   return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
 }
 
@@ -708,6 +712,15 @@ void main() {
         expect(n.cards, 62);
         expect(n.days, 12);
         expect(n.of, 14);
+        // Twenty-five questions answered in its days, sixteen of them right:
+        // six, nine, and the one that came back.
+        expect(n.asked, 25);
+        expect(n.right, 16);
+        expect(n.rightSaid, isTrue);
+        expect(
+          n.subjects,
+          {for (int i = 0; i < 62; i++) cards[i].topic}.length,
+        );
         expect(n.gapWas, app.confidenceGapOn(dateKey(_dayOf(3))));
         expect(n.gap, app.confidenceGapOn(dateKey(_dayOf(14))));
         expect(n.gapWas, isNotNull);
@@ -779,6 +792,67 @@ void main() {
       );
     });
 
+    testWidgets('says two more numbers after the cards and the days: the '
+        'answers right where most were, the mistakes put right, and the '
+        'subjects where one of those cannot be said', (tester) async {
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final AppState app = await _onDay(15);
+      Future<List<String>> shown(GiftNumbers n) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: buildAstutoTheme(Brightness.dark),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: GiftEndScreen(
+              key: ValueKey(n),
+              app: app,
+              numbers: n,
+              preview: true,
+            ),
+          ),
+        );
+        await tester.pump(const Duration(seconds: 1));
+        expect(tester.takeException(), isNull);
+        return [
+          for (final String key in [
+            'cards',
+            'days',
+            'right',
+            'back',
+            'subjects',
+          ])
+            if (find
+                .byKey(ValueKey('first-offer-figure-$key'))
+                .evaluate()
+                .isNotEmpty)
+              key,
+        ];
+      }
+
+      GiftNumbers of({int asked = 20, int right = 14, int back = 2}) =>
+          GiftNumbers(
+            days: 6,
+            of: 7,
+            cards: 34,
+            random: 3,
+            asked: asked,
+            right: right,
+            backRight: back,
+            subjects: 11,
+          );
+      expect(await shown(of()), ['cards', 'days', 'right', 'back']);
+      expect(await shown(of(back: 0)), ['cards', 'days', 'right', 'subjects']);
+      // Fewer right than wrong is not what a farewell opens on.
+      expect(await shown(of(right: 9)), ['cards', 'days', 'back', 'subjects']);
+      expect(await shown(of(asked: 3, right: 3, back: 0)), [
+        'cards',
+        'days',
+        'subjects',
+      ]);
+    });
+
     testWidgets('rises over Today before the five, once, and "Keep Astute+" '
         'is the paywall in its place', (tester) async {
       final said = _Said();
@@ -811,7 +885,10 @@ void main() {
       expect(find.byType(GiftEndScreen), findsOneWidget);
       expect(find.text(_en.giftEndTitle(14)), findsOneWidget);
       expect(find.text('11/14'), findsOneWidget);
-      expect(find.text(_en.giftLossMisses), findsOneWidget);
+      // The paywall's points, said as what goes: the books and the courses
+      // among them, and never how far off a reader's sureness ran.
+      expect(find.text(_en.giftLossBooks), findsOneWidget);
+      expect(find.textContaining('points off'), findsNothing);
       expect(said.of('gift end shown'), hasLength(1));
       final AppState app = tester
           .widget<AstutoRoot>(find.byType(AstutoRoot, skipOffstage: false))

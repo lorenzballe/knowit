@@ -9916,4 +9916,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get booksAndCourses => '本とコース';
+
+  @override
+  String get craftingFive => '最初の5枚を選んでいます…';
+
+  @override
+  String get giftEndRight => '正解';
+
+  @override
+  String giftEndSubjects(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '分野');
+    return '$_temp0';
+  }
+
+  @override
+  String get giftLossBooks => '無料は週に1冊の本と最初のコースだけ。ほかはAstute+専用です。';
 }

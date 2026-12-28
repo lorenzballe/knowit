@@ -24,7 +24,6 @@
   "abstraction": "concrete",
   "shelf_life": "evergreen",
   "mature": false,
-  "disabled": true,
   "language": "en",
   "figure": "none",
   "web": {
@@ -34,5 +33,6 @@
   },
   "source": "Geopop, “Come funziona la manovra della FLIP, la \"nave\" che si immergeva in verticale sul mare” (YouTube, 2024)",
   "reference": "https://www.youtube.com/watch?v=zAFFxBWjct0&t=140s",
-  "written": "2026-11-03"
+  "written": "2026-11-03",
+  "disabled": true
 }

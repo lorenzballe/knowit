@@ -73,5 +73,6 @@
   "source": "Annuity loan arithmetic",
   "source_kind": "arithmetic",
   "reference": "Balance after k monthly payments = P(q^n - q^k)/(q^n - 1), with q = 1 + 0.05/12 and n = 360; payment = P(q - 1)/(1 - q^-n) = €1,074 on €200,000",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

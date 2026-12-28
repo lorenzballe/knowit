@@ -25,7 +25,7 @@
         <div class="ticks"><span>Open</span><span>Closed</span><span>Long closure</span></div>
       </div>
       <p id="cap">Strait open: tankers pass, the world gets all its oil.</p>
-      <div id="why" class="gone"><p class="body">A big share of the world's oil sails through this one narrow strait. Block it for long and 15–20% of global supply can't reach buyers. Brent already hit almost $94 a barrel, up 8%.</p></div>
+      <div id="why" class="gone"><p class="body">A big share of the world's oil sails through this one narrow strait. Block it for long and 15–20% of global supply can't reach buyers.</p></div>
     </div>
     <p class="say" id="say">Drag the timeline: keep the strait shut longer and longer.</p>
     <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>One strait carries up to a fifth of the world's oil.</div>
@@ -99,10 +99,10 @@ Kit.onShow.card = () => {
   tl(cx - r, cy + fs * 1.5, fs, '0%', 'middle', 700).style.fill = 'var(--muted)';
   tl(cx + r, cy + fs * 1.5, fs, '100%', 'middle', 700).style.fill = 'var(--muted)';
   const bs = Math.max(20, Math.min(r * 0.3, f * 2.8));
-  const big = tl(cx, cy - fs * 1.7, bs, '100%', 'middle', 800);
+  const big = tl(cx, cy - fs * 2.1, bs, '100%', 'middle', 800);
   big.style.fontFamily = 'var(--display)';
   const sub = tl(cx, cy, fs, 'nothing lost', 'middle', 700);
-  const lab = tl(cx, cy - fs * 1.7 - bs * 1.25, fs, 'WORLD OIL SUPPLY', 'middle', 700);
+  const lab = tl(cx, cy - fs * 2.1 - bs * 1.25, fs, 'WORLD OIL SUPPLY', 'middle', 700);
   lab.style.letterSpacing = '.08em'; lab.style.fill = 'var(--muted)';
   R = {cx, cy, r, solid, band, lost, big, sub};
   render(P);

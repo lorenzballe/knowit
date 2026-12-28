@@ -35,5 +35,6 @@
     "what": "Ayumu's glimpse of the numbers",
     "seconds": 0.21,
     "display": "ms"
-  }
+  },
+  "pick": 1
 }

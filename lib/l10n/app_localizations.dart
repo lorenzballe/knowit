@@ -10830,7 +10830,7 @@ abstract class AppLocalizations {
   /// That page: under a count, the moves the reader missed and then got right when they came back, in the gift's days.
   ///
   /// In en, this message translates to:
-  /// **'{n, plural, =1{miss, then right} other{misses, then right}}'**
+  /// **'{n, plural, =1{mistake put right} other{mistakes put right}}'**
   String giftEndBackRight(int n);
 
   /// That page: the heading over what changes with the free plan, from this morning.
@@ -14606,6 +14606,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Books & courses'**
   String get booksAndCourses;
+
+  /// The one line on the empty screen between the first run's last question and the first card, while a light runs round the edge: the day's first five cards are being chosen for this reader. Two short lines at most.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing your first five…'**
+  String get craftingFive;
+
+  /// The page the morning after the gift: under a figure like 19/25, the answers got right of the questions answered in the gift's days.
+  ///
+  /// In en, this message translates to:
+  /// **'answers right'**
+  String get giftEndRight;
+
+  /// That page: under a count, how many of the twenty subjects the cards read in the gift's days were about.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{subject} other{subjects}}'**
+  String giftEndSubjects(int n);
+
+  /// That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s.
+  ///
+  /// In en, this message translates to:
+  /// **'One free book a week and your first course. The others stay with Astute+.'**
+  String get giftLossBooks;
 }
 
 class _AppLocalizationsDelegate

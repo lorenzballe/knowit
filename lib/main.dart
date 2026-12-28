@@ -27,6 +27,7 @@ import 'data/reader_profile.dart' show kMostLoved;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
 import 'screens/comeback_screen.dart';
+import 'screens/crafting_screen.dart';
 import 'screens/deck_viewer_screen.dart';
 import 'l10n/l10n.dart';
 import 'measure/first_steps.dart';
@@ -457,6 +458,7 @@ enum _Stage {
   loves,
   skips,
   skills,
+  crafting,
   firstCard,
   pairs,
   mirror,
@@ -464,6 +466,14 @@ enum _Stage {
   trialOffer,
   comeback,
   shell;
+
+  /// Whether it is one of the first run's pages that are black whatever the
+  /// reader's theme: from one of those the day comes in out of the night
+  /// (`onboarding.handoverMs`). [crafting] ends on the app's own ground.
+  bool get night => switch (this) {
+    personalize || loves || skips || skills || pairs || mirror => true,
+    _ => false,
+  };
 
   /// What this stage is called in the funnel. The onboarding is the one part
   /// of the app worth watching screen by screen: it is the only place a
@@ -474,6 +484,7 @@ enum _Stage {
     _Stage.loves => 'onboarding loves',
     _Stage.skips => 'onboarding skips',
     _Stage.skills => 'onboarding skills',
+    _Stage.crafting => 'onboarding crafting',
     _Stage.firstCard => 'onboarding first card',
     _Stage.pairs => 'onboarding pairs',
     _Stage.mirror => 'onboarding mirror',
@@ -1450,11 +1461,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       ..reset()
       ..start();
     setState(() {
-      _handover =
-          stage == _Stage.shell &&
-          from != _Stage.shell &&
-          from != _Stage.comeback &&
-          from != _Stage.intro;
+      _handover = stage == _Stage.shell && from.night;
       _stage = stage;
     });
     // The first run's own pages, counted once on our server as the pages of
@@ -1817,6 +1824,9 @@ class _AstutoRootState extends State<AstutoRoot> {
       );
       if (!mounted) return;
     }
+    // One line and the light round the edge while the first five are chosen
+    // (lib/screens/crafting_screen.dart); 0 on the server leaves it out.
+    if (CraftingScreen.on) return _go(_Stage.crafting);
     await _endOnboarding();
   }
 
@@ -1827,6 +1837,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     final bool gift = giftDue(_app);
     final Pill? card = gift || trialOfferDue(_app) ? _app.firstRunCard : null;
     if (card == null) {
+      if (_app.firstDayOn) return _afterFirstCard(offers: true);
       if (gift) {
         _go(_Stage.gift);
         return;
@@ -1843,13 +1854,26 @@ class _AstutoRootState extends State<AstutoRoot> {
   void _afterFirstCard({bool offers = false}) {
     if (!mounted) return;
     if (_contact && !offers) return _toPairs();
-    if (giftDue(_app)) {
+    // With `trial.firstDay` the offer comes first, and the gift is for the
+    // reader who said no to it, or whom the store had nothing to offer.
+    if (_app.firstDayOn && trialOfferDue(_app)) {
+      _go(_Stage.trialOffer);
+    } else if (giftDue(_app)) {
       _go(_Stage.gift);
     } else if (trialOfferDue(_app)) {
       _go(_Stage.trialOffer);
     } else {
       _finishOnboarding();
     }
+  }
+
+  /// The offer answered: on to the day's five, by way of the gift where the
+  /// reader said no and the first day has one (`trial.firstDay`). A reader
+  /// whose trial has started is not given it ([giftDue]).
+  void _afterOffer() {
+    if (!mounted) return;
+    if (_app.firstDayOn && giftDue(_app)) return _go(_Stage.gift);
+    _finishOnboarding();
   }
 
   @override
@@ -1911,16 +1935,28 @@ class _AstutoRootState extends State<AstutoRoot> {
       duration: const Duration(milliseconds: 320),
       switchInCurve: Curves.easeOutCubic,
       switchOutCurve: Curves.easeIn,
-      transitionBuilder: (child, animation) => FadeTransition(
-        opacity: animation,
-        child: SlideTransition(
-          position: Tween(
-            begin: const Offset(0, 0.02),
-            end: Offset.zero,
-          ).animate(animation),
-          child: child,
-        ),
-      ),
+      transitionBuilder: (child, animation) {
+        // Into the light round the edge: it opens on the night the questions
+        // were asked in, so it comes up over the last of them, which stays
+        // whole under it. On paper the app's own ground would otherwise be
+        // seen for a moment between two black pages. The same widgets round
+        // the page either way, or it would start again from nothing.
+        final bool light = _stage == _Stage.crafting;
+        final bool under =
+            light && child.key != const ValueKey(_Stage.crafting);
+        return FadeTransition(
+          opacity: under ? kAlwaysCompleteAnimation : animation,
+          child: SlideTransition(
+            position: light
+                ? const AlwaysStoppedAnimation(Offset.zero)
+                : Tween(
+                    begin: const Offset(0, 0.02),
+                    end: Offset.zero,
+                  ).animate(animation),
+            child: child,
+          ),
+        );
+      },
       child: KeyedSubtree(
         key: ValueKey(_stage),
         // Each step of the first run is a screen of its own, named for the
@@ -2042,6 +2078,11 @@ class _AstutoRootState extends State<AstutoRoot> {
           onDone: () => unawaited(_askStep('skills')),
         );
 
+      // The questions over, and before the first card: a light round the
+      // edge, and one line.
+      case _Stage.crafting:
+        return CraftingScreen(onDone: () => unawaited(_endOnboarding()));
+
       // Behind `trial.firstRun`: one real card, the opening's best for this
       // reader, before anything is offered to them.
       case _Stage.firstCard:
@@ -2081,7 +2122,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       // And the free trial, said day by day at the store's own price, with
       // the way out as plain as the way in; the day's five after it.
       case _Stage.trialOffer:
-        return TrialOfferScreen(app: _app, onDone: _finishOnboarding);
+        return TrialOfferScreen(app: _app, onDone: _afterOffer);
 
       case _Stage.comeback:
         return ComebackScreen(

@@ -74,5 +74,6 @@
   "source": "Norris et al., PLOS ONE, 2014",
   "source_kind": "paper",
   "reference": "Norris et al., Sliding rocks on Racetrack Playa, Death Valley National Park: first observation of rocks in motion, PLOS ONE 9(8):e105948, 2014, doi:10.1371/journal.pone.0105948",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "disabled": true
 }

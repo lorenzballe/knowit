@@ -75,5 +75,5 @@
   "source_kind": "institution",
   "reference": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
   "written": "2026-10-07",
-  "pick": 2
+  "disabled": true
 }

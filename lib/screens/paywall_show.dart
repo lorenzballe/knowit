@@ -45,26 +45,26 @@ const RemoteNumber kPaywallShowPoints = RemoteNumber(
 /// question whole on a small card: today's is one of the reader's subjects,
 /// or one of the first four. `paywall.json`'s `cards` stand in their place.
 const List<String> kPaywallShowCards = [
-  'economics-4',
+  'nature-longest-straw',
   'psychology-seven-percent',
-  'nature-2',
-  'thinking-one-word',
-  'technology-3',
-  'medicine-water-kidney-stones',
-  'space-moon-flag-wave',
-  'history-baia-sunken-city',
-  'human_body-caffeine-steals-seat',
-  'language-1',
-  'pop_culture-3',
-  'maths-mercator-greenland',
+  'economics-home-or-office',
+  'technology-induction-magnetic-field',
+  'space-gravity-delay',
+  'human_body-dream-switch',
+  'thinking-eyes-dont-tell',
+  'history-daily-rome-2',
+  'maths-knot-tricolorability',
+  'music-piano-1',
+  'food-shark-fin-soup',
+  'science-cooking-reactions-3',
+  'science-3',
   'philosophy-3',
-  'pop_culture-2',
+  'pop_culture-3',
   'technology-4',
-  'science-cold-deodorant-spray',
-  'food-chilli-5',
-  'life-fancy-car-crosswalk',
-  'weird_facts-tallest-1',
+  'language-4',
   'sport-scoring-4',
+  'weird_facts-air-holds-you-up',
+  'life-book-deep-work-4',
 ];
 
 /// The books that may stand at its side, the ones most people have heard of.
@@ -246,8 +246,10 @@ class _ShowHand extends StatelessWidget {
     child: IgnorePointer(
       child: LayoutBuilder(
         builder: (context, box) => OverflowBox(
-          // To the screen's edges, past the page's own margins.
-          maxWidth: MediaQuery.sizeOf(context).width,
+          // To the screen's edges, past the page's own margins; never under
+          // the page's own width, which is wider than a small phone's screen
+          // where the page is laid out large and made smaller to fit.
+          maxWidth: math.max(box.minWidth, MediaQuery.sizeOf(context).width),
           child: _hand(context, box.maxHeight),
         ),
       ),

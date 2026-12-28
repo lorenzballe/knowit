@@ -27,6 +27,8 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/theme.dart';
 
+import 'past_the_light.dart';
+
 Future<void> _settle(WidgetTester tester, [int frames = 10]) async {
   for (var i = 0; i < frames; i++) {
     await tester.pump(const Duration(milliseconds: 100));
@@ -220,6 +222,7 @@ void main() {
       await tester.tap(find.text('Skip'));
       await _settle(tester);
       expect(find.byKey(const ValueKey('profile-skills-sheet')), findsNothing);
+      await pastTheLight(tester);
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getBool('knowit.onboarded'), isTrue);
       expect(prefs.getStringList('knowit.loved'), isEmpty);

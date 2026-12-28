@@ -317,9 +317,9 @@ def feature_graphic(lang: str, faces: Path) -> Image.Image:
     gd.ellipse([560, -40, 1120, 560], fill=(46, 60, 52))
     big = big.filter(ImageFilter.GaussianBlur(radius=110))
     cards = [
-        ("space-point-nemo-medium-end.png", -9, 690, 70),
-        ("medicine-mri-field-strength-medium-end.png", 7, 900, 60),
-        ("space-point-nemo-medium-start.png", -1, 790, 40),
+        ("art-turn-the-ambassadors-medium-end.png", -9, 672, 70),
+        ("history-caesar-cipher-wheel-medium-start.png", 7, 884, 60),
+        ("food-cut-the-farmland-medium-start.png", -1, 774, 40),
     ]
     for name, angle, x, y in cards:
         face = card_face(faces / name, 430)
@@ -339,7 +339,7 @@ def feature_graphic(lang: str, faces: Path) -> Image.Image:
     icon = Image.open(ICON).convert("RGB").resize((76, 76), Image.LANCZOS)
     big.paste(icon, (64, 84), rounded_mask((76, 76), 17))
     d = ImageDraw.Draw(big)
-    d.text((158, 122), "Astute", font=figtree(34, 650), fill=CREAM, anchor="lm")
+    d.text((160, 121), "Astute", font=fraunces(42, 520), fill=CREAM, anchor="lm")
     size = 56
     lines = FEATURE[lang].split("\n")
     while max(fraunces(size).getlength(l) for l in lines) > 470:

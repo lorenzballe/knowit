@@ -15,8 +15,9 @@
 //   as a week given (a friend's week, or one the owner granted); or the
 //   phone says Astute+ and RevenueCat says nothing is held, which is the
 //   gift, a reviewer's code, a developer's build or a phone that lies. That
-//   last kind is given a window of its own, once: the gift's fourteen days
-//   and a day's grace from the first time the server sees it, after which
+//   last kind is given a window of its own, once: fourteen days, as long as
+//   a gift may be (trial.giftDays), and a day's grace from the first time
+//   the server sees it, after which
 //   it is the free plan, whatever the phone goes on saying. A window is
 //   opened only while the network address it is first seen from has opened
 //   fewer than `gift.perAddressMonth` this month (address.ts), so making
@@ -61,7 +62,11 @@ export type Why =
   /** No window: too many opened from the address this month. */
   | 'window-refused';
 
-/** The fourteen days of the new reader's gift (AppState.kGiftDays), and a day's grace for clocks. */
+/**
+ * The longest gift the server covers, and a day's grace for clocks. The phone gives as many days as
+ * `trial.giftDays` says (AppState.kGiftDaysKnob; seven since 28 December 2026): past fourteen, the days
+ * after them are the free plan's here, so this must grow with it.
+ */
 export const GIFT_DAYS = 14;
 export const WINDOW_MS = (GIFT_DAYS + 1) * 86_400_000;
 

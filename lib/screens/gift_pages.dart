@@ -33,6 +33,11 @@ class _GiftScreenState extends State<GiftScreen> {
   /// The card in the hand over the words, the same while the page is up.
   late final Pill? _card = _showCard(context, widget.app);
 
+  /// Whether the offer was the page before this one (`trial.firstDay`): it
+  /// has just named what Astute+ opens and held it up, so this one holds up
+  /// the days instead, and does not say the same list twice.
+  late final bool _afterOffer = widget.app.trialOfferedToday;
+
   @override
   void initState() {
     super.initState();
@@ -81,28 +86,28 @@ class _GiftScreenState extends State<GiftScreen> {
       (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
     ];
 
+    final int days = widget.app.giftDays;
+    final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);
+    final bool hand =
+        shows && _afterOffer && oneScreen && days <= _GiftHand.most;
     final Widget words = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Headline(
           key: const ValueKey('gift-headline'),
           // The number and its days on one line, whichever they end on.
-          text: l
-              .giftTitle(AppState.kGiftDays)
-              .replaceFirst(
-                '${AppState.kGiftDays} ',
-                '${AppState.kGiftDays}\u00a0',
-              ),
+          text: l.giftTitle(days).replaceFirst('$days ', '$days\u00a0'),
           mark: l.giftMark,
-          size: short ? 32 : 36,
+          // With no list under it, the room is the headline's.
+          size: short ? 32 : (hand ? 41 : 36),
         ),
         Padding(
-          padding: EdgeInsets.only(top: short ? 6 : 8),
+          padding: EdgeInsets.only(top: short ? 6 : (hand ? 10 : 8)),
           child: Text(
             l.giftLine,
             key: const ValueKey('gift-line'),
             style: AppText.body(
-              size: short ? 14 : 15.5,
+              size: short ? 14 : (hand ? 17 : 15.5),
               weight: FontWeight.w600,
               height: 1.38,
               color: p.ink.withValues(alpha: 0.78),
@@ -114,11 +119,19 @@ class _GiftScreenState extends State<GiftScreen> {
     final Widget given = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _FeatureList(features: perks),
-        SizedBox(height: short ? 16 : 22),
+        if (!hand) ...[
+          // On the smallest phones by name alone, so the days are on the
+          // screen with the button.
+          if (oneScreen && _tinyPhone(context))
+            _ShowPoints(points: perks, short: true)
+          else
+            _FeatureList(features: perks),
+          SizedBox(height: short ? 16 : 22),
+        ],
         _GiftDays(
           key: const ValueKey('gift-days'),
           from: _opened,
+          days: days,
           remind: _canRemind,
         ),
       ],
@@ -135,7 +148,7 @@ class _GiftScreenState extends State<GiftScreen> {
         ],
       ),
     );
-    final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);
+    final double across = MediaQuery.sizeOf(context).width;
 
     /// The page in the [room] over the button: where the words leave some,
     /// the things the days open stand over them, as on the paywall's first
@@ -151,14 +164,22 @@ class _GiftScreenState extends State<GiftScreen> {
                 child: _FirstFold(
                   height: math.max(0, room - 26),
                   short: short,
-                  most: math.min(
-                    kPaywallShowTall.value.toDouble(),
-                    _ShowHand.tallestOn(MediaQuery.sizeOf(context).width),
-                  ),
-                  hand: _ShowHand(
-                    key: const ValueKey('gift-show'),
-                    card: _card,
-                  ),
+                  most: hand
+                      ? _GiftHand.tallestOn(across, days)
+                      : math.min(
+                          kPaywallShowTall.value.toDouble(),
+                          _ShowHand.tallestOn(across),
+                        ),
+                  hand: hand
+                      ? _GiftHand(
+                          key: const ValueKey('gift-hand'),
+                          from: _opened,
+                          days: days,
+                        )
+                      : _ShowHand(
+                          key: const ValueKey('gift-show'),
+                          card: _card,
+                        ),
                   words: words,
                   plans: given,
                   more: const SizedBox.shrink(),
@@ -234,6 +255,225 @@ class _GiftScreenState extends State<GiftScreen> {
   }
 }
 
+/// The gift's days held up as a hand of cards, one to a day with its own
+/// date, in the rainbow's order: what was given a moment ago, as the app
+/// deals anything. Each lies over the one before it and shows its corner, as
+/// cards in a hand do, so every date can be read. The hand opens as the page
+/// goes up; for a reader who asked for less motion it is open already.
+class _GiftHand extends StatefulWidget {
+  const _GiftHand({super.key, required this.from, required this.days});
+
+  /// The gift's first day, and how many it lasts.
+  final DateTime from;
+  final int days;
+
+  /// The most days a hand can hold and each date still be read.
+  static const int most = 8;
+
+  /// A card's width to its height; its corner that shows, and how far under
+  /// the cards the point they turn about is, both to the height.
+  static const double _wide = 0.68;
+  static const double _corner = 0.3;
+  static const double _under = 2.7;
+
+  /// The turn from one card to the next.
+  static double get _turn => _corner / (_under + 0.5);
+
+  /// The half of the hand's turn, with [days] cards in it.
+  static double _half(int days) => _turn * (days - 1) / 2;
+
+  /// How far to a side the hand reaches, and how far down, to a card's
+  /// height.
+  static double _reach(int days) =>
+      (_under + 0.5) * math.sin(_half(days)) +
+      _wide / 2 * math.cos(_half(days));
+  static double _tall(int days) =>
+      0.5 +
+      _under * (1 - math.cos(_half(days))) +
+      0.5 * math.cos(_half(days)) +
+      _wide / 2 * math.sin(_half(days));
+
+  /// The tallest hand of [days] that stands whole on a screen [wide] across.
+  static double tallestOn(double wide, int days) =>
+      math.min(188, (wide - 20) / 2 / _reach(days)) * _tall(days);
+
+  @override
+  State<_GiftHand> createState() => _GiftHandState();
+}
+
+class _GiftHandState extends State<_GiftHand>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _open = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1150),
+  )..forward();
+
+  /// The colours of the days: the subjects', in the rainbow's order.
+  late final List<Color> _hues = [
+    for (int i = 0; i < widget.days; i++)
+      kTopics[kMixSubjects[(i * kMixSubjects.length / widget.days).floor()].key]
+              ?.color ??
+          kMixSubjects.first.color,
+  ];
+
+  @override
+  void dispose() {
+    _open.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final bool still = MediaQuery.disableAnimationsOf(context);
+    final String locale = Localizations.localeOf(context).toString();
+    final double screen = MediaQuery.sizeOf(context).width;
+    final int n = widget.days;
+    return ExcludeSemantics(
+      child: IgnorePointer(
+        child: LayoutBuilder(
+          builder: (context, box) => OverflowBox(
+            // To the screen's edges, past the page's own margins.
+            maxWidth: math.max(box.minWidth, screen),
+            child: AnimatedBuilder(
+              animation: _open,
+              builder: (context, _) {
+                final double t = still ? 1 : _open.value;
+                final double tall = box.maxHeight / _GiftHand._tall(n);
+                final double wide = math.max(box.minWidth, screen);
+                final Offset about = Offset(
+                  wide / 2,
+                  tall / 2 + tall * _GiftHand._under,
+                );
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    for (int i = 0; i < n; i++)
+                      _day(i, about: about, tall: tall, t: t, locale: locale),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _day(
+    int i, {
+    required Offset about,
+    required double tall,
+    required double t,
+    required String locale,
+  }) {
+    // All of them rise together, then each goes to its place a beat after
+    // the one before it.
+    final double up = Curves.easeOutCubic.transform((t / 0.34).clamp(0, 1));
+    final double go = Curves.easeOutBack.transform(
+      ((t - 0.2 - i * 0.035) / 0.5).clamp(0, 1),
+    );
+    final int n = widget.days;
+    final double angle = (i - (n - 1) / 2) * _GiftHand._turn * go;
+    final double reach = tall * _GiftHand._under;
+    final double w = tall * _GiftHand._wide;
+    final Color hue = _hues[i];
+    final Color ink = inkOn(hue);
+    final DateTime day = DateTime(
+      widget.from.year,
+      widget.from.month,
+      widget.from.day + i,
+    );
+    return Positioned(
+      left: about.dx + math.sin(angle) * reach - w / 2,
+      top: about.dy - math.cos(angle) * reach - tall / 2 + (1 - up) * 46,
+      width: w,
+      height: tall,
+      child: Opacity(
+        opacity: up,
+        child: Transform.rotate(
+          angle: angle,
+          child: Container(
+            key: ValueKey('gift-day-$i'),
+            decoration: BoxDecoration(
+              color: hue,
+              borderRadius: BorderRadius.circular(tall * 0.098),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.26),
+                  blurRadius: 12,
+                  offset: const Offset(-3, 3),
+                ),
+              ],
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: tall * 0.062,
+                  top: tall * 0.072,
+                  child: _index(day, tall: tall, ink: ink, locale: locale),
+                ),
+                // The last is the one seen whole: its other corner too, the
+                // other way up, as on any playing card.
+                if (i == n - 1)
+                  Positioned(
+                    right: tall * 0.062,
+                    bottom: tall * 0.072,
+                    child: Transform.rotate(
+                      angle: math.pi,
+                      child: _index(day, tall: tall, ink: ink, locale: locale),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A day as a card's corner says it: the weekday, and the day of the month.
+Widget _index(
+  DateTime day, {
+  required double tall,
+  required Color ink,
+  required String locale,
+}) => Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  mainAxisSize: MainAxisSize.min,
+  children: [
+    Text(
+      DateFormat.E(locale).format(day),
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.visible,
+      textScaler: TextScaler.noScaling,
+      style: AppText.label(
+        size: math.max(12, tall * 0.081),
+        weight: FontWeight.w700,
+        spacing: 0,
+        height: 1.1,
+        color: ink.withValues(alpha: 0.86),
+      ),
+    ),
+    Text(
+      '${day.day}',
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.visible,
+      textScaler: TextScaler.noScaling,
+      style: AppText.display(
+        size: tall * 0.17,
+        weight: FontWeight.w600,
+        height: 1.12,
+        spacing: -0.5,
+        color: ink,
+      ).copyWith(fontFeatures: const [FontFeature.liningFigures()]),
+    ),
+  ],
+);
+
 /// The paywall's badge, as wide as its word.
 class _PlusBadge extends StatelessWidget {
   const _PlusBadge({required this.dark});
@@ -273,14 +513,21 @@ class _PlusBadge extends StatelessWidget {
 }
 
 /// The gift as the days it goes by, on the trial's own rail: today, when
-/// all of it opens and nothing is paid; the thirteenth, when the note comes,
-/// where it can reach the reader; and the fifteenth, the free plan again,
-/// with nothing charged — no price on it, because there is none.
+/// all of it opens and nothing is paid; the last day but one, when the note
+/// comes, where it can reach the reader; and the day after the last, the
+/// free plan again, with nothing charged — no price on it, because there is
+/// none.
 class _GiftDays extends StatelessWidget {
-  const _GiftDays({super.key, required this.from, required this.remind});
+  const _GiftDays({
+    super.key,
+    required this.from,
+    required this.days,
+    required this.remind,
+  });
 
-  /// The gift's first day.
+  /// The gift's first day, and how many it lasts.
   final DateTime from;
+  final int days;
 
   /// Whether the note two days before the end can reach the reader.
   final bool remind;
@@ -295,7 +542,6 @@ class _GiftDays extends StatelessWidget {
       DateFormat.MMMd(locale),
       DateTime(from.year, from.month, from.day + after),
     );
-    const int days = AppState.kGiftDays;
     const int warn = AppState.kGiftNoticeDays;
     final List<_TrialStep> steps = [
       _TrialStep(
@@ -305,9 +551,9 @@ class _GiftDays extends StatelessWidget {
         hue: hues[0],
         today: true,
       ),
-      if (remind)
+      if (remind && days > warn)
         _TrialStep(
-          // The thirteenth is day 13 counted from today as day 1.
+          // Counted from today as day 1: of fourteen days, the thirteenth.
           name: l.trialStepDay(days - warn + 1),
           date: date(days - warn),
           line: l.trialStepReminderLine(warn),
@@ -464,6 +710,9 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
       Analytics.capture('gift end shown', {
         'days_read': _numbers.days,
         'cards_read': _numbers.cards,
+        'asked': _numbers.asked,
+        'right': _numbers.right,
+        'subjects': _numbers.subjects,
         'has_gap': _numbers.gap != null,
         'gap_moved': _numbers.gapMoved,
         'back_right': _numbers.backRight,
@@ -527,15 +776,24 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
         MediaQuery.sizeOf(context).height -
             MediaQuery.paddingOf(context).vertical <
         700;
+    // On a tall phone everything a size or two up, so the page fills the
+    // screen it is on rather than leave a band empty over the button.
+    final bool roomy =
+        oneScreen &&
+        MediaQuery.sizeOf(context).height -
+                MediaQuery.paddingOf(context).vertical >=
+            740;
     final bool ai = cardAiOn(
       widget.app,
       Localizations.localeOf(context).languageCode,
     );
     final List<Color> hues = dark ? _perkHues : _perkHuesOnPaper;
+    // The paywall's own three points, said as what goes: the five chosen, the
+    // books and the courses, the assistant (where there is none, the misses).
     final List<String> lost = [
       l.giftLossRandom(n.random),
-      l.giftLossMisses,
-      if (ai) l.giftLossAsk,
+      l.giftLossBooks,
+      ai ? l.giftLossAsk : l.giftLossMisses,
     ];
 
     final Widget body = Padding(
@@ -543,7 +801,13 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(height: short ? 0 : 10),
+          SizedBox(
+            height: short
+                ? 0
+                : roomy
+                ? 22
+                : 10,
+          ),
           Text(
             _offerCaps(context, l.giftEndEyebrow),
             key: const ValueKey('gift-end-eyebrow'),
@@ -558,13 +822,17 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
           Semantics(
             header: true,
             child: FitText(
-              l.giftEndTitle(AppState.kGiftDays),
+              l.giftEndTitle(n.of),
               key: const ValueKey('gift-end-title'),
               maxLines: 2,
               minSize: 26,
               wholeWords: true,
               style: AppText.display(
-                size: short ? 31 : 38,
+                size: short
+                    ? 31
+                    : roomy
+                    ? 44
+                    : 38,
                 weight: FontWeight.w500,
                 height: 1.04,
                 spacing: -1.1,
@@ -572,9 +840,21 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
               ),
             ),
           ),
-          SizedBox(height: short ? 10 : 18),
-          _GiftFigures(numbers: n, short: short),
-          SizedBox(height: short ? 14 : 26),
+          SizedBox(
+            height: short
+                ? 10
+                : roomy
+                ? 26
+                : 18,
+          ),
+          _GiftFigures(numbers: n, short: short, roomy: roomy),
+          SizedBox(
+            height: short
+                ? 14
+                : roomy
+                ? 34
+                : 26,
+          ),
           Text(
             _offerCaps(context, l.giftLossTitle),
             key: const ValueKey('gift-end-loss-title'),
@@ -588,7 +868,15 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
           SizedBox(height: short ? 8 : 12),
           for (final (int i, String line) in lost.indexed)
             Padding(
-              padding: EdgeInsets.only(top: i == 0 ? 0 : (short ? 8 : 11)),
+              padding: EdgeInsets.only(
+                top: i == 0
+                    ? 0
+                    : short
+                    ? 8
+                    : roomy
+                    ? 16
+                    : 11,
+              ),
               child: Container(
                 key: ValueKey('gift-end-loss-$i'),
                 padding: const EdgeInsetsDirectional.only(
@@ -604,7 +892,11 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
                 child: Text(
                   line,
                   style: AppText.body(
-                    size: short ? 14 : 15,
+                    size: short
+                        ? 14
+                        : roomy
+                        ? 16.5
+                        : 15,
                     weight: FontWeight.w500,
                     height: 1.35,
                     color: p.ink.withValues(alpha: 0.86),
@@ -682,14 +974,19 @@ class _GiftEndScreenState extends State<GiftEndScreen> {
 }
 
 /// The gift's numbers, two to a row between hairlines, as the first week's
-/// page sets its own: the cards read, the days read of its days, how far
-/// off the reader's sureness ran and from where, and the moves missed and
-/// then got right. A number the app cannot say is left out.
+/// page sets its own: the cards read, the days read of its days, the answers
+/// right, and the moves missed and then got right; the subjects read where
+/// one of those cannot be said.
 class _GiftFigures extends StatelessWidget {
-  const _GiftFigures({required this.numbers, required this.short});
+  const _GiftFigures({
+    required this.numbers,
+    required this.short,
+    required this.roomy,
+  });
 
   final GiftNumbers numbers;
   final bool short;
+  final bool roomy;
 
   @override
   Widget build(BuildContext context) {
@@ -697,6 +994,34 @@ class _GiftFigures extends StatelessWidget {
     final p = context.p;
     final String locale = Localizations.localeOf(context).toString();
     final GiftNumbers n = numbers;
+    // Two more after the cards and the days, the first two that can be said:
+    // the answers right, the mistakes put right, the subjects.
+    final List<_OfferFigure> more = [
+      if (n.rightSaid)
+        (
+          key: 'right',
+          value: '${n.right}/${n.asked}',
+          label: l.giftEndRight,
+          note: null,
+          word: false,
+        ),
+      if (n.backRight > 0)
+        (
+          key: 'back',
+          value: '${n.backRight}',
+          label: l.giftEndBackRight(n.backRight),
+          note: null,
+          word: false,
+        ),
+      if (n.subjects > 1)
+        (
+          key: 'subjects',
+          value: '${n.subjects}',
+          label: l.giftEndSubjects(n.subjects),
+          note: null,
+          word: false,
+        ),
+    ];
     final List<_OfferFigure> figures = [
       (
         key: 'cards',
@@ -712,27 +1037,16 @@ class _GiftFigures extends StatelessWidget {
         note: null,
         word: false,
       ),
-      if (n.gap case final double gap)
-        (
-          key: 'gap',
-          value: '${gap.round()}',
-          label: n.gapMoved
-              ? l.journeyPointsOffFrom(n.gapWas!.round())
-              : l.journeyPointsOff,
-          note: null,
-          word: false,
-        ),
-      if (n.backRight > 0)
-        (
-          key: 'back',
-          value: '${n.backRight}',
-          label: l.giftEndBackRight(n.backRight),
-          note: null,
-          word: false,
-        ),
+      ...more.take(2),
     ];
     final BorderSide rule = BorderSide(color: p.line);
-    final EdgeInsets row = EdgeInsets.symmetric(vertical: short ? 7 : 11);
+    final EdgeInsets row = EdgeInsets.symmetric(
+      vertical: short
+          ? 7
+          : roomy
+          ? 17
+          : 11,
+    );
     return Container(
       key: const ValueKey('gift-end-figures'),
       decoration: BoxDecoration(border: Border(bottom: rule)),
@@ -750,6 +1064,7 @@ class _GiftFigures extends StatelessWidget {
                     child: _OfferFigureCell(
                       figure: figures[i],
                       short: short,
+                      roomy: roomy,
                       ink: p.ink,
                     ),
                   ),
@@ -759,6 +1074,7 @@ class _GiftFigures extends StatelessWidget {
                       child: _OfferFigureCell(
                         figure: figures[i + 1],
                         short: short,
+                        roomy: roomy,
                         ink: p.ink,
                       ),
                     ),

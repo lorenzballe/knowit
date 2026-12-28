@@ -339,9 +339,13 @@ build 6, so `onboarding subjects` is gone too); `onboarding first card`, `onboar
 offer of the free trial that end the first run behind the server's switch
 `trial.firstRun`, off as built: measured by the steps' own `onboarding step
 done`, and the trial by the store's `entitlement changed`, with no event of
-their own); `onboarding gift` (behind `trial.reverse`, where the trial's
-offer would stand: Astute+ given for fourteen days, nothing sold), `gift
-end` (the morning after the gift, once; §6.8); `first week`, `first month`
+their own; with `trial.firstDay`, on since 28 December 2026, the offer comes
+on the first day to everyone the store has a year for); `onboarding crafting`
+(the light round the edge between the last question and the first card, a few
+seconds, `onboarding.magicMs`); `onboarding gift` (with `trial.firstDay`,
+after the offer, to who said no to it; behind `trial.reverse` alone, where
+the offer would stand: Astute+ given for `trial.giftDays` days, nothing
+sold), `gift end` (the morning after the gift, once; §6.8); `first week`, `first month`
 (the page that rises once after the
 five on the seventh day of reading, and its twin a month after the install,
 behind `offer.firstWeek` and `offer.firstMonth`; §6.8); `deck viewer`, `pill
@@ -484,8 +488,8 @@ is in its card facts.
 | `first offer shown` **new** | the first days' page (`trial.offerDay`; still counted as `first week`) or the first month's rises, once each per phone, after the five | `source` (`first week`, `first month`), `days_read`, `cards_read`, `streak_days`, `has_sure` (the right-when-sure figure was said), `has_strongest`, `best_card` (`said`, `liked`, `saved`, `changed`, `right` for the hardest one got right by who did none of those, absent with none), `trial_days` (the store's free days), `remind` (the reminder before the charge was promised) | P |
 | `first offer closed` **new** | that page goes | `source`, `left_by` (`not now`, `back`, `trial`, `pending`, `restored`, `plus already`, `no offer`), `ms_open`, `is_plus` | P |
 | `first offer trial started` **new** | the year's trial started from that page, as the store confirmed it | `source`, `product`, `trial`, `trial_days`, `ms_open` | P |
-| `gift started` **new** | the new reader's gift is given, as its moment in the first run goes up (`trial.reverse`) | `days` (14), `ends_on` (the date key of the fifteenth, the free plan's first) | P |
-| `gift end shown` **new** | the morning after the gift, before the five, once per reader | `days_read`, `cards_read` (in the gift's days), `has_gap` (how far off sureness ran could be said), `gap_moved` (from one figure to another), `back_right` (moves missed, then right when they came back), `random` (of today's five, at random) | P |
+| `gift started` **new** | the new reader's gift is given, as its moment in the first run goes up (`trial.firstDay`, `trial.reverse`) | `days` (how many it was given for: `trial.giftDays` that day), `ends_on` (the date key of the day after the last, the free plan's first) | P |
+| `gift end shown` **new** | the morning after the gift, before the five, once per reader | `days_read`, `cards_read` (in the gift's days), `asked` and `right` (questions answered in them, and how many right), `subjects` (how many the cards read were about), `has_gap` (how far off sureness ran could be said), `gap_moved` (from one figure to another), `back_right` (moves missed, then right when they came back), `random` (of today's five, at random) | P |
 | `gift end closed` **new** | that page goes | `left_by` (`keep`: to the paywall, whose `source` is `gift end`; `free`; `back`; `plus already`), `ms_open`, `is_plus` | P |
 | `explore end shown` **new** | Explore's endless flow ends for the day on the free plan (`explore.freeCards`), once a day | `cards_read` (today, beyond the five), `cap` | P |
 | `journey preview opened` **new** | a reader on the free plan opens Your journey and sees the preview (behind `journey.preview`): their own journey veiled, one figure in the clear. Its doors to the plans say `plus gate reached` with `source: journey`, as the journey's own door always did | `figure` (`blind`, `strong`, `sure`, `memory`), `ready` (bool: the figure could be said; false when the card says what it takes) | P |

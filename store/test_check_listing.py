@@ -85,6 +85,15 @@ class OldMistakesTest(unittest.TestCase):
         found = problems(swapped("Every morning you get five cards", "Every morning you get two cards"))
         self.assertTrue(any("per_day" in p and "says 2" in p for p in found), found)
 
+    def test_explore_free_without_its_limit(self):
+        # Until December 2026 the plan without Astute+ had all of Explore.
+        for more, fewer in (("20 more cards a day in Explore", "40 more cards a day in Explore"),
+                            ("altre 20 carte al giorno in Esplora", "altre 40 carte al giorno in Esplora")):
+            found = problems(swapped(more, fewer))
+            self.assertTrue(any("explore_cards" in p and "says 40" in p for p in found), found)
+        found = problems(swapped("20 more cards a day in Explore, your score", "Explore, your score"))
+        self.assertTrue(any("does not say" in p and "explore_cards" in p for p in found), found)
+
     def test_a_description_has_to_say_the_trial(self):
         found = problems(swapped("L'abbonamento annuale parte con 14 giorni gratis:", "L'abbonamento annuale parte con una prova:"))
         self.assertTrue(any("does not say" in p and "trial_days" in p for p in found), found)
@@ -143,8 +152,8 @@ class HonestyTest(unittest.TestCase):
         self.assertEqual(FACTS["cards"], len(live))
 
     def test_more_drawn_cards_than_the_bank_has(self):
-        said = re.search(r"More than \d+ cards are drawn", LISTING).group(0)
-        found = problems(swapped(said, f"More than {FACTS['drawn'] + 100} cards are drawn"))
+        # The listing says no number today; the day it says one again it is the bank's.
+        found = problems(swapped("Some cards are drawn", f"More than {FACTS['drawn'] + 100} cards are drawn"))
         self.assertTrue(any("drawn" in p for p in found), found)
 
     def test_the_hours_before_the_free_days_end(self):
