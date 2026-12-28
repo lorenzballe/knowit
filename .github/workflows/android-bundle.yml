@@ -4,7 +4,7 @@ name: Android bundle (unsigned for Play)
 # to. The upload key never comes here: the bundle is built with the debug
 # key (build.gradle.kts falls back to it without key.properties) and is
 # re-signed with the real upload key on the owner's computer before it goes
-# to Play.
+# to Play (tool/release/firma_android.sh; the steps, in store/GUIDA.md).
 #
 # Started by hand from the Actions tab, or by pushing a change to this file.
 # (Re-run to pick up main as it is.)
