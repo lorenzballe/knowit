@@ -52,7 +52,7 @@ const Set<String> kAskStopWords = {
 /// "onions" meets "onion", "studies" meets "study" and "accurate" meets
 /// "accuracy".
 String askStem(String word) {
-  String w = _plainLetters(word.toLowerCase());
+  String w = plainLetters(word.toLowerCase());
   if (w.length > 4 && w.endsWith('ies')) {
     w = '${w.substring(0, w.length - 3)}y';
   } else if (w.length > 4 &&
@@ -115,7 +115,9 @@ const Map<String, String> _accents = {
   'ı': 'i',
 };
 
-String _plainLetters(String word) {
+/// [word], in small letters already, with its accents taken off, so
+/// "economie" meets "économie".
+String plainLetters(String word) {
   if (!word.runes.any((r) => r > 127)) return word;
   final StringBuffer out = StringBuffer();
   for (final String ch in word.split('')) {

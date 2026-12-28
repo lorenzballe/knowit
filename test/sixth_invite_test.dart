@@ -1,7 +1,8 @@
 // The card after the fifth, on the free plan, on the evenings it does not
 // offer Astute+ (lib/state/sixth_line.dart, lib/widgets/sixth_invite.dart):
 // three evenings in seven it offers, the first among them; on the others it
-// invites the reader to a course, the week's free book, or Explore. Which
+// invites the reader to a course, the week's free book, or the next step of
+// their path (every evening on Astute+), Explore where there is none. Which
 // evening it is, counted once a day and past the month the finished days
 // are kept for; never an offer beside Astute+'s own page; each face whole on
 // a small phone, in every language; and each opens what it says.
@@ -19,8 +20,15 @@ import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart' show dateKey;
+import 'package:astuto/data/genre_names.dart';
+import 'package:astuto/data/skills.dart';
+import 'package:astuto/data/topics.dart';
+import 'package:astuto/l10n/l10n.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/paths/path_steps.dart' show PathStepEnd;
+import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/sixth_line.dart';
 import 'package:astuto/theme.dart';
@@ -78,21 +86,25 @@ final Map<String, Object> _weekKept = {
 
 int _docs = 0;
 
-void _server({int? nights, bool firstPage = false}) => Remote.adopt(
-  RemoteConfig.parse(
-    jsonEncode({
-      'schema': 1,
-      'hash': 'sixth-invite-${_docs++}',
-      'app': {
-        if (firstPage) 'flags': {'offer.firstWeek': true},
-        'tunables': {'sixth.sellNights': ?nights},
-      },
-      'strings': <String, Object?>{},
-      'explore': null,
-      'looks': null,
-    }),
-  ),
-);
+void _server({int? nights, bool firstPage = false, bool path = true}) =>
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'sixth-invite-${_docs++}',
+          'app': {
+            'flags': {
+              if (firstPage) 'offer.firstWeek': true,
+              if (!path) 'sixth.path': false,
+            },
+            'tunables': {'sixth.sellNights': ?nights},
+          },
+          'strings': <String, Object?>{},
+          'explore': null,
+          'looks': null,
+        }),
+      ),
+    );
 
 /// Keeps what would have been sent.
 class _Said implements AnalyticsSink {
@@ -174,6 +186,10 @@ Widget _card(
 final Finder _course = find.byKey(const ValueKey('sixth-course'));
 final Finder _book = find.byKey(const ValueKey('sixth-book'));
 final Finder _more = find.byKey(const ValueKey('sixth-more'));
+final Finder _path = find.byKey(const ValueKey('sixth-path'));
+
+/// What the card says, whole.
+MagicCard _said(WidgetTester tester, Finder at) => tester.widget(at);
 
 void main() {
   setUpAll(loadFonts);
@@ -317,7 +333,7 @@ void main() {
       }
       expect(find.byType(CoursePage), findsOneWidget);
       expect(said.of('sixth card opened'), [
-        {'to': 'course', 'evening': 2, 'id': first.id},
+        {'to': 'course', 'evening': 2, 'id': first.id, 'is_plus': false},
       ]);
     });
 
@@ -358,7 +374,8 @@ void main() {
     });
 
     testWidgets('the third evening is the week\'s free book\'s; the seventh, '
-        'Explore\'s', (tester) async {
+        'where the path is turned off, Explore\'s', (tester) async {
+      _server(path: false);
       AppState app = (await tester.runAsync(() => _evening(3)))!;
       await tester.pumpWidget(_card(app));
       await tester.pump();
@@ -376,7 +393,7 @@ void main() {
       await tester.tap(find.text(_en.exploreTodaysBest));
       expect(explore, 1);
       expect(said.of('sixth card opened'), [
-        {'to': 'explore', 'evening': 7},
+        {'to': 'explore', 'evening': 7, 'is_plus': false},
       ]);
     });
 
@@ -422,6 +439,12 @@ void main() {
       expect(sixthOffersTonight(app), isFalse);
       await tester.pumpWidget(_card(app));
       await tester.pump();
+      expect(_path, findsOneWidget);
+      expect(find.text(_en.plusNameCaps), findsNothing);
+      _server(path: false);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
       expect(_more, findsOneWidget);
       expect(find.text(_en.plusNameCaps), findsOneWidget);
     });
@@ -435,6 +458,247 @@ void main() {
         expect(sixthOffersTonight(app), isFalse);
       },
     );
+  });
+
+  // With the paths the build carries (remote/paths.json): in the tests above
+  // the document has none.
+  group('the reader\'s path', () {
+    // One of the tests' own courses as the first step of its subject's path,
+    // beside the paths of the document.
+    final Course course = kCourses.first;
+    setUp(() {
+      final Map<String, Object?> paths = {
+        ...Remote.embedded.parts['paths']! as Map<String, Object?>,
+      };
+      paths['subjects'] = {
+        ...paths['subjects']! as Map<String, Object?>,
+        course.subject.key: {
+          'line': {'en': 'See further.'},
+          'chapters': [
+            {
+              'id': 'one',
+              'title': {'en': 'One'},
+              'steps': ['course:${course.id}'],
+            },
+          ],
+        },
+      };
+      Remote.adopt(
+        RemoteConfig(
+          hash: 'a-course-on-a-path',
+          schema: kRemoteSchema,
+          parts: {...Remote.embedded.parts, 'paths': paths},
+        ),
+      );
+    });
+
+    /// The name, in English, of the chapter of [path] its reader is in.
+    String chapter(AppState app, LearnPath path) =>
+        pathWords(PathReader(app).chapterNow(path).title, 'en')!;
+
+    testWidgets('on Astute+, every evening: the step that is next, which it '
+        'opens', (tester) async {
+      final AppState app = (await tester.runAsync(
+        () => _evening(1, {
+          'knowit.plus': true,
+          'knowit.skills': ['money'],
+        }),
+      ))!;
+      final LearnPath path = skillPath(Skill.of('money')!)!;
+      app.followPath(path.id);
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(_path, findsOneWidget);
+      expect(_more, findsNothing);
+      final MagicCard card = _said(tester, _path);
+      expect(card.eyebrow, startsWith(_en.skillName('money')));
+      expect(card.headline, chapter(app, path));
+      await tester.tap(find.text(_en.nextStep));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      final PathStep next = path.steps.first;
+      expect(said.of('sixth card opened').single, {
+        'to': 'path',
+        'evening': app.sixthEvening,
+        'id': next.id,
+        'is_plus': true,
+      });
+      expect(said.of('path step opened').single['from'], 'sixth card');
+      if (next case CardsStep(:final cards)) {
+        final DeckViewerScreen deck = tester.widget(
+          find.byType(DeckViewerScreen),
+        );
+        expect(deck.deck, cards);
+        expect((deck.end! as PathStepEnd).home, isFalse);
+      }
+    });
+
+    testWidgets('a step done, it says the next', (tester) async {
+      final AppState app = (await tester.runAsync(
+        () => _evening(1, {'knowit.plus': true}),
+      ))!;
+      final LearnPath path = everySubjectPath().firstWhere(
+        (p) =>
+            p.steps.length > 2 && p.steps.take(2).every((s) => s is CardsStep),
+      );
+      app.followPath(path.id);
+      final CardsStep first = path.steps.first as CardsStep;
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(
+        _said(tester, _path).line,
+        contains(_en.themeOf(first.path.genre)),
+      );
+      app.seenIds.addAll(first.cards.map((p) => p.id));
+      app.markPaths({'done:${first.id}': '1'});
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      final CardsStep second = path.steps.elementAt(1) as CardsStep;
+      expect(
+        _said(tester, _path).line,
+        contains(_en.themeOf(second.path.genre)),
+      );
+    });
+
+    testWidgets('before any is taken up, those of what they want to learn, a '
+        'day each', (tester) async {
+      final Set<String> said = {};
+      for (int n = 0; n < 6; n++) {
+        final AppState app = (await tester.runAsync(
+          () => _on(
+            n,
+            prefs: {
+              'knowit.plus': true,
+              'knowit.skills': ['money', 'talk'],
+            },
+          ),
+        ))!;
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(_card(app));
+        await tester.pump();
+        said.add(_said(tester, _path).eyebrow);
+      }
+      expect(said.length, greaterThan(2));
+    });
+
+    testWidgets('on the free plan, the evening that was Explore\'s, and only '
+        'a step that is free', (tester) async {
+      AppState app = (await tester.runAsync(() => _evening(7)))!;
+      final LearnPath path = everySubjectPath().firstWhere(
+        (p) =>
+            p.steps.length > 1 && p.steps.take(2).every((s) => s is CardsStep),
+      );
+      app.followPath(path.id);
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(_path, findsOneWidget);
+      expect(_said(tester, _path).headline, chapter(app, path));
+      expect(_said(tester, _path).line, endsWith(_en.pathFreeTag));
+
+      // Its free step done, what comes next is Astute+'s: the card gives
+      // another path's, open to them, never this one's lock.
+      final CardsStep first = path.steps.first as CardsStep;
+      app.seenIds.addAll(first.cards.map((p) => p.id));
+      app.markPaths({'done:${first.id}': '1'});
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(_card(app));
+      await tester.pump();
+      expect(PathReader(app).isLocked(path, path.steps.elementAt(1)), isTrue);
+      expect(
+        _said(tester, _path).eyebrowShort,
+        isNot(_en.subjectOf(kTopics[path.name]!.name)),
+      );
+
+      // The other evenings keep their course and their book.
+      for (final (int evening, Finder face) in [(2, _course), (3, _book)]) {
+        app = (await tester.runAsync(() => _evening(evening)))!;
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(_card(app));
+        await tester.pump();
+        expect(face, findsOneWidget, reason: 'evening $evening');
+      }
+    });
+
+    testWidgets('the server can put Explore back', (tester) async {
+      Remote.adopt(
+        RemoteConfig(
+          hash: 'no-path-after-five',
+          schema: kRemoteSchema,
+          parts: {
+            ...Remote.embedded.parts,
+            'app': {
+              'flags': {'sixth.path': false},
+            },
+          },
+        ),
+      );
+      for (final bool plus in const [true, false]) {
+        final AppState app = (await tester.runAsync(
+          () => _evening(7, {'knowit.plus': plus}),
+        ))!;
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(_card(app));
+        await tester.pump();
+        expect(_path, findsNothing);
+        expect(_more, findsOneWidget);
+      }
+    });
+
+    for (final (Size box, double text) in const [
+      (Size(268, 330), 1.0),
+      (Size(339, 475), 1.0),
+      (Size(268, 330), 2.0),
+    ]) {
+      testWidgets('whole in a ${box.width.round()} by ${box.height.round()} '
+          'card, the text at $text, in every language', (tester) async {
+        // One that begins with cards, and one at each other kind of step.
+        final List<LearnPath> paths = [
+          everySkillPath().first,
+          subjectPath(course.subject.key)!,
+          everySubjectPath().firstWhere(
+            (p) => p.chapters.first.steps.last is CheckStep,
+          ),
+        ];
+        for (final (int i, LearnPath path) in paths.indexed) {
+          final AppState app = (await tester.runAsync(
+            () => _evening(1, {'knowit.plus': true}),
+          ))!;
+          app.followPath(path.id);
+          final PathStep to = switch (i) {
+            0 => path.steps.first,
+            1 => path.steps.firstWhere((s) => s is LessonsStep),
+            _ => path.chapters.first.steps.last,
+          };
+          for (final PathStep s in path.steps.takeWhile((s) => s != to)) {
+            if (s is CardsStep) {
+              app.seenIds.addAll(s.cards.map((p) => p.id));
+              app.markPaths({'done:${s.id}': '1'});
+            }
+            if (s is CheckStep) app.markPaths({'check:${s.id}': '5/5'});
+          }
+          for (final Locale locale in AppLocalizations.supportedLocales) {
+            await tester.pumpWidget(const SizedBox());
+            await tester.pumpWidget(
+              _card(app, size: box, locale: locale, text: text),
+            );
+            await tester.pump();
+            final String where = '${path.id}, ${locale.languageCode}';
+            expect(tester.takeException(), isNull, reason: where);
+            expect(_path, findsOneWidget, reason: where);
+            final Rect card = tester.getRect(find.byType(MagicCard));
+            final Rect button = tester.getRect(
+              find.text(lookupAppLocalizations(locale).nextStep),
+            );
+            expect(
+              button.bottom,
+              lessThanOrEqualTo(card.bottom),
+              reason: where,
+            );
+          }
+        }
+      });
+    }
   });
 
   group('whole', () {
@@ -458,6 +722,9 @@ void main() {
           final AppState app = (await tester.runAsync(
             () => _evening(evening, week ? _weekKept : const {}),
           ))!;
+          // The seventh as it is with the path turned off: the path's own
+          // face is held above.
+          _server(path: evening != 7);
           for (final Locale locale in AppLocalizations.supportedLocales) {
             await tester.pumpWidget(const SizedBox());
             await tester.pumpWidget(

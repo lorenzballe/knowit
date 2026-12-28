@@ -11,6 +11,7 @@ import 'package:astuto/data/genres.dart';
 import 'package:astuto/data/goals.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart' show searchPills;
+import 'package:astuto/data/topics.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/explore/blocks/core/subject_levels_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
@@ -296,6 +297,41 @@ void main() {
       );
     });
 
+    test('the word itself before a longer one it begins, and one inside '
+        'another only when there is nothing else', () {
+      Pill card(String id, String question, {String answer = 'Because.'}) =>
+          Pill(
+            id: id,
+            topic: kTopics['science']!.name,
+            color: kTopics['science']!.color,
+            ink: kTopics['science']!.ink,
+            tint: kTopics['science']!.tint,
+            question: question,
+            answer: answer,
+            barMove: 'Say it out loud.',
+            source: 'A test',
+          );
+      final List<Pill> bank = [
+        card('inside', 'Why does the heart skip a beat?'),
+        card('begins', 'What did the soldier’s artillery hit?'),
+        card('says', 'Who paid for this?', answer: 'A patron of the arts.'),
+        card('asks', 'Who decides what art is worth?'),
+      ];
+      List<String> ids(String asked, {bool whole = false}) => [
+        for (final Pill p in searchPills(asked, from: bank, whole: whole)) p.id,
+      ];
+      expect(ids('art'), ['asks', 'says', 'begins']);
+      expect(ids('art', whole: true), ['asks', 'says']);
+      expect(ids('eart'), ['inside']);
+      // As it is being typed, and in either number.
+      expect(ids('soldi'), ['begins']);
+      expect(ids('soldi', whole: true), isEmpty);
+      expect(ids('soldiers'), ['begins']);
+      expect(ids('soldier', whole: true), ['begins']);
+      expect(ids('worth decide'), ['asks']);
+      expect(ids('worth beat'), isEmpty);
+    });
+
     test('every kind finds its cards, and only them', () {
       for (final CardKind kind in CardKind.values) {
         final List<Pill> cards = cardsOfKind(kind, day: day);
@@ -392,8 +428,8 @@ void main() {
   });
 
   group('a subject\'s own home', () {
-    testWidgets('its level as Explore counts it, what the next asks, the next '
-        'card, its themes', (tester) async {
+    testWidgets('its level as Explore counts it, what the next asks, and its '
+        'path', (tester) async {
       final AppState app = await opened(tester);
       final List<Pill> economics = [
         for (final Pill p in PillBank.live)
@@ -409,9 +445,6 @@ void main() {
           .firstWhere((s) => s.key == 'economics');
       expect(home.level.level, explore.level);
       expect(home.level.read, 6);
-      expect(home.next, isNotNull);
-      expect(app.seenIds.contains(home.next!.id), isFalse);
-      expect(home.themes, isNotEmpty);
       expect(home.rightToNext, greaterThan(0));
 
       await pump(tester, SubjectHomeScreen(app: app, topicKey: 'economics'));
@@ -422,7 +455,9 @@ void main() {
         find.text(en.levelAnswersTo(home.rightToNext, 'Keen')),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('subject-next')), findsOneWidget);
+      // What to do next is its path's: everybody's, under the head.
+      expect(find.byKey(const ValueKey('path-promise')), findsOneWidget);
+      expect(find.byKey(const ValueKey('path-go')), findsOneWidget);
     });
   });
 

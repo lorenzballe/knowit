@@ -20,6 +20,7 @@ remote/                     the sources, reviewed like code
   games.json                the challenges' games: order, on/off, words, picks
   notifications.json        the daily nudge's words by date, lapse messages on/off
   people.json               What founders read: people, photos, books, order (null: as built)
+  paths.json                a path for every subject and every skill: promises, chapters, steps, books, search words
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -236,6 +237,7 @@ The knobs this build reads:
 | `suggest.weekly` | switch | on | — | whether the weekly suggestion (more of the theme read to the end most) shows on the finished day | `lib/state/app_state.dart` |
 | `trial.late` | switch | on | — | the full offer of Astute+ waits for the first days' page (`trial.offerDay`): day one asks only for the reminder: neither the first run's trial offer nor the gift is put; the gift comes on `trial.giftDay` | `AppState.firstRunTrialOn` |
 | `journey.preview` | switch | off | — | Your journey for a reader on the free plan: their own journey, worked out from their answers, behind a soft blur, one figure of it in the clear each week (blind spot, strong point, how sure against how right, cards remembered, the next that can be said when one cannot yet), and the way to Astute+ under it; off, its doors open the plans as they always did | `AppState.journeyPreviewOn` (lib/screens/journey_preview.dart) |
+| `sixth.path` | switch | on | — | the card after the fifth gives the reader's path, at its next step, where it would only send them to Explore: every evening on Astute+, one invitation in four on the free plan, and never a step the plan stops at; off, it says the day goes on, as it did | `kSixthPath` (lib/widgets/sixth_invite.dart) |
 | `today.cardRim` | switch | on | — | the card after the fifth wears the turning rim of every colour, with its light; off, a quiet panel | `MagicCard.kRim` (lib/widgets/magic_card.dart) |
 | `explore.feedCalm` | switch | on | — | in Explore's endless mosaic the large cards keep their colour and the others stand on dark paper, their mark coloured; off, every card in full colour | `kFeedCalm` (lib/explore/blocks/core/feed_block.dart) |
 | `books.oneList` | switch | on | — | a book with a summary lists the summary's parts alone, its cards a door under them; off, both lists | `kOneList` (lib/explore/blocks/core/books_block.dart) |
@@ -251,7 +253,7 @@ The knobs this build reads:
 | `points.moment` | switch | on | — | the day's points told as the finished day's shelf lands, on every day after the first (the first has its celebration): a dark capsule over the shelf's head with the streak and what the day's answers added to the Astute score, and confetti in the colours of the day's five bursting inside it, never over a word, gone in about two seconds. Never a screen of its own and never in the way of a touch; nothing waits for it, and whatever rises that evening (a level, the first week's or month's page, the week's streak, the reminder, account, place, widget or rating asks) covers it and it lets go; once a day, only when the day is finished in that sitting; off, the shelf lands as it did | `AppState.pointsMomentOn` (lib/widgets/points_moment.dart) |
 | `widget.ask` | switch | on | — | the sheet that offers the home-screen widget after the second finished day; off, it is never put (the widget stays in the phone's own gallery) | `AppState.shouldAskForWidget` |
 | `comeback` | switch | on | — | the come-back screen on the morning after a streak lapsed; off, the app opens straight on Today | `AppState.shouldShowComeback` |
-| `explore.doors` | list of names | courses, books | `books`, `courses` | the ways straight to every course and every book in the row at the top of Explore, between All and the subjects, in this order; `[]` takes them away | `kExploreDoors` (lib/screens/explore_screen.dart) |
+| `explore.doors` | list of names | none | `books`, `courses` | the ways straight to every course and every book in the row at the top of Explore, between All and the subjects, in this order, each opening a page over Explore; none since Books & courses is a page of Explore itself (`explore.pages`); builds before it have both | `kExploreDoors` (lib/screens/explore_screen.dart) |
 | `firstDays.formats` | list of names | beauty, draw, hold, match, music, poll, rank, sample, slider, timeline | `beauty`, `clues`, `count`, `diagram`, `draw`, `hold`, `match`, `music`, `poll`, `rank`, `sample`, `slider`, `sort`, `story`, `timeline`, `translate`, `trick`, `why` | the formats the app draws by itself that count as drawn in a new reader's first days, as a page does: a card in one of them may stand in the opening the server names (`onboarding.opening`) and is dealt among the drawings on days four to seven; `[]` leaves those days to the pages, as they were | `kFirstDaysFormats` (lib/data/pills_repository.dart) |
 | `deal.best` | number | 12 | 1 to 60 | how many times more one of the best cards (`"pick": 2` in the bank) is dealt than any other of its subject, every day; 1 deals them alike | `kBestWeight` (lib/data/pills_repository.dart) |
 | `deal.good` | number | 6 | 1 to 60 | the same for a good card (`"pick": 1`) | `kGoodWeight` (lib/data/pills_repository.dart) |
@@ -377,10 +379,17 @@ The knobs this build reads:
 | `skills.dayCards` | number | 5 | 2 to 10 | how many cards the day's training on a skill's page holds | `SkillScreen.kDayCards` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageBooks` | number | 8 | 0 to 12 | how many books a skill's page shows before See all; 0 shows none | `SkillScreen.kPageBooks` (lib/screens/skills_hub_screen.dart) |
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
+| `path.freeSteps` | number | 1 | 0 to 40 | how many steps of cards of every path are open to everyone, whole, from its first; the others open on their first cards (`path.freeCards`). The courses among its steps keep their own rule, and a chapter's check opens once its steps are done | `kPathFreeSteps` (lib/paths/paths.dart) |
+| `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
+| `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
+| `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
+| `path.cardSeconds` | number | 35 | 10 to 90 | how long a card takes, in seconds, for the minutes a path says of its steps and chapters | `kPathCardSeconds` (lib/paths/paths.dart) |
+| `path.titleSize` | number | 30 | 22 to 42 | how large what a path promises is set over it, in points | `kPathTitleSize` (lib/paths/path_view.dart) |
+| `skills.atPath` | number | 1 | 0 to 9 | where the skill's path stands on its page, the lowest first; 0 leaves it out | `SkillScreen.kAtPath` (lib/screens/skills_hub_screen.dart) |
 | `skills.atToday` | number | 0 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |
 | `skills.atMoves` | number | 2 | 0 to 9 | where What it trains stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtMoves` (lib/screens/skills_hub_screen.dart) |
 | `skills.atBooks` | number | 3 | 0 to 9 | where the books stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtBooks` (lib/screens/skills_hub_screen.dart) |
-| `skills.atCourses` | number | 4 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
+| `skills.atCourses` | number | 0 | 0 to 9 | where the courses stands on a skill's page, the lowest first; 0 leaves it out, as they are steps of its path (4 in builds before the path) | `SkillScreen.kAtCourses` (lib/screens/skills_hub_screen.dart) |
 | `skills.rowTall` | number | 196 | 110 to 300 | how tall a skill's card is in Explore's row of skills | `lib/explore/blocks/core/skills_row_block.dart` |
 | `skills.markWide` | number | 54 | 24 to 120 | how wide the mark of a skill is drawn at the head of its pages | `SkillScreen.kMarkWide` (lib/screens/skills_hub_screen.dart) |
 | `skills.markLine` | number | 190 | 80 to 260 | how thick that mark is drawn, in hundredths of a unit | `SkillScreen.kMarkLine` (lib/screens/skills_hub_screen.dart) |
@@ -632,6 +641,7 @@ Beside `sections`, the part may say:
 | `themes` | per themed row (`origins`, `stories`, `debates`…): its `title`, `subtitle`, cards (`source`: `ids` and/or a `query`), `size`, `style`, `off`, and `dates` for some days only; given to the row wherever it stands, placed or added by the rota |
 | `rota` | the rota's `order` and how many a day (`perDay`), and the id of the section they come after (`after`; without it, spread down the page) |
 | `events` | special themes by date (Christmas…): a banner, a tint, their own sections and themes |
+| `pages` | pages of Explore of its own, each a chip after All that stays lit while the page changes under it (Books & courses): `id`, `title` (its chip), `icon` (`book` or `course`), `audience`, `sections` read as Explore's own. Without the key the app has its own Books & courses; `[]` takes it away |
 
 docs/explore/core.md ("Themed rows from the server", "Size and style",
 "Special themes") has the fields and a worked example of each. Builds before
@@ -649,6 +659,7 @@ A section:
 | `audience` | who it is for, and when (above), split by the section's id |
 | `gap` | the room above it, 0 to 120 points; 24 unless its block says otherwise |
 | `subjectPages` | `false` keeps it to Explore for every subject, off a subject's page (the chip of one subject); `true` puts it there too. Unless it says, its block decides: the day's challenge, the challenges, a set and the reader's subjects are for every subject only, a shelf of cards is narrowed to the subject |
+| `replacedBy` | the block that took this section's place: a build that draws it leaves this one out, one that does not keeps it. A name takes it everywhere; `{"all": "books-courses"}` or `{"subject": "path"}` on Explore for every subject, or on a subject's page, alone |
 
 Kept item by item: a section that cannot be read, whose id is taken already,
 aimed at somebody else, drawn by a block this build does not know, or with
@@ -1398,6 +1409,51 @@ first format, still to be rewritten.
 The games are off Explore since 23 December 2026: the shelf's sections are
 kept in `remote/examples/explore-games.json`, to be put back in
 `remote/explore.json` as they are.
+
+## A path for everything (`remote/paths.json`)
+
+Each subject and each skill has a path: what the reader can do at its end,
+and chapters of steps, in order, from the basics up. It stands first on the
+subject's page of Explore, on the subject's own page and on the skill's; the
+reader's own stand on Explore for every subject (`your-paths`), and See all
+there has every one.
+
+```json
+{"subjects": {"economics": {
+   "line": {"en": "See through prices, money and the news.", "it": "…"},
+   "chapters": [
+     {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
+      "steps": ["pricing_tricks", "everyday_costs/2", "course:economics-price-tricks"],
+      "books": ["nudge"]}]}},
+ "skills": {"money": {"chapters": [
+     {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
+```
+
+A step is ten cards of a theme, from the easiest (`pricing_tricks`; `/2` and
+`/3` are the ten after them; in a skill the theme comes with its subject), a
+course (`course:<id>`), or cards named one by one with a title of their own
+(`{"id", "title", "cards"}`). The checker (`tool/remote/parts/paths.py`) says
+what each may hold. The app adds by itself the check at a chapter's end
+(`path.questions` questions from its cards) and, after the last chapter, Go
+deeper: the parts of its themes the path does not name. What it cannot find
+it passes over, and a subject or a skill left out has the path the app makes
+of its themes. What the reader did is kept by step, never by place: chapters
+and steps can move without anybody losing theirs.
+
+`find` is what Explore's search finds them by besides their names: the words
+people type, by language, under the path (`space`, `skill.persuade`), the
+chapter (`skill.money/mo-invest`), the theme (`psychology.sleep_and_dreams`)
+or the course (`course:body-sleep`) they lead to.
+
+```json
+{"find": {"skill.persuade": {"en": ["negotiate", "sales"], "it": ["negoziare", "vendere"]}}}
+```
+
+A reader is answered by the words of their language and by the English ones.
+The cards are in English only, so for a reader of another language these are
+what makes a search in their own words find anything: a word that finds
+nothing is one to add here. Under the paths' answers the search lists the
+cards that hold the word, then the ones those paths are made of.
 
 ## What founders read (`remote/people.json`)
 

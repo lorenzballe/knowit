@@ -244,8 +244,10 @@ It stands last: the checker refuses a section after it, which could never be
 reached. A build that meets a feed anywhere else draws its first round of
 bands, thirteen cards.
 
-Fields: `title`, `subtitle`, `chapter` (its head as a chapter's, see `text`).
-No `source`: it is the whole bank.
+Fields: `title`, `subtitle`, `chapter` (its head as a chapter's, see `text`),
+`rule` (false: no line over it), `subjectSubtitle` (the line said in the
+subtitle's place on a subject's page, where the cards left are "beyond the
+path"). No `source`: it is the whole bank.
 
 ```json
 {"id": "feed", "block": "feed",
@@ -572,11 +574,77 @@ the next one's edge stays in sight. Nothing started, no section: a new
 reader never sees it. Narrowed to a subject, it shows that subject's only.
 
 Fields: `title` ("Continue" by default, in the reader's language),
-`subtitle`, `limit` (tiles, 3 by default).
+`subtitle`, `limit` (tiles, 3 by default), `kinds` (what it keeps to, of
+`course`, `goal`, `path`, `book`; all four by default. The live page leaves
+`path` out: a theme begun is a step of a path, and stands in `your-paths`).
 
 ```json
 {"id": "continue", "block": "continue", "gap": 20,
  "title": {"en": "Continue", "it": "Continua"}}
+```
+
+### `path`
+
+A subject's path, first on its page of Explore: what the reader can do at
+its end ("See through prices, money and the news."), where they are
+(chapter 2 of 6, a short bar a chapter), one thing to do next in the
+subject's colour, then every chapter in its order, the one they are in open
+on its steps. A step is a theme's cards, a course, or the five questions a
+chapter ends on; under a chapter, the book that goes with it. A chapter is
+done when its steps are and three of the five are right; the bar never
+counts what cannot be done yet. On the free plan the first step of the path
+is free whole (`path.freeSteps`), the others open on their first cards
+(`path.freeCards`) and then offer the rest; courses keep their own rules.
+
+What every path is made of (promises, chapters, steps, books) is
+`remote/paths.json` (docs/REMOTE.md, "A path for everything"). It draws on a
+subject's page alone, and reads no field but `gap` and `audience`.
+
+```json
+{"id": "path", "block": "path", "gap": 8}
+```
+
+### `your-paths`
+
+The reader's own paths on Explore for every subject, a row each: the mark
+and name of the subject or the skill, the chapter they are in, how far, and
+the next step, with its way in at the right. First the paths taken up, the
+latest first, then those of the skills and the subjects they asked for. "See
+all" opens every path: the twelve skills, then the subjects.
+
+Fields: `title`, `subtitle`, `limit` (rows, 3 by default).
+
+```json
+{"id": "your-paths", "block": "your-paths", "limit": 3,
+ "title": {"en": "Your paths", "it": "I tuoi percorsi"}}
+```
+
+### `books-courses`
+
+One shelf for books and courses in turn: the week's free book, then a
+course and a book, each a cover to swipe, what it is and how long it takes.
+"See all" lights the page of Explore it names (`page`, one of `pages`),
+where every one of them is.
+
+Fields: `title`, `subtitle`, `limit` (covers, 10 by default), `page`.
+
+```json
+{"id": "books-courses", "block": "books-courses", "page": "learn",
+ "title": {"en": "Books & courses", "it": "Libri e corsi"}}
+```
+
+### `library`
+
+Every book down the foot of a page, with the library's own chips to narrow
+it in place (the subjects, the skills) and its groups under them, each a row
+of covers. It goes on to the end of the page, so it stands last: the checker
+refuses a section after it.
+
+Fields: `title`, `subtitle`, `chapter`, `rule` (see `text`).
+
+```json
+{"id": "learn-library", "block": "library", "chapter": true,
+ "title": {"en": "Every book", "it": "Tutti i libri"}}
 ```
 
 ### `paths`
@@ -631,7 +699,8 @@ ideas free, the week's book whole). The row turns once a week; narrowed to
 a subject it shows that subject's books, the week's set apart only when it
 is one of them. With no whole book, no section.
 
-Fields: `title`, `subtitle`.
+Fields: `title`, `subtitle`, `only` (`week`: the week's book alone, without
+the row after it).
 
 ```json
 {"id": "books", "block": "books",

@@ -76,6 +76,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/analytics.dart';
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/explore/blocks/core/paths_block.dart'
+    show kPathFreeCards;
+import 'package:astuto/paths/path_view.dart' show kPathTitleSize;
+import 'package:astuto/paths/path_search.dart' show kSearchPaths;
+import 'package:astuto/paths/paths.dart'
+    show kPathCardSeconds, kPathFreeSteps, kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
@@ -86,7 +92,8 @@ import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/sixth_line.dart' show kSixthSellNights;
-import 'package:astuto/widgets/sixth_invite.dart' show kSixthInviteMost;
+import 'package:astuto/widgets/sixth_invite.dart'
+    show kSixthInviteMost, kSixthPath;
 import 'package:astuto/sync/crowd.dart';
 import 'package:astuto/retention/levels_live.dart'
     show kTitleCards, kTitlePace, kTitleConfetti;
@@ -138,6 +145,13 @@ final List<Object> _declared = [
   CardsSeeAll.kMost,
   kChapterSize,
   kExploreDoors,
+  kPathFreeSteps,
+  kPathFreeCards,
+  kPathQuestions,
+  kSearchPaths,
+  kPathCardSeconds,
+  kPathTitleSize,
+  SkillScreen.kAtPath,
   TodayDoneView.kRiseMost,
   TodayDoneView.kRiseOverHint,
   TodayDoneView.kSideBandMost,
@@ -362,6 +376,7 @@ final List<Object> _declared = [
   kOneList,
   kWholeRows,
   MagicCard.kRim,
+  kSixthPath,
   WeekGoalKnobs.nudge,
   FiveInline.fold,
   WeekGoalKnobs.days,

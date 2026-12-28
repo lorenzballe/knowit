@@ -1,0 +1,632 @@
+/// The paths: one for every subject and one for every skill, from the first
+/// thing worth knowing to the last. A path is a few chapters, each about one
+/// thing the reader can do at its end ("Never overpay"); a chapter is a few
+/// steps, taken one at a time, five questions to see what stayed, and the
+/// books to go on with.
+///
+/// A step is ten cards of a theme (a part of it, as paths_block.dart cuts
+/// them), a course of lessons, or cards named one by one. What the reader
+/// has read anywhere in the app counts: a path knows how far they are, and
+/// what comes next.
+///
+/// The document writes the paths (`remote/paths.json`, docs/REMOTE.md): the
+/// build carries it whole, and a path the server's copy breaks is read from
+/// the build's. What a path does not name goes in "Go deeper", after its
+/// last chapter, so nothing in the bank is out of reach. It is there for who
+/// wants more, and a path is finished without it.
+library;
+
+import 'dart:math' as math;
+
+import '../courses/course_progress.dart';
+import '../courses/courses.dart';
+import '../data/books.dart';
+import '../data/genres.dart';
+import '../data/pill_bank.dart';
+import '../data/skill_levels.dart';
+import '../data/skills.dart';
+import '../data/topics.dart';
+import '../explore/blocks/core/continue_block.dart'
+    show OpenedPath, parseOpenedPath;
+import '../explore/blocks/core/paths_block.dart'
+    show CardPath, cardsByGenre, kPathParts, partsOf;
+import '../models/pill.dart';
+import '../remote/knobs.dart';
+import '../remote/remote.dart';
+import '../remote/remote_screens.dart' show remoteText;
+import '../state/app_state.dart';
+
+/// How many steps of a path, from its first, the free plan reads whole
+/// (`path.freeSteps`). The others open on their first cards
+/// (paths_block.dart, `path.freeCards`).
+const RemoteNumber kPathFreeSteps = RemoteNumber(
+  'path.freeSteps',
+  fallback: 1,
+  min: 0,
+  max: 40,
+);
+
+/// How long a card takes, in seconds, for the minutes a path says
+/// (`path.cardSeconds`).
+const RemoteNumber kPathCardSeconds = RemoteNumber(
+  'path.cardSeconds',
+  fallback: 35,
+  min: 10,
+  max: 90,
+);
+
+/// How many questions end a chapter (`path.questions`); at none, chapters
+/// end on their last step.
+const RemoteNumber kPathQuestions = RemoteNumber(
+  'path.questions',
+  fallback: 5,
+  min: 0,
+  max: 10,
+);
+
+/// The id of the chapter after the last one.
+const String kDeeper = 'deeper';
+
+/// One thing to do in a path.
+sealed class PathStep {
+  const PathStep(this.id);
+
+  /// Its name, the same in every path that has it: what the reader did of it
+  /// in one counts in the others.
+  final String id;
+
+  int get minutes;
+}
+
+/// Ten cards of a theme, or the cards the document names one by one.
+class CardsStep extends PathStep {
+  CardsStep(this.path) : title = null, super('${path.genre.id}/${path.part}');
+
+  CardsStep.named(String id, this.title, this.path) : super('thinking.$id/1');
+
+  final CardPath path;
+
+  /// The words over cards named one by one, by language; null for a theme,
+  /// which has its own name.
+  final Object? title;
+
+  List<Pill> get cards => path.cards;
+
+  @override
+  int get minutes => _minutes(cards.length);
+}
+
+/// A course of lessons.
+class LessonsStep extends PathStep {
+  LessonsStep(this.course) : super('course:${course.id}');
+
+  final Course course;
+
+  @override
+  int get minutes => course.minutes;
+}
+
+/// The questions a chapter ends on, asked from [cards].
+class CheckStep extends PathStep {
+  const CheckStep(super.id, this.cards);
+
+  final List<Pill> cards;
+
+  @override
+  int get minutes => _minutes(math.min(cards.length, kPathQuestions.value));
+}
+
+int _minutes(int cards) =>
+    math.max(1, (cards * kPathCardSeconds.value / 60).round());
+
+class PathChapter {
+  const PathChapter({
+    required this.id,
+    required this.title,
+    required this.steps,
+    this.books = const [],
+  });
+
+  final String id;
+
+  /// Its words, by language; null on [kDeeper], which has the app's own.
+  final Object? title;
+  final List<PathStep> steps;
+  final List<CardBook> books;
+
+  bool get isDeeper => id == kDeeper;
+
+  int get minutes => steps.fold(0, (sum, s) => sum + s.minutes);
+}
+
+class LearnPath {
+  const LearnPath({
+    required this.id,
+    required this.name,
+    this.skill,
+    this.line,
+    required this.chapters,
+    this.deeper,
+  });
+
+  /// "economics", or "skill.money".
+  final String id;
+
+  /// The subject's or the skill's own key: "economics", "money".
+  final String name;
+  final Skill? skill;
+
+  /// What the reader can do at its end, by language; a skill has its own
+  /// words for it (`skillLine`).
+  final Object? line;
+  final List<PathChapter> chapters;
+
+  /// The chapter after the last one: more of the same themes, harder, and
+  /// what no chapter names. Null when there is nothing more.
+  final PathChapter? deeper;
+
+  /// The steps of its chapters, in order: what finishing it takes.
+  Iterable<PathStep> get steps sync* {
+    for (final PathChapter c in chapters) {
+      yield* c.steps;
+    }
+  }
+
+  Iterable<PathChapter> get everyChapter => [...chapters, ?deeper];
+
+  /// Whether the free plan reads [step] whole: the first cards steps of the
+  /// path, [kPathFreeSteps] of them. A course says for itself what is open.
+  bool isFree(PathStep step) {
+    if (step is LessonsStep) return true;
+    int at = 0;
+    for (final PathStep s in steps) {
+      if (s is! CardsStep) continue;
+      if (at++ >= kPathFreeSteps.value) return false;
+      if (s.id == step.id) return true;
+    }
+    return false;
+  }
+}
+
+/// A path's words in [language], or null.
+String? pathWords(Object? words, String language) =>
+    remoteText(words, language, max: 120);
+
+/// The path of the subject keyed [topicKey], or null without one.
+LearnPath? subjectPath(String topicKey) => _paths('subjects', topicKey);
+
+/// The path of [skill], or null without one.
+LearnPath? skillPath(Skill skill) => _paths('skills', skill.name);
+
+/// The path with [id] ("economics", "skill.money"), or null.
+LearnPath? pathById(String id) => id.startsWith('skill.')
+    ? _paths('skills', id.substring(6))
+    : _paths('subjects', id);
+
+/// The words people type that lead to a path, a chapter, a theme or a course
+/// of one, besides their names: by language, under what each leads to
+/// ("skill.persuade", "skill.money/mo-invest", "psychology.memory",
+/// "course:body-sleep"). The document's `find`, or the build's.
+Map<String, Map<String, List<String>>> pathFinders() {
+  final RemoteConfig config = Remote.config;
+  if (_finders
+      case (
+        final RemoteConfig from,
+        final Map<String, Map<String, List<String>>> made,
+      )
+      when identical(from, config)) {
+    return made;
+  }
+  Map<String, Map<String, List<String>>> made = const {};
+  for (final RemoteConfig c in {config, Remote.embedded}) {
+    if (c.part('paths')['find'] case final Map<Object?, Object?> all) {
+      made = {
+        for (final MapEntry(key: target, value: by) in all.entries)
+          if (target is String && by is Map)
+            target: {
+              for (final MapEntry(key: language, value: words) in by.entries)
+                if (language is String && words is List)
+                  language: [...words.whereType<String>()],
+            },
+      };
+      break;
+    }
+  }
+  _finders = (config, made);
+  return made;
+}
+
+(RemoteConfig, Map<String, Map<String, List<String>>>)? _finders;
+
+/// Every path, the subjects' first, each in the order the app lists them.
+List<LearnPath> everySubjectPath() => [
+  for (final String key in kTopics.keys) ?subjectPath(key),
+];
+List<LearnPath> everySkillPath() => [
+  for (final Skill s in Skill.values) ?skillPath(s),
+];
+
+// ── Reading the document ───────────────────────────────────────────────
+
+/// The paths made so far, for the bank, the courses and the document they
+/// were made from: a path holds its cards, and sorting themes on every
+/// frame would be felt.
+final Map<String, LearnPath?> _made = {};
+List<Pill>? _madeOf;
+Object? _madeFrom;
+int? _madeAt;
+int? _madeAsking;
+
+LearnPath? _paths(String group, String name) {
+  final List<Pill> bank = PillBank.live;
+  final RemoteConfig config = Remote.config;
+  final int courses = CourseCatalog.revision.value;
+  if (!identical(bank, _madeOf) ||
+      !identical(config, _madeFrom) ||
+      courses != _madeAt ||
+      kPathQuestions.value != _madeAsking) {
+    _made.clear();
+    _partsMade.clear();
+    _booksMade = null;
+    _madeOf = bank;
+    _madeFrom = config;
+    _madeAt = courses;
+    _madeAsking = kPathQuestions.value;
+  }
+  return _made.putIfAbsent('$group/$name', () {
+    for (final RemoteConfig c in {config, Remote.embedded}) {
+      final Object? all = c.part('paths')[group];
+      final LearnPath? path = all is Map
+          ? _read(group == 'skills' ? Skill.of(name) : null, name, all[name])
+          : null;
+      if (path != null) return path;
+    }
+    return null;
+  });
+}
+
+LearnPath? _read(Skill? skill, String name, Object? raw) {
+  if (raw is! Map || raw['chapters'] is! List) return null;
+  final String id = skill == null ? name : 'skill.$name';
+  final Set<String> taken = {};
+  final Set<String> shelved = {};
+  final List<PathChapter> chapters = [];
+  for (final Object? c in raw['chapters'] as List) {
+    if (c is! Map || c['id'] is! String || c['steps'] is! List) continue;
+    final List<PathStep> steps = [
+      for (final Object? s in c['steps'] as List)
+        if (_step(skill == null ? name : null, s) case final PathStep step
+            when taken.add(step.id))
+          step,
+    ];
+    if (steps.isEmpty) continue;
+    chapters.add(
+      PathChapter(
+        id: c['id'] as String,
+        title: c['title'],
+        steps: [...steps, ?_check('$id/${c['id']}', steps)],
+        books: [
+          if (c['books'] case final List<Object?> books)
+            for (final Object? b in books)
+              if (_book(b) case final CardBook book when shelved.add(book.id))
+                book,
+        ],
+      ),
+    );
+  }
+  if (chapters.isEmpty) return null;
+  return LearnPath(
+    id: id,
+    name: name,
+    skill: skill,
+    line: raw['line'],
+    chapters: chapters,
+    deeper: _deeper(skill, name, chapters, taken, shelved),
+  );
+}
+
+/// A step as the document writes it: `pricing_tricks`, `pricing_tricks/2`,
+/// `economics.pricing_tricks`, `course:<id>`, or cards named one by one.
+PathStep? _step(String? topicKey, Object? raw) {
+  if (raw is Map) {
+    final Object? id = raw['id'], cards = raw['cards'];
+    if (id is! String || cards is! List) return null;
+    final Set<Object?> named = cards.toSet();
+    final List<Pill> found = [
+      for (final Pill p in PillBank.live)
+        if (named.contains(p.id)) p,
+    ]..sort((a, b) => cards.indexOf(a.id).compareTo(cards.indexOf(b.id)));
+    if (found.length < 3) return null;
+    final String title = remoteText(raw['title'], 'en', max: 120) ?? id;
+    return CardsStep.named(
+      id,
+      raw['title'],
+      CardPath(
+        genre: Genre('thinking.$id', title, const []),
+        topicKey: topicKeyForName(found.first.topic) ?? 'thinking',
+        cards: found,
+      ),
+    );
+  }
+  if (raw is! String) return null;
+  if (raw.startsWith('course:')) {
+    final Course? course = courseById(raw.substring(7));
+    return course == null ? null : LessonsStep(course);
+  }
+  final List<String> at = raw.split('/');
+  final String id = at[0].contains('.') || topicKey == null
+      ? at[0]
+      : '$topicKey.${at[0]}';
+  final Genre? genre = genreById(id);
+  final int part = at.length > 1 ? int.tryParse(at[1]) ?? 0 : 1;
+  if (genre == null) return null;
+  final List<CardPath> parts = _parts(genre);
+  return part >= 1 && part <= parts.length ? CardsStep(parts[part - 1]) : null;
+}
+
+/// The questions of a chapter: its steps' cards that have a right answer,
+/// and, where they are fewer than asked, others of the same themes.
+CheckStep? _check(String id, List<PathStep> steps) {
+  final int ask = kPathQuestions.value;
+  if (ask == 0) return null;
+  final List<Pill> cards = [], more = [];
+  for (final PathStep s in steps) {
+    if (s is! CardsStep) continue;
+    cards.addAll(s.cards.where((p) => p.isGraded));
+    if (s.title != null) continue;
+    more.addAll(
+      (cardsByGenre(PillBank.live)[s.path.genre.id] ?? const []).where(
+        (p) => p.isGraded && !s.cards.contains(p),
+      ),
+    );
+  }
+  if (cards.length < ask) cards.addAll(more);
+  return cards.length < math.min(3, ask) ? null : CheckStep(id, cards);
+}
+
+/// What comes after the last chapter: the further parts of the path's
+/// themes, one round after the other, each harder; then, for a subject, the
+/// themes, the courses and the books no chapter names.
+PathChapter? _deeper(
+  Skill? skill,
+  String name,
+  List<PathChapter> chapters,
+  Set<String> taken,
+  Set<String> shelved,
+) {
+  final List<Genre> themes = [
+    for (final PathChapter c in chapters)
+      for (final PathStep s in c.steps)
+        if (s is CardsStep && s.title == null) s.path.genre,
+    if (skill == null) ...?kGenres[name],
+    if (skill != null)
+      for (final String id in skill.genres) ?genreById(id),
+  ];
+  final Set<String> seen = {};
+  themes.retainWhere((g) => seen.add(g.id));
+  final List<PathStep> steps = [
+    if (skill == null)
+      for (final Course c in coursesOf(name))
+        if (taken.add('course:${c.id}')) LessonsStep(c),
+    for (int part = 0; part < kPathParts; part++)
+      for (final Genre g in themes)
+        if (_parts(g) case final List<CardPath> parts when part < parts.length)
+          if (taken.add('${g.id}/${part + 1}')) CardsStep(parts[part]),
+  ];
+  final List<CardBook> books = [
+    if (skill == null)
+      for (final CardBook b in _books())
+        if (b.first.topic == kTopics[name]?.name && shelved.add(b.id)) b,
+  ];
+  if (steps.isEmpty && books.isEmpty) return null;
+  return PathChapter(id: kDeeper, title: null, steps: steps, books: books);
+}
+
+// What the paths are made of, sorted once for all of them.
+final Map<String, List<CardPath>> _partsMade = {};
+List<CardBook>? _booksMade;
+
+List<CardPath> _parts(Genre genre) => _partsMade[genre.id] ??= partsOf(
+  genre,
+  genre.id.split('.').first,
+  PillBank.live,
+);
+
+/// Every book, in the order of their names: the week's turn is the shelves'.
+List<CardBook> _books() =>
+    _booksMade ??= booksOf(PillBank.live, today: DateTime(2026));
+
+CardBook? _book(Object? id) {
+  for (final CardBook b in _books()) {
+    if (b.id == id) return b;
+  }
+  return null;
+}
+
+// ── How far the reader is ──────────────────────────────────────────────
+
+/// How the reader did on a chapter's questions: [right] of [of].
+typedef PathScore = ({int right, int of});
+
+/// The paths as one reader has walked them.
+class PathReader {
+  PathReader(this.app);
+
+  final AppState app;
+
+  /// How many of [step]'s cards or lessons are behind the reader.
+  int read(PathStep step) => switch (step) {
+    CardsStep(:final cards) =>
+      cards.where((p) => app.seenIds.contains(p.id)).length,
+    LessonsStep(:final course) => CourseProgress.instance.doneIn([
+      for (final Lesson l in course.lessons) l.id,
+    ]),
+    CheckStep() => score(step)?.right ?? 0,
+  };
+
+  int of(PathStep step) => switch (step) {
+    CardsStep(:final cards) => cards.length,
+    LessonsStep(:final course) => course.lessons.length,
+    CheckStep(:final cards) => math.min(cards.length, kPathQuestions.value),
+  };
+
+  /// A step read to its end stays done, though the bank changes its cards
+  /// after ([settle]).
+  bool isDone(PathStep step) => switch (step) {
+    CheckStep() => score(step) != null,
+    _ => app.pathMarks.containsKey('done:${step.id}') || read(step) == of(step),
+  };
+
+  /// How the reader did on [check], or null before they took it.
+  PathScore? score(CheckStep check) {
+    final List<String>? said = app.pathMarks['check:${check.id}']?.split('/');
+    if (said == null || said.length != 2) return null;
+    final int? right = int.tryParse(said[0]), of = int.tryParse(said[1]);
+    return right == null || of == null ? null : (right: right, of: of);
+  }
+
+  /// How far [step] is, of 1.
+  double share(PathStep step) => isDone(step)
+      ? 1
+      : step is CheckStep
+      ? 0
+      : read(step) / of(step);
+
+  int doneIn(PathChapter chapter) => chapter.steps.where(isDone).length;
+
+  /// How far [chapter] is, of 1.
+  double shareOf(PathChapter chapter) => chapter.steps.isEmpty
+      ? 0
+      : chapter.steps.fold<double>(0, (sum, s) => sum + share(s)) /
+            chapter.steps.length;
+
+  bool isWhole(PathChapter chapter) => chapter.steps.every(isDone);
+
+  /// Whether the path is walked to its end, [LearnPath.deeper] aside.
+  bool isFinished(LearnPath path) => path.chapters.every(isWhole);
+
+  /// Whether the reader has begun it: anything of it taken up from the path,
+  /// or a step done.
+  bool isBegun(LearnPath path) =>
+      app.pathMarks.containsKey('follow:${path.id}') || path.steps.any(isDone);
+
+  /// Whether the free plan stops at [step]: its first cards are open, and
+  /// the rest is Astute+'s.
+  bool isLocked(LearnPath path, PathStep step) {
+    if (app.isPlus || isDone(step)) return false;
+    if (step is CheckStep) {
+      return !path.chapters
+          .firstWhere((c) => c.steps.contains(step))
+          .steps
+          .every((s) => s is CheckStep || path.isFree(s) || isDone(s));
+    }
+    return !path.isFree(step);
+  }
+
+  /// What to do next: the step begun last and left halfway, or the first
+  /// not done; past the last chapter, the first of [LearnPath.deeper]. Null
+  /// when nothing is left.
+  PathStep? next(LearnPath path) {
+    for (final String raw in app.pathsOpened) {
+      final OpenedPath? opened = parseOpenedPath(raw);
+      if (opened == null) continue;
+      final String id = '${opened.genre}/${opened.part}';
+      for (final PathStep s in path.steps) {
+        if (s.id == id && !isDone(s) && read(s) > 0) return s;
+      }
+    }
+    for (final PathStep s in path.steps) {
+      if (!isDone(s)) return s;
+    }
+    for (final PathStep s in path.deeper?.steps ?? const <PathStep>[]) {
+      if (!isDone(s)) return s;
+    }
+    return null;
+  }
+
+  /// The chapter [step] is in.
+  PathChapter chapterOf(LearnPath path, PathStep step) =>
+      path.everyChapter.firstWhere((c) => c.steps.any((s) => s.id == step.id));
+
+  /// The chapter the reader is in: the next step's, or the last.
+  PathChapter chapterNow(LearnPath path) {
+    final PathStep? step = next(path);
+    return step == null ? path.chapters.last : chapterOf(path, step);
+  }
+
+  /// When the reader last took [path] up, in seconds since the epoch; 0 if
+  /// they never did.
+  int followedAt(LearnPath path) =>
+      int.tryParse(app.pathMarks['follow:${path.id}'] ?? '') ?? 0;
+
+  /// Writes down the steps of [path] read to their end.
+  void settle(LearnPath path) => app.markPaths({
+    for (final PathChapter c in path.everyChapter)
+      for (final PathStep s in c.steps)
+        if (s is! CheckStep &&
+            !app.pathMarks.containsKey('done:${s.id}') &&
+            read(s) == of(s))
+          'done:${s.id}': '1',
+  });
+
+  /// The reader takes [path] up, now.
+  void follow(LearnPath path) => app.followPath(path.id);
+
+  /// The questions of [check], for the [turn]th time the reader takes them:
+  /// from every part of the chapter, others each time.
+  List<Pill> questions(CheckStep check, {int turn = 0}) {
+    final int count = of(check);
+    final List<Pill> all = [...check.cards]
+      ..shuffle(math.Random(Object.hashAll(check.id.codeUnits) + turn));
+    // One a theme, round and round, so no step is left out.
+    final Map<String, List<Pill>> byTheme = {};
+    for (final Pill p in all) {
+      byTheme.putIfAbsent(p.genre, () => []).add(p);
+    }
+    final List<Pill> out = [];
+    for (int round = 0; out.length < count; round++) {
+      final int before = out.length;
+      for (final List<Pill> cards in byTheme.values) {
+        if (round < cards.length && out.length < count) out.add(cards[round]);
+      }
+      if (out.length == before) break;
+    }
+    return out;
+  }
+}
+
+/// The paths a reader follows, first the ones taken up, the latest first;
+/// then the ones they said they want, a skill and a subject in turn; [limit]
+/// of them, none finished. Two of them can come to the same step next — a
+/// skill's path is made of the subjects' chapters — and then the later one
+/// waits, or the page would say the same thing twice.
+List<LearnPath> yourPaths(
+  AppState app,
+  List<String> subjects, {
+  int limit = 3,
+}) {
+  final PathReader reader = PathReader(app);
+  final List<LearnPath> taken = [
+    for (final LearnPath p in [...everySubjectPath(), ...everySkillPath()])
+      if (reader.followedAt(p) > 0) p,
+  ]..sort((a, b) => reader.followedAt(b).compareTo(reader.followedAt(a)));
+  final List<LearnPath> skills = [
+    for (final String key in app.skills)
+      if (Skill.of(key) case final Skill s) ?skillPath(s),
+  ];
+  final List<LearnPath> themes = [
+    for (final String key in subjects) ?subjectPath(key),
+  ];
+  final Set<String> seen = {}, steps = {};
+  return [
+    for (final LearnPath p in [
+      ...taken,
+      for (int i = 0; i < math.max(skills.length, themes.length); i++) ...[
+        if (i < skills.length) skills[i],
+        if (i < themes.length) themes[i],
+      ],
+    ])
+      if (seen.add(p.id) && !reader.isFinished(p))
+        if (reader.next(p) case final PathStep s when steps.add(s.id)) p,
+  ].take(limit).toList();
+}

@@ -2571,18 +2571,6 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get subjectLevel;
 
-  /// On a subject's page: title over the card to read next.
-  ///
-  /// In en, this message translates to:
-  /// **'Next for you'**
-  String get subjectNext;
-
-  /// Under that title.
-  ///
-  /// In en, this message translates to:
-  /// **'One step above where you are.'**
-  String get subjectNextLine;
-
   /// On a subject's page: title over its themes.
   ///
   /// In en, this message translates to:
@@ -12780,12 +12768,6 @@ abstract class AppLocalizations {
   /// Subject journey page / Explore entry.
   ///
   /// In en, this message translates to:
-  /// **'Courses'**
-  String get sjCourses;
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
   /// **'{done} of {total} lessons'**
   String sjLessons(int done, int total);
 
@@ -12794,18 +12776,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get sjContinue;
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Start'**
-  String get sjStart;
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Books'**
-  String get sjBooks;
 
   /// Subject journey page / Explore entry.
   ///
@@ -12831,10 +12801,10 @@ abstract class AppLocalizations {
   /// **'See your whole {subject} journey'**
   String sjLockedTitle(String subject);
 
-  /// Subject journey page / Explore entry.
+  /// Under the locked page's title: what Astute+ opens in a subject (its path's steps, their accuracy, their weeks, what to review). {subject} is its name.
   ///
   /// In en, this message translates to:
-  /// **'Your accuracy, your weeks, your courses and books, and what to review before it fades. All of it in {subject}.'**
+  /// **'Every step of the path, your accuracy, your weeks, and what to review before it fades. All of it in {subject}.'**
   String sjLockedLine(String subject);
 
   /// Subject journey page / Explore entry.
@@ -12842,24 +12812,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlock with Astute+'**
   String get sjUnlock;
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Start your {subject} journey'**
-  String sjEntryStart(String subject);
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
-  /// **'Level {level}'**
-  String sjEntryLevel(int level);
-
-  /// Subject journey page / Explore entry.
-  ///
-  /// In en, this message translates to:
-  /// **'{pct}% right'**
-  String sjEntryRight(int pct);
 
   /// Courses, the page of every subject: the line under its title, how many subjects and courses.
   ///
@@ -14534,6 +14486,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get settingsTitle;
+
+  /// A path: which chapter the reader is in, before the chapter’s own title.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {n} of {total}'**
+  String pathChapterOf(int n, int total);
+
+  /// A path’s chapter: how many steps it has.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 step} other{{n} steps}}'**
+  String pathStepsCount(int n);
+
+  /// A path, Go deeper: how many more steps there are after its last chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 more step} other{{n} more steps}}'**
+  String pathMoreSteps(int n);
+
+  /// A path’s chapter ends on a few questions: how many.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 question} other{{n} questions}}'**
+  String pathQuestionsCount(int n);
+
+  /// The last step of a path’s chapter: a few questions to see what stayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Check yourself'**
+  String get pathCheck;
+
+  /// A path walked to its last chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve finished this path.'**
+  String get pathWalked;
+
+  /// Under a path’s contents, on the free plan.
+  ///
+  /// In en, this message translates to:
+  /// **'The first step of every path is free.'**
+  String get pathFreeNote;
+
+  /// The button to the plans, from a path.
+  ///
+  /// In en, this message translates to:
+  /// **'Open every path'**
+  String get pathOpenAll;
+
+  /// The card after a step’s last card.
+  ///
+  /// In en, this message translates to:
+  /// **'Step done.'**
+  String get pathStepDone;
+
+  /// The page after a chapter’s last step.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter done.'**
+  String get pathChapterDone;
+
+  /// From the end of a step, back to the path’s contents.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the path'**
+  String get pathBack;
+
+  /// The card after a step’s free cards: how many are left.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{One more card in this step} other{{n} more cards in this step}}'**
+  String pathStepMore(int n);
+
+  /// Under it: what Astute+ opens.
+  ///
+  /// In en, this message translates to:
+  /// **'With Astute+ every path is yours, from the first step to the last.'**
+  String get pathStepMoreLine;
+
+  /// The end of a chapter’s questions, every one right.
+  ///
+  /// In en, this message translates to:
+  /// **'All of it stayed with you.'**
+  String get pathCheckAll;
+
+  /// The end of a chapter’s questions, most of them right.
+  ///
+  /// In en, this message translates to:
+  /// **'Most of it stayed with you.'**
+  String get pathCheckMost;
+
+  /// The end of a chapter’s questions, fewer than most of them right.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of it slipped away. Read the chapter again, then try other questions.'**
+  String get pathCheckSome;
+
+  /// Takes a chapter’s questions again, with others.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other questions'**
+  String get pathCheckAgain;
+
+  /// Explore’s shelf of the paths the reader follows or asked for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your paths'**
+  String get yourPaths;
+
+  /// The page of all the paths.
+  ///
+  /// In en, this message translates to:
+  /// **'Every path'**
+  String get everyPath;
+
+  /// Explore’s place for the books and the courses, a word in the row of subjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Books & courses'**
+  String get booksAndCourses;
 }
 
 class _AppLocalizationsDelegate

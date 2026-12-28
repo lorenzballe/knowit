@@ -1766,12 +1766,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get subjectLevel => '레벨';
 
   @override
-  String get subjectNext => '다음 추천 카드';
-
-  @override
-  String get subjectNextLine => '지금 수준보다 한 단계 위.';
-
-  @override
   String subjectInside(String subject) {
     return '$subject 안에서';
   }
@@ -8759,21 +8753,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => '코스';
-
-  @override
   String sjLessons(int done, int total) {
     return '$total개 중 $done개 레슨';
   }
 
   @override
   String get sjContinue => '계속하기';
-
-  @override
-  String get sjStart => '시작하기';
-
-  @override
-  String get sjBooks => '책';
 
   @override
   String get sjFinished => '완독';
@@ -8798,26 +8783,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return '정답률, 주별 기록, 코스와 책, 잊기 전에 복습할 것까지. 모두 $subject에서.';
+    return '길의 모든 단계, 정답률, 주별 기록, 잊기 전에 복습할 것까지. 모두 $subject에서.';
   }
 
   @override
   String get sjUnlock => 'Astute+로 잠금 해제';
-
-  @override
-  String sjEntryStart(String subject) {
-    return '$subject 여정을 시작하세요';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return '레벨 $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '정답률 $pct%';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -9904,4 +9874,90 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsTitle => '설정';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return '$total장 중 $n장';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n단계');
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n단계 더',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '질문 $n개',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => '스스로 확인하기';
+
+  @override
+  String get pathWalked => '이 길을 끝까지 걸었어요.';
+
+  @override
+  String get pathFreeNote => '모든 길의 첫 단계는 무료예요.';
+
+  @override
+  String get pathOpenAll => '모든 길 열기';
+
+  @override
+  String get pathStepDone => '단계를 마쳤어요.';
+
+  @override
+  String get pathChapterDone => '장을 마쳤어요.';
+
+  @override
+  String get pathBack => '길로 돌아가기';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '이 단계에 카드 $n장 더',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine => 'Astute+라면 모든 길이 첫 단계부터 마지막까지 열려요.';
+
+  @override
+  String get pathCheckAll => '전부 기억하고 있어요.';
+
+  @override
+  String get pathCheckMost => '대부분 기억하고 있어요.';
+
+  @override
+  String get pathCheckSome => '조금 잊어버렸어요. 장을 다시 읽고 다른 질문에 도전해 보세요.';
+
+  @override
+  String get pathCheckAgain => '다른 질문 풀기';
+
+  @override
+  String get yourPaths => '나의 길';
+
+  @override
+  String get everyPath => '모든 길';
+
+  @override
+  String get booksAndCourses => '책과 코스';
 }

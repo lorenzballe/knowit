@@ -99,6 +99,9 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       subject: host.subject,
     );
     if (books.isEmpty) return null;
+    // The week's book alone (`"only": "week"`): where every book stands
+    // further down the same page, a row of some of them says nothing more.
+    if (section.json['only'] == 'week') return _week(context, app, books);
     // The days another row of the page has the books (What founders read):
     // one row of books a day. A subject's page keeps its own.
     if (host.subject == null) {
@@ -123,8 +126,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           ...booksForSkill(s, turn).take(3),
       ...turn,
     }.toList();
-    int readOf(CardBook b) =>
-        b.cards.where((p) => app.seenIds.contains(p.id)).length;
+    int readOf(CardBook b) => _readOf(app, b);
     final double width = kBookShelfWidth.value.toDouble();
     // What each book gives, in the document's own words (`lines`), two rows
     // under its title in the place of the author, whom the cover names.
@@ -263,6 +265,39 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       ),
     );
   }
+}
+
+/// How many of [book]'s cards [app]'s reader has read.
+int _readOf(AppState app, CardBook book) =>
+    book.cards.where((p) => app.seenIds.contains(p.id)).length;
+
+/// The week's book on its own, under the question a book finished lately
+/// comes back with, when one is due; null when there is neither.
+Widget? _week(BuildContext context, AppState app, List<CardBook> books) {
+  final String? weekly = bookOfTheWeek(PillBank.live, app.today);
+  final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
+  final bool due = app.sharpen.due(app.today).isNotEmpty;
+  if (week == null && !due) return null;
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (due) ...[
+          BookReviewCard(app: app, titleOf: bookTitleOf),
+          if (week != null) const SizedBox(height: 16),
+        ],
+        if (week != null)
+          WeekBook(
+            book: week,
+            read: _readOf(app, week),
+            heard: BookCover.canListen(app, week),
+            free: !app.isPlus,
+            onTap: () => openBookPage(context, app, week, weekly: weekly),
+          ),
+      ],
+    ),
+  );
 }
 
 /// Whether a shelf's [title] keeps to one line with [links] (ShelfLink
@@ -1946,6 +1981,230 @@ const RemoteFlag kWholeRows = RemoteFlag('books.wholeRows', fallback: true);
 /// under them; off, both lists stand one under the other.
 const RemoteFlag kOneList = RemoteFlag('books.oneList', fallback: true);
 
+/// The library as a list: what stands under its chips, one group after
+/// another. The page of every book ([LibraryScreen]) and Explore's Books &
+/// courses (library_block.dart) lay the same one.
+class LibraryShelves {
+  const LibraryShelves({
+    required this.subjects,
+    required this.skills,
+    required this.forYou,
+    required this.picked,
+    required this.items,
+    required this.grouped,
+  });
+
+  /// The subjects that have books, in the order their first book stands on
+  /// the shelf.
+  final List<String> subjects;
+
+  /// The skills the reader picked that have a book to show.
+  final List<Skill> skills;
+
+  /// Whether there are books of the reader's own areas.
+  final bool forYou;
+
+  /// What the shelf is narrowed to, or null for every book.
+  final String? picked;
+
+  /// A group's name (a String), or a row of covers (a list of books).
+  final List<Object> items;
+
+  /// Whether the books stand in groups rather than in one grid.
+  final bool grouped;
+
+  /// The covers in a row, and the room between them and at the sides.
+  static const double side = 20, gap = 12;
+  static int acrossOf(double width) => width >= 600 ? 4 : 3;
+  static double coverOf(double width) =>
+      (width - side * 2 - gap * (acrossOf(width) - 1)) / acrossOf(width);
+
+  /// The books of [app]'s reader on a page [width] wide: the week's first
+  /// ([weekly]), then those of the reader's own areas
+  /// (lib/data/book_areas.dart), then the rest, each in the turn; laid in
+  /// groups, a book stands in the first it belongs to: the ones that train
+  /// [skill], the reader's own, then each skill they chose, then the rest.
+  /// [picked] narrows them to one chip's. Under the week's book itself, the
+  /// week's does not come first again ([weekFirst]).
+  static LibraryShelves of(
+    AppLocalizations l,
+    AppState app, {
+    required double width,
+    String? weekly,
+    bool weekFirst = true,
+    Skill? skill,
+    String? picked,
+  }) {
+    final int across = acrossOf(width);
+    final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
+    final String? first = weekFirst ? weekly : null;
+    final List<CardBook> every = [
+      ...turn.where((b) => b.id == first),
+      ...favouring([
+        for (final CardBook b in turn)
+          if (b.id != first) b,
+      ], app.aims),
+    ];
+    final bool forYou = every.any((b) => isBookFor(b, app.aims));
+    final List<String> subjects = <String>{
+      for (final CardBook b in every) b.first.topic,
+    }.toList();
+    final List<Skill> skills = [
+      for (final String k in app.skills)
+        if (Skill.of(k) case final Skill s)
+          if (every.any((b) => bookTrains(b, s))) s,
+    ];
+    final bool grouped = LibraryScreen.kGrouped.value == 1;
+    final String? only =
+        subjects.contains(picked) ||
+            (!grouped &&
+                ((forYou && picked == _kForYou) ||
+                    skills.any((s) => picked == '$_kSkill${s.name}')))
+        ? picked
+        : null;
+    final Skill? trained = only != null && only.startsWith(_kSkill)
+        ? Skill.of(only.substring(_kSkill.length))
+        : null;
+    final List<CardBook> books = [
+      for (final CardBook b in every)
+        if (only == null ||
+            (trained != null
+                ? bookTrains(b, trained)
+                : only == _kForYou
+                ? isBookFor(b, app.aims)
+                : b.first.topic == only))
+          b,
+    ];
+    final List<Object> items = [];
+    void rowsOf(List<CardBook> of) {
+      for (int i = 0; i < of.length; i += across) {
+        items.add(of.skip(i).take(across).toList());
+      }
+    }
+
+    if (!grouped) {
+      rowsOf(books);
+    } else {
+      final List<CardBook> left = [...books];
+      void group(String name, bool Function(CardBook) fits) {
+        final List<CardBook> of = left.where(fits).toList();
+        if (of.isEmpty) return;
+        // Whole rows only: what would stand alone under them goes on to the
+        // groups after, and to the last.
+        if (kWholeRows.on(app.remoteHere)) {
+          of.length = of.length ~/ across * across;
+          if (of.isEmpty) return;
+        }
+        left.removeWhere(of.contains);
+        items.add(name);
+        rowsOf(of);
+      }
+
+      if (skill case final Skill s) {
+        group(l.skillName(s.name), (b) => bookTrains(b, s));
+      }
+      if (forYou) group(l.libraryForYou, (b) => isBookFor(b, app.aims));
+      for (final Skill s in skills) {
+        group(l.skillName(s.name), (b) => bookTrains(b, s));
+      }
+      if (left.isNotEmpty) {
+        if (items.isNotEmpty) items.add(l.more);
+        rowsOf(left);
+      }
+    }
+    return LibraryShelves(
+      subjects: subjects,
+      skills: skills,
+      forYou: forYou,
+      picked: only,
+      items: items,
+      grouped: grouped,
+    );
+  }
+}
+
+/// The chips over the library, as its groups ask for them.
+class LibraryChips extends StatelessWidget {
+  const LibraryChips({super.key, required this.shelves, required this.onPick});
+
+  final LibraryShelves shelves;
+  final ValueChanged<String?> onPick;
+
+  @override
+  Widget build(BuildContext context) => SubjectChips(
+    subjects: shelves.subjects,
+    skills: shelves.grouped ? const [] : shelves.skills,
+    forYou: !shelves.grouped && shelves.forYou,
+    picked: shelves.picked,
+    onPick: onPick,
+  );
+}
+
+/// One of the library's [LibraryShelves.items]: a group's name, or a row of
+/// covers, on a page [width] wide.
+class LibraryItem extends StatelessWidget {
+  const LibraryItem({
+    super.key,
+    required this.app,
+    required this.item,
+    required this.first,
+    required this.width,
+    this.weekly,
+  });
+
+  final AppState app;
+  final Object item;
+
+  /// Whether it stands right under the chips.
+  final bool first;
+  final double width;
+  final String? weekly;
+
+  @override
+  Widget build(BuildContext context) {
+    final Object item = this.item;
+    if (item is String) {
+      return Padding(
+        padding: EdgeInsets.only(top: first ? 6 : 20, bottom: 12),
+        child: Text(
+          item,
+          style: AppText.display(size: 22, color: context.p.ink),
+        ),
+      );
+    }
+    final List<CardBook> row = item as List<CardBook>;
+    final int across = LibraryShelves.acrossOf(width);
+    final double cover = LibraryShelves.coverOf(width);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (int c = 0; c < across; c++) ...[
+            if (c > 0) const SizedBox(width: LibraryShelves.gap),
+            if (c < row.length)
+              _BookTile(
+                book: row[c],
+                heard: BookCover.canListen(app, row[c]),
+                width: cover,
+                line: true,
+                boxes: _BookTile.boxesOf(context, row, cover, marked: weekly),
+                read: row[c].cards
+                    .where((p) => app.seenIds.contains(p.id))
+                    .length,
+                weekly: row[c].id == weekly,
+                locked: !app.isPlus && row[c].id != weekly,
+                onTap: () => openBookPage(context, app, row[c], weekly: weekly),
+              )
+            else
+              SizedBox(width: cover),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
 class _LibraryScreenState extends State<LibraryScreen> {
   /// The subject the shelf is narrowed to ([_kForYou] for the reader's
   /// own), or none for every book.
@@ -1955,208 +2214,65 @@ class _LibraryScreenState extends State<LibraryScreen> {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final AppState app = widget.app;
-    final String? weekly = widget.weekly;
     return Scaffold(
       backgroundColor: p.surface,
       body: ListenableBuilder(
         listenable: app,
-        builder: (context, _) {
-          final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
-          // The week's book first, then the books of the reader's own areas
-          // (lib/data/book_areas.dart), then the rest, each in the turn.
-          final List<CardBook> every = [
-            ...turn.where((b) => b.id == weekly),
-            ...favouring([
-              for (final CardBook b in turn)
-                if (b.id != weekly) b,
-            ], app.aims),
-          ];
-          final bool forYou = every.any((b) => isBookFor(b, app.aims));
-          // The subjects that have books, in the order their first book
-          // stands on the shelf.
-          final List<String> subjects = <String>{
-            for (final CardBook b in every) b.first.topic,
-          }.toList();
-          // The skills the reader picked that have a book to show.
-          final List<Skill> skills = [
-            for (final String k in app.skills)
-              if (Skill.of(k) case final Skill s)
-                if (every.any((b) => bookTrains(b, s))) s,
-          ];
-          final bool grouped = LibraryScreen.kGrouped.value == 1;
-          final String? only =
-              subjects.contains(_subject) ||
-                  (!grouped &&
-                      ((forYou && _subject == _kForYou) ||
-                          skills.any((s) => _subject == '$_kSkill${s.name}')))
-              ? _subject
-              : null;
-          final Skill? skill = only != null && only.startsWith(_kSkill)
-              ? Skill.of(only.substring(_kSkill.length))
-              : null;
-          final List<CardBook> books = [
-            for (final CardBook b in every)
-              if (only == null ||
-                  (skill != null
-                      ? bookTrains(b, skill)
-                      : only == _kForYou
-                      ? isBookFor(b, app.aims)
-                      : b.first.topic == only))
-                b,
-          ];
-          return LayoutBuilder(
-            builder: (context, box) {
-              const double side = 20, gap = 12;
-              final int across = box.maxWidth >= 600 ? 4 : 3;
-              final double width =
-                  (box.maxWidth - side * 2 - gap * (across - 1)) / across;
-              // What the list holds under the chips: a group's name (a
-              // String) or a row of covers. Laid in groups, a book stands
-              // in the first it belongs to: the reader's own, then each
-              // skill they chose, then the rest.
-              final List<Object> items = [];
-              void rowsOf(List<CardBook> of) {
-                for (int i = 0; i < of.length; i += across) {
-                  items.add(of.skip(i).take(across).toList());
-                }
-              }
-
-              if (!grouped) {
-                rowsOf(books);
-              } else {
-                final List<CardBook> left = [...books];
-                void group(String name, bool Function(CardBook) fits) {
-                  final List<CardBook> of = left.where(fits).toList();
-                  if (of.isEmpty) return;
-                  // Whole rows only: what would stand alone under them
-                  // goes on to the groups after, and to the last.
-                  if (kWholeRows.on(app.remoteHere)) {
-                    of.length = of.length ~/ across * across;
-                    if (of.isEmpty) return;
-                  }
-                  left.removeWhere(of.contains);
-                  items.add(name);
-                  rowsOf(of);
-                }
-
-                final l = context.l10n;
-                if (widget.skill case final Skill s) {
-                  group(l.skillName(s.name), (b) => bookTrains(b, s));
-                }
-                if (forYou) {
-                  group(l.libraryForYou, (b) => isBookFor(b, app.aims));
-                }
-                for (final Skill s in skills) {
-                  group(l.skillName(s.name), (b) => bookTrains(b, s));
-                }
-                if (left.isNotEmpty) {
-                  if (items.isNotEmpty) items.add(l.more);
-                  rowsOf(left);
-                }
-              }
-              return BackHeaderPage(
-                header: Row(
-                  children: [
-                    BackCircle(onPressed: () => Navigator.of(context).pop()),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Center(
-                        child: Text(
-                          context.l10n.booksLibraryTitle,
-                          style: AppText.body(
-                            size: 17,
-                            weight: FontWeight.w700,
-                            color: p.ink,
-                          ),
+        builder: (context, _) => LayoutBuilder(
+          builder: (context, box) {
+            final LibraryShelves shelves = LibraryShelves.of(
+              context.l10n,
+              app,
+              width: box.maxWidth,
+              weekly: widget.weekly,
+              skill: widget.skill,
+              picked: _subject,
+            );
+            return BackHeaderPage(
+              header: Row(
+                children: [
+                  BackCircle(onPressed: () => Navigator.of(context).pop()),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        context.l10n.booksLibraryTitle,
+                        style: AppText.body(
+                          size: 17,
+                          weight: FontWeight.w700,
+                          color: p.ink,
                         ),
                       ),
                     ),
-                    const SizedBox(width: 56),
-                  ],
-                ),
-                builder: (context, top) => ListView.builder(
-                  key: const ValueKey('books-library'),
-                  padding: EdgeInsets.fromLTRB(
-                    side,
-                    top + 8,
-                    side,
-                    MediaQuery.paddingOf(context).bottom + 24,
                   ),
-                  itemCount: items.length + 1,
-                  itemBuilder: (context, at) => at == 0
-                      ? SubjectChips(
-                          subjects: subjects,
-                          skills: grouped ? const [] : skills,
-                          forYou: !grouped && forYou,
-                          picked: only,
-                          onPick: (s) => setState(() => _subject = s),
-                        )
-                      : Builder(
-                          builder: (context) {
-                            final Object item = items[at - 1];
-                            if (item is String) {
-                              return Padding(
-                                padding: EdgeInsets.only(
-                                  top: at == 1 ? 6 : 20,
-                                  bottom: 12,
-                                ),
-                                child: Text(
-                                  item,
-                                  style: AppText.display(
-                                    size: 22,
-                                    color: p.ink,
-                                  ),
-                                ),
-                              );
-                            }
-                            final List<CardBook> row = item as List<CardBook>;
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: 14),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  for (int c = 0; c < across; c++) ...[
-                                    if (c > 0) const SizedBox(width: gap),
-                                    if (c < row.length)
-                                      _BookTile(
-                                        book: row[c],
-                                        heard: BookCover.canListen(app, row[c]),
-                                        width: width,
-                                        line: true,
-                                        boxes: _BookTile.boxesOf(
-                                          context,
-                                          row,
-                                          width,
-                                          marked: weekly,
-                                        ),
-                                        read: row[c].cards
-                                            .where(
-                                              (p) => app.seenIds.contains(p.id),
-                                            )
-                                            .length,
-                                        weekly: row[c].id == weekly,
-                                        locked:
-                                            !app.isPlus && row[c].id != weekly,
-                                        onTap: () => openBookPage(
-                                          context,
-                                          app,
-                                          row[c],
-                                          weekly: weekly,
-                                        ),
-                                      )
-                                    else
-                                      SizedBox(width: width),
-                                  ],
-                                ],
-                              ),
-                            );
-                          },
-                        ),
+                  const SizedBox(width: 56),
+                ],
+              ),
+              builder: (context, top) => ListView.builder(
+                key: const ValueKey('books-library'),
+                padding: EdgeInsets.fromLTRB(
+                  LibraryShelves.side,
+                  top + 8,
+                  LibraryShelves.side,
+                  MediaQuery.paddingOf(context).bottom + 24,
                 ),
-              );
-            },
-          );
-        },
+                itemCount: shelves.items.length + 1,
+                itemBuilder: (context, at) => at == 0
+                    ? LibraryChips(
+                        shelves: shelves,
+                        onPick: (s) => setState(() => _subject = s),
+                      )
+                    : LibraryItem(
+                        app: app,
+                        item: shelves.items[at - 1],
+                        first: at == 1,
+                        width: box.maxWidth,
+                        weekly: widget.weekly,
+                      ),
+              ),
+            );
+          },
+        ),
       ),
     );
   }

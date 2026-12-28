@@ -1814,13 +1814,6 @@ class RemoteLocalizations extends AppLocalizations {
   String get subjectLevel => _words.text('subjectLevel') ?? _base.subjectLevel;
 
   @override
-  String get subjectNext => _words.text('subjectNext') ?? _base.subjectNext;
-
-  @override
-  String get subjectNextLine =>
-      _words.text('subjectNextLine') ?? _base.subjectNextLine;
-
-  @override
   String subjectInside(String subject) => elided(
     _words.format('subjectInside', localeName, {'subject': subject}) ??
         _base.subjectInside(subject),
@@ -9264,9 +9257,6 @@ class RemoteLocalizations extends AppLocalizations {
   );
 
   @override
-  String get sjCourses => _words.text('sjCourses') ?? _base.sjCourses;
-
-  @override
   String sjLessons(int done, int total) => elided(
     _words.format('sjLessons', localeName, {'done': done, 'total': total}) ??
         _base.sjLessons(done, total),
@@ -9274,12 +9264,6 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get sjContinue => _words.text('sjContinue') ?? _base.sjContinue;
-
-  @override
-  String get sjStart => _words.text('sjStart') ?? _base.sjStart;
-
-  @override
-  String get sjBooks => _words.text('sjBooks') ?? _base.sjBooks;
 
   @override
   String get sjFinished => _words.text('sjFinished') ?? _base.sjFinished;
@@ -9306,24 +9290,6 @@ class RemoteLocalizations extends AppLocalizations {
 
   @override
   String get sjUnlock => _words.text('sjUnlock') ?? _base.sjUnlock;
-
-  @override
-  String sjEntryStart(String subject) => elided(
-    _words.format('sjEntryStart', localeName, {'subject': subject}) ??
-        _base.sjEntryStart(subject),
-  );
-
-  @override
-  String sjEntryLevel(int level) => elided(
-    _words.format('sjEntryLevel', localeName, {'level': level}) ??
-        _base.sjEntryLevel(level),
-  );
-
-  @override
-  String sjEntryRight(int pct) => elided(
-    _words.format('sjEntryRight', localeName, {'pct': pct}) ??
-        _base.sjEntryRight(pct),
-  );
 
   @override
   String coursesIndexLine(int subjects, int courses) => elided(
@@ -10519,4 +10485,85 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get settingsTitle =>
       _words.text('settingsTitle') ?? _base.settingsTitle;
+
+  @override
+  String pathChapterOf(int n, int total) => elided(
+    _words.format('pathChapterOf', localeName, {'n': n, 'total': total}) ??
+        _base.pathChapterOf(n, total),
+  );
+
+  @override
+  String pathStepsCount(int n) => elided(
+    _words.format('pathStepsCount', localeName, {'n': n}) ??
+        _base.pathStepsCount(n),
+  );
+
+  @override
+  String pathMoreSteps(int n) => elided(
+    _words.format('pathMoreSteps', localeName, {'n': n}) ??
+        _base.pathMoreSteps(n),
+  );
+
+  @override
+  String pathQuestionsCount(int n) => elided(
+    _words.format('pathQuestionsCount', localeName, {'n': n}) ??
+        _base.pathQuestionsCount(n),
+  );
+
+  @override
+  String get pathCheck => _words.text('pathCheck') ?? _base.pathCheck;
+
+  @override
+  String get pathWalked => _words.text('pathWalked') ?? _base.pathWalked;
+
+  @override
+  String get pathFreeNote => _words.text('pathFreeNote') ?? _base.pathFreeNote;
+
+  @override
+  String get pathOpenAll => _words.text('pathOpenAll') ?? _base.pathOpenAll;
+
+  @override
+  String get pathStepDone => _words.text('pathStepDone') ?? _base.pathStepDone;
+
+  @override
+  String get pathChapterDone =>
+      _words.text('pathChapterDone') ?? _base.pathChapterDone;
+
+  @override
+  String get pathBack => _words.text('pathBack') ?? _base.pathBack;
+
+  @override
+  String pathStepMore(int n) => elided(
+    _words.format('pathStepMore', localeName, {'n': n}) ??
+        _base.pathStepMore(n),
+  );
+
+  @override
+  String get pathStepMoreLine =>
+      _words.text('pathStepMoreLine') ?? _base.pathStepMoreLine;
+
+  @override
+  String get pathCheckAll => _words.text('pathCheckAll') ?? _base.pathCheckAll;
+
+  @override
+  String get pathCheckMost =>
+      _words.text('pathCheckMost') ?? _base.pathCheckMost;
+
+  @override
+  String get pathCheckSome =>
+      _words.text('pathCheckSome') ?? _base.pathCheckSome;
+
+  @override
+  String get pathCheckAgain =>
+      _words.text('pathCheckAgain') ?? _base.pathCheckAgain;
+
+  @override
+  String get yourPaths => _words.text('yourPaths') ?? _base.yourPaths;
+
+  @override
+  String get everyPath => _words.text('everyPath') ?? _base.everyPath;
+
+  @override
+  String get booksAndCourses =>
+      _words.text('booksAndCourses') ?? _base.booksAndCourses;
 }

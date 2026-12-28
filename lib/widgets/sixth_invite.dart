@@ -1,7 +1,8 @@
 /// The card after the fifth on the evenings it does not offer Astute+
-/// (lib/state/sixth_line.dart says which): the same card, with something to
-/// open tonight that is the reader's already — a course, the week's free
-/// book, or Explore from its top.
+/// (lib/state/sixth_line.dart says which), and every evening on Astute+: the
+/// same card, with something to open tonight that is the reader's already —
+/// a course, the week's free book, the next step of their path, or Explore
+/// from its top.
 library;
 
 import 'dart:math' as math;
@@ -19,14 +20,21 @@ import '../courses/lesson_page.dart'
 import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/books.dart';
 import '../data/pill_bank.dart';
+import '../data/topics.dart';
 import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
+import '../paths/path_rows.dart' show subjectsWanted;
+import '../paths/path_steps.dart';
+import '../paths/paths.dart';
 import '../remote/knobs.dart';
 import '../screens/today_done_view.dart' show weekNoteOf;
 import '../state/app_state.dart';
 import '../state/sixth_line.dart';
+import '../theme.dart';
 import 'magic_card.dart';
+import 'scaled_text.dart';
 import 'sixth_card.dart' show DayFive;
+import 'subject_icon.dart';
 
 /// The card that invites, on [app]'s reader's evening. [onExplore] goes to
 /// Explore, at its top.
@@ -49,6 +57,8 @@ class SixthInviteCard extends StatelessWidget {
         CourseCatalog.revision,
       ]),
       builder: (context, _) {
+        // Astute+ is offered nothing: every evening is the path's.
+        if (app.isPlus) return _path(context) ?? _explore(context);
         final (SixthInvite turn, int before) = sixthInviteOn(
           app.sixthEvening,
           kSixthSellNights.value,
@@ -58,7 +68,7 @@ class SixthInviteCard extends StatelessWidget {
         return switch (turn) {
               SixthInvite.course => _course(context, at) ?? _book(context),
               SixthInvite.book => _book(context) ?? _course(context, at),
-              SixthInvite.explore => null,
+              SixthInvite.explore => _path(context),
             } ??
             _explore(context);
       },
@@ -67,8 +77,129 @@ class SixthInviteCard extends StatelessWidget {
 
   void _went(String to, {String? id}) => Analytics.capture(
     'sixth card opened',
-    {'to': to, 'evening': app.sixthEvening, 'id': ?id},
+    {'to': to, 'evening': app.sixthEvening, 'id': ?id, 'is_plus': app.isPlus},
   );
+
+  /// The course's lesson that is next; -1 where all are done.
+  static int _nextOf(Course c) =>
+      c.lessons.indexWhere((x) => !CourseProgress.instance.isDone(x.id));
+
+  /// The reader's own path, at the step that is next. The one they took up
+  /// last, for as long as it goes on; before any is, those of what they
+  /// want to learn, a day each. Null with none, and where the plan would
+  /// stop at the first cards of every step that is next: this card never
+  /// opens onto an offer.
+  Widget? _path(BuildContext context) {
+    if (!kSixthPath.on(app.remoteHere)) return null;
+    final PathReader reader = PathReader(app);
+    bool opens(LearnPath path, PathStep step) =>
+        !reader.isLocked(path, step) &&
+        (step is! LessonsStep || lessonOpen(step.course, _nextOf(step.course)));
+    final List<(LearnPath, PathStep)> open = [
+      for (final LearnPath p in yourPaths(app, subjectsWanted(app), limit: 6))
+        if (reader.next(p) case final PathStep s when opens(p, s)) (p, s),
+    ];
+    if (open.isEmpty) return null;
+    final (LearnPath path, PathStep step) = reader.followedAt(open.first.$1) > 0
+        ? open.first
+        : open[app.daysSinceInstall % open.length];
+    final List<PathStep> after = [
+      ...path.steps.skipWhile((s) => s.id != step.id).skip(1),
+      ...path.steps.takeWhile((s) => s.id != step.id),
+    ];
+    final PathChapter chapter = reader.chapterOf(path, step);
+    final int at = path.chapters.indexOf(chapter);
+    return MagicCard(
+      key: const ValueKey('sixth-path'),
+      eyebrow: [
+        pathName(context, path),
+        if (at >= 0) context.l10n.pathChapterOf(at + 1, path.chapters.length),
+      ].join(' · '),
+      eyebrowShort: pathName(context, path),
+      rim: MagicCard.kRim.on(app.remoteHere),
+      note: weekNoteOf(context, app),
+      headline: chapterTitle(context, chapter),
+      headlineSize: 36,
+      headlineLines: 3,
+      line:
+          '${stepTitle(context, step)}\n'
+          '${stepLine(context, reader, path, step)}',
+      pictureMost: kSixthInviteMost.value.toDouble(),
+      picture: _Fan(
+        shape: step is LessonsStep ? kCourseWide.value / 100 : 0.74,
+        front: (wide) => _stepFace(context, path, step, wide),
+        behind: [
+          for (final (int i, PathStep s) in after.take(2).indexed)
+            (wide) => _stepFace(context, path, s, wide, behind: i + 1),
+        ],
+      ),
+      action: context.l10n.nextStep,
+      onAction: () {
+        _went('path', id: step.id);
+        openStep(context, app, path, step, from: 'sixth card');
+      },
+    );
+  }
+
+  /// A step as a card of its colour: its mark, and what it opens on. The
+  /// ones [behind], the first at the left and the second at the right, are
+  /// a shade darker and only wear their mark, on the side that shows.
+  Widget _stepFace(
+    BuildContext context,
+    LearnPath path,
+    PathStep step,
+    double wide, {
+    int behind = 0,
+  }) {
+    if (step is LessonsStep) return _courseBook(step.course, wide);
+    final TopicStyle? own = step is CardsStep
+        ? kTopics[step.path.topicKey]
+        : null;
+    final PathLook look = own == null
+        ? lookOf(context, path)
+        : (colour: own.color, ink: own.ink);
+    final Widget mark = own == null
+        ? PathMark(path: path, size: wide * 0.16, ink: look.ink)
+        : SubjectIcon(subject: own.name, size: wide * 0.16, ink: look.ink);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Color.lerp(look.colour, const Color(0xFF000000), behind * 0.16),
+        borderRadius: BorderRadius.circular(wide * 0.12),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(wide * 0.1),
+        child: Column(
+          crossAxisAlignment: behind == 2
+              ? CrossAxisAlignment.end
+              : CrossAxisAlignment.start,
+          children: [
+            mark,
+            SizedBox(height: wide * 0.06),
+            if (behind == 0)
+              Expanded(
+                child: MediaQuery.withNoTextScaling(
+                  child: ScaledText(
+                    text: step is CheckStep
+                        ? context.l10n.pathCheck
+                        : stepAsks(app, step),
+                    min: 11,
+                    max: wide * 0.15,
+                    alignment: Alignment.bottomLeft,
+                    styleFor: (size) => AppText.display(
+                      size: size,
+                      weight: FontWeight.w600,
+                      height: 1.12,
+                      spacing: -0.018 * size,
+                      color: look.ink,
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 
   /// The course under way, or one the reader has not begun, those of the
   /// subjects they love first: only one whose next lesson the plan opens.
@@ -76,10 +207,8 @@ class SixthInviteCard extends StatelessWidget {
     final l = context.l10n;
     final List<Course> begun = coursesBegun();
     final List<Course> all = shelfCourses();
-    int next(Course c) =>
-        c.lessons.indexWhere((x) => !CourseProgress.instance.isDone(x.id));
     final Course? going = begun.reversed
-        .where((c) => next(c) >= 0 && lessonOpen(c, next(c)))
+        .where((c) => _nextOf(c) >= 0 && lessonOpen(c, _nextOf(c)))
         .firstOrNull;
     final List<Course> fresh = [
       for (final Course c in all)
@@ -91,7 +220,7 @@ class SixthInviteCard extends StatelessWidget {
     ];
     if (going == null && turn.isEmpty) return null;
     final Course course = going ?? turn[at % turn.length];
-    final int lesson = next(course);
+    final int lesson = _nextOf(course);
     // Its title is on its cover, so the words are what the cover does not
     // say: that the first course is free, or the lesson that is next, or
     // what the course teaches.
@@ -199,6 +328,11 @@ class SixthInviteCard extends StatelessWidget {
   );
 }
 
+/// Whether the card after the fifth gives the reader's path, at its next
+/// step, where it would only send them to Explore (`sixth.path`): every
+/// evening on Astute+, one of the invitations on the free plan.
+const RemoteFlag kSixthPath = RemoteFlag('sixth.path', fallback: true);
+
 /// The card that says the day goes on, and opens Explore: on Astute+, where
 /// nothing is sold, and on the free plan's evenings with no one thing to
 /// open.
@@ -264,8 +398,9 @@ class _Fan extends StatelessWidget {
                 angle: side * 0.1,
                 child: side == 0
                     ? DecoratedBox(
-                        decoration: const BoxDecoration(
-                          boxShadow: [
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(w * 0.1),
+                          boxShadow: const [
                             BoxShadow(
                               color: Color(0x66000000),
                               blurRadius: 22,

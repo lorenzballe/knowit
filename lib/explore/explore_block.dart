@@ -108,7 +108,19 @@ class ExploreSection {
   /// build from before reads no such field and keeps the section, so a
   /// new block never takes an old one away from builds that cannot draw
   /// it (the `paths` and `courses` rows, replaced by `learn`).
-  String? get replacedBy => get<String>('replacedBy');
+  ///
+  /// One name takes its place everywhere; `{"all": "…", "subject": "…"}`
+  /// takes it on Explore for every subject, or on a subject's page
+  /// ([subjectPage]), alone: the line of the day stands on the first and
+  /// gives way to the subject's path on the second. A build that knows one
+  /// name only reads nothing there, and keeps the section.
+  String? replacedBy({required bool subjectPage}) {
+    final Object? raw = json['replacedBy'];
+    final Object? by = raw is Map
+        ? raw[subjectPage ? 'subject' : 'all']
+        : raw;
+    return by is String && by.isNotEmpty ? by : null;
+  }
 
   /// A field of the type the block expects, or null.
   T? get<T>(String key) {
@@ -120,6 +132,40 @@ class ExploreSection {
     final Object? raw = json[key];
     return raw is String && raw.isNotEmpty ? raw : null;
   }
+}
+
+/// A page of Explore of its own, with its chip in the row at the top: the
+/// chip stays lit and the page changes under it, as with a subject's. Books
+/// & courses is one; the document can give others, or none.
+@immutable
+class ExplorePage {
+  const ExplorePage({
+    required this.id,
+    required this.sections,
+    this.json = const {},
+  });
+
+  /// Its name: what [ExploreHost.page] and a door of the row know it by.
+  final String id;
+
+  /// Its sections, in order, read as Explore's own are.
+  final List<ExploreSection> sections;
+
+  /// Everything the page says, as it came.
+  final Map<String, Object?> json;
+
+  /// What its chip says, in [language], when the document gives it.
+  String? title(String language) =>
+      ExploreSection(id: id, block: 'page', json: json).title(language);
+
+  /// The mark on its chip, by name.
+  String? get icon {
+    final Object? raw = json['icon'];
+    return raw is String ? raw : null;
+  }
+
+  /// Who it is for, and when.
+  Object? get audience => json['audience'];
 }
 
 /// What Explore hands a block: the reader, the cards, and every way a shelf
@@ -134,6 +180,10 @@ abstract class ExploreHost {
 
   /// The subject Explore is narrowed to by its chips, or null for all.
   String? get subject;
+
+  /// The page of its own Explore stands on (`explore.pages`: Books &
+  /// courses), or null on Explore itself, for all or for a [subject].
+  String? get page;
 
   /// The cards [section] asks for through its `source`, in order, at most
   /// [limit] (the section's own `limit` when it has one), already narrowed
@@ -185,6 +235,9 @@ abstract class ExploreHost {
   /// Narrows Explore to [subject], as its chip does.
   void openSubject(String subject);
 
+  /// Puts Explore on its page named [page], as that page's chip does.
+  void openPage(String page);
+
   /// Takes the reader to Today, the tab with the day's five: where a panel
   /// that counts the day's cards sends a tap.
   void openToday();
@@ -205,7 +258,6 @@ abstract class ExploreHost {
   void note(ExploreSection section, String event, Map<String, Object?> facts);
 }
 
-/// One kind of section.
 /// A block whose section, standing last on the page, goes on for as long as
 /// the reader scrolls: the engine draws it as a sliver of its own after the
 /// other sections, rather than as one more of them ([ExploreSliver]).
@@ -214,6 +266,7 @@ abstract interface class EndlessBlock {
   Widget sliver(BuildContext context, ExploreHost host, ExploreSection section);
 }
 
+/// One kind of section.
 abstract class ExploreBlock {
   const ExploreBlock();
 

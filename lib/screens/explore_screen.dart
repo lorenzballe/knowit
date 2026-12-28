@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../courses/course_catalog.dart';
+import '../courses/course_progress.dart';
 import '../goals/goal_progress.dart';
 import '../l10n/l10n.dart';
 
@@ -38,6 +39,7 @@ import '../explore/blocks/core/shelves.dart';
 import '../explore/explore_block.dart';
 import '../models/pill.dart';
 import '../remote/knobs.dart' show RemoteNames;
+import '../paths/path_search.dart';
 import '../remote/remote.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
@@ -56,7 +58,6 @@ import '../widgets/premium.dart';
 import '../widgets/profile_menu.dart' show ProfileMark;
 import '../widgets/share_sheet.dart';
 import '../widgets/subject_icon.dart';
-import 'subject_home_screen.dart' show SubjectJourneyEntry;
 import 'area_screen.dart';
 import 'deck_viewer_screen.dart';
 import 'mix_screen.dart';
@@ -118,6 +119,11 @@ class ExploreScreenState extends State<ExploreScreen>
 
   /// The subject's display name, or null for all of them.
   String? _subject;
+
+  /// The page of its own Explore stands on (`explore.pages`: Books &
+  /// courses), by its id, or null. A subject and a page are never lit at
+  /// once: each is one chip of the same row.
+  String? _page;
 
   /// Whether the head has gone all the way up, the cards running under the
   /// status bar: the soft edge there then reaches a little below it, as it
@@ -262,10 +268,12 @@ class ExploreScreenState extends State<ExploreScreen>
         });
       }
       if (!Analytics.ready) return;
+      final List<PathFound> paths = pathsFound(asked, widget.app, context.l10n);
       Analytics.capture('explore searched', {
         'query_length': asked.length,
         'words': asked.split(RegExp(r'\s+')).length,
-        'results': (hits ?? searchPills(asked, home: widget.app.place)).length,
+        'results': _cardsFor(asked, paths).length,
+        'paths': paths.length,
       });
     });
   }
@@ -300,6 +308,7 @@ class ExploreScreenState extends State<ExploreScreen>
     _focus.unfocus();
     setState(() {
       _subject = null;
+      _page = null;
       _searching = false;
       _query = '';
       _kind = null;
@@ -376,6 +385,25 @@ class ExploreScreenState extends State<ExploreScreen>
 
   @override
   String? get subject => _subject;
+
+  @override
+  String? get page => _lit?.id;
+
+  /// The page in view, as the document gives it now: none when a newer one
+  /// has taken it away.
+  ExplorePage? get _lit =>
+      _page == null ? null : _pages.where((p) => p.id == _page).firstOrNull;
+
+  /// The pages this reader has a chip for.
+  List<ExplorePage> get _pages => [
+    for (final ExplorePage p in explorePages(Remote.config))
+      if (Audience.allows(
+        p.audience,
+        widget.app.remoteContext(language),
+        salt: p.id,
+      ))
+        p,
+  ];
 
   @override
   List<Pill> cardsFor(ExploreSection section, {int? limit}) =>
@@ -517,18 +545,49 @@ class ExploreScreenState extends State<ExploreScreen>
   /// where the narrowed shelves begin.
   @override
   void openSubject(String subject) {
-    final String? next = subject == _subject ? null : subject;
-    Analytics.capture('explore filtered', {'subject': next ?? 'all'});
-    setState(() => _subject = next);
-    if (_list.hasClients) {
-      _list.animateTo(
-        0,
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 380),
-        curve: Curves.easeOutCubic,
-      );
-    }
+    _narrow(subject == _subject ? null : subject);
+    _rise();
+  }
+
+  /// A page of Explore of its own, opened from a shelf as its chip opens it.
+  @override
+  void openPage(String page) {
+    _turnTo(page);
+    _rise();
+  }
+
+  /// Every shelf narrowed to [subject], or to none.
+  void _narrow(String? subject) {
+    Analytics.capture('explore filtered', {'subject': subject ?? 'all'});
+    setState(() {
+      _subject = subject;
+      _page = null;
+    });
+  }
+
+  /// Explore on its page [page]; on itself again when that is the one in
+  /// view.
+  void _turnTo(String page) {
+    final String? next = page == _page ? null : page;
+    Analytics.capture('explore page opened', {'page': next ?? 'all'});
+    // What is opened from there was not opened from a shelf of this page.
+    _sight.forgetTouch();
+    setState(() {
+      _page = next;
+      _subject = null;
+    });
+  }
+
+  /// Back to the top, where another page begins.
+  void _rise() {
+    if (!_list.hasClients) return;
+    _list.animateTo(
+      0,
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 380),
+      curve: Curves.easeOutCubic,
+    );
   }
 
   /// The Today tab, from the panel of the day or the streak by the title.
@@ -638,8 +697,10 @@ class ExploreScreenState extends State<ExploreScreen>
         Remote.revision,
         // Courses published since the build: Learn's shelf has them at once.
         CourseCatalog.revision,
-        // A course begun is in Continue as the reader comes back to it.
+        // A course begun is in Continue as the reader comes back to it, and
+        // a lesson done is a step further on its path.
         GoalProgress.instance,
+        CourseProgress.instance,
       ]),
       builder: (context, _) => _sections(
         context,
@@ -649,6 +710,10 @@ class ExploreScreenState extends State<ExploreScreen>
         // said it again.
         head: _SubjectRow(
           selected: _subject,
+          page: page,
+          pages: _pages,
+          language: language,
+          onPage: _turnTo,
           onDoor: _openDoor,
           onSearch: () {
             Analytics.capture('explore search opened');
@@ -659,11 +724,7 @@ class ExploreScreenState extends State<ExploreScreen>
           },
           // A subject, All, or the lit subject again — the last two both
           // clear it, so the way back is whichever the finger finds first.
-          onPick: (name) {
-            final String? next = name == _subject ? null : name;
-            Analytics.capture('explore filtered', {'subject': next ?? 'all'});
-            setState(() => _subject = next);
-          },
+          onPick: (name) => _narrow(name == _subject ? null : name),
         ),
       ),
     );
@@ -687,7 +748,10 @@ class ExploreScreenState extends State<ExploreScreen>
       slots = exploreSlots(
         context,
         this,
-        _withDay(withAimShelf(widget.app, exploreSections(Remote.config))),
+        // A page of its own is its own list, as the document gives it: the
+        // day's rows and the special theme are Explore's.
+        _lit?.sections ??
+            _withDay(withAimShelf(widget.app, exploreSections(Remote.config))),
         widget.app.remoteContext(language),
       );
     } finally {
@@ -724,7 +788,7 @@ class ExploreScreenState extends State<ExploreScreen>
         ),
         // A message from the server, when one is due on Explore, over the
         // shelves of every subject (lib/widgets/remote_message.dart).
-        if (_subject == null)
+        if (_subject == null && page == null)
           SliverToBoxAdapter(
             child: RemoteMessageSlot(
               app: widget.app,
@@ -741,29 +805,12 @@ class ExploreScreenState extends State<ExploreScreen>
                 bookPlayerRoom(context) +
                 resumeDockRoom(context, widget.app),
           ),
-          // A subject in view: the way into its own journey, among
-          // the shelves after the first two, never over them (the
-          // owner: the cards first, the journey once the reader
-          // has seen what the subject holds).
-          sliver: ExploreSliver(
-            host: this,
-            slots: slots,
-            moves: true,
-            aside: _subject == null
-                ? null
-                : switch (SubjectJourneyEntry.keyOf(_subject!)) {
-                    final String key => SubjectJourneyEntry(
-                      app: widget.app,
-                      topicKey: key,
-                    ),
-                    null => null,
-                  },
-          ),
+          sliver: ExploreSliver(host: this, slots: slots, moves: true),
         ),
       ],
     );
 
-    final Color? wash = colourOf(_event?.tint);
+    final Color? wash = page == null ? colourOf(_event?.tint) : null;
     return Stack(
       children: [
         // A special theme's tint, behind the shelves at the top of the page.
@@ -872,46 +919,40 @@ class ExploreScreenState extends State<ExploreScreen>
 
   Widget _found(BuildContext context) {
     final String asked = _query.trim();
-    final List<Pill> rows = asked.isEmpty
-        ? const []
-        : searchPills(asked, home: widget.app.place);
-    // What the server found besides, its bank being the newest: added to the
-    // phone's and never in its place, so an answer of nothing empties no
-    // list. Less a card about a place this reader no longer lives in: the
-    // server knows the place their backup holds, and the phone the one they
-    // have now.
-    if (asked.isNotEmpty && _serverHitsFor == asked) {
-      final Set<String> had = {for (final Pill p in rows) p.id};
-      for (final Pill p in _serverHits ?? const <Pill>[]) {
-        if (reachesReader(p, widget.app.place) && had.add(p.id)) rows.add(p);
-      }
-    }
-    if (_query.trim().isEmpty) {
+    if (asked.isEmpty) {
       if (_kind case final CardKind kind) return _ofKind(context, kind);
       // Before anything is typed: words to try, the areas by need, and
       // the cards by kind (prototype A7).
       return _start(context);
     }
+    // The paths' answers first: a way through what was asked for, before
+    // the cards that mention it.
+    final List<PathFound> paths = pathsFound(asked, widget.app, context.l10n);
+    final List<Pill> rows = _cardsFor(asked, paths);
     final List<CardBook> books = _booksFor(asked);
-    if (rows.isEmpty && books.isEmpty) {
+    if (rows.isEmpty && books.isEmpty && paths.isEmpty) {
       return _start(context, nothing: context.l10n.nothingForYet(asked));
     }
-    final int head = books.length + 1;
+    final int over = paths.length + books.length, head = over + 1;
     return ListView.builder(
       key: const ValueKey('search-found'),
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 120),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       itemCount: head + rows.length,
       itemBuilder: (context, i) {
-        if (i < books.length) {
+        if (i < paths.length) {
+          return PathFoundRow(app: widget.app, found: paths[i]);
+        }
+        if (i < over) {
+          final CardBook book = books[i - paths.length];
           return _BookFound(
-            book: books[i],
-            heard: BookCover.canListen(widget.app, books[i]),
+            book: book,
+            heard: BookCover.canListen(widget.app, book),
             onTap: () =>
-                openBookPage(context, widget.app, books[i], from: 'search'),
+                openBookPage(context, widget.app, book, from: 'search'),
           );
         }
-        if (i == books.length) {
+        if (i == over) {
           if (rows.isEmpty) return const SizedBox.shrink();
           return Padding(
             padding: const EdgeInsets.only(top: 4, bottom: 10),
@@ -928,6 +969,31 @@ class ExploreScreenState extends State<ExploreScreen>
         );
       },
     );
+  }
+
+  /// The cards a search lists under what it found on the paths ([paths]):
+  /// those that hold the words [asked], then the ones of those paths.
+  ///
+  /// The cards are in English. In another language, where a path answered
+  /// the reader's own word, a card holds that word by chance unless it is
+  /// the very same: "soldi" is money, and no soldier.
+  List<Pill> _cardsFor(String asked, List<PathFound> paths) {
+    final bool whole =
+        paths.isNotEmpty &&
+        Localizations.localeOf(context).languageCode != 'en';
+    List<Pill> found({Iterable<Pill>? from}) =>
+        searchPills(asked, home: widget.app.place, from: from, whole: whole);
+    final Set<String> had = {};
+    return [
+      ...found(),
+      // What the server found besides, its bank being the newest: added to
+      // the phone's and never in its place, so an answer of nothing empties
+      // no list. Less a card about a place this reader no longer lives in:
+      // the server knows the place their backup holds, and the phone the
+      // one they have now.
+      if (_serverHitsFor == asked) ...found(from: _serverHits ?? const []),
+      for (final PathFound f in paths) ...f.cards,
+    ].where((p) => had.add(p.id)).toList();
   }
 
   /// The books whose title or author holds every word [asked], three at most.
@@ -1134,7 +1200,7 @@ class ExploreScreenState extends State<ExploreScreen>
       goalPicked: widget.app.aims.isNotEmpty,
       shown: (s) =>
           kExploreBlocks.containsKey(s.block) &&
-          !isReplaced(s) &&
+          !isReplaced(s, subjectPage: _subject != null) &&
           Audience.allows(s.audience, who, salt: s.id),
       personal: learnForSections(widget.app),
     );
@@ -1301,32 +1367,46 @@ class _Head extends StatelessWidget {
 /// How tall the row of the lens and the subjects is.
 const double _headRow = 50;
 
-/// The ways straight to a kind of thing, between All and the subjects: every
-/// course, every book. Both shelves stand three screens down the page, and a
-/// reader who came for them had no other way (owner, 28 December 2026). Each
-/// opens the page its shelf's See all does. Which, and in which order, is the
-/// server's to say; an empty list takes them away.
+/// The ways straight to every course and every book, between All and the
+/// subjects, each opening the page its shelf's See all does. None since Books
+/// & courses is a page of Explore itself (`explore.pages`, owner, 28 December
+/// 2026: "a page of Explore, not one that opens"); the server can put them
+/// back.
 const RemoteNames kExploreDoors = RemoteNames(
   'explore.doors',
-  fallback: ['courses', 'books'],
+  fallback: [],
   of: ['books', 'courses'],
 );
 
 /// Every subject, across the top, narrowing every shelf at once, after the
-/// lens, All and the doors ([kExploreDoors]).
+/// lens, All, the pages of Explore's own ([ExplorePage]) and the doors
+/// ([kExploreDoors]). The chip that is lit is always in sight, whoever lit
+/// it: one opened from a shelf further down comes to the middle of the row.
 ///
 /// The mark keeps the subject's colour even when the chip is not chosen,
 /// which is what makes the row readable as a palette rather than as a row
 /// of grey pills.
-class _SubjectRow extends StatelessWidget {
+class _SubjectRow extends StatefulWidget {
   const _SubjectRow({
     required this.selected,
+    required this.page,
+    required this.pages,
+    required this.language,
     required this.onPick,
+    required this.onPage,
     required this.onSearch,
     required this.onDoor,
   });
 
   final String? selected;
+
+  /// The page in view, by its id, or null.
+  final String? page;
+  final List<ExplorePage> pages;
+  final String language;
+
+  /// One of [pages], tapped.
+  final ValueChanged<String> onPage;
 
   /// One of [kExploreDoors], tapped.
   final ValueChanged<String> onDoor;
@@ -1348,151 +1428,194 @@ class _SubjectRow extends StatelessWidget {
   ];
 
   @override
+  State<_SubjectRow> createState() => _SubjectRowState();
+}
+
+class _SubjectRowState extends State<_SubjectRow> {
+  final GlobalKey _lit = GlobalKey();
+
+  @override
+  void didUpdateWidget(_SubjectRow old) {
+    super.didUpdateWidget(old);
+    if (old.selected == widget.selected && old.page == widget.page) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final BuildContext? chip = _lit.currentContext;
+      if (!mounted || chip == null) return;
+      Scrollable.ensureVisible(
+        chip,
+        alignment: 0.5,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 320),
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final List<String> doors = kExploreDoors.value;
+    final p = context.p;
+    final l = context.l10n;
+    final bool all = widget.selected == null && widget.page == null;
+    final List<Widget> chips = [
+      _Lens(onTap: widget.onSearch),
+      // "All" first, so the way back to everything is a chip and not the
+      // knowledge that tapping the lit one again clears it.
+      _Chip(
+        // The key says which subject and whether it is chosen, so the one
+        // thing this row does can be seen from outside it.
+        key: ValueKey('subject-${l.all}-${all ? 'on' : 'off'}'),
+        lit: all ? _lit : null,
+        label: l.all,
+        on: all,
+        colour: p.inverse,
+        ink: p.onInverse,
+        onTap: () => widget.onPick(null),
+      ),
+      for (final ExplorePage page in widget.pages)
+        _Chip(
+          key: ValueKey(
+            'page-${page.id}-${page.id == widget.page ? 'on' : 'off'}',
+          ),
+          lit: page.id == widget.page ? _lit : null,
+          label: page.title(widget.language) ?? l.booksAndCourses,
+          on: page.id == widget.page,
+          colour: p.inverse,
+          ink: p.onInverse,
+          mark: (ink) => ProfileMark(
+            page.icon == 'course' ? ProfileMarks.course : ProfileMarks.book,
+            size: 15,
+            color: ink,
+          ),
+          onTap: () => widget.onPage(page.id),
+        ),
+      for (final String door in kExploreDoors.value)
+        _Chip(
+          key: ValueKey('explore-door-$door'),
+          label: door == 'books' ? l.learnBooksTitle : l.learnCoursesTitle,
+          mark: (ink) => ProfileMark(
+            door == 'books' ? ProfileMarks.book : ProfileMarks.course,
+            size: 15,
+            color: ink,
+          ),
+          onTap: () => widget.onDoor(door),
+        ),
+      for (final MixSubject subject in _SubjectRow.subjects)
+        _subject(context, subject),
+    ];
     return SizedBox(
-      height: 50,
-      child: ListView.separated(
+      height: _headRow,
+      child: SingleChildScrollView(
         key: const ValueKey('explore-chips'),
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        // "All" first, so the way back to everything is a chip and not
-        // the knowledge that tapping the lit one again clears it.
-        itemCount: subjects.length + 2 + doors.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 7),
-        itemBuilder: (context, i) {
-          if (i == 0) return _Lens(onTap: onSearch);
-          i -= 1;
-          if (i > 0 && i <= doors.length) {
-            final String door = doors[i - 1];
-            return _Door(door: door, onTap: () => onDoor(door));
-          }
-          if (i > doors.length) i -= doors.length;
-          final MixSubject? subject = i == 0 ? null : subjects[i - 1];
-          final bool on = subject == null
-              ? selected == null
-              : selected == subject.name;
-          // Thinking's white would vanish on paper: lit, it takes the
-          // page's inverse, and its mark the ink.
-          final bool white = subject?.key == 'thinking';
-          final Color lit = subject == null || white
-              ? context.p.inverse
-              : subject.color;
-          final Color ink = subject == null
-              ? (on ? context.p.onInverse : context.p.ink)
-              : (on ? inkOn(lit) : context.p.ink);
-          return Semantics(
-            // The key says which subject and whether it is chosen, so the
-            // one thing this row does can be seen from outside it.
-            key: ValueKey(
-              'subject-${subject?.name ?? context.l10n.all}-${on ? 'on' : 'off'}',
-            ),
-            button: true,
-            selected: on,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => onPick(subject?.name),
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 250),
-                  height: 36,
-                  constraints: const BoxConstraints(minWidth: 44),
-                  padding: const EdgeInsets.symmetric(horizontal: 13),
-                  decoration: BoxDecoration(
-                    color: on ? lit : context.p.ink.withValues(alpha: 0.06),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (subject != null) ...[
-                        SubjectIcon(
-                          subject: subject.name,
-                          size: 14,
-                          ink: on
-                              ? ink
-                              : (white
-                                    ? context.p.ink
-                                    : legibleOn(
-                                        subject.color,
-                                        context.p.surface,
-                                      )),
-                        ),
-                        const SizedBox(width: 8),
-                      ],
-                      Text(
-                        // In the reader's language: the name is the key,
-                        // never the label.
-                        subject == null
-                            ? context.l10n.all
-                            : context.l10n.subjectOf(subject.name),
-                        style: AppText.body(
-                          size: 12.5,
-                          weight: FontWeight.w600,
-                          color: on
-                              ? ink
-                              : context.p.ink.withValues(alpha: 0.62),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final (int i, Widget chip) in chips.indexed) ...[
+              if (i > 0) const SizedBox(width: 7),
+              chip,
+            ],
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _subject(BuildContext context, MixSubject subject) {
+    final p = context.p;
+    final bool on = widget.selected == subject.name;
+    // Thinking's white would vanish on paper: lit, it takes the page's
+    // inverse, and its mark the ink.
+    final bool white = subject.key == 'thinking';
+    final Color colour = white ? p.inverse : subject.color;
+    return _Chip(
+      key: ValueKey('subject-${subject.name}-${on ? 'on' : 'off'}'),
+      lit: on ? _lit : null,
+      // In the reader's language: the name is the key, never the label.
+      label: context.l10n.subjectOf(subject.name),
+      on: on,
+      colour: colour,
+      ink: inkOn(colour),
+      mark: (ink) => SubjectIcon(
+        subject: subject.name,
+        size: 14,
+        ink: on ? ink : (white ? p.ink : legibleOn(subject.color, p.surface)),
+      ),
+      onTap: () => widget.onPick(subject.name),
     );
   }
 }
 
-/// A way straight to every course or every book: a chip of the row like a
-/// subject's, its mark in the ink, for it is no subject.
-class _Door extends StatelessWidget {
-  const _Door({required this.door, required this.onTap});
+/// One chip of the row: its mark, its name, and its colour once it is lit.
+class _Chip extends StatelessWidget {
+  const _Chip({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.lit,
+    this.on = false,
+    this.colour,
+    this.ink,
+    this.mark,
+  });
 
-  final String door;
+  final String label;
   final VoidCallback onTap;
+
+  /// What the row finds the lit chip by.
+  final GlobalKey? lit;
+  final bool on;
+
+  /// Its ground and its ink once it is lit.
+  final Color? colour;
+  final Color? ink;
+
+  /// Its mark, drawn in the ink it is handed.
+  final Widget Function(Color ink)? mark;
 
   @override
   Widget build(BuildContext context) {
-    final Color ink = context.p.ink;
+    final p = context.p;
+    final Color said = on ? ink! : p.ink;
     return Semantics(
-      key: ValueKey('explore-door-$door'),
+      key: lit,
       button: true,
+      selected: on,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: Container(
-            height: 36,
-            padding: const EdgeInsets.symmetric(horizontal: 13),
-            decoration: BoxDecoration(
-              color: ink.withValues(alpha: 0.06),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ProfileMark(
-                  door == 'books' ? ProfileMarks.book : ProfileMarks.course,
-                  size: 15,
-                  color: ink,
-                ),
-                const SizedBox(width: 7),
-                Text(
-                  door == 'books'
-                      ? context.l10n.learnBooksTitle
-                      : context.l10n.learnCoursesTitle,
-                  style: AppText.body(
-                    size: 12.5,
-                    weight: FontWeight.w600,
-                    color: ink.withValues(alpha: 0.62),
+        child: SizedBox(
+          height: _headRow,
+          child: Align(
+            alignment: Alignment.topCenter,
+            widthFactor: 1,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              height: 36,
+              constraints: const BoxConstraints(minWidth: 44),
+              padding: const EdgeInsets.symmetric(horizontal: 13),
+              decoration: BoxDecoration(
+                color: on ? colour : p.ink.withValues(alpha: 0.06),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (mark case final Widget Function(Color) draw) ...[
+                    draw(said),
+                    const SizedBox(width: 8),
+                  ],
+                  Text(
+                    label,
+                    style: AppText.body(
+                      size: 12.5,
+                      weight: FontWeight.w600,
+                      color: on ? said : p.ink.withValues(alpha: 0.62),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

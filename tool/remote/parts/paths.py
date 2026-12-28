@@ -1,0 +1,205 @@
+"""The paths (remote/paths.json): one for every subject and one for every
+skill, a chapter at a time.
+
+    {"subjects": {"economics": {
+       "line": {"en": "See through prices, money and the news.", "it": "…"},
+       "chapters": [
+         {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
+          "steps": ["pricing_tricks", "everyday_costs/2", "course:economics-price-tricks"],
+          "books": ["nudge"]}]}},
+     "skills": {"money": {"chapters": [
+         {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
+
+A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
+`pricing_tricks/2`, the ten after them; in a skill the theme comes with its
+subject, `economics.pricing_tricks`), a course (`course:<id>`), or cards
+named one by one with a title of their own:
+
+    {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-because", …]}
+
+The app (lib/paths/) passes over what it cannot find, and what a path does
+not name goes in "Go deeper", after its last chapter, by itself. A subject
+or a skill left out has the path the build makes of its themes.
+
+`find` is what else Explore's search finds them by: the words people type, by
+language, under the path (`space`, `skill.persuade`), the chapter
+(`skill.money/mo-invest`), the theme (`psychology.sleep_and_dreams`) or the
+course (`course:body-sleep`) they lead to:
+
+    "find": {"skill.persuade": {"en": ["negotiate", "sales"], "it": ["negoziare"]}}
+
+A reader is answered by the words of their language and by the English ones:
+a "chef" is a cook in English and the boss in German.
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from functools import lru_cache
+
+from parts import kit
+from parts.explore import bank, subjects
+from parts.messages import books, courses
+
+THEME = re.compile(r"([a-z0-9_]+\.[a-z0-9_]+)(?:/([1-3]))?\Z")
+SKILLS = kit.ROOT / "lib" / "data" / "skills.dart"
+
+# As lib/explore/blocks/core/paths_block.dart counts them.
+STEP = 10
+PARTS = 3
+
+LINE, TITLE, NAME = 90, 60, 60
+
+
+@lru_cache(maxsize=1)
+def skills() -> tuple[str, ...]:
+    text = SKILLS.read_text(encoding="utf-8")
+    body = text[text.index("enum Skill"):]
+    return tuple(re.findall(r"\n  ([a-z]+)\(", body))
+
+
+@lru_cache(maxsize=1)
+def _ideas() -> set[str]:
+    """The cards that are a book's ideas, read in the book and not in a path."""
+    return {json.loads(p.read_text(encoding="utf-8")).get("id")
+            for p in (kit.ROOT / "tool" / "cards" / "bank").glob("*/*.json")
+            if '"book":' in p.read_text(encoding="utf-8")}
+
+
+@lru_cache(maxsize=1)
+def themes() -> dict[str, int]:
+    """How many steps of ten each theme has, by its id: "economics.pricing_tricks"."""
+    count = Counter(c["genre"] for i, c in bank().items()
+                    if c.get("genre") and not c["disabled"] and not c["place"] and i not in _ideas())
+    return {k: min(n // STEP, PARTS) for k, n in count.items()}
+
+
+def _step(step, where: str, subject: str | None) -> tuple[list[str], str | None]:
+    """The problems of one step, and the name it is counted by."""
+    if isinstance(step, dict):
+        if set(step) != {"id", "title", "cards"} or not kit.is_id(step.get("id")):
+            return [f"{where}: is {{\"id\", \"title\", \"cards\"}}"], None
+        out = kit.words(step["title"], f"{where}.title", NAME)
+        cards = step["cards"]
+        if not isinstance(cards, list) or not 3 <= len(cards) <= 20:
+            return out + [f"{where}.cards: is a list of 3 to 20 cards"], step["id"]
+        for c in cards:
+            known = bank().get(c) if isinstance(c, str) else None
+            if known is None:
+                out.append(f"{where}.cards: {c!r} is not in tool/cards/bank/")
+            elif known["disabled"]:
+                out.append(f"{where}.cards: {c} is retired")
+        if len(set(map(str, cards))) != len(cards):
+            out.append(f"{where}.cards: names one twice")
+        return out, step["id"]
+    if not isinstance(step, str):
+        return [f"{where}: is a theme, a course or named cards"], None
+    if step.startswith("course:"):
+        known = step[7:] in courses()
+        return ([] if known else [f"{where}: {step[7:]!r} is no course (tool/courses/src/)"]), step
+    # A subject's path names its own themes short: `pricing_tricks`.
+    m = THEME.match(step if subject is None or "." in step else f"{subject}.{step}")
+    if not m or m[1] not in themes():
+        return [f"{where}: {step!r} is no theme with cards (lib/data/genres.dart)"], None
+    part, has = int(m[2] or 1), themes()[m[1]]
+    if part > has:
+        return [f"{where}: {step!r}: the theme has cards for {has} step(s) of ten"], None
+    return [], f"{m[1]}/{part}"
+
+
+def _path(path, where: str, subject: str | None) -> list[str]:
+    keys = {"line", "chapters"}
+    if not isinstance(path, dict) or set(path) - keys or not isinstance(path.get("chapters"), list):
+        return [f"{where}: is {{\"line\", \"chapters\": […]}}"]
+    out = kit.words(path.get("line"), f"{where}.line", LINE, required=False)
+    chapters = path["chapters"]
+    if not 1 <= len(chapters) <= 12:
+        out.append(f"{where}.chapters: is 1 to 12 chapters")
+    ids, steps = set(), set()
+    for i, c in enumerate(chapters):
+        w = f"{where}.chapters[{i}]"
+        if not isinstance(c, dict) or set(c) - {"id", "title", "steps", "books"} or not kit.is_id(c.get("id")):
+            out.append(f"{w}: is an id, a title, steps and books")
+            continue
+        w = f"{where}.{c['id']}"
+        if c["id"] in ids or c["id"] == "deeper":
+            out.append(f"{w}: the id is taken")
+        ids.add(c["id"])
+        out += kit.words(c.get("title"), f"{w}.title", TITLE)
+        if not isinstance(c.get("steps"), list) or not 1 <= len(c["steps"]) <= 8:
+            out.append(f"{w}.steps: is a list of 1 to 8 steps")
+        else:
+            for n, step in enumerate(c["steps"]):
+                bad, name = _step(step, f"{w}.steps[{n}]", subject)
+                out += bad
+                if name and name in steps:
+                    out.append(f"{w}.steps[{n}]: {name} is in the path twice")
+                steps.add(name)
+        named = c.get("books", [])
+        if not isinstance(named, list) or len(named) > 4:
+            out.append(f"{w}.books: is a list of 4 books at the most")
+        else:
+            out += [f"{w}.books: {b!r} is no book the app has" for b in named if b not in books()]
+    return out
+
+
+def _targets(doc) -> set[str]:
+    """What a search can lead to: the paths, their chapters, their themes and courses."""
+    out = set()
+    for key, prefix in (("subjects", ""), ("skills", "skill.")):
+        group = doc.get(key)
+        for name, path in group.items() if isinstance(group, dict) else ():
+            out.add(prefix + name)
+            for c in (path.get("chapters") if isinstance(path, dict) else None) or ():
+                if not isinstance(c, dict):
+                    continue
+                out.add(f"{prefix}{name}/{c.get('id')}")
+                for step in c.get("steps") or ():
+                    if isinstance(step, dict):
+                        out.add(f"thinking.{step.get('id')}")
+                    elif isinstance(step, str):
+                        theme = step.split("/")[0]
+                        out.add(theme if "." in theme or step.startswith("course:") else f"{name}.{theme}")
+    return out
+
+
+def _find(find, doc) -> list[str]:
+    if not isinstance(find, dict):
+        return ["find: is an object, words by language under each path, chapter, theme or course"]
+    out, known = [], _targets(doc)
+    for target, by in find.items():
+        if target not in known:
+            out.append(f"find: {target!r} is no path, chapter, theme or course of these paths")
+        if not isinstance(by, dict) or "en" not in by:
+            out.append(f"find.{target}: is lists of words by language, English among them")
+            continue
+        for lang, words in by.items():
+            where = f"find.{target}.{lang}"
+            if lang not in kit.LANGUAGES:
+                out.append(f"{where}: is not one of the app's languages ({kit.listed(kit.LANGUAGES)})")
+            if not isinstance(words, list) or not 1 <= len(words) <= 20 \
+                    or not all(isinstance(w, str) and 1 <= len(w.strip()) <= 40 for w in words):
+                out.append(f"{where}: is a list of 1 to 20 words, of 40 letters at the most")
+            elif len({w.strip().lower() for w in words}) != len(words):
+                out.append(f"{where}: has a word twice")
+    return out
+
+
+def check(doc) -> list[str]:
+    if doc is None:
+        return []
+    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find"}:
+        return ["is {\"subjects\", \"skills\", \"find\"}"]
+    out = _find(doc.get("find", {}), doc)
+    for key, known in (("subjects", subjects()), ("skills", skills())):
+        group = doc.get(key, {})
+        if not isinstance(group, dict):
+            out.append(f"{key}: is an object, a path under each name")
+            continue
+        for name, path in group.items():
+            if name not in known:
+                out.append(f"{key}: {name!r} is not one of {kit.listed(sorted(known))}")
+                continue
+            out += _path(path, f"{key}.{name}", name if key == "subjects" else None)
+    return out

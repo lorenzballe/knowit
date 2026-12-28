@@ -804,7 +804,7 @@ class FeedBlock extends ExploreBlock
     }
     if (bands.isEmpty) return null;
     final String? title = section.title(host.language);
-    final String? line = section.subtitle(host.language);
+    final String? line = _lineOf(host, section);
     if (title != null && opensChapter(section)) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -832,6 +832,15 @@ class FeedBlock extends ExploreBlock
     section: section,
   );
 }
+
+/// The line under the feed's name: on a subject's page its own, when the
+/// section gives one (`subjectSubtitle`), as "from every subject" is not true
+/// there.
+String? _lineOf(ExploreHost host, ExploreSection section) =>
+    (host.subject == null
+        ? null
+        : section.text('subjectSubtitle', host.language)) ??
+    section.subtitle(host.language);
 
 /// The feed's name as the page's last chapter, with the room its first band
 /// wants under it.
@@ -907,7 +916,7 @@ class _FeedSliverState extends State<FeedSliver> {
     final FeedDeal deal = _current();
     final FeedGrid grid = FeedGrid(_across(context));
     final String? title = section.title(host.language);
-    final String? line = section.subtitle(host.language);
+    final String? line = _lineOf(host, section);
     if (host.app.exploreCapped) {
       _endsAt ??= deal.bands.length;
     } else {

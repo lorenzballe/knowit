@@ -130,7 +130,7 @@ void learnCompat() {
     'remote/examples/explore-today.json',
   ]) {
     test('$doc: a build without the learn block still gets paths and '
-        'courses; a build with it gets learn alone', () {
+        'courses; a build with it gets learn alone, or what took its place', () {
       final List<ExploreSection> all = _served(doc);
       bool drawable(ExploreSection s) =>
           kExploreBlocks.containsKey(s.block) && !isReplaced(s);
@@ -152,7 +152,7 @@ void learnCompat() {
         for (final s in all)
           if (drawable(s)) s.block,
       };
-      expect(now, contains('learn'));
+      expect(now.contains('learn') || now.contains('books-courses'), isTrue);
       expect(now, isNot(contains('paths')));
       expect(now, isNot(contains('courses')));
     });

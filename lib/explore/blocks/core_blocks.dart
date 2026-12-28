@@ -7,6 +7,7 @@ library;
 
 import '../explore_block.dart';
 import 'core/books_block.dart';
+import 'core/books_courses_block.dart';
 import 'core/card_blocks.dart';
 import 'core/continue_block.dart';
 import 'core/cover_block.dart';
@@ -20,11 +21,13 @@ import 'core/hard_block.dart';
 import 'core/inside_block.dart';
 import 'core/learn_block.dart';
 import 'core/learn_for_block.dart';
+import 'core/library_block.dart';
 import 'core/like_saved_block.dart';
 import 'core/line_block.dart';
 import 'core/maths_daily_block.dart';
 import 'core/news_block.dart';
 import 'core/other_blocks.dart';
+import 'core/path_block.dart';
 import 'core/paths_block.dart';
 import 'core/quick_games_block.dart';
 import 'core/shelf_blocks.dart';
@@ -66,4 +69,8 @@ const List<ExploreBlock> blocks = [
   SkillsRowBlock(),
   EventBlock(),
   DailyCardBlock(),
+  PathBlock(),
+  YourPathsBlock(),
+  BooksCoursesBlock(),
+  LibraryBlock(),
 ];

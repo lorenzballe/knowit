@@ -21,6 +21,7 @@ import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../screens/card_path_screen.dart';
+import '../../../remote/knobs.dart';
 import '../../../screens/deck_viewer_screen.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
@@ -35,8 +36,15 @@ import 'learn_block.dart' show openMiniCourses;
 /// How many cards a path holds.
 const int kPathLength = 10;
 
-/// How many of a path's cards the free plan reads: the way in.
-const int kPathFree = 2;
+/// How many of a path's cards the free plan reads: the way in
+/// (`path.freeCards`).
+const RemoteNumber kPathFreeCards = RemoteNumber(
+  'path.freeCards',
+  fallback: 2,
+  min: 1,
+  max: 9,
+);
+int get kPathFree => kPathFreeCards.value;
 
 /// How many parts a theme goes deeper in: ten cards a part, a part for
 /// every whole ten it has, this many at most.
@@ -236,7 +244,11 @@ Future<void> openPath(
   CardPath path, {
   int from = 0,
 }) {
-  app.notePathOpened(path.genre.id, path.topicKey, path.part);
+  app
+    ..notePathOpened(path.genre.id, path.topicKey, path.part)
+    // A theme met anywhere is a step of its subject's path, which is taken
+    // up with it.
+    ..followPath(path.topicKey);
   final bool whole = app.isPlus;
   return Navigator.of(context).push(
     MaterialPageRoute(
@@ -257,10 +269,29 @@ Future<void> openPath(
 /// The card after a path's free cards: how many are left, and the way to
 /// them. Through the plans, and on with the path where it was left.
 class PathMore extends StatelessWidget {
-  const PathMore({super.key, required this.app, required this.path});
+  const PathMore({
+    super.key,
+    required this.app,
+    required this.path,
+    this.name,
+    this.title,
+    this.line,
+    this.go,
+    this.onOpen,
+  });
 
   final AppState app;
   final CardPath path;
+
+  /// The words of whoever opened the cards, when they are not a course on
+  /// its own but a step of a path (lib/paths/path_steps.dart): the step's
+  /// name, how many cards are left in it, what Astute+ opens, and the way on
+  /// once it is open.
+  final String? name;
+  final String? title;
+  final String? line;
+  final String? go;
+  final void Function(BuildContext context)? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -341,7 +372,7 @@ class PathMore extends StatelessWidget {
           ),
           const SizedBox(height: 18),
           Text(
-            context.l10n.themeOf(path.genre).toUpperCase(),
+            (name ?? context.l10n.themeOf(path.genre)).toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppText.label(
@@ -355,7 +386,7 @@ class PathMore extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              context.l10n.pathMoreTitle(left),
+              title ?? context.l10n.pathMoreTitle(left),
               style: AppText.display(
                 size: 24,
                 weight: FontWeight.w600,
@@ -367,7 +398,7 @@ class PathMore extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            context.l10n.pathMoreLine,
+            line ?? context.l10n.pathMoreLine,
             style: AppText.body(
               size: 14.5,
               height: 1.4,
@@ -377,7 +408,7 @@ class PathMore extends StatelessWidget {
           const SizedBox(height: 22),
           _InkButton(
             key: const ValueKey('path-more-go'),
-            label: context.l10n.pathMoreGo,
+            label: go ?? context.l10n.pathMoreGo,
             ink: ink,
             ground: style.color,
             onTap: () => requirePlus(context, app, () {
@@ -385,7 +416,10 @@ class PathMore extends StatelessWidget {
               // where the free cards left it.
               final NavigatorState nav = Navigator.of(context);
               nav.pop();
-              openPath(nav.context, app, path, from: kPathFree);
+              final open = onOpen;
+              open == null
+                  ? openPath(nav.context, app, path, from: kPathFree)
+                  : open(nav.context);
             }, source: 'paths'),
           ),
         ],

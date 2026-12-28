@@ -1811,12 +1811,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get subjectLevel => 'Seviye';
 
   @override
-  String get subjectNext => 'Sıradaki senin için';
-
-  @override
-  String get subjectNextLine => 'Seviyenin bir basamak üstü.';
-
-  @override
   String subjectInside(String subject) {
     return '$subject içinde';
   }
@@ -9029,21 +9023,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => 'Kurslar';
-
-  @override
   String sjLessons(int done, int total) {
     return '$done/$total ders';
   }
 
   @override
   String get sjContinue => 'Devam et';
-
-  @override
-  String get sjStart => 'Başla';
-
-  @override
-  String get sjBooks => 'Kitaplar';
 
   @override
   String get sjFinished => 'Bitti';
@@ -9069,26 +9054,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return 'Doğruluğun, haftaların, kursların ve kitapların, ve unutmadan tekrar edeceklerin. Hepsi $subject alanında.';
+    return 'Yolun her adımı, doğruluğun, haftaların ve unutmadan tekrar edeceklerin. Hepsi $subject alanında.';
   }
 
   @override
   String get sjUnlock => 'Astute+ ile aç';
-
-  @override
-  String sjEntryStart(String subject) {
-    return '$subject yolculuğuna başla';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return 'Seviye $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '%$pct doğru';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -10196,4 +10166,96 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Ayarlar';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return 'Bölüm $n / $total';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n adım',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n adım daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n soru',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => 'Kendini sına';
+
+  @override
+  String get pathWalked => 'Bu yolu tamamladın.';
+
+  @override
+  String get pathFreeNote => 'Her yolun ilk adımı ücretsiz.';
+
+  @override
+  String get pathOpenAll => 'Bütün yolları aç';
+
+  @override
+  String get pathStepDone => 'Adım tamam.';
+
+  @override
+  String get pathChapterDone => 'Bölüm tamam.';
+
+  @override
+  String get pathBack => 'Yola dön';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Bu adımda $n kart daha',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine =>
+      'Astute+ ile her yol senin, ilk adımdan sonuncusuna.';
+
+  @override
+  String get pathCheckAll => 'Hepsi aklında kalmış.';
+
+  @override
+  String get pathCheckMost => 'Çoğu aklında kalmış.';
+
+  @override
+  String get pathCheckSome =>
+      'Bir kısmı aklından uçmuş. Bölümü yeniden oku, sonra başka sorular dene.';
+
+  @override
+  String get pathCheckAgain => 'Başka sorular dene';
+
+  @override
+  String get yourPaths => 'Yolların';
+
+  @override
+  String get everyPath => 'Bütün yollar';
+
+  @override
+  String get booksAndCourses => 'Kitaplar ve kurslar';
 }

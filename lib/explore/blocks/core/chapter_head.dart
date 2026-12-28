@@ -22,31 +22,47 @@ const RemoteNumber kChapterSize = RemoteNumber(
 /// Whether [section] opens a chapter (`"chapter": true`).
 bool opensChapter(ExploreSection section) => section.json['chapter'] == true;
 
+/// Whether a rule separates the chapter [section] opens from what stands
+/// over it: not where it is the first thing on its page (`"rule": false`).
+bool ruled(ExploreSection section) => section.json['rule'] != false;
+
 /// A thin rule across the page, the chapter's title in the display face, and
 /// one quiet [line] under it.
 class ChapterHead extends StatelessWidget {
-  const ChapterHead({super.key, required this.title, this.line});
+  const ChapterHead({
+    super.key,
+    required this.title,
+    this.line,
+    this.rule = true,
+  });
 
   final String title;
   final String? line;
+
+  /// Whether the rule stands over it.
+  final bool rule;
 
   @override
   Widget build(BuildContext context) {
     final p = context.p;
     final String? under = line;
-    return Padding(
+    return Container(
+      // The page's width, rule or no rule: its words start where every
+      // shelf's do.
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ExcludeSemantics(
-            child: Container(
-              height: 1,
-              width: double.infinity,
-              color: p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
+          if (rule) ...[
+            ExcludeSemantics(
+              child: Container(
+                height: 1,
+                color: p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
+              ),
             ),
-          ),
-          const SizedBox(height: 24),
+            const SizedBox(height: 24),
+          ],
           Semantics(
             header: true,
             // Even lines: "When you have / fifteen minutes", never a word

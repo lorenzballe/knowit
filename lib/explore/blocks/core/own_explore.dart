@@ -378,3 +378,37 @@ final List<ExploreSection> kOwnExplore = List.unmodifiable([
   for (final Map<String, Object?> json in kOwnExploreJson)
     ExploreSection.fromJson(json),
 ]);
+
+/// The build's own pages of Explore (`explore.pages`), when the document
+/// names none: Books & courses, what was begun first, then the week's book,
+/// the courses, what the founders read, and every book.
+const List<Map<String, Object?>> kOwnExplorePagesJson = [
+  {
+    'id': 'learn',
+    'icon': 'book',
+    'sections': [
+      {
+        'id': 'learn-begun',
+        'block': 'continue',
+        'gap': 8,
+        'kinds': ['course', 'book'],
+      },
+      {'id': 'learn-week', 'block': 'books', 'only': 'week'},
+      {'id': 'learn-courses', 'block': 'learn', 'books': false},
+      {'id': 'learn-founders', 'block': 'founders'},
+      {'id': 'learn-library', 'block': 'library', 'chapter': true, 'gap': 48},
+    ],
+  },
+];
+
+final List<ExplorePage> kOwnExplorePages = List.unmodifiable([
+  for (final Map<String, Object?> json in kOwnExplorePagesJson)
+    ExplorePage(
+      id: json['id']! as String,
+      sections: List.unmodifiable([
+        for (final Object? section in json['sections']! as List<Object?>)
+          ExploreSection.fromJson(section! as Map<String, Object?>),
+      ]),
+      json: json,
+    ),
+]);

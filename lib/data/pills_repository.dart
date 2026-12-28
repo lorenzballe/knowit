@@ -614,40 +614,113 @@ List<Pill> _oneTopicFirst(List<Pill> pills) {
   return [...byTopic.values, ...rest];
 }
 
-/// Free-text search across the whole pool — question, answer and topic.
+/// Free-text search across the whole pool — question, answer and topic — or
+/// across [from], what the server found.
 ///
 /// A card about a place is in the pool only for a reader who lives there
 /// ([home]): searching for Modena from Palermo finds nothing that was
-/// written for Modena. Everything else is in the bank's order, so a reader
-/// with no place finds exactly what they always found.
-List<Pill> searchPills(String query, {Place? home}) {
+/// written for Modena.
+///
+/// Every word typed, wherever it stands ("money saving" finds "saving
+/// money"): the cards that ask about it before those that mention it, and
+/// in each the word itself before a longer one it begins, so "art" is not
+/// led by an artery. A word inside another ("art" in "heart") only where
+/// nothing else is found. [whole] asks for the word itself: in a language
+/// that is not the cards', a word that begins an English one is not it
+/// ("soldi" is no "soldiers").
+List<Pill> searchPills(
+  String query, {
+  Place? home,
+  Iterable<Pill>? from,
+  bool whole = false,
+}) {
   final q = query.trim().toLowerCase();
   // A book's ideas are read in the book, from its row, not found one by one.
-  final Iterable<Pill> pool = PillBank.live.where(
+  final Iterable<Pill> pool = (from ?? PillBank.live).where(
     (p) =>
         p.book == null &&
         (p.place == null || placeFit(p.place!, home) != PlaceFit.none),
   );
   if (q.isEmpty) return pool.toList();
-  // Every word typed, wherever it stands ("money saving" finds "saving
-  // money"); the cards that ask about it before those that mention it.
-  final List<String> words = q.split(RegExp(r'\s+'));
-  final List<Pill> asks = [];
-  final List<Pill> mentions = [];
+  final List<String> words = [
+    for (final String w in q.split(RegExp(r'\s+')))
+      // "habits" is asked of a card on a habit too.
+      w.length > 4 && w.endsWith('s') && !w.endsWith('ss')
+          ? w.substring(0, w.length - 1)
+          : w,
+  ];
+  // Three letters begin half the dictionary.
+  final bool little = words.any((w) => w.length < 4);
+  final List<List<Pill>> found = List.generate(4, (_) => []);
+  final List<Pill> inside = [];
   for (final Pill p in pool) {
     final String question = p.question.toLowerCase();
-    if (words.every(question.contains)) {
-      asks.add(p);
+    final int asks = _holds(question, words);
+    if (asks == _itself || asks == _begun) {
+      found[asks == _itself
+              ? 0
+              : little
+              ? 3
+              : 1]
+          .add(p);
       continue;
     }
-    final String hay =
-        '$question ${p.answer} ${p.topic} ${p.barMove} '
-                '${p.keywords.join(' ')}'
-            .toLowerCase();
-    if (words.every(hay.contains)) mentions.add(p);
+    final int says = _holds(
+      '$question ${p.answer} ${p.topic} ${p.barMove} ${p.keywords.join(' ')}'
+          .toLowerCase(),
+      words,
+    );
+    switch (says) {
+      case _itself:
+        found[2].add(p);
+      case _begun:
+        found[3].add(p);
+      case _within:
+        inside.add(p);
+    }
   }
-  return [...asks, ...mentions];
+  if (whole) return [...found[0], ...found[2]];
+  final List<Pill> all = [for (final List<Pill> f in found) ...f];
+  return all.isEmpty ? inside : all;
 }
+
+/// How a word stands in a text: not at all, inside a longer word, at the
+/// beginning of one, or by itself (its plural included).
+const int _absent = 0, _within = 1, _begun = 2, _itself = 3;
+
+/// How [text], in small letters, holds [words]: as the worst of them.
+int _holds(String text, List<String> words) {
+  int worst = _itself;
+  for (final String word in words) {
+    int best = _absent;
+    for (
+      int at = text.indexOf(word);
+      at >= 0 && best < _itself;
+      at = text.indexOf(word, at + 1)
+    ) {
+      if (at > 0 && _isLetter(text.codeUnitAt(at - 1))) {
+        best = math.max(best, _within);
+        continue;
+      }
+      int end = at + word.length;
+      if (end < text.length && text[end] == 's') end++;
+      best = end >= text.length || !_isLetter(text.codeUnitAt(end))
+          ? _itself
+          : math.max(best, _begun);
+    }
+    if (best == _absent) return _absent;
+    worst = math.min(worst, best);
+  }
+  return worst;
+}
+
+/// Whether a character is part of a word: a letter, of any alphabet, or a
+/// figure.
+bool _isLetter(int c) =>
+    (c >= 0x30 && c <= 0x39) ||
+    (c >= 0x61 && c <= 0x7a) ||
+    (c >= 0x41 && c <= 0x5a) ||
+    (c >= 0xc0 && c != 0xd7 && c != 0xf7 && (c < 0x2000 || c > 0x206f));
 
 /// Orders pills so each subject turns up about as often as it was asked for.
 ///
