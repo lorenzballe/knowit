@@ -58,8 +58,9 @@ ricontrolla misure e testi.
 4. **Il file dell'app** (Produzione → Crea nuova release). GitHub lo prepara,
    la firma la metti tu, sul computer che ha la chiave di Google Play:
    - su GitHub apri **Actions → Android bundle**, l'ultima riga con la
-     spunta verde, e in fondo alla pagina scarica **astute-aab-1.0.3-10**
-     (resta lì sette giorni; se non c'è più, «Run workflow» lo rifà);
+     spunta verde, e in fondo alla pagina scarica **astute-aab-1.0.3-11**,
+     o quello col numero più alto (resta lì sette giorni; se non c'è più,
+     «Run workflow» lo rifà);
    - sul computer, nella cartella del progetto:
      `bash tool/release/firma_android.sh`. Prende da solo l'ultimo file
      scaricato, toglie la firma di prova, mette la tua e dice dove ha messo
