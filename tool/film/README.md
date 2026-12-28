@@ -1,6 +1,6 @@
 # The launch film
 
-85 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
+86 seconds, 1920x1080, 30 fps, 120 beats a minute. Every frame is a function of time, so a render is always the same.
 
 | File | What it makes |
 | --- | --- |
@@ -12,7 +12,7 @@
 | `build.py` | puts icons, sprite and scripts into `film.html` |
 | `score.py` | the music and sounds, written on the film's own cuts: `python score.py <folder of sound effects>` |
 | `wall.py` | the 70 cards of the wall, only those the owner kept, in the order of the colour wheel (`a/x/`, `wall.json`) |
-| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 85` |
+| `prev.sh`, `prev.cjs` | a quick look at the whole film in about a minute: `bash prev.sh 86` |
 | `shot.cjs` | single stills, to look before rendering: `node shot.cjs 4.8,51 out` |
 | `render.cjs` | a piece of the film, with motion blur: `node render.cjs <from> <to> piece.mp4` |
 
@@ -28,10 +28,12 @@ What the film says must stay true: every question comes from a card of the app, 
 
 The hard cards of the double row are the ringed pictures in `web/cards/thumbs/large` (`hard.py`). The four cards seen from inside (straw, eclipse, jerks, one word) are filmed five times their size: `SHORT=1 SC=5 PRE=x_ node cards6.cjs <id>`, with `pointerdown` taken out of the events that draw a finger.
 
-## Two endings (28 December 2026)
+## The cut of 28 December 2026 (86 s)
 
-The first 31.5 seconds are the same. `film.js` (73 s) goes on with the tree of light and Adelson's checkerboard
-(card `art-light-2`; `board.py` draws it, and prints that the two tiles are one grey). `film_face.js` (55 s) goes on
-with a face of light (card `philosophy-identity-2`; `face.py` makes its points from MediaPipe's canonical face model,
-Apache 2.0). The music for each: `score.py <sfx folder> A` or `B`. `WARP` in the clock says how the scenes' own times
-become the film's: that is where a scene is made quicker.
+A tree is built from what it takes in, and so are you: the tree of light goes into the air, then grows back with five
+lines the cards leave ("move" of `life-kindness-4`, `psychology-sunk-cost-10`, `psychology-comparison-2`,
+`psychology-book-stumbling-on-happiness-1`, `thinking-two-four-seven`), under the last one
+(`philosophy-past-and-future-selves-1`), and its dust lands on the app's own A (`mark.py` makes the letter and its
+points from the iOS icon). The music: `score.py <sfx folder> A`. `WARP` in the clock says how the scenes' own times
+become the film's: that is where a scene is made quicker. The end shows both stores: publish it only when the app is
+on the App Store too, or take that badge out.
