@@ -22,6 +22,7 @@ class MagicCard extends StatefulWidget {
     required this.line,
     required this.action,
     required this.onAction,
+    this.eyebrowShort,
     this.note,
     this.skip,
     this.onSkip,
@@ -55,6 +56,9 @@ class MagicCard extends StatefulWidget {
   );
 
   final String eyebrow;
+
+  /// The eyebrow where the whole of it would take a second line.
+  final String? eyebrowShort;
 
   /// Where the reader's week has got to, under the eyebrow, with a key to
   /// find it by: that a week kept makes tomorrow one more of their own.
@@ -151,7 +155,7 @@ class _MagicCardState extends State<MagicCard>
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Eyebrow(widget.eyebrow),
+                Eyebrow(_eyebrow(context, box.maxWidth)),
                 if (note)
                   if (widget.note case final (String, String) said) ...[
                     const SizedBox(height: 12),
@@ -210,6 +214,24 @@ class _MagicCardState extends State<MagicCard>
         ),
       ),
     );
+  }
+
+  String _eyebrow(BuildContext context, double width) {
+    final String? short = widget.eyebrowShort;
+    if (short == null || !width.isFinite) return widget.eyebrow;
+    final TextPainter p = TextPainter(
+      text: TextSpan(
+        text: widget.eyebrow.toUpperCase(),
+        style: DefaultTextStyle.of(context).style
+            .merge(AppText.label(size: 11, spacing: 1.3)),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+      maxLines: 1,
+    )..layout(maxWidth: width);
+    final bool over = p.didExceedMaxLines;
+    p.dispose();
+    return over ? short : widget.eyebrow;
   }
 
   /// How tall the picture stands: the tallest it may be with air round it
@@ -309,13 +331,13 @@ class _MagicCardState extends State<MagicCard>
       size -= 1;
     }
     // The eyebrow's row: its mark, or its words as the face sets them,
-    // whichever is taller — at the largest text sizes, the words.
+    // whichever is taller — at the largest text sizes, the words, on the
+    // lines a long name takes there.
     final double eyebrow = math.max(
       15,
       measure(
-        widget.eyebrow.toUpperCase(),
+        _eyebrow(context, box.maxWidth).toUpperCase(),
         AppText.label(size: 11, spacing: 1.3),
-        lines: 1,
       ),
     );
     final double chrome =

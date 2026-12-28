@@ -171,14 +171,43 @@ def themed(*own: str, words: bool = True, source: bool = True) -> Callable[[dict
 
 
 def feed(section: dict) -> list[str]:
-    problems = shelf("chapter")(section) + _chapter(section)
+    problems = shelf("chapter", "rule", "subjectSubtitle")(section) + _chapter(section)
+    # Under its name on a subject's page, where `subtitle` may not be true.
+    if "subjectSubtitle" in section:
+        problems += _words(section, "subjectSubtitle")
     if section.get("chapter") is True and "title" not in section:
         problems.append("a chapter's head is its name: the feed needs a `title`")
     return problems
 
 
+def library(section: dict) -> list[str]:
+    """Every book, down the foot of the page."""
+    return shelf("chapter", "rule")(section) + _chapter(section)
+
+
+# What a reader can have begun (Started.kind).
+KINDS = {"course", "goal", "path", "book"}
+
+
+def going_on(section: dict) -> list[str]:
+    problems = shelf("limit", "kinds")(section)
+    kinds = section.get("kinds", ["course"])
+    if not isinstance(kinds, list) or not kinds or any(k not in KINDS for k in kinds):
+        problems.append(f"`kinds` keeps it to some of what was begun: {', '.join(sorted(KINDS))}")
+    return problems
+
+
+def books_courses(section: dict) -> list[str]:
+    problems = shelf("limit", "page")(section)
+    if "page" in section and (not isinstance(section["page"], str) or not section["page"]):
+        problems.append("`page` is the id of the page its See all lights (`pages`)")
+    return problems
+
+
 def books(section: dict) -> list[str]:
-    problems = shelf("library", "givesWay", "lines")(section)
+    problems = shelf("library", "givesWay", "lines", "only")(section)
+    if section.get("only", "week") != "week":
+        problems.append("`only` is week: the week's book alone, without the others")
     lines = section.get("lines", {})
     if not isinstance(lines, dict):
         problems.append("`lines` is what each book gives, by the book's id: {\"sapiens\": {\"en\": \"...\"}}")
@@ -412,7 +441,7 @@ def single(section: dict) -> list[str]:
 
 
 def text(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | {"text", "kind", "by", "subject", "style", "chapter", "line"})
+    problems = _fields(section, WORDS | {"text", "kind", "by", "subject", "style", "chapter", "rule", "line"})
     problems += _words(section, "text", required=True)
     problems += _chapter(section)
     if section.get("chapter") is True and section.get("kind") != "headline":
@@ -437,9 +466,15 @@ def text(section: dict) -> list[str]:
 
 def _chapter(section: dict) -> list[str]:
     """`chapter`: the section's head is a chapter's (chapter_head.dart)."""
+    problems = []
     if "chapter" in section and not isinstance(section["chapter"], bool):
-        return ["`chapter` is true or false"]
-    return []
+        problems.append("`chapter` is true or false")
+    if "rule" in section:
+        if not isinstance(section["rule"], bool):
+            problems.append("`rule` is true or false: the line over a chapter's head")
+        elif section.get("chapter") is not True:
+            problems.append("`rule` is the line over a chapter's head, and this opens none (`chapter`: true)")
+    return problems
 
 
 def _subject(section: dict) -> list[str]:
@@ -633,7 +668,18 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "founders": shelf(),
     # What the reader started and left: a path read partway, a book
     # stopped at an idea. Works out its own; none started, no section.
-    "continue": shelf("limit"),
+    # `kinds` keeps it to courses, books, themes or goals.
+    "continue": going_on,
+    # A subject's path, on its page only: its promise, where the reader is,
+    # the next step, every chapter (remote/paths.json, lib/paths/).
+    "path": shelf(words=False),
+    # The reader's own paths, `limit` of them, a row each with the next step.
+    "your-paths": shelf("limit"),
+    # One shelf of books and courses in turn; See all lights the page it
+    # names in `pages`.
+    "books-courses": books_courses,
+    # Every book, with the library's chips and groups: it stands last.
+    "library": library,
     # The problem of the day, on the Maths page only: it picks its own.
     "maths-daily": shelf(),
     # The latest news, reasoned: the morning's paper, laid out as a front

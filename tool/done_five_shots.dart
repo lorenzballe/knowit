@@ -4,7 +4,12 @@
 //
 //   SHOTS=/some/dir flutter test tool/done_five_shots.dart
 //
+// SIXTH=plus, or SIXTH=free, photographs the card after the five instead,
+// with the document the phones read: with Astute+, or on the free plan's
+// EVENING (7 unless given). THEME=light by day.
+//
 // A camera, not a check: it lives outside test/ so CI never runs it.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -148,7 +153,55 @@ void main() {
     view.viewPadding = const FakeViewPadding(top: 62 * 3, bottom: 34 * 3);
   });
 
-  testWidgets('five', (tester) async {
+  final String? sixth = Platform.environment['SIXTH'];
+
+  testWidgets('sixth', skip: sixth == null, (tester) async {
+    final List<Pill> five = [for (final id in _ids) PillBank.byId(id)!];
+    final bool dark = Platform.environment['THEME'] != 'light';
+    final String evening = Platform.environment['EVENING'] ?? '7';
+    // ignore: invalid_use_of_visible_for_testing_member
+    Remote.adopt(Remote.embedded);
+    // ignore: invalid_use_of_visible_for_testing_member
+    SharedPreferences.setMockInitialValues({
+      ..._prefs(five, dark: dark, read: five.length),
+      'knowit.skills': (Platform.environment['SKILLS'] ?? 'money,talk').split(
+        ',',
+      ),
+      'knowit.topics': ['economics', 'psychology', 'history'],
+      'knowit.plus': sixth == 'plus',
+      'knowit.sixthEvening': '${dateKey(DateTime.now())}|$evening',
+      'knowit.installedOn': '2020-01-01',
+      'knowit.partsOffer': 'done',
+      // MARKS=follow:skill.money: taken up already.
+      if (Platform.environment['MARKS'] case final String marks)
+        'knowit.pathMarks': jsonEncode({
+          for (final m in marks.split(',')) m: '1',
+        }),
+    });
+    // TONGUE=de: the phone in that language.
+    if (Platform.environment['TONGUE'] case final String tongue) {
+      tester.platformDispatcher.localesTestValue = [Locale(tongue)];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    }
+    // Shadows as a phone draws them, not the blocks a test does.
+    debugDisableShadows = false;
+    await tester.pumpWidget(_framed(const AstutoApp()));
+    await _settle(tester, 30);
+    for (int i = 0; i < five.length; i++) {
+      await tester.timedDragFrom(
+        const Offset(300, 300),
+        const Offset(-240, 0),
+        const Duration(milliseconds: 200),
+      );
+      await _settle(tester, 12);
+    }
+    await _pictured(tester);
+    await _save(tester, 'sixth-$sixth-${dark ? 'dark' : 'light'}');
+    debugDisableShadows = true;
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('five', skip: sixth != null, (tester) async {
     final List<Pill> five = [for (final id in _ids) PillBank.byId(id)!];
     // ignore: invalid_use_of_visible_for_testing_member
     SharedPreferences.setMockInitialValues({

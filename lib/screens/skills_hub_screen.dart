@@ -45,6 +45,8 @@ import '../explore/blocks/core/learn_for_block.dart'
 import '../explore/blocks/core/paths_block.dart' show courseSeed, CardPath;
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../paths/path_view.dart' show PathView;
+import '../paths/paths.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -165,7 +167,11 @@ class SkillScreen extends StatefulWidget {
     required this.skill,
     this.progress = false,
     this.fromRecord = false,
+    this.chapter,
   });
+
+  /// The chapter of its path the page opens on (see [PathView.chapter]).
+  final String? chapter;
 
   /// Whether the library was opened from the record under it, so the way
   /// to the record is the way back.
@@ -227,6 +233,7 @@ class SkillScreen extends StatefulWidget {
     AppState app,
     Skill skill, {
     required String from,
+    String? chapter,
   }) {
     HapticFeedback.selectionClick();
     Analytics.capture('skill page opened', {'skill': skill.name, 'from': from});
@@ -237,6 +244,7 @@ class SkillScreen extends StatefulWidget {
           skill: skill,
           progress: from.startsWith('journey'),
           fromRecord: from == 'skill record',
+          chapter: chapter,
         ),
       ),
     );
@@ -306,6 +314,13 @@ class SkillScreen extends StatefulWidget {
   );
 
   /// Where each part stands on the page, the lowest first; 0 leaves it out.
+  /// The path first (lib/paths/): what to do, in order, and what comes next.
+  static const RemoteNumber kAtPath = RemoteNumber(
+    'skills.atPath',
+    fallback: 1,
+    min: 0,
+    max: 9,
+  );
   static const RemoteNumber kAtToday = RemoteNumber(
     'skills.atToday',
     fallback: 0,
@@ -324,9 +339,12 @@ class SkillScreen extends StatefulWidget {
     min: 0,
     max: 9,
   );
+
+  /// The courses are steps of the path since it stands on the page
+  /// ([kAtPath]): a shelf of them again would say the same thing twice.
   static const RemoteNumber kAtCourses = RemoteNumber(
     'skills.atCourses',
-    fallback: 4,
+    fallback: 0,
     min: 0,
     max: 9,
   );
@@ -564,6 +582,21 @@ class _SkillScreenState extends State<SkillScreen> {
   );
 
   // ── The parts ─────────────────────────────────────────────────────────
+
+  /// The skill's path: its chapters, where the reader is, the next step.
+  List<Widget> _pathPart(BuildContext context) {
+    final LearnPath? path = skillPath(skill);
+    if (path == null || path.chapters.isEmpty) return const [];
+    return [
+      PathView(
+        app: app,
+        path: path,
+        promise: false,
+        side: 0,
+        chapter: widget.chapter,
+      ),
+    ];
+  }
 
   List<Widget> _todayPart(BuildContext context) {
     final List<Pill> deck = _today;
@@ -930,6 +963,7 @@ class _SkillScreenState extends State<SkillScreen> {
             final bool library = !two || !widget.progress;
             final bool record = !two || widget.progress;
             final List<(int, List<Widget> Function(BuildContext))> parts = [
+              if (library) (SkillScreen.kAtPath.value, _pathPart),
               if (library) (SkillScreen.kAtToday.value, _todayPart),
               if (record) (SkillScreen.kAtMoves.value, _movesPart),
               if (record) (SkillScreen.kAtMoves.value, _topicsPart),

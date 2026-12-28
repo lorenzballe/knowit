@@ -1840,12 +1840,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get subjectLevel => 'Niveau';
 
   @override
-  String get subjectNext => 'Volgende voor jou';
-
-  @override
-  String get subjectNextLine => 'Eén stap boven jouw niveau.';
-
-  @override
   String subjectInside(String subject) {
     return 'Binnen $subject';
   }
@@ -9213,21 +9207,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => 'Cursussen';
-
-  @override
   String sjLessons(int done, int total) {
     return '$done van $total lessen';
   }
 
   @override
   String get sjContinue => 'Verder';
-
-  @override
-  String get sjStart => 'Beginnen';
-
-  @override
-  String get sjBooks => 'Boeken';
 
   @override
   String get sjFinished => 'Uit';
@@ -9253,26 +9238,11 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return 'Je score, je weken, je cursussen en boeken, en wat je moet herhalen. Alles in $subject.';
+    return 'Elke stap van het pad, je score, je weken en wat je moet herhalen. Alles in $subject.';
   }
 
   @override
   String get sjUnlock => 'Ontgrendel met Astute+';
-
-  @override
-  String sjEntryStart(String subject) {
-    return 'Begin je reis in $subject';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return 'Niveau $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '$pct% goed';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -10438,4 +10408,100 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Instellingen';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return 'Hoofdstuk $n van $total';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n stappen',
+      one: '1 stap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Nog $n stappen',
+      one: 'Nog 1 stap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n vragen',
+      one: '1 vraag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => 'Test jezelf';
+
+  @override
+  String get pathWalked => 'Je hebt dit pad afgerond.';
+
+  @override
+  String get pathFreeNote => 'De eerste stap van elk pad is gratis.';
+
+  @override
+  String get pathOpenAll => 'Open alle paden';
+
+  @override
+  String get pathStepDone => 'Stap klaar.';
+
+  @override
+  String get pathChapterDone => 'Hoofdstuk klaar.';
+
+  @override
+  String get pathBack => 'Terug naar het pad';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Nog $n kaarten in deze stap',
+      one: 'Nog één kaart in deze stap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine =>
+      'Met Astute+ is elk pad van jou, van de eerste stap tot de laatste.';
+
+  @override
+  String get pathCheckAll => 'Alles is blijven hangen.';
+
+  @override
+  String get pathCheckMost => 'Het meeste is blijven hangen.';
+
+  @override
+  String get pathCheckSome =>
+      'Een deel is weggeglipt. Lees het hoofdstuk nog eens en probeer andere vragen.';
+
+  @override
+  String get pathCheckAgain => 'Probeer andere vragen';
+
+  @override
+  String get yourPaths => 'Jouw paden';
+
+  @override
+  String get everyPath => 'Alle paden';
+
+  @override
+  String get booksAndCourses => 'Boeken & cursussen';
 }

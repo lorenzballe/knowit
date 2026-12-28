@@ -8,11 +8,12 @@
 //
 // TOUR_PHONE (se, pro, max; pro by default), TOUR_LANG (it by default),
 // TOUR_PAPER=true for the light theme, TOUR_PLUS=true for a reader with
-// Astute+, TOUR_SUBJECT=Sport for one subject's Explore, TOUR_FULL=true for
-// the whole page in one picture, TOUR_LABEL to keep two runs apart (each a
-// --dart-define). A camera, not a check: it lives outside
-// test/ so CI never runs it. The pictures land in tool/shots/explore-tour/,
-// to be looked at and not kept.
+// Astute+, TOUR_SUBJECT=Sport for one subject's Explore, TOUR_PAGE=learn for
+// a page of Explore's own (Books & courses), TOUR_ASK=memoria for what its
+// search finds, TOUR_FULL=true for the whole page in one picture, TOUR_LABEL
+// to keep two runs apart (each a --dart-define). A camera, not a check: it
+// lives outside test/ so CI never runs it. The pictures land in
+// tool/shots/explore-tour/, to be looked at and not kept.
 import 'dart:convert';
 import 'dart:io';
 
@@ -42,6 +43,13 @@ const String _label = String.fromEnvironment('TOUR_LABEL', defaultValue: 'now');
 /// A subject to narrow Explore to before the photographs, by its chip
 /// (`Sport`, `Nature`); none for every subject.
 const String _subject = String.fromEnvironment('TOUR_SUBJECT');
+
+/// A page of Explore's own to turn to instead, by its id (`learn`: Books &
+/// courses, `explore.pages`).
+const String _page = String.fromEnvironment('TOUR_PAGE');
+
+/// What to type in Explore's search, and photograph what it finds.
+const String _ask = String.fromEnvironment('TOUR_ASK');
 
 /// The whole page in one picture, on a phone as tall as the page, with
 /// where each section starts beside it; otherwise a screenful at a time.
@@ -368,13 +376,30 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
     await _settle(tester, 20);
     if (_subject.isNotEmpty) {
+      // Along the row to its chip, which is not built until it is near.
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('subject-$_subject-off')),
+        160,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('explore-chips')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.tap(find.byKey(const ValueKey('subject-$_subject-off')));
+      await _settle(tester, 20);
+    }
+
+    if (_page.isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('page-$_page-off')));
       await _settle(tester, 20);
     }
 
     final String name =
         '$_phone-$_lang-${_paper ? 'light' : 'dark'}${_plus ? '-plus' : ''}'
         '${_subject.isEmpty ? '' : '-${_subject.toLowerCase()}'}'
+        '${_page.isEmpty ? '' : '-$_page'}'
+        '${_ask.isEmpty ? '' : '-${_ask.replaceAll(' ', '_')}'}'
         '${_weekday == 0 ? '' : '-day$_weekday'}'
         '${_full ? '-full' : ''}';
     Future<void> take(String shot) async {
@@ -386,6 +411,16 @@ void main() {
         find.byType(MaterialApp).first,
         matchesGoldenFile('shots/explore-tour/$_label/$name-$shot.png'),
       );
+    }
+
+    if (_ask.isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('explore-search')));
+      await _settle(tester, 20);
+      await tester.enterText(find.byType(TextField).first, _ask);
+      await _settle(tester, 20);
+      await take('found');
+      debugDefaultTargetPlatformOverride = null;
+      return;
     }
 
     if (_full) {

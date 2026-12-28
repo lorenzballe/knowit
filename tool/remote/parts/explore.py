@@ -438,8 +438,8 @@ def check_common(section: dict, where: str) -> list[str]:
         g = section["gap"]
         if not isinstance(g, (int, float)) or isinstance(g, bool) or not 0 <= g <= 120:
             problems.append(f"{where}: `gap` is the room above the section, 0 to 120 points")
-    if "replacedBy" in section and not isinstance(section["replacedBy"], str):
-        problems.append(f"{where}: `replacedBy` is the name of the block that took this section's place")
+    if "replacedBy" in section:
+        problems += check_replaced(section["replacedBy"], where)
     if "subjectPages" in section and not isinstance(section["subjectPages"], bool):
         problems.append(f"{where}: `subjectPages` is true or false: whether the section is drawn on a subject's page too")
     if "size" in section and not isinstance(section["size"], str):
@@ -452,6 +452,95 @@ def check_common(section: dict, where: str) -> list[str]:
             problems += check_colour(style.get("accent"), where, "style.accent")
             problems += check_colour(style.get("tint"), where, "style.tint")
     return problems
+
+
+# Where a block takes a section's place: on Explore for every subject, or on
+# a subject's page alone (ExploreSection.replacedBy).
+PLACES = {"all", "subject"}
+
+
+def check_replaced(by, where: str) -> list[str]:
+    """`replacedBy`: a block the app draws, everywhere or in one of the two
+    places. One it does not draw would leave the section on every phone."""
+    if isinstance(by, dict):
+        odd = [k for k in by if k not in PLACES]
+        if not by or odd:
+            return [f"{where}: `replacedBy` is a block's name, or {{\"all\": …}} and {{\"subject\": …}} for one place alone"]
+        names = list(by.values())
+    else:
+        names = [by]
+    known = blocks()
+    return [
+        f"{where}: `replacedBy` names {n!r}, which is no block the app can draw"
+        for n in names
+        if not isinstance(n, str) or n not in known
+    ]
+
+
+PAGE_KEYS = {"id", "title", "icon", "audience", "sections"}
+PAGE_ICONS = {"book", "course"}
+
+
+def check_pages(pages, page_ids: set[str]) -> list[str]:
+    """`pages`: pages of Explore of its own, each a chip that stays lit
+    (Books & courses), with sections read as the page's own."""
+    if pages is None:
+        return []
+    if not isinstance(pages, list):
+        return ["pages: is not a list ([] for none)"]
+    problems: list[str] = []
+    seen: set[str] = set()
+    ids = set(page_ids)
+    for i, page in enumerate(pages):
+        pid = page.get("id") if isinstance(page, dict) else None
+        if not isinstance(pid, str) or not pid:
+            problems.append(f"pages[{i}]: is not a page with an id")
+            continue
+        where = f"page {pid!r}"
+        if pid in seen:
+            problems.append(f"{where}: the id is used twice")
+        seen.add(pid)
+        problems += [
+            f"{where}: `{k}` is not read ({', '.join(sorted(PAGE_KEYS))})"
+            for k in page
+            if k not in PAGE_KEYS and not k.startswith("_")
+        ]
+        if "title" not in page:
+            problems.append(f"{where}: needs a `title`, what its chip says")
+        problems += check_words(page.get("title"), where, "title")
+        problems += check_audience(page.get("audience"), where)
+        if page.get("icon") not in PAGE_ICONS:
+            problems.append(f"{where}: `icon` is one of {', '.join(sorted(PAGE_ICONS))}")
+        own = page.get("sections")
+        if not isinstance(own, list) or not own:
+            problems.append(f"{where}: `sections` is a list of sections, one at least")
+            continue
+        for j, section in enumerate(own):
+            if not isinstance(section, dict) or not isinstance(section.get("id"), str) or not section["id"]:
+                problems.append(f"{where}.sections[{j}]: is not a section with an id")
+                continue
+            if section["id"] in ids:
+                problems.append(f"{where}: section {section['id']!r} has an id Explore uses already")
+            ids.add(section["id"])
+            problems += [f"{where}: {p}" for p in _check_section(section, f"section {section['id']!r}")]
+        problems += [f"{where}: {p}" for p in check_endless(own)]
+    return problems
+
+
+# The blocks that go on for as long as the reader scrolls (EndlessBlock).
+ENDLESS = {"feed": "the feed goes on without an end", "library": "every book follows"}
+
+
+def check_endless(sections: list) -> list[str]:
+    """What goes on to the foot of the page stands last: a section after it
+    would never be reached, and it would be cut to its first rows."""
+    listed = [s for s in sections if isinstance(s, dict)]
+    return [
+        f"section {s.get('id')!r}: {ENDLESS[s['block']]}, so it stands last; "
+        f"{listed[i + 1].get('id')!r} after it would never be reached"
+        for i, s in enumerate(listed[:-1])
+        if s.get("block") in ENDLESS
+    ]
 
 
 def check_audience(rule, where: str) -> list[str]:
@@ -484,7 +573,6 @@ def check(doc) -> list[str]:
         return []
     if not isinstance(doc, dict) or not isinstance(doc.get("sections"), list):
         return ['is not {"sections": [...]}']
-    known = blocks()
     problems: list[str] = []
     seen: set[str] = set()
     for i, section in enumerate(doc["sections"]):
@@ -507,12 +595,10 @@ def check(doc) -> list[str]:
     for key in ("daily", "dailyThemes"):
         if key in doc and not isinstance(doc[key], bool):
             problems.append(f"`{key}` is true or false")
-    # The feed goes on without an end: a section after it could never be reached.
-    listed = [s for s in doc["sections"] if isinstance(s, dict)]
-    for i, section in enumerate(listed[:-1]):
-        if section.get("block") == "feed":
-            problems.append(
-                f"section {section.get('id')!r}: the feed goes on without an end, so it stands last; "
-                f"{listed[i + 1].get('id')!r} after it would never be reached"
-            )
+    problems += check_endless(doc["sections"])
+    problems += check_pages(doc.get("pages"), page_ids)
+    known_pages = {p.get("id") for p in doc.get("pages") or [] if isinstance(p, dict)}
+    for section in doc["sections"]:
+        if isinstance(section, dict) and "page" in section and "pages" in doc and section["page"] not in known_pages:
+            problems.append(f"section {section.get('id')!r}: `page` names {section['page']!r}, which is none of `pages`")
     return problems

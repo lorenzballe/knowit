@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../books/resume_kept.dart';
 import '../goals/goal_progress.dart';
 import '../courses/course_catalog.dart';
+import '../courses/course_progress.dart';
 import '../analytics.dart';
 import '../data/card_pages.dart';
 import '../data/card_json.dart';
@@ -213,6 +214,7 @@ class AppState extends ChangeNotifier {
   static const _kNotes = 'knowit.notes';
   static const _kTasteVariant = 'knowit.exp.tasteVariant';
   static const _kReactions = 'knowit.reactions';
+  static const _kPathMarks = 'knowit.pathMarks';
   static const _kSureSeed = 'knowit.exp.sureSeed';
   static const _kTheme = 'knowit.theme';
   static const _kPushAsked = 'knowit.pushAsked';
@@ -414,6 +416,13 @@ class AppState extends ChangeNotifier {
   /// own word: the card's id to the [Reaction]'s key. The latest word on a
   /// card stands.
   Map<String, String> reactions = {};
+
+  /// What the reader did on the paths (lib/paths/paths.dart), by name: a
+  /// path they took up (`follow:economics`, and when), a step read to its
+  /// end (`done:economics.pricing_tricks/1`), a chapter's questions and how
+  /// they went (`check:economics/prices`, "4/5"). On the phone and in the
+  /// account's backup.
+  Map<String, String> pathMarks = {};
 
   /// How this install learns the reader's taste, for the experiment that
   /// weighs it: `implicit` reads how cards are read — a back read to its
@@ -1141,6 +1150,16 @@ class AppState extends ChangeNotifier {
     weekAccountDeclined = _prefs.getBool(_kWeekAccountDeclined) ?? false;
     notes = CardNotes.decode(_prefs.getString(_kNotes));
     reactions = _decodeReactions(_prefs.getString(_kReactions));
+    pathMarks = _decodeWords(_prefs.getString(_kPathMarks));
+    // A theme opened before the paths were kept takes its subject's path up,
+    // so what a reader had begun is still in hand after the update.
+    if (pathMarks.isEmpty) {
+      pathMarks = {
+        for (final String raw in pathsOpened.reversed)
+          if (raw.split('|') case [_, final String topic, _, final String at])
+            'follow:$topic': at,
+      };
+    }
     // The phone's own draw for the cards that ask how sure only some of the
     // time (SureAsk): kept, so a card asks or not the same way all day.
     String? sureSeed = _prefs.getString(_kSureSeed);
@@ -2087,6 +2106,19 @@ class AppState extends ChangeNotifier {
     await _prefs.setStringList(_kPathsOpened, pathsOpened);
   }
 
+  /// The reader takes the path [id] up, now.
+  Future<void> followPath(String id) => markPaths({
+    'follow:$id': '${_clock().millisecondsSinceEpoch ~/ 1000}',
+  });
+
+  /// Writes [marks] down among [pathMarks], when any of them is news.
+  Future<void> markPaths(Map<String, String> marks) async {
+    if (marks.entries.every((e) => pathMarks[e.key] == e.value)) return;
+    pathMarks = {...pathMarks, ...marks};
+    notifyListeners();
+    await _prefs.setString(_kPathMarks, jsonEncode(pathMarks));
+  }
+
   /// Writes a read down (reading_log.dart): on the phone now, and into the
   /// account's backup with the rest.
   void _logRead(String id, Map<String, Object?> facts, {required bool thrown}) {
@@ -2119,6 +2151,23 @@ class AppState extends ChangeNotifier {
       if (r != null) out[r] = out[r]! + 1;
     }
     return out;
+  }
+
+  /// Words by name, as they were written down; none from what cannot be
+  /// read.
+  static Map<String, String> _decodeWords(String? raw) {
+    if (raw == null || raw.isEmpty) return {};
+    try {
+      final Object? map = jsonDecode(raw);
+      return {
+        if (map is Map)
+          for (final MapEntry<Object?, Object?> e in map.entries)
+            if (e.key is String && e.value is String)
+              e.key! as String: e.value! as String,
+      };
+    } catch (_) {
+      return {};
+    }
   }
 
   static Map<String, String> _decodeReactions(String? raw) {
@@ -5876,7 +5925,10 @@ class AppState extends ChangeNotifier {
     judgements = [];
     readingLog = [];
     pathsOpened = [];
+    pathMarks = {};
+    unawaited(_prefs.remove(_kPathMarks));
     unawaited(GoalProgress.instance.forget());
+    unawaited(CourseProgress.instance.forget());
     journeySeen = {};
     journeySeenOn = null;
     journeyClear = null;
@@ -6404,6 +6456,11 @@ class AppState extends ChangeNotifier {
     judgements: List<Judgement>.from(judgements),
     readingLog: List<CardReadEntry>.from(readingLog),
     reactions: Map<String, String>.from(reactions),
+    pathMarks: {
+      ...pathMarks,
+      // The lessons finished are steps of the paths: they travel with them.
+      for (final String id in CourseProgress.instance.done) 'lesson:$id': '1',
+    },
     notes: Map<String, CardNote>.from(notes),
     pickedTopics: pickedTopics.toList(),
     topicWeights: Map<String, double>.from(topicWeights),
@@ -6446,6 +6503,15 @@ class AppState extends ChangeNotifier {
     judgements = List<Judgement>.from(s.judgements);
     readingLog = List<CardReadEntry>.from(s.readingLog);
     reactions = Map<String, String>.from(s.reactions);
+    pathMarks = {
+      for (final MapEntry<String, String> e in s.pathMarks.entries)
+        if (!e.key.startsWith('lesson:')) e.key: e.value,
+    };
+    for (final String key in s.pathMarks.keys) {
+      if (key.startsWith('lesson:')) {
+        unawaited(CourseProgress.instance.finish(key.substring(7)));
+      }
+    }
     notes = Map<String, CardNote>.from(s.notes);
     if (s.pickedTopics.isNotEmpty) pickedTopics = s.pickedTopics.toSet();
     topicWeights = Map<String, double>.from(s.topicWeights);
@@ -6491,6 +6557,7 @@ class AppState extends ChangeNotifier {
     await _prefs.setString(_kDayLog, jsonEncode(dayLog));
     await _prefs.setString(_kReadingLog, ReadingLog.encode(readingLog));
     await _prefs.setString(_kReactions, jsonEncode(reactions));
+    await _prefs.setString(_kPathMarks, jsonEncode(pathMarks));
     await _prefs.setString(_kNotes, CardNotes.encode(notes));
     await _prefs.setStringList(_kSaidIds, saidIds);
     await _prefs.setStringList(_kSeenIds, seenIds.toList());

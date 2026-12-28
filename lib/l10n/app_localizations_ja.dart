@@ -1761,12 +1761,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get subjectLevel => 'レベル';
 
   @override
-  String get subjectNext => '次のおすすめ';
-
-  @override
-  String get subjectNextLine => '今のレベルの一段上。';
-
-  @override
   String subjectInside(String subject) {
     return '$subjectの中身';
   }
@@ -8716,21 +8710,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => 'コース';
-
-  @override
   String sjLessons(int done, int total) {
     return '$totalレッスン中$done';
   }
 
   @override
   String get sjContinue => '続ける';
-
-  @override
-  String get sjStart => '始める';
-
-  @override
-  String get sjBooks => '本';
 
   @override
   String get sjFinished => '読了';
@@ -8755,26 +8740,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return '正答率、週ごとの記録、コースと本、忘れる前に復習すべきもの。すべて$subjectで。';
+    return '道のりのすべてのステップ、正答率、週ごとの記録、忘れる前に復習すべきもの。すべて$subjectで。';
   }
 
   @override
   String get sjUnlock => 'Astute+で解除';
-
-  @override
-  String sjEntryStart(String subject) {
-    return '$subjectの旅を始めよう';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return 'レベル$level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '正答率$pct%';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -9860,4 +9830,90 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsTitle => '設定';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return '$total章中 第$n章';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$nステップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'さらに$nステップ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n問');
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => '力だめし';
+
+  @override
+  String get pathWalked => 'この道のりを歩き終えました。';
+
+  @override
+  String get pathFreeNote => 'どの道のりも、最初のステップは無料です。';
+
+  @override
+  String get pathOpenAll => 'すべての道のりを開く';
+
+  @override
+  String get pathStepDone => 'ステップ完了。';
+
+  @override
+  String get pathChapterDone => '章が終わりました。';
+
+  @override
+  String get pathBack => '道のりに戻る';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'このステップにあと$n枚',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine => 'Astute+なら、どの道のりも最初から最後まであなたのもの。';
+
+  @override
+  String get pathCheckAll => 'すべて身についています。';
+
+  @override
+  String get pathCheckMost => 'ほとんど身についています。';
+
+  @override
+  String get pathCheckSome => '少し抜け落ちたところがあります。章を読み直して、別の問いに挑みましょう。';
+
+  @override
+  String get pathCheckAgain => '別の問いに挑む';
+
+  @override
+  String get yourPaths => 'あなたの道のり';
+
+  @override
+  String get everyPath => 'すべての道のり';
+
+  @override
+  String get booksAndCourses => '本とコース';
 }

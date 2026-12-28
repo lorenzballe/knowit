@@ -37,6 +37,7 @@ class ReaderSnapshot {
     this.readingLog = const [],
     this.notes = const {},
     this.reactions = const {},
+    this.pathMarks = const {},
     this.pickedTopics = const [],
     this.topicWeights = const {},
     this.topicLevels = const {},
@@ -96,6 +97,10 @@ class ReaderSnapshot {
   /// reaction's key (AppState.reactions). Strings only, so the backup holds
   /// no array inside an array.
   final Map<String, String> reactions;
+
+  /// What the reader did on the paths (AppState.pathMarks), and the courses'
+  /// lessons they finished (`lesson:<id>`), which are steps of them.
+  final Map<String, String> pathMarks;
   final List<String> pickedTopics;
   final Map<String, double> topicWeights;
 
@@ -150,6 +155,7 @@ class ReaderSnapshot {
       readingLog.isEmpty &&
       notes.isEmpty &&
       reactions.isEmpty &&
+      pathMarks.isEmpty &&
       savedIds.isEmpty &&
       completedDates.isEmpty;
 
@@ -177,6 +183,7 @@ class ReaderSnapshot {
     'readingLog': ReadingLog.encode(readingLog),
     'notes': CardNotes.toJson(notes),
     'reactions': reactions,
+    if (pathMarks.isNotEmpty) 'pathMarks': pathMarks,
     'pickedTopics': pickedTopics,
     'topicWeights': topicWeights,
     'topicLevels': topicLevels,
@@ -218,6 +225,14 @@ class ReaderSnapshot {
       if (reactionsRaw is Map)
         for (final e in reactionsRaw.entries)
           if (e.key is String && Reaction.of(e.value) != null)
+            e.key as String: e.value as String,
+    };
+
+    final marksRaw = raw['pathMarks'];
+    final Map<String, String> pathMarks = {
+      if (marksRaw is Map)
+        for (final e in marksRaw.entries)
+          if (e.key is String && e.value is String)
             e.key as String: e.value as String,
     };
 
@@ -308,6 +323,7 @@ class ReaderSnapshot {
       answers: answers,
       judgements: judgements,
       reactions: reactions,
+      pathMarks: pathMarks,
       readingLog: readingLog,
       notes: notes,
       pickedTopics: strings(raw['pickedTopics']),
@@ -505,6 +521,7 @@ ReaderSnapshot mergeSnapshots(ReaderSnapshot local, ReaderSnapshot remote) {
     notes: notes,
     // A card's latest word stands, and this phone's is the latest it knows.
     reactions: {...remote.reactions, ...local.reactions},
+    pathMarks: {...remote.pathMarks, ...local.pathMarks},
     pickedTopics: localChoseMix
         ? local.pickedTopics
         : union(local.pickedTopics, remote.pickedTopics),

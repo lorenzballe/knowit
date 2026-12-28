@@ -44,10 +44,10 @@ class SixthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // On Astute+ nothing is sold: the same card says the day goes on, and
-    // opens Explore.
+    // On Astute+ nothing is sold: the same card gives the next step of the
+    // reader's path, or says the day goes on and opens Explore.
     if (app.isPlus) {
-      return sixthMoreCard(context, app, onExplore: onExplore ?? () {});
+      return SixthInviteCard(app: app, onExplore: onExplore ?? () {});
     }
     // Counted after the frame, as what it says is kept below.
     WidgetsBinding.instance.addPostFrameCallback((_) => app.noteSixthEvening());

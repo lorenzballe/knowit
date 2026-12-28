@@ -1840,12 +1840,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get subjectLevel => 'Nivel';
 
   @override
-  String get subjectNext => 'La siguiente para ti';
-
-  @override
-  String get subjectNextLine => 'Un escalón por encima de tu nivel.';
-
-  @override
   String subjectInside(String subject) {
     return 'Dentro de $subject';
   }
@@ -9208,21 +9202,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => 'Cursos';
-
-  @override
   String sjLessons(int done, int total) {
     return '$done de $total lecciones';
   }
 
   @override
   String get sjContinue => 'Continuar';
-
-  @override
-  String get sjStart => 'Empezar';
-
-  @override
-  String get sjBooks => 'Libros';
 
   @override
   String get sjFinished => 'Terminado';
@@ -9248,26 +9233,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return 'Tu precisión, tus semanas, tus cursos y libros, y qué repasar antes de olvidarlo. Todo en $subject.';
+    return 'Cada paso del camino, tu precisión, tus semanas y qué repasar antes de olvidarlo. Todo en $subject.';
   }
 
   @override
   String get sjUnlock => 'Desbloquear con Astute+';
-
-  @override
-  String sjEntryStart(String subject) {
-    return 'Empieza tu viaje en $subject';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return 'Nivel $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '$pct % aciertos';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -10431,4 +10401,100 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Ajustes';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return 'Capítulo $n de $total';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pasos',
+      one: '1 paso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pasos más',
+      one: '1 paso más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n preguntas',
+      one: '1 pregunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => 'Ponte a prueba';
+
+  @override
+  String get pathWalked => 'Has terminado este camino.';
+
+  @override
+  String get pathFreeNote => 'El primer paso de cada camino es gratis.';
+
+  @override
+  String get pathOpenAll => 'Abrir todos los caminos';
+
+  @override
+  String get pathStepDone => 'Paso terminado.';
+
+  @override
+  String get pathChapterDone => 'Capítulo terminado.';
+
+  @override
+  String get pathBack => 'Volver al camino';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n tarjetas más en este paso',
+      one: 'Una tarjeta más en este paso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine =>
+      'Con Astute+ cada camino es tuyo, del primer paso al último.';
+
+  @override
+  String get pathCheckAll => 'Se te ha quedado todo.';
+
+  @override
+  String get pathCheckMost => 'Se te ha quedado casi todo.';
+
+  @override
+  String get pathCheckSome =>
+      'Algo se te ha escapado. Relee el capítulo y prueba con otras preguntas.';
+
+  @override
+  String get pathCheckAgain => 'Probar otras preguntas';
+
+  @override
+  String get yourPaths => 'Tus caminos';
+
+  @override
+  String get everyPath => 'Todos los caminos';
+
+  @override
+  String get booksAndCourses => 'Libros y cursos';
 }

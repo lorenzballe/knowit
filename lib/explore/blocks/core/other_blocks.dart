@@ -66,7 +66,11 @@ class TextBlock extends ExploreBlock with SectionLayout {
     final String? text = _said(section, host, 'text');
     if (text == null) return null;
     if (opensChapter(section)) {
-      return ChapterHead(title: text, line: _said(section, host, 'line'));
+      return ChapterHead(
+        title: text,
+        line: _said(section, host, 'line'),
+        rule: ruled(section),
+      );
     }
     final bool centred = section.style['align'] == 'center';
     final TextAlign align = centred ? TextAlign.center : TextAlign.start;

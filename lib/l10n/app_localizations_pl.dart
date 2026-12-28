@@ -2123,12 +2123,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get subjectLevel => 'Poziom';
 
   @override
-  String get subjectNext => 'Następna dla ciebie';
-
-  @override
-  String get subjectNextLine => 'O stopień wyżej niż twój poziom.';
-
-  @override
   String subjectInside(String subject) {
     return 'W środku: $subject';
   }
@@ -9842,21 +9836,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => 'Kursy';
-
-  @override
   String sjLessons(int done, int total) {
     return '$done z $total lekcji';
   }
 
   @override
   String get sjContinue => 'Dalej';
-
-  @override
-  String get sjStart => 'Zacznij';
-
-  @override
-  String get sjBooks => 'Książki';
 
   @override
   String get sjFinished => 'Ukończona';
@@ -9884,26 +9869,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return 'Twoja trafność, tygodnie, kursy i książki oraz to, co powtórzyć. Wszystko z $subject.';
+    return 'Każdy krok ścieżki, twoja trafność, tygodnie i to, co powtórzyć. Wszystko z $subject.';
   }
 
   @override
   String get sjUnlock => 'Odblokuj z Astute+';
-
-  @override
-  String sjEntryStart(String subject) {
-    return 'Zacznij podróż: $subject';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return 'Poziom $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '$pct% trafnych';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -11106,4 +11076,108 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsTitle => 'Ustawienia';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return 'Rozdział $n z $total';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n kroku',
+      many: '$n kroków',
+      few: '$n kroki',
+      one: '1 krok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Jeszcze $n kroku',
+      many: 'Jeszcze $n kroków',
+      few: 'Jeszcze $n kroki',
+      one: 'Jeszcze 1 krok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pytania',
+      many: '$n pytań',
+      few: '$n pytania',
+      one: '1 pytanie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => 'Sprawdź się';
+
+  @override
+  String get pathWalked => 'Masz za sobą całą ścieżkę.';
+
+  @override
+  String get pathFreeNote => 'Pierwszy krok każdej ścieżki jest za darmo.';
+
+  @override
+  String get pathOpenAll => 'Otwórz wszystkie ścieżki';
+
+  @override
+  String get pathStepDone => 'Krok zaliczony.';
+
+  @override
+  String get pathChapterDone => 'Rozdział zaliczony.';
+
+  @override
+  String get pathBack => 'Wróć do ścieżki';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Jeszcze $n karty w tym kroku',
+      many: 'Jeszcze $n kart w tym kroku',
+      few: 'Jeszcze $n karty w tym kroku',
+      one: 'Jeszcze jedna karta w tym kroku',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine =>
+      'Z Astute+ każda ścieżka jest twoja, od pierwszego kroku do ostatniego.';
+
+  @override
+  String get pathCheckAll => 'Wszystko zostało ci w głowie.';
+
+  @override
+  String get pathCheckMost => 'Większość została ci w głowie.';
+
+  @override
+  String get pathCheckSome =>
+      'Coś ci uciekło. Przeczytaj rozdział jeszcze raz i spróbuj z innymi pytaniami.';
+
+  @override
+  String get pathCheckAgain => 'Spróbuj z innymi pytaniami';
+
+  @override
+  String get yourPaths => 'Twoje ścieżki';
+
+  @override
+  String get everyPath => 'Wszystkie ścieżki';
+
+  @override
+  String get booksAndCourses => 'Książki i kursy';
 }

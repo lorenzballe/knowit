@@ -42,7 +42,10 @@ List<ExploreSection> _read = const [];
 
 List<ExploreSection> _sectionsOf(Map<String, Object?> part) {
   final Object? list = part['sections'];
-  if (list is! List) return kOwnExplore;
+  return list is List ? _sectionsIn(list) : kOwnExplore;
+}
+
+List<ExploreSection> _sectionsIn(List<Object?> list) {
   final Set<String> ids = {};
   return List.unmodifiable([
     for (final Object? raw in list)
@@ -52,6 +55,28 @@ List<ExploreSection> _sectionsOf(Map<String, Object?> part) {
           section,
   ]);
 }
+
+/// The pages of [config]'s `explore` part, in order, or the build's own when
+/// the part names none (`pages` missing); an empty list is no page at all.
+List<ExplorePage> explorePages(RemoteConfig config) {
+  if (identical(config, _pagesFrom)) return _pages;
+  _pagesFrom = config;
+  final Object? list = config.part('explore')['pages'];
+  if (list is! List) return _pages = kOwnExplorePages;
+  final Set<String> ids = {};
+  return _pages = List.unmodifiable([
+    for (final Object? raw in list)
+      if (raw is Map<String, Object?>)
+        if ((raw['id'], raw['sections']) case (
+          final String id,
+          final List<Object?> sections,
+        ) when id.isNotEmpty && ids.add(id))
+          ExplorePage(id: id, sections: _sectionsIn(sections), json: raw),
+  ]);
+}
+
+RemoteConfig? _pagesFrom;
+List<ExplorePage> _pages = const [];
 
 ExploreSection? _sectionOf(Map<String, Object?> json) {
   try {
@@ -86,6 +111,13 @@ class ExploreSlot {
   final int? position;
 }
 
+/// Whether [section] gives way, on the page being drawn, to a block this
+/// build knows (`replacedBy`).
+bool isReplaced(ExploreSection section, {bool subjectPage = false}) {
+  final String? by = section.replacedBy(subjectPage: subjectPage);
+  return by != null && kExploreBlocks.containsKey(by);
+}
+
 /// What [host] draws of [sections] for the reader [who] is: the sections
 /// aimed at them (`audience`, split by the section's own id), of a block
 /// this build knows, drawn on the page the reader is on (a subject's page
@@ -97,12 +129,6 @@ class ExploreSlot {
 /// thrown away: the section is drawn again as it comes into view, so a
 /// block that says what it showed as it draws says it then. A block that
 /// fails is left out and the failure reported; the page goes on.
-/// Whether [section] gives way to a block this build knows (`replacedBy`).
-bool isReplaced(ExploreSection section) {
-  final String? by = section.replacedBy;
-  return by != null && kExploreBlocks.containsKey(by);
-}
-
 List<ExploreSlot> exploreSlots(
   BuildContext context,
   ExploreHost host,
@@ -115,7 +141,7 @@ List<ExploreSlot> exploreSlots(
     if (!Audience.allows(section.audience, who, salt: section.id)) continue;
     final ExploreBlock? block = kExploreBlocks[section.block];
     if (block == null) continue;
-    if (isReplaced(section)) continue;
+    if (isReplaced(section, subjectPage: host.subject != null)) continue;
     if (host.subject != null &&
         !(section.subjectPages ?? block.onSubjectPages)) {
       continue;
@@ -172,8 +198,6 @@ class ExploreSliver extends StatefulWidget {
     super.key,
     required this.host,
     required this.slots,
-    this.aside,
-    this.asideAfter = 2,
     this.moves = false,
   });
 
@@ -186,12 +210,6 @@ class ExploreSliver extends StatefulWidget {
 
   /// The sections to draw, as [exploreSlots] gave them.
   final List<ExploreSlot> slots;
-
-  /// Something of the page's own set among the sections rather than over
-  /// them (a subject's way into its journey): after the first
-  /// [asideAfter] of them, or after the last where there are fewer.
-  final Widget? aside;
-  final int asideAfter;
 
   @override
   State<ExploreSliver> createState() => _ExploreSliverState();
@@ -279,7 +297,6 @@ class _ExploreSliverState extends State<ExploreSliver> {
   Widget build(BuildContext context) {
     final ExploreHost host = widget.host;
     final List<ExploreSlot> slots = widget.slots;
-    final Widget? aside = widget.aside;
     // A section that goes on without an end can only stand last; it is
     // drawn after the others, as a sliver of its own.
     final ExploreSlot? endless =
@@ -312,19 +329,7 @@ class _ExploreSliverState extends State<ExploreSliver> {
             onGone: () => _gone(id),
             onCome: () => _arriving.remove(id),
           );
-          final bool asideHere =
-              aside != null &&
-              i == (widget.asideAfter.clamp(1, listed.length) - 1);
-          return KeyedSubtree(
-            key: ValueKey('section-$id'),
-            child: asideHere
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [slot, const SizedBox(height: 14), aside],
-                  )
-                : slot,
-          );
+          return KeyedSubtree(key: ValueKey('section-$id'), child: slot);
         },
         childCount: listed.length,
         findChildIndexCallback: (Key key) {
@@ -333,17 +338,9 @@ class _ExploreSliverState extends State<ExploreSliver> {
         },
       ),
     );
-    // No section to stand after: it stands first, alone.
-    final Widget? asideAlone = aside != null && listed.isEmpty
-        ? SliverToBoxAdapter(child: aside)
-        : null;
-    if (endless == null) {
-      if (asideAlone == null) return list;
-      return SliverMainAxisGroup(slivers: [asideAlone, list]);
-    }
+    if (endless == null) return list;
     return SliverMainAxisGroup(
       slivers: [
-        ?asideAlone,
         list,
         SliverPadding(
           padding: EdgeInsets.only(top: endless.gap),

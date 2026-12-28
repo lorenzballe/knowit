@@ -1,0 +1,74 @@
+"""The paths: the live part passes, every subject and every skill has one, and
+what the app would leave out is named.
+
+    cd tool/remote && python3 -m unittest -q test_paths
+"""
+import json
+import unittest
+
+from parts import kit, paths
+
+LIVE = json.loads((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
+CHAPTER = {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["pricing_tricks"]}
+
+
+def said(*chapters, group="subjects", name="economics", **kw):
+    return " ".join(paths.check({group: {name: {"chapters": list(chapters), **kw}}}))
+
+
+class PathsTest(unittest.TestCase):
+    def test_every_subject_and_skill_has_one(self):
+        self.assertEqual(paths.check(None), [])
+        self.assertEqual(paths.check(LIVE), [])
+        self.assertEqual(set(LIVE["subjects"]), paths.subjects())
+        self.assertEqual(set(LIVE["skills"]), set(paths.skills()))
+        for name, path in LIVE["subjects"].items():
+            self.assertIn("line", path, name)
+
+    def test_every_word_is_in_every_language(self):
+        def words(node):
+            if isinstance(node, dict):
+                if "en" in node:
+                    yield node
+                else:
+                    for v in node.values():
+                        yield from words(v)
+            elif isinstance(node, list):
+                for v in node:
+                    yield from words(v)
+        for w in words(LIVE):
+            self.assertEqual(set(w), set(kit.LANGUAGES), w.get("en"))
+
+    def test_what_passes(self):
+        self.assertEqual(said(CHAPTER, line={"en": "See through prices."}), "")
+        self.assertEqual(said({**CHAPTER, "steps": ["everyday_costs/2", "course:economics-price-tricks"], "books": ["nudge"]}), "")
+        self.assertEqual(said({**CHAPTER, "steps": ["economics.pricing_tricks", "life.decisions"]}, group="skills", name="money"), "")
+
+    def test_what_is_named(self):
+        self.assertIn("no theme", said({**CHAPTER, "steps": ["nothing"]}))
+        self.assertIn("no theme", said({**CHAPTER, "steps": ["pricing_tricks"]}, group="skills", name="money"))
+        self.assertIn("step(s) of ten", said({**CHAPTER, "steps": ["inequality/3"]}))
+        self.assertIn("no course", said({**CHAPTER, "steps": ["course:none"]}))
+        self.assertIn("no book", said({**CHAPTER, "books": ["none"]}))
+        self.assertIn("in the path twice", said(CHAPTER, {**CHAPTER, "id": "again"}))
+        self.assertIn("the id is taken", said(CHAPTER, {**CHAPTER, "steps": ["crises"]}))
+        self.assertIn("the id is taken", said({**CHAPTER, "id": "deeper"}))
+        self.assertIn("3 to 20 cards", said({**CHAPTER, "steps": [{"id": "a", "title": {"en": "A"}, "cards": ["thinking-14"]}]}))
+        self.assertIn("is not in", said({**CHAPTER, "steps": [{"id": "a", "title": {"en": "A"}, "cards": ["thinking-14", "x", "y"]}]}))
+        self.assertIn("is not one of", " ".join(paths.check({"subjects": {"cooking": {"chapters": [CHAPTER]}}})))
+
+    def test_the_words_people_search_with(self):
+        def find(target, by):
+            return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "find": {target: by}}))
+        for target in ("economics", f"economics/{CHAPTER['id']}"):
+            self.assertEqual(find(target, {"en": ["money"], "it": ["soldi"]}), "")
+        self.assertIn("is no path", find("space", {"en": ["moon"]}))
+        self.assertIn("English among them", find("economics", {"it": ["soldi"]}))
+        self.assertIn("English among them", find("economics", ["money"]))
+        self.assertIn("not one of the app's languages", find("economics", {"en": ["money"], "xx": ["a"]}))
+        self.assertIn("1 to 20 words", find("economics", {"en": []}))
+        self.assertIn("a word twice", find("economics", {"en": ["money", "Money"]}))
+
+
+if __name__ == "__main__":
+    unittest.main()

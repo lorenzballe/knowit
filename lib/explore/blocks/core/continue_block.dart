@@ -13,6 +13,10 @@
 /// tile says so with a lock and opens the path's or the book's own page,
 /// where the way on is. Nothing started, no section: a new reader never
 /// sees it.
+///
+/// `kinds` keeps it to some of them: where the reader's paths stand on the
+/// page (path_block.dart), a theme begun is their next step, not a thing of
+/// its own.
 library;
 
 import 'dart:math' as math;
@@ -115,6 +119,15 @@ class Started {
 
   /// Its subject, by name.
   String get topic => course?.subject.name ?? cards.first.topic;
+
+  /// What it is, by the name the document asks for it (`kinds`).
+  String get kind => course != null
+      ? 'course'
+      : goal != null
+      ? 'goal'
+      : path != null
+      ? 'path'
+      : 'book';
 }
 
 /// A path the reader opened, as AppState.pathsOpened keeps it:
@@ -173,8 +186,13 @@ List<Started> coursesUnderWay({String? subject}) => [
 
 /// What [app]'s reader started and has not finished, the latest first,
 /// [limit] at most, narrowed to [subject] (a subject's name) when there is
-/// one.
-List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
+/// one, and to [kinds] ([Started.kind]) when they are given.
+List<Started> startedOf(
+  AppState app, {
+  String? subject,
+  int limit = 3,
+  Set<String>? kinds,
+}) {
   final Set<String> seen = app.seenIds;
   // When each card was last read: the reading log, oldest first.
   final Map<String, int> lastRead = {
@@ -251,7 +269,7 @@ List<Started> startedOf(AppState app, {String? subject, int limit = 3}) {
       Started.goal(g, read: goalCount(g).done),
     for (final Started s in out)
       if (subject == null || s.topic == subject) s,
-  ].take(limit).toList();
+  ].where((s) => kinds == null || kinds.contains(s.kind)).take(limit).toList();
 }
 
 /// Whether the card [s] goes on with is past what the free plan opens.
@@ -272,13 +290,7 @@ Future<void> goOn(BuildContext context, AppState app, Started s) {
   final String? weekly = bookOfTheWeek(PillBank.live, app.today);
   final bool locked = isLocked(app, s, weekly: weekly);
   Analytics.capture('continue opened', {
-    'kind': s.course != null
-        ? 'course'
-        : s.goal != null
-        ? 'goal'
-        : s.path != null
-        ? 'path'
-        : 'book',
+    'kind': s.kind,
     'read': s.read,
     'of': s.course?.lessons.length ?? s.cards.length,
     'locked': locked,
@@ -317,10 +329,15 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
     GoalProgress.instance.load();
     CourseProgress.instance.load();
     final AppState app = host.app;
+    // What it keeps to (`"kinds": ["course", "book"]`): where the reader's
+    // paths stand on the same page, a theme begun is their next step there,
+    // and said here again it would be the same card twice.
+    final List<Object?>? kinds = section.get<List<Object?>>('kinds');
     final List<Started> started = startedOf(
       app,
       subject: host.subject,
       limit: section.limit ?? 3,
+      kinds: kinds?.whereType<String>().toSet(),
     );
     if (started.isEmpty) return null;
     final String? weekly = bookOfTheWeek(PillBank.live, app.today);

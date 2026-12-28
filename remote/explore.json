@@ -28,7 +28,204 @@
     "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore as a weekly schedule, like a newspaper (prototype 2, 26 November 2026). The top is the same every day, so a reader learns where things are: the day's challenge, the same for everyone, then the reader's own five once read and what they started and left (Continue), the news (look: row, compact cards to swipe with \"All of today\" in glass, which opens the day's whole paper by desk; front is the page as it was, lead one story large, pager a story to a card) and the line of the day. The middle changes with the day of the week: the cover, the day's cards in a mosaic, on Monday and Saturday only, heading the middle so the top stays where it is; then one feature a day, all seven days: true stories on Monday, did you know on Tuesday, debates on Wednesday, where it came from on Thursday, for the sharpest on Friday, useful in everyday life on Saturday, a few cards on Sunday. Then every day the challenges, the top list, books, what the founders read (Explore for every subject only) and where the reader lives, under the books. Then one door to Astute+ a day: the offer on Monday, Wednesday, Friday and Sunday, for a reader on the free plan from the third day; and every day after it Learn: mini-courses of ten cards, long courses and books in fifteen minutes, each with how long it takes (it took the place of the ten-card paths and the courses). Then the endless feed, which leaves out the cards the cover laid and never opens in its shape, and deals the films as cards. Cards to watch and what a card is useful for are gone: a film is a card in the feed and on the shelves now. Prototype 1 is remote/examples/explore-lean-v1.json, the page before it remote/examples/explore-long.json: either, copied over this file and bundled, is back. The day's challenge and the challenges are for Explore of every subject only. Builds 54 and older keep the shelves they knew. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (a person, a number, a side to pick, a hard one, a story or an estimate, by weekday), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "pages": [
+    {
+      "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
+      "id": "learn",
+      "icon": "book",
+      "title": {
+        "en": "Books & courses",
+        "it": "Libri e corsi",
+        "de": "Bücher & Kurse",
+        "es": "Libros y cursos",
+        "fr": "Livres et cours",
+        "pt": "Livros e cursos",
+        "nl": "Boeken & cursussen",
+        "pl": "Książki i kursy",
+        "ru": "Книги и курсы",
+        "tr": "Kitaplar ve kurslar",
+        "ja": "本とコース",
+        "ko": "책과 코스",
+        "zh": "书和课程"
+      },
+      "sections": [
+        {
+          "id": "learn-opening",
+          "block": "text",
+          "kind": "headline",
+          "chapter": true,
+          "rule": false,
+          "gap": 10,
+          "text": {
+            "en": "When you have fifteen minutes",
+            "it": "Quando hai un quarto d'ora",
+            "de": "Wenn du eine Viertelstunde hast",
+            "es": "Cuando tienes un cuarto de hora",
+            "fr": "Quand tu as un quart d'heure",
+            "pt": "Quando tens um quarto de hora",
+            "nl": "Als je een kwartier hebt",
+            "pl": "Gdy masz kwadrans",
+            "ru": "Когда есть пятнадцать минут",
+            "tr": "On beş dakikan olduğunda",
+            "ja": "15分あるときに",
+            "ko": "15분이 있을 때",
+            "zh": "当你有十五分钟"
+          },
+          "line": {
+            "en": "Courses and books: one idea, from start to finish.",
+            "it": "Corsi e libri: un'idea, dall'inizio alla fine.",
+            "de": "Kurse und Bücher: eine Idee, von Anfang bis Ende.",
+            "es": "Cursos y libros: una idea, de principio a fin.",
+            "fr": "Cours et livres : une idée, du début à la fin.",
+            "pt": "Cursos e livros: uma ideia, do princípio ao fim.",
+            "nl": "Cursussen en boeken: één idee, van begin tot eind.",
+            "pl": "Kursy i książki: jedna myśl, od początku do końca.",
+            "ru": "Курсы и книги: одна мысль от начала до конца.",
+            "tr": "Kurslar ve kitaplar: tek bir fikir, baştan sona.",
+            "ja": "コースと本。ひとつの考えを、最初から最後まで。",
+            "ko": "코스와 책. 하나의 생각을 처음부터 끝까지.",
+            "zh": "课程与书籍：一个想法，从头到尾。"
+          }
+        },
+        {
+          "id": "learn-begun",
+          "block": "continue",
+          "kinds": [
+            "course",
+            "goal",
+            "book"
+          ],
+          "title": {
+            "en": "Continue",
+            "it": "Continua",
+            "de": "Weitermachen",
+            "es": "Continúa",
+            "fr": "Reprendre",
+            "pt": "Continuar",
+            "nl": "Verder",
+            "pl": "Kontynuuj",
+            "ru": "Продолжить",
+            "tr": "Devam et",
+            "ja": "続きから",
+            "ko": "이어서",
+            "zh": "继续"
+          }
+        },
+        {
+          "id": "learn-week",
+          "block": "books",
+          "only": "week"
+        },
+        {
+          "id": "learn-courses",
+          "block": "learn",
+          "books": false,
+          "limit": 12,
+          "title": {
+            "en": "Courses",
+            "it": "Corsi",
+            "de": "Kurse",
+            "es": "Cursos",
+            "fr": "Cours",
+            "pt": "Cursos",
+            "nl": "Cursussen",
+            "pl": "Kursy",
+            "ru": "Курсы",
+            "tr": "Kurslar",
+            "ja": "コース",
+            "ko": "코스",
+            "zh": "课程"
+          },
+          "subtitle": {
+            "en": "Pick one thing and get good at it.",
+            "it": "Scegli una cosa e diventaci bravo.",
+            "de": "Such dir etwas aus und werd gut darin.",
+            "es": "Elige una cosa y hazte bueno en ella.",
+            "fr": "Choisis une chose et deviens bon.",
+            "pt": "Escolhe uma coisa e fica bom nela.",
+            "nl": "Kies iets en word er goed in.",
+            "pl": "Wybierz jedną rzecz i opanuj ją.",
+            "ru": "Выбери одно и разберись как следует.",
+            "tr": "Bir şey seç ve onda iyi ol.",
+            "ja": "ひとつ選んで、得意になろう。",
+            "ko": "하나를 골라 잘하게 되세요.",
+            "zh": "选一样，把它学好。"
+          }
+        },
+        {
+          "id": "learn-founders",
+          "block": "founders",
+          "title": {
+            "en": "What founders read",
+            "it": "Cosa leggono i fondatori",
+            "de": "Was Gründer lesen",
+            "es": "Lo que leen los fundadores",
+            "fr": "Ce que lisent les fondateurs",
+            "pt": "O que leem os fundadores",
+            "nl": "Wat oprichters lezen",
+            "pl": "Co czytają założyciele",
+            "ru": "Что читают основатели",
+            "tr": "Kurucular ne okuyor",
+            "ja": "創業者が読む本",
+            "ko": "창업자들이 읽는 책",
+            "zh": "创始人读什么"
+          },
+          "subtitle": {
+            "en": "The books they recommended in public, in their own words, and where they said it.",
+            "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+            "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+            "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+            "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+            "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+            "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+            "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+            "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+            "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+            "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+            "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+            "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+          }
+        },
+        {
+          "id": "learn-library",
+          "block": "library",
+          "chapter": true,
+          "gap": 48,
+          "title": {
+            "en": "All the books",
+            "it": "Tutti i libri",
+            "de": "Alle Bücher",
+            "es": "Todos los libros",
+            "fr": "Tous les livres",
+            "pt": "Todos os livros",
+            "nl": "Alle boeken",
+            "pl": "Wszystkie książki",
+            "ru": "Все книги",
+            "tr": "Tüm kitaplar",
+            "ja": "すべての本",
+            "ko": "모든 책",
+            "zh": "全部书籍"
+          },
+          "subtitle": {
+            "en": "The big ideas of bestsellers, five cards a book, a few minutes in all.",
+            "it": "Le grandi idee dei bestseller, cinque carte a libro, pochi minuti in tutto.",
+            "de": "Die großen Ideen von Bestsellern, fünf Karten pro Buch, ein paar Minuten insgesamt.",
+            "es": "Las grandes ideas de los bestsellers, cinco cartas por libro, unos minutos en total.",
+            "fr": "Les grandes idées des best-sellers, cinq cartes par livre, quelques minutes en tout.",
+            "ja": "ベストセラーの大事なアイデアを、1冊5枚のカードで。全部で数分。",
+            "ko": "베스트셀러의 핵심 아이디어를 책 한 권에 카드 다섯 장으로. 다 합쳐 몇 분.",
+            "nl": "De grote ideeën van bestsellers, vijf kaarten per boek, een paar minuten in totaal.",
+            "pl": "Najważniejsze idee bestsellerów, pięć kart na książkę, kilka minut w sumie.",
+            "pt": "As grandes ideias dos bestsellers, cinco cartas por livro, poucos minutos ao todo.",
+            "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
+            "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
+            "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
+          }
+        }
+      ]
+    }
+  ],
   "sections": [
     {
       "id": "nothing",
@@ -37,6 +234,12 @@
     {
       "id": "offline",
       "block": "offline"
+    },
+    {
+      "_": "A subject's path, first on its page: what the reader can do at its end, where they are, the next step, every chapter (remote/paths.json, lib/paths/). Drawn on a subject's page only.",
+      "id": "path",
+      "block": "path",
+      "gap": 8
     },
     {
       "id": "three",
@@ -66,6 +269,47 @@
         "ja": "続きから",
         "ko": "이어서",
         "zh": "继续"
+      },
+      "kinds": [
+        "course",
+        "goal",
+        "book"
+      ]
+    },
+    {
+      "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
+      "id": "your-paths",
+      "block": "your-paths",
+      "limit": 3,
+      "title": {
+        "en": "Your paths",
+        "it": "I tuoi percorsi",
+        "de": "Deine Wege",
+        "es": "Tus caminos",
+        "fr": "Tes chemins",
+        "pt": "Os teus caminhos",
+        "nl": "Jouw paden",
+        "pl": "Twoje ścieżki",
+        "ru": "Твои пути",
+        "tr": "Yolların",
+        "ja": "あなたの道のり",
+        "ko": "나의 길",
+        "zh": "你的路径"
+      },
+      "subtitle": {
+        "en": "Where you are, and what comes next.",
+        "it": "Dove sei, e cosa viene dopo.",
+        "de": "Wo du stehst, und was als Nächstes kommt.",
+        "es": "Dónde estás y qué viene después.",
+        "fr": "Où tu en es, et ce qui vient ensuite.",
+        "pt": "Onde estás e o que vem a seguir.",
+        "nl": "Waar je bent, en wat er daarna komt.",
+        "pl": "Gdzie jesteś i co dalej.",
+        "ru": "Где ты сейчас и что дальше.",
+        "tr": "Neredesin, sırada ne var.",
+        "ja": "今いる場所と、次の一歩。",
+        "ko": "지금 어디까지 왔는지, 다음은 무엇인지.",
+        "zh": "你走到哪儿了，接下来是什么。"
       }
     },
     {
@@ -101,7 +345,8 @@
         "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
         "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
         "zh": "选一个话题，每次几张卡片，深入下去。"
-      }
+      },
+      "replacedBy": "your-paths"
     },
     {
       "id": "theme-day",
@@ -120,7 +365,8 @@
         "ru": "Тема дня. Завтра будет новая.",
         "tr": "Bugünün teması. Yarın yenisi.",
         "zh": "今天的主题。明天换新的。"
-      }
+      },
+      "replacedBy": "path"
     },
     {
       "id": "news-today",
@@ -1820,6 +2066,46 @@
         "ja": "どの言葉も、最初に書かれた場所で確かめています。",
         "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
         "zh": "每一句都对照过它最初写下的地方。"
+      },
+      "replacedBy": {
+        "subject": "path"
+      }
+    },
+    {
+      "_": "One shelf for what stood in four: the week’s book, then a course and a book in turn. See all is the page `learn` below, in place, with its chip lit. Builds that do not know it keep the shelves under it.",
+      "id": "books-courses",
+      "block": "books-courses",
+      "page": "learn",
+      "limit": 10,
+      "title": {
+        "en": "Books & courses",
+        "it": "Libri e corsi",
+        "de": "Bücher & Kurse",
+        "es": "Libros y cursos",
+        "fr": "Livres et cours",
+        "pt": "Livros e cursos",
+        "nl": "Boeken & cursussen",
+        "pl": "Książki i kursy",
+        "ru": "Книги и курсы",
+        "tr": "Kitaplar ve kurslar",
+        "ja": "本とコース",
+        "ko": "책과 코스",
+        "zh": "书和课程"
+      },
+      "subtitle": {
+        "en": "One idea, from start to finish.",
+        "it": "Un’idea, dall’inizio alla fine.",
+        "de": "Eine Idee, von Anfang bis Ende.",
+        "es": "Una idea, de principio a fin.",
+        "fr": "Une idée, du début à la fin.",
+        "pt": "Uma ideia, do princípio ao fim.",
+        "nl": "Eén idee, van begin tot eind.",
+        "pl": "Jedna myśl, od początku do końca.",
+        "ru": "Одна мысль от начала до конца.",
+        "tr": "Tek bir fikir, baştan sona.",
+        "ja": "ひとつの考えを、最初から最後まで。",
+        "ko": "하나의 생각을 처음부터 끝까지.",
+        "zh": "一个想法，从头到尾。"
       }
     },
     {
@@ -1858,13 +2144,15 @@
         "ja": "コースと本。ひとつの考えを、最初から最後まで。",
         "ko": "코스와 책. 하나의 생각을 처음부터 끝까지.",
         "zh": "课程与书籍：一个想法，从头到尾。"
-      }
+      },
+      "replacedBy": "books-courses"
     },
     {
       "id": "learn-for-1",
       "block": "learn-for",
       "index": 0,
-      "subjectPages": false
+      "subjectPages": false,
+      "replacedBy": "books-courses"
     },
     {
       "id": "learn",
@@ -1900,7 +2188,8 @@
         "ko": "하나를 골라 잘하게 되세요.",
         "zh": "选一样，把它学好。"
       },
-      "limit": 12
+      "limit": 12,
+      "replacedBy": "books-courses"
     },
     {
       "id": "books",
@@ -1992,6 +2281,9 @@
         "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
         "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
         "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
+      },
+      "replacedBy": {
+        "all": "books-courses"
       }
     },
     {
@@ -2027,7 +2319,8 @@
         "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
         "zh": "他们公开推荐过的书，附上原话和说话的出处。"
       },
-      "subjectPages": false
+      "subjectPages": false,
+      "replacedBy": "books-courses"
     },
     {
       "id": "hard",
@@ -2065,7 +2358,8 @@
         "ja": "それぞれのカード、本、コース。",
         "ko": "스킬별 카드, 책, 강좌.",
         "zh": "每项技能的卡片、书籍和课程。"
-      }
+      },
+      "replacedBy": "your-paths"
     },
     {
       "id": "surprise-mon",
@@ -2763,6 +3057,21 @@
         "ru": "Что-то новое из каждой темы.",
         "tr": "Her konudan yeni bir şey.",
         "zh": "每个主题，都有新发现。"
+      },
+      "subjectSubtitle": {
+        "en": "The rest of the subject, card by card.",
+        "it": "Il resto della materia, carta per carta.",
+        "de": "Der Rest des Fachs, Karte für Karte.",
+        "es": "El resto del tema, carta a carta.",
+        "fr": "Le reste du sujet, carte après carte.",
+        "pt": "O resto do tema, carta a carta.",
+        "nl": "De rest van het vak, kaart voor kaart.",
+        "pl": "Reszta tematu, karta po karcie.",
+        "ru": "Остальное по теме, карточка за карточкой.",
+        "tr": "Konunun geri kalanı, kart kart.",
+        "ja": "この分野の残りを、一枚ずつ。",
+        "ko": "이 주제의 나머지를 한 장씩.",
+        "zh": "这个主题的其余内容，一张一张看。"
       }
     }
   ]

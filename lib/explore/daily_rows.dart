@@ -150,10 +150,18 @@ List<ExploreSection> withDailyRows(
       !goalPicked &&
       !placed.contains('goal') &&
       kExploreBlocks.containsKey('goal');
+  // One the document placed and then gave to a newer block is not brought
+  // back by the day.
+  bool given(ExploreSection s) =>
+      kExploreBlocks.containsKey(s.replacedBy(subjectPage: false));
   final List<ExploreSection> mine = [
     for (final ExploreSection s in personal)
       if (kExploreBlocks.containsKey(s.block) &&
-          !kept.any((k) => k.id == s.id || (k.block == s.block && reaches(k))))
+          !kept.any(
+            (k) =>
+                k.id == s.id ||
+                (k.block == s.block && (reaches(k) || given(k))),
+          ))
         s,
   ];
   if (picks.isEmpty && !goal && mine.isEmpty) {

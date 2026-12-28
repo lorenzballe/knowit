@@ -9,7 +9,7 @@ import 'package:astuto/models/pill.dart';
 import 'package:astuto/state/app_state.dart';
 
 class FakeExploreHost implements ExploreHost {
-  FakeExploreHost(this.app, {this.language = 'en', this.subject});
+  FakeExploreHost(this.app, {this.language = 'en', this.subject, this.page});
 
   @override
   final AppState app;
@@ -19,6 +19,9 @@ class FakeExploreHost implements ExploreHost {
 
   @override
   final String? subject;
+
+  @override
+  final String? page;
 
   /// Cards a test wants a section to get, by section id; otherwise the
   /// section's `source.ids`, or the first cards of the bank.
@@ -30,6 +33,7 @@ class FakeExploreHost implements ExploreHost {
   final List<(String, String)> shown = [];
   final List<String> plans = [];
   final List<String> subjects = [];
+  final List<String> pagesOpened = [];
   int todays = 0;
   final List<ExploreSection> pages = [];
   final List<(String, String, Map<String, Object?>)> notes = [];
@@ -98,6 +102,9 @@ class FakeExploreHost implements ExploreHost {
 
   @override
   void openSubject(String subject) => subjects.add(subject);
+
+  @override
+  void openPage(String page) => pagesOpened.add(page);
 
   @override
   void openToday() => todays++;

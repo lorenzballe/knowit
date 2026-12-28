@@ -1,0 +1,890 @@
+{
+  "_": "The paths: one for every subject and one for every skill, a chapter at a time. docs/REMOTE.md, \"Paths\".",
+  "subjects": {
+    "science": {
+      "line": {"en": "Explain the world around you.", "it": "Spiega il mondo che hai intorno.", "de": "Erklär dir die Welt um dich herum.", "es": "Explica el mundo que te rodea.", "fr": "Explique le monde qui t’entoure.", "ja": "身のまわりの世界を説明できるようになる。", "ko": "내 주변의 세상을 설명한다.", "nl": "Verklaar de wereld om je heen.", "pl": "Wyjaśnij świat wokół siebie.", "pt": "Explica o mundo à tua volta.", "ru": "Объясни мир вокруг себя.", "tr": "Çevrendeki dünyayı açıkla.", "zh": "解释你身边的世界。"},
+      "chapters": [
+        {
+          "id": "sc-home",
+          "title": {"en": "The science at home", "it": "La scienza in casa", "de": "Wissenschaft zu Hause", "es": "La ciencia en casa", "fr": "La science à la maison", "ja": "家の中の科学", "ko": "집 안의 과학", "nl": "Wetenschap in huis", "pl": "Nauka w domu", "pt": "A ciência em casa", "ru": "Наука у тебя дома", "tr": "Evdeki bilim", "zh": "家里的科学"},
+          "steps": ["chemistry_at_home", "cold_and_heat", "light_and_colour"]
+        },
+        {
+          "id": "sc-world",
+          "title": {"en": "How the world works", "it": "Come funziona il mondo", "de": "Wie die Welt funktioniert", "es": "Cómo funciona el mundo", "fr": "Comment marche le monde", "ja": "世界のしくみ", "ko": "세상이 돌아가는 원리", "nl": "Hoe de wereld werkt", "pl": "Jak działa świat", "pt": "Como funciona o mundo", "ru": "Как устроен мир", "tr": "Dünya nasıl işliyor", "zh": "世界如何运转"},
+          "steps": ["physics", "materials", "maths_curios"]
+        },
+        {
+          "id": "sc-knows",
+          "title": {"en": "From hunch to proof", "it": "Dall’intuizione alla prova", "de": "Vom Bauchgefühl zum Beweis", "es": "De la corazonada a la prueba", "fr": "De l’intuition à la preuve", "ja": "直感から証明へ", "ko": "직감에서 증거로", "nl": "Van vermoeden naar bewijs", "pl": "Od przeczucia do dowodu", "pt": "Do palpite à prova", "ru": "От догадки к доказательству", "tr": "Sezgiden kanıta", "zh": "从直觉到证据"},
+          "steps": ["how_science_knows", "numbers_and_chance"],
+          "books": ["the-double-helix"]
+        },
+        {
+          "id": "sc-bad",
+          "title": {"en": "Tell good science from bad", "it": "Distingui la scienza buona da quella cattiva", "de": "Trenne gute von schlechter Wissenschaft", "es": "Distingue la buena ciencia de la mala", "fr": "Distingue la bonne science de la mauvaise", "ja": "よい科学と悪い科学を見分ける", "ko": "좋은 과학과 나쁜 과학 가려내기", "nl": "Herken goede en slechte wetenschap", "pl": "Odróżnij dobrą naukę od złej", "pt": "Distingue a boa ciência da má", "ru": "Отличай хорошую науку от плохой", "tr": "İyi bilimi kötüsünden ayır", "zh": "分辨好科学和坏科学"},
+          "steps": ["read_a_study", "spot_bad_science"],
+          "books": ["the-structure-of-scientific-revolutions"]
+        }
+      ]
+    },
+    "maths": {
+      "line": {"en": "Use numbers without fear.", "it": "Usa i numeri senza paura.", "de": "Geh ohne Angst mit Zahlen um.", "es": "Usa los números sin miedo.", "fr": "Utilise les chiffres sans crainte.", "ja": "数字をこわがらずに使う。", "ko": "겁내지 않고 숫자를 쓴다.", "nl": "Gebruik cijfers zonder angst.", "pl": "Używaj liczb bez strachu.", "pt": "Usa os números sem medo.", "ru": "Обращайся с числами без страха.", "tr": "Sayıları korkmadan kullan.", "zh": "不怕数字，用好数字。"},
+      "chapters": [
+        {
+          "id": "ma-day",
+          "title": {"en": "Numbers in your day", "it": "I numeri di ogni giorno", "de": "Zahlen in deinem Alltag", "es": "Los números de cada día", "fr": "Les chiffres de tous les jours", "ja": "毎日の中の数字", "ko": "일상 속의 숫자", "nl": "Cijfers in je dag", "pl": "Liczby na co dzień", "pt": "Os números do dia a dia", "ru": "Числа каждого дня", "tr": "Günlük hayatta sayılar", "zh": "每天遇到的数字"},
+          "steps": ["everyday_maths", "estimation", "course:maths-read-numbers"]
+        },
+        {
+          "id": "ma-fool",
+          "title": {"en": "Don’t let numbers fool you", "it": "Non farti fregare dai numeri", "de": "Lass dich nicht von Zahlen täuschen", "es": "Que los números no te engañen", "fr": "Ne te fais pas avoir par les chiffres", "ja": "数字にだまされない", "ko": "숫자에 속지 않기", "nl": "Laat je niet foppen door cijfers", "pl": "Nie daj się nabrać liczbom", "pt": "Não te deixes enganar pelos números", "ru": "Не дай числам себя обмануть", "tr": "Sayılara kanma", "zh": "别被数字骗了"},
+          "steps": ["statistics", "growth"],
+          "books": ["how-not-to-be-wrong"]
+        },
+        {
+          "id": "ma-shapes",
+          "title": {"en": "Shapes and puzzles", "it": "Forme e rompicapi", "de": "Formen und Rätsel", "es": "Formas y acertijos", "fr": "Formes et énigmes", "ja": "図形とパズル", "ko": "도형과 퍼즐", "nl": "Vormen en puzzels", "pl": "Kształty i łamigłówki", "pt": "Formas e enigmas", "ru": "Фигуры и головоломки", "tr": "Şekiller ve bulmacalar", "zh": "图形与谜题"},
+          "steps": ["shapes", "puzzles"],
+          "books": ["humble-pi"]
+        }
+      ]
+    },
+    "space": {
+      "line": {"en": "Find your place in the universe.", "it": "Trova il tuo posto nell’universo.", "de": "Finde deinen Platz im Universum.", "es": "Encuentra tu lugar en el universo.", "fr": "Trouve ta place dans l’univers.", "ja": "宇宙での自分の場所を知る。", "ko": "우주에서 내 자리를 찾는다.", "nl": "Vind je plek in het heelal.", "pl": "Znajdź swoje miejsce we wszechświecie.", "pt": "Encontra o teu lugar no universo.", "ru": "Найди своё место во Вселенной.", "tr": "Evrendeki yerini bul.", "zh": "找到你在宇宙中的位置。"},
+      "chapters": [
+        {
+          "id": "sp-home",
+          "title": {"en": "Close to home", "it": "Vicino a casa", "de": "Ganz in der Nähe", "es": "Cerca de casa", "fr": "Tout près de chez nous", "ja": "すぐ近くの宇宙", "ko": "집 가까이의 우주", "nl": "Dicht bij huis", "pl": "Blisko domu", "pt": "Perto de casa", "ru": "Рядом с домом", "tr": "Evimize yakın", "zh": "离家不远"},
+          "steps": ["the_moon", "space_and_life_on_earth", "think_at_scale"]
+        },
+        {
+          "id": "sp-leave",
+          "title": {"en": "Leave the Earth", "it": "Lascia la Terra", "de": "Verlass die Erde", "es": "Deja la Tierra", "fr": "Quitte la Terre", "ja": "地球を離れる", "ko": "지구를 떠나다", "nl": "Verlaat de aarde", "pl": "Opuść Ziemię", "pt": "Deixa a Terra", "ru": "Покинь Землю", "tr": "Dünya’dan ayrıl", "zh": "离开地球"},
+          "steps": ["rockets", "mars_and_rovers"]
+        },
+        {
+          "id": "sp-light",
+          "title": {"en": "Read the light of the stars", "it": "Leggi la luce delle stelle", "de": "Lies das Licht der Sterne", "es": "Lee la luz de las estrellas", "fr": "Lis la lumière des étoiles", "ja": "星の光を読む", "ko": "별빛 읽기", "nl": "Lees het licht van de sterren", "pl": "Czytaj światło gwiazd", "pt": "Lê a luz das estrelas", "ru": "Читай свет звёзд", "tr": "Yıldızların ışığını oku", "zh": "读懂星光"},
+          "steps": ["stars_and_light", "black_holes", "course:space-how-we-know"],
+          "books": ["cosmos"]
+        },
+        {
+          "id": "big",
+          "title": {"en": "What nobody knows for sure", "it": "Quello che nessuno sa per certo", "de": "Was niemand sicher weiß", "es": "Lo que nadie sabe con certeza", "fr": "Ce que personne ne sait vraiment", "ja": "まだ誰にもわからないこと", "ko": "아직 아무도 모르는 것", "nl": "Wat niemand zeker weet", "pl": "Czego nikt nie wie na pewno", "pt": "O que ninguém sabe ao certo", "ru": "Чего никто не знает наверняка", "tr": "Kimsenin kesin bilmediği", "zh": "没人能确定的事"},
+          "steps": ["edge_of_the_universe", "are_we_alone", "questions_with_no_answer_yet"],
+          "books": ["a-brief-history-of-time"]
+        }
+      ]
+    },
+    "psychology": {
+      "line": {"en": "Know your mind, and use it better.", "it": "Conosci la tua mente e usala meglio.", "de": "Versteh deinen Kopf und nutze ihn besser.", "es": "Conoce tu mente y úsala mejor.", "fr": "Comprends ton esprit et sers-t’en mieux.", "ja": "自分の心を知り、うまく使う。", "ko": "내 마음을 알고 더 잘 쓴다.", "nl": "Ken je brein en gebruik het beter.", "pl": "Poznaj swój umysł i używaj go lepiej.", "pt": "Conhece a tua mente e usa-a melhor.", "ru": "Узнай свой ум и пользуйся им лучше.", "tr": "Zihnini tanı, onu daha iyi kullan.", "zh": "了解你的大脑，用得更好。"},
+      "chapters": [
+        {
+          "id": "ps-mind",
+          "title": {"en": "How your mind fools you", "it": "Come la tua mente ti inganna", "de": "Wie dein Kopf dich täuscht", "es": "Cómo te engaña tu mente", "fr": "Comment ton esprit te trompe", "ja": "心はこうして自分をだます", "ko": "마음이 나를 속이는 법", "nl": "Hoe je brein je misleidt", "pl": "Jak umysł cię zwodzi", "pt": "Como a tua mente te engana", "ru": "Как тебя обманывает твой ум", "tr": "Zihnin seni nasıl yanıltır", "zh": "大脑如何骗过你"},
+          "steps": ["bias", "know_your_own_mind"],
+          "books": ["thinking-fast-and-slow"]
+        },
+        {
+          "id": "habits",
+          "title": {"en": "Build habits that last", "it": "Costruisci abitudini che durano", "de": "Bau Gewohnheiten auf, die bleiben", "es": "Crea hábitos que duren", "fr": "Prends des habitudes qui durent", "ja": "続く習慣をつくる", "ko": "오래가는 습관 만들기", "nl": "Bouw gewoontes die blijven", "pl": "Zbuduj trwałe nawyki", "pt": "Cria hábitos que duram", "ru": "Создай привычки, которые останутся", "tr": "Kalıcı alışkanlıklar kur", "zh": "养成能坚持的习惯"},
+          "steps": ["habits", "motivation"],
+          "books": ["atomic-habits"]
+        },
+        {
+          "id": "ps-focus",
+          "title": {"en": "Focus and remember", "it": "Concentrati e ricorda", "de": "Konzentrier dich und merk es dir", "es": "Concéntrate y recuerda", "fr": "Concentre-toi et retiens", "ja": "集中して、覚える", "ko": "집중하고 기억하기", "nl": "Focus en onthoud", "pl": "Skup się i zapamiętuj", "pt": "Concentra-te e lembra-te", "ru": "Сосредоточься и запоминай", "tr": "Odaklan ve hatırla", "zh": "专注，并记住"},
+          "steps": ["attention", "memory", "sleep_and_dreams"]
+        },
+        {
+          "id": "ps-decide",
+          "title": {"en": "Decide with a clear head", "it": "Decidi a mente lucida", "de": "Entscheide mit klarem Kopf", "es": "Decide con la cabeza fría", "fr": "Décide la tête froide", "ja": "冷静に決める", "ko": "맑은 정신으로 결정하기", "nl": "Beslis met een helder hoofd", "pl": "Decyduj z jasną głową", "pt": "Decide com a cabeça fria", "ru": "Решай с ясной головой", "tr": "Berrak bir kafayla karar ver", "zh": "冷静地做决定"},
+          "steps": ["think_under_pressure", "change_your_mind", "resist_persuasion", "course:psychology-decide-better"],
+          "books": ["influence"]
+        },
+        {
+          "id": "ps-people",
+          "title": {"en": "Understand people", "it": "Capisci le persone", "de": "Versteh Menschen", "es": "Entiende a la gente", "fr": "Comprends les gens", "ja": "人を理解する", "ko": "사람 이해하기", "nl": "Begrijp mensen", "pl": "Zrozum ludzi", "pt": "Compreende as pessoas", "ru": "Понимай людей", "tr": "İnsanları anla", "zh": "理解他人"},
+          "steps": ["emotions", "other_people", "happiness_research"],
+          "books": ["stumbling-on-happiness"]
+        }
+      ]
+    },
+    "economics": {
+      "line": {"en": "See through prices, money and the news.", "it": "Guarda dietro i prezzi, i soldi e le notizie.", "de": "Durchschau Preise, Geld und Nachrichten.", "es": "Mira detrás de los precios, el dinero y las noticias.", "fr": "Vois clair dans les prix, l’argent et l’actualité.", "ja": "価格、お金、ニュースの裏側を見抜く。", "ko": "가격, 돈, 뉴스의 속을 들여다본다.", "nl": "Kijk door prijzen, geld en nieuws heen.", "pl": "Przejrzyj ceny, pieniądze i wiadomości.", "pt": "Vê por trás dos preços, do dinheiro e das notícias.", "ru": "Смотри сквозь цены, деньги и новости.", "tr": "Fiyatların, paranın ve haberlerin ardını gör.", "zh": "看透价格、金钱和新闻。"},
+      "chapters": [
+        {
+          "id": "prices",
+          "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
+          "steps": ["pricing_tricks", "everyday_costs", "spot_a_bad_deal", "course:economics-price-tricks"]
+        },
+        {
+          "id": "money",
+          "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
+          "steps": ["money_and_banks", "your_money_decisions", "course:economics-money-grows"],
+          "books": ["the-psychology-of-money"]
+        },
+        {
+          "id": "ec-news",
+          "title": {"en": "Bubbles, crashes and headlines", "it": "Bolle, crolli e titoli di giornale", "de": "Blasen, Crashs und Schlagzeilen", "es": "Burbujas, desplomes y titulares", "fr": "Bulles, krachs et gros titres", "ja": "バブルと暴落とニュース", "ko": "거품, 폭락, 그리고 뉴스", "nl": "Bubbels, crashes en krantenkoppen", "pl": "Bańki, krachy i nagłówki", "pt": "Bolhas, quedas e manchetes", "ru": "Пузыри, обвалы и заголовки", "tr": "Balonlar, çöküşler ve manşetler", "zh": "泡沫、崩盘与头条"},
+          "steps": ["read_money_news", "markets_and_hype", "crises"],
+          "books": ["the-little-book-of-common-sense-investing"]
+        },
+        {
+          "id": "ec-works",
+          "title": {"en": "How the economy works", "it": "Come funziona l’economia", "de": "Wie die Wirtschaft funktioniert", "es": "Cómo funciona la economía", "fr": "Comment marche l’économie", "ja": "経済のしくみ", "ko": "경제가 돌아가는 원리", "nl": "Hoe de economie werkt", "pl": "Jak działa gospodarka", "pt": "Como funciona a economia", "ru": "Как устроена экономика", "tr": "Ekonomi nasıl işliyor", "zh": "经济如何运转"},
+          "steps": ["think_in_incentives", "work_and_wages", "trade_routes", "how_countries_get_rich", "inequality"],
+          "books": ["nudge"]
+        }
+      ]
+    },
+    "technology": {
+      "line": {"en": "Understand the machines you use.", "it": "Capisci le macchine che usi ogni giorno.", "de": "Versteh die Geräte, die du täglich nutzt.", "es": "Entiende las máquinas que usas cada día.", "fr": "Comprends les machines que tu utilises.", "ja": "毎日使う機械のしくみがわかる。", "ko": "매일 쓰는 기계를 이해한다.", "nl": "Begrijp de apparaten die je gebruikt.", "pl": "Zrozum urządzenia, których używasz.", "pt": "Compreende as máquinas que usas.", "ru": "Пойми технику, которой пользуешься.", "tr": "Kullandığın makineleri anla.", "zh": "弄懂你每天用的机器。"},
+      "chapters": [
+        {
+          "id": "te-phone",
+          "title": {"en": "Inside your phone", "it": "Dentro il tuo telefono", "de": "In deinem Handy", "es": "Dentro de tu teléfono", "fr": "À l’intérieur de ton téléphone", "ja": "スマホの中身", "ko": "스마트폰 속 들여다보기", "nl": "In je telefoon", "pl": "Wnętrze twojego telefonu", "pt": "Dentro do teu telemóvel", "ru": "Внутри твоего телефона", "tr": "Telefonunun içi", "zh": "你的手机里面"},
+          "steps": ["screens", "batteries", "where_things_come_from"]
+        },
+        {
+          "id": "te-net",
+          "title": {"en": "How the internet works", "it": "Come funziona internet", "de": "Wie das Internet funktioniert", "es": "Cómo funciona internet", "fr": "Comment marche internet", "ja": "インターネットのしくみ", "ko": "인터넷의 원리", "nl": "Hoe het internet werkt", "pl": "Jak działa internet", "pt": "Como funciona a internet", "ru": "Как работает интернет", "tr": "İnternet nasıl çalışır", "zh": "互联网如何运作"},
+          "steps": ["the_internet", "the_internet/2"],
+          "books": ["the-shallows"]
+        },
+        {
+          "id": "te-ai",
+          "title": {"en": "Understand AI", "it": "Capisci l’IA", "de": "Versteh KI", "es": "Entiende la IA", "fr": "Comprends l’IA", "ja": "AIを理解する", "ko": "AI 이해하기", "nl": "Begrijp AI", "pl": "Zrozum AI", "pt": "Compreende a IA", "ru": "Пойми ИИ", "tr": "Yapay zekâyı anla", "zh": "理解AI"},
+          "steps": ["ai", "ai/2"],
+          "books": ["weapons-of-math-destruction"]
+        },
+        {
+          "id": "te-wins",
+          "title": {"en": "Why some inventions win", "it": "Perché alcune invenzioni vincono", "de": "Warum manche Erfindungen siegen", "es": "Por qué triunfan algunos inventos", "fr": "Pourquoi certaines inventions gagnent", "ja": "勝ち残る発明の理由", "ko": "어떤 발명이 살아남는 이유", "nl": "Waarom sommige uitvindingen winnen", "pl": "Dlaczego niektóre wynalazki wygrywają", "pt": "Porque vencem algumas invenções", "ru": "Почему одни изобретения побеждают", "tr": "Bazı icatlar neden kazanır", "zh": "为什么有些发明会赢"},
+          "steps": ["old_machines", "old_machines/2"],
+          "books": ["zero-to-one"]
+        }
+      ]
+    },
+    "history": {
+      "line": {"en": "See how we got here.", "it": "Guarda come siamo arrivati fin qui.", "de": "Sieh, wie wir hierher gekommen sind.", "es": "Descubre cómo hemos llegado hasta aquí.", "fr": "Vois comment on en est arrivés là.", "ja": "私たちがどう今にたどり着いたかを知る。", "ko": "우리가 어떻게 여기까지 왔는지 본다.", "nl": "Zie hoe we hier gekomen zijn.", "pl": "Zobacz, jak doszliśmy do dziś.", "pt": "Vê como chegámos até aqui.", "ru": "Узнай, как мы сюда пришли.", "tr": "Buraya nasıl geldiğimizi gör.", "zh": "看看我们如何走到今天。"},
+      "chapters": [
+        {
+          "id": "hi-lived",
+          "title": {"en": "How people really lived", "it": "Come viveva davvero la gente", "de": "Wie die Menschen wirklich lebten", "es": "Cómo vivía de verdad la gente", "fr": "Comment on vivait vraiment", "ja": "人々の本当の暮らし", "ko": "사람들은 실제로 어떻게 살았나", "nl": "Hoe mensen echt leefden", "pl": "Jak ludzie naprawdę żyli", "pt": "Como viviam realmente as pessoas", "ru": "Как люди жили на самом деле", "tr": "İnsanlar gerçekte nasıl yaşadı", "zh": "人们过去真实的生活"},
+          "steps": ["everyday_life", "ancient_rome", "middle_ages"]
+        },
+        {
+          "id": "power",
+          "title": {"en": "How power rises and falls", "it": "Come nasce e cade il potere", "de": "Wie Macht entsteht und fällt", "es": "Cómo nace y cae el poder", "fr": "Comment naît et tombe le pouvoir", "ja": "権力の興亡", "ko": "권력은 어떻게 뜨고 지나", "nl": "Hoe macht opkomt en valt", "pl": "Jak rodzi się i upada władza", "pt": "Como nasce e cai o poder", "ru": "Как рождается и рушится власть", "tr": "Güç nasıl doğar ve yıkılır", "zh": "权力的兴衰"},
+          "steps": ["empires", "maps_and_borders", "revolutions"],
+          "books": ["guns-germs-and-steel"]
+        },
+        {
+          "id": "hi-learn",
+          "title": {"en": "What history teaches", "it": "Che cosa insegna la storia", "de": "Was die Geschichte lehrt", "es": "Lo que enseña la historia", "fr": "Ce que l’histoire enseigne", "ja": "歴史が教えてくれること", "ko": "역사가 가르쳐 주는 것", "nl": "Wat de geschiedenis leert", "pl": "Czego uczy historia", "pt": "O que a história ensina", "ru": "Чему учит история", "tr": "Tarihin öğrettikleri", "zh": "历史教会我们什么"},
+          "steps": ["decisions_that_changed_history", "learn_from_the_past"],
+          "books": ["sapiens"]
+        }
+      ]
+    },
+    "human_body": {
+      "line": {"en": "Know your body, and look after it.", "it": "Conosci il tuo corpo e prenditene cura.", "de": "Kenne deinen Körper und sorge gut für ihn.", "es": "Conoce tu cuerpo y cuídalo.", "fr": "Connais ton corps et prends-en soin.", "ja": "自分の体を知り、いたわる。", "ko": "내 몸을 알고 돌본다.", "nl": "Ken je lichaam en zorg er goed voor.", "pl": "Poznaj swoje ciało i dbaj o nie.", "pt": "Conhece o teu corpo e cuida dele.", "ru": "Узнай своё тело и заботься о нём.", "tr": "Vücudunu tanı ve ona iyi bak.", "zh": "了解你的身体，照顾好它。"},
+      "chapters": [
+        {
+          "id": "bo-works",
+          "title": {"en": "How your body works", "it": "Come funziona il tuo corpo", "de": "Wie dein Körper funktioniert", "es": "Cómo funciona tu cuerpo", "fr": "Comment marche ton corps", "ja": "体のしくみ", "ko": "내 몸의 원리", "nl": "Hoe je lichaam werkt", "pl": "Jak działa twoje ciało", "pt": "Como funciona o teu corpo", "ru": "Как работает твоё тело", "tr": "Vücudun nasıl çalışır", "zh": "你的身体如何运作"},
+          "steps": ["blood_and_heart", "skin_and_bone", "gut"],
+          "books": ["gut"]
+        },
+        {
+          "id": "bo-brain",
+          "title": {"en": "Your brain and senses", "it": "Il cervello e i sensi", "de": "Dein Gehirn und deine Sinne", "es": "Tu cerebro y tus sentidos", "fr": "Ton cerveau et tes sens", "ja": "脳と感覚", "ko": "뇌와 감각", "nl": "Je brein en zintuigen", "pl": "Twój mózg i zmysły", "pt": "O teu cérebro e os sentidos", "ru": "Твой мозг и чувства", "tr": "Beynin ve duyuların", "zh": "你的大脑与感官"},
+          "steps": ["the_brain", "senses"],
+          "books": ["the-man-who-mistook-his-wife-for-a-hat"]
+        },
+        {
+          "id": "bo-care",
+          "title": {"en": "Look after yourself", "it": "Prenditi cura di te", "de": "Sorg gut für dich", "es": "Cuídate", "fr": "Prends soin de toi", "ja": "自分をいたわる", "ko": "나를 돌보기", "nl": "Zorg goed voor jezelf", "pl": "Zadbaj o siebie", "pt": "Cuida de ti", "ru": "Позаботься о себе", "tr": "Kendine iyi bak", "zh": "照顾好自己"},
+          "steps": ["your_body_your_choices", "stress_and_the_body", "ageing", "course:body-sleep"]
+        },
+        {
+          "id": "bo-myths",
+          "title": {"en": "Don’t fall for health myths", "it": "Non credere ai falsi miti sulla salute", "de": "Fall nicht auf Gesundheitsmythen herein", "es": "No caigas en mitos sobre la salud", "fr": "Ne crois pas aux mythes sur la santé", "ja": "健康のうそにまどわされない", "ko": "건강 속설에 속지 않기", "nl": "Trap niet in gezondheidsmythes", "pl": "Nie wierz w mity o zdrowiu", "pt": "Não caias em mitos sobre a saúde", "ru": "Не верь мифам о здоровье", "tr": "Sağlık mitlerine kanma", "zh": "别信健康谣言"},
+          "steps": ["health_claims", "your_body_in_numbers"]
+        }
+      ]
+    },
+    "philosophy": {
+      "line": {"en": "Think about what really matters.", "it": "Pensa a quello che conta davvero.", "de": "Denk über das nach, was wirklich zählt.", "es": "Piensa en lo que de verdad importa.", "fr": "Réfléchis à ce qui compte vraiment.", "ja": "本当に大切なことを考える。", "ko": "정말 중요한 것을 생각한다.", "nl": "Denk na over wat er echt toe doet.", "pl": "Zastanów się nad tym, co naprawdę ważne.", "pt": "Pensa no que realmente importa.", "ru": "Думай о том, что действительно важно.", "tr": "Gerçekten önemli olanı düşün.", "zh": "思考真正重要的事。"},
+      "chapters": [
+        {
+          "id": "ph-live",
+          "title": {"en": "What makes a good life", "it": "Che cosa rende buona una vita", "de": "Was ein gutes Leben ausmacht", "es": "Qué hace buena una vida", "fr": "Ce qui fait une bonne vie", "ja": "よい人生とは何か", "ko": "좋은 삶이란 무엇인가", "nl": "Wat een leven goed maakt", "pl": "Co czyni życie dobrym", "pt": "O que torna boa uma vida", "ru": "Что делает жизнь хорошей", "tr": "Hayatı iyi yapan ne", "zh": "什么是好的人生"},
+          "steps": ["living_well", "ancient_thinkers"],
+          "books": ["mans-search-for-meaning"]
+        },
+        {
+          "id": "ph-right",
+          "title": {"en": "Right and wrong", "it": "Giusto e sbagliato", "de": "Richtig und falsch", "es": "El bien y el mal", "fr": "Le bien et le mal", "ja": "正しいこと、まちがったこと", "ko": "옳고 그름", "nl": "Goed en fout", "pl": "Dobro i zło", "pt": "O certo e o errado", "ru": "Добро и зло", "tr": "Doğru ve yanlış", "zh": "对与错"},
+          "steps": ["ethics", "justice"],
+          "books": ["justice"]
+        },
+        {
+          "id": "ph-through",
+          "title": {"en": "Think it through", "it": "Ragiona fino in fondo", "de": "Denk es zu Ende", "es": "Piénsalo hasta el final", "fr": "Va au bout du raisonnement", "ja": "とことん考え抜く", "ko": "끝까지 생각하기", "nl": "Denk het helemaal door", "pl": "Przemyśl to do końca", "pt": "Pensa até ao fim", "ru": "Додумывай до конца", "tr": "Sonuna kadar düşün", "zh": "把问题想透"},
+          "steps": ["arguments", "paradoxes", "knowledge"]
+        },
+        {
+          "id": "big",
+          "title": {"en": "What nobody knows for sure", "it": "Quello che nessuno sa per certo", "de": "Was niemand sicher weiß", "es": "Lo que nadie sabe con certeza", "fr": "Ce que personne ne sait vraiment", "ja": "まだ誰にもわからないこと", "ko": "아직 아무도 모르는 것", "nl": "Wat niemand zeker weet", "pl": "Czego nikt nie wie na pewno", "pt": "O que ninguém sabe ao certo", "ru": "Чего никто не знает наверняка", "tr": "Kimsenin kesin bilmediği", "zh": "没人能确定的事"},
+          "steps": ["free_will", "time", "big_questions"]
+        }
+      ]
+    },
+    "pop_culture": {
+      "line": {"en": "See what’s behind what everyone shares.", "it": "Guarda cosa c’è dietro quello che tutti condividono.", "de": "Sieh, was hinter dem steckt, was alle teilen.", "es": "Mira qué hay detrás de lo que todos comparten.", "fr": "Vois ce qui se cache derrière ce que tout le monde partage.", "ja": "みんながシェアするものの裏側を見る。", "ko": "모두가 공유하는 것의 뒷면을 본다.", "nl": "Zie wat er schuilt achter wat iedereen deelt.", "pl": "Zobacz, co kryje się za tym, co wszyscy udostępniają.", "pt": "Vê o que está por trás do que todos partilham.", "ru": "Узнай, что стоит за тем, чем все делятся.", "tr": "Herkesin paylaştıklarının ardını gör.", "zh": "看清人人转发的背后。"},
+      "chapters": [
+        {
+          "id": "catch-on",
+          "title": {"en": "Why things catch on", "it": "Perché le cose prendono piede", "de": "Warum sich Dinge durchsetzen", "es": "Por qué algo se pone de moda", "fr": "Pourquoi ça prend", "ja": "なぜ流行るのか", "ko": "왜 유행하는가", "nl": "Waarom iets aanslaat", "pl": "Dlaczego coś staje się modne", "pt": "Porque é que algo pega", "ru": "Почему вещи становятся модными", "tr": "Bir şey neden tutulur", "zh": "事物为何流行"},
+          "steps": ["behind_the_hype", "logos_and_brands", "fashion"],
+          "books": ["hit-makers"]
+        },
+        {
+          "id": "po-online",
+          "title": {"en": "Life online", "it": "La vita online", "de": "Leben im Netz", "es": "La vida en línea", "fr": "La vie en ligne", "ja": "ネットの中の暮らし", "ko": "온라인 속의 삶", "nl": "Het leven online", "pl": "Życie w sieci", "pt": "A vida online", "ru": "Жизнь в сети", "tr": "İnternette hayat", "zh": "网上的生活"},
+          "steps": ["social_media", "internet_culture"]
+        },
+        {
+          "id": "po-fame",
+          "title": {"en": "Fame, TV and good stories", "it": "Fama, TV e buone storie", "de": "Ruhm, Fernsehen und gute Geschichten", "es": "Fama, tele y buenas historias", "fr": "Célébrité, télé et bonnes histoires", "ja": "名声、テレビ、よい物語", "ko": "명성, TV, 좋은 이야기", "nl": "Roem, tv en goede verhalen", "pl": "Sława, telewizja i dobre historie", "pt": "Fama, TV e boas histórias", "ru": "Слава, ТВ и хорошие истории", "tr": "Şöhret, TV ve iyi hikâyeler", "zh": "名气、电视与好故事"},
+          "steps": ["tv", "fame", "why_stories_grip_us", "nineties"],
+          "books": ["amusing-ourselves-to-death"]
+        }
+      ]
+    },
+    "nature": {
+      "line": {"en": "Understand the living world.", "it": "Capisci il mondo vivente.", "de": "Versteh die lebendige Welt.", "es": "Entiende el mundo vivo.", "fr": "Comprends le monde vivant.", "ja": "生きものの世界がわかる。", "ko": "살아 있는 세계를 이해한다.", "nl": "Begrijp de levende wereld.", "pl": "Zrozum świat żywy.", "pt": "Compreende o mundo vivo.", "ru": "Пойми живой мир.", "tr": "Canlılar dünyasını anla.", "zh": "理解生命的世界。"},
+      "chapters": [
+        {
+          "id": "na-living",
+          "title": {"en": "Animals and plants", "it": "Animali e piante", "de": "Tiere und Pflanzen", "es": "Animales y plantas", "fr": "Animaux et plantes", "ja": "動物と植物", "ko": "동물과 식물", "nl": "Dieren en planten", "pl": "Zwierzęta i rośliny", "pt": "Animais e plantas", "ru": "Животные и растения", "tr": "Hayvanlar ve bitkiler", "zh": "动物与植物"},
+          "steps": ["animal_senses", "insects", "trees_and_forests"]
+        },
+        {
+          "id": "na-change",
+          "title": {"en": "How life changes", "it": "Come cambia la vita", "de": "Wie sich das Leben verändert", "es": "Cómo cambia la vida", "fr": "Comment la vie évolue", "ja": "生命はどう変わるか", "ko": "생명은 어떻게 변하나", "nl": "Hoe het leven verandert", "pl": "Jak zmienia się życie", "pt": "Como muda a vida", "ru": "Как меняется жизнь", "tr": "Yaşam nasıl değişir", "zh": "生命如何演变"},
+          "steps": ["evolution", "extinction", "nature_myths"],
+          "books": ["the-selfish-gene"]
+        },
+        {
+          "id": "na-sky",
+          "title": {"en": "Seas, skies and climate", "it": "Mari, cieli e clima", "de": "Meer, Himmel und Klima", "es": "Mares, cielos y clima", "fr": "Mers, ciel et climat", "ja": "海と空と気候", "ko": "바다, 하늘, 기후", "nl": "Zee, lucht en klimaat", "pl": "Morza, niebo i klimat", "pt": "Mares, céus e clima", "ru": "Моря, небо и климат", "tr": "Denizler, gökyüzü ve iklim", "zh": "海洋、天空与气候"},
+          "steps": ["oceans", "weather", "climate"]
+        },
+        {
+          "id": "na-connect",
+          "title": {"en": "How it all connects", "it": "Come tutto è collegato", "de": "Wie alles zusammenhängt", "es": "Cómo se conecta todo", "fr": "Comment tout est lié", "ja": "すべてはつながっている", "ko": "모든 것은 어떻게 이어지나", "nl": "Hoe alles samenhangt", "pl": "Jak wszystko się łączy", "pt": "Como tudo está ligado", "ru": "Как всё связано", "tr": "Her şey nasıl bağlı", "zh": "万物如何相连"},
+          "steps": ["systems_thinking", "systems_thinking/2"],
+          "books": ["silent-spring"]
+        }
+      ]
+    },
+    "language": {
+      "line": {"en": "Know where your words come from.", "it": "Scopri da dove vengono le tue parole.", "de": "Finde heraus, woher deine Wörter kommen.", "es": "Descubre de dónde vienen tus palabras.", "fr": "Découvre d’où viennent tes mots.", "ja": "自分の言葉がどこから来たかを知る。", "ko": "내가 쓰는 말이 어디서 왔는지 안다.", "nl": "Ontdek waar je woorden vandaan komen.", "pl": "Dowiedz się, skąd biorą się twoje słowa.", "pt": "Descobre de onde vêm as tuas palavras.", "ru": "Узнай, откуда взялись твои слова.", "tr": "Sözcüklerinin nereden geldiğini öğren.", "zh": "知道你的词语从哪里来。"},
+      "chapters": [
+        {
+          "id": "la-from",
+          "title": {"en": "Where words come from", "it": "Da dove vengono le parole", "de": "Woher die Wörter kommen", "es": "De dónde vienen las palabras", "fr": "D’où viennent les mots", "ja": "言葉はどこから来たか", "ko": "말은 어디서 왔나", "nl": "Waar woorden vandaan komen", "pl": "Skąd się biorą słowa", "pt": "De onde vêm as palavras", "ru": "Откуда берутся слова", "tr": "Sözcükler nereden gelir", "zh": "词语从哪里来"},
+          "steps": ["word_origins", "slang", "untranslatable_words"]
+        },
+        {
+          "id": "la-speak",
+          "title": {"en": "How we speak and write", "it": "Come parliamo e scriviamo", "de": "Wie wir sprechen und schreiben", "es": "Cómo hablamos y escribimos", "fr": "Comment on parle et on écrit", "ja": "話すこと、書くこと", "ko": "말하기와 글쓰기", "nl": "Hoe we praten en schrijven", "pl": "Jak mówimy i piszemy", "pt": "Como falamos e escrevemos", "ru": "Как мы говорим и пишем", "tr": "Nasıl konuşur, nasıl yazarız", "zh": "我们如何说和写"},
+          "steps": ["accents", "grammar_oddities", "writing_systems"],
+          "books": ["the-language-instinct"]
+        },
+        {
+          "id": "la-minds",
+          "title": {"en": "Win people over with words", "it": "Convinci con le parole", "de": "Andere mit Worten gewinnen", "es": "Convence con las palabras", "fr": "Convaincs par les mots", "ja": "言葉で人を動かす", "ko": "말로 마음 움직이기", "nl": "Mensen winnen met woorden", "pl": "Przekonuj słowem", "pt": "Convence com as palavras", "ru": "Убеждай словом", "tr": "Sözlerinle ikna et", "zh": "用语言打动人"},
+          "steps": ["words_that_persuade"],
+          "books": ["because-internet"]
+        }
+      ]
+    },
+    "weird_facts": {
+      "line": {"en": "The strangest true things, explained.", "it": "Le cose vere più strane, spiegate.", "de": "Die seltsamsten wahren Dinge, erklärt.", "es": "Las cosas ciertas más raras, explicadas.", "fr": "Les choses vraies les plus étranges, expliquées.", "ja": "うそみたいな本当の話を、理由まで。", "ko": "가장 이상한 진짜 이야기, 그 이유까지.", "nl": "De vreemdste ware dingen, uitgelegd.", "pl": "Najdziwniejsze prawdziwe rzeczy, wyjaśnione.", "pt": "As coisas verdadeiras mais estranhas, explicadas.", "ru": "Самые странные правдивые вещи и почему они такие.", "tr": "En tuhaf gerçekler, nedenleriyle.", "zh": "最奇怪的真事，讲清缘由。"},
+      "chapters": [
+        {
+          "id": "we-creatures",
+          "title": {"en": "Strange creatures, us included", "it": "Creature strane, noi compresi", "de": "Seltsame Wesen, wir auch", "es": "Criaturas raras, nosotros incluidos", "fr": "Drôles de créatures, nous compris", "ja": "奇妙な生きもの、人間も", "ko": "이상한 생물들, 우리도 포함", "nl": "Vreemde wezens, wij ook", "pl": "Dziwne stworzenia, my też", "pt": "Criaturas estranhas, nós incluídos", "ru": "Странные существа, и мы тоже", "tr": "Tuhaf canlılar, biz de dahil", "zh": "奇怪的生物，包括我们"},
+          "steps": ["animal_oddities", "body_oddities"]
+        },
+        {
+          "id": "we-places",
+          "title": {"en": "Strange places and rules", "it": "Luoghi e regole strani", "de": "Seltsame Orte und Regeln", "es": "Lugares y reglas raros", "fr": "Lieux et règles étranges", "ja": "奇妙な場所とルール", "ko": "이상한 장소와 규칙", "nl": "Vreemde plekken en regels", "pl": "Dziwne miejsca i zasady", "pt": "Lugares e regras estranhos", "ru": "Странные места и правила", "tr": "Tuhaf yerler ve kurallar", "zh": "奇怪的地方和规矩"},
+          "steps": ["odd_places", "strange_laws", "records"]
+        },
+        {
+          "id": "we-why",
+          "title": {"en": "Why odd things happen", "it": "Perché succedono cose strane", "de": "Warum seltsame Dinge geschehen", "es": "Por qué pasan cosas raras", "fr": "Pourquoi il arrive des choses étranges", "ja": "なぜ不思議なことが起こるのか", "ko": "이상한 일은 왜 일어나나", "nl": "Waarom rare dingen gebeuren", "pl": "Dlaczego dzieją się dziwne rzeczy", "pt": "Porque acontecem coisas estranhas", "ru": "Почему случаются странности", "tr": "Tuhaf şeyler neden olur", "zh": "怪事为何发生"},
+          "steps": ["coincidences", "coincidences/2"],
+          "books": ["a-short-history-of-nearly-everything", "the-disappearing-spoon"]
+        }
+      ]
+    },
+    "sport": {
+      "line": {"en": "See in sport what others miss.", "it": "Vedi nello sport quello che agli altri sfugge.", "de": "Sieh im Sport, was andere übersehen.", "es": "Ve en el deporte lo que a otros se les escapa.", "fr": "Vois dans le sport ce que les autres ratent.", "ja": "スポーツで、人が見のがすものを見る。", "ko": "스포츠에서 남들이 놓치는 것을 본다.", "nl": "Zie in sport wat anderen missen.", "pl": "Zobacz w sporcie to, co umyka innym.", "pt": "Vê no desporto o que escapa aos outros.", "ru": "Замечай в спорте то, что упускают другие.", "tr": "Sporda başkalarının kaçırdığını gör.", "zh": "看懂体育里别人忽略的。"},
+      "chapters": [
+        {
+          "id": "sp-read",
+          "title": {"en": "Read the game", "it": "Leggi la partita", "de": "Lies das Spiel", "es": "Lee el partido", "fr": "Lis le match", "ja": "試合を読む", "ko": "경기 읽기", "nl": "Lees het spel", "pl": "Czytaj grę", "pt": "Lê o jogo", "ru": "Читай игру", "tr": "Oyunu oku", "zh": "看懂比赛"},
+          "steps": ["rules_and_why", "tactics", "olympics"]
+        },
+        {
+          "id": "sp-champ",
+          "title": {"en": "What makes a champion", "it": "Cosa fa un campione", "de": "Was einen Champion ausmacht", "es": "Qué hace a un campeón", "fr": "Ce qui fait un champion", "ja": "チャンピオンの条件", "ko": "챔피언을 만드는 것", "nl": "Wat een kampioen maakt", "pl": "Co tworzy mistrza", "pt": "O que faz um campeão", "ru": "Что делает чемпиона", "tr": "Şampiyonu şampiyon yapan", "zh": "冠军是怎样炼成的"},
+          "steps": ["training", "records", "the_mind_in_sport", "equipment"],
+          "books": ["the-sports-gene"]
+        },
+        {
+          "id": "sp-luck",
+          "title": {"en": "Luck, numbers and money", "it": "Fortuna, numeri e soldi", "de": "Glück, Zahlen und Geld", "es": "Suerte, números y dinero", "fr": "Chance, chiffres et argent", "ja": "運と数字とお金", "ko": "운, 숫자, 돈", "nl": "Geluk, cijfers en geld", "pl": "Szczęście, liczby i pieniądze", "pt": "Sorte, números e dinheiro", "ru": "Удача, числа и деньги", "tr": "Şans, sayılar ve para", "zh": "运气、数字与金钱"},
+          "steps": ["luck_or_skill", "sport_and_numbers", "sport_and_society"],
+          "books": ["moneyball"]
+        }
+      ]
+    },
+    "cinema": {
+      "line": {"en": "See how films win you over.", "it": "Scopri come fanno i film a catturarti.", "de": "Sieh, wie Filme dich packen.", "es": "Descubre cómo te atrapan las películas.", "fr": "Vois comment les films te captivent.", "ja": "映画が心をつかむしくみを知る。", "ko": "영화가 어떻게 마음을 사로잡는지 본다.", "nl": "Zie hoe films je raken.", "pl": "Zobacz, jak filmy cię wciągają.", "pt": "Vê como os filmes te agarram.", "ru": "Узнай, как фильмы тебя захватывают.", "tr": "Filmlerin seni nasıl yakaladığını gör.", "zh": "看懂电影如何抓住你。"},
+      "chapters": [
+        {
+          "id": "ci-made",
+          "title": {"en": "Behind the camera", "it": "Dietro la macchina da presa", "de": "Hinter der Kamera", "es": "Detrás de la cámara", "fr": "Derrière la caméra", "ja": "カメラの向こう側", "ko": "카메라 뒤에서", "nl": "Achter de camera", "pl": "Po drugiej stronie kamery", "pt": "Atrás da câmara", "ru": "По ту сторону камеры", "tr": "Kameranın arkasında", "zh": "镜头背后"},
+          "steps": ["how_films_are_made", "special_effects", "sound_design"],
+          "books": ["in-the-blink-of-an-eye"]
+        },
+        {
+          "id": "ci-watch",
+          "title": {"en": "Watch like a director", "it": "Guarda come un regista", "de": "Schau Filme wie ein Regisseur", "es": "Mira como un director", "fr": "Regarde comme un réalisateur", "ja": "監督の目で見る", "ko": "감독의 눈으로 보기", "nl": "Kijk als een regisseur", "pl": "Oglądaj jak reżyser", "pt": "Vê como um realizador", "ru": "Смотри как режиссёр", "tr": "Yönetmen gözüyle izle", "zh": "用导演的眼光看"},
+          "steps": ["directors", "watch_smarter", "how_films_persuade"]
+        },
+        {
+          "id": "ci-money",
+          "title": {"en": "Money, history and lost films", "it": "Soldi, storia e film perduti", "de": "Geld, Geschichte und verlorene Filme", "es": "Dinero, historia y películas perdidas", "fr": "Argent, histoire et films perdus", "ja": "お金と歴史と失われた映画", "ko": "돈, 역사, 사라진 영화", "nl": "Geld, geschiedenis en verloren films", "pl": "Pieniądze, historia i zaginione filmy", "pt": "Dinheiro, história e filmes perdidos", "ru": "Деньги, история и утраченные фильмы", "tr": "Para, tarih ve kayıp filmler", "zh": "金钱、历史与失落的电影"},
+          "steps": ["box_office", "films_and_history", "lost_films"],
+          "books": ["adventures-in-the-screen-trade"]
+        }
+      ]
+    },
+    "music": {
+      "line": {"en": "Hear what’s inside the songs you love.", "it": "Senti cosa c’è dentro le canzoni che ami.", "de": "Hör, was in deinen Lieblingsliedern steckt.", "es": "Escucha lo que hay dentro de las canciones que amas.", "fr": "Entends ce qu’il y a dans les chansons que tu aimes.", "ja": "好きな曲の中身が聞こえるようになる。", "ko": "좋아하는 노래 속에 든 것을 듣는다.", "nl": "Hoor wat er in je favoriete nummers zit.", "pl": "Usłysz, co kryje się w ulubionych piosenkach.", "pt": "Ouve o que há dentro das canções que adoras.", "ru": "Услышь, что внутри любимых песен.", "tr": "Sevdiğin şarkıların içinde ne var, duy.", "zh": "听出你爱的歌里藏着什么。"},
+      "chapters": [
+        {
+          "id": "mu-works",
+          "title": {"en": "Why a song works", "it": "Perché una canzone funziona", "de": "Warum ein Song funktioniert", "es": "Por qué funciona una canción", "fr": "Pourquoi une chanson marche", "ja": "なぜその曲は心に残るのか", "ko": "노래는 왜 통하나", "nl": "Waarom een nummer werkt", "pl": "Dlaczego piosenka działa", "pt": "Porque funciona uma canção", "ru": "Почему песня работает", "tr": "Bir şarkı neden tutar", "zh": "一首歌为何动听"},
+          "steps": ["why_songs_work", "sound_itself", "studio_tricks"]
+        },
+        {
+          "id": "mu-brain",
+          "title": {"en": "Why a song gets to you", "it": "Perché una canzone ti prende", "de": "Warum ein Lied dich packt", "es": "Por qué te atrapa una canción", "fr": "Pourquoi une chanson te touche", "ja": "なぜ曲が心に響くのか", "ko": "노래가 마음을 움직이는 이유", "nl": "Waarom een liedje je raakt", "pl": "Dlaczego piosenka cię porusza", "pt": "Porque é que uma canção te toca", "ru": "Почему песня трогает", "tr": "Bir şarkı seni neden etkiler", "zh": "为什么一首歌会打动你"},
+          "steps": ["why_we_like_what_we_like", "music_and_the_brain"],
+          "books": ["this-is-your-brain-on-music"]
+        },
+        {
+          "id": "mu-people",
+          "title": {"en": "The people who make music", "it": "Chi fa la musica", "de": "Wer die Musik macht", "es": "Quiénes hacen la música", "fr": "Ceux qui font la musique", "ja": "音楽をつくる人たち", "ko": "음악을 만드는 사람들", "nl": "De makers van muziek", "pl": "Kto tworzy muzykę", "pt": "Quem faz a música", "ru": "Те, кто создаёт музыку", "tr": "Müziği yapanlar", "zh": "创作音乐的人"},
+          "steps": ["instruments", "genres", "composers", "the_music_business"]
+        }
+      ]
+    },
+    "art": {
+      "line": {"en": "Look at art and know what you see.", "it": "Guarda un’opera d’arte e capisci cosa vedi.", "de": "Schau Kunst an und versteh, was du siehst.", "es": "Mira el arte y entiende lo que ves.", "fr": "Regarde l’art et comprends ce que tu vois.", "ja": "アートを見て、何が見えているかがわかる。", "ko": "예술을 보고 무엇을 보는지 안다.", "nl": "Kijk naar kunst en begrijp wat je ziet.", "pl": "Patrz na sztukę i rozumiej, co widzisz.", "pt": "Olha para a arte e percebe o que vês.", "ru": "Смотри на искусство и понимай, что видишь.", "tr": "Sanata bak ve ne gördüğünü anla.", "zh": "看艺术，也看得懂。"},
+      "chapters": [
+        {
+          "id": "ar-look",
+          "title": {"en": "Learn to look", "it": "Impara a guardare", "de": "Lern hinzusehen", "es": "Aprende a mirar", "fr": "Apprends à regarder", "ja": "見る目をやしなう", "ko": "보는 법 배우기", "nl": "Leer kijken", "pl": "Naucz się patrzeć", "pt": "Aprende a olhar", "ru": "Научись смотреть", "tr": "Bakmayı öğren", "zh": "学会观看"},
+          "steps": ["look_closer", "colour_and_pigment"],
+          "books": ["ways-of-seeing"]
+        },
+        {
+          "id": "ar-now",
+          "title": {"en": "From the Renaissance to now", "it": "Dal Rinascimento a oggi", "de": "Von der Renaissance bis heute", "es": "Del Renacimiento a hoy", "fr": "De la Renaissance à nos jours", "ja": "ルネサンスから今日まで", "ko": "르네상스에서 오늘까지", "nl": "Van de renaissance tot nu", "pl": "Od renesansu do dziś", "pt": "Do Renascimento até hoje", "ru": "От Ренессанса до наших дней", "tr": "Rönesans’tan bugüne", "zh": "从文艺复兴到今天"},
+          "steps": ["renaissance", "sculpture", "photography", "modern_art"],
+          "books": ["the-story-of-art"]
+        },
+        {
+          "id": "ar-money",
+          "title": {"en": "Money, power and fakes", "it": "Soldi, potere e falsi", "de": "Geld, Macht und Fälschungen", "es": "Dinero, poder y falsificaciones", "fr": "Argent, pouvoir et faux", "ja": "お金と権力と贋作", "ko": "돈, 권력, 위작", "nl": "Geld, macht en vervalsingen", "pl": "Pieniądze, władza i fałszerstwa", "pt": "Dinheiro, poder e falsificações", "ru": "Деньги, власть и подделки", "tr": "Para, güç ve sahteler", "zh": "金钱、权力与赝品"},
+          "steps": ["what_makes_it_valuable", "forgeries", "art_and_power"]
+        }
+      ]
+    },
+    "medicine": {
+      "line": {"en": "Understand your doctor, and your choices.", "it": "Capisci il tuo medico e le tue scelte.", "de": "Versteh deinen Arzt und deine Möglichkeiten.", "es": "Entiende a tu médico y tus opciones.", "fr": "Comprends ton médecin et tes choix.", "ja": "医師の話と、自分の選択肢がわかる。", "ko": "의사의 말과 내 선택지를 이해한다.", "nl": "Begrijp je arts en je keuzes.", "pl": "Zrozum swojego lekarza i swoje wybory.", "pt": "Compreende o teu médico e as tuas escolhas.", "ru": "Пойми своего врача и свой выбор.", "tr": "Doktorunu ve seçeneklerini anla.", "zh": "听懂医生的话，看清自己的选择。"},
+      "chapters": [
+        {
+          "id": "me-doctor",
+          "title": {"en": "At the doctor’s", "it": "Dal medico", "de": "Beim Arzt", "es": "En el médico", "fr": "Chez le médecin", "ja": "診察室で", "ko": "진료실에서", "nl": "Bij de dokter", "pl": "U lekarza", "pt": "No médico", "ru": "У врача", "tr": "Doktorda", "zh": "看医生时"},
+          "steps": ["talk_to_your_doctor", "diagnosis", "pain"]
+        },
+        {
+          "id": "me-cures",
+          "title": {"en": "How cures work", "it": "Come funzionano le cure", "de": "Wie Behandlungen wirken", "es": "Cómo funcionan los tratamientos", "fr": "Comment marchent les traitements", "ja": "治療のしくみ", "ko": "치료의 원리", "nl": "Hoe behandelingen werken", "pl": "Jak działa leczenie", "pt": "Como funcionam os tratamentos", "ru": "Как работает лечение", "tr": "Tedaviler nasıl işler", "zh": "治疗如何起效"},
+          "steps": ["vaccines", "antibiotics", "surgery"]
+        },
+        {
+          "id": "me-myth",
+          "title": {"en": "Tell a cure from a myth", "it": "Distingui una cura da un mito", "de": "Trenne Heilung von Mythos", "es": "Distingue una cura de un mito", "fr": "Distingue un remède d’un mythe", "ja": "治療と迷信を見分ける", "ko": "치료와 속설 구별하기", "nl": "Onderscheid behandeling en mythe", "pl": "Odróżnij leczenie od mitu", "pt": "Distingue uma cura de um mito", "ru": "Отличай лечение от мифа", "tr": "Tedaviyi mitten ayır", "zh": "分辨疗法与谣传"},
+          "steps": ["judge_a_treatment", "medical_myths"],
+          "books": ["bad-science"]
+        },
+        {
+          "id": "me-changed",
+          "title": {"en": "How medicine changed lives", "it": "Come la medicina ha cambiato la vita", "de": "Wie Medizin das Leben veränderte", "es": "Cómo la medicina cambió la vida", "fr": "Comment la médecine a changé nos vies", "ja": "医学が変えた人生", "ko": "의학이 바꾼 삶", "nl": "Hoe geneeskunde levens veranderde", "pl": "Jak medycyna zmieniła życie", "pt": "Como a medicina mudou a vida", "ru": "Как медицина изменила жизнь", "tr": "Tıp hayatı nasıl değiştirdi", "zh": "医学如何改变生活"},
+          "steps": ["medical_history", "public_health"],
+          "books": ["the-immortal-life-of-henrietta-lacks"]
+        }
+      ]
+    },
+    "food": {
+      "line": {"en": "Cook better, eat better, skip the myths.", "it": "Cucina meglio, mangia meglio, lascia perdere i miti.", "de": "Koch besser, iss besser, vergiss die Mythen.", "es": "Cocina mejor, come mejor y olvida los mitos.", "fr": "Cuisine mieux, mange mieux, oublie les mythes.", "ja": "おいしく作り、よく食べ、迷信にまどわされない。", "ko": "더 잘 요리하고, 더 잘 먹고, 속설은 거른다.", "nl": "Kook beter, eet beter, vergeet de mythes.", "pl": "Gotuj lepiej, jedz lepiej, zapomnij o mitach.", "pt": "Cozinha melhor, come melhor, esquece os mitos.", "ru": "Готовь лучше, ешь лучше, забудь мифы.", "tr": "Daha iyi pişir, daha iyi ye, mitleri geç.", "zh": "做得更好，吃得更好，不信谣传。"},
+      "chapters": [
+        {
+          "id": "fo-kitchen",
+          "title": {"en": "Better in your kitchen", "it": "Meglio in cucina", "de": "Besser in deiner Küche", "es": "Mejor en tu cocina", "fr": "Mieux dans ta cuisine", "ja": "台所でもっと上手に", "ko": "부엌에서 더 잘하기", "nl": "Beter in je keuken", "pl": "Lepiej w twojej kuchni", "pt": "Melhor na tua cozinha", "ru": "Лучше на своей кухне", "tr": "Mutfağında daha iyi", "zh": "把饭做得更好"},
+          "steps": ["cooking_science", "bread_and_baking", "fermentation"],
+          "books": ["salt-fat-acid-heat"]
+        },
+        {
+          "id": "fo-eat",
+          "title": {"en": "Eat well, without the myths", "it": "Mangia bene, senza falsi miti", "de": "Iss gut, ohne Mythen", "es": "Come bien, sin mitos", "fr": "Mange bien, sans les mythes", "ja": "迷信ぬきで、よく食べる", "ko": "속설 없이 잘 먹기", "nl": "Eet goed, zonder mythes", "pl": "Jedz dobrze, bez mitów", "pt": "Come bem, sem mitos", "ru": "Ешь хорошо и без мифов", "tr": "Mitlere kanmadan iyi beslen", "zh": "吃得好，不信谣"},
+          "steps": ["eat_smarter", "food_claims", "coffee"]
+        },
+        {
+          "id": "fo-from",
+          "title": {"en": "Where your food comes from", "it": "Da dove viene il tuo cibo", "de": "Woher dein Essen kommt", "es": "De dónde viene tu comida", "fr": "D’où vient ta nourriture", "ja": "食べものはどこから来るか", "ko": "음식은 어디서 오나", "nl": "Waar je eten vandaan komt", "pl": "Skąd się bierze twoje jedzenie", "pt": "De onde vem a tua comida", "ru": "Откуда берётся твоя еда", "tr": "Yemeğin nereden gelir", "zh": "你的食物从哪来"},
+          "steps": ["food_history", "spices", "food_and_the_planet"],
+          "books": ["the-omnivores-dilemma"]
+        }
+      ]
+    },
+    "life": {
+      "line": {"en": "Small skills for better days.", "it": "Piccole abilità per giorni migliori.", "de": "Kleine Fähigkeiten für bessere Tage.", "es": "Pequeñas habilidades para días mejores.", "fr": "De petits savoir-faire pour de meilleurs jours.", "ja": "よりよい毎日のための小さな力。", "ko": "더 나은 하루를 위한 작은 기술.", "nl": "Kleine vaardigheden voor betere dagen.", "pl": "Małe umiejętności na lepsze dni.", "pt": "Pequenas competências para dias melhores.", "ru": "Маленькие умения для хороших дней.", "tr": "Daha iyi günler için küçük beceriler.", "zh": "让每天更好的小本领。"},
+      "chapters": [
+        {
+          "id": "li-time",
+          "title": {"en": "Take back your time", "it": "Riprenditi il tuo tempo", "de": "Hol dir deine Zeit zurück", "es": "Recupera tu tiempo", "fr": "Reprends ton temps", "ja": "自分の時間を取り戻す", "ko": "내 시간 되찾기", "nl": "Pak je tijd terug", "pl": "Odzyskaj swój czas", "pt": "Recupera o teu tempo", "ru": "Верни себе своё время", "tr": "Zamanını geri al", "zh": "夺回你的时间"},
+          "steps": ["time_and_attention", "habits", "money_and_time"],
+          "books": ["deep-work"]
+        },
+        {
+          "id": "li-choose",
+          "title": {"en": "Think before you choose", "it": "Pensa prima di scegliere", "de": "Denk nach, bevor du wählst", "es": "Piensa antes de elegir", "fr": "Réfléchis avant de choisir", "ja": "選ぶ前に考える", "ko": "고르기 전에 생각하기", "nl": "Denk na voor je kiest", "pl": "Pomyśl, zanim wybierzesz", "pt": "Pensa antes de escolher", "ru": "Думай, прежде чем выбрать", "tr": "Seçmeden önce düşün", "zh": "选择之前先想清楚"},
+          "steps": ["clear_thinking", "decisions", "ask_better_questions"]
+        },
+        {
+          "id": "people",
+          "title": {"en": "Get on with people", "it": "Vai d’accordo con le persone", "de": "Komm gut mit Menschen aus", "es": "Llévate bien con la gente", "fr": "Entends-toi bien avec les autres", "ja": "人とうまくやっていく", "ko": "사람들과 잘 지내기", "nl": "Kom goed met mensen overweg", "pl": "Dogaduj się z ludźmi", "pt": "Dá-te bem com as pessoas", "ru": "Ладь с людьми", "tr": "İnsanlarla iyi geçin", "zh": "与人好好相处"},
+          "steps": ["people", "relationships"],
+          "books": ["quiet"]
+        },
+        {
+          "id": "li-work",
+          "title": {"en": "Grow at work", "it": "Cresci nel lavoro", "de": "Wachse im Beruf", "es": "Crece en el trabajo", "fr": "Progresse au travail", "ja": "仕事で成長する", "ko": "일에서 성장하기", "nl": "Groei in je werk", "pl": "Rozwijaj się w pracy", "pt": "Cresce no trabalho", "ru": "Расти в работе", "tr": "İşinde geliş", "zh": "在工作中成长"},
+          "steps": ["work_and_career", "learn_anything"],
+          "books": ["high-output-management"]
+        },
+        {
+          "id": "li-hard",
+          "title": {"en": "When it gets hard", "it": "Quando si fa dura", "de": "Wenn es schwer wird", "es": "Cuando se pone difícil", "fr": "Quand ça devient dur", "ja": "つらくなったときに", "ko": "힘들어질 때", "nl": "Als het moeilijk wordt", "pl": "Gdy robi się trudno", "pt": "Quando fica difícil", "ru": "Когда становится трудно", "tr": "İşler zorlaşınca", "zh": "当生活变难时"},
+          "steps": ["handle_setbacks", "growth", "meaning"]
+        }
+      ]
+    },
+    "thinking": {
+      "line": {"en": "Catch the mistakes everyone makes.", "it": "Riconosci gli errori che facciamo tutti.", "de": "Erkenne die Denkfehler, die alle machen.", "es": "Detecta los errores que cometemos todos.", "fr": "Repère les erreurs que tout le monde fait.", "ja": "誰もがするまちがいに気づく。", "ko": "누구나 하는 실수를 알아챈다.", "nl": "Herken de denkfouten die iedereen maakt.", "pl": "Wyłap błędy, które popełniają wszyscy.", "pt": "Apanha os erros que todos cometemos.", "ru": "Замечай ошибки, которые делают все.", "tr": "Herkesin yaptığı hataları fark et.", "zh": "看穿人人都会犯的错。"},
+      "chapters": [
+        {
+          "id": "catch",
+          "title": {"en": "Catch your own mistakes", "it": "Riconosci i tuoi errori", "de": "Erkenne deine eigenen Fehler", "es": "Detecta tus propios errores", "fr": "Repère tes propres erreurs", "ja": "自分のまちがいに気づく", "ko": "내 실수 알아채기", "nl": "Herken je eigen fouten", "pl": "Wyłap własne błędy", "pt": "Apanha os teus próprios erros", "ru": "Замечай свои ошибки", "tr": "Kendi hatalarını fark et", "zh": "发现自己的错误"},
+          "steps": [
+            {"id": "first-ideas", "title": {"en": "What comes to mind first", "it": "La prima cosa che ti viene in mente", "de": "Was dir zuerst einfällt", "es": "Lo primero que te viene a la mente", "fr": "Ce qui te vient d’abord à l’esprit", "ja": "最初に思いうかぶこと", "ko": "가장 먼저 떠오르는 것", "nl": "Wat je als eerste te binnen schiet", "pl": "To, co pierwsze przychodzi do głowy", "pt": "O que te vem primeiro à cabeça", "ru": "То, что первым приходит в голову", "tr": "Aklına ilk gelen", "zh": "最先想到的"}, "cards": ["thinking-14", "thinking-h18", "thinking-v1", "thinking-z21", "thinking-z22", "thinking-15", "thinking-c1", "thinking-z10", "thinking-z9"]},
+            {"id": "costly-choices", "title": {"en": "Choices that cost you", "it": "Scelte che ti costano", "de": "Entscheidungen, die dich etwas kosten", "es": "Decisiones que te cuestan", "fr": "Des choix qui te coûtent", "ja": "損をする選び方", "ko": "손해 보는 선택", "nl": "Keuzes die je geld kosten", "pl": "Wybory, które cię kosztują", "pt": "Escolhas que te custam", "ru": "Выбор, который дорого обходится", "tr": "Sana pahalıya gelen seçimler", "zh": "让你吃亏的选择"}, "cards": ["thinking-13", "thinking-a1", "thinking-a2", "thinking-z11", "thinking-12", "thinking-h17", "thinking-u1", "thinking-z23"]},
+            {"id": "the-unseen", "title": {"en": "What you don’t see", "it": "Quello che non vedi", "de": "Was du nicht siehst", "es": "Lo que no ves", "fr": "Ce que tu ne vois pas", "ja": "見えていないもの", "ko": "보이지 않는 것", "nl": "Wat je niet ziet", "pl": "Czego nie widzisz", "pt": "O que não vês", "ru": "То, чего ты не видишь", "tr": "Görmediğin şey", "zh": "你没看到的"}, "cards": ["thinking-5", "thinking-f1", "thinking-s1", "thinking-s2", "thinking-z4", "thinking-z6", "thinking-f5", "thinking-g1", "thinking-g2", "thinking-z14", "thinking-z15"]}
+          ]
+        },
+        {
+          "id": "evidence",
+          "title": {"en": "Read the evidence", "it": "Leggi le prove", "de": "Lies die Belege", "es": "Lee las pruebas", "fr": "Lis les preuves", "ja": "証拠を読む", "ko": "증거 읽기", "nl": "Lees het bewijs", "pl": "Czytaj dowody", "pt": "Lê as provas", "ru": "Читай доказательства", "tr": "Kanıtları oku", "zh": "读懂证据"},
+          "steps": [
+            {"id": "cause-or-coincidence", "title": {"en": "Cause or coincidence", "it": "Causa o coincidenza", "de": "Ursache oder Zufall", "es": "Causa o coincidencia", "fr": "Cause ou coïncidence", "ja": "原因か、偶然か", "ko": "원인일까, 우연일까", "nl": "Oorzaak of toeval", "pl": "Przyczyna czy zbieg okoliczności", "pt": "Causa ou coincidência", "ru": "Причина или совпадение", "tr": "Neden mi, rastlantı mı", "zh": "原因还是巧合"}, "cards": ["thinking-f2", "thinking-x1", "thinking-x2", "thinking-z16", "thinking-z17", "thinking-z18", "thinking-f3", "thinking-h21", "thinking-z36"]},
+            {"id": "better-by-itself", "title": {"en": "It got better by itself", "it": "È migliorato da solo", "de": "Es wurde von selbst besser", "es": "Mejoró solo", "fr": "Ça s’est amélioré tout seul", "ja": "勝手によくなった", "ko": "저절로 나아졌다", "nl": "Het werd vanzelf beter", "pl": "Samo się poprawiło", "pt": "Melhorou sozinho", "ru": "Само стало лучше", "tr": "Kendiliğinden düzeldi", "zh": "自己变好了"}, "cards": ["thinking-6", "thinking-h20", "thinking-r1", "thinking-z7", "thinking-m1", "thinking-m2", "thinking-z19", "thinking-z20"]},
+            {"id": "tricky-averages", "title": {"en": "Averages that fool you", "it": "Medie che ingannano", "de": "Durchschnitte, die täuschen", "es": "Medias que engañan", "fr": "Des moyennes trompeuses", "ja": "だます平均", "ko": "속이는 평균", "nl": "Gemiddelden die misleiden", "pl": "Średnie, które mylą", "pt": "Médias que enganam", "ru": "Средние, которые обманывают", "tr": "Yanıltan ortalamalar", "zh": "骗人的平均数"}, "cards": ["thinking-8", "thinking-h14", "thinking-h15", "thinking-z33", "thinking-z34", "thinking-1", "thinking-b1", "thinking-h4", "thinking-z3"]}
+          ],
+          "books": ["factfulness"]
+        },
+        {
+          "id": "odds",
+          "title": {"en": "Play the odds", "it": "Gioca con le probabilità", "de": "Rechne mit Wahrscheinlichkeiten", "es": "Juega con las probabilidades", "fr": "Joue avec les probabilités", "ja": "確率で考える", "ko": "확률로 생각하기", "nl": "Reken met kansen", "pl": "Myśl prawdopodobieństwem", "pt": "Joga com as probabilidades", "ru": "Думай вероятностями", "tr": "Olasılıklarla düşün", "zh": "用概率思考"},
+          "steps": [
+            {"id": "rare-things", "title": {"en": "Rare things and tests", "it": "Cose rare e test", "de": "Seltenes und Tests", "es": "Cosas raras y pruebas", "fr": "Cas rares et tests", "ja": "めずらしいことと検査", "ko": "드문 일과 검사", "nl": "Zeldzame dingen en tests", "pl": "Rzadkie rzeczy i testy", "pt": "Coisas raras e testes", "ru": "Редкое и тесты", "tr": "Nadir olaylar ve testler", "zh": "罕见事件与检测"}, "cards": ["thinking-h12", "thinking-h13", "thinking-z25", "thinking-z26", "thinking-11", "thinking-h16", "thinking-z27", "thinking-z28"]},
+            {"id": "the-chances", "title": {"en": "What are the chances?", "it": "Quante probabilità ci sono?", "de": "Wie wahrscheinlich ist das?", "es": "¿Qué probabilidades hay?", "fr": "Quelles sont les chances ?", "ja": "どのくらいありえる？", "ko": "확률이 얼마나 될까?", "nl": "Hoe groot is de kans?", "pl": "Jakie są szanse?", "pt": "Quais são as probabilidades?", "ru": "Каковы шансы?", "tr": "Olasılığı ne?", "zh": "概率有多大？"}, "cards": ["thinking-4", "thinking-h19", "thinking-w1", "thinking-z30", "thinking-h7", "thinking-h9"]},
+            {"id": "runaway-growth", "title": {"en": "Growth that runs away", "it": "Crescite che scappano di mano", "de": "Wachstum, das davonläuft", "es": "Crecimiento que se dispara", "fr": "Une croissance qui s’emballe", "ja": "手に負えない増え方", "ko": "걷잡을 수 없이 커지는 것", "nl": "Groei die ontspoort", "pl": "Wzrost, który wymyka się spod kontroli", "pt": "Crescimento que dispara", "ru": "Рост, который не остановить", "tr": "Kontrolden çıkan büyüme", "zh": "失控的增长"}, "cards": ["thinking-10", "thinking-h10", "thinking-h11", "thinking-z31", "thinking-z32", "thinking-n5", "thinking-z38"]},
+            {"id": "quick-sums", "title": {"en": "Quick sums that trick you", "it": "Conti facili che ingannano", "de": "Schnelle Rechnungen, die täuschen", "es": "Cuentas fáciles que engañan", "fr": "Des calculs faciles qui piègent", "ja": "ひっかかる暗算", "ko": "속기 쉬운 셈", "nl": "Snelle sommetjes die misleiden", "pl": "Szybkie rachunki, które mylą", "pt": "Contas fáceis que enganam", "ru": "Простые расчёты с подвохом", "tr": "Yanıltan kolay hesaplar", "zh": "容易算错的小账"}, "cards": ["thinking-h1", "thinking-h2", "thinking-h3", "thinking-h5", "thinking-h6", "thinking-p1", "thinking-9", "thinking-bell-or-tail"]}
+          ],
+          "books": ["thinking-in-bets"]
+        },
+        {
+          "id": "trust",
+          "title": {"en": "Know who to trust", "it": "Capisci di chi fidarti", "de": "Erkenne, wem du trauen kannst", "es": "Aprende en quién confiar", "fr": "Sache à qui faire confiance", "ja": "だれを信じるかを見きわめる", "ko": "누구를 믿을지 알기", "nl": "Weet wie je kunt vertrouwen", "pl": "Wiedz, komu ufać", "pt": "Sabe em quem confiar", "ru": "Пойми, кому доверять", "tr": "Kime güveneceğini bil", "zh": "知道该相信谁"},
+          "steps": [
+            {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?", "it": "Sai riconoscere una bugia?", "de": "Erkennst du eine Lüge?", "es": "¿Sabes detectar una mentira?", "fr": "Sais-tu repérer un mensonge ?", "ja": "うそを見抜ける？", "ko": "거짓말을 알아챌 수 있을까?", "nl": "Herken jij een leugen?", "pl": "Czy rozpoznasz kłamstwo?", "pt": "Sabes reconhecer uma mentira?", "ru": "Сможешь распознать ложь?", "tr": "Bir yalanı anlayabilir misin?", "zh": "你能识破谎言吗？"}, "cards": ["thinking-airport-tells", "thinking-eyes-dont-tell", "thinking-because", "thinking-hidden-popcorn", "thinking-hypnosis-recall", "thinking-one-word", "thinking-easiest-to-fool"]},
+            {"id": "when-to-trust", "title": {"en": "When to trust people", "it": "Quando fidarsi degli altri", "de": "Wann du anderen trauen kannst", "es": "Cuándo confiar en los demás", "fr": "Quand faire confiance", "ja": "人を信じていいとき", "ko": "언제 사람을 믿을까", "nl": "Wanneer je mensen kunt vertrouwen", "pl": "Kiedy ufać ludziom", "pt": "Quando confiar nos outros", "ru": "Когда доверять людям", "tr": "İnsanlara ne zaman güvenmeli", "zh": "什么时候该信任别人"}, "cards": ["thinking-nice-strategies-win", "thinking-generous-tit-tat", "thinking-random-end-cooperation", "thinking-tester-probes-forgiveness", "thinking-cool-down", "thinking-the-blame-trap", "thinking-rotten-cake-no", "thinking-inaction-sure-failure"]}
+          ]
+        },
+        {
+          "id": "scientist",
+          "title": {"en": "Think like a scientist", "it": "Pensa da scienziato", "de": "Denk wissenschaftlich", "es": "Piensa como un científico", "fr": "Pense en scientifique", "ja": "科学者のように考える", "ko": "과학자처럼 생각하기", "nl": "Denk als een wetenschapper", "pl": "Myśl naukowo", "pt": "Pensa como um cientista", "ru": "Мысли как учёный", "tr": "Bilim insanı gibi düşün", "zh": "像科学家一样思考"},
+          "steps": [
+            {"id": "earning-trust", "title": {"en": "How an idea earns trust", "it": "Come un’idea si guadagna fiducia", "de": "Wie eine Idee Vertrauen verdient", "es": "Cómo una idea se gana la confianza", "fr": "Comment une idée gagne la confiance", "ja": "考えが信頼されるまで", "ko": "생각이 믿음을 얻는 법", "nl": "Hoe een idee vertrouwen verdient", "pl": "Jak pomysł zyskuje zaufanie", "pt": "Como uma ideia ganha confiança", "ru": "Как идея заслуживает доверие", "tr": "Bir fikir güveni nasıl kazanır", "zh": "一个想法如何赢得信任"}, "cards": ["thinking-two-four-seven", "thinking-power-of-no", "thinking-weight-of-disproof", "thinking-confusion-helps-memory", "thinking-vicious-cycle", "thinking-effort-body-signs", "thinking-three-letters", "thinking-bermuda-per-ship", "thinking-fukushima-radiation-toll"]},
+            {"id": "pick-a-side", "title": {"en": "Pick a side", "it": "Da che parte stai", "de": "Auf welcher Seite stehst du?", "es": "Elige un bando", "fr": "Choisis ton camp", "ja": "どちらの側につく？", "ko": "어느 편에 설까", "nl": "Kies een kant", "pl": "Wybierz stronę", "pt": "Escolhe um lado", "ru": "Выбери сторону", "tr": "Tarafını seç", "zh": "你站哪一边"}, "cards": ["thinking-d1", "thinking-d2", "thinking-d3", "thinking-d4"]}
+          ],
+          "books": ["the-demon-haunted-world"]
+        }
+      ]
+    }
+  },
+  "skills": {
+    "critical": {
+      "chapters": [
+        {
+          "id": "cr-bias",
+          "title": {"en": "Catch your own bias", "it": "Riconosci i tuoi pregiudizi", "de": "Erkenne deine Vorurteile", "es": "Detecta tus propios sesgos", "fr": "Repère tes propres biais", "ja": "自分のかたよりに気づく", "ko": "내 편향 알아채기", "nl": "Herken je eigen vooroordelen", "pl": "Wyłap własne uprzedzenia", "pt": "Apanha os teus vieses", "ru": "Замечай свои предубеждения", "tr": "Kendi önyargını fark et", "zh": "发现自己的偏见"},
+          "steps": ["psychology.bias", "psychology.change_your_mind"],
+          "books": ["thinking-fast-and-slow"]
+        },
+        {
+          "id": "cr-apart",
+          "title": {"en": "Take an argument apart", "it": "Smonta un ragionamento", "de": "Nimm ein Argument auseinander", "es": "Desmonta un argumento", "fr": "Démonte un argument", "ja": "議論を分解する", "ko": "논증 뜯어보기", "nl": "Haal een argument uit elkaar", "pl": "Rozłóż argument na części", "pt": "Desmonta um argumento", "ru": "Разбери довод на части", "tr": "Bir argümanı parçalarına ayır", "zh": "拆解一个论证"},
+          "steps": ["philosophy.arguments", "life.clear_thinking", "philosophy.paradoxes"]
+        },
+        {
+          "id": "cr-check",
+          "title": {"en": "Check what you’re told", "it": "Verifica quello che ti dicono", "de": "Prüfe, was man dir erzählt", "es": "Comprueba lo que te cuentan", "fr": "Vérifie ce qu’on te dit", "ja": "言われたことを確かめる", "ko": "들은 말 확인하기", "nl": "Controleer wat je verteld wordt", "pl": "Sprawdzaj, co ci mówią", "pt": "Verifica o que te dizem", "ru": "Проверяй, что тебе говорят", "tr": "Sana söyleneni kontrol et", "zh": "核实别人说的话"},
+          "steps": ["philosophy.knowledge", "history.learn_from_the_past"],
+          "books": ["the-demon-haunted-world", "factfulness"]
+        }
+      ]
+    },
+    "decisions": {
+      "chapters": [
+        {
+          "id": "de-before",
+          "title": {"en": "Before you choose", "it": "Prima di scegliere", "de": "Bevor du wählst", "es": "Antes de elegir", "fr": "Avant de choisir", "ja": "選ぶ前に", "ko": "고르기 전에", "nl": "Voordat je kiest", "pl": "Zanim wybierzesz", "pt": "Antes de escolheres", "ru": "Прежде чем выбрать", "tr": "Seçmeden önce", "zh": "选择之前"},
+          "steps": ["life.decisions", "life.clear_thinking", "course:psychology-decide-better"]
+        },
+        {
+          "id": "de-pressure",
+          "title": {"en": "When you’re under pressure", "it": "Quando sei sotto pressione", "de": "Wenn du unter Druck stehst", "es": "Cuando estás bajo presión", "fr": "Quand tu es sous pression", "ja": "プレッシャーの中で", "ko": "압박을 받을 때", "nl": "Als je onder druk staat", "pl": "Gdy działasz pod presją", "pt": "Quando estás sob pressão", "ru": "Когда на тебя давят", "tr": "Baskı altındayken", "zh": "面对压力时"},
+          "steps": ["psychology.think_under_pressure", "history.decisions_that_changed_history"]
+        },
+        {
+          "id": "de-luck",
+          "title": {"en": "When luck has a say", "it": "Quando c’è di mezzo la fortuna", "de": "Wenn Glück mitspielt", "es": "Cuando interviene la suerte", "fr": "Quand la chance s’en mêle", "ja": "運がからむとき", "ko": "운이 끼어들 때", "nl": "Als geluk meespeelt", "pl": "Gdy wtrąca się szczęście", "pt": "Quando a sorte conta", "ru": "Когда вмешивается удача", "tr": "İşin içinde şans varsa", "zh": "当运气也起作用"},
+          "steps": ["sport.luck_or_skill", "science.numbers_and_chance"],
+          "books": ["thinking-in-bets"]
+        },
+        {
+          "id": "de-health",
+          "title": {"en": "Choices about your health", "it": "Le scelte sulla tua salute", "de": "Entscheidungen zu deiner Gesundheit", "es": "Decisiones sobre tu salud", "fr": "Tes choix de santé", "ja": "健康についての選択", "ko": "건강에 관한 선택", "nl": "Keuzes over je gezondheid", "pl": "Wybory dotyczące zdrowia", "pt": "Escolhas sobre a tua saúde", "ru": "Решения о здоровье", "tr": "Sağlığınla ilgili seçimler", "zh": "关于健康的选择"},
+          "steps": ["medicine.judge_a_treatment", "human_body.your_body_your_choices", "food.eat_smarter"]
+        }
+      ]
+    },
+    "money": {
+      "chapters": [
+        {
+          "id": "prices",
+          "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
+          "steps": ["economics.pricing_tricks", "economics.spot_a_bad_deal", "economics.everyday_costs", "course:economics-price-tricks"]
+        },
+        {
+          "id": "money",
+          "title": {"en": "Make your money last", "it": "Fai durare i tuoi soldi", "de": "Mach mehr aus deinem Geld", "es": "Haz que tu dinero dure", "fr": "Fais durer ton argent", "ja": "お金を長持ちさせる", "ko": "돈을 오래 쓰는 법", "nl": "Doe langer met je geld", "pl": "Spraw, by pieniądze starczały na dłużej", "pt": "Faz o teu dinheiro durar", "ru": "Пусть денег хватает дольше", "tr": "Paran daha uzun dayansın", "zh": "让你的钱更经花"},
+          "steps": ["life.money_and_time", "economics.your_money_decisions", "course:economics-money-grows"],
+          "books": ["the-psychology-of-money"]
+        },
+        {
+          "id": "mo-invest",
+          "title": {"en": "Invest with a cool head", "it": "Investi a mente fredda", "de": "Investiere mit kühlem Kopf", "es": "Invierte con la cabeza fría", "fr": "Investis la tête froide", "ja": "冷静に投資する", "ko": "냉정하게 투자하기", "nl": "Beleg met een koel hoofd", "pl": "Inwestuj na chłodno", "pt": "Investe com a cabeça fria", "ru": "Инвестируй с холодной головой", "tr": "Soğukkanlı yatırım yap", "zh": "冷静地投资"},
+          "steps": ["economics.markets_and_hype", "economics.read_money_news", "economics.crises"],
+          "books": ["the-little-book-of-common-sense-investing", "the-intelligent-investor"]
+        }
+      ]
+    },
+    "numbers": {
+      "chapters": [
+        {
+          "id": "ma-day",
+          "title": {"en": "Numbers in your day", "it": "I numeri di ogni giorno", "de": "Zahlen in deinem Alltag", "es": "Los números de cada día", "fr": "Les chiffres de tous les jours", "ja": "毎日の中の数字", "ko": "일상 속의 숫자", "nl": "Cijfers in je dag", "pl": "Liczby na co dzień", "pt": "Os números do dia a dia", "ru": "Числа каждого дня", "tr": "Günlük hayatta sayılar", "zh": "每天遇到的数字"},
+          "steps": ["maths.everyday_maths", "maths.estimation", "course:maths-read-numbers"]
+        },
+        {
+          "id": "ma-fool",
+          "title": {"en": "Don’t let numbers fool you", "it": "Non farti fregare dai numeri", "de": "Lass dich nicht von Zahlen täuschen", "es": "Que los números no te engañen", "fr": "Ne te fais pas avoir par les chiffres", "ja": "数字にだまされない", "ko": "숫자에 속지 않기", "nl": "Laat je niet foppen door cijfers", "pl": "Nie daj się nabrać liczbom", "pt": "Não te deixes enganar pelos números", "ru": "Не дай числам себя обмануть", "tr": "Sayılara kanma", "zh": "别被数字骗了"},
+          "steps": ["maths.statistics", "science.read_a_study", "sport.sport_and_numbers"],
+          "books": ["how-not-to-be-wrong"]
+        },
+        {
+          "id": "nu-chance",
+          "title": {"en": "Chance and growth", "it": "Caso e crescita", "de": "Zufall und Wachstum", "es": "Azar y crecimiento", "fr": "Hasard et croissance", "ja": "偶然と成長", "ko": "우연과 성장", "nl": "Toeval en groei", "pl": "Przypadek i wzrost", "pt": "Acaso e crescimento", "ru": "Случай и рост", "tr": "Şans ve büyüme", "zh": "偶然与增长"},
+          "steps": ["science.numbers_and_chance", "maths.growth", "weird_facts.coincidences"],
+          "books": ["the-signal-and-the-noise"]
+        }
+      ]
+    },
+    "talk": {
+      "chapters": [
+        {
+          "id": "ta-ask",
+          "title": {"en": "Ask and listen", "it": "Chiedi e ascolta", "de": "Frag und hör zu", "es": "Pregunta y escucha", "fr": "Demande et écoute", "ja": "たずねて、聴く", "ko": "묻고 듣기", "nl": "Vraag en luister", "pl": "Pytaj i słuchaj", "pt": "Pergunta e escuta", "ru": "Спрашивай и слушай", "tr": "Sor ve dinle", "zh": "提问与倾听"},
+          "steps": ["life.ask_better_questions", "life.people"]
+        },
+        {
+          "id": "ta-words",
+          "title": {"en": "Choose your words", "it": "Scegli le parole", "de": "Wähl deine Worte", "es": "Elige tus palabras", "fr": "Choisis tes mots", "ja": "言葉を選ぶ", "ko": "말 고르기", "nl": "Kies je woorden", "pl": "Dobieraj słowa", "pt": "Escolhe as tuas palavras", "ru": "Выбирай слова", "tr": "Sözcüklerini seç", "zh": "选对词语"},
+          "steps": ["language.words_that_persuade", "language.untranslatable_words", "language.slang"]
+        },
+        {
+          "id": "ta-hard",
+          "title": {"en": "Hard conversations", "it": "Le conversazioni difficili", "de": "Schwierige Gespräche", "es": "Conversaciones difíciles", "fr": "Les conversations difficiles", "ja": "むずかしい話し合い", "ko": "어려운 대화", "nl": "Moeilijke gesprekken", "pl": "Trudne rozmowy", "pt": "Conversas difíceis", "ru": "Трудные разговоры", "tr": "Zor konuşmalar", "zh": "艰难的谈话"},
+          "steps": ["philosophy.arguments", "life.relationships", "medicine.talk_to_your_doctor"],
+          "books": ["because-internet"]
+        }
+      ]
+    },
+    "persuade": {
+      "chapters": [
+        {
+          "id": "pe-how",
+          "title": {"en": "See how they convince you", "it": "Vedi come ti convincono", "de": "Sieh, wie man dich überzeugt", "es": "Mira cómo te convencen", "fr": "Vois comment on te convainc", "ja": "どう説得されているかを見る", "ko": "어떻게 설득당하는지 보기", "nl": "Zie hoe ze je overtuigen", "pl": "Zobacz, jak cię przekonują", "pt": "Vê como te convencem", "ru": "Увидь, как тебя убеждают", "tr": "Seni nasıl ikna ettiklerini gör", "zh": "看清别人如何说服你"},
+          "steps": ["psychology.resist_persuasion", "economics.pricing_tricks"],
+          "books": ["influence"]
+        },
+        {
+          "id": "pe-words",
+          "title": {"en": "Words, images and music", "it": "Parole, immagini e musica", "de": "Worte, Bilder und Musik", "es": "Palabras, imágenes y música", "fr": "Mots, images et musique", "ja": "言葉と映像と音楽", "ko": "말, 이미지, 음악", "nl": "Woorden, beeld en muziek", "pl": "Słowa, obrazy i muzyka", "pt": "Palavras, imagens e música", "ru": "Слова, образы и музыка", "tr": "Sözler, görüntüler ve müzik", "zh": "文字、画面与音乐"},
+          "steps": ["language.words_that_persuade", "cinema.how_films_persuade", "music.why_songs_work"]
+        },
+        {
+          "id": "catch-on",
+          "title": {"en": "Why things catch on", "it": "Perché le cose prendono piede", "de": "Warum sich Dinge durchsetzen", "es": "Por qué algo se pone de moda", "fr": "Pourquoi ça prend", "ja": "なぜ流行るのか", "ko": "왜 유행하는가", "nl": "Waarom iets aanslaat", "pl": "Dlaczego coś staje się modne", "pt": "Porque é que algo pega", "ru": "Почему вещи становятся модными", "tr": "Bir şey neden tutulur", "zh": "事物为何流行"},
+          "steps": ["pop_culture.why_stories_grip_us", "pop_culture.logos_and_brands", "pop_culture.behind_the_hype", "art.what_makes_it_valuable"],
+          "books": ["hit-makers", "nudge"]
+        }
+      ]
+    },
+    "people": {
+      "chapters": [
+        {
+          "id": "pp-feel",
+          "title": {"en": "What people feel", "it": "Cosa prova la gente", "de": "Was Menschen fühlen", "es": "Lo que siente la gente", "fr": "Ce que les gens ressentent", "ja": "人は何を感じるか", "ko": "사람들이 느끼는 것", "nl": "Wat mensen voelen", "pl": "Co czują ludzie", "pt": "O que as pessoas sentem", "ru": "Что чувствуют люди", "tr": "İnsanlar ne hisseder", "zh": "人们的感受"},
+          "steps": ["psychology.emotions", "psychology.motivation"],
+          "books": ["stumbling-on-happiness"]
+        },
+        {
+          "id": "people",
+          "title": {"en": "Get on with people", "it": "Vai d’accordo con le persone", "de": "Komm gut mit Menschen aus", "es": "Llévate bien con la gente", "fr": "Entends-toi bien avec les autres", "ja": "人とうまくやっていく", "ko": "사람들과 잘 지내기", "nl": "Kom goed met mensen overweg", "pl": "Dogaduj się z ludźmi", "pt": "Dá-te bem com as pessoas", "ru": "Ладь с людьми", "tr": "İnsanlarla iyi geçin", "zh": "与人好好相处"},
+          "steps": ["life.people", "life.relationships", "psychology.other_people"],
+          "books": ["quiet"]
+        },
+        {
+          "id": "pp-move",
+          "title": {"en": "What moves people", "it": "Cosa muove la gente", "de": "Was Menschen bewegt", "es": "Lo que mueve a la gente", "fr": "Ce qui fait agir les gens", "ja": "人を動かすもの", "ko": "사람을 움직이는 것", "nl": "Wat mensen beweegt", "pl": "Co napędza ludzi", "pt": "O que move as pessoas", "ru": "Что движет людьми", "tr": "İnsanları ne harekete geçirir", "zh": "是什么驱动着人"},
+          "steps": ["economics.think_in_incentives", "pop_culture.fame", "philosophy.ethics"],
+          "books": ["influence"]
+        }
+      ]
+    },
+    "fakes": {
+      "chapters": [
+        {
+          "id": "fa-health",
+          "title": {"en": "Health and food claims", "it": "Salute e cibo: cosa è vero", "de": "Gesundheit und Essen: was stimmt", "es": "Salud y comida: qué es cierto", "fr": "Santé et alimentation : le vrai du faux", "ja": "健康と食べもののうわさ", "ko": "건강과 음식에 관한 주장", "nl": "Beweringen over gezondheid en eten", "pl": "Zdrowie i jedzenie: co jest prawdą", "pt": "Saúde e comida: o que é verdade", "ru": "Здоровье и еда: где правда", "tr": "Sağlık ve gıda iddiaları", "zh": "健康和食品的说法"},
+          "steps": ["human_body.health_claims", "food.food_claims", "medicine.medical_myths"],
+          "books": ["bad-science"]
+        },
+        {
+          "id": "fa-news",
+          "title": {"en": "News and numbers", "it": "Notizie e numeri", "de": "Nachrichten und Zahlen", "es": "Noticias y números", "fr": "Actualités et chiffres", "ja": "ニュースと数字", "ko": "뉴스와 숫자", "nl": "Nieuws en cijfers", "pl": "Wiadomości i liczby", "pt": "Notícias e números", "ru": "Новости и числа", "tr": "Haberler ve sayılar", "zh": "新闻与数字"},
+          "steps": ["economics.read_money_news", "science.read_a_study", "weird_facts.coincidences"]
+        },
+        {
+          "id": "fa-online",
+          "title": {"en": "Online and in pictures", "it": "Online e nelle immagini", "de": "Im Netz und auf Bildern", "es": "En línea y en imágenes", "fr": "En ligne et en images", "ja": "ネットと画像の中で", "ko": "온라인과 사진 속에서", "nl": "Online en in beeld", "pl": "W sieci i na zdjęciach", "pt": "Online e nas imagens", "ru": "В сети и на картинках", "tr": "İnternette ve görüntülerde", "zh": "网上与图片里"},
+          "steps": ["pop_culture.social_media", "pop_culture.internet_culture", "cinema.watch_smarter", "art.forgeries"]
+        },
+        {
+          "id": "sc-bad",
+          "title": {"en": "Tell good science from bad", "it": "Distingui la scienza buona da quella cattiva", "de": "Trenne gute von schlechter Wissenschaft", "es": "Distingue la buena ciencia de la mala", "fr": "Distingue la bonne science de la mauvaise", "ja": "よい科学と悪い科学を見分ける", "ko": "좋은 과학과 나쁜 과학 가려내기", "nl": "Herken goede en slechte wetenschap", "pl": "Odróżnij dobrą naukę od złej", "pt": "Distingue a boa ciência da má", "ru": "Отличай хорошую науку от плохой", "tr": "İyi bilimi kötüsünden ayır", "zh": "分辨好科学和坏科学"},
+          "steps": ["science.spot_bad_science", "nature.nature_myths"],
+          "books": ["the-demon-haunted-world"]
+        }
+      ]
+    },
+    "science": {
+      "chapters": [
+        {
+          "id": "sc-knows",
+          "title": {"en": "From hunch to proof", "it": "Dall’intuizione alla prova", "de": "Vom Bauchgefühl zum Beweis", "es": "De la corazonada a la prueba", "fr": "De l’intuition à la preuve", "ja": "直感から証明へ", "ko": "직감에서 증거로", "nl": "Van vermoeden naar bewijs", "pl": "Od przeczucia do dowodu", "pt": "Do palpite à prova", "ru": "От догадки к доказательству", "tr": "Sezgiden kanıta", "zh": "从直觉到证据"},
+          "steps": ["science.how_science_knows", "science.read_a_study", "science.spot_bad_science"],
+          "books": ["the-structure-of-scientific-revolutions"]
+        },
+        {
+          "id": "sk-life",
+          "title": {"en": "Life and medicine", "it": "Vita e medicina", "de": "Leben und Medizin", "es": "Vida y medicina", "fr": "Vie et médecine", "ja": "生命と医学", "ko": "생명과 의학", "nl": "Leven en geneeskunde", "pl": "Życie i medycyna", "pt": "Vida e medicina", "ru": "Жизнь и медицина", "tr": "Yaşam ve tıp", "zh": "生命与医学"},
+          "steps": ["nature.evolution", "medicine.vaccines", "medicine.judge_a_treatment", "medicine.public_health"],
+          "books": ["the-double-helix"]
+        },
+        {
+          "id": "sk-planet",
+          "title": {"en": "Planet and universe", "it": "Pianeta e universo", "de": "Planet und Universum", "es": "Planeta y universo", "fr": "Planète et univers", "ja": "地球と宇宙", "ko": "지구와 우주", "nl": "Planeet en heelal", "pl": "Planeta i wszechświat", "pt": "Planeta e universo", "ru": "Планета и Вселенная", "tr": "Gezegen ve evren", "zh": "地球与宇宙"},
+          "steps": ["nature.climate", "nature.systems_thinking", "space.are_we_alone", "space.questions_with_no_answer_yet", "course:space-how-we-know"]
+        }
+      ]
+    },
+    "focus": {
+      "chapters": [
+        {
+          "id": "fc-back",
+          "title": {"en": "Get your attention back", "it": "Riprenditi l’attenzione", "de": "Hol dir deine Aufmerksamkeit zurück", "es": "Recupera tu atención", "fr": "Reprends ton attention", "ja": "注意力を取り戻す", "ko": "주의력 되찾기", "nl": "Krijg je aandacht terug", "pl": "Odzyskaj uwagę", "pt": "Recupera a tua atenção", "ru": "Верни себе внимание", "tr": "Dikkatini geri kazan", "zh": "找回你的注意力"},
+          "steps": ["psychology.attention", "life.time_and_attention"],
+          "books": ["deep-work"]
+        },
+        {
+          "id": "habits",
+          "title": {"en": "Build habits that last", "it": "Costruisci abitudini che durano", "de": "Bau Gewohnheiten auf, die bleiben", "es": "Crea hábitos que duren", "fr": "Prends des habitudes qui durent", "ja": "続く習慣をつくる", "ko": "오래가는 습관 만들기", "nl": "Bouw gewoontes die blijven", "pl": "Zbuduj trwałe nawyki", "pt": "Cria hábitos que duram", "ru": "Создай привычки, которые останутся", "tr": "Kalıcı alışkanlıklar kur", "zh": "养成能坚持的习惯"},
+          "steps": ["psychology.habits", "life.habits"],
+          "books": ["atomic-habits"]
+        },
+        {
+          "id": "fc-learn",
+          "title": {"en": "Learn and remember", "it": "Impara e ricorda", "de": "Lernen und behalten", "es": "Aprende y recuerda", "fr": "Apprends et retiens", "ja": "学んで、覚える", "ko": "배우고 기억하기", "nl": "Leer en onthoud", "pl": "Ucz się i pamiętaj", "pt": "Aprende e lembra-te", "ru": "Учись и запоминай", "tr": "Öğren ve hatırla", "zh": "学会并记住"},
+          "steps": ["psychology.memory", "life.learn_anything", "human_body.the_brain"]
+        },
+        {
+          "id": "fc-rest",
+          "title": {"en": "Rest and start again", "it": "Riposa e riparti", "de": "Ausruhen und neu anfangen", "es": "Descansa y vuelve a empezar", "fr": "Repose-toi et repars", "ja": "休んで、また始める", "ko": "쉬고 다시 시작하기", "nl": "Rust uit en begin opnieuw", "pl": "Odpocznij i zacznij od nowa", "pt": "Descansa e recomeça", "ru": "Отдохни и начни снова", "tr": "Dinlen ve yeniden başla", "zh": "休息，再出发"},
+          "steps": ["course:body-sleep", "psychology.sleep_and_dreams", "human_body.stress_and_the_body", "life.handle_setbacks"]
+        }
+      ]
+    },
+    "lead": {
+      "chapters": [
+        {
+          "id": "le-work",
+          "title": {"en": "Work well with others", "it": "Lavora bene con gli altri", "de": "Arbeite gut mit anderen", "es": "Trabaja bien con otros", "fr": "Travaille bien avec les autres", "ja": "人とうまく働く", "ko": "함께 잘 일하기", "nl": "Werk goed samen", "pl": "Pracuj dobrze z innymi", "pt": "Trabalha bem com os outros", "ru": "Работай с другими слаженно", "tr": "Başkalarıyla iyi çalış", "zh": "与人好好共事"},
+          "steps": ["life.work_and_career", "economics.think_in_incentives"],
+          "books": ["high-output-management"]
+        },
+        {
+          "id": "le-many",
+          "title": {"en": "Decide for many", "it": "Decidi per tanti", "de": "Entscheide für viele", "es": "Decide por muchos", "fr": "Décide pour le groupe", "ja": "みんなのために決める", "ko": "여럿을 위해 결정하기", "nl": "Beslis voor velen", "pl": "Decyduj za wielu", "pt": "Decide por muitos", "ru": "Решай за многих", "tr": "Birçok kişi için karar ver", "zh": "为众人做决定"},
+          "steps": ["history.decisions_that_changed_history", "sport.tactics", "philosophy.justice"]
+        },
+        {
+          "id": "power",
+          "title": {"en": "How power rises and falls", "it": "Come nasce e cade il potere", "de": "Wie Macht entsteht und fällt", "es": "Cómo nace y cae el poder", "fr": "Comment naît et tombe le pouvoir", "ja": "権力の興亡", "ko": "권력은 어떻게 뜨고 지나", "nl": "Hoe macht opkomt en valt", "pl": "Jak rodzi się i upada władza", "pt": "Como nasce e cai o poder", "ru": "Как рождается и рушится власть", "tr": "Güç nasıl doğar ve yıkılır", "zh": "权力的兴衰"},
+          "steps": ["history.empires", "history.revolutions", "economics.how_countries_get_rich", "art.art_and_power"],
+          "books": ["shoe-dog", "zero-to-one"]
+        }
+      ]
+    },
+    "culture": {
+      "chapters": [
+        {
+          "id": "cu-art",
+          "title": {"en": "Art, films and music", "it": "Arte, film e musica", "de": "Kunst, Filme und Musik", "es": "Arte, cine y música", "fr": "Art, films et musique", "ja": "アートと映画と音楽", "ko": "예술, 영화, 음악", "nl": "Kunst, films en muziek", "pl": "Sztuka, film i muzyka", "pt": "Arte, cinema e música", "ru": "Искусство, кино и музыка", "tr": "Sanat, film ve müzik", "zh": "艺术、电影与音乐"},
+          "steps": ["art.look_closer", "cinema.how_films_are_made", "music.why_songs_work"],
+          "books": ["the-story-of-art"]
+        },
+        {
+          "id": "cu-from",
+          "title": {"en": "Where we come from", "it": "Da dove veniamo", "de": "Woher wir kommen", "es": "De dónde venimos", "fr": "D’où nous venons", "ja": "私たちはどこから来たか", "ko": "우리는 어디서 왔나", "nl": "Waar we vandaan komen", "pl": "Skąd pochodzimy", "pt": "De onde vimos", "ru": "Откуда мы", "tr": "Nereden geldik", "zh": "我们从哪里来"},
+          "steps": ["history.ancient_rome", "history.everyday_life", "language.word_origins"],
+          "books": ["a-short-history-of-nearly-everything"]
+        },
+        {
+          "id": "cu-ideas",
+          "title": {"en": "Ideas worth knowing", "it": "Idee che vale la pena conoscere", "de": "Ideen, die man kennen sollte", "es": "Ideas que vale la pena conocer", "fr": "Des idées à connaître", "ja": "知っておきたい考え", "ko": "알아둘 만한 생각들", "nl": "Ideeën die je moet kennen", "pl": "Idee warte poznania", "pt": "Ideias que vale a pena conhecer", "ru": "Идеи, которые стоит знать", "tr": "Bilmeye değer fikirler", "zh": "值得了解的思想"},
+          "steps": ["philosophy.ancient_thinkers", "philosophy.big_questions", "food.food_history"],
+          "books": ["ways-of-seeing"]
+        },
+        {
+          "id": "cu-talk",
+          "title": {"en": "What everyone talks about", "it": "Le cose di cui parlano tutti", "de": "Worüber alle reden", "es": "De lo que todos hablan", "fr": "Ce dont tout le monde parle", "ja": "みんなが話していること", "ko": "모두가 이야기하는 것", "nl": "Waar iedereen het over heeft", "pl": "O czym wszyscy mówią", "pt": "Aquilo de que todos falam", "ru": "О чём говорят все", "tr": "Herkesin konuştuğu şeyler", "zh": "人人都在谈的事"},
+          "steps": ["pop_culture.fame", "sport.olympics", "weird_facts.records"]
+        }
+      ]
+    }
+  },
+  "find": {
+    "skill.persuade": {"en": ["negotiate", "negotiation", "sell", "selling", "sales", "marketing"], "it": ["negoziare", "trattare", "trattativa", "vendere", "vendite", "marketing"], "de": ["verhandeln", "verkaufen", "verkauf", "marketing"], "es": ["negociar", "vender", "ventas", "marketing"], "fr": ["négocier", "vendre", "vente", "marketing"], "ja": ["交渉", "営業", "マーケティング"], "ko": ["협상", "영업", "마케팅"], "nl": ["onderhandelen", "verkopen", "verkoop", "marketing"], "pl": ["negocjować", "negocjacje", "sprzedaż", "marketing"], "pt": ["negociar", "vender", "vendas", "marketing"], "ru": ["переговоры", "продажи", "маркетинг"], "tr": ["müzakere", "pazarlık", "satış", "pazarlama"], "zh": ["谈判", "销售", "营销"]},
+    "skill.talk": {"en": ["speak", "speaking", "speech", "public speaking", "presentation", "conversation", "listen", "write", "writing"], "it": ["parlare", "parlare in pubblico", "discorso", "presentazione", "conversazione", "ascoltare", "scrivere"], "de": ["reden", "sprechen", "vortrag", "präsentation", "gespräch", "zuhören", "schreiben"], "es": ["hablar", "hablar en público", "discurso", "presentación", "conversación", "escuchar", "escribir"], "fr": ["parler", "parler en public", "discours", "présentation", "conversation", "écouter", "écrire"], "ja": ["話し方", "会話", "聞く", "プレゼン", "スピーチ", "書く"], "ko": ["말하기", "대화", "듣기", "발표", "글쓰기"], "nl": ["spreken", "speech", "presenteren", "presentatie", "gesprek", "luisteren", "schrijven"], "pl": ["mówić", "przemawiać", "wystąpienie", "prezentacja", "rozmowa", "słuchać", "pisać"], "pt": ["falar", "falar em público", "discurso", "apresentação", "conversa", "ouvir", "escrever"], "ru": ["говорить", "речь", "выступление", "презентация", "разговор", "слушать", "писать"], "tr": ["konuşma", "konuşmak", "sunum", "sohbet", "dinlemek", "yazmak"], "zh": ["说话", "演讲", "对话", "倾听", "写作"]},
+    "skill.talk/ta-hard": {"en": ["conflict", "quarrel", "fight", "say no", "apologize", "feedback", "criticism"], "it": ["litigare", "litigio", "conflitto", "dire di no", "scusarsi", "critiche"], "de": ["streit", "streiten", "konflikt", "nein sagen", "entschuldigen", "kritik"], "es": ["discutir", "pelea", "conflicto", "decir que no", "disculparse", "críticas"], "fr": ["dispute", "se disputer", "conflit", "dire non", "excuses", "critiques"], "ja": ["喧嘩", "対立", "断り方", "謝る"], "ko": ["싸움", "갈등", "거절", "사과"], "nl": ["ruzie", "conflict", "nee zeggen", "excuses", "kritiek"], "pl": ["kłótnia", "konflikt", "odmawiać", "przeprosić", "krytyka"], "pt": ["discutir", "briga", "conflito", "dizer não", "pedir desculpa", "críticas"], "ru": ["ссора", "конфликт", "отказать", "извиниться", "критика"], "tr": ["kavga", "çatışma", "hayır demek", "özür dilemek", "eleştiri"], "zh": ["吵架", "冲突", "拒绝", "道歉", "批评"]},
+    "skill.focus": {"en": ["concentration", "concentrate", "distraction", "distracted", "productivity", "procrastination", "procrastinate"], "it": ["concentrazione", "concentrarsi", "distrazione", "distrazioni", "produttività", "procrastinare", "rimandare"], "de": ["konzentration", "konzentrieren", "ablenkung", "produktivität", "aufschieben", "prokrastination"], "es": ["concentración", "concentrarse", "distracción", "productividad", "procrastinar"], "fr": ["concentration", "se concentrer", "distraction", "productivité", "procrastiner"], "ja": ["集中", "集中力", "生産性", "先延ばし"], "ko": ["집중", "집중력", "생산성", "미루기"], "nl": ["concentratie", "concentreren", "afleiding", "productiviteit", "uitstellen", "uitstelgedrag"], "pl": ["koncentracja", "skupienie", "produktywność", "odkładanie", "prokrastynacja"], "pt": ["concentração", "distração", "produtividade", "procrastinar", "procrastinação"], "ru": ["концентрация", "сосредоточиться", "продуктивность", "прокрастинация"], "tr": ["konsantrasyon", "odaklanma", "verimlilik", "erteleme"], "zh": ["专注", "效率", "拖延"]},
+    "skill.focus/fc-learn": {"en": ["study", "studying", "exam", "exams", "school", "remember", "memorize"], "it": ["studiare", "studio", "esame", "esami", "scuola", "ricordare", "memorizzare", "imparare"], "de": ["lernen", "prüfung", "klausur", "schule", "merken", "auswendig"], "es": ["estudiar", "estudio", "examen", "escuela", "recordar", "memorizar", "aprender"], "fr": ["étudier", "études", "examen", "école", "apprendre", "mémoriser"], "ja": ["勉強", "試験", "覚える", "学校"], "ko": ["공부", "시험", "암기", "학교"], "nl": ["studeren", "examen", "tentamen", "school", "onthouden", "leren"], "pl": ["nauka", "uczyć", "egzamin", "szkoła", "zapamiętać"], "pt": ["estudar", "estudo", "exame", "escola", "lembrar", "memorizar", "aprender"], "ru": ["учёба", "учиться", "экзамен", "школа", "запомнить"], "tr": ["ders", "ders çalışmak", "sınav", "okul", "öğrenmek", "hatırlamak"], "zh": ["学习", "考试", "背书", "记住"]},
+    "course:body-sleep": {"en": ["insomnia", "tired", "tiredness", "rest", "nap"], "it": ["dormire", "insonnia", "stanchezza", "stanco", "riposo"], "de": ["schlafen", "schlaflosigkeit", "einschlafen", "müde", "müdigkeit", "erholung"], "es": ["dormir", "insomnio", "cansancio", "cansado", "descanso"], "fr": ["dormir", "insomnie", "fatigue", "fatigué", "repos"], "ja": ["眠り", "不眠", "寝る", "疲れ"], "ko": ["잠", "수면", "불면증", "피곤"], "nl": ["slapen", "slapeloosheid", "moe", "vermoeidheid", "uitrusten"], "pl": ["spać", "bezsenność", "zmęczenie", "zmęczony", "odpoczynek"], "pt": ["dormir", "insónia", "cansaço", "cansado", "descanso"], "ru": ["спать", "бессонница", "усталость", "отдых"], "tr": ["uyumak", "uykusuzluk", "yorgun", "yorgunluk", "dinlenmek"], "zh": ["睡觉", "失眠", "疲劳", "休息"]},
+    "psychology.sleep_and_dreams": {"en": ["dream", "dreaming", "nightmare"], "it": ["dormire", "sogno", "sogni", "incubo"], "de": ["schlafen", "traum", "albtraum"], "es": ["dormir", "soñar", "pesadilla"], "fr": ["dormir", "rêve", "cauchemar"], "ja": ["夢", "眠り", "悪夢"], "ko": ["꿈", "잠", "악몽"], "nl": ["slapen", "droom", "nachtmerrie"], "pl": ["spać", "sny", "koszmar"], "pt": ["dormir", "sonhar", "pesadelo"], "ru": ["спать", "сны", "кошмар"], "tr": ["uyumak", "rüya", "kabus"], "zh": ["梦", "睡觉", "噩梦"]},
+    "human_body.stress_and_the_body": {"en": ["anxiety", "anxious", "worry", "panic", "burnout", "calm"], "it": ["ansia", "ansioso", "preoccupazione", "preoccupazioni", "panico", "burnout", "calma"], "de": ["angst", "sorgen", "panik", "burnout", "ruhe"], "es": ["ansiedad", "preocupación", "estrés", "pánico", "calma"], "fr": ["anxiété", "angoisse", "inquiétude", "panique", "burn-out", "calme"], "ja": ["不安", "ストレス", "パニック", "燃え尽き"], "ko": ["불안", "스트레스", "걱정", "번아웃"], "nl": ["angst", "zorgen", "paniek", "burn-out", "rust"], "pl": ["lęk", "stres", "niepokój", "panika", "spokój"], "pt": ["ansiedade", "preocupação", "stress", "pânico", "calma"], "ru": ["тревога", "стресс", "паника", "выгорание", "спокойствие"], "tr": ["kaygı", "endişe", "stres", "panik", "tükenmişlik"], "zh": ["焦虑", "压力", "恐慌", "倦怠"]},
+    "psychology.emotions": {"en": ["feelings", "anger", "angry", "sad", "sadness", "fear", "jealousy"], "it": ["sentimenti", "rabbia", "tristezza", "paura", "gelosia"], "de": ["gefühle", "wut", "trauer", "traurig", "eifersucht"], "es": ["sentimientos", "ira", "rabia", "tristeza", "miedo", "celos"], "fr": ["sentiments", "colère", "tristesse", "peur", "jalousie"], "ja": ["怒り", "悲しみ", "恐れ", "嫉妬"], "ko": ["감정", "분노", "슬픔", "두려움", "질투"], "nl": ["gevoelens", "boosheid", "woede", "verdriet", "jaloezie"], "pl": ["uczucia", "złość", "gniew", "smutek", "strach", "zazdrość"], "pt": ["sentimentos", "raiva", "tristeza", "medo", "ciúme"], "ru": ["чувства", "гнев", "злость", "грусть", "страх", "ревность"], "tr": ["duygular", "öfke", "üzüntü", "korku", "kıskançlık"], "zh": ["情绪", "愤怒", "悲伤", "恐惧", "嫉妒"]},
+    "psychology.happiness_research": {"en": ["happy", "joy"], "it": ["felice", "felicità", "gioia"], "de": ["glücklich", "glück", "freude", "zufriedenheit"], "es": ["feliz", "felicidad", "alegría"], "fr": ["heureux", "bonheur", "joie"], "ja": ["幸せ", "幸福", "喜び"], "ko": ["행복", "기쁨"], "nl": ["gelukkig", "geluk", "blij"], "pl": ["szczęśliwy", "szczęście", "radość"], "pt": ["feliz", "felicidade", "alegria"], "ru": ["счастье", "счастливый", "радость"], "tr": ["mutlu", "mutluluk", "neşe"], "zh": ["快乐", "幸福"]},
+    "psychology.motivation": {"en": ["motivated", "willpower", "discipline", "lazy", "laziness"], "it": ["forza di volontà", "disciplina", "pigrizia", "pigro", "motivato"], "de": ["willenskraft", "disziplin", "faul", "faulheit"], "es": ["fuerza de voluntad", "disciplina", "pereza"], "fr": ["volonté", "discipline", "paresse", "flemme"], "ja": ["やる気", "意志力", "怠け"], "ko": ["의지력", "동기부여", "게으름"], "nl": ["wilskracht", "discipline", "lui", "luiheid"], "pl": ["silna wola", "dyscyplina", "lenistwo"], "pt": ["força de vontade", "disciplina", "preguiça"], "ru": ["сила воли", "дисциплина", "лень"], "tr": ["irade", "disiplin", "tembellik"], "zh": ["意志力", "自律", "懒惰"]},
+    "psychology.know_your_own_mind": {"en": ["confidence", "self-esteem", "self-confidence", "impostor syndrome"], "it": ["autostima", "fiducia in sé", "insicurezza"], "de": ["selbstvertrauen", "selbstbewusstsein", "selbstwert"], "es": ["autoestima", "confianza", "inseguridad"], "fr": ["confiance en soi", "estime de soi"], "ja": ["自信", "自己肯定感"], "ko": ["자신감", "자존감"], "nl": ["zelfvertrouwen", "onzekerheid"], "pl": ["pewność siebie", "samoocena"], "pt": ["autoestima", "confiança", "insegurança"], "ru": ["уверенность", "самооценка"], "tr": ["özgüven", "özsaygı"], "zh": ["自信", "自尊"]},
+    "psychology.resist_persuasion": {"en": ["manipulation", "manipulate", "influence", "propaganda", "peer pressure"], "it": ["manipolazione", "manipolare", "propaganda", "influenzare"], "de": ["manipulation", "manipulieren", "beeinflussen", "propaganda"], "es": ["manipulación", "manipular", "influencia", "propaganda"], "fr": ["manipulation", "manipuler", "influence", "propagande"], "ja": ["心理操作", "プロパガンダ", "洗脳"], "ko": ["조종", "선전", "세뇌"], "nl": ["manipulatie", "manipuleren", "beïnvloeden", "propaganda"], "pl": ["manipulacja", "manipulować", "propaganda"], "pt": ["manipulação", "manipular", "influência", "propaganda"], "ru": ["манипуляция", "манипулировать", "пропаганда"], "tr": ["manipülasyon", "etkilemek", "propaganda"], "zh": ["操纵", "宣传", "洗脑"]},
+    "life.relationships": {"en": ["love", "couple", "friend", "friends", "friendship", "dating", "marriage", "family"], "it": ["amore", "coppia", "amici", "amicizia", "famiglia", "matrimonio"], "de": ["liebe", "freunde", "freundschaft", "familie", "partnerschaft", "ehe"], "es": ["amor", "pareja", "amigos", "amistad", "familia", "matrimonio"], "fr": ["amour", "couple", "amis", "amitié", "famille", "mariage"], "ja": ["恋愛", "友達", "家族", "結婚"], "ko": ["사랑", "연애", "친구", "가족", "결혼"], "nl": ["liefde", "vrienden", "vriendschap", "familie", "gezin", "huwelijk"], "pl": ["miłość", "przyjaciele", "przyjaźń", "rodzina", "związek", "małżeństwo"], "pt": ["amor", "casal", "amigos", "amizade", "família", "casamento"], "ru": ["любовь", "друзья", "дружба", "семья", "брак"], "tr": ["aşk", "sevgi", "arkadaş", "arkadaşlık", "aile", "evlilik"], "zh": ["爱情", "恋爱", "朋友", "家庭", "婚姻"]},
+    "life.work_and_career": {"en": ["job", "jobs", "salary", "interview", "job interview", "office", "colleagues"], "it": ["lavoro", "stipendio", "colloquio", "ufficio", "colleghi", "carriera"], "de": ["arbeit", "beruf", "job", "gehalt", "bewerbung", "büro", "kollegen"], "es": ["trabajo", "empleo", "sueldo", "salario", "entrevista", "oficina", "compañeros"], "fr": ["travail", "emploi", "salaire", "entretien", "bureau", "collègues"], "ja": ["仕事", "給料", "転職", "面接", "職場"], "ko": ["직장", "일자리", "월급", "연봉", "면접", "취업"], "nl": ["werk", "baan", "salaris", "sollicitatie", "kantoor", "collega"], "pl": ["praca", "pensja", "zarobki", "kariera", "biuro"], "pt": ["trabalho", "emprego", "salário", "carreira", "entrevista", "escritório"], "ru": ["работа", "зарплата", "карьера", "собеседование", "офис", "коллеги"], "tr": ["iş", "maaş", "kariyer", "mülakat", "meslek", "ofis"], "zh": ["工作", "工资", "职业", "面试", "同事", "办公室"]},
+    "life/li-time": {"en": ["time management", "organize", "organized", "planning", "schedule", "routine"], "it": ["organizzarsi", "organizzazione", "pianificare", "gestire il tempo", "gestione del tempo", "routine"], "de": ["zeitmanagement", "organisieren", "planen", "routine"], "es": ["organizarse", "organización", "planificar", "gestión del tiempo", "rutina"], "fr": ["organiser", "organisation", "planifier", "gestion du temps", "routine"], "ja": ["時間管理", "計画", "整理", "ルーティン"], "ko": ["시간 관리", "계획", "정리", "루틴"], "nl": ["plannen", "organiseren", "timemanagement", "routine"], "pl": ["planowanie", "organizacja", "zarządzanie czasem", "rutyna"], "pt": ["organizar", "organização", "planear", "gestão do tempo", "rotina"], "ru": ["планирование", "организация", "тайм-менеджмент", "распорядок"], "tr": ["zaman yönetimi", "planlama", "organize olmak", "rutin"], "zh": ["时间管理", "计划", "整理", "日程"]},
+    "life.handle_setbacks": {"en": ["failure", "fail", "resilience", "setback", "give up"], "it": ["fallimento", "fallire", "resilienza", "sconfitta", "mollare"], "de": ["scheitern", "misserfolg", "resilienz", "aufgeben"], "es": ["fracaso", "fracasar", "resiliencia", "rendirse"], "fr": ["échec", "échouer", "résilience", "abandonner"], "ja": ["失敗", "挫折", "立ち直る"], "ko": ["실패", "좌절", "회복탄력성"], "nl": ["falen", "mislukking", "veerkracht", "opgeven"], "pl": ["porażka", "niepowodzenie", "odporność psychiczna"], "pt": ["fracasso", "falhar", "resiliência", "desistir"], "ru": ["неудача", "провал", "стойкость"], "tr": ["başarısızlık", "pes etmek", "dayanıklılık"], "zh": ["失败", "挫折", "韧性"]},
+    "skill.lead": {"en": ["leader", "boss", "manager", "team", "management", "manage"], "it": ["leader", "capo", "squadra", "team", "gestire", "manager"], "de": ["führen", "führung", "chef", "leitung", "team", "manager"], "es": ["líder", "jefe", "equipo", "liderar", "dirigir"], "fr": ["diriger", "chef", "équipe", "manager", "leader"], "ja": ["リーダー", "リーダーシップ", "チーム", "上司", "管理"], "ko": ["리더", "리더십", "상사", "관리"], "nl": ["leiden", "leider", "baas", "team", "manager"], "pl": ["lider", "zespół", "szef", "zarządzać", "kierownik"], "pt": ["líder", "chefe", "equipa", "liderar", "gerir"], "ru": ["лидер", "команда", "руководить", "начальник", "управление"], "tr": ["lider", "ekip", "takım", "patron", "yönetici", "yönetmek"], "zh": ["领导", "团队", "管理", "老板"]},
+    "skill.money/mo-invest": {"en": ["investing", "investment", "stock", "stocks", "shares", "stock market", "bitcoin", "crypto", "etf"], "it": ["investire", "investimenti", "borsa", "azioni", "bitcoin", "criptovalute", "etf"], "de": ["investieren", "geldanlage", "aktien", "börse", "bitcoin", "krypto", "etf"], "es": ["invertir", "inversión", "bolsa", "acciones", "bitcoin", "criptomonedas", "etf"], "fr": ["investir", "investissement", "bourse", "actions", "bitcoin", "crypto", "etf"], "ja": ["投資", "株", "株式", "仮想通貨", "ビットコイン"], "ko": ["투자", "주식", "비트코인", "코인"], "nl": ["beleggen", "investeren", "aandelen", "beurs", "bitcoin", "crypto", "etf"], "pl": ["inwestować", "inwestowanie", "giełda", "akcje", "bitcoin", "kryptowaluty"], "pt": ["investir", "investimento", "bolsa", "ações", "bitcoin", "criptomoedas"], "ru": ["инвестиции", "инвестировать", "акции", "биржа", "биткоин"], "tr": ["yatırım", "borsa", "hisse", "hisse senedi", "bitcoin", "kripto"], "zh": ["投资", "股票", "基金", "比特币"]},
+    "skill.money/money": {"en": ["save", "saving", "savings", "budget", "pension", "retirement"], "it": ["risparmiare", "risparmi", "spese", "pensione", "budget"], "de": ["sparen", "ersparnisse", "haushalt", "rente", "budget"], "es": ["ahorrar", "ahorro", "ahorros", "presupuesto", "jubilación"], "fr": ["épargner", "épargne", "économiser", "budget", "retraite"], "ja": ["貯金", "節約", "家計", "年金"], "ko": ["저축", "절약", "연금", "예산"], "nl": ["sparen", "spaargeld", "budget", "pensioen"], "pl": ["oszczędzać", "oszczędności", "budżet", "emerytura"], "pt": ["poupar", "poupança", "orçamento", "reforma"], "ru": ["сбережения", "экономить", "бюджет", "пенсия"], "tr": ["tasarruf", "birikim", "bütçe", "emeklilik"], "zh": ["存钱", "储蓄", "省钱", "预算"]},
+    "skill.money/prices": {"en": ["discount", "discounts", "shopping", "sale", "cheap", "bargain", "scam", "fraud"], "it": ["sconto", "sconti", "offerte", "saldi", "acquisti", "spesa", "truffa", "truffe"], "de": ["rabatt", "einkaufen", "angebot", "angebote", "schnäppchen", "betrug"], "es": ["descuento", "descuentos", "compras", "ofertas", "rebajas", "estafa"], "fr": ["réduction", "soldes", "promotions", "achats", "arnaque"], "ja": ["割引", "セール", "買い物", "詐欺"], "ko": ["할인", "세일", "쇼핑", "사기"], "nl": ["korting", "uitverkoop", "winkelen", "aanbieding", "oplichting"], "pl": ["rabat", "promocja", "wyprzedaż", "zakupy", "oszustwo"], "pt": ["desconto", "descontos", "promoções", "saldos", "compras", "burla"], "ru": ["скидка", "скидки", "распродажа", "покупки", "мошенничество"], "tr": ["indirim", "alışveriş", "kampanya", "dolandırıcılık"], "zh": ["折扣", "打折", "购物", "骗局", "诈骗"]},
+    "economics": {"en": ["business", "startup", "company", "entrepreneur"], "it": ["business", "startup", "azienda", "impresa", "imprenditore"], "de": ["unternehmen", "firma", "startup", "gründer"], "es": ["empresa", "negocio", "startup", "emprendedor"], "fr": ["entreprise", "startup", "entrepreneur", "business"], "ja": ["ビジネス", "起業", "会社"], "ko": ["비즈니스", "창업", "회사"], "nl": ["bedrijf", "startup", "ondernemer", "ondernemen"], "pl": ["biznes", "firma", "startup", "przedsiębiorca"], "pt": ["empresa", "negócio", "startup", "empreendedor"], "ru": ["бизнес", "компания", "стартап", "предприниматель"], "tr": ["şirket", "girişim", "girişimci"], "zh": ["商业", "公司", "创业", "企业家"]},
+    "economics.read_money_news": {"en": ["inflation", "gdp", "unemployment", "recession"], "it": ["inflazione", "pil", "disoccupazione", "recessione"], "de": ["inflation", "bip", "arbeitslosigkeit", "rezession"], "es": ["inflación", "pib", "desempleo", "paro", "recesión"], "fr": ["inflation", "pib", "chômage", "récession"], "ja": ["インフレ", "物価", "失業", "不景気"], "ko": ["인플레이션", "물가", "실업", "불경기"], "nl": ["inflatie", "bbp", "werkloosheid", "recessie"], "pl": ["inflacja", "pkb", "bezrobocie", "recesja"], "pt": ["inflação", "pib", "desemprego", "recessão"], "ru": ["инфляция", "ввп", "безработица", "рецессия"], "tr": ["enflasyon", "gsyh", "işsizlik", "durgunluk"], "zh": ["通货膨胀", "通胀", "物价", "失业"]},
+    "economics/ec-works": {"en": ["tax", "taxes", "trade", "globalization", "poverty", "wages"], "it": ["tasse", "commercio", "globalizzazione", "povertà", "salari"], "de": ["steuern", "handel", "globalisierung", "armut", "löhne"], "es": ["impuestos", "comercio", "globalización", "pobreza", "salarios"], "fr": ["impôts", "commerce", "mondialisation", "pauvreté", "salaires"], "ja": ["税金", "貿易", "グローバル化", "貧困", "賃金"], "ko": ["세금", "무역", "세계화", "빈곤", "임금"], "nl": ["belasting", "handel", "globalisering", "armoede", "lonen"], "pl": ["podatki", "handel", "globalizacja", "bieda", "płace"], "pt": ["impostos", "comércio", "globalização", "pobreza", "salários"], "ru": ["налоги", "торговля", "глобализация", "бедность", "зарплаты"], "tr": ["vergi", "ticaret", "küreselleşme", "yoksulluk", "ücretler"], "zh": ["税", "贸易", "全球化", "贫困"]},
+    "thinking.spot-a-lie": {"en": ["lie", "lies", "lying", "liar", "deception"], "it": ["bugia", "bugie", "mentire", "bugiardo"], "de": ["lüge", "lügen", "lügner"], "es": ["mentira", "mentiras", "mentir", "mentiroso"], "fr": ["mensonge", "mensonges", "mentir", "menteur"], "ja": ["嘘", "うそ"], "ko": ["거짓말"], "nl": ["leugen", "leugens", "liegen", "leugenaar"], "pl": ["kłamstwo", "kłamstwa", "kłamać", "kłamca"], "pt": ["mentira", "mentiras", "mentir", "mentiroso"], "ru": ["ложь", "врать", "обман", "лжец"], "tr": ["yalan", "yalanlar", "yalancı"], "zh": ["谎言", "撒谎", "说谎"]},
+    "skill.critical": {"en": ["logic", "debate", "reasoning", "argue", "argument", "arguing"], "it": ["logica", "dibattito", "ragionare", "ragionamento", "discutere"], "de": ["logik", "debatte", "argumentieren", "diskutieren"], "es": ["lógica", "debate", "razonar", "razonamiento", "argumentar"], "fr": ["logique", "débat", "raisonner", "raisonnement", "argumenter"], "ja": ["論理", "議論", "論理的思考"], "ko": ["논리", "토론", "비판적 사고"], "nl": ["logica", "debat", "redeneren", "argumenteren"], "pl": ["logika", "debata", "argument", "argumentować"], "pt": ["lógica", "debate", "raciocínio", "argumentar"], "ru": ["логика", "спор", "аргумент", "дебаты"], "tr": ["mantık", "tartışma", "münazara"], "zh": ["逻辑", "辩论", "推理"]},
+    "skill.fakes": {"en": ["fake news", "fake", "hoax", "conspiracy", "misinformation", "disinformation", "deepfake"], "it": ["fake news", "bufale", "bufala", "complotto", "complotti", "notizie false", "disinformazione", "deepfake"], "de": ["fake news", "falschmeldung", "verschwörung", "verschwörungstheorie", "desinformation", "deepfake"], "es": ["bulos", "bulo", "noticias falsas", "conspiración", "desinformación", "fake news", "deepfake"], "fr": ["fake news", "infox", "intox", "complot", "désinformation", "deepfake"], "ja": ["フェイク", "フェイクニュース", "デマ", "陰謀", "陰謀論"], "ko": ["가짜뉴스", "음모론", "딥페이크"], "nl": ["nepnieuws", "complot", "complottheorie", "desinformatie", "deepfake"], "pl": ["fake news", "fałszywe wiadomości", "spisek", "teorie spiskowe", "dezinformacja", "deepfake"], "pt": ["notícias falsas", "conspiração", "desinformação", "fake news", "deepfake"], "ru": ["фейк", "фейки", "заговор", "теория заговора", "дезинформация", "дипфейк"], "tr": ["sahte haber", "komplo", "komplo teorisi", "dezenformasyon", "deepfake"], "zh": ["假新闻", "谣言", "阴谋", "阴谋论"]},
+    "skill.people": {"en": ["body language", "empathy", "personality", "character", "social skills"], "it": ["linguaggio del corpo", "empatia", "personalità", "carattere"], "de": ["körpersprache", "empathie", "persönlichkeit", "charakter"], "es": ["lenguaje corporal", "empatía", "personalidad", "carácter"], "fr": ["langage corporel", "empathie", "personnalité", "caractère"], "ja": ["共感", "性格", "ボディランゲージ"], "ko": ["공감", "성격", "몸짓 언어"], "nl": ["lichaamstaal", "empathie", "persoonlijkheid", "karakter"], "pl": ["mowa ciała", "empatia", "osobowość", "charakter"], "pt": ["linguagem corporal", "empatia", "personalidade", "carácter"], "ru": ["язык тела", "эмпатия", "личность", "характер"], "tr": ["beden dili", "empati", "kişilik", "karakter"], "zh": ["肢体语言", "共情", "性格"]},
+    "skill.decisions/de-luck": {"en": ["luck", "lucky", "odds", "gambling", "lottery", "betting", "bet", "probability"], "it": ["fortuna", "scommesse", "scommessa", "lotteria", "probabilità", "azzardo"], "de": ["glücksspiel", "wetten", "lotto", "lotterie", "wahrscheinlichkeit", "zufall"], "es": ["suerte", "apuestas", "apuesta", "lotería", "probabilidad", "azar"], "fr": ["chance", "parier", "loterie", "loto", "probabilité", "hasard"], "ja": ["運", "宝くじ", "賭け", "ギャンブル", "確率"], "ko": ["운", "복권", "도박", "확률"], "nl": ["kans", "toeval", "gokken", "loterij", "kansrekening"], "pl": ["hazard", "loteria", "zakłady", "prawdopodobieństwo"], "pt": ["sorte", "apostas", "aposta", "lotaria", "probabilidade", "acaso"], "ru": ["удача", "ставки", "лотерея", "вероятность", "азарт"], "tr": ["şans", "bahis", "piyango", "kumar", "olasılık"], "zh": ["运气", "彩票", "赌博", "概率"]},
+    "technology": {"en": ["computer", "computers", "coding", "programming", "software"], "it": ["computer", "programmare", "software", "informatica"], "de": ["computer", "programmieren", "software", "informatik"], "es": ["ordenador", "programar", "software", "informática"], "fr": ["ordinateur", "programmer", "logiciel", "informatique"], "ja": ["コンピューター", "パソコン", "プログラミング"], "ko": ["컴퓨터", "프로그래밍", "코딩"], "nl": ["computer", "programmeren", "software", "informatica"], "pl": ["komputer", "programowanie", "informatyka"], "pt": ["computador", "programar", "software", "informática"], "ru": ["компьютер", "программирование", "информатика"], "tr": ["bilgisayar", "programlama", "kodlama", "yazılım"], "zh": ["电脑", "计算机", "编程", "软件"]},
+    "technology/te-ai": {"en": ["artificial intelligence", "robot", "robots", "algorithm", "algorithms", "chatbot", "chatgpt", "machine learning"], "it": ["intelligenza artificiale", "robot", "algoritmo", "algoritmi", "chatgpt"], "de": ["künstliche intelligenz", "roboter", "algorithmus", "algorithmen", "chatgpt"], "es": ["inteligencia artificial", "robot", "algoritmo", "algoritmos", "chatgpt"], "fr": ["intelligence artificielle", "robot", "algorithme", "algorithmes", "chatgpt"], "ja": ["人工知能", "ロボット", "アルゴリズム", "chatgpt"], "ko": ["인공지능", "로봇", "알고리즘", "chatgpt"], "nl": ["kunstmatige intelligentie", "robot", "algoritme", "algoritmen", "chatgpt"], "pl": ["sztuczna inteligencja", "robot", "algorytm", "algorytmy", "chatgpt"], "pt": ["inteligência artificial", "robô", "robôs", "algoritmo", "chatgpt"], "ru": ["искусственный интеллект", "нейросеть", "робот", "алгоритм", "chatgpt"], "tr": ["yapay zeka", "robot", "algoritma", "chatgpt"], "zh": ["人工智能", "机器人", "算法", "chatgpt"]},
+    "pop_culture.social_media": {"en": ["instagram", "tiktok", "social networks", "influencer", "followers"], "it": ["instagram", "tiktok", "social", "social network", "influencer"], "de": ["instagram", "tiktok", "soziale medien", "soziale netzwerke", "influencer"], "es": ["instagram", "tiktok", "redes sociales", "influencer"], "fr": ["instagram", "tiktok", "réseaux sociaux", "influenceur"], "ja": ["インスタ", "tiktok", "インフルエンサー"], "ko": ["인스타그램", "틱톡", "인플루언서"], "nl": ["instagram", "tiktok", "sociale media", "influencer"], "pl": ["instagram", "tiktok", "media społecznościowe", "influencer"], "pt": ["instagram", "tiktok", "redes sociais", "influenciador"], "ru": ["инстаграм", "тикток", "соцсети", "блогер"], "tr": ["instagram", "tiktok", "sosyal medya"], "zh": ["社交媒体", "抖音", "网红"]},
+    "food/fo-eat": {"en": ["diet", "weight", "lose weight", "calories", "nutrition", "sugar", "vitamins"], "it": ["dieta", "dimagrire", "peso", "calorie", "zucchero", "alimentazione", "vitamine"], "de": ["diät", "abnehmen", "gewicht", "kalorien", "ernährung", "zucker", "vitamine"], "es": ["dieta", "adelgazar", "peso", "calorías", "nutrición", "azúcar", "vitaminas"], "fr": ["régime", "maigrir", "poids", "calories", "alimentation", "nutrition", "sucre", "vitamines"], "ja": ["ダイエット", "体重", "カロリー", "栄養", "砂糖", "ビタミン"], "ko": ["다이어트", "체중", "칼로리", "영양", "설탕", "비타민"], "nl": ["dieet", "afvallen", "gewicht", "calorieën", "voeding", "suiker", "vitamines"], "pl": ["dieta", "odchudzanie", "schudnąć", "waga", "kalorie", "odżywianie", "cukier", "witaminy"], "pt": ["dieta", "emagrecer", "peso", "calorias", "nutrição", "alimentação", "açúcar", "vitaminas"], "ru": ["диета", "похудеть", "вес", "калории", "питание", "сахар", "витамины"], "tr": ["diyet", "kilo vermek", "kilo", "kalori", "beslenme", "şeker", "vitamin"], "zh": ["减肥", "饮食", "体重", "卡路里", "营养", "糖", "维生素"]},
+    "food/fo-kitchen": {"en": ["cook", "recipe", "recipes", "bake", "baking", "bread", "chef"], "it": ["cucinare", "ricette", "ricetta", "forno", "pane", "chef"], "de": ["kochen", "rezepte", "rezept", "backen", "brot"], "es": ["cocinar", "cocina", "recetas", "receta", "hornear", "pan"], "fr": ["cuisiner", "cuisine", "recettes", "recette", "pâtisserie", "pain"], "ja": ["料理", "レシピ", "パン"], "ko": ["요리", "레시피", "빵"], "nl": ["koken", "recepten", "recept", "bakken", "brood"], "pl": ["gotować", "gotowanie", "przepisy", "przepis", "piec", "pieczenie", "chleb"], "pt": ["cozinhar", "cozinha", "receitas", "receita", "forno", "pão"], "ru": ["готовить", "рецепты", "рецепт", "выпечка", "хлеб"], "tr": ["yemek yapmak", "yemek pişirmek", "tarif", "tarifler", "ekmek"], "zh": ["做饭", "烹饪", "食谱", "面包"]},
+    "human_body/bo-care": {"en": ["health", "healthy", "wellness", "longevity"], "it": ["salute", "benessere", "longevità"], "de": ["gesundheit", "gesund", "wohlbefinden"], "es": ["salud", "saludable", "bienestar", "longevidad"], "fr": ["santé", "bien-être", "longévité"], "ja": ["健康", "長生き"], "ko": ["건강", "장수"], "nl": ["gezondheid", "gezond", "welzijn"], "pl": ["zdrowie", "zdrowy", "długowieczność"], "pt": ["saúde", "saudável", "bem-estar", "longevidade"], "ru": ["здоровье", "долголетие"], "tr": ["sağlık", "sağlıklı", "uzun yaşam"], "zh": ["健康", "长寿"]},
+    "medicine": {"en": ["disease", "diseases", "illness", "hospital", "medicines", "cancer", "virus"], "it": ["malattie", "malattia", "ospedale", "farmaci", "cancro", "virus"], "de": ["krankheiten", "krankheit", "krankenhaus", "medikamente", "krebs", "virus"], "es": ["enfermedades", "enfermedad", "hospital", "medicamentos", "cáncer", "virus"], "fr": ["maladies", "maladie", "hôpital", "médicaments", "cancer", "virus"], "ja": ["病気", "病院", "薬", "がん", "ウイルス"], "ko": ["질병", "병원", "약", "암", "바이러스"], "nl": ["ziekte", "ziekten", "ziekenhuis", "medicijnen", "kanker", "virus"], "pl": ["choroby", "choroba", "szpital", "leki", "rak", "wirus"], "pt": ["doenças", "doença", "hospital", "medicamentos", "cancro", "vírus"], "ru": ["болезни", "болезнь", "больница", "лекарства", "рак", "вирус"], "tr": ["hastalık", "hastalıklar", "hastane", "ilaç", "kanser", "virüs"], "zh": ["疾病", "医院", "药", "癌症", "病毒"]},
+    "sport": {"en": ["football", "soccer", "basketball", "tennis", "athlete", "athletes"], "it": ["calcio", "basket", "tennis", "atleti", "partita"], "de": ["fußball", "basketball", "tennis", "sportler"], "es": ["fútbol", "baloncesto", "tenis", "atletas"], "fr": ["football", "foot", "basket", "tennis", "athlètes"], "ja": ["サッカー", "野球", "テニス", "バスケ", "選手"], "ko": ["축구", "야구", "농구", "테니스", "선수"], "nl": ["voetbal", "basketbal", "tennis", "sporters"], "pl": ["piłka nożna", "koszykówka", "tenis", "sportowcy"], "pt": ["futebol", "basquetebol", "ténis", "atletas"], "ru": ["футбол", "баскетбол", "теннис", "спортсмены"], "tr": ["futbol", "basketbol", "tenis", "sporcu"], "zh": ["足球", "篮球", "网球", "运动员"]},
+    "sport.training": {"en": ["exercise", "gym", "workout", "running", "run", "fitness", "muscle", "muscles"], "it": ["allenamento", "allenarsi", "palestra", "corsa", "correre", "muscoli", "esercizio", "fitness"], "de": ["training", "trainieren", "fitness", "fitnessstudio", "laufen", "joggen", "muskeln"], "es": ["ejercicio", "gimnasio", "entrenamiento", "entrenar", "correr", "músculos", "fitness"], "fr": ["exercice", "entraînement", "musculation", "salle de sport", "courir", "muscles", "fitness"], "ja": ["筋トレ", "運動", "ランニング", "筋肉"], "ko": ["운동", "헬스", "달리기", "근육"], "nl": ["training", "trainen", "sportschool", "hardlopen", "spieren", "fitness"], "pl": ["trening", "trenować", "siłownia", "bieganie", "mięśnie", "ćwiczenia"], "pt": ["treino", "treinar", "ginásio", "exercício", "correr", "corrida", "músculos"], "ru": ["тренировка", "тренировки", "спортзал", "бег", "мышцы", "упражнения"], "tr": ["egzersiz", "spor salonu", "antrenman", "koşu", "kas"], "zh": ["健身", "锻炼", "跑步", "肌肉", "训练"]},
+    "philosophy/ph-live": {"en": ["meaning of life", "purpose", "death", "stoicism", "stoic", "wisdom"], "it": ["senso della vita", "scopo", "morte", "stoicismo", "stoici", "saggezza"], "de": ["sinn des lebens", "sinn", "tod", "stoizismus", "weisheit"], "es": ["sentido de la vida", "propósito", "muerte", "estoicismo", "sabiduría"], "fr": ["sens de la vie", "mort", "stoïcisme", "sagesse"], "ja": ["人生の意味", "死", "ストア派", "生き方"], "ko": ["삶의 의미", "죽음", "스토아", "지혜"], "nl": ["zin van het leven", "zingeving", "dood", "stoïcisme", "wijsheid"], "pl": ["sens życia", "śmierć", "stoicyzm", "mądrość"], "pt": ["sentido da vida", "propósito", "morte", "estoicismo", "sabedoria"], "ru": ["смысл жизни", "смерть", "стоицизм", "мудрость"], "tr": ["hayatın anlamı", "ölüm", "stoacılık", "bilgelik"], "zh": ["人生意义", "死亡", "斯多葛", "智慧"]},
+    "language": {"en": ["languages", "grammar", "words", "vocabulary", "english"], "it": ["lingue", "grammatica", "parole", "vocabolario", "inglese"], "de": ["sprachen", "grammatik", "wörter", "wortschatz", "englisch"], "es": ["idiomas", "lenguas", "gramática", "palabras", "vocabulario", "inglés"], "fr": ["langues", "grammaire", "mots", "vocabulaire", "anglais"], "ja": ["言葉", "文法", "語彙", "英語"], "ko": ["문법", "단어", "어휘", "영어"], "nl": ["talen", "grammatica", "woorden", "woordenschat", "engels"], "pl": ["języki", "gramatyka", "słowa", "słownictwo", "angielski"], "pt": ["línguas", "idiomas", "gramática", "palavras", "vocabulário", "inglês"], "ru": ["языки", "грамматика", "слова", "словарный запас", "английский"], "tr": ["diller", "dilbilgisi", "kelimeler", "kelime", "ingilizce"], "zh": ["语法", "词汇", "英语", "单词"]},
+    "maths": {"en": ["math", "mathematics", "algebra", "geometry", "calculation"], "it": ["matematica", "algebra", "geometria", "calcoli"], "de": ["mathematik", "mathe", "algebra", "geometrie", "rechnen"], "es": ["matemáticas", "álgebra", "geometría", "cálculo"], "fr": ["mathématiques", "maths", "algèbre", "géométrie", "calcul"], "ja": ["数学", "算数", "幾何", "計算"], "ko": ["수학", "산수", "기하", "계산"], "nl": ["wiskunde", "rekenen", "algebra", "meetkunde"], "pl": ["matematyka", "algebra", "geometria", "liczenie"], "pt": ["matemática", "álgebra", "geometria", "cálculo"], "ru": ["математика", "алгебра", "геометрия", "счёт"], "tr": ["matematik", "cebir", "geometri", "hesap"], "zh": ["数学", "代数", "几何", "计算"]},
+    "space": {"en": ["astronomy", "planet", "planets", "universe", "star", "stars", "astronaut", "nasa", "galaxy"], "it": ["astronomia", "pianeti", "pianeta", "universo", "stelle", "astronauta", "nasa", "galassia"], "de": ["astronomie", "planeten", "planet", "universum", "sterne", "weltall", "astronaut", "nasa"], "es": ["astronomía", "planetas", "planeta", "universo", "estrellas", "astronauta", "nasa", "galaxia"], "fr": ["astronomie", "planètes", "planète", "univers", "étoiles", "astronaute", "nasa", "galaxie"], "ja": ["天文", "惑星", "宇宙", "星", "宇宙飛行士", "銀河"], "ko": ["천문", "행성", "우주", "별", "우주비행사", "은하"], "nl": ["sterrenkunde", "astronomie", "planeten", "planeet", "heelal", "sterren", "astronaut", "nasa"], "pl": ["astronomia", "planety", "planeta", "kosmos", "wszechświat", "gwiazdy", "astronauta", "nasa"], "pt": ["astronomia", "planetas", "planeta", "universo", "estrelas", "astronauta", "nasa", "galáxia"], "ru": ["астрономия", "планеты", "планета", "вселенная", "звёзды", "космос", "космонавт"], "tr": ["astronomi", "gezegen", "gezegenler", "evren", "yıldız", "yıldızlar", "astronot", "galaksi"], "zh": ["天文", "行星", "星星", "宇宙", "宇航员", "银河"]},
+    "nature": {"en": ["biology", "ecology", "forest", "ocean", "sea"], "it": ["biologia", "ecologia", "foresta", "bosco", "oceano", "mare"], "de": ["biologie", "ökologie", "wald", "ozean", "meer"], "es": ["biología", "ecología", "bosque", "océano", "mar"], "fr": ["biologie", "écologie", "forêt", "océan", "mer"], "ja": ["生物", "生態", "森", "海"], "ko": ["생물", "생태", "숲", "바다"], "nl": ["biologie", "ecologie", "bos", "oceaan", "zee"], "pl": ["biologia", "ekologia", "las", "ocean", "morze"], "pt": ["biologia", "ecologia", "floresta", "oceano", "mar"], "ru": ["биология", "экология", "лес", "океан", "море"], "tr": ["biyoloji", "ekoloji", "orman", "okyanus", "deniz"], "zh": ["生物", "生态", "森林", "海洋"]},
+    "nature/na-living": {"en": ["animal", "animals", "plant", "plants", "insects", "birds"], "it": ["animali", "animale", "piante", "pianta", "insetti", "uccelli"], "de": ["tiere", "tier", "pflanzen", "pflanze", "insekten", "vögel"], "es": ["animales", "animal", "plantas", "insectos", "pájaros"], "fr": ["animaux", "animal", "plantes", "insectes", "oiseaux"], "ja": ["動物", "植物", "虫", "鳥"], "ko": ["동물", "식물", "곤충", "새"], "nl": ["dieren", "dier", "planten", "insecten", "vogels"], "pl": ["zwierzęta", "zwierzę", "rośliny", "owady", "ptaki"], "pt": ["animais", "animal", "plantas", "insetos", "aves"], "ru": ["животные", "растения", "насекомые", "птицы"], "tr": ["hayvanlar", "hayvan", "bitkiler", "bitki", "böcekler", "kuşlar"], "zh": ["动物", "植物", "昆虫", "鸟"]},
+    "nature.climate": {"en": ["global warming", "pollution", "energy", "recycling", "environment"], "it": ["riscaldamento globale", "inquinamento", "energia", "riciclo", "ambiente"], "de": ["erderwärmung", "klimawandel", "umwelt", "verschmutzung", "energie", "recycling"], "es": ["calentamiento global", "contaminación", "energía", "reciclaje", "medio ambiente"], "fr": ["réchauffement climatique", "pollution", "énergie", "recyclage", "environnement"], "ja": ["温暖化", "環境", "汚染", "エネルギー", "リサイクル"], "ko": ["온난화", "환경", "오염", "에너지", "재활용"], "nl": ["opwarming", "milieu", "vervuiling", "energie", "recycling"], "pl": ["globalne ocieplenie", "środowisko", "zanieczyszczenie", "energia", "recykling"], "pt": ["aquecimento global", "ambiente", "poluição", "energia", "reciclagem"], "ru": ["глобальное потепление", "загрязнение", "энергия", "переработка"], "tr": ["küresel ısınma", "çevre", "kirlilik", "enerji", "geri dönüşüm"], "zh": ["全球变暖", "环境", "污染", "能源", "回收"]},
+    "nature/na-change": {"en": ["dinosaurs", "dinosaur", "darwin", "genes", "dna", "fossils"], "it": ["dinosauri", "dinosauro", "darwin", "geni", "dna", "fossili"], "de": ["dinosaurier", "darwin", "gene", "dna", "fossilien"], "es": ["dinosaurios", "dinosaurio", "darwin", "genes", "adn", "fósiles"], "fr": ["dinosaures", "dinosaure", "darwin", "gènes", "adn", "fossiles"], "ja": ["恐竜", "ダーウィン", "遺伝子", "化石"], "ko": ["공룡", "다윈", "유전자", "화석"], "nl": ["dinosaurussen", "dinosaurus", "darwin", "genen", "dna", "fossielen"], "pl": ["dinozaury", "dinozaur", "darwin", "geny", "dna", "skamieniałości"], "pt": ["dinossauros", "dinossauro", "darwin", "genes", "adn", "fósseis"], "ru": ["динозавры", "динозавр", "дарвин", "гены", "днк", "окаменелости"], "tr": ["dinozorlar", "dinozor", "darwin", "genler", "dna", "fosil"], "zh": ["恐龙", "达尔文", "基因", "化石"]},
+    "art": {"en": ["painting", "paintings", "museum", "sculpture", "drawing"], "it": ["pittura", "quadri", "museo", "scultura", "disegno"], "de": ["malerei", "gemälde", "museum", "skulptur", "zeichnen"], "es": ["pintura", "cuadros", "museo", "escultura", "dibujo"], "fr": ["peinture", "tableaux", "musée", "sculpture", "dessin"], "ja": ["絵画", "美術館", "彫刻", "絵"], "ko": ["그림", "미술", "미술관", "조각"], "nl": ["schilderen", "schilderij", "museum", "beeldhouwen", "tekenen"], "pl": ["malarstwo", "obrazy", "muzeum", "rzeźba", "rysunek"], "pt": ["pintura", "quadros", "museu", "escultura", "desenho"], "ru": ["живопись", "картины", "музей", "скульптура", "рисунок"], "tr": ["resim", "tablo", "müze", "heykel", "çizim"], "zh": ["绘画", "画", "博物馆", "雕塑"]},
+    "music": {"en": ["song", "songs", "sing", "singing", "instrument", "guitar", "piano"], "it": ["canzoni", "canzone", "cantare", "strumento", "chitarra", "pianoforte"], "de": ["lieder", "lied", "singen", "instrument", "gitarre", "klavier"], "es": ["canciones", "canción", "cantar", "instrumento", "guitarra", "piano"], "fr": ["chansons", "chanson", "chanter", "instrument", "guitare", "piano"], "ja": ["歌", "歌う", "楽器", "ギター", "ピアノ"], "ko": ["노래", "악기", "기타", "피아노"], "nl": ["liedjes", "zingen", "instrument", "gitaar", "piano"], "pl": ["piosenki", "piosenka", "śpiewać", "instrument", "gitara", "pianino"], "pt": ["canções", "canção", "cantar", "instrumento", "guitarra", "piano"], "ru": ["песни", "песня", "петь", "инструмент", "гитара", "пианино"], "tr": ["şarkı", "şarkılar", "enstrüman", "gitar", "piyano"], "zh": ["歌曲", "唱歌", "乐器", "吉他", "钢琴"]},
+    "cinema": {"en": ["movie", "movies", "film", "films", "hollywood", "director", "actors"], "it": ["film", "hollywood", "regista", "attori"], "de": ["film", "filme", "kino", "hollywood", "regisseur", "schauspieler"], "es": ["película", "películas", "cine", "hollywood", "director", "actores"], "fr": ["film", "films", "hollywood", "réalisateur", "acteurs"], "ja": ["映画", "ハリウッド", "俳優"], "ko": ["영화", "할리우드", "배우"], "nl": ["film", "films", "bioscoop", "hollywood", "acteurs"], "pl": ["film", "filmy", "kino", "hollywood", "aktorzy"], "pt": ["filme", "filmes", "hollywood", "atores"], "ru": ["фильм", "фильмы", "кино", "голливуд", "актёры"], "tr": ["film", "filmler", "sinema", "hollywood", "oyuncu"], "zh": ["电影", "好莱坞", "演员"]},
+    "history/power": {"en": ["politics", "politician", "power", "government", "war", "wars", "dictator"], "it": ["politica", "potere", "governo", "guerra", "guerre", "dittatore"], "de": ["politik", "macht", "regierung", "krieg", "kriege", "diktator"], "es": ["política", "poder", "gobierno", "guerra", "guerras", "dictador"], "fr": ["politique", "pouvoir", "gouvernement", "guerre", "guerres", "dictateur"], "ja": ["政治", "権力", "戦争", "独裁"], "ko": ["정치", "권력", "전쟁", "독재"], "nl": ["politiek", "macht", "regering", "oorlog", "dictator"], "pl": ["polityka", "władza", "rząd", "wojna", "wojny", "dyktator"], "pt": ["política", "poder", "governo", "guerra", "guerras", "ditador"], "ru": ["политика", "власть", "война", "войны", "диктатор"], "tr": ["siyaset", "politika", "iktidar", "hükümet", "savaş", "diktatör"], "zh": ["政治", "权力", "政府", "战争", "独裁"]},
+    "technology/te-phone": {"en": ["smartphone", "phone", "mobile", "battery"], "it": ["smartphone", "telefono", "cellulare", "telefonino", "batteria"], "de": ["smartphone", "handy", "telefon", "akku"], "es": ["móvil", "teléfono", "celular", "batería"], "fr": ["smartphone", "téléphone", "portable", "batterie"], "ja": ["スマホ", "携帯", "電池"], "ko": ["스마트폰", "핸드폰", "배터리"], "nl": ["smartphone", "telefoon", "mobiel", "batterij"], "pl": ["smartfon", "telefon", "komórka", "bateria"], "pt": ["telemóvel", "telefone", "bateria"], "ru": ["смартфон", "телефон", "батарея"], "tr": ["telefon", "akıllı telefon", "cep telefonu", "pil"], "zh": ["手机", "电池"]},
+    "psychology.attention": {"en": ["smartphone", "phone", "notifications", "multitasking", "distracted"], "it": ["smartphone", "telefono", "cellulare", "notifiche", "multitasking"], "de": ["smartphone", "handy", "telefon", "benachrichtigungen", "multitasking"], "es": ["móvil", "teléfono", "celular", "notificaciones", "multitarea"], "fr": ["smartphone", "téléphone", "portable", "notifications", "multitâche"], "ja": ["スマホ", "通知", "マルチタスク"], "ko": ["스마트폰", "핸드폰", "알림", "멀티태스킹"], "nl": ["smartphone", "telefoon", "mobiel", "meldingen", "multitasken"], "pl": ["smartfon", "telefon", "komórka", "powiadomienia", "wielozadaniowość"], "pt": ["telemóvel", "telefone", "notificações", "multitarefa"], "ru": ["смартфон", "телефон", "уведомления", "многозадачность"], "tr": ["telefon", "akıllı telefon", "bildirimler"], "zh": ["手机", "通知", "一心多用"]},
+    "economics.money_and_banks": {"en": ["debt", "loan", "loans", "mortgage", "interest", "interest rates"], "it": ["debiti", "debito", "prestito", "prestiti", "mutuo", "interessi", "tassi"], "de": ["schulden", "kredit", "hypothek", "zinsen"], "es": ["deudas", "deuda", "préstamo", "hipoteca", "intereses"], "fr": ["dettes", "dette", "crédit", "prêt", "prêt immobilier", "taux d’intérêt"], "ja": ["借金", "ローン", "住宅ローン", "金利"], "ko": ["빚", "대출", "금리", "이자"], "nl": ["schulden", "schuld", "lening", "hypotheek", "rente"], "pl": ["długi", "dług", "kredyt", "pożyczka", "hipoteka", "odsetki"], "pt": ["dívidas", "dívida", "empréstimo", "crédito", "juros"], "ru": ["долги", "долг", "кредит", "ипотека", "проценты"], "tr": ["borç", "kredi", "faiz"], "zh": ["债务", "贷款", "房贷", "利率"]},
+    "skill.persuade/catch-on": {"en": ["advertising", "ads", "advert", "brand", "brands", "viral"], "it": ["pubblicità", "spot", "marchio", "marchi", "virale"], "de": ["werbung", "marke", "marken", "viral"], "es": ["publicidad", "anuncios", "marca", "marcas", "viral"], "fr": ["publicité", "pub", "marque", "marques", "viral"], "ja": ["広告", "ブランド", "バズる"], "ko": ["광고", "브랜드", "바이럴"], "nl": ["reclame", "merk", "merken", "viraal"], "pl": ["reklama", "reklamy", "marka", "marki", "viral"], "pt": ["publicidade", "anúncios", "marca", "marcas", "viral"], "ru": ["реклама", "бренд", "бренды", "вирусный"], "tr": ["reklam", "reklamlar", "marka", "viral"], "zh": ["广告", "品牌", "爆红"]}
+  }
+}

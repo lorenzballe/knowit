@@ -28,6 +28,7 @@ import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/personal_answers.dart';
+import 'package:astuto/widgets/explore/explore_engine.dart' show isReplaced;
 
 import 'core_harness.dart';
 
@@ -166,8 +167,7 @@ void main() {
       for (final DateTime day in _fortnight) {
         final RemoteContext who = _who(day);
         bool shown(ExploreSection s) =>
-            Audience.allows(s.audience, who, salt: s.id) &&
-            s.get<String>('replacedBy') == null;
+            Audience.allows(s.audience, who, salt: s.id) && !isReplaced(s);
         final List<ExploreSection> out = withDailyRows(
           sections,
           day,
@@ -184,15 +184,16 @@ void main() {
         );
         final List<ExploreSection> seen = out.where(shown).toList();
         final List<String> blocks = [for (final s in seen) s.block];
-        // One shelf of every kind: the day's skill, the courses, the
-        // readers' top list, the books, the day's themed row.
-        final List<String> kinds = [
-          for (final String b in blocks)
-            if (b != 'learn-for') b,
-        ];
-        expect(kinds.toSet(), hasLength(kinds.length), reason: '$day');
-        expect(blocks.where((b) => b == 'learn-for'), hasLength(1));
-        expect(blocks, containsAll(['news-today', 'learn', 'top']));
+        // One shelf of every kind: the reader's paths, the books and the
+        // courses in one, the readers' top list, the day's themed row.
+        expect(blocks.toSet(), hasLength(blocks.length), reason: '$day');
+        // The day's skill is a path of the reader's: its own shelf is not
+        // brought back beside it.
+        expect(blocks, isNot(contains('learn-for')));
+        expect(
+          blocks,
+          containsAll(['news-today', 'your-paths', 'books-courses', 'top']),
+        );
         expect({for (final s in out) s.id}, hasLength(out.length));
         expect(blocks.last, 'feed');
         // None of the weekday rows: the rota's three in their place.
@@ -202,7 +203,7 @@ void main() {
             if (kDailyPool.contains(b)) b,
         };
         expect(themed, dailyBlocks(day).toSet());
-        expect(blocks, containsAll(['goal', 'learn-for']));
+        expect(blocks, contains('goal'));
         // Not in a clump: between the day's rows, a section of the page's.
         final List<int> at = [
           for (final (int i, ExploreSection s) in seen.indexed)
@@ -251,8 +252,7 @@ void main() {
       // three are of the others.
       final RemoteContext now = _who(wednesday);
       bool shown(ExploreSection s) =>
-          Audience.allows(s.audience, now, salt: s.id) &&
-          s.get<String>('replacedBy') == null;
+          Audience.allows(s.audience, now, salt: s.id) && !isReplaced(s);
       final List<ExploreSection> kept = withDailyRows(
         sections,
         wednesday,

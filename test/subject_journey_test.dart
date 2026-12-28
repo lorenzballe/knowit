@@ -1,5 +1,5 @@
-// A subject's own journey: the way in from Explore when the subject is in
-// view, and the page itself, open on Astute+ and veiled on the free plan.
+// A subject's own journey: what its chip on Explore opens on, and the page
+// itself, its numbers open on Astute+ and veiled on the free plan.
 //
 // Photographs, with --dart-define=SHOTS=true:
 //   flutter test test/subject_journey_test.dart --update-goldens --dart-define=SHOTS=true
@@ -18,6 +18,7 @@ import 'package:astuto/data/pills_repository.dart' show dateKey;
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -137,12 +138,24 @@ Future<void> _pumpPage(
   await _settle(tester);
 }
 
+/// Down the page until the thing with [key] is in view.
+Future<void> _down(WidgetTester tester, Key key) async {
+  await tester.scrollUntilVisible(
+    find.byKey(key),
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await _settle(tester);
+}
+
 void main() {
   setUpAll(() async {
     if (_shots) await _loadFonts();
   });
 
   setUp(() {
+    // With its path on it, as every reader has it.
+    Remote.adopt(Remote.embedded);
     final view =
         TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     view.physicalSize = const Size(402, 874) * 3;
@@ -150,6 +163,7 @@ void main() {
   });
 
   tearDown(() {
+    Remote.reset();
     final view =
         TestWidgetsFlutterBinding.instance.platformDispatcher.views.first;
     view.resetPhysicalSize();
@@ -162,6 +176,7 @@ void main() {
     // "QUESTA SETTIMANA" takes two lines, its neighbours one.
     await _pumpPage(tester, app, locale: const Locale('it'));
     expect(tester.takeException(), isNull);
+    await _down(tester, const ValueKey('subject-stat-right'));
     final List<Rect> boxes = [
       for (final String k in ['right', 'week', 'due'])
         tester.getRect(find.byKey(ValueKey('subject-stat-$k'))),
@@ -176,85 +191,49 @@ void main() {
   for (final paper in [false, true]) {
     final String tone = paper ? 'light' : 'dark';
 
-    for (final plus in [true, false]) {
-      final String plan = plus ? 'plus' : 'free';
-      testWidgets('Explore leads to the subject in view, $plan, $tone', (
-        tester,
-      ) async {
-        SharedPreferences.setMockInitialValues(
-          _reader(plus: plus, paper: paper),
-        );
-        await tester.pumpWidget(const AstutoApp());
-        await _settle(tester);
-        await tester.tap(find.byKey(const ValueKey('tab-Explore')));
-        await _settle(tester);
-        expect(
-          find.byKey(const ValueKey('subject-journey-entry')),
-          findsNothing,
-        );
-        // The doors to Courses and Books stand before the subjects.
-        final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
-        await tester.scrollUntilVisible(
-          chip,
-          60,
-          scrollable: find.descendant(
-            of: find.byKey(const ValueKey('explore-chips')),
-            matching: find.byType(Scrollable),
-          ),
-        );
-        await _settle(tester);
-        await tester.tap(chip);
-        await _settle(tester);
-        // Never first: the subject's shelves come before it. On a day
-        // whose deal gives the subject few shelves it may already be in
-        // view, but always under a shelf of its own section.
-        final Finder entry = find.byKey(
-          const ValueKey('subject-journey-entry'),
-          skipOffstage: false,
-        );
-        if (entry.evaluate().isNotEmpty) {
-          final Finder section = find.ancestor(
-            of: entry,
-            matching: find.byWidgetPredicate(
-              (w) =>
-                  w.key is ValueKey<String> &&
-                  (w.key! as ValueKey<String>).value.startsWith('section-'),
-            ),
-          );
-          expect(section, findsOneWidget);
-          expect(
-            tester.getTopLeft(entry).dy,
-            greaterThan(tester.getTopLeft(section).dy + 100),
-            reason: 'a shelf comes before the way into the journey',
-          );
-        }
-        await tester.scrollUntilVisible(
-          find.byKey(const ValueKey('subject-journey-entry')),
-          300,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await _settle(tester);
-        expect(
-          find.byKey(const ValueKey('subject-journey-entry')),
-          findsOneWidget,
-        );
-        expect(find.text('Your Economics journey'), findsOneWidget);
-        expect(
-          find.byKey(
-            ValueKey(plus ? 'subject-entry-open' : 'subject-entry-lock'),
-          ),
-          findsOneWidget,
-        );
-        if (plus) await _shoot('explore-entry-$tone');
-        await tester.tap(find.byKey(const ValueKey('subject-journey-entry')));
-        await _settle(tester);
-        expect(find.byType(SubjectHomeScreen), findsOneWidget);
-        expect(
-          find.byKey(const ValueKey('subject-locked')),
-          plus ? findsNothing : findsOneWidget,
-        );
-      });
-    }
+    testWidgets('its chip on Explore opens on what to do in it: its path, '
+        'before the day\'s shelves, $tone', (tester) async {
+      SharedPreferences.setMockInitialValues(
+        _reader(plus: false, paper: paper),
+      );
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'path-first',
+            'explore': {
+              'sections': [
+                {'id': 'path', 'block': 'path', 'gap': 8},
+                {'id': 'three', 'block': 'three'},
+                {'id': 'feed', 'block': 'feed'},
+              ],
+            },
+            'paths': Remote.embedded['paths'],
+          }),
+        ),
+      );
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await tester.tap(find.byKey(const ValueKey('tab-Explore')));
+      await _settle(tester);
+      expect(find.byKey(const ValueKey('path-go')), findsNothing);
+      final Finder chip = find.byKey(const ValueKey('subject-Economics-off'));
+      await tester.ensureVisible(chip);
+      await _settle(tester);
+      await tester.tap(chip);
+      await _settle(tester);
+      // On the first screen, with nothing opened over Explore.
+      expect(
+        find.byKey(const ValueKey('path-go')).hitTestable(),
+        findsOneWidget,
+      );
+      expect(find.byType(SubjectHomeScreen), findsNothing);
+      expect(
+        tester.getTopLeft(find.byKey(const ValueKey('section-path'))).dy,
+        lessThan(200),
+      );
+      await _shoot('explore-path-$tone');
+    });
 
     testWidgets('the page on Astute+, with the reader\'s own data, $tone', (
       tester,
@@ -276,18 +255,13 @@ void main() {
       expect(j.due, hasLength(3));
       expect(find.byKey(const ValueKey('subject-headline')), findsOneWidget);
       expect(find.text('${home.level.read}'), findsWidgets);
+      await _down(tester, const ValueKey('subject-weeks'));
       expect(find.byKey(const ValueKey('subject-stat-right')), findsOneWidget);
       expect(find.byKey(const ValueKey('subject-review')), findsOneWidget);
       expect(find.byKey(const ValueKey('subject-weeks')), findsOneWidget);
       expect(find.byKey(const ValueKey('subject-locked')), findsNothing);
       expect(find.byKey(const ValueKey('subject-unlock')), findsNothing);
       await _shoot('page-plus-$tone');
-      final ScrollableState list = tester.state<ScrollableState>(
-        find.byType(Scrollable).first,
-      );
-      list.position.jumpTo(900);
-      await _settle(tester);
-      expect(find.text(en.sjCourses, skipOffstage: false), findsOneWidget);
       await _shoot('page-plus-sections-$tone');
     });
 
@@ -306,8 +280,15 @@ void main() {
         expect(tester.takeException(), isNull);
         // The reader's own number in the clear, the rest veiled.
         expect(find.byKey(const ValueKey('subject-headline')), findsOneWidget);
+        await _shoot('page-free-$tone');
+        await _down(tester, const ValueKey('subject-unlock-cta'));
         expect(find.byKey(const ValueKey('subject-locked')), findsOneWidget);
         expect(find.text(en.sjLockedTitle('Economics')), findsOneWidget);
+        // Said once: the path above leaves the offer to this one.
+        expect(
+          find.byKey(const ValueKey('path-open-all'), skipOffstage: false),
+          findsNothing,
+        );
         await _shoot('page-locked-$tone');
         await tester.tap(find.byKey(const ValueKey('subject-unlock-cta')));
         await _settle(tester);
@@ -322,6 +303,7 @@ void main() {
       'knowit.plus': true,
     });
     await _pumpPage(tester, app);
+    await _down(tester, const ValueKey('subject-weeks'));
     expect(tester.takeException(), isNull);
     expect(find.text(en.sjWeeksEmpty('Economics')), findsOneWidget);
     expect(find.byKey(const ValueKey('subject-review')), findsNothing);

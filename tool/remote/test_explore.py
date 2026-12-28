@@ -146,6 +146,65 @@ class SourceTest(unittest.TestCase):
         self.assertTrue(one(got, "`source` names one of shelf, ids, query or mine"))
 
 
+class PagesTest(unittest.TestCase):
+    """Pages of Explore of its own (`pages`), and a section that gives its
+    place to a newer block (`replacedBy`)."""
+
+    def page(self, **more) -> dict:
+        return {
+            "id": "learn", "icon": "book", "title": {"en": "Books & courses"},
+            "sections": [{"id": "learn-books", "block": "books", "only": "week"}],
+            **more,
+        }
+
+    def said(self, *pages, sections=()) -> list[str]:
+        return explore.check({"sections": list(sections), "pages": list(pages)})
+
+    def test_a_page_passes_and_none_is_fine(self):
+        self.assertEqual(self.said(self.page()), [])
+        self.assertEqual(self.said(), [])
+        self.assertEqual(explore.check({"sections": []}), [])
+        self.assertTrue(one(explore.check({"sections": [], "pages": {}}), "pages: is not a list"))
+
+    def test_a_page_says_what_it_is_missing(self):
+        self.assertTrue(one(self.said({"icon": "book"}), "pages[0]: is not a page with an id"))
+        self.assertTrue(one(self.said(self.page(), self.page()), "the id is used twice"))
+        self.assertTrue(one(self.said(self.page(icon="film")), "`icon` is one of book, course"))
+        self.assertTrue(one(self.said(self.page(sections=[])), "`sections` is a list of sections"))
+        self.assertTrue(one(self.said(self.page(subject="Economics")), "`subject` is not read"))
+        bare = self.page()
+        del bare["title"]
+        self.assertTrue(one(self.said(bare), "needs a `title`"))
+
+    def test_a_pages_sections_are_read_as_explores_own(self):
+        got = self.said(self.page(sections=[{"id": "a", "block": "no-such-block"}]))
+        self.assertTrue(one(got, "page 'learn'"), got)
+        got = self.said(
+            self.page(sections=[{"id": "top", "block": "top"}]),
+            sections=[{"id": "top", "block": "top"}],
+        )
+        self.assertTrue(one(got, "has an id Explore uses already"), got)
+        got = self.said(self.page(sections=[{"id": "l", "block": "library"}, {"id": "b", "block": "books"}]))
+        self.assertTrue(one(got, "it stands last"), got)
+
+    def test_a_shelfs_see_all_names_a_page_there_is(self):
+        shelf = {"id": "both", "block": "books-courses", "page": "learn"}
+        self.assertEqual(self.said(self.page(), sections=[shelf]), [])
+        got = self.said(self.page(), sections=[{**shelf, "page": "library"}])
+        self.assertTrue(one(got, "`page` names 'library', which is none of `pages`"), got)
+        # Without the key the app has a page of its own, which this cannot see.
+        self.assertEqual(problems(shelf), [])
+
+    def test_a_section_gives_its_place_to_a_block_the_app_draws(self):
+        old = {"id": "old", "block": "top"}
+        for by in ("your-paths", {"subject": "path"}, {"all": "your-paths", "subject": "path"}):
+            self.assertEqual(problems({**old, "replacedBy": by}), [], by)
+        self.assertTrue(one(problems({**old, "replacedBy": "your-path"}), "which is no block the app can draw"))
+        self.assertTrue(one(problems({**old, "replacedBy": {"all": "your-path"}}), "which is no block the app can draw"))
+        for by in ({}, {"everywhere": "path"}):
+            self.assertTrue(one(problems({**old, "replacedBy": by}), "for one place alone"), by)
+
+
 class CoreBlocksTest(unittest.TestCase):
     """The names here are the app's: test/explore/core_blocks_test.dart holds
     this list to the blocks lib/explore/blocks/core_blocks.dart draws."""
@@ -224,6 +283,43 @@ class CoreBlocksTest(unittest.TestCase):
         self.assertTrue(one(got, "deals its own cards and reads no `source`"))
         got = problems({"id": "f", "block": "feed"}, {"id": "after", "block": "top"})
         self.assertTrue(one(got, "the feed goes on without an end, so it stands last"))
+
+    def test_the_feed_has_a_line_of_its_own_for_a_subject(self):
+        self.assertEqual(problems({
+            "id": "f", "block": "feed", "title": "Keep exploring", "chapter": True, "rule": False,
+            "subtitle": "In no order.", "subjectSubtitle": {"en": "Beyond the path."},
+        }), [])
+        got = problems({"id": "f", "block": "feed", "subjectSubtitle": {"it": "Oltre il percorso."}})
+        self.assertTrue(one(got, "subjectSubtitle"), got)
+
+    def test_the_paths_on_the_page(self):
+        self.assertEqual(problems(
+            {"id": "path", "block": "path", "gap": 8},
+            {"id": "yours", "block": "your-paths", "title": "Your paths", "limit": 3},
+        ), [])
+        got = problems({"id": "path", "block": "path", "title": "The path"})
+        self.assertTrue(one(got, "`title` is not a field this block reads"), got)
+        for block in ("path", "your-paths"):
+            got = problems({"id": "x", "block": block, "source": {"shelf": "today"}})
+            self.assertTrue(one(got, "deals its own cards and reads no `source`"), block)
+
+    def test_what_was_begun_is_kept_to_the_kinds_named(self):
+        self.assertEqual(problems({"id": "c", "block": "continue", "kinds": ["course", "goal", "book"]}), [])
+        for kinds in ([], ["film"], "course"):
+            got = problems({"id": "c", "block": "continue", "kinds": kinds})
+            self.assertTrue(one(got, "`kinds` keeps it to some of what was begun"), kinds)
+
+    def test_the_weeks_book_can_stand_alone(self):
+        self.assertEqual(problems({"id": "b", "block": "books", "only": "week"}), [])
+        self.assertTrue(one(problems({"id": "b", "block": "books", "only": "best"}), "`only` is week"))
+
+    def test_the_library_goes_on_and_stands_last(self):
+        self.assertEqual(problems(
+            {"id": "t", "block": "top"},
+            {"id": "l", "block": "library", "title": "All the books", "chapter": True},
+        ), [])
+        got = problems({"id": "l", "block": "library"}, {"id": "after", "block": "top"})
+        self.assertTrue(one(got, "every book follows, so it stands last"), got)
 
     def test_the_readers_own_blocks_work_out_their_own(self):
         self.assertEqual(problems(
@@ -314,7 +410,8 @@ class ExamplesTest(unittest.TestCase):
 
     def test_the_document_in_docs_remote_passes(self):
         text = (ROOT / "docs" / "REMOTE.md").read_text(encoding="utf-8")
-        documents = [json.loads(d) for d in re.findall(r"```json\n(.*?)\n```", text, re.S)]
+        # Each closes at the indent it opened at: one stands inside a list.
+        documents = [json.loads(d) for _, d in re.findall(r"^( *)```json\n(.*?)\n\1```$", text, re.S | re.M)]
         self.assertTrue(any("sections" in d for d in documents))
         for doc in documents:
             if "sections" in doc:

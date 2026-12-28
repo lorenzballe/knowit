@@ -38,6 +38,15 @@ class CourseProgress extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whoever reads here next starts from the first lesson.
+  Future<void> forget() async {
+    _done.clear();
+    notifyListeners();
+    try {
+      await (await SharedPreferences.getInstance()).remove(_key);
+    } catch (_) {}
+  }
+
   Future<void> finish(String lessonId) async {
     if (!_done.add(lessonId)) return;
     notifyListeners();

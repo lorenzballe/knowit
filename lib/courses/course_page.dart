@@ -342,11 +342,15 @@ class CourseStep extends StatelessWidget {
     required this.locked,
     this.first = false,
     this.last = false,
+    this.trailing,
     required this.onTap,
   });
 
   final String title;
   final String? line;
+
+  /// What stands at the row's end: a course's cover, a padlock.
+  final Widget? trailing;
 
   /// What stands on its mark: its number, or a sign on the steps that are
   /// not one of the course's own.
@@ -462,6 +466,14 @@ class CourseStep extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (trailing case final Widget end?)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 12),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: _disc),
+                        child: Center(widthFactor: 1, child: end),
+                      ),
+                    ),
                 ],
               ),
             ),

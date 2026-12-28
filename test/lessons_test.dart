@@ -233,14 +233,35 @@ void main() {
     expect(find.byType(SubjectChips), findsOneWidget);
   });
 
-  testWidgets('a subject\'s own page opens its courses straight away', (
-    tester,
-  ) async {
-    // Under its first panel the page is Astute+'s.
-    final AppState app = courseReader = await readyApp({'knowit.plus': true});
+  testWidgets('a course is a step of its subject\'s path, and opens '
+      'straight from it', (tester) async {
+    final AppState app = courseReader = await readyApp();
     final Course c = kCourses.first;
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'lessons-path',
+          'paths': {
+            'subjects': {
+              c.subject.key: {
+                'line': {'en': 'See further.'},
+                'chapters': [
+                  {
+                    'id': 'one',
+                    'title': {'en': 'One'},
+                    'steps': ['course:${c.id}'],
+                  },
+                ],
+              },
+            },
+          },
+        }),
+      ),
+    );
+    addTearDown(Remote.reset);
     await pump(tester, SubjectHomeScreen(app: app, topicKey: c.subject.key));
-    final Finder row = find.byKey(ValueKey('subject-course-${c.id}'));
+    final Finder row = find.byKey(ValueKey('path-step-course:${c.id}'));
     await tester.scrollUntilVisible(
       row,
       300,

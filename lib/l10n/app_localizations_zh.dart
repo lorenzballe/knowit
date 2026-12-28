@@ -1757,12 +1757,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subjectLevel => '级别';
 
   @override
-  String get subjectNext => '下一张给你';
-
-  @override
-  String get subjectNextLine => '比你现在的水平高一级。';
-
-  @override
   String subjectInside(String subject) {
     return '$subject 里面';
   }
@@ -8715,21 +8709,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get sjCourses => '课程';
-
-  @override
   String sjLessons(int done, int total) {
     return '$done/$total 节课';
   }
 
   @override
   String get sjContinue => '继续';
-
-  @override
-  String get sjStart => '开始';
-
-  @override
-  String get sjBooks => '书籍';
 
   @override
   String get sjFinished => '已读完';
@@ -8754,26 +8739,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String sjLockedLine(String subject) {
-    return '你的正确率、每周记录、课程与书籍，以及该复习的内容。全部关于$subject。';
+    return '路径的每一步、你的正确率、每周记录，以及该复习的内容。全部关于$subject。';
   }
 
   @override
   String get sjUnlock => '用 Astute+ 解锁';
-
-  @override
-  String sjEntryStart(String subject) {
-    return '开始你的$subject之旅';
-  }
-
-  @override
-  String sjEntryLevel(int level) {
-    return '等级 $level';
-  }
-
-  @override
-  String sjEntryRight(int pct) {
-    return '答对 $pct%';
-  }
 
   @override
   String coursesIndexLine(int subjects, int courses) {
@@ -9856,4 +9826,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTitle => '设置';
+
+  @override
+  String pathChapterOf(int n, int total) {
+    return '第 $n 章，共 $total 章';
+  }
+
+  @override
+  String pathStepsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n 步');
+    return '$_temp0';
+  }
+
+  @override
+  String pathMoreSteps(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '还有 $n 步',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pathQuestionsCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 道题',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathCheck => '自我检测';
+
+  @override
+  String get pathWalked => '你走完了这条路径。';
+
+  @override
+  String get pathFreeNote => '每条路径的第一步都免费。';
+
+  @override
+  String get pathOpenAll => '开启所有路径';
+
+  @override
+  String get pathStepDone => '这一步完成了。';
+
+  @override
+  String get pathChapterDone => '这一章完成了。';
+
+  @override
+  String get pathBack => '返回路径';
+
+  @override
+  String pathStepMore(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '这一步还有 $n 张卡片',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pathStepMoreLine => '有了 Astute+，每条路径从第一步到最后一步都归你。';
+
+  @override
+  String get pathCheckAll => '全都记住了。';
+
+  @override
+  String get pathCheckMost => '大部分都记住了。';
+
+  @override
+  String get pathCheckSome => '有些内容忘了。重读这一章，再试试别的题。';
+
+  @override
+  String get pathCheckAgain => '试试别的题';
+
+  @override
+  String get yourPaths => '你的路径';
+
+  @override
+  String get everyPath => '所有路径';
+
+  @override
+  String get booksAndCourses => '书和课程';
 }
