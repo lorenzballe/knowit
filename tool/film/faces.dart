@@ -1,0 +1,200 @@
+// Films the app's own card for the launch film, in the app's own widget: the question side of the
+// five cards that turn over, and one card played from the question to the verdict, tap by tap.
+//
+//   FILM_OUT=dir flutter test tool/film/faces.dart
+//
+// 366x606 is the card's page in the app; the pictures come out four and a half times that.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:astuto/data/card_json.dart';
+import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/models/pill.dart';
+import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/pill_card.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+
+const _size = Size(366, 606);
+const _scale = 4.5;
+final _out = Platform.environment['FILM_OUT'] ?? 'build/film';
+final _shot = GlobalKey();
+
+/// The five cards of the film, as the bank has them, without their page: what is left is the
+/// question, set by the app.
+const _five = {
+  'science-zero-g-smoke': 'science',
+  'technology-eshima-rigid-frame': 'technology',
+  'space-corona-outshone': 'space',
+  'human_body-dream-switch': 'human_body',
+};
+
+Pill _bank(String id, String topic, [Map<String, Object?> patch = const {}]) {
+  final Map<String, Object?> card = (jsonDecode(
+    File('tool/cards/bank/$topic/$id.json').readAsStringSync(),
+  ) as Map).cast<String, Object?>();
+  return cardFromJson({...card, ...patch}..remove('web'));
+}
+
+Future<void> _fonts() async {
+  final String root = Platform.environment['FLUTTER_ROOT'] ?? '/opt/flutter';
+  for (final MapEntry<String, String> e in {
+    'Fraunces': 'assets/fonts/Fraunces.ttf',
+    'Figtree': 'assets/fonts/Figtree.ttf',
+    'MaterialIcons':
+        '$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  }.entries) {
+    final Uint8List bytes = await File(e.value).readAsBytes();
+    await (FontLoader(
+      e.key,
+    )..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+  }
+}
+
+Widget _stage(Widget card) => MaterialApp(
+  debugShowCheckedModeBanner: false,
+  localizationsDelegates: AppLocalizations.localizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  theme: buildAstutoTheme(Brightness.dark),
+  home: Scaffold(
+    backgroundColor: Colors.black,
+    body: Center(
+      child: RepaintBoundary(
+        key: _shot,
+        child: SizedBox.fromSize(size: _size, child: card),
+      ),
+    ),
+  ),
+);
+
+Future<void> _save(WidgetTester tester, String name) =>
+    tester.runAsync(() async {
+      final RenderRepaintBoundary box =
+          _shot.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final ui.Image image = await box.toImage(pixelRatio: _scale);
+      final ByteData? png = await image.toByteData(
+        format: ui.ImageByteFormat.png,
+      );
+      File('$_out/$name.png')
+        ..parent.createSync(recursive: true)
+        ..writeAsBytesSync(png!.buffer.asUint8List());
+      image.dispose();
+    });
+
+const _tick = Duration(microseconds: 16667);
+
+Future<void> _rest(WidgetTester tester) async {
+  for (var i = 0; i < 16; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  setUpAll(_fonts);
+
+  void phone(WidgetTester tester) {
+    tester.view.physicalSize = const Size(430, 932) * 3;
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+  }
+
+  testWidgets('the question side', (tester) async {
+    phone(tester);
+    final List<Pill> cards = [
+      for (final e in _five.entries) _bank(e.key, e.value),
+      // The new Art card of the film, not in the bank yet (new_cards/art.js).
+      _bank('art-florence-5', 'art', {
+        'id': 'new-art',
+        'question': (jsonDecode(
+          File('tool/film/new_cards/art.js')
+              .readAsStringSync()
+              .split('/*---*/')
+              .first,
+        ) as Map)['q'],
+        'kind': 'read',
+        'options': null,
+        'correct': null,
+        'trap': null,
+        'scene': null,
+      }),
+    ];
+    for (final Pill pill in cards) {
+      await tester.pumpWidget(
+        _stage(
+          PillCard(
+            key: ValueKey(pill.id),
+            pill: pill,
+            flipped: false,
+            onSave: () {},
+            onShare: () {},
+          ),
+        ),
+      );
+      await _rest(tester);
+      await _save(tester, 'q-${pill.id}');
+    }
+  });
+
+  testWidgets('one card, from the question to the verdict', (tester) async {
+    phone(tester);
+    final Pill pill = _bank('space-gravity-delay', 'space', {
+      'kind': 'pickOne',
+      'options': ['Right away', 'Eight minutes later', 'Weeks later'],
+      'correct': 1,
+    });
+    var n = 0;
+    Future<void> film(int frames) async {
+      for (var i = 0; i < frames; i++) {
+        await _save(tester, 'ask/f${'${n++}'.padLeft(3, '0')}');
+        await tester.pump(_tick);
+      }
+    }
+
+    await tester.pumpWidget(
+      _stage(
+        PillCard(
+          pill: pill,
+          flipped: false,
+          onSave: () {},
+          onShare: () {},
+          onAnswer: (_, _, _) {},
+        ),
+      ),
+    );
+    await _rest(tester);
+    await film(1);
+    for (final (String word, int frames) in [('Right away', 62), ('90%', 24)]) {
+      final TestGesture finger = await tester.startGesture(
+        tester.getCenter(find.text(word)),
+      );
+      await film(6);
+      await finger.up();
+      await film(frames);
+      debugPrint('$word ends at $n');
+    }
+
+    n = 0;
+    await tester.pumpWidget(
+      _stage(
+        PillCard(
+          key: const ValueKey('back'),
+          pill: pill,
+          flipped: true,
+          given: const Answer('0', confidence: 90),
+          onSave: () {},
+          onShare: () {},
+        ),
+      ),
+    );
+    for (var i = 0; i < 45; i++) {
+      await _save(tester, 'back/f${'${n++}'.padLeft(3, '0')}');
+      await tester.pump(_tick);
+    }
+    await _rest(tester);
+    await _save(tester, 'back/end');
+  });
+}

@@ -1,7 +1,7 @@
-# The film's score: written here, note by note, on the picture's own 120 BPM.
-import numpy as np, subprocess, sys
+# The film's score: written here, note by note, on the picture's own 120 BPM. python score.py <folder of sound effects> <letter of the cut>
+import numpy as np, subprocess, sys, json
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;D=86 if sys.argv[2]=='A' else 55;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1];VAR=sys.argv[2]
+SR=48000;D=84;N=SR*D;rng=np.random.default_rng(7);SFX=sys.argv[1];VAR=sys.argv[2]
 def bus():return np.zeros((N+SR*8,2))
 dry,wet,bassb,drum,fx=bus(),bus(),bus(),bus(),bus()
 f=lambda m:440*2**((m-69)/12)
@@ -38,7 +38,10 @@ def riser(d):
         a,b=i*len(t)//B,(i+1)*len(t)//B;seg=x[max(0,a-2000):b];o[a:b]=hp(lp(seg,500*(16**((i+1)/B))),200)[-(b-a):]
     return o*((t/d)**2.4)[:,None]*.3
 K,C=kick(),clap()
-CH=[[62,66,69,73],[61,64,69,73],[59,62,66,69],[55,62,66,71]];BS=[38,33,35,31]   # Dmaj7  A/C#  Bm7  G
+CH=[[62,66,69,73],[61,64,69,73],[59,62,66,69],[55,62,66,71],[55,59,64,71],[57,62,64,69]];BS=[38,33,35,31,40,33]   # Dmaj7  A/C#  Bm7  G  Em  A4
+# the chord of each two-second bar. four, turning, until the film leaves the ground; then where the picture goes
+WHERE={45:0,47:2,49:2,51:3,53:4,55:5,57:0,59:2,61:3,63:0,65:1,67:2,69:3,71:4,73:3,75:5,77:0,79:3,81:0,83:0}
+def chord(n):return WHERE.get(17+2*n,n%4)
 BM=[[59,62,66,69],[55,59,62,66]];side=np.ones(N+SR*8)
 def k(t,g=1):
     put(drum,K,t,.85*g);i=int(t*SR);n=int(.3*SR);side[i:i+n]=np.minimum(side[i:i+n],1-.62*g*np.exp(-np.arange(n)/SR*11))
@@ -70,29 +73,21 @@ OP=dict(
  arp =[(0,0),(1.5,.5),(3.4,.7),(3.5,.8),(7.4,.9),(8,.35),(12.4,.4),(16.9,1),(17,.75),(31.4,.8)],
  tune=[(0,0),(2.9,0),(3,.55),(7.4,.6),(8,.5),(15.4,.55),(15.5,.4),(17,1),(26,1.1),(31.4,1.1)])
 MID=dict(
- pad =[(31.6,.85),(41,1),(44.9,1.1),(47,.9),(52.7,1.05),(55,.9),(69,1),(72.6,1.1),(76.9,1),(78.9,1.05)],
- cut =[(31.6,1000),(36,1400),(41,1200),(44.85,4200),(45,2600),(47.5,1100),(52.6,1500),(52.8,2600),(55,1600),(62,2200),(69,3000),(72.6,3800),(73,1700),(76.9,1400),(78.95,5000)],
- bass=[(31.6,.3),(36.4,.35),(36.6,.6),(41,.5),(44.9,.6),(45,.95),(47,.55),(49.6,.35),(52.7,.4),(52.8,.8),(55,.75),(62,.9),(72.6,1),(73,.4),(76.9,.45),(78.9,.6)],
- kick=[(31.6,0),(37.9,0),(38,.35),(40.4,.35),(40.8,0),(44.9,0),(45,.75),(46.9,.6),(47,.25),(49.4,.3),(49.6,0),(54.9,0),(55,.5),(58.4,.55),(58.5,.7),(65.5,.85),(72.4,.95),(72.6,0),(78.9,0)],
- clap=[(31.6,0),(61.9,0),(62,.4),(65.5,.55),(72.4,.7),(72.6,0),(78.9,0)],
- hat =[(31.6,.04),(38,.1),(40.5,.2),(45,.4),(47,.12),(54.9,.1),(55,.3),(62,.5),(72.4,.85),(72.6,.05),(76.9,.1),(78.9,.8)],
- arp =[(31.6,.35),(36.5,.45),(41,.3),(44.9,1),(45,.7),(47,.35),(52.7,.4),(55,.55),(62,.7),(72.4,.95),(73,.5),(76.9,.6),(78.9,1.1)],
- tune=[(31.6,.8),(36.5,.8),(38,.5),(41,.6),(45,1.1),(47,.7),(49.6,.8),(55,.75),(62,.9),(72.4,1),(73,1.05),(78.9,.95)]) if VAR=='A' else dict(
- pad =[(31.6,.95),(36,.9),(41,1.1),(44,1),(47,1),(48.9,1.05)],
- cut =[(31.6,900),(35.5,1600),(36,1100),(41,2600),(44,1500),(47,1200),(48.95,5000)],
- bass=[(31.6,.3),(35.9,.4),(36,.6),(40.8,.6),(41,.85),(44,.6),(44.5,.3),(48.9,.6)],
- kick=[(31.6,0),(35.9,0),(36,.4),(40.6,.45),(41,.6),(43.5,.4),(44,0),(48.9,0)],
- clap=[(31.6,0),(48.9,0)],
- hat =[(31.6,.03),(36,.15),(41,.3),(44,.05),(47,.2),(48.9,.8)],
- arp =[(31.6,.4),(35.5,.6),(36,.45),(41,.75),(44,.3),(47,.5),(48.9,1.1)],
- tune=[(31.6,.75),(36,.7),(41,1.05),(44,.7),(48.9,.9)])
-HIT=D-(7 if VAR=='A' else 6);TAIL=dict(pad=[(0,1),(4,.9)],cut=[(0,4200),(5,2200)],bass=[(0,1),(4,.8)],kick=[(0,1),(3.9,1),(4.1,0)],clap=[(0,.75),(3.9,.75),(4,0)],hat=[(0,.85),(3.9,.8),(4,0)],arp=[(0,.7),(4,.35),(6,0)],tune=[(0,1.05),(4,.6),(6,0)])
+ pad =[(31.3,.6),(33,.95),(41,1),(43,1),(44.9,1.1),(45,1.5),(46.9,1.3),(47,0),(48.9,0),(49,.45),(51,.5),(53,.75),(55,1.15),(56.9,1.2),(57,0),(58.9,0),(59,.6),(61,.95),(62.9,.9),(63,.8),(66.9,.7),(67,.5),(71,.75),(73,.95),(75,1.1),(76.9,1.1)],
+ cut =[(31.3,1300),(32.9,1500),(33,2300),(41,3300),(43,2700),(44.9,3000),(45,5600),(47,900),(51,1100),(53,1700),(55,3800),(57,600),(59,1300),(61,2500),(62.9,2500),(63,1100),(65,1000),(66.9,1000),(67,1000),(69,1400),(71,1900),(73,2800),(75,4200),(76.9,4200)],
+ bass=[(31.3,.3),(32.9,.3),(33,.95),(43.9,1.05),(44,.4),(44.95,.4),(45,.6),(46.9,.6),(47,0),(48.9,0),(49,.2),(52.9,.25),(53,.45),(56.5,.6),(56.6,0),(58.9,0),(59,.4),(61,.55),(63,.4),(66.9,.4),(67,.25),(70.9,.45),(71,.62),(75,1),(75.3,1),(75.36,0),(76.95,0)],
+ kick=[(31.3,0),(32.95,0),(33,.8),(43.9,.95),(44,0),(52.9,0),(53,.3),(56.4,.6),(56.5,0),(60.9,0),(61,.42),(62.9,.42),(63,.42),(66.4,.42),(66.5,0),(70.9,0),(71,.5),(72.9,.6),(73,.72),(75.2,.95),(75.32,0),(76.95,0)],
+ clap=[(31.3,0),(32.95,0),(33,.55),(43.9,.75),(44,0),(72.9,0),(73,.45),(75.2,.8),(75.32,0),(76.95,0)],
+ hat =[(31.3,.1),(32.95,.2),(33,.6),(43.9,.95),(44,.3),(45,.06),(46.95,.06),(47,0),(62.9,0),(63,.16),(66.9,.2),(67,0),(70.9,0),(71,.25),(73,.55),(75.3,1),(75.42,0),(76.95,0)],
+ arp =[(31.3,.55),(33,.6),(43,.85),(45,1.25),(46.95,1.15),(47,0),(48.9,0),(49,.14),(52.4,.25),(53,.4),(56.7,1.1),(56.8,0),(60.9,0),(61,.5),(63,.35),(66.4,.4),(66.5,0),(72.9,0),(73,.15),(75.3,.7),(75.42,0),(76.95,0)],
+ tune=[(31.3,.8),(33,.95),(41,1.05),(44,1),(45,1.15),(46.7,.9),(46.8,0),(60.9,0),(61,1),(62.9,.9),(63,.5),(66.4,.55),(66.5,0),(76.95,0)])
+HIT=77;TAIL=dict(pad=[(0,1),(4,.9)],cut=[(0,4200),(5,2200)],bass=[(0,1),(4,.8)],kick=[(0,1),(3.9,1),(4.1,0)],clap=[(0,.75),(3.9,.75),(4,0)],hat=[(0,.85),(3.9,.8),(4,0)],arp=[(0,.7),(4,.35),(6,0)],tune=[(0,1.05),(4,.6),(6,0)])
 LV={k_:OP[k_]+MID[k_]+[(HIT+x_,v_) for x_,v_ in TAIL[k_]] for k_ in OP}
-MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83]]
+MEL=[[81,78,76,78,74],[81,78,76,73,76],[78,76,74,76,71],[74,76,78,81,83],[79,76,74,71,74],[81,79,76,74,76]]
 t=-1
 while t<D:                                            # bars of two seconds: ... 15, 17, 19 ...
-    n=int(round((t-17)/2));c=n%4;u=max(t,0)
-    put(wet,pad(CH[c],min(t+2-u,D-u),at(LV['cut'],u+.02)),u,.42*at(LV['pad'],u+.02))
+    n=int(round((t-17)/2));c=chord(n);u=max(t,0)
+    put(wet,pad(CH[c],min(t+2-u,D-u,.5 if t==75 else 9),at(LV['cut'],u+.02)),u,.42*at(LV['pad'],u+.02))
     for q,m in zip((0,.375,.75,1.25,1.5),MEL[c]):
         g=at(LV['tune'],t+q+.01)
         if t+q>=0 and g>.02:put(wet,pluck(m,.9,2.4),t+q,.4*g,.15);put(wet,bell(m+12,1.3),t+q,.15*g,-.2)
@@ -107,47 +102,65 @@ while t<D:                                            # bars of two seconds: ...
         g=L('arp')
         if g>.02:put(wet,pluck(CH[c][[0,2,1,3,2,0,3,1][i%8]]+12,.6,1.4+at(LV['cut'],x)/4000),x,.2*g,.5*(-1)**i)
     t+=2
-# breaths before the three places where it opens
-for a,d in((2.4,1.1),(15.2,1.8))+(((42,3),(70.6,1.9),(77.1,1.9)) if VAR=='A' else ((39.4,1.6),(47.1,1.9))):put(fx,riser(d),a,.8)
-for a in(3.5,17,26.5)+((45,55,65.5,79) if VAR=='A' else (41,49)):put(drum,C,a,.5);put(fx,hp(rng.standard_normal((SR*2,2)),5000)*np.exp(-T(2)*2.6)[:,None]*.16,a,1)
+TM=json.load(open('times.json'))
+# breaths before the places where it opens
+for a,d in((2.4,1.1),(15.2,1.8),(31.6,1.4),(43.1,1.9),(53.6,3),(72.2,3.25),(76.08,.92)):put(fx,riser(d),a,.8)
+for a in(3.5,17,26.5,33,45,HIT):put(drum,C,a,.5);put(fx,hp(rng.standard_normal((SR*2,2)),5000)*np.exp(-T(2)*2.6)[:,None]*.16,a,1)
 # the picture's own notes, always from the chord that is sounding
-def note(t,i,g=.4,pan=0):c=CH[int(np.floor((t-17)/2))%4];put(wet,bell(c[i%4]+12*(1+i//4),1.6),t,g,pan)
+def note(t,i,g=.4,pan=0):c=CH[chord(int(np.floor((t-17)/2)))];put(wet,bell(c[i%4]+12*(1+i//4),1.6),t,g,pan)
 for i,x in enumerate((1.75,2.375,2.875,3.25)):note(x,i+1,.35)
 for i in range(20):note(15.65+i*.065,i%8,.16,(i/10-1)*.8)
 note(17.3,7,.45)
 for i in range(18):note(19.9+i*.36,2+i%6,.2,.4*(-1)**i)
 for j in range(6):note(26.7+j*.07,j+2,.24,(j-2.5)*.3)
-if VAR=='A':
-    note(32.2,0,.4)
-    for i in range(28):note(32.4+2.8*(i/28),(0,2,4,7,5,3,6,1)[i%8],.05+.006*i,np.sin(i*1.7)*.8)      # it grows
-    note(36.55,1,.4);note(37.3,3,.25);note(39.8,6,.4)
-    for i in range(5):note(38.7+i*.06,2+i,.22,(i-2)*.4)
-    for i in range(34):note(41.6+3.3*(i/34),7-(i*3)%8,.05+.005*i,np.sin(i*2.1)*.9)                    # given back to the air
-    note(47,3,.35);note(47.9,1,.45);note(49.75,4,.35);note(52.8,0,.5);note(53.1,5,.35)
-    for k in range(5):                                                                                # each line, and what it grows
-        a=55+k*3.5;note(a+.05,k%4,.35);[note(a+.4+j*.06,j+3,.22,(j-1)*.4) for j in range(3)]
-        for i in range(12+2*k):note(a+.6+i*2/(12+2*k),(0,2,4,3,5,7,6,1)[i%8],.05+.004*i,np.sin(i*1.7)*.8)
-    note(73.05,3,.45);note(74.6,6,.4)
-else:
-    for i in range(34):note(31.6+2.6*(i/34),(0,4,2,7,5,3,6,1)[i%8],.05+.004*i,np.sin(i*1.7)*.8)      # the face gathers
-    note(32.1,1,.35);note(34,4,.3);note(36.1,2,.4);note(38.3,5,.4);note(41.05,7,.45)
-    for i in range(26):note(42+2.4*(i/26),7-(i*3)%8,.08+.004*i,np.sin(i*2.1)*.9)                      # and goes
-    note(44.5,3,.45);note(45.1,0,.4)
-Z=HIT-2
-for i in range(26):note(Z+.15+1.75*(i/26)**.8,i%8,.07+.008*i,np.sin(i)*.9)          # the dust gathers
+# a card turns: air, then it lands
+def turn(g=1):
+    t=T(.5);n=rng.standard_normal((len(t),2));a=np.exp(-((t-.11)/.050)**2);b=np.exp(-((t-.20)/.075)**2)*.55
+    x=lp(hp(n,900),3200)*a[:,None]+lp(hp(n[::-1],1800),7000)*b[:,None];l=np.where(t>.31,np.exp(-(t-.31)*70),0);return (x*.5+(np.sin(2*np.pi*170*t)*l*.5+lp(n[:,0],2600)*l*.35)[:,None])*g
+FLIPS=[(33.,.95),(35.,.85),(37.,.85),(39.,.85),(41.,.85),(52.61,1.1),(59.01,1.),(76.70,1.3)]+[(43.03+i*.075,.42) for i in range(5)]
+for x,g in FLIPS:put(fx,turn(g),x,.95)
+for i,x in enumerate((33,35,37,39,41)):[note(x+.05+j*.06,j+2+i%2,.24,(j-1)*.4) for j in range(4)]
+for j in range(8):note(43.02+j*.07,j,.22,(j/4-1)*.6)
+# the Sun: the widest moment. then somebody presses
+for i in range(30):note(45.1+1.8*(i/30),(0,2,4,7,5,3,6,8)[i%8],.10+.005*i,np.sin(i*1.7)*.9)
+def drone(ms,d,cut,a,r_):t=T(d);x=pad(ms,d,cut)[:len(t)];return x*env(len(t),a,r_)[:,None]
+put(wet,drone([38,45],5.7,420,1.0,1.6),47.25,.55)                                                       # what is left when the light goes: one low note
+note(47.6,0,.30);note(48.9,2,.18);note(49.74,5,.34);note(49.86,4,.26);note(50.2,1,.16);note(51.55,6,.30)
+# the wait: one tick a beat, then two, then four, while the light runs out
+t0=53.2
+while t0<56.55:
+    p=(t0-53.2)/3.4;x=T(.09);put(fx,np.sin(2*np.pi*(1900+500*p)*x)*np.exp(-x*85)*.5+hp(rng.standard_normal(len(x)),4000)*np.exp(-x*220)*.4,t0,.16+.20*p,.35*(-1)**int(round((t0-53.2)*8)));note(t0,(0,2,1,3,4,2,5,3)[int(round((t0-53.2)*8))%8],.05+.13*p,.5);t0+=.5 if p<.3 else .25 if p<.66 else .125
+def boom(d=3.2):t=T(d);return np.sin(2*np.pi*(31*t+3.4*(1-np.exp(-t*7))))*np.exp(-t*1.25)*np.minimum(1,t*300)
+put(bassb,boom(),57,1.15);put(wet,drone([38,45,50],2.2,520,.02,1.4),57,.42)
+note(57.2,1,.16);note(57.75,3,.13)
+for x,g in((59.06,1),(59.98,1.15)):put(bassb,boom(1.1),x,.62*g);put(drum,C,x,.35*g)
+note(59.1,2,.34);note(60.0,1,.34);note(60.06,0,.30)
+for j in range(5):note(61.05+j*.07,j+2,.26,(j-2)*.35)
+# the pieces fall: the four big ones are the drum, and every card is one note higher than the last
+def tock(g=1,p=1):t=T(.16);return (np.sin(2*np.pi*(430*p*t+1.6*(1-np.exp(-t*60))))*np.exp(-t*42)+lp(hp(rng.standard_normal(len(t)),1200),6000)*np.exp(-t*160)*.55)*g
+def thud():t=T(.7);return np.sin(2*np.pi*(52*t+2.6*(1-np.exp(-t*26))))*np.exp(-t*6.5)+lp(rng.standard_normal(len(t)),900)*np.exp(-t*34)*.5
+RUN=TM['run']
+for i,x in enumerate(RUN):
+    if i==0:continue
+    if i<5:put(drum,thud(),x,.55+.08*i);[note(x+.02,(1,3,4,6)[i-1],.42,0)]
+    else:
+        q=(i-5)/(len(RUN)-6);put(fx,tock(1,1+.5*q),x,.20+.06*q,.5*np.sin(i*.9));note(x,int(round(i%4+q*6)),.15+.12*q,.45*(-1)**i)
+put(bassb,boom(1.6),RUN[-1],.55)
+for j,g in enumerate((.42,.2,.1)):note(RUN[-1]+.01+j*.25,7,g,.3*(-1)**j)                                  # the last one only trembles
 for j in range(8):note(HIT+.02+j*.05,j%8,.26,(j/4-1)*.7)
-note(HIT+1.7,5,.3);note(HIT+2.7,6,.35);note(HIT+4,7,.4)
+note(78.07,5,.34);note(79.0,6,.34);note(80.02,4,.26);note(80.14,7,.30)
 # sounds on the things that move
 def load(n):
     r=subprocess.run(['ffmpeg','-loglevel','error','-i',f'{SFX}/{n}.mp3','-f','f32le','-ac','2','-ar',str(SR),'-'],capture_output=True);x=np.frombuffer(r.stdout,np.float32).reshape(-1,2).astype(float);x=x/max(1e-6,abs(x).max());i=np.argmax(abs(x).max(1)>.03);return x[i:]
-S={n:load(n) for n in['whoosh','whoosh-short','pop','click','click-soft','key-press','impact-bass-1','impact-bass-2','sparkle']}
+S={n:load(n) for n in['whoosh','whoosh-short','whoosh-cinematic','pop','click','click-soft','key-press','impact-bass-1','impact-bass-2','sparkle']}
 def s(n,t,g):put(fx,S[n],t,g)
+for i,x in enumerate(TM['cat']+TM['typed']):s('key-press',x,.20+.06*(i%3==0))
 for i in range(38):s('key-press',12.45+(i+1)*1.65/39,.15+.05*(i%3==0))
-for x,g in((1.,.4),(3.5,.45),(17,.7),(26.5,.4),(HIT,.75))+(((36.6,.6),(45,.8),(47.9,.4),(52.8,.65),(55,.5),(73,.45)) if VAR=='A' else ((41,.7),(44.5,.45))):s('impact-bass-1',x,g)
-for x,g in((15.5,.5),(19.4,.35),(26.45,.35),(31.4,.4),(Z,.45))+(((41.6,.4),(54.5,.35),(72.4,.4)) if VAR=='A' else ((36.2,.3),(38.4,.3),(41.9,.45))):s('whoosh',x,g)
-for x in(1.7,2.33,2.83,3.2)+((36.2,38.1,40.5,58.3,61.8,65.3,68.8) if VAR=='A' else ()):s('whoosh-short',x,.22)
-if VAR=='A':s('click',39.76,.5)
-[s('sparkle',q,.13) for q in(16.6,17.5,18.3)];s('pop',HIT+2.65,.25);s('pop',9.75,.35)
+for x,g in((1.,.4),(3.5,.45),(17,.7),(26.5,.4),(33,.6),(41,.35),(45,.85),(57,.9),(HIT,.9)):s('impact-bass-1',x,g)
+for x,g in((15.5,.5),(19.4,.35),(26.45,.35),(30.9,.25),(42.55,.35),(44.2,.55),(53.0,.4),(77.55,.25)):s('whoosh',x,g)
+for x in(1.7,2.33,2.83,3.2,34.62,36.62,38.62,40.62):s('whoosh-short',x,.22)
+for x,g in((32.93,.55),(47.0,.8),(49.5,.6),(51.5,.6),(76.33,.6)):s('click',x,g)
+s('pop',45.97,.3);s('pop',50.02,.16);s('pop',80.02,.25);s('pop',80.14,.22)
 # room, pump, mix
 t=T(2.4);ir=rng.standard_normal((len(t),2))*np.exp(-t*2.8)[:,None];ir=hp(lp(ir,6500),260);ir/=np.sqrt((ir**2).sum(0))
 rv=np.stack([fftconvolve(wet[:,c],ir[:,c])[:len(wet)] for c in(0,1)],1)

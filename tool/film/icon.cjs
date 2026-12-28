@@ -1,0 +1,4 @@
+// the app's tile as a picture, for the back of the last card
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:666,height:666},deviceScaleFactor:1647/666});
+require('fs').writeFileSync('icon.html','<!DOCTYPE html><style>body{margin:0;background:linear-gradient(180deg,#2b2b2e,#151517 62%);height:666px;overflow:hidden}i{position:absolute;inset:0;border-radius:23%;box-shadow:inset 0 3px 1px -1px rgba(255,255,255,.30),inset 0 0 0 2px rgba(255,255,255,.10)}img{position:absolute;left:50%;top:50%;height:64.6%;transform:translate(-50%,-50%)}</style><i></i><img src="a/mark-a.png">');
+await p.goto('file://'+__dirname+'/icon.html');await p.waitForTimeout(200);await p.screenshot({path:'a/icon.jpg',type:'jpeg',quality:96});await b.close()})()
