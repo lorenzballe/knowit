@@ -59,7 +59,7 @@ COMMON = {"id", "block", "title", "subtitle", "source", "size", "style", "limit"
 def bank() -> dict:
     """Every card in the repository's bank, by id."""
     cards = {}
-    for path in BANK.rglob("*.json"):
+    for path in sorted(BANK.rglob("*.json")):
         try:
             card = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):

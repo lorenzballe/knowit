@@ -38,7 +38,7 @@ def bank_ids() -> set[str]:
     global _bank
     if _bank is None:
         _bank = set()
-        for path in (ROOT / "tool" / "cards" / "bank").glob("*/*.json"):
+        for path in sorted((ROOT / "tool" / "cards" / "bank").glob("*/*.json")):
             card = json.loads(path.read_text(encoding="utf-8"))
             if isinstance(card.get("id"), str):
                 _bank.add(card["id"])
