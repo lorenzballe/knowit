@@ -107,7 +107,7 @@ KEEP_MOST = 5
 def bank_ids() -> frozenset[str]:
     """Every card id in the bank."""
     ids = set()
-    for path in BANK.glob("*/*.json"):
+    for path in sorted(BANK.glob("*/*.json")):
         try:
             card = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):

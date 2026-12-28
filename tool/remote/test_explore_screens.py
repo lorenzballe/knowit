@@ -84,7 +84,7 @@ class ScreensBlocksTest(unittest.TestCase):
 
     def test_named_cards_must_be_in_the_bank_and_dealt(self):
         retired = next((c for c in screens.bank().values() if c.get("disabled")), None)
-        place = next((c for c in screens.bank().values() if c.get("place")), None)
+        place = next((c for c in screens.bank().values() if c.get("place") and not c.get("disabled")), None)
         ids = ["no-such-card"] + ([retired["id"]] if retired else []) + ([place["id"]] if place else [])
         found = problems({"block": "change-your-mind", "source": {"ids": ids}})
         self.assertTrue(any("no card no-such-card" in p for p in found), found)
