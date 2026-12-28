@@ -408,14 +408,15 @@ const TX={fall:67,answer:'The Sun could be gone already.'};let DOM=null;const ma
  // when each one starts to go: the words on the beat, the cards four a second, then eight. the last one is touched on a beat
  const T=[X0,X0+.5,X0+1.5,X0+2.5,X0+3.5,X0+4];while(T.length<NR-1)T.push(T.at(-1)+(T.at(-1)<X0+6-1e-6?.25:.125));T.push(X0+8.5);
  const FT=X0+9.36,FD=.95,gaps=run.map((r,i)=>i<NR-1?Math.hypot(run[i+1][0]-r[0],run[i+1][1]-r[1]):DD);
- const lean=(d,h,next)=>next+Math.asin(cl((d*Math.cos(next)-TH)/h,0,.999));
+ // how far a card can lean on the next one, itself leaning by "next" and turned by D: the first corner that touches stops it
+ const lean=(d,h,next,D=0)=>{const A=Math.sin(next),c=Math.cos(next),B=c*Math.cos(D),C=d*B-TH+TH/2*c*(1-Math.cos(D))-CW/2*c*Math.abs(Math.sin(D));return Math.atan2(A,B)+Math.asin(cl(C/(h*Math.hypot(A,B)),0,.999))};
  const kickf=u=>u*(.30+.70*u);
  const TURN=gsap.parseEase('back.out(1.3)'),ICON=.8;
  const DOMf={DS,run,T,FT,FD,END,ICON,lab,words,prog:t=>{let i=0;while(i<T.length-1&&T[i+1]<=t)i++;return i+(i<T.length-1?cl((t-T[i])/(T[i+1]-T[i])):0)}};
  const ang=new Float32Array(NR);
  DOMf.draw=(t,o={})=>{V.A=null;const cuts=[];let m=-1;while(m+1<NR&&T[m+1]<=t)m++;
   // the front card falls freely; every one behind it rests on the one ahead
-  ang[NR-1]=0;for(let i=NR-2;i>=0;i--){const d=gaps[i],h=run[i][3],rest=Math.asin(cl((d-TH)/h,0,.999));if(i>m)ang[i]=0;else if(i===m){const u=(t-T[i])/(T[i+1]-T[i]);ang[i]=rest*(i<1||i===NR-2?Math.pow(u,2.1):kickf(u))}else ang[i]=i===NR-2?rest:lean(d,h,ang[i+1])}
+  ang[NR-1]=0;for(let i=NR-2;i>=0;i--){const d=gaps[i],h=run[i][3],D=run[i+1][2]-run[i][2],rest=lean(d,h,0,D);if(i>m)ang[i]=0;else if(i===m){const u=(t-T[i])/(T[i+1]-T[i]);ang[i]=rest*(i<1||i===NR-2?Math.pow(u,2.1):kickf(u))}else ang[i]=i===NR-2?rest:lean(d,h,ang[i+1],D)}
   const P=o.P,sol=E.io(part(t,X0-.50,X0-.06)),cd=E.sine(part(t,X0+1.7,X0+2.9))*(1-E.sine(part(t,FT+.42,FT+1.10)));for(let i=0;i<NR-1;i++){const r=run[i];if(P!==undefined&&(i<P-22||i>P+34))continue;const nx=ang[i-1]||0,v0=i>4&&nx>.35?Math.cos(nx-ang[i])-DD*Math.sin(Math.max(0,ang[i])):0;
    if(r[4]){const s=r[4];cuts.push([s,{x:r[0],z:r[1]-(i?0:.5*(1-sol)*.11),w:s.W,h:s.H,th:i?.13:lerp(.003,.11,sol),n:i?20:16,pitch:ang[i],dim:(i?part(t,T[i]-.20,T[i]+.03):lerp(1.16,1,sol))*(1-.86*part(t,T[i+1]-.14,T[i+1]+.16))}])}
    else if(cd>.004){const k=r[5],c=SLIN[k%20];GL.push(r[0],0,r[1],r[2],ang[i],CW,1,TH,100+k%40,-1,v0,cd,c[0],c[1],c[2],0)}}
