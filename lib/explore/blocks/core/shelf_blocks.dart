@@ -318,6 +318,15 @@ class TopBlock extends ExploreBlock with SectionLayout {
           ? _topTen(context, host, section, shelves)
           : _picks(context, host, section, shelves);
     }
+    // Said here, and both windows: the list under the switch is built after
+    // the feed is dealt, and a card in either must not come again there.
+    shelves.lay(section, [
+      for (final (Pill p, _) in [
+        ...shelves.top(month: false),
+        ...shelves.top(month: true),
+      ])
+        p,
+    ]);
     // One window with a list: that one, and no switch to an empty other.
     if (!weekHasList || !monthHasList) {
       return _list(context, host, section, shelves, month: monthHasList);
@@ -343,7 +352,6 @@ class TopBlock extends ExploreBlock with SectionLayout {
     final String? subject = host.subject;
     final List<(Pill, int)> top = shelves.top(month: month);
     final List<Pill> cards = [for (final t in top) t.$1];
-    shelves.lay(section, cards);
     return ShelfFrame(
       key: const ValueKey('top-readers'),
       title: _words(

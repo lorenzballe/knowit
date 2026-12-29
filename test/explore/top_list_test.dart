@@ -19,6 +19,8 @@ import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/topics.dart';
+import 'package:astuto/explore/blocks/core/feed_block.dart';
+import 'package:astuto/explore/blocks/core/shelf_blocks.dart';
 import 'package:astuto/explore/blocks/core/shelves.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/models/pill.dart';
@@ -27,7 +29,8 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/tally.dart';
 import 'package:astuto/widgets/explore/first_shelves.dart';
-import 'package:astuto/widgets/explore/poster_card.dart' show drawnFirst;
+import 'package:astuto/widgets/explore/poster_card.dart'
+    show PosterCard, drawnFirst;
 
 import 'core_harness.dart';
 
@@ -405,6 +408,53 @@ void main() {
       // (Its link is a point taller than a bare name.)
       expect(head(_readers), closeTo(picks, 2));
     });
+  });
+
+  testWidgets('no card of the week or of the month stands again on a poster '
+      'further down: the feed is dealt before the switch is drawn', (
+    tester,
+  ) async {
+    final List<Pill> drawn = [
+      for (final Pill p in PillBank.cards)
+        if (PosterCard.fits(p)) p,
+    ];
+    await _counted(tester, {
+      _ago(Tallies.closedAfter): _held(drawn.take(6).toList(), 4),
+      _ago(Tallies.closedAfter + 12): _held(drawn.skip(6).take(6).toList(), 9),
+    });
+    final CoreHost host = CoreHost(await readyApp());
+    await pumpSections(tester, host, const []);
+    final BuildContext context = tester.element(find.byType(Scaffold));
+    final ExploreShelves shelves = ExploreShelves.of(host);
+    final Set<String> listed = {
+      for (final bool month in const [false, true])
+        for (final (Pill p, _) in shelves.top(month: month)) p.id,
+    };
+    expect(listed.length, greaterThan(6));
+    // Built, not yet drawn: what is under the switch comes later.
+    expect(
+      const TopBlock().build(
+        context,
+        host,
+        ExploreSection.fromJson(const {'id': 'top', 'block': 'top'}),
+      ),
+      isNotNull,
+    );
+    final FeedDeal deal = feedDeal(
+      host,
+      ExploreSection.fromJson(const {'id': 'feed', 'block': 'feed'}),
+    );
+    final FeedGrid grid = FeedGrid(390 - 40);
+    int posters = 0;
+    for (int i = 0; i < 24; i++) {
+      final FeedLaid? band = deal.band(context, i, grid, isRead: host.isRead);
+      if (band?.shape != FeedShape.posters) continue;
+      for (final Pill p in band!.cards) {
+        posters++;
+        expect(listed, isNot(contains(p.id)));
+      }
+    }
+    expect(posters, greaterThan(6));
   });
 
   group('the server\'s lists', () {
