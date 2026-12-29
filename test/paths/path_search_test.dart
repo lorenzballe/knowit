@@ -446,10 +446,12 @@ void main() {
         'step opens at once', (tester) async {
       final AppState app = await readyApp({'knowit.plus': true});
       final AppLocalizations it = _in('it');
-      final LearnPath path = everySubjectPath().firstWhere(
-        (p) => p.steps.first is CardsStep && p.chapters.first.steps.length > 2,
-      );
-      final CardsStep step = path.steps.first as CardsStep;
+      // A theme of the bank, which the app itself names in every language.
+      final CardsStep step = everySubjectPath()
+          .firstWhere((p) => p.chapters.first.steps.length > 2)
+          .steps
+          .whereType<CardsStep>()
+          .firstWhere((s) => s.title == null);
       await _search(tester, app, it.themeOf(step.path.genre), language: 'it');
       expect(find.byKey(const ValueKey('search-start')), findsNothing);
       final Finder row = find.byKey(ValueKey('search-path-${step.id}'));

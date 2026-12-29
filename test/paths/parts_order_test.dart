@@ -11,18 +11,29 @@ import 'package:flutter_test/flutter_test.dart';
 
 final Genre _theme = kGenres['economics']!.first;
 
-Pill _card(String id, String level, {int pick = 0, String strand = 's'}) =>
-    cardFromJson({
-      ...cardToJson(PillBank.live.firstWhere((p) => p.isGraded && !p.hasPage)),
-      'id': id,
-      'genre': _theme.id,
-      'strand': '${_theme.id}.$strand',
-      'difficulty': level,
-      'pick': pick,
-    });
+/// A made-up card of the theme: one that asks, or, with [words], a page of
+/// words alone.
+Pill _card(
+  String id,
+  String level, {
+  int pick = 0,
+  String strand = 's',
+  bool words = false,
+}) => cardFromJson({
+  ...cardToJson(
+    PillBank.live.firstWhere(
+      (p) => words ? isWordsAlone(p) : p.isGraded && !p.hasPage,
+    ),
+  ),
+  'id': id,
+  'genre': _theme.id,
+  'strand': '${_theme.id}.$strand',
+  'difficulty': level,
+  'pick': pick,
+});
 
-List<List<String>> _parts(List<Pill> bank) => [
-  for (final CardPath p in partsOf(_theme, 'economics', bank))
+List<List<String>> _parts(List<Pill> bank, {Set<String> last = const {}}) => [
+  for (final CardPath p in partsOf(_theme, 'economics', bank, last: last))
     [for (final Pill c in p.cards) c.id],
 ];
 
@@ -65,6 +76,63 @@ void main() {
     expect(_parts(bank).single, [
       'a0', 'b0', 'a1', 'b1', 'a2', 'b2', 'a3', 'b3', 'a4', 'b4', //
     ]);
+  });
+
+  test('the good ones are all in the first ten, a hard one at its end', () {
+    final List<Pill> bank = [
+      ...twenty(picks: {'c02': 1, 'c05': 1, 'c08': 2, 'c11': 1, 'c14': 1}),
+      _card('good-and-hard', 'hard', pick: 1, strand: 'h'),
+    ];
+    final List<List<String>> parts = _parts(bank);
+    expect(parts.first.take(2), ['c08', 'c02']);
+    expect(parts.last.take(2), ['c05', 'c11'], reason: 'its own two to open');
+    expect(parts.first, contains('c14'));
+    expect(parts.first.last, 'good-and-hard');
+  });
+
+  test('a page of words alone waits for the cards that ask', () {
+    final List<Pill> bank = [
+      for (int i = 0; i < 12; i++)
+        _card('w${i + 10}', 'easy', strand: 'w$i', words: true),
+      for (int i = 0; i < 8; i++) _card('q$i', 'medium', strand: 'q$i'),
+    ];
+    final List<List<String>> parts = _parts(bank);
+    expect(parts.first.where((id) => id.startsWith('q')), hasLength(8));
+    expect(parts.last.every((id) => id.startsWith('w')), isTrue);
+  });
+
+  test('two pages of words alone are not in a row while a card that asks '
+      'is waiting', () {
+    final List<Pill> bank = [
+      for (int i = 0; i < 5; i++)
+        _card('w$i', 'easy', strand: 'w$i', words: true),
+      for (int i = 0; i < 5; i++) _card('q$i', 'hard', strand: 'q$i'),
+    ];
+    final List<String> ten = _parts(bank).single;
+    for (int i = 1; i < ten.length; i++) {
+      expect(ten[i][0], isNot(ten[i - 1][0]), reason: '$ten');
+    }
+  });
+
+  test('a ten says something of every thing before it says two of one', () {
+    final List<Pill> bank = [
+      for (int i = 0; i < 12; i++) _card('a${i + 10}', 'easy', strand: 'a'),
+      for (final String s in ['b', 'c', 'd', 'e'])
+        for (int i = 0; i < 2; i++) _card('$s$i', 'easy', strand: s),
+    ];
+    final List<String> ten = _parts(bank).first;
+    expect(ten.map((id) => id[0]).toSet(), {'a', 'b', 'c', 'd', 'e'});
+    expect(ten.where((id) => id.startsWith('a')), hasLength(2));
+  });
+
+  test('what a step made by hand has shown comes after all the others', () {
+    final Set<String> shown = {'c00', 'c15', 'c03'};
+    final List<Pill> bank = twenty(picks: {'c15': 2, 'c03': 1, 'c07': 1});
+    final List<List<String>> parts = _parts(bank, last: shown);
+    expect(parts.first.first, 'c07', reason: 'the best not shown yet');
+    expect(parts.first.toSet().intersection(shown), isEmpty);
+    expect(parts.last.sublist(7).toSet(), shown);
+    expect(parts.expand((p) => p).toSet(), hasLength(20));
   });
 
   test('the document has the last word on what a ten opens on', () {

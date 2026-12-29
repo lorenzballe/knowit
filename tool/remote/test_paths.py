@@ -79,6 +79,20 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(shades.told((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8")),
                          (kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
 
+    def test_every_path_opens_on_the_best_of_its_subject(self):
+        served = json.loads((kit.ROOT / "web" / "cards" / "v2" / "cards.json").read_text(encoding="utf-8"))
+        bank = {c["id"]: c for c in served["cards"]}
+        for group in ("subjects", "skills"):
+            for name, path in LIVE[group].items():
+                first = path["chapters"][0]["steps"][0]
+                # The step everybody reads whole: cards chosen by hand, all
+                # of them judged good, none unfit for a first day.
+                self.assertIsInstance(first, dict, name)
+                self.assertGreaterEqual(len(first["cards"]), 8, name)
+                for card in first["cards"]:
+                    self.assertTrue(bank[card].get("pick"), f"{name}: {card}")
+                    self.assertFalse(bank[card].get("mature"), f"{name}: {card}")
+
     def test_what_a_shade_is(self):
         self.assertEqual(said({**CHAPTER, "shade": "#ffd100"}), "")
         for bad in ("gold", "#FFD100", "#fd1", 3, None):

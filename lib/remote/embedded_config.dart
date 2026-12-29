@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "947b3e1e5d9de94b",
+ "hash": "117cc33155376195",
  "app": {
   "gate": null,
   "flags": {
@@ -4679,6 +4679,36 @@ const String kEmbeddedRemote = r'''
        "zh": "家里的科学"
       },
       "steps": [
+       {
+        "id": "start-science",
+        "title": {
+         "en": "Why things do that",
+         "it": "Perché succede così",
+         "de": "Warum Dinge das tun",
+         "es": "Por qué pasa eso",
+         "fr": "Pourquoi ça fait ça",
+         "ja": "どうしてそうなる？",
+         "ko": "왜 그렇게 될까",
+         "nl": "Waarom dingen dat doen",
+         "pl": "Dlaczego tak się dzieje",
+         "pt": "Porque é que isso acontece",
+         "ru": "Почему так происходит",
+         "tr": "Neden öyle oluyor",
+         "zh": "为什么会这样"
+        },
+        "cards": [
+         "science-gravel-third-friction",
+         "science-plastics-4",
+         "science-kepler-water-units",
+         "science-fire-4",
+         "science-gravity-4",
+         "science-insulation-4",
+         "science-knotted-molecule",
+         "science-plastics-8",
+         "science-rock-restoration",
+         "science-steel-4"
+        ]
+       },
        "chemistry_at_home",
        "cold_and_heat",
        "light_and_colour"
@@ -4806,6 +4836,36 @@ const String kEmbeddedRemote = r'''
        "zh": "每天遇到的数字"
       },
       "steps": [
+       {
+        "id": "start-maths",
+        "title": {
+         "en": "Maths you can see",
+         "it": "La matematica che si vede",
+         "de": "Mathe zum Anschauen",
+         "es": "Matemáticas que se ven",
+         "fr": "Des maths qui se voient",
+         "ja": "目で見る数学",
+         "ko": "눈에 보이는 수학",
+         "nl": "Wiskunde die je kunt zien",
+         "pl": "Matematyka, którą widać",
+         "pt": "Matemática que se vê",
+         "ru": "Математика, которую видно",
+         "tr": "Gözle görülen matematik",
+         "zh": "看得见的数学"
+        },
+        "cards": [
+         "maths-stack-the-books",
+         "maths-area-and-volume-5",
+         "maths-mercator-russia",
+         "thinking-h6",
+         "maths-game-theory-4",
+         "maths-two-tiles-never",
+         "maths-compounding-3",
+         "maths-sandpile-any-size",
+         "maths-polls-6",
+         "maths-knot-tricolorability"
+        ]
+       },
        "everyday_maths",
        "estimation",
        "course:maths-read-numbers"
@@ -4909,6 +4969,36 @@ const String kEmbeddedRemote = r'''
        "zh": "离家不远"
       },
       "steps": [
+       {
+        "id": "start-space",
+        "title": {
+         "en": "Not like in the films",
+         "it": "Non come nei film",
+         "de": "Nicht wie im Film",
+         "es": "No es como en las películas",
+         "fr": "Pas comme au cinéma",
+         "ja": "映画とはちがう宇宙",
+         "ko": "영화와는 다른 우주",
+         "nl": "Anders dan in films",
+         "pl": "Nie tak jak w filmach",
+         "pt": "Não é como nos filmes",
+         "ru": "Не как в кино",
+         "tr": "Filmlerdeki gibi değil",
+         "zh": "和电影里不一样"
+        },
+        "cards": [
+         "space-gravity-delay",
+         "space-distances-3",
+         "space-distances-2",
+         "space-launch-windows-4",
+         "space-gps-relativity-clocks",
+         "space-water-on-mars-1",
+         "space-asteroid-risk-1",
+         "space-living-on-mars-1",
+         "space-colours-of-stars-1",
+         "space-deep-time-4"
+        ]
+       },
        "the_moon",
        "space_and_life_on_earth",
        "think_at_scale"
@@ -5037,6 +5127,36 @@ const String kEmbeddedRemote = r'''
        "zh": "大脑如何骗过你"
       },
       "steps": [
+       {
+        "id": "start-psychology",
+        "title": {
+         "en": "Traps you fall into every day",
+         "it": "Trappole in cui cadi ogni giorno",
+         "de": "Fallen, in die du täglich tappst",
+         "es": "Trampas en las que caes cada día",
+         "fr": "Les pièges où tu tombes chaque jour",
+         "ja": "毎日はまっている落とし穴",
+         "ko": "매일 빠지는 함정들",
+         "nl": "Valkuilen waar je elke dag in trapt",
+         "pl": "Pułapki, w które wpadasz co dzień",
+         "pt": "Armadilhas em que cais todos os dias",
+         "ru": "Ловушки, в которые попадаешь каждый день",
+         "tr": "Her gün düştüğün tuzaklar",
+         "zh": "你每天都会掉进的陷阱"
+        },
+        "cards": [
+         "psychology-spotlight",
+         "psychology-conformity-2",
+         "psychology-effort-means-learning",
+         "psychology-sunk-cost-1",
+         "psychology-e-on-forehead",
+         "psychology-first-impressions-2",
+         "psychology-false-memories-1",
+         "psychology-stress-and-choices-4",
+         "psychology-seven-percent",
+         "psychology-confirmation-5"
+        ]
+       },
        "bias",
        "know_your_own_mind"
       ],
@@ -5195,6 +5315,36 @@ const String kEmbeddedRemote = r'''
        "zh": "再也不多花冤枉钱"
       },
       "steps": [
+       {
+        "id": "start-economics",
+        "title": {
+         "en": "Where your money goes",
+         "it": "Dove vanno i tuoi soldi",
+         "de": "Wo dein Geld bleibt",
+         "es": "Adónde va tu dinero",
+         "fr": "Où passe ton argent",
+         "ja": "お金はどこへ消える？",
+         "ko": "내 돈은 어디로 갈까",
+         "nl": "Waar je geld blijft",
+         "pl": "Dokąd idą twoje pieniądze",
+         "pt": "Para onde vai o teu dinheiro",
+         "ru": "Куда уходят твои деньги",
+         "tr": "Paran nereye gidiyor",
+         "zh": "你的钱去哪儿了"
+        },
+        "cards": [
+         "economics-slot-payback",
+         "economics-opportunity-cost-1",
+         "economics-interest-11",
+         "economics-averages-that-mislead-2",
+         "economics-groceries-2",
+         "economics-compound-interest-2",
+         "economics-printing-cash-1",
+         "economics-4",
+         "economics-compound-interest-3",
+         "economics-subscriptions-7"
+        ]
+       },
        "pricing_tricks",
        "everyday_costs",
        "spot_a_bad_deal",
@@ -5313,6 +5463,61 @@ const String kEmbeddedRemote = r'''
     },
     "chapters": [
      {
+      "id": "te-wins",
+      "title": {
+       "en": "Why some inventions win",
+       "it": "Perché alcune invenzioni vincono",
+       "de": "Warum manche Erfindungen siegen",
+       "es": "Por qué triunfan algunos inventos",
+       "fr": "Pourquoi certaines inventions gagnent",
+       "ja": "勝ち残る発明の理由",
+       "ko": "어떤 발명이 살아남는 이유",
+       "nl": "Waarom sommige uitvindingen winnen",
+       "pl": "Dlaczego niektóre wynalazki wygrywają",
+       "pt": "Porque vencem algumas invenções",
+       "ru": "Почему одни изобретения побеждают",
+       "tr": "Bazı icatlar neden kazanır",
+       "zh": "为什么有些发明会赢"
+      },
+      "steps": [
+       {
+        "id": "start-technology",
+        "title": {
+         "en": "Clever machines",
+         "it": "Macchine ingegnose",
+         "de": "Schlaue Maschinen",
+         "es": "Máquinas ingeniosas",
+         "fr": "Des machines ingénieuses",
+         "ja": "かしこい機械たち",
+         "ko": "기발한 기계들",
+         "nl": "Slimme machines",
+         "pl": "Pomysłowe maszyny",
+         "pt": "Máquinas engenhosas",
+         "ru": "Хитроумные машины",
+         "tr": "Zekice makineler",
+         "zh": "聪明的机器"
+        },
+        "cards": [
+         "technology-induction-magnetic-field",
+         "technology-chatbots-8",
+         "technology-rotor-sail",
+         "technology-louvre-blind-spots",
+         "technology-refresh-rates-2",
+         "technology-lithium-4",
+         "technology-messina-record-span",
+         "technology-chips-11",
+         "technology-micromouse-navigation-speed",
+         "technology-chatbots-5"
+        ]
+       },
+       "old_machines",
+       "old_machines/2"
+      ],
+      "books": [
+       "zero-to-one"
+      ]
+     },
+     {
       "id": "te-phone",
       "title": {
        "en": "Inside your phone",
@@ -5329,6 +5534,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Telefonunun içi",
        "zh": "你的手机里面"
       },
+      "shade": "#00c4ff",
       "steps": [
        "screens",
        "batteries",
@@ -5352,7 +5558,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İnternet nasıl çalışır",
        "zh": "互联网如何运作"
       },
-      "shade": "#00c4ff",
+      "shade": "#0088ff",
       "steps": [
        "the_internet",
        "the_internet/2"
@@ -5378,39 +5584,13 @@ const String kEmbeddedRemote = r'''
        "tr": "Yapay zekâyı anla",
        "zh": "理解AI"
       },
-      "shade": "#0088ff",
+      "shade": "#009de6",
       "steps": [
        "ai",
        "ai/2"
       ],
       "books": [
        "weapons-of-math-destruction"
-      ]
-     },
-     {
-      "id": "te-wins",
-      "title": {
-       "en": "Why some inventions win",
-       "it": "Perché alcune invenzioni vincono",
-       "de": "Warum manche Erfindungen siegen",
-       "es": "Por qué triunfan algunos inventos",
-       "fr": "Pourquoi certaines inventions gagnent",
-       "ja": "勝ち残る発明の理由",
-       "ko": "어떤 발명이 살아남는 이유",
-       "nl": "Waarom sommige uitvindingen winnen",
-       "pl": "Dlaczego niektóre wynalazki wygrywają",
-       "pt": "Porque vencem algumas invenções",
-       "ru": "Почему одни изобретения побеждают",
-       "tr": "Bazı icatlar neden kazanır",
-       "zh": "为什么有些发明会赢"
-      },
-      "shade": "#009de6",
-      "steps": [
-       "old_machines",
-       "old_machines/2"
-      ],
-      "books": [
-       "zero-to-one"
       ]
      }
     ]
@@ -5459,6 +5639,36 @@ const String kEmbeddedRemote = r'''
        "zh": "人们过去真实的生活"
       },
       "steps": [
+       {
+        "id": "start-history",
+        "title": {
+         "en": "What school left out",
+         "it": "Quello che a scuola non dicono",
+         "de": "Was die Schule auslässt",
+         "es": "Lo que no te contaron en clase",
+         "fr": "Ce que l’école ne dit pas",
+         "ja": "学校では教わらない歴史",
+         "ko": "학교에서 안 알려 준 역사",
+         "nl": "Wat ze op school oversloegen",
+         "pl": "Czego nie mówili w szkole",
+         "pt": "O que a escola não contou",
+         "ru": "О чём молчали в школе",
+         "tr": "Okulda anlatılmayanlar",
+         "zh": "课堂上没讲的历史"
+        },
+        "cards": [
+         "history-caesar-cipher-wheel",
+         "history-1",
+         "history-roads-1",
+         "history-industrial-7",
+         "history-british-4",
+         "history-industrial-2",
+         "history-cathedrals-3",
+         "history-british-7",
+         "history-france-3",
+         "history-hygiene-8"
+        ]
+       },
        "everyday_life",
        "ancient_rome",
        "middle_ages"
@@ -5617,6 +5827,36 @@ const String kEmbeddedRemote = r'''
        "zh": "你的身体如何运作"
       },
       "steps": [
+       {
+        "id": "start-body",
+        "title": {
+         "en": "Inside you, right now",
+         "it": "Dentro di te, adesso",
+         "de": "In dir, genau jetzt",
+         "es": "Dentro de ti, ahora mismo",
+         "fr": "En toi, en ce moment même",
+         "ja": "いま、体の中で",
+         "ko": "지금, 내 몸속에서",
+         "nl": "In jou, op dit moment",
+         "pl": "W tobie, właśnie teraz",
+         "pt": "Dentro de ti, agora mesmo",
+         "ru": "Внутри тебя прямо сейчас",
+         "tr": "Şu an, içinde",
+         "zh": "此刻，你的身体里"
+        },
+        "cards": [
+         "human_body-dream-switch",
+         "human_body-pain-1",
+         "human_body-heartbeat-3",
+         "human_body-grey-hair-5",
+         "human_body-egg-breaks-spell",
+         "human_body-smell-3",
+         "human_body-digestion-11",
+         "human_body-sleep-and-thinking-2",
+         "human_body-neurons-11",
+         "human_body-longevity-12"
+        ]
+       },
        "blood_and_heart",
        "skin_and_bone",
        "gut"
@@ -5728,6 +5968,59 @@ const String kEmbeddedRemote = r'''
     },
     "chapters": [
      {
+      "id": "ph-through",
+      "title": {
+       "en": "Think it through",
+       "it": "Ragiona fino in fondo",
+       "de": "Denk es zu Ende",
+       "es": "Piénsalo hasta el final",
+       "fr": "Va au bout du raisonnement",
+       "ja": "とことん考え抜く",
+       "ko": "끝까지 생각하기",
+       "nl": "Denk het helemaal door",
+       "pl": "Przemyśl to do końca",
+       "pt": "Pensa até ao fim",
+       "ru": "Додумывай до конца",
+       "tr": "Sonuna kadar düşün",
+       "zh": "把问题想透"
+      },
+      "steps": [
+       {
+        "id": "start-philosophy",
+        "title": {
+         "en": "Questions that stay with you",
+         "it": "Domande che ti restano in testa",
+         "de": "Fragen, die dich nicht loslassen",
+         "es": "Preguntas que se te quedan dentro",
+         "fr": "Des questions qui te restent en tête",
+         "ja": "頭から離れない問い",
+         "ko": "머릿속에 남는 질문들",
+         "nl": "Vragen die je bijblijven",
+         "pl": "Pytania, które zostają w głowie",
+         "pt": "Perguntas que ficam contigo",
+         "ru": "Вопросы, которые не отпускают",
+         "tr": "Aklından çıkmayan sorular",
+         "zh": "挥之不去的问题"
+        },
+        "cards": [
+         "philosophy-erase-the-dream",
+         "philosophy-trolley-problems-6",
+         "philosophy-lying-4",
+         "philosophy-certainty-7",
+         "philosophy-ship-of-theseus-6",
+         "philosophy-choice-2",
+         "philosophy-zeno-4",
+         "philosophy-newcomb-1",
+         "philosophy-death-4",
+         "philosophy-doubt-8"
+        ]
+       },
+       "knowledge",
+       "paradoxes",
+       "arguments"
+      ]
+     },
+     {
       "id": "ph-live",
       "title": {
        "en": "What makes a good life",
@@ -5744,6 +6037,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Hayatı iyi yapan ne",
        "zh": "什么是好的人生"
       },
+      "shade": "#3f65f1",
       "steps": [
        "living_well",
        "ancient_thinkers"
@@ -5769,37 +6063,13 @@ const String kEmbeddedRemote = r'''
        "tr": "Doğru ve yanlış",
        "zh": "对与错"
       },
-      "shade": "#3f65f1",
+      "shade": "#335ce1",
       "steps": [
        "ethics",
        "justice"
       ],
       "books": [
        "justice"
-      ]
-     },
-     {
-      "id": "ph-through",
-      "title": {
-       "en": "Think it through",
-       "it": "Ragiona fino in fondo",
-       "de": "Denk es zu Ende",
-       "es": "Piénsalo hasta el final",
-       "fr": "Va au bout du raisonnement",
-       "ja": "とことん考え抜く",
-       "ko": "끝까지 생각하기",
-       "nl": "Denk het helemaal door",
-       "pl": "Przemyśl to do końca",
-       "pt": "Pensa até ao fim",
-       "ru": "Додумывай до конца",
-       "tr": "Sonuna kadar düşün",
-       "zh": "把问题想透"
-      },
-      "shade": "#335ce1",
-      "steps": [
-       "arguments",
-       "paradoxes",
-       "knowledge"
       ]
      },
      {
@@ -5872,6 +6142,36 @@ const String kEmbeddedRemote = r'''
        "zh": "事物为何流行"
       },
       "steps": [
+       {
+        "id": "start-pop",
+        "title": {
+         "en": "Behind what you watch and buy",
+         "it": "Dietro quello che guardi e compri",
+         "de": "Hinter dem, was du schaust und kaufst",
+         "es": "Detrás de lo que ves y compras",
+         "fr": "Derrière ce que tu regardes et achètes",
+         "ja": "見るもの、買うものの裏側",
+         "ko": "보고 사는 것들의 뒷이야기",
+         "nl": "Achter wat je kijkt en koopt",
+         "pl": "Za kulisami tego, co oglądasz i kupujesz",
+         "pt": "Por trás do que vês e compras",
+         "ru": "Что стоит за тем, что смотришь и покупаешь",
+         "tr": "İzleyip aldıklarının perde arkası",
+         "zh": "你看的和买的背后"
+        },
+        "cards": [
+         "pop_culture-nostalgia-3",
+         "pop_culture-forums-4",
+         "pop_culture-why-brands-sell-feelings-1",
+         "pop_culture-gadgets-1",
+         "pop_culture-streaming-2",
+         "pop_culture-then-and-now-1",
+         "pop_culture-denim-3",
+         "pop_culture-celebrity-9",
+         "pop_culture-music-1",
+         "pop_culture-virality-6"
+        ]
+       },
        "behind_the_hype",
        "logos_and_brands",
        "fashion"
@@ -5977,6 +6277,36 @@ const String kEmbeddedRemote = r'''
        "zh": "动物与植物"
       },
       "steps": [
+       {
+        "id": "start-nature",
+        "title": {
+         "en": "Wilder than you think",
+         "it": "Più strana di quanto pensi",
+         "de": "Wilder, als du denkst",
+         "es": "Más salvaje de lo que crees",
+         "fr": "Plus sauvage que tu ne crois",
+         "ja": "思ったよりずっとワイルド",
+         "ko": "생각보다 훨씬 놀라운 자연",
+         "nl": "Wilder dan je denkt",
+         "pl": "Dziksza, niż myślisz",
+         "pt": "Mais selvagem do que pensas",
+         "ru": "Удивительнее, чем кажется",
+         "tr": "Sandığından daha vahşi",
+         "zh": "比你想的更狂野"
+        },
+        "cards": [
+         "nature-longest-straw",
+         "nature-ants-1",
+         "nature-animal-minds-1",
+         "nature-deep-sea-8",
+         "nature-chain-reactions-4",
+         "nature-rainforests-1",
+         "nature-bees-1",
+         "nature-recent-losses-9",
+         "nature-root-networks-3",
+         "nature-migration-6"
+        ]
+       },
        "animal_senses",
        "insects",
        "trees_and_forests"
@@ -6104,6 +6434,36 @@ const String kEmbeddedRemote = r'''
        "zh": "词语从哪里来"
       },
       "steps": [
+       {
+        "id": "start-language",
+        "title": {
+         "en": "What languages hide",
+         "it": "Quello che le lingue nascondono",
+         "de": "Was in Sprachen steckt",
+         "es": "Lo que esconden los idiomas",
+         "fr": "Ce que cachent les langues",
+         "ja": "ことばに隠れたもの",
+         "ko": "언어에 숨은 것들",
+         "nl": "Wat talen verbergen",
+         "pl": "Co kryją języki",
+         "pt": "O que as línguas escondem",
+         "ru": "Что скрывают языки",
+         "tr": "Dillerin sakladıkları",
+         "zh": "语言里藏着什么"
+        },
+        "cards": [
+         "language-brand-names-4",
+         "language-chinese-characters-1",
+         "language-dialects-4",
+         "language-prestige-accents-2",
+         "language-how-they-form-5",
+         "language-gendered-nouns-3",
+         "language-dialects-5",
+         "language-language-change-3",
+         "language-italian-9",
+         "language-irregular-verbs-6"
+        ]
+       },
        "word_origins",
        "slang",
        "untranslatable_words"
@@ -6190,28 +6550,6 @@ const String kEmbeddedRemote = r'''
     },
     "chapters": [
      {
-      "id": "we-creatures",
-      "title": {
-       "en": "Strange creatures, us included",
-       "it": "Creature strane, noi compresi",
-       "de": "Seltsame Wesen, wir auch",
-       "es": "Criaturas raras, nosotros incluidos",
-       "fr": "Drôles de créatures, nous compris",
-       "ja": "奇妙な生きもの、人間も",
-       "ko": "이상한 생물들, 우리도 포함",
-       "nl": "Vreemde wezens, wij ook",
-       "pl": "Dziwne stworzenia, my też",
-       "pt": "Criaturas estranhas, nós incluídos",
-       "ru": "Странные существа, и мы тоже",
-       "tr": "Tuhaf canlılar, biz de dahil",
-       "zh": "奇怪的生物，包括我们"
-      },
-      "steps": [
-       "animal_oddities",
-       "body_oddities"
-      ]
-     },
-     {
       "id": "we-places",
       "title": {
        "en": "Strange places and rules",
@@ -6228,11 +6566,63 @@ const String kEmbeddedRemote = r'''
        "tr": "Tuhaf yerler ve kurallar",
        "zh": "奇怪的地方和规矩"
       },
+      "steps": [
+       {
+        "id": "start-weird",
+        "title": {
+         "en": "True, and hard to believe",
+         "it": "Vero, ma difficile da credere",
+         "de": "Wahr und kaum zu glauben",
+         "es": "Verdad, aunque cueste creerlo",
+         "fr": "Vrai, mais difficile à croire",
+         "ja": "信じがたい、でも本当",
+         "ko": "믿기 힘들지만 진짜",
+         "nl": "Waar, en moeilijk te geloven",
+         "pl": "Prawda, w którą trudno uwierzyć",
+         "pt": "Verdade, mas custa a crer",
+         "ru": "Правда, в которую трудно поверить",
+         "tr": "Gerçek, ama inanması zor",
+         "zh": "是真的，却难以置信"
+        },
+        "cards": [
+         "weird_facts-air-holds-you-up",
+         "weird_facts-fastest-5",
+         "weird_facts-marble-football-fields",
+         "weird_facts-dates-7",
+         "weird_facts-oldest-5",
+         "weird_facts-extreme-spots-4",
+         "weird_facts-twins-5",
+         "weird_facts-covered-ferris-wheel",
+         "weird_facts-oldest-2",
+         "weird_facts-dates-9"
+        ]
+       },
+       "odd_places",
+       "records",
+       "strange_laws"
+      ]
+     },
+     {
+      "id": "we-creatures",
+      "title": {
+       "en": "Strange creatures, us included",
+       "it": "Creature strane, noi compresi",
+       "de": "Seltsame Wesen, wir auch",
+       "es": "Criaturas raras, nosotros incluidos",
+       "fr": "Drôles de créatures, nous compris",
+       "ja": "奇妙な生きもの、人間も",
+       "ko": "이상한 생물들, 우리도 포함",
+       "nl": "Vreemde wezens, wij ook",
+       "pl": "Dziwne stworzenia, my też",
+       "pt": "Criaturas estranhas, nós incluídos",
+       "ru": "Странные существа, и мы тоже",
+       "tr": "Tuhaf canlılar, biz de dahil",
+       "zh": "奇怪的生物，包括我们"
+      },
       "shade": "#d136ef",
       "steps": [
-       "odd_places",
-       "strange_laws",
-       "records"
+       "animal_oddities",
+       "body_oddities"
       ]
      },
      {
@@ -6308,9 +6698,39 @@ const String kEmbeddedRemote = r'''
        "zh": "看懂比赛"
       },
       "steps": [
+       {
+        "id": "start-sport",
+        "title": {
+         "en": "What the stands miss",
+         "it": "Quello che dagli spalti non si vede",
+         "de": "Was man von der Tribüne nicht sieht",
+         "es": "Lo que no se ve desde la grada",
+         "fr": "Ce qu’on ne voit pas des tribunes",
+         "ja": "客席からは見えないこと",
+         "ko": "관중석에선 안 보이는 것",
+         "nl": "Wat je vanaf de tribune niet ziet",
+         "pl": "Czego nie widać z trybun",
+         "pt": "O que não se vê da bancada",
+         "ru": "Чего не видно с трибун",
+         "tr": "Tribünden görünmeyenler",
+         "zh": "看台上看不到的"
+        },
+        "cards": [
+         "sport-ancient-2",
+         "sport-sprint-1",
+         "sport-marathon-10",
+         "sport-coin-tosses-3",
+         "sport-marathon-3",
+         "sport-diet-8",
+         "sport-ancient-5",
+         "sport-hosting-10",
+         "sport-betting-odds-3",
+         "sport-modern-9"
+        ]
+       },
+       "olympics",
        "rules_and_why",
-       "tactics",
-       "olympics"
+       "tactics"
       ]
      },
      {
@@ -6414,6 +6834,36 @@ const String kEmbeddedRemote = r'''
        "zh": "镜头背后"
       },
       "steps": [
+       {
+        "id": "start-cinema",
+        "title": {
+         "en": "What the screen hides",
+         "it": "Quello che lo schermo nasconde",
+         "de": "Was die Leinwand verbirgt",
+         "es": "Lo que la pantalla esconde",
+         "fr": "Ce que l’écran ne montre pas",
+         "ja": "スクリーンが隠しているもの",
+         "ko": "스크린이 숨긴 것들",
+         "nl": "Wat het doek verbergt",
+         "pl": "Co ukrywa ekran",
+         "pt": "O que o ecrã esconde",
+         "ru": "Что скрывает экран",
+         "tr": "Perdenin sakladıkları",
+         "zh": "银幕背后的秘密"
+        },
+        "cards": [
+         "cinema-spot-the-trick-2",
+         "cinema-kubrick-3",
+         "cinema-cgi-11",
+         "cinema-budgets-5",
+         "cinema-unfinished-4",
+         "cinema-reviews-3",
+         "cinema-destroyed-2",
+         "cinema-unfinished-7",
+         "cinema-editing-7",
+         "cinema-hits-8"
+        ]
+       },
        "how_films_are_made",
        "special_effects",
        "sound_design"
@@ -6519,6 +6969,36 @@ const String kEmbeddedRemote = r'''
        "zh": "一首歌为何动听"
       },
       "steps": [
+       {
+        "id": "start-music",
+        "title": {
+         "en": "With new ears",
+         "it": "Con orecchie nuove",
+         "de": "Mit neuen Ohren",
+         "es": "Con otros oídos",
+         "fr": "Avec des oreilles neuves",
+         "ja": "新しい耳で聴く",
+         "ko": "새로운 귀로 듣기",
+         "nl": "Met nieuwe oren",
+         "pl": "Nowymi uszami",
+         "pt": "Com ouvidos novos",
+         "ru": "Новыми ушами",
+         "tr": "Yeni kulaklarla",
+         "zh": "换一双耳朵听"
+        },
+        "cards": [
+         "music-piano-1",
+         "music-hearing-5",
+         "music-hooks-3",
+         "music-copyright-1",
+         "music-voice-4",
+         "music-noise-and-health-3",
+         "music-chord-loops-2",
+         "music-silence-11",
+         "music-song-length-2",
+         "music-hearing-4"
+        ]
+       },
        "why_songs_work",
        "sound_itself",
        "studio_tricks"
@@ -6621,6 +7101,34 @@ const String kEmbeddedRemote = r'''
        "zh": "学会观看"
       },
       "steps": [
+       {
+        "id": "start-art",
+        "title": {
+         "en": "Look twice",
+         "it": "Guarda due volte",
+         "de": "Zweimal hinsehen",
+         "es": "Mira dos veces",
+         "fr": "Regarde deux fois",
+         "ja": "もう一度、よく見て",
+         "ko": "두 번 보기",
+         "nl": "Kijk twee keer",
+         "pl": "Spójrz dwa razy",
+         "pt": "Olha duas vezes",
+         "ru": "Посмотри дважды",
+         "tr": "İki kez bak",
+         "zh": "再看一眼"
+        },
+        "cards": [
+         "art-turn-the-ambassadors",
+         "art-seeing-for-yourself-2",
+         "art-museums-1",
+         "art-street-art-1",
+         "art-synthetics-6",
+         "art-who-gets-in-museums-1",
+         "art-marble-9",
+         "art-detection-9"
+        ]
+       },
        "look_closer",
        "colour_and_pigment"
       ],
@@ -6726,6 +7234,36 @@ const String kEmbeddedRemote = r'''
        "zh": "看医生时"
       },
       "steps": [
+       {
+        "id": "start-medicine",
+        "title": {
+         "en": "Health beyond hearsay",
+         "it": "La salute oltre il sentito dire",
+         "de": "Gesundheit ohne Hörensagen",
+         "es": "La salud más allá de los rumores",
+         "fr": "La santé au-delà des on-dit",
+         "ja": "うわさに頼らない健康",
+         "ko": "소문 말고 진짜 건강",
+         "nl": "Gezondheid zonder praatjes",
+         "pl": "Zdrowie bez plotek",
+         "pt": "A saúde para lá do que se diz",
+         "ru": "Здоровье без слухов",
+         "tr": "Söylentilerin ötesinde sağlık",
+         "zh": "不靠传言谈健康"
+        },
+        "cards": [
+         "medicine-eclipse-blind-spot",
+         "medicine-smoking-2",
+         "medicine-symptoms-1",
+         "medicine-when-not-to-take-them-3",
+         "medicine-scans-1",
+         "medicine-mescaline-dopamine-reward",
+         "medicine-germ-theory-1",
+         "medicine-chronic-7",
+         "medicine-placebo-4",
+         "medicine-blood-tests-2"
+        ]
+       },
        "talk_to_your_doctor",
        "diagnosis",
        "pain"
@@ -6881,8 +7419,38 @@ const String kEmbeddedRemote = r'''
        "zh": "把饭做得更好"
       },
       "steps": [
-       "cooking_science",
+       {
+        "id": "start-food",
+        "title": {
+         "en": "On your plate",
+         "it": "Nel tuo piatto",
+         "de": "Auf deinem Teller",
+         "es": "En tu plato",
+         "fr": "Dans ton assiette",
+         "ja": "お皿の上のこと",
+         "ko": "내 접시 위의 이야기",
+         "nl": "Op je bord",
+         "pl": "Na twoim talerzu",
+         "pt": "No teu prato",
+         "ru": "У тебя на тарелке",
+         "tr": "Tabağındakiler",
+         "zh": "你的盘中餐"
+        },
+        "cards": [
+         "food-cut-the-farmland",
+         "food-food-safety-1",
+         "food-pasta-3",
+         "food-beer-11",
+         "food-food-waste-1",
+         "food-hunger-or-habit-4",
+         "food-eating-together-2",
+         "food-origins-3",
+         "food-meat-1",
+         "food-organic-2"
+        ]
+       },
        "bread_and_baking",
+       "cooking_science",
        "fermentation"
       ],
       "books": [
@@ -6986,6 +7554,36 @@ const String kEmbeddedRemote = r'''
        "zh": "夺回你的时间"
       },
       "steps": [
+       {
+        "id": "start-life",
+        "title": {
+         "en": "Small choices, every day",
+         "it": "Piccole scelte di ogni giorno",
+         "de": "Kleine Entscheidungen, jeden Tag",
+         "es": "Pequeñas decisiones de cada día",
+         "fr": "De petits choix, chaque jour",
+         "ja": "毎日の小さな選択",
+         "ko": "매일의 작은 선택",
+         "nl": "Kleine keuzes, elke dag",
+         "pl": "Małe wybory każdego dnia",
+         "pt": "Pequenas escolhas de todos os dias",
+         "ru": "Маленькие решения каждый день",
+         "tr": "Her günkü küçük seçimler",
+         "zh": "每天的小选择"
+        },
+        "cards": [
+         "life-jerks-dont-climb",
+         "life-time-4",
+         "life-comparison-2",
+         "economics-home-or-office",
+         "life-conversation-1",
+         "life-risk-taking-2",
+         "thinking-the-blame-trap",
+         "life-spending-4",
+         "life-listening-1",
+         "life-friendship-1"
+        ]
+       },
        "time_and_attention",
        "habits",
        "money_and_time"
@@ -7158,15 +7756,44 @@ const String kEmbeddedRemote = r'''
          "zh": "最先想到的"
         },
         "cards": [
-         "thinking-14",
+         "thinking-confusion-helps-memory",
          "thinking-h18",
-         "thinking-v1",
-         "thinking-z21",
-         "thinking-z22",
-         "thinking-15",
-         "thinking-c1",
-         "thinking-z10",
-         "thinking-z9"
+         "thinking-h6",
+         "thinking-n5",
+         "thinking-f3",
+         "thinking-h3",
+         "thinking-b1",
+         "thinking-z31",
+         "thinking-h13",
+         "thinking-m2"
+        ]
+       },
+       {
+        "id": "tricky-averages",
+        "title": {
+         "en": "Averages that fool you",
+         "it": "Medie che ingannano",
+         "de": "Durchschnitte, die täuschen",
+         "es": "Medias que engañan",
+         "fr": "Des moyennes trompeuses",
+         "ja": "だます平均",
+         "ko": "속이는 평균",
+         "nl": "Gemiddelden die misleiden",
+         "pl": "Średnie, które mylą",
+         "pt": "Médias que enganam",
+         "ru": "Средние, которые обманывают",
+         "tr": "Yanıltan ortalamalar",
+         "zh": "骗人的平均数"
+        },
+        "cards": [
+         "thinking-8",
+         "thinking-h14",
+         "thinking-h15",
+         "thinking-z33",
+         "thinking-z34",
+         "thinking-1",
+         "thinking-h4",
+         "thinking-z3"
         ]
        },
        {
@@ -7273,9 +7900,10 @@ const String kEmbeddedRemote = r'''
          "thinking-z16",
          "thinking-z17",
          "thinking-z18",
-         "thinking-f3",
          "thinking-h21",
-         "thinking-z36"
+         "thinking-z36",
+         "thinking-15",
+         "thinking-c1"
         ]
        },
        {
@@ -7301,38 +7929,10 @@ const String kEmbeddedRemote = r'''
          "thinking-r1",
          "thinking-z7",
          "thinking-m1",
-         "thinking-m2",
          "thinking-z19",
-         "thinking-z20"
-        ]
-       },
-       {
-        "id": "tricky-averages",
-        "title": {
-         "en": "Averages that fool you",
-         "it": "Medie che ingannano",
-         "de": "Durchschnitte, die täuschen",
-         "es": "Medias que engañan",
-         "fr": "Des moyennes trompeuses",
-         "ja": "だます平均",
-         "ko": "속이는 평균",
-         "nl": "Gemiddelden die misleiden",
-         "pl": "Średnie, które mylą",
-         "pt": "Médias que enganam",
-         "ru": "Средние, которые обманывают",
-         "tr": "Yanıltan ortalamalar",
-         "zh": "骗人的平均数"
-        },
-        "cards": [
-         "thinking-8",
-         "thinking-h14",
-         "thinking-h15",
-         "thinking-z33",
-         "thinking-z34",
-         "thinking-1",
-         "thinking-b1",
-         "thinking-h4",
-         "thinking-z3"
+         "thinking-z20",
+         "thinking-z10",
+         "thinking-z9"
         ]
        }
       ],
@@ -7378,13 +7978,16 @@ const String kEmbeddedRemote = r'''
         },
         "cards": [
          "thinking-h12",
-         "thinking-h13",
          "thinking-z25",
          "thinking-z26",
          "thinking-11",
          "thinking-h16",
          "thinking-z27",
-         "thinking-z28"
+         "thinking-z28",
+         "thinking-14",
+         "thinking-v1",
+         "thinking-z21",
+         "thinking-z22"
         ]
        },
        {
@@ -7434,9 +8037,7 @@ const String kEmbeddedRemote = r'''
          "thinking-10",
          "thinking-h10",
          "thinking-h11",
-         "thinking-z31",
          "thinking-z32",
-         "thinking-n5",
          "thinking-z38"
         ]
        },
@@ -7460,9 +8061,7 @@ const String kEmbeddedRemote = r'''
         "cards": [
          "thinking-h1",
          "thinking-h2",
-         "thinking-h3",
          "thinking-h5",
-         "thinking-h6",
          "thinking-p1",
          "thinking-9"
         ]
@@ -7581,7 +8180,6 @@ const String kEmbeddedRemote = r'''
          "zh": "一个想法如何赢得信任"
         },
         "cards": [
-         "thinking-confusion-helps-memory",
          "science-kepler-water-units",
          "medicine-germ-theory-2",
          "psychology-confirmation-5",
@@ -7653,6 +8251,36 @@ const String kEmbeddedRemote = r'''
        "zh": "发现自己的偏见"
       },
       "steps": [
+       {
+        "id": "start-critical",
+        "title": {
+         "en": "Would you fall for it?",
+         "it": "Ci cascheresti?",
+         "de": "Würdest du darauf reinfallen?",
+         "es": "¿Caerías en la trampa?",
+         "fr": "Tu tomberais dans le panneau ?",
+         "ja": "あなたは引っかかる？",
+         "ko": "나라면 속을까?",
+         "nl": "Zou je erin trappen?",
+         "pl": "Dasz się nabrać?",
+         "pt": "Cairias nesta?",
+         "ru": "Попадёшься на это?",
+         "tr": "Buna kanar mıydın?",
+         "zh": "你会上当吗？"
+        },
+        "cards": [
+         "psychology-spotlight",
+         "thinking-f3",
+         "psychology-sunk-cost-1",
+         "medicine-headline-18-percent",
+         "psychology-halo-effect-9",
+         "thinking-b1",
+         "philosophy-certainty-7",
+         "psychology-confirmation-5",
+         "science-sample-size-1",
+         "thinking-z19"
+        ]
+       },
        "psychology.bias",
        "psychology.change_your_mind"
       ],
@@ -7741,6 +8369,36 @@ const String kEmbeddedRemote = r'''
        "zh": "选择之前"
       },
       "steps": [
+       {
+        "id": "start-decisions",
+        "title": {
+         "en": "What would you do?",
+         "it": "Tu cosa faresti?",
+         "de": "Was würdest du tun?",
+         "es": "¿Tú qué harías?",
+         "fr": "Que ferais-tu ?",
+         "ja": "あなたならどうする？",
+         "ko": "나라면 어떻게 할까?",
+         "nl": "Wat zou jij doen?",
+         "pl": "Co wybierasz?",
+         "pt": "O que farias?",
+         "ru": "Как поступишь?",
+         "tr": "Sen olsan ne yapardın?",
+         "zh": "你会怎么做？"
+        },
+        "cards": [
+         "maths-game-theory-4",
+         "economics-opportunity-cost-1",
+         "life-risk-taking-2",
+         "psychology-stress-and-choices-4",
+         "food-hunger-or-habit-4",
+         "life-comparison-2",
+         "medicine-when-not-to-take-them-3",
+         "psychology-overconfidence-4",
+         "philosophy-newcomb-1",
+         "philosophy-lying-4"
+        ]
+       },
        "life.decisions",
        "life.clear_thinking",
        "course:psychology-decide-better"
@@ -7875,6 +8533,36 @@ const String kEmbeddedRemote = r'''
        "zh": "再也不多花冤枉钱"
       },
       "steps": [
+       {
+        "id": "start-economics",
+        "title": {
+         "en": "Where your money goes",
+         "it": "Dove vanno i tuoi soldi",
+         "de": "Wo dein Geld bleibt",
+         "es": "Adónde va tu dinero",
+         "fr": "Où passe ton argent",
+         "ja": "お金はどこへ消える？",
+         "ko": "내 돈은 어디로 갈까",
+         "nl": "Waar je geld blijft",
+         "pl": "Dokąd idą twoje pieniądze",
+         "pt": "Para onde vai o teu dinheiro",
+         "ru": "Куда уходят твои деньги",
+         "tr": "Paran nereye gidiyor",
+         "zh": "你的钱去哪儿了"
+        },
+        "cards": [
+         "economics-slot-payback",
+         "economics-opportunity-cost-1",
+         "economics-interest-11",
+         "economics-averages-that-mislead-2",
+         "economics-groceries-2",
+         "economics-compound-interest-2",
+         "economics-printing-cash-1",
+         "economics-4",
+         "economics-compound-interest-3",
+         "economics-subscriptions-7"
+        ]
+       },
        "economics.pricing_tricks",
        "economics.spot_a_bad_deal",
        "economics.everyday_costs",
@@ -7965,6 +8653,36 @@ const String kEmbeddedRemote = r'''
        "zh": "每天遇到的数字"
       },
       "steps": [
+       {
+        "id": "start-numbers",
+        "title": {
+         "en": "Numbers, up close",
+         "it": "I numeri da vicino",
+         "de": "Zahlen aus der Nähe",
+         "es": "Los números, de cerca",
+         "fr": "Les nombres vus de près",
+         "ja": "数字を間近で見る",
+         "ko": "가까이서 본 숫자",
+         "nl": "Getallen van dichtbij",
+         "pl": "Liczby z bliska",
+         "pt": "Os números de perto",
+         "ru": "Числа вблизи",
+         "tr": "Sayılara yakından bak",
+         "zh": "近看数字"
+        },
+        "cards": [
+         "maths-mercator-russia",
+         "economics-averages-that-mislead-2",
+         "maths-area-and-volume-5",
+         "thinking-n5",
+         "medicine-headline-18-percent",
+         "thinking-h4",
+         "weird_facts-twins-5",
+         "thinking-h14",
+         "philosophy-certainty-11",
+         "art-detection-9"
+        ]
+       },
        "maths.everyday_maths",
        "maths.estimation",
        "course:maths-read-numbers"
@@ -8053,6 +8771,36 @@ const String kEmbeddedRemote = r'''
        "zh": "提问与倾听"
       },
       "steps": [
+       {
+        "id": "start-talk",
+        "title": {
+         "en": "Before you even speak",
+         "it": "Prima ancora di parlare",
+         "de": "Noch bevor du sprichst",
+         "es": "Antes incluso de hablar",
+         "fr": "Avant même de parler",
+         "ja": "話しだす前に",
+         "ko": "말을 꺼내기도 전에",
+         "nl": "Nog voor je iets zegt",
+         "pl": "Zanim się odezwiesz",
+         "pt": "Antes mesmo de falares",
+         "ru": "Ещё до первого слова",
+         "tr": "Daha konuşmadan önce",
+         "zh": "在你开口之前"
+        },
+        "cards": [
+         "psychology-seven-percent",
+         "life-listening-1",
+         "psychology-e-on-forehead",
+         "life-conversation-1",
+         "thinking-eyes-dont-tell",
+         "psychology-first-impressions-2",
+         "language-prestige-accents-2",
+         "psychology-the-open-door",
+         "psychology-why-we-cry-2",
+         "life-friendship-1"
+        ]
+       },
        "life.ask_better_questions",
        "life.people"
       ]
@@ -8137,6 +8885,36 @@ const String kEmbeddedRemote = r'''
        "zh": "看清别人如何说服你"
       },
       "steps": [
+       {
+        "id": "start-persuade",
+        "title": {
+         "en": "Tricks that work on you",
+         "it": "I trucchi che funzionano su di te",
+         "de": "Tricks, die bei dir wirken",
+         "es": "Trucos que funcionan contigo",
+         "fr": "Des ficelles qui marchent sur toi",
+         "ja": "あなたにも効く手口",
+         "ko": "나에게도 통하는 수법",
+         "nl": "Trucs die op jou werken",
+         "pl": "Sztuczki, które na ciebie działają",
+         "pt": "Truques que funcionam contigo",
+         "ru": "Уловки, которые на тебя действуют",
+         "tr": "Sende işe yarayan numaralar",
+         "zh": "对你有效的招数"
+        },
+        "cards": [
+         "psychology-midas-touch",
+         "economics-charm-prices-5",
+         "pop_culture-bandwagons-2",
+         "psychology-status-leverage",
+         "pop_culture-why-brands-sell-feelings-1",
+         "music-hooks-8",
+         "psychology-slot-reward-loop",
+         "pop_culture-manufactured-fame-1",
+         "medicine-headline-18-percent",
+         "pop_culture-virality-6"
+        ]
+       },
        "psychology.resist_persuasion",
        "economics.pricing_tricks"
       ],
@@ -8226,6 +9004,36 @@ const String kEmbeddedRemote = r'''
        "zh": "人们的感受"
       },
       "steps": [
+       {
+        "id": "start-people",
+        "title": {
+         "en": "People will surprise you",
+         "it": "Le persone ti sorprendono",
+         "de": "Menschen überraschen dich",
+         "es": "La gente te sorprenderá",
+         "fr": "Les gens vont te surprendre",
+         "ja": "人は意外とおもしろい",
+         "ko": "사람은 늘 뜻밖이다",
+         "nl": "Mensen zullen je verrassen",
+         "pl": "Ludzie cię zaskoczą",
+         "pt": "As pessoas vão surpreender-te",
+         "ru": "Люди тебя удивят",
+         "tr": "İnsanlar seni şaşırtacak",
+         "zh": "人总会让你意外"
+        },
+        "cards": [
+         "life-jerks-dont-climb",
+         "psychology-conformity-2",
+         "psychology-e-on-forehead",
+         "psychology-first-impressions-1",
+         "philosophy-fairness-4",
+         "psychology-rewards-2",
+         "psychology-the-open-door",
+         "life-friendship-1",
+         "thinking-random-end-cooperation",
+         "philosophy-trolley-problems-6"
+        ]
+       },
        "psychology.emotions",
        "psychology.motivation"
       ],
@@ -8316,6 +9124,36 @@ const String kEmbeddedRemote = r'''
        "zh": "健康和食品的说法"
       },
       "steps": [
+       {
+        "id": "start-fakes",
+        "title": {
+         "en": "True or made up?",
+         "it": "Vero o inventato?",
+         "de": "Wahr oder erfunden?",
+         "es": "¿Verdad o invento?",
+         "fr": "Vrai ou inventé ?",
+         "ja": "本当？それとも作り話？",
+         "ko": "진짜일까, 지어낸 걸까?",
+         "nl": "Waar of verzonnen?",
+         "pl": "Prawda czy zmyślenie?",
+         "pt": "Verdade ou invenção?",
+         "ru": "Правда или выдумка?",
+         "tr": "Gerçek mi, uydurma mı?",
+         "zh": "真的，还是编的？"
+        },
+        "cards": [
+         "psychology-seven-percent",
+         "medicine-symptoms-7",
+         "human_body-miracle-cures-1",
+         "psychology-remembering-better-3",
+         "thinking-airport-tells",
+         "food-origins-3",
+         "weird_facts-twins-3",
+         "medicine-chronic-7",
+         "history-old-maps-9",
+         "science-probability-9"
+        ]
+       },
        "human_body.health_claims",
        "food.food_claims",
        "medicine.medical_myths"
@@ -8427,6 +9265,36 @@ const String kEmbeddedRemote = r'''
        "zh": "从直觉到证据"
       },
       "steps": [
+       {
+        "id": "start-proof",
+        "title": {
+         "en": "How do we know?",
+         "it": "Come facciamo a saperlo?",
+         "de": "Woher wissen wir das?",
+         "es": "¿Cómo lo sabemos?",
+         "fr": "Comment le sait-on ?",
+         "ja": "どうしてわかるの？",
+         "ko": "어떻게 알아냈을까?",
+         "nl": "Hoe weten we dat?",
+         "pl": "Skąd to wiemy?",
+         "pt": "Como é que sabemos?",
+         "ru": "Откуда мы это знаем?",
+         "tr": "Bunu nereden biliyoruz?",
+         "zh": "我们是怎么知道的？"
+        },
+        "cards": [
+         "science-kepler-water-units",
+         "medicine-germ-theory-1",
+         "science-gravity-4",
+         "philosophy-science-4",
+         "space-gravity-delay",
+         "medicine-germ-theory-2",
+         "medicine-placebo-or-real-2",
+         "history-old-maps-5",
+         "science-sample-size-1",
+         "philosophy-science-9"
+        ]
+       },
        "science.how_science_knows",
        "science.read_a_study",
        "science.spot_bad_science"
@@ -8517,6 +9385,36 @@ const String kEmbeddedRemote = r'''
        "zh": "找回你的注意力"
       },
       "steps": [
+       {
+        "id": "start-focus",
+        "title": {
+         "en": "What helps, and what doesn’t",
+         "it": "Cosa aiuta davvero, e cosa no",
+         "de": "Was hilft und was nicht",
+         "es": "Lo que ayuda y lo que no",
+         "fr": "Ce qui aide, et ce qui n’aide pas",
+         "ja": "役に立つこと、立たないこと",
+         "ko": "도움 되는 것, 안 되는 것",
+         "nl": "Wat helpt, en wat niet",
+         "pl": "Co pomaga, a co nie",
+         "pt": "O que ajuda e o que não ajuda",
+         "ru": "Что помогает, а что нет",
+         "tr": "Ne işe yarar, ne yaramaz",
+         "zh": "什么有用，什么没用"
+        },
+        "cards": [
+         "psychology-effort-means-learning",
+         "psychology-focus-7",
+         "psychology-cues-1",
+         "psychology-mnemonics-3",
+         "thinking-confusion-helps-memory",
+         "human_body-sleep-and-thinking-2",
+         "psychology-streaks-1",
+         "psychology-insomnia-11",
+         "psychology-remembering-better-3",
+         "psychology-streaks-6"
+        ]
+       },
        "psychology.attention",
        "life.time_and_attention"
       ],
@@ -8627,6 +9525,36 @@ const String kEmbeddedRemote = r'''
        "zh": "与人好好共事"
       },
       "steps": [
+       {
+        "id": "start-lead",
+        "title": {
+         "en": "What moves a team",
+         "it": "Cosa muove una squadra",
+         "de": "Was ein Team bewegt",
+         "es": "Lo que mueve a un equipo",
+         "fr": "Ce qui fait avancer une équipe",
+         "ja": "チームを動かすもの",
+         "ko": "팀을 움직이는 것",
+         "nl": "Wat een team in beweging zet",
+         "pl": "Co napędza zespół",
+         "pt": "O que move uma equipa",
+         "ru": "Что движет командой",
+         "tr": "Bir ekibi ne harekete geçirir",
+         "zh": "什么让团队动起来"
+        },
+        "cards": [
+         "economics-home-or-office",
+         "psychology-rewards-2",
+         "life-jerks-dont-climb",
+         "nature-ants-6",
+         "economics-four-day-week-8",
+         "psychology-who-holds-wheel",
+         "psychology-halo-effect-9",
+         "thinking-random-end-cooperation",
+         "economics-four-day-week-4",
+         "thinking-the-blame-trap"
+        ]
+       },
        "life.work_and_career",
        "economics.think_in_incentives"
       ],
@@ -8715,6 +9643,36 @@ const String kEmbeddedRemote = r'''
        "zh": "艺术、电影与音乐"
       },
       "steps": [
+       {
+        "id": "start-culture",
+        "title": {
+         "en": "A bit of everything",
+         "it": "Un po’ di tutto",
+         "de": "Von allem etwas",
+         "es": "Un poco de todo",
+         "fr": "Un peu de tout",
+         "ja": "いろいろ少しずつ",
+         "ko": "이것저것 조금씩",
+         "nl": "Van alles wat",
+         "pl": "Wszystkiego po trochu",
+         "pt": "Um pouco de tudo",
+         "ru": "Всего понемногу",
+         "tr": "Her şeyden biraz",
+         "zh": "样样都来一点"
+        },
+        "cards": [
+         "art-turn-the-ambassadors",
+         "music-copyright-1",
+         "history-caesar-cipher-wheel",
+         "language-brand-names-4",
+         "music-piano-1",
+         "food-pasta-3",
+         "cinema-spot-the-trick-2",
+         "sport-ancient-2",
+         "art-street-art-1",
+         "philosophy-erase-the-dream"
+        ]
+       },
        "art.look_closer",
        "cinema.how_films_are_made",
        "music.why_songs_work"

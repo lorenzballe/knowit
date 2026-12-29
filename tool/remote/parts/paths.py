@@ -23,6 +23,10 @@ named one by one with a title of their own:
 
     {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-airport-tells", …]}
 
+The first step of every path is one of these: it is read whole on the free
+plan, and holds the best of its subject. Its cards come last in the themes'
+own tens on that path.
+
 The app (lib/paths/) passes over what it cannot find, and what a path does
 not name goes in "Go deeper", after its last chapter, by itself. A subject
 or a skill left out has the path the build makes of its themes.
@@ -57,9 +61,9 @@ script sets no space between the words, they are taken out of what was typed.
 `first` is what a step of ten opens on, by the step (`science.chemistry_at_home`,
 `science.chemistry_at_home/2`): up to ten of the theme's own cards, in order.
 The first two are what the free plan reads of a step, so they are the ones to
-choose by hand. After them, and in a step not named here, the app goes from
-the easiest, the best and the drawn first (`partsOf`, lib/explore/blocks/core/
-paths_block.dart).
+choose by hand. After them, and in a step not named here, the app takes the
+cards judged good, then the ones that ask or are drawn, and goes from easy to
+hard (`partsOf`, lib/explore/blocks/core/paths_block.dart).
 
     "first": {"science.chemistry_at_home": ["science-cleaning-1", "science-cleaning-2"]}
 """
