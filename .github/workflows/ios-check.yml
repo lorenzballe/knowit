@@ -18,6 +18,10 @@ on:
         type: choice
         options: [all, icon]
         default: all
+      grounds:
+        description: "With icon: other grounds to draw beside ours, e.g. 43,21,.62 33,13,1 system-dark"
+        type: string
+        default: ""
 
 concurrency:
   group: ios-check
@@ -29,7 +33,7 @@ jobs:
   # the run, and the log says the greys of the ground from top to bottom, to
   # set beside the ones measured on a phone (tool/icons/fan20.py).
   icon:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +53,8 @@ jobs:
             --output-format human-readable-text --errors --warnings --notices
           ls -la compiled
       - name: Draw it
+        env:
+          GROUNDS: ${{ inputs.grounds }}
         run: |
           tool="$(xcode-select -p)/../Applications/Icon Composer.app/Contents/Executables/ictool"
           "$tool" --help || true
@@ -58,6 +64,14 @@ jobs:
               || "$tool" ios/Runner/AppIcon.icon --export-preview iOS "$look" 1024 1024 1 "drawn/$look.png" || echo "no $look"
           done
           python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+          if [ -n "$GROUNDS" ]; then
+            mkdir -p trials
+            python3 tool/icons/greys.py --try ios/Runner/AppIcon.icon trials $GROUNDS
+            for icon in trials/*.icon; do
+              name="$(basename "$icon" .icon)"
+              "$tool" "$icon" --export-image --output-file "drawn/try-$name.png" --platform iOS --rendition Dark --width 1024 --height 1024 --scale 1 || echo "no $name"
+            done
+          fi
           python3 tool/icons/greys.py drawn/*.png
       - uses: actions/upload-artifact@v4
         with:
