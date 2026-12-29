@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612290907,
- "built": "2026-12-29T09:07:48Z",
+ "version": 202612291838,
+ "built": "2026-12-29T18:38:31Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -6244,7 +6244,8 @@
    "source": "The Dial, The Curse of Carrara Marble",
    "source_kind": "news_archive",
    "reference": "https://www.thedial.world/articles/news/issue-30/carrara-marble-mining",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "art-marble-10",
@@ -13992,7 +13993,8 @@
    "source": "Salt, Film Quarterly, 1974",
    "source_kind": "paper",
    "reference": "Salt, Statistical Style Analysis of Motion Pictures, Film Quarterly 28(1), 1974, doi:10.2307/1211438",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "cinema-editing-8",
@@ -15309,7 +15311,8 @@
    "source": "ITU-R BT.1359, 1998",
    "source_kind": "standard",
    "reference": "International Telecommunication Union, Recommendation ITU-R BT.1359-1, Relative Timing of Sound and Vision for Broadcasting, 1998",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "cinema-foley-8",
@@ -23469,7 +23472,8 @@
    "source": "Oireachtas Banking Inquiry, 2016",
    "source_kind": "institution",
    "reference": "https://inquiries.oireachtas.ie/banking/volume-1-report/chapter-7/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "economics-aid-1",
@@ -30181,7 +30185,8 @@
    "source": "DCMS, 2018; Gambling Commission, 2021",
    "source_kind": "primary_document",
    "reference": "Department for Digital, Culture, Media and Sport, Government Response to the Consultation on Proposals for Changes to Gaming Machines and Social Responsibility Measures, May 2018; Gambling Commission, Changes to online slots game design, 2021",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "economics-fees-that-grow-3",
@@ -30249,7 +30254,8 @@
    "source": "Kinnel, Morningstar, 2010",
    "source_kind": "company",
    "reference": "https://www.morningstar.com/articles/347327/how-expense-ratios-and-star-ratings-predict-succes.html",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "economics-fees-that-grow-4",
@@ -30771,7 +30777,8 @@
    "source": "Hunnicutt, Kellogg's Six-Hour Day, 1996",
    "source_kind": "book",
    "reference": "Hunnicutt, Kellogg's Six-Hour Day, Temple University Press, 1996, https://openlibrary.org/works/OL2971884W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "economics-four-day-week-9",
@@ -34019,7 +34026,8 @@
       "note": "About 21.5%: clearing it beats the stock market's average twice over."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "economics-interest-12",
@@ -45393,7 +45401,7 @@
    "figure": "none",
    "scene": {
     "type": "poll",
-    "who": "Office workers, Read & van Leeuwen 1998",
+    "who": "Office workers after lunch, 1998",
     "questions": [
      {
       "prompt": "A snack to be handed to you a week from now. Which?",
@@ -45431,7 +45439,8 @@
    "source": "Read & van Leeuwen, OBHDP, 1998",
    "source_kind": "paper",
    "reference": "Read & van Leeuwen, Predicting hunger: the effects of appetite and delay on choice, Organizational Behavior and Human Decision Processes 76 (1998): 189-205, doi:10.1006/obhd.1998.2803",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "food-kimchi-1",
@@ -46661,7 +46670,8 @@
       "note": "Nearly half of beef, mostly from rainforest cleared for cocoa."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "food-meat-2",
@@ -52325,7 +52335,8 @@
    "source": "Taagepera, International Studies Quarterly, 1997",
    "source_kind": "paper",
    "reference": "Taagepera, Expansion and contraction patterns of large polities: context for Russia, International Studies Quarterly 41(3), 1997, doi:10.1111/0020-8833.00053",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 1
   },
   {
    "id": "history-2",
@@ -54315,7 +54326,8 @@
    "source": "Richards, Modern Asian Studies, 1981",
    "source_kind": "paper",
    "reference": "Richards, The Indian Empire and Peasant Production of Opium in the Nineteenth Century, Modern Asian Studies 15, 1981, 59-82, doi:10.1017/s0026749x00006788",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-british-8",
@@ -56825,7 +56837,7 @@
     "Modelling deaths from the calorie shortfall"
    ],
    "correct": 1,
-   "answer": "Counting all deaths above the pre-war level. The memorandum compared each war year's civilian deaths with peacetime and credited the whole excess to the blockade, including extra deaths from tuberculosis and the influenza of 1918. Hunger made both deadlier, yet influenza also killed the well fed.",
+   "answer": "Counting all deaths above the pre-war level. The memorandum compared each war year's civilian deaths with peacetime and credited the whole excess to the blockade, including extra deaths from tuberculosis, though not the late-1918 flu surge. Hunger made disease deadlier, yet not every excess death was hunger's.",
    "move": "An excess over a baseline counts everything that changed, not only the cause named.",
    "ask": "When one cause gets the blame for a big number, what else is hiding in it?",
    "trap": "Taking an official death toll as a count of named cases.",
@@ -56849,7 +56861,8 @@
    "source": "Cox, Economic History Review, 2015",
    "source_kind": "paper",
    "reference": "Cox, Hunger Games: or How the Allied Blockade in the First World War Deprived German Children of Nutrition, and Allied Food Aid Subsequently Saved Them, Economic History Review, 2015",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-food-8",
@@ -56969,7 +56982,8 @@
    "source": "Ó Gráda, Black '47 and Beyond, 1999",
    "source_kind": "book",
    "reference": "Ó Gráda, Black '47 and Beyond: The Great Irish Famine in History, Economy, and Memory, Princeton University Press, 1999, https://openlibrary.org/works/OL1915509W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-france-1",
@@ -58703,7 +58717,8 @@
    "source": "Chadwick, Sanitary Report, 1842",
    "source_kind": "primary_document",
    "reference": "Chadwick, Report on the Sanitary Condition of the Labouring Population of Great Britain, 1842; ed. Flinn, Edinburgh University Press, 1965",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-hygiene-9",
@@ -59215,7 +59230,8 @@
    "source": "Komlos, Journal of Economic History, 1998",
    "source_kind": "paper",
    "reference": "Komlos, Shrinking in a Growing Economy? The Mystery of Physical Stature during the Industrial Revolution, Journal of Economic History, 1998, doi:10.1017/s0022050700021161",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-industrial-8",
@@ -60272,7 +60288,8 @@
    "source": "Fazal, State Death, 2007",
    "source_kind": "book",
    "reference": "Fazal, State Death: The Politics and Geography of Conquest, Occupation, and Annexation, Princeton University Press, 2007, https://openlibrary.org/works/OL9561516W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "history-lost-countries-10",
@@ -69327,7 +69344,8 @@
    "source": "Pia, 1974; Vittone & Pia, 2006",
    "source_kind": "paper",
    "reference": "Pia, Observations on the drowning of nonswimmers, Journal of Physical Education, 1974; Vittone & Pia, It doesn't look like they're drowning, On Scene, US Coast Guard, 2006",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "human_body-breathing-2",
@@ -70256,7 +70274,8 @@
    "source": "Mohrman & Heller, Cardiovascular Physiology",
    "source_kind": "book",
    "reference": "Mohrman & Heller, Cardiovascular Physiology, 9th edition, McGraw-Hill, 2018, https://openlibrary.org/works/OL3297311W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "human_body-circulation-8",
@@ -72948,7 +72967,8 @@
    "source": "Moritz & Henriques, 1947",
    "source_kind": "paper",
    "reference": "Moritz & Henriques, Studies of thermal injury II: the relative importance of time and surface temperature in the causation of cutaneous burns, American Journal of Pathology 23(5), 1947; HM Government, The Building Regulations 2010, Approved Document G, requirement G3",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "human_body-healing-4",
@@ -75615,7 +75635,8 @@
    "source": "Pew Research Center, 2013",
    "source_kind": "statistics",
    "reference": "Pew Research Center, Living to 120 and Beyond: Americans' Views on Aging, Medical Advances and Radical Life Extension, August 2013",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "human_body-love-chemistry",
@@ -76952,7 +76973,8 @@
       "note": "It never rests: 440 kcal per kilogram, and the kidneys match it."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "human_body-one-beer-curve",
@@ -77130,7 +77152,8 @@
       "seconds": 0.1
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "human_body-pain-2",
@@ -78553,7 +78576,8 @@
    "source": "Hertig-Godeschalk et al., Sleep, 2020",
    "source_kind": "paper",
    "reference": "Hertig-Godeschalk et al., Microsleep episodes in the borderland between wakefulness and sleep, Sleep 43(1), 2020, doi:10.1093/sleep/zsz163",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "human_body-sleep-and-thinking-3",
@@ -78981,7 +79005,8 @@
       "note": "About 2,000, the most of 13 mammals compared: over twice a dog's."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "human_body-smell-4",
@@ -82983,7 +83008,8 @@
    "source": "Haughton Elevator Co. v. Seeberger, 1950",
    "source_kind": "primary_document",
    "reference": "Haughton Elevator Co. v. Seeberger, 85 USPQ 80 (Commissioner of Patents, 1950)",
-   "written": "2026-09-26"
+   "written": "2026-09-26",
+   "pick": 1
   },
   {
    "id": "language-brand-names-5",
@@ -86137,7 +86163,8 @@
    "source": "Google, 20 Year Usenet Timeline, 2001",
    "source_kind": "primary_document",
    "reference": "Google, Google Groups: 20 Year Usenet Timeline, archive announcement, December 2001",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "language-internet-slang-8",
@@ -86483,7 +86510,8 @@
    "source": "Cuskley et al., PLOS One, 2014",
    "source_kind": "paper",
    "reference": "doi:10.1371/journal.pone.0102882",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "language-irregular-verbs-7",
@@ -93670,7 +93698,8 @@
    "source": "Solnick and Hemenway, JEBO, 1998",
    "source_kind": "paper",
    "reference": "Solnick and Hemenway, Is more always better? A survey on positional concerns, Journal of Economic Behavior and Organization, 1998, doi:10.1016/s0167-2681(98)00089-4",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 1
   },
   {
    "id": "life-comparison-3",
@@ -93757,7 +93786,8 @@
    "source": "Koudenburg et al., 2011; Stivers et al., 2009",
    "source_kind": "paper",
    "reference": "Koudenburg, Postmes & Gordijn, Disrupting the flow: how brief silences in group conversations affect social needs, Journal of Experimental Social Psychology 47(2), 2011; Stivers et al., Universals and cultural variation in turn-taking in conversation, PNAS 106(26), 2009; Indefrey & Levelt, The spatial and temporal signatures of word production components, Cognition 92, 2004, doi:10.1016/j.jesp.2010.12.006",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "life-conversation-2",
@@ -96621,7 +96651,8 @@
    "source": "Rowe, 1974 and 1986",
    "source_kind": "paper",
    "reference": "Rowe, Wait-time and rewards as instructional variables, their influence on language, logic, and fate control: Part one, wait-time, Journal of Research in Science Teaching 11(2), 1974; Rowe, Wait time: slowing down may be a way of speeding up, Journal of Teacher Education 37(1), 1986, doi:10.1177/002248718603700110",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "life-listening-2",
@@ -100186,7 +100217,8 @@
       "note": "Including health insurance paid by the household itself."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "life-starting-again-1",
@@ -100685,7 +100717,7 @@
      },
      {
       "label": "Socialising",
-      "value": 37,
+      "value": 34,
       "note": "Talking and visiting in person: under a quarter of the TV time."
      },
      {
@@ -100694,7 +100726,8 @@
       "note": "Counted only when eating is the main thing being done."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "life-time-5",
@@ -104304,7 +104337,8 @@
    "source": "van den Assem et al., Management Science, 2012",
    "source_kind": "paper",
    "reference": "https://repub.eur.nl/pub/31292",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 1
   },
   {
    "id": "maths-game-theory-5",
@@ -107138,7 +107172,8 @@
    "source": "CBS News, on Rugg's forbid or allow experiment",
    "source_kind": "news_archive",
    "reference": "https://www.cbsnews.com/news/forbid-or-allow/",
-   "written": "2026-10-17"
+   "written": "2026-10-17",
+   "pick": 1
   },
   {
    "id": "maths-polls-7",
@@ -115539,7 +115574,8 @@
    "source": "Hogan et al., BMJ, 2015",
    "source_kind": "paper",
    "reference": "Hogan et al., Avoidability of hospital deaths and association with hospital-wide mortality ratios: retrospective case record review and regression analysis, BMJ, 2015, doi:10.1136/bmj.h3239",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "medicine-hospitals-7",
@@ -119727,7 +119763,8 @@
    "source": "Arcilla et al., Lancet Infectious Diseases, 2017",
    "source_kind": "paper",
    "reference": "Arcilla et al., Import and spread of extended-spectrum β-lactamase-producing Enterobacteriaceae by international travellers (COMBAT study): a prospective, multicentre cohort study, The Lancet Infectious Diseases, 2017, doi:10.1016/s1473-3099(16)30319-x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "medicine-resistance-10",
@@ -122128,7 +122165,8 @@
    "source": "Doll et al., BMJ, 2004",
    "source_kind": "paper",
    "reference": "Doll, Peto, Boreham & Sutherland, Mortality in relation to smoking: 50 years' observations on male British doctors, BMJ, 2004, doi:10.1136/bmj.38142.554479.ae",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "medicine-smoking-2",
@@ -122168,7 +122206,8 @@
    "source": "Benowitz, NEJM, 2010",
    "source_kind": "paper",
    "reference": "Benowitz, Nicotine addiction, New England Journal of Medicine 362(24), 2010; Benowitz, Hukkanen & Jacob, Nicotine chemistry, metabolism, kinetics and biomarkers, Handbook of Experimental Pharmacology 192, 2009, doi:10.1007/978-3-540-69248-5_2",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "medicine-smoking-3",
@@ -129072,7 +129111,8 @@
    "source": "Plack & Oxenham, Pitch, Springer, 2005",
    "source_kind": "book",
    "reference": "Plack, Oxenham, Fay & Popper (eds), Pitch: Neural Coding and Perception, Springer Handbook of Auditory Research 24, 2005; Waves Audio, MaxxBass: harmonics generated so the ear perceives bass below the speaker's limit, https://openlibrary.org/works/OL18347336W",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "music-hearing-5",
@@ -129596,7 +129636,8 @@
    "source": "Newstalk, 2014; Léveillé Gauvin, 2018",
    "source_kind": "news_archive",
    "reference": "https://www.newstalk.com/news/wannabe-mambo-no-5-and-eye-of-the-tiger-named-as-catchiest-singles-684162; Léveillé Gauvin, Drawn to distraction, Musicae Scientiae, 2018, doi:10.1177/1029864917698010",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "music-hooks-9",
@@ -129679,7 +129720,7 @@
    "difficulty": "easy",
    "principle": "none",
    "question": "Maria, from West Side Story, opens on the so-called devil's interval. Why does it sound restless rather than evil?",
-   "answer": "Because it sits half an octave up, between two stable intervals, and leans towards both. Maria's third note steps one key up to a fifth, and the tension lets go. Inside G7, B and F form it and pull to C and E. The devil tag dates from 1702, not from a medieval ban.",
+   "answer": "Because it sits half an octave up, between two stable intervals, and leans towards both. Maria's third note steps one key up to a fifth, and the tension lets go. Inside G7, B and F form it and pull to C and E. The devil tag is known from 1702, not from a medieval ban.",
    "move": "A tension that points somewhere is a promise, not a flaw.",
    "ask": "Which tension in my life is pointing to where it wants to go?",
    "keywords": [
@@ -129760,7 +129801,8 @@
    "source": "Aldwell & Schachter; Werckmeister, 1702",
    "source_kind": "book",
    "reference": "Aldwell & Schachter, Harmony and Voice Leading, 4th edn, Schirmer, 2011 (the tritone of V7 and its resolution); Andreas Werckmeister, Harmonologia Musica, 1702, earliest written 'mi contra fa est diabolus in musica' (Store norske leksikon, tritonus); Maria's opening C-F#-G figure, transposed: Saskatoon Symphony programme note, https://openlibrary.org/works/OL4658755W",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "music-jazz-1",
@@ -137513,10 +137555,11 @@
    "mature": false,
    "language": "en",
    "figure": "dots",
-   "source": "Charbonneau & Dornhaus, Behav. Ecol. Sociobiol., 2015",
+   "source": "Charbonneau & Dornhaus, 2015; with Sasaki, PLOS ONE, 2017",
    "source_kind": "paper",
-   "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1",
-   "written": "2026-09-27"
+   "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1; Charbonneau, Sasaki & Dornhaus, Who needs 'lazy' workers? Inactive workers act as a 'reserve' labor force replacing active workers, but inactive workers are not replaced when they are removed, PLOS ONE 12(9): e0184074, 2017, doi:10.1371/journal.pone.0184074",
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "nature-ants-7",
@@ -138315,7 +138358,8 @@
    "source": "Aizen et al., Annals of Botany, 2009",
    "source_kind": "paper",
    "reference": "Aizen, Garibaldi, Cunningham & Klein, How much does agriculture depend on pollinators? Lessons from long-term trends in crop production, Annals of Botany, 2009, doi:10.1093/aob/mcp076",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "nature-bees-8",
@@ -140285,7 +140329,8 @@
    "source": "Ramanathan et al., Science, 1989",
    "source_kind": "paper",
    "reference": "Ramanathan et al., Cloud-Radiative Forcing and Climate: Results from the Earth Radiation Budget Experiment, Science, 1989, doi:10.1126/science.243.4887.57",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "nature-clouds-7",
@@ -142093,7 +142138,8 @@
    "source": "Bell et al., Science Advances, 2025",
    "source_kind": "paper",
    "reference": "Bell et al., How little we've seen: a visual coverage estimate of the deep seafloor, Science Advances, 2025, doi:10.1126/sciadv.adp8602",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "nature-deep-sea-9",
@@ -151338,7 +151384,8 @@
    "source": "US National Weather Service, Lightning Safety",
    "source_kind": "institution",
    "reference": "https://www.weather.gov/safety/lightning",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "nature-storms-10",
@@ -156048,7 +156095,7 @@
        {
         "label": "Yes, tell me",
         "share": 12,
-        "mirror": "Like about 1 in 10. You'd rather plan the years you have than wonder how many there are."
+        "mirror": "About 1 in 10, counting the unsure. You'd rather plan your years than wonder how many are left."
        },
        {
         "label": "No, I'd rather not",
@@ -156063,7 +156110,8 @@
    "source": "Gigerenzer & Garcia-Retamero, Psychological Review, 2017",
    "source_kind": "paper",
    "reference": "Gigerenzer & Garcia-Retamero, Cassandra's regret: the psychology of not wanting to know, Psychological Review 124 (2017): 179-196, doi:10.1037/rev0000055",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "philosophy-determinism-1",
@@ -158550,12 +158598,12 @@
        {
         "label": "Nothing",
         "share": 36,
-        "mirror": "Like 36% of players. The money came to you by chance, and keeping it broke no promise."
+        "mirror": "Like 36%, the most common answer. The money came by chance, and keeping it broke no promise."
        },
        {
         "label": "Something, under €5",
-        "share": 41,
-        "mirror": "Like about 4 in 10, the most common answer: a gesture to the stranger, not half your luck."
+        "share": 34,
+        "mirror": "Like about a third of players: a gesture to the stranger, not half your luck."
        },
        {
         "label": "Half: €5",
@@ -158564,8 +158612,8 @@
        },
        {
         "label": "More than half",
-        "share": 6,
-        "mirror": "Like about 6%, most of whom gave it all. Their need felt bigger than your claim."
+        "share": 13,
+        "mirror": "Like about 13%, some of whom gave it all. Their need felt bigger than your claim."
        }
       ]
      }
@@ -158575,7 +158623,8 @@
    "source": "Engel, Experimental Economics, 2011; Dana et al., 2006",
    "source_kind": "paper",
    "reference": "Engel, Dictator games: a meta study, Experimental Economics 14 (2011): 583-610; Dana, Cain & Dawes, What you don't know won't hurt me, Organizational Behavior and Human Decision Processes 100 (2006): 193-201",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "philosophy-fallacies-1",
@@ -160291,7 +160340,8 @@
    "source": "Fischbacher & Föllmi-Heusi, JEEA, 2013",
    "source_kind": "paper",
    "reference": "Fischbacher & Föllmi-Heusi, Lies in disguise: an experimental study on cheating, Journal of the European Economic Association 11 (2013): 525-547, doi:10.1111/jeea.12014",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "philosophy-meaning-1",
@@ -160546,7 +160596,7 @@
    "figure": "none",
    "scene": {
     "type": "poll",
-    "who": "31,000 Guardian readers, Bellos 2016",
+    "who": "32,000 Guardian readers, Bellos 2016",
     "questions": [
      {
       "options": [
@@ -160568,7 +160618,8 @@
    "source": "Nozick, 1969; Bellos, The Guardian, 2016",
    "source_kind": "book",
    "reference": "Nozick, Newcomb's Problem and Two Principles of Choice, in Rescher (ed.), Essays in Honor of Carl G. Hempel, Reidel, 1969; Alex Bellos, Newcomb's problem poll, The Guardian, 2016",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 1
   },
   {
    "id": "philosophy-newcomb-2",
@@ -161564,7 +161615,8 @@
    "source": "Sarkissian et al., Mind & Language, 2010",
    "source_kind": "paper",
    "reference": "Sarkissian, Chatterjee, De Brigard, Knobe, Nichols & Sirker, Is Belief in Free Will a Cultural Universal?, Mind & Language 25 (3), 2010, doi:10.1111/j.1468-0017.2010.01393.x",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "philosophy-responsibility-9",
@@ -162463,7 +162515,8 @@
    "source": "Sender & Milo, Nature Medicine, 2021",
    "source_kind": "paper",
    "reference": "Sender R, Milo R, The distribution of cellular turnover in the human body, Nature Medicine 27, 45–48, 2021; Spalding et al., Cell 122, 133–143, 2005",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "philosophy-ship-of-theseus-7",
@@ -164005,11 +164058,11 @@
       "options": [
        {
         "label": "It's all right",
-        "share": 85
+        "share": 89
        },
        {
         "label": "It's wrong",
-        "share": 15
+        "share": 11
        }
       ]
      },
@@ -164019,23 +164072,24 @@
       "options": [
        {
         "label": "It's all right",
-        "share": 12
+        "share": 11
        },
        {
         "label": "It's wrong",
-        "share": 88
+        "share": 89
        }
       ]
      }
     ],
     "why": "Using a person's body as the tool feels unlike turning a threat aside, even when the sums match.",
-    "same": "You held steady: one for five, judged alike both times. Most didn't: 85% fell to 12%.",
+    "same": "You held steady: one for five, judged alike both times. Most didn't: 89% fell to 11%.",
     "switched": "You switched, like most. The sums were identical; what changed was laying hands on someone."
    },
    "source": "Thomson, 1985; Hauser et al., 2007",
    "source_kind": "paper",
    "reference": "Thomson, The Trolley Problem, Yale Law Journal 94 (6), 1985, pp. 1395-1415; Hauser, Cushman, Young, Jin & Mikhail, A dissociation between moral judgments and justifications, Mind & Language 22 (2007): 1-21",
-   "written": "2026-10-06"
+   "written": "2026-10-06",
+   "pick": 1
   },
   {
    "id": "philosophy-trolley-problems-7",
@@ -164075,7 +164129,8 @@
    "source": "Greene et al., Cognition, 2009",
    "source_kind": "paper",
    "reference": "Greene, Cushman, Stewart, Lowenberg, Nystrom & Cohen, Pushing moral buttons: The interaction between personal force and intention in moral judgment, Cognition 111 (3), 2009, pp. 364-371, doi:10.1016/j.cognition.2009.02.001",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "philosophy-trolley-problems-8",
@@ -166785,7 +166840,8 @@
    "source": "Knittel and Stango, Management Science, 2014",
    "source_kind": "statistics",
    "reference": "Knittel and Stango, Celebrity Endorsements, Firm Value, and Reputation Risk: Evidence from the Tiger Woods Scandal, Management Science, 2014",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "pop_culture-celebrity-10",
@@ -168393,7 +168449,8 @@
    "source": "Stashower, Teller of Tales, 1999",
    "source_kind": "book",
    "reference": "Daniel Stashower, Teller of Tales: The Life of Arthur Conan Doyle, Henry Holt, 1999, https://openlibrary.org/works/OL1943078W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "pop_culture-fan-theories-1",
@@ -168773,7 +168830,8 @@
    "source": "The OR Foundation, Kantamanto research",
    "source_kind": "institution",
    "reference": "The OR Foundation, Dead White Man's Clothes: Kantamanto research, 2022",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "pop_culture-fast-fashion-8",
@@ -168833,7 +168891,8 @@
    "source": "Textile Exchange, Materials Market Report 2024",
    "source_kind": "statistics",
    "reference": "Textile Exchange, Materials Market Report, 2024",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "pop_culture-fast-fashion-9",
@@ -176021,7 +176080,8 @@
    "source": "Facebook IQ, Capturing Attention in Feed, 2016",
    "source_kind": "company",
    "reference": "Facebook IQ, Capturing Attention in Feed: The Science Behind Effective Video Creative, Facebook for Business, 2016",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "pop_culture-why-brands-sell-feelings-2",
@@ -181948,7 +182008,8 @@
    "source": "TheLadders, 2018; Dougherty et al., 1994",
    "source_kind": "paper",
    "reference": "TheLadders, Eye-Tracking Study, 2018; Dougherty, Turban & Callender, Confirming first impressions in the employment interview: a field study of interviewer behavior, Journal of Applied Psychology 79(5), 1994",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "psychology-first-impressions-3",
@@ -182640,7 +182701,8 @@
    "source": "Green, Transportation Human Factors, 2000",
    "source_kind": "paper",
    "reference": "Green, How long does it take to stop? Methodological analysis of driver perception-brake times, Transportation Human Factors 2(3), 2000; Department for Transport, The Highway Code, rule 126, typical stopping distances; AASHTO, A Policy on Geometric Design of Highways and Streets (stopping sight distance), doi:10.1207/sthf0203_1",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "psychology-focus-8",
@@ -184570,7 +184632,8 @@
    "source": "Scullen et al., Journal of Applied Psychology, 2000",
    "source_kind": "paper",
    "reference": "Scullen, Mount & Goff, Understanding the latent structure of job performance ratings, Journal of Applied Psychology, 2000, doi:10.1037/0021-9010.85.6.956",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "psychology-halo-effect-10",
@@ -185356,7 +185419,8 @@
    "source": "Drake et al., J Clin Sleep Med, 2013",
    "source_kind": "paper",
    "reference": "Drake, Roehrs, Shambroom & Roth, Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed, Journal of Clinical Sleep Medicine 9(11):1195-1200, 2013; levels computed with a 5-hour half-life, doi:10.5664/jcsm.3170",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "psychology-joy-1",
@@ -187349,7 +187413,8 @@
    "source": "Epley & Dunning, JPSP, 2000",
    "source_kind": "paper",
    "reference": "Epley & Dunning, Feeling holier than thou: are self-serving assessments produced by errors in self- or social prediction?, Journal of Personality and Social Psychology 79 (2000): 861-875, doi:10.1037/0022-3514.79.6.861",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "psychology-panic-1",
@@ -188084,7 +188149,8 @@
       "note": "A small note in the envelope, no strings: replies rose most."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "psychology-reciprocity-3",
@@ -188384,7 +188450,8 @@
       "note": "Ten times the commission still did not beat working for free."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "psychology-rewards-3",
@@ -190749,7 +190816,8 @@
    "source": "Tversky & Shafir, Psychological Science, 1992",
    "source_kind": "paper",
    "reference": "Tversky & Shafir, The disjunction effect in choice under uncertainty, Psychological Science 3 (1992): 305-309, doi:10.1111/j.1467-9280.1992.tb00678.x",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "psychology-stroop-other-way",
@@ -196547,7 +196615,8 @@
    "source": "CDC; Borchgrevink et al., 2013",
    "source_kind": "institution",
    "reference": "US Centers for Disease Control and Prevention, Clean Hands: When and How to Wash Your Hands; Borchgrevink, Cha & Kim, Hand washing practices in a college town environment, Journal of Environmental Health 75(8), 2013; WHO, Hand Hygiene: Why, How and When?, 2009",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "science-cleaning-6",
@@ -209142,7 +209211,8 @@
    "source": "Boucher & Friot, IUCN, 2017",
    "source_kind": "institution",
    "reference": "Boucher & Friot, Primary Microplastics in the Oceans: A Global Evaluation of Sources, IUCN, 2017",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "science-plastics-9",
@@ -210266,7 +210336,8 @@
    "source": "von Kügelgen, Gresele & Schölkopf, 2021",
    "source_kind": "paper",
    "reference": "von Kügelgen, Gresele & Schölkopf, Simpson's Paradox in COVID-19 Case Fatality Rates: A Mediation Analysis of Age-Related Causal Effects, IEEE Transactions on Artificial Intelligence, 2021, doi:10.1109/tai.2021.3073088",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "science-probability-9",
@@ -210305,7 +210376,8 @@
    "source": "Deckert, Myagkov & Ordeshook, Political Analysis, 2011",
    "source_kind": "paper",
    "reference": "Deckert, Myagkov & Ordeshook, Benford's Law and the Detection of Election Fraud, Political Analysis, 2011, doi:10.1093/pan/mpr014",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "science-probability-10",
@@ -213602,7 +213674,8 @@
    "source": "Wainer, American Scientist, 2007",
    "source_kind": "paper",
    "reference": "Wainer, The most dangerous equation, American Scientist 95:249–256, 2007, doi:10.1511/2007.65.1026",
-   "written": "2026-10-07"
+   "written": "2026-10-07",
+   "pick": 1
   },
   {
    "id": "science-sample-size-2",
@@ -219418,7 +219491,8 @@
       "text": "25 years: 2.7 mm a second, about what DART gave its moonlet."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "space-asteroid-risk-2",
@@ -224562,7 +224636,8 @@
    "source": "NASA, NSTS News Reference Manual, 1988",
    "source_kind": "institution",
    "reference": "NASA, National Space Transportation System Reference, NSTS 1988 News Reference Manual, 1988",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "space-fuel-chemistry-8",
@@ -226126,7 +226201,8 @@
    "source": "JPL Mission Design Handbook, 1983",
    "source_kind": "institution",
    "reference": "Sergeyevsky, Snyder & Cunniff, Interplanetary Mission Design Handbook, Volume I, Part 2: Earth to Mars Ballistic Mission Opportunities, 1990–2005, JPL Publication 82-43, 1983",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "space-launch-windows-7",
@@ -229843,7 +229919,8 @@
    "source": "Launius & Jenkins, Coming Home, NASA, 2012",
    "source_kind": "book",
    "reference": "Launius & Jenkins, Coming Home: Reentry and Recovery from Space, NASA SP-2011-593, 2012, https://openlibrary.org/works/OL18940399W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "space-reusable-boosters-9",
@@ -231030,7 +231107,8 @@
    "source": "Wallner et al., Nature, 2016",
    "source_kind": "paper",
    "reference": "Wallner et al., Recent near-Earth supernovae probed by global deposition of interstellar radioactive 60Fe, Nature 532, 69, 2016, doi:10.1038/nature17196",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "space-star-death-7",
@@ -235851,7 +235929,8 @@
       "text": "Racing speed: nine tenths is air, most of it met by the rider's body."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "sport-cheap-or-expensive-3",
@@ -239367,7 +239446,8 @@
    "source": "ONS, Overseas Travel and Tourism, 2012",
    "source_kind": "statistics",
    "reference": "Office for National Statistics, Overseas Travel and Tourism, Monthly Release, October 2012",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "sport-hosting-9",
@@ -239447,7 +239527,8 @@
    "source": "IOC, Olympic results, Rio 2016",
    "source_kind": "statistics",
    "reference": "International Olympic Committee, Official Results Book, Rio 2016 Olympic Games, 2016",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "sport-hot-hand-1",
@@ -240639,7 +240720,8 @@
    "source": "Mallon, The 1904 Olympic Games",
    "source_kind": "book",
    "reference": "Mallon, The 1904 Olympic Games: Results for All Competitors in All Events, McFarland, 1999, https://openlibrary.org/works/OL1929938W",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "sport-modern-10",
@@ -243728,7 +243810,7 @@
     "Kicks to survive scored more"
    ],
    "correct": 1,
-   "answer": "Kicks to win scored far more often: about 92% against 62%, in Jordet and Hartman's study of World Cup, European Championship and Copa América shoot-outs. Same spot, same goal, same kind of kicker; only what a miss would mean had changed. The goal was the same width; the stakes were not.",
+   "answer": "Kicks to win scored far more often: about 92% against 62%, in Jordet and Hartman's study of World Cup, European Championship and Champions League shoot-outs. Same spot, same goal, same kind of kicker; only what a miss would mean had changed. The goal was the same width; the stakes were not.",
    "move": "The same task changes odds when failure, not success, is on the line.",
    "ask": "Do I act differently when avoiding failure, rather than chasing success, is the point?",
    "trap": "Assuming a penalty is a penalty, whatever hangs on it.",
@@ -243751,7 +243833,8 @@
    "source": "Jordet & Hartman, JSEP, 2008",
    "source_kind": "paper",
    "reference": "Jordet & Hartman, Avoidance motivation and choking under pressure in soccer penalty shootouts, Journal of Sport & Exercise Psychology, 2008, doi:10.1123/jsep.30.4.450",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "sport-set-pieces-9",
@@ -248774,7 +248857,8 @@
    "source": "Kobak et al., Science Advances, 2025",
    "source_kind": "paper",
    "reference": "Kobak, González-Márquez, Horvát & Lause, Delving into LLM-assisted writing in biomedical publications through excess vocabulary, Science Advances, 2025, doi:10.1126/sciadv.adt3813",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "technology-chatbots-7",
@@ -248847,7 +248931,8 @@
    "source": "Jones & Bergen, UC San Diego, 2025",
    "source_kind": "paper",
    "reference": "Jones & Bergen, Large Language Models Pass the Turing Test, arXiv, 2025",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "technology-chatbots-9",
@@ -258535,7 +258620,7 @@
     "Crowded signals interfere with one another"
    ],
    "correct": 0,
-   "answer": "They are sized for independent callers. Since A. K. Erlang's work in 1917, engineers have provided lines for the chance that unrelated calls overlap: a small share of subscribers at once. A disaster makes everyone call in the same minutes. On 7 July 2005, London's mobile networks were swamped within minutes of the bombs.",
+   "answer": "They are sized for independent callers. Since A. K. Erlang's work in 1917, engineers have provided lines for the chance that unrelated calls overlap: a small share of subscribers at once. A disaster makes everyone call in the same minutes. On 7 July 2005, after the bombs, every mobile network in London was jammed.",
    "move": "Capacity built for separate chances fails when one event moves everyone together.",
    "ask": "Where have I planned for separate chances when one event will move everyone at once?",
    "trap": "Blaming priority for emergency calls rather than everyone calling at once.",
@@ -258558,7 +258643,8 @@
    "source": "London Assembly, 7 July Review Committee, 2006",
    "source_kind": "institution",
    "reference": "London Assembly, Report of the 7 July Review Committee, Greater London Authority, 2006",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "technology-telephones-9",
@@ -259821,7 +259907,8 @@
    "source": "Petrov et al., NeurIPS, 2023",
    "source_kind": "paper",
    "reference": "Petrov, La Malfa, Torr & Bibi, Language Model Tokenizers Introduce Unfairness Between Languages, NeurIPS, 2023, doi:10.52202/075280-1608",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "technology-training-8",
@@ -270206,7 +270293,8 @@
    "source": "Folger Shakespeare Library, 2016",
    "source_kind": "institution",
    "reference": "https://www.folger.edu/blogs/shakespeare-and-beyond/shakespeare-and-cervantes-400-years/",
-   "written": "2026-09-27"
+   "written": "2026-09-27",
+   "pick": 1
   },
   {
    "id": "weird_facts-dates-8",
@@ -271225,7 +271313,8 @@
       "note": "Astronauts on a Space Shuttle felt at most about 3 g."
      }
     ]
-   }
+   },
+   "pick": 1
   },
   {
    "id": "weird_facts-fastest-6",

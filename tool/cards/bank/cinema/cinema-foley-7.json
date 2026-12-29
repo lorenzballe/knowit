@@ -36,5 +36,6 @@
   "source": "ITU-R BT.1359, 1998",
   "source_kind": "standard",
   "reference": "International Telecommunication Union, Recommendation ITU-R BT.1359-1, Relative Timing of Sound and Vision for Broadcasting, 1998",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "pick": 1
 }

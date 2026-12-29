@@ -13,7 +13,7 @@
     "Modelling deaths from the calorie shortfall"
   ],
   "correct": 1,
-  "answer": "Counting all deaths above the pre-war level. The memorandum compared each war year's civilian deaths with peacetime and credited the whole excess to the blockade, including extra deaths from tuberculosis and the influenza of 1918. Hunger made both deadlier, yet influenza also killed the well fed.",
+  "answer": "Counting all deaths above the pre-war level. The memorandum compared each war year's civilian deaths with peacetime and credited the whole excess to the blockade, including extra deaths from tuberculosis, though not the late-1918 flu surge. Hunger made disease deadlier, yet not every excess death was hunger's.",
   "move": "An excess over a baseline counts everything that changed, not only the cause named.",
   "ask": "When one cause gets the blame for a big number, what else is hiding in it?",
   "trap": "Taking an official death toll as a count of named cases.",
@@ -37,5 +37,6 @@
   "source": "Cox, Economic History Review, 2015",
   "source_kind": "paper",
   "reference": "Cox, Hunger Games: or How the Allied Blockade in the First World War Deprived German Children of Nutrition, and Allied Food Aid Subsequently Saved Them, Economic History Review, 2015",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "pick": 1
 }

@@ -37,7 +37,6 @@ Each line: card id | the claim | what to search for.
 
 - art-motives-9 | Charney, The Art of Forgery (Phaidon, 2015) as support for the argument that confessed forgers' stated motives are a self-selected sample | Charney Art of Forgery motives confessions forgers caught
 - art-detection-6 | reference https://pubs.rsc.org/en/content/articlehtml/2026/ay/d6ay90027e (Analytical Methods, 2026) supports the 1650-1950 radiocarbon plateau | radiocarbon calibration plateau 1650 1950 canvas dating
-- art-marble-9 | "around three quarters of what leaves [Carrara's] quarries goes to crushing plants" (calcium carbonate), and The Dial article exists at that URL | Carrara marble quarry percentage blocks vs calcium carbonate debris
 - art-bronze-9 | radiocarbon range "about 1021 to 1153" and the citation Calcagnile, Quarta, D'Elia et al., Nucl. Instrum. Methods B, 2019, title "Solving an historical puzzle: radiocarbon dating the Capitoline she wolf" | Capitoline wolf radiocarbon 1021 1153 Calcagnile
 - art-detection-10 | Hendriks, Hajdas et al., PNAS 2019: paint on a painting dated 1866 had linseed oil from flax harvested after 1958 | Hendriks Hajdas PNAS 2019 uncovering modern paint forgeries radiocarbon
 - art-famous-fakes-9 | "Hundreds of his pictures are now known" and "probably French" (Spanish Forger) | Spanish Forger number of works Voelkle French
@@ -64,14 +63,12 @@ Each line: card id | the claim | what to search for.
 - cinema-new-wave-10 | Cahiers du cinéma special New Wave issue is no. 138, December 1962 | "Cahiers du cinéma 138 décembre 1962 nouvelle vague"
 - cinema-hitchcock-6 | The Pleasure Garden shot at Emelka, Munich, and on location in Italy; Hitchcock watched Murnau at UFA | "Pleasure Garden 1925 Emelka Munich Hitchcock Murnau Last Laugh"
 - cinema-budgets-10 | a studio unit shoots about 2 to 3 script pages a day; Singleton, Film Scheduling, 2nd edn, Lone Eagle, 1991 | "studio feature script pages per day shooting schedule"
-- cinema-editing-7 | Barry Salt, Statistical Style Analysis of Motion Pictures, Film Quarterly 28(1), 1974 | "Salt 1974 Film Quarterly statistical style analysis"
 - cinema-cgi-6 | Fisher, "Escaping from Chains", American Cinematographer, October 2000 (O Brother digital grade) | "Escaping from Chains American Cinematographer O Brother"
 - cinema-miniatures-9 | American Cinematographer, January 1978 special issue on Close Encounters (cloud tank) | "American Cinematographer January 1978 Close Encounters cloud tank"
 - cinema-kubrick-7 | Kubrick approved the open-matte full-frame transfer of The Shining for home video | "The Shining open matte Kubrick approved 4:3 video"
 
 ## cinema-B
 
-- cinema-foley-7 | ITU-R BT.1359-1 (1998): viewers detect sound leading picture from about 45 ms and sound lagging from about 125 ms | "ITU-R BT.1359 detectability threshold +45 ms -125 ms"
 - cinema-silence-9 | No Country for Old Men contains about 16 minutes of Carter Burwell score (reference is the film itself) | "No Country for Old Men Carter Burwell 16 minutes of music"
 - cinema-unfinished-10 | About 37 minutes of Something's Got to Give were assembled in 2001 for AMC's Marilyn: The Final Days, including the swim scene | "Marilyn The Final Days 2001 37 minutes Something's Got to Give"
 - cinema-hits-7 | Demon Slayer: Mugen Train and The Eight Hundred each took over $450 million and are the two contenders for 2020's top worldwide film | "2020 worldwide box office The Eight Hundred Demon Slayer"
@@ -95,7 +92,6 @@ Each line: card id | the claim | what to search for.
 
 - economics-minimum-wage-7 | the government's target of two-thirds of median hourly earnings for the National Living Wage was met in 2024, one of the OECD's highest ratios; reference "Low Pay Commission Report 2024", dated 2025 | Low Pay Commission Report 2024 publication date; NLW two-thirds median 2024 met
 - economics-four-day-week-10 | Belgian law of 3 October 2022 (Labour Deal) lets full-time staff ask to fit 38 hours into four days of up to 9.5 hours; employer may refuse in writing | loi 3 octobre 2022 dispositions diverses relatives au travail semaine de quatre jours 9,5 heures
-- economics-four-day-week-8 | after the Second World War men led the Kellogg departments back to eight hours; the last six-hour holdouts, mostly women, lost it in 1985 | Hunnicutt Kellogg's Six-Hour Day 1985 end women
 - economics-four-day-week-6 | Microsoft Japan's 39.9% rise was sales per employee, August 2019 vs August 2018; reference title "Work Life Choice Challenge 2019 Summer" results, October 2019 | Microsoft Japan Work Life Choice Challenge 2019 summer results sales per employee August 2018
 - economics-anchoring-7 | Northcraft & Neale 1987: most agents denied the list price influenced them while students admitted it | Northcraft Neale 1987 experts amateurs real estate agents denied listing price
 - economics-digital-money-9 | zero merchant fee on UPI since January 2020 rests on PSS Act 2007 s.10A inserted by Finance (No. 2) Act 2019 | Payment and Settlement Systems Act section 10A Finance (No. 2) Act 2019 zero MDR UPI
@@ -107,7 +103,6 @@ Each line: card id | the claim | what to search for.
 - economics-chokepoints-8 | Red Sea war-risk cover rose from 0.05% to 0.7% of hull value per transit (reference is a law-firm blog, policyholderpulse.com) | Reuters / Lloyd's List "Red Sea war risk premium 0.7% hull value January 2024"; replace the URL with a Reuters or Lloyd's List page if found
 - economics-subscriptions-8 | auto-renewal cut trial sign-ups by 24% and left about 10% fewer subscribers two years on; 2.1 million readers | Miller Sahni Strulov-Shlain "Sophisticated Consumers with Inertia" abstract
 - economics-groceries-9 | tailoring prices by store would raise chains' profits by about 7% | DellaVigna Gentzkow "Uniform Pricing in U.S. Retail Chains" abstract profits 7 percent
-- economics-2008-10 | the guarantee covered about €400 billion of six banks' liabilities; GDP under €190 billion; rescue cost about €64 billion (also that the oireachtas.ie URL resolves) | "Irish bank guarantee 2008 €440 billion liabilities GDP" and Oireachtas Banking Inquiry chapter 7
 - economics-subscriptions-9 | FCA found about 6 million policyholders overpaying, some £1.2 billion in 2018 | FCA general insurance pricing practices final report 6 million £1.2bn
 - economics-2008-9 | Goldman Sachs, Société Générale and Deutsche Bank each received more than $11 billion of AIG counterparty payments | AIG March 2009 counterparty disclosure Goldman 12.9 SocGen 11.9 Deutsche 11.8
 - economics-1929-6 | Lebergott about 17% against Darby about 10% unemployment for 1936 | Darby 1976 JPE "Three-and-a-Half Million U.S. Employees Have Been Mislaid" 1936 16.9 9.9
@@ -160,7 +155,6 @@ Each line: card id | the claim | what to search for.
 
 ## history-A
 
-- history-british-7 | opium about a sixth of British India's revenue in the 1870s-80s, second only to land tax (Richards, Modern Asian Studies 15, 1981, 59-82) | British India opium revenue share of total revenue 1880; Richards 1981 Modern Asian Studies pages
 - history-guilds-10 | Basel, outside the Empire, allowed the engine ribbon loom and its ribbon trade flourished | Basel Bandmühle Kunststuhl introduction 1660s ribbon industry
 - history-the-fall-6 | Odoacer struck coins in Nepos's name until Nepos's death in 480 | Odoacer coinage in the name of Julius Nepos tremissis 476-480
 - history-plague-8 | England regained its pre-plague population (about 4.5-5 million) only in the early 1600s; about 2 million in the mid-1400s | Broadberry Campbell British Economic Growth England population 1348 1450 1600
@@ -180,14 +174,9 @@ Each line: card id | the claim | what to search for.
 - history-old-maps-7 | portolan Mediterranean rotated several degrees anticlockwise, leading explanation magnetic declination with the needle east of true north | portolan chart rotation magnetic declination Campbell History of Cartography
 - history-food-8 | ~450 g biscuit + ~4.5 l beer a day plus weekly stores ≈ 2,000 kcal/day; full ration about 5,000 kcal (Macdonald 2004) | Macdonald Feeding Nelson's Navy ration calories
 - history-hygiene-10 | about 300,000 working horses in London around 1900 (Thompson 1970); ~10 kg dung per horse per day | F.M.L. Thompson Victorian England horse-drawn society London horses 1900
-- history-lost-countries-9 | Fazal (2007) finds buffer states between rivals much likelier to die; Korea 1910 as a buffer case | Fazal State Death buffer states Korea
 - history-france-10 | in Rouen women brought most unilateral divorce petitions (Phillips 1980; about 70%) | Phillips Rouen divorce 1792 women petitions percentage
-- history-industrial-7 | height of native-born US men fell by a couple of centimetres between cohorts born c.1830 and c.1860 (Komlos 1998) | antebellum puzzle height decline 1830 1860 cohorts centimetres Komlos
 - history-hygiene-9 | 1951 census: more than a third of households in England and Wales had no fixed bath (recalled ~37.6%) | 1951 census housing report fixed bath households percentage England Wales
-- history-food-7 | the 1918 Reichsgesundheitsamt memorandum's 763,000 was excess civilian deaths over pre-war mortality, including TB and 1918 influenza; Cox 2015 discusses it | Cox 2015 Hunger Games 763,000 memorandum method influenza
-- history-hygiene-8 | "Many of those coffins were small": a large share of deaths in Liverpool's poor districts c.1840 were under five | Chadwick 1842 Liverpool deaths under five proportion labourers
 - history-clothes-8 | Florence 1343: forbidden garments already owned kept if registered and sealed for a fee; register (Prammatica 1343–45) survives. Register and paying to wear confirmed by search; seal-for-fee mechanism not | Florence 1343 prammatica vesti bollate sigillo gabella
-- history-food-10 | Irish ports closed to food exports 1782–83; lost potato crop held several times the food in grain exported; imports far exceeded exports by 1847 | Ó Gráda Black '47 exports imports 1847; 1782 Irish embargo food exports
 - history-france-9 | Rudé's vainqueurs list: several hundred men, mostly artisans of Faubourg Saint-Antoine, a few dozen soldiers | Rudé vainqueurs de la Bastille occupations soldiers number
 - history-1848-6 | Sonderbund War (Nov 1847) killed about a hundred | Sonderbund war casualties dead
 - history-industrial-9 | about 50,000 hours by hand vs about 135 hours on Roberts's self-acting mule (1825) for 100 lb of cotton (Catling via Allen) | Allen British Industrial Revolution 50,000 hours 135 hours mule Catling
@@ -209,7 +198,6 @@ Each line: card id | the claim | what to search for.
 - human_body-bone-strength-9 | Only about a third of vertebral fractures come to medical attention (Cummings & Melton, Lancet 2002). | Cummings Melton 2002 Lancet vertebral fractures one third clinical attention
 - human_body-blood-types-8 | Rh-negative among Han Chinese is around 0.3 to 0.5%, nicknamed panda blood. | Rh-negative frequency Han Chinese 0.3% panda blood
 - human_body-fingerprints-8 | Warman & Ennos 2009 pulled a fingertip across a smooth sheet of Perspex. | Warman Ennos 2009 J Exp Biol fingerprints friction perspex
-- human_body-circulation-7 | Veins hold about two thirds of the blood, arteries under a fifth, capillaries under a tenth. | blood volume distribution veins 64% arteries 13% capillaries 7%
 - human_body-heartbeat-6 | Levine found mammals averaging under a billion beats a lifetime. | Levine 1997 JACC rest heart rate life expectancy 7.3 x 10^8 beats
 
 ## human_body-B
@@ -244,12 +232,10 @@ Each line: card id | the claim | what to search for.
 ## language-B
 
 - language-double-negatives-6 | "Standard English and German are the outliers" among the 11 of 206 WALS languages that bar predicate negation beside negative indefinites (English may be coded "mixed behaviour") | WALS feature 115A value for English and German
-- language-irregular-verbs-6 | irregular verbs are more than half of past-tense tokens in running text, and Cuskley et al. 2014 found that share roughly steady | Cuskley 2014 PLOS One irregular token proportion COHA; irregular verbs share of past tense tokens corpus
 - language-japanese-10 | MEXT's 2017 final report found 62 illegal amakudari cases; the Waseda placement dates from 2015; top civil servant resigned | 文部科学省 再就職等問題 最終まとめ 62件 2017
 - language-italian-8 | magari "probably came in through the Greek-speaking south"; the Crusca URL .../magari-o-forse-risolveremo-i-vostri-dubbi/35661 exists and states the Greek origin | Accademia della Crusca magari etimologia makári
 - language-regional-slang-8 | Google's calculator and Wolfram Alpha converted "hella" units around 2010 | Google calculator hella prefix 2010 Wolfram Alpha
 - language-internet-slang-6 | byline Weinsberg, Adamic & Develin for Facebook's 2015 "The Not-So-Universal Language of Laughter" (figures 51/34/13/1.9% are believed right) | Facebook research laughter haha lol 2015 authors
-- language-internet-slang-7 | Henry Spencer's Toronto Usenet tapes 1981-1991; Google's "20 Year Usenet Timeline" announcement, December 2001 | Google 20 year Usenet timeline Henry Spencer archive
 - language-old-slang-7 | "odd, strange" sense of rum dates from the late 18th century | OED rum adj.2 odd strange first citation 1774
 - language-old-slang-9 | Vaux compiled the Vocabulary of the Flash Language in 1812 at Newcastle, dedicated it to the commandant, printed London 1819 | James Hardy Vaux vocabulary flash language 1812 Newcastle Skottowe
 - language-regional-slang-10 | the spelling craic first appears in a dictionary in 1977; Dolan's Dictionary of Hiberno-English (2nd ed. 2004) covers crack/craic | craic first dictionary 1977 Ó Dónaill; Dolan Hiberno-English crack
@@ -258,7 +244,6 @@ Each line: card id | the claim | what to search for.
 ## medicine-A
 
 - medicine-cold-chain-9 | US HHS OIG 2012 (OEI-04-10-00430): independent monitors in the vaccine fridges of 45 VFC providers for two weeks; at about three quarters (76%) vaccine spent at least 5 cumulative hours outside 2 to 8 °C | OIG "Vaccines for Children Program: Vulnerabilities in Vaccine Management" 2012 76% 45 providers 5 hours
-- medicine-resistance-9 | COMBAT study (Arcilla et al., Lancet Infect Dis 2017): 34% of Dutch travellers acquired ESBL bacteria, 75% of those returning from southern Asia; most carriers lost them within a few months | Arcilla COMBAT ESBL travellers 34.3% southern Asia 75% median carriage duration
 - medicine-robots-9 | scenario inputs: robot about $1.5 million, servicing about $150,000 a year, 7-year life, 300 operations a year, as in Barbash & Glied NEJM 2010 | Barbash Glied 2010 robot-assisted surgery cost $1.5 million service contract 7 years
 - medicine-robots-7 | da Vinci EndoWrist instruments programmed for about 10 lives, later raised for some (to 12-18, 2020 Extended Use Program); the 10-K describes the usage limits; reset firms (SIS, Restore, Rebotix) sued in US antitrust courts | Intuitive Extended Use Program instrument lives; Intuitive 10-K 2023 instrument uses; SIS v Intuitive antitrust
 - medicine-cold-chain-6 | Benin's first controlled-temperature-chain MenAfriVac campaign (2012, Banikoara) reached about 150,000 people | MenAfriVac controlled temperature chain Benin Banikoara 2012 number vaccinated
@@ -275,7 +260,6 @@ Each line: card id | the claim | what to search for.
 ## medicine-B
 
 - medicine-chronic-8 | with symptom-based criteria the fibromyalgia sex ratio is "under 2 women to 1 man" (from about 9:1 under the 1990 tender-point criteria) | Wolfe Walitt Perrot Rasker Hauser 2018 PLOS One fibromyalgia sex ratio biased assessment e0203755
-- medicine-hospitals-6 | Hogan et al. BMJ 2015: 3.6% of deaths more likely than not avoidable, across 34 trusts; no significant association with the hospital's standardised mortality ratio (question now says "thousands" of notes, not 2,000) | Hogan 2015 BMJ PRISM 2 avoidability hospital deaths 34 trusts 3.6%
 - medicine-germ-theory-8 | reference: Tröhler, "Statistics and the British controversy about the effects of Joseph Lister's system of antisepsis for surgery, 1867-1890", JRSM, 2015 (title and year from memory) | Tröhler 2015 Journal of the Royal Society of Medicine Lister antisepsis statistics
 - medicine-barbers-10 | Mary Rose barber-surgeon's cabin held razors, a shaving bowl, a pewter bleeding bowl, a mortar, a mallet, syringes and a silk velvet coif; reference Gardiner with Allen (eds), Before the Mast, 2005 | Mary Rose barber-surgeon cabin finds coif razors bleeding bowl
 - medicine-barbers-8 | reference Dingwall, A Famous and Flourishing Society: History of the Royal College of Surgeons of Edinburgh 1505-2005, EUP, 2005; aqua vitae monopoly in the 1505 Seal of Cause, ratified 1506 | Dingwall Famous and Flourishing Society Edinburgh surgeons aqua vitae 1505
@@ -325,29 +309,24 @@ Each line: card id | the claim | what to search for.
 
 - nature-rainforests-9 | Lovejoy & Nobre 2018: threshold 20–25%, ~17% already gone (basin or Brazil?)
 - nature-coral-9 | Eyre 2018: sediment dissolution ~10× as sensitive as coral growth
-- nature-deep-sea-8 | Bell 2025: ~0.001%, ~4,000 km² seen, mostly US/Japan/NZ, "a tenth of Belgium"
 - nature-root-networks-6 | kauri stump water in at night, stalls by day (Bader & Leuzinger 2019)
 - nature-echolocation-8 | jamming playback: bats miss far more (Corcoran & Conner 2014)
 - nature-deep-sea-6 | dark-oxygen critics partly funded by mining company
 
 ## nature-B
 
-- nature-ants-6 | about two in five Temnothorax workers inactive most of the time (Charbonneau & Dornhaus, Behav Ecol Sociobiol 2015; exact title) | Charbonneau Dornhaus 2015 inactive workers percentage Temnothorax
 - nature-dinosaurs-9 | about 83% of lizard and snake species vanish at the K-Pg boundary in western North America (Longrich, Bhullar & Gauthier, PNAS 2012) | Longrich Bhullar Gauthier 2012 mass extinction lizards snakes 83%
 - nature-migration-10 | globe skimmer crosses India–East Africa via Maldives each year, arriving October, circuit of 14,000–18,000 km over several generations (Anderson, J. Tropical Ecology, 2009) | Anderson 2009 dragonflies migrate western Indian Ocean Pantala 14,000 18,000 km
 - nature-recent-losses-7 | about 55 of the Society Islands' 61 Partula species vanished from the wild (was "the islands' 61" for Tahiti+Moorea only) | Partula Society Islands 61 species extinct in wild Euglandina Haponski 2019
 - nature-bringing-back-8 | sperm from four dead northern white males; about 29 pure northern white embryos by 2025 | BioRescue northern white rhino embryos 2025 number sperm bulls
 - nature-migration-9 | FAO: 40 million locusts per km², ~2 g each eating own weight, 1 km² swarm eats as much as 35,000 people; reference citation generic | FAO Locust Watch FAQ desert locust 35,000 people 40 million per square kilometre
 - nature-dinosaurs-10 | Corral Bluffs: largest mammals ~6 kg within 100,000 years, ~50 kg by 700,000 years with first legumes (Lyson et al. 2019) | Lyson 2019 Corral Bluffs mammal body mass 700,000 years legumes
-- nature-bees-7 | Aizen et al. 2009: direct loss without pollinators 3 to 8% of crop output | Aizen Garibaldi Cunningham Klein 2009 Annals of Botany 3-8% production loss
 - nature-migration-8 | silver Y moths cover several hundred km a night (Chapman et al., Science 2010) | Chapman 2010 silver Y migration km per night radar
 - nature-ants-10 | tandem-running leaders about four times slower than alone (Franks & Richardson, Nature 2006) | Franks Richardson 2006 teaching tandem running leader four times slower
-- nature-clouds-6 | clouds reflect ~45 W/m², trap ~30 W/m², net ~15–20 W/m² cooling (ERBE/CERES) | cloud radiative effect ERBE CERES shortwave longwave net global mean
 - nature-recent-losses-10 | 2006 baiji survey: six weeks, two boats, about 3,400 km; bycatch incl. electrofishing blamed (Turvey et al. 2007) | Turvey 2007 baiji survey 3,400 km six weeks two vessels
 - nature-bees-9 | worker-laid eggs removed usually within a day (Ratnieks & Visscher 1989) | Ratnieks Visscher 1989 worker policing eggs removed 24 hours
 - nature-forecasting-10 | southern-hemisphere skill had nearly caught up by the early 2000s (Simmons & Hollingsworth 2002) | Simmons Hollingsworth 2002 QJRMS southern hemisphere skill gap
 - nature-storms-6 | reference authors/venue: Wakimoto et al., Monthly Weather Review, 2016 | Wakimoto 2016 aerial damage survey El Reno tornado mobile radar
-- nature-storms-9 | reference lead author/venue: Arndt et al., BAMS, 2009; eye on radar 19 Aug 2007 | Arndt 2009 overland reintensification Tropical Storm Erin BAMS
 - nature-clouds-10 | SNOWIE seeding lines matched by radar lines (French et al., PNAS 2018) | French 2018 PNAS precipitation formation orographic cloud seeding SNOWIE
 - nature-clouds-7 | Lau & Wu 2003 GRL supports much tropical-ocean rain being warm rain | Lau Wu 2003 warm rain processes tropical oceans GRL
 - nature-bringing-back-6 | hundreds of millions of private money invested in de-extinction | Colossal Biosciences total funding raised
@@ -357,7 +336,6 @@ Each line: card id | the claim | what to search for.
 - philosophy-trolley-problems-9 | utilitarian respondents showed no greater readiness to give to distant people (Kahane et al. 2015)
 - philosophy-arrow-of-time-10 | Wang et al. 2002: entropy-consuming trajectories up to ~2 s, latex bead
 - philosophy-presentism-10 | Zimmerman et al. pick CMB rest frame as privileged foliation
-- philosophy-trolley-problems-7 | Greene 2009: pole ≈ hands (~1/3), trapdoor switch ~60%
 - philosophy-virtue-9 | Johnson, Virtue and Right, Ethics 113(4) 2003 liar example
 - philosophy-arrow-of-time-9 | Egan & Lineweaver 2010: SMBH ~3e104 k, CMB ~1e89 k
 - philosophy-duty-8 | Chituc 2016: fewer say "ought" in blameless condition
@@ -370,7 +348,6 @@ Each line: card id | the claim | what to search for.
 
 - philosophy-stoics-6 | Seneca's "sail unless something prevents" in De Beneficiis 4.34 / De Tranquillitate 13
 - philosophy-responsibility-9 | Aspinwall 2012: 181 judges, 13.93 → 12.83 years
-- philosophy-responsibility-8 | Sarkissian 2010 results across US/HK/India/Colombia
 - philosophy-eastern-8 | Bechert 1988 Göttingen short chronology ~400 BC
 - philosophy-socrates-10 | Bloch chapter title in Brickhouse & Smith 2002
 - philosophy-socrates-7 | Diogenes Laertius 2.42: 80 more votes for death
@@ -385,8 +362,6 @@ Each line: card id | the claim | what to search for.
 - pop_culture-colours-9 | Aio was enjoined from using large blocks/swaths of plum (Pantone 676C) or similar shades; S.D. Tex. 2014 | T-Mobile v. Aio Wireless 991 F.Supp.2d 888 injunction scope
 - pop_culture-sneakers-9 | Forbes reported a 5% royalty; Jordan Brand revenue $5.1bn in FY2022; Jordan's NBA career salaries about $94m (reference is a generic "Forbes, 2022") | Forbes Michael Jordan Nike royalty 2022 $256 million
 - pop_culture-fast-fashion-9 | about 98% of recycled polyester comes from PET bottles, per Textile Exchange Materials Market Report 2023 | Textile Exchange Materials Market Report 2023 recycled polyester PET bottles share
-- pop_culture-fast-fashion-8 | polyester was about 57% of global fibre production in 2023, cotton about a fifth (Textile Exchange MMR 2024) | Textile Exchange Materials Market Report 2024 polyester 57%
-- pop_culture-fast-fashion-7 | OR Foundation: about 40% of Kantamanto's imports leave as waste; about 15 million garments a week | OR Foundation Kantamanto 40% 15 million garments per week
 - pop_culture-memes-8 | Billboard added YouTube data to the Hot 100 the same week Harlem Shake debuted at No. 1 (chart dated 2 March 2013); reference is a descriptive citation | Billboard Harlem Shake debuts No. 1 YouTube data Hot 100
 - pop_culture-colours-7 | Hermès's cream box card ran out in wartime Paris and orange paperboard was all that remained (company account; year dropped) | Hermès orange box history Second World War
 - pop_culture-forums-10 | Korean Constitutional Court case 2010Hun-Ma47, 23 August 2012; SK Communications 2011 breach about 35 million users; abusive comments "fell only modestly" | Korea constitutional court internet real-name system 2010Hun-Ma47
@@ -401,7 +376,6 @@ Each line: card id | the claim | what to search for.
 
 ## pop_culture-B
 
-- pop_culture-fan-clubs-10 | about 20,000 readers cancelled The Strand after Holmes's death in 1893; The Strand sold roughly 500,000 copies | Stashower Teller of Tales Strand 20,000 cancellations circulation 500,000
 - pop_culture-streaming-9 | HBO Max paid $425 million for five years of Friends (reported July 2019, cited as The Wall Street Journal) | WSJ July 2019 WarnerMedia Friends $425 million HBO Max
 - pop_culture-fan-clubs-7 | NYT article "TikTok Teens and K-Pop Stans Say They Sank Trump Rally" by Lorenz, Browning and Frenkel, 21 June 2020; fire department counted about 6,200 inside a 19,000-seat arena | Tulsa fire marshal 6,200 BOK Center attendance
 - pop_culture-tabloids-10 | Curtice, "Was It The Sun Wot Won It Again?", CREST Working Paper 75, 1999 exists as cited | Curtice CREST working paper 75 1999 Sun
@@ -409,7 +383,6 @@ Each line: card id | the claim | what to search for.
 - pop_culture-fan-clubs-9 | Kiss Army founded 1975 by Bill Starkey and Jay Evans in Terre Haute; they pestered WVTS until it played Kiss | Kiss Army Bill Starkey Jay Evans WVTS Terre Haute
 - pop_culture-sitcoms-10 | Friends cast bargained together from season 3 (1996), reportedly at Schwimmer's urging; about $1m per episode in the last two seasons | Friends cast collective negotiation 1996 Schwimmer
 - pop_culture-streaming-7 | Netflix net adds 5.9m (Q2), 8.8m (Q3), 13.1m (Q4 2023); reference is the Q3 letter only | Netflix Q4 2023 paid net additions 13.1 million
-- pop_culture-celebrity-9 | Knittel and Stango estimate sponsors lost $5–12 billion; endorsement income about $100 million a year | Knittel Stango Tiger Woods $5-12 billion
 - pop_culture-style-8 | NYC tattoo ban 1961–1997 after hepatitis; Oklahoma legalised in 2006 | New York City tattoo ban lifted 1997 Oklahoma 2006
 - pop_culture-music-6 | longbox about 30 cm, dropped 1993; R.E.M. Out of Time petition 1991 | longbox phased out 1993 Rock the Vote Out of Time
 - pop_culture-fan-clubs-8 | Galbraith and Karlin (eds.), Idols and Celebrity in Japanese Media Culture, 2012, discusses AKB48 ballots/handshake tickets | Idols and Celebrity in Japanese Media Culture AKB48 chapter
@@ -422,7 +395,6 @@ Each line: card id | the claim | what to search for.
 - psychology-breaking-them-9 | about nine in ten who lapsed returned to regular smoking (Brandon, Tiffany, Obremski & Baker 1990) | Brandon 1990 postcessation cigarette use lapse relapse percentage
 - psychology-mnemonics-7 | Baltes & Kliegl 1992: method-of-loci training "over dozens of sessions" widened the young-old gap until scores "barely overlapped" | Baltes Kliegl 1992 negative age differences mnemonic skill robust sessions overlap
 - psychology-false-memories-8 | about a fifth reported a nonbelieved memory; belief usually withdrawn after social feedback, often from family; doi:10.1177/0956797610379865 | Mazzoni Scoboria Harvey 2010 nonbelieved memories social feedback
-- psychology-focus-7 | Posner & Cohen 1984: facilitation for roughly the first 150 ms, inhibition after about 300 ms | Posner Cohen 1984 inhibition of return SOA facilitation 150 ms
 - psychology-streaks-7 | Charness & Gneezy 2009: former non-regulars went about twice as often after the pay (8 visits in a month) stopped | Charness Gneezy 2009 incentives to exercise doubled attendance non-regulars
 - psychology-focus-10 | Most et al. 2001: attending white shapes, a white unexpected cross was usually noticed, black mostly missed, grey in between | Most Simons 2001 "how not to be seen" white grey black cross noticing rates
 - psychology-cues-6 | Tricomi et al. 2009 reported a habit after 3 days of training; de Wit et al. 2018 reported five failures to induce habits | de Wit 2018 five failures experimental habit induction Tricomi 2009
@@ -451,7 +423,6 @@ Each line: card id | the claim | what to search for.
 ## psychology-B
 
 - psychology-why-we-cry-9 | across 41 countries tears did not lower competence ratings in general, only under particular conditions (ResearchGate preprint reference) | Zickfeld 41 countries tears competence "only under specific circumstances" published version
-- psychology-halo-effect-9 | rater effects were more than half of rating variance; actual performance about a fifth | Scullen Mount Goff 2000 latent structure job performance ratings idiosyncratic rater 62%
 - psychology-fear-7 | 70% significant tonic immobility, 48% extreme, of 298 women (Stockholm) | Möller Söndergaard Helström 2017 tonic immobility 298 women 70% 48%
 - psychology-why-we-dream-8 | non-dreamers reported dreams on roughly half of REM awakenings, dreamers over nine in ten | Goodenough Shapiro Holden Steinschriber 1959 dreamers nondreamers recall percentage
 - psychology-sunk-cost-10 | 85% would finish with $9m spent; about one in six would invest with nothing spent | Arkes Blumer 1985 radar-blank plane 85% 16.7%
@@ -492,16 +463,13 @@ Each line: card id | the claim | what to search for.
 - science-plastics-9 | reference "Allsopp & Vianello, Poly(Vinyl Chloride), Ullmann's Encyclopedia of Industrial Chemistry, Wiley-VCH, 2000" | Ullmann's Poly(vinyl chloride) article authors year
 - science-insulation-6 | "Stitched, pinned and pressed at the edges, a fitted blanket often does several times worse than a flat sample" | Gilmore Spacecraft Thermal Control Handbook MLI effective emittance installed vs lab
 - science-glass-6 | reference "Varshneya, Chemical Strengthening of Glass: Lessons Learned and Yet To Be Learned, International Journal of Applied Glass Science, 2010"; "molten potassium nitrate at around 400 °C" | Varshneya 2010 IJAGS chemical strengthening; KNO3 ion exchange temperature
-- science-probability-9 | "Tested on real elections, even a subtler second-digit version flagged honest counts and missed known fraud" (Deckert, Myagkov & Ordeshook, Political Analysis, 2011) | Deckert Myagkov Ordeshook 2011 Benford election fraud conclusions
 - science-plastics-10 | reference "Vollmer et al., Beyond Mechanical Recycling: Giving New Life to Plastic Waste, Angewandte Chemie International Edition, 2020" | Vollmer Weckhuysen 2020 Angewandte beyond mechanical recycling
 - science-fire-8 | reference "Eckhoff, Dust Explosions in the Process Industries, 3rd edition, Gulf Professional Publishing, 2003" as source of the 1 mm layer illustration | Eckhoff dust layer 1 mm 500 kg/m3 room illustration
 - science-infinity-8 | "Raphael Robinson proved in 1947 that five suffice and no fewer will do; one can be a single point" | Robinson 1947 five pieces Banach-Tarski one piece single point
-- science-probability-8 | Italy's CFR lower than China's in every age group; reference IEEE Transactions on Artificial Intelligence, 2021 | von Kügelgen Gresele Schölkopf Simpson's paradox COVID-19 case fatality
 - science-absolute-zero-10 | reference "Richardson, The Pomeranchuk effect, Reviews of Modern Physics, 1997"; "Cornell physicists squeezed their way to about 2 thousandths of a kelvin" | Richardson Nobel lecture Pomeranchuk effect Rev Mod Phys 69 683
 - science-absolute-zero-6 | reference "Ketterle, Durfee & Stamper-Kurn, Making, probing and understanding Bose-Einstein condensates, Proceedings of the International School of Physics Enrico Fermi, Course CXL, IOS Press, 1999" | Ketterle Durfee Stamper-Kurn Varenna 1999 Course CXL
 - science-insulation-7 | "in a typical gap about two thirds of the heat crosses as radiation"; low-e coating cuts gap heat "by more than half" (critic's own recalculation for 16 mm air, emissivity 0.84 vs 0.04: about 70% and about 65%) | double glazing radiative share of gap heat transfer
 - science-primes-6 | "A run of 26, found in 2010, steps by multiples of 223,092,870" | AP-26 primes 2010 PrimeGrid Perichon
-- science-plastics-8 | IUCN shares: synthetic textiles about 35%, tyres 28%, personal care microbeads about 2% | Boucher Friot 2017 primary microplastics sources shares
 
 ## space-A
 
@@ -529,17 +497,13 @@ Each line: card id | the claim | what to search for.
 - space-reusable-boosters-10 | SpaceX has listed Falcon 9 at 8.3 t to GTO expended against 5.5 t with the booster landed; reference "SpaceX, Falcon 9 vehicle page, spacex.com/vehicles/falcon-9, 2023" | spacex.com falcon 9 "8,300 kg" "5,500 kg" GTO reusable
 - space-colours-of-stars-9 | cool (T-type) brown dwarfs would look magenta, per model spectra in Burrows, Hubbard, Lunine & Liebert, Rev. Mod. Phys. 73, 719, 2001 (may instead be Burrows, Marley & Sharp, ApJ 531, 438, 2000) | Burrows brown dwarf magenta colour sodium absorption
 - space-reusable-boosters-7 | reference headline "Chang, SpaceX Catches Returning Rocket in Mechanical Arms, The New York Times, 13 October 2024" | nytimes Chang 13 October 2024 SpaceX Super Heavy booster catch headline
-- space-star-death-6 | Wallner et al. 2016: iron-60 mostly deposited roughly 3 to 1.5 million years ago, in crusts and sediments from three oceans | Wallner 2016 Nature 532 69 60Fe "3.2" "1.7" million years
 - space-expansion-9 | DESI DR2 + CMB + supernovae prefer evolving dark energy at 2.8 to 4.2 sigma depending on supernova set; paper "DESI DR2 Results II" (arXiv:2503.14738) | DESI DR2 Results II 2.8 3.8 4.2 sigma Pantheon+ Union3 DESY5
 - space-dark-matter-10 | Aalbers et al., A next-generation liquid xenon observatory for dark matter and neutrino physics, J. Phys. G 50, 013001, 2023; XLZD about ten times LZ's 7 t | XLZD Aalbers J Phys G 50 013001 target mass tonnes
 - space-expansion-6 | Lewis & Brewer, Nature Astronomy 7, 1265, 2023; 190 quasars, about two decades of data; the 2010 null result was Hawkins | Lewis Brewer 2023 Nature Astronomy quasar time dilation 190 quasars volume page
-- space-reusable-boosters-8 | DC-X: 12 m, first flight August 1993 at White Sands, a dozen flights (DC-X + DC-XA), destroyed July 1996 when a leg failed to extend; and that Launius & Jenkins, Coming Home (NASA SP-2011-593, 2012) covers it | DC-X DC-XA flights 1993 1996 landing leg Coming Home NASA SP-2011-593
 - space-fuel-chemistry-10 | Karabeyoglu, Dyer, Stevens & Cantwell, Modeling of N2O Decomposition Events, AIAA 2008-4933, 2008 | Karabeyoglu "Modeling of N2O decomposition events" AIAA paper number
 - space-cosmic-background-6 | Doroshkevich & Novikov 1964 cited Ohm's Bell Labs horn measurements; Soviet Physics Doklady 9, 111 | Doroshkevich Novikov 1964 Soviet Physics Doklady 9 111 Ohm horn
 - space-dark-matter-7 | Segue 1 mass-to-light ratio about 3,400 (Simon et al., ApJ 733, 46, 2011) | Simon 2011 Segue 1 mass-to-light ratio 3400
 - space-star-death-9 | most models give Betelgeuse something like 100,000 years before core collapse (Joyce et al. 2020); some later work argues sooner | Joyce 2020 Betelgeuse 100,000 years remaining core helium burning
-- space-fuel-chemistry-7 | NASA, NSTS 1988 News Reference Manual, cited for SRB propellant 69.6% AP, 16% Al, 12% PBAN | NSTS 1988 News Reference Manual solid rocket booster propellant composition
-- space-launch-windows-6 | Sergeyevsky, Snyder & Cunniff, Interplanetary Mission Design Handbook Vol. I Part 2, JPL Publication 82-43, 1983 | JPL Publication 82-43 Earth to Mars ballistic mission opportunities 1990-2005
 - space-light-years-6 | Leavitt & Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard College Observatory Circular 173, 1912 | Harvard College Observatory Circular 173 1912 title
 
 ## sport-A
@@ -562,20 +526,16 @@ Each line: card id | the claim | what to search for.
 
 - sport-set-pieces-7 | direct free kicks shot at goal convert at "around 5 to 7%", cited to Anderson & Sally, The Numbers Game (2013), which may not give this figure | direct free kick conversion rate percentage study Premier League; if The Numbers Game lacks it, cite a paper that does
 - sport-balls-6 | Polara designed by two scientists in the 1970s; equatorial band of normal dimples, shallow elsewhere; USGA symmetry rule 1981; USGA settled Polara's lawsuit for $1.375 million | Polara golf ball USGA symmetry rule 1981 settlement 1.375 million
-- sport-hosting-8 | ONS: overseas visits to the UK in August 2012 about 5% lower than August 2011, visitors spent more; ref "ONS, Overseas Travel and Tourism, Monthly Release, October 2012" | ONS overseas travel and tourism August 2012 visits fell 5% Olympics
 - sport-suits-6 | IJF rules: sleeves must reach the wrist, set looseness, checked with a gauge, non-compliant fighter sent to change; ref "IJF Judogi Rules, 2022" | IJF judogi rules sleeve length wrist sokuteiki control year
 - sport-formations-9 | Leicester's 2015-16 average possession about 42% (42.4%), among the lowest in the league; that Cox, The Mixer (2017) states it | Leicester 2015-16 average possession 42.4% Premier League
 - sport-formations-7 | the law capping leg-side fielders behind the popping crease at two (besides the keeper) dates from 1957; Law 28.4 in the 2017 Code | MCC law leg side fielders behind popping crease introduced 1957 Law 28.4
 - sport-modern-6 | Official Report of London 1908 by Cook, published by the British Olympic Association, 1908 (publisher/year of the citation) | Cook The Fourth Olympiad Official Report 1908 British Olympic Association publication year
 - sport-suits-7 | reference "Fédération Internationale d'Escrime, Material Rules, 2023" (title and year of the FIE document) | FIE Material Rules document current edition year
-- sport-hosting-10 | reference "International Olympic Committee, Official Results Book, Rio 2016 Olympic Games, 2016" (form of the citation; the 65 and 67 medal counts are known) | Rio 2016 official results book IOC
 - sport-coaching-8 | Asness & Brown 2018 (AQR working paper): pull the goalie around six minutes (6:10) out when one goal down | Asness Brown Pulling the Goalie 6:10 one goal down
-- sport-modern-9 | about four in five competitors at St Louis 1904 were American | 1904 St Louis Olympics number of competitors United States share Olympedia
 - sport-suits-8 | reviews (Crouch, Burton, LaBry & Blair, Sports Engineering, 2017) put the rider's share of drag at roughly 70 to 80% | Crouch 2017 review cycling aerodynamics rider percentage of total drag
 - sport-set-pieces-6 | Onzari's direct corner goal came in October 1924 against Uruguay; Galeano's Football in Sun and Shadow (Fourth Estate, 1997) recounts it | Onzari gol olímpico 2 October 1924 Uruguay; Galeano Football in Sun and Shadow Fourth Estate 1997
 - sport-coaching-9 | Ashworth & Heyndels 2007 J. Sports Economics: late-born German players earned more (title as cited) | Ashworth Heyndels 2007 selection bias peer effects German soccer earnings
 - sport-set-pieces-9 | Palacios-Huerta 2003 used 1,417 penalty kicks | Palacios-Huerta Professionals Play Minimax 1417 penalty kicks
-- sport-set-pieces-8 | Jordet & Hartman 2008: about 92% (kick to win) vs 62% (kick to avoid loss) | Jordet Hartman 2008 avoidance motivation penalty shootouts 92% 62%
 - sport-ancient-6 | rod-bearing officials beside runners appear on painted vases | rhabdouchos vase painting footrace officials rods
 
 ## technology-A
@@ -606,11 +566,8 @@ Each line: card id | the claim | what to search for.
 - technology-telephones-10 | the 1947 plan assigned 212/213/312 to big cities because they had the fewest dial pulses; Nunn, "Nationwide Numbering Plan", Bell System Technical Journal, 1952 | Nunn 1952 BSTJ Nationwide Numbering Plan; 1947 area code assignment dial pulses
 - technology-mainframes-8 | FORTRAN ignored columns 73–80 because the IBM 704 card reader read each row into two 36-bit words (72 columns); Backus et al. 1957 as source | IBM 704 card reader 72 columns 36-bit words FORTRAN columns 73-80
 - technology-typewriters-7 | 1983 Romanian decree required a permit, registration and typed samples every year | Romania Decree 98/1983 typewriter registration annual sample; Deletant Ceausescu and the Securitate typewriters
-- technology-chatbots-6 | Kobak et al. estimate (softened to "more than one in ten" 2024 PubMed abstracts processed with LLMs; writer had "at least 13.5%") | Kobak Science Advances 2025 excess vocabulary 13.5% abstracts
 - technology-charging-8 | memory effect first noticed in NiCd cells on satellites (shallow, identical cycles per orbit) | nickel-cadmium memory effect origin satellite
-- technology-telephones-8 | London mobile networks swamped within minutes on 7 July 2005, as in the London Assembly 7 July Review Committee report, 2006 | London Assembly 7 July Review Committee report mobile network overload
 - technology-telephones-9 | Wu, The Master Switch, supports that Bell's ownership and rental of phones is why they were built to last | Tim Wu Master Switch Western Electric phones durable rented
-- technology-chatbots-8 | Jones & Bergen 2025: GPT-4.5 with persona judged human 73%, ELIZA 23%; persona "shy young adult fond of slang" | Jones Bergen 2025 Large Language Models Pass the Turing Test 73% ELIZA 23%
 - technology-chatbots-10 | 2025 preservation order in NYT v. OpenAI (No. 23-cv-11195) to keep ChatGPT output logs, deleted ones included | NYT v OpenAI May 2025 preservation order output log data 23-cv-11195
 - technology-chatbots-7 | Horace He / Thinking Machines Lab, "Defeating Nondeterminism in LLM Inference", Connectionism, 2025: batch size, not concurrency, is the main cause | Thinking Machines Defeating Nondeterminism in LLM Inference batch invariance
 - technology-limits-10 | Claude 3.7 Sonnet mentioned the hint about 25%, DeepSeek R1 about 39%; unfaithful chains longer on average (Chen et al., 2025) | Reasoning Models Don't Always Say What They Think 25% 39%
@@ -618,7 +575,6 @@ Each line: card id | the claim | what to search for.
 - technology-typewriters-6 | Selectric ball selected by 4 tilts × 22 rotations (88 characters) via whiffletrees; Beeching, Century of the Typewriter, Heinemann, 1974 | IBM Selectric typeball tilt rotate positions whiffletree
 - technology-typewriters-10 | Adler, The Writing Machine, Allen & Unwin, 1973 | Michael Adler The Writing Machine 1973 publisher
 - technology-charging-7 | Tesla Model 3 manual (2023) tells LFP owners to charge to 100% at least once a week | Tesla Model 3 owner's manual LFP charge 100% once per week
-- technology-training-7 | same text can take up to 15 times as many tokens across languages (Petrov et al., NeurIPS 2023) | Petrov Language Model Tokenizers Introduce Unfairness Between Languages 15 times
 - technology-lithium-10 | wetting and formation take 3 to 7 days, then ageing up to two weeks (writer reports checked on web) | Wood Li An Joule 2019 formation challenges days
 
 ## weird_facts-A
@@ -659,7 +615,6 @@ Each line: card id | the claim | what to search for.
 - weird_facts-tiny-nations-6 | Library of Congress Global Legal Monitor URL (2023-09-28, Tuvalu constitutional amendment) exists; amendment in force 1 October 2023 | Global Legal Monitor Tuvalu constitutional amendment statehood perpetuity
 - weird_facts-tiny-nations-9 | finance.li 2024 PDF URL exists; Liechtenstein about 40,000 residents with more jobs than residents, over half of employees commuting in | Liechtenstein Economic and Financial Data 2024 cross-border commuters share
 - weird_facts-sneezes-10 | Guinness URL .../67595-longest-sneezing-fit; "an estimated one million times in the first year" | Guinness World Records longest sneezing fit Donna Griffiths
-- weird_facts-dates-7 | Folger URL folger.edu/blogs/shakespeare-and-beyond/shakespeare-and-cervantes-400-years/ exists; Cervantes died 22 April 1616 (23 April = burial) | Folger Shakespeare and Beyond Cervantes 400 years
 - weird_facts-dates-10 | Washington Post URL (2013/12/31, "In Afghanistan, it's everyone's birthday") exists and states the 1 January default | Washington Post Afghanistan January 1 everyone's birthday 2013
 - weird_facts-extreme-spots-9 | More than 12 people had reached the Challenger Deep floor "within a few years" of 2019; reference (Young, 2020) may predate the count passing 12 | number of people who have reached Challenger Deep 2021
 - weird_facts-tiny-nations-8 | CJEU Commission v Malta, C-181/23, judgment 29 April 2025, ruled Malta's investor-citizenship scheme contrary to EU law | Commission v Malta C-181/23 judgment
@@ -683,23 +638,14 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 
 ## Scene cards (October 2026)
 
-- philosophy-trolley-problems-6 | poll: Moral Sense Test web sample judged the switch permissible 85% and pushing the man 12% | Hauser Cushman Young Jin Mikhail 2007 Mind & Language Denise Frank 85% 12% permissible
-- philosophy-newcomb-1 | poll: about 31,000 Guardian readers, 53.5% chose one box (rounded 54/46); philosophers who pick a side lean two boxes | Alex Bellos Guardian 2016 Newcomb's problem poll results 53.5% one box; PhilPapers survey Newcomb two boxes
 - medicine-too-much-testing-3 | poll: 73% of US adults would take a free total-body CT scan over $1,000 cash | Schwartz Woloshin Fowler Welch 2004 JAMA enthusiasm for cancer screening total-body CT $1000
 - sport-penalty-kicks-2 | poll: 286 penalties; keepers dived 94%, stayed centre 6%; centre stops about 33% vs about 13-14% for dives; about 29% of kicks to the centre | Bar-Eli 2007 action bias goalkeepers penalty kicks 6.3% centre 33.3% stopping
 - science-optical-illusions-1 | poll: 1,401 respondents saw blue/black 57%, white/gold 30%, blue/brown 11% | Lafer-Sousa Hermann Conway 2015 Current Biology dress percentages 57% 30% 11%
 - pop_culture-trends-2 | poll: Gallup 2022 US workforce engaged 32%, actively disengaged 18%, not engaged about 50% | Gallup Harter 2022 quiet quitting engaged 32% actively disengaged 18%
-- life-comparison-2 | poll: "about half" chose $50k/others $25k, shown as 50/50 | Solnick Hemenway 1998 positional income share choosing positional option
 - economics-inflation-2 | poll: 7% pay cut with no inflation: 38% acceptable / 62% unfair; 5% raise with 12% inflation: 78% / 22% | Kahneman Knetsch Thaler 1986 fairness wage cut 7% inflation 12% raise 5% acceptable unfair
-- psychology-reciprocity-2 | rank: one-then-a-second mint raised tips 23% (some summaries say 21%); one mint 3.3%, two 14.1% | Strohmetz Rind Fisher Lynn 2002 Sweetening the till abstract percentages
-- weird_facts-fastest-5 | rank: Space Shuttle launch peaked at about 3 g | NASA Space Shuttle launch maximum acceleration 3 g
-- history-1 | rank: peak areas British 35.5, Mongol 24.0, Russian 22.8, Spanish 13.7, French 11.5 million km², attributed to Taagepera 1997 | Taagepera 1997 International Studies Quarterly largest polities table
 - science-risk-in-numbers-1 | rank: scuba dive about 5 micromorts, general anaesthetic about 10, marathon 7 (UK figures) | Norm Chronicles micromorts scuba anaesthetic marathon
 - nature-3 | rank: livestock 0.1 Gt C (one summary says 0.11), humans 0.06, wild mammals 0.007 | Bar-On Phillips Milo 2018 PNAS livestock biomass Gt C
-- food-meat-1 | rank (from the food-emissions sample): kg CO2e per kg dark chocolate 47, coffee 29, cheese 24, chicken 10 | Our World in Data ghg-per-kg-poore table
-- human_body-smell-3 | people beat dogs on some odours in threshold tests (McGann 2017) | McGann 2017 Science human dogs odor sensitivity thresholds
 - language-borrowed-words-6 | sort: Caxton (Eneydos prologue, 1490) tells of a woman who knew eggs only as eyren | Caxton Eneydos prologue 1490 eggys eyren mercer
-- language-brand-names-4 | sort: Velcro released a song asking people not to say velcro (2017); Kleenex, Jacuzzi, Frisbee still registered marks; Aspirin still Bayer's mark in Germany and Canada | Velcro "Don't Say Velcro" 2017; Bayer Aspirin trademark Canada Germany
 - medicine-folk-remedies-3 | sort: medical honey dressings cleared in the US in 2007; Radithor drinker (Eben Byers) about 1,400 bottles, died 1932 | FDA Medihoney 2007 510(k); Eben Byers Radithor bottles
 - human_body-posture-myths-2 | sort: about 1% of height lost by evening; adult skeleton turns over in about ten years; heavy bags not a cause of scoliosis | Tyrrell Reilly Troup 1985 Spine circadian stature; Surgeon General 2004 bone remodelling 10 years; Scoliosis Research Society backpacks
 - cinema-destroyed-3 | sort: Cleopatra (1917) survives only as seconds of fragments; The Mountain Eagle is Hitchcock's only feature with no known copy | Cleopatra 1917 surviving fragments; BFI Most Wanted Mountain Eagle
@@ -764,7 +710,6 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 - sport-coin-tosses-2 | sample: toss winners won 46.8% of 201 overtimes (1974-93) and 59.8% of 244 (1994-2009) | NFL overtime coin toss winner win percentage 1974-1993 1994-2009 number of games
 - medicine-bad-cures-3 | sample: CAST deaths 8.3% on encainide/flecainide vs 3.5% on placebo over about ten months (63/755 vs 26/743?) | Echt 1991 NEJM CAST total mortality encainide flecainide placebo percentages
 - economics-fine-print-2 | count: over £38 billion repaid after more than 32 million PPI complaints | FCA PPI complaints deadline final report 2020 total redress number of complaints
-- human_body-pain-1 | hold: deep-ache arrival recomputed as about 0.5 to 2 s over about 1 m of C fibre toe to spinal cord (was 0.8 to 3.2 s over 1.6 m) | C fibre conduction velocity 0.5-2 m/s; distance foot to dorsal horn; Purves Neuroscience first and second pain timing
 
 ## Scene cards (October 2026)
 
@@ -776,8 +721,6 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 - history-plague-1 | Plague was reported in the Golden Horde's Volga lands in 1346, before the siege of Kaffa | "Black Death 1346 Golden Horde Sarai Astrakhan before Kaffa"
 - science-experiments-3 | Semmelweis's 1841–46 figures: first clinic 9.92% maternal deaths, second clinic 3.38% (shown as 1 in 10 against 1 in 30) | "Semmelweis first clinic 9.92% second clinic 3.38% 1841-1846"
 - space-cosmic-background-6 | Penzias and Wilson pointed the horn away from New York and found no change; the excess was isotropic and constant through the seasons | "Penzias Wilson 1965 excess antenna temperature isotropic New York City pointing"
-- psychology-reciprocity-2 | rank: tips up 3.3% (one mint), 14.1% (two), 23% (one, then a second after a pause); a single small restaurant study, replication unknown | Strohmetz 2002 Sweetening the till replication candy tipping
-- psychology-rewards-2 | rank: 10% commission (219) vs unpaid (239) shekels; the gap may not be statistically significant, so "did not beat" may overstate | Gneezy Rustichini 2000 Pay enough or don't pay at all 10% vs no pay significance
 - science-why-things-break-1 | match: "rounded windows" as the lesson of the 1954 Comet losses; the inquiry traced the crack to a corner of the ADF aerial window and to punch-riveting, not to passenger windows alone | Comet G-ALYP inquiry 1955 ADF window crack origin rounded windows myth
 - weird_facts-local-bans-1 | sort: Sarpourenx (2008) blocked by a court from extending its cemetery; Cugnaux (2007) blocked by the state from a new one; Westminster "no law found" by the Law Commission in 2013 | Sarpourenx mayor 2008 cemetery tribunal; Cugnaux 2007 mayor décret mourir cimetière; Law Commission legal myths die in Parliament
 - history-guilds-3 | sort: Quit Rents horseshoes and nails are for the Forge first recorded 1235 (the 1211 date is the Moors in Shropshire) | Quit Rents Ceremony Forge St Clement Danes 1235 Moors 1211
@@ -785,18 +728,6 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 - science-risk-in-numbers-1 | rank: general anaesthetic about 10 micromorts, skydive 8, marathon 7, scuba 5, 400 km by car 1 (UK figures) | Norm Chronicles micromort table general anaesthetic skydiving marathon
 - economics-container-ships-7 | draw: Drewry WCI points 2019 avg $1,420, Jan 2021 $5,245, Jan 2023 $2,132, Jul 2023 $1,537, Dec 2023 $1,382 | Drewry World Container Index weekly composite 2021 2023 archive
 - food-labels-2 | match: in the US, only infant formula carries a federally required (safety) date | USDA FSIS food product dating infant formula use-by federal requirement
-- music-hooks-8 | hold: Hooked on Music 2014 averages Wannabe 2.29 s, Eye of the Tiger 2.62 s third; over 12,000 players | Hooked on Music 2014 Wannabe 2.29 seconds Eye of the Tiger 2.62 MOSI Burgoyne
-- pop_culture-why-brands-sell-feelings-1 | hold: Facebook IQ 2016, 1.7 s per post on mobile vs 2.5 s on desktop; recall after 0.25 s exposure | Facebook IQ Capturing Attention in Feed 1.7 seconds mobile 2.5 desktop 0.25 seconds recall
-- psychology-first-impressions-2 | hold: TheLadders eye-tracking, recruiters' initial CV scan 7.4 s (2018) and 6 s (2012) | TheLadders eye tracking study 2018 7.4 seconds resume
-- psychology-focus-7 | hold: Green 2000 perception-brake time about 0.7 s expected, about 1.5 s surprise | Green 2000 How long does it take to stop driver perception brake times 1.5 s surprise
-- human_body-sleep-and-thinking-2 | hold: microsleep defined as about 1 to 15 s of sleep; drowsy people often unaware of / deny sleep onset | Hertig-Godeschalk 2020 Sleep microsleep episodes 1-15 s; drowsy drivers awareness of falling asleep
-- human_body-healing-3 | hold: adult full-thickness burn at 60 °C in about 5 s, 54 °C about 30 s, 71 °C about 1 s (Moritz & Henriques tables); England G3 bath 48 °C limit since 2010 | Moritz Henriques 1947 time temperature full thickness burn table 140F 5 seconds; Approved Document G3 48 °C bath
-- human_body-breathing-1 | hold: Pia's instinctive drowning response lasts 20 to 60 s before submersion, seen in filmed rescues | Pia 1974 instinctive drowning response 20 to 60 seconds Orchard Beach film
-- life-conversation-1 | hold: Koudenburg 2011 used a 4 s silence that raised feelings of rejection and anxiety; Stivers 2009 mean gap about 200 ms across ten languages | Koudenburg Postmes Gordijn 2011 four second silence; Stivers 2009 turn-taking 200 ms
-- life-listening-1 | hold: Rowe found teachers' wait time about 1 s; 3 s or more lengthened answers and widened participation | Mary Budd Rowe wait time 1 second 3 seconds 1974
-- science-cleaning-5 | hold: Borchgrevink 2013 observed average handwashing about 6 s; WHO full routine 40 to 60 s | Borchgrevink Cha Kim 2013 hand washing college town 6 seconds; WHO handwash 40-60 seconds
-- medicine-smoking-2 | hold: nicotine from a puff reaches the brain in about 10 to 20 s; about 10 puffs a cigarette | Benowitz nicotine reaches brain 10-20 seconds after puff
-- economics-fees-that-grow-2 | hold: FOBT roulette spin about every 20 s at up to £100; UK online slots minimum 2.5 s per spin from October 2021 | FOBT £100 every 20 seconds; Gambling Commission online slots 2.5 seconds game cycle 2021
 - technology-battery-myths-1 | clues: iPhone's Settings > Battery shows a Low Signal insight (reference URL is the guide's root, not the exact page) | Apple Support battery usage insights "Low Signal" iPhone
 - nature-root-networks-11 | clues: reference is the RHS houseplants section, not a confirmed page on watering and root rot | RHS houseplants overwatering root rot waterlogged compost
 - technology-scams-1 | clues: Hi Mum WhatsApp scams spread in the UK and Australia in the early 2020s; Action Fraud warning page and year | Action Fraud WhatsApp friend in need Hi Mum scam 2022; ACCC Scamwatch Hi Mum 2022
@@ -810,66 +741,41 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 - psychology-group-thinking-4 | clues: Warren County High School, Tennessee, November 1994; illness associated with seeing an ill person, not location; second wave on reopening | Jones 2000 NEJM mass psychogenic illness Warren County seeing ill person reopening
 - weird_facts-extreme-spots-11 | clues: Norris 2014 rocks moved in light winds (about 4-5 m/s) as panels of ice a few mm thick broke up, first seen December 2013 | Norris 2014 PLOS ONE Racetrack Playa wind speed ice thickness December 2013
 - art-digital-1 | count: Instagram still stores feed photos at most 1,080 px wide (portrait about 1,080 × 1,350), and help.instagram.com/1631821640426723 is the resolution page | "Instagram help centre photo resolution 1080 pixels wide 2026"
-- philosophy-ship-of-theseus-6 | count: about 330 billion cells replaced a day, about 3.8 million a second, mostly blood cells and gut lining | "Sender Milo 2021 Nature Medicine cellular turnover 330 billion cells per day 3.8 million per second"
 - pop_culture-sitcoms-10 | story: Friends' six leads were paid about $22,500 an episode each in season one | "Friends cast salary season 1 22,500 per episode"
 - weird_facts-still-on-the-books-9 | sort: the Statute Forbidding Bearing of Armour 1313 and Licensing Act 1872 s.12 (drunk in charge of cattle) are still in force | "legislation.gov.uk Statute Forbidding Bearing of Armour 1313 in force; Licensing Act 1872 section 12 cattle in force"
 - cinema-fake-or-real-3 | sort: Frozen Planet's newborn polar bear cubs filmed in a man-made den at a Dutch zoo; most wildlife-film sound is added afterwards by Foley artists | "Frozen Planet polar bear cubs zoo den Ouwehands 2011; wildlife documentary foley sound added post-production"
 - economics-real-or-nominal-2 | why: England's personal allowance still £12,570 (frozen since April 2021) | "gov.uk income tax rates personal allowance 2026 to 2027"
 - space-moon-dust-3 | Scene uses Allen's lunar phase curve, magnitude rising by 0.026·α + 4×10⁻⁹·α⁴ (α = phase angle in degrees): one day off full ≈ 75% of full-moon light, quarter ≈ 9% | "Allen Astrophysical Quantities moon magnitude phase angle 0.026 4e-9"
-- space-asteroid-risk-1 | Along-track drift ≈ 3·Δv·t for a small speed change on a near-circular orbit (cited to Ahrens & Harris, Nature 1992); DART changed Dimorphos's speed by about 2.7 mm/s (Cheng et al., Nature 2023) | "Ahrens Harris 1992 deflection 3 delta v t" ; "Cheng 2023 DART momentum transfer 2.70 mm/s"
-- sport-cheap-or-expensive-2 | Scene's rider: frontal drag area 0.32 m², rolling coefficient 0.004, 85 kg with bike (typical values, per Martin et al. 1998) | "Martin 1998 road cycling power model CdA Crr typical values"
 - science-why-things-fall-2 | Anchors: a person falling flat tops out near 195 km/h; falling cats near 97 km/h (60 mph, Whitney & Mehlhaff 1987) | "skydiver belly-to-earth terminal velocity 195 km/h" ; "Whitney Mehlhaff 1987 high-rise syndrome cats terminal velocity 60 mph"
 - medicine-herd-immunity-1 | Scene counts three generations of spread as about five weeks (measles serial interval ~11–12 days) with R0 = 15 | "measles serial interval days Vink 2014"
-- medicine-smoking-1 | sample: British doctors survival chart, alive at 90 about 24% of never-smokers vs 4% of continuing smokers (Doll 2004, Figure 3) | Doll Peto Boreham Sutherland 2004 BMJ survival from age 35 percentages alive at 70 80 90 non-smokers smokers
 - food-diet-studies-4 | sample: DIETFITS 609 adults, 12-month losses 5.3 kg low-fat vs 6.0 kg low-carb, not significant | Gardner 2018 JAMA DIETFITS 609 5.3 kg 6.0 kg
 - life-choosing-work-4 | sample: Bertrand & Mullainathan sent about 5,000 CVs; average callback about 8% (9.65% vs 6.45%) | Bertrand Mullainathan 2004 4,870 resumes callback 9.65 6.45
 - weird_facts-octopuses-11 | sample: reference BBC News "World Cup oracle Paul the octopus dies", 26 October 2010; Paul 8 of 8 in 2010 | BBC News Paul the octopus dies October 2010
-- science-sample-size-1 | sample: Wainer 2007 links Gates Foundation's small-schools spending to the small-sample fallacy; the foundation later changed course | Wainer The most dangerous equation small schools Gates Foundation
 - psychology-framing-4 | trick: Fox Business 2012 "Welfare vs. Full Time Jobs" graphic, 108.6m vs 101.7m, value axis starting at 94 million; Media Matters article title | Fox Business welfare vs full time jobs 108.6 million 101.7 million chart axis 94 million Media Matters
 - economics-education-4 | trick: NAEP 12th-grade maths and reading scores did not rise between 2013 and 2019 (maths 153 to 150, reading 288 to 285) | NAEP 2019 grade 12 mathematics reading scores compared with 2015 2013
 - medicine-smoking-5 | trick: NYTS current cigarette smoking among US high-school students 28.0% in 2000, 15.8% in 2011 | National Youth Tobacco Survey high school cigarette use 2000 28.0% 2011 15.8% MMWR
 - medicine-painkillers-11 | trick: reference names Garnett & Miniño, NCHS Data Brief No. 522 (overdose deaths 2003–2023); Reuters Florida gun-deaths graphic credited to Christine Chan, February 2014 | NCHS data brief 522 drug overdose deaths 2023 105,007; Reuters gun deaths in Florida chart Christine Chan
 - psychology-panic-4 | trick: S&P 500 closes 31 July to 9 August 2024 (5,522.30; 5,446.68; 5,346.56; 5,186.33; 5,240.03; 5,199.50; 5,319.31; 5,344.16) | S&P 500 historical daily close August 2024
 - medicine-screening-5 | trick: PolitiFact headline wording "Chart shown at Planned Parenthood hearing is misleading and 'ethically wrong'", 1 October 2015 | PolitiFact Chaffetz Planned Parenthood chart misleading ethically wrong
-- psychology-reciprocity-2 | rank: Church 1993 meta-analysis of 38 studies; prepaid cash about +19 points, prepaid gift +8, promised cash +5, promised gift +1 (promised values least sure) | Church 1993 Public Opinion Quarterly incentives mail survey meta-analysis 19.1 7.9 4.5 1.2
-- life-spending-4 | rank: BLS Consumer Expenditures 2023 shares: housing 33%, transport 17%, food 13%, health care 8%, entertainment 5% | BLS Consumer Expenditures in 2023 share housing transportation food healthcare entertainment
-- life-time-4 | rank: ATUS 2023 minutes a day: TV about 160, eating and drinking about 66, socialising about 37, reading about 16 | American Time Use Survey 2023 results watching TV hours socializing reading minutes
 - nature-what-one-person-can-do-4 | rank: Eurostat EU households 2022: space heating about 63%, water heating 15%, lighting and appliances 14%, cooking 6% | Eurostat energy consumption in households 2022 space heating water heating lighting appliances share
 - nature-adaptation-4 | rank: natural disasters average about 45,000 deaths a year over the past decade (EM-DAT/OWID); Portugal's excess winter mortality above Finland's (Healy 2003) | Our World in Data natural disasters deaths per year average decade; Healy 2003 excess winter mortality Portugal Finland
-- economics-interest-11 | rank: 2024 US averages: credit card rate about 21.5% (Fed G.19), 30-year mortgage about 6.7% (Freddie Mac), savings 0.46% (FDIC national rate) | Federal Reserve G.19 2024 credit card interest rate all accounts; Freddie Mac 2024 average 30-year; FDIC national savings rate 2024
-- human_body-neurons-11 | rank: Elia 1992 organ rates kcal per kg per day: heart 440, kidneys 440, brain 240, liver 200, muscle 13, fat 4.5 | Elia 1992 organ tissue metabolic rate heart 440 brain 240 liver 200 skeletal muscle 13 adipose 4.5
 - nature-cute-and-dangerous-4 | rank: vehicle bird deaths median about 200 million (89-340 million), Loss et al. 2014 | Loss Will Loss Marra 2014 vehicle collisions birds 89-340 million median
 - human_body-wellness-trends-4 | draw: alcohol cleared at about 15 mg per 100 ml of blood an hour on average (range about 10 to 25); cited as Jones, Legal Medicine, 2010 | Jones 2010 evidence-based survey elimination rates of alcohol in humans Legal Medicine
-- psychology-insomnia-11 | draw: caffeine half-life about 5 hours on average; Drake 2013, 400 mg six hours before bed cut total sleep by more than an hour | caffeine half-life adults average; Drake Roehrs 2013 caffeine 0 3 6 hours before bed
 - psychology-framing-5 | draw: Slovic, Fischhoff & Lichtenstein 1978 used about 1 in 100,000 per trip for a disabling injury and about 40,000 trips in a driving life | Slovic Fischhoff Lichtenstein 1978 accident probabilities seat belt usage 100,000 trips
 - music-frequencies-11 | draw: a typical guitar string carries about 7 kg of tension | D'Addario string tension chart light gauge high E pounds
 - sport-marathon-11 | draw: Kiptum's 2:00:35 (2023) still the men's marathon record through 2025; 1925 best 2:29:01.8 (Michelsen) | World Athletics men's marathon world record progression 2025
-- psychology-reciprocity-2 | the two mint-study entries above are stale: the card now rests on Church 1993 (prepaid cash +19, prepaid gift +8, promised cash +5, promised gift +1 points) | Church 1993 Public Opinion Quarterly mail survey incentives meta-analysis 19.1 7.9 4.5
-- economics-interest-11 | rank: 2024 US card rate 21.5% (G.19, all accounts; assessed-interest accounts ran nearer 23%), FDIC national savings 0.46% | Federal Reserve G.19 2024 credit card plan interest rate all accounts; FDIC national rate savings 2024
 - economics-interest-12 | trick: Bank Rate path stops at Sep 2025 (4.0%); later moves not checked, and the card says "still 40 times" | Bank of England Bank Rate history 2025 2026
 - economics-education-4 | trick: the White House's 2015 graduation chart is described as a cut-axis chart ("like one") | White House December 2015 high school graduation rate chart axis
-- economics-fees-that-grow-3 | Kinnel 2010: cheapest quintile beat dearest in every asset class and period; stars predictive "most of the time" | Kinnel 2010 Morningstar How expense ratios and star ratings predict success
-- life-time-4 | rank: ATUS 2023 TV 2.7 h (160 min), socialising 37 min, reading 16 min, eating 66 min | BLS American Time Use Survey 2023 results TV socializing reading minutes
 - nature-adaptation-4 | rank: disasters (floods, storms, earthquakes) about 45,000 deaths a year on average | Our World in Data natural disasters average annual deaths EM-DAT
-- medicine-smoking-1 | sample: Doll 2004 survival to 90 about 24% never-smokers vs 4% lifelong smokers | Doll Peto 2004 BMJ 50 years survival to age 90 smokers non-smokers
-- human_body-healing-3 | hold: 71 °C water gives a full-thickness burn in about 1 s; published time-temperature tables differ | Moritz Henriques burn time temperature table 160F 71C seconds
 - psychology-group-thinking-4 | clues: falling ill tracked seeing an ill person or noticing the odour, not classroom location (year corrected to 1998) | Jones 2000 NEJM Warren County High School mass psychogenic illness risk factors location
 - space-moon-dust-3 | slider: moonlight from a fitted lunar phase curve (one day off full about 75%, quarter about 9%) | lunar phase curve magnitude phase angle 12 degrees 90 degrees Allen's Astrophysical Quantities
-- sport-cheap-or-expensive-2 | slider: air share from a model with assumed drag area and rolling resistance (half at 15 km/h, four fifths at 30) | cycling power model air drag share 15 km/h 30 km/h Martin 1998
 - life-choosing-work-1 | poll: the job / career / calling split shown as 33 / 33 / 34; the paper reports "roughly equal" thirds, exact shares not checked | Wrzesniewski McCauley Rozin Schwartz 1997 jobs careers callings proportions administrative assistants
 - psychology-blind-spots-1 | poll: after reading about the better-than-average effect, 63% called their own rating objective, 13% too modest (24% inferred as too flattering) | Pronin Lin Ross 2002 bias blind spot 63% objective 13% too modest
 - life-family-4 | poll: award custody 64% parent B / 36% A; deny custody 55% B / 45% A; the same pattern with holiday spots | Shafir 1993 choosing versus rejecting custody 64% 55%
-- psychology-stress-and-choices-4 | poll: Hawaii package 32% buy / 7% not / 61% pay $5 to wait when the result is unknown; passed 54% buy, failed 57% buy | Tversky Shafir 1992 disjunction effect Hawaii 32% 61% 54% 57%
-- psychology-overconfidence-4 | poll: daffodil drive, 83% predicted they would buy, 56% predicted for peers, 43% bought | Epley Dunning 2000 holier than thou daffodil 83% 56% 43%
 - life-time-5 | poll: about 64% chose money over time; time-choosers happier controlling for income and hours | Hershfield Mogilner Barnea 2016 choose time over money happier percentage chose money
 - economics-loyalty-traps-4 | poll: kept mug 89%, kept chocolate 90%, free choice 56% mug / 44% chocolate | Knetsch 1989 endowment effect mug chocolate 89% 90% 56%
 - economics-hidden-incentives-4 | poll: individual condition 45.9% took €10; bilateral market about 72% agreed; spared mice kept alive | Falk Szech 2013 Morals and markets 45.9% individual 72% bilateral market
-- philosophy-fairness-4 | poll: Engel 2011 meta, 36% give nothing, about 17% give half, about 5% give all, mean about 28%; the 41 / 6 split of the rest is inferred; Dana et al. 2006 exit option | Engel 2011 dictator games meta study 36.11% nothing 16.74% half 5.44% all 28.35%
-- philosophy-lying-4 | poll: about 20% lie to the maximum, 39% fully honest (41% partial liars inferred) | Fischbacher Föllmi-Heusi 2013 lies in disguise 20% 39% fully honest
-- philosophy-death-4 | poll: about 88% would not want to know when they will die; many also declined good news such as Christmas presents | Gigerenzer Garcia-Retamero 2017 Cassandra's regret 87.7% death not want to know Christmas
-- human_body-longevity-12 | poll: 56% would not want treatments to live to 120+, 38% would, about two in three think most others would; ideal lifespan median about 90 | Pew Research 2013 Living to 120 and Beyond 56% 38% 68% ideal life span 90
 - medicine-questions-to-ask-4 | poll: one untried drug 53% refer without it; two untried drugs 72% | Redelmeier Shafir 1995 JAMA multiple alternatives ibuprofen piroxicam 53% 72%
-- food-hunger-or-habit-4 | poll: snack chosen a week ahead 74% healthy; chosen for now 70% unhealthy; hungry choosers picked more unhealthy for later | Read van Leeuwen 1998 predicting hunger 74% healthy 70% unhealthy
 
 ## Scene cards (October 2026)
 
@@ -887,8 +793,6 @@ life-risk-taking-1, life-regret-2, life-failure-2, life-spending-2.
 - nature-feedback-loops-4 | Devauchelle et al. 2012: groundwater-fed streams in the Florida Panhandle bifurcate at about 72° (2π/5), the angle predicted for Laplacian growth | "Devauchelle Petroff Seybold Rothman 2012 ramification of stream networks 72 degrees"
 - space-astrology-or-astronomy-4 | great conjunctions stay in one triplicity for about two centuries; Kepler's trigon figure appears in Mysterium Cosmographicum (1596) | "great conjunction triplicity 200 years trigon Kepler Mysterium Cosmographicum figure"
 - music-rhythm-11 | Earl Palmer recalled learning to clap on 2 and 4 behind New Orleans (Treme) brass bands; confirmed in 64 Parishes summary, not checked in Scherman's Backbeat itself | "Scherman Backbeat Earl Palmer clapping 2 and 4 brass band Treme"
-- music-hooks-11 | "mi contra fa est diabolus in musica" first documented in Werckmeister, Harmonologia Musica, 1702 (Store norske leksikon); no medieval ban recorded | "Werckmeister 1702 Harmonologia Musica diabolus in musica earliest source"
-- music-hearing-4 | Waves MaxxBass adds harmonics so the ear hears bass below a small speaker's limit (Waves product material, not a paper) | "Waves MaxxBass missing fundamental psychoacoustic bass patent"
 
 ## Maths (written 2026-10-17, 101 cards)
 
@@ -899,7 +803,6 @@ secondary sources rather than read at its source. The arithmetic on every
 card was redone by the critic. Most doubtful first.
 
 - maths-big-numbers-5 | Harold Wilson's 1974 written answer that ministers would use billion for a thousand million; the day and Hansard column were not found | "Harold Wilson 1974 written answer billion thousand million Maxwell-Hyslop Hansard"
-- maths-game-theory-4 | Golden Balls players split 53% of the time (quoted from summaries of the paper, not its text) | "van den Assem van Dolder Thaler 2012 Split or Steal 53 percent split"
 - maths-logic-8 | Appel and Haken's 1,936 configurations (later counts 1,476 or 1,482); simpler proof 1996; Gonthier's computer-checked proof 2005 | "Appel Haken 1976 1936 configurations; Robertson Sanders Seymour Thomas 633; Gonthier 2005 Coq"
 - maths-averages-6 | Galton's published figures: middlemost 1,207 lb, dressed weight 1,198 lb, 787 tickets (Wallis 2014 finds the draft said 1,208 and the organiser 1,197) | "Galton 1907 Vox Populi Nature 75 450; Wallis 2014 revisiting Galton's forecasting competition"
 - maths-game-theory-8 | Shubik 1971 found total payments of three to five dollars not uncommon | "Shubik 1971 dollar auction total of payments between three and five dollars"
@@ -916,7 +819,6 @@ card was redone by the critic. Most doubtful first.
 - maths-compounding-6 | rice grains about 25 mg; FAOSTAT world paddy production about 776 million tonnes in 2022 | "FAOSTAT rice paddy production 2022 world 776 million tonnes; thousand grain weight rice"
 - maths-units-4 | the 1929 Monaco conference fixed the nautical mile at 1,852 m; a minute of latitude runs from about 1,843 to 1,862 m | "International Extraordinary Hydrographic Conference Monaco 1929 nautical mile 1852 m"
 - maths-projections-6 | Robinson 1963, used by National Geographic from 1988; Winkel tripel from 1998; Gall 1855; Mollweide 1805 | "Robinson projection 1963 National Geographic 1988 Winkel tripel 1998 Gall 1855 Mollweide 1805"
-- maths-polls-6 | Rugg's 1941 figures, 75% would not allow, 54% would forbid, from the CBS summary | "Rugg 1941 forbid allow speeches against democracy 75% 54% Public Opinion Quarterly"
 - maths-big-numbers-7 | Kasner's nine-year-old nephew Milton Sirotta named the googol (Mathematics and the Imagination, 1940) | "Kasner Newman 1940 googol nine-year-old nephew Milton Sirotta"
 - maths-fermi-5 | UN World Population Prospects 2024: about 132 million births in 2023 | "World Population Prospects 2024 births 2023 132 million"
 - maths-logic-3 | London's population near 9 million (ONS mid-2023); scalps carry about 100,000 to 150,000 hairs | "ONS mid-2023 population London; number of hairs on human scalp"

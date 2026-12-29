@@ -605,7 +605,7 @@ paid for.
 | `deal.serverPace` | number | 10 | 0 to 60 | the phone's `deal.pace`, the same way |
 | `deal.serverAway` | number | 3 | 0 to 60 | the phone's `deal.away`, the same way |
 | `deal.serverVariety` | number | 100 | 0 to 300 | the phone's `deal.variety`, the same way |
-| `deal.serverTrialEvery` | number | 4 | 0 to 60 | one day in how many has a card nobody has judged yet, the one that promises most (functions/src/crowd.ts): readers judge it, and from enough of them it counts as a good card or as one thrown out; 0, never |
+| `deal.serverTrialEvery` | number | 4 | 0 to 60 | one day in how many has a card nobody has judged yet, the one that promises most (functions/src/crowd.ts): readers judge it, and from enough of them it counts as a good card or as one thrown out. How many cards are on trial goes by how many readers a day there are, none under nine at this setting, two with twenty, forty at most; 0, never |
 | `deal.serverGoodFirst` | switch | on | — | the phone's `deal.goodFirst`, the same way |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |

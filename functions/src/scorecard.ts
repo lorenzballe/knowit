@@ -26,7 +26,8 @@
 
 import type { Firestore } from 'firebase-admin/firestore';
 import { Bank, Card, Difficulty, graded, shiftDate } from './bank.js';
-import { type DealtDay, type Fared, addFared, crowdDocOf, faredOf } from './crowd.js';
+import { type DealtDay, type Fared, addFared, crowdDocOf, faredOf, trialsFor } from './crowd.js';
+import { RULES } from './deal.js';
 import type { Event } from './profile.js';
 
 // ── What is counted ──────────────────────────────────────────────────────
@@ -642,7 +643,7 @@ async function ledger(db: Firestore): Promise<string[]> {
  * read, and the notes readers wrote to quality/notes, which only the people
  * who fix cards read (in the Firebase console: the rules let no phone).
  */
-export async function runScorecard(db: Firestore, bank: Bank, nowMs: number): Promise<{ days: string[]; readers: number; assessment: Assessment }> {
+export async function runScorecard(db: Firestore, bank: Bank, nowMs: number, trialEvery = RULES.trialEvery): Promise<{ days: string[]; readers: number; assessment: Assessment }> {
   const done = new Set(await ledger(db));
   const counted: string[] = [];
   const dealt: Record<string, Record<string, Fared>> = {};
@@ -674,7 +675,11 @@ export async function runScorecard(db: Firestore, bank: Bank, nowMs: number): Pr
     ...assessment,
   });
   // What the dealer takes of it, and how the dealer itself is doing (crowd.ts).
-  await db.collection('quality').doc('crowd').set({ at: nowMs, ...crowdDocOf(bank, assessment) });
+  // How many cards are on trial goes by how many readers a day there are; a
+  // night with no new day to count goes by the last one that had.
+  const crowd = db.collection('quality').doc('crowd');
+  const aDay = counted.length > 0 ? readers / counted.length : Number((await crowd.get()).get('readers')) || 0;
+  await crowd.set({ at: nowMs, readers: aDay, ...crowdDocOf(bank, assessment, trialsFor(aDay, trialEvery)) });
   if (Object.keys(dealt).length > 0) {
     const had = ((await db.collection('quality').doc('deal').get()).get('days') ?? {}) as Record<string, Record<string, Fared>>;
     const days = Object.fromEntries(Object.entries({ ...had, ...dealt }).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-90));

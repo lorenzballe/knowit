@@ -49,7 +49,7 @@
       },
       {
         "label": "Socialising",
-        "value": 37,
+        "value": 34,
         "note": "Talking and visiting in person: under a quarter of the TV time."
       },
       {
@@ -58,5 +58,6 @@
         "note": "Counted only when eating is the main thing being done."
       }
     ]
-  }
+  },
+  "pick": 1
 }

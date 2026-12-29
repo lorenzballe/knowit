@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { Bank, asks, graded, traitsOf } from './bank.js';
-import { TRIAL_CARDS, TRIAL_A_SUBJECT, WORKS_CARDS, addFared, crowdDocOf, crowdFrom, crowdKept, crowdRight, faredOf, promise, trialCards, whatWorks } from './crowd.js';
+import { TRIAL_CARDS, TRIAL_A_SUBJECT, WORKS_CARDS, addFared, crowdDocOf, crowdFrom, crowdKept, crowdRight, faredOf, promise, trialCards, trialsFor, whatWorks } from './crowd.js';
 import { drawn } from './deal.js';
 import { MIN_ANSWERS, MIN_EXPOSURES, PublicCard, QUALITY_SWING, assess, emptyTally, qualityOf } from './scorecard.js';
 
@@ -60,6 +60,17 @@ test('the cards on trial: reads nobody has judged, two of a subject, the ones al
   const next = trialCards(bank, { [half.id]: met(12), [done.id]: met(MIN_EXPOSURES) }, new Set([judged.id]), {});
   assert.ok(next.includes(half.id));
   assert.ok(!next.includes(done.id) && !next.includes(judged.id));
+});
+
+test('few readers have few cards on trial, or none: one whose numbers never come is only a worse card', () => {
+  assert.equal(trialsFor(0, 4), 0);
+  assert.equal(trialsFor(8, 4), 0, 'eight readers a day judge nothing in two weeks');
+  assert.equal(trialsFor(20, 4), 2);
+  assert.equal(trialsFor(100, 4), 11);
+  assert.equal(trialsFor(10_000, 4), TRIAL_CARDS);
+  assert.equal(trialsFor(10_000, 0), 0, 'switched off');
+  assert.equal(crowdDocOf(bank, assess(bank, new Map(), []), trialsFor(8, 4)).trial.length, 0);
+  assert.equal(crowdDocOf(bank, assess(bank, new Map(), []), trialsFor(20, 4)).trial.length, 2);
 });
 
 test('how a day fared, by how each card came to be dealt and by its mark', () => {

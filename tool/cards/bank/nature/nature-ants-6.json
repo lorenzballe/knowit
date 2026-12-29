@@ -33,8 +33,9 @@
   "mature": false,
   "language": "en",
   "figure": "dots",
-  "source": "Charbonneau & Dornhaus, Behav. Ecol. Sociobiol., 2015",
+  "source": "Charbonneau & Dornhaus, 2015; with Sasaki, PLOS ONE, 2017",
   "source_kind": "paper",
-  "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1",
-  "written": "2026-09-27"
+  "reference": "Charbonneau & Dornhaus, Workers 'specialized' on inactivity: behavioral consistency of inactive workers and their role in task allocation, Behavioral Ecology and Sociobiology, 2015, doi:10.1007/s00265-015-1958-1; Charbonneau, Sasaki & Dornhaus, Who needs 'lazy' workers? Inactive workers act as a 'reserve' labor force replacing active workers, but inactive workers are not replaced when they are removed, PLOS ONE 12(9): e0184074, 2017, doi:10.1371/journal.pone.0184074",
+  "written": "2026-09-27",
+  "pick": 1
 }

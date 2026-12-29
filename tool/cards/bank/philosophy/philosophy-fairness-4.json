@@ -35,12 +35,12 @@
           {
             "label": "Nothing",
             "share": 36,
-            "mirror": "Like 36% of players. The money came to you by chance, and keeping it broke no promise."
+            "mirror": "Like 36%, the most common answer. The money came by chance, and keeping it broke no promise."
           },
           {
             "label": "Something, under €5",
-            "share": 41,
-            "mirror": "Like about 4 in 10, the most common answer: a gesture to the stranger, not half your luck."
+            "share": 34,
+            "mirror": "Like about a third of players: a gesture to the stranger, not half your luck."
           },
           {
             "label": "Half: €5",
@@ -49,8 +49,8 @@
           },
           {
             "label": "More than half",
-            "share": 6,
-            "mirror": "Like about 6%, most of whom gave it all. Their need felt bigger than your claim."
+            "share": 13,
+            "mirror": "Like about 13%, some of whom gave it all. Their need felt bigger than your claim."
           }
         ]
       }
@@ -60,5 +60,6 @@
   "source": "Engel, Experimental Economics, 2011; Dana et al., 2006",
   "source_kind": "paper",
   "reference": "Engel, Dictator games: a meta study, Experimental Economics 14 (2011): 583-610; Dana, Cain & Dawes, What you don't know won't hurt me, Organizational Behavior and Human Decision Processes 100 (2006): 193-201",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

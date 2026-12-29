@@ -1115,7 +1115,7 @@ export const scorecard = onSchedule({ schedule: '20 4 * * *', timeZone: 'Etc/UTC
   const nowMs = Date.now();
   // The bank as written, quarantine and all: the scorecard is what decides it.
   const bank = await currentBank();
-  const run = await runScorecard(db, bank, nowMs);
+  const run = await runScorecard(db, bank, nowMs, (await knobs()).number('deal.serverTrialEvery'));
   logger.info('scorecard', {
     days: run.days,
     readers: run.readers,

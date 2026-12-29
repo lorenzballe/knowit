@@ -16,7 +16,7 @@
     "Kicks to survive scored more"
   ],
   "correct": 1,
-  "answer": "Kicks to win scored far more often: about 92% against 62%, in Jordet and Hartman's study of World Cup, European Championship and Copa América shoot-outs. Same spot, same goal, same kind of kicker; only what a miss would mean had changed. The goal was the same width; the stakes were not.",
+  "answer": "Kicks to win scored far more often: about 92% against 62%, in Jordet and Hartman's study of World Cup, European Championship and Champions League shoot-outs. Same spot, same goal, same kind of kicker; only what a miss would mean had changed. The goal was the same width; the stakes were not.",
   "move": "The same task changes odds when failure, not success, is on the line.",
   "ask": "Do I act differently when avoiding failure, rather than chasing success, is the point?",
   "trap": "Assuming a penalty is a penalty, whatever hangs on it.",
@@ -39,5 +39,6 @@
   "source": "Jordet & Hartman, JSEP, 2008",
   "source_kind": "paper",
   "reference": "Jordet & Hartman, Avoidance motivation and choking under pressure in soccer penalty shootouts, Journal of Sport & Exercise Psychology, 2008, doi:10.1123/jsep.30.4.450",
-  "written": "2026-09-27"
+  "written": "2026-09-27",
+  "pick": 1
 }

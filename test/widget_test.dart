@@ -1384,7 +1384,7 @@ void main() {
       );
       final DateTime day = DateTime.now().add(Duration(days: monday));
       final CardBook book = booksOf(PillBank.live, today: day).first;
-      expect(plan[monday].title, "This week's free book");
+      expect(plan[monday].title, 'Free this week');
       expect(plan[monday].body, contains(book.book.title));
       expect(plan[monday].body, contains(book.book.author));
     });
@@ -1418,7 +1418,7 @@ void main() {
       expect(
         on(0).title,
         on(0).when.weekday == DateTime.monday
-            ? "This week's free book"
+            ? 'Free this week'
             : 'Your five are ready',
       );
       // Tomorrow: two days since — the freeze is what holds, so say so.

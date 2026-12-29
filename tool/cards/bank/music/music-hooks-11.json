@@ -7,7 +7,7 @@
   "difficulty": "easy",
   "principle": "none",
   "question": "Maria, from West Side Story, opens on the so-called devil's interval. Why does it sound restless rather than evil?",
-  "answer": "Because it sits half an octave up, between two stable intervals, and leans towards both. Maria's third note steps one key up to a fifth, and the tension lets go. Inside G7, B and F form it and pull to C and E. The devil tag dates from 1702, not from a medieval ban.",
+  "answer": "Because it sits half an octave up, between two stable intervals, and leans towards both. Maria's third note steps one key up to a fifth, and the tension lets go. Inside G7, B and F form it and pull to C and E. The devil tag is known from 1702, not from a medieval ban.",
   "move": "A tension that points somewhere is a promise, not a flaw.",
   "ask": "Which tension in my life is pointing to where it wants to go?",
   "keywords": [
@@ -88,5 +88,6 @@
   "source": "Aldwell & Schachter; Werckmeister, 1702",
   "source_kind": "book",
   "reference": "Aldwell & Schachter, Harmony and Voice Leading, 4th edn, Schirmer, 2011 (the tritone of V7 and its resolution); Andreas Werckmeister, Harmonologia Musica, 1702, earliest written 'mi contra fa est diabolus in musica' (Store norske leksikon, tritonus); Maria's opening C-F#-G figure, transposed: Saskatoon Symphony programme note, https://openlibrary.org/works/OL4658755W",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

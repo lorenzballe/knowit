@@ -97,10 +97,24 @@ export function promise(card: Card, works: Record<string, number>): number {
 
 // ── On trial ─────────────────────────────────────────────────────────────
 
-/** How many cards are on trial at a time: few, so each is soon met by enough readers to say. */
+/** How many cards are on trial at a time, at most: few, so each is soon met by enough readers to say. */
 export const TRIAL_CARDS = 40;
+/** The days a trial is given to end in. */
+export const TRIAL_DAYS = 14;
 /** And how many of one subject. */
 export const TRIAL_A_SUBJECT = 2;
+
+/**
+ * How many cards [readers] a day can judge in [TRIAL_DAYS]: one day of theirs
+ * in [every] has one, and a card takes [MIN_EXPOSURES] of them. With few
+ * readers there are few cards on trial, or none: a card nobody has judged,
+ * dealt where its numbers would never come to say anything, is only a worse
+ * card.
+ */
+export function trialsFor(readers: number, every: number): number {
+  if (!(readers > 0) || !(every > 0)) return 0;
+  return Math.min(TRIAL_CARDS, Math.floor(((readers / every) * TRIAL_DAYS) / MIN_EXPOSURES));
+}
 
 /**
  * The cards on trial: live reads nobody has judged and fewer than
@@ -194,11 +208,11 @@ export interface CrowdDoc {
   works: Record<string, number>;
 }
 
-/** The whole of it, from a night's assessment. */
-export function crowdDocOf(bank: Bank, a: Assessment): CrowdDoc {
+/** The whole of it, from a night's assessment, with [trials] cards on trial at most (trialsFor). */
+export function crowdDocOf(bank: Bank, a: Assessment, trials = TRIAL_CARDS): CrowdDoc {
   const { kept, thrown } = crowdKept(a);
   const works = whatWorks(bank, a.cards);
-  return { kept, thrown, works, right: crowdRight(bank, a.cards), trial: trialCards(bank, a.cards, new Set([...kept, ...thrown]), works) };
+  return { kept, thrown, works, right: crowdRight(bank, a.cards), trial: trialCards(bank, a.cards, new Set([...kept, ...thrown]), works, trials) };
 }
 
 /** What the dealer takes of it: the marks, and what every card weighs for how readers left it or cards like it. */
