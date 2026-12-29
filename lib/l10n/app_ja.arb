@@ -2419,5 +2419,11 @@
   "craftingFive": "最初の5枚を選んでいます…",
   "giftEndRight": "正解",
   "giftEndSubjects": "{n, plural, other{分野}}",
-  "giftLossBooks": "無料は週に1冊の本と最初のコースだけ。ほかはAstute+専用です。"
+  "giftLossBooks": "無料は週に1冊の本と最初のコースだけ。ほかはAstute+専用です。",
+  "topTenTitle": "Astuteのトップ10",
+  "topTenLine": "友だちに最初に見せたい10枚。",
+  "topTenLineMonday": "友だちに見せたい10枚。毎週月曜に入れ替わり。",
+  "topTenAllRead": "10枚すべて読了。",
+  "topTenAllReadMonday": "10枚すべて読了。月曜に新しい10枚。",
+  "dailyTomorrow": "明日：{what}"
 }

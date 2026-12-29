@@ -14630,6 +14630,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One free book a week and your first course. The others stay with Astute+.'**
   String get giftLossBooks;
+
+  /// Explore: the name of the week's numbered list of ten cards, chosen by Astute (the app), until readers' own counts make a list. The name must say the list is Astute's: never that readers voted, liked or read anything. Short: it stands on one line at the head of a shelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Astute’s top ten'**
+  String get topTenTitle;
+
+  /// The line under that name on a subject whose ten do not change with the week. One short sentence; cards, not people.
+  ///
+  /// In en, this message translates to:
+  /// **'The ten we’d show a friend first.'**
+  String get topTenLine;
+
+  /// The same line where the ten change every Monday. Two short sentences, on one line of a phone where they can be.
+  ///
+  /// In en, this message translates to:
+  /// **'The ten we’d show a friend first. New every Monday.'**
+  String get topTenLineMonday;
+
+  /// The line once the reader has read all ten, on a subject whose ten do not change.
+  ///
+  /// In en, this message translates to:
+  /// **'All ten read.'**
+  String get topTenAllRead;
+
+  /// The line once the reader has read all ten of this week.
+  ///
+  /// In en, this message translates to:
+  /// **'All ten read. Ten new ones on Monday.'**
+  String get topTenAllReadMonday;
+
+  /// Explore, under the day's card (each weekday has its own: One number, Where do you stand?, Take a guess…): what tomorrow's is, by its name. {what} is that name as it stands over the card tomorrow, sometimes a question.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {what}'**
+  String dailyTomorrow(String what);
 }
 
 class _AppLocalizationsDelegate

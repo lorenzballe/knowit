@@ -10453,5 +10453,17 @@
   "giftEndSubjects": "{n, plural, =1{subject} other{subjects}}",
   "@giftEndSubjects": {"description": "That page: under a count, how many of the twenty subjects the cards read in the gift's days were about.", "placeholders": {"n": {"type": "int"}}},
   "giftLossBooks": "One free book a week and your first course. The others stay with Astute+.",
-  "@giftLossBooks": {"description": "That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s."}
+  "@giftLossBooks": {"description": "That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s."},
+  "topTenTitle": "Astute’s top ten",
+  "@topTenTitle": {"description": "Explore: the name of the week's numbered list of ten cards, chosen by Astute (the app), until readers' own counts make a list. The name must say the list is Astute's: never that readers voted, liked or read anything. Short: it stands on one line at the head of a shelf."},
+  "topTenLine": "The ten we’d show a friend first.",
+  "@topTenLine": {"description": "The line under that name on a subject whose ten do not change with the week. One short sentence; cards, not people."},
+  "topTenLineMonday": "The ten we’d show a friend first. New every Monday.",
+  "@topTenLineMonday": {"description": "The same line where the ten change every Monday. Two short sentences, on one line of a phone where they can be."},
+  "topTenAllRead": "All ten read.",
+  "@topTenAllRead": {"description": "The line once the reader has read all ten, on a subject whose ten do not change."},
+  "topTenAllReadMonday": "All ten read. Ten new ones on Monday.",
+  "@topTenAllReadMonday": {"description": "The line once the reader has read all ten of this week."},
+  "dailyTomorrow": "Tomorrow: {what}",
+  "@dailyTomorrow": {"description": "Explore, under the day's card (each weekday has its own: One number, Where do you stand?, Take a guess…): what tomorrow's is, by its name. {what} is that name as it stands over the card tomorrow, sometimes a question.", "placeholders": {"what": {"type": "String"}}}
 }

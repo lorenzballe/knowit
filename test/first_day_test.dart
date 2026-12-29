@@ -987,10 +987,7 @@ void main() {
         '+${scoreBookOf(app).overall.today}',
       );
       // Tomorrow's first card itself, as the shelf will deal it.
-      expect(
-        _tomorrowOn(tester),
-        endsWith(app.tomorrowsDeck.first.question),
-      );
+      expect(_tomorrowOn(tester), endsWith(app.tomorrowsDeck.first.question));
       expect(find.text('DOMANI'), findsOneWidget);
       // No reminder offered: "See you tomorrow", and Today's challenge.
       expect(_remind, findsNothing);
@@ -1260,12 +1257,103 @@ void main() {
           expect(
             card.bottom,
             lessThan(
-              tester
-                  .getRect(find.byKey(const ValueKey('first-day-done')))
-                  .top,
+              tester.getRect(find.byKey(const ValueKey('first-day-done'))).top,
             ),
             reason: why,
           );
+          await tester.pumpWidget(const SizedBox());
+        }
+      }
+    });
+
+    testWidgets('tomorrow\'s question is whole whatever its length, on every '
+        'phone, and the page still does not scroll', (tester) async {
+      final AppState app = await readyApp({
+        ..._five(),
+        'knowit.todayIndex': kPillsPerDay,
+      });
+      addTearDown(tester.view.reset);
+      // The longest the app may deal, the longest of the drawn ones, and the
+      // shortest.
+      final List<Pill> live = [...PillBank.cards]
+        ..sort((a, b) => b.question.length - a.question.length);
+      final List<Pill> asked = [
+        ...live.take(6),
+        ...live.where((p) => p.web != null).take(4),
+        live.last,
+      ];
+      expect(asked.first.question.length, greaterThan(150));
+      for (final Size size in const [
+        Size(360, 640),
+        Size(375, 667),
+        Size(390, 844),
+        Size(430, 932),
+      ]) {
+        final bool notch = size.height > 700;
+        tester.view
+          ..physicalSize = size
+          ..devicePixelRatio = 1
+          ..padding = FakeViewPadding(
+            top: notch ? 47 : 20,
+            bottom: notch ? 34 : 0,
+          );
+        for (final Pill pill in asked) {
+          await tester.pumpWidget(
+            _host(
+              FirstDayScreen(
+                app: app,
+                numbers: FirstDayNumbers.sample,
+                tomorrow: pill,
+              ),
+            ),
+          );
+          await _settle(tester, 14);
+          final String why = '${pill.id} on ${size.width}×${size.height}';
+          expect(tester.takeException(), isNull, reason: why);
+          final Finder card = find.byKey(
+            const ValueKey('first-day-tomorrow-card'),
+          );
+          final Finder words = find.descendant(
+            of: card,
+            matching: find.text(pill.question),
+          );
+          expect(words, findsOneWidget, reason: why);
+          // As tall as it was given, no more: nothing of it is past the edge.
+          final Rect at = tester.getRect(words);
+          expect(
+            at.bottom,
+            lessThanOrEqualTo(tester.getRect(card).bottom - 8),
+            reason: why,
+          );
+          for (final Element e
+              in find
+                  .descendant(of: card, matching: find.byType(Scrollable))
+                  .evaluate()) {
+            expect(
+              ((e as StatefulElement).state as ScrollableState)
+                  .position
+                  .maxScrollExtent,
+              0,
+              reason: why,
+            );
+          }
+          if (size.height > 640) {
+            expect(
+              tester
+                  .state<ScrollableState>(
+                    find
+                        .descendant(
+                          of: find.byKey(const ValueKey('first-day-scroll')),
+                          matching: find.byType(Scrollable),
+                        )
+                        .first,
+                  )
+                  .position
+                  .maxScrollExtent,
+              0,
+              reason: why,
+            );
+          }
           await tester.pumpWidget(const SizedBox());
         }
       }

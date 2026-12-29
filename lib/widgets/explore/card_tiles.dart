@@ -87,6 +87,7 @@ class TileLook {
     required this.alignment,
     required this.foot,
     this.footLines,
+    this.even = false,
   });
 
   /// The margin inside the tile, all round.
@@ -128,6 +129,9 @@ class TileLook {
   /// as it needs; the tile Explore always had kept it to two.
   final int? footLines;
 
+  /// Whether the question's lines are broken evenly.
+  final bool even;
+
   /// This look with its question never set smaller than [size] (nor
   /// larger than its own top): what a box asks of a question to hold it at
   /// a size that reads from across the room.
@@ -147,6 +151,7 @@ class TileLook {
     alignment: alignment,
     foot: foot,
     footLines: footLines,
+    even: even,
   );
 
   /// This look with another corner: a mosaic whose tiles are of several
@@ -167,6 +172,7 @@ class TileLook {
     alignment: alignment,
     foot: foot,
     footLines: footLines,
+    even: even,
   );
 
   /// The step of a row of cards.
@@ -668,6 +674,7 @@ class TileBody extends StatelessWidget {
               min: look.min,
               max: look.max,
               alignment: look.alignment,
+              even: look.even,
               styleFor: (size) => look.questionStyle(pill, size),
             ),
           ),

@@ -11,6 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/data/books.dart';
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/state/app_state.dart';
+import 'package:astuto/widgets/explore/explore_engine.dart' show seeAllPage;
 import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart';
 import 'package:astuto/explore/blocks/core/library_block.dart';
@@ -19,6 +22,7 @@ import 'package:astuto/paths/path_search.dart' show FoundRow;
 import 'package:astuto/remote/remote.dart';
 
 import 'core_harness.dart' show loadFonts;
+import 'fake_host.dart';
 
 const ValueKey<String> _off = ValueKey('page-learn-off');
 const ValueKey<String> _on = ValueKey('page-learn-on');
@@ -221,6 +225,57 @@ void main() {
     await _settle(tester, 16);
     expect(find.byKey(_on).hitTestable(), findsOneWidget);
     expect(_section('learn-courses'), findsOneWidget);
+  });
+
+  testWidgets('the courses’, the founders’ and the books’ own shelves on All '
+      'end at the page too; on the page itself, at their lists', (
+    tester,
+  ) async {
+    for (final String block in ['learn', 'founders', 'books']) {
+      final Map<String, Object?> shelf = {
+        'id': 'shelf',
+        'block': block,
+        'page': 'learn',
+        if (block == 'learn') 'books': 0,
+      };
+      _adopt('see-all-$block', {
+        'explore': {
+          'sections': [shelf],
+          'pages': [
+            {
+              'id': 'learn',
+              'title': {'en': 'Books & courses'},
+              'sections': [
+                {'id': 'learn-courses', 'block': 'learn'},
+              ],
+            },
+          ],
+        },
+      });
+      await _explore(tester);
+      await tester.tap(find.text('See all').first);
+      await _settle(tester, 16);
+      expect(find.byKey(_on).hitTestable(), findsOneWidget, reason: block);
+      expect(_section('learn-courses'), findsOneWidget, reason: block);
+      expect(_section('shelf'), findsNothing, reason: block);
+      // On the page, See all has a list of its own to open.
+      final AppState app = AppState();
+      expect(
+        seeAllPage(
+          FakeExploreHost(app, page: 'learn'),
+          ExploreSection.fromJson(shelf),
+        ),
+        isNull,
+      );
+      expect(
+        seeAllPage(
+          FakeExploreHost(app, subject: 'Space'),
+          ExploreSection.fromJson(shelf),
+        ),
+        isNull,
+      );
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('the search finds it by its name: the page is the first answer, '

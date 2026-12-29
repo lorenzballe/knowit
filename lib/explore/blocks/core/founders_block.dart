@@ -33,6 +33,7 @@ import '../../../legal.dart' show openLink;
 import '../../../models/pill.dart';
 import '../../../state/app_state.dart';
 import '../../../theme.dart';
+import '../../../widgets/explore/explore_engine.dart' show seeAllPage;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
@@ -169,7 +170,12 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
       trailing: ShelfLink(
         key: const ValueKey('founders-all'),
         label: context.l10n.booksSeeAll,
-        onTap: () => openLibrary(context, app, weekly: weekly),
+        onTap: () {
+          final String? page = seeAllPage(host, section);
+          page != null
+              ? host.openPage(page)
+              : openLibrary(context, app, weekly: weekly);
+        },
       ),
       child: SizedBox(
         height: height,

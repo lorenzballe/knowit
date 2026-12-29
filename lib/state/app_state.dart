@@ -92,7 +92,7 @@ class AppState extends ChangeNotifier {
        _arm = arm ?? armReminders,
        _disarm = disarm ?? disarmReminders,
        _pushWidget = pushWidget ?? pushHomeWidget,
-       _clock = clock ?? DateTime.now;
+       _clock = clock ?? clockForTest ?? DateTime.now;
 
   final PermissionProbe _hasPermission;
   final PermissionProbe _askPermission;
@@ -103,6 +103,11 @@ class AppState extends ChangeNotifier {
   /// What day it is where the reader is: the phone's clock, or a test's,
   /// so a Sunday or a midnight can be opened on whenever the tests run.
   final DateTime Function() _clock;
+
+  /// The clock of an app a test or a camera starts whole, where there is no
+  /// constructor to hand one to. Null in the app.
+  @visibleForTesting
+  static DateTime Function()? clockForTest;
 
   static const _kStreak = 'knowit.streak';
   static const _kBestStreak = 'knowit.bestStreak';

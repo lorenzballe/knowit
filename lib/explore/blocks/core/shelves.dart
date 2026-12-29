@@ -127,6 +127,7 @@ class ExploreShelves {
     _askingAll = null;
     _top.clear();
     _picked = null;
+    _topTen = null;
     _third = null;
     _thirdKnown = false;
     _mine = null;
@@ -351,6 +352,17 @@ class ExploreShelves {
     ))
       if (unread(p)) p,
   ];
+
+  List<Pill>? _topTen;
+
+  /// Astute's own ten of the week ([topTenPills]), of the subject in view
+  /// where there is one: numbered from the first day, in the readers' top
+  /// list's place while their counts cannot carry one. The same for
+  /// everybody until Monday, so a card read stays on its place, marked.
+  /// Shown under Astute's own name: the order is Astute's, and the shelf
+  /// never says it is anybody else's.
+  List<Pill> get topTen =>
+      _topTen ??= topTenPills(_clock(), topic: _subject);
 
   List<Pill>? _loved;
 

@@ -25,6 +25,9 @@
   "today.cardRim": {"default": true},
   "sixth.path": {"default": true},
   "explore.feedCalm": {"default": true},
+  "explore.topTen": {"default": true},
+  "daily.weekday": {"default": true},
+  "daily.tomorrow": {"default": true},
   "books.oneList": {"default": true},
   "books.wholeRows": {"default": true},
   "search.skills": {"default": true},
@@ -282,7 +285,9 @@
   "daily.claims": {"type": "count", "default": 4, "min": 1, "max": 8},
   "daily.guesses": {"type": "count", "default": 4, "min": 1, "max": 8},
   "daily.guess": {"type": "count", "default": 332, "min": 310, "max": 440},
-  "daily.claim": {"type": "count", "default": 302, "min": 264, "max": 400}
+  "daily.claim": {"type": "count", "default": 302, "min": 264, "max": 400},
+  "daily.claimType": {"type": "count", "default": 0, "min": 0, "max": 5},
+  "firstDay.type": {"type": "count", "default": 32, "min": 20, "max": 40}
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},

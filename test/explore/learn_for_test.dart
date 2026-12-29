@@ -184,15 +184,22 @@ void main() {
         );
         final List<ExploreSection> seen = out.where(shown).toList();
         final List<String> blocks = [for (final s in seen) s.block];
-        // One shelf of every kind: the reader's paths, the books and the
-        // courses in one, the readers' top list, the day's themed row.
+        // One shelf of every kind: the reader's paths, the courses, what
+        // founders read, the books, the top list, the day's themed row.
         expect(blocks.toSet(), hasLength(blocks.length), reason: '$day');
         // The day's skill is a path of the reader's: its own shelf is not
         // brought back beside it.
         expect(blocks, isNot(contains('learn-for')));
         expect(
           blocks,
-          containsAll(['news-today', 'your-paths', 'books-courses', 'top']),
+          containsAll([
+            'news-today',
+            'your-paths',
+            'learn',
+            'founders',
+            'books',
+            'top',
+          ]),
         );
         expect({for (final s in out) s.id}, hasLength(out.length));
         expect(blocks.last, 'feed');
@@ -452,9 +459,7 @@ void main() {
       );
       expect(find.text('See all'), findsOneWidget);
       // The shelf's name opens the skill's page (its mark is off by default).
-      for (final Finder at in [
-        find.text('To learn: Persuasion'),
-      ]) {
+      for (final Finder at in [find.text('To learn: Persuasion')]) {
         await tester.tap(at);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));

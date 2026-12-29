@@ -170,4 +170,5 @@ nessuna buttata); a metà sondaggio, classifica, cursore, assaggio, musica, bell
 conta; fuori ordina, indizi, traduci, perché, storia, disegna, trucco, abbina.
 
 **Cosa ne viene**: le carte nuove nascono da uno stile, non da una lista di domande. I primi sei stili di
-prova, da votare, sono in `docs/cards/prototipi/2026-12-28-stili-nuovi/`.
+prova sono in `docs/cards/prototipi/2026-12-28-stili-nuovi/`: ha detto **sì a Moltitudine e Sagoma**, così così
+agli altri quattro. Le prossime carte partono da quei due.

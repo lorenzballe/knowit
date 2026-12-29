@@ -616,7 +616,8 @@ void main() {
     // A shelf says what it holds and why it is a shelf. The rows are a
     // question from every subject; what readers kept is the top list's,
     // which is not there while there are no counts to read. Astute's own
-    // picks stand in its place, and say so: nothing is made up to fill it.
+    // top ten stands in its place, and says so: nothing is made up to fill
+    // it.
     expect(find.text("Today's shelf"), findsOneWidget);
     expect(find.text('The same for everyone, and only today'), findsOneWidget);
     expect(find.text('Top of the week'), findsNothing);
@@ -625,7 +626,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.text('Good cards to start with.', skipOffstage: false),
+      find.text('Astute’s top ten', skipOffstage: false),
       findsOneWidget,
     );
     // Further down, a question from every subject.

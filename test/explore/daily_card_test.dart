@@ -17,7 +17,10 @@ import 'package:astuto/explore/blocks/core/daily_card_play.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote.dart';
+import 'package:astuto/state/app_state.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import 'core_harness.dart';
@@ -398,14 +401,26 @@ void main() {
 
     await tester.tap(find.text('See both sides'));
     await tester.pumpAndSettle();
-    expect(
-      tester.getTopLeft(against).dy,
-      lessThan(tester.getTopLeft(forIt).dy),
-    );
+    // The far side speaks first, alone; the near one is a button away.
+    final Finder on = find.byKey(const ValueKey('stance-voice'));
+    expect(against, findsOneWidget);
+    expect(forIt, findsNothing);
+    expect(find.byKey(const ValueKey('stance-next')), findsNothing);
+    await tester.tap(on);
+    await tester.pumpAndSettle();
+    expect(forIt, findsOneWidget);
+    expect(against, findsNothing);
+    // Then a question to leave with, asked at the scale too.
+    await tester.tap(on);
+    await tester.pumpAndSettle();
+    expect(find.text(item['ask']! as String), findsOneWidget);
+    expect(find.text('And now, where do you stand?'), findsOneWidget);
     // Moved after reading: noted, and not a second answer.
     await tester.tapAt(tester.getCenter(scale));
     await tester.pumpAndSettle();
     expect(find.text('I see both sides'), findsOneWidget);
+    expect(find.text('And now, where do you stand?'), findsNothing);
+    expect(find.text('You changed your mind'), findsOneWidget);
     expect(host.leaned, hasLength(1));
     expect(host.notes.last.$2, 'stance moved');
     // The next claim is asked before its reasons are given.
@@ -414,17 +429,90 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(claim(1), findsOneWidget);
-    expect(find.byKey(const ValueKey('stance-next')), findsNothing);
+    expect(on, findsNothing);
     await tester.tapAt(tester.getCenter(scale));
     await tester.pumpAndSettle();
     expect(host.leaned, hasLength(2));
-    expect(find.byKey(const ValueKey('stance-next')), findsOneWidget);
+    expect(on, findsOneWidget);
 
     await app.recordAnswer(id, '1', confidence: 90);
     await tester.pumpWidget(const SizedBox());
     await show();
     await tester.pumpAndSettle();
     expect(find.text('I completely disagree'), findsOneWidget);
+  });
+
+  testWidgets('a claim is read without scrolling, on a phone of any size', (
+    tester,
+  ) async {
+    final app = await readyApp();
+    final List<Object?> items = _of('side')['items']! as List;
+    // With the room each phone keeps for its clock and its home bar.
+    for (final (Size size, double top, double foot) in const [
+      (Size(390, 844), 59, 34),
+      (Size(375, 667), 20, 0),
+      (Size(360, 780), 28, 24),
+      (Size(440, 956), 62, 34),
+    ]) {
+      final CoreHost host = CoreHost(app);
+      await pumpSections(
+        tester,
+        host,
+        sectionsOf([
+          {..._of('side'), 'audience': null},
+        ]),
+        size: size,
+        calm: true,
+      );
+      final StanceRow row = tester.widget(find.byType(StanceRow));
+      final List<DailyItem> all = dailyRowOf(
+        row.section,
+        DateTime(2026, 12, 29),
+        'en',
+        count: items.length,
+        isRead: (_) => false,
+      );
+      expect(all, hasLength(items.length));
+      for (int i = 0; i < all.length; i++) {
+        for (final double at in const [.6, -.6]) {
+          await tester.pumpWidget(
+            MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: MediaQuery(
+                data: MediaQueryData(
+                  size: size,
+                  padding: EdgeInsets.only(top: top, bottom: foot),
+                  disableAnimations: true,
+                ),
+                child: StancePage(
+                  key: ValueKey('$size-$i-$at'),
+                  items: all,
+                  start: i,
+                  words: row.words,
+                  of: (_) => (first: at, at: at),
+                  onSettle: (_, _) {},
+                ),
+              ),
+            ),
+          );
+          final ScrollableState page = tester.state(
+            find
+                .descendant(
+                  of: find.byKey(const ValueKey('stance-page')),
+                  matching: find.byType(Scrollable),
+                )
+                .first,
+          );
+          expect(
+            page.position.maxScrollExtent,
+            0,
+            reason: '${all[i].text('question')} on $size',
+          );
+          expect(tester.takeException(), isNull);
+        }
+      }
+    }
   });
 
   testWidgets('a guess is pulled, locked and told on its card, and kept', (
@@ -584,5 +672,94 @@ void main() {
     nav.currentState!.pop();
     await whole('out');
     expect(tester.takeException(), isNull);
+  });
+
+  group('the day’s card says it is the day’s', () {
+    // Monday 28 December 2026 to the Sunday after.
+    DateTime on(int weekday) => DateTime(2026, 12, 27 + weekday, 9, 41);
+    ExploreSection of(DateTime day) =>
+        sectionsOf(_rows)
+            .singleWhere((s) => weekdaysOf(s.audience).contains(day.weekday));
+    const List<String> names = [
+      'MONDAY',
+      'TUESDAY',
+      'WEDNESDAY',
+      'THURSDAY',
+      'FRIDAY',
+      'SATURDAY',
+      'SUNDAY',
+    ];
+
+    /// The day's rows as the document has them: a test starts from the
+    /// build's own, which has none.
+    void adopt(String hash, [Map<String, Object?> flags = const {}]) =>
+        Remote.adopt(
+          RemoteConfig.parse(
+            jsonEncode({
+              'schema': 1,
+              'hash': hash,
+              'app': {'flags': flags},
+              'strings': <String, Object?>{},
+              'explore': {'sections': _rows},
+              'looks': null,
+            }),
+          ),
+        );
+    late RemoteConfig before;
+    setUp(() => before = Remote.config);
+    tearDown(() => Remote.adopt(before));
+
+    testWidgets('the weekday stands by its name, and tomorrow’s name under '
+        'it, every day of the week', (tester) async {
+      adopt('the-week');
+      for (int weekday = 1; weekday <= 7; weekday++) {
+        final DateTime day = on(weekday);
+        final AppState app = await readyApp(const {}, () => day);
+        await pumpSections(tester, CoreHost(app), [
+          of(day),
+        ], size: const Size(390, 1000));
+        expect(tester.takeException(), isNull);
+        expect(find.text(names[weekday - 1]), findsOneWidget);
+        final String next = of(day.add(const Duration(days: 1))).title('en')!;
+        final Finder line = find.byKey(const ValueKey('daily-tomorrow'));
+        expect(line, findsOneWidget, reason: names[weekday - 1]);
+        expect(
+          find.descendant(
+            of: line,
+            matching: find.text('Tomorrow: $next', findRichText: true),
+            matchRoot: true,
+          ),
+          findsOneWidget,
+          reason: names[weekday - 1],
+        );
+      }
+    });
+
+    testWidgets('each of the two has its switch; and what stands there all '
+        'week says neither', (tester) async {
+      adopt('the-week');
+      final DateTime day = on(2);
+      final AppState app = await readyApp(const {}, () => day);
+      Future<void> pump(ExploreSection s) =>
+          pumpSections(tester, CoreHost(app), [s], size: const Size(390, 1000));
+      final Finder weekday = find.byKey(const ValueKey('daily-weekday'));
+      final Finder tomorrow = find.byKey(const ValueKey('daily-tomorrow'));
+      final Map<String, Object?> json = _rows.singleWhere(
+        (r) => r['id'] == of(day).id,
+      );
+      await pump(ExploreSection.fromJson({...json}..remove('audience')));
+      expect(weekday, findsNothing);
+      expect(tomorrow, findsNothing);
+
+      for (final (String flag, bool ofDay, bool ofNext) in const [
+        ('daily.weekday', false, true),
+        ('daily.tomorrow', true, false),
+      ]) {
+        adopt('without-$flag', {flag: false});
+        await pump(of(day));
+        expect(weekday, ofDay ? findsOneWidget : findsNothing, reason: flag);
+        expect(tomorrow, ofNext ? findsOneWidget : findsNothing, reason: flag);
+      }
+    });
   });
 }

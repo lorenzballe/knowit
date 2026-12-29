@@ -9975,4 +9975,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get giftLossBooks => '무료는 매주 책 한 권과 첫 코스예요. 나머지는 Astute+에만 있어요.';
+
+  @override
+  String get topTenTitle => 'Astute의 톱 10';
+
+  @override
+  String get topTenLine => '친구에게 가장 먼저 보여 주고 싶은 열 장.';
+
+  @override
+  String get topTenLineMonday => '친구에게 보여 주고 싶은 열 장. 매주 월요일 새로.';
+
+  @override
+  String get topTenAllRead => '열 장 모두 읽었어요.';
+
+  @override
+  String get topTenAllReadMonday => '열 장 모두 읽었어요. 월요일에 새 열 장이 와요.';
+
+  @override
+  String dailyTomorrow(String what) {
+    return '내일: $what';
+  }
 }

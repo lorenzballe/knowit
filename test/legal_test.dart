@@ -356,13 +356,8 @@ void main() {
     final String terms = File('site/terms.html').readAsStringSync();
     expect(terms, contains('written by an AI model'));
     expect(terms, isNot(contains('We check them and cite')));
-    // The page's own words, not those of the questions it deals.
-    final String own = home.replaceRange(
-      home.indexOf('// @pool'),
-      home.indexOf('// /@pool'),
-      '',
-    );
-    for (final String text in [own, terms]) {
+    // The page's own words: the questions it deals are in pile.js.
+    for (final String text in [home, terms]) {
       expect(text, isNot(contains('every month')));
     }
   });

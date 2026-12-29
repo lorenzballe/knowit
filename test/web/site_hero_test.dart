@@ -1,182 +1,96 @@
 // The cards on the landing page's first screen (tool/site/README.md): the
-// pool the page deals today's nine from, five on the phone's shelf and four
-// around it, set in type as the app sets a question. Every one must be a
-// card the app deals, a pick of three, with the bank's own words and,
-// turned over, its answer and its chart
-// (tool/site/hero_pool.py copies them in), named for its subject as the
-// page's script expects: the subject is read from the card's id, painted in
-// the colour the page gives that subject, in the ink the app gives it.
+// drawn cards the phone there deals five of at every visit, touched and
+// thrown away as in the app. Every one must be a card the app deals and draws
+// with its own page, in the bank's own words, named for its subject, painted
+// in the colour the app gives that subject and in the ink the app gives it
+// (site/assets/pile.js; tool/site/hero_pool.py copies the words in).
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/explore_mix.dart' show subjectKeyOf;
 import 'package:astuto/data/pill_bank.dart';
-import 'package:astuto/models/diagram.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/state/app_state.dart';
 
-typedef _Entry = ({
-  String id,
-  String q,
-  List<String> o,
-  int c,
-  String d,
-  String k,
-  String a,
-  Map<String, Object?>? g,
-});
-
 void main() {
-  final String page = File('site/index.html').readAsStringSync();
-  final int from = page.indexOf('// @pool');
-  final int to = page.indexOf('// /@pool');
-  final String block = page.substring(from, to);
-  final String after = page.substring(to, page.indexOf('</script>', to));
+  final String script = File('site/assets/pile.js').readAsStringSync();
+  final String block = script.substring(
+    script.indexOf('// @pool'),
+    script.indexOf('// /@pool'),
+  );
   // One card a line, written as JSON with its keys bare: quoted, it is JSON.
-  final RegExp key = RegExp(r'([{,\[] ?)(id|q|o|c|d|k|a|g|t|u|r|n): ');
-  final List<_Entry> pool = [
+  final RegExp key = RegExp(r'([{,] )(id|s|m|c|first|q): ');
+  final List<Map<String, Object?>> pool = [
     for (final String l in block.split('\n'))
       if (l.trimLeft().startsWith('{ id: '))
-        (() {
-          final String json = l
-              .trim()
-              .replaceAll(RegExp(r',$'), '')
-              .replaceAllMapped(key, (m) => '${m[1]}"${m[2]}": ');
-          final Map<String, Object?> m = jsonDecode(json) as Map<String, Object?>;
-          return (
-            id: m['id']! as String,
-            q: m['q']! as String,
-            o: (m['o']! as List<Object?>).cast<String>(),
-            c: m['c']! as int,
-            d: m['d']! as String,
-            k: m['k']! as String,
-            a: m['a']! as String,
-            g: m['g'] as Map<String, Object?>?,
-          );
-        })(),
-  ];
-  final Map<String, String> colours = {
-    for (final RegExpMatch m in RegExp(
-      r"(\w+): \['[^']+', '(#[0-9A-F]{6})'\]",
-    ).allMatches(after))
-      m.group(1)!: m.group(2)!,
-  };
-  final RegExpMatch? darkList = RegExp(r'const DARK = \[([^\]]*)\]').firstMatch(after);
-  final Set<String> dark = {
-    for (final RegExpMatch m in RegExp(r"'(\w+)'").allMatches(darkList?.group(1) ?? ''))
-      m.group(1)!,
-  };
-
-  // The drawn ones (hero_pool.py, PAGES): one in front on the phone every
-  // day, the bank's own page, live once in front.
-  final int pFrom = page.indexOf('// @pages');
-  final int pTo = page.indexOf('// /@pages');
-  final List<Map<String, Object?>> drawn = [
-    for (final String l in page.substring(pFrom, pTo).split('\n'))
-      if (l.trimLeft().startsWith('{ p: '))
         jsonDecode(
           l
               .trim()
               .replaceAll(RegExp(r',$'), '')
-              .replaceAllMapped(RegExp(r'([{,] ?)(p|q|l): '), (m) => '${m[1]}"${m[2]}": '),
+              .replaceAllMapped(key, (m) => '${m[1]}"${m[2]}": '),
         ) as Map<String, Object?>,
   ];
+  // Each subject's name, colour and ink, as the script has them.
+  final Map<String, ({String name, String colour, String ink})> subjects = {
+    for (final RegExpMatch m in RegExp(
+      r"(\w+): \['([^']+)', '(#[0-9A-F]{6})', (DARK|LIGHT), [A-Z]+\]",
+    ).allMatches(script))
+      m.group(1)!: (name: m.group(2)!, colour: m.group(3)!, ink: m.group(4)!),
+  };
+  final RegExpMatch inks = RegExp(
+    r"const DARK = '(\d+) (\d+) (\d+)', LIGHT = '(\d+) (\d+) (\d+)';",
+  ).firstMatch(script)!;
+  Color ink(int from) => Color.fromARGB(
+        255,
+        int.parse(inks.group(from)!),
+        int.parse(inks.group(from + 1)!),
+        int.parse(inks.group(from + 2)!),
+      );
+  final Map<String, Color> inkOf = {'DARK': ink(1), 'LIGHT': ink(4)};
 
-  test('a drawn card for every day', () {
-    expect(pFrom, greaterThan(0));
-    expect(drawn.length, greaterThanOrEqualTo(pool.length ~/ 9));
-    expect({for (final d in drawn) d['p']}, hasLength(drawn.length));
+  test('every card is read, and there are enough for ten visits', () {
+    expect(pool, hasLength(RegExp(r'\{ id: ').allMatches(block).length));
+    expect(pool.length, greaterThanOrEqualTo(50));
+    expect({for (final c in pool) c['id']}, hasLength(pool.length));
+    // A visit opens on one of the marked ones.
+    expect(pool.where((c) => c['first'] == 1).length, greaterThanOrEqualTo(5));
   });
 
-  for (final Map<String, Object?> d in drawn) {
-    test('drawn: ${d['p']}', () {
-      final String id = d['p']! as String;
+  for (final Map<String, Object?> c in pool) {
+    final String id = c['id']! as String;
+    test(id, () {
       final Pill? card = PillBank.byId(id);
       expect(card, isNotNull, reason: 'not in the bank');
-      expect(PillBank.cards.any((p) => p.id == id), isTrue, reason: 'not dealt');
-      expect(card!.mature, isFalse);
-      expect(card.web, isNotNull, reason: 'not a drawn card');
-      expect(card.web!.showable, isTrue);
-      expect(card.web!.ground, isNull, reason: 'drawn on its subject, as the page paints it');
-      expect(d['q'], card.question);
-      expect(d['l'], card.web!.label);
-      expect(File('web/cards/pages/$id.html').existsSync(), isTrue);
-      expect(File('web/cards/thumbs/large/$id-front.webp').existsSync(), isTrue);
-      final String subject = id.split('-').first;
-      expect(subjectKeyOf(card), subject);
-      expect(colours[subject], AppState.hexOf(card.color), reason: subject);
-    });
-  }
-
-  test('the pool is there, large enough for a different nine every day', () {
-    // Every entry between the marks was read.
-    expect(pool.length, RegExp(r'\{ id: ').allMatches(block).length);
-    expect(pool.length, greaterThanOrEqualTo(54));
-    expect({for (final e in pool) e.id}, hasLength(pool.length));
-    // Nine a day, a different nine for at least six days running.
-    expect(pool.length ~/ 9, greaterThanOrEqualTo(6));
-    // Enough subjects for five different ones on the phone every day.
-    expect(
-      {for (final e in pool) e.id.split('-').first}.length,
-      greaterThanOrEqualTo(9),
-    );
-    expect(darkList, isNotNull);
-  });
-
-  for (final _Entry e in pool) {
-    test(e.id, () {
-      final Pill? card = PillBank.byId(e.id);
-      expect(card, isNotNull, reason: 'not in the bank');
       expect(
-        PillBank.cards.any((p) => p.id == e.id),
+        PillBank.cards.any((p) => p.id == id),
         isTrue,
         reason: 'not dealt: retired, about a place, or a book',
       );
       expect(card!.mature, isFalse);
-      final Challenge asked = card.challenge;
-      expect(asked, isA<PickOne>(), reason: 'not a pick of three');
-      final PickOne pick = asked as PickOne;
-      expect(e.q, card.question);
-      expect(e.o, pick.options);
-      expect(e.c, pick.correct);
-      expect(e.d, card.difficulty.name);
-      expect(e.k, card.barMove);
-      // Turned over: the answer in the bank's words, and its chart, drawn
-      // as the app draws bars or a split, from the bank's own figures.
-      expect(e.a, card.answer);
-      final Diagram? drawn = card.diagram;
-      if (drawn is BarsDiagram || drawn is SplitDiagram) {
-        expect(e.g, isNotNull, reason: 'its chart is left out');
-        final List<DiagramItem> items = drawn is BarsDiagram
-            ? drawn.items
-            : (drawn as SplitDiagram).parts;
-        expect(e.g!['t'], drawn is BarsDiagram ? 'bars' : 'split');
-        expect(e.g!['u'], drawn is BarsDiagram ? drawn.unit : (drawn as SplitDiagram).unit);
-        expect(e.g!['n'], drawn!.caption);
-        if (drawn is BarsDiagram) expect(drawn.log, isFalse, reason: 'drawn on a straight axis');
-        final List<Object?> rows = e.g!['r']! as List<Object?>;
-        expect(rows, hasLength(items.length));
-        for (int i = 0; i < items.length; i++) {
-          final List<Object?> row = rows[i]! as List<Object?>;
-          expect(row[0], items[i].label);
-          expect((row[1]! as num).toDouble(), items[i].value);
-          expect(row.length == 3, items[i].highlight, reason: items[i].label);
-        }
-      } else {
-        expect(e.g, isNull, reason: 'a chart the app does not draw on the card');
-      }
-      final String subject = e.id.split('-').first;
+      expect(card.web, isNotNull, reason: 'not a drawn card');
+      expect(card.web!.showable, isTrue, reason: 'its page asks for a newer app');
+      // With a book's apostrophe, as the card's own page sets it.
+      expect(c['q'], card.question.replaceAll("'", '’'));
+      expect(File('web/cards/pages/$id.html').existsSync(), isTrue);
+      expect(File('web/cards/thumbs/large/$id-front.webp').existsSync(), isTrue);
+
+      final String subject = c['s']! as String;
       expect(subjectKeyOf(card), subject);
-      expect(colours[subject], AppState.hexOf(card.color), reason: subject);
-      // Dark ink on a light colour, as the app inks the card.
+      final shown = subjects[subject]!;
+      expect(shown.name, card.topic);
+      expect(shown.colour, AppState.hexOf(card.color), reason: subject);
       expect(
-        dark.contains(subject),
-        card.ink.computeLuminance() < 0.5,
+        inkOf[shown.ink]!.computeLuminance() < .5,
+        card.ink.computeLuminance() < .5,
         reason: '$subject: its ink',
       );
+      // A ground of the page's own, where the bank says one.
+      final Color? ground = card.web!.ground;
+      if (ground != null) expect(c['c'], AppState.hexOf(ground));
     });
   }
 }

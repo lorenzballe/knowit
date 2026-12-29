@@ -10582,4 +10582,28 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get giftLossBooks =>
       _words.text('giftLossBooks') ?? _base.giftLossBooks;
+
+  @override
+  String get topTenTitle => _words.text('topTenTitle') ?? _base.topTenTitle;
+
+  @override
+  String get topTenLine => _words.text('topTenLine') ?? _base.topTenLine;
+
+  @override
+  String get topTenLineMonday =>
+      _words.text('topTenLineMonday') ?? _base.topTenLineMonday;
+
+  @override
+  String get topTenAllRead =>
+      _words.text('topTenAllRead') ?? _base.topTenAllRead;
+
+  @override
+  String get topTenAllReadMonday =>
+      _words.text('topTenAllReadMonday') ?? _base.topTenAllReadMonday;
+
+  @override
+  String dailyTomorrow(String what) => elided(
+    _words.format('dailyTomorrow', localeName, {'what': what}) ??
+        _base.dailyTomorrow(what),
+  );
 }

@@ -140,7 +140,7 @@ jobs:
       - name: Version the site's stylesheets and script so a deploy cannot be served from cache
         run: |
           v="${GITHUB_SHA::12}"
-          sed -i -E "s#/assets/(site\.css|landing\.css|account\.css|main\.js|account\.js|notify\.js)\"#/assets/\1?v=$v\"#g" _site/*.html _site/it/*.html _site/q/*.html
+          sed -i -E "s#/assets/(site\.css|landing\.css|ribbon\.css|account\.css|main\.js|ribbon\.js|pile\.js|account\.js|notify\.js)\"#/assets/\1?v=$v\"#g" _site/*.html _site/it/*.html _site/q/*.html
           # And the app's pictures: a screen retaken keeps its name.
           sed -i -E "s#(/assets/[a-z0-9/_-]+\.webp)\"#\1?v=$v\"#g" _site/*.html _site/it/*.html
           sed -i "s#'./keys.js'#'./keys.js?v=$v'#" _site/assets/account.js _site/assets/notify.js
@@ -148,6 +148,7 @@ jobs:
           grep -o "keys.js?v=[0-9a-f]*" _site/assets/account.js | head -1
           grep -o 'landing.css?v=[0-9a-f]*' _site/index.html | head -1
           grep -o 'main.js?v=[0-9a-f]*' _site/privacy.html | head -1
+          grep -o 'pile.js?v=[0-9a-f]*' _site/index.html | head -1
           grep -o 'app-today.webp?v=[0-9a-f]*' _site/index.html | head -1
 
       # The question of the day for the next two months, where the iPhone

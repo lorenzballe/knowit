@@ -9927,4 +9927,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get giftLossBooks => '每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。';
+
+  @override
+  String get topTenTitle => 'Astute 十佳';
+
+  @override
+  String get topTenLine => '最想先给朋友看的十张。';
+
+  @override
+  String get topTenLineMonday => '最想给朋友看的十张。每周一更新。';
+
+  @override
+  String get topTenAllRead => '十张都读完了。';
+
+  @override
+  String get topTenAllReadMonday => '十张都读完了。周一有十张新的。';
+
+  @override
+  String dailyTomorrow(String what) {
+    return '明天：$what';
+  }
 }

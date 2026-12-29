@@ -443,9 +443,7 @@ class WindowSwitch extends StatelessWidget {
 
 /// The top list: each card standing on its place, the number behind it —
 /// or, [numbered] false, the same cards in the same row at the same height
-/// with no number, for Astute's own picks in the list's place: a number
-/// says which card readers put first, and on the picks no reader put any
-/// card anywhere.
+/// with no number.
 class TopRow extends StatelessWidget {
   const TopRow({
     super.key,
@@ -453,14 +451,24 @@ class TopRow extends StatelessWidget {
     required this.onOpen,
     required this.isRead,
     this.numbered = true,
+    this.kind = 'top',
+    this.named = true,
     this.onShown,
   });
 
   /// The cards in their places, first first.
   final List<Pill> pills;
 
-  /// Whether each card stands on its number: the readers' list.
+  /// Whether each card stands on its number.
   final bool numbered;
+
+  /// Whose list it is, in the cards' keys: `top` the readers', `picks`
+  /// Astute's own, so the two are never taken for each other.
+  final String kind;
+
+  /// Whether each card says its subject by name: not on a subject's own
+  /// page, where ten cards would say the same word, and the mark is enough.
+  final bool named;
 
   /// A place tapped, by its index from 0.
   final ValueChanged<int> onOpen;
@@ -487,6 +495,8 @@ class TopRow extends StatelessWidget {
           onShown?.call(pills[i]);
           return TopPlaced(
             rank: numbered ? i + 1 : null,
+            kind: kind,
+            named: named,
             pill: pills[i],
             read: isRead(pills[i]),
             onTap: () => onOpen(i),
@@ -596,12 +606,19 @@ class TopPlaced extends StatelessWidget {
     required this.rank,
     required this.pill,
     required this.onTap,
+    this.kind = 'top',
+    this.named = true,
     this.read = false,
   });
 
-  /// The place, from 1; null for one of Astute's picks, which stand on no
-  /// place.
+  /// The place, from 1; null for a card on no place.
   final int? rank;
+
+  /// Whose list it is on ([TopRow.kind]).
+  final String kind;
+
+  /// Whether it says its subject by name, by the subject's mark.
+  final bool named;
 
   /// The card on it.
   final Pill pill;
@@ -615,9 +632,6 @@ class TopPlaced extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color sub = quieter(pill.ink);
-    // Keyed apart, so the readers' list and Astute's picks are never taken
-    // for each other, by a test or by anything else.
-    final String kind = rank == null ? 'picks' : 'top';
     return GestureDetector(
       key: ValueKey('$kind-${pill.id}'),
       behavior: HitTestBehavior.opaque,
@@ -632,21 +646,23 @@ class TopPlaced extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  CardMark(pill: pill, size: 14, ink: pill.ink),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: Text(
-                      context.l10n.subjectOf(pill.topic).toUpperCase(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.label(
-                        size: 12,
-                        weight: FontWeight.w700,
-                        spacing: 1.1,
-                        color: sub,
+                  CardMark(pill: pill, size: named ? 14 : 16, ink: pill.ink),
+                  if (named) ...[
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        context.l10n.subjectOf(pill.topic).toUpperCase(),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.label(
+                          size: 12,
+                          weight: FontWeight.w700,
+                          spacing: 1.1,
+                          color: sub,
+                        ),
                       ),
                     ),
-                  ),
+                  ],
                   if (read) ...[
                     const SizedBox(width: 6),
                     Semantics(
@@ -666,8 +682,8 @@ class TopPlaced extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 10, bottom: 8),
                   child: ScaledText(
                     text: pill.question,
-                    min: 10.5,
-                    max: 15,
+                    min: 12,
+                    max: 17,
                     alignment: Alignment.topLeft,
                     styleFor: (size) => AppText.display(
                       size: size,

@@ -700,10 +700,12 @@ a subject it shows that subject's books, the week's set apart only when it
 is one of them. With no whole book, no section.
 
 Fields: `title`, `subtitle`, `only` (`week`: the week's book alone, without
-the row after it).
+the row after it), `page` (one of `pages`: "See all" lights that page of
+Explore instead of opening the grid; without it, or on an app that does not
+know the page, the grid).
 
 ```json
-{"id": "books", "block": "books",
+{"id": "books", "block": "books", "page": "learn",
  "title": {"en": "Books in pills", "it": "Libri in pillole"}}
 ```
 
@@ -739,11 +741,26 @@ passed over while it is not, and so is a person with none. Names, roles and
 titles are never cut short: a tile is as tall as its words need. With no
 `title`, it is called "What founders read" in the reader's language.
 
-Fields: `title`, `subtitle`.
+Fields: `title`, `subtitle`, `page` (as `books`).
 
 ```json
-{"id": "founders", "block": "founders",
+{"id": "founders", "block": "founders", "page": "learn",
  "title": {"en": "What founders read", "it": "Cosa leggono i fondatori"}}
+```
+
+### `theme-day`
+
+One of a subject's themes, another each day (lib/explore/blocks/core/
+inside_block.dart), only on a subject's page: a row with the theme's own
+name, the cards not read yet first and of them the best. The themes take
+turns in the bank's order, and one with fewer than three cards has no turn.
+"See all" opens the theme whole. How many cards and how large:
+`themeDay.count` and `themeDay.size` (docs/REMOTE.md).
+
+Fields: `limit`.
+
+```json
+{"id": "theme-day", "block": "theme-day"}
 ```
 
 ### `hard`
@@ -809,6 +826,11 @@ the first is back, so items added at the end are met in turn. An item whose
 card is gone is passed over. Pictures are files of web/cards/daily/, with
 who made them in its CREDITS.md. Words are for every language or per
 language. Not on a subject's page.
+
+That it changes every day is said on it: over its title the day of the week,
+and under the card what tomorrow's is ("Tomorrow: Person of the week"), read
+from the other `daily-card` sections of the document and their weekdays
+(switches `daily.weekday` and `daily.tomorrow`).
 
 Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, and the words
 of its buttons and lines: `button`, `take`, `sourceWord`, `photoWord`,
@@ -883,7 +905,7 @@ that are the names their shelves have always been measured under.
 | `nothing-here` | "Nothing in Cinema yet", when today's shelf and the question from every subject have nothing for the reader. Not a shelf; no gap of its own | — |
 | `offline` | "You are offline", while Explore is the copy kept from the last time the phone had signal. Not a shelf; no gap of its own | — |
 | `today` | Today's shelf, the same for everyone and only today, at the big tile | `title`, `subtitle`, `limit` (8) |
-| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's picks stand in its place, "Astute’s picks · Picked by Astute while the readers' list fills up", in the same row at the same height, without the numbers. `title` and `subtitle` name the readers' list and are never put over the picks | `title`, `subtitle` |
+| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's own ten stand in its place, "Astute’s top ten", on their numbers, in the same row at the same height: ten of the cards the owner loves most (`pick` 2 in the bank), the next ten every Monday, the same for everyone, and on a subject's page that subject's, if it has ten. With `explore.topTen` off (docs/REMOTE.md), or too few cards, they are "Astute’s picks · Picked by Astute while the readers' list fills up", without the numbers. `title` and `subtitle` name the readers' list and are never put over Astute's | `title`, `subtitle` |
 | `loved` | Loved since the start, not read yet: real readers' counts for good, held to the top list's numbers, and no shelf until they are met | `title`, `subtitle` |
 | `asking` | A question from every subject, as rows | `title`, `subtitle`, `limit` (6) |
 | `mine` | The reader's own subject: the one they pushed up, or read most of | `title`, `subtitle` |

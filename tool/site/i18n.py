@@ -17,9 +17,8 @@ curly quotes), against the same said in the language by a person who writes
 it, never word for word. A run is the words between two tags, so a sentence
 with a link in it is three runs, said as three; the words in the attributes
 a reader meets are runs too (alt, aria-label, a meta description, the
-shelf's data-t-*), and so are, in the first screen's script, the pool's
-drawings and the subjects' names. A run with no letters in it (a number, a
-dash) is kept as it is unless the table says it otherwise, as it does a
+data-t-* a script says its own words from). A run with no letters in it (a
+number, a dash) is kept as it is unless the table says it otherwise, as it does a
 price. Where a page's words cannot be said run by run, because the language
 puts them in another order (the headline, set word by word), the table says
 the whole element again under its id ("#hero-title"). What a reader cannot
@@ -61,17 +60,11 @@ WORD_ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'aria-roledescription
 # The metas whose content is words, by name or property.
 WORD_METAS = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # The classes whose words are a card's own, kept in the card's language.
-KEEP = {'deck-q', 'tq', 'topts', 'cover-t'}
+KEEP = {'deck-q', 'cover-t'}
 # The pages in both languages at one address: a link to one goes to its half.
 BOTH = ('/privacy', '/terms', '/support', '/delete-account')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
 CHROME_BLOCK = re.compile(r'<!-- @([\w-]+) -->.*?<!-- /@\1 -->', re.S)
-# In an inline script, the words a reader meets: the first screen's pool of
-# drawings, each read out by what it shows, and the subjects' names.
-SCRIPT_WORDS = (
-    re.compile(r'\["[a-z_]+-[a-z0-9-]+", "([^"]+)"\]'),
-    re.compile(r"\b[a-z_]+: \['([^']+)', '#[0-9A-Fa-f]{6}'\]"),
-)
 ATTR = re.compile(r'\s([^\s=/>"\']+)\s*=\s*"([^"]*)"')
 LETTER = re.compile(r'[^\W\d_]', re.U)
 
@@ -83,7 +76,7 @@ def key(raw: str) -> str:
 
 class Runs(HTMLParser):
     """The runs of words on a page, each where it is in the page's text:
-    (start, end, kind, raw) with kind 'text', 'attr', 'js' or 'json'; and
+    (start, end, kind, raw) with kind 'text', 'attr' or 'json'; and
     the elements to say whole, and those whose words are kept."""
 
     def __init__(self, text: str, whole: set[str]):
@@ -153,10 +146,6 @@ class Runs(HTMLParser):
             if self.script == 'application/ld+json':
                 for m in re.finditer(r'"description": "((?:[^"\\]|\\.)*)"', body):
                     self.runs.append((start + m.start(1), start + m.end(1), 'json', m.group(1)))
-            elif self.script in ('js', 'text/javascript', 'module'):
-                for pattern in SCRIPT_WORDS:
-                    for m in pattern.finditer(body):
-                        self.runs.append((start + m.start(1), start + m.end(1), 'js', m.group(1)))
             return
         if self.stack and self.stack[-1][0] == 'style':
             return
@@ -190,9 +179,6 @@ def says(raw: str) -> bool:
 def table(lang: str) -> dict[str, str]:
     return json.loads((TABLES / f'{lang}.json').read_text(encoding='utf-8'))
 
-
-def js_string(value: str, quote: str) -> str:
-    return value.replace('\\', '\\\\').replace(quote, '\\' + quote)
 
 
 def relink(text: str, lang: str) -> str:
@@ -241,8 +227,6 @@ def twin(name: str, lang: str, words: dict[str, str]) -> tuple[str, list[str], s
             lead = raw[:len(raw) - len(raw.lstrip())]
             tail = raw[len(raw.rstrip()):]
             value = lead + value + tail
-        elif kind == 'js':
-            value = js_string(value, english[start - 1])
         elif kind == 'json':
             value = json.dumps(value, ensure_ascii=False)[1:-1]
         edits.append((start, end, value))

@@ -2419,5 +2419,11 @@
   "craftingFive": "İlk beş kartın seçiliyor…",
   "giftEndRight": "doğru cevap",
   "giftEndSubjects": "{n, plural, other{konu}}",
-  "giftLossBooks": "Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır."
+  "giftLossBooks": "Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır.",
+  "topTenTitle": "Astute’un ilk onu",
+  "topTenLine": "Bir arkadaşa ilk göstereceğimiz on kart.",
+  "topTenLineMonday": "Bir arkadaşa ilk göstereceğimiz on kart. Her pazartesi yeni.",
+  "topTenAllRead": "Onu da okundu.",
+  "topTenAllReadMonday": "Onu da okundu. Pazartesi on yeni kart.",
+  "dailyTomorrow": "Yarın: {what}"
 }

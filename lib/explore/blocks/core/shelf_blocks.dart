@@ -16,10 +16,12 @@ import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
 import '../../../data/explore_mix.dart';
+import '../../../data/pills_repository.dart' show kTopTenCards, topTenTurns;
 import '../../../data/themed_shelves.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../remote/knobs.dart';
 import '../../../theme.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/did_you_know.dart';
@@ -277,16 +279,25 @@ class TodayBlock extends ExploreBlock with SectionLayout {
 /// make a list worth showing ([Tallies.worthShowing]): five cards, three
 /// readers each.
 ///
-/// Until they do, the shelf is Astute's own picks ([ExploreShelves.picked])
-/// in the same frame and the same row, at the same height, so nothing moves
-/// when the list takes its place — under their own name, which says they are
-/// Astute's, and without the numbers: a number says which card readers put
-/// first, and on these no reader put any card anywhere. A window with no
-/// list of its own is not offered: when only the month has one, the shelf is
-/// the month's, with no switch to an empty week. A head with no switch keeps
-/// the switch's room, for the same reason.
+/// Until they do, the shelf is Astute's own list ([ExploreShelves.topTen]):
+/// ten cards on their numbers, in the same frame and the same row, at the
+/// same height, so nothing moves when the readers' list takes its place. Its
+/// name says whose it is, and nothing on it speaks of readers. (Numbered
+/// since 29 December 2026: the owner had missed the list three times, and
+/// ten cards with no numbers did not look like one. `explore.topTen` off
+/// brings those back.) A window with no list of its own is not offered: when
+/// only the month has one, the shelf is the month's, with no switch to an
+/// empty week. A head with no switch keeps the switch's room, for the same
+/// reason.
 class TopBlock extends ExploreBlock with SectionLayout {
   const TopBlock();
+
+  /// Whether Astute's own cards stand on numbers, in the readers' list's
+  /// place, until there is one.
+  static const RemoteFlag kTopTen = RemoteFlag(
+    'explore.topTen',
+    fallback: true,
+  );
 
   @override
   String get name => 'top';
@@ -301,7 +312,10 @@ class TopBlock extends ExploreBlock with SectionLayout {
     final bool weekHasList = shelves.top(month: false).isNotEmpty;
     final bool monthHasList = shelves.top(month: true).isNotEmpty;
     if (!weekHasList && !monthHasList) {
-      return _picks(context, host, section, shelves);
+      return kTopTen.on(host.app.remoteContext(host.language)) &&
+              shelves.topTen.length == kTopTenCards
+          ? _topTen(context, host, section, shelves)
+          : _picks(context, host, section, shelves);
     }
     // One window with a list: that one, and no switch to an empty other.
     if (!weekHasList || !monthHasList) {
@@ -361,6 +375,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
           : null,
       child: TopRow(
         pills: cards,
+        named: subject == null,
         isRead: host.isRead,
         onShown: _shower(host, section),
         onOpen: (i) {
@@ -376,9 +391,55 @@ class TopBlock extends ExploreBlock with SectionLayout {
     );
   }
 
-  /// Astute's picks in the list's place, or nothing when the reader has
-  /// read them all. Always in their own words: a section's `title` and
-  /// `subtitle` name the readers' list, and must never stand over picks.
+  /// Astute's ten of the week, each on its number. Always in its own words:
+  /// a section's `title` and `subtitle` name the readers' list, and must
+  /// never stand over this one. At the right, once one is read, how many of
+  /// the ten are; the line says when the next ten come, where others do.
+  Widget _topTen(
+    BuildContext context,
+    ExploreHost host,
+    ExploreSection section,
+    ExploreShelves shelves,
+  ) {
+    final List<Pill> ten = shelves.topTen;
+    final bool turns = topTenTurns(topic: host.subject);
+    final int read = ten.where(host.isRead).length;
+    final l = context.l10n;
+    final String line = read == ten.length
+        ? (turns ? l.topTenAllReadMonday : l.topTenAllRead)
+        : (turns ? l.topTenLineMonday : l.topTenLine);
+    return ShelfFrame(
+      key: const ValueKey('top-picks'),
+      title: l.topTenTitle,
+      line: line,
+      trailing: read == 0
+          ? null
+          : Semantics(
+              label: l.doneOf(read, ten.length),
+              excludeSemantics: true,
+              child: Text(
+                '$read/${ten.length}',
+                key: const ValueKey('top-ten-read'),
+                style: AppText.label(
+                  size: 12,
+                  spacing: 1.1,
+                  color: context.p.inkFaint,
+                ),
+              ),
+            ),
+      child: TopRow(
+        pills: ten,
+        kind: 'picks',
+        named: host.subject == null,
+        isRead: host.isRead,
+        onShown: _shower(host, section),
+        onOpen: (i) => host.open(section, ten, ten[i]),
+      ),
+    );
+  }
+
+  /// Astute's picks in the list's place with no numbers, or nothing when
+  /// the reader has read them all. In their own words too.
   Widget? _picks(
     BuildContext context,
     ExploreHost host,
@@ -403,6 +464,8 @@ class TopBlock extends ExploreBlock with SectionLayout {
       child: TopRow(
         pills: picked,
         numbered: false,
+        kind: 'picks',
+        named: host.subject == null,
         isRead: host.isRead,
         onShown: _shower(host, section),
         onOpen: (i) => host.open(section, picked, picked[i]),

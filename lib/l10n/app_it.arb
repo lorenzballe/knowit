@@ -2419,5 +2419,11 @@
   "craftingFive": "Scelgo le tue prime cinque…",
   "giftEndRight": "risposte giuste",
   "giftEndSubjects": "{n, plural, =1{materia} other{materie}}",
-  "giftLossBooks": "Un libro gratis a settimana e il tuo primo corso. Gli altri restano con Astute+."
+  "giftLossBooks": "Un libro gratis a settimana e il tuo primo corso. Gli altri restano con Astute+.",
+  "topTenTitle": "La top ten di Astute",
+  "topTenLine": "Le dieci da mostrare subito a un amico.",
+  "topTenLineMonday": "Le dieci da mostrare a un amico. Nuove ogni lunedì.",
+  "topTenAllRead": "Lette tutte e dieci.",
+  "topTenAllReadMonday": "Lette tutte e dieci. Lunedì altre dieci.",
+  "dailyTomorrow": "Domani: {what}"
 }

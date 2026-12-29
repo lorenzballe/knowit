@@ -297,6 +297,8 @@ class _Chapter extends StatelessWidget {
     final l = context.l10n;
     final int done = reader.doneIn(chapter), of = chapter.steps.length;
     if (chapter.isDeeper) {
+      // Books alone, where the path's own chapters took every step.
+      if (of == 0) return l.libraryBooks(chapter.books.length);
       return done > 0 ? l.doneOf(done, of) : l.pathMoreSteps(of);
     }
     if (done == of) {

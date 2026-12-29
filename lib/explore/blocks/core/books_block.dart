@@ -66,6 +66,7 @@ import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
 import '../../explore_block.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
+import '../../../widgets/explore/explore_engine.dart' show seeAllPage;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'layout.dart';
 import '../../../screens/reader_library_screen.dart'
@@ -154,7 +155,12 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           ShelfLink(
             key: const ValueKey('books-see-all'),
             label: context.l10n.booksSeeAll,
-            onTap: () => openLibrary(context, app, weekly: weekly),
+            onTap: () {
+              final String? page = seeAllPage(host, section);
+              page != null
+                  ? host.openPage(page)
+                  : openLibrary(context, app, weekly: weekly);
+            },
           ),
         ],
       ],
