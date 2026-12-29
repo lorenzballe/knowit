@@ -618,6 +618,13 @@ class _FiveInlineState extends State<FiveInline> {
   /// The game whose result stands whole: just played here, or opened.
   String? _whole;
 
+  /// Whether what comes next is a taller card than what stands (the
+  /// invitation played, the short row opened): the new one then comes up over
+  /// the old, which stays whole under it, and neither changes its width.
+  /// Shrunk, or seen through, the card would show square corners and the
+  /// page's black while it grows.
+  bool _grows = false;
+
   /// Whether a play the server could not take was tried again, as the whole
   /// result does when it opens.
   bool _sent = false;
@@ -646,7 +653,10 @@ class _FiveInlineState extends State<FiveInline> {
         cards: cards,
         bets: [for (final Bet? b in bets) b!],
         of: game.max,
-        onOpen: () => setState(() => _whole = game.id),
+        onOpen: () => setState(() {
+          _whole = game.id;
+          _grows = true;
+        }),
       );
     } else if (done) {
       child = DailyResult(
@@ -665,7 +675,10 @@ class _FiveInlineState extends State<FiveInline> {
         game: game,
         cards: cards,
         at: answered,
-        onStart: () => day.keepDraft(_openKey, true),
+        onStart: () {
+          _grows = true;
+          day.keepDraft(_openKey, true);
+        },
       );
     } else {
       final BetInk ink = BetInk.of(context, cards[step], BetTone.subject);
@@ -684,38 +697,47 @@ class _FiveInlineState extends State<FiveInline> {
           bare: true,
           onNext: () {
             _whole = game.id;
+            _grows = false;
             day.keepDraft(_atKey, step + 1);
           },
         ),
       );
     }
     // The invitation opens into the taller card it is played in, the page
-    // under it moving down with it.
-    return AnimatedSize(
-      duration: betMotion(context, 340),
-      curve: Curves.easeInOutCubic,
-      alignment: Alignment.topCenter,
-      child: AnimatedSwitcher(
+    // under it moving down with it, round at the foot at every height.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: AnimatedSize(
         duration: betMotion(context, 340),
-        switchInCurve: Curves.easeOutCubic,
-        switchOutCurve: Curves.easeInCubic,
-        layoutBuilder: (current, previous) => Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            // What goes takes no room, so the card is as tall as what comes.
-            for (final Widget old in previous)
-              Positioned(top: 0, left: 0, right: 0, child: old),
-            ?current,
-          ],
-        ),
-        transitionBuilder: (child, a) => FadeTransition(
-          opacity: a,
-          child: ScaleTransition(
-            scale: Tween(begin: 0.97, end: 1.0).animate(a),
-            child: child,
+        curve: Curves.easeInOutCubic,
+        alignment: Alignment.topCenter,
+        clipBehavior: Clip.none,
+        child: AnimatedSwitcher(
+          duration: betMotion(context, 340),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              // What goes takes no room, so the card is as tall as what comes.
+              for (final Widget old in previous)
+                Positioned(top: 0, left: 0, right: 0, child: old),
+              ?current,
+            ],
           ),
+          transitionBuilder: (c, a) => _grows
+              ? c.key == child.key
+                    ? FadeTransition(opacity: a, child: c)
+                    : c
+              : FadeTransition(
+                  opacity: a,
+                  child: ScaleTransition(
+                    scale: Tween(begin: 0.97, end: 1.0).animate(a),
+                    child: c,
+                  ),
+                ),
+          child: child,
         ),
-        child: child,
       ),
     );
   }

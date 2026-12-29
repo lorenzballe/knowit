@@ -408,8 +408,8 @@ The knobs this build reads:
 | `path.roadTall` | number | 162 | 110 to 200 | how tall a path's picture stands on its page, in hundredths of its width | `kPathRoadTall` (lib/paths/path_road.dart) |
 | `path.roadRoom` | number | 180 | 80 to 400 | how much of the phone's height that picture leaves to what is over and under it, in points, on a short phone | `kPathRoadRoom` (lib/paths/path_road.dart) |
 | `path.roadTitle` | number | 27 | 20 to 36 | how large what a path promises is set on its picture, in points | `kPathRoadTitle` (lib/paths/path_road.dart) |
-| `path.cardTop` | number | 16 | 0 to 40 | from how far down a path's picture shows on its card in the row to go on with, in hundredths of the picture's height | `kPathCardTop` (lib/paths/path_cards.dart) |
-| `path.posterTop` | number | 18 | 0 to 40 | the same, on the posters of the page of every path | `kPathPosterTop` (lib/paths/path_cards.dart) |
+| `path.cardTop` | number | 13 | 0 to 40 | from how far down a path's picture shows on its card in the row to go on with, in hundredths of the picture's height | `kPathCardTop` (lib/paths/path_cards.dart) |
+| `path.posterTop` | number | 13 | 0 to 40 | the same, on the posters of the page of every path | `kPathPosterTop` (lib/paths/path_cards.dart) |
 | `path.posterTall` | number | 126 | 90 to 160 | how tall a path's poster stands on that page, in hundredths of its width | `kPathPosterTall` (lib/paths/path_cards.dart) |
 | `courses.wideTall` | number | 57 | 44 to 90 | how tall a wide course stands, in hundredths of its width | `kCourseWideTall` (lib/courses/course_wide.dart) |
 | `courses.wideRow` | number | 304 | 220 to 360 | how wide a course stands in a row, in points | `kCourseWideRow` (lib/courses/course_wide.dart) |
@@ -703,6 +703,7 @@ A section:
 | `size`, `style`, `limit` | what its block reads: the catalogue says which |
 | `audience` | who it is for, and when (above), split by the section's id |
 | `gap` | the room above it, 0 to 120 points; 24 unless its block says otherwise |
+| `quiet` | `true`: the section's title alone, without the grey line under it, neither the document's (`subtitle`) nor the block's own. For a title that says it all already: Courses, Books. A build that does not know it shows the line |
 | `subjectPages` | `false` keeps it to Explore for every subject, off a subject's page (the chip of one subject); `true` puts it there too. Unless it says, its block decides: the day's challenge, the challenges, a set and the reader's subjects are for every subject only, a shelf of cards is narrowed to the subject |
 | `replacedBy` | the block that took this section's place: a build that draws it leaves this one out, one that does not keeps it. A name takes it everywhere; `{"all": "books-courses"}` or `{"subject": "path"}` on Explore for every subject, or on a subject's page, alone |
 

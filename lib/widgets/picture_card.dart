@@ -155,8 +155,9 @@ class PictureCard extends StatelessWidget {
                                 FitText(
                                   title,
                                   maxLines: 2,
-                                  minSize: 17,
-                                  ellipsis: true,
+                                  minSize: 15,
+                                  wholeWords: true,
+                                  balanced: true,
                                   style: AppText.display(
                                     size: _title,
                                     weight: FontWeight.w600,
@@ -205,8 +206,9 @@ class PictureCard extends StatelessWidget {
   }
 }
 
-/// A line that is never cut in the middle of what it says: [short] stands in
-/// its place where the whole of it does not fit (a small phone, German).
+/// A line that is never cut in the middle of what it says: a hair smaller
+/// where that is enough for all of it, else [short] in its place (a small
+/// phone, German).
 class _Line extends StatelessWidget {
   const _Line(this.text, {required this.short, required this.style});
 
@@ -217,19 +219,24 @@ class _Line extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final TextPainter painter = TextPainter(
-        text: TextSpan(
-          text: text,
-          style: DefaultTextStyle.of(context).style.merge(style),
-        ),
-        textDirection: Directionality.of(context),
-        textScaler: MediaQuery.textScalerOf(context),
-        maxLines: 1,
-      )..layout(maxWidth: box.maxWidth);
-      final bool whole = !painter.didExceedMaxLines;
-      painter.dispose();
+      final double full = style.fontSize!;
+      for (final double size in [full, full - 0.5, full - 1]) {
+        final TextStyle at = style.copyWith(fontSize: size);
+        final TextPainter painter = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: DefaultTextStyle.of(context).style.merge(at),
+          ),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout(maxWidth: box.maxWidth);
+        final bool whole = !painter.didExceedMaxLines;
+        painter.dispose();
+        if (whole) return Text(text, maxLines: 1, style: at);
+      }
       return Text(
-        whole ? text : short ?? text,
+        short ?? text,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: style,

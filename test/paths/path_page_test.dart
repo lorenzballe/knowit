@@ -332,7 +332,12 @@ void main() {
         await _page(tester, app, path);
         expect(tester.takeException(), isNull, reason: path.id);
         expect(_key('path-road-${path.id}'), findsOneWidget, reason: path.id);
-        expect(find.text(pathWords(path.line, 'en')!), findsOneWidget);
+        final BuildContext at0 = tester.element(_key('path-road-${path.id}'));
+        expect(
+          find.text(pathPromise(at0, path)),
+          findsOneWidget,
+          reason: path.id,
+        );
         expect(_key('path-go'), findsOneWidget, reason: path.id);
         final Rect scene = tester.getRect(_key('path-road-${path.id}'));
         expect(scene.height, lessThan(844 * 0.82), reason: path.id);

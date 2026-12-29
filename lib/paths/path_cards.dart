@@ -20,13 +20,13 @@ import 'paths.dart';
 /// whole and the words fall on the land under it.
 const RemoteNumber kPathCardTop = RemoteNumber(
   'path.cardTop',
-  fallback: 16,
+  fallback: 13,
   min: 0,
   max: 40,
 );
 const RemoteNumber kPathPosterTop = RemoteNumber(
   'path.posterTop',
-  fallback: 18,
+  fallback: 13,
   min: 0,
   max: 40,
 );

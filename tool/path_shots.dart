@@ -151,6 +151,15 @@ void main() {
       await tester.tap(open);
       await settle(tester);
     }
+    // The page of every path opens on the skills' side: the subjects' with
+    // SIDE=1.
+    if (Platform.environment['SIDE'] == '1') {
+      final Finder side = find.byKey(const ValueKey('every-path-side-1'));
+      if (side.evaluate().isNotEmpty) {
+        await tester.tap(side);
+        await settle(tester);
+      }
+    }
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('$out/$name.png'),

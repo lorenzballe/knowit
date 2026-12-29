@@ -363,10 +363,11 @@ class _BookCard extends StatelessWidget {
                                       ),
                                     ),
                                     const SizedBox(height: 5),
-                                    Text(
+                                    FitText(
                                       book.book.author,
                                       maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+                                      minSize: 12,
+                                      ellipsis: true,
                                       style: small.copyWith(
                                         fontWeight: FontWeight.w500,
                                       ),

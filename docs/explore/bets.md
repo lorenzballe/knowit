@@ -407,6 +407,15 @@ cards, where each answer is explained. A card read before is played all the
 same; only its first answer is the card's. The five counts the days in a
 row.
 
+On Explore the five open on an invitation: what is asked, the five subjects
+as a fan of cards, how long, how many points, Play. It is
+`challenge.invite` points tall, shorter than the card the questions are
+played on, so that what comes after the challenge shows on the first screen;
+Play opens it into that taller card where it stands, the page moving down
+with it. The line of words under the head shows with the switch
+`challenge.line` on. Come back to once played, the result is one short row
+(`challenge.fold`).
+
 One size, no tone and no line under it. Its one field is `gap`, the room
 above it in points (0 to 120): it opens Explore and each subject's page, 6
 under the head. `source` may name the cards: on Explore for every subject
