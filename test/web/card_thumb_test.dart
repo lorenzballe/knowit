@@ -24,6 +24,7 @@ import 'package:astuto/state/debug_looks.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
+import 'package:astuto/widgets/explore/poster_card.dart';
 import 'package:astuto/widgets/hard_ring.dart';
 import 'package:astuto/widgets/subject_icon.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
@@ -646,7 +647,7 @@ void main() {
   group('the feed', () {
     for (final double text in [1.0, 2.0]) {
       testWidgets('every card in words, a drawn one too, with its picture in '
-          'the bank: the drawing is for the card opened; at ${text}x', (
+          'the bank, but for the best, which are posters; at ${text}x', (
         tester,
       ) async {
         PillBank.adopt(
@@ -662,7 +663,23 @@ void main() {
         for (int i = 0; i < 12; i++) {
           expect(tester.takeException(), isNull);
           tiles += find.byType(BoxTile).evaluate().length;
-          expect(find.byType(CardThumb), findsNothing);
+          // A picture is only ever a poster's, whole, and of a card the
+          // owner loves; in a box it would be a drawing shrunk or cut.
+          expect(
+            find.byType(CardThumb).evaluate().length,
+            find
+                .descendant(
+                  of: find.byType(PosterCard),
+                  matching: find.byType(CardThumb),
+                )
+                .evaluate()
+                .length,
+          );
+          for (final PosterCard card in tester.widgetList(
+            find.byType(PosterCard),
+          )) {
+            expect(card.pill.pick, 2, reason: card.pill.id);
+          }
           list.jumpTo(list.pixels + 500);
           await tester.pump();
         }

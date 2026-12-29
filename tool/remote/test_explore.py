@@ -372,6 +372,54 @@ class CoreBlocksTest(unittest.TestCase):
                 self.assertTrue(one(got, fragment), got)
 
 
+class DrawnDayTest(unittest.TestCase):
+    """The day's row of drawn cards, and the days a card of the day leaves to it."""
+
+    ROW = {"id": "daily-hands", "block": "daily-drawn", "kind": "drawn", "title": {"en": "Hands on"},
+           "start": "2026-12-28", "items": [{"card": "maths-stack-the-books"}, {"card": "food-cut-the-farmland"}]}
+    GUESS = {"id": "daily-estimate", "block": "daily-card", "kind": "estimate", "title": {"en": "Take a guess"},
+             "items": [{"card": "maths-stack-the-books", "question": {"en": "How many?"}, "value": 5,
+                        "line": {"en": "Five."}}]}
+
+    def test_a_row_of_drawn_cards_is_what_it_takes(self):
+        self.assertEqual(problems(self.ROW), [])
+
+    def test_a_card_with_no_poster_or_twice_or_unknown_is_said(self):
+        for items, word in ((["economics-1"], "has no poster"), (["maths-stack-the-books"] * 2, "is there twice"),
+                            (["maths-no-such-card"], "maths-no-such-card")):
+            said = problems({**self.ROW, "items": [{"card": c} for c in items]})
+            self.assertTrue(any(word in p for p in said), (items, said))
+        self.assertTrue(any("needs `items`" in p for p in problems({**self.ROW, "items": []})))
+        self.assertTrue(any("`kind` is drawn" in p for p in problems({**self.ROW, "kind": "side"})))
+        self.assertTrue(any("`start` is a day" in p for p in problems({**self.ROW, "start": "Monday"})))
+
+    def test_a_card_of_the_day_leaves_days_to_a_block_there_is(self):
+        def said(to):
+            return [p for p in problems({**self.GUESS, "givesWay": to}) if "givesWay" in p]
+
+        self.assertEqual(said({"to": "daily-drawn", "weekdays": [6]}), [])
+        self.assertTrue(any("not a block" in p for p in said({"to": "daily-sung", "weekdays": [6]})))
+        for wrong in ("daily-drawn", [6], {"to": "daily-drawn"}, {"to": "daily-drawn", "weekdays": []},
+                      {"to": "daily-drawn", "weekdays": [8]}, {"to": "daily-drawn", "weekdays": [6], "of": 1}):
+            self.assertTrue(any("on which days" in p for p in said(wrong)), wrong)
+
+    def test_every_day_of_the_week_has_its_own_and_no_two_are_alike(self):
+        """The document as it is served: a build of today meets one thing of the
+        day each day, seven of them, all different."""
+        page = json.loads((ROOT / "remote" / "explore.json").read_text(encoding="utf-8"))
+        met = {}
+        for section in page["sections"]:
+            if section["block"] not in ("daily-card", "daily-drawn"):
+                continue
+            away = section.get("givesWay", {}).get("weekdays", [])
+            for day in section.get("audience", {}).get("weekdays", range(1, 8)):
+                if day not in away:
+                    met.setdefault(day, []).append(section["id"])
+        self.assertEqual(sorted(met), list(range(1, 8)))
+        self.assertTrue(all(len(v) == 1 for v in met.values()), met)
+        self.assertEqual(len({v[0] for v in met.values()}), 7, met)
+
+
 class ExamplesTest(unittest.TestCase):
     def test_the_examples_pass_and_are_never_bundled(self):
         self.assertEqual(check.check_examples(), [])

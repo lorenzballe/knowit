@@ -240,6 +240,12 @@ read. It is built a band at a time as each band comes near the screen, so
 the whole bank costs what the screen shows; a tap opens a card among the
 ones laid so far, and a film plays out of its box.
 
+The drawn cards the owner loves stand in it whole, as their own picture
+(`PosterCard`, lib/widgets/explore/poster_card.dart), two side by side, one
+band of them every `explore.feedPosters` (switch `explore.posters`; the ids
+of `explore.posterOff` stay in words). The cards the shelves above show come
+only after all the others, and never as pictures.
+
 It stands last: the checker refuses a section after it, which could never be
 reached. A build that meets a feed anywhere else draws its first round of
 bands, thirteen cards.
@@ -596,6 +602,11 @@ counts what cannot be done yet. On the free plan the first step of the path
 is free whole (`path.freeSteps`), the others open on their first cards
 (`path.freeCards`) and then offer the rest; courses keep their own rules.
 
+On the page of Explore it is a page of contents (switch `path.contents`):
+every chapter on a line of its own with its minutes, closed, so that the
+whole path is in sight in half a screen and the rest of the page close under
+it; a tap opens one on its steps. The one thing to do next stays above them.
+
 What every path is made of (promises, chapters, steps, books) is
 `remote/paths.json` (docs/REMOTE.md, "A path for everything"). It draws on a
 subject's page alone, and reads no field but `gap` and `audience`.
@@ -752,7 +763,9 @@ Fields: `title`, `subtitle`, `page` (as `books`).
 
 One of a subject's themes, another each day (lib/explore/blocks/core/
 inside_block.dart), only on a subject's page: a row with the theme's own
-name, the cards not read yet first and of them the best. The themes take
+name: first the cards no other row of the page shows, of them the ones not
+read yet, of those the owner's (`pick` in the bank), then the ones whose
+question is the shortest to take in (`headlineCost`). The themes take
 turns in the bank's order, and one with fewer than three cards has no turn.
 Thinking's cards have no themes: there the steps of its path that name their
 cards one by one take turns, the ones whose cards are all Thinking's. "See
@@ -834,9 +847,32 @@ and under the card what tomorrow's is ("Tomorrow: Person of the week"), read
 from the other `daily-card` sections of the document and their weekdays
 (switches `daily.weekday` and `daily.tomorrow`).
 
-Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, and the words
-of its buttons and lines: `button`, `take`, `sourceWord`, `photoWord`,
-those of `side`, `lock`, `said` and `away` (with `{n}`), `exact`.
+`givesWay` leaves some of its days to another block, on the builds that know
+it: `{"to": "daily-drawn", "weekdays": [6]}`. An older build does not read it
+and shows this card on those days too, so its day is never empty.
+
+Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, `givesWay`,
+and the words of its buttons and lines: `button`, `take`, `sourceWord`,
+`photoWord`, those of `side`, `lock`, `said` and `away` (with `{n}`), `exact`.
+
+### `daily-drawn`
+
+The day's own thing when it is a row of drawn cards, large and whole
+(DailyDrawnBlock, in the same file): "Hands on" on Saturday, "True stories"
+on Sunday. Each item is a card with its poster (`{"card": "<id>"}`, one that
+web/cards/thumbs/poster/ has); `daily.row` of them a day, the next ones every
+time the day comes round, the ones not read first. A tap opens the card among
+those of its row. `daily.drawn` is how tall they stand, in points. It says
+the day and what tomorrow brings as `daily-card` does.
+
+Fields: `title`, `subtitle`, `kind` (`drawn`), `per`, `start`, `items`.
+
+```json
+{"id": "daily-hands", "block": "daily-drawn", "kind": "drawn",
+ "audience": {"weekdays": [6]}, "start": "2026-12-28",
+ "title": {"en": "Hands on", "it": "Mettici le mani"},
+ "items": [{"card": "maths-stack-the-books"}, {"card": "food-cut-the-farmland"}]}
+```
 
 ### `news-today`
 
@@ -893,7 +929,9 @@ Fields: `title`, `subtitle`.
 Each draws its shelf exactly as Explore drew it, from the same reckoning
 (`ExploreShelves`): the server's Explore when it has answered, the phone's own
 before it, narrowed to the subject chip, dealt once a day from what the reader
-had not read. They deal their own cards; most take the section's `title` and
+had not read. Each tells the page which cards it shows (`ExploreShelves.lay`),
+and the rows that choose their own (the theme's, the feed) put those last, so
+a card is met once on a page. They deal their own cards; most take the section's `title` and
 `subtitle` in place of their own. The themed rows among them (marked ★) also
 take a `source` that picks their cards, a `size` and a `style`, and all of it
 can be sent for every row of a theme at once, placed or added by the day's
@@ -907,7 +945,7 @@ that are the names their shelves have always been measured under.
 | `nothing-here` | "Nothing in Cinema yet", on a subject the bank holds no card of, and only there. Not a shelf; no gap of its own. Not in the served document: no subject is empty, and an older build says it over full pages | — |
 | `offline` | "You are offline", while Explore is the copy kept from the last time the phone had signal. Not a shelf; no gap of its own | — |
 | `today` | Today's shelf, the same for everyone and only today, at the big tile | `title`, `subtitle`, `limit` (8) |
-| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's own ten stand in its place, "Astute’s top ten", on their numbers, in the same row at the same height: ten of the cards the owner loves most (`pick` 2 in the bank), the next ten every Monday, the same for everyone, and on a subject's page that subject's, if it has ten. With `explore.topTen` off (docs/REMOTE.md), or too few cards, they are "Astute’s picks · Picked by Astute while the readers' list fills up", without the numbers. `title` and `subtitle` name the readers' list and are never put over Astute's | `title`, `subtitle` |
+| `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's own ten stand in its place, "Astute’s top ten", on their numbers, in the same row at the same height: ten of the cards the owner loves most (`pick` 2 in the bank), the next ten every Monday, the same for everyone, and on a subject's page that subject's, if it has ten. The drawn ones come first, whole, as their own picture at `explore.posterTop` points across (switch `explore.posters`), and a subject's ten always hold `explore.topTenBest` of its best. With `explore.topTen` off (docs/REMOTE.md), or too few cards, they are "Astute’s picks · Picked by Astute while the readers' list fills up", without the numbers. `title` and `subtitle` name the readers' list and are never put over Astute's | `title`, `subtitle` |
 | `loved` | Loved since the start, not read yet: real readers' counts for good, held to the top list's numbers, and no shelf until they are met | `title`, `subtitle` |
 | `asking` | A question from every subject, as rows | `title`, `subtitle`, `limit` (6) |
 | `mine` | The reader's own subject: the one they pushed up, or read most of | `title`, `subtitle` |

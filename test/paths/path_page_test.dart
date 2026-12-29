@@ -76,12 +76,22 @@ Future<void> _pump(WidgetTester tester, Widget page) async {
 }
 
 /// The page of [path] alone.
-Future<void> _page(WidgetTester tester, AppState app, LearnPath path) => _pump(
+Future<void> _page(
+  WidgetTester tester,
+  AppState app,
+  LearnPath path, {
+  bool contents = false,
+}) => _pump(
   tester,
   Scaffold(
     body: SafeArea(
       child: SingleChildScrollView(
-        child: PathView(app: app, path: path),
+        child: PathView(
+          key: ValueKey('${path.id} $contents'),
+          app: app,
+          path: path,
+          contents: contents,
+        ),
       ),
     ),
   ),
@@ -208,17 +218,49 @@ void main() {
       expect(find.text(en.libraryBooks(deeper.books.length)), findsOneWidget);
     });
 
-    testWidgets('fits a small phone in the longest languages at large text', (
-      tester,
-    ) async {
+    testWidgets('as a page of contents every chapter is a line, closed, and '
+        'the whole of it takes little more than half a screen', (tester) async {
       final AppState app = await readyApp();
-      for (final String tongue in ['de', 'pl', 'ru', 'pt']) {
+      for (final LearnPath path in everySubjectPath()) {
+        await _page(tester, app, path, contents: true);
+        expect(tester.takeException(), isNull, reason: path.id);
+        for (final PathChapter c in path.everyChapter) {
+          expect(_key('path-open-${c.id}'), findsOneWidget, reason: c.id);
+          for (final PathStep s in c.steps) {
+            expect(_key('path-step-${s.id}'), findsNothing, reason: s.id);
+          }
+        }
+        expect(_key('path-go'), findsOneWidget, reason: path.id);
+        final double tall = tester.getSize(find.byType(PathView)).height;
+        expect(tall, lessThan(844 * 0.75), reason: '${path.id}: $tall');
+      }
+      // One opens on its steps, and closes again.
+      final LearnPath path = _path;
+      await _page(tester, app, path, contents: true);
+      final PathChapter first = path.chapters.first;
+      await _tap(tester, 'path-open-${first.id}');
+      for (final PathStep s in first.steps) {
+        expect(_key('path-step-${s.id}'), findsOneWidget, reason: s.id);
+      }
+      await _tap(tester, 'path-open-${first.id}');
+      expect(_key('path-step-${first.steps.first.id}'), findsNothing);
+    });
+
+    testWidgets('fits a small phone in the longest languages at large text, '
+        'open and as a page of contents', (tester) async {
+      final AppState app = await readyApp();
+      for (final (String tongue, bool contents) in [
+        for (final String t in ['de', 'pl', 'ru', 'pt']) ...[
+          (t, false),
+          (t, true),
+        ],
+      ]) {
         tester.view.physicalSize = const Size(320, 568) * 2;
         tester.view.devicePixelRatio = 2;
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           MaterialApp(
-            key: ValueKey(tongue),
+            key: ValueKey('$tongue $contents'),
             locale: Locale(tongue),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -230,7 +272,7 @@ void main() {
             ),
             home: Scaffold(
               body: SingleChildScrollView(
-                child: PathView(app: app, path: _path),
+                child: PathView(app: app, path: _path, contents: contents),
               ),
             ),
           ),
