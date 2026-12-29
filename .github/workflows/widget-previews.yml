@@ -1,10 +1,11 @@
 name: Widget previews
 
-# Draws the home-screen and lock-screen widgets to pictures on a Mac, from
-# the same SwiftUI the widget extension uses, and publishes them on the
-# widget-previews branch — the widgets, seen, without a phone. Nothing is
-# built or signed; a run takes a couple of minutes on a public repository's
-# free macOS runner.
+# Draws the home-screen and lock-screen widgets to pictures on a Mac, with
+# the widget extension's own code and what the app hands it
+# (tool/widget_previews/draw.sh), and publishes them on the widget-previews
+# branch — the widgets, seen, without a phone. Nothing is built or signed; a
+# run takes a few minutes on a public repository's free macOS runner. The
+# `widgets` job of ios-check.yml draws the same from any branch.
 
 on:
   push:
@@ -30,17 +31,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build the renderer from the widget's own views
-        run: |
-          swiftc -O -parse-as-library -target arm64-apple-macos14.0 \
-            ios/AstutWidget/AstutWidgetViews.swift \
-            tool/widget_previews/Render.swift \
-            -o "$RUNNER_TEMP/render"
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
 
       - name: Draw the widgets
-        run: |
-          mkdir -p "$RUNNER_TEMP/previews"
-          "$RUNNER_TEMP/render" assets/fonts/Fraunces.ttf assets/fonts/Figtree.ttf "$RUNNER_TEMP/previews"
+        run: tool/widget_previews/draw.sh "$RUNNER_TEMP/previews"
 
       - uses: actions/upload-artifact@v4
         with:

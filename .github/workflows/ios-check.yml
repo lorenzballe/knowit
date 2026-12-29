@@ -14,17 +14,18 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "icon = only draw and compile the icon (two minutes); all = the whole app too"
+        description: "icon = only draw and compile the icon (two minutes); widgets = only check and draw the widgets (four minutes); all = the whole app too"
         type: choice
-        options: [all, icon]
+        options: [all, icon, widgets]
         default: all
       grounds:
         description: "With icon: other grounds to draw beside ours, e.g. 43,21,.62 33,13,1 system-dark"
         type: string
         default: ""
 
+# A run of the icon does not stop one of the widgets.
 concurrency:
-  group: ios-check
+  group: ios-check-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 
 jobs:
@@ -33,6 +34,7 @@ jobs:
   # the run, and the log says the greys of the ground from top to bottom, to
   # set beside the ones measured on a phone (tool/icons/fan20.py).
   icon:
+    if: inputs.only != 'widgets'
     runs-on: macos-15
     timeout-minutes: 15
     steps:
@@ -79,8 +81,36 @@ jobs:
           path: drawn
           retention-days: 7
 
-  build:
+  # The widgets alone: checked against the oldest iPhone the app runs on,
+  # then drawn to pictures by their own code from what the app hands them
+  # (tool/widget_previews), and every question of the bank measured on every
+  # size of widget. The pictures are kept with the run.
+  widgets:
     if: inputs.only != 'icon'
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            ios/AstutWidget
+            tool/widget_previews
+            assets/fonts
+            lib/data
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Draw them
+        run: tool/widget_previews/draw.sh drawn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widgets-as-ios-draws-them
+          path: drawn
+          retention-days: 7
+
+  build:
+    if: inputs.only != 'icon' && inputs.only != 'widgets'
     runs-on: macos-15
     timeout-minutes: 45
     steps:

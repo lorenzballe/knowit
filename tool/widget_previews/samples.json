@@ -1,0 +1,940 @@
+{
+ "en-new": {
+  "date": "2026-12-29",
+  "cardId": "music-piano-1",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
+  "topic": "Music",
+  "subject": "Music",
+  "color": "#C13AFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 0,
+  "streakUntil": "",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "0-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-29": "Why is a well-tuned piano deliberately out of tune?",
+   "2026-12-30": "How did Europe start making sugar without tropical cane?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Roughly how many people have ever been born, counting back to the first modern humans?"
+  },
+  "aheadId": {
+   "2026-12-29": "music-piano-1",
+   "2026-12-30": "food-sugar-3",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "maths-big-numbers-4"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Food",
+   "2026-12-31": "Science",
+   "2027-01-01": "Maths"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Food",
+   "2026-12-31": "Science",
+   "2027-01-01": "Maths"
+  },
+  "aheadColor": {
+   "2026-12-29": "#C13AFF",
+   "2026-12-30": "#FF7A1A",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#0E9A70"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "0 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "0000000",
+  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":false},{\"id\":\"economics-2008-3\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":false},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"food-sugar-3\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"thinking-n5\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"You start with €1 and double it every day. On which day do you first pass €1,000,000?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"sport-cheap-or-expensive-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"On a flat road, how much of a cyclist's effort goes into pushing air rather than rolling the bike?\",\"read\":false},{\"id\":\"space-launch-windows-4\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Apollo 12 lifted off in rain in 1969, with no thunderstorm reported nearby. How long after liftoff did lightning strike it?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"maths-big-numbers-4\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Roughly how many people have ever been born, counting back to the first modern humans?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"psychology-stress-and-choices-4\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"You have just sat a hard exam; the results come tomorrow. A cheap Hawaii holiday is on offer, today only. What do you do?\",\"read\":false},{\"id\":\"sport-streaks-3\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Fans swear some hitters run hot and cold. When a statistician tested years of major league batting records, what were the streaks?\",\"read\":false}]"
+  },
+  "fiveRead": 0,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "0 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "en-two": {
+  "date": "2026-12-29",
+  "cardId": "thinking-the-blame-trap",
+  "question": "One view: does blaming others for your problems hand away your power?",
+  "topic": "Thinking",
+  "subject": "Thinking",
+  "color": "#F2F1EC",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "12-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-29": "One view: does blaming others for your problems hand away your power?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?"
+  },
+  "aheadId": {
+   "2026-12-29": "thinking-the-blame-trap",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "weird_facts-covered-ferris-wheel"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadColor": {
+   "2026-12-29": "#F2F1EC",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#E040FB"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "12 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"music-frequencies-12\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "2 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "en-done": {
+  "date": "2026-12-29",
+  "cardId": "music-piano-1",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
+  "topic": "Music",
+  "subject": "Music",
+  "color": "#C13AFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2026-12-31",
+  "done": true,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "13-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-29": "Why is a well-tuned piano deliberately out of tune?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?"
+  },
+  "aheadId": {
+   "2026-12-29": "music-piano-1",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "music-hearing-4"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Music"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Music"
+  },
+  "aheadColor": {
+   "2026-12-29": "#C13AFF",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#C13AFF"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "13 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":true},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":true},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"History\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"music-hearing-4\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-star-death-6\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What put radioactive iron-60 into seabed crusts across the world's oceans about two million years ago?\",\"read\":false},{\"id\":\"psychology-why-we-cry-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a good cry at a sad film leave people feeling better, and when?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "5 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "en-long": {
+  "date": "2026-12-29",
+  "cardId": "medicine-chronic-8",
+  "question": "Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?",
+  "topic": "Medicine",
+  "subject": "Medicine",
+  "color": "#FF3B30",
+  "ink": "#FFFFFF",
+  "hard": true,
+  "streak": 128,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "128-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-29": "Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?",
+   "2026-12-30": "You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?",
+   "2026-12-31": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?",
+   "2027-01-01": "On a flat road, how much of a cyclist's effort goes into pushing air rather than rolling the bike?"
+  },
+  "aheadId": {
+   "2026-12-29": "medicine-chronic-8",
+   "2026-12-30": "life-conversation-1",
+   "2026-12-31": "weird_facts-covered-ferris-wheel",
+   "2027-01-01": "sport-cheap-or-expensive-2"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Medicine",
+   "2026-12-30": "Life",
+   "2026-12-31": "Weird facts",
+   "2027-01-01": "Sport"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Medicine",
+   "2026-12-30": "Life",
+   "2026-12-31": "Weird facts",
+   "2027-01-01": "Sport"
+  },
+  "aheadColor": {
+   "2026-12-29": "#FF3B30",
+   "2026-12-30": "#FFC49B",
+   "2026-12-31": "#E040FB",
+   "2027-01-01": "#A6FF00"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C"
+  },
+  "aheadHard": {
+   "2026-12-29": "1"
+  },
+  "streakTitle": "Day streak",
+  "streakText": "128 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "fiveJson": "[{\"id\":\"thinking-1\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"A school of 2,000 screens every pupil for a condition that affects 1 in 500. The screen catches 90% of cases and wrongly flags 5%. A child is flagged. Odds they have it?\",\"hard\":true,\"read\":true},{\"id\":\"psychology-naming-feelings-2\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"People afraid of spiders approached a tarantula while describing their fear aloud, reassuring themselves, or thinking of other things. Who reacted least a week later?\",\"read\":true},{\"id\":\"medicine-chronic-8\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Diagnosed by pressing tender points, fibromyalgia patients were about 90% women. Once symptom questionnaires replaced the pressure test, what did the ratio become?\",\"hard\":true,\"read\":false},{\"id\":\"technology-telephones-5\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"When US towns switched telephone exchanges to automatic dialling, cutting operator jobs, what happened to employment among the next generation of young women?\",\"read\":false},{\"id\":\"space-cosmic-background-3\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"In 2014 BICEP2 announced a swirl pattern in the cosmic background, hailed as gravitational waves from the universe's first instant. What mostly caused it?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"life-conversation-1\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"You say something and the person you are talking to goes quiet. How long a silence before it starts to feel like rejection?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"medicine-placebo-or-real-2\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"A German trial gave back-pain patients real acupuncture or shallow needles placed at random. Grow the trial: which does better?\",\"read\":false},{\"id\":\"weird_facts-names-3\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Why did hurricanes with women's names look deadlier in a much-publicised 2014 study?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"science-cleaning-5\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Soap on your hands under the tap. How long should the scrubbing last to clear most of the germs?\",\"read\":false},{\"id\":\"philosophy-certainty-11\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"You give a rumour 1 chance in 100. Each independent source confirming it is ten times likelier if it's true. How sure after each?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"sport-cheap-or-expensive-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"On a flat road, how much of a cyclist's effort goes into pushing air rather than rolling the bike?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"pop_culture-nostalgia-3\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Friends ended in 2004. In late 2018, how much did Netflix pay to keep streaming it in the US for one more year?\",\"read\":false},{\"id\":\"music-hearing-5\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A man and a child sing Happy Birthday together, an octave apart. Why does it sound like one tune, not two?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "2 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "en-short": {
+  "date": "2026-12-29",
+  "cardId": "life-boundaries-3",
+  "question": "Should parents check their teenager's phone messages to keep them safe?",
+  "topic": "Life",
+  "subject": "Life",
+  "color": "#FFC49B",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 3,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Five cards, two minutes.",
+  "footStreak": "3-day streak",
+  "footDone": "Done for today",
+  "ahead": {
+   "2026-12-29": "Should parents check their teenager's phone messages to keep them safe?",
+   "2026-12-30": "Until 2015 Warner/Chappell charged film-makers and advertisers to use Happy Birthday. How much did the song bring in each year?",
+   "2026-12-31": "Why can one grain of sand set off an avalanche of any size?",
+   "2027-01-01": "What is the Micromouse equivalent of the Fosbury flop?"
+  },
+  "aheadId": {
+   "2026-12-29": "life-boundaries-3",
+   "2026-12-30": "music-copyright-1",
+   "2026-12-31": "maths-sandpile-any-size",
+   "2027-01-01": "technology-micromouse-diagonal-cut-15"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Life",
+   "2026-12-30": "Music",
+   "2026-12-31": "Maths",
+   "2027-01-01": "Technology"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Life",
+   "2026-12-30": "Music",
+   "2026-12-31": "Maths",
+   "2027-01-01": "Technology"
+  },
+  "aheadColor": {
+   "2026-12-29": "#FFC49B",
+   "2026-12-30": "#C13AFF",
+   "2026-12-31": "#0E9A70",
+   "2027-01-01": "#00A6FF"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#FFFFFF",
+   "2026-12-31": "#FFFFFF",
+   "2027-01-01": "#10100C"
+  },
+  "aheadHard": {},
+  "streakTitle": "Day streak",
+  "streakText": "3 days",
+  "streakStart": "Read today's five to start a streak.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"W\",\"T\",\"F\",\"S\",\"S\",\"M\",\"T\"]",
+  "fiveJson": "[{\"id\":\"language-internet-slang-3\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"Why can a full stop at the end of a one-line text message read as cold?\",\"read\":true},{\"id\":\"life-boundaries-3\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Should parents check their teenager's phone messages to keep them safe?\",\"read\":false},{\"id\":\"nature-magnetic-sense-4\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"Why do magnetic bacteria in northern ponds swim towards magnetic north?\",\"read\":false},{\"id\":\"philosophy-animals-3\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"Is it wrong to eat an animal that had a good life and a painless death?\",\"read\":false},{\"id\":\"psychology-overconfidence-3\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Is a little overconfidence, on balance, good for the person who has it?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"music-copyright-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Until 2015 Warner/Chappell charged film-makers and advertisers to use Happy Birthday. How much did the song bring in each year?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"human_body-blood-types-2\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"How old is the difference between blood groups A and B, next to our species and our split from chimps?\",\"read\":false},{\"id\":\"pop_culture-bandwagons-2\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Two restaurants open side by side. The first few diners happen to pick A, and soon A has a queue. Is A better?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"maths-sandpile-any-size\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Why can one grain of sand set off an avalanche of any size?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Human body\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"medicine-mescaline-dopamine-reward\",\"topic\":\"Medicine\",\"subject\":\"Medicine\",\"color\":\"#FF3B30\",\"ink\":\"#FFFFFF\",\"question\":\"Why is mescaline considered to have low addiction potential?\",\"read\":false},{\"id\":\"food-hunger-or-habit-4\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Free snacks at the office: you choose one for next week, then one to eat right now. Which do you take each time?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"technology-micromouse-diagonal-cut-15\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"What is the Micromouse equivalent of the Fosbury flop?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"pop_culture-rebrands-8\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"What did Nissan do with the Datsun name almost three decades after dropping it?\",\"read\":false},{\"id\":\"music-frequencies-2\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Overblow a flute or a saxophone and it jumps an octave. Why does a clarinet jump an octave and a fifth?\",\"read\":false}]"
+  },
+  "fiveRead": 1,
+  "fiveTitle": "Today’s five",
+  "fiveReadText": "1 of 5 read",
+  "fiveDone": "All five read",
+  "fiveWaiting": "A new five is waiting",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Weird facts\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Nature\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technology\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Science\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychology\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Food\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Life\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Thinking\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophy\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Maths\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Music\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Space\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Language\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economics\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Pop culture\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Explore",
+  "shelfFrom": "From Explore",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "it-two": {
+  "date": "2026-12-29",
+  "cardId": "thinking-the-blame-trap",
+  "question": "One view: does blaming others for your problems hand away your power?",
+  "topic": "Pensiero",
+  "subject": "Thinking",
+  "color": "#F2F1EC",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Cinque carte, due minuti.",
+  "footStreak": "Serie di 12 giorni",
+  "footDone": "Fatto per oggi",
+  "ahead": {
+   "2026-12-29": "One view: does blaming others for your problems hand away your power?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?"
+  },
+  "aheadId": {
+   "2026-12-29": "thinking-the-blame-trap",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "weird_facts-covered-ferris-wheel"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Pensiero",
+   "2026-12-30": "Natura",
+   "2026-12-31": "Scienza",
+   "2027-01-01": "Stranezze"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadColor": {
+   "2026-12-29": "#F2F1EC",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#E040FB"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Giorni di serie",
+  "streakText": "12 giorni",
+  "streakStart": "Leggi le cinque di oggi per iniziare una serie.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"M\",\"G\",\"V\",\"S\",\"D\",\"L\",\"M\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"music-frequencies-12\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Le cinque di oggi",
+  "fiveReadText": "2 su 5 lette",
+  "fiveDone": "Tutte e cinque lette",
+  "fiveWaiting": "Ti aspettano cinque carte nuove",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Esplora",
+  "shelfFrom": "Da Esplora",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "it-done": {
+  "date": "2026-12-29",
+  "cardId": "music-piano-1",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
+  "topic": "Musica",
+  "subject": "Music",
+  "color": "#C13AFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2026-12-31",
+  "done": true,
+  "footPlain": "Cinque carte, due minuti.",
+  "footStreak": "Serie di 13 giorni",
+  "footDone": "Fatto per oggi",
+  "ahead": {
+   "2026-12-29": "Why is a well-tuned piano deliberately out of tune?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?"
+  },
+  "aheadId": {
+   "2026-12-29": "music-piano-1",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "music-hearing-4"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Musica",
+   "2026-12-30": "Natura",
+   "2026-12-31": "Scienza",
+   "2027-01-01": "Musica"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Music"
+  },
+  "aheadColor": {
+   "2026-12-29": "#C13AFF",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#C13AFF"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Giorni di serie",
+  "streakText": "13 giorni",
+  "streakStart": "Leggi le cinque di oggi per iniziare una serie.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"M\",\"G\",\"V\",\"S\",\"D\",\"L\",\"M\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":true},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":true},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"Storia\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Corpo umano\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"music-hearing-4\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-star-death-6\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What put radioactive iron-60 into seabed crusts across the world's oceans about two million years ago?\",\"read\":false},{\"id\":\"psychology-why-we-cry-2\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a good cry at a sad film leave people feeling better, and when?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Le cinque di oggi",
+  "fiveReadText": "5 su 5 lette",
+  "fiveDone": "Tutte e cinque lette",
+  "fiveWaiting": "Ti aspettano cinque carte nuove",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Stranezze\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natura\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Tecnologia\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Scienza\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psicologia\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Cibo\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Vita\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Pensiero\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Filosofia\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Matematica\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musica\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Spazio\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Lingua\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Economia\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Cultura pop\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Esplora",
+  "shelfFrom": "Da Esplora",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "de-two": {
+  "date": "2026-12-29",
+  "cardId": "thinking-the-blame-trap",
+  "question": "One view: does blaming others for your problems hand away your power?",
+  "topic": "Denken",
+  "subject": "Thinking",
+  "color": "#F2F1EC",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Fünf Karten, zwei Minuten.",
+  "footStreak": "12 Tage in Serie",
+  "footDone": "Für heute erledigt",
+  "ahead": {
+   "2026-12-29": "One view: does blaming others for your problems hand away your power?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?"
+  },
+  "aheadId": {
+   "2026-12-29": "thinking-the-blame-trap",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "weird_facts-covered-ferris-wheel"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Denken",
+   "2026-12-30": "Natur",
+   "2026-12-31": "Wissenschaft",
+   "2027-01-01": "Kurioses"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadColor": {
+   "2026-12-29": "#F2F1EC",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#E040FB"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Tage in Serie",
+  "streakText": "12 Tage",
+  "streakStart": "Lies die fünf von heute, um eine Serie zu starten.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"M\",\"D\",\"F\",\"S\",\"S\",\"M\",\"D\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"music-frequencies-12\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Die fünf von heute",
+  "fiveReadText": "2 von 5 gelesen",
+  "fiveDone": "Alle fünf gelesen",
+  "fiveWaiting": "Fünf neue Karten warten",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Entdecken",
+  "shelfFrom": "Aus Entdecken",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "de-done": {
+  "date": "2026-12-29",
+  "cardId": "music-piano-1",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
+  "topic": "Musik",
+  "subject": "Music",
+  "color": "#C13AFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2026-12-31",
+  "done": true,
+  "footPlain": "Fünf Karten, zwei Minuten.",
+  "footStreak": "13 Tage in Serie",
+  "footDone": "Für heute erledigt",
+  "ahead": {
+   "2026-12-29": "Why is a well-tuned piano deliberately out of tune?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?"
+  },
+  "aheadId": {
+   "2026-12-29": "music-piano-1",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "music-hearing-4"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Musik",
+   "2026-12-30": "Natur",
+   "2026-12-31": "Wissenschaft",
+   "2027-01-01": "Musik"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Music"
+  },
+  "aheadColor": {
+   "2026-12-29": "#C13AFF",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#C13AFF"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Tage in Serie",
+  "streakText": "13 Tage",
+  "streakStart": "Lies die fünf von heute, um eine Serie zu starten.",
+  "weekDone": "1101111",
+  "weekLabels": "[\"M\",\"D\",\"F\",\"S\",\"S\",\"M\",\"D\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":true},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":true},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"Geschichte\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Körper\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"music-hearing-4\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-star-death-6\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What put radioactive iron-60 into seabed crusts across the world's oceans about two million years ago?\",\"read\":false},{\"id\":\"psychology-why-we-cry-2\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a good cry at a sad film leave people feeling better, and when?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "Die fünf von heute",
+  "fiveReadText": "5 von 5 gelesen",
+  "fiveDone": "Alle fünf gelesen",
+  "fiveWaiting": "Fünf neue Karten warten",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Kurioses\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Natur\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Technik\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Wissenschaft\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Psychologie\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Essen\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Leben\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Denken\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Philosophie\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Mathematik\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Musik\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Weltraum\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Sport\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Sprache\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Wirtschaft\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Popkultur\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Entdecken",
+  "shelfFrom": "Aus Entdecken",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "ja-two": {
+  "date": "2026-12-29",
+  "cardId": "thinking-the-blame-trap",
+  "question": "One view: does blaming others for your problems hand away your power?",
+  "topic": "思考",
+  "subject": "Thinking",
+  "color": "#F2F1EC",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "5枚のカード、2分。",
+  "footStreak": "12日連続",
+  "footDone": "今日は完了",
+  "ahead": {
+   "2026-12-29": "One view: does blaming others for your problems hand away your power?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?"
+  },
+  "aheadId": {
+   "2026-12-29": "thinking-the-blame-trap",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "weird_facts-covered-ferris-wheel"
+  },
+  "aheadTopic": {
+   "2026-12-29": "思考",
+   "2026-12-30": "自然",
+   "2026-12-31": "科学",
+   "2027-01-01": "へんな事実"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadColor": {
+   "2026-12-29": "#F2F1EC",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#E040FB"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "連続日数",
+  "streakText": "12日",
+  "streakStart": "今日の5枚を読んで連続記録を始めよう。",
+  "weekDone": "1101110",
+  "weekLabels": "[\"水\",\"木\",\"金\",\"土\",\"日\",\"月\",\"火\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"music-frequencies-12\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "今日の5枚",
+  "fiveReadText": "5枚中2枚読了",
+  "fiveDone": "5枚すべて読了",
+  "fiveWaiting": "新しい5枚が待っています",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "探す",
+  "shelfFrom": "「探す」から",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "ja-done": {
+  "date": "2026-12-29",
+  "cardId": "music-piano-1",
+  "question": "Why is a well-tuned piano deliberately out of tune?",
+  "topic": "音楽",
+  "subject": "Music",
+  "color": "#C13AFF",
+  "ink": "#FFFFFF",
+  "hard": false,
+  "streak": 13,
+  "streakUntil": "2026-12-31",
+  "done": true,
+  "footPlain": "5枚のカード、2分。",
+  "footStreak": "13日連続",
+  "footDone": "今日は完了",
+  "ahead": {
+   "2026-12-29": "Why is a well-tuned piano deliberately out of tune?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?"
+  },
+  "aheadId": {
+   "2026-12-29": "music-piano-1",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "music-hearing-4"
+  },
+  "aheadTopic": {
+   "2026-12-29": "音楽",
+   "2026-12-30": "自然",
+   "2026-12-31": "科学",
+   "2027-01-01": "音楽"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Music",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Music"
+  },
+  "aheadColor": {
+   "2026-12-29": "#C13AFF",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#C13AFF"
+  },
+  "aheadInk": {
+   "2026-12-29": "#FFFFFF",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "連続日数",
+  "streakText": "13日",
+  "streakStart": "今日の5枚を読んで連続記録を始めよう。",
+  "weekDone": "1101111",
+  "weekLabels": "[\"水\",\"木\",\"金\",\"土\",\"日\",\"月\",\"火\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":true},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":true},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":true}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"歴史\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"人体\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"music-hearing-4\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"A phone speaker barely plays the 55 Hz low A of a bass guitar. Why do you still hear the bass line?\",\"read\":false},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true,\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-star-death-6\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What put radioactive iron-60 into seabed crusts across the world's oceans about two million years ago?\",\"read\":false},{\"id\":\"psychology-why-we-cry-2\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Does a good cry at a sad film leave people feeling better, and when?\",\"read\":false}]"
+  },
+  "fiveRead": 5,
+  "fiveTitle": "今日の5枚",
+  "fiveReadText": "5枚中5枚読了",
+  "fiveDone": "5枚すべて読了",
+  "fiveWaiting": "新しい5枚が待っています",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"へんな事実\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"自然\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"テクノロジー\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"科学\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"心理学\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"食\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"暮らし\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"思考\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"哲学\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"数学\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"音楽\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"宇宙\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"スポーツ\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"言語\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"経済\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"ポップカルチャー\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "探す",
+  "shelfFrom": "「探す」から",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ },
+ "ru-two": {
+  "date": "2026-12-29",
+  "cardId": "thinking-the-blame-trap",
+  "question": "One view: does blaming others for your problems hand away your power?",
+  "topic": "Мышление",
+  "subject": "Thinking",
+  "color": "#F2F1EC",
+  "ink": "#10100C",
+  "hard": false,
+  "streak": 12,
+  "streakUntil": "2026-12-30",
+  "done": false,
+  "footPlain": "Пять карточек, две минуты.",
+  "footStreak": "12 дней подряд",
+  "footDone": "На сегодня всё",
+  "ahead": {
+   "2026-12-29": "One view: does blaming others for your problems hand away your power?",
+   "2026-12-30": "A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?",
+   "2026-12-31": "Why do geologists undo the faults in a broken rock section?",
+   "2027-01-01": "Ashgabat has a record-breaking Ferris wheel. What record does it hold?"
+  },
+  "aheadId": {
+   "2026-12-29": "thinking-the-blame-trap",
+   "2026-12-30": "nature-storms-9",
+   "2026-12-31": "science-rock-restoration",
+   "2027-01-01": "weird_facts-covered-ferris-wheel"
+  },
+  "aheadTopic": {
+   "2026-12-29": "Мышление",
+   "2026-12-30": "Природа",
+   "2026-12-31": "Наука",
+   "2027-01-01": "Курьёзы"
+  },
+  "aheadSubject": {
+   "2026-12-29": "Thinking",
+   "2026-12-30": "Nature",
+   "2026-12-31": "Science",
+   "2027-01-01": "Weird facts"
+  },
+  "aheadColor": {
+   "2026-12-29": "#F2F1EC",
+   "2026-12-30": "#00D451",
+   "2026-12-31": "#00E5A0",
+   "2027-01-01": "#E040FB"
+  },
+  "aheadInk": {
+   "2026-12-29": "#10100C",
+   "2026-12-30": "#10100C",
+   "2026-12-31": "#10100C",
+   "2027-01-01": "#FFFFFF"
+  },
+  "aheadHard": {},
+  "streakTitle": "Дней подряд",
+  "streakText": "12 дней",
+  "streakStart": "Прочитай сегодняшние пять, чтобы начать серию.",
+  "weekDone": "1101110",
+  "weekLabels": "[\"С\",\"Ч\",\"П\",\"С\",\"В\",\"П\",\"В\"]",
+  "fiveJson": "[{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\",\"read\":true},{\"id\":\"economics-2008-3\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Of the mortgage securities Moody's rated AAA in 2006, how many were later downgraded?\",\"read\":true},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Мышление\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\",\"read\":false},{\"id\":\"maths-area-and-volume-5\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Which is the most pizza: one 18-inch, two 12-inch, three 10-inch or four 8-inch?\",\"read\":false},{\"id\":\"pop_culture-sitcoms-4\",\"topic\":\"Поп-культура\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"Why do British sitcoms often end after a dozen episodes while American ones run past a hundred?\",\"read\":false}]",
+  "fiveAhead": {
+   "2026-12-30": "[{\"id\":\"nature-storms-9\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"A flash of lightning, then you count until the thunder. Under what gap should you already be heading indoors?\",\"read\":false},{\"id\":\"economics-1929-4\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"In the 1930s, which best predicted how soon a country's economy began to recover?\",\"read\":false},{\"id\":\"science-kepler-water-units\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Before atoms were known, where did Kepler suspect a snowflake's six sides come from?\",\"read\":false},{\"id\":\"food-sugar-3\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"How did Europe start making sugar without tropical cane?\",\"read\":false},{\"id\":\"history-british-4\",\"topic\":\"История\",\"subject\":\"History\",\"color\":\"#FFB000\",\"ink\":\"#10100C\",\"question\":\"What did enslaved people in the British Caribbean get when slavery was abolished in 1834?\",\"read\":false}]",
+   "2026-12-31": "[{\"id\":\"science-rock-restoration\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"Why do geologists undo the faults in a broken rock section?\",\"read\":false},{\"id\":\"pop_culture-celebrity-9\",\"topic\":\"Поп-культура\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"When Tiger Woods's scandal broke in 2009, roughly how much shareholder value did his sponsors lose, by one estimate?\",\"read\":false},{\"id\":\"human_body-circulation-4\",\"topic\":\"Тело человека\",\"subject\":\"Human body\",\"color\":\"#FF2D5F\",\"ink\":\"#FFFFFF\",\"question\":\"An arteriole relaxes and its radius grows by 19%. At the same pressure, how much more blood flows through it?\",\"read\":false},{\"id\":\"life-listening-1\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"A teacher asks the class a question. How long do they usually wait before answering it themselves or calling on someone?\",\"read\":false},{\"id\":\"food-beer-11\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"Which holds the most alcohol: a pint of 5% lager, a large glass of wine, a bottle of beer or a vodka shot?\",\"read\":false}]",
+   "2027-01-01": "[{\"id\":\"weird_facts-covered-ferris-wheel\",\"topic\":\"Курьёзы\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat has a record-breaking Ferris wheel. What record does it hold?\",\"read\":false},{\"id\":\"language-dialects-5\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"True or false: dialects on either side of the Dutch–German border can be closer to each other than to Standard German?\",\"read\":false},{\"id\":\"space-living-on-mars-1\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"A crew flies six months to Mars, stays 500 days, then flies six months home. Which part gives the most radiation?\",\"read\":false},{\"id\":\"music-frequencies-12\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Two guitar strings almost in tune make a slow wah-wah-wah. What is that wobble counting?\",\"read\":false},{\"id\":\"philosophy-choice-2\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"In Benjamin Libet's 1983 experiment, people flicked a wrist whenever they chose. How long before the flick did their brain start preparing?\",\"read\":false}]"
+  },
+  "fiveRead": 2,
+  "fiveTitle": "Пять на сегодня",
+  "fiveReadText": "Прочитано 2 из 5",
+  "fiveDone": "Все пять прочитаны",
+  "fiveWaiting": "Ждут пять новых карточек",
+  "shelf": {
+   "2026-12-29": "[{\"id\":\"economics-slot-payback\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"weird_facts-marble-football-fields\",\"topic\":\"Курьёзы\",\"subject\":\"Weird facts\",\"color\":\"#E040FB\",\"ink\":\"#FFFFFF\",\"question\":\"Ashgabat's marble, laid flat: how many football fields would it cover?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"language-irregular-verbs-6\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"About 180 English verbs are irregular, against thousands of regular ones. In running text, what share of past-tense verbs are irregular?\",\"hard\":true},{\"id\":\"nature-longest-straw\",\"topic\":\"Природа\",\"subject\":\"Nature\",\"color\":\"#00D451\",\"ink\":\"#10100C\",\"question\":\"How long can a drinking straw be?\"},{\"id\":\"technology-louvre-blind-spots\",\"topic\":\"Технологии\",\"subject\":\"Technology\",\"color\":\"#00A6FF\",\"ink\":\"#10100C\",\"question\":\"How many rooms in the Louvre's Richelieu wing have no camera?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Мышление\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true}]",
+   "2026-12-30": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-stack-the-books\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Slide the books out over the edge. Can the top one hang wholly in mid-air?\"},{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Спорт\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"science-gravel-third-friction\",\"topic\":\"Наука\",\"subject\":\"Science\",\"color\":\"#00E5A0\",\"ink\":\"#10100C\",\"question\":\"On gravel, why does a rally driver let the car slide into corners?\",\"hard\":true},{\"id\":\"psychology-effort-means-learning\",\"topic\":\"Психология\",\"subject\":\"Psychology\",\"color\":\"#9B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Which science video made students learn more?\"}]",
+   "2026-12-31": "[{\"id\":\"food-cut-the-farmland\",\"topic\":\"Еда\",\"subject\":\"Food\",\"color\":\"#FF7A1A\",\"ink\":\"#10100C\",\"question\":\"This is all the farmland on Earth. Cut off the share that feeds animals.\"},{\"id\":\"life-jerks-dont-climb\",\"topic\":\"Жизнь\",\"subject\":\"Life\",\"color\":\"#FFC49B\",\"ink\":\"#10100C\",\"question\":\"Do jerks get ahead? Bet: who holds more power at work 14 years after university?\"},{\"id\":\"maths-mercator-russia\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Russia looks bigger than Africa. Laid on Africa at true size, how big?\"},{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-gps-relativity-clocks\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why must GPS satellite clocks be corrected for Einstein's relativity?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Спорт\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"philosophy-zeno-4\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"thinking-the-blame-trap\",\"topic\":\"Мышление\",\"subject\":\"Thinking\",\"color\":\"#F2F1EC\",\"ink\":\"#10100C\",\"question\":\"One view: does blaming others for your problems hand away your power?\"}]",
+   "2027-01-01": "[{\"id\":\"philosophy-zeno-4\",\"topic\":\"Философия\",\"subject\":\"Philosophy\",\"color\":\"#4C6FFF\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: checking often enough on an atom that is poised to change state can stop it from changing?\"},{\"id\":\"maths-two-tiles-never\",\"topic\":\"Математика\",\"subject\":\"Maths\",\"color\":\"#0E9A70\",\"ink\":\"#FFFFFF\",\"question\":\"Can just two tiles be forced never to repeat?\"},{\"id\":\"music-piano-1\",\"topic\":\"Музыка\",\"subject\":\"Music\",\"color\":\"#C13AFF\",\"ink\":\"#FFFFFF\",\"question\":\"Why is a well-tuned piano deliberately out of tune?\"},{\"id\":\"space-graphene-space-elevator\",\"topic\":\"Космос\",\"subject\":\"Space\",\"color\":\"#2B5CFF\",\"ink\":\"#FFFFFF\",\"question\":\"What is a potential application of graphene in space?\"},{\"id\":\"sport-ancient-2\",\"topic\":\"Спорт\",\"subject\":\"Sport\",\"color\":\"#A6FF00\",\"ink\":\"#10100C\",\"question\":\"Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?\"},{\"id\":\"language-italian-9\",\"topic\":\"Язык\",\"subject\":\"Language\",\"color\":\"#00D9D9\",\"ink\":\"#10100C\",\"question\":\"An Italian minister mocked young adults living with their parents as bamboccioni, big babies. Where did Italy rank in the EU in 2023?\",\"hard\":true},{\"id\":\"economics-slot-payback\",\"topic\":\"Экономика\",\"subject\":\"Economics\",\"color\":\"#FFE600\",\"ink\":\"#10100C\",\"question\":\"Italians bet €33.8 billion on slots in 2022. How much came back?\",\"hard\":true},{\"id\":\"pop_culture-fast-fashion-4\",\"topic\":\"Поп-культура\",\"subject\":\"Pop culture\",\"color\":\"#FF3D7F\",\"ink\":\"#FFFFFF\",\"question\":\"True or false: world clothing production roughly doubled between 2000 and 2014?\",\"hard\":true}]"
+  },
+  "shelfTitle": "Обзор",
+  "shelfFrom": "Из «Обзора»",
+  "knobs": "{\"small\":21,\"medium\":26,\"large\":38,\"tile\":18,\"lock\":16,\"least\":12,\"air\":108,\"edge\":12,\"head\":13,\"foot\":12,\"footEnd\":1,\"waiting\":20,\"hours\":3,\"print\":95,\"explore\":1,\"drawn\":1}"
+ }
+}
