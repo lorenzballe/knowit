@@ -23,7 +23,7 @@ on:
         type: string
         default: ""
       runner:
-        description: "With widgets: the Mac to draw on, when GitHub has none of the usual ones free"
+        description: "With icon or widgets: the Mac to draw on, when GitHub has none of the usual ones free"
         type: choice
         options: [macos-15, macos-15-intel, macos-14, macos-26]
         default: macos-15
@@ -40,7 +40,7 @@ jobs:
   # set beside the ones measured on a phone (tool/icons/fan20.py).
   icon:
     if: inputs.only != 'widgets'
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
