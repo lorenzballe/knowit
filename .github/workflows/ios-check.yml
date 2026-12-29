@@ -99,6 +99,8 @@ jobs:
         with:
           sparse-checkout: |
             ios/AstutWidget
+            ios/Flutter
+            ios/Runner.xcodeproj
             tool/widget_previews
             assets/fonts
             lib/data
@@ -107,6 +109,33 @@ jobs:
           xcode-version: latest-stable
       - name: Draw them
         run: tool/widget_previews/draw.sh drawn
+      # The extension as the project file has it, on its own: a source, a font
+      # or a language left out of the target is met here, minutes before the
+      # whole app would say so. What Flutter writes before a build is stood in
+      # for by a version and a package with nothing in it.
+      - name: Build the extension by itself
+        run: |
+          printf 'FLUTTER_BUILD_NAME=1.0.0\nFLUTTER_BUILD_NUMBER=1\n' > ios/Flutter/Generated.xcconfig
+          name=FlutterGeneratedPluginSwiftPackage
+          package="ios/Flutter/ephemeral/Packages/$name"
+          mkdir -p "$package/Sources/$name"
+          echo 'public let nothing = 0' > "$package/Sources/$name/Nothing.swift"
+          {
+            echo '// swift-tools-version: 5.9'
+            echo 'import PackageDescription'
+            echo "let package = Package(name: \"$name\", platforms: [.iOS(.v15)],"
+            echo "  products: [.library(name: \"$name\", type: .static, targets: [\"$name\"])],"
+            echo "  targets: [.target(name: \"$name\")])"
+          } > "$package/Package.swift"
+          built="$RUNNER_TEMP/extension"
+          xcodebuild -project ios/Runner.xcodeproj -target AstutWidgetExtension -configuration Release \
+            -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$built" OBJROOT="$built/work" build > "$built.log" 2>&1 \
+            || { grep -E "error|warning: unable|BUILD" "$built.log" | head -40; tail -20 "$built.log"; exit 1; }
+          ls "$built/Release-iphoneos/AstutWidgetExtension.appex"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/Fraunces.ttf"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/Figtree.ttf"
+          test -d "$built/Release-iphoneos/AstutWidgetExtension.appex/it.lproj"
+          test -f "$built/Release-iphoneos/AstutWidgetExtension.appex/PrivacyInfo.xcprivacy"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
