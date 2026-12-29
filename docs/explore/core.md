@@ -589,6 +589,31 @@ Fields: `title` ("Continue" by default, in the reader's language),
  "title": {"en": "Continue", "it": "Continua"}}
 ```
 
+### `going`
+
+One row of pictures to go on with, on Explore for every subject and on Books
+& courses: the course under way (the lesson that comes next, its picture),
+the goals, the books begun (the cover whole, how many of its ideas are read)
+and the reader's paths (the road of each, its next step, its chapters as
+bars), a card each. What was begun is first, the latest first; then the paths
+of the skills and subjects they asked for. Nothing is there twice: a path
+whose next step is a course already in the row is left out. The disc goes
+straight on; the rest of a path's card opens the path. It says "Continue"
+once something is begun, "Your paths" before; "See all" opens every path as a
+page of posters, the skills' and the subjects'.
+
+It takes the place of `continue` and `your-paths`, which stay in the document
+(`"replacedBy": "going"`) for the builds that do not draw it.
+
+Fields: `title` (in place of its own), `subtitle`, `limit` (cards, 5 by
+default), `books` (at most how many books, 2 by default), `paths` (`false`,
+no paths: Books & courses). Its size is `going.wide` and `going.tall`
+(docs/REMOTE.md).
+
+```json
+{"id": "going", "block": "going", "gap": 24, "limit": 5, "books": 2}
+```
+
 ### `path`
 
 A subject's path, first on its page of Explore: what the reader can do at
@@ -601,6 +626,14 @@ done when its steps are and three of the five are right; the bar never
 counts what cannot be done yet. On the free plan the first step of the path
 is free whole (`path.freeSteps`), the others open on their first cards
 (`path.freeCards`) and then offer the rest; courses keep their own rules.
+
+It is a picture (switch `path.road`): a road made of the subject's own thing
+(a till receipt for economics, a film strip for cinema) winding up to its own
+sun, the chapters the stops on it, the promise in its sky and the next step at
+its foot. A tap on a stop opens the chapter, its steps and its book on a
+sheet. The picture and the road are the path's `art` and the document's `road`
+(docs/REMOTE.md). Where a path has no picture, or the reader's type is very
+large, it is in words:
 
 On the page of Explore it is a page of contents (switch `path.contents`):
 every chapter on a line of its own with its minutes, closed, so that the
@@ -701,14 +734,20 @@ same for every reader, is set apart at the head: its cover large on a
 ground of its subject's colour, its title and author, why it is worth the
 minutes (the prize, the copies sold, the bestseller list), how many ideas
 in how many minutes, how far the reader is, and on the free plan that it
-is free this week. The other books follow in a row, each its cover, title,
-author and a dash for each idea, the ones read filled, a tick on one read
-whole and a lock on one for Astute+. "See all" opens every book at once in
-a grid. A tap opens the book's own page: its ideas in order, who
-recommended it of the people on `founders`, and the way in (the first two
-ideas free, the week's book whole). The row turns once a week; narrowed to
-a subject it shows that subject's books, the week's set apart only when it
-is one of them. With no whole book, no section.
+is free this week. The other books stand beside it as in a shop's window, two
+rows of covers and nothing else (lib/explore/blocks/core/book_wall.dart): a
+cover carries its title and its author already, and said again under every
+one of them they made the section a screen tall. A begun book has a thin bar
+at its cover's foot, one read whole a tick. The window is `books.wallTall`
+points tall. On a subject's page, where there are two or three of them, each
+is one wide card (`books.wide`): the cover, the title, the author, the ideas
+and the minutes. "See all" opens every book at once in a grid. A tap opens
+the book's own page: its ideas in order, who recommended it of the people on
+`founders`, and the way in (the first two ideas free, the week's book whole).
+The window turns once a week; narrowed to a subject it shows that subject's
+books, the week's set apart only when it is one of them. With no whole book,
+no section. The switch `books.wall` off brings back the week's book over a
+row of covers with their titles, authors and dashes.
 
 Fields: `title`, `subtitle`, `only` (`week`: the week's book alone, without
 the row after it), `page` (one of `pages`: "See all" lights that page of
@@ -720,15 +759,40 @@ know the page, the grid).
  "title": {"en": "Books in pills", "it": "Libri in pillole"}}
 ```
 
+### `learn`
+
+The courses, a row of wide cards (lib/courses/course_wide.dart): the course's
+own picture, its subject, its name, how many lessons and minutes, and for one
+begun how far along. New ones first on Explore, where the one under way
+stands in the row to go on with (`going`) already; on the page of all of them
+it leads. A card is `courses.wideRow` points wide in the row and as wide as
+the page on the page of all, `courses.wideTall` hundredths of that tall; the
+picture shows from `courses.wideFrom` hundredths of its spare height down.
+The switch `courses.wide` off brings back the covers side by side.
+
+"See all" opens every course (`MiniCoursesScreen`): one a row, with the
+subjects to choose from over them (All first, then only the subjects that
+have a course; the row stands from `courses.filters` courses on, 2). A tap
+opens the course's own page.
+
+Fields: `title`, `subtitle`, `limit`, `page` (as `books`).
+
+```json
+{"id": "learn", "block": "learn", "quiet": true, "page": "learn", "limit": 12}
+```
+
 ### `founders`
 
 What founders read: the people who built the companies everyone knows, and
 the investors who built Berkshire Hathaway (lib/data/founders.dart), with
 the books in pills they recommended in public.
 
-On Explore for every subject, a row of the people, each a tile with their
-face, how many of the books they recommended are in pills, their name, what
-they built, and a dash for each book, filled for the ones read whole. A tap
+On Explore for every subject, a row of the people, each their face and their
+name under it, `founders.face` points wide at the most (a little less where
+the next one would not look in from the edge), as an artist stands in a
+music app (the switch `founders.faces` off: the large tiles from before, with how
+many of the books they recommended are in pills, what they built, and a dash
+for each book, filled for the ones read whole). A tap
 opens their page: the face, name and what they built, how many books and
 ideas, then those books, each its cover, title and author, their words
 about it quoted exactly, where and when they said it (a tap opens that

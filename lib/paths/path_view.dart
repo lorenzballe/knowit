@@ -1,25 +1,22 @@
-/// A path as the reader sees it: what they will be able to do at its end,
-/// how far they are, the one thing to do next, and its contents, chapter by
-/// chapter, the one they are in open. The same on a subject's page in
-/// Explore, on the subject's own page and on a skill's.
+/// A path as the reader sees it, the same on a subject's page in Explore, on
+/// the subject's own page and on a skill's: its picture (path_road.dart), or,
+/// where it has none, in words: what they will be able to do at its end, how
+/// far they are, the one thing to do next, and its contents, chapter by
+/// chapter, the one they are in open.
 library;
 
 import 'package:flutter/material.dart';
 
-import '../courses/course_box.dart' show CourseMini;
-import '../courses/course_page.dart' show CourseStep;
 import '../courses/courses.dart';
 import '../courses/course_progress.dart';
-import '../courses/lesson_stops.dart' show CourseObject;
-import '../data/books.dart';
 import '../data/topics.dart';
-import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
 import '../l10n/l10n.dart';
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/balanced_text.dart';
-import '../widgets/premium.dart';
+import 'path_chapter.dart';
+import 'path_road.dart';
 import 'path_steps.dart';
 import 'paths.dart';
 
@@ -117,6 +114,18 @@ class _PathViewState extends State<PathView> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _reader.settle(path);
     });
+    if (hasRoad(context, widget.app, path)) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: widget.side),
+        child: PathScene(
+          key: ValueKey('path-road-${path.id}'),
+          app: widget.app,
+          path: path,
+          note: widget.note,
+          chapter: widget.chapter,
+        ),
+      );
+    }
     final PathStep? next = _reader.next(path);
     final PathChapter now = _reader.chapterNow(path);
     final bool contents = widget.contents;
@@ -174,18 +183,12 @@ class _PathViewState extends State<PathView> {
               onToggle: () =>
                   setState(() => _open[c.id] = !(_open[c.id] ?? c.id == shown)),
             ),
-          if (free && widget.note) _FreeNote(app: widget.app, slim: contents),
+          if (free && widget.note)
+            PathFreeNote(app: widget.app, slim: contents),
         ],
       ),
     );
   }
-}
-
-/// The colour of what is drawn thin on the page: the path's own, or the ink
-/// where that would be lost on the paper, as yellow is.
-Color pathLine(BuildContext context, LearnPath path) {
-  final Color c = lookOf(context, path).colour;
-  return legibleOn(c, context.p.surface, min: 1.9) == c ? c : context.p.ink;
 }
 
 /// How far the reader is: a bar a chapter, and which they are in. Its name
@@ -326,27 +329,6 @@ class _Chapter extends StatelessWidget {
   /// long it takes or how far it has gone.
   final bool slim;
 
-  String _line(BuildContext context) {
-    final l = context.l10n;
-    final int done = reader.doneIn(chapter), of = chapter.steps.length;
-    if (chapter.isDeeper) {
-      // Books alone, where the path's own chapters took every step.
-      if (of == 0) return l.libraryBooks(chapter.books.length);
-      return done > 0 ? l.doneOf(done, of) : l.pathMoreSteps(of);
-    }
-    if (done == of) {
-      final PathStep last = chapter.steps.last;
-      final PathScore? s = last is CheckStep ? reader.score(last) : null;
-      return [
-        l.areaStepDone,
-        if (s != null) l.gameShareScore(s.right, s.of),
-      ].join(' · ');
-    }
-    if (done > 0) return l.doneOf(done, of);
-    final String takes = l.minutesLabel(chapter.minutes);
-    return slim ? takes : '${l.pathStepsCount(of)} · $takes';
-  }
-
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
@@ -372,7 +354,7 @@ class _Chapter extends StatelessWidget {
         ],
         Flexible(
           child: Text(
-            _line(context),
+            chapterLine(context, reader, chapter, steps: !slim),
             style: AppText.body(
               size: slim ? 14 : 14.5,
               height: 1.3,
@@ -427,199 +409,17 @@ class _Chapter extends StatelessWidget {
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
           child: open
-              ? _steps(context)
+              ? ChapterSteps(
+                  app: app,
+                  path: path,
+                  reader: reader,
+                  chapter: chapter,
+                  next: next,
+                )
               : const SizedBox(width: double.infinity),
         ),
         ColoredBox(color: p.line, child: const SizedBox(height: 1)),
       ],
-    );
-  }
-
-  Widget _steps(BuildContext context) {
-    final PathLook look = lookOf(context, path);
-    final int count = chapter.steps.length;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final (int i, PathStep s) in chapter.steps.indexed)
-            CourseStep(
-              key: ValueKey('path-step-${s.id}'),
-              title: stepTitle(context, s),
-              line: stepLine(context, reader, path, s),
-              number: i + 1,
-              color: look.colour,
-              ink: look.ink,
-              now: s.id == next?.id,
-              done: reader.isDone(s),
-              locked: false,
-              first: i == 0,
-              last: i == count - 1,
-              trailing: _end(context, s),
-              onTap: () => openStep(context, app, path, s),
-            ),
-          for (final CardBook b in chapter.books)
-            _BookRow(app: app, book: b, first: b == chapter.books.first),
-        ],
-      ),
-    );
-  }
-
-  /// What a row ends on: the course's cover, or the padlock of a step that
-  /// Astute+ opens whole.
-  Widget? _end(BuildContext context, PathStep step) {
-    if (step is LessonsStep) {
-      final Course c = step.course;
-      return CourseMini(
-        color: c.color,
-        seed: c.id,
-        object: CourseObject(course: c),
-        width: 38,
-      );
-    }
-    return reader.isLocked(path, step)
-        ? Icon(Icons.lock_rounded, size: 16, color: context.p.inkFaint)
-        : null;
-  }
-}
-
-/// A book that goes on with a chapter: its cover where the steps have their
-/// mark.
-class _BookRow extends StatelessWidget {
-  const _BookRow({required this.app, required this.book, required this.first});
-
-  final AppState app;
-  final CardBook book;
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: ValueKey('path-book-${book.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: () => openBookPage(context, app, book, from: 'path'),
-        child: Padding(
-          padding: EdgeInsets.only(top: first ? 14 : 8, bottom: 8),
-          child: Row(
-            children: [
-              BookCover(book: book, width: 44),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      book.book.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppText.display(
-                        size: 19,
-                        weight: FontWeight.w600,
-                        height: 1.18,
-                        spacing: -0.3,
-                        color: p.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${book.book.author} · '
-                      '${context.l10n.bookIdeas(book.cards.length)}',
-                      style: AppText.body(
-                        size: 14.5,
-                        height: 1.3,
-                        color: p.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// What is free here, and the way to the rest.
-class _FreeNote extends StatelessWidget {
-  const _FreeNote({required this.app, this.slim = false});
-
-  final AppState app;
-
-  /// In one run of words, the way to the rest at the end of them.
-  final bool slim;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    if (slim) {
-      return Semantics(
-        button: true,
-        child: GestureDetector(
-          key: const ValueKey('path-open-all'),
-          behavior: HitTestBehavior.opaque,
-          onTap: () => requirePlus(context, app, () {}, source: 'path'),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: AlignmentDirectional.centerStart,
-            child: Text.rich(
-              TextSpan(
-                text: '${context.l10n.pathFreeNote} ',
-                children: [
-                  TextSpan(
-                    // On a line of its own where it does not fit whole.
-                    text: context.l10n.pathOpenAll.replaceAll(' ', '\u00A0'),
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      color: p.link,
-                    ),
-                  ),
-                ],
-              ),
-              style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
-            ),
-          ),
-        ),
-      );
-    }
-    return Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            context.l10n.pathFreeNote,
-            textAlign: TextAlign.center,
-            style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
-          ),
-          Semantics(
-            button: true,
-            child: GestureDetector(
-              key: const ValueKey('path-open-all'),
-              behavior: HitTestBehavior.opaque,
-              onTap: () => requirePlus(context, app, () {}, source: 'path'),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 44),
-                alignment: Alignment.center,
-                child: Text(
-                  context.l10n.pathOpenAll,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 15,
-                    weight: FontWeight.w700,
-                    color: p.link,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }

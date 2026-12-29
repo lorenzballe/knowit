@@ -343,11 +343,16 @@ class CourseStep extends StatelessWidget {
     this.first = false,
     this.last = false,
     this.trailing,
+    this.rest,
     required this.onTap,
   });
 
   final String title;
   final String? line;
+
+  /// What its mark and its line are made of while the step waits; null for
+  /// the page's own raised tone, which on a sheet is the sheet's ground.
+  final Color? rest;
 
   /// What stands at the row's end: a course's cover, a padlock.
   final Widget? trailing;
@@ -395,7 +400,7 @@ class CourseStep extends StatelessWidget {
           );
     Widget rail(bool shown, Color colour) =>
         shown ? ColoredBox(color: colour) : const SizedBox.shrink();
-    final Color rest = p.surfaceRaised;
+    final Color rest = this.rest ?? p.surfaceRaised;
     return Semantics(
       button: onTap != null,
       child: GestureDetector(

@@ -119,7 +119,7 @@ List<ExploreSection> withAimShelf(AppState app, List<ExploreSection> sections) {
   if (!aim && !focus) return sections;
   var at = 0;
   for (final (int i, ExploreSection s) in sections.indexed) {
-    if (s.id == 'your-five' || s.id == 'continue') at = i + 1;
+    if (const {'your-five', 'going', 'continue'}.contains(s.id)) at = i + 1;
   }
   return [
     ...sections.take(at),

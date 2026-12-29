@@ -9,6 +9,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
@@ -70,6 +72,8 @@ void main() {
     Finder? to,
     bool plus = false,
   }) async {
+    // As on the iPhone: its own back arrow, its own way of scrolling.
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     final Size size =
         phone ?? (small ? const Size(320, 568) : const Size(390, 844));
     tester.view
@@ -94,7 +98,7 @@ void main() {
             builder: (context) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 padding: EdgeInsets.only(
-                  top: small ? 20 : 59,
+                  top: small ? 20 : 47,
                   bottom: small ? 0 : 34,
                 ),
               ),
@@ -119,6 +123,7 @@ void main() {
     );
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+    debugDefaultTargetPlatformOverride = null;
   }
 
   final List<String> ids = [

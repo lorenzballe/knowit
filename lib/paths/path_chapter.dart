@@ -1,0 +1,437 @@
+/// A chapter of a path, open: its steps one under the other on their line and
+/// the books to go on with. It stands under its name where the path is told
+/// in words (path_view.dart), and on a sheet of its own over the path's
+/// picture (path_road.dart).
+library;
+
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../analytics.dart';
+import '../courses/course_box.dart' show CourseMini;
+import '../courses/course_page.dart' show CourseStep;
+import '../courses/course_progress.dart';
+import '../courses/courses.dart';
+import '../courses/lesson_stops.dart' show CourseObject;
+import '../data/books.dart';
+import '../data/topics.dart' show legibleOn;
+import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../l10n/l10n.dart';
+import '../state/app_state.dart';
+import '../theme.dart';
+import '../widgets/astute_sheet.dart';
+import '../widgets/balanced_text.dart';
+import '../widgets/premium.dart';
+import 'path_road.dart' show PathCrop;
+import 'path_steps.dart';
+import 'paths.dart';
+
+/// The colour of what is drawn thin on the page: the path's own, or the ink
+/// where that would be lost on the paper, as yellow is.
+Color pathLine(BuildContext context, LearnPath path) {
+  final Color c = lookOf(context, path).colour;
+  return legibleOn(c, context.p.surface, min: 1.9) == c ? c : context.p.ink;
+}
+
+/// How a chapter stands: how it went, how far it is, or what it takes.
+String chapterLine(
+  BuildContext context,
+  PathReader reader,
+  PathChapter chapter, {
+  bool steps = true,
+}) {
+  final l = context.l10n;
+  final int done = reader.doneIn(chapter), of = chapter.steps.length;
+  if (chapter.isDeeper) {
+    // Books alone, where the path's own chapters took every step.
+    if (of == 0) return l.libraryBooks(chapter.books.length);
+    return done > 0 ? l.doneOf(done, of) : l.pathMoreSteps(of);
+  }
+  if (done == of) {
+    final PathStep last = chapter.steps.last;
+    final PathScore? s = last is CheckStep ? reader.score(last) : null;
+    return [
+      l.areaStepDone,
+      if (s != null) l.gameShareScore(s.right, s.of),
+    ].join(' · ');
+  }
+  if (done > 0) return l.doneOf(done, of);
+  final String takes = l.minutesLabel(chapter.minutes);
+  return steps ? '${l.pathStepsCount(of)} · $takes' : takes;
+}
+
+/// Opens [chapter] of [path] over the page: what is in it, and the way into
+/// each of its steps. A step read to its end comes back here.
+Future<void> openChapter(
+  BuildContext context,
+  AppState app,
+  LearnPath path,
+  PathChapter chapter, {
+  bool note = true,
+  String from = 'path',
+}) {
+  Analytics.capture('path chapter opened', {
+    'from': from,
+    'path': path.id,
+    'chapter': chapter.id,
+    'is_plus': app.isPlus,
+  });
+  return showAstuteSheet<void>(
+    context,
+    builder: (_) => AstuteSheet(
+      glow: const [],
+      bleed: true,
+      child: _ChapterSheet(
+        app: app,
+        path: path,
+        chapter: chapter.id,
+        note: note,
+      ),
+    ),
+  );
+}
+
+class _ChapterSheet extends StatelessWidget {
+  const _ChapterSheet({
+    required this.app,
+    required this.path,
+    required this.chapter,
+    required this.note,
+  });
+
+  final AppState app;
+  final LearnPath path;
+  final String chapter;
+  final bool note;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([
+      app,
+      CourseProgress.instance,
+      CourseCatalog.revision,
+    ]),
+    builder: (context, _) {
+      final Palette p = context.p;
+      final l = context.l10n;
+      final PathReader reader = PathReader(app);
+      final int at = math.max(
+        0,
+        path.everyChapter.toList().indexWhere((c) => c.id == chapter),
+      );
+      final PathChapter c = path.everyChapter.elementAt(at);
+      return SingleChildScrollView(
+        key: const ValueKey('path-chapter-sheet'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Head(
+              path: path,
+              line: [
+                if (!c.isDeeper) l.pathChapterOf(at + 1, path.chapters.length),
+                chapterLine(context, reader, c),
+              ].join(' · '),
+              title: chapterTitle(context, c),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(22, 12, 22, 14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ChapterSteps(
+                    app: app,
+                    path: path,
+                    reader: reader,
+                    chapter: c,
+                    next: reader.next(path),
+                    rest: p.isDark
+                        ? const Color(0xFF2C2C33)
+                        : const Color(0xFFEBE7DE),
+                  ),
+                  if (note && !app.isPlus) PathFreeNote(app: app, slim: true),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// The head of a chapter's sheet: the path's own picture where its sun goes
+/// up, and the chapter's name on the land under it.
+class _Head extends StatelessWidget {
+  const _Head({required this.path, required this.line, required this.title});
+
+  final LearnPath path;
+  final String line;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      Positioned.fill(child: PathCrop(path, top: 0.165)),
+      const Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: [0.5, 0.74, 1],
+              colors: [Color(0x00000000), Color(0x8C000000), Color(0xC7000000)],
+            ),
+          ),
+        ),
+      ),
+      Container(
+        constraints: const BoxConstraints(minHeight: 216),
+        alignment: AlignmentDirectional.bottomStart,
+        padding: const EdgeInsets.fromLTRB(22, 128, 22, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              line,
+              style: AppText.body(
+                size: 14,
+                weight: FontWeight.w600,
+                height: 1.3,
+                color: const Color(0xDBFFFFFF),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Semantics(
+              header: true,
+              child: BalancedText(
+                title,
+                style: AppText.display(
+                  size: 27,
+                  weight: FontWeight.w600,
+                  height: 1.1,
+                  spacing: -0.6,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
+}
+
+/// A chapter's steps, in order, each a tap from being taken; then its books.
+class ChapterSteps extends StatelessWidget {
+  const ChapterSteps({
+    super.key,
+    required this.app,
+    required this.path,
+    required this.reader,
+    required this.chapter,
+    required this.next,
+    this.rest,
+  });
+
+  final AppState app;
+  final LearnPath path;
+  final PathReader reader;
+  final PathChapter chapter;
+  final PathStep? next;
+
+  /// What the marks of the steps to come are made of, where the page's own
+  /// raised tone would not be seen.
+  final Color? rest;
+
+  @override
+  Widget build(BuildContext context) {
+    final PathLook look = lookOf(context, path);
+    final int count = chapter.steps.length;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final (int i, PathStep s) in chapter.steps.indexed)
+            CourseStep(
+              key: ValueKey('path-step-${s.id}'),
+              title: stepTitle(context, s),
+              line: stepLine(context, reader, path, s),
+              number: i + 1,
+              color: look.colour,
+              ink: look.ink,
+              now: s.id == next?.id,
+              done: reader.isDone(s),
+              locked: false,
+              first: i == 0,
+              last: i == count - 1,
+              trailing: _end(context, s),
+              rest: rest,
+              onTap: () => openStep(context, app, path, s),
+            ),
+          for (final CardBook b in chapter.books)
+            _BookRow(app: app, book: b, first: b == chapter.books.first),
+        ],
+      ),
+    );
+  }
+
+  /// What a row ends on: the course's cover, or the padlock of a step that
+  /// Astute+ opens whole.
+  Widget? _end(BuildContext context, PathStep step) {
+    if (step is LessonsStep) {
+      final Course c = step.course;
+      return CourseMini(
+        color: c.color,
+        seed: c.id,
+        object: CourseObject(course: c),
+        width: 38,
+      );
+    }
+    return reader.isLocked(path, step)
+        ? Icon(Icons.lock_rounded, size: 16, color: context.p.inkFaint)
+        : null;
+  }
+}
+
+/// A book that goes on with a chapter: its cover where the steps have their
+/// mark.
+class _BookRow extends StatelessWidget {
+  const _BookRow({required this.app, required this.book, required this.first});
+
+  final AppState app;
+  final CardBook book;
+  final bool first;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: ValueKey('path-book-${book.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: () => openBookPage(context, app, book, from: 'path'),
+        child: Padding(
+          padding: EdgeInsets.only(top: first ? 14 : 8, bottom: 8),
+          child: Row(
+            children: [
+              BookCover(book: book, width: 44),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      book.book.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppText.display(
+                        size: 19,
+                        weight: FontWeight.w600,
+                        height: 1.18,
+                        spacing: -0.3,
+                        color: p.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      '${book.book.author} · '
+                      '${context.l10n.bookIdeas(book.cards.length)}',
+                      style: AppText.body(
+                        size: 14.5,
+                        height: 1.3,
+                        color: p.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// What is free here, and the way to the rest.
+class PathFreeNote extends StatelessWidget {
+  const PathFreeNote({super.key, required this.app, this.slim = false});
+
+  final AppState app;
+
+  /// In one run of words, the way to the rest at the end of them.
+  final bool slim;
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    if (slim) {
+      return Semantics(
+        button: true,
+        child: GestureDetector(
+          key: const ValueKey('path-open-all'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => requirePlus(context, app, () {}, source: 'path'),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            alignment: AlignmentDirectional.centerStart,
+            child: Text.rich(
+              TextSpan(
+                text: '${context.l10n.pathFreeNote} ',
+                children: [
+                  TextSpan(
+                    // On a line of its own where it does not fit whole.
+                    text: context.l10n.pathOpenAll.replaceAll(' ', '\u00A0'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: p.link,
+                    ),
+                  ),
+                ],
+              ),
+              style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
+            ),
+          ),
+        ),
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            context.l10n.pathFreeNote,
+            textAlign: TextAlign.center,
+            style: AppText.body(size: 14.5, height: 1.4, color: p.inkMuted),
+          ),
+          Semantics(
+            button: true,
+            child: GestureDetector(
+              key: const ValueKey('path-open-all'),
+              behavior: HitTestBehavior.opaque,
+              onTap: () => requirePlus(context, app, () {}, source: 'path'),
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 44),
+                alignment: Alignment.center,
+                child: Text(
+                  context.l10n.pathOpenAll,
+                  textAlign: TextAlign.center,
+                  style: AppText.body(
+                    size: 15,
+                    weight: FontWeight.w700,
+                    color: p.link,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

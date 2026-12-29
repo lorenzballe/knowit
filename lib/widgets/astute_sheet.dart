@@ -61,12 +61,32 @@ Future<T?> showAstuteSheet<T>(
 
 /// The floating sheet itself.
 class AstuteSheet extends StatelessWidget {
-  const AstuteSheet({super.key, required this.child, this.glow = kSheetGlow});
+  const AstuteSheet({
+    super.key,
+    required this.child,
+    this.glow = kSheetGlow,
+    this.bleed = false,
+  });
 
   final Widget child;
 
   /// The colours lighting its top, left to right.
   final List<Color> glow;
+
+  /// Whether [child] begins at the very top, under the grabber: a sheet with
+  /// a picture across its head does.
+  final bool bleed;
+
+  static Widget _grabber(Color colour) => Center(
+    child: Container(
+      width: 36,
+      height: 5,
+      decoration: BoxDecoration(
+        color: colour,
+        borderRadius: BorderRadius.circular(3),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -82,24 +102,29 @@ class AstuteSheet extends StatelessWidget {
             radius: 38,
             glow: glow,
             lift: true,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const SizedBox(height: 8),
-                Center(
-                  child: Container(
-                    width: 36,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: p.inkFaint.withValues(alpha: 0.45),
-                      borderRadius: BorderRadius.circular(3),
-                    ),
+            child: bleed
+                ? Stack(
+                    children: [
+                      child,
+                      Positioned(
+                        top: 8,
+                        left: 0,
+                        right: 0,
+                        child: IgnorePointer(
+                          child: _grabber(const Color(0xB3FFFFFF)),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const SizedBox(height: 8),
+                      _grabber(p.inkFaint.withValues(alpha: 0.45)),
+                      Flexible(child: child),
+                    ],
                   ),
-                ),
-                Flexible(child: child),
-              ],
-            ),
           ),
         ),
       ),

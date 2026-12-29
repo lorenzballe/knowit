@@ -9,6 +9,20 @@ part of 'three.dart';
 // be counted, and how, is the day's games' own (finishDaily, sendDaily):
 // the server contract is unchanged.
 
+/// How tall the invitation is, in points (`challenge.invite`): lower than the
+/// card it turns into when the reader plays, so that the day's first screen
+/// shows there is more under it. 490 is as tall as the rest.
+const RemoteNumber kChallengeInvite = RemoteNumber(
+  'challenge.invite',
+  fallback: 404,
+  min: 340,
+  max: 560,
+);
+
+/// Whether the invitation says, under its head, that the five are the same
+/// for everyone (`challenge.line`).
+const RemoteFlag kChallengeLine = RemoteFlag('challenge.line', fallback: false);
+
 /// The invitation to Today's challenge, until it is done: what it is, what
 /// it is worth, who has played, and the one button that starts it (or goes
 /// back to it, half played).
@@ -93,10 +107,12 @@ class FiveIntro extends StatelessWidget {
       facts.insert(0, fact(Icons.timer_outlined, l.fiveIntroMinutes));
     }
 
+    final bool lined = kChallengeLine.on(host.app.remoteHere);
     return FiveFrame(
       key: const ValueKey('five-intro'),
       ink: ink,
       wash: cards,
+      height: fiveInviteHeight(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -163,23 +179,24 @@ class FiveIntro extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          Flexible(
-                            flex: 3,
-                            // Three lines: in Italian or German the line is
-                            // long; two cut it with an ellipsis.
-                            child: FitText(
-                              introLine,
-                              max: 15,
-                              min: 12,
-                              lines: 3,
-                              style: (size) => AppText.body(
-                                size: size,
-                                height: 1.35,
-                                color: ink.sub,
+                          if (lined) const SizedBox(height: 12),
+                          if (lined)
+                            Flexible(
+                              flex: 3,
+                              // Three lines: in Italian or German the line is
+                              // long; two cut it with an ellipsis.
+                              child: FitText(
+                                introLine,
+                                max: 15,
+                                min: 12,
+                                lines: 3,
+                                style: (size) => AppText.body(
+                                  size: size,
+                                  height: 1.35,
+                                  color: ink.sub,
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -249,23 +266,39 @@ double fiveCardHeight(BuildContext context) {
   };
 }
 
-/// The challenge's card on Explore, of one height in every state: its
-/// ground in the reversed ink, the subjects' colours washed in a corner.
+/// How tall the invitation is: its own height ([kChallengeInvite]) where the
+/// card has its own; where the slot asks for more or less, the card's.
+double fiveInviteHeight(BuildContext context) {
+  final double card = fiveCardHeight(context);
+  final SlotHeight height =
+      SlotScope.maybeOf(context)?.height ?? SlotHeight.standard;
+  if (height != SlotHeight.standard) return card;
+  final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
+  return kChallengeInvite.value + (s - 1) * 340;
+}
+
+/// The challenge's card on Explore: its ground in the reversed ink, the
+/// subjects' colours washed in a corner; of one height through the five and
+/// the result, lower as the invitation.
 class FiveFrame extends StatelessWidget {
   const FiveFrame({
     super.key,
     required this.ink,
     required this.child,
     this.wash,
+    this.height,
   });
 
   final BetInk ink;
   final Widget child;
   final List<Pill>? wash;
 
+  /// Null, the card's own ([fiveCardHeight]).
+  final double? height;
+
   @override
   Widget build(BuildContext context) {
-    final double height = fiveCardHeight(context);
+    final double height = this.height ?? fiveCardHeight(context);
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: Container(
@@ -585,6 +618,13 @@ class _FiveInlineState extends State<FiveInline> {
   /// The game whose result stands whole: just played here, or opened.
   String? _whole;
 
+  /// Whether what comes next is a taller card than what stands (the
+  /// invitation played, the short row opened): the new one then comes up over
+  /// the old, which stays whole under it, and neither changes its width.
+  /// Shrunk, or seen through, the card would show square corners and the
+  /// page's black while it grows.
+  bool _grows = false;
+
   /// Whether a play the server could not take was tried again, as the whole
   /// result does when it opens.
   bool _sent = false;
@@ -613,7 +653,10 @@ class _FiveInlineState extends State<FiveInline> {
         cards: cards,
         bets: [for (final Bet? b in bets) b!],
         of: game.max,
-        onOpen: () => setState(() => _whole = game.id),
+        onOpen: () => setState(() {
+          _whole = game.id;
+          _grows = true;
+        }),
       );
     } else if (done) {
       child = DailyResult(
@@ -632,7 +675,10 @@ class _FiveInlineState extends State<FiveInline> {
         game: game,
         cards: cards,
         at: answered,
-        onStart: () => day.keepDraft(_openKey, true),
+        onStart: () {
+          _grows = true;
+          day.keepDraft(_openKey, true);
+        },
       );
     } else {
       final BetInk ink = BetInk.of(context, cards[step], BetTone.subject);
@@ -651,27 +697,48 @@ class _FiveInlineState extends State<FiveInline> {
           bare: true,
           onNext: () {
             _whole = game.id;
+            _grows = false;
             day.keepDraft(_atKey, step + 1);
           },
         ),
       );
     }
-    return AnimatedSwitcher(
-      duration: betMotion(context, 340),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      layoutBuilder: (current, previous) => Stack(
+    // The invitation opens into the taller card it is played in, the page
+    // under it moving down with it, round at the foot at every height.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(26),
+      child: AnimatedSize(
+        duration: betMotion(context, 340),
+        curve: Curves.easeInOutCubic,
         alignment: Alignment.topCenter,
-        children: [...previous, ?current],
-      ),
-      transitionBuilder: (child, a) => FadeTransition(
-        opacity: a,
-        child: ScaleTransition(
-          scale: Tween(begin: 0.97, end: 1.0).animate(a),
+        clipBehavior: Clip.none,
+        child: AnimatedSwitcher(
+          duration: betMotion(context, 340),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          layoutBuilder: (current, previous) => Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              // What goes takes no room, so the card is as tall as what comes.
+              for (final Widget old in previous)
+                Positioned(top: 0, left: 0, right: 0, child: old),
+              ?current,
+            ],
+          ),
+          transitionBuilder: (c, a) => _grows
+              ? c.key == child.key
+                    ? FadeTransition(opacity: a, child: c)
+                    : c
+              : FadeTransition(
+                  opacity: a,
+                  child: ScaleTransition(
+                    scale: Tween(begin: 0.97, end: 1.0).animate(a),
+                    child: c,
+                  ),
+                ),
           child: child,
         ),
       ),
-      child: child,
     );
   }
 }

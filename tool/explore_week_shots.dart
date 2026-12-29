@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/courses/courses.dart';
 import 'package:astuto/data/news_paper.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
@@ -76,6 +77,11 @@ const int _ratio = int.fromEnvironment('WEEK_RATIO', defaultValue: 2);
 /// WEEK_FRESH=1: the app in its first weeks, with no readers' counts to make
 /// a list of, and no paper this morning.
 const bool _fresh = String.fromEnvironment('WEEK_FRESH') != '';
+
+/// WEEK_READER: who reads. Two weeks in, by default; `new`, somebody with
+/// nothing begun (no path, no book, no course); `course`, with two lessons
+/// of a course done.
+const String _reader = String.fromEnvironment('WEEK_READER');
 
 /// Half past eight in Rome on the paper's morning.
 final DateTime _morning = DateTime.utc(2026, 11, 26, 7, 30);
@@ -310,8 +316,20 @@ Future<void> _open(
     tester.platformDispatcher.clearLocaleTestValue();
   });
   // ignore: invalid_use_of_visible_for_testing_member
+  final Map<String, Object> reader = _twoWeeksIn();
+  if (_reader == 'new') {
+    reader.remove('knowit.pathsOpened');
+    reader['knowit.seenIds'] = reader['knowit.todayDeckIds']!;
+    reader['knowit.savedIds'] = <String>[];
+    reader['knowit.likedIds'] = <String>[];
+  }
+  if (_reader == 'course') {
+    reader['knowit.courses.done'] = [
+      for (final Lesson l in kCourses.first.lessons.take(2)) l.id,
+    ];
+  }
   SharedPreferences.setMockInitialValues({
-    ..._twoWeeksIn(),
+    ...reader,
     if (_light) 'knowit.theme': 'light',
   });
   // ignore: invalid_use_of_visible_for_testing_member
@@ -337,9 +355,13 @@ Future<void> _open(
     await tester.scrollUntilVisible(
       chip,
       120,
+      // The chips' own row: a row of the page can stand before it.
       scrollable: find
-          .byWidgetPredicate(
-            (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+          .ancestor(
+            of: find.byKey(const ValueKey('page-learn-off')),
+            matching: find.byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+            ),
           )
           .first,
     );
@@ -428,6 +450,31 @@ void main() {
         });
       }
     }
+  }
+
+  // Today's challenge on a screen of the phone: its invitation, halfway
+  // open, open at its first question.
+  if (_mode == 'play') {
+    testWidgets('the challenge opens', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      _paper();
+      _adopt(int.parse(_days.split(',').first));
+      await _open(tester, height: _phone.height, ratio: _ratio.toDouble());
+      await _take(tester, 'play-0');
+      await tester.tap(find.byKey(const ValueKey('five-start')));
+      await tester.pump();
+      for (final String frame in ['a', 'b', 'c']) {
+        await tester.pump(const Duration(milliseconds: 85));
+        await expectLater(
+          find.byType(MaterialApp).first,
+          matchesGoldenFile('$_dir/play-1$frame.png'),
+        );
+      }
+      await _settle(tester, 14);
+      await _take(tester, 'play-2');
+      await tester.pump(const Duration(seconds: 30));
+      debugDefaultTargetPlatformOverride = null;
+    });
   }
 
   if (_mode == 'news') {

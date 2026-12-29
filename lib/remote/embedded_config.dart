@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "8617e360d48547c6",
+ "hash": "a665663760f787cc",
  "app": {
   "gate": null,
   "flags": {
@@ -456,7 +456,7 @@ const String kEmbeddedRemote = r'''
    "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, what they began and left (Continue: courses, goals, books), their paths with the next step of each (See all has every path: the twelve skills', then the subjects'), the news, the readers' top list, one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the line of the day, one shelf of books and courses, the hardest cards, the day's surprise (one a weekday), the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. A subject: its path first (what the reader can do at its end, where they are, the next step, every chapter: remote/paths.json), then the day's three, the news, its picks, its hardest cards, its books, and the feed under a line of its own. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (inside, skills, theme-day, longer, learn-for-1, learn, books, founders, courses, paths): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, one row of pictures to go on with (`going`: the course under way, the books left halfway, their paths with the next step of each; See all has every path, the skills' and the subjects'), one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the news, the top list, the courses, the books, what the founders read, the line of the day, the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. Each kind of thing has a shape of its own, so that a glance says what it is: a path is a road, a course a wide card, a book its cover, a founder a face. Before the feed it is under four screens of the phone (it was over five until 29 December 2026, with nothing taken away: two rows became one, the covers lost the words said twice, and six titles the grey line under them, `quiet`). A subject: its path first (a road with a stop for each chapter, what the reader can do at its end and the next step: remote/paths.json), then the day's three, the news, its top list, the theme of the day, its courses, its books, a line of its own, and the feed. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (continue, your-paths, longer, inside, learn-for-1, skills, courses, paths, learn-begun): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
    {
     "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
@@ -632,8 +632,16 @@ const String kEmbeddedRemote = r'''
       }
      },
      {
+      "id": "learn-going",
+      "block": "going",
+      "paths": false,
+      "limit": 4,
+      "books": 3
+     },
+     {
       "id": "learn-begun",
       "block": "continue",
+      "replacedBy": "going",
       "kinds": [
        "course",
        "goal",
@@ -663,6 +671,7 @@ const String kEmbeddedRemote = r'''
      {
       "id": "learn-courses",
       "block": "learn",
+      "quiet": true,
       "books": false,
       "limit": 12,
       "title": {
@@ -699,6 +708,7 @@ const String kEmbeddedRemote = r'''
      {
       "id": "learn-founders",
       "block": "founders",
+      "quiet": true,
       "title": {
        "en": "What founders read",
        "it": "Cosa leggono i fondatori",
@@ -791,8 +801,17 @@ const String kEmbeddedRemote = r'''
     "gap": 12
    },
    {
+    "_": "What to go on with, in one row of pictures: the course under way, the books left halfway, the paths taken up, then the paths that could be next. See all has every path. It took the place of Continue and Your paths, which stood one after the other and asked the same question; builds that do not know it keep both.",
+    "id": "going",
+    "block": "going",
+    "gap": 24,
+    "limit": 5,
+    "books": 2
+   },
+   {
     "id": "continue",
     "block": "continue",
+    "replacedBy": "going",
     "gap": 20,
     "title": {
      "en": "Continue",
@@ -2448,6 +2467,7 @@ const String kEmbeddedRemote = r'''
     "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
     "id": "your-paths",
     "block": "your-paths",
+    "replacedBy": "going",
     "limit": 3,
     "title": {
      "en": "Your paths",
@@ -2519,6 +2539,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "news-today",
     "block": "news-today",
+    "quiet": true,
     "title": {
      "en": "Latest news",
      "it": "Ultime notizie",
@@ -2553,7 +2574,8 @@ const String kEmbeddedRemote = r'''
    },
    {
     "id": "top",
-    "block": "top"
+    "block": "top",
+    "quiet": true
    },
    {
     "id": "theme-day",
@@ -2578,6 +2600,7 @@ const String kEmbeddedRemote = r'''
     "_": "The page's second chapter: what waits for a longer moment. Above it, the day's things; under it, courses, books, what founders read and the skills; the feed's own head is the third.",
     "id": "longer",
     "block": "text",
+    "replacedBy": "going",
     "kind": "headline",
     "chapter": true,
     "gap": 48,
@@ -2616,6 +2639,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "learn",
     "block": "learn",
+    "quiet": true,
     "page": "learn",
     "books": false,
     "title": {
@@ -2651,44 +2675,9 @@ const String kEmbeddedRemote = r'''
     "limit": 12
    },
    {
-    "id": "founders",
-    "block": "founders",
-    "page": "learn",
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
-   },
-   {
     "id": "books",
     "block": "books",
+    "quiet": true,
     "page": "learn",
     "lines": {
      "a-brief-history-of-time": {
@@ -2892,8 +2881,46 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "founders",
+    "block": "founders",
+    "quiet": true,
+    "page": "learn",
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
+   },
+   {
     "id": "line-of-day",
     "block": "line-of-day",
+    "quiet": true,
     "title": {
      "en": "Line of the day",
      "it": "La frase del giorno",
@@ -4414,8 +4441,201 @@ const String kEmbeddedRemote = r'''
  "people": null,
  "paths": {
   "_": "The paths: one for every subject and one for every skill, a chapter at a time. docs/REMOTE.md, \"Paths\".",
+  "road": [
+   [
+    0.4291,
+    0.9923,
+    0.0991
+   ],
+   [
+    0.4517,
+    0.9769,
+    0.1001
+   ],
+   [
+    0.4739,
+    0.9615,
+    0.1015
+   ],
+   [
+    0.4954,
+    0.9462,
+    0.1032
+   ],
+   [
+    0.5178,
+    0.9308,
+    0.1053
+   ],
+   [
+    0.5391,
+    0.9154,
+    0.1076
+   ],
+   [
+    0.559,
+    0.9,
+    0.1099
+   ],
+   [
+    0.5789,
+    0.8846,
+    0.1124
+   ],
+   [
+    0.5967,
+    0.8692,
+    0.1148
+   ],
+   [
+    0.6136,
+    0.8538,
+    0.1171
+   ],
+   [
+    0.6279,
+    0.8385,
+    0.1191
+   ],
+   [
+    0.6403,
+    0.8231,
+    0.1205
+   ],
+   [
+    0.6495,
+    0.8077,
+    0.1211
+   ],
+   [
+    0.6561,
+    0.7923,
+    0.1207
+   ],
+   [
+    0.6592,
+    0.7769,
+    0.1191
+   ],
+   [
+    0.6589,
+    0.7615,
+    0.116
+   ],
+   [
+    0.6548,
+    0.7462,
+    0.1115
+   ],
+   [
+    0.6467,
+    0.7308,
+    0.1058
+   ],
+   [
+    0.6345,
+    0.7154,
+    0.0996
+   ],
+   [
+    0.6191,
+    0.7,
+    0.0939
+   ],
+   [
+    0.5994,
+    0.6846,
+    0.0885
+   ],
+   [
+    0.5767,
+    0.6692,
+    0.0841
+   ],
+   [
+    0.5517,
+    0.6538,
+    0.0808
+   ],
+   [
+    0.5257,
+    0.6385,
+    0.0786
+   ],
+   [
+    0.498,
+    0.6231,
+    0.0772
+   ],
+   [
+    0.4724,
+    0.6077,
+    0.0762
+   ],
+   [
+    0.4492,
+    0.5923,
+    0.0754
+   ],
+   [
+    0.4317,
+    0.5769,
+    0.074
+   ],
+   [
+    0.4217,
+    0.5615,
+    0.0715
+   ],
+   [
+    0.4211,
+    0.5462,
+    0.0675
+   ],
+   [
+    0.4317,
+    0.5308,
+    0.0623
+   ],
+   [
+    0.4538,
+    0.5154,
+    0.0568
+   ],
+   [
+    0.4838,
+    0.5,
+    0.0521
+   ],
+   [
+    0.5161,
+    0.4846,
+    0.048
+   ],
+   [
+    0.5377,
+    0.4692,
+    0.0436
+   ],
+   [
+    0.534,
+    0.4538,
+    0.0376
+   ],
+   [
+    0.5007,
+    0.4385,
+    0.0308
+   ],
+   [
+    0.4817,
+    0.4231,
+    0.0231
+   ]
+  ],
   "subjects": {
    "science": {
+    "art": "paths/science-ba85b874.webp",
     "line": {
      "en": "Explain the world around you.",
      "it": "Spiega il mondo che hai intorno.",
@@ -4531,6 +4751,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "maths": {
+    "art": "paths/maths-6d8f6ac0.webp",
     "line": {
      "en": "Use numbers without fear.",
      "it": "Usa i numeri senza paura.",
@@ -4623,6 +4844,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "space": {
+    "art": "paths/space-bdf8376f.webp",
     "line": {
      "en": "Find your place in the universe.",
      "it": "Trova il tuo posto nell’universo.",
@@ -4739,6 +4961,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "psychology": {
+    "art": "paths/psychology-86bf7dd4.webp",
     "line": {
      "en": "Know your mind, and use it better.",
      "it": "Conosci la tua mente e usala meglio.",
@@ -4884,6 +5107,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "economics": {
+    "art": "paths/economics-e2ce8732.webp",
     "line": {
      "en": "See through prices, money and the news.",
      "it": "Guarda dietro i prezzi, i soldi e le notizie.",
@@ -5007,6 +5231,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "technology": {
+    "art": "paths/technology-6afee521.webp",
     "line": {
      "en": "Understand the machines you use.",
      "it": "Capisci le macchine che usi ogni giorno.",
@@ -5124,6 +5349,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "history": {
+    "art": "paths/history-04d65bd2.webp",
     "line": {
      "en": "See how we got here.",
      "it": "Guarda come siamo arrivati fin qui.",
@@ -5271,6 +5497,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "human_body": {
+    "art": "paths/human-body-3ae4f9dd.webp",
     "line": {
      "en": "Know your body, and look after it.",
      "it": "Conosci il tuo corpo e prenditene cura.",
@@ -5387,6 +5614,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "philosophy": {
+    "art": "paths/philosophy-815309c2.webp",
     "line": {
      "en": "Think about what really matters.",
      "it": "Pensa a quello che conta davvero.",
@@ -5502,6 +5730,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "pop_culture": {
+    "art": "paths/pop-culture-0c31fa18.webp",
     "line": {
      "en": "See what’s behind what everyone shares.",
      "it": "Guarda cosa c’è dietro quello che tutti condividono.",
@@ -5596,6 +5825,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "nature": {
+    "art": "paths/nature-028ea15e.webp",
     "line": {
      "en": "Understand the living world.",
      "it": "Capisci il mondo vivente.",
@@ -5711,6 +5941,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "language": {
+    "art": "paths/language-189ed306.webp",
     "line": {
      "en": "Know where your words come from.",
      "it": "Scopri da dove vengono le tue parole.",
@@ -5803,6 +6034,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "weird_facts": {
+    "art": "paths/weird-facts-16850e8f.webp",
     "line": {
      "en": "The strangest true things, explained.",
      "it": "Le cose vere più strane, spiegate.",
@@ -5893,6 +6125,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "sport": {
+    "art": "paths/sport-fe04b4eb.webp",
     "line": {
      "en": "See in sport what others miss.",
      "it": "Vedi nello sport quello che agli altri sfugge.",
@@ -5988,6 +6221,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "cinema": {
+    "art": "paths/cinema-680bd30d.webp",
     "line": {
      "en": "See how films win you over.",
      "it": "Scopri come fanno i film a catturarti.",
@@ -6082,6 +6316,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "music": {
+    "art": "paths/music-de4e207f.webp",
     "line": {
      "en": "Hear what’s inside the songs you love.",
      "it": "Senti cosa c’è dentro le canzoni che ami.",
@@ -6173,6 +6408,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "art": {
+    "art": "paths/art-55357351.webp",
     "line": {
      "en": "Look at art and know what you see.",
      "it": "Guarda un’opera d’arte e capisci cosa vedi.",
@@ -6267,6 +6503,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "medicine": {
+    "art": "paths/medicine-aa2e856f.webp",
     "line": {
      "en": "Understand your doctor, and your choices.",
      "it": "Capisci il tuo medico e le tue scelte.",
@@ -6410,6 +6647,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "food": {
+    "art": "paths/food-88a4302b.webp",
     "line": {
      "en": "Cook better, eat better, skip the myths.",
      "it": "Cucina meglio, mangia meglio, lascia perdere i miti.",
@@ -6504,6 +6742,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "life": {
+    "art": "paths/life-df000197.webp",
     "line": {
      "en": "Small skills for better days.",
      "it": "Piccole abilità per giorni migliori.",
@@ -6645,6 +6884,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "thinking": {
+    "art": "paths/thinking-5664f255.webp",
     "line": {
      "en": "Catch the mistakes everyone makes.",
      "it": "Riconosci gli errori che facciamo tutti.",
@@ -7160,6 +7400,7 @@ const String kEmbeddedRemote = r'''
   },
   "skills": {
    "critical": {
+    "art": "paths/skill-critical-1dc25881.webp",
     "chapters": [
      {
       "id": "cr-bias",
@@ -7239,6 +7480,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "decisions": {
+    "art": "paths/skill-decisions-5f59fb02.webp",
     "chapters": [
      {
       "id": "de-before",
@@ -7364,6 +7606,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "money": {
+    "art": "paths/skill-money-43f36e1c.webp",
     "chapters": [
      {
       "id": "prices",
@@ -7445,6 +7688,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "numbers": {
+    "art": "paths/skill-numbers-acfbd739.webp",
     "chapters": [
      {
       "id": "ma-day",
@@ -7524,6 +7768,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "talk": {
+    "art": "paths/skill-talk-213152d0.webp",
     "chapters": [
      {
       "id": "ta-ask",
@@ -7599,6 +7844,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "persuade": {
+    "art": "paths/skill-persuade-cd9436a5.webp",
     "chapters": [
      {
       "id": "pe-how",
@@ -7679,6 +7925,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "people": {
+    "art": "paths/skill-people-49400e89.webp",
     "chapters": [
      {
       "id": "pp-feel",
@@ -7760,6 +8007,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "fakes": {
+    "art": "paths/skill-fakes-d5f8a04f.webp",
     "chapters": [
      {
       "id": "fa-health",
@@ -7862,6 +8110,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "science": {
+    "art": "paths/skill-science-fcbdf52f.webp",
     "chapters": [
      {
       "id": "sc-knows",
@@ -7943,6 +8192,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "focus": {
+    "art": "paths/skill-focus-4bd2dca3.webp",
     "chapters": [
      {
       "id": "fc-back",
@@ -8044,6 +8294,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "lead": {
+    "art": "paths/skill-lead-d347c4e5.webp",
     "chapters": [
      {
       "id": "le-work",
@@ -8123,6 +8374,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "culture": {
+    "art": "paths/skill-culture-4d5561a7.webp",
     "chapters": [
      {
       "id": "cu-art",

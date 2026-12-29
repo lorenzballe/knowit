@@ -44,6 +44,34 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(said({**CHAPTER, "steps": ["everyday_costs/2", "course:economics-price-tricks"], "books": ["nudge"]}), "")
         self.assertEqual(said({**CHAPTER, "steps": ["economics.pricing_tricks", "life.decisions"]}, group="skills", name="money"), "")
 
+    def test_every_path_has_its_picture(self):
+        for group in ("subjects", "skills"):
+            for name, path in LIVE[group].items():
+                self.assertIn("art", path, name)
+        self.assertGreater(len(LIVE["road"]), 20)
+        # Two paths with one picture is a name given wrong.
+        art = [p["art"] for g in ("subjects", "skills") for p in LIVE[g].values()]
+        self.assertEqual(len(art), len(set(art)))
+
+    def test_what_a_picture_is(self):
+        art = LIVE["subjects"]["economics"]["art"]
+        self.assertEqual(said(CHAPTER, art=art), "")
+        self.assertIn("is not there", said(CHAPTER, art="paths/economics-00000000.webp"))
+        self.assertIn("a picture, paths/", said(CHAPTER, art="economics.webp"))
+        self.assertIn("a picture, paths/", said(CHAPTER, art=3))
+        cover = next((paths.kit.ROOT / "web" / "cards" / "courses" / "covers").glob("*-front-*.webp"))
+        self.assertIn("a picture, paths/", said(CHAPTER, art=f"courses/covers/{cover.name}"))
+
+    def test_where_the_road_is(self):
+        def road(points):
+            return " ".join(paths.check({"subjects": {"economics": {"chapters": [CHAPTER]}}, "road": points}))
+        up = [[0.5, 0.9 - i / 20, 0.1] for i in range(9)]
+        self.assertEqual(road(up), "")
+        self.assertIn("8 points or more", road(up[:4]))
+        self.assertIn("from the foot", road(up[::-1]))
+        self.assertIn("each from 0 to 1", road([*up, [0.5, 0.2, 2]]))
+        self.assertIn("each from 0 to 1", road([*up, [0.5, 0.2]]))
+
     def test_what_is_named(self):
         self.assertIn("no theme", said({**CHAPTER, "steps": ["nothing"]}))
         self.assertIn("no theme", said({**CHAPTER, "steps": ["pricing_tricks"]}, group="skills", name="money"))

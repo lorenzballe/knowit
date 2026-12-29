@@ -9,7 +9,10 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +31,7 @@ import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/web/card_thumb.dart' show CardThumb;
 
 /// What the picture is asked to be, from the environment: `OUT=… WHO=… flutter
 /// test tool/path_shots.dart --update-goldens`.
@@ -45,6 +49,18 @@ final int tall = int.parse(_asked('TALL', '844'));
 final int wide = int.parse(_asked('WIDE', '390'));
 final int dpr = int.parse(_asked('DPR', '2'));
 final String all = _asked('OPEN', '');
+
+final Map<String, ImageProvider> _pictures = {};
+ImageProvider _served(Uri url) {
+  final List<String> path = url.pathSegments;
+  final String rel = path.sublist(path.indexOf('cards') + 1).join('/');
+  return _pictures.putIfAbsent(rel, () {
+    final File file = File('web/cards/$rel');
+    return MemoryImage(
+      file.existsSync() ? file.readAsBytesSync() : Uint8List(0),
+    );
+  });
+}
 
 void main() {
   setUpAll(() async {
@@ -104,10 +120,16 @@ void main() {
     String id,
     String state,
   ) async {
+    // As on the iPhone: its own back arrow, its own way of scrolling.
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     tester.view
       ..physicalSize = Size(wide * 1.0, tall * 1.0) * dpr.toDouble()
       ..devicePixelRatio = dpr.toDouble();
     addTearDown(tester.view.reset);
+    // The shadows as a phone draws them: off, they are hard grey shapes.
+    debugDisableShadows = false;
+    // The site's pictures (a book's own cover) from the folder it serves.
+    CardThumb.image = _served;
     CourseProgress.instance.resetForTests();
     SharedPreferences.setMockInitialValues({
       'knowit.onboarded': true,
@@ -130,10 +152,10 @@ void main() {
           home: Builder(
             builder: (context) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                // An iPhone with an island, or one with a button.
+                // An iPhone with a notch, or one with a button.
                 padding: tall < 700
                     ? const EdgeInsets.only(top: 20)
-                    : const EdgeInsets.only(top: 59, bottom: 34),
+                    : const EdgeInsets.only(top: 47, bottom: 34),
               ),
               child: page(app, path),
             ),
@@ -148,12 +170,23 @@ void main() {
       await tester.tap(open);
       await settle(tester);
     }
+    // The page of every path opens on the skills' side: the subjects' with
+    // SIDE=1.
+    if (Platform.environment['SIDE'] == '1') {
+      final Finder side = find.byKey(const ValueKey('every-path-side-1'));
+      if (side.evaluate().isNotEmpty) {
+        await tester.tap(side);
+        await settle(tester);
+      }
+    }
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('$out/$name.png'),
     );
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+    debugDefaultTargetPlatformOverride = null;
+    debugDisableShadows = true;
   }
 
   final String ground = paper ? 'light' : 'dark';
@@ -224,11 +257,17 @@ void main() {
     );
     if (kinds.contains('step')) {
       testWidgets('$id a step done', (t) async {
-        await shot(t, named('step'), (app, path) {
-          final CardsStep first = path.steps.whereType<CardsStep>().first;
-          app.seenIds.addAll(first.cards.map((p) => p.id));
-          return card(PathStepEnd(app: app, path: path, step: first));
-        }, id, 'start');
+        await shot(
+          t,
+          named('step'),
+          (app, path) {
+            final CardsStep first = path.steps.whereType<CardsStep>().first;
+            app.seenIds.addAll(first.cards.map((p) => p.id));
+            return card(PathStepEnd(app: app, path: path, step: first));
+          },
+          id,
+          'start',
+        );
       });
     }
     for (final (String kind, List<bool> right) in [
@@ -237,20 +276,26 @@ void main() {
     ]) {
       if (!kinds.contains(kind)) continue;
       testWidgets('$id $kind', (t) async {
-        await shot(t, named(kind), (app, path) {
-          final CheckStep check = path.chapters.first.steps.last as CheckStep;
-          for (final PathStep s in path.chapters.first.steps) {
-            if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
-          }
-          app.pathMarks['check:${check.id}'] = '4/5';
-          return PathCheckEnd(
-            app: app,
-            path: path,
-            check: check,
-            asked: PathReader(app).questions(check),
-            right: right,
-          );
-        }, id, 'start');
+        await shot(
+          t,
+          named(kind),
+          (app, path) {
+            final CheckStep check = path.chapters.first.steps.last as CheckStep;
+            for (final PathStep s in path.chapters.first.steps) {
+              if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
+            }
+            app.pathMarks['check:${check.id}'] = '4/5';
+            return PathCheckEnd(
+              app: app,
+              path: path,
+              check: check,
+              asked: PathReader(app).questions(check),
+              right: right,
+            );
+          },
+          id,
+          'start',
+        );
       });
     }
   }

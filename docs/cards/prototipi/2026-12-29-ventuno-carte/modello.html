@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{id}}</title>
+<link rel="stylesheet" href="kit/fonts.css"><link rel="stylesheet" href="kit/astute-card.css"><link rel="stylesheet" href="due.css"><script src="kit/vendor/gsap.min.js"></script><script src="sagome.js"></script>
+<style>{{css}}</style>
+<article class="card {{hintclass}}" id="card" data-topic="{{topic}}" data-kind="{{kind}}">
+  <canvas id="scene" data-drag aria-label="{{aria}}"></canvas>
+  <div class="in">
+    <div class="label"><svg></svg><span class="t"></span><span class="tag" id="tag">{{tag}}</span></div>
+    <h2 class="q" id="q">{{q}}</h2>
+    <p id="head">{{head}}</p>
+    <div class="stagebox"></div>
+    <p class="hint" id="hint">{{hint}}</p>
+    <p id="sum" class="gone">{{sum}}</p>
+    <div class="keep gone" id="keep"><b>WHAT TO KEEP</b>{{keep}}</div>
+    <div class="foot gone" id="foot"><span class="src">Source · {{src}}</span></div>
+  </div>
+</article>
+<script src="kit/astute-card.js"></script><script src="due.js"></script>
+<script>
+{{script}}
+</script>
+</html>

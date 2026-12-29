@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "48864058632d9a78",
+ "hash": "4d3c03f0b286f53f",
  "courses": [
   {
    "id": "economics-price-tricks",
@@ -9,7 +9,7 @@
    "line": "You can tell a real deal from a staged one.",
    "end": "You see through prices now.",
    "front": "courses/covers/economics-price-tricks-front-5db92ed1.webp",
-   "head": "courses/covers/economics-price-tricks-head-b997976a.webp",
+   "head": "courses/covers/economics-price-tricks-head-29894e50.webp",
    "cover": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><g transform=\"translate(17 15) scale(.86) rotate(18 120 120)\"><path d=\"M80 58L138 8L196 58V236H80Z\" fill=\"#4A1238\"/><path d=\"M60 56L118 6L176 56V234H60Z\" fill=\"#FFC94A\"/><path d=\"M69 60.5L118 18L167 60.5V225H69Z\" fill=\"none\" stroke=\"#4A1238\" stroke-width=\"1.8\"/><circle cx=\"118\" cy=\"48\" r=\"13\" fill=\"#4A1238\"/><circle cx=\"118\" cy=\"48\" r=\"7\" fill=\"#E2480F\"/><path d=\"M90 160L146 92\" fill=\"none\" stroke=\"#4A1238\" stroke-width=\"9\"/><circle cx=\"93\" cy=\"104\" r=\"12\" fill=\"none\" stroke=\"#4A1238\" stroke-width=\"7.5\"/><circle cx=\"143\" cy=\"148\" r=\"12\" fill=\"none\" stroke=\"#4A1238\" stroke-width=\"7.5\"/><rect x=\"80\" y=\"180\" width=\"3\" height=\"34\" fill=\"#4A1238\"/><rect x=\"85.5\" y=\"180\" width=\"1.5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"89.6\" y=\"180\" width=\"5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"97.1\" y=\"180\" width=\"2\" height=\"34\" fill=\"#4A1238\"/><rect x=\"101.7\" y=\"180\" width=\"1.5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"105.7\" y=\"180\" width=\"4\" height=\"34\" fill=\"#4A1238\"/><rect x=\"112.3\" y=\"180\" width=\"2\" height=\"34\" fill=\"#4A1238\"/><rect x=\"116.8\" y=\"180\" width=\"6\" height=\"34\" fill=\"#4A1238\"/><rect x=\"125.4\" y=\"180\" width=\"1.5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"129.4\" y=\"180\" width=\"3\" height=\"34\" fill=\"#4A1238\"/><rect x=\"135\" y=\"180\" width=\"2\" height=\"34\" fill=\"#4A1238\"/><rect x=\"139.6\" y=\"180\" width=\"5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"147.1\" y=\"180\" width=\"1.5\" height=\"34\" fill=\"#4A1238\"/><rect x=\"151.2\" y=\"180\" width=\"3\" height=\"34\" fill=\"#4A1238\"/></g></svg>",
    "flat": true,
    "color": "#E2480F",

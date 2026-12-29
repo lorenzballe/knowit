@@ -16,8 +16,10 @@ import '../courses/courses.dart' show CourseCatalog;
 import '../theme.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
+import 'path_chapter.dart' show pathLine;
+import '../widgets/segmented.dart';
+import 'path_cards.dart';
 import 'path_steps.dart';
-import 'path_view.dart' show pathLine;
 import 'paths.dart';
 
 /// The subjects [app]'s reader asked for, the ones they want most of first;
@@ -171,9 +173,9 @@ class YourPathRow extends StatelessWidget {
   }
 }
 
-/// Every path there is: the skills', then the subjects', the reader's own
-/// first in each.
-class EveryPathScreen extends StatelessWidget {
+/// Every path there is, each by its own picture: the skills' or the
+/// subjects', by a switch over them, the reader's own first in each.
+class EveryPathScreen extends StatefulWidget {
   const EveryPathScreen({super.key, required this.app});
 
   final AppState app;
@@ -193,9 +195,32 @@ class EveryPathScreen extends StatelessWidget {
   }
 
   @override
+  State<EveryPathScreen> createState() => _EveryPathScreenState();
+}
+
+class _EveryPathScreenState extends State<EveryPathScreen> {
+  /// Which of the two: 0 the skills, 1 the subjects.
+  int _side = 0;
+
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(int side) {
+    if (side == _side) return;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+    setState(() => _side = side);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
+    final AppState app = widget.app;
     return Scaffold(
       backgroundColor: p.surface,
       body: ListenableBuilder(
@@ -205,168 +230,100 @@ class EveryPathScreen extends StatelessWidget {
           CourseCatalog.revision,
         ]),
         builder: (context, _) {
-          final Set<String> own = {
-            ...app.skills.map((k) => 'skill.$k'),
-            ...subjectsWanted(app),
-          };
-          List<LearnPath> ownFirst(List<LearnPath> paths) => [
+          final PathReader reader = PathReader(app);
+          final List<String> own = _side == 0
+              ? [for (final String k in app.skills) 'skill.$k']
+              : subjectsWanted(app);
+          final List<LearnPath> every = _side == 0
+              ? everySkillPath()
+              : everySubjectPath();
+          final List<LearnPath> paths = [
             for (final String id in own)
-              for (final LearnPath q in paths)
+              for (final LearnPath q in every)
                 if (q.id == id) q,
-            for (final LearnPath q in paths)
+            for (final LearnPath q in every)
               if (!own.contains(q.id)) q,
-          ];
-          final List<Object> items = [
-            l.skillsHubTitle,
-            ...ownFirst(everySkillPath()),
-            l.profileTipSubjects,
-            ...ownFirst(everySubjectPath()),
           ];
           return BackHeaderPage(
             header: Row(
               children: [
                 BackCircle(onPressed: () => Navigator.of(context).pop()),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Center(
-                    child: Text(
-                      l.everyPath,
-                      style: AppText.body(
-                        size: 17,
-                        weight: FontWeight.w700,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 56),
               ],
             ),
-            builder: (context, top) => ListView.builder(
-              key: const ValueKey('every-path'),
-              padding: EdgeInsets.fromLTRB(
-                20,
-                top + 6,
-                20,
-                MediaQuery.paddingOf(context).bottom + 28,
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, i) {
-                final Object item = items[i];
-                if (item is String) {
-                  return Padding(
-                    padding: EdgeInsets.only(top: i == 0 ? 10 : 34, bottom: 4),
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        item,
-                        style: AppText.display(
-                          size: 26,
-                          weight: FontWeight.w600,
-                          spacing: -0.6,
-                          color: p.ink,
+            builder: (context, top) => LayoutBuilder(
+              builder: (context, box) {
+                const double side = 20, gap = 12;
+                final int across = box.maxWidth >= 600 ? 4 : 2;
+                final double width =
+                    (box.maxWidth - side * 2 - gap * (across - 1)) / across;
+                return CustomScrollView(
+                  key: const ValueKey('every-path'),
+                  controller: _scroll,
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(side, top + 14, side, 18),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                l.everyPath,
+                                style: AppText.display(
+                                  size: 34,
+                                  weight: FontWeight.w600,
+                                  height: 1.05,
+                                  spacing: -1,
+                                  color: p.ink,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+                            AppSegmented(
+                              labels: [l.skillsHubTitle, l.profileTipSubjects],
+                              selected: _side,
+                              onPick: _pick,
+                              keyOf: (i) => ValueKey('every-path-side-$i'),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  );
-                }
-                return _PathLine(
-                  app: app,
-                  path: item as LearnPath,
-                  first: items[i - 1] is String,
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        side,
+                        0,
+                        side,
+                        MediaQuery.paddingOf(context).bottom + 28,
+                      ),
+                      sliver: SliverGrid.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: across,
+                          mainAxisSpacing: gap,
+                          crossAxisSpacing: gap,
+                          mainAxisExtent: PathPoster.heightFor(context, width),
+                        ),
+                        itemCount: paths.length,
+                        itemBuilder: (context, i) => PathPoster(
+                          key: ValueKey('every-path-${paths[i].id}'),
+                          path: paths[i],
+                          reader: reader,
+                          onTap: () => openPathPage(
+                            context,
+                            app,
+                            paths[i],
+                            from: 'every path',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-/// A path in the list of all: its mark, its name, what the reader can do at
-/// its end, and how far they are once they have begun.
-class _PathLine extends StatelessWidget {
-  const _PathLine({required this.app, required this.path, required this.first});
-
-  final AppState app;
-  final LearnPath path;
-
-  /// Whether it stands right under its group's name, where no line parts it
-  /// from what is above.
-  final bool first;
-
-  @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    final PathReader reader = PathReader(app);
-    final PathLook look = lookOf(context, path);
-    return Semantics(
-      button: true,
-      child: GestureDetector(
-        key: ValueKey('every-path-${path.id}'),
-        behavior: HitTestBehavior.opaque,
-        onTap: () => openPathPage(context, app, path, from: 'every path'),
-        child: Container(
-          decoration: BoxDecoration(
-            border: first
-                ? null
-                : Border(top: BorderSide(color: p.ink.withValues(alpha: 0.1))),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Row(
-            children: [
-              SizedBox(
-                width: 28,
-                child: PathMark(
-                  path: path,
-                  size: 24,
-                  ink: legibleOn(look.colour, p.surface),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      pathName(context, path),
-                      style: AppText.body(
-                        size: 17,
-                        weight: FontWeight.w700,
-                        height: 1.25,
-                        spacing: -0.3,
-                        color: p.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      pathPromise(context, path),
-                      style: AppText.body(
-                        size: 14,
-                        height: 1.35,
-                        color: p.inkMuted,
-                      ),
-                    ),
-                    if (reader.isBegun(path)) ...[
-                      const SizedBox(height: 11),
-                      PathBars(
-                        shares: [
-                          for (final c in path.chapters) reader.shareOf(c),
-                        ],
-                        colour: pathLine(context, path),
-                        track: p.ink.withValues(alpha: p.isDark ? 0.16 : 0.12),
-                        height: 4,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Icon(Icons.chevron_right_rounded, size: 22, color: p.inkMuted),
-            ],
-          ),
-        ),
       ),
     );
   }

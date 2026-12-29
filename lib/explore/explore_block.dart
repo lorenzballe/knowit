@@ -72,8 +72,14 @@ class ExploreSection {
   /// uses its own.
   String? title(String language) => text('title', language);
 
-  /// The line under the title, likewise.
-  String? subtitle(String language) => text('subtitle', language);
+  /// The line under the title, likewise; none where the section is [quiet].
+  String? subtitle(String language) =>
+      quiet ? null : text('subtitle', language);
+
+  /// Whether it stands under its name alone (`"quiet": true`): a grey line
+  /// under every name of a page says little and makes it a fifth longer.
+  /// Builds that do not read it go on showing the line.
+  bool get quiet => json['quiet'] == true;
 
   /// Where the section's cards come from (see [ExploreHost.cardsFor]).
   Object? get source => json['source'];

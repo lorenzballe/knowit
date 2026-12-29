@@ -2,6 +2,7 @@
 skill, a chapter at a time.
 
     {"subjects": {"economics": {
+       "art": "paths/economics-1a2b3c4d.webp",
        "line": {"en": "See through prices, money and the news.", "it": "…"},
        "chapters": [
          {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
@@ -20,6 +21,15 @@ named one by one with a title of their own:
 The app (lib/paths/) passes over what it cannot find, and what a path does
 not name goes in "Go deeper", after its last chapter, by itself. A subject
 or a skill left out has the path the build makes of its themes.
+
+`art` is the path's picture, a road going up to its own sun: 800 by 1300 or
+near it, named after its bytes (tool/paths/pictures.py puts it there and names
+it). `road`, over the paths, is where the road is in every one of them, from
+the foot of the picture up: its middle, how far down, half its width, each a
+share of the picture. The app sets the chapters on it. A path without a
+picture, or a document without a road, is shown in words.
+
+    "road": [[0.43, 0.99, 0.1], …, [0.48, 0.42, 0.02]]
 
 `find` is what else Explore's search finds them by: the words people type, by
 language, under the path (`space`, `skill.persuade`), the chapter
@@ -49,8 +59,10 @@ paths_block.dart).
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
+import sys
 from collections import Counter
 from functools import lru_cache
 
@@ -67,8 +79,30 @@ PARTS = 3
 
 LINE, TITLE, NAME = 90, 60, 60
 
+# A path's picture: its name, and its width to its height, the least and the
+# most (lib/paths/path_road.dart sets the chapters on what is drawn in it).
+ART = re.compile(r"paths/[a-z0-9-]+-([0-9a-f]{8})\.webp\Z")
+ART_SHAPE = (0.60, 0.63)
+# The points a road is told by.
+ROAD = 8
+
 # The words a search passes over, for one language.
 SMALL = 120
+
+
+@lru_cache(maxsize=1)
+def _pictures():
+    """How the courses' own checker looks at a published picture
+    (tool/courses/bundle.py). By its path: `bundle` is this folder's name for
+    another, and what that one adds to the search path is taken out again."""
+    before = list(sys.path)
+    spec = importlib.util.spec_from_file_location("courses_bundle", kit.ROOT / "tool" / "courses" / "bundle.py")
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    finally:
+        sys.path[:] = before
+    return module
 
 
 @lru_cache(maxsize=1)
@@ -127,11 +161,32 @@ def _step(step, where: str, subject: str | None) -> tuple[list[str], str | None]
     return [], f"{m[1]}/{part}"
 
 
+def _art(ref, where: str) -> list[str]:
+    named = ART.match(ref) if isinstance(ref, str) else None
+    if named is None:
+        return [f"{where}: a picture, paths/<name>-<the first 8 of its SHA-256>.webp (tool/paths/pictures.py names it)"]
+    return _pictures().check_picture(ref, where, named[1], ART_SHAPE)
+
+
+def _road(road) -> list[str]:
+    """Where the road is in the pictures, from their foot up."""
+    share = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1
+    if not isinstance(road, list) or len(road) < ROAD:
+        return [f"road: is a list of {ROAD} points or more: [across, down, half its width], shares of the picture"]
+    if not all(isinstance(p, list) and len(p) == 3 and all(map(share, p)) for p in road):
+        return ["road: a point is [across, down, half its width], each from 0 to 1"]
+    if any(a[1] <= b[1] for a, b in zip(road, road[1:])):
+        return ["road: goes from the foot of the picture up, each point over the one before"]
+    return []
+
+
 def _path(path, where: str, subject: str | None) -> list[str]:
-    keys = {"line", "chapters"}
+    keys = {"art", "line", "chapters"}
     if not isinstance(path, dict) or set(path) - keys or not isinstance(path.get("chapters"), list):
-        return [f"{where}: is {{\"line\", \"chapters\": […]}}"]
+        return [f"{where}: is {{\"art\", \"line\", \"chapters\": […]}}"]
     out = kit.words(path.get("line"), f"{where}.line", LINE, required=False)
+    if "art" in path:
+        out += _art(path["art"], f"{where}.art")
     chapters = path["chapters"]
     if not 1 <= len(chapters) <= 12:
         out.append(f"{where}.chapters: is 1 to 12 chapters")
@@ -236,9 +291,11 @@ def _first(first) -> list[str]:
 def check(doc) -> list[str]:
     if doc is None:
         return []
-    if not isinstance(doc, dict) or set(doc) - {"_", "subjects", "skills", "find", "small", "first"}:
-        return ["is {\"subjects\", \"skills\", \"find\", \"small\", \"first\"}"]
+    if not isinstance(doc, dict) or set(doc) - {"_", "road", "subjects", "skills", "find", "small", "first"}:
+        return ["is {\"road\", \"subjects\", \"skills\", \"find\", \"small\", \"first\"}"]
     out = _find(doc.get("find", {}), doc)
+    if "road" in doc:
+        out += _road(doc["road"])
     if "small" in doc:
         out += _small(doc["small"])
     if "first" in doc:

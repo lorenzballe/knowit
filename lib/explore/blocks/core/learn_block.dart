@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 
 import '../../../courses/lesson_stops.dart' show CourseObject;
 import '../../../courses/course_progress.dart';
+import '../../../courses/course_wide.dart';
 import '../../../courses/courses.dart';
 import '../../../courses/courses_screen.dart';
 import '../../../courses/course_box.dart';
@@ -107,7 +108,18 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       if (rows.isNotEmpty) rows.add(const SizedBox(height: 26));
     }
 
-    if (shelf.isNotEmpty) {
+    final bool wide =
+        kCoursesWide.on(app.remoteHere) && shelf.every((x) => x is Course);
+    if (shelf.isNotEmpty && wide) {
+      rows.add(
+        _WideCourses(
+          key: const ValueKey('learn-shelf'),
+          courses: shelf.cast<Course>(),
+          subject: host.subject == null,
+          note: (event, what) => host.note(section, event, what),
+        ),
+      );
+    } else if (shelf.isNotEmpty) {
       final Size box = courseBoxSize(context);
       rows.add(
         ListenableBuilder(
@@ -180,7 +192,9 @@ class LearnBlock extends ExploreBlock with SectionLayout {
 
     return SectionFrame(
       title: section.title(host.language) ?? l.learnTitle,
-      line: section.subtitle(host.language) ?? l.learnLine,
+      line: section.quiet
+          ? null
+          : section.subtitle(host.language) ?? l.learnLine,
       // The way to all of them, on a page of their own.
       trailing: shelf.isEmpty
           ? null
@@ -202,6 +216,69 @@ class LearnBlock extends ExploreBlock with SectionLayout {
     );
   }
 }
+
+/// The courses of a shelf, wide, the next one showing; one alone takes the
+/// whole row.
+class _WideCourses extends StatelessWidget {
+  const _WideCourses({
+    super.key,
+    required this.courses,
+    required this.subject,
+    required this.note,
+  });
+
+  final List<Course> courses;
+
+  /// Whether each says its subject.
+  final bool subject;
+  final void Function(String event, Map<String, Object?> what) note;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: CourseProgress.instance,
+    builder: (context, _) => LayoutBuilder(
+      builder: (context, box) {
+        final double room = box.maxWidth - 40;
+        final double width = courses.length == 1
+            ? room
+            : kCourseWideRow.value.toDouble().clamp(0, room * 0.88);
+        return LearnRow(
+          height: CourseWide.heightFor(context, width),
+          gap: 12,
+          count: courses.length,
+          builder: (context, i) => courseWide(
+            context,
+            courses[i],
+            width,
+            subject: subject,
+            note: note,
+          ),
+        );
+      },
+    ),
+  );
+}
+
+/// [course] wide, [width] across, opening its own page; [note] is told.
+Widget courseWide(
+  BuildContext context,
+  Course course,
+  double width, {
+  bool subject = true,
+  void Function(String event, Map<String, Object?> what)? note,
+}) => SizedBox(
+  width: width,
+  height: CourseWide.heightFor(context, width),
+  child: CourseWide(
+    key: ValueKey('course-${course.id}'),
+    course: course,
+    subject: subject,
+    onTap: () {
+      note?.call('course opened', {'course': course.id});
+      openCourse(context, course);
+    },
+  ),
+);
 
 /// The one course of a shelf, as most subjects have: what it gives and how
 /// long it is stand beside its cover, where a row of covers would have the
@@ -597,11 +674,11 @@ const RemoteNumber kCourseDecks = RemoteNumber(
   max: 1,
 );
 
-/// From how many courses the page of all of them has its subjects to narrow
-/// it by (`courses.filters`): with a handful they are all in sight.
+/// From how many courses the page of all of them has its subjects over it,
+/// to choose one (`courses.filters`).
 const RemoteNumber kCoursesFilters = RemoteNumber(
   'courses.filters',
-  fallback: 12,
+  fallback: 2,
   min: 2,
   max: 200,
 );
@@ -658,15 +735,18 @@ List<Object> courseShelf(
         : 2;
   }
 
+  // On Explore the course under way stands in Continue, at the top of the
+  // page: here its place goes to something new, and it waits after the best.
+  final bool shelf = key == null && !every;
   final List<Course> lessons = [
-    for (int s = 0; s < 3; s++)
+    for (final int s
+        in shelf && kContinueCourses.value > 0
+            ? const [1, 0, 2]
+            : const [0, 1, 2])
       for (final Course c in key == null ? shelfCourses() : coursesOf(key))
         if (stage(c) == s) c,
   ];
   bool reached(GoalPath g) => GoalProgress.instance.of(g.id).reached;
-  // On Explore the course under way stands in Continue, at the top of the
-  // page: here its place goes to something new, and it waits after the best.
-  final bool shelf = key == null && !every;
   final Set<GoalPath> going = {
     if (shelf) ...goalsUnderWay().take(kContinueCourses.value),
   };
@@ -824,8 +904,10 @@ void openMiniCourses(BuildContext context, AppState app, {String? subject}) {
   );
 }
 
-/// Every course on one page: the subjects to narrow it by, the first large,
-/// the others two across.
+/// Every course on one page: its name, the subjects to choose one by, and
+/// the courses under them, wide, one to a row (two on a tablet). Where the
+/// wide ones are off, or themes stand with the courses ([kCourseDecks]),
+/// their covers two across, as they were.
 class MiniCoursesScreen extends StatefulWidget {
   const MiniCoursesScreen({super.key, required this.app, this.subject});
 
@@ -883,12 +965,17 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
             for (final Object i in every)
               if (only == null || kTopics[_topicOf(i)]?.name == only) i,
           ];
+          final bool wide =
+              kCoursesWide.on(app.remoteHere) &&
+              items.every((x) => x is Course);
           return LayoutBuilder(
             builder: (context, box) {
-              const double side = 20, gap = 10;
+              const double side = 20;
+              final double gap = wide ? 14 : 10;
               final double scale =
                   MediaQuery.textScalerOf(context).scale(10) / 10;
-              final int across = box.maxWidth >= 600 ? 4 : 2;
+              final int across =
+                  (box.maxWidth >= 600 ? 4 : 2) ~/ (wide ? 2 : 1);
               final double width =
                   (box.maxWidth - side * 2 - gap * (across - 1)) / across;
               final int rows = (items.length + across - 1) ~/ across;
@@ -931,18 +1018,27 @@ class _MiniCoursesScreenState extends State<MiniCoursesScreen> {
                     if (at < head.length) return head[at];
                     final int first = (at - head.length) * across;
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: gap + 6),
+                      padding: EdgeInsets.only(bottom: wide ? gap : gap + 6),
                       child: SizedBox(
-                        height: width * 100 / kCourseWide.value * scale,
+                        height: wide
+                            ? CourseWide.heightFor(context, width)
+                            : width * 100 / kCourseWide.value * scale,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             for (int c = 0; c < across; c++) ...[
-                              if (c > 0) const SizedBox(width: gap),
+                              if (c > 0) SizedBox(width: gap),
                               SizedBox(
                                 width: width,
                                 child: first + c >= items.length
                                     ? null
+                                    : wide
+                                    ? courseWide(
+                                        context,
+                                        items[first + c] as Course,
+                                        width,
+                                        note: Analytics.capture,
+                                      )
                                     : courseTile(
                                         context,
                                         app,

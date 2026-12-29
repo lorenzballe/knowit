@@ -310,8 +310,55 @@ void main() {
     );
   });
 
-  testWidgets('on Explore: a tile for each person, their face, how many '
-      'books, their name and what they built, none of it cut', (tester) async {
+  testWidgets('on Explore: their faces, each with the name under it, and a '
+      'screen reader hears what they built and how many books', (tester) async {
+    final AppState app = await _app();
+    for (final (Size phone, double type) in const [
+      (Size(390, 844), 1.0),
+      (Size(375, 667), 1.0),
+      (Size(430, 932), 1.0),
+      (Size(320, 568), 1.0),
+      (Size(320, 568), 1.6),
+    ]) {
+      await pumpSections(
+        tester,
+        CoreHost(app),
+        _sections,
+        size: phone,
+        text: type,
+      );
+      final Finder gates = find.byKey(const ValueKey('founder-bill-gates'));
+      final Rect tile = tester.getRect(gates);
+      final Rect face = tester.getRect(
+        find.descendant(of: gates, matching: find.byType(Image)),
+      );
+      final Rect name = tester.getRect(
+        find.descendant(of: gates, matching: find.text('Bill Gates')),
+      );
+      // Small enough for three of them, and the face stays clear of the name.
+      expect(tile.width, lessThan(130));
+      // The row says that it goes on: some of a face is always cut by the
+      // edge, neither whole nor cut by a hair.
+      final double step = tile.width + 10;
+      final double seen = (phone.width - 20) % step;
+      expect(seen, inInclusiveRange(20, tile.width - 20), reason: '$phone');
+      expect(tile.height, lessThan(230));
+      expect(name.top, greaterThan(face.top + face.height * 0.72));
+      expect(find.text('6 BOOKS'), findsNothing);
+      expect(
+        tester.getSemantics(gates).label,
+        contains('Bill Gates, Co-founder of Microsoft, 6 books'),
+      );
+      _nothingCut(tester);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('with the large tiles back (founders.faces off): a tile for each '
+      'person, their face, how many books, their name and what they built, '
+      'none of it cut', (tester) async {
+    serverSays(flags: {'founders.faces': false});
     final AppState app = await _app();
     await pumpSections(tester, CoreHost(app), _sections);
     expect(find.text('What founders read'), findsOneWidget);
@@ -338,6 +385,7 @@ void main() {
 
   testWidgets('with no title from the document, the row is called what it is '
       'in the reader\'s language', (tester) async {
+    serverSays(flags: {'founders.faces': false});
     final AppState app = await _app();
     await pumpSections(
       tester,

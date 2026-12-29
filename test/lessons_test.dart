@@ -73,15 +73,17 @@ void main() {
     }
   });
 
-  test('only courses of lessons stand on the shelf: the one under way first, '
-      'and in Continue', () async {
+  test('only courses of lessons stand on the shelf; the one under way is in '
+      'the row to go on with, and leads the page of all of them', () async {
     final AppState app = await readyApp();
     final List<Object> shelf = courseShelf(app);
     expect(shelf, everyElement(isA<Course>()));
     expect(shelf, hasLength(kCourses.length));
     final Course last = shelf.last as Course;
     CourseProgress.instance.resetForTests([last.lessons.first.id]);
-    expect(courseShelf(app).first, last);
+    // On the shelf its place goes to something new.
+    expect(courseShelf(app).last, last);
+    expect(courseShelf(app, every: true).first, last);
     final Started s = startedOf(app).first;
     expect(s.course, last);
     expect(s.next, 1);
@@ -210,12 +212,13 @@ void main() {
     expect(opened, [s.url]);
   });
 
-  testWidgets('a handful of courses are all in sight, and more have their '
-      'subjects to narrow them by', (tester) async {
+  testWidgets('the courses have their subjects to narrow them by, over them, '
+      'from as many as the document says', (tester) async {
     final AppState app = courseReader = await readyApp();
-    expect(kCourses.length, lessThan(kCoursesFilters.value));
+    // The owner, 29 December 2026: "sopra ci metti le materie".
+    expect(kCourses.length, greaterThanOrEqualTo(kCoursesFilters.value));
     await pump(tester, MiniCoursesScreen(app: app));
-    expect(find.byType(SubjectChips), findsNothing);
+    expect(find.byType(SubjectChips), findsOneWidget);
 
     Remote.adopt(
       RemoteConfig.parse(
@@ -223,14 +226,14 @@ void main() {
           'schema': 1,
           'hash': 'lessons-filters',
           'app': {
-            'tunables': {'courses.filters': 4},
+            'tunables': {'courses.filters': 40},
           },
         }),
       ),
     );
     addTearDown(Remote.reset);
     await pump(tester, MiniCoursesScreen(app: app, key: UniqueKey()));
-    expect(find.byType(SubjectChips), findsOneWidget);
+    expect(find.byType(SubjectChips), findsNothing);
   });
 
   testWidgets('a course is a step of its subject\'s path, and opens '
@@ -261,6 +264,16 @@ void main() {
     );
     addTearDown(Remote.reset);
     await pump(tester, SubjectHomeScreen(app: app, topicKey: c.subject.key));
+    // The path is its picture: a stop opens its chapter.
+    final Finder one = find.byKey(const ValueKey('path-open-one'));
+    await tester.scrollUntilVisible(
+      one,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await _wait(tester);
+    await tester.tap(one);
+    await _wait(tester);
     final Finder row = find.byKey(ValueKey('path-step-course:${c.id}'));
     await tester.scrollUntilVisible(
       row,

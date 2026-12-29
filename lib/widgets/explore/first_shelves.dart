@@ -139,15 +139,17 @@ class ShelfFrame extends StatelessWidget {
                     trailing!,
                   ],
                 ),
-              SizedBox(height: trailing == null ? 3 : 4),
-              BalancedText(
-                line,
-                style: AppText.body(
-                  size: 13,
-                  height: 1.3,
-                  color: context.p.ink.withValues(alpha: 0.5),
+              if (line.isNotEmpty) ...[
+                SizedBox(height: trailing == null ? 3 : 4),
+                BalancedText(
+                  line,
+                  style: AppText.body(
+                    size: 13,
+                    height: 1.3,
+                    color: context.p.ink.withValues(alpha: 0.5),
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
