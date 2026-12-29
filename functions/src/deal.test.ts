@@ -190,6 +190,18 @@ test('the trace moves the taste: what held the reader, what they threw on, what 
   assert.equal(few.medianMs, 0);
 });
 
+test('a card opened by choice is a word for it, and one tap told twice is one', () => {
+  const [a, b, c] = bank.live;
+  const points = (events: Event[]) => readTrace(new Map([[DAY, events]]), bank, NOW).points;
+  // Opened from a shelf: the reader's own choice among many.
+  assert.equal(points([{ t: NOW - 9000, e: 'open', c: a.id }]).get(a.id), 1);
+  // From the ranking a build says it both ways, moments apart; an older one only the second.
+  assert.equal(points([{ t: NOW - 9000, e: 'xo', c: b.id }, { t: NOW - 8990, e: 'open', c: b.id }]).get(b.id), 1);
+  assert.equal(points([{ t: NOW - 9000, e: 'xo', c: b.id }]).get(b.id), 1);
+  // Come back to later, it is said again.
+  assert.equal(points([{ t: NOW - 900_000, e: 'open', c: c.id }, { t: NOW - 9000, e: 'open', c: c.id }]).get(c.id), 2);
+});
+
 test('a strand looked at this week comes round less; every other day one read explores a strand never met', () => {
   // On Astute+, where the reader's own are five and three of them reads:
   // a free day's two own are both questions, drawn from a pool the level
@@ -530,6 +542,8 @@ test('Explore for one reader: their subject, and what the profile puts first, un
   assert.equal(doc.because, 'food');
   assert.ok(doc.mine.every((c) => c.topic === 'food' && c.id !== 'food-salt-1'));
   assert.equal(doc.forYou.length, 8);
+  // Good cards while there are any: a shelf with a reader's name on it is not the place for one nobody has judged.
+  assert.ok(doc.forYou.every((c) => markOf(c) > 0));
   const strands = doc.forYou.map((c) => c.strand).filter(Boolean);
   assert.equal(new Set(strands).size, strands.length, 'one per strand');
   assert.ok(Object.values(doc.forYou.reduce((m, c) => ({ ...m, [c.topic]: (m[c.topic] ?? 0) + 1 }), {} as Record<string, number>)).every((n) => n <= 2));

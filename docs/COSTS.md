@@ -262,6 +262,12 @@ their defaults and ranges in `tool/remote/parts/server_knobs.json` and
 | `deal.serverBest` | 12 | no money: how many times more one of the best cards is dealt (docs/REMOTE.md) |
 | `deal.serverGood` | 6 | no money: the same for a good card |
 | `deal.serverDrawn` | 3 | no money: the same again when the card is a drawing |
+| `deal.serverLoved` | 1 | no money: how many loved cards a day holds (docs/REMOTE.md) |
+| `deal.serverPace` | 10 | no money: over how many days the last good cards are spread |
+| `deal.serverAway` | 3 | no money: after how many days away the next day is an easier one |
+| `deal.serverVariety` | 100 | no money: how far a card like the day's others waits, in percent |
+| `deal.serverTrialEvery` | 4 | no money: one day in how many has a card for readers to judge |
+| `deal.serverGoodFirst` | on | no money: a good card always comes before one nobody has judged |
 | `audio.elevenlabs` | off | the voice: off, Google Cloud Text-to-Speech (no key); on, ElevenLabs with its key and plan |
 | `appCheck.enforce` | off | the paid calls ask for App Check |
 

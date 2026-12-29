@@ -32,6 +32,7 @@ import '../data/news_paper.dart';
 import '../data/pill_bank.dart';
 import '../data/pills_repository.dart';
 import '../data/score.dart';
+import '../explore/feed_memory.dart';
 import '../data/reader_profile.dart';
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
@@ -189,6 +190,8 @@ class AppState extends ChangeNotifier {
   static const _kPlus = 'knowit.plus';
   static const _kSeenIds = 'knowit.seenIds';
   static const _kExploreDeal = 'knowit.exploreDeal';
+  static const _kFeedMemory = 'knowit.feedMemory';
+  static const _kReachedIds = 'knowit.reachedIds';
   static const _kRevealedIds = 'knowit.revealedIds';
   static const _kDeckIds = 'knowit.todayDeckIds';
 
@@ -1168,6 +1171,7 @@ class AppState extends ChangeNotifier {
     _trialWarnedAt = _instantOf(_prefs.getString(_kTrialWarnedAt));
     judgements = _decodeJudgements(_prefs.getString(_kJudgements));
     readingLog = ReadingLog.decode(_prefs.getString(_kReadingLog));
+    reachedIds = _prefs.getStringList(_kReachedIds) ?? [];
     pathsOpened = _prefs.getStringList(_kPathsOpened) ?? [];
     journeySeen = _decodeWeights(_prefs.getString(_kJourneySeen));
     journeySeenOn = _prefs.getString(_kJourneySeenOn);
@@ -2785,6 +2789,17 @@ class AppState extends ChangeNotifier {
     add(likedIds, kLikedPoints);
     add(savedIds, kSavedPoints);
     add(dislikedIds, kThrownPoints);
+    // Opened of the reader's own choice, from a page of many: a word for
+    // it, until a clearer one is said.
+    add(
+      reachedIds.where(
+        (id) =>
+            !likedIds.contains(id) &&
+            !savedIds.contains(id) &&
+            !dislikedIds.contains(id),
+      ),
+      kReachedPoints,
+    );
     return out;
   }
 
@@ -3633,6 +3648,7 @@ class AppState extends ChangeNotifier {
       savedIds.remove(pillId);
     } else {
       savedIds.insert(0, pillId);
+      reached(pillId);
       unawaited(Tallies.instance.held(pillId));
     }
     await _prefs.setStringList(_kSavedIds, savedIds);
@@ -3662,6 +3678,7 @@ class AppState extends ChangeNotifier {
       likedIds.remove(pillId);
     } else {
       likedIds.insert(0, pillId);
+      reached(pillId);
       if (!heldOnce) {
         heldOnce = true;
         await _prefs.setBool(_kHeldOnce, true);
@@ -4811,6 +4828,45 @@ class AppState extends ChangeNotifier {
   void keepExploreDeal(String day, int round, Set<String> read) {
     if (!ready) return;
     unawaited(_prefs.setStringList(_kExploreDeal, [day, '$round', ...read]));
+  }
+
+  /// What Explore's feed laid today and what it showed before
+  /// (lib/explore/feed_memory.dart): on this phone alone.
+  FeedMemory get feedMemory => ready
+      ? _feedMemory ??= FeedMemory.decode(_prefs.getString(_kFeedMemory))
+      : FeedMemory();
+  FeedMemory? _feedMemory;
+
+  /// Writes [feedMemory] down as it is by now.
+  void keepFeedMemory() {
+    if (!ready || _feedMemory == null) return;
+    final String said = _feedMemory!.encode();
+    if (said == _feedMemorySaid) return;
+    _feedMemorySaid = said;
+    unawaited(_prefs.setString(_kFeedMemory, said));
+  }
+
+  String? _feedMemorySaid;
+
+  /// The cards the reader reached for, the last one last: opened of their
+  /// own choice from a page of many, liked or kept. What Explore's stream
+  /// brings more of next (lib/data/next_cards.dart).
+  List<String> reachedIds = [];
+
+  /// How many of them are kept.
+  static const int kReachedKept = 200;
+
+  /// Notes that the reader reached for [pillId].
+  void reached(String pillId) {
+    reachedIds = [
+      for (final String id in reachedIds)
+        if (id != pillId) id,
+      pillId,
+    ];
+    if (reachedIds.length > kReachedKept) {
+      reachedIds = reachedIds.sublist(reachedIds.length - kReachedKept);
+    }
+    if (ready) unawaited(_prefs.setStringList(_kReachedIds, reachedIds));
   }
 
   Future<void> setThemeMode(ThemeMode mode) async {
@@ -6026,6 +6082,11 @@ class AppState extends ChangeNotifier {
     AiWords.load(_prefs);
     seenIds = {};
     unawaited(_prefs.remove(_kExploreDeal));
+    unawaited(_prefs.remove(_kFeedMemory));
+    _feedMemory = null;
+    _feedMemorySaid = null;
+    unawaited(_prefs.remove(_kReachedIds));
+    reachedIds = [];
     revealedIds = {};
     summaries.forget();
     unawaited(ResumeKept.clear());

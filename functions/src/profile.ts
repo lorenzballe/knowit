@@ -281,6 +281,8 @@ export const RECENT_STRAND_DAYS = 7;
 
 /** What a card's gestures in the trace say, in the backup's points (LIKED_POINTS and the rest). */
 const TRACE_POINTS: Record<string, number> = { said: 1, share: 2, open: 1, xo: 1 };
+/** Two openings of a card closer than this are one tap told twice. */
+const ONE_TAP_MS = 5000;
 
 export interface TraceReading {
   /** What the trace says of each card met, 0 for one met in silence: what the taste is learned from (taste.ts). */
@@ -318,11 +320,18 @@ export function readTrace(days: Map<string, Event[]>, bank: Bank, now: number): 
   // and the last word where a like or a throw was taken back.
   const points = new Map<string, number>();
   const verdict = new Map<string, number>();
+  const opened = new Map<string, number>();
   for (const e of all) {
     if (!e.c || !bank.byId.has(e.c)) continue;
     const add = (by: number) => points.set(e.c as string, Math.max(-1, Math.min(2, (points.get(e.c as string) ?? 0) + by)));
     if (e.e === 'view' || e.e === 'next' || e.e === 'read') add(0);
-    if (TRACE_POINTS[e.e]) add(TRACE_POINTS[e.e]);
+    // A card opened from the ranking is said twice, once as a card opened
+    // and once as the ranking's: one tap, one word for it.
+    if (e.e === 'open' || e.e === 'xo') {
+      const last = opened.get(e.c);
+      opened.set(e.c, e.t);
+      if (last === undefined || e.t - last > ONE_TAP_MS) add(TRACE_POINTS[e.e]);
+    } else if (TRACE_POINTS[e.e]) add(TRACE_POINTS[e.e]);
     if (e.e === 'next' && typeof e.ms === 'number' && medianMs > 0) {
       const card = bank.byId.get(e.c) as Card;
       if (e.ms >= medianMs * HELD) add(1);

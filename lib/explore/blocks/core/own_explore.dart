@@ -356,8 +356,8 @@ const List<Map<String, Object?>> kOwnExploreJson = [
       'zh': '继续探索',
     },
     'subtitle': {
-      'en': 'The same for everyone. Nothing here is picked for you.',
-      'it': 'Uguale per tutti. Niente qui è scelto per te.',
+      'en': 'Something new from every subject.',
+      'it': 'Qualcosa di nuovo da ogni materia.',
       'de': 'Für alle gleich. Nichts hier ist für dich ausgesucht.',
       'es': 'Igual para todos. Nada aquí está elegido para ti.',
       'fr': 'Pareil pour tout le monde. Rien ici n\'est choisi pour toi.',

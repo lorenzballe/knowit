@@ -1,6 +1,12 @@
-/// Explore without an end: after the shelves, the whole bank in the day's
-/// order — the same on every phone, turning with the day, never chosen for
-/// the reader — in a mosaic that goes on for as long as the reader scrolls.
+/// Explore without an end: after the shelves, card after card in a mosaic
+/// that goes on for as long as the reader scrolls, each chosen as it comes
+/// (lib/data/next_cards.dart): good cards first, most of them for this
+/// reader, a few for everybody, a few from what they have met least, and
+/// the next ones after what they opened, kept or passed over a moment ago.
+/// What was laid stays as it was laid, all day (lib/explore/
+/// feed_memory.dart). With `explore.forYou` off it is the whole bank in the
+/// day's order, the same on every phone.
+///
 /// Its bands take every shape the page has: one card across, two side by
 /// side, a tall one beside two, two and two out of step, and the cover's
 /// own, a large card three fifths of the page beside two small ones, each
@@ -39,15 +45,18 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../../data/local_cards.dart' show reachesReader;
+import '../../../data/next_cards.dart';
 import '../../../data/pills_repository.dart' show dateKey, stableHash;
 import '../../../data/video_cards.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
+import '../../../state/app_state.dart';
 import '../../../widgets/explore/card_tiles.dart';
 import '../../../widgets/explore/poster_card.dart';
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/video_card.dart' show VideoCardHero, videoHeroTag;
 import '../../explore_block.dart';
+import '../../feed_memory.dart';
 import 'chapter_head.dart';
 import 'feed_cap.dart';
 import 'layout.dart';
@@ -221,6 +230,10 @@ bool loudInBand(FeedShape shape, int b, int index) => switch (shape.boxes) {
 
 /// The gap between two boxes, across and down.
 const double kFeedSpacing = 8;
+
+/// What a second card of the same subject costs a band, in points of room
+/// left empty.
+const double kFeedSameSubject = 90;
 
 /// The least step between two columns out of step, so it reads as meant.
 const double kFeedStep = 24;
@@ -505,12 +518,16 @@ double _measure(
 /// first time it is built and stays as it was laid, so a reader who
 /// scrolls back finds what they left.
 ///
-/// A band always holds the first card waiting, so the feed keeps to the
-/// day's order; the rest of it is chosen among the next few cards waiting
+/// A band always holds the first card waiting, so the feed keeps to its
+/// order; the rest of it is chosen among the next few cards waiting
 /// ([kFeedLookAhead]) for how their heights go together, so the band's two
 /// columns come out level and no box is left emptier under its question
 /// than [feedSpare] lets it. A shape that no choice fills so is laid as
 /// two side by side instead, or as one card across.
+///
+/// The cards waiting come in the pool's own order, or, with [choose], each
+/// as the reader is by then: the ones not laid yet go back when the reader
+/// opens, keeps or throws down a card, and are chosen again.
 class FeedDeal {
   FeedDeal(
     this.pool, {
@@ -519,11 +536,38 @@ class FeedDeal {
     this.every = 0,
     String seed = '',
     Set<FeedShape> notFirst = const {},
+    this.choose,
+    List<BandNote> again = const [],
+    this.onLaid,
   }) : pattern = FeedPattern(seed, notFirst: notFirst),
+       _again = [...again],
        _posters = [
          for (final Pill p in posters)
            if (!skip(p)) p,
-       ];
+       ] {
+    if (choose == null) return;
+    for (final Pill p in pool) {
+      if (!skip(p)) _left.add(p);
+    }
+    // The day's film opens the feed, whoever the reader is.
+    if (_left.isNotEmpty && videoCardOf(_left.first) != null) {
+      _waiting.add(_left.removeAt(0));
+    }
+  }
+
+  /// Who chooses the cards; null, they come in the pool's order.
+  final NextCards? choose;
+
+  /// The bands laid earlier today, to be laid again as they were.
+  final List<BandNote> _again;
+
+  /// Told of each band laid for the first time.
+  final void Function(FeedLaid band)? onLaid;
+
+  /// The cards of the pool not chosen yet, where they are chosen, and the
+  /// reader the ones waiting were chosen for.
+  final List<Pill> _left = [];
+  FlowReader? _chosenFor;
 
   /// One band in how many is two posters; 0, none.
   final int every;
@@ -541,6 +585,20 @@ class FeedDeal {
   /// The next two drawn cards, of two subjects where there are two: side by
   /// side, two in one colour read as one.
   List<Pill> _nextPosters() {
+    if (choose case final NextCards choose) {
+      final Pill first = choose.of(_posters, before: laid)!;
+      _posters.remove(first);
+      final List<Pill> others = [
+        for (final Pill p in _posters)
+          if (p.topic != first.topic) p,
+      ];
+      final Pill second = choose.of(
+        others.isEmpty ? _posters : others,
+        before: [...laid, first],
+      )!;
+      _posters.remove(second);
+      return [first, second];
+    }
     final Pill first = _posters.removeAt(0);
     final int other = _posters.indexWhere((p) => p.topic != first.topic);
     return [first, _posters.removeAt(math.max(0, other))];
@@ -578,7 +636,95 @@ class FeedDeal {
   /// Whether a card of the pool is left that the feed could still lay.
   bool get hasAny {
     if (bands.isNotEmpty || _waiting.isNotEmpty || _posts(0)) return true;
+    if (choose != null) return _left.isNotEmpty;
     return pool.skip(_next).any((p) => !skip(p));
+  }
+
+  /// Fills the cards waiting: the next of the pool, or the next chosen.
+  void _fill() {
+    final NextCards? choose = this.choose;
+    if (choose == null) {
+      while (_waiting.length < kFeedLookAhead && _next < pool.length) {
+        final Pill pill = pool[_next++];
+        if (!skip(pill)) _waiting.add(pill);
+      }
+      return;
+    }
+    final FlowReader who = choose.reader();
+    if (_chosenFor != null && !identical(who, _chosenFor)) {
+      _left.addAll(_waiting);
+      _waiting.clear();
+    }
+    _chosenFor = who;
+    while (_waiting.length < kFeedLookAhead) {
+      final Pill? next = choose.of(_left, before: [...laid, ..._waiting]);
+      if (next == null) return;
+      _left.remove(next);
+      _waiting.add(next);
+    }
+  }
+
+  /// Puts [band] on the page, its cards in the order a reader meets them,
+  /// top to bottom and then left to right: the order a swipe from one
+  /// opened card to the next takes.
+  void _put(FeedLaid band) {
+    final List<int> met = List<int>.generate(band.cards.length, (i) => i)
+      ..sort((a, b) {
+        final Rect x = band.boxes[a], y = band.boxes[b];
+        final int byTop = x.top.compareTo(y.top);
+        return byTop != 0 ? byTop : x.left.compareTo(y.left);
+      });
+    for (final int i in met) {
+      _waiting.remove(band.cards[i]);
+      laid.add(band.cards[i]);
+    }
+    if (band.shape == FeedShape.posters) _posted++;
+    bands.add(band);
+  }
+
+  FeedLaid _twoPosters(FeedGrid grid, List<Pill> two) {
+    final List<Rect> boxes = grid.rectsOf(FeedShape.posters);
+    return FeedLaid(
+      shape: FeedShape.posters,
+      cards: two,
+      boxes: boxes,
+      looks: [for (final Rect r in boxes) feedLook(r.size)],
+      clean: true,
+      score: 0,
+    );
+  }
+
+  /// The band of [note] as it was laid; null when a card of it is gone.
+  FeedLaid? _asNoted(
+    BuildContext context,
+    BandNote note,
+    FeedGrid grid,
+    bool Function(Pill pill) isRead,
+  ) {
+    final FeedShape? shape = FeedShape.values.asNameMap()[note.shape];
+    if (shape == null || shape.boxes != note.cards.length) return null;
+    final bool drawn = shape == FeedShape.posters;
+    final List<Pill> cards = [];
+    for (final String id in note.cards) {
+      final Pill? card = [
+        if (drawn) ..._posters else ...[..._waiting, ..._left],
+      ].where((p) => p.id == id).firstOrNull;
+      if (card == null) return null;
+      cards.add(card);
+    }
+    if (drawn) {
+      _posters.removeWhere(cards.contains);
+      return _twoPosters(grid, cards);
+    }
+    _left.removeWhere(cards.contains);
+    return _lay(
+      context,
+      shape,
+      grid,
+      cards,
+      isRead,
+      as: List<int>.generate(cards.length, (i) => i),
+    );
   }
 
   /// The band at [index], laid now if it is the first time it is asked
@@ -590,27 +736,22 @@ class FeedDeal {
     required bool Function(Pill pill) isRead,
   }) {
     while (bands.length <= index) {
-      if (_posts(bands.length)) {
-        final List<Rect> boxes = grid.rectsOf(FeedShape.posters);
-        final List<Pill> two = _nextPosters();
-        _posted++;
-        laid.addAll(two);
-        bands.add(
-          FeedLaid(
-            shape: FeedShape.posters,
-            cards: two,
-            boxes: boxes,
-            looks: [for (final Rect r in boxes) feedLook(r.size)],
-            clean: true,
-            score: 0,
-          ),
+      if (_again.isNotEmpty) {
+        final FeedLaid? again = _asNoted(
+          context,
+          _again.removeAt(0),
+          grid,
+          isRead,
         );
+        if (again != null) _put(again);
         continue;
       }
-      while (_waiting.length < kFeedLookAhead && _next < pool.length) {
-        final Pill pill = pool[_next++];
-        if (!skip(pill)) _waiting.add(pill);
+      if (_posts(bands.length)) {
+        _put(_twoPosters(grid, _nextPosters()));
+        onLaid?.call(bands.last);
+        continue;
       }
+      _fill();
       if (_waiting.isEmpty) return null;
       final List<Pill> window = _waiting.take(kFeedLookAhead).toList();
       final FeedShape drawn = pattern.shapeAt(bands.length - _posted);
@@ -637,19 +778,8 @@ class FeedDeal {
       }
       chosen ??= best;
       if (chosen == null) return null;
-      // Laid in the order a reader meets them, top to bottom and then left
-      // to right: the order a swipe from one opened card to the next takes.
-      final List<int> met = List<int>.generate(chosen.cards.length, (i) => i)
-        ..sort((a, b) {
-          final Rect x = chosen!.boxes[a], y = chosen.boxes[b];
-          final int byTop = x.top.compareTo(y.top);
-          return byTop != 0 ? byTop : x.left.compareTo(y.left);
-        });
-      for (final int i in met) {
-        _waiting.remove(chosen.cards[i]);
-        laid.add(chosen.cards[i]);
-      }
-      bands.add(chosen);
+      _put(chosen);
+      onLaid?.call(chosen);
     }
     return bands[index];
   }
@@ -665,13 +795,17 @@ class FeedDeal {
   /// longest question of the three. Two and two out of step are out of step
   /// by a clear step: level, they are two pairs, and a few points apart,
   /// a grid drawn carelessly.
+  ///
+  /// With [as], those cards of [window] in those boxes, whatever comes out:
+  /// a band laid earlier is laid again as it was.
   FeedLaid? _lay(
     BuildContext context,
     FeedShape shape,
     FeedGrid grid,
     List<Pill> window,
-    bool Function(Pill pill) isRead,
-  ) {
+    bool Function(Pill pill) isRead, {
+    List<int>? as,
+  }) {
     final List<Rect> canvas = grid.rectsOf(shape);
     final int count = canvas.length;
     if (window.length < count) return null;
@@ -712,6 +846,7 @@ class FeedDeal {
         ],
     ];
     final List<List<int>> picks = switch (count) {
+      _ when as != null => [as],
       1 => [
         [0],
       ],
@@ -742,7 +877,7 @@ class FeedDeal {
     bool bestClean = false;
     double bestScore = double.infinity;
     for (final List<int> pick in picks) {
-      if (count == 3) {
+      if (count == 3 && as == null) {
         final int longest = window[pick[0]].question.length;
         if (window[pick[1]].question.length > longest ||
             window[pick[2]].question.length > longest) {
@@ -778,6 +913,13 @@ class FeedDeal {
       for (final int i in pick) {
         score += 2.0 * i;
       }
+      // Chosen for the reader, two cards of a subject they love come up
+      // together more often than by lot: side by side they are one colour,
+      // and one of them can wait for the next band.
+      if (choose != null && !choose!.oneSubject) {
+        final Set<String> topics = {for (final int i in pick) window[i].topic};
+        score += kFeedSameSubject * (pick.length - topics.length);
+      }
       if ((clean && !bestClean) || (clean == bestClean && score < bestScore)) {
         bestClean = clean;
         bestScore = score;
@@ -811,9 +953,9 @@ class FeedDeal {
   }
 }
 
-/// The feed's deal for [section] as [host] deals it now: the whole bank in
-/// the day's order, less what is not for this reader and what a cover
-/// higher on the page laid ([coverAbove]).
+/// The feed's deal for [section] as [host] deals it now: the whole bank,
+/// chosen for the reader or in the day's order ([kFlowForYou]), less what is
+/// not for them and what a cover higher on the page laid ([coverAbove]).
 FeedDeal feedDeal(ExploreHost host, ExploreSection section) =>
     _dealFor(host, section, host.cardsFor(section), coverAbove(host));
 
@@ -841,25 +983,71 @@ FeedDeal _dealFor(
       ...beside,
     ],
   };
+  final List<Pill> posters = [
+    for (final Pill p in pool)
+      if (drawn.contains(p.id) && !shown.contains(p.id)) p,
+  ];
+  // Read when the page was dealt, not by now: a card read keeps its place
+  // even when the feed is laid again on the way back up the page.
+  bool skip(Pill p) =>
+      !shelves.unread(p) ||
+      !reachesReader(p, host.app.place) ||
+      cover.contains(p.id);
+  final Set<FeedShape> notFirst = cover.isEmpty ? const {} : kCoverShapes;
+  if (!kFlowForYou.on(host.app.remoteHere)) {
+    return FeedDeal(
+      [
+        for (final bool above in const [false, true])
+          for (final Pill p in pool)
+            if (!drawn.contains(p.id) && beside.contains(p.id) == above) p,
+      ],
+      posters: posters,
+      every: every,
+      skip: skip,
+      seed: feedSeed(host, section),
+      notFirst: notFirst,
+    );
+  }
+  final AppState app = host.app;
+  final FeedMemory memory = app.feedMemory;
+  final String dealt = shelves.dealtOn ?? dateKey(app.today);
+  if (memory.turnTo(dealt, keep: kFlowMemory.value)) app.keepFeedMemory();
+  final String page = '${section.id}|${host.subject ?? ''}';
   return FeedDeal(
     [
-      for (final bool above in const [false, true])
-        for (final Pill p in pool)
-          if (!drawn.contains(p.id) && beside.contains(p.id) == above) p,
-    ],
-    posters: [
       for (final Pill p in pool)
-        if (drawn.contains(p.id) && !shown.contains(p.id)) p,
+        if (!drawn.contains(p.id)) p,
     ],
+    posters: posters,
     every: every,
-    // Read when the page was dealt, not by now: a card read keeps its place
-    // even when the feed is laid again on the way back up the page.
-    skip: (p) =>
-        !shelves.unread(p) ||
-        !reachesReader(p, host.app.place) ||
-        cover.contains(p.id),
+    skip: skip,
     seed: feedSeed(host, section),
-    notFirst: cover.isEmpty ? const {} : kCoverShapes,
+    notFirst: notFirst,
+    choose: NextCards(
+      seed: '${feedSeed(host, section)}|$dealt',
+      reader: () => shelves.flowReader,
+      oneSubject: host.subject != null,
+      tiles: true,
+      last: beside,
+      // What another page's feed showed today: the subject opened next does
+      // not begin on the cards just gone by.
+      passed: {
+        for (final MapEntry<String, List<BandNote>> e in memory.pages.entries)
+          if (e.key != page)
+            for (final BandNote b in e.value) ...b.cards,
+      },
+    ),
+    again: memory.bandsOf(page, dealt: dealt),
+    onLaid: (band) {
+      final List<BandNote> bands = memory.pages[page] ??= [];
+      bands.add((
+        shape: band.shape.name,
+        cards: [for (final Pill p in band.cards) p.id],
+      ));
+      // Not at every band: a flick lays ten in a second, and the last few
+      // are chosen again if the phone is switched off under them.
+      if (bands.length % 4 == 1) app.keepFeedMemory();
+    },
   );
 }
 
@@ -1001,6 +1189,8 @@ class _FeedSliverState extends State<FeedSliver> {
     final Set<String> cover = coverAbove(widget.host);
     final String key = [
       feedSeed(widget.host, widget.section),
+      ExploreShelves.of(widget.host).dealtOn,
+      kFlowForYou.on(widget.host.app.remoteHere),
       pool.length,
       for (final Pill p in pool.take(3)) p.id,
       _across(context).toStringAsFixed(1),
@@ -1013,6 +1203,12 @@ class _FeedSliverState extends State<FeedSliver> {
       _endsAt = null;
     }
     return _deal!;
+  }
+
+  @override
+  void dispose() {
+    widget.host.app.keepFeedMemory();
+    super.dispose();
   }
 
   @override

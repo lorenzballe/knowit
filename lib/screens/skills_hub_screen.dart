@@ -929,15 +929,18 @@ class _SkillScreenState extends State<SkillScreen> {
               .take(SkillScreen.kPageCards.value)
               .toList(),
           isRead: (c) => app.seenIds.contains(c.id),
-          onOpen: (shelf, c) => openDeckViewer(
-            context,
-            app,
-            shelf,
-            l.skillName(skill.name),
-            initialIndex: shelf.indexOf(c),
-            countsAsRead: true,
-            source: 'skill',
-          ),
+          onOpen: (shelf, c) {
+            noteOpened(app, c, 'skill');
+            openDeckViewer(
+              context,
+              app,
+              shelf,
+              l.skillName(skill.name),
+              initialIndex: shelf.indexOf(c),
+              countsAsRead: true,
+              source: 'skill',
+            );
+          },
         ),
       ),
     ];

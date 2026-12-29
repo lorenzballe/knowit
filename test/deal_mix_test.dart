@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/data/card_json.dart';
+import 'package:astuto/data/day_rules.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/topics.dart';
@@ -166,7 +167,7 @@ void main() {
 
   test('the first week leans to the drawn cards; the mix stays the '
       "reader's", () {
-    int drawnOn(int day) {
+    int drawnOn(int day, {required bool goodFirst}) {
       int n = 0;
       for (int i = 0; i < 30; i++) {
         n += pillsAtRandom(
@@ -175,15 +176,27 @@ void main() {
           topics: {'science', 'space', 'history', 'thinking'},
           weights: {'science': 1, 'space': 0.8, 'history': 0.6},
           day: day,
+          recipe: recipeFor(
+            day: day,
+            firstWeek: kShowcaseDays,
+            away: null,
+            rough: false,
+            goodFirst: goodFirst,
+          ),
+          loved: goodFirst && day >= kShowcaseDays ? kLovedDaily.value : null,
         ).where(drawnForFirstDays).length;
       }
       return n;
     }
 
-    final int first = drawnOn(0);
-    final int later = drawnOn(kShowcaseDays);
-    expect(first, greaterThan(later), reason: '$first against $later');
-    expect(first, greaterThanOrEqualTo(60), reason: '$first of 90');
+    // Good cards first or only heavier (`deal.goodFirst`), the same: the
+    // first week is where the drawn ones go.
+    for (final bool goodFirst in [true, false]) {
+      final int first = drawnOn(0, goodFirst: goodFirst);
+      final int later = drawnOn(kShowcaseDays, goodFirst: goodFirst);
+      expect(first, greaterThan(later), reason: '$first against $later');
+      expect(first, greaterThanOrEqualTo(60), reason: '$first of 90');
+    }
 
     int musicOn(int day) {
       int n = 0;

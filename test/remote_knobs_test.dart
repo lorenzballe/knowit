@@ -51,6 +51,10 @@ import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
 import 'package:astuto/data/books.dart' show kBooksFree;
+import 'package:astuto/data/next_cards.dart'
+    show kFlowEcho, kFlowForYou, kFlowMemory, kFlowMine, kFlowNew;
+import 'package:astuto/data/day_rules.dart'
+    show kAwayDays, kGoodFirst, kGoodPace, kLovedDaily, kVariety;
 import 'package:astuto/explore/blocks/core/book_wall.dart'
     show kBookWall, kBookWallTall, kBookWide;
 import 'package:astuto/explore/blocks/core/founders_block.dart'
@@ -214,6 +218,16 @@ final List<Object> _declared = [
   kDrawnWeight,
   kFirstDaysFormats,
   kTastePower,
+  kGoodFirst,
+  kFlowForYou,
+  kFlowMine,
+  kFlowNew,
+  kFlowEcho,
+  kFlowMemory,
+  kLovedDaily,
+  kGoodPace,
+  kAwayDays,
+  kVariety,
   SkillsRowBlock.kTall,
   SkillsRowBlock.kLook,
   SkillScreen.kDayCards,

@@ -1,7 +1,8 @@
 {
  "flags": {
   "appCheck.enforce": {"default": false},
-  "audio.elevenlabs": {"default": false}
+  "audio.elevenlabs": {"default": false},
+  "deal.serverGoodFirst": {"default": true}
  },
  "tunables": {
   "ai.dayCents": {"type": "count", "default": 100, "min": 0, "max": 100000},
@@ -26,6 +27,11 @@
   "deal.serverTaste": {"type": "count", "default": 12, "min": 0, "max": 30},
   "deal.serverBest": {"type": "count", "default": 12, "min": 1, "max": 60},
   "deal.serverGood": {"type": "count", "default": 6, "min": 1, "max": 60},
-  "deal.serverDrawn": {"type": "count", "default": 3, "min": 1, "max": 10}
+  "deal.serverDrawn": {"type": "count", "default": 3, "min": 1, "max": 10},
+  "deal.serverLoved": {"type": "count", "default": 1, "min": 0, "max": 5},
+  "deal.serverPace": {"type": "count", "default": 10, "min": 0, "max": 60},
+  "deal.serverTrialEvery": {"type": "count", "default": 4, "min": 0, "max": 60},
+  "deal.serverAway": {"type": "count", "default": 3, "min": 0, "max": 60},
+  "deal.serverVariety": {"type": "count", "default": 100, "min": 0, "max": 300}
  }
 }
