@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "47a84208eb91342e",
+ "hash": "92a5fe26478cb969",
  "app": {
   "gate": null,
   "flags": {
@@ -1499,7 +1499,7 @@ const String kEmbeddedRemote = r'''
     },
     "subtitle": {
      "en": "No right answer, only a better argument.",
-     "it": "Nessuna risposta giusta, solo un argomento migliore.",
+     "it": "Nessuna risposta giusta, solo ragioni migliori.",
      "de": "Keine richtige Antwort, nur ein besseres Argument.",
      "es": "No hay respuesta correcta, solo un argumento mejor.",
      "fr": "Pas de bonne réponse, seulement un meilleur argument.",

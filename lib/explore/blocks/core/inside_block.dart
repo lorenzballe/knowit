@@ -7,6 +7,9 @@ import '../../../data/pill_bank.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
+import '../../../paths/path_steps.dart' show openStep, stepTitle;
+import '../../../paths/paths.dart'
+    show CardsStep, LearnPath, PathStep, subjectPath;
 import '../../../remote/knobs.dart';
 import '../../../screens/card_path_screen.dart';
 import '../../../screens/deck_viewer_screen.dart';
@@ -218,34 +221,14 @@ class InsideBlock extends ExploreBlock with SectionLayout {
                     'theme': t.genre.id,
                     'subject': subject ?? 'all',
                   });
-                  final List<CardPath> parts = partsOf(
+                  _openTheme(
+                    context,
+                    app,
                     t.genre,
                     t.topic,
-                    PillBank.live,
-                  );
-                  if (parts.isNotEmpty) {
-                    CardPathScreen.open(
-                      context,
-                      app,
-                      currentPart(parts, app.seenIds),
-                      from: 'inside',
-                    );
-                    return;
-                  }
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => DeckViewerScreen(
-                        app: app,
-                        deck: [
-                          ...t.cards.where((c) => !app.seenIds.contains(c.id)),
-                          ...t.cards.where((c) => app.seenIds.contains(c.id)),
-                        ],
-                        title: name,
-                        initialIndex: 0,
-                        countsAsRead: true,
-                        source: 'inside theme',
-                      ),
-                    ),
+                    t.cards,
+                    from: 'inside',
+                    source: 'inside theme',
                   );
                 },
                 child: Container(
@@ -317,6 +300,54 @@ class InsideBlock extends ExploreBlock with SectionLayout {
   }
 }
 
+/// Opens [genre] whole: its path of ten cards at the part the reader has got
+/// to, or, for a theme of fewer than ten, its [cards] one after the other,
+/// the ones not read first.
+void _openTheme(
+  BuildContext context,
+  AppState app,
+  Genre genre,
+  String topic,
+  List<Pill> cards, {
+  required String from,
+  required String source,
+}) {
+  final List<CardPath> parts = partsOf(genre, topic, PillBank.live);
+  if (parts.isNotEmpty) {
+    CardPathScreen.open(
+      context,
+      app,
+      currentPart(parts, app.seenIds),
+      from: from,
+    );
+    return;
+  }
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => DeckViewerScreen(
+        app: app,
+        deck: [
+          ...cards.where((c) => !app.seenIds.contains(c.id)),
+          ...cards.where((c) => app.seenIds.contains(c.id)),
+        ],
+        title: context.l10n.themeOf(genre),
+        initialIndex: 0,
+        countsAsRead: true,
+        source: source,
+      ),
+    ),
+  );
+}
+
+/// A theme as the theme of the day has it: its name, its cards, and what
+/// opens it whole.
+typedef _Theme = ({
+  String id,
+  String name,
+  List<Pill> cards,
+  VoidCallback open,
+});
+
 /// A subject's theme of the day (owner, 21 December 2026): one more row on
 /// a subject's page, named after one of its themes and holding that theme's
 /// cards, the next theme tomorrow. The cards not yet read come first.
@@ -345,6 +376,60 @@ class ThemeDayBlock extends ExploreBlock with SectionLayout {
   /// The theme [day] falls on, of [themes] in their own order.
   static T turnOf<T>(List<T> themes, int day) => themes[day % themes.length];
 
+  /// The themes [subject]'s page takes turns on: the subject's own and, for
+  /// one whose cards have none (Thinking: a move of the mind is not a part of
+  /// a subject), the steps its path names card by card, where the cards are
+  /// all the subject's. Only those with a row in them: a turn that fell on
+  /// one of a card or two left the page with no theme that day.
+  static List<_Theme> _themesOf(
+    BuildContext context,
+    AppState app,
+    String subject,
+  ) {
+    final List<_Theme> own = [
+      for (final t in InsideBlock.pick(app, subject, PillBank.live, 99))
+        if (t.cards.length >= 3)
+          (
+            id: t.genre.id,
+            name: context.l10n.themeOf(t.genre),
+            cards: t.cards,
+            open: () => _openTheme(
+              context,
+              app,
+              t.genre,
+              t.topic,
+              t.cards,
+              from: 'theme-day',
+              source: 'theme of the day',
+            ),
+          ),
+    ];
+    if (own.isNotEmpty) return own;
+    final LearnPath? path = subjectPath(subject);
+    if (path == null) return const [];
+    return [
+      for (final PathStep step in path.steps)
+        if (step is CardsStep &&
+            step.title != null &&
+            step.cards.length >= 3 &&
+            step.cards.every((p) => topicKeyForName(p.topic) == subject))
+          (
+            id: step.id,
+            name: stepTitle(context, step),
+            cards: step.cards,
+            // The path is on this same page: going back is going back to it.
+            open: () => openStep(
+              context,
+              app,
+              path,
+              step,
+              from: 'theme-day',
+              home: true,
+            ),
+          ),
+    ];
+  }
+
   @override
   Widget? build(
     BuildContext context,
@@ -357,15 +442,10 @@ class ThemeDayBlock extends ExploreBlock with SectionLayout {
         ? host.subject
         : topicKeyForName(host.subject!);
     if (subject == null) return null;
-    // The themes with a row in them: a turn that fell on one of a card or
-    // two left the page with no theme that day.
-    final themes = [
-      for (final t in InsideBlock.pick(app, subject, PillBank.live, 99))
-        if (t.cards.length >= 3) t,
-    ];
+    final List<_Theme> themes = _themesOf(context, app, subject);
     if (themes.isEmpty) return null;
     final int day = app.today.difference(DateTime(2026)).inDays;
-    final t = turnOf(themes, day);
+    final _Theme t = turnOf(themes, day);
     // The ones not read yet first, and of them those judged best.
     final List<Pill> cards = [
       for (final bool read in const [false, true])
@@ -375,23 +455,15 @@ class ThemeDayBlock extends ExploreBlock with SectionLayout {
           ),
     ].take(section.limit ?? kCount.value).toList();
     final l = context.l10n;
-    final String name = l.themeOf(t.genre);
     return ShelfFrame(
-      title: name,
+      title: t.name,
       line: section.subtitle(host.language) ?? "Today's theme",
       trailing: ShelfLink(
-        key: ValueKey('theme-day-all-${t.genre.id}'),
+        key: ValueKey('theme-day-all-${t.id}'),
         label: l.learnSeeAll,
         onTap: () {
-          host.note(section, 'theme of the day opened', {'theme': t.genre.id});
-          final List<CardPath> parts = partsOf(t.genre, t.topic, PillBank.live);
-          if (parts.isEmpty) return;
-          CardPathScreen.open(
-            context,
-            app,
-            currentPart(parts, app.seenIds),
-            from: 'theme-day',
-          );
+          host.note(section, 'theme of the day opened', {'theme': t.id});
+          t.open();
         },
       ),
       child: TileRow(
