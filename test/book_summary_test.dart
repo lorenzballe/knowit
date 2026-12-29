@@ -44,6 +44,17 @@ const List<String> _summarised = [
 
 int _docs = 0;
 
+/// The numbers the server gives.
+void _tuned(Map<String, Object?> tunables) => Remote.adopt(
+  RemoteConfig.parse(
+    jsonEncode({
+      'schema': 1,
+      'hash': 'book-tuned-${_docs++}',
+      'app': {'tunables': tunables},
+    }),
+  ),
+);
+
 /// The server's switch `bookAudio`, [on] or off.
 void _bookAudio({required bool on}) => Remote.adopt(
   RemoteConfig.parse(
@@ -386,6 +397,67 @@ void main() {
     expect(said.of('plus gate reached').single['source'], 'book summary');
     // A locked part never counts as read.
     expect(app.summaries.placeOf(id)!.read.contains(1), isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('as many parts free as the server says (books.freeParts), the '
+      'text as large (books.text)', (tester) async {
+    _tuned({'books.freeParts': 2, 'books.text': 210});
+    final AppState app = await readyApp();
+    final String id = _notWeekly(app);
+    final CardBook book = _book(app, id);
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final BookSummary s = _summaryOf(id);
+    // A part locked wears its lock on the book's page, in the list of parts.
+    await bookPage(tester, app, book);
+    Finder lockIn(int part) => find.descendant(
+      of: find.byKey(ValueKey('summary-part-$part')),
+      matching: find.byIcon(Icons.lock_rounded),
+    );
+    expect(lockIn(0), findsNothing);
+    expect(lockIn(1), findsNothing);
+    expect(lockIn(2), findsOneWidget);
+
+    Future<void> open(int part) async {
+      await tester.pumpWidget(
+        frame(
+          app,
+          SummaryReaderScreen(
+            key: ValueKey('at-$part'),
+            app: app,
+            book: book,
+            summaryRef: PillBank.summaryOf(id)!,
+            at: part,
+          ),
+        ),
+      );
+      await settle(tester);
+    }
+
+    await open(1);
+    expect(find.byKey(const ValueKey('summary-gate-1')), findsNothing);
+    expect(find.byKey(const ValueKey('summary-page-1')), findsOneWidget);
+    // Its paragraphs at twenty-one points.
+    final String first = typeset(s.parts[1].paragraphs.first).split(' ').first;
+    final Iterable<double?> sizes = tester
+        .widgetList<RichText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('summary-page-1')),
+            matching: find.textContaining(first, findRichText: true),
+          ),
+        )
+        .map((t) => t.text.style?.fontSize);
+    expect(sizes, contains(21));
+    await open(2);
+    expect(find.byKey(const ValueKey('summary-gate-2')), findsOneWidget);
+
+    // Heard, the player may go on to the second and stops before the third.
+    final BookPlayer player = await play(app, id, whole: false);
+    await tester.pump();
+    expect(player.states[1], isNot(BookPartState.locked));
+    expect(player.states[2], BookPartState.locked);
     expect(tester.takeException(), isNull);
   });
 

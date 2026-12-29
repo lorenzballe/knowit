@@ -16,6 +16,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/first_card_screen.dart';
@@ -185,6 +186,45 @@ void main() {
       expect(find.byType(FirstCardScreen), findsNothing);
       expect(find.byType(FirstPairsScreen), findsOneWidget);
     });
+  });
+
+  testWidgets('more than three loves (firstRun.lovesMost) are said back two '
+      'by two: the page no taller, its button where three have it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 667);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const List<String> six = [
+      'space',
+      'psychology',
+      'food',
+      'history',
+      'music',
+      'economics',
+    ];
+    double? built;
+    for (final int n in [3, 4, 5, 6]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: FirstMirrorScreen(
+            key: ValueKey(n),
+            loved: six.take(n).toList(),
+            onDone: (_) {},
+            onFix: () {},
+          ),
+        ),
+      );
+      await _settle(tester, 2);
+      final double foot = tester
+          .getRect(find.byKey(const ValueKey('first-mirror-done')))
+          .bottom;
+      built ??= foot;
+      expect(foot, lessThanOrEqualTo(built), reason: '$n loved');
+      expect(tester.takeException(), isNull, reason: '$n loved');
+    }
   });
 
   testWidgets('Not me goes back to the loves', (tester) async {

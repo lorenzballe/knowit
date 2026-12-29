@@ -207,7 +207,7 @@ class BookPlayer extends ChangeNotifier implements ListenControls {
   /// the offer, not the next part.
   bool get nextIsLocked => _at + 1 < summary.parts.length && !_may(_at + 1);
 
-  bool _may(int k) => _whole || k == 0;
+  bool _may(int k) => _whole || k < kBookFreeParts.value;
 
   /// Starts at part [at]: asks for it, and plays it as soon as it comes.
   Future<void> begin({int at = 0}) async {

@@ -302,7 +302,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
             child: BookReviewCard(app: app, titleOf: bookTitleOf),
           ),
-          if (app.sharpen.due(app.today).isNotEmpty) const SizedBox(height: 16),
+          if (bookReviewsDue(app).isNotEmpty) const SizedBox(height: 16),
           if (host.subject != null)
             wide()
           else if (wall)
@@ -350,7 +350,7 @@ Widget _weekHead(BuildContext context, AppState app, List<CardBook> free) =>
 /// comes back with, when one is due; null when there is neither.
 Widget? _week(BuildContext context, AppState app, List<CardBook> books) {
   final List<CardBook> free = weekBooks(app, books);
-  final bool due = app.sharpen.due(app.today).isNotEmpty;
+  final bool due = bookReviewsDue(app).isNotEmpty;
   if (free.isEmpty && !due) return null;
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 20),

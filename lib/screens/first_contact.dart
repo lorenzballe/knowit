@@ -370,8 +370,22 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
-                                  for (final String key in widget.loved) ...[
-                                    _subject(key, l.subjectName(key)),
+                                  for (final List<String> row in _rows()) ...[
+                                    Row(
+                                      children: [
+                                        for (final (int i, String key)
+                                            in row.indexed) ...[
+                                          if (i > 0) const SizedBox(width: 8),
+                                          Expanded(
+                                            child: _subject(
+                                              key,
+                                              l.subjectName(key),
+                                              half: row.length > 1,
+                                            ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
                                     const SizedBox(height: 8),
                                   ],
                                 ],
@@ -453,29 +467,41 @@ class _FirstMirrorScreenState extends State<FirstMirrorScreen> {
     );
   }
 
-  Widget _subject(String key, String name) {
+  /// The loved as they are laid: one a row, or two by two where the server
+  /// lets a reader love more than three (`firstRun.lovesMost`), so the page is
+  /// no taller and its button stays on the first screen.
+  List<List<String>> _rows() {
+    final List<String> loved = widget.loved;
+    final int across = loved.length > 3 ? 2 : 1;
+    return [
+      for (int i = 0; i < loved.length; i += across)
+        loved.sublist(i, math.min(i + across, loved.length)),
+    ];
+  }
+
+  Widget _subject(String key, String name, {bool half = false}) {
     final MixSubject? s = kMixSubjects.where((s) => s.key == key).firstOrNull;
     final Color colour = s?.color ?? Colors.white;
     final Color ink = inkOn(colour);
     return Container(
       height: 68,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: half ? 15 : 20),
       decoration: BoxDecoration(
         color: colour,
         borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
         children: [
-          SubjectIcon(subject: s?.name ?? name, size: 24, ink: ink),
-          const SizedBox(width: 14),
+          SubjectIcon(subject: s?.name ?? name, size: half ? 21 : 24, ink: ink),
+          SizedBox(width: half ? 10 : 14),
           Expanded(
             child: FitText(
               name,
               maxLines: 1,
-              minSize: 16,
+              minSize: half ? 13 : 16,
               ellipsis: true,
               style: AppText.display(
-                size: 24,
+                size: half ? 19 : 24,
                 weight: FontWeight.w600,
                 color: ink,
               ),

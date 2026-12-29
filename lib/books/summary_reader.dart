@@ -27,6 +27,7 @@ import '../explore/blocks/core/books_block.dart'
     show bookWhole, freeThisWeek, openBook;
 import '../l10n/l10n.dart';
 import '../models/book_summary.dart';
+import '../remote/knobs.dart';
 import '../screens/today_done_view.dart' show plusActionOf;
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -37,6 +38,14 @@ import '../widgets/ui.dart' show BackCircle;
 import 'book_player.dart';
 import 'book_player_view.dart' show bookPlayerRoom;
 import 'sharpen_view.dart';
+
+/// How large a summary is set, in tenths of a point (`books.text`): 17.5.
+const RemoteNumber kBookText = RemoteNumber(
+  'books.text',
+  fallback: 175,
+  min: 160,
+  max: 220,
+);
 
 /// Opens [book]'s summary where the reader left it, or at part [at], from
 /// [from] (for what is measured).
@@ -224,7 +233,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
     });
   }
 
-  bool _locked(int i) => !_whole && i > 0;
+  bool _locked(int i) => !_whole && i >= kBookFreeParts.value;
 
   void _turned(int i) {
     final BookSummary? s = _summary;
@@ -431,7 +440,7 @@ class _Progress extends StatelessWidget {
                 height: 2.5,
                 margin: EdgeInsets.only(right: k == n - 1 ? 0 : 4),
                 decoration: BoxDecoration(
-                  color: !whole && k > 0
+                  color: !whole && k >= kBookFreeParts.value
                       ? p.line.withValues(alpha: 0.5)
                       : p.line,
                   borderRadius: BorderRadius.circular(9),
@@ -601,7 +610,7 @@ class _PartPage extends StatelessWidget {
               child: Text(
                 typeset(paragraph),
                 style: AppText.body(
-                  size: 17.5,
+                  size: kBookText.value / 10,
                   height: 1.62,
                   color: p.ink.withValues(alpha: 0.88),
                 ),
@@ -698,8 +707,8 @@ class _Next extends StatelessWidget {
   }
 }
 
-/// A part on the free plan past the first: its title, its first lines
-/// fading out, and the offer of the rest.
+/// A part on the free plan past the free ones ([kBookFreeParts]): its title,
+/// its first lines fading out, and the offer of the rest.
 class _Gate extends StatelessWidget {
   const _Gate({
     required this.app,
@@ -758,7 +767,7 @@ class _Gate extends StatelessWidget {
               maxLines: 4,
               overflow: TextOverflow.clip,
               style: AppText.body(
-                size: 17.5,
+                size: kBookText.value / 10,
                 height: 1.62,
                 color: p.ink.withValues(alpha: 0.88),
               ),
@@ -880,9 +889,14 @@ class _End extends StatelessWidget {
         // What makes the book sharpen: one thing to do this week, and the
         // line to keep (lib/books/sharpen_view.dart).
         ExerciseCard(app: app, book: summary.book),
-        const SizedBox(height: 14),
+        // No gap for a card the server has taken away.
+        if (kBookExercise.on(app.remoteHere) &&
+            kBookTakeaway.on(app.remoteHere))
+          const SizedBox(height: 14),
         TakeawayCard(app: app, book: summary.book),
-        const SizedBox(height: 26),
+        if (kBookExercise.on(app.remoteHere) ||
+            kBookTakeaway.on(app.remoteHere))
+          const SizedBox(height: 26),
         SheetActions(
           primaryKey: const ValueKey('summary-to-cards'),
           primary: l.summaryToCards,

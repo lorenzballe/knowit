@@ -401,10 +401,7 @@ class ProfileScreen extends StatelessWidget {
         else
           Stack(
             children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: ProfileTopView(app: app, onToday: onToday),
-              ),
+              ProfileTopView(app: app, onToday: onToday, corner: _Gear.room),
               PositionedDirectional(top: 0, end: 0, child: _gear(context)),
             ],
           ),
@@ -1194,6 +1191,9 @@ class ProfileScreen extends StatelessWidget {
 class _Gear extends StatelessWidget {
   const _Gear({required this.onTap, this.guide});
 
+  /// The side of the square a finger has for it.
+  static const double room = 44;
+
   final VoidCallback onTap;
   final GuideCue? guide;
 
@@ -1206,7 +1206,7 @@ class _Gear extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: SizedBox.square(
-        dimension: 44,
+        dimension: room,
         child: Align(
           alignment: AlignmentDirectional.topEnd,
           // Lit round the wheel itself, not round the room for a finger.

@@ -7,10 +7,12 @@ cover, summary and voice — on every phone, without a release.
     remote/books/<id>/cards/1.json ...   a new book's ideas, one card each, in order
     remote/books/<id>/summary.json       its summary, read and heard (optional)
     remote/books/<id>/audio/part-1.mp3   each part of the summary read aloud (optional)
+    remote/books/<id>/sharpen.json       what the book asks of its reader (optional)
 
 A folder named for a book of the bank says `"override": true`, and may only
 change how the book is shown: its cover, title (by language), author's line,
-badge, areas, place on the shelf, audience, or hide it. A folder named for
+badge, areas, place on the shelf, audience, or hide it; and what it asks of
+its reader (`sharpen.json`, check_sharpen below). A folder named for
 no book of the bank is a new book: its title, author, year, subject and four
 to eight cards are all required, each card held to the bank's own gate
 (tool/cards/check.py) and its summary to the summaries' (tool/cards/
@@ -83,7 +85,8 @@ OVERRIDE_KEYS = {"id", "override", "hidden", "title", "titles", "author", "badge
 NEW_KEYS = OVERRIDE_KEYS | {"year", "subject", "isbn"}
 AREAS = ("money", "business", "people", "news", "health", "decide")
 COVER_KEYS = {"source", "credit"}
-FOLDER_FILES = {"book.json", "cover.jpg", "cover.jpeg", "cover.png", "cover.webp", "cards", "summary.json", "audio"}
+FOLDER_FILES = {"book.json", "cover.jpg", "cover.jpeg", "cover.png", "cover.webp", "cards", "summary.json", "audio",
+                "sharpen.json"}
 CARD_FILE = re.compile(r"^([1-8])\.json$")
 AUDIO_FILE = re.compile(r"^part-([1-8])\.mp3$")
 
@@ -183,7 +186,7 @@ def load_book(folder: Path) -> dict:
         return entry
     for p in sorted(folder.iterdir()):
         if p.name not in FOLDER_FILES and not p.name.startswith("."):
-            problems.append(f"{p.name}: a book's folder holds book.json, cover.jpg (or .png, .webp), cards/, summary.json and audio/, nothing else")
+            problems.append(f"{p.name}: a book's folder holds book.json, cover.jpg (or .png, .webp), cards/, summary.json, audio/ and sharpen.json, nothing else")
     entry.update(book)
     bid = str(book.get("id", folder.name))
 
@@ -258,6 +261,15 @@ def load_book(folder: Path) -> dict:
             }
             entry["_files"][name] = data
             entry["_assets"][f"summaries/{bid}.json"] = data
+
+    sharpen_path = folder / "sharpen.json"
+    if sharpen_path.is_file():
+        sharpen = _json(sharpen_path, problems, "sharpen.json")
+        if isinstance(sharpen, dict):
+            # A key that starts with "_" is a note for whoever reads the file.
+            entry["sharpen"] = {k: v for k, v in sharpen.items() if not k.startswith("_")}
+        elif sharpen is not None:
+            problems.append("sharpen.json is one object: what the book asks of its reader")
 
     audio_dir = folder / "audio"
     if audio_dir.is_dir():
@@ -414,6 +426,92 @@ def check_titles(value, where: str) -> list[str]:
     return problems
 
 
+# What a book asks of its reader (lib/models/book_sharpen.dart): a question
+# after each part of its summary, two that come back days after it is
+# finished, one thing to do this week, the lines to take away.
+SHARPEN_KEYS = ("checks", "reviews", "exercise", "takeaways")
+REVIEWS = 2
+OPTIONS = (2, 4)
+STEPS = (1, 6)
+TAKEAWAYS = (2, 5)
+PROMPT_CHARS, OPTION_CHARS, WHY_CHARS, TITLE_LINE, STEP_CHARS, KEEP_CHARS = 200, 160, 400, 60, 240, 140
+
+
+@lru_cache(maxsize=1)
+def bank_summary_parts() -> dict[str, int]:
+    """How many parts the summary of each book of the bank has."""
+    return {str(s.get("book")): len(s.get("parts") or []) for s in _summaries_tool().load_all()}
+
+
+def _said(value, most: int) -> bool:
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= most
+
+
+def check_question(q, where: str) -> list[str]:
+    if not isinstance(q, dict):
+        return [f"{where}: is {{\"prompt\": …, \"options\": [{{\"text\": …, \"why\": …, \"right\": true}}, …]}}"]
+    problems = [f"{where}: {k!r} is not a key of a question (prompt, options)" for k in q if k not in ("prompt", "options")]
+    if not _said(q.get("prompt"), PROMPT_CHARS):
+        problems.append(f"{where}.prompt: is the question, up to {PROMPT_CHARS} characters")
+    options = q.get("options")
+    if not isinstance(options, list) or not OPTIONS[0] <= len(options) <= OPTIONS[1]:
+        return problems + [f"{where}.options: is {OPTIONS[0]} to {OPTIONS[1]} answers"]
+    for i, o in enumerate(options, 1):
+        at = f"{where}.options[{i}]"
+        if not isinstance(o, dict):
+            problems.append(f"{at}: is {{\"text\": …, \"why\": …}}, and \"right\": true on the right one")
+            continue
+        problems += [f"{at}: {k!r} is not a key of an answer (text, why, right)" for k in o if k not in ("text", "why", "right")]
+        if not _said(o.get("text"), OPTION_CHARS):
+            problems.append(f"{at}.text: is the answer, up to {OPTION_CHARS} characters")
+        if not _said(o.get("why"), WHY_CHARS) or len(o["why"].split()) < 4:
+            problems.append(f"{at}.why: is why it is right or not, a sentence, up to {WHY_CHARS} characters: never just \"right\"")
+        if "right" in o and not isinstance(o["right"], bool):
+            problems.append(f"{at}.right: is true or false")
+    if sum(1 for o in options if isinstance(o, dict) and o.get("right") is True) != 1:
+        problems.append(f"{where}.options: one of them is right, and only one (\"right\": true)")
+    return problems
+
+
+def check_sharpen(sharpen, parts: int, where: str) -> list[str]:
+    """[sharpen] held to its shape; [parts] is how many the book's summary
+    has, 0 when it has none. A key left out leaves that part as the build
+    has it."""
+    if sharpen is None:
+        return []
+    if not isinstance(sharpen, dict) or not sharpen:
+        return [f"{where}: is an object with one or more of {', '.join(SHARPEN_KEYS)}"]
+    problems = [f"{where}: {k!r} is not one of {', '.join(SHARPEN_KEYS)}" for k in sharpen if k not in SHARPEN_KEYS]
+    for key, count, what in (("checks", parts, "one question for each part of the summary, in its order"),
+                             ("reviews", REVIEWS, "the question that comes back three days after the book is finished, then the one two weeks after")):
+        if key not in sharpen:
+            continue
+        if key == "checks" and not parts:
+            problems.append(f"{where}.checks: a question stands after each part of the summary, and the book has none")
+            continue
+        value = sharpen[key]
+        if not isinstance(value, list) or len(value) != count:
+            problems.append(f"{where}.{key}: is {what}: {count} here, not {len(value) if isinstance(value, list) else 'a list'}")
+            continue
+        for i, q in enumerate(value, 1):
+            problems += check_question(q, f"{where}.{key}[{i}]")
+    if "exercise" in sharpen:
+        ex = sharpen["exercise"]
+        if not isinstance(ex, dict) or set(ex) != {"title", "steps"}:
+            problems.append(f"{where}.exercise: is {{\"title\": …, \"steps\": [\"…\", …]}}")
+        else:
+            if not _said(ex["title"], TITLE_LINE):
+                problems.append(f"{where}.exercise.title: is what to do this week, up to {TITLE_LINE} characters")
+            steps = ex["steps"]
+            if not isinstance(steps, list) or not STEPS[0] <= len(steps) <= STEPS[1] or not all(_said(s, STEP_CHARS) for s in steps):
+                problems.append(f"{where}.exercise.steps: is {STEPS[0]} to {STEPS[1]} steps, each up to {STEP_CHARS} characters")
+    if "takeaways" in sharpen:
+        lines = sharpen["takeaways"]
+        if not isinstance(lines, list) or not TAKEAWAYS[0] <= len(lines) <= TAKEAWAYS[1] or not all(_said(s, KEEP_CHARS) for s in lines) or len(set(lines)) != len(lines):
+            problems.append(f"{where}.takeaways: is {TAKEAWAYS[0]} to {TAKEAWAYS[1]} lines a reader might keep, none twice, each up to {KEEP_CHARS} characters")
+    return problems
+
+
 def check_book(entry: dict, where: str) -> list[str]:
     problems = [f"{where}: {p}" for p in entry.get("_problems", [])]
     bid = entry.get("id")
@@ -435,7 +533,7 @@ def check_book(entry: dict, where: str) -> list[str]:
         problems.append(f"{where}: \"override\" changes a book of the bank, and there is none called {bid}")
     allowed = OVERRIDE_KEYS if override is True else NEW_KEYS
     for key in entry:
-        if key.startswith("_") or key in ("cards", "summary", "audio"):
+        if key.startswith("_") or key in ("cards", "summary", "audio", "sharpen"):
             continue
         if key not in allowed:
             problems.append(f"{where}: {key!r} is not a key of {'a book of the bank changed' if override else 'a new book'} ({', '.join(sorted(allowed))})")
@@ -452,6 +550,9 @@ def check_book(entry: dict, where: str) -> list[str]:
         problems.append(f"{where}.position: is where the book stands on the shelf, {POSITION[0]} (right after the week's book) to {POSITION[1]}")
     problems += check_audience(entry.get("audience"), f"{where}.audience")
     problems += check_cover(entry, where)
+    own = entry.get("_summary")
+    parts_of = len(own.get("parts") or []) if isinstance(own, dict) else bank_summary_parts().get(bid, 0) if known is not None else 0
+    problems += check_sharpen(entry.get("sharpen"), parts_of, f"{where}/sharpen.json")
 
     if override is True:
         for key in ("cards", "summary", "audio"):

@@ -176,7 +176,7 @@ class SummaryBlock extends StatelessWidget {
               n: i + 1,
               title: summary.parts[i].title,
               read: place?.read.contains(i) ?? false,
-              locked: !whole && i > 0,
+              locked: !whole && i >= kBookFreeParts.value,
               lit: _going(mine) && mine!.at == i,
               onTap: () => _openPart(context, i, whole),
             ),
@@ -191,10 +191,10 @@ class SummaryBlock extends StatelessWidget {
     color: p.ink.withValues(alpha: 0.55),
   );
 
-  /// Opens the reader at part [i]; past the free one, through the plans and
+  /// Opens the reader at part [i]; past the free ones, through the plans and
   /// straight to it.
   void _openPart(BuildContext context, int i, bool whole) {
-    if (whole || i == 0) {
+    if (whole || i < kBookFreeParts.value) {
       openSummary(context, app, book, at: i);
       return;
     }
@@ -240,7 +240,10 @@ class SummaryBlock extends StatelessWidget {
     }
     if (!context.mounted) return;
     int at = place != null && place.underway ? place.part : 0;
-    if (at >= summary.parts.length || (!whole && at > 0)) at = 0;
+    if (at >= summary.parts.length ||
+        (!whole && at >= kBookFreeParts.value)) {
+      at = 0;
+    }
     unawaited(
       startBookAudio(
         context,

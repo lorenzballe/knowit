@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:astuto/books/book_player.dart';
 import 'package:astuto/books/book_player_view.dart' show bookHeard;
 import 'package:astuto/data/book_areas.dart';
+import 'package:astuto/data/book_sharpen_content.dart';
 import 'package:astuto/data/book_summaries.dart';
 import 'package:astuto/data/books.dart';
 import 'package:astuto/data/goals.dart';
@@ -26,6 +27,7 @@ import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/listen/listen_audio.dart';
+import 'package:astuto/models/book_sharpen.dart';
 import 'package:astuto/models/book_summary.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/remote/remote_books.dart';
@@ -198,6 +200,40 @@ void main() {
     RemoteCards.reset();
     Remote.reset();
     PillBank.reset();
+  });
+
+  test('what a book asks comes with it: over the build\'s for one of the '
+      'bank, whole for a new one, and gone with the document', () async {
+    Map<String, Object?> question(String prompt) => {
+      'prompt': prompt,
+      'options': [
+        {'text': 'Yes.', 'why': 'Because the chapter says so.', 'right': true},
+        {'text': 'No.', 'why': 'The chapter says the opposite.'},
+      ],
+    };
+    final BookSharpen built = kBookSharpen[_bankBook]!;
+    _serve([
+      {
+        'id': _bankBook,
+        'override': true,
+        'sharpen': {
+          'checks': [question('Is it worth asking?')],
+        },
+      },
+      _exampleBook(site, extra: {
+        'sharpen': {
+          'takeaways': ['Small steps add up.', 'Look closely.'],
+        },
+      }),
+    ]);
+    expect(sharpenOf(_bankBook)!.checks.single.prompt, 'Is it worth asking?');
+    expect(sharpenOf(_bankBook)!.takeaways, built.takeaways);
+    await _arrive();
+    expect(sharpenOf(_new)!.takeaways, ['Small steps add up.', 'Look closely.']);
+    expect(sharpenOf(_new)!.checks, isEmpty);
+    _serve([]);
+    expect(sharpenOf(_bankBook), built);
+    expect(sharpenOf(_new), isNull);
   });
 
   group('a cover', () {

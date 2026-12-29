@@ -87,6 +87,17 @@ const RemoteNumber kPathQuestions = RemoteNumber(
   max: 10,
 );
 
+/// How many of them, in a hundred, must be right for the way on to be the
+/// button at their end (`path.passPct`); fewer, and it offers others to try.
+/// At nought the way on is always there. The words over it stay true
+/// whatever this says: most of it stayed, or some of it slipped away.
+const RemoteNumber kPathPass = RemoteNumber(
+  'path.passPct',
+  fallback: 60,
+  min: 0,
+  max: 100,
+);
+
 /// The id of the chapter after the last one.
 const String kDeeper = 'deeper';
 

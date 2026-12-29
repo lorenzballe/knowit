@@ -149,10 +149,12 @@ class SharpenShelf extends ChangeNotifier {
     );
   }
 
-  /// The option picked after part [part]; the first pick stands.
-  Future<void> answer(String book, int part, int option) {
-    final SharpenRecord r = of(book);
-    if (r.answers.containsKey(part)) return Future.value();
+  /// The option picked after part [part], one [of] so many; the first pick
+  /// stands, unless the question has since lost the answer it names.
+  Future<void> answer(String book, int part, int option, {int? of}) {
+    final SharpenRecord r = this.of(book);
+    final int? was = r.answers[part];
+    if (was != null && (of == null || was < of)) return Future.value();
     return _put(book, r.copyWith(answers: {...r.answers, part: option}));
   }
 

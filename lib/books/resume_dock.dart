@@ -227,7 +227,10 @@ class ResumeDock extends StatelessWidget {
     final bool whole = bookWhole(app, book);
     final SummaryPlace? place = app.summaries.placeOf(book.id);
     int at = place != null && place.underway ? place.part : 0;
-    if (at >= summary.parts.length || (!whole && at > 0)) at = 0;
+    if (at >= summary.parts.length ||
+        (!whole && at >= kBookFreeParts.value)) {
+      at = 0;
+    }
     await startBookAudio(
       under,
       app,

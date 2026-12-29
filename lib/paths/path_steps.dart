@@ -592,17 +592,38 @@ class _Back extends StatelessWidget {
   }
 
   @override
+  Widget build(BuildContext context) => _Quiet(
+    key: const ValueKey('path-back'),
+    label: context.l10n.pathBack,
+    ink: ink,
+    onTap: () => _go(context),
+  );
+}
+
+/// A way on in words alone, under the button of a page.
+class _Quiet extends StatelessWidget {
+  const _Quiet({
+    super.key,
+    required this.label,
+    required this.ink,
+    required this.onTap,
+  });
+
+  final String label;
+  final Color ink;
+  final VoidCallback onTap;
+
+  @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     child: GestureDetector(
-      key: const ValueKey('path-back'),
       behavior: HitTestBehavior.opaque,
-      onTap: () => _go(context),
+      onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 48),
         alignment: Alignment.center,
         child: Text(
-          context.l10n.pathBack,
+          label,
           textAlign: TextAlign.center,
           style: AppText.body(size: 15, weight: FontWeight.w600, color: ink),
         ),
@@ -643,7 +664,13 @@ class PathCheckEnd extends StatelessWidget {
     final PathLook look = lookOf(context, path, chapter);
     final PathStep? next = reader.next(path);
     final int good = right.where((r) => r).length;
-    final bool most = good * 5 >= right.length * 3;
+    final bool passed = good * 100 >= right.length * kPathPass.value;
+    void again() {
+      final NavigatorState nav = Navigator.of(context);
+      nav.pop();
+      openStep(nav.context, app, path, check, home: home);
+    }
+
     return ScreenView(
       name: 'path check done',
       child: Scaffold(
@@ -667,26 +694,32 @@ class PathCheckEnd extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-                    if (most && next != null)
+                    if (passed && next != null) ...[
                       PathGo(
                         app: app,
                         path: path,
                         step: next,
                         look: look,
                         home: home,
-                      )
-                    else
+                      ),
+                      // The way on with few of them right, as the server may
+                      // have it ([kPathPass]): the words over it ask for
+                      // others to try, so they are here too.
+                      if (!_mostRight(good))
+                        _Quiet(
+                          key: const ValueKey('path-again'),
+                          label: l.pathCheckAgain,
+                          ink: look.ink,
+                          onTap: again,
+                        ),
+                    ] else
                       ChunkyButton(
                         key: const ValueKey('path-again'),
                         label: l.pathCheckAgain,
                         fill: look.ink,
                         ink: look.colour,
                         height: 54,
-                        onPressed: () {
-                          final NavigatorState nav = Navigator.of(context);
-                          nav.pop();
-                          openStep(nav.context, app, path, check, home: home);
-                        },
+                        onPressed: again,
                       ),
                     _Back(app: app, path: path, home: home, ink: look.ink),
                   ],
@@ -699,6 +732,9 @@ class PathCheckEnd extends StatelessWidget {
     );
   }
 
+  /// Whether [good] of them right is most of them, as the words say it.
+  bool _mostRight(int good) => good * 5 >= right.length * 3;
+
   Widget _head(
     BuildContext context,
     PathReader reader,
@@ -707,7 +743,7 @@ class PathCheckEnd extends StatelessWidget {
     int good,
   ) {
     final l = context.l10n;
-    final bool most = good * 5 >= right.length * 3;
+    final bool most = _mostRight(good);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

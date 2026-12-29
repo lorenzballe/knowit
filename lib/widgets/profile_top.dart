@@ -90,13 +90,22 @@ void _openJourney(BuildContext context, AppState app) =>
 
 /// The top, as [profileTopOf] has it for the reader.
 class ProfileTopView extends StatelessWidget {
-  const ProfileTopView({super.key, required this.app, this.onToday});
+  const ProfileTopView({
+    super.key,
+    required this.app,
+    this.onToday,
+    this.corner = 0,
+  });
 
   final AppState app;
 
   /// Takes the reader to Today, told where the tile tapped for it is on
   /// the screen, so Today can open out of it.
   final ValueChanged<Rect?>? onToday;
+
+  /// The room somebody else takes at the end of the first row: Profile's
+  /// gear, where its settings are a page of their own.
+  final double corner;
 
   @override
   Widget build(BuildContext context) {
@@ -106,19 +115,33 @@ class ProfileTopView extends StatelessWidget {
       valueListenable: DebugLooks.profileTop,
       builder: (context, _, _) {
         final SkillScore score = scoreBookOf(app).overall;
-        return switch (profileTopOf(app)) {
+        final ProfileTop top = profileTopOf(app);
+        final Widget view = switch (top) {
           ProfileTop.score => _ScoreTop(
             app: app,
             score: score,
             onToday: onToday,
           ),
-          ProfileTop.week => _WeekTop(app: app, score: score, onToday: onToday),
+          ProfileTop.week => _WeekTop(
+            app: app,
+            score: score,
+            onToday: onToday,
+            corner: corner,
+          ),
           ProfileTop.board => _BoardTop(
             app: app,
             score: score,
             onToday: onToday,
           ),
         };
+        // The first row level with what stands in its corner: a line of small
+        // capitals comes down to it, the streak's chip is as tall already.
+        return Padding(
+          padding: EdgeInsets.only(
+            top: corner > 0 && top != ProfileTop.week ? 4 : 0,
+          ),
+          child: view,
+        );
       },
     );
   }
@@ -239,11 +262,20 @@ class _WeekTile extends StatelessWidget {
 /// The bars are those seven days, so the habit is drawn there and needs no
 /// number of its own.
 class _WeekTop extends StatelessWidget {
-  const _WeekTop({required this.app, required this.score, this.onToday});
+  const _WeekTop({
+    required this.app,
+    required this.score,
+    this.onToday,
+    this.corner = 0,
+  });
 
   final AppState app;
   final SkillScore score;
   final ValueChanged<Rect?>? onToday;
+
+  /// The room at the end of the first row that is not this top's, which the
+  /// streak stands clear of.
+  final double corner;
 
   @override
   Widget build(BuildContext context) {
@@ -264,6 +296,7 @@ class _WeekTop extends StatelessWidget {
                 streak: streak,
                 height: 26,
               ),
+            if (corner > 0) SizedBox(width: corner),
           ],
         ),
         const SizedBox(height: 8),

@@ -15,7 +15,14 @@ import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart'
-    show FiveInline, kChallengeInvite, kChallengeLine;
+    show
+        FiveInline,
+        kChallengeFacts,
+        kChallengeHand,
+        kChallengeInvite,
+        kChallengeLine,
+        kChallengePlay,
+        kChallengeTitle;
 import 'package:astuto/explore/blocks/core/shelf_blocks.dart' show TopBlock;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
@@ -24,6 +31,12 @@ import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/deeper_sheet.dart' show kDeeperParts;
+import 'package:astuto/books/sharpen_view.dart'
+    show kBookCheck, kBookExercise, kBookTakeaway;
+import 'package:astuto/books/summary_reader.dart' show kBookText;
+import 'package:astuto/screens/archive_screen.dart' show kFreeArchiveDays;
+import 'package:astuto/state/sixth_line.dart' show kSixthInviteTurn, kSixthSays;
+import 'package:astuto/widgets/pill_card_stack.dart' show kDeckThrow;
 import 'package:astuto/data/reader_profile.dart' show kLovesMost;
 import 'package:astuto/widgets/level_up.dart' show kLevelMoment;
 import 'package:astuto/screens/intro_screen.dart' show kIntroParts;
@@ -55,7 +68,7 @@ import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
-import 'package:astuto/data/books.dart' show kBooksFree;
+import 'package:astuto/data/books.dart' show kBookFreeParts, kBooksFree;
 import 'package:astuto/data/next_cards.dart'
     show
         kFlowEcho,
@@ -82,6 +95,7 @@ import 'package:astuto/courses/lesson_page.dart'
     show
         kCoursesFree,
         kCoursesTaste,
+        kLessonAudio,
         kLessonFog,
         kLessonHeading,
         kLessonNext,
@@ -117,6 +131,7 @@ import 'package:astuto/paths/paths.dart'
         kPathCardSeconds,
         kPathFreeSteps,
         kPathInOrder,
+        kPathPass,
         kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
@@ -205,6 +220,22 @@ final List<Object> _declared = [
   TodayDoneView.kSixthAlways,
   TodayDoneView.kParts,
   kTrialPerks,
+  kChallengeHand,
+  kChallengeTitle,
+  kChallengeFacts,
+  kChallengePlay,
+  kCardsWhy,
+  kDeckThrow,
+  kFreeArchiveDays,
+  kBookFreeParts,
+  kBookText,
+  kBookCheck,
+  kBookExercise,
+  kBookTakeaway,
+  kLessonAudio,
+  kPathPass,
+  kSixthSays,
+  kSixthInviteTurn,
   AppState.kAccountOfferDay,
   AppState.kAsksGap,
   AppState.kAsksWait,

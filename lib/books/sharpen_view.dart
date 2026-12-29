@@ -14,8 +14,25 @@ import '../data/book_sharpen_content.dart';
 import '../data/sharpen_shelf.dart';
 import '../l10n/l10n.dart';
 import '../models/book_sharpen.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+
+/// Whether a book asks: a question after each part of its summary, and the
+/// two that come back days after it is finished (`books.check`).
+const RemoteFlag kBookCheck = RemoteFlag('books.check', fallback: true);
+
+/// Whether a book read to its end offers one thing to do this week
+/// (`books.exercise`), and whether it offers a line to take away
+/// (`books.takeaway`). What the reader took on or kept stays theirs.
+const RemoteFlag kBookExercise = RemoteFlag('books.exercise', fallback: true);
+const RemoteFlag kBookTakeaway = RemoteFlag('books.takeaway', fallback: true);
+
+/// The questions of finished books due back today, none while books do not
+/// ask ([kBookCheck]).
+List<DueReview> bookReviewsDue(AppState app) => kBookCheck.on(app.remoteHere)
+    ? app.sharpen.due(app.today)
+    : const <DueReview>[];
 
 const Color _kRight = Color(0xFF2F7D5B);
 
@@ -56,7 +73,9 @@ class SharpenQuestionView extends StatelessWidget {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final l = context.l10n;
-    final int? at = picked;
+    // A pick of a question the server has since written with fewer answers is
+    // no pick of this one.
+    final int? at = (picked ?? 0) < question.options.length ? picked : null;
     final SharpenOption? chosen = at == null ? null : question.options[at];
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 18),
@@ -198,7 +217,9 @@ class ChapterCheck extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final SharpenQuestion? q = sharpenOf(book)?.checkAfter(part);
-    if (q == null) return const SizedBox.shrink();
+    if (q == null || !kBookCheck.on(app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     return ListenableBuilder(
       listenable: app.sharpen,
       builder: (context, _) => Padding(
@@ -209,7 +230,9 @@ class ChapterCheck extends StatelessWidget {
           question: q,
           picked: app.sharpen.of(book).answers[part],
           onPick: (i) {
-            unawaited(app.sharpen.answer(book, part, i));
+            unawaited(
+              app.sharpen.answer(book, part, i, of: q.options.length),
+            );
             Analytics.capture('book check answered', {
               'book': book,
               'part': part + 1,
@@ -232,7 +255,11 @@ class ExerciseCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final BookExercise? ex = sharpenOf(book)?.exercise;
-    if (ex == null) return const SizedBox.shrink();
+    if (ex == null ||
+        ex.steps.isEmpty ||
+        !kBookExercise.on(app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     final Palette p = context.p;
     final l = context.l10n;
     return ListenableBuilder(
@@ -395,7 +422,11 @@ class _TakeawayCardState extends State<TakeawayCard> {
   @override
   Widget build(BuildContext context) {
     final BookSharpen? s = sharpenOf(widget.book);
-    if (s == null) return const SizedBox.shrink();
+    if (s == null ||
+        s.takeaways.isEmpty ||
+        !kBookTakeaway.on(widget.app.remoteHere)) {
+      return const SizedBox.shrink();
+    }
     final Palette p = context.p;
     final l = context.l10n;
     return ListenableBuilder(
@@ -542,7 +573,7 @@ class _BookReviewCardState extends State<BookReviewCard> {
     return ListenableBuilder(
       listenable: widget.app.sharpen,
       builder: (context, _) {
-        final List<DueReview> due = widget.app.sharpen.due(widget.app.today);
+        final List<DueReview> due = bookReviewsDue(widget.app);
         final DueReview? r = _answered ?? due.firstOrNull;
         if (r == null) return const SizedBox.shrink();
         return SharpenQuestionView(

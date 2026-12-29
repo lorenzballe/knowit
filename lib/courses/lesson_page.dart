@@ -46,6 +46,10 @@ const RemoteNumber kCoursesTaste = RemoteNumber(
   max: 20,
 );
 
+/// Whether a lesson can be heard: the headphones at the head of its page
+/// (`lessonAudio`).
+const RemoteFlag kLessonAudio = RemoteFlag('lessonAudio', fallback: true);
+
 /// How tall a lesson's scene stands at the top of its page
 /// (`courses.scene`), the status bar's room included.
 const RemoteNumber kLessonScene = RemoteNumber(
@@ -397,6 +401,10 @@ class _ReadingPageState extends State<ReadingPage> {
     final Color under = _past
         ? p.surface
         : artGround(lesson.art) ?? course.color;
+    final AppState? reader = courseReader;
+    final bool heard = reader == null
+        ? kLessonAudio.fallback
+        : kLessonAudio.on(reader.remoteHere);
     return ScreenView(
       name: 'lesson',
       child: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -414,7 +422,8 @@ class _ReadingPageState extends State<ReadingPage> {
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
                 const Spacer(),
-                if (!lesson.check) _Listen(course: course, lesson: lesson),
+                if (!lesson.check && heard)
+                  _Listen(course: course, lesson: lesson),
               ],
             ),
             builder: (context, _) => SingleChildScrollView(

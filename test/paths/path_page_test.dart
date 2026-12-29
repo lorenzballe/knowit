@@ -742,6 +742,68 @@ void main() {
       expect(_deck(tester).deck, hasLength(kPathQuestions.value));
     });
 
+    testWidgets('how many right open the way on is the server\'s '
+        '(path.passPct)', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final LearnPath path = _path;
+      Future<void> end(List<bool> right, int pass) async {
+        final Map<String, Object?> parts = Remote.embedded.parts;
+        final Map<String, Object?> doc = parts['app']! as Map<String, Object?>;
+        Remote.adopt(
+          RemoteConfig(
+            schema: 1,
+            hash: 'pass-$pass-${_docs++}',
+            parts: {
+              ...parts,
+              'app': {
+                ...doc,
+                'tunables': {
+                  ...?(doc['tunables'] as Map?)?.cast<String, Object?>(),
+                  'path.passPct': pass,
+                },
+              },
+            },
+          ),
+        );
+        await _pump(
+          tester,
+          PathCheckEnd(
+            key: UniqueKey(),
+            app: app,
+            path: path,
+            check: path.chapters.first.steps.last as CheckStep,
+            asked: [
+              for (final PathStep s in path.chapters.first.steps)
+                if (s is CardsStep) ...s.cards,
+            ].take(right.length).toList(),
+            right: right,
+          ),
+        );
+      }
+
+      const List<bool> two = [true, false, true, false, false];
+      await end(two, 60);
+      expect(_key('path-next'), findsNothing);
+      expect(_key('path-again'), findsOneWidget);
+      await end(two, 40);
+      expect(_key('path-next'), findsOneWidget);
+      // The words over it ask for others to try, so they are there too.
+      expect(find.text(en.pathCheckSome), findsOneWidget);
+      expect(_key('path-again'), findsOneWidget);
+      // At nought the way on is there with none right.
+      await end(const [false, false, false], 0);
+      expect(_key('path-next'), findsOneWidget);
+      // All of them asked for, one wrong is others to try.
+      await end(const [true, true, false], 100);
+      expect(_key('path-next'), findsNothing);
+      expect(_key('path-again'), findsOneWidget);
+      // Most of them right and the way on: that alone, as built.
+      await end(const [true, true, true, false, false], 60);
+      expect(_key('path-next'), findsOneWidget);
+      expect(_key('path-again'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('on the free plan they are Astute+’s until the steps before '
         'them are done', (tester) async {
       final AppState app = await readyApp();

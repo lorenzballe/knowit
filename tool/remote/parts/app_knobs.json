@@ -78,7 +78,12 @@
   "less.understood": {"default": true},
   "suggest.weekly": {"default": true},
   "level.moment": {"default": true},
-  "push.evening": {"default": false}
+  "push.evening": {"default": false},
+  "challenge.hand": {"default": true},
+  "books.check": {"default": true},
+  "books.exercise": {"default": true},
+  "books.takeaway": {"default": true},
+  "lessonAudio": {"default": true}
  },
  "tunables": {
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
@@ -384,6 +389,25 @@
    "type": "names",
    "default": ["7"],
    "of": ["2", "3", "5", "7", "10", "14", "21", "30", "50", "75", "100", "150", "200", "250", "300", "365", "500", "1000"]
+  },
+  "challenge.title": {"type": "count", "default": 34, "min": 26, "max": 44},
+  "challenge.facts": {"type": "count", "default": 3, "min": 0, "max": 3},
+  "challenge.play": {"type": "count", "default": 490, "min": 440, "max": 620},
+  "cards.why": {"type": "count", "default": 1, "min": 0, "max": 1},
+  "deck.throw": {"type": "count", "default": 78, "min": 50, "max": 140},
+  "free.archiveDays": {"type": "count", "default": 7, "min": 1, "max": 60},
+  "books.freeParts": {"type": "count", "default": 1, "min": 1, "max": 8},
+  "books.text": {"type": "count", "default": 175, "min": 160, "max": 220},
+  "path.passPct": {"type": "count", "default": 60, "min": 0, "max": 100},
+  "sixth.says": {
+   "type": "parts",
+   "default": ["tomorrow", "sure", "misses", "today", "level"]
+  },
+  "sixth.invites": {
+   "type": "parts",
+   "default": ["course", "book", "course", "explore"],
+   "of": ["course", "book", "explore"],
+   "repeats": true
   }
  },
  "experiments": {

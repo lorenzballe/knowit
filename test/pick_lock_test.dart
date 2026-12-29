@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/data/card_json.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/place_it.dart';
 import 'package:astuto/widgets/pill_card_stack.dart';
@@ -294,5 +295,35 @@ void main() {
     expect(find.text(side.positions.first), findsOneWidget);
     expect(find.text(side.positions.last), findsNothing);
     expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+  });
+
+  testWidgets('with no "why" (the server\'s cards.why at nought) it turns as '
+      'the side is taken, the side kept', (tester) async {
+    addTearDown(Remote.reset);
+    Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'no-why',
+          'app': {
+            'tunables': {'cards.why': 0},
+          },
+        }),
+      ),
+    );
+    final Pill pill = _card('art', 'art-florence-4');
+    final TakeASide side = pill.challenge as TakeASide;
+    final Map<String, Answer> given = {};
+    await tester.pumpWidget(_host(pill, given));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(side.positions.first));
+    await tester.pump();
+    expect(given[pill.id]?.response, '0');
+    expect(given[pill.id]?.reason, isNull);
+    await tester.pumpAndSettle();
+    expect(find.text('In one line — why?'), findsNothing);
+    // Turned: the question of its front is gone.
+    expect(find.text(side.positions.last), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }

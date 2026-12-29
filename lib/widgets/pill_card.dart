@@ -1459,15 +1459,22 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  /// Whether an answer taken asks for something more before the card turns:
+  /// how sure, on a card with a right answer; why, on one without.
+  bool get _asksMore => widget.pill.isGraded
+      ? SureAsk.of(widget.pill)
+      : kCardsWhy.value > 0;
+
   void _commit(String response) {
     // Taken already: nothing more is, until the card has turned.
     if (_pending != null || _locked != null || _taken) return;
     final bool pick = widget.options != null;
-    // A graded card that does not ask how sure this time ([SureAsk]) is
-    // answered as it is committed: right or wrong is kept all the same.
+    // A graded card that does not ask how sure this time ([SureAsk]), or
+    // one with no right answer that does not ask why ([kCardsWhy]), is
+    // answered as it is committed: what was said is kept all the same.
     // It turns at once, the option filled with ink turning with it, or the
     // number or the mark taken, locked.
-    if (widget.pill.isGraded && !SureAsk.of(widget.pill)) {
+    if (!_asksMore) {
       setState(() {
         if (pick) {
           _locked = int.tryParse(response);
@@ -1594,6 +1601,9 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
             Estimate() => PlaceItInput.heightFor(scaler),
             _ => 0,
           };
+    // No room for a step the server has turned off (`cards.why`, or how
+    // sure asked of fewer cards, `cards.surePct`).
+    if (!_asksMore && (!pill.isGraded || SureAsk.most() < 100)) return input;
     // What stays over the step once the answer is taken: the option kept,
     // the number typed, or the figure the ruler was set to.
     final double kept = options != null
@@ -1771,7 +1781,7 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
         // answer now: a card waiting under the top one has no [onAnswer]
         // and gets it as it rises, and sized from that it came up with a
         // larger question that shrank and rewrapped once it was on top.
-        final bool asks = !pill.isGraded || SureAsk.of(pill);
+        final bool asks = _asksMore;
         final double promptRoom = _reviewing || !asks
             ? promptHeight
             : math.max(
@@ -2886,6 +2896,16 @@ class _ConfidenceStep extends StatelessWidget {
     );
   }
 }
+
+/// Whether a card with no right answer (a side to take, a taste) asks why, in
+/// a line of the reader's own, before it turns (`cards.why`: 1 it does, 0 it
+/// turns as the side is taken).
+const RemoteNumber kCardsWhy = RemoteNumber(
+  'cards.why',
+  fallback: 1,
+  min: 0,
+  max: 1,
+);
 
 /// The ungraded card's second step: one line saying why, before the other
 /// side is shown.

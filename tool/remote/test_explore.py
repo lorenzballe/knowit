@@ -569,6 +569,42 @@ class EventsTest(unittest.TestCase):
     def test_christmas_passes(self):
         self.assertEqual(doc(events=[self.CHRISTMAS]), [])
 
+    LINE = {
+        "text": "The unexamined life is not worth living.",
+        "author": "Plato", "work": "Apology", "year": "c. 399 BC", "translator": "Benjamin Jowett",
+        "theme": "thinking", "url": "https://www.gutenberg.org/ebooks/1656",
+    }
+
+    def test_a_line_of_the_day_is_added_set_for_a_day_or_taken_away(self):
+        built = sorted(explore.built_lines())
+        # Every line of the build's is read off its code, whatever its marks.
+        self.assertEqual(len(built), (ROOT / "lib/data/day_lines.dart").read_text().count("DayLine(\n    text:"))
+        self.assertGreaterEqual(len(built), 60)
+        self.assertEqual(doc(lines=[self.LINE, {**self.LINE, "text": "Know thyself.", "on": "2026-12-25"},
+                                    {"text": built[0], "off": True, "_": "why it went"}]), [])
+
+    def test_what_is_wrong_with_a_line_of_the_day_is_said(self):
+        for line, words in [
+            ({**self.LINE, "text": ""}, "is the words"),
+            ({**self.LINE, "text": "The unexamined life"}, "ends as a sentence does"),
+            ({**self.LINE, "text": "It's not worth living."}, "straight quote mark"),
+            ({**self.LINE, "author": " "}, "says who wrote it"),
+            ({k: v for k, v in self.LINE.items() if k != "work"}, "says where it was first written"),
+            ({**self.LINE, "year": 399}, "says when"),
+            ({**self.LINE, "theme": "love"}, "theme: is one of"),
+            ({**self.LINE, "url": "http://example.com"}, "a line nobody can check is not published"),
+            ({**self.LINE, "on": "25 December"}, "`on` is a day written YYYY-MM-DD"),
+            ({**self.LINE, "source": "a friend"}, "'source' is not a key of a line"),
+            ({"text": "Nobody ever said this.", "off": True}, "no line of the build says"),
+            ({"text": sorted(explore.built_lines())[0], "off": False}, "off: is true"),
+        ]:
+            with self.subTest(words):
+                self.assertTrue(one(doc(lines=[line]), words), doc(lines=[line]))
+        self.assertTrue(one(doc(lines=[self.LINE, self.LINE]), "stand twice"))
+        twice = [{**self.LINE, "on": "2026-12-25"}, {**self.LINE, "text": "Know thyself.", "on": "2026-12-25"}]
+        self.assertTrue(one(doc(lines=twice), "has a line already"))
+        self.assertTrue(one(doc(lines=[]), "`lines` is a list"))
+
     def test_what_is_wrong_with_an_event_is_said(self):
         bad = {**self.CHRISTMAS, "audience": {}, "accent": "red", "after": "nowhere",
                "banner": {"art": "fireworks"}, "sections": [{"id": "cover", "block": "cover"}], "colour": 1}

@@ -21,6 +21,18 @@ import 'goals.dart';
 /// How many of a book's ideas the free plan reads: the way in.
 const int kBookFree = 2;
 
+/// How many parts of any book's summary everybody reads
+/// (`books.freeParts`); the week's books are whole. The sentence that says so
+/// is `summaryFreeNote`, changed with it on the server. Heard, the server
+/// gives the first part alone whatever this says (mayHear,
+/// functions/src/books.ts): the player then stops on the offer after it.
+const RemoteNumber kBookFreeParts = RemoteNumber(
+  'books.freeParts',
+  fallback: 1,
+  min: 1,
+  max: 8,
+);
+
 /// One book: what it is, and its ideas in order.
 class CardBook {
   const CardBook(this.book, this.cards);

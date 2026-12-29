@@ -16,6 +16,7 @@ import '../measure/card_read.dart';
 import '../measure/screens.dart';
 import '../models/pill.dart';
 import '../models/place.dart';
+import '../remote/knobs.dart';
 import '../remote/today_plan.dart';
 import '../state/debug_looks.dart';
 import '../state/music_sound.dart';
@@ -66,6 +67,16 @@ const double kTodayFoot = 4;
 /// phone: it read as set apart from its own page (the owner, 15 December
 /// 2026). Now the card stands right under the row and is the taller for it.
 const double kTodayHeadGap = 0;
+
+/// How far a card is carried, in points, before letting go of it sends it on
+/// (`deck.throw`): nearer than that it comes home. A quick flick sends it
+/// from anywhere.
+const RemoteNumber kDeckThrow = RemoteNumber(
+  'deck.throw',
+  fallback: 78,
+  min: 50,
+  max: 140,
+);
 
 /// Drag sideways to advance, tap to flip — a stack of up to three cards
 /// peeking below the top one.
@@ -785,7 +796,9 @@ class _PillCardStackState extends State<PillCardStack>
     final bool back = heading.dx > 0 && heading.dx.abs() > heading.dy.abs();
     // Either carried far enough or thrown hard enough. Distance alone made a
     // quick flick do nothing, which is the gesture most people actually make.
-    final bool gone = !back && (_drag.distance > 78 || thrown.distance > 620);
+    final bool gone =
+        !back &&
+        (_drag.distance > kDeckThrow.value || thrown.distance > 620);
     if (gone) {
       // Straight down, and thrown rather than carried: the one heading a
       // card is never sent in by accident, so it can mean something —

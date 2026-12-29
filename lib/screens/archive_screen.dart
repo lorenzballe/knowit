@@ -7,6 +7,7 @@ import '../data/pill_bank.dart';
 import '../data/pills_repository.dart';
 import '../data/topics.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/motion.dart';
@@ -21,10 +22,18 @@ import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
 
-/// How many days back the free plan's archive goes. A week: long enough
-/// to find the card from Tuesday, short enough that the day before it is
-/// visibly behind a lock. Astute+ keeps every day.
-const int kFreeArchiveDays = 7;
+/// How many days back the free plan's archive goes (`free.archiveDays`). A
+/// week: long enough to find the card from Tuesday, short enough that the
+/// day before it is visibly behind a lock. Astute+ keeps every day.
+///
+/// Three sentences say it is a week (`paywallReadLine`, `lastSevenDays`,
+/// `archiveBeforeThisWeek`): they are changed with it, on the server.
+const RemoteNumber kFreeArchiveDays = RemoteNumber(
+  'free.archiveDays',
+  fallback: 7,
+  min: 1,
+  max: 60,
+);
 
 /// How many days [day] is before [today], counted on the calendar rather
 /// than the clock. Two midnights a week apart across a change of the
@@ -132,7 +141,8 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
       final parts = key.split('-').map(int.tryParse).toList();
       if (parts.length != 3 || parts.contains(null)) continue;
       final day = DateTime(parts[0]!, parts[1]!, parts[2]!);
-      if (!widget.app.isPlus && _daysBefore(today, day) >= kFreeArchiveDays) {
+      if (!widget.app.isPlus &&
+          _daysBefore(today, day) >= kFreeArchiveDays.value) {
         continue;
       }
       out.add(day);
@@ -150,7 +160,7 @@ class _ArchiveScreenState extends State<ArchiveScreen> {
       final parts = key.split('-').map(int.tryParse).toList();
       if (parts.length != 3 || parts.contains(null)) continue;
       final day = DateTime(parts[0]!, parts[1]!, parts[2]!);
-      if (_daysBefore(today, day) >= kFreeArchiveDays) hidden++;
+      if (_daysBefore(today, day) >= kFreeArchiveDays.value) hidden++;
     }
     return hidden;
   }

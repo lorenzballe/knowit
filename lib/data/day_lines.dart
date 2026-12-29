@@ -16,6 +16,7 @@ class DayLine {
     this.translator = '',
     required this.theme,
     required this.url,
+    this.on,
   });
 
   /// The words, as first written, or in the English translation named.
@@ -38,6 +39,59 @@ class DayLine {
 
   /// The page where anyone can read it where it was written.
   final String url;
+
+  /// The one day it is the line of, `2026-12-25`, on which no other is; null
+  /// for a line that comes round with the rest. Only the server's have one.
+  final String? on;
+
+  /// A line as the server writes it, or null when it lacks something a line
+  /// has: its words, who wrote them, where and when, a theme of the app's
+  /// and the page they can be read on.
+  static DayLine? read(Object? raw) {
+    if (raw is! Map) return null;
+    String words(String key) {
+      final Object? v = raw[key];
+      return v is String ? v.trim() : '';
+    }
+
+    final String text = words('text'), author = words('author');
+    final String work = words('work'), year = words('year');
+    final String theme = words('theme'), url = words('url');
+    if ([text, author, work, year].any((w) => w.isEmpty)) return null;
+    if (!dayLineSubjects.containsKey(theme)) return null;
+    if (!url.startsWith('https://')) return null;
+    final String on = words('on');
+    return DayLine(
+      text: text,
+      author: author,
+      work: work,
+      year: year,
+      translator: words('translator'),
+      theme: theme,
+      url: url,
+      on: on.isEmpty ? null : on,
+    );
+  }
+}
+
+/// The build's lines with the server's laid over them ([raw], `lines` of the
+/// remote document's `explore`): one it writes joins them, or stands in the
+/// place of the one with the same words; `{"text": "…", "off": true}` takes
+/// one away. What this build cannot read is passed over, and with nothing
+/// left the build's stand.
+List<DayLine> dayLinesWith(Object? raw) {
+  if (raw is! List || raw.isEmpty) return dayLines;
+  final Map<String, DayLine> out = {
+    for (final DayLine l in dayLines) l.text: l,
+  };
+  for (final Object? entry in raw) {
+    if (entry is Map && entry['off'] == true) {
+      out.remove(entry['text']);
+    } else if (DayLine.read(entry) case final DayLine line) {
+      out[line.text] = line;
+    }
+  }
+  return out.isEmpty ? dayLines : out.values.toList(growable: false);
 }
 
 /// The subjects whose page shows the lines of each theme, by their keys
@@ -53,16 +107,28 @@ const Map<String, List<String>> dayLineSubjects = {
 
 /// The line of [today], the same for every reader: on Explore for every
 /// subject one of all of them, on the page of the subject keyed [subject]
-/// one of its themes', or null where it has none. The lines go round in a stride that is prime to
-/// their number, so each comes once before any comes again and no theme
-/// runs for days on end.
-DayLine? lineOfDay(DateTime today, {String? subject}) {
-  final List<DayLine> lines = [
-    for (final DayLine l in dayLines)
-      if (subject == null ||
-          (dayLineSubjects[l.theme] ?? const []).contains(subject))
-        l,
-  ];
+/// one of its themes', or null where it has none. The lines go round in a
+/// stride that is prime to their number, so each comes once before any comes
+/// again and no theme runs for days on end; one written for today
+/// ([DayLine.on]) is today's. [among] is the lines there are, the build's
+/// own unless the server says otherwise ([dayLinesWith]).
+DayLine? lineOfDay(
+  DateTime today, {
+  String? subject,
+  List<DayLine> among = dayLines,
+}) {
+  final String date =
+      '${today.year}-${'${today.month}'.padLeft(2, '0')}-'
+      '${'${today.day}'.padLeft(2, '0')}';
+  final List<DayLine> lines = [];
+  for (final DayLine l in among) {
+    if (subject != null &&
+        !(dayLineSubjects[l.theme] ?? const []).contains(subject)) {
+      continue;
+    }
+    if (l.on == date) return l;
+    if (l.on == null) lines.add(l);
+  }
   if (lines.isEmpty) return null;
   final int day = DateTime.utc(
     today.year,
@@ -78,7 +144,7 @@ DayLine? lineOfDay(DateTime today, {String? subject}) {
 
 int _gcd(int a, int b) => b == 0 ? a : _gcd(b, a % b);
 
-/// Every line, by theme.
+/// Every line of the build's, by theme.
 const List<DayLine> dayLines = [
   DayLine(
     text: 'The first principle is that you must not fool yourself—and you are the easiest person to fool.',

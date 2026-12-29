@@ -34,6 +34,7 @@ import 'package:astuto/utils/share_link.dart' show sendText;
 import 'package:astuto/utils/share_text.dart';
 
 import 'bets_host.dart';
+import 'core_harness.dart' show loadFonts;
 
 // A Sunday.
 final DateTime sunday = DateTime(2026, 10, 18, 12);
@@ -1110,6 +1111,80 @@ void main() {
       expect(words, findsOneWidget);
       final RenderParagraph paragraph = tester.renderObject(words);
       expect(paragraph.didExceedMaxLines, isFalse);
+    });
+  });
+
+  group('the invitation, as the server sets it', () {
+    int docs = 0;
+    void serve({
+      Map<String, Object?> tunables = const {},
+      Map<String, Object?> flags = const {},
+    }) => Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'three-invite-${docs++}',
+          'app': {'tunables': tunables, 'flags': flags},
+        }),
+      ),
+    );
+    // The app's own letters: the test's are twice as wide, and set small.
+    setUpAll(loadFonts);
+    tearDown(Remote.reset);
+
+    const Key intro = ValueKey('five-intro');
+    const Key head = ValueKey('five-intro-head');
+    const Key button = ValueKey('five-start');
+
+    testWidgets('without the five fanned out it is as tall as its words: no '
+        'empty band where they were (challenge.hand)', (tester) async {
+      final BetsTestHost host = await start(tester);
+      await show(tester, host, open: false);
+      final double built = tester.getSize(find.byKey(intro)).height;
+      expect(built, kChallengeInvite.fallback);
+
+      serve(flags: {'challenge.hand': false});
+      await show(tester, await start(tester), open: false);
+      final double plain = tester.getSize(find.byKey(intro)).height;
+      expect(plain, lessThan(built - 60));
+      // From the words to the line of facts and the button, the gaps there
+      // are, and no more.
+      final double gap =
+          tester.getTopLeft(find.byKey(button)).dy -
+          tester.getBottomLeft(find.byKey(head)).dy;
+      expect(gap, inInclusiveRange(40, 60));
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('its title as large, and as many facts, as it says '
+        '(challenge.title, challenge.facts)', (tester) async {
+      double size() =>
+          tester.widget<Text>(find.byKey(head)).style!.fontSize!;
+      serve(tunables: {'challenge.title': 26});
+      await show(tester, await start(tester), open: false);
+      expect(size(), 26);
+      expect(find.byIcon(Icons.timer_outlined), findsOneWidget);
+      serve(tunables: {'challenge.facts': 0});
+      await show(tester, await start(tester), open: false);
+      expect(size(), greaterThan(26));
+      expect(find.byIcon(Icons.timer_outlined), findsNothing);
+      // The line gone, its room is the hand's: no gap over the button.
+      expect(
+        tester.getSize(find.byKey(intro)).height,
+        kChallengeInvite.fallback,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('and the five played on a card as tall as it says '
+        '(challenge.play)', (tester) async {
+      await show(tester, await start(tester));
+      final Finder card = find.byKey(const ValueKey('five-frame-0'));
+      expect(tester.getSize(card).height, 490);
+      serve(tunables: {'challenge.play': 600});
+      await show(tester, await start(tester));
+      expect(tester.getSize(card).height, 600);
+      expect(tester.takeException(), isNull);
     });
   });
 }

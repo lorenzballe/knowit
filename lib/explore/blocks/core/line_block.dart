@@ -6,6 +6,7 @@ import '../../../data/day_lines.dart';
 import '../../../data/topics.dart';
 import '../../../l10n/l10n.dart';
 import '../../../legal.dart' show openLink;
+import '../../../remote/remote.dart';
 import '../../../theme.dart';
 import '../../../utils/share_link.dart';
 import '../../../widgets/glow_outline.dart';
@@ -32,7 +33,9 @@ const GlowOutlineStyle kLineOutline = _outline == 'breath'
 /// sent on, with where it is from.
 ///
 /// On Explore for every subject any line; on a subject's page a line of
-/// its themes, and nothing on a page that has none.
+/// its themes, and nothing on a page that has none. The server adds lines to
+/// the build's, writes one for a day, or takes one away (`lines` of the
+/// document's `explore`, [dayLinesWith]).
 class LineOfDayBlock extends ExploreBlock with SectionLayout {
   const LineOfDayBlock();
 
@@ -49,6 +52,7 @@ class LineOfDayBlock extends ExploreBlock with SectionLayout {
     final DayLine? line = lineOfDay(
       host.app.today,
       subject: subject == null ? null : _keyOf(subject),
+      among: dayLinesWith(Remote.config.part('explore')['lines']),
     );
     if (line == null) return null;
     final String? title = section.title(host.language);

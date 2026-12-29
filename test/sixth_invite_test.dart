@@ -252,6 +252,40 @@ void main() {
       expect(sixthInviteOn(5, 3).$2, 2);
       expect(sixthInviteOn(9, 3), (SixthInvite.course, 4));
     });
+
+    test('or in the turn the server sets, any of the three as often as it '
+        'likes (sixth.invites)', () {
+      List<SixthInvite> turn(Object list) {
+        Remote.adopt(
+          RemoteConfig.parse(
+            jsonEncode({
+              'schema': 1,
+              'hash': 'invites-${_docs++}',
+              'app': {
+                'tunables': {'sixth.invites': list},
+              },
+            }),
+          ),
+        );
+        return [
+          for (int e = 1; e <= 12; e++)
+            if (!sixthOffersOn(e, 3)) sixthInviteOn(e, 3).$1,
+        ];
+      }
+
+      expect(turn(['book', 'book', 'explore']).take(6), [
+        SixthInvite.book,
+        SixthInvite.book,
+        SixthInvite.explore,
+        SixthInvite.book,
+        SixthInvite.book,
+        SixthInvite.explore,
+      ]);
+      expect(turn(['course']).toSet(), {SixthInvite.course});
+      // Names nobody knows, or none at all: as built.
+      expect(turn(['weather']).take(4), kSixthInvites);
+      expect(turn(<String>[]).take(4), kSixthInvites);
+    });
   });
 
   group('the evening\'s number', () {

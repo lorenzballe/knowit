@@ -25,9 +25,12 @@ import 'package:astuto/retention/retention_live.dart' show WeekGoalPanel;
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
+import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/today_done_view.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/state/debug_looks.dart';
+import 'package:astuto/sync/account.dart';
+import 'package:astuto/sync/board.dart' show MemoryBoardStore;
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/deeper/editorial.dart';
@@ -210,6 +213,43 @@ void main() {
         },
       );
       expect(profileTopOf(app), ProfileTop.board);
+    });
+
+    testWidgets('on the week, its streak stands clear of the gear', (
+      tester,
+    ) async {
+      phone(tester);
+      final AppState app = await _finished();
+      _serve(
+        parts: {
+          'looks': {'profileTop': 'b'},
+        },
+      );
+      await tester.pumpWidget(
+        _page(
+          Scaffold(
+            body: SafeArea(
+              child: ProfileScreen(
+                app: app,
+                account: Account(
+                  uidOverride: 'me',
+                  boardsOverride: MemoryBoardStore(),
+                ),
+                onSignedOut: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      final Rect streak = tester.getRect(
+        find.byKey(const ValueKey('profile-streak')),
+      );
+      final Rect gear = tester.getRect(
+        find.byKey(const ValueKey('profile-settings')),
+      );
+      expect(streak.overlaps(gear), isFalse, reason: '$streak $gear');
+      expect(tester.takeException(), isNull);
     });
   });
 

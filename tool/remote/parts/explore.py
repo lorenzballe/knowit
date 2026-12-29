@@ -17,6 +17,7 @@ import ast
 import importlib
 import json
 import pkgutil
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -571,6 +572,79 @@ def _check_section(section: dict, where: str) -> list[str]:
     return check_common(section, where) + [f"{where}: {p}" for p in known[block](section)]
 
 
+# The lines of the day (lib/data/day_lines.dart), and what a line is about.
+DAY_LINES = ROOT / "lib" / "data" / "day_lines.dart"
+LINE_KEYS = {"text", "author", "work", "year", "translator", "theme", "url", "on", "off"}
+LINE_THEMES = ("thinking", "science", "life", "decisions", "people", "money")
+MOST_LINES = 200
+LINE_CHARS = 400
+
+
+@lru_cache(maxsize=1)
+def built_lines() -> set[str]:
+    """The words of every line the build carries."""
+    source = DAY_LINES.read_text(encoding="utf-8")
+    return {ast.literal_eval(m) for m in re.findall(r"DayLine\(\s*text:\s*('(?:[^'\\\\]|\\\\.)*')", source)}
+
+
+def check_lines(lines) -> list[str]:
+    """`lines`: the lines of the day the server adds to the build's, writes
+    for one day (`on`), or takes away (`off`)."""
+    if lines is None:
+        return []
+    if not isinstance(lines, list) or not lines or len(lines) > MOST_LINES:
+        return [f"`lines` is a list of one to {MOST_LINES} lines of the day"]
+    problems: list[str] = []
+    said: set[str] = set()
+    days: set[str] = set()
+    for i, line in enumerate(lines):
+        where = f"lines[{i}]"
+        if not isinstance(line, dict):
+            problems.append(f"{where}: is a line: {{\"text\": …, \"author\": …, \"work\": …, \"year\": …, \"theme\": …, \"url\": …}}")
+            continue
+        problems += [f"{where}: {k!r} is not a key of a line ({', '.join(sorted(LINE_KEYS))})"
+                     for k in line if k not in LINE_KEYS and not k.startswith("_")]
+        text = line.get("text")
+        if not isinstance(text, str) or not text.strip() or len(text) > LINE_CHARS:
+            problems.append(f"{where}.text: is the words, up to {LINE_CHARS} characters")
+            continue
+        if text in said:
+            problems.append(f"{where}: the same words stand twice")
+        said.add(text)
+        if "off" in line:
+            if line["off"] is not True:
+                problems.append(f"{where}.off: is true, for a line of the build's to take away")
+            elif text not in built_lines():
+                problems.append(f"{where}: no line of the build says {text!r}; one to take away is written word for word")
+            continue
+        if text.strip() != text or text[-1] not in ".?!…":
+            problems.append(f"{where}.text: ends as a sentence does, with no space round it")
+        if "'" in text or '"' in text:
+            problems.append(f"{where}.text: has a straight quote mark; write ’ “ ”")
+        for key, what in (("author", "who wrote it"), ("work", "where it was first written: a book, a letter, a talk"),
+                          ("year", "when, like \"1859\" or \"c. 340 BC\"")):
+            value = line.get(key)
+            if not isinstance(value, str) or not value.strip() or len(value) > 120:
+                problems.append(f"{where}.{key}: says {what}")
+        translator = line.get("translator")
+        if translator is not None and (not isinstance(translator, str) or not translator.strip() or len(translator) > 80):
+            problems.append(f"{where}.translator: is who put it into English, for a line first written in another language")
+        if line.get("theme") not in LINE_THEMES:
+            problems.append(f"{where}.theme: is one of {', '.join(LINE_THEMES)}")
+        url = line.get("url")
+        if not isinstance(url, str) or not re.fullmatch(r"https://[^\s/]+\.[^\s]+", url):
+            problems.append(f"{where}.url: is the page where anyone can read it as it was written, https://…; a line nobody can check is not published")
+        day = line.get("on")
+        if day is not None:
+            wrong = check_date(day, where, "on")
+            problems += wrong
+            if not wrong and day in days:
+                problems.append(f"{where}.on: {day} has a line already")
+            elif not wrong:
+                days.add(day)
+    return problems
+
+
 def check(doc) -> list[str]:
     """The problems with this part, each a line a person can act on."""
     if doc is None:
@@ -596,6 +670,7 @@ def check(doc) -> list[str]:
     page_ids = {s.get("id") for s in doc["sections"] if isinstance(s, dict)}
     problems += check_themes(doc.get("themes"), doc.get("rota"))
     problems += check_events(doc.get("events"), page_ids)
+    problems += check_lines(doc.get("lines"))
     for key in ("daily", "dailyThemes"):
         if key in doc and not isinstance(doc[key], bool):
             problems.append(f"`{key}` is true or false")

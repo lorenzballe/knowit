@@ -18,7 +18,9 @@
 /// * **A book of the bank** (`"override": true`) keeps its cards and its
 ///   summary, and takes from the server whatever the entry says: a cover,
 ///   its title by language, author's line and badge, its areas, its place
-///   on the shelf, or that it is hidden.
+///   on the shelf, or that it is hidden; and what it asks of its reader
+///   (`sharpen`: the question after each part, the two that come back, one
+///   thing to do this week, the lines to take away).
 /// * **A new book** brings everything: its cards, read by the bank's own
 ///   reader and laid over the bank with the server's cards
 ///   (lib/remote/remote_cards.dart), its cover, its summary and, if the
@@ -51,6 +53,7 @@ import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../data/book_sharpen_content.dart' show kBookSharpen, sharpenElsewhere;
 import '../data/book_summaries.dart';
 import '../data/books.dart';
 import '../data/card_json.dart';
@@ -58,6 +61,7 @@ import '../data/card_layer.dart';
 import '../data/card_pages.dart' show kCardsBase;
 import '../data/goals.dart';
 import '../data/pill_bank.dart';
+import '../models/book_sharpen.dart';
 import '../models/book_summary.dart';
 import '../models/pill.dart';
 import '../sync/book_audio_client.dart';
@@ -147,6 +151,7 @@ class RemoteBook {
     this.audio = const [],
     this.cards = const [],
     this.cardJson = const [],
+    this.sharpen,
   });
 
   final String id;
@@ -170,6 +175,9 @@ class RemoteBook {
   /// A new book's cards, part 1 first, and as the document wrote them.
   final List<Pill> cards;
   final List<Map<String, Object?>> cardJson;
+
+  /// What it asks of its reader, over the build's own; null as built.
+  final BookSharpen? sharpen;
 
   /// The title in [language], or the one the book has.
   String? titleIn(String language) => titles[language] ?? title;
@@ -279,6 +287,7 @@ abstract final class RemoteBooks {
     PillBank.layerSource = layer;
     bookEdits = edits;
     PillBank.remoteSummary = summaryOf;
+    sharpenElsewhere = (id) => _current().books[id]?.sharpen;
     BookSummaries.heldElsewhere = (file) => _texts[file];
     BookSummaries.readElsewhere = _textOf;
     BookAudioClient.recorded = _recorded;
@@ -305,6 +314,7 @@ abstract final class RemoteBooks {
     who = null;
     bookEdits = () => BookEdits.none;
     PillBank.remoteSummary = (_) => null;
+    sharpenElsewhere = (_) => null;
     BookSummaries.heldElsewhere = (_) => null;
     BookSummaries.readElsewhere = (_) async => null;
     BookAudioClient.recorded = (_, _) async => null;
@@ -589,6 +599,11 @@ abstract final class RemoteBooks {
       areas: areas,
       position: pos is int && pos >= 1 ? pos : null,
       cover: cover,
+      sharpen: BookSharpen.read(
+        id,
+        raw['sharpen'],
+        built: raw['sharpen'] == null ? null : kBookSharpen[id],
+      ),
     );
     if (override) return base;
 
@@ -645,6 +660,7 @@ abstract final class RemoteBooks {
       audio: audio,
       cards: cards,
       cardJson: json,
+      sharpen: base.sharpen,
     );
   }
 
