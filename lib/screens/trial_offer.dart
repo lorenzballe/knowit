@@ -73,9 +73,8 @@ List<_Feature> _trialPerks(
       sub: l.perkOwnFiveLine,
     ),
   };
-  List<_Feature> named(List<String> names) => [
-    for (final String name in names) ?all[name],
-  ].take(_perksMost).toList();
+  List<_Feature> named(List<String> names) =>
+      [for (final String name in names) ?all[name]].take(_perksMost).toList();
   final List<_Feature> said = named(kTrialPerks.value);
   return said.isEmpty ? named(kTrialPerks.fallback) : said;
 }

@@ -27,11 +27,15 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/intro_screen.dart';
+import 'package:astuto/screens/journey_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/deeper_sheet.dart';
+import 'package:astuto/widgets/pill_card.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
 import '../test/explore/bets_host.dart' show loadBetsFonts;
@@ -262,10 +266,7 @@ void main() {
     ),
   );
 
-  for (final (String name, _Phone phone) in [
-    ('402', _tall),
-    ('375', _small),
-  ]) {
+  for (final (String name, _Phone phone) in [('402', _tall), ('375', _small)]) {
     testWidgets('done as built $name', (tester) async {
       _serve();
       await host(tester, today(await _reader(tester)), phone: phone);
@@ -329,10 +330,7 @@ void main() {
     });
   }
 
-  for (final (String name, _Phone phone) in [
-    ('402', _tall),
-    ('375', _small),
-  ]) {
+  for (final (String name, _Phone phone) in [('402', _tall), ('375', _small)]) {
     testWidgets('trial perks, four others $name', (tester) async {
       sell();
       _serve(
@@ -341,8 +339,167 @@ void main() {
         },
       );
       final AppState app = await _reader(tester);
-      await host(tester, TrialOfferScreen(app: app, onDone: () {}), phone: phone);
+      await host(
+        tester,
+        TrialOfferScreen(app: app, onDone: () {}),
+        phone: phone,
+      );
       await _shoot(tester, 'trial-perks-$name');
+    });
+  }
+
+  // ── A card in words, and Go deeper ───────────────────────────────────
+
+  /// A card in words of the bank with the most parts to its back.
+  Pill words() =>
+      ([
+            for (final Pill p in PillBank.cards)
+              if (p.web == null &&
+                  p.asksSomething &&
+                  p.trap.isNotEmpty &&
+                  p.showsMove)
+                p,
+          ]..sort((a, b) {
+            int parts(Pill p) =>
+                (p.hasSimply ? 1 : 0) +
+                (p.hasCounterpoint ? 1 : 0) +
+                (p.showsAsk ? 1 : 0) +
+                (p.why.isNotEmpty ? 1 : 0) +
+                (p.views.length == 2 ? 1 : 0);
+            return parts(b).compareTo(parts(a));
+          }))
+          .first;
+
+  Widget back(Pill pill) => Builder(
+    builder: (context) => Scaffold(
+      backgroundColor: context.p.surface,
+      body: Center(
+        child: SizedBox(
+          width: 366,
+          height: 640,
+          child: PillCard(
+            pill: pill,
+            flipped: true,
+            given: const Answer('0', confidence: 70),
+            onSave: () {},
+            onShare: () {},
+            onNote: () {},
+          ),
+        ),
+      ),
+    ),
+  );
+
+  for (final (String name, Object? parts) in [
+    ('built', null),
+    ('keep-first', ['keep', 'other', 'simply', 'trap']),
+  ]) {
+    testWidgets('card back $name', (tester) async {
+      _serve(tunables: {'cards.back': parts});
+      await host(tester, back(words()));
+      await _shoot(tester, 'card-back-$name');
+    });
+  }
+
+  for (final String foot in ['a', 'b', 'c', 'd']) {
+    testWidgets('card foot $foot', (tester) async {
+      _serve(
+        parts: {
+          'looks': {'cardFoot': foot},
+        },
+      );
+      await host(tester, back(words()));
+      await _shoot(tester, 'card-foot-$foot');
+    });
+  }
+
+  Future<void> deeper(
+    WidgetTester tester,
+    String name, {
+    Brightness light = Brightness.dark,
+  }) async {
+    final AppState app = await _reader(tester, plus: true);
+    final Pill pill = PillBank.cards.firstWhere(
+      (p) => p.simply.isNotEmpty && p.why.isNotEmpty && p.views.length == 2,
+    );
+    await host(
+      tester,
+      Builder(
+        builder: (context) => Scaffold(
+          backgroundColor: context.p.surface,
+          body: Center(
+            child: TextButton(
+              onPressed: () => showDeeperSheet(context, app, pill),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      ),
+      light: light,
+    );
+    await tester.tap(find.text('open'));
+    await _frames(tester, 24);
+    // Drawn up as far as it goes.
+    await tester.drag(find.byType(DeeperSheet), const Offset(0, -500));
+    await _frames(tester, 10);
+    await _shoot(tester, name);
+  }
+
+  for (final String style in [
+    'app',
+    'playful',
+    'column',
+    'panels',
+    'magazine',
+  ]) {
+    testWidgets('deeper set as $style', (tester) async {
+      _serve(
+        parts: {
+          'looks': {'deeper': style},
+        },
+      );
+      await deeper(tester, 'deeper-$style');
+    });
+  }
+
+  testWidgets('deeper, the two views first', (tester) async {
+    _serve(
+      tunables: {
+        'deeper.parts': ['sides', 'simply'],
+      },
+    );
+    await deeper(tester, 'deeper-sides-first');
+  });
+
+  // ── The opening and Your journey ─────────────────────────────────────
+
+  testWidgets('intro, the source second', (tester) async {
+    _serve(
+      tunables: {
+        'intro.scenes': ['source', 'tomorrow'],
+      },
+    );
+    await host(
+      tester,
+      IntroScreen(onContinue: () {}, onSignIn: (_) async => false),
+    );
+    await tester.tapAt(const Offset(190, 120));
+    await _frames(tester, 14);
+    await _shoot(tester, 'intro-source-second');
+  });
+
+  for (final (String name, List<String>? parts) in [
+    ('built', null),
+    ('reason-first', ['reason', 'habits', 'weekGoal', 'subjects', 'learn']),
+  ]) {
+    testWidgets('journey $name', (tester) async {
+      _serve(tunables: {'journey.chapters': parts});
+      final AppState app = await _reader(tester, plus: true);
+      await host(tester, JourneyScreen(app: app, onBack: () {}));
+      await _frames(tester, 16);
+      await _shoot(tester, 'journey-$name-1');
+      await down(tester, find.byType(Scrollable).first, 700);
+      await _shoot(tester, 'journey-$name-2');
     });
   }
 }

@@ -76,7 +76,8 @@
   "deck.count": {"default": false},
   "explore.usefulFor": {"default": false},
   "less.understood": {"default": true},
-  "suggest.weekly": {"default": true}
+  "suggest.weekly": {"default": true},
+  "level.moment": {"default": true}
  },
  "tunables": {
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
@@ -344,6 +345,24 @@
    "type": "parts",
    "default": ["five", "ask", "books"],
    "of": ["ask", "books", "five", "listen", "coach", "gap", "read"]
+  },
+  "cards.back": {
+   "type": "parts",
+   "default": ["trap", "simply", "other", "crowd", "useful", "keep", "ask"]
+  },
+  "deeper.parts": {
+   "type": "parts",
+   "default": ["simply", "why", "sides", "example", "quiz", "take", "ask"]
+  },
+  "intro.scenes": {
+   "type": "parts",
+   "default": ["subjects", "sure", "source", "tomorrow"],
+   "always": ["source"]
+  },
+  "journey.chapters": {
+   "type": "parts",
+   "default": ["learn", "practice", "week", "subjects", "coach", "reason"],
+   "of": ["learn", "practice", "week", "weekGoal", "subjects", "coach", "know", "reason", "habits", "story", "review"]
   }
  },
  "experiments": {

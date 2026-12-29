@@ -19,6 +19,7 @@ import 'package:astuto/data/skill_scores.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
@@ -238,6 +239,43 @@ void main() {
       expect(await tell(again), isFalse);
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const ValueKey('level-up')), findsNothing);
+    });
+
+    testWidgets('switched off from the server it does not rise, and the level '
+        'waits for the switch', (tester) async {
+      void serve({required bool on}) => Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'level-$on',
+            'app': {
+              'flags': {'level.moment': on},
+            },
+          }),
+        ),
+      );
+      addTearDown(Remote.reset);
+      final AppState app = await readyApp({
+        'knowit.judgements': _rightToday(_medium(12)),
+      });
+      await tester.pumpWidget(_host(const SizedBox()));
+      Future<bool> tell() async {
+        final Future<bool> told = showLevelUpIfDue(
+          tester.element(find.byKey(const ValueKey('host'))),
+          app,
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        return told;
+      }
+
+      serve(on: false);
+      expect(await tell(), isFalse);
+      serve(on: true);
+      expect(await tell(), isTrue);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const ValueKey('level-up')), findsOneWidget);
+      await tester.pump(LevelUpScreen.take);
     });
 
     testWidgets('a first look with nothing to tell keeps what counts as told', (

@@ -23,9 +23,10 @@
 /// over its part as it comes, and nothing moves for a reader who asked for
 /// less motion (deeper/pieces.dart).
 ///
-/// Being tried: three editorial ways of setting the parts under the same
-/// head, with no drawings and colour only as the head's echo (deeper/
-/// editorial.dart, [deeperStyle]); the column is the one shown for now.
+/// The parts under the head are set in the app's own language; the server can
+/// pick another of the ways drawn for them (deeper/editorial.dart,
+/// [deeperStyle]), and say which parts there are and in what order
+/// ([kDeeperParts]).
 library;
 
 import 'dart:math' as math;
@@ -38,6 +39,7 @@ import '../analytics.dart';
 import '../debug_flags.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../sync/card_ask.dart';
 import '../theme.dart';
@@ -61,6 +63,16 @@ import 'source_foot.dart';
 abstract final class GoDeeper {
   static void Function(BuildContext context, Pill pill)? open;
 }
+
+/// What Go deeper holds between the card's head and its source, in order
+/// (`deeper.parts`): the idea said simply, why it matters, the two views, an
+/// everyday example, a question on a new case, the reader's own reasoning
+/// looked at, a question of theirs. A card shows those it has, or that Claude
+/// can answer where that is on. The source is always at the foot.
+const RemoteParts kDeeperParts = RemoteParts(
+  'deeper.parts',
+  fallback: ['simply', 'why', 'sides', 'example', 'quiz', 'take', 'ask'],
+);
 
 /// Whether the answers by Claude are on: for the developer tools now (the
 /// TestFlight installs), and for everyone the remote switch `cardAi` lets
@@ -343,10 +355,12 @@ class _DeeperSheetState extends State<DeeperSheet>
     final Color? bath = deeperStyle == DeeperStyle.app
         ? appBath(world, p)
         : null;
-    final List<Widget Function(Animation<double> draw)> parts = [
+    // What this card and this reader can have, by name; then the ones the
+    // server asks for, in its order (`deeper.parts`).
+    final Map<String, Widget Function(Animation<double> draw)> made = {
       // The idea said simply: written, or asked for.
       if (pill.simply.isNotEmpty)
-        (draw) => DeeperTile(
+        'simply': (draw) => DeeperTile(
           key: const ValueKey('deeper-simple'),
           tone: look.tone(DeeperPart.simply),
           art: DeeperArt.blocks,
@@ -356,7 +370,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           child: Text(pill.simply, style: deeperSimply(context)),
         )
       else if (ai)
-        (draw) => _AiPart(
+        'simply': (draw) => _AiPart(
           key: const ValueKey('deeper-simple-ai'),
           look: look,
           part: DeeperPart.simply,
@@ -372,7 +386,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onAsk: () => _askAi(AskMode.simple),
         ),
       if (pill.why.isNotEmpty)
-        (draw) => DeeperTile(
+        'why': (draw) => DeeperTile(
           key: const ValueKey('deeper-why'),
           tone: look.tone(DeeperPart.why),
           art: DeeperArt.target,
@@ -387,7 +401,7 @@ class _DeeperSheetState extends State<DeeperSheet>
         ),
       // The two views: written, a debate's other side, or asked for.
       if (pill.views.length == 2)
-        (draw) => DeeperTile(
+        'sides': (draw) => DeeperTile(
           key: const ValueKey('deeper-views'),
           tone: look.tone(DeeperPart.sides),
           art: DeeperArt.scale,
@@ -406,7 +420,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           ),
         )
       else if (pill.counterpoint.isNotEmpty)
-        (draw) => DeeperTile(
+        'sides': (draw) => DeeperTile(
           key: const ValueKey('deeper-counterpoint'),
           tone: look.tone(DeeperPart.sides),
           art: DeeperArt.scale,
@@ -421,7 +435,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           ),
         )
       else if (ai)
-        (draw) => _AiPart(
+        'sides': (draw) => _AiPart(
           key: const ValueKey('deeper-sides-ai'),
           look: look,
           part: DeeperPart.sides,
@@ -438,7 +452,7 @@ class _DeeperSheetState extends State<DeeperSheet>
         ),
       // The idea where the reader will meet it: asked for.
       if (ai)
-        (draw) => _AiPart(
+        'example': (draw) => _AiPart(
           key: const ValueKey('deeper-example-ai'),
           look: look,
           part: DeeperPart.example,
@@ -456,7 +470,7 @@ class _DeeperSheetState extends State<DeeperSheet>
       // The idea carried to a case the card does not mention: a question
       // to answer there and then, the best way to keep an idea.
       if (ai)
-        (draw) => _QuizPart(
+        'quiz': (draw) => _QuizPart(
           key: const ValueKey('deeper-quiz-ai'),
           look: look,
           draw: draw,
@@ -474,7 +488,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           }),
         ),
       if (ai)
-        (draw) => _WritePart(
+        'take': (draw) => _WritePart(
           key: const ValueKey('deeper-take'),
           look: look,
           part: DeeperPart.take,
@@ -492,7 +506,7 @@ class _DeeperSheetState extends State<DeeperSheet>
           onAsk: (text) => _askAi(AskMode.take, text: text),
         ),
       if (ai)
-        (draw) => _WritePart(
+        'ask': (draw) => _WritePart(
           key: const ValueKey('deeper-ask'),
           look: look,
           part: DeeperPart.ask,
@@ -509,6 +523,9 @@ class _DeeperSheetState extends State<DeeperSheet>
           asked: _words[AskMode.ask],
           onAsk: (text) => _askAi(AskMode.ask, text: text),
         ),
+    };
+    final List<Widget Function(Animation<double> draw)> parts = [
+      for (final String name in kDeeperParts.value) ?made[name],
     ];
     const BorderRadius top = BorderRadius.vertical(top: Radius.circular(30));
     // Under the last of it: the home bar, a keyboard, and a little room.
@@ -894,7 +911,7 @@ class _AiPart extends StatelessWidget {
       draw: draw,
       title: title,
       lead: lead,
-      
+
       child: _Grow(
         phase: _phaseOf(busy, result),
         child: switch ((busy, result)) {
@@ -990,7 +1007,7 @@ class _QuizPartState extends State<_QuizPart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      
+
       child: _Grow(
         phase: _phaseOf(widget.busy, widget.result),
         child: switch ((widget.busy, widget.result)) {
@@ -1460,7 +1477,7 @@ class _WritePartState extends State<_WritePart> {
       draw: widget.draw,
       title: widget.title,
       lead: widget.lead,
-      
+
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

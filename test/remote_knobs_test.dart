@@ -23,6 +23,10 @@ import 'package:astuto/widgets/less_more.dart';
 import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
+import 'package:astuto/widgets/deeper_sheet.dart' show kDeeperParts;
+import 'package:astuto/widgets/level_up.dart' show kLevelMoment;
+import 'package:astuto/screens/intro_screen.dart' show kIntroParts;
+import 'package:astuto/widgets/reveal_body.dart' show kBackParts;
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/goals/goals.dart';
@@ -200,6 +204,11 @@ final List<Object> _declared = [
   TodayDoneView.kSixthAlways,
   TodayDoneView.kParts,
   kTrialPerks,
+  kLevelMoment,
+  kIntroParts,
+  JourneyScreen.kChapters,
+  kBackParts,
+  kDeeperParts,
   kVividChallenges,
   CardMark.kSecondMark,
   kShelfMark,

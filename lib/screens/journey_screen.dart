@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
-import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
 import 'package:flutter/material.dart' hide Step;
 import 'package:intl/intl.dart' hide TextDirection;
 
@@ -143,6 +143,32 @@ class JourneyScreen extends StatefulWidget {
   /// others do not: the training, the practice, the week, the subjects and
   /// how the reader reasons.
   static const RemoteFlag kWhole = RemoteFlag('journey.whole', fallback: false);
+
+  /// The journey's chapters, by name and in order (`journey.chapters`), under
+  /// its title and, on the free plan, the preview's one figure and door. The
+  /// ones built first, then [kWholeChapters], the ones only the whole journey
+  /// has: the server can name any of them by itself. A chapter with nothing
+  /// to say yet, or switched off for the reader, leaves no gap.
+  static const RemoteParts kChapters = RemoteParts(
+    'journey.chapters',
+    fallback: ['learn', 'practice', 'week', 'subjects', 'coach', 'reason'],
+    of: kWholeChapters,
+  );
+
+  /// Every chapter there is, in the whole journey's order.
+  static const List<String> kWholeChapters = [
+    'learn',
+    'practice',
+    'week',
+    'weekGoal',
+    'subjects',
+    'coach',
+    'know',
+    'reason',
+    'habits',
+    'story',
+    'review',
+  ];
 
   /// How many subjects stand in it before See all; 0 takes them away.
   static const RemoteNumber kSubjects = RemoteNumber(
@@ -302,6 +328,146 @@ class _JourneyScreenState extends State<JourneyScreen> {
       if (read) _Pair(_WorthTile(app: app), _HowHardTile(record: record)),
     ];
 
+    // The chapters in force: the server's, or the build's few, or all of
+    // them where the whole journey is on.
+    final List<String> named = JourneyScreen.kChapters.value;
+    final List<String> shown =
+        whole && listEquals(named, JourneyScreen.kChapters.fallback)
+        ? JourneyScreen.kWholeChapters
+        : named;
+
+    /// A chapter by its name, or null with nothing to say.
+    Widget? chapter(String name) {
+      switch (name) {
+        // What the reader is training first: their Astute score, the one
+        // number the journey keeps, and the skills they picked with theirs;
+        // or, in the looks of What to learn the developer tools try, the
+        // score alone, or what the look is about over the score: the aim,
+        // where the answers say they are strong, the aim read, or the
+        // week's skill (lib/widgets/learn_looks.dart).
+        case 'learn':
+          return _learnChapter(context, app, veil: veil);
+        // What to do now, under the number it moves.
+        case 'practice':
+          return _Chapter(
+            title: l.storyChapterPractice,
+            veil: veil,
+            child: _Practice(app: app),
+          );
+        // The week in one sentence. The questions its cards left stood
+        // under it, a list to read and nothing to do with it; they are at
+        // the foot of the page now, to be answered again (Review the week).
+        case 'week':
+          return _Chapter(
+            title: l.storyChapterWeek,
+            veil: veil,
+            child: app.weekGoalOn && !shown.contains('weekGoal')
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // How often right when sure is told under How you
+                      // reason, over its own picture.
+                      if (storyHeadline(app).kind !=
+                          StoryHeadlineKind.sure) ...[
+                        _Headline(app: app),
+                        const SizedBox(height: 16),
+                      ],
+                      WeekGoalPanel(app: app),
+                    ],
+                  )
+                : _Headline(app: app),
+          );
+        // The week's goal and its jollies (lib/retention/weekly_goal.dart).
+        case 'weekGoal' when app.weekGoalOn:
+          return _Chapter(
+            title: l.journeyChapterWeekGoal,
+            veil: veil,
+            child: WeekGoalPanel(app: app),
+          );
+        // Each subject's level, a row each, its path a tap away.
+        case 'subjects' when read && JourneyScreen.kSubjects.value > 0:
+          final bool known = shown.contains('know');
+          return _Chapter(
+            title: known ? l.journeyChapterLevels : l.journeyChapterKnow,
+            veil: veil,
+            child: _Stack([
+              if (!known && JourneyScreen.kWheel.value == 1)
+                _SubjectsTile(app: app, record: record),
+              SubjectLevelRows(
+                app: app,
+                first: whole ? null : JourneyScreen.kSubjects.value,
+              ),
+            ]),
+          );
+        case 'coach' when cardAiOn(app, language):
+          return _Chapter(
+            title: l.journeyChapterCoach,
+            veil: veil,
+            child: _Coach(app: app),
+          );
+        case 'know' when know.isNotEmpty:
+          return _Chapter(
+            title: l.journeyChapterKnow,
+            veil: veil,
+            child: _Stack(know),
+          );
+        case 'reason':
+          return _Chapter(
+            title: l.storyChapterReason,
+            veil: veil,
+            child: _Stack([
+              _HowYouReason(app: app),
+              // How far off the reader's sureness is, once there are enough
+              // answers to say: before, the line above says how many more,
+              // and an empty chart said it again.
+              if (whole && app.calibratedAnswers >= kCalibrationFloor)
+                _PointsOffTile(app: app, record: record),
+              // Right when sure and the moves spotted, once either has
+              // something: until then the line above says what it takes.
+              if (whole && (!_SureTile.isEmpty(record) || spotted.isNotEmpty))
+                _Pair(
+                  _SureTile(record: record),
+                  _MovesTile(app: app, record: record, have: spotted),
+                ),
+              if (whole && _MissingTile.missed(app).isNotEmpty)
+                _MissingTile(app: app),
+              // What the cards that ask did for the reader, in their own
+              // word; nothing until one has asked.
+              if (whole && app.reactions.isNotEmpty)
+                _Pair(
+                  _ReactionTile(app: app, changed: true),
+                  _ReactionTile(app: app, changed: false),
+                ),
+            ]),
+          );
+        case 'habits' when habits.isNotEmpty:
+          return _Chapter(
+            title: l.journeyChapterHabits,
+            veil: veil,
+            child: _Stack(habits),
+          );
+        case 'story':
+          return _Chapter(
+            title: l.storyChapterStory,
+            veil: veil,
+            child: _YourStory(app: app),
+          );
+        // The week gone over again: the cards first read this week, each
+        // that asks asked once more, from the first.
+        case 'review':
+          return _Chapter(
+            title: l.weekReviewTitle,
+            veil: veil,
+            child: _WeekReview(app: app, cards: week),
+          );
+      }
+      return null;
+    }
+
+    final List<Widget> chapters = [
+      for (final String name in shown) ?chapter(name),
+    ];
+
     final List<Widget> page = [
       // The title, beside where the way back stands, and gone with the
       // page as it scrolls.
@@ -319,137 +485,13 @@ class _JourneyScreenState extends State<JourneyScreen> {
         _PreviewDoor(app: app),
         const SizedBox(height: 14),
       ],
-      // The journey in chapters: what the reader trains and what to
-      // practise first, then the week, then the numbers behind them,
+      // The journey in chapters: as built, what the reader trains and what
+      // to practise first, then the week, then the numbers behind them,
       // grouped by what they are about, and the story so far at the end.
-      // What the reader is training first: their Astute score, the one
-      // number the journey keeps, and the skills they picked with theirs;
-      // or, in the looks of What to learn the developer tools try, the
-      // score alone, or what the look is about over the score: the aim,
-      // where the answers say they are strong, the aim read, or the week's
-      // skill (lib/widgets/learn_looks.dart).
-      _learnChapter(context, app, veil: veil),
-      chapterGap,
-      // What to do now, under the number it moves.
-      _Chapter(
-        title: l.storyChapterPractice,
-        veil: veil,
-        child: _Practice(app: app),
-      ),
-      chapterGap,
-      // The week in one sentence. The questions its cards left stood under
-      // it, a list to read and nothing to do with it; they are at the foot
-      // of the page now, to be answered again (Review the week).
-      _Chapter(
-        title: l.storyChapterWeek,
-        veil: veil,
-        child: app.weekGoalOn && !whole
-            ? Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // How often right when sure is told under How you reason,
-                  // over its own picture.
-                  if (storyHeadline(app).kind != StoryHeadlineKind.sure) ...[
-                    _Headline(app: app),
-                    const SizedBox(height: 16),
-                  ],
-                  WeekGoalPanel(app: app),
-                ],
-              )
-            : _Headline(app: app),
-      ),
-      // The week's goal and its jollies (lib/retention/weekly_goal.dart).
-      if (app.weekGoalOn && whole) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterWeekGoal,
-          veil: veil,
-          child: WeekGoalPanel(app: app),
-        ),
+      for (int i = 0; i < chapters.length; i++) ...[
+        if (i > 0) chapterGap,
+        chapters[i],
       ],
-      // Each subject's level, a row each, its path a tap away.
-      if (read && JourneyScreen.kSubjects.value > 0) ...[
-        chapterGap,
-        _Chapter(
-          title: whole ? l.journeyChapterLevels : l.journeyChapterKnow,
-          veil: veil,
-          child: _Stack([
-            if (!whole && JourneyScreen.kWheel.value == 1)
-              _SubjectsTile(app: app, record: record),
-            SubjectLevelRows(
-              app: app,
-              first: whole ? null : JourneyScreen.kSubjects.value,
-            ),
-          ]),
-        ),
-      ],
-      if (cardAiOn(app, language)) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterCoach,
-          veil: veil,
-          child: _Coach(app: app),
-        ),
-      ],
-      if (whole && know.isNotEmpty) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterKnow,
-          veil: veil,
-          child: _Stack(know),
-        ),
-      ],
-      chapterGap,
-      _Chapter(
-        title: l.storyChapterReason,
-        veil: veil,
-        child: _Stack([
-          _HowYouReason(app: app),
-          // How far off the reader's sureness is, once there are enough
-          // answers to say: before, the line above says how many more,
-          // and an empty chart said it again.
-          if (whole && app.calibratedAnswers >= kCalibrationFloor)
-            _PointsOffTile(app: app, record: record),
-          // Right when sure and the moves spotted, once either has
-          // something: until then the line above says what it takes.
-          if (whole && (!_SureTile.isEmpty(record) || spotted.isNotEmpty))
-            _Pair(
-              _SureTile(record: record),
-              _MovesTile(app: app, record: record, have: spotted),
-            ),
-          if (whole && _MissingTile.missed(app).isNotEmpty)
-            _MissingTile(app: app),
-          // What the cards that ask did for the reader, in their own
-          // word; nothing until one has asked.
-          if (whole && app.reactions.isNotEmpty)
-            _Pair(
-              _ReactionTile(app: app, changed: true),
-              _ReactionTile(app: app, changed: false),
-            ),
-        ]),
-      ),
-      if (whole && habits.isNotEmpty) ...[
-        chapterGap,
-        _Chapter(
-          title: l.journeyChapterHabits,
-          veil: veil,
-          child: _Stack(habits),
-        ),
-      ],
-      if (whole) chapterGap,
-      if (whole) _Chapter(
-        title: l.storyChapterStory,
-        veil: veil,
-        child: _YourStory(app: app),
-      ),
-      // Last, the week gone over again: the cards first read this week,
-      // each that asks asked once more, from the first.
-      if (whole) chapterGap,
-      if (whole) _Chapter(
-        title: l.weekReviewTitle,
-        veil: veil,
-        child: _WeekReview(app: app, cards: week),
-      ),
       // The day, sent as five squares, once it is done: the way the app
       // travels, kept at the foot of the journey. The finished day sends
       // it too, on either plan.

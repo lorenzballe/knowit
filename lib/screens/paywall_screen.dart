@@ -1176,7 +1176,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final List<String> under = PaywallRemote.below();
     final List<Widget> below = [
       for (final (int i, String part) in under.indexed)
-        ..._under(l, part, after: i == 0 ? null : under[i - 1], days: trialDays),
+        ..._under(
+          l,
+          part,
+          after: i == 0 ? null : under[i - 1],
+          days: trialDays,
+        ),
       const SizedBox(height: 28),
     ];
 

@@ -31,6 +31,7 @@ import '../data/topics.dart' show legibleOn;
 import '../data/pills_repository.dart' show dateKey;
 import '../data/skills.dart';
 import '../l10n/l10n.dart';
+import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../state/debug_looks.dart';
 import '../theme.dart';
@@ -54,6 +55,11 @@ LevelStanding levelStandingOf(AppState app, int? told) => LevelStanding.of(
   newReader: isNewReader(app.judgements, app.today),
 );
 
+/// Whether a level of the Astute score rises on a screen of its own when it
+/// is reached (`level.moment`). Off, the levels are still counted and stand
+/// in Your journey; the one reached meanwhile is told once it is on again.
+const RemoteFlag kLevelMoment = RemoteFlag('level.moment', fallback: true);
+
 /// True while a level's moment is being worked out: one at a time.
 bool _looking = false;
 
@@ -68,6 +74,7 @@ bool _looking = false;
 Future<bool> showLevelUpIfDue(BuildContext context, AppState app) async {
   await _atRest(context);
   if (!context.mounted || _looking) return false;
+  if (!kLevelMoment.on(app.remoteHere)) return false;
   // One full-screen moment a day: on the day the first week's page or the
   // first month's rose, or the first day was celebrated
   // (lib/widgets/first_day.dart), a level waits for the next calm moment.

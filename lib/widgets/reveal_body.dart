@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
@@ -7,6 +8,7 @@ import '../data/goals.dart';
 import '../measure/card_read.dart';
 import '../measure/screens.dart' show seenOf;
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import '../state/debug_looks.dart';
 import '../sync/reports.dart';
 import '../theme.dart';
@@ -70,9 +72,101 @@ class _RevealBodyState extends State<RevealBody> {
   bool _simplyOpen = false;
   bool _counterOpen = false;
 
+  /// The parts under the answer, in order: this page's own as built, where
+  /// the trap comes after what can be opened; the server's once it says
+  /// something else ([kBackParts]).
+  static List<String> get _parts {
+    final List<String> parts = kBackParts.value;
+    return listEquals(parts, kBackParts.fallback)
+        ? const ['simply', 'other', 'trap', 'keep', 'ask']
+        : parts;
+  }
+
+  /// A part by its name in [kBackParts], with the room over it; nothing where
+  /// the card has none of it, or this page does not show it.
+  List<Widget> _part(Pill pill, List<String> parts, String name) {
+    final bool move = pill.showsMove && parts.contains('keep');
+    switch (name) {
+      case 'simply' when pill.hasSimply:
+        return [
+          const SizedBox(height: 14),
+          if (_simplyOpen)
+            _Panel(
+              label: context.l10n.putSimplyCaps,
+              body: pill.simply,
+              ink: widget.ink,
+              wash: widget.wash,
+            )
+          else
+            _TextAction(
+              ink: widget.ink,
+              icon: Icons.child_care_rounded,
+              label: context.l10n.explainLikeImThree,
+              onTap: () => setState(() => _simplyOpen = true),
+            ),
+        ];
+      case 'other' when pill.hasCounterpoint:
+        return [
+          const SizedBox(height: 14),
+          if (_counterOpen)
+            _Panel(
+              label: context.l10n.whatTheOtherSideSaysCaps,
+              body: pill.counterpoint,
+              ink: widget.ink,
+              wash: widget.wash,
+            )
+          else
+            _TextAction(
+              ink: widget.ink,
+              icon: Icons.swap_horiz_rounded,
+              label: context.l10n.whatTheOtherSideSays,
+              onTap: () => setState(() => _counterOpen = true),
+            ),
+        ];
+      case 'trap' when pill.asksSomething && pill.trap.isNotEmpty:
+        return [
+          const SizedBox(height: 12),
+          Text(
+            context.l10n.theTrap(pill.trap),
+            style: AppText.body(
+              size: 13.5,
+              weight: FontWeight.w500,
+              height: 1.45,
+              color: quietInk(widget.ink, 0.75),
+            ),
+          ),
+        ];
+      // One box to end on: what to keep, or the question to ask yourself
+      // when the card has nothing to keep — both only on a card that asks
+      // for both. Two panels of take-aways read as homework.
+      case 'keep' when move:
+        return [
+          const SizedBox(height: 20),
+          _Panel(
+            label: context.l10n.barMoveCaps,
+            body: pill.barMove,
+            ink: widget.ink,
+            wash: widget.wash,
+          ),
+        ];
+      case 'ask' when pill.showsAsk:
+        return [
+          SizedBox(height: move ? 10 : 20),
+          _Panel(
+            label: context.l10n.askYourselfCaps,
+            body: pill.ask,
+            ink: widget.ink,
+            wash: widget.wash,
+          ),
+        ];
+    }
+    return const [];
+  }
+
   @override
   Widget build(BuildContext context) {
     final pill = widget.pill;
+    final List<String> parts = _parts;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,73 +195,7 @@ class _RevealBodyState extends State<RevealBody> {
           const SizedBox(height: 18),
           DiagramView(diagram: pill.diagram!, ink: widget.ink),
         ],
-        if (pill.hasSimply) ...[
-          const SizedBox(height: 14),
-          if (_simplyOpen)
-            _Panel(
-              label: context.l10n.putSimplyCaps,
-              body: pill.simply,
-              ink: widget.ink,
-              wash: widget.wash,
-            )
-          else
-            _TextAction(
-              ink: widget.ink,
-              icon: Icons.child_care_rounded,
-              label: context.l10n.explainLikeImThree,
-              onTap: () => setState(() => _simplyOpen = true),
-            ),
-        ],
-        if (pill.hasCounterpoint) ...[
-          const SizedBox(height: 14),
-          if (_counterOpen)
-            _Panel(
-              label: context.l10n.whatTheOtherSideSaysCaps,
-              body: pill.counterpoint,
-              ink: widget.ink,
-              wash: widget.wash,
-            )
-          else
-            _TextAction(
-              ink: widget.ink,
-              icon: Icons.swap_horiz_rounded,
-              label: context.l10n.whatTheOtherSideSays,
-              onTap: () => setState(() => _counterOpen = true),
-            ),
-        ],
-        if (pill.asksSomething && pill.trap.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          Text(
-            context.l10n.theTrap(pill.trap),
-            style: AppText.body(
-              size: 13.5,
-              weight: FontWeight.w500,
-              height: 1.45,
-              color: quietInk(widget.ink, 0.75),
-            ),
-          ),
-        ],
-        // One box to end on: what to keep, or the question to ask yourself
-        // when the card has nothing to keep — both only on a card that asks
-        // for both. Two panels of take-aways read as homework.
-        if (pill.showsMove) ...[
-          const SizedBox(height: 20),
-          _Panel(
-            label: context.l10n.barMoveCaps,
-            body: pill.barMove,
-            ink: widget.ink,
-            wash: widget.wash,
-          ),
-        ],
-        if (pill.showsAsk) ...[
-          SizedBox(height: pill.showsMove ? 10 : 20),
-          _Panel(
-            label: context.l10n.askYourselfCaps,
-            body: pill.ask,
-            ink: widget.ink,
-            wash: widget.wash,
-          ),
-        ],
+        for (final String part in parts) ..._part(pill, parts, part),
         const SizedBox(height: 13),
         _SourceTap(
           pill: pill,
@@ -1796,6 +1824,26 @@ class CardReveal extends StatefulWidget {
   State<CardReveal> createState() => _CardRevealState();
 }
 
+/// What the back of a card in words says beside its answer, from the top
+/// (`cards.back`): the trap; the lines that open something in the answer's
+/// place (the idea put simply, what the other side says, how the readers
+/// answered); then, at the foot of the card, where in a life it is useful
+/// and the box it ends on, what to keep or the question to ask oneself. Each
+/// only on a card that has it.
+///
+/// Out of the list, because no back does without them: the verdict and the
+/// answer, the working or the picture put behind a line when there is no
+/// room for them, and the foot with Go deeper and the source. A card drawn
+/// by its own page has its own back, changed from the server card by card.
+const RemoteParts kBackParts = RemoteParts(
+  'cards.back',
+  fallback: ['trap', 'simply', 'other', 'crowd', 'useful', 'keep', 'ask'],
+);
+
+/// The parts of [kBackParts] pinned to the foot of the card: the room a back
+/// has to spare goes over the first of them.
+const Set<String> _backFoot = {'useful', 'keep', 'ask'};
+
 /// What the back can show in the answer's place, one at a time.
 enum _Aside { none, scene, picture, working, simply, counter, crowd }
 
@@ -1831,15 +1879,18 @@ class _CardRevealState extends State<CardReveal> {
 
   bool get _hasPicture => widget.scene != null || widget.pill.diagram != null;
 
+  /// The parts this back holds beside its answer, in order.
+  List<String> get _parts => kBackParts.value;
+
   /// Every state the reader can reach on this card.
   List<_Aside> _asides(_Fit f) => [
     _Aside.none,
     if (f.tucked && widget.scene != null) _Aside.scene,
     if (f.tucked && widget.pill.diagram != null) _Aside.picture,
     if (f.tuckSteps) _Aside.working,
-    if (widget.pill.hasSimply) _Aside.simply,
-    if (widget.pill.hasCounterpoint) _Aside.counter,
-    if (widget.crowd != null) _Aside.crowd,
+    if (widget.pill.hasSimply && _parts.contains('simply')) _Aside.simply,
+    if (widget.pill.hasCounterpoint && _parts.contains('other')) _Aside.counter,
+    if (widget.crowd != null && _parts.contains('crowd')) _Aside.crowd,
   ];
 
   void _open(_Aside aside) {
@@ -2054,15 +2105,10 @@ class _CardRevealState extends State<CardReveal> {
         ),
       );
     }
-    if (words) {
-      // The trap belongs to the explanation, so it follows it straight
-      // away, before anything the reader can choose to open.
-      if (pill.asksSomething && pill.trap.isNotEmpty) {
-        gap(12);
-        final text = l10n.theTrap(pill.trap);
-        final style = _Type.trap(ink, f.small);
-        out.add(_Block(m.height(text, style, width), Text(text, style: style)));
-      }
+
+    /// What the back had no room for, each behind a line that opens it in
+    /// the answer's place.
+    void tucked() {
       if (f.tucked && widget.scene != null) {
         gap(6);
         out.add(
@@ -2096,38 +2142,157 @@ class _CardRevealState extends State<CardReveal> {
           ),
         );
       }
-      if (pill.hasSimply) {
-        gap(6);
-        out.add(
-          action(
-            l10n.explainLikeImThree,
-            Icons.child_care_rounded,
-            () => _open(_Aside.simply),
-          ),
-        );
+    }
+
+    final List<String> parts = _parts;
+    final keep = _Type.keep(ink, f.keep);
+    // With the crowd in the answer's place, the boxes the answer ends on
+    // wait for it: they are the answer's, and the crowd needs their room.
+    final bool boxes = aside != _Aside.crowd;
+    final bool move = boxes && pill.showsMove && parts.contains('keep');
+    // Where in a life the card pays off, when it is one of an area's own
+    // (data/goals.dart): "Useful for: Money and shopping", over the box to
+    // keep, so the thing to keep has its place to be used. With the answer
+    // only, and the first thing to give on a card short of room.
+    final Goal? area = words && !f.tight && parts.contains('useful')
+        ? Goal.bestFor(pill)
+        : null;
+
+    /// A part of [kBackParts] and the room over it, or null where this back,
+    /// in this state, has none of it.
+    (double, _Block)? part(String name) {
+      switch (name) {
+        // The trap belongs to the explanation, so it follows it straight
+        // away, before anything the reader can choose to open.
+        case 'trap' when words && pill.asksSomething && pill.trap.isNotEmpty:
+          final text = l10n.theTrap(pill.trap);
+          final style = _Type.trap(ink, f.small);
+          return (
+            12,
+            _Block(m.height(text, style, width), Text(text, style: style)),
+          );
+        case 'simply' when words && pill.hasSimply:
+          return (
+            6,
+            action(
+              l10n.explainLikeImThree,
+              Icons.child_care_rounded,
+              () => _open(_Aside.simply),
+            ),
+          );
+        case 'other' when words && pill.hasCounterpoint:
+          return (
+            6,
+            action(
+              l10n.whatTheOtherSideSays,
+              Icons.swap_horiz_rounded,
+              () => _open(_Aside.counter),
+            ),
+          );
+        case 'crowd' when words && crowd != null:
+          return (
+            6,
+            action(
+              crowd.title(l10n),
+              Icons.bar_chart_rounded,
+              () => _open(_Aside.crowd),
+              key: const ValueKey('crowd-toggle'),
+            ),
+          );
+        case 'useful' when area != null:
+          final String use = l10n.goalShelf(goalName(l10n, area));
+          final TextStyle style = _Type.useful(ink, f.source);
+          final double mark = f.source + 2;
+          return (
+            8,
+            _Block(
+              m.height(use, style, width - mark - 6),
+              Row(
+                key: const ValueKey('card-useful'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(top: 1),
+                    child: Icon(
+                      goalIcon(area),
+                      size: mark,
+                      color: quietInk(ink, 0.7),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(use, style: style)),
+                ],
+              ),
+            ),
+          );
+        case 'keep' when move:
+          return (
+            8,
+            _Block(
+              _Panel.heightFor(
+                l10n.barMoveCaps,
+                pill.barMove,
+                keep,
+                width,
+                m,
+                tight: f.tight,
+              ),
+              _Panel(
+                label: l10n.barMoveCaps,
+                body: pill.barMove,
+                ink: ink,
+                wash: pill.wash,
+                style: keep,
+                tight: f.tight,
+              ),
+            ),
+          );
+        case 'ask' when boxes && pill.showsAsk:
+          // Beside a box to keep, the question is the second voice, so it
+          // is set as the panel body rather than in bold.
+          final style = move ? _Type.panelBody(ink, f.small) : keep;
+          return (
+            8,
+            _Block(
+              _Panel.heightFor(
+                l10n.askYourselfCaps,
+                pill.ask,
+                style,
+                width,
+                m,
+                tight: f.tight,
+              ),
+              _Panel(
+                label: l10n.askYourselfCaps,
+                body: pill.ask,
+                ink: ink,
+                wash: pill.wash,
+                style: style,
+                tight: f.tight,
+              ),
+            ),
+          );
       }
-      if (pill.hasCounterpoint) {
-        gap(6);
-        out.add(
-          action(
-            l10n.whatTheOtherSideSays,
-            Icons.swap_horiz_rounded,
-            () => _open(_Aside.counter),
-          ),
-        );
+      return null;
+    }
+
+    // What stands under the answer, then the give, then what is pinned to
+    // the foot of the card: from the first of [_backFoot] on.
+    int foot = parts.indexWhere(_backFoot.contains);
+    if (foot < 0) foot = parts.length;
+    bool opened = !words;
+    for (final String name in parts.take(foot)) {
+      final placed = part(name);
+      if (placed == null) continue;
+      if (!opened && name != 'trap') {
+        tucked();
+        opened = true;
       }
-      if (crowd != null) {
-        gap(6);
-        out.add(
-          action(
-            crowd.title(l10n),
-            Icons.bar_chart_rounded,
-            () => _open(_Aside.crowd),
-            key: const ValueKey('crowd-toggle'),
-          ),
-        );
-      }
-    } else {
+      gap(placed.$1);
+      out.add(placed.$2);
+    }
+    if (!opened) tucked();
+    if (!words) {
       gap(visual ? 10 : 6);
       out.add(
         action(
@@ -2141,92 +2306,19 @@ class _CardRevealState extends State<CardReveal> {
 
     // The give, then the box the card ends on, pinned to the foot.
     out.add(_Block(16 * g));
-    // Where in a life the card pays off, when it is one of an area's own
-    // (data/goals.dart): "Useful for: Money and shopping", over the box to
-    // keep, so the thing to keep has its place to be used. With the answer
-    // only, and the first thing to give on a card short of room.
-    final Goal? area = aside == _Aside.none && !f.tight
-        ? Goal.bestFor(pill)
-        : null;
-    if (area != null) {
-      final String use = l10n.goalShelf(goalName(l10n, area));
-      final TextStyle style = _Type.useful(ink, f.source);
-      final double mark = f.source + 2;
-      out.add(
-        _Block(
-          m.height(use, style, width - mark - 6),
-          Row(
-            key: const ValueKey('card-useful'),
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(top: 1),
-                child: Icon(
-                  goalIcon(area),
-                  size: mark,
-                  color: quietInk(ink, 0.7),
-                ),
-              ),
-              const SizedBox(width: 6),
-              Expanded(child: Text(use, style: style)),
-            ],
-          ),
-        ),
-      );
-      gap(8);
+    bool first = true;
+    String? last;
+    for (final String name in parts.skip(foot)) {
+      final placed = part(name);
+      if (placed == null) continue;
+      if (!first) gap(placed.$1);
+      out.add(placed.$2);
+      first = false;
+      last = name;
     }
-    final keep = _Type.keep(ink, f.keep);
-    // With the crowd in the answer's place, the boxes the answer ends on
-    // wait for it: they are the answer's, and the crowd needs their room.
-    final bool boxes = aside != _Aside.crowd;
-    if (boxes && pill.showsMove) {
-      out.add(
-        _Block(
-          _Panel.heightFor(
-            l10n.barMoveCaps,
-            pill.barMove,
-            keep,
-            width,
-            m,
-            tight: f.tight,
-          ),
-          _Panel(
-            label: l10n.barMoveCaps,
-            body: pill.barMove,
-            ink: ink,
-            wash: pill.wash,
-            style: keep,
-            tight: f.tight,
-          ),
-        ),
-      );
-    }
-    if (boxes && pill.showsAsk) {
-      if (pill.showsMove) gap(8);
-      // Beside a box to keep, the question is the second voice, so it is
-      // set as the panel body rather than in bold.
-      final style = pill.showsMove ? _Type.panelBody(ink, f.small) : keep;
-      out.add(
-        _Block(
-          _Panel.heightFor(
-            l10n.askYourselfCaps,
-            pill.ask,
-            style,
-            width,
-            m,
-            tight: f.tight,
-          ),
-          _Panel(
-            label: l10n.askYourselfCaps,
-            body: pill.ask,
-            ink: ink,
-            wash: pill.wash,
-            style: style,
-            tight: f.tight,
-          ),
-        ),
-      );
-    }
+    // A box stands clear of the foot by its own edge; a line of words, as
+    // the one about where it is useful, needs room there too.
+    if (last != null && last != 'keep' && last != 'ask') gap(8);
     // The foot: Go deeper, and where the facts come from after it, with no
     // word Source before them (source_foot.dart). What kind of source it is
     // stays, where the card says: a study, a book, an institution, the data
