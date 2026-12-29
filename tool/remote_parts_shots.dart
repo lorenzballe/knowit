@@ -22,23 +22,41 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/books/summary_reader.dart';
+import 'package:astuto/data/books.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
+import 'package:astuto/explore/blocks/bets/bets_day.dart';
+import 'package:astuto/explore/blocks/bets/three.dart';
+import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/models/book_summary.dart' show SummaryRef;
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/path_steps.dart';
+import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/screens/archive_screen.dart';
+import 'package:astuto/screens/first_card_screen.dart';
+import 'package:astuto/screens/first_contact.dart';
 import 'package:astuto/screens/intro_screen.dart';
 import 'package:astuto/screens/journey_screen.dart';
+import 'package:astuto/screens/loves_screen.dart';
 import 'package:astuto/screens/paywall_screen.dart';
+import 'package:astuto/screens/profile_screen.dart';
 import 'package:astuto/screens/today_screen.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/account.dart';
+import 'package:astuto/sync/board.dart' show MemoryBoardStore;
 import 'package:astuto/sync/subscription.dart';
 import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/deeper_sheet.dart';
 import 'package:astuto/widgets/pill_card.dart';
+import 'package:astuto/widgets/pill_card_stack.dart';
+import 'package:astuto/widgets/streak_moment.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
 
-import '../test/explore/bets_host.dart' show loadBetsFonts;
+import '../test/explore/bets_host.dart'
+    show BetsPage, BetsTestHost, loadBetsFonts;
 
 class _Phone {
   const _Phone(this.size, this.top, this.bottom);
@@ -502,4 +520,354 @@ void main() {
       await _shoot(tester, 'journey-$name-2');
     });
   }
+
+  // ── Profile, and the streak told ─────────────────────────────────────
+
+  for (final String top in ['a', 'b', 'c']) {
+    testWidgets('profile top $top', (tester) async {
+      _serve(
+        parts: {
+          'looks': {'profileTop': top},
+        },
+      );
+      final AppState app = await _reader(tester);
+      await host(
+        tester,
+        Builder(
+          builder: (context) => Scaffold(
+            backgroundColor: context.p.surface,
+            body: SafeArea(
+              child: ProfileScreen(
+                app: app,
+                account: Account(
+                  uidOverride: 'me',
+                  boardsOverride: MemoryBoardStore(),
+                ),
+                onSignedOut: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await _shoot(tester, 'profile-top-$top');
+    });
+  }
+
+  for (final int days in [100, 365]) {
+    testWidgets('streak told at $days', (tester) async {
+      await host(
+        tester,
+        StreakMomentScreen(days: days, freezes: 2, plus: false),
+        phone: days == 365 ? _small : _tall,
+        frames: 30,
+      );
+      await _shoot(tester, 'streak-$days');
+    });
+  }
+
+  // ── The first run ────────────────────────────────────────────────────
+
+  testWidgets('loves six', (tester) async {
+    _serve(tunables: {'firstRun.lovesMost': 6});
+    const List<String> six = [
+      'space',
+      'psychology',
+      'food',
+      'history',
+      'music',
+      'economics',
+    ];
+    await host(tester, LovesScreen(onDone: (_) {}, initial: six));
+    await _shoot(tester, 'loves-six');
+    await host(
+      tester,
+      FirstMirrorScreen(loved: six, onDone: (_) {}, onFix: () {}),
+      phone: _small,
+    );
+    await _shoot(tester, 'loves-six-mirror');
+  });
+
+  for (final Brightness light in Brightness.values) {
+    testWidgets('first card second of two ${light.name}', (tester) async {
+      final AppState app = await _reader(
+        tester,
+        more: {'knowit.seenIds': <String>[]},
+      );
+      final List<Pill> two = [
+        for (final Pill p in PillBank.cards)
+          if (p.web == null && !p.asksSomething && p.scene == null) p,
+      ].take(2).toList();
+      await host(
+        tester,
+        FirstCardScreen(
+          app: app,
+          card: two.first,
+          more: two.sublist(1),
+          onDone: () {},
+        ),
+        light: light,
+      );
+      await _shoot(tester, 'first-card-1of2-${light.name}');
+      await tester.flingFrom(
+        tester.getCenter(find.byType(PillCardStack)),
+        const Offset(-260, 0),
+        1600,
+      );
+      await _frames(tester, 16);
+      await _shoot(tester, 'first-card-2of2-${light.name}');
+    });
+  }
+
+  // ── Today's challenge ────────────────────────────────────────────────
+
+  for (final (
+        String name,
+        Map<String, Object?> numbers,
+        Map<String, Object?> flags,
+        Brightness light,
+      )
+      in [
+        ('built', const {}, const {}, Brightness.dark),
+        ('no-hand', const {}, {'challenge.hand': false}, Brightness.dark),
+        (
+          'no-hand-line',
+          {'challenge.title': 44, 'challenge.facts': 1},
+          {'challenge.hand': false, 'challenge.line': true},
+          Brightness.light,
+        ),
+        (
+          'small-title-no-facts',
+          {'challenge.title': 26, 'challenge.facts': 0},
+          const {},
+          Brightness.dark,
+        ),
+        ('play-tall', {'challenge.play': 620}, const {}, Brightness.dark),
+      ]) {
+    testWidgets('challenge $name', (tester) async {
+      final AppState app = await _reader(tester);
+      await tester.runAsync(BetsDay.instance.load);
+      await tester.runAsync(ThreeDays.instance.load);
+      _serve(tunables: numbers, flags: flags);
+      await host(
+        tester,
+        SafeArea(
+          child: BetsPage(
+            host: BetsTestHost(app, records: true),
+            sections: [
+              for (final (String id, String title) in const [
+                ('three', ''),
+                ('line-of-day', 'Line of the day'),
+              ])
+                ExploreSection.fromJson({
+                  'id': id,
+                  'block': id,
+                  if (title.isNotEmpty) 'title': {'en': title},
+                }),
+            ],
+          ),
+        ),
+        light: light,
+      );
+      if (name.startsWith('play')) {
+        await tester.tap(find.byKey(const ValueKey('five-start')));
+        await _frames(tester, 14);
+        await _pictures(tester);
+      }
+      await _shoot(tester, 'challenge-$name');
+    });
+  }
+
+  // ── A side taken with no "why" ───────────────────────────────────────
+
+  testWidgets('no why', (tester) async {
+    _serve(tunables: {'cards.why': 0});
+    final Pill pill = PillBank.cards.firstWhere(
+      (p) => p.challenge is TakeASide && p.web == null,
+    );
+    final Map<String, Answer> given = {};
+    await host(
+      tester,
+      Builder(
+        builder: (context) => Scaffold(
+          backgroundColor: context.p.surface,
+          body: SafeArea(
+            child: PillCardStack(
+              isSaved: (_) => false,
+              onSave: (_) {},
+              onShare: (_) {},
+              deck: [pill],
+              index: 0,
+              onAdvance: () {},
+              answerFor: (id) => given[id],
+              reviewIds: const {},
+              onAnswer: (id, response, confidence, reason) =>
+                  given[id] = Answer(response),
+            ),
+          ),
+        ),
+      ),
+    );
+    await _shoot(tester, 'no-why-front');
+    await tester.tap(find.text((pill.challenge as TakeASide).positions.first));
+    await _frames(tester, 20);
+    await _shoot(tester, 'no-why-turned');
+  });
+
+  // ── A book ───────────────────────────────────────────────────────────
+
+  for (final (
+        String name,
+        int part,
+        bool end,
+        Map<String, Object?> numbers,
+        Map<String, Object?> flags,
+      )
+      in [
+        ('built', 0, false, const {}, const {}),
+        ('text-210', 0, false, {'books.text': 210}, const {}),
+        ('part-end-built', 0, true, const {}, const {}),
+        ('part-end-no-question', 0, true, const {}, {'books.check': false}),
+        ('second-free', 1, false, {'books.freeParts': 2}, const {}),
+        ('third-gate', 2, false, {'books.freeParts': 2}, const {}),
+      ]) {
+    testWidgets('book $name', (tester) async {
+      _serve(tunables: numbers, flags: flags);
+      final AppState app = await _reader(tester);
+      const String id = 'the-psychology-of-money';
+      await host(
+        tester,
+        SummaryReaderScreen(
+          app: app,
+          book: booksOf(
+            PillBank.live,
+            today: app.today,
+          ).firstWhere((b) => b.id == id),
+          summaryRef: PillBank.summaryOf(id)!,
+          at: part,
+        ),
+      );
+      if (end) {
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('summary-next')),
+          400,
+          scrollable: find.byType(Scrollable).last,
+        );
+        await _frames(tester, 6);
+      }
+      await _shoot(tester, 'book-$name');
+    });
+  }
+
+  for (final (String name, Map<String, Object?> flags) in [
+    ('built', const {}),
+    ('no-exercise', {'books.exercise': false}),
+    ('no-takeaway', {'books.takeaway': false}),
+    ('neither', {'books.exercise': false, 'books.takeaway': false}),
+  ]) {
+    testWidgets('book end $name', (tester) async {
+      _serve(flags: flags);
+      final AppState app = await _reader(tester, plus: true);
+      const String id = 'the-psychology-of-money';
+      final SummaryRef ref = PillBank.summaryOf(id)!;
+      await host(
+        tester,
+        SummaryReaderScreen(
+          app: app,
+          book: booksOf(
+            PillBank.live,
+            today: app.today,
+          ).firstWhere((b) => b.id == id),
+          summaryRef: ref,
+          at: ref.parts - 1,
+        ),
+      );
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('summary-finish')),
+        500,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.byKey(const ValueKey('summary-finish')));
+      await _frames(tester, 14);
+      await _shoot(tester, 'book-end-$name');
+    });
+  }
+
+  // ── A path's questions done, the archive, a line for the day ─────────
+
+  testWidgets('path end', (tester) async {
+    _serve(tunables: {'path.passPct': 40});
+    final AppState app = await _reader(tester, plus: true);
+    final LearnPath path = everySubjectPath().firstWhere(
+      (p) => p.chapters.first.steps.last is CheckStep,
+    );
+    final PathChapter chapter = path.chapters.first;
+    final List<Pill> asked = [
+      for (final PathStep s in chapter.steps)
+        if (s is CardsStep) ...s.cards,
+    ].take(5).toList();
+    await host(
+      tester,
+      PathCheckEnd(
+        app: app,
+        path: path,
+        check: chapter.steps.whereType<CheckStep>().last,
+        asked: asked,
+        right: [for (int i = 0; i < asked.length; i++) i.isEven && i < 4],
+      ),
+    );
+    await _shoot(tester, 'path-end-40');
+  });
+
+  testWidgets('archive of three days', (tester) async {
+    _serve(tunables: {'free.archiveDays': 3});
+    final AppState app = await _reader(tester);
+    await host(tester, ArchiveScreen(app: app, onBack: () {}));
+    final Finder locked = find.byKey(const ValueKey('archive-locked'));
+    await tester.scrollUntilVisible(
+      locked,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await _frames(tester, 6);
+    await _shoot(tester, 'archive-3-days');
+  });
+
+  testWidgets('line of the day, the server\'s', (tester) async {
+    final AppState app = await _reader(tester);
+    _serve(
+      parts: {
+        'explore': {
+          'lines': [
+            {
+              'text':
+                  'I will honour Christmas in my heart, and try to keep it '
+                  'all the year.',
+              'author': 'Charles Dickens',
+              'work': 'A Christmas Carol',
+              'year': '1843',
+              'theme': 'life',
+              'url': 'https://www.gutenberg.org/ebooks/46',
+              'on': dateKey(app.today),
+            },
+          ],
+        },
+      },
+    );
+    await host(
+      tester,
+      SafeArea(
+        child: BetsPage(
+          host: BetsTestHost(app, records: true),
+          sections: [
+            ExploreSection.fromJson({
+              'id': 'line-of-day',
+              'block': 'line-of-day',
+              'title': {'en': 'Line of the day'},
+            }),
+          ],
+        ),
+      ),
+    );
+    await _shoot(tester, 'line-of-day-server');
+  });
 }
