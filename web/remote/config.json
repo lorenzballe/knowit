@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "a665663760f787cc",
+ "hash": "c21ede41a9504146",
  "app": {
   "gate": null,
   "flags": {
@@ -4630,6 +4630,14 @@
   "subjects": {
    "science": {
     "art": "paths/science-ba85b874.webp",
+    "tone": [
+     "#040e0f",
+     "#497368",
+     "#6cc2a9",
+     "#7acaaf",
+     "#083d32",
+     "#021916"
+    ],
     "line": {
      "en": "Explain the world around you.",
      "it": "Spiega il mondo che hai intorno.",
@@ -4746,6 +4754,14 @@
    },
    "maths": {
     "art": "paths/maths-6d8f6ac0.webp",
+    "tone": [
+     "#04140e",
+     "#3b674e",
+     "#a4cfa2",
+     "#78cb89",
+     "#0d4935",
+     "#041f18"
+    ],
     "line": {
      "en": "Use numbers without fear.",
      "it": "Usa i numeri senza paura.",
@@ -4839,6 +4855,14 @@
    },
    "space": {
     "art": "paths/space-bdf8376f.webp",
+    "tone": [
+     "#030412",
+     "#0d194d",
+     "#4c77c1",
+     "#a3b2d3",
+     "#1d2b5d",
+     "#090e29"
+    ],
     "line": {
      "en": "Find your place in the universe.",
      "it": "Trova il tuo posto nell’universo.",
@@ -4956,6 +4980,14 @@
    },
    "psychology": {
     "art": "paths/psychology-86bf7dd4.webp",
+    "tone": [
+     "#160d25",
+     "#7b4f7f",
+     "#905fa3",
+     "#a96ed9",
+     "#260d65",
+     "#0e042c"
+    ],
     "line": {
      "en": "Know your mind, and use it better.",
      "it": "Conosci la tua mente e usala meglio.",
@@ -5102,6 +5134,14 @@
    },
    "economics": {
     "art": "paths/economics-e2ce8732.webp",
+    "tone": [
+     "#240d03",
+     "#8b541a",
+     "#d9ae33",
+     "#77ac4d",
+     "#073624",
+     "#021711"
+    ],
     "line": {
      "en": "See through prices, money and the news.",
      "it": "Guarda dietro i prezzi, i soldi e le notizie.",
@@ -5226,6 +5266,14 @@
    },
    "technology": {
     "art": "paths/technology-6afee521.webp",
+    "tone": [
+     "#040a19",
+     "#305372",
+     "#6fbeea",
+     "#52a3d0",
+     "#062553",
+     "#020e25"
+    ],
     "line": {
      "en": "Understand the machines you use.",
      "it": "Capisci le macchine che usi ogni giorno.",
@@ -5344,6 +5392,14 @@
    },
    "history": {
     "art": "paths/history-04d65bd2.webp",
+    "tone": [
+     "#1a0804",
+     "#926438",
+     "#b17641",
+     "#cf8f4a",
+     "#4b1b08",
+     "#200903"
+    ],
     "line": {
      "en": "See how we got here.",
      "it": "Guarda come siamo arrivati fin qui.",
@@ -5492,6 +5548,14 @@
    },
    "human_body": {
     "art": "paths/human-body-3ae4f9dd.webp",
+    "tone": [
+     "#19040d",
+     "#975257",
+     "#cf777b",
+     "#cf5862",
+     "#48081b",
+     "#20030f"
+    ],
     "line": {
      "en": "Know your body, and look after it.",
      "it": "Conosci il tuo corpo e prenditene cura.",
@@ -5609,6 +5673,14 @@
    },
    "philosophy": {
     "art": "paths/philosophy-815309c2.webp",
+    "tone": [
+     "#070926",
+     "#2c3683",
+     "#b0adb8",
+     "#8e98c9",
+     "#111646",
+     "#050820"
+    ],
     "line": {
      "en": "Think about what really matters.",
      "it": "Pensa a quello che conta davvero.",
@@ -5725,6 +5797,14 @@
    },
    "pop_culture": {
     "art": "paths/pop-culture-0c31fa18.webp",
+    "tone": [
+     "#1f0b15",
+     "#8a4d5e",
+     "#d06684",
+     "#cd5970",
+     "#440726",
+     "#3c1a2a"
+    ],
     "line": {
      "en": "See what’s behind what everyone shares.",
      "it": "Guarda cosa c’è dietro quello che tutti condividono.",
@@ -5820,6 +5900,14 @@
    },
    "nature": {
     "art": "paths/nature-028ea15e.webp",
+    "tone": [
+     "#04140e",
+     "#4c6b4d",
+     "#4c8d68",
+     "#66b76a",
+     "#083825",
+     "#031d14"
+    ],
     "line": {
      "en": "Understand the living world.",
      "it": "Capisci il mondo vivente.",
@@ -5936,6 +6024,14 @@
    },
    "language": {
     "art": "paths/language-189ed306.webp",
+    "tone": [
+     "#041215",
+     "#607a73",
+     "#9bc7b5",
+     "#78cac1",
+     "#08454b",
+     "#021e22"
+    ],
     "line": {
      "en": "Know where your words come from.",
      "it": "Scopri da dove vengono le tue parole.",
@@ -6029,6 +6125,14 @@
    },
    "weird_facts": {
     "art": "paths/weird-facts-16850e8f.webp",
+    "tone": [
+     "#14051c",
+     "#824b80",
+     "#c857ab",
+     "#d57ad9",
+     "#4c0e78",
+     "#170326"
+    ],
     "line": {
      "en": "The strangest true things, explained.",
      "it": "Le cose vere più strane, spiegate.",
@@ -6120,6 +6224,14 @@
    },
    "sport": {
     "art": "paths/sport-fe04b4eb.webp",
+    "tone": [
+     "#061108",
+     "#3b5f29",
+     "#a5d14e",
+     "#7dc240",
+     "#0c3f1b",
+     "#041e10"
+    ],
     "line": {
      "en": "See in sport what others miss.",
      "it": "Vedi nello sport quello che agli altri sfugge.",
@@ -6216,6 +6328,14 @@
    },
    "cinema": {
     "art": "paths/cinema-680bd30d.webp",
+    "tone": [
+     "#0a051c",
+     "#533d85",
+     "#ae7abf",
+     "#9c65d8",
+     "#200a66",
+     "#0c032e"
+    ],
     "line": {
      "en": "See how films win you over.",
      "it": "Scopri come fanno i film a catturarti.",
@@ -6311,6 +6431,14 @@
    },
    "music": {
     "art": "paths/music-de4e207f.webp",
+    "tone": [
+     "#170631",
+     "#64307e",
+     "#964b84",
+     "#773393",
+     "#29084a",
+     "#18042c"
+    ],
     "line": {
      "en": "Hear what’s inside the songs you love.",
      "it": "Senti cosa c’è dentro le canzoni che ami.",
@@ -6403,6 +6531,14 @@
    },
    "art": {
     "art": "paths/art-55357351.webp",
+    "tone": [
+     "#1c0313",
+     "#98455a",
+     "#b2847e",
+     "#eb6751",
+     "#670744",
+     "#340426"
+    ],
     "line": {
      "en": "Look at art and know what you see.",
      "it": "Guarda un’opera d’arte e capisci cosa vedi.",
@@ -6498,6 +6634,14 @@
    },
    "medicine": {
     "art": "paths/medicine-aa2e856f.webp",
+    "tone": [
+     "#180506",
+     "#82453f",
+     "#eaa798",
+     "#d46e5f",
+     "#4d0c0f",
+     "#210407"
+    ],
     "line": {
      "en": "Understand your doctor, and your choices.",
      "it": "Capisci il tuo medico e le tue scelte.",
@@ -6642,6 +6786,14 @@
    },
    "food": {
     "art": "paths/food-88a4302b.webp",
+    "tone": [
+     "#1f0508",
+     "#823c2b",
+     "#eb9552",
+     "#cc6549",
+     "#4a0c17",
+     "#22050d"
+    ],
     "line": {
      "en": "Cook better, eat better, skip the myths.",
      "it": "Cucina meglio, mangia meglio, lascia perdere i miti.",
@@ -6737,6 +6889,14 @@
    },
    "life": {
     "art": "paths/life-df000197.webp",
+    "tone": [
+     "#1c0a0e",
+     "#895f53",
+     "#edc1a6",
+     "#daa080",
+     "#5a2228",
+     "#270c14"
+    ],
     "line": {
      "en": "Small skills for better days.",
      "it": "Piccole abilità per giorni migliori.",
@@ -6879,6 +7039,14 @@
    },
    "thinking": {
     "art": "paths/thinking-5664f255.webp",
+    "tone": [
+     "#0a0a0c",
+     "#696461",
+     "#b4ada2",
+     "#b4aa9b",
+     "#252228",
+     "#0c0b10"
+    ],
     "line": {
      "en": "Catch the mistakes everyone makes.",
      "it": "Riconosci gli errori che facciamo tutti.",
@@ -7395,6 +7563,14 @@
   "skills": {
    "critical": {
     "art": "paths/skill-critical-1dc25881.webp",
+    "tone": [
+     "#1c0704",
+     "#895435",
+     "#e6ae7a",
+     "#d99656",
+     "#591f09",
+     "#260b03"
+    ],
     "chapters": [
      {
       "id": "cr-bias",
@@ -7475,6 +7651,14 @@
    },
    "decisions": {
     "art": "paths/skill-decisions-5f59fb02.webp",
+    "tone": [
+     "#040618",
+     "#51557e",
+     "#aaa6c0",
+     "#7f9bdb",
+     "#0d1f61",
+     "#03081f"
+    ],
     "chapters": [
      {
       "id": "de-before",
@@ -7601,6 +7785,14 @@
    },
    "money": {
     "art": "paths/skill-money-43f36e1c.webp",
+    "tone": [
+     "#09110c",
+     "#636d44",
+     "#bebd76",
+     "#83b866",
+     "#0d3d27",
+     "#031910"
+    ],
     "chapters": [
      {
       "id": "prices",
@@ -7683,6 +7875,14 @@
    },
    "numbers": {
     "art": "paths/skill-numbers-acfbd739.webp",
+    "tone": [
+     "#041109",
+     "#53744d",
+     "#b0c088",
+     "#75c26c",
+     "#093b1e",
+     "#02170b"
+    ],
     "chapters": [
      {
       "id": "ma-day",
@@ -7763,6 +7963,14 @@
    },
    "talk": {
     "art": "paths/skill-talk-213152d0.webp",
+    "tone": [
+     "#041217",
+     "#677c76",
+     "#93a297",
+     "#7ebdae",
+     "#08383f",
+     "#02161a"
+    ],
     "chapters": [
      {
       "id": "ta-ask",
@@ -7839,6 +8047,14 @@
    },
    "persuade": {
     "art": "paths/skill-persuade-cd9436a5.webp",
+    "tone": [
+     "#180412",
+     "#8e505e",
+     "#e17a92",
+     "#d67887",
+     "#500929",
+     "#210315"
+    ],
     "chapters": [
      {
       "id": "pe-how",
@@ -7920,6 +8136,14 @@
    },
    "people": {
     "art": "paths/skill-people-49400e89.webp",
+    "tone": [
+     "#0f0724",
+     "#88578a",
+     "#cb7dbb",
+     "#b080d3",
+     "#27105f",
+     "#0e052a"
+    ],
     "chapters": [
      {
       "id": "pp-feel",
@@ -8002,6 +8226,14 @@
    },
    "fakes": {
     "art": "paths/skill-fakes-d5f8a04f.webp",
+    "tone": [
+     "#1f0d0d",
+     "#a47564",
+     "#dc957a",
+     "#d57663",
+     "#4d0c10",
+     "#210407"
+    ],
     "chapters": [
      {
       "id": "fa-health",
@@ -8105,6 +8337,14 @@
    },
    "science": {
     "art": "paths/skill-science-fcbdf52f.webp",
+    "tone": [
+     "#040e0d",
+     "#5d7c6a",
+     "#aab980",
+     "#77c49e",
+     "#083d32",
+     "#021915"
+    ],
     "chapters": [
      {
       "id": "sc-knows",
@@ -8187,6 +8427,14 @@
    },
    "focus": {
     "art": "paths/skill-focus-4bd2dca3.webp",
+    "tone": [
+     "#1b0a04",
+     "#926f45",
+     "#e5a161",
+     "#dcb05c",
+     "#5a2a09",
+     "#260e03"
+    ],
     "chapters": [
      {
       "id": "fc-back",
@@ -8289,6 +8537,14 @@
    },
    "lead": {
     "art": "paths/skill-lead-d347c4e5.webp",
+    "tone": [
+     "#140624",
+     "#986e91",
+     "#8a4cac",
+     "#ca94d8",
+     "#3d1070",
+     "#160431"
+    ],
     "chapters": [
      {
       "id": "le-work",
@@ -8369,6 +8625,14 @@
    },
    "culture": {
     "art": "paths/skill-culture-4d5561a7.webp",
+    "tone": [
+     "#071022",
+     "#777c76",
+     "#81949d",
+     "#84b2c8",
+     "#0a2e5b",
+     "#021128"
+    ],
     "chapters": [
      {
       "id": "cu-art",

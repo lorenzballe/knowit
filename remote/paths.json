@@ -4,6 +4,7 @@
   "subjects": {
     "science": {
       "art": "paths/science-ba85b874.webp",
+      "tone": ["#040e0f", "#497368", "#6cc2a9", "#7acaaf", "#083d32", "#021916"],
       "line": {"en": "Explain the world around you.", "it": "Spiega il mondo che hai intorno.", "de": "Erklär dir die Welt um dich herum.", "es": "Explica el mundo que te rodea.", "fr": "Explique le monde qui t’entoure.", "ja": "身のまわりの世界を説明できるようになる。", "ko": "내 주변의 세상을 설명한다.", "nl": "Verklaar de wereld om je heen.", "pl": "Wyjaśnij świat wokół siebie.", "pt": "Explica o mundo à tua volta.", "ru": "Объясни мир вокруг себя.", "tr": "Çevrendeki dünyayı açıkla.", "zh": "解释你身边的世界。"},
       "chapters": [
         {
@@ -32,6 +33,7 @@
     },
     "maths": {
       "art": "paths/maths-6d8f6ac0.webp",
+      "tone": ["#04140e", "#3b674e", "#a4cfa2", "#78cb89", "#0d4935", "#041f18"],
       "line": {"en": "Use numbers without fear.", "it": "Usa i numeri senza paura.", "de": "Geh ohne Angst mit Zahlen um.", "es": "Usa los números sin miedo.", "fr": "Utilise les chiffres sans crainte.", "ja": "数字をこわがらずに使う。", "ko": "겁내지 않고 숫자를 쓴다.", "nl": "Gebruik cijfers zonder angst.", "pl": "Używaj liczb bez strachu.", "pt": "Usa os números sem medo.", "ru": "Обращайся с числами без страха.", "tr": "Sayıları korkmadan kullan.", "zh": "不怕数字，用好数字。"},
       "chapters": [
         {
@@ -55,6 +57,7 @@
     },
     "space": {
       "art": "paths/space-bdf8376f.webp",
+      "tone": ["#030412", "#0d194d", "#4c77c1", "#a3b2d3", "#1d2b5d", "#090e29"],
       "line": {"en": "Find your place in the universe.", "it": "Trova il tuo posto nell’universo.", "de": "Finde deinen Platz im Universum.", "es": "Encuentra tu lugar en el universo.", "fr": "Trouve ta place dans l’univers.", "ja": "宇宙での自分の場所を知る。", "ko": "우주에서 내 자리를 찾는다.", "nl": "Vind je plek in het heelal.", "pl": "Znajdź swoje miejsce we wszechświecie.", "pt": "Encontra o teu lugar no universo.", "ru": "Найди своё место во Вселенной.", "tr": "Evrendeki yerini bul.", "zh": "找到你在宇宙中的位置。"},
       "chapters": [
         {
@@ -83,6 +86,7 @@
     },
     "psychology": {
       "art": "paths/psychology-86bf7dd4.webp",
+      "tone": ["#160d25", "#7b4f7f", "#905fa3", "#a96ed9", "#260d65", "#0e042c"],
       "line": {"en": "Know your mind, and use it better.", "it": "Conosci la tua mente e usala meglio.", "de": "Versteh deinen Kopf und nutze ihn besser.", "es": "Conoce tu mente y úsala mejor.", "fr": "Comprends ton esprit et sers-t’en mieux.", "ja": "自分の心を知り、うまく使う。", "ko": "내 마음을 알고 더 잘 쓴다.", "nl": "Ken je brein en gebruik het beter.", "pl": "Poznaj swój umysł i używaj go lepiej.", "pt": "Conhece a tua mente e usa-a melhor.", "ru": "Узнай свой ум и пользуйся им лучше.", "tr": "Zihnini tanı, onu daha iyi kullan.", "zh": "了解你的大脑，用得更好。"},
       "chapters": [
         {
@@ -118,6 +122,7 @@
     },
     "economics": {
       "art": "paths/economics-e2ce8732.webp",
+      "tone": ["#240d03", "#8b541a", "#d9ae33", "#77ac4d", "#073624", "#021711"],
       "line": {"en": "See through prices, money and the news.", "it": "Guarda dietro i prezzi, i soldi e le notizie.", "de": "Durchschau Preise, Geld und Nachrichten.", "es": "Mira detrás de los precios, el dinero y las noticias.", "fr": "Vois clair dans les prix, l’argent et l’actualité.", "ja": "価格、お金、ニュースの裏側を見抜く。", "ko": "가격, 돈, 뉴스의 속을 들여다본다.", "nl": "Kijk door prijzen, geld en nieuws heen.", "pl": "Przejrzyj ceny, pieniądze i wiadomości.", "pt": "Vê por trás dos preços, do dinheiro e das notícias.", "ru": "Смотри сквозь цены, деньги и новости.", "tr": "Fiyatların, paranın ve haberlerin ardını gör.", "zh": "看透价格、金钱和新闻。"},
       "chapters": [
         {
@@ -147,6 +152,7 @@
     },
     "technology": {
       "art": "paths/technology-6afee521.webp",
+      "tone": ["#040a19", "#305372", "#6fbeea", "#52a3d0", "#062553", "#020e25"],
       "line": {"en": "Understand the machines you use.", "it": "Capisci le macchine che usi ogni giorno.", "de": "Versteh die Geräte, die du täglich nutzt.", "es": "Entiende las máquinas que usas cada día.", "fr": "Comprends les machines que tu utilises.", "ja": "毎日使う機械のしくみがわかる。", "ko": "매일 쓰는 기계를 이해한다.", "nl": "Begrijp de apparaten die je gebruikt.", "pl": "Zrozum urządzenia, których używasz.", "pt": "Compreende as máquinas que usas.", "ru": "Пойми технику, которой пользуешься.", "tr": "Kullandığın makineleri anla.", "zh": "弄懂你每天用的机器。"},
       "chapters": [
         {
@@ -176,6 +182,7 @@
     },
     "history": {
       "art": "paths/history-04d65bd2.webp",
+      "tone": ["#1a0804", "#926438", "#b17641", "#cf8f4a", "#4b1b08", "#200903"],
       "line": {"en": "See how we got here.", "it": "Guarda come siamo arrivati fin qui.", "de": "Sieh, wie wir hierher gekommen sind.", "es": "Descubre cómo hemos llegado hasta aquí.", "fr": "Vois comment on en est arrivés là.", "ja": "私たちがどう今にたどり着いたかを知る。", "ko": "우리가 어떻게 여기까지 왔는지 본다.", "nl": "Zie hoe we hier gekomen zijn.", "pl": "Zobacz, jak doszliśmy do dziś.", "pt": "Vê como chegámos até aqui.", "ru": "Узнай, как мы сюда пришли.", "tr": "Buraya nasıl geldiğimizi gör.", "zh": "看看我们如何走到今天。"},
       "chapters": [
         {
@@ -194,6 +201,7 @@
     },
     "human_body": {
       "art": "paths/human-body-3ae4f9dd.webp",
+      "tone": ["#19040d", "#975257", "#cf777b", "#cf5862", "#48081b", "#20030f"],
       "line": {"en": "Know your body, and look after it.", "it": "Conosci il tuo corpo e prenditene cura.", "de": "Kenne deinen Körper und sorge gut für ihn.", "es": "Conoce tu cuerpo y cuídalo.", "fr": "Connais ton corps et prends-en soin.", "ja": "自分の体を知り、いたわる。", "ko": "내 몸을 알고 돌본다.", "nl": "Ken je lichaam en zorg er goed voor.", "pl": "Poznaj swoje ciało i dbaj o nie.", "pt": "Conhece o teu corpo e cuida dele.", "ru": "Узнай своё тело и заботься о нём.", "tr": "Vücudunu tanı ve ona iyi bak.", "zh": "了解你的身体，照顾好它。"},
       "chapters": [
         {
@@ -222,6 +230,7 @@
     },
     "philosophy": {
       "art": "paths/philosophy-815309c2.webp",
+      "tone": ["#070926", "#2c3683", "#b0adb8", "#8e98c9", "#111646", "#050820"],
       "line": {"en": "Think about what really matters.", "it": "Pensa a quello che conta davvero.", "de": "Denk über das nach, was wirklich zählt.", "es": "Piensa en lo que de verdad importa.", "fr": "Réfléchis à ce qui compte vraiment.", "ja": "本当に大切なことを考える。", "ko": "정말 중요한 것을 생각한다.", "nl": "Denk na over wat er echt toe doet.", "pl": "Zastanów się nad tym, co naprawdę ważne.", "pt": "Pensa no que realmente importa.", "ru": "Думай о том, что действительно важно.", "tr": "Gerçekten önemli olanı düşün.", "zh": "思考真正重要的事。"},
       "chapters": [
         {
@@ -250,6 +259,7 @@
     },
     "pop_culture": {
       "art": "paths/pop-culture-0c31fa18.webp",
+      "tone": ["#1f0b15", "#8a4d5e", "#d06684", "#cd5970", "#440726", "#3c1a2a"],
       "line": {"en": "See what’s behind what everyone shares.", "it": "Guarda cosa c’è dietro quello che tutti condividono.", "de": "Sieh, was hinter dem steckt, was alle teilen.", "es": "Mira qué hay detrás de lo que todos comparten.", "fr": "Vois ce qui se cache derrière ce que tout le monde partage.", "ja": "みんながシェアするものの裏側を見る。", "ko": "모두가 공유하는 것의 뒷면을 본다.", "nl": "Zie wat er schuilt achter wat iedereen deelt.", "pl": "Zobacz, co kryje się za tym, co wszyscy udostępniają.", "pt": "Vê o que está por trás do que todos partilham.", "ru": "Узнай, что стоит за тем, чем все делятся.", "tr": "Herkesin paylaştıklarının ardını gör.", "zh": "看清人人转发的背后。"},
       "chapters": [
         {
@@ -273,6 +283,7 @@
     },
     "nature": {
       "art": "paths/nature-028ea15e.webp",
+      "tone": ["#04140e", "#4c6b4d", "#4c8d68", "#66b76a", "#083825", "#031d14"],
       "line": {"en": "Understand the living world.", "it": "Capisci il mondo vivente.", "de": "Versteh die lebendige Welt.", "es": "Entiende el mundo vivo.", "fr": "Comprends le monde vivant.", "ja": "生きものの世界がわかる。", "ko": "살아 있는 세계를 이해한다.", "nl": "Begrijp de levende wereld.", "pl": "Zrozum świat żywy.", "pt": "Compreende o mundo vivo.", "ru": "Пойми живой мир.", "tr": "Canlılar dünyasını anla.", "zh": "理解生命的世界。"},
       "chapters": [
         {
@@ -301,6 +312,7 @@
     },
     "language": {
       "art": "paths/language-189ed306.webp",
+      "tone": ["#041215", "#607a73", "#9bc7b5", "#78cac1", "#08454b", "#021e22"],
       "line": {"en": "Know where your words come from.", "it": "Scopri da dove vengono le tue parole.", "de": "Finde heraus, woher deine Wörter kommen.", "es": "Descubre de dónde vienen tus palabras.", "fr": "Découvre d’où viennent tes mots.", "ja": "自分の言葉がどこから来たかを知る。", "ko": "내가 쓰는 말이 어디서 왔는지 안다.", "nl": "Ontdek waar je woorden vandaan komen.", "pl": "Dowiedz się, skąd biorą się twoje słowa.", "pt": "Descobre de onde vêm as tuas palavras.", "ru": "Узнай, откуда взялись твои слова.", "tr": "Sözcüklerinin nereden geldiğini öğren.", "zh": "知道你的词语从哪里来。"},
       "chapters": [
         {
@@ -324,6 +336,7 @@
     },
     "weird_facts": {
       "art": "paths/weird-facts-16850e8f.webp",
+      "tone": ["#14051c", "#824b80", "#c857ab", "#d57ad9", "#4c0e78", "#170326"],
       "line": {"en": "The strangest true things, explained.", "it": "Le cose vere più strane, spiegate.", "de": "Die seltsamsten wahren Dinge, erklärt.", "es": "Las cosas ciertas más raras, explicadas.", "fr": "Les choses vraies les plus étranges, expliquées.", "ja": "うそみたいな本当の話を、理由まで。", "ko": "가장 이상한 진짜 이야기, 그 이유까지.", "nl": "De vreemdste ware dingen, uitgelegd.", "pl": "Najdziwniejsze prawdziwe rzeczy, wyjaśnione.", "pt": "As coisas verdadeiras mais estranhas, explicadas.", "ru": "Самые странные правдивые вещи и почему они такие.", "tr": "En tuhaf gerçekler, nedenleriyle.", "zh": "最奇怪的真事，讲清缘由。"},
       "chapters": [
         {
@@ -346,6 +359,7 @@
     },
     "sport": {
       "art": "paths/sport-fe04b4eb.webp",
+      "tone": ["#061108", "#3b5f29", "#a5d14e", "#7dc240", "#0c3f1b", "#041e10"],
       "line": {"en": "See in sport what others miss.", "it": "Vedi nello sport quello che agli altri sfugge.", "de": "Sieh im Sport, was andere übersehen.", "es": "Ve en el deporte lo que a otros se les escapa.", "fr": "Vois dans le sport ce que les autres ratent.", "ja": "スポーツで、人が見のがすものを見る。", "ko": "스포츠에서 남들이 놓치는 것을 본다.", "nl": "Zie in sport wat anderen missen.", "pl": "Zobacz w sporcie to, co umyka innym.", "pt": "Vê no desporto o que escapa aos outros.", "ru": "Замечай в спорте то, что упускают другие.", "tr": "Sporda başkalarının kaçırdığını gör.", "zh": "看懂体育里别人忽略的。"},
       "chapters": [
         {
@@ -369,6 +383,7 @@
     },
     "cinema": {
       "art": "paths/cinema-680bd30d.webp",
+      "tone": ["#0a051c", "#533d85", "#ae7abf", "#9c65d8", "#200a66", "#0c032e"],
       "line": {"en": "See how films win you over.", "it": "Scopri come fanno i film a catturarti.", "de": "Sieh, wie Filme dich packen.", "es": "Descubre cómo te atrapan las películas.", "fr": "Vois comment les films te captivent.", "ja": "映画が心をつかむしくみを知る。", "ko": "영화가 어떻게 마음을 사로잡는지 본다.", "nl": "Zie hoe films je raken.", "pl": "Zobacz, jak filmy cię wciągają.", "pt": "Vê como os filmes te agarram.", "ru": "Узнай, как фильмы тебя захватывают.", "tr": "Filmlerin seni nasıl yakaladığını gör.", "zh": "看懂电影如何抓住你。"},
       "chapters": [
         {
@@ -392,6 +407,7 @@
     },
     "music": {
       "art": "paths/music-de4e207f.webp",
+      "tone": ["#170631", "#64307e", "#964b84", "#773393", "#29084a", "#18042c"],
       "line": {"en": "Hear what’s inside the songs you love.", "it": "Senti cosa c’è dentro le canzoni che ami.", "de": "Hör, was in deinen Lieblingsliedern steckt.", "es": "Escucha lo que hay dentro de las canciones que amas.", "fr": "Entends ce qu’il y a dans les chansons que tu aimes.", "ja": "好きな曲の中身が聞こえるようになる。", "ko": "좋아하는 노래 속에 든 것을 듣는다.", "nl": "Hoor wat er in je favoriete nummers zit.", "pl": "Usłysz, co kryje się w ulubionych piosenkach.", "pt": "Ouve o que há dentro das canções que adoras.", "ru": "Услышь, что внутри любимых песен.", "tr": "Sevdiğin şarkıların içinde ne var, duy.", "zh": "听出你爱的歌里藏着什么。"},
       "chapters": [
         {
@@ -414,6 +430,7 @@
     },
     "art": {
       "art": "paths/art-55357351.webp",
+      "tone": ["#1c0313", "#98455a", "#b2847e", "#eb6751", "#670744", "#340426"],
       "line": {"en": "Look at art and know what you see.", "it": "Guarda un’opera d’arte e capisci cosa vedi.", "de": "Schau Kunst an und versteh, was du siehst.", "es": "Mira el arte y entiende lo que ves.", "fr": "Regarde l’art et comprends ce que tu vois.", "ja": "アートを見て、何が見えているかがわかる。", "ko": "예술을 보고 무엇을 보는지 안다.", "nl": "Kijk naar kunst en begrijp wat je ziet.", "pl": "Patrz na sztukę i rozumiej, co widzisz.", "pt": "Olha para a arte e percebe o que vês.", "ru": "Смотри на искусство и понимай, что видишь.", "tr": "Sanata bak ve ne gördüğünü anla.", "zh": "看艺术，也看得懂。"},
       "chapters": [
         {
@@ -437,6 +454,7 @@
     },
     "medicine": {
       "art": "paths/medicine-aa2e856f.webp",
+      "tone": ["#180506", "#82453f", "#eaa798", "#d46e5f", "#4d0c0f", "#210407"],
       "line": {"en": "Understand your doctor, and your choices.", "it": "Capisci il tuo medico e le tue scelte.", "de": "Versteh deinen Arzt und deine Möglichkeiten.", "es": "Entiende a tu médico y tus opciones.", "fr": "Comprends ton médecin et tes choix.", "ja": "医師の話と、自分の選択肢がわかる。", "ko": "의사의 말과 내 선택지를 이해한다.", "nl": "Begrijp je arts en je keuzes.", "pl": "Zrozum swojego lekarza i swoje wybory.", "pt": "Compreende o teu médico e as tuas escolhas.", "ru": "Пойми своего врача и свой выбор.", "tr": "Doktorunu ve seçeneklerini anla.", "zh": "听懂医生的话，看清自己的选择。"},
       "chapters": [
         {
@@ -468,6 +486,7 @@
     },
     "food": {
       "art": "paths/food-88a4302b.webp",
+      "tone": ["#1f0508", "#823c2b", "#eb9552", "#cc6549", "#4a0c17", "#22050d"],
       "line": {"en": "Cook better, eat better, skip the myths.", "it": "Cucina meglio, mangia meglio, lascia perdere i miti.", "de": "Koch besser, iss besser, vergiss die Mythen.", "es": "Cocina mejor, come mejor y olvida los mitos.", "fr": "Cuisine mieux, mange mieux, oublie les mythes.", "ja": "おいしく作り、よく食べ、迷信にまどわされない。", "ko": "더 잘 요리하고, 더 잘 먹고, 속설은 거른다.", "nl": "Kook beter, eet beter, vergeet de mythes.", "pl": "Gotuj lepiej, jedz lepiej, zapomnij o mitach.", "pt": "Cozinha melhor, come melhor, esquece os mitos.", "ru": "Готовь лучше, ешь лучше, забудь мифы.", "tr": "Daha iyi pişir, daha iyi ye, mitleri geç.", "zh": "做得更好，吃得更好，不信谣传。"},
       "chapters": [
         {
@@ -491,6 +510,7 @@
     },
     "life": {
       "art": "paths/life-df000197.webp",
+      "tone": ["#1c0a0e", "#895f53", "#edc1a6", "#daa080", "#5a2228", "#270c14"],
       "line": {"en": "Small skills for better days.", "it": "Piccole abilità per giorni migliori.", "de": "Kleine Fähigkeiten für bessere Tage.", "es": "Pequeñas habilidades para días mejores.", "fr": "De petits savoir-faire pour de meilleurs jours.", "ja": "よりよい毎日のための小さな力。", "ko": "더 나은 하루를 위한 작은 기술.", "nl": "Kleine vaardigheden voor betere dagen.", "pl": "Małe umiejętności na lepsze dni.", "pt": "Pequenas competências para dias melhores.", "ru": "Маленькие умения для хороших дней.", "tr": "Daha iyi günler için küçük beceriler.", "zh": "让每天更好的小本领。"},
       "chapters": [
         {
@@ -525,6 +545,7 @@
     },
     "thinking": {
       "art": "paths/thinking-5664f255.webp",
+      "tone": ["#0a0a0c", "#696461", "#b4ada2", "#b4aa9b", "#252228", "#0c0b10"],
       "line": {"en": "Catch the mistakes everyone makes.", "it": "Riconosci gli errori che facciamo tutti.", "de": "Erkenne die Denkfehler, die alle machen.", "es": "Detecta los errores que cometemos todos.", "fr": "Repère les erreurs que tout le monde fait.", "ja": "誰もがするまちがいに気づく。", "ko": "누구나 하는 실수를 알아챈다.", "nl": "Herken de denkfouten die iedereen maakt.", "pl": "Wyłap błędy, które popełniają wszyscy.", "pt": "Apanha os erros que todos cometemos.", "ru": "Замечай ошибки, которые делают все.", "tr": "Herkesin yaptığı hataları fark et.", "zh": "看穿人人都会犯的错。"},
       "chapters": [
         {
@@ -580,6 +601,7 @@
   "skills": {
     "critical": {
       "art": "paths/skill-critical-1dc25881.webp",
+      "tone": ["#1c0704", "#895435", "#e6ae7a", "#d99656", "#591f09", "#260b03"],
       "chapters": [
         {
           "id": "cr-bias",
@@ -602,6 +624,7 @@
     },
     "decisions": {
       "art": "paths/skill-decisions-5f59fb02.webp",
+      "tone": ["#040618", "#51557e", "#aaa6c0", "#7f9bdb", "#0d1f61", "#03081f"],
       "chapters": [
         {
           "id": "de-before",
@@ -631,6 +654,7 @@
     },
     "money": {
       "art": "paths/skill-money-43f36e1c.webp",
+      "tone": ["#09110c", "#636d44", "#bebd76", "#83b866", "#0d3d27", "#031910"],
       "chapters": [
         {
           "id": "prices",
@@ -653,6 +677,7 @@
     },
     "numbers": {
       "art": "paths/skill-numbers-acfbd739.webp",
+      "tone": ["#041109", "#53744d", "#b0c088", "#75c26c", "#093b1e", "#02170b"],
       "chapters": [
         {
           "id": "ma-day",
@@ -675,6 +700,7 @@
     },
     "talk": {
       "art": "paths/skill-talk-213152d0.webp",
+      "tone": ["#041217", "#677c76", "#93a297", "#7ebdae", "#08383f", "#02161a"],
       "chapters": [
         {
           "id": "ta-ask",
@@ -696,6 +722,7 @@
     },
     "persuade": {
       "art": "paths/skill-persuade-cd9436a5.webp",
+      "tone": ["#180412", "#8e505e", "#e17a92", "#d67887", "#500929", "#210315"],
       "chapters": [
         {
           "id": "pe-how",
@@ -718,6 +745,7 @@
     },
     "people": {
       "art": "paths/skill-people-49400e89.webp",
+      "tone": ["#0f0724", "#88578a", "#cb7dbb", "#b080d3", "#27105f", "#0e052a"],
       "chapters": [
         {
           "id": "pp-feel",
@@ -741,6 +769,7 @@
     },
     "fakes": {
       "art": "paths/skill-fakes-d5f8a04f.webp",
+      "tone": ["#1f0d0d", "#a47564", "#dc957a", "#d57663", "#4d0c10", "#210407"],
       "chapters": [
         {
           "id": "fa-health",
@@ -768,6 +797,7 @@
     },
     "science": {
       "art": "paths/skill-science-fcbdf52f.webp",
+      "tone": ["#040e0d", "#5d7c6a", "#aab980", "#77c49e", "#083d32", "#021915"],
       "chapters": [
         {
           "id": "sc-knows",
@@ -790,6 +820,7 @@
     },
     "focus": {
       "art": "paths/skill-focus-4bd2dca3.webp",
+      "tone": ["#1b0a04", "#926f45", "#e5a161", "#dcb05c", "#5a2a09", "#260e03"],
       "chapters": [
         {
           "id": "fc-back",
@@ -817,6 +848,7 @@
     },
     "lead": {
       "art": "paths/skill-lead-d347c4e5.webp",
+      "tone": ["#140624", "#986e91", "#8a4cac", "#ca94d8", "#3d1070", "#160431"],
       "chapters": [
         {
           "id": "le-work",
@@ -839,6 +871,7 @@
     },
     "culture": {
       "art": "paths/skill-culture-4d5561a7.webp",
+      "tone": ["#071022", "#777c76", "#81949d", "#84b2c8", "#0a2e5b", "#021128"],
       "chapters": [
         {
           "id": "cu-art",

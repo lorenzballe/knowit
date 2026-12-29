@@ -3,6 +3,7 @@ skill, a chapter at a time.
 
     {"subjects": {"economics": {
        "art": "paths/economics-1a2b3c4d.webp",
+       "tone": ["#241006", "#6b3a0f", "#d9972b", "#5f9440", "#17502f", "#0b2a20"],
        "line": {"en": "See through prices, money and the news.", "it": "…"},
        "chapters": [
          {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
@@ -24,7 +25,8 @@ or a skill left out has the path the build makes of its themes.
 
 `art` is the path's picture, a road going up to its own sun: 800 by 1300 or
 near it, named after its bytes (tool/paths/pictures.py puts it there and names
-it). `road`, over the paths, is where the road is in every one of them, from
+it). `tone` is its colours, six from its top to its foot, which the app shows
+until the picture is there; the same tool reads them. `road`, over the paths, is where the road is in every one of them, from
 the foot of the picture up: its middle, how far down, half its width, each a
 share of the picture. The app sets the chapters on it. A path without a
 picture, or a document without a road, is shown in words.
@@ -70,6 +72,7 @@ from parts import kit
 from parts.explore import bank, subjects
 from parts.messages import books, courses
 
+COLOUR = re.compile(r"#[0-9a-f]{6}\Z")
 THEME = re.compile(r"([a-z0-9_]+\.[a-z0-9_]+)(?:/([1-3]))?\Z")
 SKILLS = kit.ROOT / "lib" / "data" / "skills.dart"
 
@@ -168,6 +171,13 @@ def _art(ref, where: str) -> list[str]:
     return _pictures().check_picture(ref, where, named[1], ART_SHAPE)
 
 
+def _tone(tone, where: str) -> list[str]:
+    """The colours of a path's picture, from its top to its foot."""
+    if isinstance(tone, list) and len(tone) == 6 and all(isinstance(c, str) and COLOUR.match(c) for c in tone):
+        return []
+    return [f"{where}: is the picture's 6 colours from its top to its foot, #rrggbb (tool/paths/pictures.py --tones reads them)"]
+
+
 def _road(road) -> list[str]:
     """Where the road is in the pictures, from their foot up."""
     share = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1
@@ -181,12 +191,14 @@ def _road(road) -> list[str]:
 
 
 def _path(path, where: str, subject: str | None) -> list[str]:
-    keys = {"art", "line", "chapters"}
+    keys = {"art", "tone", "line", "chapters"}
     if not isinstance(path, dict) or set(path) - keys or not isinstance(path.get("chapters"), list):
-        return [f"{where}: is {{\"art\", \"line\", \"chapters\": […]}}"]
+        return [f"{where}: is {{\"art\", \"tone\", \"line\", \"chapters\": […]}}"]
     out = kit.words(path.get("line"), f"{where}.line", LINE, required=False)
     if "art" in path:
         out += _art(path["art"], f"{where}.art")
+    if "tone" in path:
+        out += _tone(path["tone"], f"{where}.tone")
     chapters = path["chapters"]
     if not 1 <= len(chapters) <= 12:
         out.append(f"{where}.chapters: is 1 to 12 chapters")
