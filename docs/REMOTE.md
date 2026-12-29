@@ -1445,6 +1445,7 @@ there has every one.
 
 ```json
 {"subjects": {"economics": {
+   "art": "paths/economics-ba85b874.webp",
    "line": {"en": "See through prices, money and the news.", "it": "…"},
    "chapters": [
      {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
@@ -1465,6 +1466,22 @@ deeper: the parts of its themes the path does not name. What it cannot find
 it passes over, and a subject or a skill left out has the path the app makes
 of its themes. What the reader did is kept by step, never by place: chapters
 and steps can move without anybody losing theirs.
+
+`art` is the path's picture: a road made of its own thing, going up to its own
+sun, with the chapters as stops on it (from the build that carries
+lib/paths/path_road.dart). To change one: draw it, or put any picture of 800
+by 1300 with the road in the same place, and
+
+```
+node tool/paths/art/draw.cjs <dir> economics     # or your own economics.webp
+python3 tool/paths/pictures.py <dir>
+python3 tool/remote/bundle.py
+```
+
+The picture goes to the site under the name of its bytes, and the phones take
+it from there: no build. `road`, over the paths, is where the road is in every
+picture: from its foot up, `[across, down, half its width]`, shares of the
+picture. A path without a picture is shown in words, as before.
 
 `first` names the cards a ten opens on, by theme and part, where the app's own
 choice is not the right one. They stand first in the order given, and the

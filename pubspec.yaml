@@ -208,6 +208,10 @@ flutter:
     # (lib/courses/cover_print.dart).
     - web/cards/courses/
     - web/cards/courses/covers/
+    # The pictures of the paths, the very files the site serves
+    # (tool/paths/pictures.py): a road for every subject and every skill
+    # (lib/paths/path_road.dart).
+    - web/cards/paths/
     # Listen's pause to think and its breath between cards, a few kilobytes
     # each (tool/media/listen_tones.py).
     - assets/audio/

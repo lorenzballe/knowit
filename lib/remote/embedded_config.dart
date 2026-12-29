@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "8617e360d48547c6",
+ "hash": "978f5da5e879adb1",
  "app": {
   "gate": null,
   "flags": {
@@ -4414,8 +4414,201 @@ const String kEmbeddedRemote = r'''
  "people": null,
  "paths": {
   "_": "The paths: one for every subject and one for every skill, a chapter at a time. docs/REMOTE.md, \"Paths\".",
+  "road": [
+   [
+    0.4291,
+    0.9923,
+    0.0991
+   ],
+   [
+    0.4517,
+    0.9769,
+    0.1001
+   ],
+   [
+    0.4739,
+    0.9615,
+    0.1015
+   ],
+   [
+    0.4954,
+    0.9462,
+    0.1032
+   ],
+   [
+    0.5178,
+    0.9308,
+    0.1053
+   ],
+   [
+    0.5391,
+    0.9154,
+    0.1076
+   ],
+   [
+    0.559,
+    0.9,
+    0.1099
+   ],
+   [
+    0.5789,
+    0.8846,
+    0.1124
+   ],
+   [
+    0.5967,
+    0.8692,
+    0.1148
+   ],
+   [
+    0.6136,
+    0.8538,
+    0.1171
+   ],
+   [
+    0.6279,
+    0.8385,
+    0.1191
+   ],
+   [
+    0.6403,
+    0.8231,
+    0.1205
+   ],
+   [
+    0.6495,
+    0.8077,
+    0.1211
+   ],
+   [
+    0.6561,
+    0.7923,
+    0.1207
+   ],
+   [
+    0.6592,
+    0.7769,
+    0.1191
+   ],
+   [
+    0.6589,
+    0.7615,
+    0.116
+   ],
+   [
+    0.6548,
+    0.7462,
+    0.1115
+   ],
+   [
+    0.6467,
+    0.7308,
+    0.1058
+   ],
+   [
+    0.6345,
+    0.7154,
+    0.0996
+   ],
+   [
+    0.6191,
+    0.7,
+    0.0939
+   ],
+   [
+    0.5994,
+    0.6846,
+    0.0885
+   ],
+   [
+    0.5767,
+    0.6692,
+    0.0841
+   ],
+   [
+    0.5517,
+    0.6538,
+    0.0808
+   ],
+   [
+    0.5257,
+    0.6385,
+    0.0786
+   ],
+   [
+    0.498,
+    0.6231,
+    0.0772
+   ],
+   [
+    0.4724,
+    0.6077,
+    0.0762
+   ],
+   [
+    0.4492,
+    0.5923,
+    0.0754
+   ],
+   [
+    0.4317,
+    0.5769,
+    0.074
+   ],
+   [
+    0.4217,
+    0.5615,
+    0.0715
+   ],
+   [
+    0.4211,
+    0.5462,
+    0.0675
+   ],
+   [
+    0.4317,
+    0.5308,
+    0.0623
+   ],
+   [
+    0.4538,
+    0.5154,
+    0.0568
+   ],
+   [
+    0.4838,
+    0.5,
+    0.0521
+   ],
+   [
+    0.5161,
+    0.4846,
+    0.048
+   ],
+   [
+    0.5377,
+    0.4692,
+    0.0436
+   ],
+   [
+    0.534,
+    0.4538,
+    0.0376
+   ],
+   [
+    0.5007,
+    0.4385,
+    0.0308
+   ],
+   [
+    0.4817,
+    0.4231,
+    0.0231
+   ]
+  ],
   "subjects": {
    "science": {
+    "art": "paths/science-ba85b874.webp",
     "line": {
      "en": "Explain the world around you.",
      "it": "Spiega il mondo che hai intorno.",
@@ -4531,6 +4724,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "maths": {
+    "art": "paths/maths-6d8f6ac0.webp",
     "line": {
      "en": "Use numbers without fear.",
      "it": "Usa i numeri senza paura.",
@@ -4623,6 +4817,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "space": {
+    "art": "paths/space-bdf8376f.webp",
     "line": {
      "en": "Find your place in the universe.",
      "it": "Trova il tuo posto nell’universo.",
@@ -4739,6 +4934,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "psychology": {
+    "art": "paths/psychology-86bf7dd4.webp",
     "line": {
      "en": "Know your mind, and use it better.",
      "it": "Conosci la tua mente e usala meglio.",
@@ -4884,6 +5080,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "economics": {
+    "art": "paths/economics-e2ce8732.webp",
     "line": {
      "en": "See through prices, money and the news.",
      "it": "Guarda dietro i prezzi, i soldi e le notizie.",
@@ -5007,6 +5204,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "technology": {
+    "art": "paths/technology-6afee521.webp",
     "line": {
      "en": "Understand the machines you use.",
      "it": "Capisci le macchine che usi ogni giorno.",
@@ -5124,6 +5322,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "history": {
+    "art": "paths/history-04d65bd2.webp",
     "line": {
      "en": "See how we got here.",
      "it": "Guarda come siamo arrivati fin qui.",
@@ -5271,6 +5470,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "human_body": {
+    "art": "paths/human-body-3ae4f9dd.webp",
     "line": {
      "en": "Know your body, and look after it.",
      "it": "Conosci il tuo corpo e prenditene cura.",
@@ -5387,6 +5587,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "philosophy": {
+    "art": "paths/philosophy-815309c2.webp",
     "line": {
      "en": "Think about what really matters.",
      "it": "Pensa a quello che conta davvero.",
@@ -5502,6 +5703,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "pop_culture": {
+    "art": "paths/pop-culture-c5d4d269.webp",
     "line": {
      "en": "See what’s behind what everyone shares.",
      "it": "Guarda cosa c’è dietro quello che tutti condividono.",
@@ -5596,6 +5798,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "nature": {
+    "art": "paths/nature-028ea15e.webp",
     "line": {
      "en": "Understand the living world.",
      "it": "Capisci il mondo vivente.",
@@ -5711,6 +5914,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "language": {
+    "art": "paths/language-189ed306.webp",
     "line": {
      "en": "Know where your words come from.",
      "it": "Scopri da dove vengono le tue parole.",
@@ -5803,6 +6007,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "weird_facts": {
+    "art": "paths/weird-facts-16850e8f.webp",
     "line": {
      "en": "The strangest true things, explained.",
      "it": "Le cose vere più strane, spiegate.",
@@ -5893,6 +6098,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "sport": {
+    "art": "paths/sport-fe04b4eb.webp",
     "line": {
      "en": "See in sport what others miss.",
      "it": "Vedi nello sport quello che agli altri sfugge.",
@@ -5988,6 +6194,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "cinema": {
+    "art": "paths/cinema-680bd30d.webp",
     "line": {
      "en": "See how films win you over.",
      "it": "Scopri come fanno i film a catturarti.",
@@ -6082,6 +6289,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "music": {
+    "art": "paths/music-de4e207f.webp",
     "line": {
      "en": "Hear what’s inside the songs you love.",
      "it": "Senti cosa c’è dentro le canzoni che ami.",
@@ -6173,6 +6381,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "art": {
+    "art": "paths/art-55357351.webp",
     "line": {
      "en": "Look at art and know what you see.",
      "it": "Guarda un’opera d’arte e capisci cosa vedi.",
@@ -6267,6 +6476,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "medicine": {
+    "art": "paths/medicine-aa2e856f.webp",
     "line": {
      "en": "Understand your doctor, and your choices.",
      "it": "Capisci il tuo medico e le tue scelte.",
@@ -6410,6 +6620,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "food": {
+    "art": "paths/food-88a4302b.webp",
     "line": {
      "en": "Cook better, eat better, skip the myths.",
      "it": "Cucina meglio, mangia meglio, lascia perdere i miti.",
@@ -6504,6 +6715,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "life": {
+    "art": "paths/life-df000197.webp",
     "line": {
      "en": "Small skills for better days.",
      "it": "Piccole abilità per giorni migliori.",
@@ -6645,6 +6857,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "thinking": {
+    "art": "paths/thinking-5664f255.webp",
     "line": {
      "en": "Catch the mistakes everyone makes.",
      "it": "Riconosci gli errori che facciamo tutti.",
@@ -7160,6 +7373,7 @@ const String kEmbeddedRemote = r'''
   },
   "skills": {
    "critical": {
+    "art": "paths/skill-critical-1dc25881.webp",
     "chapters": [
      {
       "id": "cr-bias",
@@ -7239,6 +7453,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "decisions": {
+    "art": "paths/skill-decisions-bdf8432a.webp",
     "chapters": [
      {
       "id": "de-before",
@@ -7364,6 +7579,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "money": {
+    "art": "paths/skill-money-e56e7225.webp",
     "chapters": [
      {
       "id": "prices",
@@ -7445,6 +7661,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "numbers": {
+    "art": "paths/skill-numbers-acfbd739.webp",
     "chapters": [
      {
       "id": "ma-day",
@@ -7524,6 +7741,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "talk": {
+    "art": "paths/skill-talk-213152d0.webp",
     "chapters": [
      {
       "id": "ta-ask",
@@ -7599,6 +7817,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "persuade": {
+    "art": "paths/skill-persuade-cd9436a5.webp",
     "chapters": [
      {
       "id": "pe-how",
@@ -7679,6 +7898,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "people": {
+    "art": "paths/skill-people-49400e89.webp",
     "chapters": [
      {
       "id": "pp-feel",
@@ -7760,6 +7980,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "fakes": {
+    "art": "paths/skill-fakes-d5f8a04f.webp",
     "chapters": [
      {
       "id": "fa-health",
@@ -7862,6 +8083,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "science": {
+    "art": "paths/skill-science-bdad04d3.webp",
     "chapters": [
      {
       "id": "sc-knows",
@@ -7943,6 +8165,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "focus": {
+    "art": "paths/skill-focus-4bd2dca3.webp",
     "chapters": [
      {
       "id": "fc-back",
@@ -8044,6 +8267,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "lead": {
+    "art": "paths/skill-lead-d347c4e5.webp",
     "chapters": [
      {
       "id": "le-work",
@@ -8123,6 +8347,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "culture": {
+    "art": "paths/skill-culture-4d5561a7.webp",
     "chapters": [
      {
       "id": "cu-art",
