@@ -323,8 +323,9 @@ void main() {
         expect(three.every((p) => subjectKeyOf(p) == subject), isTrue);
         expect(three.every((p) => dailyKindOf(p) != null), isTrue);
         // Never the five's card of the subject.
-        final List<Pill> run = DailyDeal.run(subject, today, 4);
-        expect(three, isNot(contains(run[3])));
+        for (final Pill p in DailyDeal.five(today)) {
+          expect(three, isNot(contains(p)));
+        }
       }
       // What the reader read is put after what they have not.
       final List<Pill> first = DailyDeal.personal(

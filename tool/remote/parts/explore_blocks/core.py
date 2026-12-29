@@ -256,8 +256,62 @@ DAILY_ITEM = {
 DAILY_LOOKS = {"number": {"card", "open"}, "hard": {"card", "row"}, "story": {"card", "row"}}
 
 
+def _daily_start(section: dict) -> list[str]:
+    if "start" in section:
+        try:
+            datetime.date.fromisoformat(section["start"])
+        except (TypeError, ValueError):
+            return ["`start` is a day, as 2026-12-28"]
+    return []
+
+
+def _gives_way(section: dict) -> list[str]:
+    """`givesWay`: the days a section leaves to another block, on a build
+    that knows it."""
+    to = section.get("givesWay")
+    if to is None:
+        return []
+    days = to.get("weekdays") if isinstance(to, dict) else None
+    if not isinstance(to, dict) or set(to) != {"to", "weekdays"} or not isinstance(to["to"], str) or not (
+        isinstance(days, list) and days and all(isinstance(d, int) and not isinstance(d, bool) and 1 <= d <= 7 for d in days)
+    ):
+        return ['`givesWay` is the block that takes its place and on which days, {"to": "daily-drawn", "weekdays": [6]}']
+    if to["to"] not in BLOCKS:
+        return [f"`givesWay` names {to['to']!r}, which is not a block"]
+    return []
+
+
+# A row of drawn cards, large and whole, as a day's own thing
+# (DailyDrawnBlock, lib/explore/blocks/core/daily_card_block.dart).
+def daily_drawn(section: dict) -> list[str]:
+    problems = _fields(section, WORDS | {"kind", "per", "start", "items"})
+    problems += _words(section, "title", required=True)
+    problems += _words(section, "subtitle")
+    if section.get("kind") != "drawn":
+        problems.append("`kind` is drawn")
+    problems += _choice(section, "per", {"week", "turn"}, "`week` or `turn`: how often the next cards come")
+    problems += _daily_start(section)
+    items = section.get("items")
+    if not isinstance(items, list) or not items:
+        return problems + ["needs `items`, the cards it shows, a row after the other"]
+    met = set()
+    for i, item in enumerate(items):
+        at = f"item {i + 1}"
+        if not isinstance(item, dict) or set(item) != {"card"} or not isinstance(item["card"], str):
+            problems.append(f'{at} is a card, {{"card": "<id>"}}')
+            continue
+        if item["card"] in met:
+            problems.append(f"{at}: {item['card']} is there twice")
+        met.add(item["card"])
+        problems += common.check_source({"ids": [item["card"]]}, at)
+        if not (common.ROOT / "web" / "cards" / "thumbs" / "poster" / f"{item['card']}-front.webp").is_file():
+            problems.append(f"{at}: {item['card']} has no poster (node tool/cards/thumbs.cjs {item['card']})")
+    return problems
+
+
 def daily_card(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "look", "per", "start", "items"})
+    problems = _fields(section, WORDS | DAILY_WORDS | {"kind", "look", "per", "start", "items", "givesWay"})
+    problems += _gives_way(section)
     problems += _words(section, "title", required=True)
     for field in sorted(DAILY_WORDS | {"subtitle"}):
         problems += _words(section, field)
@@ -267,11 +321,7 @@ def daily_card(section: dict) -> list[str]:
     problems += _choice(section, "per", {"week", "turn"}, "`week` or `turn`: how often the next item comes")
     looks = DAILY_LOOKS.get(kind, {"card"})
     problems += _choice(section, "look", looks, f"{' or '.join(sorted(looks))}, on a {kind}")
-    if "start" in section:
-        try:
-            datetime.date.fromisoformat(section["start"])
-        except (TypeError, ValueError):
-            problems.append("`start` is a day, as 2026-12-28")
+    problems += _daily_start(section)
     if not isinstance(items, list) or not items:
         return problems + ["needs `items`, what it shows one after the other"]
     needs, may = DAILY_ITEM[kind]
@@ -726,4 +776,6 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # One large card a day: a person, a number, a side to take, a hard
     # question, a true story (`kind`), from its own `items`.
     "daily-card": daily_card,
+    # The best drawn cards, large, in a row: Saturday's and Sunday's.
+    "daily-drawn": daily_drawn,
 }

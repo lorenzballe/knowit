@@ -104,6 +104,27 @@ class ExploreShelves {
   /// cover_block.dart).
   final Set<String> onCover = {};
 
+  /// The cards the day's row shows as posters (daily_card_block.dart): the
+  /// feed does not show them again further down.
+  final Set<String> onDay = {};
+
+  /// The cards each row of the page shows, by its section: the subject's
+  /// three, its list, its theme of the day.
+  final Map<String, Set<String>> _rows = {};
+
+  /// Says that [section] shows [cards].
+  void lay(ExploreSection section, Iterable<Pill> cards) =>
+      _rows[section.id] = {for (final Pill p in cards) p.id};
+
+  /// The cards the page's rows other than [section] show: what [section]
+  /// comes to last, after all it has that the reader has not just seen. A
+  /// subject has few of the best, and the same card opened its list, its
+  /// theme and its feed.
+  Set<String> laidBeside(ExploreSection section) => {
+    for (final MapEntry<String, Set<String>> row in _rows.entries)
+      if (row.key != section.id) ...row.value,
+  };
+
   /// The top list's window, the week or the month: the reader's to switch,
   /// kept as long as the screen is.
   final ValueNotifier<bool> topMonth = ValueNotifier<bool>(false);
@@ -121,6 +142,8 @@ class ExploreShelves {
       _cards.clear();
     }
     onCover.clear();
+    onDay.clear();
+    _rows.clear();
     _dealToday();
     _served = Served.instance.lastExplore;
     _todayAll = null;
@@ -361,8 +384,7 @@ class ExploreShelves {
   /// everybody until Monday, so a card read stays on its place, marked.
   /// Shown under Astute's own name: the order is Astute's, and the shelf
   /// never says it is anybody else's.
-  List<Pill> get topTen =>
-      _topTen ??= topTenPills(_clock(), topic: _subject);
+  List<Pill> get topTen => _topTen ??= topTenPills(_clock(), topic: _subject);
 
   List<Pill>? _loved;
 
@@ -885,7 +907,25 @@ class ExploreShelves {
       for (final Pill p in cards) p.id: shelfHash('$salt:${p.id}'),
     };
     cards.sort((a, b) => rank[a.id]!.compareTo(rank[b.id]!));
+    _bestFirst(cards);
     return films.isEmpty ? cards : _withFilms(cards, films, salt);
+  }
+
+  /// [cards], in the day's order, with the ones chosen by hand (`pick`)
+  /// before the ones nobody has looked at, and in each part the questions
+  /// that are headlines ([headlineCost]) further up than the lot put them,
+  /// never all of them first: the page opens on another few every day.
+  ///
+  /// The whole bank by lot opened on whatever came: long questions of the
+  /// thousands no one had chosen, and the chosen ones a mile down (the study
+  /// of 29 December 2026).
+  static void _bestFirst(List<Pill> cards) {
+    final int n = cards.length;
+    final Map<String, double> at = {
+      for (final (int i, Pill p) in cards.indexed)
+        p.id: (p.pick > 0 ? 0 : 10) + i / n + headlineCost(p.question) * 0.5,
+    };
+    cards.sort((a, b) => at[a.id]!.compareTo(at[b.id]!));
   }
 
   /// The feed's cards in the day's order, each film where its lot put it

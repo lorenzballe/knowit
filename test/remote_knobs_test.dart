@@ -35,7 +35,8 @@ import 'package:astuto/screens/purchase_success_screen.dart'
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show kOneList, kWholeRows;
 import 'package:astuto/explore/blocks/core/chapter_head.dart' show kChapterSize;
-import 'package:astuto/explore/blocks/core/feed_block.dart' show kFeedCalm;
+import 'package:astuto/explore/blocks/core/feed_block.dart'
+    show kFeedCalm, kFeedPosters;
 import 'package:astuto/widgets/explore/search_start.dart' show SearchStart;
 import 'package:astuto/screens/crafting_screen.dart';
 import 'package:astuto/screens/explore_screen.dart' show kExploreDoors;
@@ -81,7 +82,8 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart'
     show kPathFreeCards, kPathOpeners;
 import 'package:astuto/main.dart' show kColumnWidth;
-import 'package:astuto/paths/path_view.dart' show kPathTitleSize;
+import 'package:astuto/paths/path_view.dart'
+    show kPathContents, kPathContentsSize, kPathTitleSize;
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
 import 'package:astuto/paths/paths.dart'
@@ -109,6 +111,9 @@ import 'package:astuto/widgets/explore/challenge_screen.dart'
 import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/foot_fade.dart' show kFootFade;
+import 'package:astuto/widgets/explore/first_shelves.dart' show TopRow;
+import 'package:astuto/widgets/explore/poster_card.dart'
+    show kPosterOff, kPosters;
 import 'package:astuto/widgets/first_day.dart'
     show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing, kFirstDayType;
 import 'package:astuto/widgets/profile_tip.dart' show kProfileTipDay;
@@ -187,6 +192,7 @@ final List<Object> _declared = [
   TodayDoneView.kFlipHeight,
   TodayDoneView.kFillMost,
   SkillScreen.kPageCards,
+  kTopTenBest,
   kBestWeight,
   kGoodWeight,
   kDrawnWeight,
@@ -308,6 +314,13 @@ final List<Object> _declared = [
   kDailyWeekday,
   kDailyTomorrow,
   TopBlock.kTopTen,
+  TopRow.kPoster,
+  kPosters,
+  kPosterOff,
+  kFeedPosters,
+  kPathContents,
+  kPathContentsSize,
+  kDailyDrawn,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,
   AppState.kPushAskFlag,
@@ -454,6 +467,8 @@ Map<String, Object?> _asListed(List<Object> knobs) {
         :final List<String> of,
       ):
         tunables[name] = {'type': 'names', 'default': fallback, 'of': of};
+      case RemoteCardList(:final String name, :final List<String> fallback):
+        tunables[name] = {'type': 'cards', 'default': fallback};
       case RemoteExperiment(
         :final String name,
         :final List<String> variants,
@@ -571,7 +586,7 @@ void main() {
 
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
-        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
+        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
       );
       final Set<String> inCode = {
         for (final FileSystemEntity f in Directory(

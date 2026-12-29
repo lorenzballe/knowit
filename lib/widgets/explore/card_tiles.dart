@@ -23,6 +23,7 @@ import 'package:flutter/material.dart';
 import '../../remote/knobs.dart';
 import '../../data/topics.dart' show legibleOn, quieter;
 import '../../data/explore_mix.dart' show minutesFor;
+import '../../data/genre_names.dart';
 import '../../data/video_cards.dart';
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
@@ -343,6 +344,15 @@ class TileLook {
     color: quieter(pill.ink),
   );
 
+  /// The theme's name in the subject's place, on the subject's own page: a
+  /// name and not a stamp, in the case it is written in.
+  TextStyle themeStyle(Pill pill) => AppText.body(
+    size: labelSize + 1,
+    weight: FontWeight.w600,
+    height: 1.05,
+    color: quieter(pill.ink),
+  );
+
   /// How long the card takes, in the foot.
   TextStyle minutesStyle(Pill pill) => AppText.label(
     size: 12,
@@ -527,7 +537,39 @@ bool pictureFits(Size box) => box.width <= box.height * 1.25;
 bool showsPicture(Pill pill, Size box) =>
     pictureFits(box) && CardThumb.has(pill, CardSide.front);
 
+/// The subject whose own page the tiles under it stand on, by the name its
+/// cards are filed under; null on Explore for every subject.
+class PageOf extends InheritedWidget {
+  const PageOf({super.key, required this.subject, required super.child});
+
+  final String? subject;
+
+  /// Whether [pill]'s subject is the page's own.
+  static bool own(BuildContext context, Pill pill) {
+    final String? page = context
+        .dependOnInheritedWidgetOfExactType<PageOf>()
+        ?.subject;
+    return page != null && page == pill.topic;
+  }
+
+  /// What a card's head says it is about: its subject, or its theme on that
+  /// subject's own page, which has said the subject already; nothing there
+  /// for a card of no theme, and its mark stands alone.
+  static String headOf(BuildContext context, Pill pill) {
+    final AppLocalizations l = context.l10n;
+    return own(context, pill)
+        ? l.themeById(pill.genre, orElse: '')
+        : l.subjectOf(pill.topic);
+  }
+
+  @override
+  bool updateShouldNotify(PageOf old) => old.subject != subject;
+}
+
 /// What is inside a tile's margins: the head, the question, the foot.
+///
+/// On its subject's own page ([PageOf]) a tile says its theme and not its
+/// subject: a page of Economics said ECONOMICS on every card of it.
 class TileBody extends StatelessWidget {
   const TileBody({
     super.key,
@@ -552,7 +594,11 @@ class TileBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final VideoCard? film = videoCardOf(pill);
-    final String subject = context.l10n.subjectOf(pill.topic).toUpperCase();
+    final bool own = PageOf.own(context, pill);
+    final String subject = own
+        ? context.l10n.themeById(pill.genre)
+        : context.l10n.subjectOf(pill.topic).toUpperCase();
+    final TextStyle name = own ? look.themeStyle(pill) : look.labelStyle(pill);
     // The tick only where progress matters (a book's ideas).
     final bool tick = read && marksProgress(pill);
     return Column(
@@ -568,33 +614,43 @@ class TileBody extends StatelessWidget {
             String? length = film != null && look.label && !look.foot
                 ? filmClock(film.length)
                 : null;
-            if (length != null) {
-              final TextScaler scaler = MediaQuery.textScalerOf(context);
-              double width(String text) {
-                final TextPainter t = TextPainter(
-                  // As it is drawn: inside the page's own text style.
-                  text: TextSpan(
-                    text: text,
-                    style: DefaultTextStyle.of(context).style
-                        .merge(look.labelStyle(pill)),
-                  ),
-                  textDirection: Directionality.of(context),
-                  textScaler: scaler,
-                  maxLines: 1,
-                )..layout();
-                final double w = t.width;
-                t.dispose();
-                return w;
-              }
+            double width(String text, TextStyle style) {
+              final TextPainter t = TextPainter(
+                // As it is drawn: inside the page's own text style.
+                text: TextSpan(
+                  text: text,
+                  style: DefaultTextStyle.of(context).style.merge(style),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                maxLines: 1,
+              )..layout();
+              final double w = t.width;
+              t.dispose();
+              return w;
+            }
 
+            // A theme's name is said whole or not at all: the page has said
+            // the subject, and the mark is enough on a narrow tile.
+            final bool named =
+                look.label &&
+                (!own ||
+                    (subject.isNotEmpty &&
+                        width(subject, name) <=
+                            head.maxWidth -
+                                look.icon -
+                                look.labelGap -
+                                (tick ? 6 + look.tick : 0) -
+                                (film == null ? 0 : 6 + look.icon * 1.4)));
+            if (length != null && named) {
               final double taken =
                   look.icon +
                   look.labelGap +
                   (tick ? 6 + look.tick : 0) +
                   6 +
                   look.icon * 1.4 +
-                  width(length);
-              if (width(subject) > head.maxWidth - taken) length = null;
+                  width(length, look.labelStyle(pill));
+              if (width(subject, name) > head.maxWidth - taken) length = null;
             }
             final Widget? plays = film == null
                 ? null
@@ -606,7 +662,7 @@ class TileBody extends StatelessWidget {
                     style: look.labelStyle(pill),
                   );
             return Row(
-              children: look.label
+              children: named
                   ? [
                       CardMark(
                         pill: pill,
@@ -629,9 +685,7 @@ class TileBody extends StatelessWidget {
                           child: Text(
                             subject,
                             maxLines: 1,
-                            style: look
-                                .labelStyle(pill)
-                                .copyWith(color: accent),
+                            style: name.copyWith(color: accent),
                           ),
                         ),
                       ),

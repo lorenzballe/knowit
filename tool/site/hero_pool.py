@@ -101,12 +101,10 @@ FIRST = {
     'philosophy-erase-the-dream', 'psychology-midas-touch', 'sport-ancient-2',
 }
 
-# The pages drawn on a paper of their own, which the bank does not say: the
-# colour their picture has at its edge.
+# The pages drawn on a paper of their own, where the bank does not say it
+# (its web.ground does for the others): the colour their picture has at its edge.
 PAPER = {
     'science-gravel-third-friction': '#EEE3C7',
-    'science-kepler-water-units': '#E8EEF2',
-    'technology-messina-record-span': '#E7F0F0',
 }
 
 BLOCK = re.compile(r'(// @pool\n)(.*?)(\s*// /@pool)', re.S)

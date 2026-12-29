@@ -122,6 +122,23 @@ class RemoteNames {
   ];
 }
 
+/// A list of cards by id, the build's own as [fallback], which the server can
+/// name anew: `{"explore.posterOff": ["philosophy-zeno-4"]}`, none of them
+/// with an empty list. An id of no card names nothing.
+@immutable
+class RemoteCardList {
+  const RemoteCardList(this.name, {required this.fallback});
+
+  /// Its key in `app.tunables`.
+  final String name;
+
+  /// The build's own cards.
+  final List<String> fallback;
+
+  /// The cards in force.
+  List<String> get value => Tunables.list(name, fallback, minLength: 0);
+}
+
 /// An experiment the server can run on the app: which of [variants] each
 /// reader is given, by weight, among the readers its audience allows.
 /// Everybody else, and everybody while the document runs no such

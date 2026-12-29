@@ -28,6 +28,7 @@
   "web": {
     "kit": 1,
     "touch": "drags",
+    "ground": "#e6f0ef",
     "label": "A bridge-span comparison. The reader drags a red tower outward to where a single span across the Strait of Messina would end, then turns the card to see how that span compares with the longest span today."
   },
   "source": "Stretto di Messina, 2026; list of longest suspension bridges",

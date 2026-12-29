@@ -32,6 +32,23 @@ const RemoteNumber kPathTitleSize = RemoteNumber(
   max: 42,
 );
 
+/// Whether a subject's page in Explore has its path as a page of contents:
+/// what it promises, the next step, and its chapters a line each, none open
+/// until it is asked for. Off, it is there as it is on the subject's own
+/// page, with the chapter the reader is in open under it: a screen and a
+/// half, with everything else the page holds after it (owner, 29 December
+/// 2026: a study of Explore, one page at a time).
+const RemoteFlag kPathContents = RemoteFlag('path.contents', fallback: true);
+
+/// The size of a chapter's name in that page of contents
+/// (`path.contentsSize`).
+const RemoteNumber kPathContentsSize = RemoteNumber(
+  'path.contentsSize',
+  fallback: 19,
+  min: 15,
+  max: 25,
+);
+
 class PathView extends StatefulWidget {
   const PathView({
     super.key,
@@ -41,6 +58,7 @@ class PathView extends StatefulWidget {
     this.note = true,
     this.side = 20,
     this.chapter,
+    this.contents = false,
   });
 
   final AppState app;
@@ -60,6 +78,10 @@ class PathView extends StatefulWidget {
   /// Whether what the reader can do at its end stands over it: not where the
   /// page has said it already.
   final bool promise;
+
+  /// Whether its chapters are a line each, all closed, as in a page of
+  /// contents: where the path is one of several things on the page.
+  final bool contents;
 
   @override
   State<PathView> createState() => _PathViewState();
@@ -97,8 +119,13 @@ class _PathViewState extends State<PathView> {
     });
     final PathStep? next = _reader.next(path);
     final PathChapter now = _reader.chapterNow(path);
-    final String shown = path.everyChapter.any((c) => c.id == widget.chapter)
+    final bool contents = widget.contents;
+    // As a page of contents only the chapter that was asked for is open: the
+    // step to take now is already the button over them.
+    final String? shown = path.everyChapter.any((c) => c.id == widget.chapter)
         ? widget.chapter!
+        : contents
+        ? null
         : now.id;
     final bool free = !widget.app.isPlus;
     return Padding(
@@ -142,11 +169,12 @@ class _PathViewState extends State<PathView> {
               reader: _reader,
               chapter: c,
               next: next,
+              slim: contents,
               open: _open[c.id] ?? c.id == shown,
               onToggle: () =>
                   setState(() => _open[c.id] = !(_open[c.id] ?? c.id == shown)),
             ),
-          if (free && widget.note) _FreeNote(app: widget.app),
+          if (free && widget.note) _FreeNote(app: widget.app, slim: contents),
         ],
       ),
     );
@@ -283,6 +311,7 @@ class _Chapter extends StatelessWidget {
     required this.next,
     required this.open,
     required this.onToggle,
+    this.slim = false,
   });
 
   final AppState app;
@@ -292,6 +321,10 @@ class _Chapter extends StatelessWidget {
   final PathStep? next;
   final bool open;
   final VoidCallback onToggle;
+
+  /// A line of a page of contents: its name, and at the end of the line how
+  /// long it takes or how far it has gone.
+  final bool slim;
 
   String _line(BuildContext context) {
     final l = context.l10n;
@@ -309,9 +342,9 @@ class _Chapter extends StatelessWidget {
         if (s != null) l.gameShareScore(s.right, s.of),
       ].join(' · ');
     }
-    return done > 0
-        ? l.doneOf(done, of)
-        : '${l.pathStepsCount(of)} · ${l.minutesLabel(chapter.minutes)}';
+    if (done > 0) return l.doneOf(done, of);
+    final String takes = l.minutesLabel(chapter.minutes);
+    return slim ? takes : '${l.pathStepsCount(of)} · $takes';
   }
 
   @override
@@ -319,6 +352,36 @@ class _Chapter extends StatelessWidget {
     final Palette p = context.p;
     final bool whole = !chapter.isDeeper && reader.isWhole(chapter);
     final bool still = MediaQuery.disableAnimationsOf(context);
+    final double size = slim ? kPathContentsSize.value.toDouble() : 25;
+    final Widget name = Text(
+      chapterTitle(context, chapter),
+      style: AppText.display(
+        size: size,
+        weight: FontWeight.w600,
+        height: 1.14,
+        spacing: -0.024 * size,
+        color: p.ink,
+      ),
+    );
+    final Widget line = Row(
+      mainAxisSize: slim ? MainAxisSize.min : MainAxisSize.max,
+      children: [
+        if (whole) ...[
+          Icon(Icons.check_rounded, size: 17, color: pathLine(context, path)),
+          const SizedBox(width: 5),
+        ],
+        Flexible(
+          child: Text(
+            _line(context),
+            style: AppText.body(
+              size: slim ? 14 : 14.5,
+              height: 1.3,
+              color: p.inkMuted,
+            ),
+          ),
+        ),
+      ],
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -330,56 +393,27 @@ class _Chapter extends StatelessWidget {
             behavior: HitTestBehavior.opaque,
             onTap: onToggle,
             child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 18),
+              padding: EdgeInsets.symmetric(vertical: slim ? 13 : 18),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          chapterTitle(context, chapter),
-                          style: AppText.display(
-                            size: 25,
-                            weight: FontWeight.w600,
-                            height: 1.12,
-                            spacing: -0.6,
-                            color: p.ink,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            if (whole) ...[
-                              Icon(
-                                Icons.check_rounded,
-                                size: 17,
-                                color: pathLine(context, path),
-                              ),
-                              const SizedBox(width: 5),
-                            ],
-                            Flexible(
-                              child: Text(
-                                _line(context),
-                                style: AppText.body(
-                                  size: 14.5,
-                                  height: 1.3,
-                                  color: p.inkMuted,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                  if (slim) ...[
+                    Expanded(child: name),
+                    const SizedBox(width: 14),
+                    line,
+                  ] else
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [name, const SizedBox(height: 4), line],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: slim ? 6 : 12),
                   AnimatedRotation(
                     turns: open ? 0.5 : 0,
                     duration: Duration(milliseconds: still ? 0 : 220),
                     child: Icon(
                       Icons.keyboard_arrow_down_rounded,
-                      size: 26,
+                      size: slim ? 22 : 26,
                       color: p.inkMuted,
                     ),
                   ),
@@ -513,13 +547,46 @@ class _BookRow extends StatelessWidget {
 
 /// What is free here, and the way to the rest.
 class _FreeNote extends StatelessWidget {
-  const _FreeNote({required this.app});
+  const _FreeNote({required this.app, this.slim = false});
 
   final AppState app;
+
+  /// In one run of words, the way to the rest at the end of them.
+  final bool slim;
 
   @override
   Widget build(BuildContext context) {
     final Palette p = context.p;
+    if (slim) {
+      return Semantics(
+        button: true,
+        child: GestureDetector(
+          key: const ValueKey('path-open-all'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => requirePlus(context, app, () {}, source: 'path'),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 48),
+            alignment: AlignmentDirectional.centerStart,
+            child: Text.rich(
+              TextSpan(
+                text: '${context.l10n.pathFreeNote} ',
+                children: [
+                  TextSpan(
+                    // On a line of its own where it does not fit whole.
+                    text: context.l10n.pathOpenAll.replaceAll(' ', '\u00A0'),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: p.link,
+                    ),
+                  ),
+                ],
+              ),
+              style: AppText.body(size: 14, height: 1.4, color: p.inkMuted),
+            ),
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 20),
       child: Column(

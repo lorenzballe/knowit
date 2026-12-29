@@ -142,9 +142,13 @@ Playwright; how to run it is at its top).
 
 # The rest of the page
 
-`#learn` shows the six courses' covers on an arc that turns a little as the
-page goes by: `python3 tool/site/covers.py` makes them again, lighter, from
-the app's own (`web/cards/courses/covers/`), into `site/assets/covers/`.
+`#learn` shows two rows of covers on arcs that turn a little as the page goes
+by, one against the other: the six courses in front, eleven of the app's books
+behind, their feet hidden by the courses. `python3 tool/site/covers.py` makes
+both again, lighter, from the app's own (`web/cards/courses/covers/` and
+`web/cards/covers/`, the publishers' covers), into `site/assets/covers/`.
+Which books and in what order is `BOOKS` there; the page names the same ones,
+and its footer says whose the covers are.
 
 The picture a link to the site shows, `site/assets/og.png`, is made by
 `node tool/site/og.cjs`, from the same words and three kept cards.

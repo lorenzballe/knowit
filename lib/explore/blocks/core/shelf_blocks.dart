@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
 import '../../../data/explore_mix.dart';
+import '../../../data/pill_bank.dart' show PillBank;
 import '../../../data/pills_repository.dart' show kTopTenCards, topTenTurns;
 import '../../../data/themed_shelves.dart';
 import '../../../data/topics.dart';
@@ -32,6 +33,7 @@ import '../../../widgets/explore/mood_minutes.dart';
 import '../../../widgets/explore/series_shelf.dart';
 import '../../../widgets/explore/sixty_seconds.dart';
 import '../../../widgets/explore/spot_the_false.dart';
+import '../../../widgets/explore/poster_card.dart' show drawnFirst, kPosters;
 import '../../../widgets/explore/surprise_me.dart';
 import '../../../widgets/explore/unmask_chart.dart';
 import '../../../widgets/explore/where_you_live.dart';
@@ -163,9 +165,9 @@ ThemedShelf? _themedShelf(
 
 // ── Two lines that are not shelves ──────────────────────────────────────
 
-/// "Nothing in Cinema yet": said at the top when today's shelf and the
-/// question from every subject have nothing for the reader, as they have
-/// not for a subject whose cards are all read.
+/// "Nothing in Cinema yet": said at the top of a subject the bank holds no
+/// card of, and only then. It used to look at two shelves the page no longer
+/// draws, and stood over a page with a path, a top ten and a feed.
 class NothingHereBlock extends ExploreBlock with SectionLayout {
   const NothingHereBlock();
 
@@ -184,8 +186,7 @@ class NothingHereBlock extends ExploreBlock with SectionLayout {
     ExploreHost host,
     ExploreSection section,
   ) {
-    final ExploreShelves shelves = ExploreShelves.of(host);
-    if (shelves.today.isNotEmpty || shelves.asking.isNotEmpty) return null;
+    if (ExploreShelves.of(host).only(PillBank.cards).isNotEmpty) return null;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 40, 20, 0),
       child: Text(
@@ -317,6 +318,15 @@ class TopBlock extends ExploreBlock with SectionLayout {
           ? _topTen(context, host, section, shelves)
           : _picks(context, host, section, shelves);
     }
+    // Said here, and both windows: the list under the switch is built after
+    // the feed is dealt, and a card in either must not come again there.
+    shelves.lay(section, [
+      for (final (Pill p, _) in [
+        ...shelves.top(month: false),
+        ...shelves.top(month: true),
+      ])
+        p,
+    ]);
     // One window with a list: that one, and no switch to an empty other.
     if (!weekHasList || !monthHasList) {
       return _list(context, host, section, shelves, month: monthHasList);
@@ -376,6 +386,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
       child: TopRow(
         pills: cards,
         named: subject == null,
+        posters: kPosters.on(host.app.remoteHere),
         isRead: host.isRead,
         onShown: _shower(host, section),
         onOpen: (i) {
@@ -401,13 +412,17 @@ class TopBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
     ExploreShelves shelves,
   ) {
-    final List<Pill> ten = shelves.topTen;
+    final bool posters = kPosters.on(host.app.remoteHere);
+    final List<Pill> ten = posters
+        ? drawnFirst(shelves.topTen)
+        : shelves.topTen;
     final bool turns = topTenTurns(topic: host.subject);
     final int read = ten.where(host.isRead).length;
     final l = context.l10n;
     final String line = read == ten.length
         ? (turns ? l.topTenAllReadMonday : l.topTenAllRead)
         : (turns ? l.topTenLineMonday : l.topTenLine);
+    shelves.lay(section, ten);
     return ShelfFrame(
       key: const ValueKey('top-picks'),
       title: l.topTenTitle,
@@ -431,6 +446,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
         pills: ten,
         kind: 'picks',
         named: host.subject == null,
+        posters: posters,
         isRead: host.isRead,
         onShown: _shower(host, section),
         onOpen: (i) => host.open(section, ten, ten[i]),
@@ -449,6 +465,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
     final List<Pill> picked = shelves.picked;
     if (picked.isEmpty) return null;
     final l = context.l10n;
+    shelves.lay(section, picked);
     return ShelfFrame(
       key: const ValueKey('top-picks'),
       title: l.topPicksTitle,

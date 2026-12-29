@@ -393,7 +393,10 @@ three of that subject, never the five's card of it. Both are the same for
 everyone that day, dealt on the phone from the date alone
 (`daily_deal.dart`), whatever the reader has read or answered; every subject
 comes round to the five as often as every other, and a card comes back only
-after many days. Played one after another: a pick of two or three options
+after many days. The questions the owner kept (`pick` in the bank) are played
+first: a subject's own go round one after the other, filled up to twelve with
+the shortest to take in, and each subject's three open on one of them; the
+easier ones are asked first. Played one after another: a pick of two or three options
 tapped and locked in, or a share set on the track. A hundred points a card:
 a right pick, or a guess on the answer itself, three fewer for every point
 off, in tens. Then the score out of five hundred or three hundred, where it

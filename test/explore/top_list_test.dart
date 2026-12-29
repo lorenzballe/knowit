@@ -19,6 +19,8 @@ import 'package:astuto/data/card_json.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/data/topics.dart';
+import 'package:astuto/explore/blocks/core/feed_block.dart';
+import 'package:astuto/explore/blocks/core/shelf_blocks.dart';
 import 'package:astuto/explore/blocks/core/shelves.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/models/pill.dart';
@@ -27,6 +29,8 @@ import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/sync/tally.dart';
 import 'package:astuto/widgets/explore/first_shelves.dart';
+import 'package:astuto/widgets/explore/poster_card.dart'
+    show PosterCard, drawnFirst;
 
 import 'core_harness.dart';
 
@@ -97,7 +101,7 @@ void main() {
       expect(find.text('Top of the week'), findsNothing);
       expect(find.byType(WindowSwitch), findsNothing);
       // One to ten, as this week has them, and keyed apart from the list's.
-      final List<Pill> ten = topTenPills(DateTime.now());
+      final List<Pill> ten = drawnFirst(topTenPills(DateTime.now()));
       expect(
         [
           for (final TopPlaced p in tester.widgetList<TopPlaced>(
@@ -118,7 +122,7 @@ void main() {
     testWidgets('a card read keeps its place, the ten are counted, and all ten '
         'read say when others come', (tester) async {
       await _counted(tester, {});
-      final List<Pill> ten = topTenPills(DateTime.now());
+      final List<Pill> ten = drawnFirst(topTenPills(DateTime.now()));
       final AppState app = await readyApp({
         'knowit.seenIds': [ten[2].id],
       });
@@ -382,14 +386,18 @@ void main() {
       const Size phone = Size(390, 844);
       await _counted(tester, {});
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
-      final Size picks = tester.getSize(_picks);
-      expect(tester.getSize(find.byType(TopRow)).height, 196);
+      // The row of cards is as tall as the posters on it; what stands over
+      // it is what the two are to agree on.
+      double head(Finder shelf) =>
+          tester.getSize(shelf).height -
+          tester.getSize(find.byType(TopRow)).height;
+      final double picks = head(_picks);
 
       // The week and the month, with the switch between them.
       await _counted(tester, {_ago(Tallies.closedAfter): _held(_cards(5), 3)});
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
       expect(find.byType(WindowSwitch), findsOneWidget);
-      expect(tester.getSize(_readers).height, greaterThan(picks.height));
+      expect(head(_readers), greaterThan(picks));
 
       // The month alone, with no switch: as the picks stood.
       await _counted(tester, {
@@ -398,8 +406,55 @@ void main() {
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);
       expect(find.byType(WindowSwitch), findsNothing);
       // (Its link is a point taller than a bare name.)
-      expect(tester.getSize(_readers).height, closeTo(picks.height, 2));
+      expect(head(_readers), closeTo(picks, 2));
     });
+  });
+
+  testWidgets('no card of the week or of the month stands again on a poster '
+      'further down: the feed is dealt before the switch is drawn', (
+    tester,
+  ) async {
+    final List<Pill> drawn = [
+      for (final Pill p in PillBank.cards)
+        if (PosterCard.fits(p)) p,
+    ];
+    await _counted(tester, {
+      _ago(Tallies.closedAfter): _held(drawn.take(6).toList(), 4),
+      _ago(Tallies.closedAfter + 12): _held(drawn.skip(6).take(6).toList(), 9),
+    });
+    final CoreHost host = CoreHost(await readyApp());
+    await pumpSections(tester, host, const []);
+    final BuildContext context = tester.element(find.byType(Scaffold));
+    final ExploreShelves shelves = ExploreShelves.of(host);
+    final Set<String> listed = {
+      for (final bool month in const [false, true])
+        for (final (Pill p, _) in shelves.top(month: month)) p.id,
+    };
+    expect(listed.length, greaterThan(6));
+    // Built, not yet drawn: what is under the switch comes later.
+    expect(
+      const TopBlock().build(
+        context,
+        host,
+        ExploreSection.fromJson(const {'id': 'top', 'block': 'top'}),
+      ),
+      isNotNull,
+    );
+    final FeedDeal deal = feedDeal(
+      host,
+      ExploreSection.fromJson(const {'id': 'feed', 'block': 'feed'}),
+    );
+    final FeedGrid grid = FeedGrid(390 - 40);
+    int posters = 0;
+    for (int i = 0; i < 24; i++) {
+      final FeedLaid? band = deal.band(context, i, grid, isRead: host.isRead);
+      if (band?.shape != FeedShape.posters) continue;
+      for (final Pill p in band!.cards) {
+        posters++;
+        expect(listed, isNot(contains(p.id)));
+      }
+    }
+    expect(posters, greaterThan(6));
   });
 
   group('the server\'s lists', () {

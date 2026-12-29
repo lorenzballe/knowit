@@ -1,6 +1,7 @@
 """The site as a reader meets it: in English and in Italian, with the list
 for the iPhone, the slim bar, a real title on every page, and every link
 going somewhere."""
+import html
 import json
 import re
 import unittest
@@ -87,6 +88,26 @@ class Languages(unittest.TestCase):
         # The subjects around them are said, as the app names them.
         self.assertIn("<span>Economia</span>", page)
         self.assertIn("<span>Stranezze</span>", page)
+
+    def test_the_books_behind_the_courses_are_the_app_s_own(self):
+        """The row of books' covers: the ones covers.py makes, in its order,
+        each a book of the app with its title, and whose they are said below."""
+        titles = {k: v['title'] for k, v in json.loads(
+            (ROOT / 'web/cards/covers/SOURCES.json').read_text(encoding='utf-8'))['covers'].items()}
+        books = re.search(r"BOOKS = \[(.*?)\]", (ROOT / 'tool/site/covers.py').read_text(encoding='utf-8'), re.S)
+        want = re.findall(r"'([a-z0-9-]+)'", books.group(1))
+        self.assertEqual(len(want) % 2, 1)  # one stands in the middle
+        for page, mark in (('index.html', ''), ('it/index.html', ' lang="en"')):
+            shown = re.findall(rf'<img{mark} class="book" style="--i:(-?\d+)" src="/assets/covers/books/([a-z0-9-]+)\.webp"'
+                               r' width="360" height="540" alt="([^"]+)"', read(page))
+            self.assertEqual([b for _, b, _ in shown], want, page)
+            self.assertEqual([int(i) for i, _, _ in shown], [i - len(want) // 2 for i in range(len(want))])
+            self.assertEqual([html.unescape(t) for _, _, t in shown], [titles[b] for b in want])
+        for b in want:
+            self.assertLess((SITE / f'assets/covers/books/{b}.webp').stat().st_size, 40_000, b)
+        self.assertIn('Book covers © their publishers.', read('index.html'))
+        self.assertIn('Copertine dei libri © dei rispettivi editori.', read('it/index.html'))
+        self.assertNotIn('Book covers', read('privacy.html'))
 
     def test_the_first_screen_says_its_own_words_in_the_page_s_language(self):
         page = read("it/index.html")

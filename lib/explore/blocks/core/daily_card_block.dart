@@ -30,7 +30,10 @@ import '../../../remote/remote.dart';
 import '../../../theme.dart';
 import '../../../widgets/explore/explore_engine.dart'
     show exploreSections, isReplaced;
+import '../../../widgets/explore/parts.dart' show SideRow;
+import '../../../widgets/explore/poster_card.dart';
 import '../../../widgets/explore/section_look.dart' show colourOf;
+import '../../catalogue.dart' show kExploreBlocks;
 import '../../explore_block.dart';
 import '../bets/bet_host.dart';
 import 'shelves.dart';
@@ -69,6 +72,14 @@ const RemoteNumber kDailyMotion = RemoteNumber(
 /// paper dates its front: the thing is that day's, and another one comes
 /// tomorrow.
 const RemoteFlag kDailyWeekday = RemoteFlag('daily.weekday', fallback: true);
+
+/// How tall the drawn cards of a [DailyDrawnBlock] stand.
+const RemoteNumber kDailyDrawn = RemoteNumber(
+  'daily.drawn',
+  fallback: 408,
+  min: 300,
+  max: 520,
+);
 
 /// Whether a line under it says what tomorrow's is.
 const RemoteFlag kDailyTomorrow = RemoteFlag('daily.tomorrow', fallback: true);
@@ -173,6 +184,7 @@ class DailyItem {
           number('value') != null &&
           (number('high') ?? 100) > (number('low') ?? 0),
     'hard' || 'story' => pill != null && text('question') != null,
+    'drawn' => pill != null && PosterCard.fits(pill!),
     _ => false,
   };
 
@@ -248,6 +260,7 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
     ExploreHost host,
     ExploreSection section,
   ) {
+    if (givesWay(section, host.app.today)) return null;
     final String? kind = section.get<String>('kind');
     final String? look = section.get<String>('look');
     if (look == 'row' && (kind == 'hard' || kind == 'story')) {
@@ -404,6 +417,86 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
   }
 }
 
+/// Whether [section] leaves [day] to a block this build knows: its
+/// `givesWay` names the block (`to`) and the days (`weekdays`), so that a
+/// build without that block still has something on them.
+bool givesWay(ExploreSection section, DateTime day) {
+  final Object? to = section.json['givesWay'];
+  if (to is! Map) return false;
+  final Object? days = to['weekdays'];
+  return days is List &&
+      days.contains(day.weekday) &&
+      kExploreBlocks.containsKey(to['to']);
+}
+
+/// The day's own row of drawn cards, large and whole ([PosterCard]): what
+/// the app has that is most beautiful, on the two days that had none of
+/// their own (Saturday the ones played with a finger, Sunday the true
+/// stories). It draws the drawing the reader meets inside, so it needs no
+/// picture of its own; a card retired, or with no poster, is passed over.
+///
+/// A block to itself and not one more `kind`, so that a build that does not
+/// know it leaves the whole section out.
+class DailyDrawnBlock extends ExploreBlock with SectionLayout {
+  const DailyDrawnBlock();
+
+  @override
+  String get name => 'daily-drawn';
+
+  @override
+  bool get onSubjectPages => false;
+
+  @override
+  Widget? build(
+    BuildContext context,
+    ExploreHost host,
+    ExploreSection section,
+  ) {
+    final ExploreShelves shelves = ExploreShelves.of(host);
+    final List<Pill> cards = [
+      for (final DailyItem i in dailyRowOf(
+        section,
+        host.app.today,
+        host.language,
+        count: kDailyRow.value,
+        isRead: (p) => !shelves.unread(p),
+      ))
+        i.pill!,
+    ];
+    if (cards.isEmpty) return null;
+    shelves.onDay.addAll([for (final Pill p in cards) p.id]);
+    final double tall = kDailyDrawn.value.toDouble();
+    final double wide = PosterCard.widthFor(tall);
+    return _DayFrame(
+      host: host,
+      section: section,
+      child: SideRow(
+        height: tall + 4,
+        gap: 12,
+        count: cards.length,
+        itemBuilder: (context, i) {
+          final Pill pill = cards[i];
+          host.seen(section, pill);
+          return GestureDetector(
+            key: ValueKey('daily-drawn-${pill.id}'),
+            behavior: HitTestBehavior.opaque,
+            onTap: () {
+              HapticFeedback.lightImpact();
+              host.open(section, cards, pill);
+            },
+            child: PosterCard(
+              pill: pill,
+              width: wide,
+              radius: 24,
+              read: host.isRead(pill),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
 /// The day's thing under its name: the weekday at the right, level with it,
 /// and what tomorrow's is underneath, so a reader sees at a glance that this
 /// one is today's and that every day brings its own (the owner, 29 December
@@ -513,8 +606,12 @@ String? tomorrowsTitle(
     now: DateTime(now.year, now.month, now.day + 1, now.hour, now.minute),
   );
   for (final ExploreSection s in exploreSections(Remote.config)) {
-    if (s.block != const DailyCardBlock().name) continue;
+    if (s.block != const DailyCardBlock().name &&
+        s.block != const DailyDrawnBlock().name) {
+      continue;
+    }
     if (weekdaysOf(s.audience).isEmpty || isReplaced(s)) continue;
+    if (givesWay(s, then.now)) continue;
     if (!Audience.allows(s.audience, then, salt: s.id)) continue;
     return s.id == today.id ? null : s.title(host.language);
   }

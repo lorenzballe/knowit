@@ -38,6 +38,7 @@ import '../../../data/topics.dart' show kTopics, topicKeyForName;
 import '../../../data/video_cards.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;
 import '../core/books_block.dart' show openBookPage;
+import '../core/shelves.dart' show ExploreShelves;
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
@@ -48,6 +49,7 @@ import '../../../theme.dart';
 import '../../../utils/share_link.dart';
 import '../../../widgets/balanced_text.dart';
 import '../../../widgets/crowd_panel.dart';
+import '../../../widgets/explore/card_tiles.dart' show PageOf;
 import '../../../widgets/fit_text.dart' as whole;
 import '../../../widgets/sheet_actions.dart';
 import '../../../widgets/subject_icon.dart';
@@ -451,6 +453,7 @@ class ThreeBlock extends BetBlock {
         ? DailyGame.five(BetsDay.instance.today, size: cards.length)
         : DailyGame.three(BetsDay.instance.today, page, size: cards.length);
     unawaited(ThreeDays.instance.load());
+    ExploreShelves.of(host).lay(shelf.section, cards);
     return SlotScope(
       slot: DailySlot.of(shelf.section),
       pick: today.pick,
@@ -858,11 +861,11 @@ class _DailyStep extends StatelessWidget {
             const SizedBox(width: 7),
             Flexible(
               child: Text(
-                l.subjectOf(pill.topic).toUpperCase(),
+                PageOf.headOf(context, pill).toUpperCase(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppText.label(
-                  size: 10.5,
+                  size: 12,
                   spacing: 1.3,
                   color: ink.ink.withValues(alpha: 0.72),
                 ),
@@ -1104,7 +1107,7 @@ class _DailyStep extends StatelessWidget {
                       const SizedBox(width: 9),
                       Expanded(
                         child: Text(
-                          l.subjectOf(pill.topic).toUpperCase(),
+                          PageOf.headOf(context, pill).toUpperCase(),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppText.label(
@@ -1655,9 +1658,13 @@ class _DailyHead extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: BetKicker(dailyTitle(context, game, of), color: ink.ink),
+          child: BetKicker(
+            dailyTitle(context, game, of),
+            color: ink.ink,
+            size: 12,
+          ),
         ),
-        BetKicker(l.threeStep(at + 1, of), color: ink.ink),
+        BetKicker(l.threeStep(at + 1, of), color: ink.ink, size: 12),
         const SizedBox(width: 8),
         ExcludeSemantics(
           child: Row(
@@ -2918,7 +2925,7 @@ class _DailyRow extends StatelessWidget {
                                 const SizedBox(width: 6),
                                 Flexible(
                                   child: Text(
-                                    l.subjectOf(pill.topic).toUpperCase(),
+                                    PageOf.headOf(context, pill).toUpperCase(),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppText.label(

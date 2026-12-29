@@ -179,6 +179,8 @@ class KnobsTest(unittest.TestCase):
                 self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
             elif t["type"] == "names":
                 self.assertIsNone(app._names_problem(t["default"], t), name)
+            elif t["type"] == "cards":
+                self.assertIsNone(app._cards_problem(t["default"]), name)
             else:
                 self.assertEqual(t["type"], "times")
                 self.assertIsNone(app._times_problem(t["default"], t), name)
@@ -200,6 +202,13 @@ class KnobsTest(unittest.TestCase):
         for bad in ("poll", ["poll", 3], ["pool"], ["poll", "poll"]):
             with self.subTest(bad=bad):
                 self.assertTrue(problems({"tunables": {"firstDays.formats": bad}}))
+
+    def test_cards_are_a_list_of_ids(self):
+        for good in ([], ["philosophy-zeno-4"]):
+            self.assertEqual(problems({"tunables": {"explore.posterOff": good}}), [])
+        for bad in ("philosophy-zeno-4", ["philosophy-zeno-4", 3], ["Zeno 4"], ["art-1", "art-1"]):
+            with self.subTest(bad=bad):
+                self.assertTrue(problems({"tunables": {"explore.posterOff": bad}}))
 
     def test_the_docs_list_every_knob(self):
         docs = (ROOT / "docs" / "REMOTE.md").read_text(encoding="utf-8")

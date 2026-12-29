@@ -13,7 +13,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/explore_mix.dart' show subjectKeyOf;
 import 'package:astuto/data/pill_bank.dart';
-import 'package:astuto/data/pills_repository.dart' show dateKey;
+import 'package:astuto/data/pills_repository.dart' show dateKey, headlineCost;
+import 'package:astuto/data/topics.dart' show kTopics;
 import 'package:astuto/explore/blocks/bets/answers.dart';
 import 'package:astuto/explore/blocks/bets/bets_day.dart';
 import 'package:astuto/explore/blocks/bets/daily_deal.dart';
@@ -266,6 +267,82 @@ void main() {
       expect(turns.values.toSet(), {10});
     });
 
+    test('the cards chosen by hand come first, and none is back before its '
+        'subject has been through the others', () {
+      final Map<String, int> last = {};
+      final Map<String, int> chosen = {
+        for (final s in kTopics.keys)
+          s: PillBank.cards
+              .where(
+                (p) =>
+                    p.pick > 0 &&
+                    subjectKeyOf(p) == s &&
+                    dailyKindOf(p) != null,
+              )
+              .length,
+      };
+      expect(chosen.values.where((n) => n >= kFiveTurns), isNotEmpty);
+      for (int d = 0; d < 200; d++) {
+        final List<Pill> five = DailyDeal.five(DateTime(2026, 11, 1 + d));
+        for (final Pill p in five) {
+          if (chosen[subjectKeyOf(p)]! >= kFiveTurns) {
+            expect(p.pick, greaterThan(0), reason: p.id);
+          }
+          // Twelve turns at the least, and a turn comes every four days.
+          if (last[p.id] case final int before) {
+            expect(d - before, greaterThanOrEqualTo(45), reason: p.id);
+          }
+          last[p.id] = d;
+        }
+        // From the easiest to the hardest.
+        final List<int> hard = [for (final p in five) p.difficulty.index];
+        expect(
+          [
+            for (final p in five)
+              p.difficulty.index * 2 + headlineCost(p.question),
+          ],
+          [
+            ...[
+              for (final p in five)
+                p.difficulty.index * 2 + headlineCost(p.question),
+            ]..sort(),
+          ],
+          reason: '$hard',
+        );
+      }
+    });
+
+    test('a subject\'s three open on a chosen card, another tomorrow, and '
+        'never repeat for a reader who plays them', () {
+      for (final String subject in ['economics', 'art', 'cinema', 'maths']) {
+        final bool any = PillBank.cards.any(
+          (p) =>
+              p.pick > 0 &&
+              subjectKeyOf(p) == subject &&
+              dailyKindOf(p) != null,
+        );
+        final Set<String> openers = {};
+        final Set<String> read = {};
+        for (int d = 0; d < 7; d++) {
+          final DateTime day = DateTime(2026, 12, 29 + d);
+          final List<Pill> three = DailyDeal.three(day, subject);
+          expect(three, hasLength(3));
+          if (any) expect(three.first.pick, greaterThan(0), reason: subject);
+          openers.add(three.first.id);
+          final List<Pill> mine = DailyDeal.personal(
+            day,
+            subject,
+            DailyReader(seen: {...read}),
+          );
+          expect(mine, hasLength(3));
+          for (final Pill p in mine) {
+            expect(read.add(p.id), isTrue, reason: '${p.id} again');
+          }
+        }
+        expect(openers.length, greaterThan(2), reason: subject);
+      }
+    });
+
     test('a subject\'s three are its own, never the five\'s card of it', () {
       for (int d = 0; d < 30; d++) {
         final DateTime day = DateTime(2026, 11, 1 + d);
@@ -298,15 +375,13 @@ void main() {
       }
     });
 
-    test('a bank a card short deals the same day, unless the card was in '
-        'it', () {
+    test('a bank a card short deals the same day, unless the card was of a '
+        'subject in it', () {
       final List<Pill> five = DailyDeal.five(sunday);
-      final Set<String> dealt = {
-        for (final s in five.map(subjectKeyOf))
-          for (final p in DailyDeal.run(s, sunday, 4)) p.id,
-      };
+      // One of a subject the five do not come to that day.
+      final Set<String> asked = {for (final p in five) subjectKeyOf(p)};
       final Pill gone = PillBank.cards.firstWhere(
-        (p) => dailyKindOf(p) != null && !dealt.contains(p.id),
+        (p) => dailyKindOf(p) != null && !asked.contains(subjectKeyOf(p)),
       );
       final List<Pill> fewer = [
         for (final p in PillBank.cards)
