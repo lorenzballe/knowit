@@ -62,7 +62,7 @@ String chapterLine(
     if (of == 0) return l.libraryBooks(chapter.books.length);
     return done > 0 ? l.doneOf(done, of) : l.pathMoreSteps(of);
   }
-  if (done == of) {
+  if (reader.isWhole(chapter)) {
     final PathStep last = chapter.steps.last;
     final PathScore? s = last is CheckStep ? reader.score(last) : null;
     return [

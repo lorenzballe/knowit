@@ -222,6 +222,8 @@ class DailyItem {
           story.isNotEmpty,
     'number' => pill != null && text('figure') != null && text('line') != null,
     'side' => pill != null && text('question') != null && sides.length == 2,
+    // The same without a card: a claim of a path (lib/paths/acts.dart).
+    'claim' => text('question') != null && sides.length == 2,
     'estimate' =>
       text('question') != null &&
           text('line') != null &&
@@ -423,11 +425,16 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
           resume: kDailyResume.on(host.app.remoteHere),
           itemBuilder: (item, next) => GuessCard(
             key: ValueKey('guess-${item.id}'),
-            host: host,
-            section: section,
+            here: host.app.remoteHere,
             item: item,
             words: guessWords,
             onNext: next,
+            onGuess: (at) => host.note(section, 'daily played', {
+              'kind': 'estimate',
+              'item': item.id,
+              'guess': at,
+              'value': item.number('value')!,
+            }),
           ),
         ),
       );

@@ -154,7 +154,7 @@
           "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
           "steps": [
             {"id": "start-economics", "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"}, "cards": ["economics-slot-payback", "economics-opportunity-cost-1", "economics-interest-11", "economics-averages-that-mislead-2", "economics-groceries-2", "economics-compound-interest-2", "economics-printing-cash-1", "economics-4", "economics-compound-interest-3", "economics-subscriptions-7"]},
-            "pricing_tricks", "everyday_costs", "spot_a_bad_deal", "course:economics-price-tricks"
+            "step:prices-tricks", "pricing_tricks", "step:prices-first-number", "everyday_costs", "step:prices-sale", "spot_a_bad_deal", "course:economics-price-tricks"
           ]
         },
         {
@@ -788,7 +788,7 @@
           "title": {"en": "Never overpay", "it": "Non pagare mai troppo", "de": "Zahl nie zu viel", "es": "No pagues nunca de más", "fr": "Ne paie jamais trop", "ja": "もう払いすぎない", "ko": "더는 비싸게 사지 않기", "nl": "Betaal nooit te veel", "pl": "Nigdy nie przepłacaj", "pt": "Nunca pagues a mais", "ru": "Никогда не переплачивай", "tr": "Asla fazla ödeme", "zh": "再也不多花冤枉钱"},
           "steps": [
             {"id": "start-economics", "title": {"en": "Where your money goes", "it": "Dove vanno i tuoi soldi", "de": "Wo dein Geld bleibt", "es": "Adónde va tu dinero", "fr": "Où passe ton argent", "ja": "お金はどこへ消える？", "ko": "내 돈은 어디로 갈까", "nl": "Waar je geld blijft", "pl": "Dokąd idą twoje pieniądze", "pt": "Para onde vai o teu dinheiro", "ru": "Куда уходят твои деньги", "tr": "Paran nereye gidiyor", "zh": "你的钱去哪儿了"}, "cards": ["economics-slot-payback", "economics-opportunity-cost-1", "economics-interest-11", "economics-averages-that-mislead-2", "economics-groceries-2", "economics-compound-interest-2", "economics-printing-cash-1", "economics-4", "economics-compound-interest-3", "economics-subscriptions-7"]},
-            "economics.pricing_tricks", "economics.spot_a_bad_deal", "economics.everyday_costs", "course:economics-price-tricks"
+            "step:prices-tricks", "economics.pricing_tricks", "step:prices-first-number", "economics.spot_a_bad_deal", "step:prices-sale", "economics.everyday_costs", "course:economics-price-tricks"
           ]
         },
         {

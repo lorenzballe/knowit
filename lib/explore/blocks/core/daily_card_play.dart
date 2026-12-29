@@ -17,7 +17,6 @@ import '../../../remote/remote.dart' show RemoteContext;
 import '../../../state/daily_played.dart';
 import '../../../sync/daily_says.dart';
 import '../../../theme.dart';
-import '../../explore_block.dart';
 import 'daily_card_art.dart' show Living;
 import 'daily_card_block.dart';
 import 'daily_card_line.dart';
@@ -102,21 +101,37 @@ class _PlayRowState extends State<PlayRow> {
   }
 }
 
+/// How much larger than in its row a card on a line is set, standing [tall]
+/// on a screen of its own (lib/paths/play/line_play.dart).
+double bigFor(double tall) =>
+    (1 + (tall - 366) / 324 * .42).clamp(1, 1.45).toDouble();
+
 class GuessCard extends StatefulWidget {
   const GuessCard({
     super.key,
-    required this.host,
-    required this.section,
+    required this.here,
     required this.item,
     required this.words,
     required this.onNext,
+    this.onGuess,
+    this.colour = const Color(0xFF2047F5),
+    this.big = 1,
   });
 
-  final ExploreHost host;
-  final ExploreSection section;
+  /// Who is looking, for the document's switches.
+  final RemoteContext here;
   final DailyItem item;
   final GuessWords words;
   final VoidCallback? onNext;
+
+  /// Hears the guess as it is locked in; it is kept already.
+  final void Function(double guess)? onGuess;
+
+  /// Its colour, where the item names none.
+  final Color colour;
+
+  /// How much larger it is set than in its row ([bigFor]).
+  final double big;
 
   @override
   State<GuessCard> createState() => _GuessCardState();
@@ -147,7 +162,10 @@ class _GuessCardState extends State<GuessCard>
   @override
   VoidCallback? get onNext => widget.onNext;
   @override
-  RemoteContext get here => widget.host.app.remoteHere;
+  RemoteContext get here => widget.here;
+
+  /// How much larger its small words are: less than its figure is.
+  double get _bit => 1 + (widget.big - 1) * .4;
 
   double _part(double value) =>
       ((value - _low) / (_high - _low)).clamp(0, 1).toDouble();
@@ -186,28 +204,24 @@ class _GuessCardState extends State<GuessCard>
     DailyPlayed.keep(_item.id, at);
     if (sayId case final String id) DailySays.say(sayKind, id, me!);
     setState(told);
-    widget.host.note(widget.section, 'daily played', {
-      'kind': 'estimate',
-      'item': _item.id,
-      'guess': at,
-      'value': _true,
-    });
+    widget.onGuess?.call(at);
   }
 
   @override
   Widget build(BuildContext context) {
-    final Color ground = _item.colour('colour', const Color(0xFF2047F5));
+    final Color ground = _item.colour('colour', widget.colour);
     final bool light = ground.computeLuminance() > .27;
     final Color ink = light ? const Color(0xFF0A0A0C) : Colors.white;
     final double? said = _said;
     final bool still = MediaQuery.disableAnimationsOf(context);
     final double shown = said != null ? _true : _at ?? _value(.5);
-    final double more = _more(context);
+    final double more = _more(context), big = widget.big;
+    final double pad = kDailyPad * _bit;
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: ground,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(big > 1 ? 34 : 28),
       ),
       child: TweenAnimationBuilder<double>(
         // Under the finger it follows at once; the answer takes its time.
@@ -220,22 +234,18 @@ class _GuessCardState extends State<GuessCard>
             // The answer needs more room under the bar than the button: the
             // number gives up the air it stood in.
             final double t = Curves.easeInOutCubic.transform(shut.value);
-            final double air = (_told - _lockRoom) * more * (1 - t);
+            final double told = _told * (big > 1 ? big * 1.05 : 1);
+            final double air = (told - _lockRoom) * more * (1 - t);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      kDailyPad,
-                      22,
-                      kDailyPad,
-                      0,
-                    ),
+                    padding: EdgeInsets.fromLTRB(pad, 22 * _bit, pad, 0),
                     child: DailyHeadline(
                       text: _item.text('question')!,
                       min: 16,
-                      max: 25,
+                      max: 25 * big,
                       height: 1.1,
                       low: false,
                       color: ink,
@@ -244,17 +254,17 @@ class _GuessCardState extends State<GuessCard>
                 ),
                 SizedBox(height: 4 + air * .45),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _number(
                     value,
                     ink,
-                    more,
+                    more * big,
                     waits: said == null && _at == null,
                   ),
                 ),
-                SizedBox(height: 6 + air * .55),
+                SizedBox(height: 6 * big + air * .55),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _Bar(
                     part: _part(value),
                     guess: said == null ? null : _part(said),
@@ -266,26 +276,17 @@ class _GuessCardState extends State<GuessCard>
                     says: (part) => _say(_value(part)),
                     onMove: said == null ? _move : null,
                     onLift: _lifted,
+                    tall: _Bar.least * _bit,
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    kDailyPad,
-                    7,
-                    kDailyPad,
-                    0,
-                  ),
-                  child: _under(said, ink, more),
+                  padding: EdgeInsets.fromLTRB(pad, 7 * _bit, pad, 0),
+                  child: _under(said, ink, more * _bit),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    kDailyPad,
-                    9,
-                    kDailyPad,
-                    kDailyPad,
-                  ),
+                  padding: EdgeInsets.fromLTRB(pad, 9 * big, pad, pad),
                   child: SizedBox(
-                    height: (_lockRoom + (_told - _lockRoom) * t) * more,
+                    height: (_lockRoom + (told - _lockRoom) * t) * more,
                     child: DailyLock(
                       name: 'guess',
                       label: widget.words.lock,
@@ -380,7 +381,7 @@ class _GuessCardState extends State<GuessCard>
                           child: Text(
                             widget.words.slide,
                             style: AppText.body(
-                              size: 15,
+                              size: 15 * _bit,
                               weight: FontWeight.w600,
                               color: ink.withValues(alpha: .92),
                             ),
@@ -401,7 +402,7 @@ class _GuessCardState extends State<GuessCard>
                   '${near ? widget.words.exact : widget.words.away.replaceFirst('{n}', _count(off))}',
                   maxLines: 1,
                   style: AppText.body(
-                    size: 15,
+                    size: 15 * _bit,
                     weight: FontWeight.w600,
                     color: ink.withValues(alpha: .92),
                   ),
@@ -427,7 +428,7 @@ class _GuessCardState extends State<GuessCard>
               key: const ValueKey('guess-among'),
               maxLines: 1,
               style: AppText.body(
-                size: 17,
+                size: 17 * _bit,
                 weight: FontWeight.w700,
                 spacing: -.2,
                 color: ink,
@@ -440,7 +441,7 @@ class _GuessCardState extends State<GuessCard>
           child: DailyHeadline(
             text: _item.text('line')!,
             min: 12.5,
-            max: 16,
+            max: 16 * _bit,
             height: 1.32,
             low: false,
             plain: true,
@@ -465,8 +466,8 @@ class _GuessCardState extends State<GuessCard>
     return widget.words.closer.replaceFirst('{n}', percentOf(context, closer));
   }
 
-  static TextStyle _small(Color ink) => AppText.body(
-    size: 14,
+  TextStyle _small(Color ink) => AppText.body(
+    size: 14 * _bit,
     weight: FontWeight.w600,
     color: ink.withValues(alpha: .7),
   );
@@ -487,9 +488,10 @@ class _Bar extends StatelessWidget {
     required this.says,
     required this.onMove,
     required this.onLift,
+    required this.tall,
   });
 
-  final double part;
+  final double part, tall;
   final double? guess;
   final bool touched;
   final Color ink, ground;
@@ -499,7 +501,7 @@ class _Bar extends StatelessWidget {
   final ValueChanged<double>? onMove;
   final VoidCallback onLift;
 
-  static const double tall = 52;
+  static const double least = 52;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -514,7 +516,7 @@ class _Bar extends StatelessWidget {
               rows: _BarPainter.rows,
             );
       Widget drawn(double at) => CustomPaint(
-        size: const Size(double.infinity, tall),
+        size: Size(double.infinity, tall),
         painter: _BarPainter(at, guess, ink, ground, crowd, come),
       );
       return Semantics(

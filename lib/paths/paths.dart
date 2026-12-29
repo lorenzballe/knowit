@@ -5,9 +5,10 @@
 /// books to go on with.
 ///
 /// A step is ten cards of a theme (a part of it, as paths_block.dart cuts
-/// them), a course of lessons, or cards named one by one. What the reader
-/// has read anywhere in the app counts: a path knows how far they are, and
-/// what comes next.
+/// them), a course of lessons, cards named one by one, or something short to
+/// read or to do with the hands (acts.dart). What the reader has read
+/// anywhere in the app counts: a path knows how far they are, and what comes
+/// next.
 ///
 /// The document writes the paths (`remote/paths.json`, docs/REMOTE.md): the
 /// build carries it whole, and a path the server's copy breaks is read from
@@ -36,12 +37,22 @@ import '../remote/knobs.dart';
 import '../remote/remote.dart';
 import '../remote/remote_screens.dart' show remoteText;
 import '../state/app_state.dart';
+import 'acts.dart';
 
 /// How many steps of a path, from its first, the free plan reads whole
 /// (`path.freeSteps`). The others open on their first cards
 /// (paths_block.dart, `path.freeCards`).
 const RemoteNumber kPathFreeSteps = RemoteNumber(
   'path.freeSteps',
+  fallback: 1,
+  min: 0,
+  max: 40,
+);
+
+/// How many of a path's things to read and to do ([ActStep]), from its first,
+/// the free plan has whole (`path.freeActs`); the others are Astute+'s.
+const RemoteNumber kPathFreeActs = RemoteNumber(
+  'path.freeActs',
   fallback: 1,
   min: 0,
   max: 40,
@@ -140,6 +151,22 @@ class LessonsStep extends PathStep {
   int get minutes => course.minutes;
 }
 
+/// Something short to read, or to do with the hands: written whole in the
+/// document (`remote/steps.json`).
+class ActStep extends PathStep {
+  ActStep(this.act) : super('step:${act.id}');
+
+  /// What it is, in English: its kind, and how long it takes, are the same
+  /// in every language.
+  final PathAct act;
+
+  /// The same as [language] has it.
+  PathAct inLanguage(String language) => actById(act.id, language) ?? act;
+
+  @override
+  int get minutes => act.minutes;
+}
+
 /// The questions a chapter ends on, asked from [cards].
 class CheckStep extends PathStep {
   const CheckStep(super.id, this.cards);
@@ -225,18 +252,19 @@ class LearnPath {
 
   Iterable<PathChapter> get everyChapter => [...chapters, ?deeper];
 
-  /// Whether the free plan reads [step] whole: the first cards steps of the
-  /// path, [kPathFreeSteps] of them. A course says for itself what is open.
-  bool isFree(PathStep step) {
-    if (step is LessonsStep) return true;
-    int at = 0;
-    for (final PathStep s in steps) {
-      if (s is! CardsStep) continue;
-      if (at++ >= kPathFreeSteps.value) return false;
-      if (s.id == step.id) return true;
-    }
-    return false;
-  }
+  /// Whether the free plan has [step] whole: the first steps of cards of the
+  /// path, [kPathFreeSteps] of them, and the first things to read and to do,
+  /// [kPathFreeActs]. A course says for itself what is open.
+  bool isFree(PathStep step) => switch (step) {
+    LessonsStep() => true,
+    CardsStep() => _among<CardsStep>(step, kPathFreeSteps.value),
+    ActStep() => _among<ActStep>(step, kPathFreeActs.value),
+    CheckStep() => false,
+  };
+
+  /// Whether [step] is one of the first [many] of its sort on the path.
+  bool _among<T extends PathStep>(PathStep step, int many) =>
+      steps.whereType<T>().take(many).any((s) => s.id == step.id);
 }
 
 /// A path's words in [language], or null.
@@ -470,7 +498,8 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
 }
 
 /// A step as the document writes it: `pricing_tricks`, `pricing_tricks/2`,
-/// `economics.pricing_tricks`, `course:<id>`, or cards named one by one.
+/// `economics.pricing_tricks`, `course:<id>`, `step:<name>`, or cards named
+/// one by one.
 /// [named] are the cards the path's steps name one by one: its themes leave
 /// them for the end, or a reader would meet them twice.
 PathStep? _step(String? topicKey, Object? raw, Set<String> named) {
@@ -498,6 +527,10 @@ PathStep? _step(String? topicKey, Object? raw, Set<String> named) {
   if (raw.startsWith('course:')) {
     final Course? course = courseById(raw.substring(7));
     return course == null ? null : LessonsStep(course);
+  }
+  if (raw.startsWith('step:')) {
+    final PathAct? act = actById(raw.substring(5), 'en');
+    return act == null ? null : ActStep(act);
   }
   final List<String> at = raw.split('/');
   final String id = at[0].contains('.') || topicKey == null
@@ -617,12 +650,16 @@ class PathReader {
     LessonsStep(:final course) => CourseProgress.instance.doneIn([
       for (final Lesson l in course.lessons) l.id,
     ]),
+    // Nothing is kept halfway through one.
+    ActStep(:final act) =>
+      app.pathMarks.containsKey('done:${step.id}') ? act.count : 0,
     CheckStep() => score(step)?.right ?? 0,
   };
 
   int of(PathStep step) => switch (step) {
     CardsStep(:final cards) => cards.length,
     LessonsStep(:final course) => course.lessons.length,
+    ActStep(:final act) => act.count,
     CheckStep(:final cards) => math.min(cards.length, kPathQuestions.value),
   };
 
@@ -633,9 +670,12 @@ class PathReader {
     _ => app.pathMarks.containsKey('done:${step.id}') || read(step) == of(step),
   };
 
-  /// How the reader did on [check], or null before they took it.
-  PathScore? score(CheckStep check) {
-    final List<String>? said = app.pathMarks['check:${check.id}']?.split('/');
+  /// How the reader did on [step], the last time: a chapter's questions, or
+  /// something to do that has right answers. Null before they took it, and on
+  /// what has none.
+  PathScore? score(PathStep step) {
+    final String key = step is CheckStep ? 'check:${step.id}' : step.id;
+    final List<String>? said = app.pathMarks[key]?.split('/');
     if (said == null || said.length != 2) return null;
     final int? right = int.tryParse(said[0]), of = int.tryParse(said[1]);
     return right == null || of == null ? null : (right: right, of: of);
@@ -656,7 +696,15 @@ class PathReader {
       : chapter.steps.fold<double>(0, (sum, s) => sum + share(s)) /
             chapter.steps.length;
 
-  bool isWhole(PathChapter chapter) => chapter.steps.every(isDone);
+  bool isWhole(PathChapter chapter) =>
+      chapter.steps.every((s) => isDone(s) || cameLater(chapter, s));
+
+  /// Whether [step] was put in [chapter] after the reader had walked it to
+  /// its questions: it is there for them, and holds nothing back.
+  bool cameLater(PathChapter chapter, PathStep step) =>
+      step is ActStep &&
+      !isDone(step) &&
+      chapter.steps.any((s) => s is CheckStep && isDone(s));
 
   /// Whether the path is walked to its end, [LearnPath.deeper] aside.
   bool isFinished(LearnPath path) => path.chapters.every(isWhole);
@@ -691,7 +739,8 @@ class PathReader {
     for (final PathChapter c in path.everyChapter) {
       for (final PathStep s in c.steps) {
         if (s.id == step.id) return false;
-        if (!isDone(s) && ++before > kPathAhead.value) return true;
+        if (isDone(s) || cameLater(c, s)) continue;
+        if (++before > kPathAhead.value) return true;
       }
     }
     return false;
@@ -715,7 +764,7 @@ class PathReader {
             },
           ),
     LessonsStep() => read(step) > 0,
-    CheckStep() => false,
+    ActStep() || CheckStep() => false,
   };
 
   /// What to do next: the step begun last and left halfway, or the first
@@ -737,8 +786,10 @@ class PathReader {
         }
       }
     }
-    for (final PathStep s in path.steps) {
-      if (!isDone(s)) return s;
+    for (final PathChapter c in path.chapters) {
+      for (final PathStep s in c.steps) {
+        if (!isDone(s) && !cameLater(c, s)) return s;
+      }
     }
     for (final PathStep s in path.deeper?.steps ?? const <PathStep>[]) {
       if (!isDone(s)) return s;
@@ -761,11 +812,19 @@ class PathReader {
   int followedAt(LearnPath path) =>
       int.tryParse(app.pathMarks['follow:${path.id}'] ?? '') ?? 0;
 
+  /// Writes down that [step] was done, and how it went where it has right
+  /// answers.
+  void finish(ActStep step, {PathScore? score}) => app.markPaths({
+    'done:${step.id}': '1',
+    if (score != null) step.id: '${score.right}/${score.of}',
+  });
+
   /// Writes down the steps of [path] read to their end.
   void settle(LearnPath path) => app.markPaths({
     for (final PathChapter c in path.everyChapter)
       for (final PathStep s in c.steps)
         if (s is! CheckStep &&
+            s is! ActStep &&
             !app.pathMarks.containsKey('done:${s.id}') &&
             read(s) == of(s))
           'done:${s.id}': '1',

@@ -107,8 +107,8 @@ int _sideOf(double at) => (_place(at) - 2).sign;
 
 /// A place on the scale as it is counted, 0 at one end and 100 at the other,
 /// and back.
-int _hundredth(double at) => ((at.clamp(-1, 1) + 1) * 50).round();
-double _placeAt(int hundredth) => hundredth / 50 - 1;
+int hundredthOf(double at) => ((at.clamp(-1, 1) + 1) * 50).round();
+double placeAt(int hundredth) => hundredth / 50 - 1;
 
 Color _noOf(DailyItem item) => item.colour('left', const Color(0xFF5B8CFF));
 Color _yesOf(DailyItem item) => item.colour('right', const Color(0xFFFFB23E));
@@ -155,7 +155,7 @@ class _StanceRowState extends State<StanceRow> {
     final Pill pill = item.pill!;
     final Stance? was = _of(pill);
     if (item.sayId case final String id) {
-      DailySays.say('side', id, _hundredth(at));
+      DailySays.say('side', id, hundredthOf(at));
     }
     if (was == null) {
       HapticFeedback.mediumImpact();
@@ -179,20 +179,12 @@ class _StanceRowState extends State<StanceRow> {
       'kind': 'side',
       'pill_id': pill.id,
     });
-    final PageRouteBuilder<bool> page = PageRouteBuilder<bool>(
-      transitionDuration: const Duration(milliseconds: 460),
-      reverseTransitionDuration: const Duration(milliseconds: 320),
-      pageBuilder: (_, _, _) => StancePage(
-        item: item,
-        words: widget.words,
-        of: () => _of(pill)!,
-        onSettle: (at) => _settle(item, at),
-        last: next == null,
-      ),
-      transitionsBuilder: (_, a, _, child) => FadeTransition(
-        opacity: CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
-        child: child,
-      ),
+    final PageRouteBuilder<bool> page = StancePage.route(
+      item: item,
+      words: widget.words,
+      of: () => _of(pill)!,
+      onSettle: (at) => _settle(item, at),
+      last: next == null,
     );
     // Both sides heard: back where the reader was, and on to the next claim.
     page.popped.then((onward) {
@@ -214,7 +206,7 @@ class _StanceRowState extends State<StanceRow> {
         final DailyItem item = widget.items[i];
         final Pill pill = item.pill!;
         widget.host.seen(widget.section, pill);
-        return _StanceTile(
+        return StanceTile(
           key: ValueKey('stance-${pill.id}'),
           here: widget.host.app.remoteHere,
           item: item,
@@ -232,8 +224,8 @@ class _StanceRowState extends State<StanceRow> {
 /// A claim and its scale. The card is lit from its two lower corners, cold
 /// on one side and warm on the other, and the side leant to comes up. Once
 /// the place is locked in it stays, and the others come to stand around it.
-class _StanceTile extends StatefulWidget {
-  const _StanceTile({
+class StanceTile extends StatefulWidget {
+  const StanceTile({
     super.key,
     required this.here,
     required this.item,
@@ -242,7 +234,12 @@ class _StanceTile extends StatefulWidget {
     required this.onSettle,
     required this.onOpen,
     required this.onNext,
+    this.big = 1,
   });
+
+  /// How much larger it is set than in its row (`bigFor`, on a screen of its
+  /// own).
+  final double big;
 
   final RemoteContext here;
   final DailyItem item;
@@ -253,10 +250,10 @@ class _StanceTile extends StatefulWidget {
   final VoidCallback? onNext;
 
   @override
-  State<_StanceTile> createState() => _StanceTileState();
+  State<StanceTile> createState() => _StanceTileState();
 }
 
-class _StanceTileState extends State<_StanceTile>
+class _StanceTileState extends State<StanceTile>
     with TickerProviderStateMixin, ToldByOthers {
   /// Where the finger is, or was lifted, before it is locked in.
   double? _held;
@@ -267,7 +264,7 @@ class _StanceTileState extends State<_StanceTile>
   String? get sayId => widget.item.sayId;
   @override
   int? get me => switch (widget.said) {
-    final Stance said => _hundredth(said.at),
+    final Stance said => hundredthOf(said.at),
     null => null,
   };
   @override
@@ -304,7 +301,9 @@ class _StanceTileState extends State<_StanceTile>
     final Color yes = _yesOf(widget.item);
     final Stance? said = widget.said;
     final double? at = said?.at ?? _held;
-    final double scale = kDailyScale.value.toDouble();
+    final double big = widget.big, bit = 1 + (big - 1) * .4;
+    final double pad = kDailyPad * bit;
+    final double scale = kDailyScale.value * (1 + (big - 1) * .6);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: said == null ? null : widget.onOpen,
@@ -312,7 +311,7 @@ class _StanceTileState extends State<_StanceTile>
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: const Color(0xFF0C0C10),
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(big > 1 ? 34 : 28),
         ),
         child: CustomPaint(
           painter: _TwoLights(at ?? 0, no, yes),
@@ -323,23 +322,18 @@ class _StanceTileState extends State<_StanceTile>
               children: [
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      kDailyPad,
-                      22,
-                      kDailyPad,
-                      8,
-                    ),
+                    padding: EdgeInsets.fromLTRB(pad, 22 * bit, pad, 8),
                     child: DailyHeadline(
                       text: widget.item.text('question')!,
                       min: 17,
-                      max: kDailyClaimWords.value.toDouble(),
+                      max: kDailyClaimWords.value * big,
                       height: 1.08,
                       low: false,
                     ),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  padding: EdgeInsets.symmetric(horizontal: pad),
                   child: _Standing(
                     at: at,
                     others: said == null ? null : others,
@@ -351,7 +345,7 @@ class _StanceTileState extends State<_StanceTile>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  padding: EdgeInsets.symmetric(horizontal: pad),
                   child: said == null
                       ? _Scale(
                           key: const ValueKey('stance-scale'),
@@ -395,7 +389,7 @@ class _StanceTileState extends State<_StanceTile>
                         ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  padding: EdgeInsets.symmetric(horizontal: pad),
                   child: Row(
                     children: [
                       Expanded(child: _end(context, words.disagree, -1, no)),
@@ -404,12 +398,7 @@ class _StanceTileState extends State<_StanceTile>
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    kDailyPad,
-                    12,
-                    kDailyPad,
-                    kDailyPad,
-                  ),
+                  padding: EdgeInsets.fromLTRB(pad, 12 * big, pad, pad),
                   child: SizedBox(
                     height: DailyLock.tall,
                     child: DailyLock(
@@ -446,7 +435,7 @@ class _StanceTileState extends State<_StanceTile>
     final String? part = said != null && enough && _sideOf(said.at) != side
         ? percentOf(
             context,
-            others!.share((p) => _sideOf(_placeAt(p)) == side) *
+            others!.share((p) => _sideOf(placeAt(p)) == side) *
                 Curves.easeOutCubic.transform(come.value),
           )
         : null;
@@ -546,7 +535,7 @@ class _Standing extends StatelessWidget {
   Widget _share(BuildContext context, SayCounts others) {
     final double at = this.at!;
     final double beside = others.share(
-      (p) => _sideOf(_placeAt(p)) == _sideOf(at),
+      (p) => _sideOf(placeAt(p)) == _sideOf(at),
     );
     if (beside == 0) return Text(words.alone, maxLines: 1, style: _words);
     final double now = math.max(
@@ -815,6 +804,30 @@ class StancePage extends StatefulWidget {
 
   /// Whether no claim comes after this one.
   final bool last;
+
+  /// The way to it: it comes up over the card it belongs to, and gives back
+  /// whether the next claim is to come in.
+  static PageRouteBuilder<bool> route({
+    required DailyItem item,
+    required StanceWords words,
+    required Stance Function() of,
+    required ValueChanged<double> onSettle,
+    required bool last,
+  }) => PageRouteBuilder<bool>(
+    transitionDuration: const Duration(milliseconds: 460),
+    reverseTransitionDuration: const Duration(milliseconds: 320),
+    pageBuilder: (_, _, _) => StancePage(
+      item: item,
+      words: words,
+      of: of,
+      onSettle: onSettle,
+      last: last,
+    ),
+    transitionsBuilder: (_, a, _, child) => FadeTransition(
+      opacity: CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
+      child: child,
+    ),
+  );
 
   @override
   State<StancePage> createState() => _StancePageState();

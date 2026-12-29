@@ -1,0 +1,470 @@
+{
+ "_": "One step of each kind, on one chapter: the level a step is written to (docs/paths/STEPS.md). Read by the checks and by the camera; no path calls them all.",
+ "steps": {
+  "prices-tricks": {
+   "kind": "match",
+   "title": {
+    "en": "Tricks of the shop",
+    "it": "I trucchi del negozio",
+    "de": "Die Tricks der Läden",
+    "es": "Los trucos de la tienda",
+    "fr": "Les ruses des magasins",
+    "ja": "お店の仕掛け",
+    "ko": "가게의 속임수",
+    "nl": "De trucs van de winkel",
+    "pl": "Sztuczki sklepów",
+    "pt": "Os truques da loja",
+    "ru": "Уловки магазинов",
+    "tr": "Mağazanın hileleri",
+    "zh": "商店的把戏"
+   },
+   "ask": "Which trick is which?",
+   "cards": [
+    "economics-anchoring-7",
+    "economics-decoy-options-5",
+    "economics-charm-prices-5",
+    "economics-groceries-3",
+    "economics-bundles-1",
+    "economics-loyalty-traps-3"
+   ],
+   "pairs": [
+    [
+     "Anchor",
+     "The crossed-out price beside the new one",
+     "You judge the second number by the first, even when nobody ever paid it."
+    ],
+    [
+     "Decoy",
+     "A worse option that makes its neighbour shine",
+     "Next to a plainly bad deal, the other one looks like a reason."
+    ],
+    [
+     "Charm price",
+     "$4.99 where $5.00 would do",
+     "Shoppers feel that last cent as if it were about twenty."
+    ],
+    [
+     "Shrinkflation",
+     "Same price, smaller bar",
+     "Take a tenth off the bar at the same price and it costs 11% more."
+    ],
+    [
+     "Bundle",
+     "The phone inside the monthly contract",
+     "€45 a month for two years can hide €120 over buying the two apart."
+    ],
+    [
+     "Stamp card",
+     "Two coffees to go until the free one",
+     "The nearer the free cup, the faster people come back for the next."
+    ]
+   ]
+  },
+  "prices-first-number": {
+   "kind": "read",
+   "title": {
+    "en": "The first number wins",
+    "it": "Vince il primo numero",
+    "de": "Die erste Zahl gewinnt",
+    "es": "Gana el primer número",
+    "fr": "Le premier chiffre gagne",
+    "ja": "最初の数字が勝つ",
+    "ko": "첫 숫자가 이긴다",
+    "nl": "Het eerste getal wint",
+    "pl": "Pierwsza liczba wygrywa",
+    "pt": "O primeiro número ganha",
+    "ru": "Побеждает первое число",
+    "tr": "İlk sayı kazanır",
+    "zh": "第一个数字说了算"
+   },
+   "ask": "Why does the tag still show the old price?",
+   "cards": [
+    "economics-anchoring-2",
+    "economics-anchoring-7",
+    "economics-anchoring-9",
+    "economics-anchoring-6"
+   ],
+   "pages": [
+    {
+     "title": "The first number sticks",
+     "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one."
+    },
+    {
+     "figure": "$985m",
+     "title": "The price of honesty",
+     "text": "In 2012 J.C. Penney dropped its endless sales for steady, fair prices. Shoppers left. By spring the old sale tags were back."
+    },
+    {
+     "title": "Experts fall for it too",
+     "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it."
+    },
+    {
+     "title": "Knowing is not enough",
+     "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less."
+    },
+    {
+     "title": "So, at the next sale",
+     "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number."
+    }
+   ]
+  },
+  "prices-sale": {
+   "kind": "spot",
+   "title": {
+    "en": "Read this ad",
+    "it": "Leggi questa pubblicità",
+    "de": "Lies diese Anzeige",
+    "es": "Lee este anuncio",
+    "fr": "Lis cette pub",
+    "ja": "この広告を読む",
+    "ko": "이 광고 읽기",
+    "nl": "Lees deze advertentie",
+    "pl": "Przeczytaj tę reklamę",
+    "pt": "Lê este anúncio",
+    "ru": "Прочитай эту рекламу",
+    "tr": "Bu reklamı oku",
+    "zh": "读读这则广告"
+   },
+   "ask": "What is this ad hoping you won’t notice?",
+   "cards": [
+    "economics-anchoring-6",
+    "economics-charm-prices-5",
+    "economics-fine-print-3",
+    "economics-bundles-1"
+   ],
+   "look": "ad",
+   "from": "The Sofa Room",
+   "head": "Everything must go!",
+   "lines": [
+    "Was €1,999. Now €599.99",
+    "Up to 5 cushions free with every sofa",
+    "Or take it home for only €29 a month*",
+    "*For 24 months. Delivery not included."
+   ],
+   "marks": [
+    [
+     "Was €1,999",
+     "Did anyone ever pay it? In the EU the shop has to show its lowest price of the last 30 days."
+    ],
+    [
+     "€599.99",
+     "The missing cent does its work: one cent more would feel like twenty."
+    ],
+    [
+     "Up to 5",
+     "“Up to” can mean almost nobody. Broadband ads could once quote a speed that one customer in ten got."
+    ],
+    [
+     "€29 a month",
+     "Times 24 it is €696, almost €100 over the price at the top."
+    ]
+   ]
+  },
+  "prices-grow": {
+   "kind": "order",
+   "title": {
+    "en": "What grows fastest",
+    "it": "Cosa cresce più in fretta",
+    "de": "Was am schnellsten wächst",
+    "es": "Lo que más rápido crece",
+    "fr": "Ce qui grandit le plus vite",
+    "ja": "いちばん速く増えるもの",
+    "ko": "가장 빨리 불어나는 것",
+    "nl": "Wat het snelst groeit",
+    "pl": "Co rośnie najszybciej",
+    "pt": "O que cresce mais depressa",
+    "ru": "Что растёт быстрее всего",
+    "tr": "En hızlı ne büyür",
+    "zh": "什么涨得最快"
+   },
+   "ask": "Which of these grows fastest in a year?",
+   "cards": [
+    "economics-interest-11"
+   ],
+   "from": "Slowest",
+   "to": "Fastest",
+   "items": [
+    [
+     "Money in a savings account",
+     "0.46%"
+    ],
+    [
+     "What you owe on a home",
+     "6.7%"
+    ],
+    [
+     "Money in shares",
+     "10%"
+    ],
+    [
+     "A card balance you carry",
+     "21.5%"
+    ]
+   ],
+   "why": "Typical rates in the US in 2024. Clearing a card balance is a sure 21.5%, and no investment promises that."
+  },
+  "prices-true": {
+   "kind": "sort",
+   "title": {
+    "en": "True of money?",
+    "it": "Vero, sui soldi?",
+    "de": "Stimmt das mit dem Geld?",
+    "es": "¿Verdad sobre el dinero?",
+    "fr": "Vrai sur l’argent ?",
+    "ja": "お金の話、本当？",
+    "ko": "돈 이야기, 사실일까?",
+    "nl": "Klopt het over geld?",
+    "pl": "Prawda o pieniądzach?",
+    "pt": "Verdade sobre dinheiro?",
+    "ru": "Правда ли это о деньгах?",
+    "tr": "Para hakkında doğru mu?",
+    "zh": "关于钱，是真的吗？"
+   },
+   "ask": "Which of these would survive a check?",
+   "cards": [
+    "economics-printing-cash-1",
+    "economics-bundles-3",
+    "economics-compound-interest-2",
+    "economics-charm-prices-1",
+    "economics-buy-or-rent-2",
+    "economics-4"
+   ],
+   "sides": [
+    "Holds up",
+    "Myth"
+   ],
+   "items": [
+    [
+     "There are more $100 notes about than $1 notes.",
+     0,
+     "Hundreds overtook ones in 2017. Small notes change hands; hundreds sit still, as savings."
+    ],
+    [
+     "The big pack always costs less per gram.",
+     1,
+     "Surveys of US shops found about a quarter of brands charging more per gram for the bigger pack."
+    ],
+    [
+     "Pay a loan every month and you owe a little less each time.",
+     1,
+     "€20,000 at 6% adds €1,200 a year. Pay €80 a month and a year later you owe €240 more."
+    ],
+    [
+     "The same clothes can sell better at $39 than at $34.",
+     0,
+     "In a catalogue test they did. A price ending in 9 reads as a keen one, and it beat a real saving."
+    ],
+    [
+     "After inflation, American house prices tripled from 1890 to 1990.",
+     1,
+     "In 1990 they were not far above where they had started. The big gains came later, mostly after 2000."
+    ],
+    [
+     "Average pay can rise while every group earns less.",
+     0,
+     "If the well-paid jobs become a larger share of the whole, the average climbs even as each group falls."
+    ]
+   ]
+  },
+  "prices-share": {
+   "kind": "guess",
+   "title": {
+    "en": "Where the money ends up",
+    "it": "Dove finiscono i soldi",
+    "de": "Wo das Geld landet",
+    "es": "Dónde acaba el dinero",
+    "fr": "Où finit l’argent",
+    "ja": "お金の行き先",
+    "ko": "돈이 가는 곳",
+    "nl": "Waar het geld blijft",
+    "pl": "Gdzie trafiają pieniądze",
+    "pt": "Onde o dinheiro vai parar",
+    "ru": "Куда уходят деньги",
+    "tr": "Para nereye gidiyor",
+    "zh": "钱都去哪儿了"
+   },
+   "ask": "How close can you get without looking it up?",
+   "cards": [
+    "economics-groceries-2",
+    "economics-slot-payback",
+    "economics-fine-print-1"
+   ],
+   "items": [
+    {
+     "id": "prices-share-1",
+     "question": "Of every dollar Americans spend on food, how many cents reach the farm?",
+     "value": 15,
+     "low": 0,
+     "high": 100,
+     "unit": "cents",
+     "line": "Restaurants take the biggest slice, then processing, packing, transport and shops. The wheat is a small part of a loaf’s price."
+    },
+    {
+     "id": "prices-share-2",
+     "question": "Of every €100 Italians put into slot machines in 2022, how many euros came back?",
+     "value": 74,
+     "low": 0,
+     "high": 100,
+     "unit": "euros",
+     "line": "Wins are often played again, so the same euro can lose its quarter several times in one evening."
+    },
+    {
+     "id": "prices-share-3",
+     "question": "A website’s terms ran to 7,900 words. How many seconds did people spend on them?",
+     "value": 51,
+     "low": 0,
+     "high": 600,
+     "unit": "seconds",
+     "line": "Nearly everyone clicked agree. One of the clauses handed over their first-born child."
+    }
+   ]
+  },
+  "prices-side": {
+   "kind": "side",
+   "title": {
+    "en": "Is that a fair price?",
+    "it": "È un prezzo giusto?",
+    "de": "Ist das ein fairer Preis?",
+    "es": "¿Es un precio justo?",
+    "fr": "Est-ce un prix juste ?",
+    "ja": "それは公正な値段？",
+    "ko": "공정한 가격일까?",
+    "nl": "Is dat een eerlijke prijs?",
+    "pl": "Czy to uczciwa cena?",
+    "pt": "É um preço justo?",
+    "ru": "Это честная цена?",
+    "tr": "Bu adil bir fiyat mı?",
+    "zh": "这个价格公平吗？"
+   },
+   "ask": "When is a price not a fair one?",
+   "cards": [
+    "economics-dynamic-pricing-3",
+    "economics-free-is-not-free-3"
+   ],
+   "items": [
+    {
+     "id": "prices-side-1",
+     "question": "Ticket prices should rise while fans are still in the queue.",
+     "ask": "Would you rather pay more, or trust to luck?",
+     "sides": [
+      {
+       "label": "Agree",
+       "title": "Better the band than a tout",
+       "text": "A hit show is worth more than the price on the ticket, and somebody pockets the difference. With a fixed price it is the tout, who buys early and sells for several times as much. When prices move, it goes to the people on stage."
+      },
+      {
+       "label": "Disagree",
+       "title": "A queue is a promise",
+       "text": "You joined at one price. When your turn comes you have waited an hour, and what is left is to pay more or go home with nothing. That gives the seat to whoever has the most money, and calls it whoever cares the most."
+      }
+     ]
+    },
+    {
+     "id": "prices-side-2",
+     "question": "A free app may charge whoever refuses to be tracked.",
+     "ask": "What would you pay to be left alone?",
+     "sides": [
+      {
+       "label": "Agree",
+       "title": "Somebody pays for it",
+       "text": "Running it costs money, and adverts that know you are how most free apps earn it. Asking you to choose puts a price on what was hidden. Nobody has to use the app, and whoever cares about privacy can buy it."
+      },
+      {
+       "label": "Disagree",
+       "title": "A right with a price tag",
+       "text": "If saying no costs money, only those who can spare it get to say no. Everyone else agrees with a thumb, as they agree to everything. A yes given at that price was never a free one."
+      }
+     ]
+    }
+   ]
+  },
+  "prices-shop": {
+   "kind": "talk",
+   "title": {
+    "en": "In the phone shop",
+    "it": "Nel negozio di telefoni",
+    "de": "Im Handyladen",
+    "es": "En la tienda de móviles",
+    "fr": "Dans la boutique de téléphones",
+    "ja": "スマホショップで",
+    "ko": "휴대폰 매장에서",
+    "nl": "In de telefoonwinkel",
+    "pl": "W salonie z telefonami",
+    "pt": "Na loja de telemóveis",
+    "ru": "В салоне связи",
+    "tr": "Telefoncuda",
+    "zh": "在手机店里"
+   },
+   "ask": "What do you say in the phone shop?",
+   "cards": [
+    "economics-bundles-1",
+    "economics-anchoring-9",
+    "economics-anchoring-6",
+    "economics-decoy-options-2"
+   ],
+   "who": "The shop assistant",
+   "turns": [
+    {
+     "says": "This one is normally €900. For you, today, €600.",
+     "replies": [
+      [
+       "What did it cost last month?",
+       1,
+       "€620, says the screen. The €900 was there to make €600 look small."
+      ],
+      [
+       "€300 off? I’ll take it.",
+       0,
+       "You judged the price by a number the shop chose. Nobody has to have paid €900."
+      ],
+      [
+       "Can you do €550?",
+       0,
+       "Perhaps. But you are bargaining from their number, and you will end up close to it."
+      ]
+     ]
+    },
+    {
+     "says": "Or take it home for just €45 a month, calls included.",
+     "replies": [
+      [
+       "€45 a month I can manage.",
+       0,
+       "Most people can. A small number every month keeps your eye off the large one at the end."
+      ],
+      [
+       "What is that over the two years?",
+       1,
+       "€1,080. The phone at €600 and a plan at €15 a month come to €960. Apart, they cost €120 less."
+      ],
+      [
+       "I only want the phone.",
+       0,
+       "It is in there, they say. You still don’t know what you are paying for it."
+      ]
+     ]
+    },
+    {
+     "says": "We have three models. Most people go for the middle one.",
+     "replies": [
+      [
+       "Then the middle one it is.",
+       0,
+       "It may suit you. But next to a very dear one, the middle one always looks sensible."
+      ],
+      [
+       "I’ll have the best, then.",
+       0,
+       "It is a good phone. You still can’t say what the extra money buys."
+      ],
+      [
+       "What does each step up give me?",
+       1,
+       "A second lens, then a third. Now you are choosing between things, and the prices come after."
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

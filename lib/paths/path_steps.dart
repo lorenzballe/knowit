@@ -1,5 +1,6 @@
-/// A path's steps, taken: the cards of one, the course it is, the questions
-/// a chapter ends on, and what stands after each: the way to the next.
+/// A path's steps, taken: the cards of one, the course it is, what there is
+/// to read or to do (act_screen.dart), the questions a chapter ends on, and
+/// what stands after each: the way to the next.
 library;
 
 import 'dart:math' as math;
@@ -25,6 +26,8 @@ import '../widgets/fit_text.dart';
 import '../widgets/premium.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/subject_icon.dart';
+import 'act_screen.dart';
+import 'acts.dart' show actWord;
 import 'path_rows.dart' show openPathPage;
 import 'paths.dart';
 
@@ -112,7 +115,29 @@ String stepTitle(BuildContext context, PathStep step) => switch (step) {
     pathWords(title, languageOf(context.l10n)) ?? step.path.genre.label,
   CardsStep() => context.l10n.themeOf(step.path.genre),
   LessonsStep() => step.course.title,
+  ActStep() => step.inLanguage(languageOf(context.l10n)).title,
   CheckStep() => context.l10n.pathCheck,
+};
+
+/// What a step has the reader do, in a word or two: "Match", "Read"; empty
+/// where its name says it.
+String stepKind(BuildContext context, PathStep step) => switch (step) {
+  ActStep(:final act) => actWord(
+    '${act.kind}.kind',
+    languageOf(context.l10n),
+    switch (act.kind) {
+      'read' => 'Read',
+      'match' => 'Match',
+      'order' => 'Put in order',
+      'sort' => 'Sort',
+      'guess' => 'Guess',
+      'side' => 'Take a side',
+      'spot' => 'Spot it',
+      _ => 'Conversation',
+    },
+  ),
+  LessonsStep() => context.l10n.coverCourseLabel,
+  _ => '',
 };
 
 /// What a step is and how long it takes; once begun, how far the reader is.
@@ -137,6 +162,13 @@ String stepLine(
       l.coverCourseLabel,
       begun ? l.sjLessons(read, of) : l.lessonsCount(of),
       if (!done && !begun) time,
+    ],
+    ActStep() => [
+      stepKind(context, step),
+      if (reader.score(step) case final PathScore s when done)
+        l.gameShareScore(s.right, s.of),
+      if (!done) time,
+      if (!done && !reader.app.isPlus && path.isFree(step)) l.pathFreeTag,
     ],
     CheckStep() => [
       if (reader.score(step) case final PathScore s)
@@ -187,6 +219,21 @@ Future<void> openStep(
         );
       } else {
         await _ask(context, app, path, step, home: atHome);
+      }
+    case ActStep():
+      Future<void> play() async {
+        reader.follow(path);
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) =>
+                ActScreen(app: app, path: path, step: step, home: atHome),
+          ),
+        );
+      }
+      if (locked) {
+        await requirePlus(context, app, play, source: 'path');
+      } else {
+        await play();
       }
     case CardsStep():
       reader.follow(path);
@@ -391,6 +438,8 @@ class _PathStepEndState extends State<PathStepEnd> {
       final PathLook look = lookOf(context, path, chapter);
       final PathStep? next = _reader.next(path);
       final bool whole = _reader.isWhole(chapter) && !chapter.isDeeper;
+      final PathStep step = widget.step;
+      final PathScore? went = step is ActStep ? _reader.score(step) : null;
       // A step done is said, a chapter done is said large; after a step the
       // large thing is the question the next one opens on.
       final bool goesOn = next != null && !whole;
@@ -410,7 +459,11 @@ class _PathStepEndState extends State<PathStepEnd> {
             ),
             const SizedBox(height: 16),
             FitText(
-              whole ? context.l10n.pathChapterDone : context.l10n.pathStepDone,
+              whole
+                  ? context.l10n.pathChapterDone
+                  : went != null
+                  ? context.l10n.gameShareScore(went.right, went.of)
+                  : context.l10n.pathStepDone,
               maxLines: 2,
               minSize: 24,
               style: AppText.display(
@@ -483,7 +536,8 @@ class _PathStepEndState extends State<PathStepEnd> {
 }
 
 /// What a step opens on, put its own way: the question of the first card not
-/// read, a course's own line, the chapter's first question.
+/// read, a course's own line, the line a thing to do opens on, the chapter's
+/// first question.
 String stepAsks(AppState app, PathStep step) => switch (step) {
   CardsStep(:final List<Pill> cards) =>
     cards
@@ -493,6 +547,7 @@ String stepAsks(AppState app, PathStep step) => switch (step) {
         )
         .question,
   LessonsStep(:final Course course) => course.line,
+  ActStep() => step.inLanguage(app.remoteHere.language).ask,
   CheckStep() => PathReader(app).questions(step).first.question,
 };
 

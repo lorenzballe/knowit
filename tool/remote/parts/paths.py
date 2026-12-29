@@ -18,8 +18,9 @@ wear in place of the subject's own. It is a shade of it, which its ink reads on
 
 A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
 `pricing_tricks/2`, the ten after them; in a skill the theme comes with its
-subject, `economics.pricing_tricks`), a course (`course:<id>`), or cards
-named one by one with a title of their own:
+subject, `economics.pricing_tricks`), a course (`course:<id>`), something to
+read or to do with the hands (`step:<name>`, written in remote/steps.json,
+parts/steps.py), or cards named one by one with a title of their own:
 
     {"id": "spot-a-lie", "title": {"en": "Can you spot a lie?"}, "cards": ["thinking-airport-tells", …]}
 
@@ -80,6 +81,7 @@ from functools import lru_cache
 from parts import kit
 from parts.explore import bank, subjects
 from parts.messages import books, courses
+from parts.steps import names as acts
 
 COLOUR = re.compile(r"#[0-9a-f]{6}\Z")
 THEME = re.compile(r"([a-z0-9_]+\.[a-z0-9_]+)(?:/([1-3]))?\Z")
@@ -88,6 +90,10 @@ SKILLS = kit.ROOT / "lib" / "data" / "skills.dart"
 # As lib/explore/blocks/core/paths_block.dart counts them.
 STEP = 10
 PARTS = 3
+
+# The most steps a chapter has: its sheet shows them all on one screen
+# (lib/paths/path_chapter.dart).
+CHAPTER = 9
 
 LINE, TITLE, NAME = 90, 60, 60
 
@@ -166,10 +172,12 @@ def _step(step, where: str, subject: str | None) -> tuple[list[str], str | None]
             out.append(f"{where}.cards: names one twice")
         return out, step["id"]
     if not isinstance(step, str):
-        return [f"{where}: is a theme, a course or named cards"], None
+        return [f"{where}: is a theme, a course, a step of remote/steps.json or named cards"], None
     if step.startswith("course:"):
         known = step[7:] in courses()
         return ([] if known else [f"{where}: {step[7:]!r} is no course (tool/courses/src/)"]), step
+    if step.startswith("step:"):
+        return ([] if step[5:] in acts() else [f"{where}: {step[5:]!r} is no step (remote/steps.json)"]), step
     # A subject's path names its own themes short: `pricing_tricks`.
     m = THEME.match(step if subject is None or "." in step else f"{subject}.{step}")
     if not m or m[1] not in themes():
@@ -282,8 +290,10 @@ def _path(path, where: str, subject: str | None) -> list[str]:
         out += kit.words(c.get("title"), f"{w}.title", TITLE)
         if "shade" in c:
             out += _shade(c["shade"], f"{w}.shade", subject)
-        if not isinstance(c.get("steps"), list) or not 1 <= len(c["steps"]) <= 8:
-            out.append(f"{w}.steps: is a list of 1 to 8 steps")
+        if not isinstance(c.get("steps"), list) or not 1 <= len(c["steps"]) <= CHAPTER:
+            out.append(f"{w}.steps: is a list of 1 to {CHAPTER} steps")
+        elif not any(isinstance(s, dict) or not str(s).startswith("step:") for s in c["steps"]):
+            out.append(f"{w}.steps: some of them are cards or a course, or a build older than the others finds none")
         else:
             for n, step in enumerate(c["steps"]):
                 bad, name = _step(step, f"{w}.steps[{n}]", subject)
@@ -313,7 +323,7 @@ def _targets(doc) -> set[str]:
                 for step in c.get("steps") or ():
                     if isinstance(step, dict):
                         out.add(f"thinking.{step.get('id')}")
-                    elif isinstance(step, str):
+                    elif isinstance(step, str) and not step.startswith("step:"):
                         theme = step.split("/")[0]
                         out.add(theme if "." in theme or step.startswith("course:") else f"{name}.{theme}")
     return out
