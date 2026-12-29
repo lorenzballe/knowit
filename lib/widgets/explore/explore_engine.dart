@@ -19,6 +19,7 @@ library;
 import 'package:flutter/widgets.dart';
 
 import '../motion.dart' show Motion;
+import 'card_tiles.dart' show PageOf;
 import 'section_look.dart';
 
 import '../../explore/blocks/core/layout.dart';
@@ -67,10 +68,9 @@ List<ExplorePage> explorePages(RemoteConfig config) {
   return _pages = List.unmodifiable([
     for (final Object? raw in list)
       if (raw is Map<String, Object?>)
-        if ((raw['id'], raw['sections']) case (
-          final String id,
-          final List<Object?> sections,
-        ) when id.isNotEmpty && ids.add(id))
+        if ((raw['id'], raw['sections'])
+            case (final String id, final List<Object?> sections)
+            when id.isNotEmpty && ids.add(id))
           ExplorePage(id: id, sections: _sectionsIn(sections), json: raw),
   ]);
 }
@@ -349,8 +349,8 @@ class _ExploreSliverState extends State<ExploreSliver> {
         },
       ),
     );
-    if (endless == null) return list;
-    return SliverMainAxisGroup(
+    if (endless == null) return PageOf(subject: host.subject, child: list);
+    final Widget group = SliverMainAxisGroup(
       slivers: [
         list,
         SliverPadding(
@@ -363,6 +363,7 @@ class _ExploreSliverState extends State<ExploreSliver> {
         ),
       ],
     );
+    return PageOf(subject: host.subject, child: group);
   }
 }
 

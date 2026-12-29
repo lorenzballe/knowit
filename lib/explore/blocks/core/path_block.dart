@@ -47,6 +47,7 @@ class PathBlock extends ExploreBlock with SectionLayout {
         key: ValueKey('path-of-${path.id}'),
         app: host.app,
         path: path,
+        contents: kPathContents.on(host.app.remoteHere),
       ),
     );
   }
@@ -109,13 +110,8 @@ class YourPathsBlock extends ExploreBlock with SectionLayout {
                 app: app,
                 path: path,
                 onTap: () => open(path),
-                onGo: (step) => openStep(
-                  context,
-                  app,
-                  path,
-                  step,
-                  from: 'your paths',
-                ),
+                onGo: (step) =>
+                    openStep(context, app, path, step, from: 'your paths'),
               ),
             ],
           ],

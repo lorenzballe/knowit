@@ -321,6 +321,20 @@ def _names_problem(value, spec: dict) -> str | None:
     return None
 
 
+CARD_ID = re.compile(r"^[a-z_]+-[a-z0-9-]+$")
+
+
+def _cards_problem(value) -> str | None:
+    if not isinstance(value, list) or any(not isinstance(v, str) for v in value):
+        return "is a list of cards by id"
+    strangers = [v for v in value if not CARD_ID.match(v)]
+    if strangers:
+        return f"{_listed(strangers)}: not a card's id"
+    if len(set(value)) != len(value):
+        return "names one twice"
+    return None
+
+
 def check_tunables(tunables, known: dict) -> list[str]:
     if tunables is None:
         return []
@@ -345,6 +359,10 @@ def check_tunables(tunables, known: dict) -> list[str]:
                 problems.append(f"{where}: {said}")
         elif kind == "names":
             said = _names_problem(value, spec)
+            if said:
+                problems.append(f"{where}: {said}")
+        elif kind == "cards":
+            said = _cards_problem(value)
             if said:
                 problems.append(f"{where}: {said}")
         else:

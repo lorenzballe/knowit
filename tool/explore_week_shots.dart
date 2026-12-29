@@ -9,7 +9,8 @@
 // Pages (the default): every weekday's whole page in one picture, two
 // pixels a point, beside a JSON of where each section stands, measured from
 // the widgets (WEEK_DAYS, 1 Monday to 7 Sunday, all by default;
-// WEEK_SUBJECT for one subject's page, by its chip: Economics; WEEK_LOOK to
+// WEEK_SUBJECT for a subject's page, by its chip: Economics, or several
+// with commas between them, `page:learn` for Books & courses; WEEK_LOOK to
 // draw the news in another look). WEEK_MODE=news: the latest news in each
 // of its looks (WEEK_LOOKS), on a page three pixels a point and on one
 // screen. A camera, not a check: it lives outside test/ so CI never runs
@@ -325,7 +326,14 @@ Future<void> _open(
   await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
   await _settle(tester, 20);
   if (subject.isNotEmpty) {
-    final Finder chip = find.byKey(ValueKey('subject-$subject-off'));
+    // One of the row's subjects, or a page of its own (`page:learn`).
+    final Finder chip = find.byKey(
+      ValueKey(
+        subject.startsWith('page:')
+            ? 'page-${subject.substring(5)}-off'
+            : 'subject-$subject-off',
+      ),
+    );
     await tester.scrollUntilVisible(
       chip,
       120,
@@ -346,7 +354,11 @@ Future<void> _open(
 /// starts.
 Map<String, Object?> _measure(WidgetTester tester) {
   final List<Map<String, Object?>> out = [];
-  for (final ExploreSection s in exploreSections(Remote.config)) {
+  for (final ExploreSection s in [
+    ...exploreSections(Remote.config),
+    for (final ExplorePage page in explorePages(Remote.config))
+      ...page.sections,
+  ]) {
     final Finder slot = find.byKey(ValueKey('section-${s.id}'));
     if (slot.evaluate().isEmpty) continue;
     final Rect r = tester.getRect(slot.first);
@@ -396,22 +408,25 @@ void main() {
   if (_mode == 'pages') {
     for (final String d in _days.split(',')) {
       final int weekday = int.parse(d);
-      final String name =
-          '${_subject.isEmpty ? 'tutte' : _subject.toLowerCase()}-day$weekday';
-      testWidgets('page $name', (tester) async {
-        debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-        _paper();
-        _adopt(weekday, look: _pageLook);
-        await _open(
-          tester,
-          height: _tall.toDouble(),
-          ratio: _ratio.toDouble(),
-          subject: _subject,
-        );
-        _write(name, _measure(tester));
-        await _take(tester, name);
-        debugDefaultTargetPlatformOverride = null;
-      });
+      for (final String subject in _subject.split(',')) {
+        final String name =
+            '${subject.isEmpty ? 'tutte' : subject.toLowerCase().replaceAll('page:', 'page-')}'
+            '-day$weekday';
+        testWidgets('page $name', (tester) async {
+          debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+          _paper();
+          _adopt(weekday, look: _pageLook);
+          await _open(
+            tester,
+            height: _tall.toDouble(),
+            ratio: _ratio.toDouble(),
+            subject: subject,
+          );
+          _write(name, _measure(tester));
+          await _take(tester, name);
+          debugDefaultTargetPlatformOverride = null;
+        });
+      }
     }
   }
 

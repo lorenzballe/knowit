@@ -29,6 +29,7 @@
   "web": {
     "kit": 1,
     "touch": "taps",
+    "ground": "#e8eef2",
     "label": "Multiple-choice question asking where a snowflake's six sides come from, before atoms were known. Options: cold air shaping each flake six ways, tiny water units stacking together, or pure chance. The reader picks one and rates how sure they are."
   },
   "source": "Veritasium, “The Infinite Pattern That Never Repeats” (YouTube, 2020)",

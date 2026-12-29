@@ -4,21 +4,27 @@
 /// The same on every phone that holds the same cards, whatever its reader
 /// has read: nothing here looks at the reader.
 ///
+/// The cards chosen by hand (`pick` in the bank) come first: they are a
+/// tenth of what could be asked, and the day's games open Explore. Today's
+/// five take each subject's in turn, one each time they come round to it, so
+/// none is back before all of them have been; a subject with few is made up
+/// to a dozen with its shortest questions.
+///
 /// Each subject's cards stand round a circle, each at a place drawn from its
-/// own id, and the day starts somewhere on it: the subject's three are the
-/// first three cards after the start, and the fourth is the subject's card
-/// in Today's five, on the days the five come to it. So the two never share
-/// a card, a card added to the bank moves a day's cards only when it lands
-/// among them, and a phone a bank behind deals what the others deal. The
-/// start moves by the golden ratio from one day to the next, round the
-/// whole circle, so it comes back near a card only after many days: about
-/// a sixth as many days as the subject has cards.
+/// own id, and the day starts somewhere on it. The start moves by the golden
+/// ratio from one day to the next, round the whole circle, so it comes back
+/// near a card only after many days. A subject's three are of those next
+/// after the start, the chosen ones before the others, and never the five's
+/// card of the day. A mark set or taken away in the bank is all it takes to
+/// change what is asked: the bank reaches every phone with no build.
 library;
+
+import 'dart:math' as math;
 
 import '../../../data/explore_mix.dart' show subjectKeyOf;
 import '../../../data/goals.dart';
 import '../../../data/pill_bank.dart';
-import '../../../data/pills_repository.dart' show dateKey;
+import '../../../data/pills_repository.dart' show dateKey, headlineCost;
 import '../../../data/topics.dart';
 import '../../../models/pill.dart';
 import 'answers.dart';
@@ -130,25 +136,77 @@ const double _step = 0.6180339887498949;
 int dailyDayOf(DateTime date) =>
     DateTime.utc(date.year, date.month, date.day).difference(_epoch).inDays;
 
+/// How many cards of a subject Today's five go through before one is back:
+/// the ones chosen by hand, or this many where those are fewer. The same on
+/// every phone and on the site, which deals the day from the build, so not a
+/// number of the remote document's.
+const int kFiveTurns = 12;
+
+/// How many days a subject's chosen cards are to last in its three: a
+/// subject with eighteen gives three a day, one with six gives one.
+const int kThreeSpan = 6;
+
 /// The deal of the day's challenges.
 abstract final class DailyDeal {
   static List<Pill>? _bank;
   static final Map<String, List<(double, Pill)>> _circles = {};
+  static final Map<String, List<Pill>> _turns = {};
   static List<String>? _order;
 
+  static void _of(List<Pill> bank) {
+    if (identical(bank, _bank)) return;
+    _bank = bank;
+    _circles.clear();
+    _turns.clear();
+  }
+
   /// [subject]'s cards that can be played, round its circle: each at a
-  /// place drawn from its id, in the order of their places. Worked out once
-  /// for a bank.
-  static List<(double, Pill)> _circle(String subject, List<Pill> bank) {
-    if (!identical(bank, _bank)) {
-      _bank = bank;
-      _circles.clear();
-    }
-    return _circles[subject] ??= [
+  /// place drawn from its id, in the order of their places; only the ones
+  /// chosen by hand where [chosen]. Worked out once for a bank.
+  static List<(double, Pill)> _circle(
+    String subject,
+    List<Pill> bank, {
+    bool chosen = false,
+  }) {
+    _of(bank);
+    return _circles[chosen ? '$subject, chosen' : subject] ??= [
       for (final Pill p in bank)
-        if (subjectKeyOf(p) == subject && dailyKindOf(p) != null)
+        if ((!chosen || p.pick > 0) &&
+            subjectKeyOf(p) == subject &&
+            dailyKindOf(p) != null)
           (betUnit('daily:${p.id}'), p),
     ]..sort((a, b) => a.$1.compareTo(b.$1));
+  }
+
+  /// [subject]'s cards in the order the five take them, one at a time each
+  /// time they come round to it: its chosen ones round the circle, then, up
+  /// to [kFiveTurns], those that make the best headline.
+  static List<Pill> _inTurn(String subject, List<Pill> bank) {
+    _of(bank);
+    return _turns[subject] ??= () {
+      final List<Pill> out = [
+        for (final (_, Pill p) in _circle(subject, bank, chosen: true)) p,
+      ];
+      if (out.length < kFiveTurns) {
+        final List<Pill> rest = [
+          for (final (_, Pill p) in _circle(subject, bank))
+            if (p.pick <= 0) p,
+        ];
+        out.addAll(_asAsked(rest).take(kFiveTurns - out.length));
+      }
+      return out;
+    }();
+  }
+
+  /// [cards] in the order they are best asked: the easy before the hard, and
+  /// of two alike the one whose question is a headline first; else as they
+  /// were.
+  static List<Pill> _asAsked(List<Pill> cards) {
+    int cost(Pill p) => p.difficulty.index * 2 + headlineCost(p.question);
+    final List<(int, int, Pill)> ranked = [
+      for (final (int i, Pill p) in cards.indexed) (cost(p), i, p),
+    ]..sort((a, b) => a.$1 != b.$1 ? a.$1 - b.$1 : a.$2 - b.$2);
+    return [for (final (_, _, Pill p) in ranked) p];
   }
 
   /// The subjects in the order Today's five comes to them: fixed, so every
@@ -183,18 +241,25 @@ abstract final class DailyDeal {
     ];
   }
 
-  /// Today's three of [subject] on [date]: the first three after the day's
-  /// start. Fewer than three only for a subject without them.
+  /// Today's three of [subject] on [date], the same for everybody: as
+  /// [personal] deals them to a reader it knows nothing of. Fewer than three
+  /// only for a subject without them.
   static List<Pill> three(DateTime date, String subject, {List<Pill>? bank}) =>
-      run(subject, date, 3, bank: bank);
+      personal(date, subject, const DailyReader(), bank: bank);
 
-  /// Today's three of [subject] on [date] picked for one reader: from the
-  /// first cards round the subject's circle after the day's start (never
-  /// the five's card of it), the ones they have not read or answered
-  /// first, then those at the level their answers in the subject show,
-  /// then those of the areas they aim at; of two alike, the circle's order.
-  /// The same all day for the same reader, since the circle and the
-  /// reader's past are; three, or as many as the subject has.
+  /// Today's three of [subject] on [date] picked for one reader, from its
+  /// cards in the order they stand after the day's start: of the next few
+  /// they have not read or answered, those nearest the level their answers
+  /// in the subject show, of the areas they aim at and with a short
+  /// question; when they have been through them all, the day's first again.
+  /// Never the five's card of the subject.
+  ///
+  /// The ones chosen by hand come first, all three of a subject that has
+  /// many, one a day of a subject with few ([kThreeSpan]), so that the page
+  /// opens on one of them and on another tomorrow.
+  ///
+  /// The same all day for the same reader, since the circle and the reader's
+  /// past are; [count] of them, or as many as the subject has.
   static List<Pill> personal(
     DateTime date,
     String subject,
@@ -202,49 +267,78 @@ abstract final class DailyDeal {
     int count = 3,
     List<Pill>? bank,
   }) {
-    final List<Pill> run = DailyDeal.run(subject, date, 24, bank: bank);
-    if (run.length <= count) return run;
-    // The five's card of the subject, the fourth after the start, is left
-    // to the five.
-    final Pill fives = run[3];
-    final Difficulty level = reader.levelIn(subject, bank ?? PillBank.cards);
+    final List<Pill> cards = bank ?? PillBank.cards;
+    final Pill? fives = five(
+      date,
+      bank: cards,
+    ).where((p) => subjectKeyOf(p) == subject).firstOrNull;
+    final List<Pill> all = [
+      for (final Pill p in run(subject, date, cards.length, bank: cards))
+        if (!identical(p, fives)) p,
+    ];
+    if (all.length <= count) return run(subject, date, count, bank: cards);
+    // The chosen ones in turn, not from the day's start on the circle: of a
+    // few cards, that one came back to the same two for a week.
+    final List<(double, Pill)> kept = _circle(subject, cards, chosen: true);
+    final int some = math.min(count, (kept.length / kThreeSpan).ceil());
+    final List<Pill> chosen = [
+      for (int i = 0; i < kept.length; i++)
+        kept[(dailyDayOf(date) * some + i) % kept.length].$2,
+    ]..removeWhere((p) => identical(p, fives));
+
+    final Difficulty level = reader.levelIn(subject, cards);
+    bool fresh(Pill p) =>
+        !reader.seen.contains(p.id) && !reader.answered.containsKey(p.id);
     int score(Pill p) {
-      int s = 0;
-      if (!reader.seen.contains(p.id) && !reader.answered.containsKey(p.id)) {
-        s += 8;
-      }
       final int off = (p.difficulty.index - level.index).abs();
-      s += 4 - 2 * off;
-      if (reader.aims.any((g) => (g.fitOf(p) ?? 3) < 2)) s += 2;
-      return s;
+      return 4 -
+          2 * off +
+          (reader.aims.any((g) => (g.fitOf(p) ?? 3) < 2) ? 2 : 0) -
+          headlineCost(p.question);
     }
 
-    final List<(int, int, Pill)> ranked = [
-      for (final (int i, Pill p) in run.indexed)
-        if (!identical(p, fives)) (score(p), i, p),
-    ]..sort((a, b) => a.$1 != b.$1 ? b.$1 - a.$1 : a.$2 - b.$2);
-    final List<Pill> picked = [
-      for (final (_, _, Pill p) in ranked.take(count)) p,
+    final List<Pill> out = [];
+    for (final (List<Pill> from, int upTo) in [(chosen, some), (all, count)]) {
+      final int most = upTo - out.length;
+      // Two more than it needs to choose among, and only where there are
+      // many: the best of a few would be the same ones every day.
+      final int spare = from.length > kFiveTurns ? 2 : 0;
+      final List<(int, int, Pill)> near = [
+        for (final (int i, Pill p)
+            in from
+                .where((p) => fresh(p) && !out.contains(p))
+                .take(most + spare)
+                .indexed)
+          (score(p), i, p),
+      ]..sort((a, b) => a.$1 != b.$1 ? b.$1 - a.$1 : a.$2 - b.$2);
+      out.addAll(_asAsked([for (final (_, _, Pill p) in near.take(most)) p]));
+    }
+    return [
+      ...out,
+      ...all.where((p) => !out.contains(p)).take(count - out.length),
     ];
-    // Played in the circle's order, so the day reads as dealt.
-    picked.sort((a, b) => run.indexOf(a) - run.indexOf(b));
-    return picked;
   }
 
   /// Today's five on [date]: five subjects in their turn, five a day round
-  /// the subjects, and from each its fourth card of the day, never one of
-  /// its own three. A subject with too few cards gives its turn to the next.
+  /// the subjects, and from each the next of its own ([_inTurn]), never one
+  /// of its three; from the easiest question to the hardest. A subject with
+  /// too few cards gives its turn to the next.
   static List<Pill> five(DateTime date, {List<Pill>? bank}) {
+    final List<Pill> from = bank ?? PillBank.cards;
     final List<String> order = _subjects;
     final int n = order.length;
-    final int from = 5 * dailyDayOf(date);
+    final int first = 5 * dailyDayOf(date);
     final List<Pill> out = [];
     for (int k = 0; out.length < 5 && k < n; k++) {
-      final String subject = order[((from + k) % n + n) % n];
-      final List<Pill> run = DailyDeal.run(subject, date, 4, bank: bank);
-      if (run.length == 4) out.add(run[3]);
+      // Dart's own remainder is never below nothing, and its division is
+      // rounded towards it: a day before the first is a turn before it too.
+      final int turn = ((first + k) / n).floor();
+      final String subject = order[(first + k) % n];
+      if (_circle(subject, from).length < 4) continue;
+      final List<Pill> own = _inTurn(subject, from);
+      out.add(own[turn % own.length]);
     }
-    return out;
+    return _asAsked(out);
   }
 
   /// The day's key for [date] on the phone's calendar: `yyyy-mm-dd`.

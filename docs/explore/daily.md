@@ -11,13 +11,22 @@ that does not check (tool/remote/parts/explore_blocks/slot.py).
 ## Without a slot (the build's own day)
 
 * **Explore for every subject**: Today's five, dealt from the date alone, the
-  same five for everyone ("The same five for everyone today").
+  same five for everyone ("The same five for everyone today"). The cards
+  chosen by hand (`pick` 1 or 2 in the bank) come first: each subject's in
+  turn, one each time the five come round to it, so none is back before all
+  have been; a subject with fewer than twelve (`kFiveTurns`) is made up with
+  its shortest questions. Asked from the easiest to the hardest.
 * **A subject's page**: three of *that subject's* cards, picked for the
-  reader (`DailyDeal.personal`): from the first 24 round the subject's daily
-  circle, never the five's card of it, the ones they have not read or
-  answered first, then those at their level in the subject (easy until five
-  answers; then hard from 75 % right, medium from 50 %), then those of the
-  areas they aim at. Kept all day. The line under the button says
+  reader (`DailyDeal.personal`): the next ones round the subject's daily
+  circle that they have not read or answered, the chosen ones first (three a
+  day of a subject with many, one a day of a subject with few, `kThreeSpan`),
+  leaning to their level in the subject (easy until five answers; then hard
+  from 75 % right, medium from 50 %), to the areas they aim at and to short
+  questions; never the five's card of it. Kept all day.
+
+  What is asked is changed with no build: mark a card in the bank (`pick`),
+  or take its mark away, and every phone deals from it once its bank is
+  fresh. The line under the button says
   **"Picked for you today. About a minute."** — "the same for everyone" is
   said only when the server picked the cards.
 

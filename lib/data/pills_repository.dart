@@ -864,8 +864,41 @@ List<Pill> pickedPills({
   return _roundTheSubjects(pool, seed: seed, count: count);
 }
 
+/// The most [headlineCost] can be.
+const int kHeadlineWorst = 4;
+
+final RegExp _figures = RegExp(r'\d[\d.,]*');
+final RegExp _measures = RegExp(r'[°×²³]|\bkm\b|\bm/s\b');
+
+/// What a question costs to take in at a glance on a tile, from 0, a
+/// headline, to [kHeadlineWorst]: how long it runs, whether it is a claim to
+/// judge, how many figures and measures there are in it. Not how good the
+/// card is: what to put where the eye lands first.
+int headlineCost(String question) {
+  int cost = question.length <= 70
+      ? 0
+      : question.length <= 100
+      ? 1
+      : question.length <= 130
+      ? 2
+      : 3;
+  if (question.toLowerCase().startsWith('true or false')) cost += 2;
+  if (_figures.allMatches(question).length >= 2) cost++;
+  if (_measures.hasMatch(question)) cost++;
+  return math.min(cost, kHeadlineWorst);
+}
+
 /// How many cards the week's list holds: its name says ten.
 const int kTopTenCards = 10;
+
+/// How many of a subject's best its list has every week at the least, where
+/// there are so many: they are what it is opened for.
+const RemoteNumber kTopTenBest = RemoteNumber(
+  'explore.topTenBest',
+  fallback: 3,
+  min: 0,
+  max: 10,
+);
 
 /// The ten cards Astute puts its own name to this week, first first, the
 /// same for everybody: what Explore's top list holds until enough readers'
@@ -894,9 +927,16 @@ List<Pill> topTenPills(DateTime on, {String? topic}) {
         ? best.length
         : math.min(
             best.length,
-            math.max(best.isEmpty ? 0 : 1, (best.length * count / all).round()),
+            math.max(kTopTenBest.value, (best.length * count / all).round()),
           );
-    ten = [...turn(best, first), ...turn(good, count - first)];
+    // The good ones with a headline first: the number one of a subject with
+    // no best card was a question of four lines with three figures in it.
+    final List<Pill> after = turn(good, count - first);
+    ten = [
+      ...turn(best, first),
+      for (int cost = 0; cost <= kHeadlineWorst; cost++)
+        ...after.where((p) => headlineCost(p.question) == cost),
+    ];
   }
   if (ten.length >= count) return ten;
   // Too few marked cards to make ten: the rest as the other shelves pick.
@@ -921,9 +961,11 @@ bool topTenTurns({String? topic}) {
 
 /// The Mondays gone by since one of them, long ago.
 int _weekOf(DateTime on) =>
-    (DateTime.utc(on.year, on.month, on.day)
-                .difference(DateTime.utc(2024))
-                .inDays /
+    (DateTime.utc(
+              on.year,
+              on.month,
+              on.day,
+            ).difference(DateTime.utc(2024)).inDays /
             7)
         .floor();
 

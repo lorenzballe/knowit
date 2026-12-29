@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../analytics.dart';
+import '../../../data/pills_repository.dart' show headlineCost, kHeadlineWorst;
 import '../../../data/genre_names.dart';
 import '../../../data/genres.dart';
 import '../../../data/pill_bank.dart';
@@ -21,6 +22,7 @@ import '../../../widgets/subject_icon.dart';
 import '../../explore_block.dart';
 import 'layout.dart';
 import 'paths_block.dart' show CardPath, currentPart, partsOf;
+import 'shelves.dart' show ExploreShelves;
 
 /// What is inside the reader's subjects: the themes a subject is made of
 /// (Physics, Chemistry at home, Light and colour: lib/data/genres.dart), a
@@ -446,14 +448,26 @@ class ThemeDayBlock extends ExploreBlock with SectionLayout {
     if (themes.isEmpty) return null;
     final int day = app.today.difference(DateTime(2026)).inDays;
     final _Theme t = turnOf(themes, day);
-    // The ones not read yet first, and of them those judged best.
+    // The ones not read yet first (as the page was dealt, so that a card
+    // read keeps its place), of them those judged best, and of those the
+    // ones whose question is a headline; before them all, those the list
+    // over this one has not shown.
+    final ExploreShelves shelves = ExploreShelves.of(host);
+    final Set<String> beside = shelves.laidBeside(section);
     final List<Pill> cards = [
-      for (final bool read in const [false, true])
-        for (int pick = 2; pick >= 0; pick--)
-          ...t.cards.where(
-            (c) => app.seenIds.contains(c.id) == read && c.pick == pick,
-          ),
+      for (final bool above in const [false, true])
+        for (final bool fresh in const [true, false])
+          for (int pick = 2; pick >= 0; pick--)
+            for (int cost = 0; cost <= kHeadlineWorst; cost++)
+              ...t.cards.where(
+                (c) =>
+                    beside.contains(c.id) == above &&
+                    shelves.unread(c) == fresh &&
+                    c.pick == pick &&
+                    headlineCost(c.question) == cost,
+              ),
     ].take(section.limit ?? kCount.value).toList();
+    shelves.lay(section, cards);
     final l = context.l10n;
     return ShelfFrame(
       title: t.name,

@@ -904,7 +904,7 @@ that are the names their shelves have always been measured under.
 
 | `block` | The shelf | Its own fields |
 |---|---|---|
-| `nothing-here` | "Nothing in Cinema yet", when today's shelf and the question from every subject have nothing for the reader. Not a shelf; no gap of its own | — |
+| `nothing-here` | "Nothing in Cinema yet", on a subject the bank holds no card of, and only there. Not a shelf; no gap of its own. Not in the served document: no subject is empty, and an older build says it over full pages | — |
 | `offline` | "You are offline", while Explore is the copy kept from the last time the phone had signal. Not a shelf; no gap of its own | — |
 | `today` | Today's shelf, the same for everyone and only today, at the big tile | `title`, `subtitle`, `limit` (8) |
 | `top` | The readers' top of the week or of the month, each card on its number: real readers' counts only, shown from five cards held by three readers each. Until then Astute's own ten stand in its place, "Astute’s top ten", on their numbers, in the same row at the same height: ten of the cards the owner loves most (`pick` 2 in the bank), the next ten every Monday, the same for everyone, and on a subject's page that subject's, if it has ten. With `explore.topTen` off (docs/REMOTE.md), or too few cards, they are "Astute’s picks · Picked by Astute while the readers' list fills up", without the numbers. `title` and `subtitle` name the readers' list and are never put over Astute's | `title`, `subtitle` |

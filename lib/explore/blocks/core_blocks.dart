@@ -69,6 +69,7 @@ const List<ExploreBlock> blocks = [
   SkillsRowBlock(),
   EventBlock(),
   DailyCardBlock(),
+  DailyDrawnBlock(),
   PathBlock(),
   YourPathsBlock(),
   BooksCoursesBlock(),

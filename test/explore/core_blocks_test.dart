@@ -280,6 +280,28 @@ void main() {
     }
   });
 
+  testWidgets('nothing yet: said of a subject the bank holds no card of, and '
+      'never over one that has any, read or not', (tester) async {
+    final List<ExploreSection> line = sectionsOf([
+      {'id': 'nothing', 'block': 'nothing-here'},
+    ]);
+    final Set<String> subjects = {for (final p in PillBank.cards) p.topic};
+    expect(subjects, hasLength(greaterThan(19)));
+    for (final String subject in subjects) {
+      final AppState app = await readyApp({
+        'knowit.seenIds': [
+          for (final p in PillBank.cards)
+            if (p.topic == subject) p.id,
+        ],
+      });
+      await pumpSections(tester, CoreHost(app, subject: subject), line);
+      expect(find.textContaining('Nothing in'), findsNothing, reason: subject);
+    }
+    final AppState app = await readyApp();
+    await pumpSections(tester, CoreHost(app, subject: 'Falconry'), line);
+    expect(find.text('Nothing in Falconry yet.'), findsOneWidget);
+  });
+
   testWidgets('a card block with no cards is not there at all', (tester) async {
     final CoreHost host = CoreHost(await readyApp());
     await _pumpEmpty(tester);

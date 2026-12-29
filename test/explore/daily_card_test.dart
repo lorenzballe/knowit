@@ -25,12 +25,31 @@ import 'package:astuto/widgets/web/card_thumb.dart';
 
 import 'core_harness.dart';
 
-final List<Map<String, Object?>> _rows = [
+/// The document's own, in its order.
+final List<Map<String, Object?>> _document = [
   for (final Object? s
-      in ((jsonDecode(File('remote/explore.json').readAsStringSync())
+      in (jsonDecode(File('remote/explore.json').readAsStringSync())
               as Map)['sections']
-          as List))
-    if (s is Map<String, Object?> && s['block'] == 'daily-card') s,
+          as List)
+    s! as Map<String, Object?>,
+];
+
+final List<Map<String, Object?>> _rows = [
+  for (final s in _document)
+    if (s['block'] == 'daily-card') s,
+];
+
+/// The rows of drawn cards, which take a day of the week each from a row a
+/// build without them goes on showing (`givesWay`).
+final List<Map<String, Object?>> _drawn = [
+  for (final s in _document)
+    if (s['block'] == 'daily-drawn') s,
+];
+
+/// The days [s] gives up to a block this build has.
+List<int> _given(Map<String, Object?> s) => [
+  for (final Object? d in ((s['givesWay'] as Map?)?['weekdays'] as List?) ?? [])
+    d! as int,
 ];
 
 /// The true stories' row, as it was published until 28 December 2026: the
@@ -148,9 +167,21 @@ void main() {
     expect({
       for (final s in _rows) s['kind'],
     }, kDailyKinds.difference({'story'}));
-    final List<int> days = [for (final s in _rows) ...weekdaysOf(s['audience'])]
-      ..sort();
-    expect(days, [1, 2, 3, 4, 5, 6, 7]);
+    // As a build that has never heard of the drawn rows reads it...
+    List<int> days(Iterable<Map<String, Object?>> rows) =>
+        [for (final s in rows) ...weekdaysOf(s['audience'])]..sort();
+    expect(days(_rows), [1, 2, 3, 4, 5, 6, 7]);
+    // ... and as this one does: a day given up is another row's.
+    expect(
+      [
+        ...days(_drawn),
+        for (final s in _rows)
+          for (final int d in weekdaysOf(s['audience']))
+            if (!_given(s).contains(d)) d,
+      ]..sort(),
+      [1, 2, 3, 4, 5, 6, 7],
+    );
+    expect(days(_drawn), [6, 7]);
   });
 
   test('a week keeps its person; a turn at a time, each day the next', () {
@@ -677,9 +708,11 @@ void main() {
   group('the day’s card says it is the day’s', () {
     // Monday 28 December 2026 to the Sunday after.
     DateTime on(int weekday) => DateTime(2026, 12, 27 + weekday, 9, 41);
-    ExploreSection of(DateTime day) =>
-        sectionsOf(_rows)
-            .singleWhere((s) => weekdaysOf(s.audience).contains(day.weekday));
+    ExploreSection of(DateTime day) => sectionsOf([..._rows, ..._drawn])
+        .singleWhere(
+          (s) =>
+              weekdaysOf(s.audience).contains(day.weekday) && !givesWay(s, day),
+        );
     const List<String> names = [
       'MONDAY',
       'TUESDAY',
@@ -700,7 +733,9 @@ void main() {
               'hash': hash,
               'app': {'flags': flags},
               'strings': <String, Object?>{},
-              'explore': {'sections': _rows},
+              'explore': {
+                'sections': [..._rows, ..._drawn],
+              },
               'looks': null,
             }),
           ),

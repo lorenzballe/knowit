@@ -1,7 +1,7 @@
 {
  "format": 2,
- "version": 202612282004,
- "built": "2026-12-28T20:04:03Z",
+ "version": 202612290907,
+ "built": "2026-12-29T09:07:48Z",
  "cards": [
   {
    "id": "art-abstraction-1",
@@ -205802,6 +205802,7 @@
    "web": {
     "kit": 1,
     "touch": "taps",
+    "ground": "#e8eef2",
     "label": "Multiple-choice question asking where a snowflake's six sides come from, before atoms were known. Options: cold air shaping each flake six ways, tiny water units stacking together, or pure chance. The reader picks one and rates how sure they are.",
     "page": "pages/science-kepler-water-units.html?v=42b647a25421",
     "bytes": 22474,
@@ -254363,6 +254364,7 @@
    "web": {
     "kit": 1,
     "touch": "drags",
+    "ground": "#e6f0ef",
     "label": "A bridge-span comparison. The reader drags a red tower outward to where a single span across the Strait of Messina would end, then turns the card to see how that span compares with the longest span today.",
     "page": "pages/technology-messina-record-span.html?v=a851972c84c3",
     "bytes": 17933,
@@ -277900,7 +277902,8 @@
   "516": "thinking-h21",
   "517": "thinking-c1",
   "518": "thinking-z10",
-  "519": "thinking-z34"
+  "519": "thinking-z34",
+  "520": "thinking-h11"
  },
  "commons": {
   "1": [
@@ -283092,6 +283095,16 @@
    "art-museums-3",
    "psychology-money-and-happiness-3",
    "space-reusable-boosters-1"
+  ],
+  "520": [
+   "psychology-book-influence-1",
+   "human_body-4",
+   "science-cleaning-7",
+   "life-learning-2",
+   "sport-coin-tosses-3",
+   "maths-logarithms-3",
+   "pop_culture-celebrity-5",
+   "history-food-4"
   ]
  },
  "summaries": {

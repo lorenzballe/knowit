@@ -14,11 +14,13 @@ import 'package:flutter/material.dart';
 import '../../data/topics.dart' show quieter;
 import '../../l10n/l10n.dart';
 import '../../models/pill.dart';
+import '../../remote/knobs.dart';
 import '../../theme.dart';
 import '../balanced_text.dart';
 import '../card_edge.dart';
 import '../scaled_text.dart';
 import '../subject_icon.dart';
+import 'poster_card.dart';
 import 'section_look.dart';
 
 /// A shelf: what it holds, why it exists, and the cards — and, where the
@@ -453,8 +455,21 @@ class TopRow extends StatelessWidget {
     this.numbered = true,
     this.kind = 'top',
     this.named = true,
+    this.posters = false,
     this.onShown,
   });
+
+  /// How wide a poster stands on the list (`explore.posterTop`); every card
+  /// of a list with one in it is as wide and as tall as it.
+  static const RemoteNumber kPoster = RemoteNumber(
+    'explore.posterTop',
+    fallback: 156,
+    min: 146,
+    max: 220,
+  );
+
+  /// Whether the cards that can stand as posters do ([PosterCard]).
+  final bool posters;
 
   /// The cards in their places, first first.
   final List<Pill> pills;
@@ -482,8 +497,15 @@ class TopRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double? poster = posters && pills.any(PosterCard.fits)
+        ? kPoster.value.toDouble()
+        : null;
     return SizedBox(
-      height: 196,
+      height: poster == null
+          ? 196
+          : PosterCard.heightFor(poster).ceilToDouble() +
+                TopPlace._ring * 2 +
+                4,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.fromLTRB(20, 2, 20, 2),
@@ -497,6 +519,7 @@ class TopRow extends StatelessWidget {
             rank: numbered ? i + 1 : null,
             kind: kind,
             named: named,
+            poster: poster,
             pill: pills[i],
             read: isRead(pills[i]),
             onTap: () => onOpen(i),
@@ -514,13 +537,21 @@ class TopRow extends StatelessWidget {
 /// out of the type behind it. With no [rank], the card alone, as wide as on
 /// the list.
 class TopPlace extends StatelessWidget {
-  const TopPlace({super.key, required this.rank, required this.card});
+  const TopPlace({
+    super.key,
+    required this.rank,
+    required this.card,
+    this.width = _card,
+    this.radius = 19,
+  });
 
   /// The place, from 1, or null for a card on no place.
   final int? rank;
 
-  /// What stands on it.
+  /// What stands on it, how wide, and the corner it has.
   final Widget card;
+  final double width;
+  final double radius;
 
   static const double _card = 146;
   static const double _ring = 3;
@@ -536,11 +567,11 @@ class TopPlace extends StatelessWidget {
       padding: const EdgeInsets.all(_ring),
       decoration: BoxDecoration(
         color: context.p.surface,
-        borderRadius: BorderRadius.circular(19 + _ring),
+        borderRadius: BorderRadius.circular(radius + _ring),
       ),
       child: card,
     );
-    if (rank == null) return SizedBox(width: _card + _ring * 2, child: ringed);
+    if (rank == null) return SizedBox(width: width + _ring * 2, child: ringed);
     final Color ink = context.p.ink;
     final TextStyle numeral = AppText.display(
       size: 124,
@@ -556,12 +587,12 @@ class TopPlace extends StatelessWidget {
       textDirection: TextDirection.ltr,
       textScaler: TextScaler.noScaling,
     )..layout();
-    final double width = painter.width;
+    final double wide = painter.width;
     painter.dispose();
-    final double cardLeft = width - math.max(8, width * 0.14);
+    final double cardLeft = wide - math.max(8, wide * 0.14);
 
     return SizedBox(
-      width: cardLeft + _card + _ring * 2,
+      width: cardLeft + width + _ring * 2,
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -589,7 +620,7 @@ class TopPlace extends StatelessWidget {
             top: 0,
             bottom: 0,
             left: cardLeft,
-            width: _card + _ring * 2,
+            width: width + _ring * 2,
             child: ringed,
           ),
         ],
@@ -608,8 +639,13 @@ class TopPlaced extends StatelessWidget {
     required this.onTap,
     this.kind = 'top',
     this.named = true,
+    this.poster,
     this.read = false,
   });
+
+  /// How wide the list's posters are, or null on a list with none: this card
+  /// is one of them where it can be, and as wide in words where it cannot.
+  final double? poster;
 
   /// The place, from 1; null for a card on no place.
   final int? rank;
@@ -632,12 +668,33 @@ class TopPlaced extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color sub = quieter(pill.ink);
+    final double? poster = this.poster;
+    if (poster != null && PosterCard.fits(pill)) {
+      return GestureDetector(
+        key: ValueKey('$kind-${pill.id}'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: TopPlace(
+          rank: rank,
+          width: poster,
+          card: PosterCard(
+            pill: pill,
+            width: poster,
+            radius: 19,
+            named: named,
+            read: read,
+            readKey: ValueKey('$kind-read-${pill.id}'),
+          ),
+        ),
+      );
+    }
     return GestureDetector(
       key: ValueKey('$kind-${pill.id}'),
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: TopPlace(
         rank: rank,
+        width: poster ?? TopPlace._card,
         card: Container(
           padding: const EdgeInsets.fromLTRB(14, 14, 14, 13),
           decoration: cardFace(context, pill.color, radius: 19),
@@ -683,7 +740,7 @@ class TopPlaced extends StatelessWidget {
                   child: ScaledText(
                     text: pill.question,
                     min: 12,
-                    max: 17,
+                    max: poster == null ? 17 : 20,
                     alignment: Alignment.topLeft,
                     styleFor: (size) => AppText.display(
                       size: size,

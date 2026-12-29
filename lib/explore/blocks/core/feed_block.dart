@@ -15,6 +15,10 @@
 /// cards twice. The films are cards like the others (lib/data/
 /// video_cards.dart), each a tap from playing out of its box.
 ///
+/// The best drawn cards are there drawn, not in words: one band in so many
+/// is two of them side by side as posters ([PosterCard]), whole and at their
+/// own proportion, and the feed opens on one.
+///
 /// The shapes give each box its width and its type; its question gives it
 /// its height. A box stands as tall as its question set whole, never less
 /// than two lines of it, and the cards of a band are chosen so its two
@@ -40,6 +44,7 @@ import '../../../data/video_cards.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
 import '../../../widgets/explore/card_tiles.dart';
+import '../../../widgets/explore/poster_card.dart';
 import '../../../widgets/scaled_text.dart';
 import '../../../widgets/video_card.dart' show VideoCardHero, videoHeroTag;
 import '../../explore_block.dart';
@@ -71,12 +76,22 @@ enum FeedShape {
 
   /// Four, two in each column and out of step: each column's two as tall
   /// as their questions, the two columns level at the foot.
-  staggered;
+  staggered,
+
+  /// Two drawn cards side by side, as posters: never drawn by the lot, but
+  /// in its own place, one band in [kFeedPosters].
+  posters;
+
+  /// The ones the lot draws from.
+  static final List<FeedShape> lots = [
+    for (final FeedShape s in values)
+      if (s != posters) s,
+  ];
 
   /// How many cards it holds.
   int get boxes => switch (this) {
     across => 1,
-    pair => 2,
+    pair || posters => 2,
     staggered => 4,
     _ => 3,
   };
@@ -152,7 +167,7 @@ class FeedPattern {
         .sublist(_shapes.length - tail)
         .contains(FeedShape.across);
     final List<FeedShape> open = [
-      for (final FeedShape s in FeedShape.values)
+      for (final FeedShape s in FeedShape.lots)
         if (s != last &&
             !(s.side != 0 && s.side == lastSide) &&
             !(s == FeedShape.across && acrossLately) &&
@@ -179,6 +194,15 @@ class FeedPattern {
     return _state;
   }
 }
+
+/// One band of the feed in how many is two posters, the first one with them;
+/// 0, none is.
+const RemoteNumber kFeedPosters = RemoteNumber(
+  'explore.feedPosters',
+  fallback: 3,
+  min: 0,
+  max: 12,
+);
 
 /// Whether the feed keeps its colour for some of its cards ([loudInBand])
 /// or gives every card its subject's.
@@ -246,6 +270,12 @@ class FeedGrid {
           Rect.fromLTWH(0, unit + gap, unit, unit),
           Rect.fromLTWH(right, 0, unit, unit),
           Rect.fromLTWH(right, unit + gap, unit, unit),
+        ];
+      case FeedShape.posters:
+        final double tall = PosterCard.heightFor(unit);
+        return [
+          Rect.fromLTWH(0, 0, unit, tall),
+          Rect.fromLTWH(right, 0, unit, tall),
         ];
       case FeedShape.coverLeft:
       case FeedShape.coverRight:
@@ -485,9 +515,36 @@ class FeedDeal {
   FeedDeal(
     this.pool, {
     required this.skip,
+    List<Pill> posters = const [],
+    this.every = 0,
     String seed = '',
     Set<FeedShape> notFirst = const {},
-  }) : pattern = FeedPattern(seed, notFirst: notFirst);
+  }) : pattern = FeedPattern(seed, notFirst: notFirst),
+       _posters = [
+         for (final Pill p in posters)
+           if (!skip(p)) p,
+       ];
+
+  /// One band in how many is two posters; 0, none.
+  final int every;
+
+  /// The drawn cards not laid yet, in the day's order.
+  final List<Pill> _posters;
+
+  /// How many of the bands laid are posters: the lot's shapes go by the
+  /// others.
+  int _posted = 0;
+
+  bool _posts(int index) =>
+      every > 0 && index % every == 0 && _posters.length > 1;
+
+  /// The next two drawn cards, of two subjects where there are two: side by
+  /// side, two in one colour read as one.
+  List<Pill> _nextPosters() {
+    final Pill first = _posters.removeAt(0);
+    final int other = _posters.indexWhere((p) => p.topic != first.topic);
+    return [first, _posters.removeAt(math.max(0, other))];
+  }
 
   /// The cards, in the day's order.
   final List<Pill> pool;
@@ -497,8 +554,11 @@ class FeedDeal {
 
   /// The shape of band [index]: the one it was laid in, or, for a band not
   /// laid yet, the one drawn for it.
-  FeedShape shapeAt(int index) =>
-      index < bands.length ? bands[index].shape : pattern.shapeAt(index);
+  FeedShape shapeAt(int index) => index < bands.length
+      ? bands[index].shape
+      : _posts(index)
+      ? FeedShape.posters
+      : pattern.shapeAt(index - _posted);
 
   /// Whether a card is not for this feed: read already, or about a place
   /// the reader does not live in.
@@ -517,7 +577,7 @@ class FeedDeal {
 
   /// Whether a card of the pool is left that the feed could still lay.
   bool get hasAny {
-    if (bands.isNotEmpty || _waiting.isNotEmpty) return true;
+    if (bands.isNotEmpty || _waiting.isNotEmpty || _posts(0)) return true;
     return pool.skip(_next).any((p) => !skip(p));
   }
 
@@ -530,13 +590,30 @@ class FeedDeal {
     required bool Function(Pill pill) isRead,
   }) {
     while (bands.length <= index) {
+      if (_posts(bands.length)) {
+        final List<Rect> boxes = grid.rectsOf(FeedShape.posters);
+        final List<Pill> two = _nextPosters();
+        _posted++;
+        laid.addAll(two);
+        bands.add(
+          FeedLaid(
+            shape: FeedShape.posters,
+            cards: two,
+            boxes: boxes,
+            looks: [for (final Rect r in boxes) feedLook(r.size)],
+            clean: true,
+            score: 0,
+          ),
+        );
+        continue;
+      }
       while (_waiting.length < kFeedLookAhead && _next < pool.length) {
         final Pill pill = pool[_next++];
         if (!skip(pill)) _waiting.add(pill);
       }
       if (_waiting.isEmpty) return null;
       final List<Pill> window = _waiting.take(kFeedLookAhead).toList();
-      final FeedShape drawn = pattern.shapeAt(bands.length);
+      final FeedShape drawn = pattern.shapeAt(bands.length - _posted);
       // The shape drawn; where no choice of cards fills it cleanly, two and
       // two out of step, whose two columns of two come out level the most
       // easily, then two side by side, then one across. Failing all,
@@ -745,17 +822,46 @@ FeedDeal _dealFor(
   ExploreSection section,
   List<Pill> pool,
   Set<String> cover,
-) => FeedDeal(
-  pool,
-  // Read when the page was dealt, not by now: a card read keeps its place
-  // even when the feed is laid again on the way back up the page.
-  skip: (p) =>
-      !ExploreShelves.of(host).unread(p) ||
-      !reachesReader(p, host.app.place) ||
-      cover.contains(p.id),
-  seed: feedSeed(host, section),
-  notFirst: cover.isEmpty ? const {} : kCoverShapes,
-);
+) {
+  final ExploreShelves shelves = ExploreShelves.of(host);
+  final int every = kPosters.on(host.app.remoteHere) ? kFeedPosters.value : 0;
+  // The drawn cards stand in their own bands, and never in words in the
+  // others; one already in a row of the page is not shown again here, and
+  // any other card such a row shows comes after all the rest.
+  final Set<String> drawn = {
+    if (every > 0)
+      for (final Pill p in pool)
+        if (PosterCard.fits(p)) p.id,
+  };
+  final Set<String> beside = shelves.laidBeside(section);
+  final Set<String> shown = {
+    if (every > 0) ...[
+      for (final Pill p in shelves.topTen) p.id,
+      ...shelves.onDay,
+      ...beside,
+    ],
+  };
+  return FeedDeal(
+    [
+      for (final bool above in const [false, true])
+        for (final Pill p in pool)
+          if (!drawn.contains(p.id) && beside.contains(p.id) == above) p,
+    ],
+    posters: [
+      for (final Pill p in pool)
+        if (drawn.contains(p.id) && !shown.contains(p.id)) p,
+    ],
+    every: every,
+    // Read when the page was dealt, not by now: a card read keeps its place
+    // even when the feed is laid again on the way back up the page.
+    skip: (p) =>
+        !shelves.unread(p) ||
+        !reachesReader(p, host.app.place) ||
+        cover.contains(p.id),
+    seed: feedSeed(host, section),
+    notFirst: cover.isEmpty ? const {} : kCoverShapes,
+  );
+}
 
 /// The cards a cover higher on [host]'s page laid in this build: none on a
 /// page without one.
@@ -1003,24 +1109,31 @@ class FeedBand extends StatelessWidget {
                   behavior: HitTestBehavior.opaque,
                   onTap: () =>
                       host.open(section, List.of(deal.laid), band.cards[b]),
-                  child: filmTile(
-                    band.cards[b],
-                    section,
-                    BoxTile(
-                      pill: band.cards[b],
-                      box: band.boxes[b].size,
-                      read: host.isRead(band.cards[b]),
-                      look: band.looks[b],
-                      quiet:
-                          kFeedCalm.on(host.app.remoteHere) &&
-                          !loudInBand(band.shape, b, index),
-                      // Every card in words, a drawn one too: its question
-                      // in its colour, and the drawing for the card opened.
-                      // Pictures shrunk into boxes of every shape, or cut
-                      // to them, set beside cards in words, read as two
-                      // kinds of card on one page.
-                    ),
-                  ),
+                  child: band.shape == FeedShape.posters
+                      ? PosterCard(
+                          pill: band.cards[b],
+                          width: band.boxes[b].width,
+                          named: host.subject == null,
+                          read: host.isRead(band.cards[b]),
+                        )
+                      : filmTile(
+                          band.cards[b],
+                          section,
+                          BoxTile(
+                            pill: band.cards[b],
+                            box: band.boxes[b].size,
+                            read: host.isRead(band.cards[b]),
+                            look: band.looks[b],
+                            quiet:
+                                kFeedCalm.on(host.app.remoteHere) &&
+                                !loudInBand(band.shape, b, index),
+                            // In words, a drawn one too: pictures shrunk
+                            // into boxes of every shape, or cut to them, set
+                            // beside cards in words, read as two kinds of
+                            // card on one page. The drawn ones have bands of
+                            // their own, whole ([FeedShape.posters]).
+                          ),
+                        ),
                 ),
               ),
           ],

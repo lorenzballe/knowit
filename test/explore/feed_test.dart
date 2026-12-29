@@ -18,6 +18,7 @@ import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
+import 'package:astuto/widgets/explore/poster_card.dart';
 import 'package:astuto/widgets/scaled_text.dart';
 
 import 'core_harness.dart';
@@ -211,6 +212,19 @@ void main() {
           bands++;
           if (band.clean) clean++;
           final String where = '${subject ?? 'all'}, band $i';
+          // Two posters are as tall as their pictures, not as a question.
+          if (band.shape == FeedShape.posters) {
+            for (final Rect box in band.boxes) {
+              expect(box.height, closeTo(band.height, 0.01), reason: where);
+              expect(
+                box.height,
+                closeTo(PosterCard.heightFor(box.width), 0.01),
+                reason: where,
+              );
+            }
+            expect(band.cards.every(PosterCard.fits), isTrue, reason: where);
+            continue;
+          }
           for (final List<int> column in FeedGrid.columnsOf(band.shape)) {
             expect(
               band.boxes[column.last].bottom,
@@ -344,7 +358,7 @@ void main() {
       'same day and page and another for another', () {
     final FeedPattern a = FeedPattern('2026-11-19|feed|');
     final List<FeedShape> shapes = [for (int i = 0; i < 300; i++) a.shapeAt(i)];
-    expect(shapes.toSet(), FeedShape.values.toSet());
+    expect(shapes.toSet(), FeedShape.lots.toSet());
     int lastSide = 0;
     for (int i = 0; i < shapes.length; i++) {
       if (i > 0) expect(shapes[i], isNot(shapes[i - 1]));

@@ -243,10 +243,6 @@
   ],
   "sections": [
     {
-      "id": "nothing",
-      "block": "nothing-here"
-    },
-    {
       "id": "offline",
       "block": "offline"
     },
@@ -991,6 +987,7 @@
           7
         ]
       },
+      "givesWay": {"to": "daily-drawn", "weekdays": [7]},
       "items": [
         {
           "card": "thinking-d1",
@@ -1510,6 +1507,7 @@
           6
         ]
       },
+      "givesWay": {"to": "daily-drawn", "weekdays": [6]},
       "items": [
         {
           "card": "art-museums-1",
@@ -1761,6 +1759,154 @@
       ]
     },
     {
+      "id": "daily-hands",
+      "block": "daily-drawn",
+      "kind": "drawn",
+      "start": "2026-12-28",
+      "title": {
+        "en": "Hands on",
+        "it": "Mettici le mani",
+        "de": "Zum Anfassen",
+        "es": "Manos a la obra",
+        "fr": "À toi de jouer",
+        "pt": "Mãos à obra",
+        "nl": "Zelf doen",
+        "pl": "Dotknij i sprawdź",
+        "ru": "Своими руками",
+        "tr": "Parmağınla oyna",
+        "ja": "さわって遊ぶ",
+        "ko": "손으로 해보기",
+        "zh": "动手玩"
+      },
+      "subtitle": {
+        "en": "Cards you play with your finger.",
+        "it": "Carte che si giocano con un dito.",
+        "de": "Karten, die du mit dem Finger spielst.",
+        "es": "Cartas que se juegan con el dedo.",
+        "fr": "Des cartes qui se jouent du bout du doigt.",
+        "pt": "Cartas que se jogam com o dedo.",
+        "nl": "Kaarten die je met je vinger speelt.",
+        "pl": "Karty, które rozgrywasz palcem.",
+        "ru": "Карточки, в которые играют пальцем.",
+        "tr": "Dokunarak oynadığın kartlar.",
+        "ja": "指で動かして楽しむカード。",
+        "ko": "손가락으로 움직이는 카드.",
+        "zh": "用手指来玩的卡片。"
+      },
+      "subjectPages": false,
+      "audience": {
+        "weekdays": [
+          6
+        ]
+      },
+      "items": [
+        {
+          "card": "food-cut-the-farmland"
+        },
+        {
+          "card": "philosophy-erase-the-dream"
+        },
+        {
+          "card": "weird_facts-marble-football-fields"
+        },
+        {
+          "card": "maths-stack-the-books"
+        },
+        {
+          "card": "history-caesar-cipher-wheel"
+        },
+        {
+          "card": "technology-induction-magnetic-field"
+        },
+        {
+          "card": "psychology-slot-reward-loop"
+        },
+        {
+          "card": "nature-longest-straw"
+        },
+        {
+          "card": "maths-mercator-russia"
+        },
+        {
+          "card": "weird_facts-air-holds-you-up"
+        },
+        {
+          "card": "space-graphene-space-elevator"
+        },
+        {
+          "card": "psychology-e-on-forehead"
+        }
+      ]
+    },
+    {
+      "id": "daily-true",
+      "block": "daily-drawn",
+      "kind": "drawn",
+      "start": "2026-12-28",
+      "title": {
+        "en": "True stories",
+        "it": "Storie vere",
+        "de": "Wahre Geschichten",
+        "es": "Historias reales",
+        "fr": "Histoires vraies",
+        "pt": "Histórias verdadeiras",
+        "nl": "Ware verhalen",
+        "pl": "Prawdziwe historie",
+        "ru": "Правдивые истории",
+        "tr": "Gerçek hikâyeler",
+        "ja": "本当にあった話",
+        "ko": "실화",
+        "zh": "真实故事"
+      },
+      "subtitle": {
+        "en": "Things that really happened.",
+        "it": "Cose successe davvero.",
+        "de": "Dinge, die wirklich passiert sind.",
+        "es": "Cosas que pasaron de verdad.",
+        "fr": "Des choses vraiment arrivées.",
+        "pt": "Coisas que aconteceram mesmo.",
+        "nl": "Dingen die echt gebeurd zijn.",
+        "pl": "Rzeczy, które naprawdę się wydarzyły.",
+        "ru": "То, что случилось на самом деле.",
+        "tr": "Gerçekten yaşanmış şeyler.",
+        "ja": "実際に起きたこと。",
+        "ko": "실제로 일어난 일.",
+        "zh": "真正发生过的事。"
+      },
+      "subjectPages": false,
+      "audience": {
+        "weekdays": [
+          7
+        ]
+      },
+      "items": [
+        {
+          "card": "technology-yellow-button-anomaly"
+        },
+        {
+          "card": "art-turn-the-ambassadors"
+        },
+        {
+          "card": "sport-ancient-2"
+        },
+        {
+          "card": "history-crimea-1954-gift"
+        },
+        {
+          "card": "medicine-eclipse-blind-spot"
+        },
+        {
+          "card": "psychology-spotlight"
+        },
+        {
+          "card": "science-kepler-water-units"
+        },
+        {
+          "card": "technology-micromouse-diagonal-cut-15"
+        }
+      ]
+    },
+    {
       "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
       "id": "your-paths",
       "block": "your-paths",
@@ -1833,25 +1979,6 @@
       "replacedBy": "your-paths"
     },
     {
-      "id": "theme-day",
-      "block": "theme-day",
-      "subtitle": {
-        "en": "Today's theme. A new one tomorrow.",
-        "it": "Il tema di oggi. Domani uno nuovo.",
-        "de": "Das Thema von heute. Morgen ein neues.",
-        "es": "El tema de hoy. Mañana, otro.",
-        "fr": "Le thème du jour. Demain, un autre.",
-        "ja": "今日のテーマ。明日は新しいテーマです。",
-        "ko": "오늘의 주제. 내일은 새로운 주제예요.",
-        "nl": "Het thema van vandaag. Morgen een nieuw.",
-        "pl": "Temat na dziś. Jutro nowy.",
-        "pt": "O tema de hoje. Amanhã há outro.",
-        "ru": "Тема дня. Завтра будет новая.",
-        "tr": "Bugünün teması. Yarın yenisi.",
-        "zh": "今天的主题。明天换新的。"
-      }
-    },
-    {
       "id": "news-today",
       "block": "news-today",
       "title": {
@@ -1889,6 +2016,25 @@
     {
       "id": "top",
       "block": "top"
+    },
+    {
+      "id": "theme-day",
+      "block": "theme-day",
+      "subtitle": {
+        "en": "Today's theme. A new one tomorrow.",
+        "it": "Il tema di oggi. Domani uno nuovo.",
+        "de": "Das Thema von heute. Morgen ein neues.",
+        "es": "El tema de hoy. Mañana, otro.",
+        "fr": "Le thème du jour. Demain, un autre.",
+        "ja": "今日のテーマ。明日は新しいテーマです。",
+        "ko": "오늘의 주제. 내일은 새로운 주제예요.",
+        "nl": "Het thema van vandaag. Morgen een nieuw.",
+        "pl": "Temat na dziś. Jutro nowy.",
+        "pt": "O tema de hoje. Amanhã há outro.",
+        "ru": "Тема дня. Завтра будет новая.",
+        "tr": "Bugünün teması. Yarın yenisi.",
+        "zh": "今天的主题。明天换新的。"
+      }
     },
     {
       "_": "The page's second chapter: what waits for a longer moment. Above it, the day's things; under it, courses, books, what founders read and the skills; the feed's own head is the third.",

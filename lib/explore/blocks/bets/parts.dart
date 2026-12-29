@@ -1052,17 +1052,18 @@ class SureStep extends StatelessWidget {
 
 /// A small label in capitals: STAKE, 1 IN, STEP 1 OF 3.
 class BetKicker extends StatelessWidget {
-  const BetKicker(this.text, {super.key, required this.color});
+  const BetKicker(this.text, {super.key, required this.color, this.size = 9});
 
   final String text;
   final Color color;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Text(
       upper(context, text),
       style: AppText.label(
-        size: 9,
+        size: size,
         weight: FontWeight.w700,
         spacing: 1.2,
         height: 1.2,
