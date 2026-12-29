@@ -31,6 +31,7 @@
   "path.contents": {"default": true},
   "path.road": {"default": true},
   "path.inOrder": {"default": true},
+  "sheet.whole": {"default": true},
   "deal.goodFirst": {"default": true},
   "explore.forYou": {"default": true},
   "courses.wide": {"default": true},
@@ -437,6 +438,7 @@
   "books.freeParts": {"type": "count", "default": 1, "min": 1, "max": 8},
   "books.text": {"type": "count", "default": 175, "min": 160, "max": 220},
   "path.passPct": {"type": "count", "default": 60, "min": 0, "max": 100},
+  "path.sheetHead": {"type": "count", "default": 216, "min": 132, "max": 340},
   "sixth.says": {
    "type": "parts",
    "default": ["tomorrow", "sure", "misses", "today", "level"]

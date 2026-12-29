@@ -16,6 +16,7 @@ import 'package:astuto/explore/blocks/core/daily_card_poll.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/sync/daily_says.dart';
+import 'package:astuto/widgets/astute_sheet.dart' show kSheetWhole;
 import 'package:astuto/widgets/astute_window.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
@@ -124,6 +125,7 @@ import 'package:astuto/explore/blocks/core/paths_block.dart'
 import 'package:astuto/main.dart' show kColumnWidth;
 import 'package:astuto/paths/path_cards.dart'
     show kPathCardTop, kPathPosterTall, kPathPosterTop;
+import 'package:astuto/paths/path_chapter.dart' show kPathSheetHead;
 import 'package:astuto/paths/path_road.dart'
     show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
@@ -240,6 +242,8 @@ final List<Object> _declared = [
   kBookTakeaway,
   kLessonAudio,
   kPathPass,
+  kPathSheetHead,
+  kSheetWhole,
   kSixthSays,
   kSixthInviteTurn,
   AppState.kAccountOfferDay,

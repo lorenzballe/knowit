@@ -398,6 +398,72 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('a chapter stands on the foot of the screen, all of it in '
+        'view, on the one way on from it', (tester) async {
+      // The bars of a phone with a notch, at its three pixels a point.
+      tester.view.padding = const FakeViewPadding(top: 141, bottom: 102);
+      addTearDown(tester.view.reset);
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      final PathChapter first = path.chapters.first;
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${first.id}');
+      final Rect sheet = tester.getRect(_key('path-chapter-sheet'));
+      expect((sheet.left, sheet.right, sheet.bottom), (0.0, 390.0, 844.0));
+      // Its first step is the reader's own: it starts there, over the home
+      // bar, and nothing of the chapter is out of sight.
+      final Rect go = tester.getRect(_key('path-sheet-go'));
+      expect(go.bottom, lessThan(844 - 34));
+      expect(_key('path-open-all'), findsNothing);
+      for (final PathStep s in first.steps) {
+        expect(
+          tester.getRect(_key('path-step-${s.id}')).bottom,
+          lessThanOrEqualTo(go.top),
+          reason: s.id,
+        );
+      }
+      await _tap(tester, 'path-sheet-go');
+      expect(_deck(tester).deck, (first.steps.first as CardsStep).cards);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('where what comes next is Astute+, the button opens every '
+        'path', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      app.pathMarks['done:${path.steps.first.id}'] = '1';
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${path.chapters.first.id}');
+      final Finder all = find.descendant(
+        of: _key('path-chapter-sheet'),
+        matching: _key('path-open-all'),
+      );
+      expect(all, findsOneWidget);
+      expect(tester.getSize(all).height, greaterThanOrEqualTo(48));
+      expect(_key('path-sheet-go'), findsNothing);
+      await tester.tap(all);
+      await _settle(tester);
+      expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+
+    testWidgets('and floats over it where the document says so', (
+      tester,
+    ) async {
+      serverSays(flags: {'sheet.whole': false});
+      addTearDown(Remote.reset);
+      // The bars of a phone with a notch, at its three pixels a point.
+      tester.view.padding = const FakeViewPadding(top: 141, bottom: 102);
+      addTearDown(tester.view.reset);
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      await _page(tester, app, path);
+      await _tap(tester, 'path-open-${path.chapters.first.id}');
+      final Rect sheet = tester.getRect(_key('path-chapter-sheet'));
+      expect(sheet.left, greaterThan(0));
+      expect(sheet.bottom, lessThan(844));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('opens at once on the chapter that was asked for', (
       tester,
     ) async {
