@@ -35,13 +35,15 @@ The in-app mark follows the theme: `assets/brand/mark-*.png` ship in both and
 
 The icon is now the logo's A alone, cream on near-black (`A_ALONE` in
 `fan20.py`; the fan of twenty cards stays in its layers, off). Since
-28 December 2026 the ground is lit from above, and since the 29th it is
-Apple's own dark ground, the one behind every icon of an iPhone in dark mode
-(the Calculator, the Phone, Wiser): iOS is asked for it by name
-(`"system-dark"` in the Icon Composer file), and everywhere else it is drawn as
-measured on a phone, `LIT` (33, 33, 33) at the top edge falling evenly to
-`SHADE` (13, 13, 13) at the bottom, with a fixed grain so the few greys between
-them never show as stripes. The A has not moved. `sizes.py` also
+28 December 2026 the ground is lit from above, and since the 29th it is the
+one iOS draws behind the icons beside ours in dark mode (the Calculator, the
+Phone, Wiser), measured on a phone: `LIT` (33, 33, 33) at the top edge falling
+evenly to `SHADE` (13, 13, 13) at the bottom, with a fixed grain so the few
+greys between them never show as stripes. The Icon Composer file says 31 to 15
+(`FILE_LIT`, `FILE_SHADE`), because iOS pushes each end of a gradient out by
+about an eighth of the way between them; Apple's ground by its name
+(`"system-dark"`) is not used, as Icon Composer draws it lighter. The A has not
+moved. `sizes.py` also
 cuts the public site's icons (site/favicon.png, apple-touch-icon.png,
 icon.png, assets/icon.webp) and the paywall's success-icon.png.
 Its layers are in `source/fan20-*.png` (the cards, the A, and the A with its

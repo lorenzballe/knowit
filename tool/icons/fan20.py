@@ -37,15 +37,19 @@ RES = ROOT / "android" / "app" / "src" / "main" / "res"
 
 INK = np.array([19, 19, 21.0])       # the A on the light icon
 # The dark ground is lit from above (the owner's choice, 28 December 2026), and
-# it is Apple's own: the one iOS draws behind every icon in dark mode, so ours
-# stands beside the others as one of them (29 December). iOS is asked for it by
-# name (APPLE); everywhere else it is drawn as it was measured on a phone, under
-# the Calculator, the Phone and Wiser alike: LIT at the top edge, falling evenly
-# to SHADE at FALL of the way down, with no tint in it.
+# it is the one iOS draws behind the icons beside ours in dark mode: measured on
+# a phone under the Calculator, the Phone and Wiser alike (29 December), LIT at
+# the top edge, falling evenly to SHADE at FALL of the way down, no tint in it.
 LIT = np.array([33, 33, 33.0])
 SHADE = np.array([13, 13, 13.0])
 FALL = 1.0
-APPLE = "system-dark"
+# What Icon Composer is told to have that on the phone. iOS spreads a gradient:
+# the build whose file said 43 to 21 was shown as 46 to 18, each end pushed out
+# by about an eighth of the way between the two, and it ignores where the file
+# says the fall ends. So the file says 31 to 15. Not Apple's ground by its name
+# ("system-dark"): Icon Composer on a Mac draws that one lighter, 52 to 16.
+FILE_LIT = np.array([31, 31, 31.0])
+FILE_SHADE = np.array([15, 15, 15.0])
 CREAM = np.array([244, 241, 234.0])  # the light ground; the A on the dark icon
 SIZE = 1024
 # The logo is now the A alone, cream on near-black, the same mark the launch
@@ -120,10 +124,14 @@ def ios_icon(card_rgb, card_a, letter):
         r, g, b = (c / 255).tolist()
         return f"srgb:{r:.5f},{g:.5f},{b:.5f},1.00000"
 
+    lit = {
+        "linear-gradient": [colour(FILE_LIT), colour(FILE_SHADE)],
+        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": 1}},
+    }
     doc = {
         "fill-specializations": [
-            {"value": APPLE if A_ALONE else {"solid": colour(CREAM)}},
-            {"appearance": "dark", "value": APPLE},
+            {"value": lit if A_ALONE else {"solid": colour(CREAM)}},
+            {"appearance": "dark", "value": lit},
         ],
         "groups": [
             {
