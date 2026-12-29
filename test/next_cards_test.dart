@@ -324,12 +324,37 @@ void main() {
       expect(running, lessThanOrEqualTo(3));
     });
 
+    test('a short question goes before a long one among tiles, whatever '
+        'the subject, and the server can stop it', () {
+      double cost(List<Pill> cards) =>
+          cards.fold(0, (n, p) => n + headlineCost(p.question)) / cards.length;
+      final FlowReader who = FlowReader.of(weights: _mix(loves));
+      final double read = cost(_stream(who, 60));
+      final List<Pill> tiles = _stream(who, 60, tiles: true);
+      expect(cost(tiles), lessThan(read - .5));
+      // Not one subject's questions, the shortest: as many subjects as ever.
+      expect({for (final p in tiles) p.topic}.length, greaterThan(16));
+      Remote.adopt(
+        const RemoteConfig(
+          hash: 'no-headlines',
+          schema: kRemoteSchema,
+          parts: {
+            'app': {
+              'tunables': {'explore.headlines': 0},
+            },
+          },
+        ),
+      );
+      expect(cost(_stream(who, 60, tiles: true)), greaterThan(read - .4));
+    });
+
     test('what the first cards are made of', () {
       String tally(List<Pill> cards, List<String> loves) {
         final Set<String> names = {for (final t in loves) kTopics[t]!.name};
         return 'good ${_of(cards, (p) => markOf(p) > 0)}'
             '  of the subjects they love ${_of(cards, (p) => names.contains(p.topic))}'
             '  subjects ${{for (final p in cards) p.topic}.length}'
+            '  headlines ${_of(cards, (p) => headlineCost(p.question) <= 1)}'
             '  two of a subject running '
             '${[for (int i = 1; i < cards.length; i++) i].where((i) => cards[i].topic == cards[i - 1].topic).length}';
       }
@@ -345,8 +370,13 @@ void main() {
           tiles: true,
         );
         if (say) {
+          final Stopwatch watch = Stopwatch()..start();
+          _stream(FlowReader.of(weights: _mix(loves)), 200, tiles: true);
           // ignore: avoid_print
-          print('${loves.join(', ')}: ${tally(cards, loves)}');
+          print(
+            '${loves.join(', ')}: ${tally(cards, loves)}'
+            '  ms a card ${(watch.elapsedMicroseconds / 200000).toStringAsFixed(2)}',
+          );
         }
         expect(_of(cards, (p) => markOf(p) > 0), 60);
       }

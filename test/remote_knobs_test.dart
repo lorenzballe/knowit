@@ -52,7 +52,13 @@ import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
 import 'package:astuto/data/books.dart' show kBooksFree;
 import 'package:astuto/data/next_cards.dart'
-    show kFlowEcho, kFlowForYou, kFlowMemory, kFlowMine, kFlowNew;
+    show
+        kFlowEcho,
+        kFlowForYou,
+        kFlowHeadlines,
+        kFlowMemory,
+        kFlowMine,
+        kFlowNew;
 import 'package:astuto/data/day_rules.dart'
     show kAwayDays, kGoodFirst, kGoodPace, kLovedDaily, kVariety;
 import 'package:astuto/explore/blocks/core/book_wall.dart'
@@ -224,6 +230,7 @@ final List<Object> _declared = [
   kFlowNew,
   kFlowEcho,
   kFlowMemory,
+  kFlowHeadlines,
   kLovedDaily,
   kGoodPace,
   kAwayDays,

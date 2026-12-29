@@ -28,7 +28,7 @@ import 'dart:math' as math;
 import '../models/pill.dart';
 import '../remote/knobs.dart';
 import 'day_rules.dart';
-import 'pills_repository.dart' show leanOf, stableHash;
+import 'pills_repository.dart' show headlineCost, leanOf, stableHash;
 import 'topics.dart';
 
 /// Whether Explore's feed, and the deck past a card opened there, are chosen
@@ -70,6 +70,15 @@ const RemoteNumber kFlowMemory = RemoteNumber(
   fallback: 240,
   min: 0,
   max: 600,
+);
+
+/// How far a short question goes before a long one among tiles, in percent
+/// (`explore.headlines`); 0, not at all.
+const RemoteNumber kFlowHeadlines = RemoteNumber(
+  'explore.headlines',
+  fallback: 100,
+  min: 0,
+  max: 200,
 );
 
 /// What a card of the stream is chosen for.
@@ -196,7 +205,8 @@ class NextCards {
   final bool oneSubject;
 
   /// Whether the cards go by as tiles, most of them unopened, rather than
-  /// one at a time and each read: only then does going by say anything.
+  /// one at a time and each read: only then does going by say anything, and
+  /// only then does a question have to stop a thumb ([kHeadline]).
   final bool tiles;
 
   /// How near a card is to what the stream grew from, as a weight; null
@@ -218,9 +228,11 @@ class NextCards {
   /// Cards this very page shows in a row of its own: after all the rest.
   final Set<String> last;
 
-  /// Each card's lot, the same for the whole stream, and how much [_liker]
-  /// likes it: worked out once a card, not once a card a choice.
+  /// Each card's lot, the same for the whole stream, what its question is
+  /// worth on a tile, and how much [_liker] likes it: worked out once a
+  /// card, not once a card a choice.
   final Map<String, double> _lots = {};
+  final Map<String, double> _heads = {};
   final Map<String, double> _likes = {};
   FlowReader? _liker;
 
@@ -247,6 +259,13 @@ class NextCards {
   static const double kEchoMove = 1;
   static const double kEchoMost = 9;
 
+  /// How much of its weight a question keeps on a tile, by what it costs to
+  /// take in at a glance ([headlineCost]): a headline all of it, four lines
+  /// with three figures in them next to nothing. Not how good the card is; its
+  /// turn comes, further down, and in the day's five and the decks, where
+  /// it is read and not passed.
+  static const List<double> kHeadline = [1, 0.5, 0.1, 0.02, 0.01];
+
   /// How many of the cards gone by are looked at for what the reader passes
   /// over: a mood of an hour ago is not this one.
   static const int kSeenLately = 80;
@@ -260,9 +279,10 @@ class NextCards {
       _liker = who;
       _likes.clear();
     }
-    // The best tier there is, and how many of each subject it holds: a
-    // subject weighs what is asked of it, however many good cards it has,
-    // but among everybody's best, where a card stands for itself.
+    // The best tier there is, and how much of each subject it holds: a
+    // subject weighs what is asked of it, however many good cards it has and
+    // however short their questions are, but among everybody's best, where a
+    // card stands for itself.
     int first = 0, best = _tiers;
     List<Pill> field = [];
     for (final Pill p in from) {
@@ -277,9 +297,9 @@ class NextCards {
       }
       field.add(p);
     }
-    final Map<String, int> left = {};
+    final Map<String, double> left = {};
     for (final Pill p in field) {
-      left[p.topic] = (left[p.topic] ?? 0) + 1;
+      left[p.topic] = (left[p.topic] ?? 0) + _headOf(p);
     }
     final FlowPart part = only ?? partAt(before.length);
     final Map<String, double> gone = part == FlowPart.mine && tiles
@@ -367,12 +387,23 @@ class NextCards {
             ((1 + (oneSubject ? 0 : who.metTopics[p.topic] ?? 0)) *
                 (1 + 2 * (who.metStrands[p.strand] ?? 0))),
     };
-    w *= near?.call(p) ?? 1;
+    w *= (near?.call(p) ?? 1) * _headOf(p);
     for (int back = 1; back <= 3 && back <= before.length; back++) {
       w *= besides(p, before[before.length - back]);
     }
     return w;
   }
+
+  /// What [p]'s question is worth where it goes by as a tile
+  /// ([kHeadline]); 1 where it does not.
+  double _headOf(Pill p) => !tiles
+      ? 1
+      : _heads[p.id] ??= math
+            .pow(
+              kHeadline[headlineCost(p.question)],
+              kFlowHeadlines.value / 100,
+            )
+            .toDouble();
 
   /// How far the reader's mix is sharpened where a card is theirs: of twenty
   /// subjects on and three of them loved, half of these cards are of the

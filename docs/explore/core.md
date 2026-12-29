@@ -255,6 +255,10 @@ switch `explore.forYou`):
    of a strand within eight, and in a band two of a subject only where no
    other choice is level.
 
+Among tiles a short question goes before a long one (`explore.headlines`;
+`headlineCost`, lib/data/pills_repository.dart): a tile is passed, not read,
+and has to stop a thumb.
+
 The ones not laid yet are chosen again after every card opened, liked, kept
 or thrown down; the ones laid stay as they were laid until the day turns or
 the page is pulled, also after the app is closed (lib/explore/

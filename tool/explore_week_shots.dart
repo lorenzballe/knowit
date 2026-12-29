@@ -88,6 +88,9 @@ const String _reader = String.fromEnvironment('WEEK_READER');
 /// was.
 const String _off = String.fromEnvironment('WEEK_OFF');
 
+/// WEEK_MIX=all: a reader of every subject, three of them loved.
+const String _mix = String.fromEnvironment('WEEK_MIX');
+
 /// Half past eight in Rome on the paper's morning.
 final DateTime _morning = DateTime.utc(2026, 11, 26, 7, 30);
 
@@ -210,7 +213,19 @@ Map<String, Object> _twoWeeksIn() {
       if (book != null)
         for (final p in book.cards.take(2)) p.id,
     }.toList(),
-    'knowit.topicWeights': jsonEncode({'space': 1.0, 'history': 0.8}),
+    'knowit.topicWeights': jsonEncode(
+      // Somebody who chose two subjects and no other; with WEEK_MIX=all, as
+      // a reader is when the first run ends: every subject on, three loved.
+      _mix == 'all'
+          ? {
+              for (final String t in kTopics.keys)
+                if (t != 'thinking')
+                  t: const {'space', 'history', 'psychology'}.contains(t)
+                      ? 1.0
+                      : 0.5,
+            }
+          : {'space': 1.0, 'history': 0.8},
+    ),
     'knowit.place': jsonEncode({
       'country': 'IT',
       'region': 'IT-45',
