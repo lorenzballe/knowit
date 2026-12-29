@@ -145,6 +145,7 @@ class LearnPath {
     required this.name,
     this.skill,
     this.line,
+    this.art,
     required this.chapters,
     this.deeper,
   });
@@ -159,6 +160,11 @@ class LearnPath {
   /// What the reader can do at its end, by language; a skill has its own
   /// words for it (`skillLine`).
   final Object? line;
+
+  /// Its picture, a road going up to its own sun, under the site's folder of
+  /// pictures (`paths/economics-1a2b3c4d.webp`); null, it is told in words
+  /// (path_road.dart).
+  final String? art;
   final List<PathChapter> chapters;
 
   /// The chapter after the last one: more of the same themes, harder, and
@@ -304,7 +310,12 @@ LearnPath? _paths(String group, String name) {
     for (final RemoteConfig c in {config, Remote.embedded}) {
       final Object? all = c.part('paths')[group];
       final LearnPath? path = all is Map
-          ? _read(group == 'skills' ? Skill.of(name) : null, name, all[name])
+          ? _read(
+              group == 'skills' ? Skill.of(name) : null,
+              name,
+              all[name],
+              _artOf(Remote.embedded, group, name),
+            )
           : null;
       if (path != null) return path;
     }
@@ -312,7 +323,31 @@ LearnPath? _paths(String group, String name) {
   });
 }
 
-LearnPath? _read(Skill? skill, String name, Object? raw) {
+/// The picture [config] gives a path, or null.
+String? _artOf(RemoteConfig config, String group, String name) {
+  final Object? all = config.part('paths')[group];
+  final Object? path = all is Map ? all[name] : null;
+  return path is Map ? pathArtRef(path['art']) : null;
+}
+
+/// The pictures the build ships with, every path's.
+Iterable<String> pathArtCarried() sync* {
+  for (final String group in const ['subjects', 'skills']) {
+    final Object? all = Remote.embedded.part('paths')[group];
+    if (all is! Map) continue;
+    for (final Object? path in all.values) {
+      if (path is Map) yield* [?pathArtRef(path['art'])];
+    }
+  }
+}
+
+/// A picture of a path as the document names it, or null for anything else.
+String? pathArtRef(Object? raw) =>
+    raw is String && _art.hasMatch(raw) ? raw : null;
+
+final RegExp _art = RegExp(r'^paths/[a-z0-9-]+\.webp$');
+
+LearnPath? _read(Skill? skill, String name, Object? raw, String? carried) {
   if (raw is! Map || raw['chapters'] is! List) return null;
   final String id = skill == null ? name : 'skill.$name';
   final Set<String> taken = {};
@@ -347,6 +382,7 @@ LearnPath? _read(Skill? skill, String name, Object? raw) {
     name: name,
     skill: skill,
     line: raw['line'],
+    art: pathArtRef(raw['art']) ?? carried,
     chapters: chapters,
     deeper: _deeper(skill, name, chapters, taken, shelved),
   );

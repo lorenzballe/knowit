@@ -342,8 +342,9 @@ VIA.pop_culture = H => {
   for (const u of [-.9, .9]) H.fill(R.band(u - .03, u + .03), '#FFC94A'); for (const u of [-.8, .8]) H.fill(R.band(u - .008, u + .008), '#FFC94A');
   H.shade(R.band(-.3, .2), H.lin(0, hy, 0, SH, [[0, W1(.2)], [1, W1(.4)]]), '#FF5A5A', { mix: .92 });
   // the posts and their ropes
-  const post = (u, s) => { const [px, py] = R.G(u, s), t = (py - hy) / DEPTH, h = 128 * t; return [px, py, h, t]; }, seq = [.12, .5, .98, 1.62, 2.5, 3.8, 5.6];
-  for (const u of [-1.24, 1.24]) { const P = seq.map(s => post(u, s)).reverse(); P.forEach(([px, py, h, t], i) => { if (i) { const [ax, ay, ah] = P[i - 1]; H.line(`M${ax} ${ay - ah * .82}Q${(ax + px) / 2} ${(ay - ah * .82 + py - h * .82) / 2 + h * .42} ${px} ${py - h * .82}`, '#7A0A2A', 11 * t); H.line(`M${ax} ${ay - ah * .84}Q${(ax + px) / 2} ${(ay - ah * .84 + py - h * .84) / 2 + h * .42} ${px} ${py - h * .84}`, '#E8476A', 4 * t); }
+  const post = (u, s) => { const [px, py] = R.G(u, s), t = (py - hy) / DEPTH, h = 128 * t; return [px, py, h, t]; }, seq = [.12, .48, .9, 1.42];
+  // on the right and near the foot alone: elsewhere the stops have their names
+  for (const u of [1.24]) { const P = seq.map(s => post(u, s)).reverse(); P.forEach(([px, py, h, t], i) => { if (i) { const [ax, ay, ah] = P[i - 1]; H.line(`M${ax} ${ay - ah * .82}Q${(ax + px) / 2} ${(ay - ah * .82 + py - h * .82) / 2 + h * .42} ${px} ${py - h * .82}`, '#7A0A2A', 11 * t); H.line(`M${ax} ${ay - ah * .84}Q${(ax + px) / 2} ${(ay - ah * .84 + py - h * .84) / 2 + h * .42} ${px} ${py - h * .84}`, '#E8476A', 4 * t); }
       H.fill(H.oval(px + 5 * t, py + 3 * t, 26 * t, 8 * t), 'rgba(26,2,16,.5)'); H.fill(H.oval(px, py, 20 * t, 6.5 * t), '#C98A1E'); H.fill(H.rect(px - 4.5 * t, py - h, 9 * t, h), H.lin(px - 4.5 * t, 0, px + 4.5 * t, 0, [[0, '#FFF0B8'], [.5, '#FFC94A'], [1, '#9A5A0A']])); H.fill(H.circle(px, py - h, 10 * t), H.rad(px - 3 * t, py - h - 3 * t, 13 * t, [[0, '#FFF6D0'], [.6, '#FFC94A'], [1, '#9A5A0A']])); }); }
   lit(H, R, b, { sun: '#FFB9A0', near: '#1A0210', foot: .4 });
 };

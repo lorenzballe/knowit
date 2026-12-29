@@ -249,7 +249,7 @@
       ]
     },
     "pop_culture": {
-      "art": "paths/pop-culture-c5d4d269.webp",
+      "art": "paths/pop-culture-0c31fa18.webp",
       "line": {"en": "See what’s behind what everyone shares.", "it": "Guarda cosa c’è dietro quello che tutti condividono.", "de": "Sieh, was hinter dem steckt, was alle teilen.", "es": "Mira qué hay detrás de lo que todos comparten.", "fr": "Vois ce qui se cache derrière ce que tout le monde partage.", "ja": "みんながシェアするものの裏側を見る。", "ko": "모두가 공유하는 것의 뒷면을 본다.", "nl": "Zie wat er schuilt achter wat iedereen deelt.", "pl": "Zobacz, co kryje się za tym, co wszyscy udostępniają.", "pt": "Vê o que está por trás do que todos partilham.", "ru": "Узнай, что стоит за тем, чем все делятся.", "tr": "Herkesin paylaştıklarının ardını gör.", "zh": "看清人人转发的背后。"},
       "chapters": [
         {
@@ -601,7 +601,7 @@
       ]
     },
     "decisions": {
-      "art": "paths/skill-decisions-bdf8432a.webp",
+      "art": "paths/skill-decisions-5f59fb02.webp",
       "chapters": [
         {
           "id": "de-before",
@@ -630,7 +630,7 @@
       ]
     },
     "money": {
-      "art": "paths/skill-money-e56e7225.webp",
+      "art": "paths/skill-money-43f36e1c.webp",
       "chapters": [
         {
           "id": "prices",
@@ -767,7 +767,7 @@
       ]
     },
     "science": {
-      "art": "paths/skill-science-bdad04d3.webp",
+      "art": "paths/skill-science-fcbdf52f.webp",
       "chapters": [
         {
           "id": "sc-knows",

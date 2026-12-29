@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "978f5da5e879adb1",
+ "hash": "e1d648d17c0f02a6",
  "app": {
   "gate": null,
   "flags": {
@@ -5703,7 +5703,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "pop_culture": {
-    "art": "paths/pop-culture-c5d4d269.webp",
+    "art": "paths/pop-culture-0c31fa18.webp",
     "line": {
      "en": "See what’s behind what everyone shares.",
      "it": "Guarda cosa c’è dietro quello che tutti condividono.",
@@ -7453,7 +7453,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "decisions": {
-    "art": "paths/skill-decisions-bdf8432a.webp",
+    "art": "paths/skill-decisions-5f59fb02.webp",
     "chapters": [
      {
       "id": "de-before",
@@ -7579,7 +7579,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "money": {
-    "art": "paths/skill-money-e56e7225.webp",
+    "art": "paths/skill-money-43f36e1c.webp",
     "chapters": [
      {
       "id": "prices",
@@ -8083,7 +8083,7 @@ const String kEmbeddedRemote = r'''
     ]
    },
    "science": {
-    "art": "paths/skill-science-bdad04d3.webp",
+    "art": "paths/skill-science-fcbdf52f.webp",
     "chapters": [
      {
       "id": "sc-knows",

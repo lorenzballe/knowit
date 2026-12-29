@@ -10,6 +10,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -108,6 +109,8 @@ void main() {
       ..physicalSize = Size(wide * 1.0, tall * 1.0) * dpr.toDouble()
       ..devicePixelRatio = dpr.toDouble();
     addTearDown(tester.view.reset);
+    // The shadows as a phone draws them: off, they are hard grey shapes.
+    debugDisableShadows = false;
     CourseProgress.instance.resetForTests();
     SharedPreferences.setMockInitialValues({
       'knowit.onboarded': true,
@@ -154,6 +157,7 @@ void main() {
     );
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+    debugDisableShadows = true;
   }
 
   final String ground = paper ? 'light' : 'dark';

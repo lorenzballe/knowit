@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../explore/blocks/core/daily_card_art.dart' show dailyImage;
+import '../paths/paths.dart' show pathArtCarried;
 import 'course_catalog.dart';
 import 'courses.dart';
 
@@ -28,6 +29,8 @@ final Set<String> _carried = {
       for (final LessonDrawing d in l.stops.whereType<LessonDrawing>()) d.art,
     ],
   ],
+  // The paths' (lib/paths/path_road.dart), printed the same way.
+  ...pathArtCarried(),
 };
 
 /// The picture [ref] (`courses/covers/body-sleep-front-1a2b3c4d.webp`): the

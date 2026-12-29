@@ -16,8 +16,8 @@ import '../courses/courses.dart' show CourseCatalog;
 import '../theme.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
+import 'path_chapter.dart' show pathLine;
 import 'path_steps.dart';
-import 'path_view.dart' show pathLine;
 import 'paths.dart';
 
 /// The subjects [app]'s reader asked for, the ones they want most of first;
