@@ -12,6 +12,10 @@ skill, a chapter at a time.
      "skills": {"money": {"chapters": [
          {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
 
+A chapter of a subject may say its `shade`, `"#ffd100"`: the colour its cards
+wear in place of the subject's own. It is a shade of it, which its ink reads on
+(tool/paths/shades.py writes them all).
+
 A step is ten cards of a theme (`pricing_tricks`, the theme's first ten;
 `pricing_tricks/2`, the ten after them; in a skill the theme comes with its
 subject, `economics.pricing_tricks`), a course (`course:<id>`), or cards
@@ -63,6 +67,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import math
 import re
 import sys
 from collections import Counter
@@ -88,6 +93,13 @@ ART = re.compile(r"paths/[a-z0-9-]+-([0-9a-f]{8})\.webp\Z")
 ART_SHAPE = (0.60, 0.63)
 # The points a road is told by.
 ROAD = 8
+
+# A subject as the cards' kit has it: `art: ['Art', '#FF00A8', '#ffffff', …`.
+SUBJECT = re.compile(r"^    (\w+): \['[^']+', '(#[0-9A-Fa-f]{6})', '(#[0-9A-Fa-f]{6})',", re.M)
+# A chapter's shade: the least its ink stands off it, which is what the palest
+# subject written in white has, and how far from its subject's colour it may go.
+READS = 3.3
+KIN = 12
 
 # The words a search passes over, for one language.
 SMALL = 120
@@ -178,6 +190,57 @@ def _tone(tone, where: str) -> list[str]:
     return [f"{where}: is the picture's 6 colours from its top to its foot, #rrggbb (tool/paths/pictures.py --tones reads them)"]
 
 
+@lru_cache
+def _colours() -> dict[str, tuple[str, str]]:
+    """Every subject's colour and the ink on it, as the cards' kit has them
+    (a test of the app's keeps it in step with lib/data/topics.dart)."""
+    said = (kit.ROOT / "docs/cards/kit/astute-card.js").read_text(encoding="utf-8")
+    return {m[1]: (m[2], m[3]) for m in SUBJECT.finditer(said)}
+
+
+def _light(colour: str) -> list[float]:
+    parts = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in parts]
+
+
+def _lab(colour: str) -> tuple[float, float, float]:
+    r, g, b = _light(colour)
+    l = (0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b) ** (1 / 3)
+    m = (0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b) ** (1 / 3)
+    s = (0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b) ** (1 / 3)
+    return (
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+    )
+
+
+def contrast(a: str, b: str) -> float:
+    one, two = (0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in (_light(a), _light(b)))
+    return (max(one, two) + 0.05) / (min(one, two) + 0.05)
+
+
+def apart(a: str, b: str) -> float:
+    """How far two colours are for who looks, in hundredths of Oklab."""
+    return 100 * math.dist(_lab(a), _lab(b))
+
+
+def _shade(shade, where: str, subject: str | None) -> list[str]:
+    if subject is None:
+        return [f"{where}: is for a subject's path; a skill's cards are of many subjects, each in its own colour"]
+    if not isinstance(shade, str) or not COLOUR.match(shade):
+        return [f"{where}: is a colour, #rrggbb"]
+    if subject not in _colours():
+        return []
+    own, ink = _colours()[subject]
+    out = []
+    if contrast(shade, ink) < READS:
+        out.append(f"{where}: {ink} does not read on it ({contrast(shade, ink):.1f}, {READS} at the least)")
+    if apart(shade, own) > KIN:
+        out.append(f"{where}: is no shade of {subject}'s {own} ({apart(shade, own):.0f} from it, {KIN} at the most)")
+    return out
+
+
 def _road(road) -> list[str]:
     """Where the road is in the pictures, from their foot up."""
     share = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 1
@@ -205,14 +268,16 @@ def _path(path, where: str, subject: str | None) -> list[str]:
     ids, steps = set(), set()
     for i, c in enumerate(chapters):
         w = f"{where}.chapters[{i}]"
-        if not isinstance(c, dict) or set(c) - {"id", "title", "steps", "books"} or not kit.is_id(c.get("id")):
-            out.append(f"{w}: is an id, a title, steps and books")
+        if not isinstance(c, dict) or set(c) - {"id", "title", "shade", "steps", "books"} or not kit.is_id(c.get("id")):
+            out.append(f"{w}: is an id, a title, a shade, steps and books")
             continue
         w = f"{where}.{c['id']}"
         if c["id"] in ids or c["id"] == "deeper":
             out.append(f"{w}: the id is taken")
         ids.add(c["id"])
         out += kit.words(c.get("title"), f"{w}.title", TITLE)
+        if "shade" in c:
+            out += _shade(c["shade"], f"{w}.shade", subject)
         if not isinstance(c.get("steps"), list) or not 1 <= len(c["steps"]) <= 8:
             out.append(f"{w}.steps: is a list of 1 to 8 steps")
         else:

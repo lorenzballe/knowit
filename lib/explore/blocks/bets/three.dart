@@ -33,7 +33,7 @@ import '../../../data/pills_repository.dart' show dateKey;
 import '../../../courses/course_catalog.dart' show CourseCatalog;
 import '../../../courses/courses.dart' show Course;
 import '../../../courses/courses_screen.dart' show openCourse, openCourses;
-import '../../../data/books.dart' show CardBook, booksOf, bookOfTheWeek;
+import '../../../data/books.dart' show CardBook, booksOf;
 import '../../../data/topics.dart' show kTopics, topicKeyForName;
 import '../../../data/video_cards.dart';
 import '../../../screens/mix_screen.dart' show kMixSubjects;

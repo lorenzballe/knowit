@@ -22,7 +22,7 @@ import '../explore/catalogue.dart' show kExploreBlocks;
 import '../data/pill_bank.dart' show PillBank;
 import '../data/profile_marks.dart' show ProfileMarks;
 import '../data/book_areas.dart' show favouring;
-import '../data/books.dart' show CardBook, bookOfTheWeek, booksOf;
+import '../data/books.dart' show CardBook, booksOf;
 import '../data/skills.dart' show Skill;
 import '../explore/blocks/core/books_block.dart'
     show BookCover, openBookPage, openLibrary;
@@ -531,11 +531,7 @@ class ExploreScreenState extends State<ExploreScreen>
     _sight.forgetTouch();
     switch (door) {
       case 'books':
-        openLibrary(
-          context,
-          widget.app,
-          weekly: bookOfTheWeek(PillBank.live, widget.app.today),
-        );
+        openLibrary(context, widget.app);
       case 'courses':
         openMiniCourses(context, widget.app);
     }

@@ -11,6 +11,8 @@ import 'package:flutter/services.dart' show FontLoader;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:astuto/data/books.dart' show freeBooksOf;
+import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/pills_repository.dart' show dateKey;
 import 'package:astuto/explore/blocks/core/shelves.dart';
 import 'package:astuto/explore/explore_block.dart';
@@ -59,6 +61,16 @@ Future<AppState> readyApp([
   );
   await app.init();
   return app;
+}
+
+/// The first Monday from 28 December 2026 on whose week [book] is free to
+/// everybody.
+DateTime weekFree(String book) {
+  DateTime day = DateTime(2026, 12, 28);
+  while (!freeBooksOf(PillBank.live, day).contains(book)) {
+    day = DateTime(day.year, day.month, day.day + 7);
+  }
+  return day;
 }
 
 int _docs = 0;

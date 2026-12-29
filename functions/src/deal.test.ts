@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Bank, Card, asks, graded, editionOf, expiredOn, isSunday, localDate, localHour, shiftDate } from './bank.js';
 import { keyed, unit } from './rng.js';
 import { buildProfile, readOnboarding, readTrace, weightsOn, dayNumberOf, Event, Snapshot } from './profile.js';
-import { arrangeDay, commonOfEdition, dealDay, dealOwn, drawn, cardWeights, explorerDay, ownCardsFor, questionOfEdition, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_DRAWN, SHOWCASE_WORDS, BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
+import { NO_CROWD, RULES, TRIAL_FROM_DAY, arrangeDay, besides, comingBack, commonOfEdition, dealDay, dealOwn, drawn, cardWeights, explorerDay, fit, goodToday, markOf, ownCardsFor, questionOfEdition, recipeOf, setCrowd, setRules, stockOf, EXPLORER_SHARE, OWN_FREE, OWN_REWARDED, OWN_SUNDAY, PILLS_PER_DAY, SHOWCASE_DAYS, SHOWCASE_DRAWN, SHOWCASE_WORDS, BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
 import { ALL_TIME_SEED, LIST_CARDS, LIST_READERS, Tallies, allTime, askingCards, buildGlobalExplore, buildPersonalExplore, pickedCards, topList, worthShowing } from './explore.js';
 import { search } from './search.js';
 import { ACTIVE_DAYS, KEEP_TRACE_DAYS, LAPSED_WINDOW_DAYS, SHELF_EVERY_MS, askableDate, datesToPrepare, dayDocument, hourFor, lapsedWindows } from './serve.js';
@@ -766,4 +766,175 @@ test('a card is worth one until readers have met it, then more or less by how th
   assert.ok(thrown < 0.7 && thrown >= 1 - QUALITY_SWING);
   // Few readers: barely believed.
   assert.ok(Math.abs(qualityOf({ exposures: 3, kept: 3, thrown: 0 }) - 1) < 0.05);
+});
+
+// ── Good cards first, day by day ─────────────────────────────────────────
+
+/** A reader who loves three subjects and kept every other one on at half, dealt [days] days: what each held. */
+function weeks(days: number, plus = false, id = 'r1', loves = ['space', 'history', 'psychology'], from: Partial<Snapshot> = {}) {
+  const snapshot: Snapshot = {
+    topicWeights: Object.fromEntries(Object.keys(even()).map((k) => [k, loves.includes(k) ? 1 : 0.5])),
+    lovedTopics: loves, lovesSeeded: true, seenIds: [], completedDates: [], streak: 0, ...from,
+  };
+  return Array.from({ length: days }, (_, i) => {
+    const date = shiftDate(DAY, i);
+    const deal = dealDay(bank, profileOf(snapshot, [], plus), date, id);
+    snapshot.seenIds = [...(snapshot.seenIds ?? []), ...deal.cards.map((c) => c.id)];
+    snapshot.completedDates = [...(snapshot.completedDates ?? []), date];
+    snapshot.lastCompletionDate = date;
+    snapshot.streak = i + 1;
+    return deal;
+  });
+}
+
+test('a card nobody has judged is not dealt while a good one is unread; past the first week one loved card a day', () => {
+  for (const plus of [false, true]) {
+    const month = weeks(28, plus);
+    for (const [i, d] of month.entries()) {
+      assert.deepEqual(d.cards.filter((c) => markOf(c) <= 0 && !d.reviews.includes(c.id)).map((c) => c.id), [], `day ${i + 1}, ${plus ? 'Astute+' : 'free'}`);
+      assert.ok(d.cards.filter(asks).length === 2 && d.cards.length === PILLS_PER_DAY);
+      assert.ok(d.cards.some((c) => ['space', 'history', 'psychology'].includes(c.topic)), `day ${i + 1} holds a subject they love`);
+    }
+    // The first week spends the loved ones; after it there is one every morning.
+    const loved = month.map((d) => d.cards.filter((c) => c.pick === 2).length);
+    assert.ok(loved.slice(0, 7).reduce((a, b) => a + b) > 7, `${loved}`);
+    for (const n of loved.slice(7)) assert.ok(n >= 1 && n <= 2, `${loved}`);
+  }
+});
+
+test('the switch puts the old draw back: marks that only weigh', () => {
+  setRules({ ...RULES, goodFirst: false });
+  try {
+    assert.ok(weeks(20).some((d) => d.cards.some((c) => markOf(c) <= 0)));
+    assert.equal(recipeOf(profileOf({ completedDates: Array.from({ length: 20 }, (_, i) => shiftDate(DAY, i - 20)) }), DAY, 'r').loved, null);
+  } finally {
+    setRules(RULES);
+  }
+});
+
+test('the last good cards of a mix thin out: never all of them, then none', () => {
+  assert.deepEqual(goodToday({ asks: 264, reads: 162 }, 2, 3), { asks: 2, reads: 3 });
+  assert.deepEqual(goodToday({ asks: 12, reads: 15 }, 2, 3), { asks: 2, reads: 2 });
+  assert.deepEqual(goodToday({ asks: 3, reads: 4 }, 2, 3), { asks: 1, reads: 1 });
+  // Three subjects and nothing else: good ones run out, a few at a time.
+  const narrow = weeks(24, false, 'r1', ['art', 'life', 'maths'], { topicWeights: { art: 1, life: 1, maths: 1 }, pickedTopics: ['art', 'life', 'maths', 'thinking'] });
+  const good = narrow.map((d) => d.cards.filter((c) => markOf(c) > 0).length);
+  assert.ok(good.slice(0, 2).every((n) => n >= 4), `${good}`);
+  const last = good.lastIndexOf(Math.max(...good.slice(-6)));
+  assert.ok(last >= 14, `still some two weeks in: ${good}`);
+  for (const d of narrow) for (const c of d.cards) assert.ok(['art', 'life', 'maths', 'thinking'].includes(c.topic), `${c.id}: a subject they turned off`);
+  const stock = stockOf(bank, profileOf({ topicWeights: { art: 1 }, pickedTopics: ['art', 'thinking'] }), DAY, new Set());
+  const mine = bank.live.filter((c) => (c.pick ?? 0) > 0 && (c.topic === 'art' || (c.topic === 'thinking' && asks(c))));
+  assert.ok(stock.good.asks + stock.good.reads <= mine.length && stock.good.asks + stock.good.reads > mine.length * 0.7);
+});
+
+test('a reader coming back, or whose day went badly, has an easier day', () => {
+  const done = Array.from({ length: 20 }, (_, i) => shiftDate(DAY, i - 26));
+  const away: Snapshot = { topicWeights: even(), completedDates: done, lovedTopics: ['space'] };
+  assert.equal(comingBack({ completedDates: done }, DAY), true, 'seven days away');
+  assert.equal(comingBack({ completedDates: [shiftDate(DAY, -3)] }, DAY), false, 'two days missed is life');
+  assert.equal(comingBack({ completedDates: [shiftDate(DAY, -4)] }, DAY), true);
+  assert.equal(comingBack({ completedDates: [] }, DAY), false, 'a first day is not a return');
+  const recipe = recipeOf(profileOf(away), DAY, 'r');
+  assert.deepEqual([recipe.gentle, recipe.loved, recipe.trial, recipe.explore], [true, RULES.loved + 1, false, false]);
+  let hard = 0, usual = 0, loved = 0;
+  const steady: Snapshot = { ...away, completedDates: Array.from({ length: 20 }, (_, i) => shiftDate(DAY, i - 20)) };
+  for (let i = 0; i < 40; i++) {
+    const back = dealDay(bank, profileOf(away), DAY, `r${i}`), same = dealDay(bank, profileOf(steady), DAY, `r${i}`);
+    hard += back.cards.filter((c) => asks(c) && c.difficulty === 'hard').length;
+    usual += same.cards.filter((c) => asks(c) && c.difficulty === 'hard').length;
+    loved += back.cards.filter((c) => c.pick === 2).length;
+  }
+  assert.ok(hard < usual / 2, `${hard} against ${usual}`);
+  assert.equal(loved, 80, 'two they are sure to like');
+  // A bad day: nothing right, or two thrown down and not taken back.
+  const ask = bank.live.filter((c) => graded(c)).slice(0, 3), read = bank.live.filter((c) => !asks(c)).slice(0, 2);
+  const at = (e: string, c: string, more: Partial<Event> = {}): Event => ({ t: NOW - 86_400_000 + 1000, e, c, ...more });
+  assert.equal(profileOf({}, [at('ans', ask[0].id, { ok: false }), at('ans', ask[1].id, { ok: false })]).rough, true);
+  assert.equal(profileOf({}, [at('ans', ask[0].id, { ok: false }), at('ans', ask[1].id, { ok: true })]).rough, false);
+  assert.equal(profileOf({}, [at('ans', ask[0].id, { ok: false })]).rough, false, 'one wrong answer is one wrong answer');
+  assert.equal(profileOf({}, [at('skip', read[0].id), at('skip', read[1].id)]).rough, true);
+  assert.equal(profileOf({}, [at('skip', read[0].id), at('skip', read[1].id), { ...at('unskip', read[1].id), t: NOW - 86_000_000 }]).rough, false);
+  assert.equal(recipeOf(profileOf(steady, [at('skip', read[0].id), at('skip', read[1].id)]), DAY, 'r').gentle, true);
+});
+
+test('a day steers round itself: not one card told twice, nor the same as yesterday\'s', () => {
+  const [a, b] = bank.live.filter((c) => c.genre === 'space.the_moon');
+  assert.equal(besides(a, b), besides(b, a));
+  assert.ok(besides(a, b) <= 0.35, 'of one genre');
+  const alike = (days: ReturnType<typeof weeks>) => days.reduce((n, d) => n + d.cards.reduce((m, c, i) => m + d.cards.slice(i + 1).reduce((k, e) => k - Math.log(besides(c, e)), 0), 0), 0);
+  const varied = ['a', 'b', 'c'].reduce((n, id) => n + alike(weeks(14, true, id)), 0);
+  setRules({ ...RULES, variety: 0 });
+  let plain = 0;
+  try {
+    plain = ['a', 'b', 'c'].reduce((n, id) => n + alike(weeks(14, true, id)), 0);
+  } finally {
+    setRules(RULES);
+  }
+  assert.ok(varied < plain * 0.8, `${varied} against ${plain}`);
+});
+
+test('Thinking asks: its questions are dealt with the reader\'s own, and never crowd the rest out', () => {
+  const month = ['a', 'b', 'c', 'd'].flatMap((id) => weeks(14, false, id));
+  const thinking = month.flatMap((d) => d.cards).filter((c) => c.topic === 'thinking');
+  assert.ok(thinking.length > 3 && thinking.length < month.length / 3, `${thinking.length} in ${month.length} days`);
+  assert.ok(thinking.every(asks));
+});
+
+test('readers move the marks: what they keep is dealt as good, what they throw down is not dealt', () => {
+  const snapshot: Snapshot = { topicWeights: { space: 1 }, pickedTopics: ['space', 'thinking'], completedDates: Array.from({ length: 20 }, (_, i) => shiftDate(DAY, i - 20)) };
+  const loved = bank.live.find((c) => c.topic === 'space' && c.pick === 2)!;
+  const unknown = bank.live.filter((c) => c.topic === 'space' && !c.pick && !asks(c));
+  assert.equal(markOf(loved), 2);
+  assert.equal(markOf(unknown[0]), 0);
+  // Every good read of space thrown down, and three nobody had judged kept.
+  const good = bank.live.filter((c) => c.topic === 'space' && (c.pick ?? 0) > 0 && !asks(c));
+  const kept = unknown.slice(0, 3).map((c) => c.id);
+  setCrowd({ ...NO_CROWD, kept: new Set(kept), thrown: new Set(good.map((c) => c.id)) });
+  try {
+    assert.equal(markOf(loved), good.includes(loved) ? -1 : 2);
+    assert.equal(markOf(unknown[0]), 1);
+    for (let i = 0; i < 12; i++) {
+      const d = dealDay(bank, profileOf(snapshot), DAY, `r${i}`);
+      assert.ok(!d.cards.some((c) => good.includes(c)), 'nothing readers throw down');
+      assert.ok(d.cards.some((c) => kept.includes(c.id)), 'what they keep');
+    }
+  } finally {
+    setCrowd(NO_CROWD);
+  }
+});
+
+test('a question is pitched by how readers answer it, once they have', () => {
+  const card = bank.live.find((c) => graded(c) && c.difficulty === 'medium')!;
+  const before = [0, 1, 2].map((l) => fit(card, l));
+  setCrowd({ ...NO_CROWD, right: new Map([[card.id, 0.95]]) });
+  try {
+    // Nearly everybody gets it: for who is starting, and hardly for who is solid.
+    assert.ok(fit(card, 0) / before[0] > fit(card, 1) / before[1]);
+    assert.ok(fit(card, 2) < before[2] * 0.2, 'a question everybody gets is no question');
+    setCrowd({ ...NO_CROWD, right: new Map([[card.id, 0.5]]) });
+    assert.equal(fit(card, 2), before[2], 'as often as a solid reader should');
+  } finally {
+    setCrowd(NO_CROWD);
+  }
+  const hard = bank.live.find((c) => graded(c) && c.difficulty === 'hard')!;
+  assert.ok(fit(hard, 2, true) < fit(card, 2, true), 'a gentle day has no hard question while there is another');
+});
+
+test('some days hold a card nobody has judged, for readers to judge: not at first, not on a bad day, and it is written down', () => {
+  const trial = bank.live.filter((c) => !asks(c) && !c.pick && c.topic !== 'thinking').filter((_, i) => i % 40 === 0).map((c) => c.id);
+  setCrowd({ ...NO_CROWD, trial: new Set(trial) });
+  try {
+    for (const plus of [false, true]) {
+      const days = weeks(TRIAL_FROM_DAY + 20, plus, 'r5');
+      const with1 = days.map((d) => d.trial);
+      assert.ok(with1.slice(0, TRIAL_FROM_DAY).every((id) => id === null), 'not in the first two weeks');
+      const later = with1.slice(TRIAL_FROM_DAY).filter(Boolean) as string[];
+      assert.ok(later.length >= 2 && later.length <= 10, `${later.length}`);
+      for (const id of later) assert.ok(trial.includes(id));
+      for (const [i, d] of days.entries()) if (d.trial) assert.equal(d.cards.filter((c) => markOf(c) <= 0).length, 1, `day ${i + 1}: that one alone`);
+    }
+  } finally {
+    setCrowd(NO_CROWD);
+  }
 });

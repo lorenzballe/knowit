@@ -35,25 +35,16 @@ export const MOST_LEARNED = 240;
 /** A card's traits with its subject among them. */
 export const allTraits = (c: Card): string[] => [`topic:${c.topic}`, ...new Set(traitsOf(c))];
 
-/** The liking of every trait of the cards in [points] (card id to what its gestures came to, 0 for one met in silence), times [power]. */
-export function learnTaste(points: ReadonlyMap<string, number>, bank: Bank, power: number): Record<string, number> {
-  const strong: [Card, number][] = [];
-  const silent: [Card, number][] = [];
-  for (const [id, pts] of points) {
-    const card = bank.byId.get(id);
-    if (!card) continue;
-    (pts === 0 ? silent : strong).push([card, pts]);
-  }
-  if (strong.length === 0 || power <= 0) return {};
-  const told = strong.slice(-MOST_LEARNED);
-  const room = MOST_LEARNED - told.length;
-  const seen = [...(room > 0 ? silent.slice(-room) : []), ...told];
-  const n = seen.length;
+/**
+ * What each trait of [cards] adds to how each of them did ([y]), all the
+ * traits explained together, each card trusted by its [noise]: a ridge
+ * regression, solved in the cards' own space (Cholesky).
+ */
+export function explain(cards: readonly Card[], y: readonly number[], noise: readonly number[]): Record<string, number> {
+  const n = cards.length;
   const variance = (t: string): number => TRAIT_VARIANCE[t.slice(0, t.indexOf(':'))] ?? 0.03;
-  const traits = seen.map(([c]) => allTraits(c));
+  const traits = cards.map(allTraits);
   const sets = traits.map((t) => new Set(t));
-  const y = seen.map(([, p]) => Math.max(-1, Math.min(1, p / 2)));
-  const noise = seen.map(([, p]) => (p === 0 ? NOISE_SILENT : Math.abs(p) >= 2 ? NOISE_STRONG : NOISE_WEAK));
   // The cards against each other: what two of them share, by how much it can explain.
   const l: Float64Array[] = [];
   for (let i = 0; i < n; i++) {
@@ -80,6 +71,27 @@ export function learnTaste(points: ReadonlyMap<string, number>, bank: Bank, powe
     a[i] = v / l[i][i];
   }
   const out: Record<string, number> = {};
-  for (let i = 0; i < n; i++) for (const t of traits[i]) out[t] = (out[t] ?? 0) + power * a[i] * variance(t);
+  for (let i = 0; i < n; i++) for (const t of traits[i]) out[t] = (out[t] ?? 0) + a[i] * variance(t);
   return out;
+}
+
+/** The liking of every trait of the cards in [points] (card id to what its gestures came to, 0 for one met in silence), times [power]. */
+export function learnTaste(points: ReadonlyMap<string, number>, bank: Bank, power: number): Record<string, number> {
+  const strong: [Card, number][] = [];
+  const silent: [Card, number][] = [];
+  for (const [id, pts] of points) {
+    const card = bank.byId.get(id);
+    if (!card) continue;
+    (pts === 0 ? silent : strong).push([card, pts]);
+  }
+  if (strong.length === 0 || power <= 0) return {};
+  const told = strong.slice(-MOST_LEARNED);
+  const room = MOST_LEARNED - told.length;
+  const seen = [...(room > 0 ? silent.slice(-room) : []), ...told];
+  const learned = explain(
+    seen.map(([c]) => c),
+    seen.map(([, p]) => Math.max(-1, Math.min(1, p / 2))),
+    seen.map(([, p]) => (p === 0 ? NOISE_SILENT : Math.abs(p) >= 2 ? NOISE_STRONG : NOISE_WEAK)),
+  );
+  return Object.fromEntries(Object.entries(learned).map(([t, by]) => [t, power * by]));
 }

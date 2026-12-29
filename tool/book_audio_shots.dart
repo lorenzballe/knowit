@@ -179,14 +179,14 @@ void main() {
 
   testWidgets('the book\'s page, with Leggi in 15 minuti', (tester) async {
     _phone(tester);
-    final AppState app = await readyApp();
+    final AppState app = await readyApp({}, () => weekFree(weekly));
     final BookSummary kuhn = BookSummaries.instance.inHand(
       PillBank.summaryOf(weekly)!,
     )!;
     await tester.pumpWidget(
       frame(
         app,
-        BookScreen(app: app, book: bookOf(app, weekly), weekly: weekly),
+        BookScreen(app: app, book: bookOf(app, weekly)),
       ),
     );
     await _settle(tester);
@@ -196,7 +196,7 @@ void main() {
 
   testWidgets('the reader, at a part', (tester) async {
     _phone(tester);
-    final AppState app = await readyApp();
+    final AppState app = await readyApp({}, () => weekFree(weekly));
     await tester.pumpWidget(
       frame(
         app,
@@ -204,7 +204,6 @@ void main() {
           app: app,
           book: bookOf(app, weekly),
           summaryRef: PillBank.summaryOf(weekly)!,
-          weekly: weekly,
           at: 3,
         ),
       ),
@@ -218,10 +217,10 @@ void main() {
     // Real soft shadows in the photograph, as the phone draws them.
     debugDisableShadows = false;
     addTearDown(() => debugDisableShadows = true);
-    final AppState app = await readyApp();
+    final AppState app = await readyApp({}, () => weekFree(weekly));
     final CardBook book = bookOf(app, weekly);
     await tester.pumpWidget(
-      frame(app, BookScreen(app: app, book: book, weekly: weekly)),
+      frame(app, BookScreen(app: app, book: book)),
     );
     await _settle(tester);
     final BookPlayer player = BookPlayer(
@@ -305,7 +304,6 @@ void main() {
           app: app,
           book: bookOf(app, id),
           summaryRef: PillBank.summaryOf(id)!,
-          weekly: weekly,
           at: 1,
         ),
       ),

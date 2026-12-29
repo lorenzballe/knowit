@@ -158,19 +158,20 @@ List<CardBook> booksForSkill(Skill skill, List<CardBook> books) {
 }
 
 /// The books the Books shelf leads with for a reader aiming at [aims]:
-/// the week's book ([weekly]) and the first [count] of the row under it,
+/// the week's free books ([free]) and the first [count] of the row under them,
 /// the ones a reader sees without scrolling it (books_block.dart orders
 /// the row the same way: the reader's areas first, [favouring]).
 Set<String> booksShelfLead(
   List<CardBook> books,
-  String? weekly,
+  List<String> free,
   List<Goal> aims, {
   int count = 4,
 }) => {
-  if (weekly != null && books.any((b) => b.id == weekly)) weekly,
+  for (final CardBook b in books)
+    if (free.contains(b.id)) b.id,
   for (final CardBook b in favouring([
     for (final CardBook b in books)
-      if (b.id != weekly) b,
+      if (!free.contains(b.id)) b,
   ], aims).take(count))
     b.id,
 };
@@ -200,7 +201,7 @@ List<CardBook> booksOfSkillShelf(Skill skill, AppState app, {int limit = 8}) {
   final List<CardBook> all = booksOf(PillBank.live, today: app.today);
   final Set<String> shown = booksShelfLead(
     all,
-    bookOfTheWeek(PillBank.live, app.today),
+    freeBooksOf(PillBank.live, app.today),
     app.aims,
   );
   List<CardBook> of(Skill s) => [
@@ -221,7 +222,7 @@ List<CardBook> booksOfSkillShelf(Skill skill, AppState app, {int limit = 8}) {
 Set<String> booksShownOnPage(AppState app) {
   final List<CardBook> all = booksOf(PillBank.live, today: app.today);
   return {
-    ...booksShelfLead(all, bookOfTheWeek(PillBank.live, app.today), app.aims),
+    ...booksShelfLead(all, freeBooksOf(PillBank.live, app.today), app.aims),
     for (final Skill s in skillsOfDay(learnSkillsOf(app), app.today))
       for (final CardBook b in booksOfSkillShelf(s, app)) b.id,
   };

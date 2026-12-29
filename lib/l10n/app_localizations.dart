@@ -3834,7 +3834,7 @@ abstract class AppLocalizations {
   /// No description provided for @nudgeBookTitle.
   ///
   /// In en, this message translates to:
-  /// **'This week\'s free book'**
+  /// **'Free this week'**
   String get nudgeBookTitle;
 
   /// The Monday reminder: the week's free book, its author, and how long its big ideas take.
@@ -9810,7 +9810,7 @@ abstract class AppLocalizations {
   /// Books in pills, the Explore row of books in a few cards: bookMoreLine
   ///
   /// In en, this message translates to:
-  /// **'The whole book with Astute+, and a new book free every week.'**
+  /// **'The whole book with Astute+, and new free books every week.'**
   String get bookMoreLine;
 
   /// Books in pills: the button on the card after a book's free ideas, through the plans to the rest of the book.
@@ -10356,7 +10356,7 @@ abstract class AppLocalizations {
   /// Under it: what Astute+ opens. parts is how many parts the summary has.
   ///
   /// In en, this message translates to:
-  /// **'All {parts} parts, to read and to hear, for every book. The week’s book is free for everyone.'**
+  /// **'All {parts} parts, to read and to hear, for every book. The week’s books are free for everyone.'**
   String summaryGateLine(int parts);
 
   /// The reader, when a summary that was never opened cannot be fetched: no network.
@@ -12630,7 +12630,7 @@ abstract class AppLocalizations {
   /// Paywall comparison row: the free book of the week, on both plans.
   ///
   /// In en, this message translates to:
-  /// **'This week’s book'**
+  /// **'This week’s books'**
   String get paywallCompareWeekly;
 
   /// Reader's Library (Profile and Explore books): libraryTitle
@@ -14160,7 +14160,7 @@ abstract class AppLocalizations {
   /// Under paywallBooksTitle: one book a week is free, all of them with Astute+.
   ///
   /// In en, this message translates to:
-  /// **'Free, this week’s book. With Astute+, all of them, to read or listen to.'**
+  /// **'Free, this week’s books. With Astute+, all of them, to read or listen to.'**
   String get paywallBooksLine;
 
   /// The smallest link at the foot of the paywall, beside Terms and Privacy: brings back a purchase already made. One word where the language allows.
@@ -14628,7 +14628,7 @@ abstract class AppLocalizations {
   /// That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s.
   ///
   /// In en, this message translates to:
-  /// **'One free book a week and your first course. The others stay with Astute+.'**
+  /// **'The week’s free books and your first course. The others stay with Astute+.'**
   String get giftLossBooks;
 
   /// Explore: the name of the week's numbered list of ten cards, chosen by Astute (the app), until readers' own counts make a list. The name must say the list is Astute's: never that readers voted, liked or read anything. Short: it stands on one line at the head of a shelf.
@@ -14666,6 +14666,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tomorrow: {what}'**
   String dailyTomorrow(String what);
+
+  /// The title of the sheet over a step of a path reached for before its turn: which step comes first. {step} is that step's name, e.g. “Pricing tricks”.
+  ///
+  /// In en, this message translates to:
+  /// **'First, {step}.'**
+  String pathFirst(String step);
+
+  /// Under it: how a path is taken on the free plan, and what Astute+ changes.
+  ///
+  /// In en, this message translates to:
+  /// **'On the free plan, each step opens once you finish the one before it. With Astute+ you can skip ahead.'**
+  String get pathFirstLine;
+
+  /// The other way on, on the same sheet: the offer of Astute+, which takes a path's steps in any order.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip ahead with Astute+'**
+  String get pathSkipAhead;
+
+  /// Over the week's books, side by side at the head of the books, for a reader with Astute+ (one on the free plan reads bookFreeThisWeek there).
+  ///
+  /// In en, this message translates to:
+  /// **'Books of the week'**
+  String get booksOfTheWeek;
+
+  /// Beside the name of the week's free books: when others take their place. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'New ones every Monday'**
+  String get booksNewMonday;
 }
 
 class _AppLocalizationsDelegate

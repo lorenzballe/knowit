@@ -113,7 +113,7 @@ class HonestyTest(unittest.TestCase):
 
     def test_book_audio_is_not_promised_while_it_is_off(self):
         facts = dict(FACTS, flags=dict(FACTS["flags"], bookAudio=False))
-        text = swapped("one book free every week.", "one book free every week, read aloud.")
+        text = swapped("three books free every week.", "three books free every week, read aloud.")
         found = check_listing.problems(text, facts)
         self.assertTrue(any("bookAudio" in p for p in found), found)
 

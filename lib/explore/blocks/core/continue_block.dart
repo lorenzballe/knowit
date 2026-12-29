@@ -273,7 +273,7 @@ List<Started> startedOf(
 }
 
 /// Whether the card [s] goes on with is past what the free plan opens.
-bool isLocked(AppState app, Started s, {String? weekly}) {
+bool isLocked(AppState app, Started s) {
   if (app.isPlus) return false;
   if (s.course != null) return !lessonOpen(s.course!, s.next);
   if (s.goal != null) {
@@ -281,14 +281,13 @@ bool isLocked(AppState app, Started s, {String? weekly}) {
         !GoalProgress.instance.of(s.goal!.id).reached;
   }
   if (s.path != null) return s.next >= kPathFree;
-  return s.book!.id != weekly && s.next >= kBookFree;
+  return !freeThisWeek(app, s.book!) && s.next >= kBookFree;
 }
 
 /// Goes on with [s]: at the card where the reader stopped, or, where that
 /// card is locked, on the path's or the book's own page.
 Future<void> goOn(BuildContext context, AppState app, Started s) {
-  final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-  final bool locked = isLocked(app, s, weekly: weekly);
+  final bool locked = isLocked(app, s);
   Analytics.capture('continue opened', {
     'kind': s.kind,
     'read': s.read,
@@ -309,8 +308,8 @@ Future<void> goOn(BuildContext context, AppState app, Started s) {
         : openPath(context, app, path, from: s.next);
   }
   return locked
-      ? openBookPage(context, app, s.book!, weekly: weekly)
-      : openBook(context, app, s.book!, weekly: weekly, from: s.next);
+      ? openBookPage(context, app, s.book!)
+      : openBook(context, app, s.book!, from: s.next);
 }
 
 /// The block: see the library's own words.
@@ -340,7 +339,6 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
       kinds: kinds?.whereType<String>().toSet(),
     );
     if (started.isEmpty) return null;
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
     final double height = StartedTile.heightFor(context);
     // Room under the row of its own: the cover after it sits close to what
     // is above it (its gap is 6, for the day's three), and a row of tiles
@@ -370,7 +368,7 @@ class ContinueBlock extends ExploreBlock with SectionLayout {
                   child: StartedTile(
                     key: ValueKey('continue-$i'),
                     started: started[i],
-                    locked: isLocked(app, started[i], weekly: weekly),
+                    locked: isLocked(app, started[i]),
                     onTap: () => goOn(context, app, started[i]),
                   ),
                 ),

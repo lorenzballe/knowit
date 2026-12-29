@@ -134,9 +134,10 @@ import { ENABLE_URL, GOOGLE_VOICE, type GoogleLog, adcToken, googleVoice } from 
 import { NEWS_LATEST_DAYS, NEWS_MODEL, askModel, fetchText, makePaper } from './news.js';
 import { search as searchBank } from './search.js';
 import { type Presence, setTastePower } from './profile.js';
-import { setMarkWeights, setQuality } from './deal.js';
+import { currentCrowd } from './crowd.js';
+import { setCrowd, setMarkWeights, setQuality, setRules } from './deal.js';
 import { ACTIVE_DAYS, askableDate, datesToPrepare, forgetReader, hourFor, pruneLapsed, pruneReader, readPlace, readReader, serveDay, serveExplore } from './serve.js';
-import { currentQuality, currentWithheld, runScorecard, withheld } from './scorecard.js';
+import { currentWithheld, runScorecard, withheld } from './scorecard.js';
 
 initializeApp();
 setGlobalOptions({ region: 'europe-west1', maxInstances: 20, memory: '512MiB' });
@@ -148,8 +149,18 @@ const db = getFirestore();
 let dealing: { bank: Bank; ids: ReadonlySet<string>; out: Bank } | null = null;
 
 async function dealingBank(): Promise<Bank> {
-  const [bank, ids, quality, tuned] = await Promise.all([currentBank(), currentWithheld(db), currentQuality(db), knobs()]);
-  setQuality(quality);
+  const [bank, ids, tuned] = await Promise.all([currentBank(), currentWithheld(db), knobs()]);
+  const crowd = await currentCrowd(db, bank);
+  setQuality(crowd.quality);
+  setCrowd(crowd.marks);
+  setRules({
+    goodFirst: tuned.on('deal.serverGoodFirst'),
+    loved: tuned.number('deal.serverLoved'),
+    pace: tuned.number('deal.serverPace'),
+    trialEvery: tuned.number('deal.serverTrialEvery'),
+    away: tuned.number('deal.serverAway'),
+    variety: tuned.number('deal.serverVariety'),
+  });
   setTastePower(tuned.number('deal.serverTaste'));
   setMarkWeights({ best: tuned.number('deal.serverBest'), good: tuned.number('deal.serverGood'), drawn: tuned.number('deal.serverDrawn') });
   if (!dealing || dealing.bank !== bank || dealing.ids !== ids) dealing = { bank, ids, out: withheld(bank, ids) };

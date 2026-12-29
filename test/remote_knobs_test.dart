@@ -50,6 +50,7 @@ import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
+import 'package:astuto/data/books.dart' show kBooksFree;
 import 'package:astuto/explore/blocks/core/book_wall.dart'
     show kBookWall, kBookWallTall, kBookWide;
 import 'package:astuto/explore/blocks/core/founders_block.dart'
@@ -95,7 +96,13 @@ import 'package:astuto/paths/path_view.dart'
 import 'package:astuto/paths/path_search.dart'
     show kSearchBooks, kSearchHeld, kSearchPaths;
 import 'package:astuto/paths/paths.dart'
-    show kPathCardSeconds, kPathFreeSteps, kPathQuestions;
+    show
+        kPathAhead,
+        kPathShade,
+        kPathCardSeconds,
+        kPathFreeSteps,
+        kPathInOrder,
+        kPathQuestions;
 import 'package:astuto/remote/knobs.dart';
 import 'package:astuto/widgets/web/web_card_page.dart' show WebCardPage;
 import 'package:astuto/remote/remote.dart';
@@ -269,6 +276,7 @@ final List<Object> _declared = [
   kBookWeekDark,
   kBookShelfWidth,
   kBookShelfRows,
+  kBooksFree,
   kDockSolid,
   kResumeDays,
   kCourseDecks,
@@ -323,6 +331,7 @@ final List<Object> _declared = [
   kDailyWeekday,
   kDailyTomorrow,
   TopBlock.kTopTen,
+  TopBlock.kTopTenMonth,
   TopRow.kPoster,
   kPosters,
   kPosterOff,
@@ -330,6 +339,9 @@ final List<Object> _declared = [
   kPathContents,
   kPathContentsSize,
   kPathRoad,
+  kPathInOrder,
+  kPathAhead,
+  kPathShade,
   kCoursesWide,
   kFounderFaces,
   kBookWall,

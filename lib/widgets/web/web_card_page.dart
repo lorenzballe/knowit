@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../analytics.dart';
 import '../../data/card_pages.dart';
+import '../../data/topics.dart';
 import '../../models/pill.dart';
 import '../../remote/knobs.dart';
 import 'card_kit.dart';
@@ -221,7 +222,7 @@ class WebCardPage extends ChangeNotifier {
       // frame, as the card comes out of its hold, and not from a still of
       // its end that then jumps back to the start.
       final PageEnv env = _env.copyWith(shown: _shown);
-      final String html = await CardKit.instance.page(source, env);
+      final String html = await CardKit.instance.page(_dyed(source), env);
       if (_gone) return;
       _built = env;
       await surface.load(html, background: groundOf(pill));
@@ -231,6 +232,15 @@ class WebCardPage extends ChangeNotifier {
       );
       _fail('load', '$error');
     }
+  }
+
+  /// The page in the card's own colour. A path's cards wear a shade of their
+  /// subject's (lib/paths/path_steps.dart), which the kit is told as it is
+  /// told the subject's; a page that writes that colour out by hand, to paint
+  /// over what its drawing hides, has the shade there too.
+  String _dyed(String page) {
+    final Color? own = kTopics[topicKeyForName(pill.topic)]?.color;
+    return own == null ? page : dyed(page, own, pill.color);
   }
 
   void _holdOn() {

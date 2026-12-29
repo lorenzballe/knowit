@@ -125,9 +125,9 @@ class ExploreShelves {
       if (row.key != section.id) ...row.value,
   };
 
-  /// The top list's window, the week or the month: the reader's to switch,
-  /// kept as long as the screen is.
-  final ValueNotifier<bool> topMonth = ValueNotifier<bool>(false);
+  /// The top list's window, the month or the week: the reader's to switch,
+  /// kept as long as the screen is. Null until they do.
+  final ValueNotifier<bool?> topMonth = ValueNotifier<bool?>(null);
 
   /// Starts a build: the subject in view, the server's Explore as last
   /// read, and every shelf worked out afresh when it is next asked for. The
@@ -151,6 +151,7 @@ class ExploreShelves {
     _top.clear();
     _picked = null;
     _topTen = null;
+    _topTenMonth = null;
     _third = null;
     _thirdKnown = false;
     _mine = null;
@@ -385,6 +386,14 @@ class ExploreShelves {
   /// Shown under Astute's own name: the order is Astute's, and the shelf
   /// never says it is anybody else's.
   List<Pill> get topTen => _topTen ??= topTenPills(_clock(), topic: _subject);
+
+  List<Pill>? _topTenMonth;
+
+  /// Astute's ten of the month, on the other side of the list's switch: none
+  /// of the week's among them, and empty where the subject has too few cards
+  /// for two lists ([topTenOfMonth]).
+  List<Pill> get topTenMonth =>
+      _topTenMonth ??= topTenOfMonth(_clock(), topic: _subject);
 
   List<Pill>? _loved;
 

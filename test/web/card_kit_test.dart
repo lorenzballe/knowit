@@ -39,6 +39,20 @@ final _Kit _small = _Kit({
 const PageEnv _env = PageEnv(language: 'it', note: '</script><b>');
 
 void main() {
+  test('a page is dyed where it writes its own colour out, and nowhere '
+      'else', () {
+    const Color own = Color(0xFFFFB000), shade = Color(0xFFFF9600);
+    const String page =
+        "<i style=\"fill:#ffb000\"></i>const SUN = '#FFB000', "
+        "PALE = '#FFB00038', INK = '#10100c', NEAR = '#FFB001';";
+    expect(
+      dyed(page, own, shade),
+      "<i style=\"fill:#FF9600\"></i>const SUN = '#FF9600', "
+      "PALE = '#FF960038', INK = '#10100c', NEAR = '#FFB001';",
+    );
+    expect(dyed(page, own, own), same(page));
+  });
+
   group('a link stands for a kit file, or for nothing', () {
     final Set<String> paths = _small.paths;
 

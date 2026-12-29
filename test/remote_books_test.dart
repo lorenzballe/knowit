@@ -485,7 +485,7 @@ void main() {
       addTearDown(tester.view.reset);
 
       // The library: every book, covers in a grid.
-      await tester.pumpWidget(frame(LibraryScreen(app: app, weekly: null)));
+      await tester.pumpWidget(frame(LibraryScreen(app: app)));
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.bySemanticsLabel(RegExp('On the Origin of Species')), findsWidgets);
 

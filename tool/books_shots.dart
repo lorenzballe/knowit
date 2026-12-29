@@ -164,7 +164,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAstutoTheme(Brightness.dark),
         debugShowCheckedModeBanner: false,
-        home: BookScreen(app: app, book: page, weekly: null),
+        home: BookScreen(app: app, book: page),
       ),
     );
     await tester.runAsync(
@@ -187,10 +187,7 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAstutoTheme(Brightness.dark),
         debugShowCheckedModeBanner: false,
-        home: LibraryScreen(
-          app: app,
-          weekly: bookOfTheWeek(PillBank.live, app.today),
-        ),
+        home: LibraryScreen(app: app),
       ),
     );
     for (final Element e in find.byType(Image).evaluate().toList()) {

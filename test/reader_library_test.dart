@@ -113,7 +113,7 @@ void main() {
     final AppState app = await readyApp();
     final CardBook book = booksOf(PillBank.live, today: app.today).first;
     await tester.pumpWidget(
-      _frame(BookScreen(app: app, book: book, weekly: book.id)),
+      _frame(BookScreen(app: app, book: book)),
     );
     await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.byKey(const ValueKey('book-list-toggle')));

@@ -20,7 +20,8 @@ import '../../../theme.dart';
 import '../../../widgets/explore/explore_engine.dart' show explorePages;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../explore_block.dart';
-import 'books_block.dart' show BookCover, openBookPage, openLibrary;
+import 'books_block.dart'
+    show BookCover, freeThisWeek, openBookPage, openLibrary, weekBooks;
 import 'layout.dart';
 import 'learn_block.dart' show LearnRow, courseShelf, courseTile;
 
@@ -33,18 +34,19 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
   @override
   bool get onSubjectPages => false;
 
-  /// The week's book, then a course and a book in turn, [limit] in all.
+  /// The week's free books, then a course and a book in turn, [limit] in all.
   static List<Object> pick(AppState app, {int limit = 10}) {
     final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
+    final List<CardBook> free = weekBooks(app, turn);
     final List<CardBook> books = favouring([
       for (final CardBook b in turn)
-        if (b.id != weekly) b,
+        if (!free.contains(b)) b,
     ], app.aims);
     final List<Course> courses = [
-      for (final Object o in courseShelf(app)) if (o is Course) o,
+      for (final Object o in courseShelf(app))
+        if (o is Course) o,
     ];
-    final List<Object> out = [...turn.where((b) => b.id == weekly).take(1)];
+    final List<Object> out = [...free];
     for (int i = 0; out.length < limit; i++) {
       final int before = out.length;
       if (i < courses.length) out.add(courses[i]);
@@ -65,7 +67,6 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
     final List<Object> shelf = pick(app, limit: section.limit ?? 10);
     if (shelf.isEmpty) return null;
     final l = context.l10n;
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
     final Size box = courseBoxSize(context);
     // A book as tall as a course: side by side they stand on one line.
     final double cover = box.height / 1.5;
@@ -99,9 +100,7 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
       trailing: ShelfLink(
         key: const ValueKey('books-courses-all'),
         label: l.learnSeeAll,
-        onTap: () => there
-            ? host.openPage(page)
-            : openLibrary(context, app, weekly: weekly),
+        onTap: () => there ? host.openPage(page) : openLibrary(context, app),
       ),
       child: LearnRow(
         gap: 12,
@@ -137,7 +136,7 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
               behavior: HitTestBehavior.opaque,
               onTap: () {
                 host.note(section, 'book opened', {'book': book.id});
-                openBookPage(context, app, book, weekly: weekly);
+                openBookPage(context, app, book);
               },
               child: SizedBox(
                 width: cover,
@@ -155,7 +154,7 @@ class BooksCoursesBlock extends ExploreBlock with SectionLayout {
                         PillBank.summaryOf(book.id)?.minutes ??
                             bookMinutes(book),
                       ),
-                      free: book.id == weekly && !app.isPlus,
+                      free: freeThisWeek(app, book) && !app.isPlus,
                     ),
                   ],
                 ),

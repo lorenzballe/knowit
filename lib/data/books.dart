@@ -15,6 +15,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../models/pill.dart';
+import '../remote/knobs.dart';
 import 'goals.dart';
 
 /// How many of a book's ideas the free plan reads: the way in.
@@ -127,16 +128,12 @@ List<CardBook> booksOf(
       if (!edits.added.contains(b.id)) b,
   ];
   if (every.isEmpty) return const [];
-  final int week = today.difference(DateTime(2026)).inDays ~/ 7;
-  final int start = all.isEmpty ? 0 : week % all.length;
-  final List<CardBook> turned = _placed(
-    [
-      for (int i = 0; i < all.length; i++) all[(start + i) % all.length],
-      for (final CardBook b in every)
-        if (edits.added.contains(b.id)) b,
-    ],
-    edits,
-  );
+  final int start = all.isEmpty ? 0 : bookWeekOf(today) % all.length;
+  final List<CardBook> turned = _placed([
+    for (int i = 0; i < all.length; i++) all[(start + i) % all.length],
+    for (final CardBook b in every)
+      if (edits.added.contains(b.id)) b,
+  ], edits);
   return subject == null
       ? turned
       : [
@@ -148,9 +145,7 @@ List<CardBook> booksOf(
 /// [turned] with the hidden books taken out and the placed ones moved to
 /// their places, the week's book kept first.
 List<CardBook> _placed(List<CardBook> turned, BookEdits edits) {
-  if (edits.hidden.isEmpty &&
-      edits.positions.isEmpty &&
-      edits.added.isEmpty) {
+  if (edits.hidden.isEmpty && edits.positions.isEmpty && edits.added.isEmpty) {
     return turned;
   }
   final CardBook? week = turned.isEmpty ? null : turned.first;
@@ -177,26 +172,91 @@ List<CardBook> _placed(List<CardBook> turned, BookEdits edits) {
   return out;
 }
 
-/// The book every reader reads whole this week: the first of the bank's own
-/// books in the weekly turn, whatever subject is in view, and whatever the
-/// server hid or added (the server works it out the same way to give the
-/// week's book free). Null when the server hid it this week.
-String? bookOfTheWeek(List<Pill> bank, DateTime today) {
-  final BookEdits edits = bookEdits();
-  final Set<String> ids = {};
+/// The week [day] is in, counted from the one 2026 began in. It turns on a
+/// Monday, like everything else of the week (the top ten, the review), by
+/// the calendar and not by the hours, which a change of clocks makes one
+/// fewer. (Until 29 December 2026 it turned on a Thursday, as 1 January
+/// 2026 was one: "this week" ended on a Wednesday.)
+int bookWeekOf(DateTime day) =>
+    (DateTime.utc(
+              day.year,
+              day.month,
+              day.day,
+            ).difference(DateTime.utc(2025, 12, 29)).inDays /
+            7)
+        .floor();
+
+/// The bank's own books in the order of their ids, which the weeks turn
+/// through: whole ones, whatever the server hid, and none it added.
+List<String> _turnOf(List<Pill> bank, BookEdits edits) {
   final Map<String, int> counts = {};
   for (final Pill p in bank) {
     final PillBook? b = p.book;
-    if (b == null) continue;
-    counts[b.id] = (counts[b.id] ?? 0) + 1;
+    if (b != null) counts[b.id] = (counts[b.id] ?? 0) + 1;
   }
-  for (final MapEntry<String, int> e in counts.entries) {
-    if (e.value >= 4 && !edits.added.contains(e.key)) ids.add(e.key);
+  return [
+    for (final MapEntry<String, int> e in counts.entries)
+      if (e.value >= 4 && !edits.added.contains(e.key)) e.key,
+  ]..sort();
+}
+
+/// How many books everybody reads whole each week (`books.free`): the book
+/// of the week and the others beside it. Three since 29 December 2026, the
+/// owner's.
+const RemoteNumber kBooksFree = RemoteNumber(
+  'books.free',
+  fallback: 3,
+  min: 1,
+  max: 6,
+);
+
+/// Where in the turn the week's free books stand, in sixths of it: the book
+/// of the week, the two a third of the turn from it, then the ones halfway
+/// between. A book is free again no sooner than a third of the turn later,
+/// and a larger number only adds to the smaller: the server lets all six be
+/// heard, whatever the number says today (functions/src/books.ts).
+const List<int> _freeSixths = [0, 2, 4, 1, 3, 5];
+
+/// The books every reader reads whole this week, whatever subject is in
+/// view, the book of the week first: the server works them out the same way
+/// to let their every part be heard. One the server hid gives its place to
+/// the next.
+List<String> freeBooksOf(List<Pill> bank, DateTime today) {
+  final BookEdits edits = bookEdits();
+  final int week = bookWeekOf(today);
+  final int count = kBooksFree.value;
+  if (_free case final f?
+      when identical(f.bank, bank) &&
+          identical(f.edits, edits) &&
+          f.week == week &&
+          f.count == count) {
+    return f.ids;
   }
-  if (ids.isEmpty) return null;
-  final List<String> all = ids.toList()..sort();
-  final int week = today.difference(DateTime(2026)).inDays ~/ 7;
-  final String id = all[week % all.length];
+  final List<String> all = _turnOf(bank, edits);
+  final List<String> ids = [];
+  if (all.isNotEmpty) {
+    for (final int at in _freeSixths) {
+      if (ids.length >= count) break;
+      final String id = all[(week + all.length * at ~/ 6) % all.length];
+      if (!edits.hidden.contains(id) && !ids.contains(id)) ids.add(id);
+    }
+  }
+  _free = (bank: bank, edits: edits, week: week, count: count, ids: ids);
+  return ids;
+}
+
+/// The last answer of [freeBooksOf]: every cover on a page asks.
+({List<Pill> bank, BookEdits edits, int week, int count, List<String> ids})?
+_free;
+
+/// The book of the week: the first of the week's free ones, named in the
+/// reminders and at the head of the books. Null when the server hid it this
+/// week.
+String? bookOfTheWeek(List<Pill> bank, DateTime today) {
+  final BookEdits edits = bookEdits();
+  final List<String> all = _turnOf(bank, edits);
+  if (all.isEmpty) return null;
+  final String id = all[bookWeekOf(today) % all.length];
   return edits.hidden.contains(id) ? null : id;
 }
 

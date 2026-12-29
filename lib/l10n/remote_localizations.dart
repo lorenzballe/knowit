@@ -10606,4 +10606,26 @@ class RemoteLocalizations extends AppLocalizations {
     _words.format('dailyTomorrow', localeName, {'what': what}) ??
         _base.dailyTomorrow(what),
   );
+
+  @override
+  String pathFirst(String step) => elided(
+    _words.format('pathFirst', localeName, {'step': step}) ??
+        _base.pathFirst(step),
+  );
+
+  @override
+  String get pathFirstLine =>
+      _words.text('pathFirstLine') ?? _base.pathFirstLine;
+
+  @override
+  String get pathSkipAhead =>
+      _words.text('pathSkipAhead') ?? _base.pathSkipAhead;
+
+  @override
+  String get booksOfTheWeek =>
+      _words.text('booksOfTheWeek') ?? _base.booksOfTheWeek;
+
+  @override
+  String get booksNewMonday =>
+      _words.text('booksNewMonday') ?? _base.booksNewMonday;
 }

@@ -25,6 +25,7 @@ import 'dart:math';
 
 import '../models/pill.dart';
 import '../models/place.dart';
+import 'day_rules.dart';
 import 'local_cards.dart';
 import 'pill_bank.dart';
 import 'pills_repository.dart';
@@ -264,6 +265,13 @@ class Deal {
 /// [mix] asks for, and nothing else about them. Then the day is arranged
 /// rather than sorted.
 ///
+/// [recipe] is what is said of the day before a card is drawn: the good
+/// cards first, how many of the loved ones, an easier day or not
+/// (lib/data/day_rules.dart). The day's loved card is one of the reader's
+/// own when it asks, on a free day, whose own are its two questions, and
+/// one of the cards at random when it tells: what is left of each says how
+/// often.
+///
 /// [weights] is the mix the reader's own are dealt from, leaned and
 /// sharpened as the reading of the reader says; [mix] is the mix as they
 /// set it, for the part dealt at random. Without [mix], [weights] serves
@@ -295,6 +303,11 @@ Deal dealDay({
   /// Which of the reader's days this is, 0 for the first: in their first
   /// week the day leans hardest to the best cards ([cardWeights]).
   int? day,
+  DayRecipe recipe = const DayRecipe(),
+
+  /// How far the reader's gestures turned them away from a subject, for the
+  /// cards at random ([pillsAtRandom]).
+  Map<String, double> cooled = const {},
 }) {
   final int asks = asksInADay(count);
   final int ownCount = own.clamp(0, count);
@@ -320,16 +333,42 @@ Deal dealDay({
   final int localAsks = local != null && local.asksSomething ? 1 : 0;
 
   final int ownAsks = min(max(0, asks - localAsks), ownSlots);
+  final List<Pill> first = [...review, ?local];
+  final bool whole = ownCount >= count;
+  final int loves = recipe.loved ?? 0;
+  final ({AskTell good, AskTell loved})? stock = recipe.loved == null
+      ? null
+      : stockOf(
+          date,
+          topics: topics,
+          mix: mix ?? weights,
+          genresOff: genresOff,
+          strandsOff: strandsOff,
+          exclude: {...taken, for (final p in first) p.id},
+        );
+  final AskTell? good = stock == null
+      ? null
+      : goodToday(stock.good, asking: asks, telling: count - asks);
+  // Of the loved ones left, the part that asks: how often the day's is one
+  // of the reader's own. A second one goes to the other side.
+  final int lovedLeft = stock == null ? 0 : stock.loved.asks + stock.loved.reads;
+  final bool mineFirst =
+      lovedLeft > 0 &&
+      stock!.loved.asks / lovedLeft >
+          Random(
+            historySeed('loved:${dateKey(date)}', exclude),
+          ).nextDouble();
   final rest = pillsForDate(
     date,
     topics: topics,
     weights: weights,
+    mix: mix,
     levels: levels,
     taste: taste,
     genresOff: genresOff,
     strandsOff: strandsOff,
     strandsDealt: {
-      for (final p in [...review, ?local])
+      for (final p in first)
         if (p.strand.isNotEmpty) p.strand,
     },
     exclude: taken,
@@ -337,9 +376,19 @@ Deal dealDay({
     asking: max(0, ownAsks - review.length),
     debatesDealt: local?.challenge is TakeASide ? 1 : 0,
     day: day,
+    recipe: recipe,
+    loved: recipe.loved == null
+        ? null
+        : whole
+        ? loves
+        : (mineFirst ? loves + 1 : loves) ~/ 2,
+    good: good,
+    held: first,
   );
   final mine = [...review, ...rest];
   final held = [...mine, ?local];
+  int spent(bool Function(Pill) wants) =>
+      rest.where((p) => markOf(p) > 0 && wants(p)).length;
 
   final chance = pillsAtRandom(
     date,
@@ -348,6 +397,7 @@ Deal dealDay({
     topics: topics,
     weights: mix ?? weights,
     taste: taste,
+    cooled: cooled,
     genresOff: genresOff,
     strandsOff: strandsOff,
     exclude: {...taken, ...held.map((p) => p.id)},
@@ -357,6 +407,17 @@ Deal dealDay({
         if (p.strand.isNotEmpty) p.strand,
     },
     day: day,
+    recipe: recipe,
+    loved: recipe.loved == null
+        ? null
+        : max(0, loves - spent((p) => markOf(p) >= 2)),
+    good: good == null
+        ? null
+        : (
+            asks: good.asks - spent((p) => p.asksSomething),
+            reads: good.reads - spent((p) => !p.asksSomething),
+          ),
+    held: held,
   );
   return Deal(
     cards: arrangeDay([...held, ...chance]),

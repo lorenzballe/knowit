@@ -211,16 +211,32 @@ test('the month counts what is left of a book: a book half read is finished whil
   assert.equal(BOOK_AUDIO_MONTH_CHARS, 300_000);
 });
 
-test('the week\'s free book is the one every phone works out, and the day the week turns both books are free', () => {
+test('the week\'s free books are the ones every phone works out, and the day the week turns last week\'s are free too', () => {
   // The bank as the deploy carries it, as the phones hold it.
   const shipped = Bank.bundled();
   assert.equal(bookOfTheWeek(shipped, '2026-11-27'), 'the-sports-gene');
   assert.equal(bookOfTheWeek(shipped, '2026-12-03'), 'the-story-of-art');
-  assert.deepEqual(
-    [...freeBooks(shipped, '2026-12-03')].sort(),
-    ['the-sports-gene', 'the-story-of-art'],
-  );
-  assert.deepEqual([...freeBooks(shipped, '2026-11-27')], ['the-sports-gene']);
+  // The three a phone shows in the week of 28 December (test/explore/
+  // books_test.dart), and the three more it would with `books.free` at six.
+  assert.deepEqual([...freeBooks(shipped, '2026-12-30')].slice(0, 3), ['this-is-your-brain-on-music', 'hit-makers', 'the-black-swan']);
+  // From Monday to Sunday the same, and on the Monday last week's as well.
+  const week = [...freeBooks(shipped, '2026-12-30')].slice(0, 6);
+  assert.equal(new Set(week).size, 6);
+  for (const day of ['2026-12-29', '2027-01-03']) assert.ok(week.every((b) => freeBooks(shipped, day).has(b)), day);
+  const turned = freeBooks(shipped, '2027-01-04');
+  assert.ok(week.every((b) => turned.has(b)));
+  assert.ok([...freeBooks(shipped, '2027-01-06')].slice(0, 3).every((b) => turned.has(b) && !week.includes(b)));
+  // The one book the builds before 29 December 2026 show is always among
+  // them, though their week turns on a Thursday.
+  const before = (day: string) => {
+    const ids = [...new Set(shipped.cards.filter((c) => !c.disabled && c.book).map((c) => (c.book as { id: string }).id))]
+      .filter((id) => shipped.cards.filter((c) => !c.disabled && (c.book as { id?: string } | undefined)?.id === id).length >= 4)
+      .sort();
+    return ids[Math.floor((Date.parse(`${day}T00:00:00Z`) - Date.UTC(2026, 0, 1)) / (7 * 86_400_000)) % ids.length];
+  };
+  for (const day of ['2026-12-28', '2026-12-30', '2026-12-31', '2027-01-03', '2027-01-04', '2027-01-07', '2027-07-01']) {
+    assert.ok(freeBooks(shipped, day).has(before(day)), day);
+  }
   // The books in the order of their ids, turned one place a week.
   const bank = bankOf(['b', 'a', 'c']);
   assert.equal(bookOfTheWeek(bank, '2026-01-01'), 'a');
@@ -232,13 +248,16 @@ test('the week\'s free book is the one every phone works out, and the day the we
 });
 
 test('who hears what: the first part of any book and the week\'s book whole for everybody, the rest with Astute+', async () => {
-  const week = bookOfTheWeek(bankOf(['a-book', 'b-book']), DAY)!;
-  const other = week === 'a-book' ? 'b-book' : 'a-book';
-  const l = hearing([summary('a-book'), summary('b-book')]);
-  const bank = bankOf(['a-book', 'b-book']);
+  const books = [...'abcdefghijkl'].map((c) => `${c}-book`);
+  const bank = bankOf(books);
+  const [week, second, third] = [...freeBooks(bank, DAY)];
+  assert.equal(week, bookOfTheWeek(bank, DAY));
+  const other = books.find((b) => !freeBooks(bank, DAY).has(b))!;
+  const l = hearing([summary(week), summary(second), summary(third), summary(other)]);
   assert.ok(heard(await hearBook(false, bank, ask(other, 0), l)));
   assert.equal(await hearBook(false, bank, ask(other, 1), l), 'plus');
   for (let p = 0; p < 6; p++) assert.ok(heard(await hearBook(false, bank, ask(week, p), l)), `week part ${p + 1}`);
+  for (const b of [second, third]) assert.ok(heard(await hearBook(false, bank, ask(b, 5), l)), b);
   assert.ok(heard(await hearBook(true, bank, ask(other, 5), l)));
   assert.equal(mayHear(false, 'x', 0, new Set()), true);
   assert.equal(mayHear(false, 'x', 1, new Set(['x'])), true);
@@ -399,8 +418,9 @@ test("a reader asks to hear so many parts a day as their plan gives them, counte
   const freeTake = async () => (await free.take('free', null, DAY, 'books', { account: 3 })) === 'ok';
   const week = bookOfTheWeek(bank, DAY);
   assert.equal(week, 'sapiens');
-  const other = bankOf(['sapiens', 'thinking-fast']);
-  const notTheWeek = ['sapiens', 'thinking-fast'].find((b) => !freeBooks(other, DAY).has(b))!;
+  const many = [...'abcdefghijkl'].map((c) => `${c}-book`);
+  const other = bankOf(many);
+  const notTheWeek = many.find((b) => !freeBooks(other, DAY).has(b))!;
   assert.equal(await hearBook(false, other, ask(notTheWeek, 1), hearing([summary(notTheWeek)], { take: freeTake })), 'plus');
   assert.equal(free.accounts.get(`free/${DAY}`)?.books ?? 0, 0);
 });

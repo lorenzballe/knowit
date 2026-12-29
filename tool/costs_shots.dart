@@ -328,7 +328,7 @@ void main() {
         navigatorObservers: [BookPlayerRoom.routes],
         builder: (context, child) =>
             BookPlayerHost(app: app, child: child ?? const SizedBox.shrink()),
-        home: BookScreen(app: app, book: card, weekly: weekly),
+        home: BookScreen(app: app, book: card),
       ),
     );
     await _settle(tester);

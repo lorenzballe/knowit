@@ -18,6 +18,7 @@ import '../data/card_pages.dart';
 import '../data/card_json.dart';
 import '../data/story_day.dart';
 import '../data/daily.dart';
+import '../data/day_rules.dart';
 import '../data/first_days.dart';
 import '../data/genres.dart';
 import '../data/local_cards.dart';
@@ -1542,6 +1543,10 @@ class AppState extends ChangeNotifier {
   /// A new reader's first three days open on the cards chosen for a first
   /// impression instead ([dealOpening], lib/data/first_days.dart), their own
   /// subjects first, the day's shape the same.
+  ///
+  /// Whatever the plan, the good cards come before the ones nobody has
+  /// judged, a loved one a day, and a morning after days away or after a day
+  /// that went badly is an easier one ([recipeOn], lib/data/day_rules.dart).
   Deal _deal(
     DateTime date, {
     required Set<String> exclude,
@@ -1549,7 +1554,14 @@ class AppState extends ChangeNotifier {
     required int own,
   }) {
     final int day = dayNumberOf(date);
-    final Map<String, double> weights = profile.weightsOn(day, leanedWeights);
+    final DayRecipe recipe = recipeOn(date, read: exclude);
+    // A reader coming back finds what they came for: the mix leaned to its
+    // top, as on their second morning.
+    final Map<String, double> leaned = leanedWeights;
+    final Map<String, double> weights = profile.weightsOn(
+      recipe.back ? 1 : day,
+      leaned,
+    );
     // The plan as that morning has it: the gift's last evening deals the
     // morning after it as the free plan will.
     final bool plus = plusOn(date);
@@ -1581,6 +1593,7 @@ class AppState extends ChangeNotifier {
         own: own,
         home: place,
         asking: openingAsksOn ? kOpeningAsks : null,
+        recipe: recipe,
       );
       if (opening != null) return opening;
     }
@@ -1601,6 +1614,7 @@ class AppState extends ChangeNotifier {
         reviews: due,
         own: own,
         home: place,
+        recipe: recipe,
       );
       if (week != null) return week;
     }
@@ -1621,11 +1635,61 @@ class AppState extends ChangeNotifier {
         own: own,
         home: place,
         day: day,
+        recipe: recipe,
+        // What they threw down turned them away from: the cards at random
+        // bring less of it too.
+        cooled: {
+          for (final e in topicWeights.entries)
+            if (e.value > 0 && (leaned[e.key] ?? e.value) < e.value)
+              e.key: leaned[e.key]! / e.value,
+        },
       ),
       date,
       exclude: exclude,
       topics: pickedTopics,
     );
+  }
+
+  /// What is said of the reader's [date] before a card of it is drawn
+  /// (lib/data/day_rules.dart), with the cards in [read] behind them, the
+  /// last read last.
+  DayRecipe recipeOn(DateTime date, {required Set<String> read}) {
+    final String key = dateKey(date);
+    String last = '';
+    for (final String d in completedDates) {
+      if (d.compareTo(key) < 0 && d.compareTo(last) > 0) last = d;
+    }
+    final DateTime? finished = _dateOf(last);
+    final List<String> ids = read.toList();
+    return recipeFor(
+      day: dayNumberOf(date),
+      firstWeek: kShowcaseDays,
+      away: finished == null ? null : daysBetween(finished, date),
+      rough: _wentBadly(key),
+      goodFirst: kGoodFirst.on(_here),
+      claimed: profile.claimed,
+      lately: pillsByIds(ids.sublist(math.max(0, ids.length - kLately))),
+    );
+  }
+
+  /// Whether the last day dealt before [key] went badly: [kRoughThrows] of
+  /// its cards thrown down, or [kRoughAnswers] answers and none of them
+  /// right. No judgement on the reader: the day was dealt wrong, and the
+  /// next makes up for it.
+  bool _wentBadly(String key) {
+    String last = '';
+    for (final String d in deckHistory.keys) {
+      if (d.compareTo(key) < 0 && d.compareTo(last) > 0) last = d;
+    }
+    int thrown = 0, answered = 0, right = 0;
+    for (final Pill p in pillsByIds(deckHistory[last] ?? const [])) {
+      if (dislikedIds.contains(p.id)) thrown++;
+      final Answer? given = answers[p.id];
+      if (given == null || !p.isGraded) continue;
+      answered++;
+      if (p.challenge.accepts(given.response)) right++;
+    }
+    return thrown >= kRoughThrows || (answered >= kRoughAnswers && right == 0);
   }
 
   /// Whether this phone's reader started on a build with the opening
@@ -3118,6 +3182,11 @@ class AppState extends ChangeNotifier {
   /// the card that comes in asks when the one that goes did, so the day
   /// keeps its shape. As it came when nothing is loved, or nothing unread
   /// of those subjects is left.
+  ///
+  /// The first of them is worth any card; the second only one at least as
+  /// good as the card it takes the place of ([kGoodFirst]): a day of good
+  /// cards never gives one up for a card nobody has judged, and the day's
+  /// loved card stays one ([kLovedDaily]).
   List<Pill> _withLoves(
     DateTime day,
     List<Pill> cards, {
@@ -3134,6 +3203,7 @@ class AppState extends ChangeNotifier {
         !strandsOff.contains(strand) &&
         !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
     final bool early = dayNumberOf(day) < kShowcaseDays;
+    final bool goodFirst = kGoodFirst.on(_here);
     // A day still to come never takes a card of today's.
     final Set<String> gone = {
       ...seenIds,
@@ -3154,6 +3224,15 @@ class AppState extends ChangeNotifier {
       if (at < 0) break;
       final Pill going = out[at];
       final Set<String> taken = {...gone, ...out.map((p) => p.id)};
+      final int most = kLovedDaily.value;
+      final bool spare =
+          early ||
+          most == 0 ||
+          out.where((p) => p != going && markOf(p) >= 2).length < most;
+      // How good a card is here: a loved one past the day's own waits.
+      int goodness(Pill p) =>
+          !goodFirst || markOf(p) <= 0 || (markOf(p) >= 2 && !spare) ? 0 : 1;
+      final bool any = !goodFirst || !out.any(loved);
       Pill? coming;
       for (final String key in order) {
         // One that asks as the card going did, and a drawn one before one
@@ -3167,12 +3246,14 @@ class AppState extends ChangeNotifier {
               p.challenge is TakeASide ||
               (early && (p.mature || p.mood == 'dark')) ||
               (p.strands.isNotEmpty && !p.strands.any(strandOn)) ||
-              !p.buildsOn.every(seenIds.contains)) {
+              !p.buildsOn.every(seenIds.contains) ||
+              (!any && goodness(p) < math.min(1, markOf(going)))) {
             continue;
           }
           final int rank =
-              (p.asksSomething == going.asksSomething ? 2 : 0) +
-              (p.hasPage ? 1 : 0);
+              (p.asksSomething == going.asksSomething ? 4 : 0) +
+              goodness(p) * 2 +
+              (p.hasPage && (!goodFirst || goodness(p) > 0) ? 1 : 0);
           if (rank < first) continue;
           final int hash = stableHash('${dateKey(day)}:${p.id}');
           if (rank > first || hash < seed) {

@@ -2674,7 +2674,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nudgeTitle => '오늘의 다섯 장이 준비됐어요';
 
   @override
-  String get nudgeBookTitle => '이번 주 무료 책';
+  String get nudgeBookTitle => '이번 주 무료';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -6762,7 +6762,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get bookMoreLine => '책 전체는 Astute+로. 매주 한 권은 무료예요.';
+  String get bookMoreLine => '책 전체는 Astute+로. 무료 책은 매주 새로 바뀌어요.';
 
   @override
   String get bookMoreGo => '책 전체 읽기';
@@ -9974,7 +9974,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get giftLossBooks => '무료는 매주 책 한 권과 첫 코스예요. 나머지는 Astute+에만 있어요.';
+  String get giftLossBooks => '무료는 이번 주의 책과 첫 코스예요. 나머지는 Astute+에만 있어요.';
 
   @override
   String get topTenTitle => 'Astute의 톱 10';
@@ -9995,4 +9995,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String dailyTomorrow(String what) {
     return '내일: $what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return '먼저 ‘$step’부터예요.';
+  }
+
+  @override
+  String get pathFirstLine =>
+      '무료 요금제에서는 앞 단계를 마치면 다음 단계가 열려요. Astute+라면 건너뛸 수 있어요.';
+
+  @override
+  String get pathSkipAhead => 'Astute+로 건너뛰기';
+
+  @override
+  String get booksOfTheWeek => '이번 주의 책';
+
+  @override
+  String get booksNewMonday => '매주 월요일 새로 공개';
 }

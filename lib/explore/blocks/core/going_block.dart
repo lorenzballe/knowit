@@ -21,7 +21,6 @@ import 'package:flutter/material.dart';
 import '../../../courses/course_progress.dart';
 import '../../../courses/courses.dart';
 import '../../../courses/cover_print.dart';
-import '../../../data/pill_bank.dart';
 import '../../../data/topics.dart';
 import '../../../goals/goal_progress.dart';
 import '../../../goals/goals.dart';
@@ -116,14 +115,13 @@ class GoingBlock extends ExploreBlock with SectionLayout {
     final bool begun = items.any(
       (x) => x is Started || reader.isBegun(x as LearnPath),
     );
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
     Widget card(Object item) {
       if (item case final Started s) {
         return StartedCard(
           key: ValueKey('continue-${s.kind}-${_idOf(s)}'),
           started: s,
-          locked: isLocked(app, s, weekly: weekly),
+          locked: isLocked(app, s),
           onTap: () => goOn(context, app, s),
         );
       }

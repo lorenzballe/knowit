@@ -161,15 +161,7 @@ bool openSlotLink(BuildContext context, ExploreHost host, SlotLink? link) {
       final DateTime now = BetsDay.instance.now;
       for (final CardBook b in booksOf(PillBank.cards, today: now)) {
         if (b.id == link.id) {
-          unawaited(
-            openBookPage(
-              context,
-              host.app,
-              b,
-              weekly: bookOfTheWeek(PillBank.cards, now),
-              from: 'slot',
-            ),
-          );
+          unawaited(openBookPage(context, host.app, b, from: 'slot'));
           return true;
         }
       }

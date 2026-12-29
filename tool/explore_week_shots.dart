@@ -83,6 +83,11 @@ const bool _fresh = String.fromEnvironment('WEEK_FRESH') != '';
 /// of a course done.
 const String _reader = String.fromEnvironment('WEEK_READER');
 
+/// WEEK_OFF: switches of the document to turn off for the picture, with
+/// commas between them (`books.wall,founders.faces`), to see a section as it
+/// was.
+const String _off = String.fromEnvironment('WEEK_OFF');
+
 /// Half past eight in Rome on the paper's morning.
 final DateTime _morning = DateTime.utc(2026, 11, 26, 7, 30);
 
@@ -279,6 +284,16 @@ void _adopt(int weekday, {String look = ''}) {
         {...s, if (s['id'] == 'news-today' && look.isNotEmpty) 'look': look},
   ];
   parts['explore'] = explore;
+  if (_off.isNotEmpty) {
+    final Map<String, Object?> app = Map.of(
+      parts['app']! as Map<String, Object?>,
+    );
+    app['flags'] = {
+      ...?app['flags'] as Map<String, Object?>?,
+      for (final String f in _off.split(',')) f: false,
+    };
+    parts['app'] = app;
+  }
   Remote.adopt(
     RemoteConfig(
       hash: 'week-$weekday-$look',

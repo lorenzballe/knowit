@@ -34,7 +34,7 @@ import {
   VOICE_PLUS_PER_DAY,
   VOICE_TRIAL_PER_DAY,
 } from './limits.js';
-import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT } from './deal.js';
+import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT, RULES } from './deal.js';
 import { TASTE_POWER } from './profile.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
@@ -71,7 +71,7 @@ export const TUNABLES = {
   'listen.plusCardsPerDay': { default: LISTEN_CARDS_PER_DAY, min: 1, max: 100 },
   /** Characters the books may have read aloud in a calendar month: within what the voice's plan holds (Google's free million a month, limits.ts). */
   'books.monthChars': { default: BOOK_AUDIO_MONTH_CHARS, min: 0, max: 100_000_000 },
-  /** Parts of books one account on the free plan may ask to hear in a day: the week's book and some first parts. */
+  /** Parts of books one account on the free plan may ask to hear in a day: the week's books and some first parts. */
   'books.freePartsPerDay': { default: 12, min: 0, max: 200 },
   /** The same on a trial. */
   'books.trialPartsPerDay': { default: 24, min: 0, max: 500 },
@@ -95,6 +95,16 @@ export const TUNABLES = {
   'deal.serverBest': { default: BEST_WEIGHT, min: 1, max: 60 },
   'deal.serverGood': { default: GOOD_WEIGHT, min: 1, max: 60 },
   'deal.serverDrawn': { default: DRAWN_WEIGHT, min: 1, max: 10 },
+  /** How many of a day's five are loved cards past the first week, while the mix holds one unread; 0 deals them as the draw brings them. */
+  'deal.serverLoved': { default: RULES.loved, min: 0, max: 5 },
+  /** Over how many days the last good cards of a mix are spread, so they thin out and never stop at once; 0 deals them while there are any. */
+  'deal.serverPace': { default: RULES.pace, min: 0, max: 60 },
+  /** One day in how many has a card nobody has judged yet, for readers to judge (crowd.ts); 0, never. */
+  'deal.serverTrialEvery': { default: RULES.trialEvery, min: 0, max: 60 },
+  /** More than this many days away make the next one a day of coming back: a loved card more, nothing hard; 0, never. */
+  'deal.serverAway': { default: RULES.away, min: 0, max: 60 },
+  /** How far a card like the day's others, and the last days', waits its turn, in percent; 0, not at all. */
+  'deal.serverVariety': { default: RULES.variety, min: 0, max: 300 },
 } as const satisfies Record<string, Tunable>;
 
 export type TunableName = keyof typeof TUNABLES;
@@ -103,6 +113,8 @@ export type TunableName = keyof typeof TUNABLES;
 export const SWITCHES = {
   /** The calls that spend money or give Astute+ refuse a phone App Check has not vouched for. */
   'appCheck.enforce': { default: false },
+  /** A good card always comes before one nobody has judged (deal.ts); off, it only weighs more. */
+  'deal.serverGoodFirst': { default: RULES.goodFirst },
   /** Every clip read by ElevenLabs (with ELEVENLABS_API_KEY) in place of Google Cloud Text-to-Speech (tts.ts), as it was. */
   'audio.elevenlabs': { default: false },
 } as const satisfies Record<string, { default: boolean }>;

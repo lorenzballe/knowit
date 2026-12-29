@@ -510,6 +510,7 @@ void main() {
       final LearnPath path = _path;
       final CardsStep second = path.chapters.first.steps[1] as CardsStep;
       app.seenIds.addAll(second.cards.take(kPathFree).map((p) => p.id));
+      app.pathMarks['done:${path.steps.first.id}'] = '1';
       await _page(tester, app, path);
       await _step(tester, path, second);
       expect(_deck(tester).initialIndex, kPathFree);
@@ -517,6 +518,167 @@ void main() {
       await tester.tap(find.text(en.pathOpenAll).last);
       await _settle(tester);
       expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+  });
+
+  group('the cards of a chapter', () {
+    /// A path whose second chapter opens on cards, and those cards.
+    (LearnPath, PathChapter, CardsStep) second() {
+      final LearnPath path = everySubjectPath().firstWhere(
+        (p) => p.name != 'thinking' && p.chapters[1].steps.first is CardsStep,
+      );
+      final PathChapter chapter = path.chapters[1];
+      return (path, chapter, chapter.steps.first as CardsStep);
+    }
+
+    testWidgets('wear its shade of the subject, and so does the card after '
+        'them', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final (LearnPath path, PathChapter chapter, CardsStep step) = second();
+      final TopicStyle style = kTopics[path.name]!;
+      app.seenIds.addAll(
+        step.cards.take(step.cards.length - 1).map((p) => p.id),
+      );
+      await _page(tester, app, path);
+      await _step(tester, path, step);
+      final List<Pill> deck = _deck(tester).deck;
+      expect(deck.map((p) => p.id), step.cards.map((p) => p.id));
+      expect(deck.map((p) => p.color).toSet(), {chapter.shade});
+      expect(deck.map((p) => p.ink).toSet(), {style.ink});
+      // The cards everywhere else are as they were.
+      expect(step.cards.map((p) => p.color).toSet(), {style.color});
+
+      await _throw(tester);
+      final Container end = tester.widget(_key('path-step-end'));
+      expect((end.decoration! as BoxDecoration).color, chapter.shade);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('are the subject’s own colour in the first', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      await _page(tester, app, path);
+      await _step(tester, path, path.steps.first);
+      expect(_deck(tester).deck.map((p) => p.color).toSet(), {
+        kTopics[path.name]!.color,
+      });
+    });
+
+    testWidgets('as much of it as the document says', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      final (LearnPath path, PathChapter chapter, _) = second();
+      final Color own = kTopics[path.name]!.color;
+      expect(shadeOf(path, chapter), chapter.shade);
+      expect(shadeOf(path, path.chapters.first), isNull);
+      for (final (int much, Color? worn) in [
+        (50, Color.lerp(own, chapter.shade, 0.5)),
+        (0, null),
+      ]) {
+        final Map<String, Object?> said =
+            Remote.embedded.parts['app']! as Map<String, Object?>;
+        Remote.adopt(
+          RemoteConfig(
+            schema: 1,
+            hash: 'shade-$much',
+            parts: {
+              ...Remote.embedded.parts,
+              'app': {
+                ...said,
+                'tunables': {
+                  ...?said['tunables'] as Map<String, Object?>?,
+                  'path.shade': much,
+                },
+              },
+            },
+          ),
+        );
+        expect(shadeOf(path, chapter), worn);
+        final List<Pill> cards = (chapter.steps.first as CardsStep).cards;
+        final List<Pill> read = shaded(path, chapter, cards);
+        expect(read.first.color, worn ?? own);
+        if (worn == null) expect(read, same(cards));
+      }
+      app.dispose();
+    });
+
+    test('and a card of another subject keeps its own', () {
+      final (LearnPath path, PathChapter chapter, CardsStep step) = second();
+      final Pill other = everySubjectPath()
+          .firstWhere((p) => p.name != path.name && p.name != 'thinking')
+          .steps
+          .whereType<CardsStep>()
+          .first
+          .cards
+          .first;
+      final List<Pill> read = shaded(path, chapter, [step.cards.first, other]);
+      expect(read.first.color, chapter.shade);
+      expect(read.last, same(other));
+    });
+
+    test('and Thinking’s are graphite by day, all of them', () {
+      final LearnPath path = subjectPath('thinking')!;
+      expect(shadeOf(path, path.chapters[1]), path.chapters[1].shade);
+      DayGround.on = true;
+      addTearDown(() => DayGround.on = false);
+      expect(shadeOf(path, path.chapters[1]), isNull);
+    });
+  });
+
+  group('before its turn', () {
+    testWidgets('a step says which one comes first, and leads there', (
+      tester,
+    ) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      final [PathStep first, PathStep second, ...] = path.steps.toList();
+      await _page(tester, app, path);
+      // Every chapter but the one the reader is in wears the padlock.
+      expect(
+        find.byIcon(Icons.lock_rounded),
+        findsNWidgets(path.everyChapter.length - 1),
+      );
+      await _step(tester, path, second);
+      expect(_key('path-first'), findsOneWidget);
+      expect(find.byType(DeckViewerScreen), findsNothing);
+      expect(
+        find.text(
+          en.pathFirst(stepTitle(tester.element(_key('path-first')), first)),
+        ),
+        findsOneWidget,
+      );
+      await _tap(tester, 'path-first-go');
+      expect(_deck(tester).deck, (first as CardsStep).cards);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('it can be skipped to with Astute+', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      await _page(tester, app, path);
+      await _step(tester, path, path.chapters[1].steps.first);
+      await _tap(tester, 'path-first-skip');
+      expect(find.byType(PaywallScreen), findsOneWidget);
+      expect(find.byType(DeckViewerScreen), findsNothing);
+    });
+
+    testWidgets('where the one that comes first is Astute+’s too, the offer '
+        'comes at once', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      app.pathMarks['done:${path.steps.first.id}'] = '1';
+      expect(PathReader(app).isLocked(path, path.steps.elementAt(1)), isTrue);
+      await _page(tester, app, path);
+      await _step(tester, path, path.steps.elementAt(2));
+      expect(_key('path-first'), findsNothing);
+      expect(find.byType(PaywallScreen), findsOneWidget);
+    });
+
+    testWidgets('with Astute+ nothing is shut', (tester) async {
+      final AppState app = await readyApp({'knowit.plus': true});
+      await _page(tester, app, _path);
+      expect(find.byIcon(Icons.lock_rounded), findsNothing);
+      await _step(tester, _path, _path.chapters.last.steps.first);
+      expect(find.byType(DeckViewerScreen), findsOneWidget);
     });
   });
 
@@ -587,6 +749,7 @@ void main() {
       final PathChapter first = path.chapters.first;
       final CheckStep check = first.steps.last as CheckStep;
       expect(PathReader(app).isLocked(path, check), isTrue);
+      app.pathMarks['done:${first.steps.first.id}'] = '1';
       await _page(tester, app, path);
       await _step(tester, path, check);
       expect(find.byType(PaywallScreen), findsOneWidget);
