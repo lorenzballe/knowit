@@ -115,7 +115,7 @@ class Languages(unittest.TestCase):
         # language; the cards' own words stay the cards' (pile.js).
         for said in ('data-t-of="{n} di 5"', 'data-t-save="Salva questa carta"',
                      'data-t-share="Condividi questa carta"', 'data-t-copied="Link copiato"',
-                     ">Scorri per la prossima<", ">Queste erano le cinque di oggi.<", ">Domattina, altre cinque.<"):
+                     ">Scorri per la prossima<", ">Queste erano le tue cinque di oggi.<", ">Ogni mattina, cinque carte solo per te. E cinque domande uguali per tutti.<"):
             self.assertIn(said, page)
         script = read("assets/pile.js")
         for name in ("tOf", "tSave", "tShare", "tCopied"):

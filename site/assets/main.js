@@ -547,10 +547,6 @@
     window.addEventListener('resize', ask);
     turn();
   }
-  const edge = $('[data-edge]');
-  if (edge && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(en => edge.classList.toggle('on', en.isIntersecting))).observe(edge);
-  }
 
   // Today's five: the five questions at the top of Explore in the app, the
   // same on every phone today. The deploy deals them with the app's own deal

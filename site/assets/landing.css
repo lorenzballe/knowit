@@ -1059,22 +1059,7 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 /* ── The last word ──────────────────────────────────────────────────── */
 
 .cta { padding-block: clamp(112px, 14vw, 200px) clamp(96px, 12vw, 160px); text-align: center; overflow: hidden; }
-.cta .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 36px; width: 100%; max-width: min(940px, calc(100% - 2 * var(--gutter))); padding: clamp(96px, 11vw, 150px) clamp(20px, 4vw, 56px) clamp(84px, 9vw, 120px); border-radius: clamp(40px, 5vw, 64px); background: #050507; }
-/* The light round the edge, the one the app opens with: lit all the way
-   round, with two brighter stretches that travel (lib/widgets/magic_edge.dart
-   has its colours). It runs only while it is in sight (main.js). */
-@property --lit { syntax: '<angle>'; inherits: false; initial-value: 40deg; }
-@keyframes lit { to { --lit: 400deg; } }
-.edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
-.edge::before, .edge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.edge::before { box-shadow: inset 0 0 0 1.5px rgba(143, 216, 255, .5), inset 0 0 26px 1px rgba(0, 102, 255, .6), inset 0 0 90px 4px rgba(10, 60, 255, .3); }
-.edge::after {
-  box-shadow: inset 0 0 0 2px #8FD8FF, inset 0 0 12px 2px #5CC4FF, inset 0 0 40px 8px #0066FF, inset 0 0 120px 18px rgba(10, 60, 255, .8);
-  -webkit-mask-image: conic-gradient(from var(--lit), transparent, #000 15%, #000 24%, transparent 42%, transparent 52%, #000 68%, #000 76%, transparent 94%);
-  mask-image: conic-gradient(from var(--lit), transparent, #000 15%, #000 24%, transparent 42%, transparent 52%, #000 68%, #000 76%, transparent 94%);
-  animation: lit 9s linear infinite paused;
-}
-.edge.on::after { animation-play-state: running; }
+.cta .wrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 36px; width: 100%; max-width: min(940px, calc(100% - 2 * var(--gutter))); padding: clamp(96px, 11vw, 150px) clamp(20px, 4vw, 56px) clamp(84px, 9vw, 120px); border-radius: clamp(40px, 5vw, 64px); background: #050507; border: 1px solid rgba(242, 241, 236, .12); }
 .cta h2 { margin: 0; font: 500 clamp(48px, 8vw, 120px)/.96 var(--font-display); letter-spacing: -.035em; font-variation-settings: 'opsz' 144; text-wrap: balance; }
 .get { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
 .qr { display: flex; align-items: center; gap: 16px; text-align: left; padding-left: 28px; border-left: 1px solid rgba(242, 241, 236, .14); }
@@ -1089,7 +1074,7 @@ a.src:hover { color: var(--night); border-color: rgba(20, 20, 22, .4); }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; filter: none; }
   .js .w > span, .js .rise-in { animation: none; }
-  .edge::after, .float, .shimmer, .plan-plus::before, .pill-end, .light, .scroll-cue i::after, .hero-device { animation: none; }
+  .float, .shimmer, .plan-plus::before, .pill-end, .light, .scroll-cue i::after, .hero-device { animation: none; }
   .pill, .pill-turn, .pill-pick, .pill-sure, .pill-line span { transition: none; }
   .pill[data-step="turned"] .pill-lift, .pill-back.in .pill-verdict, .pill-back.in .pill-move::after, .spark { animation: none; }
   .pill-back [data-r], .pill-a .wd { opacity: 1; transform: none; filter: none; transition: none; }
