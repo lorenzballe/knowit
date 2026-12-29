@@ -33,7 +33,7 @@ jobs:
   # the run, and the log says the greys of the ground from top to bottom, to
   # set beside the ones measured on a phone (tool/icons/fan20.py).
   icon:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
