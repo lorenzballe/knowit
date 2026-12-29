@@ -28,6 +28,8 @@ chrome's blocks, which tool/site/chrome.py writes in every language itself.
 A card's own words (a question in the rows of subjects, class deck-q) and a
 course's title on its cover (class cover-t) are the app's, in English, as
 the app shows them until they are translated: kept, and marked lang="en".
+So is a book's title, said for its cover's picture (class book): it is the
+one printed on it.
 
 In the twin the links to the site's other pages go to their own language:
 /get to /it/get, the landing page's sections to /it/#how, the pages in both
@@ -60,7 +62,7 @@ WORD_ATTRS = {'alt', 'aria-label', 'title', 'placeholder', 'aria-roledescription
 # The metas whose content is words, by name or property.
 WORD_METAS = {'description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description'}
 # The classes whose words are a card's own, kept in the card's language.
-KEEP = {'deck-q', 'cover-t'}
+KEEP = {'deck-q', 'cover-t', 'book'}
 # The pages in both languages at one address: a link to one goes to its half.
 BOTH = ('/privacy', '/terms', '/support', '/delete-account')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'}
@@ -106,10 +108,10 @@ class Runs(HTMLParser):
         start = self.at()
         raw = self.get_starttag_text()
         a = dict(attrs)
-        if not self.skipped(start):
-            self._attrs(tag, raw, start, a)
         classes = set((a.get('class') or '').split())
         keep = bool(classes & KEEP)
+        if not keep and not self.skipped(start):
+            self._attrs(tag, raw, start, a)
         if keep and not self.skipped(start):
             self.kept_tags.append(start + 1 + len(tag))
         if tag == 'script':

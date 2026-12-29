@@ -880,17 +880,26 @@ div.ios {
 
 /* ── Books and courses ──────────────────────────────────────────────── */
 
-/* The courses' covers in an arc, as if on the rim of a wheel whose middle is
-   far below: --i is a cover's place on it, --by how far the page has turned
-   it (main.js, with the scroll). Its two ends go out of the screen. */
+/* Two rows, as in a theatre, on two wheels with one middle far below: the
+   books behind, smaller, their feet hidden by the courses in front. --i is a
+   cover's place on its wheel, --wheel how far the page has turned the front
+   one (main.js, with the scroll); the back one turns the other way, less.
+   On all but the widest screens their ends go out of it. */
 .learn { overflow: clip; }
-.covers { --w: clamp(176px, 21vw, 264px); --r: calc(var(--w) * 6.2); --step: 10.6deg; position: relative; height: calc(var(--w) * 1.86); margin: 56px 0 0; }
+.covers { --w: clamp(168px, 17.5vw, 248px); --up: calc(var(--w) * .8); --r: calc(var(--w) * 6.2); --step: 10.6deg; --book: calc(var(--w) * .69); position: relative; height: calc(var(--w) * 2.62); margin: 60px 0 0; }
+.book {
+  position: absolute; left: 50%; top: 0; width: var(--book); height: calc(var(--book) * 1.5); margin: 0 0 0 calc(var(--book) / -2);
+  border-radius: calc(var(--book) * .022); object-fit: cover; display: block; background: #1D1D20;
+  transform-origin: 50% calc(var(--up) + var(--r));
+  transform: rotate(calc((var(--i) - var(--wheel, 0) * .7) * 6.9deg));
+  box-shadow: 0 0 0 1px rgba(242, 241, 236, .1), 0 30px 50px -30px rgba(0, 0, 0, .9);
+}
 .cover {
-  position: absolute; left: 50%; top: calc(var(--w) * .06); width: var(--w); aspect-ratio: 800 / 1196; margin: 0 0 0 calc(var(--w) / -2);
+  position: absolute; left: 50%; top: var(--up); width: var(--w); aspect-ratio: 800 / 1196; margin: 0 0 0 calc(var(--w) / -2);
   border-radius: calc(var(--w) * .1); overflow: hidden; background: var(--c);
   transform-origin: 50% var(--r);
   transform: rotate(calc((var(--i) + var(--wheel, 0)) * var(--step)));
-  box-shadow: 0 0 0 1px rgba(242, 241, 236, .08), 0 40px 70px -36px rgba(0, 0, 0, .9);
+  box-shadow: 0 0 0 1px rgba(242, 241, 236, .08), 0 -14px 44px -8px rgba(0, 0, 0, .62), 0 40px 70px -36px rgba(0, 0, 0, .9);
 }
 .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
 .cover figcaption { position: absolute; left: 9%; right: 9%; top: 6.5%; font: 600 calc(var(--w) * .117)/1.08 var(--font-display); font-variation-settings: 'opsz' 40; letter-spacing: -.015em; color: #fff; text-wrap: balance; }

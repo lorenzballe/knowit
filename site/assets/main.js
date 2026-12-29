@@ -527,8 +527,9 @@
   };
   $$('[data-scroll-row]').forEach(scrollRow);
 
-  // The courses' covers turn a little as the page goes by; the light round
-  // the last words runs while it is in sight.
+  // The covers, the courses' in front and the books' behind, turn a little as
+  // the page goes by, one row against the other; the light round the last
+  // words runs while it is in sight.
   const covers = $('[data-covers]');
   if (covers && !still) {
     let asked = 0;

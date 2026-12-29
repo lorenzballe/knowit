@@ -91,7 +91,7 @@
     { id: "sport-ancient-2", s: "sport", m: "tap", first: 1, q: "Why did ancient Olympic long jumpers take off holding stone or lead weights in their hands?" },
     { id: "technology-induction-magnetic-field", s: "technology", m: "xy", q: "How does an induction hob heat a pot with no flame?" },
     { id: "technology-louvre-blind-spots", s: "technology", m: "tap", q: "How many rooms in the Louvre’s Richelieu wing have no camera?" },
-    { id: "technology-messina-record-span", s: "technology", m: "x", c: "#E7F0F0", q: "The Messina Bridge would hang in one span. How long, against today’s record?" },
+    { id: "technology-messina-record-span", s: "technology", m: "x", c: "#E6F0EF", q: "The Messina Bridge would hang in one span. How long, against today’s record?" },
     { id: "technology-micromouse-diagonal-cut-15", s: "technology", m: "xy", q: "What is the Micromouse equivalent of the Fosbury flop?" },
     { id: "technology-micromouse-navigation-speed", s: "technology", m: "x", q: "What is the true challenge of Micromouse?" },
     { id: "technology-rotor-sail", s: "technology", m: "tap", q: "Why do some cargo ships carry giant spinning cylinders?" },

@@ -167,6 +167,7 @@ WORDS = {
         'cards': 'App in 13 languages · cards in English',
         'tm': ('Apple, the Apple logo and App Store are trademarks of Apple Inc. '
                'Google Play and the Google Play logo are trademarks of Google LLC.'),
+        'books': 'Book covers © their publishers.',
         'soon': 'Coming soon',
         'app-store': 'Download on the App Store',
         'google-play': 'Get it on Google Play',
@@ -236,6 +237,7 @@ WORDS = {
         'cards': 'App in 13 lingue · carte in inglese',
         'tm': ('Apple, il logo Apple e App Store sono marchi di Apple Inc. '
                'Google Play e il logo Google Play sono marchi di Google LLC.'),
+        'books': 'Copertine dei libri © dei rispettivi editori.',
         'soon': 'In arrivo',
         'app-store': 'Scarica su App Store',
         'google-play': 'Disponibile su Google Play',
@@ -591,6 +593,8 @@ def footer(lang='en', here=None, landing=False):
                                  link(lambda lg: f'mailto:{SUPPORT_EMAIL}', 'write', lang)])
     legal = '\n          '.join([link(_page('/privacy'), 'privacy', lang), link(_page('/terms'), 'terms', lang)])
     one = 'en' if lang == 'both' else lang
+    # The landing page shows real books' covers (covers.py): whose they are.
+    books = f' {say("books", lang)}' if landing else ''
     return f'''<!-- @footer -->
 <footer class="site-foot">
   <div class="foot-wrap">
@@ -619,7 +623,7 @@ def footer(lang='en', here=None, landing=False):
     <div class="foot-bottom">
       <span>© 2026 TheBaleCompany</span>
       <span>{say("cards", lang)}</span>
-      <span class="tm">{say("tm", lang)}</span>
+      <span class="tm">{say("tm", lang)}{books}</span>
     </div>
   </div>
   <div class="foot-mark" aria-hidden="true">Astute</div>
