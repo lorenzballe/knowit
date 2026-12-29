@@ -754,7 +754,9 @@ One of a subject's themes, another each day (lib/explore/blocks/core/
 inside_block.dart), only on a subject's page: a row with the theme's own
 name, the cards not read yet first and of them the best. The themes take
 turns in the bank's order, and one with fewer than three cards has no turn.
-"See all" opens the theme whole. How many cards and how large:
+Thinking's cards have no themes: there the steps of its path that name their
+cards one by one take turns, the ones whose cards are all Thinking's. "See
+all" opens the theme whole. How many cards and how large:
 `themeDay.count` and `themeDay.size` (docs/REMOTE.md).
 
 Fields: `limit`.

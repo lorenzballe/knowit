@@ -3159,7 +3159,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get themeDebatesLine =>
-      'Nessuna risposta giusta, solo un argomento migliore';
+      'Nessuna risposta giusta, solo ragioni migliori';
 
   @override
   String get themeWorkItOut => 'Fai il conto';
