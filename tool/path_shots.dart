@@ -9,6 +9,8 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart'
+    show debugDefaultTargetPlatformOverride;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show debugDisableShadows;
 import 'package:flutter/services.dart' show FontLoader;
@@ -105,6 +107,8 @@ void main() {
     String id,
     String state,
   ) async {
+    // As on the iPhone: its own back arrow, its own way of scrolling.
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
     tester.view
       ..physicalSize = Size(wide * 1.0, tall * 1.0) * dpr.toDouble()
       ..devicePixelRatio = dpr.toDouble();
@@ -133,10 +137,10 @@ void main() {
           home: Builder(
             builder: (context) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                // An iPhone with an island, or one with a button.
+                // An iPhone with a notch, or one with a button.
                 padding: tall < 700
                     ? const EdgeInsets.only(top: 20)
-                    : const EdgeInsets.only(top: 59, bottom: 34),
+                    : const EdgeInsets.only(top: 47, bottom: 34),
               ),
               child: page(app, path),
             ),
@@ -166,6 +170,7 @@ void main() {
     );
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
+    debugDefaultTargetPlatformOverride = null;
     debugDisableShadows = true;
   }
 
@@ -237,11 +242,17 @@ void main() {
     );
     if (kinds.contains('step')) {
       testWidgets('$id a step done', (t) async {
-        await shot(t, named('step'), (app, path) {
-          final CardsStep first = path.steps.whereType<CardsStep>().first;
-          app.seenIds.addAll(first.cards.map((p) => p.id));
-          return card(PathStepEnd(app: app, path: path, step: first));
-        }, id, 'start');
+        await shot(
+          t,
+          named('step'),
+          (app, path) {
+            final CardsStep first = path.steps.whereType<CardsStep>().first;
+            app.seenIds.addAll(first.cards.map((p) => p.id));
+            return card(PathStepEnd(app: app, path: path, step: first));
+          },
+          id,
+          'start',
+        );
       });
     }
     for (final (String kind, List<bool> right) in [
@@ -250,20 +261,26 @@ void main() {
     ]) {
       if (!kinds.contains(kind)) continue;
       testWidgets('$id $kind', (t) async {
-        await shot(t, named(kind), (app, path) {
-          final CheckStep check = path.chapters.first.steps.last as CheckStep;
-          for (final PathStep s in path.chapters.first.steps) {
-            if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
-          }
-          app.pathMarks['check:${check.id}'] = '4/5';
-          return PathCheckEnd(
-            app: app,
-            path: path,
-            check: check,
-            asked: PathReader(app).questions(check),
-            right: right,
-          );
-        }, id, 'start');
+        await shot(
+          t,
+          named(kind),
+          (app, path) {
+            final CheckStep check = path.chapters.first.steps.last as CheckStep;
+            for (final PathStep s in path.chapters.first.steps) {
+              if (s is CardsStep) app.seenIds.addAll(s.cards.map((p) => p.id));
+            }
+            app.pathMarks['check:${check.id}'] = '4/5';
+            return PathCheckEnd(
+              app: app,
+              path: path,
+              check: check,
+              asked: PathReader(app).questions(check),
+              right: right,
+            );
+          },
+          id,
+          'start',
+        );
       });
     }
   }
