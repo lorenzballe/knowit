@@ -1,41 +1,11 @@
 {
   "fill-specializations": [
     {
-      "value": {
-        "linear-gradient": [
-          "srgb:0.16863,0.16863,0.18039,1.00000",
-          "srgb:0.08235,0.08235,0.09020,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 0.62
-          }
-        }
-      }
+      "value": "system-dark"
     },
     {
       "appearance": "dark",
-      "value": {
-        "linear-gradient": [
-          "srgb:0.16863,0.16863,0.18039,1.00000",
-          "srgb:0.08235,0.08235,0.09020,1.00000"
-        ],
-        "orientation": {
-          "start": {
-            "x": 0.5,
-            "y": 0
-          },
-          "stop": {
-            "x": 0.5,
-            "y": 0.62
-          }
-        }
-      }
+      "value": "system-dark"
     }
   ],
   "groups": [

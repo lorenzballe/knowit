@@ -36,12 +36,16 @@ APPICON = ROOT / "ios" / "Runner" / "Assets.xcassets" / "AppIcon.appiconset"
 RES = ROOT / "android" / "app" / "src" / "main" / "res"
 
 INK = np.array([19, 19, 21.0])       # the A on the light icon
-# The dark ground is lit from above (the owner's choice, 28 December 2026):
-# LIT at the top edge, falling to SHADE by the time it reaches FALL of the way
-# down, and SHADE from there on.
-LIT = np.array([43, 43, 46.0])
-SHADE = np.array([21, 21, 23.0])
-FALL = 0.62
+# The dark ground is lit from above (the owner's choice, 28 December 2026), and
+# it is Apple's own: the one iOS draws behind every icon in dark mode, so ours
+# stands beside the others as one of them (29 December). iOS is asked for it by
+# name (APPLE); everywhere else it is drawn as it was measured on a phone, under
+# the Calculator, the Phone and Wiser alike: LIT at the top edge, falling evenly
+# to SHADE at FALL of the way down, with no tint in it.
+LIT = np.array([33, 33, 33.0])
+SHADE = np.array([13, 13, 13.0])
+FALL = 1.0
+APPLE = "system-dark"
 CREAM = np.array([244, 241, 234.0])  # the light ground; the A on the dark icon
 SIZE = 1024
 # The logo is now the A alone, cream on near-black, the same mark the launch
@@ -116,14 +120,10 @@ def ios_icon(card_rgb, card_a, letter):
         r, g, b = (c / 255).tolist()
         return f"srgb:{r:.5f},{g:.5f},{b:.5f},1.00000"
 
-    lit = {
-        "linear-gradient": [colour(LIT), colour(SHADE)],
-        "orientation": {"start": {"x": 0.5, "y": 0}, "stop": {"x": 0.5, "y": FALL}},
-    }
     doc = {
         "fill-specializations": [
-            {"value": lit if A_ALONE else {"solid": colour(CREAM)}},
-            {"appearance": "dark", "value": lit},
+            {"value": APPLE if A_ALONE else {"solid": colour(CREAM)}},
+            {"appearance": "dark", "value": APPLE},
         ],
         "groups": [
             {
