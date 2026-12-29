@@ -444,12 +444,16 @@
       if (!f || !e.isTrusted || e.pointerId !== f.id) return;
       const dx = e.screenX - f.x, dy = e.screenY - f.y;
       if (!f.drag) {
-        if (Math.hypot(dx, dy) < 8) return;
+        // Sideways is settled at five points, up or down at eight: an iPhone
+        // starts scrolling the page at ten, and from then on it keeps the
+        // finger, whichever way it goes.
+        const along = Math.abs(dx) >= Math.abs(dy);
+        if (Math.hypot(dx, dy) < (along ? 5 : 8)) return;
         // The page's own finger: it is only kept from scrolling the page
         // under it, once it has set off along the line.
-        if (f.mine) { f.side = f.side || Math.abs(dx) > Math.abs(dy); return; }
+        if (f.mine) { f.side = f.side || along; return; }
         // Up or down, on a touch screen: the page is being scrolled.
-        if (!f.mouse && Math.abs(dy) > Math.abs(dx)) { finger = null; if (x || y) home(); return; }
+        if (!f.mouse && !along) { finger = null; if (x || y) home(); return; }
         f.drag = true;
         f.k = pile.getBoundingClientRect().width / 402 || 1;
         f.held = [document.documentElement, f.target.ownerDocument.documentElement];
