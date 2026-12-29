@@ -65,6 +65,7 @@ import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
 import '../../explore_block.dart';
+import 'book_wall.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
 import '../../../widgets/explore/explore_engine.dart' show seeAllPage;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
@@ -235,6 +236,52 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       );
     }
 
+    void open(CardBook b) => openBookPage(context, app, b, weekly: weekly);
+    // A window of covers for every subject, each book wide on a subject's
+    // own page (book_wall.dart); or the shelf they were on.
+    final bool wall = kBookWall.on(app.remoteHere);
+    Widget window() => BookWall(
+      week: week,
+      rest: rest,
+      readOf: readOf,
+      heard: (b) => BookCover.canListen(app, b),
+      free: !app.isPlus,
+      onTap: open,
+    );
+    Widget wide() {
+      final List<CardBook> all = [?week, ...rest];
+      return LayoutBuilder(
+        builder: (context, box) {
+          final double room = box.maxWidth - 40;
+          final double width = all.length == 1
+              ? room
+              : kBookWide.value.toDouble().clamp(0, room * 0.88);
+          return SizedBox(
+            height: BookWide.heightOf(context),
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              itemCount: all.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, i) => SizedBox(
+                width: width,
+                child: BookWide(
+                  book: all[i],
+                  read: readOf(all[i]),
+                  heard: BookCover.canListen(app, all[i]),
+                  about: aboutOf(all[i]),
+                  badge: all[i].id == weekly && !app.isPlus
+                      ? context.l10n.bookFreeThisWeek
+                      : null,
+                  onTap: () => open(all[i]),
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    }
+
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
@@ -254,7 +301,8 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             child: BookReviewCard(app: app, titleOf: bookTitleOf),
           ),
           if (app.sharpen.due(app.today).isNotEmpty) const SizedBox(height: 16),
-          if (week != null)
+          if (wall) host.subject == null ? window() : wide(),
+          if (!wall && week != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: WeekBook(
@@ -265,8 +313,9 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                 onTap: () => openBookPage(context, app, week, weekly: weekly),
               ),
             ),
-          if (week != null && rest.isNotEmpty) const SizedBox(height: 16),
-          if (rest.isNotEmpty) shelf(),
+          if (!wall && week != null && rest.isNotEmpty)
+            const SizedBox(height: 16),
+          if (!wall && rest.isNotEmpty) shelf(),
         ],
       ),
     );
@@ -382,7 +431,7 @@ class WeekBook extends StatelessWidget {
           borderRadius: BorderRadius.circular(24),
           child: Stack(
             children: [
-              Positioned.fill(child: _CoverLight(book: book)),
+              Positioned.fill(child: BookLight(book: book)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
                 child: IntrinsicHeight(
@@ -505,8 +554,8 @@ class WeekBook extends StatelessWidget {
 
 /// [book]'s cover far out of focus and darkened: a ground of its own colours
 /// for words in white. The subject's colour while the cover is not at hand.
-class _CoverLight extends StatelessWidget {
-  const _CoverLight({required this.book});
+class BookLight extends StatelessWidget {
+  const BookLight({required this.book});
 
   final CardBook book;
 

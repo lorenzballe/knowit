@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "e1d648d17c0f02a6",
+ "hash": "13473fbde9bb664c",
  "app": {
   "gate": null,
   "flags": {
@@ -632,8 +632,16 @@ const String kEmbeddedRemote = r'''
       }
      },
      {
+      "id": "learn-going",
+      "block": "going",
+      "paths": false,
+      "limit": 4,
+      "books": 3
+     },
+     {
       "id": "learn-begun",
       "block": "continue",
+      "replacedBy": "going",
       "kinds": [
        "course",
        "goal",
@@ -663,6 +671,7 @@ const String kEmbeddedRemote = r'''
      {
       "id": "learn-courses",
       "block": "learn",
+      "quiet": true,
       "books": false,
       "limit": 12,
       "title": {
@@ -699,6 +708,7 @@ const String kEmbeddedRemote = r'''
      {
       "id": "learn-founders",
       "block": "founders",
+      "quiet": true,
       "title": {
        "en": "What founders read",
        "it": "Cosa leggono i fondatori",
@@ -791,8 +801,17 @@ const String kEmbeddedRemote = r'''
     "gap": 12
    },
    {
+    "_": "What to go on with, in one row of pictures: the course under way, the books left halfway, the paths taken up, then the paths that could be next. See all has every path. It took the place of Continue and Your paths, which stood one after the other and asked the same question; builds that do not know it keep both.",
+    "id": "going",
+    "block": "going",
+    "gap": 24,
+    "limit": 5,
+    "books": 2
+   },
+   {
     "id": "continue",
     "block": "continue",
+    "replacedBy": "going",
     "gap": 20,
     "title": {
      "en": "Continue",
@@ -2448,6 +2467,7 @@ const String kEmbeddedRemote = r'''
     "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
     "id": "your-paths",
     "block": "your-paths",
+    "replacedBy": "going",
     "limit": 3,
     "title": {
      "en": "Your paths",
@@ -2519,6 +2539,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "news-today",
     "block": "news-today",
+    "quiet": true,
     "title": {
      "en": "Latest news",
      "it": "Ultime notizie",
@@ -2553,7 +2574,8 @@ const String kEmbeddedRemote = r'''
    },
    {
     "id": "top",
-    "block": "top"
+    "block": "top",
+    "quiet": true
    },
    {
     "id": "theme-day",
@@ -2578,6 +2600,7 @@ const String kEmbeddedRemote = r'''
     "_": "The page's second chapter: what waits for a longer moment. Above it, the day's things; under it, courses, books, what founders read and the skills; the feed's own head is the third.",
     "id": "longer",
     "block": "text",
+    "replacedBy": "going",
     "kind": "headline",
     "chapter": true,
     "gap": 48,
@@ -2616,6 +2639,7 @@ const String kEmbeddedRemote = r'''
    {
     "id": "learn",
     "block": "learn",
+    "quiet": true,
     "page": "learn",
     "books": false,
     "title": {
@@ -2651,44 +2675,9 @@ const String kEmbeddedRemote = r'''
     "limit": 12
    },
    {
-    "id": "founders",
-    "block": "founders",
-    "page": "learn",
-    "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
-    },
-    "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
-    "subjectPages": false
-   },
-   {
     "id": "books",
     "block": "books",
+    "quiet": true,
     "page": "learn",
     "lines": {
      "a-brief-history-of-time": {
@@ -2892,8 +2881,46 @@ const String kEmbeddedRemote = r'''
     }
    },
    {
+    "id": "founders",
+    "block": "founders",
+    "quiet": true,
+    "page": "learn",
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
+   },
+   {
     "id": "line-of-day",
     "block": "line-of-day",
+    "quiet": true,
     "title": {
      "en": "Line of the day",
      "it": "La frase del giorno",

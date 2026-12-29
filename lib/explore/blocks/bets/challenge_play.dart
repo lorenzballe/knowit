@@ -9,6 +9,20 @@ part of 'three.dart';
 // be counted, and how, is the day's games' own (finishDaily, sendDaily):
 // the server contract is unchanged.
 
+/// How tall the invitation is, in points (`challenge.invite`): lower than the
+/// card it turns into when the reader plays, so that the day's first screen
+/// shows there is more under it. 490 is as tall as the rest.
+const RemoteNumber kChallengeInvite = RemoteNumber(
+  'challenge.invite',
+  fallback: 404,
+  min: 340,
+  max: 560,
+);
+
+/// Whether the invitation says, under its head, that the five are the same
+/// for everyone (`challenge.line`).
+const RemoteFlag kChallengeLine = RemoteFlag('challenge.line', fallback: false);
+
 /// The invitation to Today's challenge, until it is done: what it is, what
 /// it is worth, who has played, and the one button that starts it (or goes
 /// back to it, half played).
@@ -93,10 +107,12 @@ class FiveIntro extends StatelessWidget {
       facts.insert(0, fact(Icons.timer_outlined, l.fiveIntroMinutes));
     }
 
+    final bool lined = kChallengeLine.on(host.app.remoteHere);
     return FiveFrame(
       key: const ValueKey('five-intro'),
       ink: ink,
       wash: cards,
+      height: fiveInviteHeight(context),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -163,23 +179,24 @@ class FiveIntro extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 12),
-                          Flexible(
-                            flex: 3,
-                            // Three lines: in Italian or German the line is
-                            // long; two cut it with an ellipsis.
-                            child: FitText(
-                              introLine,
-                              max: 15,
-                              min: 12,
-                              lines: 3,
-                              style: (size) => AppText.body(
-                                size: size,
-                                height: 1.35,
-                                color: ink.sub,
+                          if (lined) const SizedBox(height: 12),
+                          if (lined)
+                            Flexible(
+                              flex: 3,
+                              // Three lines: in Italian or German the line is
+                              // long; two cut it with an ellipsis.
+                              child: FitText(
+                                introLine,
+                                max: 15,
+                                min: 12,
+                                lines: 3,
+                                style: (size) => AppText.body(
+                                  size: size,
+                                  height: 1.35,
+                                  color: ink.sub,
+                                ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
@@ -249,23 +266,39 @@ double fiveCardHeight(BuildContext context) {
   };
 }
 
-/// The challenge's card on Explore, of one height in every state: its
-/// ground in the reversed ink, the subjects' colours washed in a corner.
+/// How tall the invitation is: its own height ([kChallengeInvite]) where the
+/// card has its own; where the slot asks for more or less, the card's.
+double fiveInviteHeight(BuildContext context) {
+  final double card = fiveCardHeight(context);
+  final SlotHeight height =
+      SlotScope.maybeOf(context)?.height ?? SlotHeight.standard;
+  if (height != SlotHeight.standard) return card;
+  final double s = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.3);
+  return kChallengeInvite.value + (s - 1) * 340;
+}
+
+/// The challenge's card on Explore: its ground in the reversed ink, the
+/// subjects' colours washed in a corner; of one height through the five and
+/// the result, lower as the invitation.
 class FiveFrame extends StatelessWidget {
   const FiveFrame({
     super.key,
     required this.ink,
     required this.child,
     this.wash,
+    this.height,
   });
 
   final BetInk ink;
   final Widget child;
   final List<Pill>? wash;
 
+  /// Null, the card's own ([fiveCardHeight]).
+  final double? height;
+
   @override
   Widget build(BuildContext context) {
-    final double height = fiveCardHeight(context);
+    final double height = this.height ?? fiveCardHeight(context);
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
       child: Container(
@@ -656,22 +689,34 @@ class _FiveInlineState extends State<FiveInline> {
         ),
       );
     }
-    return AnimatedSwitcher(
+    // The invitation opens into the taller card it is played in, the page
+    // under it moving down with it.
+    return AnimatedSize(
       duration: betMotion(context, 340),
-      switchInCurve: Curves.easeOutCubic,
-      switchOutCurve: Curves.easeInCubic,
-      layoutBuilder: (current, previous) => Stack(
-        alignment: Alignment.topCenter,
-        children: [...previous, ?current],
-      ),
-      transitionBuilder: (child, a) => FadeTransition(
-        opacity: a,
-        child: ScaleTransition(
-          scale: Tween(begin: 0.97, end: 1.0).animate(a),
-          child: child,
+      curve: Curves.easeInOutCubic,
+      alignment: Alignment.topCenter,
+      child: AnimatedSwitcher(
+        duration: betMotion(context, 340),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        layoutBuilder: (current, previous) => Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            // What goes takes no room, so the card is as tall as what comes.
+            for (final Widget old in previous)
+              Positioned(top: 0, left: 0, right: 0, child: old),
+            ?current,
+          ],
         ),
+        transitionBuilder: (child, a) => FadeTransition(
+          opacity: a,
+          child: ScaleTransition(
+            scale: Tween(begin: 0.97, end: 1.0).animate(a),
+            child: child,
+          ),
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }

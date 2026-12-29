@@ -170,13 +170,14 @@ class PathCrop extends StatelessWidget {
           // What is seen before the picture comes, and with no network where
           // the build does not carry it: the dusk of its own colour.
           Positioned.fill(child: _Dusk(path: path)),
-          Positioned(
-            left: (box.maxWidth - width) / 2,
-            top: -cut,
-            width: width,
-            height: height,
-            child: CoverPrint(path.art!, shape: kPathShape),
-          ),
+          if (path.art case final String art?)
+            Positioned(
+              left: (box.maxWidth - width) / 2,
+              top: -cut,
+              width: width,
+              height: height,
+              child: CoverPrint(art, shape: kPathShape),
+            ),
         ],
       );
     },

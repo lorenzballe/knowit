@@ -172,7 +172,7 @@ SCENE['economics-price-tricks'] = (H, kind, w, h) => {
     H.fill('M444 512L462 578L430 590Z', H.lin(430, 520, 462, 590, [[0, '#FFFDF4'], [1, '#C9A898']])); H.fill('M452 592L484 566L455 560Z', '#E8D2C2');
     H.line(H.circle(612, 428, 20), H.lin(592, 408, 632, 448, [[0, '#FFF6E6'], [1, '#8E5A54']]), 10); H.line(H.circle(612, 428, 20), 'rgba(255,255,255,.8)', 2);
     // the one who is about to fall for it
-    H.move(tall ? 150 : -170, tall ? 896 : 664, tall ? 1 : 1.02, -7, () => {
+    H.move(tall ? 150 : -204, tall ? 896 : 822, tall ? 1 : 1, -7, () => {     // under a title set on the left
       const fish = 'M150 -2C120 -58 48 -84 -22 -66C-58 -56 -84 -34 -104 -14L-176 -66C-168 -30 -166 10 -182 58L-104 14C-82 36 -56 54 -20 62C50 76 118 52 150 14L122 6Z', fin = 'M-14 -66C10 -112 58 -114 86 -104C74 -86 66 -72 62 -60Z', low = 'M10 62C20 96 52 104 74 100C66 84 62 70 62 54Z';
       H.fill(fin, '#6E1024'); H.fill(low, '#4A0D24'); H.fill(fish, H.lin(0, -80, 0, 76, [[0, '#B8261E'], [.5, '#7A1230'], [1, '#3A0A20']]));
       H.shade(fish, H.lin(0, -84, 0, 30, [[0, W1(.85)], [1, W1(0)]]), '#FF7A3C', { mix: .85 }); H.shade(fish, H.rad(140, -20, 150, [[0, W1(.7)], [1, W1(0)]]), '#FFB267', { mix: .85 });

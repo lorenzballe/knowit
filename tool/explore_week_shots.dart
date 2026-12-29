@@ -337,9 +337,13 @@ Future<void> _open(
     await tester.scrollUntilVisible(
       chip,
       120,
+      // The chips' own row: a row of the page can stand before it.
       scrollable: find
-          .byWidgetPredicate(
-            (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+          .ancestor(
+            of: find.byKey(const ValueKey('page-learn-off')),
+            matching: find.byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+            ),
           )
           .first,
     );

@@ -17,6 +17,7 @@ import 'core/feed_block.dart';
 import 'core/focus_block.dart';
 import 'core/founders_block.dart';
 import 'core/goal_block.dart';
+import 'core/going_block.dart';
 import 'core/hard_block.dart';
 import 'core/inside_block.dart';
 import 'core/learn_block.dart';
@@ -72,6 +73,7 @@ const List<ExploreBlock> blocks = [
   DailyDrawnBlock(),
   PathBlock(),
   YourPathsBlock(),
+  GoingBlock(),
   BooksCoursesBlock(),
   LibraryBlock(),
 ];

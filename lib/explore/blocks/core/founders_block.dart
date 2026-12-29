@@ -38,6 +38,7 @@ import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/cached_thumb.dart' show CachedThumb;
+import '../../../widgets/fit_text.dart';
 import '../../explore_block.dart';
 import 'books_block.dart';
 import 'layout.dart';
@@ -163,7 +164,12 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
       today: app.today,
     );
     if (people.length < fewest) return null;
-    final double height = FounderTile.heightOf(context, people);
+    final bool faces = kFounderFaces.on(app.remoteHere);
+    final double height = faces
+        ? FounderSmall.heightOf(context)
+        : FounderTile.heightOf(context, people);
+    void open(FounderShelf shelf) =>
+        openFounder(context, app, shelf, weekly: weekly, from: section.id);
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
@@ -184,19 +190,19 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           itemCount: people.length,
           separatorBuilder: (_, _) => const SizedBox(width: 10),
-          itemBuilder: (context, i) => FounderTile(
-            key: ValueKey('founder-${people[i].founder.id}'),
-            shelf: people[i],
-            read: people[i].readIn(app.seenIds),
-            height: height,
-            onTap: () => openFounder(
-              context,
-              app,
-              people[i],
-              weekly: weekly,
-              from: section.id,
-            ),
-          ),
+          itemBuilder: (context, i) => faces
+              ? FounderSmall(
+                  key: ValueKey('founder-${people[i].founder.id}'),
+                  shelf: people[i],
+                  onTap: () => open(people[i]),
+                )
+              : FounderTile(
+                  key: ValueKey('founder-${people[i].founder.id}'),
+                  shelf: people[i],
+                  read: people[i].readIn(app.seenIds),
+                  height: height,
+                  onTap: () => open(people[i]),
+                ),
         ),
       ),
     );
@@ -507,6 +513,130 @@ class FounderTile extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether the row is of faces (`founders.faces`): each a photo with the
+/// name on its foot, what they built and how many books on their own page.
+/// Off, the tall tiles that said it all in the row.
+const RemoteFlag kFounderFaces = RemoteFlag('founders.faces', fallback: true);
+
+/// How wide a face of the row is, in points (`founders.face`).
+const RemoteNumber kFounderFaceWide = RemoteNumber(
+  'founders.face',
+  fallback: 116,
+  min: 88,
+  max: 180,
+);
+
+/// The ground a face of the row goes into at its foot, where the name is:
+/// dark in both themes, as a photo is.
+const Color _faceGround = Color(0xFF141318);
+
+/// One person in the row of faces: their photo and, under it, where it has
+/// gone into the tile, their name.
+class FounderSmall extends StatelessWidget {
+  const FounderSmall({super.key, required this.shelf, required this.onTap});
+
+  final FounderShelf shelf;
+  final VoidCallback onTap;
+
+  static double heightOf(BuildContext context) {
+    final TextScaler t = MediaQuery.textScalerOf(context);
+    return kFounderFaceWide.value * 1.4 + (t.scale(32) - 32).clamp(0, 60);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final Founder f = shelf.founder;
+    final double width = kFounderFaceWide.value.toDouble();
+    return Semantics(
+      button: true,
+      label:
+          '${f.name}, ${l.roleOf(f)}, '
+          '${l.founderBookCount(shelf.books.length)}',
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: ColoredBox(
+            color: _faceGround,
+            child: SizedBox(
+              width: width,
+              child: Stack(
+                children: [
+                  // The whole face, and only then the name: over a photo
+                  // that filled the tile a long name covered the mouth.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: width * 1.12,
+                    child: _FounderImage(
+                      founder: f,
+                      initials: Center(
+                        child: Text(
+                          f.monogram,
+                          style: AppText.display(
+                            size: 36,
+                            weight: FontWeight.w500,
+                            height: 1,
+                            color: const Color(0xE6F7F3EA),
+                          ),
+                        ),
+                      ),
+                      alignment: const Alignment(0, -0.6),
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: width * 1.12 + 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          stops: const [0.5, 0.82, 1],
+                          colors: [
+                            _faceGround.withValues(alpha: 0),
+                            _faceGround.withValues(alpha: 0.78),
+                            _faceGround,
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: 12,
+                    right: 12,
+                    bottom: 12,
+                    child: FitText(
+                      f.name,
+                      maxLines: 2,
+                      minSize: 13,
+                      ellipsis: true,
+                      wholeWords: true,
+                      style: AppText.display(
+                        size: 16,
+                        weight: FontWeight.w600,
+                        height: 1.1,
+                        spacing: -0.3,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

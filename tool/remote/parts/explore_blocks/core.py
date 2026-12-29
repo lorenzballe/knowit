@@ -20,7 +20,7 @@ PHONE = 375
 ACROSS = PHONE - 40
 
 # What every section may carry, whatever its block.
-BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy", "style"}
+BASE = {"id", "block", "audience", "gap", "subjectPages", "replacedBy", "style", "quiet"}
 WORDS = {"title", "subtitle"}
 
 
@@ -187,6 +187,13 @@ def library(section: dict) -> list[str]:
 
 # What a reader can have begun (Started.kind).
 KINDS = {"course", "goal", "path", "book"}
+
+
+def going_row(section: dict) -> list[str]:
+    out = _fields(section, WORDS | {"limit", "books", "paths"})
+    if "paths" in section and not isinstance(section["paths"], bool):
+        out.append("`paths` is true or false")
+    return out + _number(section, "books", 0, 5, "0 to 5, how many books at most", whole=True)
 
 
 def going_on(section: dict) -> list[str]:
@@ -730,6 +737,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "path": shelf(words=False),
     # The reader's own paths, `limit` of them, a row each with the next step.
     "your-paths": shelf("limit"),
+    # What to go on with, a row of pictures: a course, books, paths
+    # (lib/explore/blocks/core/going_block.dart).
+    "going": going_row,
     # One shelf of books and courses in turn; See all lights the page it
     # names in `pages`.
     "books-courses": _with_page("limit"),

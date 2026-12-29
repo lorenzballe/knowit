@@ -365,12 +365,14 @@ class TopBlock extends ExploreBlock with SectionLayout {
             ? l.topOfTheMonth
             : l.topOfTheWeek,
       ),
-      line: _words(
-        section,
-        host,
-        'subtitle',
-        month ? l.topLineMonth : l.topLineWeek,
-      ),
+      line: section.quiet
+          ? ''
+          : _words(
+              section,
+              host,
+              'subtitle',
+              month ? l.topLineMonth : l.topLineWeek,
+            ),
       trailing: both
           ? WindowSwitch(
               month: month,
@@ -426,7 +428,7 @@ class TopBlock extends ExploreBlock with SectionLayout {
     return ShelfFrame(
       key: const ValueKey('top-picks'),
       title: l.topTenTitle,
-      line: line,
+      line: section.quiet ? '' : line,
       trailing: read == 0
           ? null
           : Semantics(
