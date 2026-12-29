@@ -37,6 +37,7 @@ import '../../l10n/l10n.dart';
 import '../../models/pill.dart' show Pill;
 import '../../remote/knobs.dart';
 import '../../theme.dart';
+import '../leaving.dart';
 import 'challenge_kit.dart';
 import 'challenge_marks.dart';
 import 'challenges.dart';
@@ -334,7 +335,6 @@ class _ChallengeScreenState extends State<ChallengeScreen>
     _route?.removeStatusListener(_routed);
     _game.removeListener(_changed);
     _game.dispose();
-    BookPlayerRoom.cardsClosed();
     super.dispose();
   }
 
@@ -383,8 +383,17 @@ class _ChallengeScreenState extends State<ChallengeScreen>
       _calm ? Duration.zero : Duration(milliseconds: ms);
 
   @override
-  Widget build(BuildContext context) =>
-      DockFootless(child: Builder(builder: _built));
+  Widget build(BuildContext context) => Leaving(
+    onGone: _left,
+    child: DockFootless(child: Builder(builder: _built)),
+  );
+
+  /// Off the screen, however the reader went: a swipe back keeps the game
+  /// where it was, as the cross does ([_close]).
+  void _left() {
+    if (mounted && _moment == GameMoment.play) _game.leave();
+    BookPlayerRoom.cardsClosed();
+  }
 
   Widget _built(BuildContext context) {
     final MediaQueryData m = MediaQuery.of(context);

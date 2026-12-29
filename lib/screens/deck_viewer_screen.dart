@@ -11,6 +11,7 @@ import '../models/pill.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/fit_text.dart';
+import '../widgets/leaving.dart';
 import '../widgets/ui.dart';
 import '../widgets/pill_card_stack.dart';
 import '../widgets/path_door.dart';
@@ -289,9 +290,8 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
 
   @override
   void dispose() {
-    BookPlayerRoom.cardsClosed();
-    // The card open when the viewer closes was read too: most visits from
-    // Explore are one card, opened, turned over and closed.
+    // Said as the reader began to leave ([Leaving]); for a viewer that goes
+    // any other way, now.
     _read(_index);
     super.dispose();
   }
@@ -372,8 +372,13 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   double get _ring => _embedded ? kTodayHeadTop + kTodayHeadHeight : 44;
 
   @override
-  Widget build(BuildContext context) =>
-      DockFootless(child: Builder(builder: _built));
+  Widget build(BuildContext context) => Leaving(
+    // The card open when the viewer closes was read too: most visits from
+    // Explore are one card, opened, turned over and closed.
+    onLeave: () => _read(_index),
+    onGone: BookPlayerRoom.cardsClosed,
+    child: DockFootless(child: Builder(builder: _built)),
+  );
 
   Widget _built(BuildContext context) {
     return PopScope(

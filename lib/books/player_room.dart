@@ -8,6 +8,7 @@ library;
 import 'package:flutter/scheduler.dart' show SchedulerBinding;
 import 'package:flutter/widgets.dart';
 
+import '../widgets/leaving.dart';
 import 'dock_foot.dart' show DockFootless;
 
 /// Where the small player may sit, as the screens say it: not while Today's
@@ -83,14 +84,10 @@ class _PlayerAwayState extends State<PlayerAway> {
     _after(() => BookPlayerRoom.footTaken.value++);
   }
 
-  @override
-  void dispose() {
-    _after(
-      () => BookPlayerRoom.footTaken.value =
-          (BookPlayerRoom.footTaken.value - 1).clamp(0, 999),
-    );
-    super.dispose();
-  }
+  static void _back() => _after(
+    () => BookPlayerRoom.footTaken.value =
+        (BookPlayerRoom.footTaken.value - 1).clamp(0, 999),
+  );
 
   static void _after(VoidCallback said) {
     final SchedulerBinding b = SchedulerBinding.instance;
@@ -99,7 +96,10 @@ class _PlayerAwayState extends State<PlayerAway> {
   }
 
   @override
-  Widget build(BuildContext context) => DockFootless(child: widget.child);
+  Widget build(BuildContext context) => Leaving(
+    onGone: _back,
+    child: DockFootless(child: widget.child),
+  );
 }
 
 /// The app's routes, counted: [pages] full pages (the shell is the first),

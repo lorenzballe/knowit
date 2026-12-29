@@ -61,12 +61,14 @@ import '../sync/trace.dart';
 import '../utils/home_widget.dart';
 import '../utils/reminders.dart';
 import '../retention/weekly_goal.dart';
+import 'daily_played.dart';
 import 'journey_record.dart';
 import 'debug_looks.dart';
 import 'ai_words.dart';
 import 'music_sound.dart';
 import 'personal_answers.dart';
 import 'progress.dart';
+import 'quick_prefs.dart';
 import 'card_notes.dart';
 import 'reading_log.dart';
 import 'reminder_times.dart';
@@ -866,7 +868,9 @@ class AppState extends ChangeNotifier {
   Future<void> init() async {
     // Who is reading, for the switches of the crowd on the cards.
     CardCrowd.instance.reader = () => _here;
-    _prefs = await SharedPreferences.getInstance();
+    // Its writes are never waited for: what the reader does is on every
+    // screen the moment they do it.
+    _prefs = QuickPrefs(await SharedPreferences.getInstance());
     // What the start shows while the rest is read and the day dealt: Today
     // in grey to a reader who has a Today, and nothing to a first open,
     // which goes to the welcome.
@@ -5193,6 +5197,8 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> _armNow() async {
+    // Which answers are to come to this reader, and on which day.
+    await DailyPlayed.load();
     final List<Reminder> plan = reminderPlan();
     await _arm(plan);
     remindersLive = notificationsOn;
@@ -5316,6 +5322,12 @@ class AppState extends ChangeNotifier {
           // who has the nudge on.
           title = l.giftEndsSoon(kGiftNoticeDays);
           gift = true;
+        } else if (DailyPlayed.owedOn(dateKey(day)) case final String asked
+            when NudgeRemote.on('answer')) {
+          // The day the answer to a question they locked one in on comes
+          // out (daily_card_poll.dart).
+          title = l.nudgeAnswerTitle;
+          body = asked;
         } else if (day.weekday == DateTime.monday &&
             gap < 2 &&
             NudgeRemote.on('book')) {

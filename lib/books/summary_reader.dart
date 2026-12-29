@@ -32,6 +32,7 @@ import '../screens/today_done_view.dart' show plusActionOf;
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/chunky.dart';
+import '../widgets/leaving.dart';
 import '../widgets/premium.dart';
 import '../widgets/sheet_actions.dart';
 import '../widgets/ui.dart' show BackCircle;
@@ -126,15 +127,20 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
   @override
   void dispose() {
     _app.removeListener(_onApp);
-    // The book's page told where the reader stopped, as the reader goes.
-    if (_summary != null && _part < _summary!.parts.length) {
-      _keep(notify: true);
-    }
+    _tell();
     _pages?.dispose();
     for (final ScrollController c in _scrolls.values) {
       c.dispose();
     }
     super.dispose();
+  }
+
+  /// The book's page told where the reader stopped, as they begin to go
+  /// ([Leaving]).
+  void _tell() {
+    if (_summary != null && _part < _summary!.parts.length) {
+      _keep(notify: true);
+    }
   }
 
   /// Astute+ taken from the offer: the parts it opens are drawn at once.
@@ -279,6 +285,13 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
   Widget build(BuildContext context) {
     final Palette p = context.p;
     final BookSummary? s = _summary;
+    return Leaving(
+      onLeave: _tell,
+      child: _page(p, s),
+    );
+  }
+
+  Widget _page(Palette p, BookSummary? s) {
     return Scaffold(
       key: const ValueKey('summary-reader'),
       backgroundColor: p.surface,

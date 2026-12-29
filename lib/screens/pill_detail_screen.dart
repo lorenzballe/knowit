@@ -12,6 +12,7 @@ import '../widgets/reveal_body.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/card_edge.dart';
 import '../widgets/hard_ring.dart';
+import '../widgets/leaving.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart';
 import '../data/topics.dart';
@@ -70,7 +71,6 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
 
   @override
   void dispose() {
-    BookPlayerRoom.cardsClosed();
     _pages.dispose();
     super.dispose();
   }
@@ -103,8 +103,10 @@ class _PillDetailScreenState extends State<PillDetailScreen> {
       : Color.alphaBlend(pill.color.withValues(alpha: 0.10), context.p.surface);
 
   @override
-  Widget build(BuildContext context) =>
-      DockFootless(child: Builder(builder: _built));
+  Widget build(BuildContext context) => Leaving(
+    onGone: BookPlayerRoom.cardsClosed,
+    child: DockFootless(child: Builder(builder: _built)),
+  );
 
   Widget _built(BuildContext context) {
     return ScreenView(
