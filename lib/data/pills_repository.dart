@@ -864,6 +864,98 @@ List<Pill> pickedPills({
   return _roundTheSubjects(pool, seed: seed, count: count);
 }
 
+/// How many cards the week's list holds: its name says ten.
+const int kTopTenCards = 10;
+
+/// The ten cards Astute puts its own name to this week, first first, the
+/// same for everybody: what Explore's top list holds until enough readers'
+/// counts make one of their own. The bank's best (`pick` 2) are dealt out
+/// ten a week, the subjects spread along them, and start again once each
+/// has had its turn. On a subject's own list ([topic]) every week has its
+/// share of that subject's best, at the head, and its good ones (`pick` 1)
+/// after them.
+///
+/// The week begins on a Monday; [topTenTurns] says whether another comes.
+List<Pill> topTenPills(DateTime on, {String? topic}) {
+  const int count = kTopTenCards;
+  final int week = _weekOf(on);
+  List<Pill> turn(List<Pill> from, int take) => [
+    for (int i = 0; i < math.min(take, from.length); i++)
+      from[(week * take + i) % from.length],
+  ];
+  final List<Pill> best = _topTenOrder(topic, 2);
+  final List<Pill> ten;
+  if (topic == null && best.length >= count) {
+    ten = turn(best, count);
+  } else {
+    final List<Pill> good = _topTenOrder(topic, 1);
+    final int all = best.length + good.length;
+    final int first = all <= count
+        ? best.length
+        : math.min(
+            best.length,
+            math.max(best.isEmpty ? 0 : 1, (best.length * count / all).round()),
+          );
+    ten = [...turn(best, first), ...turn(good, count - first)];
+  }
+  if (ten.length >= count) return ten;
+  // Too few marked cards to make ten: the rest as the other shelves pick.
+  final Set<String> have = {for (final Pill p in ten) p.id};
+  return [
+    ...ten,
+    ...pickedPills(
+      seed: 'ten',
+      count: count * 3,
+      topic: topic,
+    ).where((p) => have.add(p.id)).take(count - ten.length),
+  ];
+}
+
+/// Whether next Monday brings other cards than this week's: a subject with
+/// few cards marked keeps the same ten.
+bool topTenTurns({String? topic}) {
+  final int best = _topTenOrder(topic, 2).length;
+  if (topic == null && best >= kTopTenCards) return best >= 2 * kTopTenCards;
+  return best + _topTenOrder(topic, 1).length >= 2 * kTopTenCards;
+}
+
+/// The Mondays gone by since one of them, long ago.
+int _weekOf(DateTime on) =>
+    (DateTime.utc(on.year, on.month, on.day)
+                .difference(DateTime.utc(2024))
+                .inDays /
+            7)
+        .floor();
+
+/// The cards marked [pick], of [topic] or of every subject, each subject's
+/// own at even steps along the list, so that any ten in a row are of many.
+List<Pill> _topTenOrder(String? topic, int pick) {
+  final Map<String, List<Pill>> bySubject = {};
+  for (final Pill p in PillBank.cards) {
+    if (p.pick == pick && (topic == null || p.topic == topic)) {
+      bySubject.putIfAbsent(p.topic, () => []).add(p);
+    }
+  }
+  final List<({Pill pill, double at})> placed = [];
+  for (final MapEntry<String, List<Pill>> e in bySubject.entries) {
+    final List<Pill> own = e.value
+      ..sort((a, b) {
+        final int by = _keyed('ten${a.id}').compareTo(_keyed('ten${b.id}'));
+        return by != 0 ? by : a.id.compareTo(b.id);
+      });
+    // Where the subject starts, between nothing and one step of its own.
+    final double from = _keyed('ten${e.key}') / 0x20000000;
+    for (int i = 0; i < own.length; i++) {
+      placed.add((pill: own[i], at: (i + from) / own.length));
+    }
+  }
+  placed.sort((a, b) {
+    final int by = a.at.compareTo(b.at);
+    return by != 0 ? by : a.pill.id.compareTo(b.pill.id);
+  });
+  return [for (final e in placed) e.pill];
+}
+
 /// Explore's questions from every subject, the same for everybody: the
 /// cards with a right answer to give, in [seed]'s order, one subject after
 /// another. Not ranked by how hard they are — For the sharpest is the shelf

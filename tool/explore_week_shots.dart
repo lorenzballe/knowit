@@ -35,6 +35,7 @@ import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/main.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
+import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/widgets/explore/explore_engine.dart';
 import 'package:astuto/widgets/web/card_thumb.dart';
@@ -67,6 +68,10 @@ const bool _light = String.fromEnvironment('WEEK_THEME') == 'light';
 const String _dirGiven = String.fromEnvironment('WEEK_DIR');
 const String _dir = _dirGiven == '' ? 'shots/explore-tour/week' : _dirGiven;
 const int _tall = int.fromEnvironment('WEEK_TALL', defaultValue: 16000);
+
+/// WEEK_FRESH=1: the app in its first weeks, with no readers' counts to make
+/// a list of, and no paper this morning.
+const bool _fresh = String.fromEnvironment('WEEK_FRESH') != '';
 
 /// Half past eight in Rome on the paper's morning.
 final DateTime _morning = DateTime.utc(2026, 11, 26, 7, 30);
@@ -117,6 +122,7 @@ void _paper() {
   // ignore: invalid_use_of_visible_for_testing_member
   NewsPaper.reset();
   NewsPaper.clock = () => _morning;
+  if (_fresh) return;
   NewsPaper.adopt(paper['date'] as String?, paper['cards']! as List<Object?>);
 }
 
@@ -129,6 +135,10 @@ List<Pill> _drawn(String topic, int n, {int skip = 0}) => PillBank.cards
 /// A reader two weeks in on the free plan: a streak, today's five read, a
 /// path and a book started, cards kept, liked and read, a city, answers
 /// come back to be answered again.
+/// The day the page is photographed on: the weekday [_adopt] was given, of
+/// the week of 28 December 2026, at twenty to ten.
+DateTime _day = DateTime(2026, 12, 29, 9, 41);
+
 Map<String, Object> _twoWeeksIn() {
   final List<Pill> saved = [
     ..._drawn('Space', 3),
@@ -143,7 +153,7 @@ Map<String, Object> _twoWeeksIn() {
       .where((p) => p.challenge is PickOne && p.topic == 'History')
       .take(4)
       .toList();
-  final DateTime now = DateTime.now();
+  final DateTime now = _day;
   final String yesterday = dateKey(now.subtract(const Duration(days: 1)));
   final List<Pill> five = [
     ..._drawn('Human body', 1, skip: 1),
@@ -210,19 +220,25 @@ ServedExplore _servedShelves() {
       ..._drawn(topic, 2, skip: 5),
   ];
   return ServedExplore(
-    day: dateKey(DateTime.now()),
+    day: dateKey(_day),
     today: today,
     asking: askingPills(seed: 'served-asking', count: 40),
-    topWeek: ranked([
-      ..._drawn('Psychology', 3, skip: 3),
-      ..._drawn('Space', 3, skip: 8),
-    ]),
-    topMonth: ranked([..._drawn('History', 3, skip: 6), ..._drawn('Food', 3)]),
-    loved: ranked([
-      ..._drawn('Art', 3, skip: 2),
-      ..._drawn('Music', 3),
-      ..._drawn('Cinema', 2),
-    ]),
+    topWeek: _fresh
+        ? const []
+        : ranked([
+            ..._drawn('Psychology', 3, skip: 3),
+            ..._drawn('Space', 3, skip: 8),
+          ]),
+    topMonth: _fresh
+        ? const []
+        : ranked([..._drawn('History', 3, skip: 6), ..._drawn('Food', 3)]),
+    loved: _fresh
+        ? const []
+        : ranked([
+            ..._drawn('Art', 3, skip: 2),
+            ..._drawn('Music', 3),
+            ..._drawn('Cinema', 2),
+          ]),
     bySubject: const {},
     because: 'space',
     mine: _drawn('Space', 10, skip: 10),
@@ -233,24 +249,16 @@ ServedExplore _servedShelves() {
   );
 }
 
-/// The document the build bundles, its Explore as it is on [weekday] (1
-/// Monday to 7 Sunday): a rule of weekdays is made true for that day and
-/// false for the others. The news drawn in [look], when one is given.
+/// The document the build bundles, on [weekday] (1 Monday to 7 Sunday): the
+/// app is given that day's own clock, so what is that day's and what the
+/// page says of tomorrow are the app's own doing. The news drawn in [look],
+/// when one is given.
 void _adopt(int weekday, {String look = ''}) {
+  _day = DateTime(2026, 12, 27 + weekday, 9, 41);
+  // ignore: invalid_use_of_visible_for_testing_member
+  AppState.clockForTest = () => _day;
+  addTearDown(() => AppState.clockForTest = null);
   final Map<String, Object?> parts = Map.of(Remote.embedded.parts);
-  Object? fixed(Object? rule) {
-    if (rule is Map) {
-      return {
-        for (final MapEntry<Object?, Object?> e in rule.entries)
-          if (e.key == 'weekdays')
-            'minBuild': (e.value as List).contains(weekday) ? 0 : 99999
-          else
-            '${e.key}': fixed(e.value),
-      };
-    }
-    if (rule is List) return [for (final Object? r in rule) fixed(r)];
-    return rule;
-  }
 
   final Map<String, Object?> explore = Map.of(
     parts['explore']! as Map<String, Object?>,
@@ -258,11 +266,7 @@ void _adopt(int weekday, {String look = ''}) {
   explore['sections'] = [
     for (final Object? s in explore['sections']! as List)
       if (s is Map<String, Object?>)
-        {
-          ...s,
-          if (s['audience'] != null) 'audience': fixed(s['audience']),
-          if (s['id'] == 'news-today' && look.isNotEmpty) 'look': look,
-        },
+        {...s, if (s['id'] == 'news-today' && look.isNotEmpty) 'look': look},
   ];
   parts['explore'] = explore;
   Remote.adopt(
@@ -318,7 +322,18 @@ Future<void> _open(
   await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
   await _settle(tester, 20);
   if (subject.isNotEmpty) {
-    await tester.tap(find.byKey(ValueKey('subject-$subject-off')));
+    final Finder chip = find.byKey(ValueKey('subject-$subject-off'));
+    await tester.scrollUntilVisible(
+      chip,
+      120,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.right,
+          )
+          .first,
+    );
+    await _settle(tester);
+    await tester.tap(chip);
     await _settle(tester, 20);
   }
 }

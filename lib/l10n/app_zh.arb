@@ -2419,5 +2419,11 @@
   "craftingFive": "正在为你挑选最初的五张…",
   "giftEndRight": "答对的题",
   "giftEndSubjects": "{n, plural, other{主题}}",
-  "giftLossBooks": "每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。"
+  "giftLossBooks": "每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。",
+  "topTenTitle": "Astute 十佳",
+  "topTenLine": "最想先给朋友看的十张。",
+  "topTenLineMonday": "最想给朋友看的十张。每周一更新。",
+  "topTenAllRead": "十张都读完了。",
+  "topTenAllReadMonday": "十张都读完了。周一有十张新的。",
+  "dailyTomorrow": "明天：{what}"
 }

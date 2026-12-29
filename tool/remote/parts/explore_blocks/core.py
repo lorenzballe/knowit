@@ -197,15 +197,20 @@ def going_on(section: dict) -> list[str]:
     return problems
 
 
-def books_courses(section: dict) -> list[str]:
-    problems = shelf("limit", "page")(section)
-    if "page" in section and (not isinstance(section["page"], str) or not section["page"]):
-        problems.append("`page` is the id of the page its See all lights (`pages`)")
-    return problems
+def _with_page(*fields: str):
+    """A shelf whose See all can light one of Explore's own pages."""
+
+    def check(section: dict) -> list[str]:
+        problems = shelf(*fields, "page")(section)
+        if "page" in section and (not isinstance(section["page"], str) or not section["page"]):
+            problems.append("`page` is the id of the page its See all lights (`pages`)")
+        return problems
+
+    return check
 
 
 def books(section: dict) -> list[str]:
-    problems = shelf("library", "givesWay", "lines", "only")(section)
+    problems = _with_page("library", "givesWay", "lines", "only")(section)
     if section.get("only", "week") != "week":
         problems.append("`only` is week: the week's book alone, without the others")
     lines = section.get("lines", {})
@@ -655,7 +660,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # Learn: mini-courses (the paths, renamed), courses and books, a row
     # each, each with how long it takes. `limit` is the mini-courses'.
     # `books: false` leaves the books to the Books shelf.
-    "learn": shelf("limit", "books"),
+    "learn": _with_page("limit", "books"),
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
     # `givesWay`: weekdays (1, Monday, to 7) on which another row of the page
@@ -665,7 +670,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     # knows, each opening the books they recommended in public
     # (lib/data/founders.dart); on a subject's page, that subject's books
     # they recommended, in one list. Works out its own.
-    "founders": shelf(),
+    "founders": _with_page(),
     # What the reader started and left: a path read partway, a book
     # stopped at an idea. Works out its own; none started, no section.
     # `kinds` keeps it to courses, books, themes or goals.
@@ -677,7 +682,7 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "your-paths": shelf("limit"),
     # One shelf of books and courses in turn; See all lights the page it
     # names in `pages`.
-    "books-courses": books_courses,
+    "books-courses": _with_page("limit"),
     # Every book, with the library's chips and groups: it stands last.
     "library": library,
     # The problem of the day, on the Maths page only: it picks its own.

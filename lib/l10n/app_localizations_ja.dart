@@ -9931,4 +9931,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get giftLossBooks => '無料は週に1冊の本と最初のコースだけ。ほかはAstute+専用です。';
+
+  @override
+  String get topTenTitle => 'Astuteのトップ10';
+
+  @override
+  String get topTenLine => '友だちに最初に見せたい10枚。';
+
+  @override
+  String get topTenLineMonday => '友だちに見せたい10枚。毎週月曜に入れ替わり。';
+
+  @override
+  String get topTenAllRead => '10枚すべて読了。';
+
+  @override
+  String get topTenAllReadMonday => '10枚すべて読了。月曜に新しい10枚。';
+
+  @override
+  String dailyTomorrow(String what) {
+    return '明日：$what';
+  }
 }

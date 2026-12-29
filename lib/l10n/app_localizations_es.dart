@@ -10518,4 +10518,25 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get giftLossBooks =>
       'Un libro gratis por semana y tu primer curso. Los demás se quedan en Astute+.';
+
+  @override
+  String get topTenTitle => 'El top ten de Astute';
+
+  @override
+  String get topTenLine => 'Las diez que enseñaríamos primero a un amigo.';
+
+  @override
+  String get topTenLineMonday =>
+      'Las diez que enseñaríamos a un amigo. Nuevas cada lunes.';
+
+  @override
+  String get topTenAllRead => 'Las diez, leídas.';
+
+  @override
+  String get topTenAllReadMonday => 'Las diez, leídas. El lunes, otras diez.';
+
+  @override
+  String dailyTomorrow(String what) {
+    return 'Mañana: $what';
+  }
 }

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'balanced_text.dart';
+
 /// Type set as large as the box will take.
 ///
 /// A card whose question is set at a fixed size looks designed only for the
@@ -26,6 +28,10 @@ class ScaledText extends StatelessWidget {
 
   final Alignment alignment;
 
+  /// Whether its lines are broken evenly ([BalancedText]), so that the last
+  /// is not a word on its own; never a line more for it.
+  final bool even;
+
   const ScaledText({
     super.key,
     required this.text,
@@ -33,6 +39,7 @@ class ScaledText extends StatelessWidget {
     this.min = 20,
     this.max = 46,
     this.alignment = Alignment.bottomLeft,
+    this.even = false,
   });
 
   /// Whether [text] at [size] fits [width] by [height] as it will be drawn:
@@ -172,7 +179,9 @@ class ScaledText extends StatelessWidget {
             constraints: BoxConstraints(minHeight: constraints.maxHeight),
             child: Align(
               alignment: alignment,
-              child: Text(text, style: styleFor(size)),
+              child: even
+                  ? BalancedText(text, style: styleFor(size))
+                  : Text(text, style: styleFor(size)),
             ),
           ),
         );

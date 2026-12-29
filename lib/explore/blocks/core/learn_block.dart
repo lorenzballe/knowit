@@ -44,9 +44,11 @@ import '../../../theme.dart';
 import '../../../analytics.dart';
 import '../../../widgets/quick_return.dart' show BackHeaderPage;
 import '../../../widgets/ui.dart' show BackCircle;
+import '../../../widgets/scaled_text.dart';
 import '../../explore_block.dart';
 import 'books_block.dart'
     show BookCover, SubjectChips, openBookPage, openLibrary;
+import '../../../widgets/explore/explore_engine.dart' show seeAllPage;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
 import 'continue_block.dart' show goalsUnderWay, kContinueCourses;
 import 'layout.dart';
@@ -114,21 +116,35 @@ class LearnBlock extends ExploreBlock with SectionLayout {
             CourseProgress.instance,
             GoalProgress.instance,
           ]),
-          builder: (context, _) => LearnRow(
-            height: box.height,
-            gap: 10,
-            count: shelf.length,
-            builder: (context, i) => SizedBox(
+          builder: (context, _) {
+            Widget tile(Object item) => SizedBox(
               width: box.width,
               child: courseTile(
                 context,
                 app,
-                shelf[i],
+                item,
                 from: 'learn',
                 note: (event, what) => host.note(section, event, what),
               ),
-            ),
-          ),
+            );
+            if (shelf case [final Course only]) {
+              return _CourseAlone(
+                course: only,
+                size: box,
+                cover: tile(only),
+                onTap: () {
+                  host.note(section, 'course opened', {'course': only.id});
+                  openCourse(context, only);
+                },
+              );
+            }
+            return LearnRow(
+              height: box.height,
+              gap: 10,
+              count: shelf.length,
+              builder: (context, i) => tile(shelf[i]),
+            );
+          },
         ),
       );
     }
@@ -147,7 +163,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
         )
         ..add(
           LearnRow(
-            height: LearnBookCard.height,
+            height: LearnBookCard.heightOf(context),
             count: books.length,
             gap: 14,
             builder: (context, i) => LearnBookCard(
@@ -173,7 +189,10 @@ class LearnBlock extends ExploreBlock with SectionLayout {
               label: l.learnSeeAll,
               onTap: () {
                 host.note(section, 'mini-courses opened', const {});
-                openMiniCourses(context, app, subject: host.subject);
+                final String? page = seeAllPage(host, section);
+                page != null
+                    ? host.openPage(page)
+                    : openMiniCourses(context, app, subject: host.subject);
               },
             ),
       child: Column(
@@ -182,6 +201,103 @@ class LearnBlock extends ExploreBlock with SectionLayout {
       ),
     );
   }
+}
+
+/// The one course of a shelf, as most subjects have: what it gives and how
+/// long it is stand beside its cover, where a row of covers would have the
+/// next one. A cover alone left the rest of the page's width black.
+class _CourseAlone extends StatelessWidget {
+  const _CourseAlone({
+    required this.course,
+    required this.cover,
+    required this.size,
+    required this.onTap,
+  });
+
+  final Course course;
+
+  /// The course's own tile, as it stands in a row, and its size.
+  final Widget cover;
+  final Size size;
+  final VoidCallback onTap;
+
+  static const double _gap = 20;
+
+  /// The least width its words are set in, at the reader's text size: a
+  /// small phone set to large text has the cover alone.
+  static const double _least = 100;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 20),
+    child: LayoutBuilder(
+      builder: (context, room) =>
+          room.maxWidth - size.width - _gap <
+              MediaQuery.textScalerOf(context).scale(_least)
+          ? Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: SizedBox(height: size.height, child: cover),
+            )
+          : _withWords(context, size.height),
+    ),
+  );
+
+  Widget _withWords(BuildContext context, double height) => SizedBox(
+    height: height,
+    child: Row(
+      children: [
+        cover,
+        const SizedBox(width: _gap),
+        Expanded(
+          // The cover says all of it already, to a screen reader and as a
+          // button: this is more room to tap.
+          child: ExcludeSemantics(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: onTap,
+              child: SizedBox(
+                height: height,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Flexible(
+                      child: ScaledText(
+                        text: course.line,
+                        min: 15,
+                        max: 21,
+                        alignment: Alignment.bottomLeft,
+                        even: true,
+                        styleFor: (size) => AppText.display(
+                          size: size,
+                          weight: FontWeight.w600,
+                          height: 1.2,
+                          spacing: -0.4,
+                          color: context.p.ink,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      context.l10n.learnCourseDuration(
+                        course.lessons.length,
+                        course.minutes,
+                      ),
+                      style: AppText.body(
+                        size: 13.5,
+                        height: 1.3,
+                        color: context.p.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Mini-courses and courses in one row: each mini-course, then the course
@@ -629,8 +745,10 @@ class LearnBookCard extends StatelessWidget {
 
   static const double width = 108;
 
-  /// The cover, and under it two lines of title, the author and the minutes.
-  static const double height = width * 1.5 + 80;
+  /// The cover, and under it two lines of title, the author and the minutes,
+  /// at the reader's text size.
+  static double heightOf(BuildContext context) =>
+      width * 1.5 + MediaQuery.textScalerOf(context).scale(80);
 
   @override
   Widget build(BuildContext context) {

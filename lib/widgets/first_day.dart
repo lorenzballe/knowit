@@ -73,7 +73,7 @@ import 'motion.dart';
 import 'notif_preprompt.dart' show showNotifPrePrompt;
 import 'skill_score.dart' show scoreBookOf, scoreNumber, signedNumber;
 import 'ui.dart' show ScreenView, clockTime;
-import 'web/card_thumb.dart';
+import 'web/web_card_page.dart' show groundOf;
 
 /// The day's ring, across, on a phone with the room for it.
 const RemoteNumber kFirstDayRing = RemoteNumber(
@@ -83,13 +83,22 @@ const RemoteNumber kFirstDayRing = RemoteNumber(
   max: 200,
 );
 
-/// How much of tomorrow's card shows, in points of height on a card 346
-/// wide (it grows with the phone); 0 for no card.
+/// How tall tomorrow's card stands, in points, on a card 346 wide (it grows
+/// with the phone); 0 for no card.
 const RemoteNumber kFirstDayCard = RemoteNumber(
   'firstDay.card',
   fallback: 196,
   min: 0,
   max: 320,
+);
+
+/// How large tomorrow's question is set at most, in points: a short one
+/// stands at this size, a longer one at the size it is whole in.
+const RemoteNumber kFirstDayType = RemoteNumber(
+  'firstDay.type',
+  fallback: 32,
+  min: 20,
+  max: 40,
 );
 
 /// Whether a reader who closed the celebration without answering its
@@ -770,10 +779,16 @@ class _FirstDayScreenState extends State<FirstDayScreen>
     // is a time to say and no card to show.
     final double head = MediaQuery.textScalerOf(context).scale(20) + _Space.s;
     final double most = kFirstDayCard.value * width / 346;
+    // The least still holds tomorrow's question whole.
+    final double least = next == null
+        ? 0
+        : math.max(
+            math.min(width * 0.36, most),
+            TomorrowCard.leastFor(context, next, width),
+          );
     final (double, double) card = next == null
         ? (at == null ? 0 : head, at == null ? 0 : head)
-        // The least holds a question of three lines and nothing under it.
-        : (math.min(width * 0.36, most) + head, most + head);
+        : (least + head, math.max(least, most) + head);
     return _Evening(
       room: room.maxHeight,
       ring: (
@@ -892,7 +907,7 @@ class _FirstDayScreenState extends State<FirstDayScreen>
                 ),
                 if (next != null) ...[
                   const SizedBox(height: _Space.s),
-                  Expanded(child: _TomorrowCard(pill: next)),
+                  Expanded(child: TomorrowCard(pill: next)),
                 ],
               ],
             ),
@@ -1103,37 +1118,62 @@ class _TomorrowLabel extends StatelessWidget {
   );
 }
 
-/// The card tomorrow opens on, from its head down: its question, and the top
-/// of its drawing where it has one, as the picture taken of it shows it
-/// (lib/widgets/web/card_thumb.dart); a card in words sets its question in
-/// the same place at a size that fills the card. Only to be looked at: it is
-/// tomorrow's.
-class _TomorrowCard extends StatelessWidget {
-  const _TomorrowCard({required this.pill});
+/// The card tomorrow opens on: its subject and its question, whole, set as
+/// large as the card holds. Only to be looked at: it is tomorrow's.
+///
+/// Set in the app's own type for a drawn card too. Its picture was shown
+/// here once, from its head down, and stopped where the room did: in the
+/// middle of the drawing, and with a long question before its last line.
+class TomorrowCard extends StatelessWidget {
+  const TomorrowCard({super.key, required this.pill});
 
   final Pill pill;
 
   static const double _radius = 26;
 
-  /// The drawn cards' own head and margins, at the size their pictures show
-  /// here; closer together where the phone leaves the card [low], so that
-  /// its question is still whole.
-  static TileLook _look({required bool low}) => TileLook(
+  /// The day's own type; closer together where the phone leaves the card
+  /// [low], so that its question is still whole.
+  static TileLook look({required bool low}) => TileLook(
     padding: low ? 20 : 26,
     radius: _radius,
-    icon: 15,
+    icon: low ? 15 : 17,
     tick: 14,
     label: true,
     labelSize: 12,
     labelGap: 8,
-    questionGap: low ? 8 : 12,
-    min: low ? 12.5 : 14,
-    max: 27,
+    questionGap: low ? 8 : 14,
+    min: 12,
+    max: kFirstDayType.value.toDouble(),
     lineHeight: 1.12,
     spacing: (size) => -0.7 * size / 26,
-    alignment: Alignment.topLeft,
+    alignment: low ? Alignment.topLeft : Alignment.bottomLeft,
     foot: false,
+    even: true,
   );
+
+  /// The least height, on a card [width] wide, that holds [pill]'s question
+  /// whole in type still easy to read.
+  static double leastFor(BuildContext context, Pill pill, double width) {
+    final TileLook low = look(low: true);
+    final TextPainter p = TextPainter(
+      text: TextSpan(
+        text: pill.question,
+        style: DefaultTextStyle.of(context).style
+            .merge(low.questionStyle(pill, 14)),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: math.max(0, width - _low.horizontal));
+    final double words = p.height;
+    p.dispose();
+    return _low.vertical +
+        MediaQuery.textScalerOf(context).scale(low.labelSize) * 1.5 +
+        low.questionGap +
+        words;
+  }
+
+  static const EdgeInsets _low = EdgeInsets.fromLTRB(20, 14, 20, 12);
+  static const EdgeInsets _tall = EdgeInsets.fromLTRB(24, 22, 24, 22);
 
   @override
   Widget build(BuildContext context) {
@@ -1142,24 +1182,6 @@ class _TomorrowCard extends StatelessWidget {
     // A hard card as it is met: ringed, in the ring's own colours.
     final Color? ring = HardRing.ringOf(pill, p);
     final Pill face = ring == null ? pill : HardRing.dressed(pill, p);
-    final Widget words = ColoredBox(
-      color: face.color,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final bool low = box.maxHeight < 132;
-          return Padding(
-            padding: low
-                ? const EdgeInsets.fromLTRB(20, 14, 20, 12)
-                : const EdgeInsets.fromLTRB(26, 22, 26, 20),
-            child: TileBody(
-              pill: face,
-              look: _look(low: low),
-              read: false,
-            ),
-          );
-        },
-      ),
-    );
     return Semantics(
       key: const ValueKey('first-day-tomorrow-card'),
       container: true,
@@ -1171,20 +1193,23 @@ class _TomorrowCard extends StatelessWidget {
       child: DecoratedBox(
         decoration: cardFace(
           context,
-          CardThumb.groundFor(pill, p),
+          // A drawn card keeps the ground it is drawn on.
+          ring == null ? groundOf(pill) : face.color,
           radius: _radius,
           ring: ring,
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(_radius),
-          child: CardThumb.has(pill, CardSide.front)
-              ? CardThumb(
-                  pill: pill,
-                  side: CardSide.front,
-                  large: true,
-                  fallback: words,
-                )
-              : words,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final bool low = box.maxHeight < 132;
+            return Padding(
+              padding: low ? _low : _tall,
+              child: TileBody(
+                pill: face,
+                look: look(low: low),
+                read: false,
+              ),
+            );
+          },
         ),
       ),
     );

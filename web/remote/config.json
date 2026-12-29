@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "7b5e221d0581c77f",
+ "hash": "47a84208eb91342e",
  "app": {
   "gate": null,
   "flags": {
@@ -812,137 +812,6 @@
      "goal",
      "book"
     ]
-   },
-   {
-    "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
-    "id": "your-paths",
-    "block": "your-paths",
-    "limit": 3,
-    "title": {
-     "en": "Your paths",
-     "it": "I tuoi percorsi",
-     "de": "Deine Wege",
-     "es": "Tus caminos",
-     "fr": "Tes chemins",
-     "pt": "Os teus caminhos",
-     "nl": "Jouw paden",
-     "pl": "Twoje ścieżki",
-     "ru": "Твои пути",
-     "tr": "Yolların",
-     "ja": "あなたの道のり",
-     "ko": "나의 길",
-     "zh": "你的路径"
-    },
-    "subtitle": {
-     "en": "Where you are, and what comes next.",
-     "it": "Dove sei, e cosa viene dopo.",
-     "de": "Wo du stehst, und was als Nächstes kommt.",
-     "es": "Dónde estás y qué viene después.",
-     "fr": "Où tu en es, et ce qui vient ensuite.",
-     "pt": "Onde estás e o que vem a seguir.",
-     "nl": "Waar je bent, en wat er daarna komt.",
-     "pl": "Gdzie jesteś i co dalej.",
-     "ru": "Где ты сейчас и что дальше.",
-     "tr": "Neredesin, sırada ne var.",
-     "ja": "今いる場所と、次の一歩。",
-     "ko": "지금 어디까지 왔는지, 다음은 무엇인지.",
-     "zh": "你走到哪儿了，接下来是什么。"
-    }
-   },
-   {
-    "id": "inside",
-    "block": "inside",
-    "subjectPages": false,
-    "title": {
-     "en": "Inside your subjects",
-     "it": "Dentro le tue materie",
-     "de": "In deinen Fächern",
-     "es": "Dentro de tus temas",
-     "fr": "Dans tes sujets",
-     "pt": "Dentro dos teus temas",
-     "nl": "Binnen je vakken",
-     "pl": "W twoich tematach",
-     "ru": "Внутри твоих тем",
-     "tr": "Konularının içinde",
-     "ja": "あなたの分野の中へ",
-     "ko": "내 주제 속으로",
-     "zh": "深入你的主题"
-    },
-    "subtitle": {
-     "en": "Pick a theme and go deep, a few cards at a time.",
-     "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
-     "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
-     "es": "Elige uno y profundiza, unas pocas cartas cada vez.",
-     "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
-     "pt": "Escolhe um e aprofunda, poucas cartas de cada vez.",
-     "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
-     "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
-     "ru": "Выбери тему и углубись, по несколько карточек за раз.",
-     "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
-     "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
-     "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
-     "zh": "选一个话题，每次几张卡片，深入下去。"
-    },
-    "replacedBy": "your-paths"
-   },
-   {
-    "id": "theme-day",
-    "block": "theme-day",
-    "subtitle": {
-     "en": "Today's theme. A new one tomorrow.",
-     "it": "Il tema di oggi. Domani uno nuovo.",
-     "de": "Das Thema von heute. Morgen ein neues.",
-     "es": "El tema de hoy. Mañana, otro.",
-     "fr": "Le thème du jour. Demain, un autre.",
-     "ja": "今日のテーマ。明日は新しいテーマです。",
-     "ko": "오늘의 주제. 내일은 새로운 주제예요.",
-     "nl": "Het thema van vandaag. Morgen een nieuw.",
-     "pl": "Temat na dziś. Jutro nowy.",
-     "pt": "O tema de hoje. Amanhã há outro.",
-     "ru": "Тема дня. Завтра будет новая.",
-     "tr": "Bugünün teması. Yarın yenisi.",
-     "zh": "今天的主题。明天换新的。"
-    },
-    "replacedBy": "path"
-   },
-   {
-    "id": "news-today",
-    "block": "news-today",
-    "title": {
-     "en": "Latest news",
-     "it": "Ultime notizie",
-     "de": "Neueste Nachrichten",
-     "es": "Últimas noticias",
-     "fr": "Dernières nouvelles",
-     "pt": "Últimas notícias",
-     "nl": "Laatste nieuws",
-     "pl": "Najnowsze wiadomości",
-     "ru": "Последние новости",
-     "tr": "Son haberler",
-     "ja": "最新ニュース",
-     "ko": "최신 뉴스",
-     "zh": "最新消息"
-    },
-    "subtitle": {
-     "en": "The stories of these days, and the why behind each.",
-     "it": "Le storie di questi giorni, e il perché di ognuna.",
-     "de": "Die Geschichten dieser Tage und das Warum dahinter.",
-     "es": "Las historias de estos días y el porqué de cada una.",
-     "fr": "Les histoires de ces jours-ci, et le pourquoi de chacune.",
-     "pt": "As histórias destes dias e o porquê de cada uma.",
-     "nl": "De verhalen van deze dagen, en het waarom erachter.",
-     "pl": "Historie tych dni i to, dlaczego się wydarzyły.",
-     "ru": "Истории этих дней и то, почему они случились.",
-     "tr": "Bu günlerin haberleri ve her birinin nedeni.",
-     "ja": "この数日のニュースと、その理由。",
-     "ko": "요 며칠의 이야기와 그 이유.",
-     "zh": "这几天的新闻，以及背后的原因。"
-    },
-    "look": "row"
-   },
-   {
-    "id": "top",
-    "block": "top"
    },
    {
     "id": "daily-person",
@@ -2414,78 +2283,134 @@
     ]
    },
    {
-    "id": "line-of-day",
-    "block": "line-of-day",
+    "_": "The reader's paths, a row each with the next thing to do: the ones taken up first, then those of the skills and subjects they asked for. See all has every path. It took the place of Inside your subjects (themes are steps of a path) and of the Skills row (each skill is a path); builds that do not know it keep both.",
+    "id": "your-paths",
+    "block": "your-paths",
+    "limit": 3,
     "title": {
-     "en": "Line of the day",
-     "it": "La frase del giorno",
-     "de": "Der Satz des Tages",
-     "es": "La frase del día",
-     "fr": "La phrase du jour",
-     "pt": "A frase do dia",
-     "nl": "De zin van de dag",
-     "pl": "Zdanie dnia",
-     "ru": "Фраза дня",
-     "tr": "Günün sözü",
-     "ja": "今日のひとこと",
-     "ko": "오늘의 한 줄",
-     "zh": "每日一句"
+     "en": "Your paths",
+     "it": "I tuoi percorsi",
+     "de": "Deine Wege",
+     "es": "Tus caminos",
+     "fr": "Tes chemins",
+     "pt": "Os teus caminhos",
+     "nl": "Jouw paden",
+     "pl": "Twoje ścieżki",
+     "ru": "Твои пути",
+     "tr": "Yolların",
+     "ja": "あなたの道のり",
+     "ko": "나의 길",
+     "zh": "你的路径"
     },
     "subtitle": {
-     "en": "Every line checked against where it was first written.",
-     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
-     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
-     "es": "Cada frase comprobada donde se escribió por primera vez.",
-     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
-     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
-     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
-     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
-     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
-     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
-     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
-     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
-     "zh": "每一句都对照过它最初写下的地方。"
-    },
-    "replacedBy": {
-     "subject": "path"
+     "en": "Where you are, and what comes next.",
+     "it": "Dove sei, e cosa viene dopo.",
+     "de": "Wo du stehst, und was als Nächstes kommt.",
+     "es": "Dónde estás y qué viene después.",
+     "fr": "Où tu en es, et ce qui vient ensuite.",
+     "pt": "Onde estás e o que vem a seguir.",
+     "nl": "Waar je bent, en wat er daarna komt.",
+     "pl": "Gdzie jesteś i co dalej.",
+     "ru": "Где ты сейчас и что дальше.",
+     "tr": "Neredesin, sırada ne var.",
+     "ja": "今いる場所と、次の一歩。",
+     "ko": "지금 어디까지 왔는지, 다음은 무엇인지.",
+     "zh": "你走到哪儿了，接下来是什么。"
     }
    },
    {
-    "_": "One shelf for what stood in four: the week’s book, then a course and a book in turn. See all is the page `learn` below, in place, with its chip lit. Builds that do not know it keep the shelves under it.",
-    "id": "books-courses",
-    "block": "books-courses",
-    "page": "learn",
-    "limit": 10,
+    "id": "inside",
+    "block": "inside",
+    "subjectPages": false,
     "title": {
-     "en": "Books & courses",
-     "it": "Libri e corsi",
-     "de": "Bücher & Kurse",
-     "es": "Libros y cursos",
-     "fr": "Livres et cours",
-     "pt": "Livros e cursos",
-     "nl": "Boeken & cursussen",
-     "pl": "Książki i kursy",
-     "ru": "Книги и курсы",
-     "tr": "Kitaplar ve kurslar",
-     "ja": "本とコース",
-     "ko": "책과 코스",
-     "zh": "书和课程"
+     "en": "Inside your subjects",
+     "it": "Dentro le tue materie",
+     "de": "In deinen Fächern",
+     "es": "Dentro de tus temas",
+     "fr": "Dans tes sujets",
+     "pt": "Dentro dos teus temas",
+     "nl": "Binnen je vakken",
+     "pl": "W twoich tematach",
+     "ru": "Внутри твоих тем",
+     "tr": "Konularının içinde",
+     "ja": "あなたの分野の中へ",
+     "ko": "내 주제 속으로",
+     "zh": "深入你的主题"
     },
     "subtitle": {
-     "en": "One idea, from start to finish.",
-     "it": "Un’idea, dall’inizio alla fine.",
-     "de": "Eine Idee, von Anfang bis Ende.",
-     "es": "Una idea, de principio a fin.",
-     "fr": "Une idée, du début à la fin.",
-     "pt": "Uma ideia, do princípio ao fim.",
-     "nl": "Eén idee, van begin tot eind.",
-     "pl": "Jedna myśl, od początku do końca.",
-     "ru": "Одна мысль от начала до конца.",
-     "tr": "Tek bir fikir, baştan sona.",
-     "ja": "ひとつの考えを、最初から最後まで。",
-     "ko": "하나의 생각을 처음부터 끝까지.",
-     "zh": "一个想法，从头到尾。"
+     "en": "Pick a theme and go deep, a few cards at a time.",
+     "it": "Scegli un tema e vai a fondo, poche carte alla volta.",
+     "de": "Wähle ein Thema und geh in die Tiefe, ein paar Karten auf einmal.",
+     "es": "Elige uno y profundiza, unas pocas cartas cada vez.",
+     "fr": "Choisis un thème et creuse, quelques cartes à la fois.",
+     "pt": "Escolhe um e aprofunda, poucas cartas de cada vez.",
+     "nl": "Kies een thema en ga de diepte in, een paar kaarten per keer.",
+     "pl": "Wybierz temat i wejdź głębiej, po kilka kart naraz.",
+     "ru": "Выбери тему и углубись, по несколько карточек за раз.",
+     "tr": "Bir tema seç ve derine in, her seferinde birkaç kart.",
+     "ja": "テーマを選んで、数枚ずつ深く学ぼう。",
+     "ko": "테마를 골라 몇 장씩 깊이 들어가 보세요.",
+     "zh": "选一个话题，每次几张卡片，深入下去。"
+    },
+    "replacedBy": "your-paths"
+   },
+   {
+    "id": "theme-day",
+    "block": "theme-day",
+    "subtitle": {
+     "en": "Today's theme. A new one tomorrow.",
+     "it": "Il tema di oggi. Domani uno nuovo.",
+     "de": "Das Thema von heute. Morgen ein neues.",
+     "es": "El tema de hoy. Mañana, otro.",
+     "fr": "Le thème du jour. Demain, un autre.",
+     "ja": "今日のテーマ。明日は新しいテーマです。",
+     "ko": "오늘의 주제. 내일은 새로운 주제예요.",
+     "nl": "Het thema van vandaag. Morgen een nieuw.",
+     "pl": "Temat na dziś. Jutro nowy.",
+     "pt": "O tema de hoje. Amanhã há outro.",
+     "ru": "Тема дня. Завтра будет новая.",
+     "tr": "Bugünün teması. Yarın yenisi.",
+     "zh": "今天的主题。明天换新的。"
     }
+   },
+   {
+    "id": "news-today",
+    "block": "news-today",
+    "title": {
+     "en": "Latest news",
+     "it": "Ultime notizie",
+     "de": "Neueste Nachrichten",
+     "es": "Últimas noticias",
+     "fr": "Dernières nouvelles",
+     "pt": "Últimas notícias",
+     "nl": "Laatste nieuws",
+     "pl": "Najnowsze wiadomości",
+     "ru": "Последние новости",
+     "tr": "Son haberler",
+     "ja": "最新ニュース",
+     "ko": "최신 뉴스",
+     "zh": "最新消息"
+    },
+    "subtitle": {
+     "en": "The stories of these days, and the why behind each.",
+     "it": "Le storie di questi giorni, e il perché di ognuna.",
+     "de": "Die Geschichten dieser Tage und das Warum dahinter.",
+     "es": "Las historias de estos días y el porqué de cada una.",
+     "fr": "Les histoires de ces jours-ci, et le pourquoi de chacune.",
+     "pt": "As histórias destes dias e o porquê de cada uma.",
+     "nl": "De verhalen van deze dagen, en het waarom erachter.",
+     "pl": "Historie tych dni i to, dlaczego się wydarzyły.",
+     "ru": "Истории этих дней и то, почему они случились.",
+     "tr": "Bu günlerin haberleri ve her birinin nedeni.",
+     "ja": "この数日のニュースと、その理由。",
+     "ko": "요 며칠의 이야기와 그 이유.",
+     "zh": "这几天的新闻，以及背后的原因。"
+    },
+    "look": "row"
+   },
+   {
+    "id": "top",
+    "block": "top"
    },
    {
     "_": "The page's second chapter: what waits for a longer moment. Above it, the day's things; under it, courses, books, what founders read and the skills; the feed's own head is the third.",
@@ -2494,6 +2419,7 @@
     "kind": "headline",
     "chapter": true,
     "gap": 48,
+    "subjectPages": false,
     "text": {
      "en": "When you have fifteen minutes",
      "it": "Quando hai un quarto d'ora",
@@ -2523,19 +2449,12 @@
      "ja": "コースと本。ひとつの考えを、最初から最後まで。",
      "ko": "코스와 책. 하나의 생각을 처음부터 끝까지.",
      "zh": "课程与书籍：一个想法，从头到尾。"
-    },
-    "replacedBy": "books-courses"
-   },
-   {
-    "id": "learn-for-1",
-    "block": "learn-for",
-    "index": 0,
-    "subjectPages": false,
-    "replacedBy": "books-courses"
+    }
    },
    {
     "id": "learn",
     "block": "learn",
+    "page": "learn",
     "books": false,
     "title": {
      "en": "Courses",
@@ -2567,12 +2486,48 @@
      "ko": "하나를 골라 잘하게 되세요.",
      "zh": "选一样，把它学好。"
     },
-    "limit": 12,
-    "replacedBy": "books-courses"
+    "limit": 12
+   },
+   {
+    "id": "founders",
+    "block": "founders",
+    "page": "learn",
+    "title": {
+     "en": "What founders read",
+     "it": "Cosa leggono i fondatori",
+     "de": "Was Gründer lesen",
+     "es": "Lo que leen los fundadores",
+     "fr": "Ce que lisent les fondateurs",
+     "pt": "O que leem os fundadores",
+     "nl": "Wat oprichters lezen",
+     "pl": "Co czytają założyciele",
+     "ru": "Что читают основатели",
+     "tr": "Kurucular ne okuyor",
+     "ja": "創業者が読む本",
+     "ko": "창업자들이 읽는 책",
+     "zh": "创始人读什么"
+    },
+    "subtitle": {
+     "en": "The books they recommended in public, in their own words, and where they said it.",
+     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
+     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
+     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
+     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
+     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
+     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
+     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
+     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
+     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
+     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
+     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
+     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
+    },
+    "subjectPages": false
    },
    {
     "id": "books",
     "block": "books",
+    "page": "learn",
     "lines": {
      "a-brief-history-of-time": {
       "en": "How the universe began, and may end"
@@ -2772,46 +2727,48 @@
      "ru": "Главные идеи бестселлеров, пять карточек на книгу, несколько минут на всё.",
      "tr": "Çok satan kitapların büyük fikirleri, kitap başına beş kart, toplamda birkaç dakika.",
      "zh": "畅销书的核心观点，每本五张卡片，总共几分钟。"
-    },
-    "replacedBy": {
-     "all": "books-courses"
     }
    },
    {
-    "id": "founders",
-    "block": "founders",
+    "id": "line-of-day",
+    "block": "line-of-day",
     "title": {
-     "en": "What founders read",
-     "it": "Cosa leggono i fondatori",
-     "de": "Was Gründer lesen",
-     "es": "Lo que leen los fundadores",
-     "fr": "Ce que lisent les fondateurs",
-     "pt": "O que leem os fundadores",
-     "nl": "Wat oprichters lezen",
-     "pl": "Co czytają założyciele",
-     "ru": "Что читают основатели",
-     "tr": "Kurucular ne okuyor",
-     "ja": "創業者が読む本",
-     "ko": "창업자들이 읽는 책",
-     "zh": "创始人读什么"
+     "en": "Line of the day",
+     "it": "La frase del giorno",
+     "de": "Der Satz des Tages",
+     "es": "La frase del día",
+     "fr": "La phrase du jour",
+     "pt": "A frase do dia",
+     "nl": "De zin van de dag",
+     "pl": "Zdanie dnia",
+     "ru": "Фраза дня",
+     "tr": "Günün sözü",
+     "ja": "今日のひとこと",
+     "ko": "오늘의 한 줄",
+     "zh": "每日一句"
     },
     "subtitle": {
-     "en": "The books they recommended in public, in their own words, and where they said it.",
-     "it": "I libri che hanno consigliato in pubblico, con le loro parole e dove l’hanno detto.",
-     "de": "Die Bücher, die sie öffentlich empfohlen haben, in ihren eigenen Worten, und wo sie es sagten.",
-     "es": "Los libros que recomendaron en público, con sus propias palabras, y dónde lo dijeron.",
-     "fr": "Les livres qu’ils ont recommandés en public, avec leurs propres mots, et où ils l’ont dit.",
-     "pt": "Os livros que recomendaram em público, com as suas palavras, e onde o disseram.",
-     "nl": "De boeken die ze in het openbaar aanraadden, in hun eigen woorden, en waar ze dat zeiden.",
-     "pl": "Książki, które publicznie polecili, ich własnymi słowami, i miejsce, gdzie to powiedzieli.",
-     "ru": "Книги, которые они советовали публично, их собственными словами, и где это было сказано.",
-     "tr": "Herkesin önünde önerdikleri kitaplar, kendi sözleriyle ve bunu nerede söyledikleriyle.",
-     "ja": "公の場ですすめた本を、本人の言葉と、それを語った場所とともに。",
-     "ko": "공개적으로 추천한 책을, 그들의 말과 그 말을 한 곳과 함께.",
-     "zh": "他们公开推荐过的书，附上原话和说话的出处。"
-    },
+     "en": "Every line checked against where it was first written.",
+     "it": "Ogni frase verificata là dove fu scritta per la prima volta.",
+     "de": "Jeder Satz geprüft an der Stelle, an der er zuerst stand.",
+     "es": "Cada frase comprobada donde se escribió por primera vez.",
+     "fr": "Chaque phrase vérifiée là où elle a été écrite pour la première fois.",
+     "pt": "Cada frase verificada onde foi escrita pela primeira vez.",
+     "nl": "Elke zin gecontroleerd op de plek waar hij voor het eerst stond.",
+     "pl": "Każde zdanie sprawdzone tam, gdzie zostało po raz pierwszy zapisane.",
+     "ru": "Каждая фраза сверена с тем местом, где её впервые написали.",
+     "tr": "Her söz ilk yazıldığı yerde doğrulandı.",
+     "ja": "どの言葉も、最初に書かれた場所で確かめています。",
+     "ko": "모든 문장은 처음 쓰인 곳에서 확인했어요.",
+     "zh": "每一句都对照过它最初写下的地方。"
+    }
+   },
+   {
+    "id": "learn-for-1",
+    "block": "learn-for",
+    "index": 0,
     "subjectPages": false,
-    "replacedBy": "books-courses"
+    "replacedBy": "your-paths"
    },
    {
     "id": "hard",

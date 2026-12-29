@@ -19,12 +19,17 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' show DateFormat;
 
 import '../../../data/pill_bank.dart';
 import '../../../data/topics.dart' show inkOn;
+import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
+import '../../../remote/remote.dart';
 import '../../../theme.dart';
+import '../../../widgets/explore/explore_engine.dart'
+    show exploreSections, isReplaced;
 import '../../../widgets/explore/section_look.dart' show colourOf;
 import '../../explore_block.dart';
 import '../bets/bet_host.dart';
@@ -59,6 +64,14 @@ const RemoteNumber kDailyMotion = RemoteNumber(
   min: 0,
   max: 1,
 );
+
+/// Whether the day's name stands level with the card's (TUESDAY), as a
+/// paper dates its front: the thing is that day's, and another one comes
+/// tomorrow.
+const RemoteFlag kDailyWeekday = RemoteFlag('daily.weekday', fallback: true);
+
+/// Whether a line under it says what tomorrow's is.
+const RemoteFlag kDailyTomorrow = RemoteFlag('daily.tomorrow', fallback: true);
 
 /// What the block draws.
 const Set<String> kDailyKinds = {
@@ -248,9 +261,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         isRead: (p) => !ExploreShelves.of(host).unread(p),
       );
       if (items.isEmpty) return null;
-      return SectionFrame(
-        title: section.title(host.language),
-        line: section.subtitle(host.language),
+      return _DayFrame(
+        host: host,
+        section: section,
         child: kind == 'hard'
             ? HardRow(host: host, section: section, items: items)
             : PosterRow(
@@ -282,9 +295,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         section: section,
         item: items.first,
       );
-      return SectionFrame(
-        title: section.title(host.language),
-        line: section.subtitle(host.language),
+      return _DayFrame(
+        host: host,
+        section: section,
         child: StanceRow(
           host: host,
           section: section,
@@ -332,9 +345,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         away: card._word('away', 'off by {n}'),
         exact: card._word('exact', 'Spot on'),
       );
-      return SectionFrame(
-        title: section.title(host.language),
-        line: section.subtitle(host.language),
+      return _DayFrame(
+        host: host,
+        section: section,
         child: PlayRow(
           height: kDailyGuess,
           items: items,
@@ -357,9 +370,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         item: item,
       );
       host.seen(section, item.pill!);
-      return SectionFrame(
-        title: section.title(host.language),
-        line: section.subtitle(host.language),
+      return _DayFrame(
+        host: host,
+        section: section,
         child: Builder(
           builder: (context) => NumberOpen(
             item: item,
@@ -370,9 +383,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         ),
       );
     }
-    return SectionFrame(
-      title: section.title(host.language),
-      line: section.subtitle(host.language),
+    return _DayFrame(
+      host: host,
+      section: section,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: Center(
@@ -389,6 +402,123 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
       ),
     );
   }
+}
+
+/// The day's thing under its name: the weekday at the right, level with it,
+/// and what tomorrow's is underneath, so a reader sees at a glance that this
+/// one is today's and that every day brings its own (the owner, 29 December
+/// 2026, looked at the page and thought the day's things gone).
+class _DayFrame extends StatelessWidget {
+  const _DayFrame({
+    required this.host,
+    required this.section,
+    required this.child,
+  });
+
+  final ExploreHost host;
+  final ExploreSection section;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final RemoteContext who = host.app.remoteContext(host.language);
+    // A thing for certain days, not one that stands there all week.
+    final bool ofADay = weekdaysOf(section.audience).isNotEmpty;
+    final String? next = ofADay && kDailyTomorrow.on(who)
+        ? tomorrowsTitle(host, section, who)
+        : null;
+    return SectionFrame(
+      title: section.title(host.language),
+      line: section.subtitle(host.language),
+      trailing: ofADay && kDailyWeekday.on(who)
+          ? Text(
+              _weekday(context, who.now),
+              key: const ValueKey('daily-weekday'),
+              style: AppText.label(
+                size: 12,
+                spacing: 1.1,
+                color: context.p.inkFaint,
+              ),
+            )
+          : null,
+      child: next == null
+          ? child
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                child,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  child: _tomorrow(context, next),
+                ),
+              ],
+            ),
+    );
+  }
+
+  static String _weekday(BuildContext context, DateTime day) {
+    final Locale locale = Localizations.localeOf(context);
+    final String name = DateFormat.EEEE(locale.toLanguageTag()).format(day);
+    return locale.languageCode == 'tr'
+        ? name.replaceAll('i', 'İ').toUpperCase()
+        : name.toUpperCase();
+  }
+
+  /// "Tomorrow: Take a guess", the name a step brighter than the word.
+  Widget _tomorrow(BuildContext context, String what) {
+    final String line = context.l10n.dailyTomorrow(what);
+    final int at = line.indexOf(what);
+    final Color ink = context.p.ink;
+    return Text.rich(
+      key: const ValueKey('daily-tomorrow'),
+      TextSpan(
+        children: [
+          TextSpan(text: line.substring(0, at)),
+          TextSpan(
+            text: what,
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: ink.withValues(alpha: 0.82),
+            ),
+          ),
+          TextSpan(text: line.substring(at + what.length)),
+        ],
+      ),
+      style: AppText.body(
+        size: 13,
+        height: 1.3,
+        color: ink.withValues(alpha: 0.5),
+      ),
+    );
+  }
+}
+
+/// The name of the thing tomorrow brings where [today]'s section stands:
+/// the first of the document's own, of this block, that is for tomorrow's
+/// weekday and for the reader [who] will be then. Null when tomorrow has
+/// none, or the same section again.
+String? tomorrowsTitle(
+  ExploreHost host,
+  ExploreSection today,
+  RemoteContext who,
+) {
+  final DateTime now = who.now;
+  final RemoteContext then = RemoteContext(
+    platform: who.platform,
+    build: who.build,
+    language: who.language,
+    plus: who.plus,
+    trial: who.trial,
+    daysSinceInstall: who.daysSinceInstall + 1,
+    now: DateTime(now.year, now.month, now.day + 1, now.hour, now.minute),
+  );
+  for (final ExploreSection s in exploreSections(Remote.config)) {
+    if (s.block != const DailyCardBlock().name) continue;
+    if (weekdaysOf(s.audience).isEmpty || isReplaced(s)) continue;
+    if (!Audience.allows(s.audience, then, salt: s.id)) continue;
+    return s.id == today.id ? null : s.title(host.language);
+  }
+  return null;
 }
 
 /// The card itself, whichever of the five it is.
@@ -674,7 +804,10 @@ class NumberLines extends StatelessWidget {
         text: item.text('line'),
         children: [
           if (lit != null)
-            TextSpan(text: '\n$lit', style: _strong.copyWith(color: accent)),
+            TextSpan(
+              text: '\n$lit',
+              style: _strong.copyWith(color: accent),
+            ),
         ],
       ),
       style: base,

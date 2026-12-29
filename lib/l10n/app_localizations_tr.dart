@@ -10274,4 +10274,25 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get giftLossBooks =>
       'Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır.';
+
+  @override
+  String get topTenTitle => 'Astute’un ilk onu';
+
+  @override
+  String get topTenLine => 'Bir arkadaşa ilk göstereceğimiz on kart.';
+
+  @override
+  String get topTenLineMonday =>
+      'Bir arkadaşa ilk göstereceğimiz on kart. Her pazartesi yeni.';
+
+  @override
+  String get topTenAllRead => 'Onu da okundu.';
+
+  @override
+  String get topTenAllReadMonday => 'Onu da okundu. Pazartesi on yeni kart.';
+
+  @override
+  String dailyTomorrow(String what) {
+    return 'Yarın: $what';
+  }
 }

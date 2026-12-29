@@ -357,15 +357,23 @@ class ThemeDayBlock extends ExploreBlock with SectionLayout {
         ? host.subject
         : topicKeyForName(host.subject!);
     if (subject == null) return null;
-    final themes = InsideBlock.pick(app, subject, PillBank.live, 99);
+    // The themes with a row in them: a turn that fell on one of a card or
+    // two left the page with no theme that day.
+    final themes = [
+      for (final t in InsideBlock.pick(app, subject, PillBank.live, 99))
+        if (t.cards.length >= 3) t,
+    ];
     if (themes.isEmpty) return null;
     final int day = app.today.difference(DateTime(2026)).inDays;
     final t = turnOf(themes, day);
+    // The ones not read yet first, and of them those judged best.
     final List<Pill> cards = [
-      ...t.cards.where((c) => !app.seenIds.contains(c.id)),
-      ...t.cards.where((c) => app.seenIds.contains(c.id)),
+      for (final bool read in const [false, true])
+        for (int pick = 2; pick >= 0; pick--)
+          ...t.cards.where(
+            (c) => app.seenIds.contains(c.id) == read && c.pick == pick,
+          ),
     ].take(section.limit ?? kCount.value).toList();
-    if (cards.length < 3) return null;
     final l = context.l10n;
     final String name = l.themeOf(t.genre);
     return ShelfFrame(

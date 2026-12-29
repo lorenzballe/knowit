@@ -11165,4 +11165,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get giftLossBooks =>
       'Одна бесплатная книга в неделю и твой первый курс. Остальное — в Astute+.';
+
+  @override
+  String get topTenTitle => 'Топ-10 от Astute';
+
+  @override
+  String get topTenLine => 'Десять, которые мы бы показали другу первыми.';
+
+  @override
+  String get topTenLineMonday =>
+      'Десять, которые мы бы показали другу. Новые каждый понедельник.';
+
+  @override
+  String get topTenAllRead => 'Все десять прочитаны.';
+
+  @override
+  String get topTenAllReadMonday =>
+      'Все десять прочитаны. В понедельник будет десять новых.';
+
+  @override
+  String dailyTomorrow(String what) {
+    return 'Завтра: $what';
+  }
 }

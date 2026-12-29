@@ -15,6 +15,7 @@ import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
+import 'package:astuto/explore/blocks/core/shelf_blocks.dart' show TopBlock;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/less_more.dart';
@@ -109,7 +110,7 @@ import 'package:astuto/explore/blocks/bets/parts.dart' show BetButton;
 import 'package:astuto/retention/weekly_goal.dart';
 import 'package:astuto/widgets/foot_fade.dart' show kFootFade;
 import 'package:astuto/widgets/first_day.dart'
-    show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing;
+    show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing, kFirstDayType;
 import 'package:astuto/widgets/profile_tip.dart' show kProfileTipDay;
 import 'package:astuto/widgets/reminder_ask.dart';
 
@@ -303,6 +304,10 @@ final List<Object> _declared = [
   kDailyGuesses,
   kDailyGuess,
   kDailyClaim,
+  kDailyClaimType,
+  kDailyWeekday,
+  kDailyTomorrow,
+  TopBlock.kTopTen,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,
   AppState.kPushAskFlag,
@@ -346,6 +351,7 @@ final List<Object> _declared = [
   kFirstDayAskAgain,
   kFirstDayRing,
   kFirstDayCard,
+  kFirstDayType,
   kProfileTipDay,
   AppState.kPlaceFirstAskKnob,
   AppState.kPlaceLastAskKnob,

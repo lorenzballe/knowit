@@ -2419,5 +2419,11 @@
   "craftingFive": "Je choisis tes cinq premières…",
   "giftEndRight": "réponses justes",
   "giftEndSubjects": "{n, plural, =1{sujet} other{sujets}}",
-  "giftLossBooks": "Un livre gratuit par semaine et ton premier cours. Les autres restent avec Astute+."
+  "giftLossBooks": "Un livre gratuit par semaine et ton premier cours. Les autres restent avec Astute+.",
+  "topTenTitle": "Le top 10 d’Astute",
+  "topTenLine": "Les dix à montrer en premier à un ami.",
+  "topTenLineMonday": "Les dix à montrer à un ami. Nouvelles chaque lundi.",
+  "topTenAllRead": "Les dix sont lues.",
+  "topTenAllReadMonday": "Les dix sont lues. Dix nouvelles lundi.",
+  "dailyTomorrow": "Demain : {what}"
 }

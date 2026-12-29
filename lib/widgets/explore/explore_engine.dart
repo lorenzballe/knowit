@@ -78,6 +78,17 @@ List<ExplorePage> explorePages(RemoteConfig config) {
 RemoteConfig? _pagesFrom;
 List<ExplorePage> _pages = const [];
 
+/// The page of Explore that [section]'s See all goes to on [host]
+/// (`"page": "learn"`), its chip lit and everything of its kind under it;
+/// null where the section names none, or one the document does not have, or
+/// on a subject's page, whose own list is narrower than that one: the shelf
+/// then opens its own.
+String? seeAllPage(ExploreHost host, ExploreSection section) {
+  final String? id = section.get<String>('page');
+  if (id == null || host.subject != null || host.page == id) return null;
+  return explorePages(Remote.config).any((p) => p.id == id) ? id : null;
+}
+
 ExploreSection? _sectionOf(Map<String, Object?> json) {
   try {
     return ExploreSection.fromJson(json);

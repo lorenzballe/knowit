@@ -1,9 +1,9 @@
 /// Something to have a view on (daily_card_block.dart, the kind `side`):
 /// wide cards in a row, each a claim and a scale from one end to the other
 /// to stand anywhere on, the middle too. Once the reader has said, a page
-/// has the best that can be said each way, the far side first, each on its
-/// own colour, a question to leave with, and the scale again: who moves
-/// after reading sees where they began.
+/// has the best that can be said each way, one voice at a time and the far
+/// one first, then a question to leave with; the scale stays over them, and
+/// who moves after reading sees where they began.
 library;
 
 import 'dart:math' as math;
@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
 import '../../../theme.dart';
@@ -36,6 +37,16 @@ const RemoteNumber kDailyClaim = RemoteNumber(
   fallback: 302,
   min: 264,
   max: 400,
+);
+
+/// How large the page behind a claim is set where it fits: 0 the largest of
+/// its six sizes, 5 the smallest. The page always goes on to a smaller one
+/// by itself, on a phone or with a claim that needs it to stand whole.
+const RemoteNumber kDailyClaimType = RemoteNumber(
+  'daily.claimType',
+  fallback: 0,
+  min: 0,
+  max: 5,
 );
 
 /// What the cards say of themselves, whatever the claim.
@@ -309,11 +320,17 @@ class _PlaceWord extends StatelessWidget {
     required this.words,
     required this.no,
     required this.yes,
+    this.asks,
   });
 
   final double? at;
   final StanceWords words;
   final Color no, yes;
+
+  /// What is asked in its place, when the scale asks again.
+  final String? asks;
+
+  static TextStyle get style => AppText.body(size: 16, weight: FontWeight.w600);
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -323,14 +340,12 @@ class _PlaceWord extends StatelessWidget {
         milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 160,
       ),
       child: Text(
-        at == null ? words.slide : words.places[_place(at!)],
-        key: ValueKey(at == null ? -1 : _place(at!)),
+        asks ?? (at == null ? words.slide : words.places[_place(at!)]),
+        key: ValueKey(asks ?? (at == null ? -1 : _place(at!))),
         textAlign: TextAlign.center,
-        style: AppText.body(
-          size: 16,
-          weight: FontWeight.w600,
-          color: at == null
-              ? const Color(0xCCFFFFFF)
+        style: style.copyWith(
+          color: asks != null || at == null
+              ? const Color(0xE6FFFFFF)
               : stanceTone(at!, no, yes),
         ),
       ),
@@ -372,8 +387,13 @@ class _TwoLights extends CustomPainter {
       old.at != at || old.no != no || old.yes != yes;
 }
 
-/// A claim's page: the scale, both cases and the question to leave with,
-/// then the next claim.
+/// A claim's page, whole on a phone without scrolling. The claim and its
+/// scale stay at the top; under them the reasons come one at a time, the
+/// far side's first, then the near one's, then a question to leave with.
+/// Whoever speaks lights the page from its own edge, the case against from
+/// the left and the case for from the right, as they stand on the scale.
+/// The scale can be moved at any moment, and who moves sees where they
+/// began.
 class StancePage extends StatefulWidget {
   const StancePage({
     super.key,
@@ -396,25 +416,17 @@ class StancePage extends StatefulWidget {
 
 class _StancePageState extends State<StancePage> {
   late int _on = widget.start;
-  final ScrollController _list = ScrollController();
-
-  @override
-  void dispose() {
-    _list.dispose();
-    super.dispose();
-  }
 
   void _next() {
     HapticFeedback.selectionClick();
     setState(() => _on++);
-    _list.jumpTo(0);
   }
 
   @override
   Widget build(BuildContext context) {
-    final EdgeInsets safe = MediaQuery.paddingOf(context);
     final Pill pill = widget.items[_on].pill!;
     final bool last = _on == widget.items.length - 1;
+    final bool still = MediaQuery.disableAnimationsOf(context);
     // Always at night, as the card it comes from.
     return Theme(
       data: buildAstutoTheme(Brightness.dark),
@@ -423,59 +435,25 @@ class _StancePageState extends State<StancePage> {
         child: Scaffold(
           backgroundColor: Colors.black,
           body: Stack(
+            fit: StackFit.expand,
             children: [
-              ListView(
-                key: const ValueKey('stance-page'),
-                controller: _list,
-                padding: EdgeInsets.only(
-                  top: safe.top + 76,
-                  bottom: safe.bottom + 32,
-                ),
-                children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 620),
-                      child: _StanceWhole(
-                        key: ValueKey('whole-${pill.id}'),
-                        item: widget.items[_on],
-                        said: widget.of(pill),
-                        words: widget.words,
-                        onSettle: (at) {
-                          widget.onSettle(pill, at);
-                          setState(() {});
-                        },
-                        onNext: last ? null : _next,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              // What scrolls by goes dark under the clock and the way back.
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                height: safe.top + 74,
-                child: const IgnorePointer(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black,
-                          Color(0xE6000000),
-                          Color(0x00000000),
-                        ],
-                        stops: [0, .55, 1],
-                      ),
-                    ),
-                  ),
+              AnimatedSwitcher(
+                duration: Duration(milliseconds: still ? 0 : 420),
+                child: _StanceWhole(
+                  key: ValueKey('whole-${pill.id}'),
+                  item: widget.items[_on],
+                  said: widget.of(pill),
+                  words: widget.words,
+                  onSettle: (at) {
+                    widget.onSettle(pill, at);
+                    setState(() {});
+                  },
+                  onNext: last ? null : _next,
                 ),
               ),
               Positioned(
                 left: 16,
-                top: safe.top + 6,
+                top: MediaQuery.paddingOf(context).top + 6,
                 child: BackCircle(
                   floating: true,
                   onPressed: () => Navigator.of(context).maybePop(),
@@ -488,6 +466,27 @@ class _StancePageState extends State<StancePage> {
     );
   }
 }
+
+/// What one voice says: its label, its headline, its reasons.
+typedef _Voice = ({String label, String title, String? text, double side});
+
+/// The type a claim's page is set in, from the largest: a phone takes the
+/// first that leaves nothing out.
+typedef _Set = ({
+  double claim,
+  double title,
+  double body,
+  double scale,
+  double gap,
+});
+const List<_Set> _sets = [
+  (claim: 31, title: 37, body: 19, scale: 86, gap: 36),
+  (claim: 29, title: 35, body: 18.5, scale: 82, gap: 32),
+  (claim: 27, title: 32, body: 18, scale: 78, gap: 28),
+  (claim: 25, title: 29, body: 17, scale: 70, gap: 20),
+  (claim: 23, title: 26, body: 16, scale: 60, gap: 14),
+  (claim: 22, title: 24, body: 15.5, scale: 54, gap: 10),
+];
 
 class _StanceWhole extends StatefulWidget {
   const _StanceWhole({
@@ -510,7 +509,23 @@ class _StanceWhole extends StatefulWidget {
 }
 
 class _StanceWholeState extends State<_StanceWhole> {
+  final PageController _pages = PageController();
   double? _finger;
+  int _page = 0;
+
+  /// Whether the scale was taken again once the last question was asked.
+  bool _again = false;
+
+  /// The page's own sizes, on a phone with the room and on a low one.
+  static const double _side = 22;
+  static const double _button = 54;
+  static const double _foot = 16;
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
 
   void _move(double at) {
     final double to = at.clamp(-1, 1);
@@ -518,7 +533,10 @@ class _StanceWholeState extends State<_StanceWhole> {
     if (was == null || _place(was) != _place(to)) {
       HapticFeedback.selectionClick();
     }
-    setState(() => _finger = to);
+    setState(() {
+      _finger = to;
+      if (_page > 1) _again = true;
+    });
   }
 
   void _settle() {
@@ -528,6 +546,58 @@ class _StanceWholeState extends State<_StanceWhole> {
     widget.onSettle(at);
   }
 
+  void _turn(int to) {
+    HapticFeedback.selectionClick();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _pages.jumpToPage(to);
+    } else {
+      _pages.animateToPage(
+        to,
+        duration: const Duration(milliseconds: 520),
+        curve: Curves.easeInOutCubic,
+      );
+    }
+  }
+
+  /// The far side first: it is the one worth hearing.
+  List<_Voice> _voices(Stance said) => [
+    for (final int i in said.first > 0 ? const [1, 0] : const [0, 1])
+      (
+        label: i == 0 ? widget.words.before : widget.words.against,
+        title: widget.item.sides[i].title,
+        text: widget.item.sides[i].text,
+        side: i == 0 ? 1 : -1,
+      ),
+    if (widget.item.text('ask') case final String ask)
+      (label: widget.words.ask, title: ask, text: null, side: 0),
+  ];
+
+  /// How strongly each edge is lit: the left one, the right one.
+  (double, double) _lit(List<_Voice> voices) {
+    if (voices.isEmpty) {
+      final double at = _finger ?? 0;
+      return (
+        (.34 - .66 * at).clamp(0, 1).toDouble(),
+        (.34 + .66 * at).clamp(0, 1).toDouble(),
+      );
+    }
+    double left(double side) => side < 0 ? 1 : (side > 0 ? 0 : .5);
+    final double page =
+        _pages.hasClients && _pages.position.hasContentDimensions
+        ? (_pages.page ?? _page.toDouble())
+        : _page.toDouble();
+    final int from = page.floor().clamp(0, voices.length - 1);
+    final int to = page.ceil().clamp(0, voices.length - 1);
+    final double t = Curves.easeInOut.transform(
+      (page - from).clamp(0, 1).toDouble(),
+    );
+    final double l =
+        left(voices[from].side) * (1 - t) + left(voices[to].side) * t;
+    final double r =
+        left(-voices[from].side) * (1 - t) + left(-voices[to].side) * t;
+    return (l, r);
+  }
+
   @override
   Widget build(BuildContext context) {
     final StanceWords words = widget.words;
@@ -535,163 +605,472 @@ class _StanceWholeState extends State<_StanceWhole> {
     final Color yes = _yesOf(widget.item);
     final Stance? said = widget.said;
     final double? at = _finger ?? said?.at;
-    final sides = widget.item.sides;
+    final EdgeInsets safe = MediaQuery.paddingOf(context);
     final bool still = MediaQuery.disableAnimationsOf(context);
-    final Widget scale = _Scale(
-      key: const ValueKey('stance-scale'),
-      at: at,
-      first: said?.first,
-      no: no,
-      yes: yes,
-      says: (to) => words.places[_place(to.clamp(-1, 1))],
-      onMove: _move,
-      onSettle: _settle,
-    );
-    final Widget ends = Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(child: _End(words.disagree, no, TextAlign.start)),
-        Expanded(child: _End(words.agree, yes, TextAlign.end)),
-      ],
-    );
-    final Widget claim = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 22),
-      child: DailyTitle(widget.item.text('question')!, size: 40),
-    );
-    if (said == null) {
-      // A claim met here first: say where you stand, then hear both.
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          claim,
-          const SizedBox(height: 60),
-          Center(
-            child: _PlaceWord(at: at, words: words, no: no, yes: yes),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: Column(children: [scale, ends]),
-          ),
-        ],
-      );
-    }
-    final bool moved = _place(said.first) != _place(said.at);
-    // The far side first: it is the one worth hearing.
-    final List<int> order = said.first > 0 ? const [1, 0] : const [0, 1];
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: still ? 1 : 0, end: 1),
-      duration: const Duration(milliseconds: 620),
-      curve: Curves.easeOutCubic,
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 22 * (1 - t)),
-          child: child,
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          claim,
-          const SizedBox(height: 16),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: Row(
-              children: [
-                Container(
-                  width: 12,
-                  height: 12,
-                  decoration: BoxDecoration(
-                    color: stanceTone(said.first, no, yes),
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    words.places[_place(said.first)],
-                    style: AppText.body(
-                      size: 18,
-                      weight: FontWeight.w600,
-                      color: stanceTone(said.first, no, yes),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 32),
-          for (final int i in order) ...[
-            _Case(
-              label: i == 0 ? words.before : words.against,
-              colour: i == 0 ? yes : no,
-              title: sides[i].title,
-              text: sides[i].text,
-            ),
-            const SizedBox(height: 10),
+    final List<_Voice> voices = said == null ? const [] : _voices(said);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final double top = safe.top + 64;
+        final double room = box.maxHeight - top - safe.bottom - _foot;
+        final bool low = room < 640;
+        final double wide = math.min(box.maxWidth, 560);
+        Widget scale(double tall) => _Scale(
+          key: const ValueKey('stance-scale'),
+          at: at,
+          first: said?.first,
+          no: no,
+          yes: yes,
+          tall: tall,
+          says: (to) => words.places[_place(to.clamp(-1, 1))],
+          onMove: _move,
+          onSettle: _settle,
+        );
+        final Widget ends = Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(child: _End(words.disagree, no, TextAlign.start)),
+            Expanded(child: _End(words.agree, yes, TextAlign.end)),
           ],
-          if (widget.item.text('ask') case final String ask)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 46, 22, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    words.ask,
-                    style: AppText.body(
-                      size: 16,
-                      weight: FontWeight.w600,
-                      color: const Color(0x99FFFFFF),
+        );
+        // At the end the scale asks again, until it is taken.
+        final bool asks =
+            said != null &&
+            voices[_page].side == 0 &&
+            _finger == null &&
+            !_again;
+        final Widget place = _PlaceWord(
+          at: at,
+          words: words,
+          no: no,
+          yes: yes,
+          asks: asks ? words.now : null,
+        );
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            RepaintBoundary(
+              child: AnimatedBuilder(
+                animation: _pages,
+                builder: (context, _) {
+                  final (double, double) lit = _lit(voices);
+                  return CustomPaint(
+                    painter: _EdgeLights(
+                      left: lit.$1,
+                      right: lit.$2,
+                      no: no,
+                      yes: yes,
+                      // Beside whoever speaks: under the scale, or level
+                      // with it while the claim waits for an answer.
+                      at: said == null ? .62 : .68,
+                    ),
+                  );
+                },
+              ),
+            ),
+            Positioned.fill(
+              top: top,
+              child: SingleChildScrollView(
+                key: const ValueKey('stance-page'),
+                physics: const ClampingScrollPhysics(),
+                padding: EdgeInsets.only(bottom: safe.bottom + _foot),
+                child: Center(
+                  child: SizedBox(
+                    width: wide,
+                    child: AnimatedSwitcher(
+                      duration: Duration(milliseconds: still ? 0 : 560),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: const Interval(.6, 1),
+                      transitionBuilder: (child, a) => FadeTransition(
+                        opacity: a,
+                        child: SlideTransition(
+                          position: Tween<Offset>(
+                            begin: const Offset(0, .03),
+                            end: Offset.zero,
+                          ).animate(a),
+                          child: child,
+                        ),
+                      ),
+                      child: said == null
+                          ? _asked(room, low, place, scale, ends)
+                          : _heard(
+                              context,
+                              voices: voices,
+                              room: room,
+                              wide: wide,
+                              moved:
+                                  _finger == null &&
+                                  _place(said.first) != _place(said.at),
+                              place: place,
+                              scale: scale,
+                              ends: ends,
+                            ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  DailyTitle(ask, size: 34),
-                ],
+                ),
               ),
             ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(22, 52, 22, 0),
-            child: Column(
-              children: [
-                Text(
-                  moved && _finger == null ? words.moved : words.now,
-                  textAlign: TextAlign.center,
-                  style: AppText.body(
-                    size: 16,
-                    weight: FontWeight.w600,
-                    color: const Color(0x99FFFFFF),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  words.places[_place(at!)],
-                  textAlign: TextAlign.center,
-                  style: AppText.display(
-                    size: 28,
-                    weight: FontWeight.w600,
-                    height: 1.1,
-                    color: stanceTone(at, no, yes),
-                  ),
-                ),
-                scale,
-                ends,
-              ],
-            ),
-          ),
-          if (widget.onNext case final VoidCallback next)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 44, 22, 0),
-              child: DailyButton(
-                words.next,
-                key: const ValueKey('stance-next'),
-                onTap: next,
-              ),
-            ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
+
+  /// A claim met here first: say where you stand, then hear both. The
+  /// scale stands where a thumb reaches it.
+  Widget _asked(
+    double room,
+    bool low,
+    Widget place,
+    Widget Function(double tall) scale,
+    Widget ends,
+  ) => ConstrainedBox(
+    key: const ValueKey('asked'),
+    constraints: BoxConstraints(minHeight: room),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: EdgeInsets.fromLTRB(_side, low ? 10 : 24, _side, 24),
+          child: DailyTitle(widget.item.text('question')!, size: low ? 34 : 42),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side),
+          child: Column(
+            children: [place, const SizedBox(height: 4), scale(108), ends],
+          ),
+        ),
+        const SizedBox(height: 24),
+      ],
+    ),
+  );
+
+  Widget _heard(
+    BuildContext context, {
+    required List<_Voice> voices,
+    required double room,
+    required double wide,
+    required bool moved,
+    required Widget place,
+    required Widget Function(double tall) scale,
+    required Widget ends,
+  }) {
+    final StanceWords words = widget.words;
+    final String claim = widget.item.text('question')!;
+    final TextScaler scaler = MediaQuery.textScalerOf(context);
+    final TextStyle base = DefaultTextStyle.of(context).style;
+    double tall(String text, TextStyle style) {
+      final TextPainter p = TextPainter(
+        text: TextSpan(text: text, style: base.merge(style)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout(maxWidth: wide - 2 * _side);
+      final double h = p.height;
+      p.dispose();
+      return h;
+    }
+
+    // What stands over the voices and under them, and the most any of them
+    // needs, in the largest type that leaves nothing out: the voices take
+    // what is left of the page, never less than that.
+    const double under = 14 + 6 + 16 + _button;
+    double most(Iterable<String> texts, TextStyle style) =>
+        texts.map((t) => tall(t, style)).reduce(math.max);
+    final double standing = most([
+      ...words.places,
+      if (voices.last.side == 0) words.now,
+    ], _PlaceWord.style);
+    final double edges = most([words.disagree, words.agree], _End.style);
+    final double label = most([
+      for (final _Voice v in voices) v.label,
+    ], _VoicePage.labelStyle);
+    late _Set set;
+    double over = 0;
+    double need = 0;
+    for (set in _sets.skip(kDailyClaimType.value)) {
+      over =
+          tall(claim, _VoicePage.titleOf(set.claim)) +
+          set.gap * .6 +
+          standing +
+          set.scale +
+          edges +
+          set.gap;
+      need = 0;
+      for (final _Voice v in voices) {
+        need = math.max(
+          need,
+          label +
+              _VoicePage.gap +
+              tall(v.title, _VoicePage.titleOf(set.title)) +
+              _VoicePage.under +
+              tall(v.text ?? words.moved, _VoicePage.bodyOf(set.body)),
+        );
+      }
+      if (over + need + under <= room) break;
+    }
+    final int last = voices.length - 1;
+    final String next = _page < last
+        ? voices[_page + 1].label
+        : widget.onNext != null
+        ? words.next
+        : context.l10n.skillsDone;
+    return Column(
+      key: const ValueKey('heard'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side),
+          child: DailyTitle(claim, size: set.claim),
+        ),
+        SizedBox(height: set.gap * .6),
+        place,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: _side),
+          child: Column(children: [scale(set.scale), ends]),
+        ),
+        SizedBox(height: set.gap),
+        SizedBox(
+          height: math.max(need, room - over - under),
+          child: PageView(
+            key: const ValueKey('stance-voices'),
+            controller: _pages,
+            onPageChanged: (i) => setState(() => _page = i),
+            children: [
+              for (final _Voice v in voices)
+                _VoicePage(
+                  voice: v,
+                  set: set,
+                  tone: v.side == 0
+                      ? null
+                      : v.side < 0
+                      ? _noOf(widget.item)
+                      : _yesOf(widget.item),
+                  text: v.text ?? (moved ? words.moved : null),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        _VoiceDots(pages: _pages, count: voices.length, on: _page),
+        const SizedBox(height: 16),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: DailyButton(
+            next,
+            key: ValueKey(
+              _page < last
+                  ? 'stance-voice'
+                  : widget.onNext != null
+                  ? 'stance-next'
+                  : 'stance-done',
+            ),
+            onTap: _page < last
+                ? () => _turn(_page + 1)
+                : widget.onNext ?? () => Navigator.of(context).maybePop(),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One voice, under the scale: who it is, in its own colour, the headline
+/// of its case, and its reasons.
+class _VoicePage extends StatelessWidget {
+  const _VoicePage({
+    required this.voice,
+    required this.set,
+    required this.tone,
+    required this.text,
+  });
+
+  final _Voice voice;
+  final _Set set;
+
+  /// Its side's colour, or null for the question, which takes none.
+  final Color? tone;
+  final String? text;
+
+  static const double gap = 10;
+  static const double under = 14;
+
+  static TextStyle get labelStyle =>
+      AppText.body(size: 16, weight: FontWeight.w700);
+
+  static TextStyle titleOf(double size) => AppText.display(
+    size: size,
+    weight: FontWeight.w600,
+    height: DailyTitle.leading,
+    spacing: -size * .027,
+  );
+
+  static TextStyle bodyOf(double size) => AppText.body(
+    size: size,
+    weight: FontWeight.w500,
+    height: 1.44,
+    color: const Color(0xE6FFFFFF),
+  );
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: _StanceWholeState._side),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          voice.label,
+          style: labelStyle.copyWith(
+            // Lighter than the light it stands in.
+            color: tone == null
+                ? const Color(0xB8FFFFFF)
+                : Color.lerp(tone, Colors.white, .3),
+          ),
+        ),
+        const SizedBox(height: gap),
+        DailyTitle(
+          voice.title,
+          size: set.title,
+          color: const Color(0xFFF7F6F2),
+        ),
+        if (text case final String text) ...[
+          const SizedBox(height: under),
+          Text(text, style: bodyOf(set.body)),
+        ],
+      ],
+    ),
+  );
+}
+
+/// Which voice is speaking, of how many.
+class _VoiceDots extends StatelessWidget {
+  const _VoiceDots({
+    required this.pages,
+    required this.count,
+    required this.on,
+  });
+
+  final PageController pages;
+  final int count;
+  final int on;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: AnimatedBuilder(
+      animation: pages,
+      builder: (context, _) {
+        final double page =
+            pages.hasClients && pages.position.hasContentDimensions
+            ? (pages.page ?? on.toDouble())
+            : on.toDouble();
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            for (int i = 0; i < count; i++)
+              Container(
+                width: 6 + 16 * (1 - (page - i).abs()).clamp(0, 1),
+                height: 6,
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                decoration: BoxDecoration(
+                  color: Color.lerp(
+                    const Color(0x4DFFFFFF),
+                    const Color(0xFFF2F1EC),
+                    (1 - (page - i).abs()).clamp(0, 1),
+                  ),
+                  borderRadius: BorderRadius.circular(3),
+                ),
+              ),
+          ],
+        );
+      },
+    ),
+  );
+}
+
+/// A light from each edge of the page, the cold one on the left and the
+/// warm one on the right, as strong as its side is speaking: a bright line
+/// on the edge itself, and the glow it throws across the dark.
+class _EdgeLights extends CustomPainter {
+  const _EdgeLights({
+    required this.left,
+    required this.right,
+    required this.no,
+    required this.yes,
+    required this.at,
+  });
+
+  final double left, right;
+  final Color no, yes;
+
+  /// How far down the page the light is brightest.
+  final double at;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    void light(double x, Color colour, double much) {
+      if (much <= .01) return;
+      final double y = size.height * at;
+      final Rect all = Offset.zero & size;
+      // The glow: taller than wide, so it reads as an edge and not a ball.
+      final double rx = size.width * (.66 + .3 * much);
+      final double ry = size.height * .5;
+      canvas
+        ..save()
+        ..clipRect(all)
+        ..translate(x, y)
+        ..scale(rx, ry)
+        ..drawCircle(
+          Offset.zero,
+          1,
+          Paint()
+            ..shader = RadialGradient(
+              colors: [
+                for (final double a in const [.62, .44, .25, .1, .025, 0])
+                  colour.withValues(alpha: a * much),
+              ],
+              stops: const [0, .22, .44, .66, .84, 1],
+            ).createShader(Rect.fromCircle(center: Offset.zero, radius: 1)),
+        )
+        ..restore()
+        // The line on the edge.
+        ..drawRect(
+          Rect.fromCenter(center: Offset(x, y), width: 5, height: ry * 1.7),
+          Paint()
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5)
+            ..shader =
+                LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    colour.withValues(alpha: 0),
+                    Color.lerp(
+                      colour,
+                      Colors.white,
+                      .5,
+                    )!.withValues(alpha: .95 * much),
+                    colour.withValues(alpha: 0),
+                  ],
+                ).createShader(
+                  Rect.fromCenter(
+                    center: Offset(x, y),
+                    width: 5,
+                    height: ry * 1.7,
+                  ),
+                ),
+        );
+    }
+
+    light(0, no, left);
+    light(size.width, yes, right);
+  }
+
+  @override
+  bool shouldRepaint(_EdgeLights old) =>
+      old.left != left ||
+      old.right != right ||
+      old.no != no ||
+      old.yes != yes ||
+      old.at != at;
 }
 
 /// The colour of standing at [at]: one end's, the other's, pale between.
@@ -708,70 +1087,13 @@ class _End extends StatelessWidget {
   final Color colour;
   final TextAlign align;
 
+  static TextStyle get style => AppText.body(size: 14, weight: FontWeight.w600);
+
   @override
   Widget build(BuildContext context) => Text(
     word,
     textAlign: align,
-    style: AppText.body(size: 14, weight: FontWeight.w600, color: colour),
-  );
-}
-
-/// The best that can be said one way, on a page of that way's own colour.
-class _Case extends StatelessWidget {
-  const _Case({
-    required this.label,
-    required this.colour,
-    required this.title,
-    required this.text,
-  });
-
-  final String label, title, text;
-  final Color colour;
-
-  static const Color _ink = Color(0xFF0A0A0C);
-
-  @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.symmetric(horizontal: 10),
-    constraints: const BoxConstraints(minHeight: 340),
-    padding: const EdgeInsets.fromLTRB(22, 22, 22, 26),
-    decoration: BoxDecoration(
-      color: colour,
-      borderRadius: BorderRadius.circular(32),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              style: AppText.body(
-                size: 16,
-                weight: FontWeight.w700,
-                color: _ink.withValues(alpha: .66),
-              ),
-            ),
-            const SizedBox(height: 12),
-            DailyTitle(title, size: 38, color: _ink),
-          ],
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 34),
-          child: Text(
-            text,
-            style: AppText.body(
-              size: 18,
-              weight: FontWeight.w500,
-              height: 1.42,
-              color: _ink,
-            ),
-          ),
-        ),
-      ],
-    ),
+    style: style.copyWith(color: colour),
   );
 }
 

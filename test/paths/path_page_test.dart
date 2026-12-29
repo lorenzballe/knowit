@@ -176,6 +176,38 @@ void main() {
       expect(_key('path-step-${on.id}'), findsOneWidget);
     });
 
+    test(
+      'a last chapter of books alone says how many, never "0 more steps"',
+      () {
+        for (final LearnPath path in everySubjectPath()) {
+          for (final PathChapter c in path.everyChapter) {
+            if (c.steps.isEmpty) {
+              expect(c.isDeeper, isTrue, reason: path.id);
+              expect(c.books, isNotEmpty, reason: path.id);
+            }
+          }
+        }
+      },
+    );
+
+    testWidgets('and its line on the page is that number', (tester) async {
+      final LearnPath path = everySubjectPath().firstWhere(
+        (p) => p.deeper != null && p.deeper!.steps.isEmpty,
+      );
+      final PathChapter deeper = path.deeper!;
+      final AppState app = await readyApp();
+      await pumpSections(
+        tester,
+        CoreHost(app, subject: kTopics[path.id]!.name),
+        sectionsOf([
+          {'id': 'path', 'block': 'path'},
+        ]),
+        size: const Size(390, 2400),
+      );
+      expect(find.text(en.pathMoreSteps(0)), findsNothing);
+      expect(find.text(en.libraryBooks(deeper.books.length)), findsOneWidget);
+    });
+
     testWidgets('fits a small phone in the longest languages at large text', (
       tester,
     ) async {

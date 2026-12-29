@@ -2419,5 +2419,11 @@
   "craftingFive": "첫 다섯 장을 고르는 중…",
   "giftEndRight": "정답",
   "giftEndSubjects": "{n, plural, other{주제}}",
-  "giftLossBooks": "무료는 매주 책 한 권과 첫 코스예요. 나머지는 Astute+에만 있어요."
+  "giftLossBooks": "무료는 매주 책 한 권과 첫 코스예요. 나머지는 Astute+에만 있어요.",
+  "topTenTitle": "Astute의 톱 10",
+  "topTenLine": "친구에게 가장 먼저 보여 주고 싶은 열 장.",
+  "topTenLineMonday": "친구에게 보여 주고 싶은 열 장. 매주 월요일 새로.",
+  "topTenAllRead": "열 장 모두 읽었어요.",
+  "topTenAllReadMonday": "열 장 모두 읽었어요. 월요일에 새 열 장이 와요.",
+  "dailyTomorrow": "내일: {what}"
 }

@@ -2419,5 +2419,11 @@
   "craftingFive": "Je eerste vijf worden gekozen…",
   "giftEndRight": "antwoorden goed",
   "giftEndSubjects": "{n, plural, =1{vak} other{vakken}}",
-  "giftLossBooks": "Eén gratis boek per week en je eerste cursus. De andere blijven bij Astute+."
+  "giftLossBooks": "Eén gratis boek per week en je eerste cursus. De andere blijven bij Astute+.",
+  "topTenTitle": "De top tien van Astute",
+  "topTenLine": "De tien die we een vriend eerst laten zien.",
+  "topTenLineMonday": "De tien die we een vriend laten zien. Elke maandag nieuw.",
+  "topTenAllRead": "Alle tien gelezen.",
+  "topTenAllReadMonday": "Alle tien gelezen. Maandag tien nieuwe.",
+  "dailyTomorrow": "Morgen: {what}"
 }
