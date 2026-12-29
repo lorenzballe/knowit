@@ -7,10 +7,10 @@
 //
 // It opens every card of Today's five pool on its own page (/c/<id>), on two
 // phones and three wide screens, in English and Italian, and checks the card
-// and its answer once opened; then the first screen's phone for forty days
-// (every card of the hero pool), each card picked and turned over. Needs
-// Playwright (npm i -g playwright; NODE_PATH=$(npm root -g)). Exits 1 on any
-// card that would scroll.
+// and its answer once opened; then every card the first screen's phone deals
+// (tool/site/hero_pool.py), five at a time, each as it stands once its page is
+// drawn. Needs Playwright (npm i -g playwright; NODE_PATH=$(npm root -g)).
+// Exits 1 on any card that would scroll.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -42,32 +42,28 @@ const SIZES = [[402, 874], [375, 667], [1440, 900], [1280, 720], [1024, 640]];
       }
       await context.close();
     }
-    // The first screen: forty days of its deal covers the whole pool.
-    const context = await browser.newContext({ viewport: { width: 402, height: 874 }, reducedMotion: 'reduce' });
-    for (let day = 0; day < 40; day++) {
-      const page = await context.newPage();
-      await page.addInitScript(d => {
-        const Real = Date, at = Real.UTC(2026, 0, 1) + d * 864e5 + 12 * 3600e3;
-        window.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [at])); } static now() { return at; } };
-      }, day);
-      await page.goto(`${base}/${lang === 'it' ? 'it/' : ''}index.html`, { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready);
-      const r = await page.evaluate(() => [...document.querySelectorAll('.shelf-card')].map(card => {
-        const front = card.querySelector('.tcard:not(.tback)');
-        const over = [front.scrollHeight - front.clientHeight];
-        card.querySelector('.topt').click();
-        card.querySelectorAll('.tlevel')[4].click();
-        const back = card.querySelector('.tback');
-        over.push(back.scrollHeight - back.clientHeight);
-        return [card.dataset.id, over];
-      }));
-      r.forEach(([id, [f, b]]) => { if (f > 1 || b > 1) bad.push(`hero ${id} ${lang} front +${f} back +${b}`); });
-      await page.close();
+  }
+  // The first screen's phone, as wide as its screen is in the app's points.
+  const pool = [...fs.readFileSync(path.join(__dirname, '../../site/assets/pile.js'), 'utf8').matchAll(/\{ id: "([^"]+)"/g)].map(m => m[1]);
+  const context = await browser.newContext({ viewport: { width: 402, height: 874 }, reducedMotion: 'reduce' });
+  for (let i = 0; i < pool.length; i += 5) {
+    const five = pool.slice(i, i + 5);
+    const page = await context.newPage();
+    await page.goto(`${base}/index.html?card=${five.join()}`, { waitUntil: 'load' });
+    await page.locator('[data-demo]').scrollIntoViewIfNeeded();
+    for (const id of five) {
+      const drawn = await page.waitForSelector('.pcard.front.live', { timeout: 15000 }).catch(() => null);
+      const over = drawn && await drawn.evaluate(card => {
+        const doc = card.querySelector('iframe').contentDocument;
+        return Math.max(...[doc.scrollingElement, doc.querySelector('.card')].map(e => (e ? e.scrollHeight - e.clientHeight : 0)));
+      });
+      if (!drawn || over > 1) bad.push(`hero ${id} ${drawn ? '+' + over : 'never drawn'}`);
+      await page.locator('[data-pile-next]').click();
     }
-    await context.close();
+    await page.close();
   }
   await browser.close();
   bad.forEach(x => console.log(x));
-  console.log(bad.length ? `${bad.length} cards would scroll` : `every card fits (${ids.length} pages, the hero pool, en and it)`);
+  console.log(bad.length ? `${bad.length} cards would scroll` : `every card fits (${ids.length} pages in en and it, ${pool.length} on the phone)`);
   process.exit(bad.length ? 1 : 0);
 })();

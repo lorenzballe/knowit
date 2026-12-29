@@ -90,16 +90,15 @@ class Languages(unittest.TestCase):
 
     def test_the_first_screen_says_its_own_words_in_the_page_s_language(self):
         page = read("it/index.html")
-        # The phone's words are the page's; the cards' own stay the cards'.
-        self.assertIn('data-t-commit="{d} · scegli prima di girarla."', page)
-        self.assertIn('data-t-medium="Media"', page)
-        self.assertIn("science: ['Scienza', '#00E5A0']", page)
-        self.assertIn('q: "Averaged over time, which planet is closest to Earth?"', page)
-        self.assertIn("const t = shelf ? shelf.dataset : {};", read("index.html"))
-        self.assertIn("t.tCommit.replace('{d}'", read("index.html"))
-        # Picked, it asks how sure, and turned over it says so, in Italian.
-        self.assertIn('data-t-sure="Quanto sei sicuro?"', page)
-        self.assertIn('data-t-was="Eri sicuro al {n}%."', page)
+        # What stands around the cards is the page's, and is said in its
+        # language; the cards' own words stay the cards' (pile.js).
+        for said in ('data-t-of="{n} di 5"', 'data-t-save="Salva questa carta"',
+                     'data-t-share="Condividi questa carta"', 'data-t-copied="Link copiato"',
+                     ">Scorri per la prossima<", ">Queste erano le cinque di oggi.<", ">Domattina, altre cinque.<"):
+            self.assertIn(said, page)
+        script = read("assets/pile.js")
+        for name in ("tOf", "tSave", "tShare", "tCopied"):
+            self.assertIn(f"words.{name}", script)
 
     def test_each_page_picks_its_language_before_it_is_drawn(self):
         english = chrome.lang_script("en", "/")
@@ -301,18 +300,6 @@ class Links(unittest.TestCase):
                 for one in rule.split(','):
                     self.assertNotIn(one.strip(), {'.ios', '.android', '.desktop', '.js'}, f'{sheet.name}: {rule.strip()[:80]}')
 
-    def test_the_cards_played_on_the_page_are_in_the_app(self):
-        """The pile of "Play one now": each card has its page on the site and
-        is one a reader of the app can still meet, not one taken out."""
-        live = {c['id'] for c in json.loads((ROOT / 'web/cards/v2/cards.json').read_text(encoding='utf-8'))['cards']
-                if not c.get('disabled')}
-        for page in (SITE / 'index.html', SITE / 'it/index.html'):
-            pages = re.findall(r'data-page="([^"]+)"', page.read_text(encoding='utf-8'))
-            self.assertGreaterEqual(len(pages), 4, page)
-            for one in pages:
-                self.assertTrue((ROOT / 'web' / one.lstrip('/')).exists(), one)
-                self.assertIn(Path(one).stem, live)
-
     def test_every_link_and_source_on_every_page_resolves(self):
         for page in PAGES:
             text = page.read_text(encoding="utf-8")
@@ -337,50 +324,54 @@ class Links(unittest.TestCase):
 
 
 class FirstScreen(unittest.TestCase):
-    """The first screen's questions are the bank's own words (hero_pool.py)."""
+    """Today's pile on the phone at the top of the page: drawn cards the
+    owner kept, each the bank's own page (hero_pool.py, assets/pile.js)."""
 
-    def test_the_pool_is_the_banks(self):
-        page = read("index.html")
-        self.assertEqual(hero_pool.written(page), page, "run tool/site/hero_pool.py")
+    def test_the_cards_are_the_banks(self):
+        script = read("assets/pile.js")
+        self.assertEqual(hero_pool.written(script), script, "run tool/site/hero_pool.py")
 
-    def test_the_pool_is_large_and_every_subject_is_in_it(self):
-        self.assertGreaterEqual(len(hero_pool.IDS), 54)
-        self.assertEqual(len(set(hero_pool.IDS)), len(hero_pool.IDS))
-        subjects = {i.split("-")[0] for i in hero_pool.IDS}
-        script = read("index.html")
-        for s in subjects:
-            self.assertRegex(script, rf"\b{s}: \['[^']+', '#[0-9A-F]{{6}}'\]", s)
+    def test_there_are_enough_for_ten_visits_without_a_card_twice(self):
+        self.assertGreaterEqual(len(hero_pool.CARDS), 50)
+        self.assertLessEqual(hero_pool.FIRST, set(hero_pool.CARDS))
+        self.assertGreaterEqual(len(hero_pool.FIRST), 5)
 
+    def test_every_one_is_in_the_app_and_on_the_site(self):
+        """One a reader of the app can still meet, not one taken out; its
+        page, its picture and the page its share leads to are published."""
+        bank = json.loads((ROOT / "web/cards/v2/cards.json").read_text(encoding="utf-8"))["cards"]
+        live = {c["id"] for c in bank if not c.get("disabled")}
+        for i in hero_pool.CARDS:
+            self.assertIn(i, live)
+            hero_pool.drawn(i)
 
-class DrawnOnTheFirstScreen(unittest.TestCase):
-    """The drawn cards on the phone (hero_pool.py, PAGES): the bank's own
-    pages, one in front every day, shown by their picture and then live."""
+    def test_whose_the_finger_is(self):
+        """A card said to be dragged has something on its page that says so
+        itself (touch-action:none, data-drag, a slider), which is how the
+        phone tells the card's finger from the pile's; one said to be only
+        tapped has nothing of the kind."""
+        for i, moved in hero_pool.CARDS.items():
+            self.assertIn(moved, ("tap", "x", "xy"), i)
+            page = (ROOT / "web/cards/pages" / f"{i}.html").read_text(encoding="utf-8")
+            holds = re.search(r"touch-action\s*:\s*none|data-drag|type\s*=\s*[\"']?range", page)
+            self.assertEqual(moved != "tap", bool(holds), i)
 
-    def test_one_a_day_each_a_page_with_its_picture(self):
-        days = len(hero_pool.IDS) // 9
-        self.assertGreaterEqual(len(hero_pool.PAGES), days, "a drawn card for every day of a round")
-        self.assertEqual(len(set(hero_pool.PAGES)), len(hero_pool.PAGES))
-        self.assertFalse(set(hero_pool.PAGES) & set(hero_pool.IDS))
-        for i in hero_pool.PAGES:
-            d = hero_pool.drawn(i)
-            self.assertEqual(d["kind"], "page", i)
-            self.assertTrue(d["web"]["label"], i)
+    def test_every_subject_has_its_name_its_colour_and_its_mark(self):
+        script, page = read("assets/pile.js"), read("index.html")
+        for s in {i.split("-")[0] for i in hero_pool.CARDS}:
+            self.assertRegex(script, rf"\n    {s}: \['[^']+', '#[0-9A-F]{{6}}', (?:DARK|LIGHT), [A-Z]+\],", s)
+            self.assertIn(f'id="subject-{s.replace("_", "-")}"', page)
 
-    def test_the_page_shows_them_as_the_app_does(self):
-        page = read("index.html")
-        for i in hero_pool.PAGES:
-            self.assertIn(f'{{ p: "{i}", ', page)
-        # Its picture first, the page itself over it, each from where the
-        # deploy publishes the bank's (cards/thumbs, cards/pages).
-        self.assertIn("'/cards/thumbs/large/' + c.id + '-front.webp'", page)
-        self.assertIn("'/cards/pages/' + c.id + '.html'", page)
-        script = read("assets/main.js")
-        self.assertIn("f.setAttribute('scrolling', 'no')", script)
-        css = read("assets/landing.css")
-        # Never caught by a thumb scrolling past: no pointer till woken.
-        self.assertRegex(css, r"\.dlive \{[^}]*pointer-events: none")
-        # Italian too: the Italian page is the English one said again.
-        self.assertIn(f'{{ p: "{hero_pool.PAGES[0]}", ', read("it/index.html"))
+    def test_both_landing_pages_have_the_pile(self):
+        for name in ("index.html", "it/index.html"):
+            page = read(name)
+            for once in ("data-pile ", "data-pile-last", "data-pile-next", "data-pile-live", "data-app-count"):
+                self.assertEqual(page.count(once), 1, f"{name}: {once}")
+            self.assertIn('<script src="/assets/pile.js" defer></script>', page)
+            # Without scripts, a card as it stands on the phone.
+            still = page[page.index("data-pile "):page.index("data-pile-last")]
+            picture = re.search(r'<noscript>.*?src="/cards/thumbs/large/([a-z0-9_-]+)-front\.webp"', still, re.S)
+            self.assertIn(picture.group(1), hero_pool.CARDS, name)
 
 
 class SocialLinks(unittest.TestCase):

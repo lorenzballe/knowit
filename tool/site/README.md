@@ -103,66 +103,44 @@ The camera says in its header what each picture shows.
 
 # The cards on the first screen
 
-The phone on the landing page holds five of the bank's questions on its
-shelf, going on by themselves, and four more stand around it. They are a
-new nine every day, the same for everyone that day, never a card two days
-running: the page's own script (`site/index.html`, after the phone) deals
-them from the date, out of a pool written into it, and `site/assets/main.js`
-moves them.
+The phone at the top of the landing page is played, as the app is: five of
+the drawn cards the owner kept, in a pile, touched and thrown away, and after
+the fifth the card that says so. The owner asked for it on 29 December 2026:
+no section to try the cards in, but the phone itself, "exactly as in the
+app". Until then the phone showed cards in words that went on by themselves,
+and a section under it, "Play one now", dealt six drawn ones.
 
-They are set in type: the owner found the drawn ones looked cheap beside
-the phone (December 2026) and asked for questions that make a reader sharp,
-set like a magazine's cover. The card on the phone is the app's own card in
-words, drawn to its measures (`lib/widgets/pill_card.dart` and Today on a
-402 by 874 phone, the card 18 points under the Today row, 366 wide, the
-next one peeking 6 points under it): the subject, the question as large as
-its room holds, the three answers in the app's boxes, how hard it is. A pick
-keeps the answer taken and asks How sure are you? from 50 to 90 per cent, as
-the app does; a level turns the card over to Right or Not quite, the answer,
-its chart where the card has one, and the line to keep, the answer set no
-larger than the card holds. The four around it turn over to the answer, and
-a card with a chart shows it there, turning by itself. No subject mark sits
-large behind any of them: the owner saw it run over the words (December
-2026).
+`site/assets/pile.js` does all of it, and says at its top how. Each card is
+the bank's own page (`/cards/pages/<id>.html`) in a frame, spoken to through
+the bridge as the app speaks to it: woken when it is in front and in sight,
+held still when it is not. Until its page is drawn it is its colour, its
+subject and its question, set where the page sets them; if the page does not
+come, it is its picture. How far and how fast a card has to go to leave, and
+how the next one rises, are the app's own numbers
+(`lib/widgets/pill_card_stack.dart`).
 
-The pool is 72 questions that ask (pickOne), three or four for each of the
-21 subjects, chosen by eye for what makes a reader stop and want to answer
-(a surprising figure, a fact that runs against intuition, an everyday
-mystery, a what happens if), never rote trivia (no what year, who
-invented, where was it founded: the owner wants questions to reason out,
-not to remember), leaving out war, politics, death and the grim. Thirteen carry a
-chart the app draws on the card turned over (bars or a split, in the bank's
-own figures): one leads the phone every day, and the ring shows at most one
-more. `tool/site/hero_pool.py` holds the list and copies each card's words,
-answer and chart from the bank into the page, between `// @pool` and
-`// /@pool`; nothing is written by hand. The cards stay in English on the
-Italian page, as the app deals them.
+Which five is chance, at every visit: five colours that do not look alike,
+none dealt twice until most have been seen, the first from the nine marked
+`first`. `/?card=<id>,<id>` deals those, in that order: to look at one, or to
+photograph it.
 
-`python3 tool/site/hero_pool.py --check` fails when the page's words are not
-the bank's, and `test/web/site_hero_test.dart` checks that every card is in
-the bank, dealt, a pick of three, with the bank's question, answers, right
-answer, difficulty, line to keep, answer and chart, and named, coloured and
-inked for its subject as the page expects. To change the pool, change the
-list in `hero_pool.py` and run it.
+`python3 tool/site/hero_pool.py` holds the list and writes it, with the
+bank's own words, into `pile.js` between `// @pool` and `// /@pool`; its top
+says which kept cards are left out and why. To change the list, change it
+there and run it; a new card also says what a finger moves on its page
+(`tap`, `x` or `xy`), so that the phone knows whose the finger is and where
+the site may still be scrolled. `--check` fails when the words are not the
+bank's, and `test/web/site_hero_test.dart` checks each against the app: dealt,
+drawn, and named, coloured and inked as the app has it. The cards stay in
+English on the Italian page, as the app deals them.
 
 Nothing the site shows of a card scrolls inside it: neither a card of the
-first screen, picked and turned over, nor a card of Today's challenge opened
-on its own page (`/c/<id>`), on a phone or a computer. `node
-tool/site/fit_check.js <served site> <its five/>` opens every one, in both
-languages, and fails on any that would (it needs Playwright; how to run it
-is at its top).
+first screen nor a card of Today's challenge opened on its own page
+(`/c/<id>`), on a phone or a computer. `node tool/site/fit_check.js <served
+site> <its five/>` opens every one and fails on any that would (it needs
+Playwright; how to run it is at its top).
 
-# Play one now
-
-Under the river of cards, `#play` deals six of the app's drawn cards in a
-pile. The one in front is played on the page: its own page
-(`/cards/pages/<id>.html`) comes up over its picture once it is in sight, the
-button names its subject and goes on to the next, and on a touch screen a
-first tap wakes it, so that a thumb scrolling by is never caught. A card is a
-`figure.play-card` in `site/index.html`, with its page, its subject and its
-colour; to change the six, change those lines and say their `alt` in
-`tool/site/lang/it.json`. They are cards the owner has kept
-(`docs/cards/scelte-owner.json`, `loved`).
+# The rest of the page
 
 `#learn` shows the six courses' covers on an arc that turns a little as the
 page goes by: `python3 tool/site/covers.py` makes them again, lighter, from
@@ -189,6 +167,6 @@ Until 25 December 2026 the first screen had the phone with four floating
 cards, and no cards behind the page. To go back to it, whole:
 
     git checkout 04a986596 -- site tool/site
-    git rm site/assets/ribbon.css site/assets/ribbon.js
+    git rm site/assets/ribbon.css site/assets/ribbon.js site/assets/pile.js
 
 then the checks above, and publish as usual.
