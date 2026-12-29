@@ -339,7 +339,7 @@ struct CardProvider: TimelineProvider {
 
   /// A card for the gallery, on a phone the app has not spoken to yet.
   static let sample = CardData(
-    card: FiveProvider.sample.cards[0],
+    card: FiveProvider.sample.cards.first { !$0.read } ?? FiveProvider.sample.cards[0],
     foot: Foot(text: String(localized: "Five cards a day, two minutes.")))
 
   /// What a widget with nothing to show yet says.
@@ -631,29 +631,32 @@ struct FiveProvider: TimelineProvider {
         now: now))
   }
 
+  /// Cards of the bank, for the gallery on a phone the app has not spoken to
+  /// yet; Android's pictures there show the same ones (tool/widget_samples.dart).
   static let sample = FiveData(
     title: String(localized: "Today’s five"),
     cards: [
       WidgetCard([
-        "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
-        "ink": "#FFFFFF", "read": true,
-        "question": "Why does the catalogue of known planets look so strange?",
-      ]),
-      WidgetCard([
         "topic": "", "subject": "Economics", "color": "#FFE600", "ink": "#10100C", "read": true,
-        "question": "Should cities scrap rules requiring parking spaces?",
+        "question": "Why did container ships get slower?",
       ]),
       WidgetCard([
-        "topic": "", "subject": "Thinking", "color": "#9B5CFF", "ink": "#FFFFFF",
-        "question": "Is three hires from one university a reason to look elsewhere?",
+        "topic": String(localized: "Nature"), "subject": "Nature", "color": "#00D451",
+        "ink": "#10100C", "read": true,
+        "question": "How long can a drinking straw be?",
+      ]),
+      WidgetCard([
+        "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
+        "ink": "#FFFFFF",
+        "question": "If the Sun vanished, when would Earth stop feeling its pull?",
       ]),
       WidgetCard([
         "topic": "", "subject": "Language", "color": "#00D9D9", "ink": "#10100C",
-        "question": "Why do so many languages call their mother something like ma?",
+        "question": "Why does English say molten lava but melted butter?",
       ]),
       WidgetCard([
-        "topic": "", "subject": "Nature", "color": "#00D451", "ink": "#10100C",
-        "question": "How much could an ant scaled up a hundred times lift?",
+        "topic": "", "subject": "Thinking", "color": "#F2F1EC", "ink": "#10100C",
+        "question": "Do eyes that glance up and to the right give a liar away?",
       ]),
     ],
     ends: ["2/5"])
@@ -792,26 +795,27 @@ struct ExploreProvider: TimelineProvider {
       empty: String(localized: "Open Astute to see cards from Explore here."))
   }
 
+  /// Cards of the bank, for the gallery on a phone that has none yet.
   static let sample = [
     WidgetCard([
       "topic": String(localized: "Nature"), "subject": "Nature", "color": "#00D451",
       "ink": "#10100C",
-      "question": "How much could an ant scaled up a hundred times lift?",
-    ]),
-    WidgetCard([
-      "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
-      "ink": "#FFFFFF",
-      "question": "Why does the catalogue of known planets look so strange?",
+      "question": "Why is the world running out of sand?",
     ]),
     WidgetCard([
       "topic": String(localized: "Food"), "subject": "Food", "color": "#FF7A1A",
       "ink": "#10100C",
-      "question": "Kona coffee grows low, yet rivals mountain coffee. Why?",
+      "question": "What keeps a loaf rising in a hot oven after its yeast has died?",
     ]),
     WidgetCard([
-      "topic": String(localized: "Music"), "subject": "Music", "color": "#FF2E93",
+      "topic": String(localized: "Space"), "subject": "Space", "color": "#2B5CFF",
       "ink": "#FFFFFF",
-      "question": "Why does a minor chord sound sad?",
+      "question": "Where does the atmosphere end?",
+    ]),
+    WidgetCard([
+      "topic": String(localized: "Music"), "subject": "Music", "color": "#C13AFF",
+      "ink": "#FFFFFF",
+      "question": "Why is a well-tuned piano deliberately out of tune?",
     ]),
   ]
 

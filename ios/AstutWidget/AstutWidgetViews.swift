@@ -176,8 +176,12 @@ enum Typeset {
   }
 
   /// The lines [text] breaks into at [size], or nil where a word of it is
-  /// wider than the line and would be broken in the middle.
-  static func lines(_ text: String, size: CGFloat, width: CGFloat) -> [String]? {
+  /// wider than the line and would be broken in the middle. A word in two
+  /// parts, "well-tuned" or "8-inch", is kept on one line where it can be,
+  /// unless [splitting] says the room is worth more.
+  static func lines(
+    _ text: String, size: CGFloat, width: CGFloat, splitting: Bool = false
+  ) -> [String]? {
     let set = NSAttributedString(
       string: text,
       attributes: [
@@ -191,7 +195,7 @@ enum Typeset {
     while at < all.length {
       let count = CTTypesetterSuggestLineBreak(setter, at, Double(width))
       guard count > 0 else { return nil }
-      let end = together(all, from: at, to: at + count)
+      let end = splitting ? at + count : together(all, from: at, to: at + count)
       if end < all.length && !mayEnd(all, at: end) { return nil }
       out.append(
         all.substring(with: NSRange(location: at, length: end - at))
@@ -201,12 +205,12 @@ enum Typeset {
     return out
   }
 
-  /// The end of a line suggested at [end], or the space before it where the
-  /// line would leave a number from what it counts: "8-inch" stays together.
+  /// The end of a line suggested at [end], or the space before it where that
+  /// is a hyphen in the middle of a word.
   private static func together(_ text: NSString, from start: Int, to end: Int) -> Int {
-    guard end < text.length, end - start > 2, text.character(at: end - 1) == 0x2D,
-      (0x30...0x39).contains(text.character(at: end - 2))
-    else { return end }
+    guard end < text.length, end - start > 2, text.character(at: end - 1) == 0x2D else {
+      return end
+    }
     let space = text.range(
       of: " ", options: .backwards, range: NSRange(location: start, length: end - start))
     return space.location == NSNotFound ? end : space.location + 1
@@ -243,11 +247,17 @@ enum Typeset {
     }
   }
 
-  /// As much of [text] as stands in [room] at [size], ending on a whole word
-  /// that can end a line — never "…of the…".
+  /// As much of [text] as stands in [room] at [size]: all of it, if breaking
+  /// a word at its hyphen is enough, or else up to a whole word that can end
+  /// a line — never "…of the…".
   static func cut(_ text: String, in room: CGSize, size: CGFloat, air: CGFloat) -> Setting {
     let pitch = size * air
     let most = max(1, Int((room.height + 0.01) / pitch))
+    if let lines = lines(text, size: size, width: room.width - 1, splitting: true),
+      lines.count <= most
+    {
+      return Setting(text: text, lines: lines, size: size, pitch: pitch, whole: true)
+    }
     var words = text.split(separator: " ").map(String.init)
     while words.count > 1 {
       words.removeLast()
@@ -256,7 +266,9 @@ enum Typeset {
       }
       let kept = words.joined(separator: " ")
         .trimmingCharacters(in: CharacterSet(charactersIn: " ,;:.–—-(“\"'"))
-      if let lines = lines(kept + "…", size: size, width: room.width - 1), lines.count <= most {
+      if let lines = lines(kept + "…", size: size, width: room.width - 1, splitting: true),
+        lines.count <= most
+      {
         return Setting(text: text, lines: lines, size: size, pitch: pitch, whole: false)
       }
     }
@@ -717,7 +729,9 @@ struct CardFace: View {
         .padding(.top, max(0, plan.room.height - plan.words.height) * above)
       Spacer(minLength: 0)
       if footed {
-        FootRow(foot: foot, ink: dress.ink, knobs: knobs, wide: size.width > 240)
+        FootRow(
+          foot: foot, ink: dress.ink, knobs: knobs, width: plan.room.width,
+          wide: size.width > 240)
       }
     }
     .padding(plan.step.edge)
@@ -731,23 +745,44 @@ struct FootRow: View {
   let foot: Foot
   let ink: Paint
   let knobs: Knobs
+  let width: CGFloat
   let wide: Bool
+
+  private var dotted: Bool { wide && knobs.footEnd == 1 && !foot.dots.isEmpty }
+  private var signed: Bool { wide && knobs.footEnd == 2 }
+
+  /// The size its words stand whole at: a little smaller where the row is
+  /// narrow, and none at all, rather than half a line, where that is not
+  /// enough.
+  private var size: CGFloat? {
+    let start = MarkView.has(foot.mark) ? knobs.foot + 4.5 : 0
+    let end: CGFloat =
+      dotted
+      ? CGFloat(foot.dots.count) * 13 + 3
+      : signed ? AstutType.wide("Astute", in: AstutType.display(knobs.foot + 1.5)) + 8 : 0
+    let whole = AstutType.wide(foot.text, in: AstutType.text(knobs.foot))
+    let fits = (width - start - end) / max(whole, 1)
+    return fits >= 1 ? knobs.foot : fits >= 0.7 ? knobs.foot * fits * 0.99 : nil
+  }
 
   var body: some View {
     let quiet = ink.quiet(0.72, print: knobs.print)
+    let size = self.size
     HStack(spacing: 0) {
-      if MarkView.has(foot.mark) {
+      if size != nil, MarkView.has(foot.mark) {
         MarkView(name: foot.mark, size: knobs.foot + 2)
           .padding(.leading, -1.5)
           .padding(.trailing, 4)
           .accessibilityHidden(true)
       }
-      Text(foot.text)
-        .font(AstutType.figtree(knobs.foot, weight: 600))
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
-      Spacer(minLength: 8)
-      if wide && knobs.footEnd == 1 && !foot.dots.isEmpty {
+      if let size {
+        Text(foot.text)
+          .font(AstutType.figtree(size, weight: 600))
+          .lineLimit(1)
+          .fixedSize()
+      }
+      Spacer(minLength: 0)
+      if dotted {
         HStack(spacing: 5) {
           ForEach(Array(foot.dots.enumerated()), id: \.offset) { _, read in
             ZStack {
@@ -757,7 +792,7 @@ struct FootRow: View {
           }
         }
         .accessibilityHidden(true)
-      } else if wide && knobs.footEnd == 2 {
+      } else if signed {
         Text("Astute").font(AstutType.fraunces(knobs.foot + 1.5, weight: 600))
       }
     }
@@ -1031,18 +1066,18 @@ struct FiveView: View {
     }
   }
 
-  private func head(_ width: CGFloat) -> some View {
+  private func head(_ width: CGFloat, ended: Bool = true) -> some View {
     Head(
       mark: "today", name: data.title, size: name,
       color: ink.quiet(0.92, print: knobs.print),
-      ends: data.ends, endColor: ink.quiet(0.72, print: 72), width: width)
+      ends: ended ? data.ends : [], endColor: ink.quiet(0.72, print: 72), width: width)
   }
 
   private func message(_ size: CGSize) -> some View {
     let room = CGSize(
       width: size.width - 2 * margin, height: size.height - 2 * margin - Head.tall(name) - 10)
     return VStack(alignment: .leading, spacing: 10) {
-      head(room.width)
+      head(room.width, ended: false)
       Words(
         set: Typeset.fit(data.empty, in: room, from: knobs.medium, to: 12, air: 1.12)
           ?? Typeset.cut(data.empty, in: room, size: 12, air: 1.12),
@@ -1131,6 +1166,7 @@ struct FiveView: View {
             .font(AstutType.figtree(13, weight: 600))
             .foregroundColor(dress.ink.color)
             .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .frame(height: RowsPlan.mark)
           Spacer(minLength: 0)
         }
@@ -1220,18 +1256,10 @@ struct RowsPlan {
         at = max(step.least, at - 0.5)
       }
     }
-    // Not even so: rows of one height, and each question as far as it goes.
-    let step = steps[steps.count - 1]
-    let tall = room(step).height / CGFloat(max(1, cards.count))
-    let rows = cards.map { card -> Row in
-      let box = CGSize(width: wide(card, step), height: tall - 2 * step.pad)
-      return Row(
-        words: Typeset.fit(
-          card.question, in: box, from: knobs.tile, to: step.least, air: knobs.air / 100)
-          ?? Typeset.cut(card.question, in: box, size: step.least, air: knobs.air / 100),
-        tall: tall)
-    }
-    return RowsPlan(step: step, rows: rows)
+    // Not even so: each card by its subject, and no question cut short.
+    let step = steps[2]
+    let rows = cards.map { _ in Row(words: nil, tall: mark + 2 * step.pad) }
+    return RowsPlan(step: step, rows: shared(rows, room(step).height))
   }
 
   /// [rows] as tall as each other as far as they can be: the room over what

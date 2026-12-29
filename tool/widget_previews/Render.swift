@@ -395,7 +395,7 @@ enum Census {
       // The day's eight cards of Explore, by the hundred, and the five.
       var short = 0
       var days = 0
-      var cut = 0
+      var without = 0
       var named = 0
       let cell = CGSize(
         width: (phone.medium.width - 24) / 2, height: phone.medium.height - 16)
@@ -417,12 +417,12 @@ enum Census {
         if fitting.count < 2 { short += 1 }
         let rows = RowsPlan.of(
           Array(cards.prefix(5)), in: phone.large, margin: 16, head: knobs.head, knobs: knobs)
-        if rows.rows.contains(where: { $0.words?.whole == false }) { cut += 1 }
+        if rows.rows.allSatisfy({ $0.words == nil }) { without += 1 }
         if rows.step.named { named += 1 }
       }
       print(
         "explore: days with fewer than two whole \(short) of \(days);"
-          + " five: days with one cut \(cut), days with the read ones named \(named) of \(days)")
+          + " five: days without the questions \(without), days with the read ones named \(named) of \(days)")
     }
   }
 }

@@ -25,7 +25,7 @@ on:
       runner:
         description: "With icon or widgets: the Mac to draw on, when GitHub has none of the usual ones free"
         type: choice
-        options: [macos-15, macos-15-intel, macos-14, macos-26]
+        options: [macos-15, macos-15-intel, macos-26]
         default: macos-15
 
 # A run of the icon does not stop one of the widgets.
