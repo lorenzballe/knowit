@@ -3831,6 +3831,12 @@ abstract class AppLocalizations {
   /// **'Your five are ready'**
   String get nudgeTitle;
 
+  /// The title of the evening reminder on a day whose five cards are still unread; under it stands the question of the next card. Calm, never a reproach.
+  ///
+  /// In en, this message translates to:
+  /// **'Still time for today’s five'**
+  String get nudgeEveningTitle;
+
   /// No description provided for @nudgeBookTitle.
   ///
   /// In en, this message translates to:
@@ -11001,7 +11007,7 @@ abstract class AppLocalizations {
   /// **'{n, plural, =1{Miss a day and your streak holds: you have 1 freeze.} other{Miss a day and your streak holds: you have {n} freezes.}}'**
   String freezeCoversLine(int n);
 
-  /// The small capitals over the streak's number on its moment, when it reaches two, three or seven days.
+  /// The small capitals over the streak's number on its moment, when it reaches seven days or another of the days the server names.
   ///
   /// In en, this message translates to:
   /// **'In a row'**

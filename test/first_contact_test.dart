@@ -6,6 +6,7 @@
 //
 // With --update-goldens --dart-define=SHOTS=<folder> it also photographs
 // each step into that folder.
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -135,6 +136,55 @@ void main() {
     expect(app.notifyTime, '20:30');
     expect(app.todaysDeck, hasLength(kPillsPerDay));
     await _shot(tester, '5-today');
+  });
+
+  group('the server\'s number of cards comes first (firstRun.cards)', () {
+    Future<AppState> start(WidgetTester tester, int cards) async {
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'cards',
+            'app': {
+              'tunables': {'firstRun.cards': cards},
+            },
+          }),
+        ),
+      );
+      SharedPreferences.setMockInitialValues({});
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester);
+      await tester.tap(find.text('Start'));
+      await _settle(tester);
+      return tester.widget<AstutoRoot>(find.byType(AstutoRoot)).app;
+    }
+
+    testWidgets('two, counted from the second', (tester) async {
+      final AppState app = await start(tester, 2);
+      final List<String> played = [for (final p in app.firstRunCards) p.id];
+      expect(played, hasLength(2));
+      for (final String title in ['Your first card', '2 of 2']) {
+        expect(find.byType(FirstCardScreen), findsOneWidget);
+        expect(find.text(title), findsOneWidget);
+        await _shot(tester, '1-card-$title');
+        final Rect deck = tester.getRect(find.byType(PillCardStack));
+        await tester.flingFrom(
+          Offset(deck.center.dx, deck.top + 90),
+          const Offset(-320, 0),
+          900,
+        );
+        await _settle(tester, 14);
+      }
+      expect(find.byType(FirstPairsScreen), findsOneWidget);
+      expect(app.seenIds, containsAll(played));
+    });
+
+    testWidgets('or none: the first question at once', (tester) async {
+      final AppState app = await start(tester, 0);
+      expect(app.firstRunCards, isEmpty);
+      expect(find.byType(FirstCardScreen), findsNothing);
+      expect(find.byType(FirstPairsScreen), findsOneWidget);
+    });
   });
 
   testWidgets('Not me goes back to the loves', (tester) async {

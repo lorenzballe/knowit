@@ -614,6 +614,7 @@
   "holdToLikeLandsHere": "気に入ったカードを長押しするとここに集まり、同じようなカードが増えます。",
   "tapTheBookmarkLandsHere": "カードのブックマークを押すとここに集まります — 考え方を変えたカードを、手元に。",
   "nudgeTitle": "今日の5枚が届いています",
+  "nudgeEveningTitle": "今日の5枚、まだ間に合います",
   "nudgeBookTitle": "今週は無料",
   "nudgeBookBody": "{author}『{title}』の大事なアイデアを{minutes}分で。",
   "nudgeFreezeTitle": "フリーズが効いています",

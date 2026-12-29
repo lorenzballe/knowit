@@ -614,6 +614,7 @@
   "holdToLikeLandsHere": "Przytrzymaj kartę, która ci się podoba, a trafi tutaj — a aplikacja da ci więcej takich.",
   "tapTheBookmarkLandsHere": "Dotknij zakładki na karcie, a trafi tutaj — te, które zmieniły twoje myślenie, zachowane.",
   "nudgeTitle": "Twoja piątka jest gotowa",
+  "nudgeEveningTitle": "Wciąż jest czas na twoją piątkę",
   "nudgeBookTitle": "Za darmo w tym tygodniu",
   "nudgeBookBody": "{title}, {author}: najważniejsze idee w {minutes} min.",
   "nudgeFreezeTitle": "Twoje zamrożenie trzyma",

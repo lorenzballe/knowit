@@ -399,11 +399,19 @@ abstract final class SureAsk {
   static bool Function(Pill pill) always = _never;
   static bool _never(Pill _) => false;
 
+  /// The most, out of a hundred, a card asks how sure: a hundred, as built
+  /// (`cards.surePct`, handed over by AppState.init). It lowers the odds of
+  /// the cards that give none, and never raises a card's own; not on the
+  /// days [always] asks.
+  static int Function() most = _hundred;
+  static int _hundred() => 100;
+
   static bool of(Pill pill, {DateTime? on}) {
     if (!pill.isGraded) return false;
     if (always(pill)) return true;
-    final double? odds = pill.sureOdds;
-    if (odds == null || odds >= 1) return true;
+    final double own = pill.sureOdds ?? 1, cap = most() / 100;
+    final double odds = own < cap ? own : cap;
+    if (odds >= 1) return true;
     if (odds <= 0) return false;
     final DateTime d = on ?? DateTime.now();
     return unit('$seed|${pill.id}|${d.year}-${d.month}-${d.day}') < odds;

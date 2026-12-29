@@ -2659,6 +2659,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nudgeTitle => '今天的五张已就绪';
 
   @override
+  String get nudgeEveningTitle => '今天的五张，现在读还来得及';
+
+  @override
   String get nudgeBookTitle => '本周免费';
 
   @override

@@ -614,6 +614,7 @@
   "holdToLikeLandsHere": "长按你喜欢的卡片，它就会出现在这里 — 应用也会给你更多类似的。",
   "tapTheBookmarkLandsHere": "点一下卡片上的书签，它就会出现在这里 — 那些改变了你想法的卡片，留下来。",
   "nudgeTitle": "今天的五张已就绪",
+  "nudgeEveningTitle": "今天的五张，现在读还来得及",
   "nudgeBookTitle": "本周免费",
   "nudgeBookBody": "{author}《{title}》的核心观点，{minutes}分钟读完。",
   "nudgeFreezeTitle": "你的冻结还在生效",

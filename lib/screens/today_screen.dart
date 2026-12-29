@@ -325,7 +325,8 @@ class _TodayScreenState extends State<TodayScreen> {
     RetentionEvening.claim();
     final bool moment = _momentDue;
     _momentDue = false;
-    Future<void>.delayed(const Duration(milliseconds: 650), () async {
+    final Duration beat = Duration(milliseconds: AppState.kDoneMoment.value);
+    Future<void>.delayed(beat, () async {
       if (!mounted || !widget.app.todayCompleted || _magic) return;
       if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
       // A week a friend's code gave, once this first day is read: the
@@ -337,9 +338,9 @@ class _TodayScreenState extends State<TodayScreen> {
       // The first week's page or the first month's, when one is due
       // (lib/state/first_offers.dart): a level reached wins the evening.
       if (await showFirstOfferIfDue(context, widget.app)) return;
-      // The streak reaching two days, three or seven, small and once
-      // (lib/widgets/streak_moment.dart): never on an evening that had
-      // its moment already.
+      // The streak reaching one of its days (AppState.kStreakMoments),
+      // small and once (lib/widgets/streak_moment.dart): never on an
+      // evening that had its moment already.
       if (!mounted) return;
       if (await showStreakMomentIfDue(context, widget.app)) return;
       if (moment && mounted && await showDayMomentIfDue(context, widget.app)) {

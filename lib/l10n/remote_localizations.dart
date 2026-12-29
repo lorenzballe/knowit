@@ -2751,6 +2751,10 @@ class RemoteLocalizations extends AppLocalizations {
   String get nudgeTitle => _words.text('nudgeTitle') ?? _base.nudgeTitle;
 
   @override
+  String get nudgeEveningTitle =>
+      _words.text('nudgeEveningTitle') ?? _base.nudgeEveningTitle;
+
+  @override
   String get nudgeBookTitle =>
       _words.text('nudgeBookTitle') ?? _base.nudgeBookTitle;
 

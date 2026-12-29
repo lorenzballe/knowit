@@ -2788,6 +2788,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nudgeTitle => 'Je vijf staan klaar';
 
   @override
+  String get nudgeEveningTitle => 'Nog tijd voor je vijf';
+
+  @override
   String get nudgeBookTitle => 'Gratis deze week';
 
   @override

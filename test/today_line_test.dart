@@ -251,7 +251,7 @@ void main() {
         });
         expect(
           app.streakMomentDue,
-          AppState.kStreakMoments.contains(n),
+          AppState.kStreakMoments.value.contains('$n'),
           reason: 'a streak of $n',
         );
         if (!app.streakMomentDue) continue;

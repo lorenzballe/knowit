@@ -505,7 +505,7 @@ is in its card facts.
 
 | Event | When | Properties | Where |
 | --- | --- | --- | --- |
-| `reminder opened` | a reminder's tap opened or brought the app forward (also sets the sitting's `entry` to `notification`) | `slot`, `planned_for`, `launched_app` | P |
+| `reminder opened` | a reminder's tap opened or brought the app forward (also sets the sitting's `entry` to `notification`) | `slot` (1 to 31 the day's, 100 a trial's warning, 101 the week's, 200 and over the evening's), `planned_for`, `launched_app` | P |
 | `reminder switched`, `reminder time set` | the reminder settings | `on`, `at` | P |
 | `push preprompt shown`, `push preprompt answered`, `push permission asked`, `push permission answered` | asking for notifications | `reason` (`day done`, `trial`), `starts_on` (the time the sheet starts on), `from_habit` (whether the reader's usual time chose it), `from` **new** (`celebration`: raised from the first day's celebration, at the end of that day, which is then the evening's only ask; absent when the shell raised it), `choice`, `granted` | P |
 | `app opened from widget` | a widget's tap (sets `entry` to `widget`) | `widget`, `pill_id`, `where` | P |

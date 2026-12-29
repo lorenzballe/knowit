@@ -2753,6 +2753,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nudgeTitle => 'Beşin hazır';
 
   @override
+  String get nudgeEveningTitle => 'Beşin için hâlâ vakit var';
+
+  @override
   String get nudgeBookTitle => 'Bu hafta ücretsiz';
 
   @override

@@ -2674,6 +2674,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get nudgeTitle => '오늘의 다섯 장이 준비됐어요';
 
   @override
+  String get nudgeEveningTitle => '오늘의 다섯 장, 아직 늦지 않았어요';
+
+  @override
   String get nudgeBookTitle => '이번 주 무료';
 
   @override

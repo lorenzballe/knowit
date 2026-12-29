@@ -2992,6 +2992,10 @@
  "holdToLikeLandsHere": "Hold any card you like and it lands here — and the app deals you more of the same.",
  "tapTheBookmarkLandsHere": "Tap the bookmark on any card and it lands here — the ones that changed how you think, kept.",
  "nudgeTitle": "Your five are ready",
+ "nudgeEveningTitle": "Still time for today’s five",
+ "@nudgeEveningTitle": {
+  "description": "The title of the evening reminder on a day whose five cards are still unread; under it stands the question of the next card. Calm, never a reproach."
+ },
  "nudgeBookTitle": "Free this week",
  "nudgeBookBody": "{title}, by {author}: the big ideas in {minutes} minutes.",
  "@nudgeBookBody": {
@@ -9174,7 +9178,7 @@
  },
  "streakMomentEyebrow": "In a row",
  "@streakMomentEyebrow": {
-  "description": "The small capitals over the streak's number on its moment, when it reaches two, three or seven days."
+  "description": "The small capitals over the streak's number on its moment, when it reaches seven days or another of the days the server names."
  },
  "streakMomentUnit": "{n, plural, =1{day} other{days}}",
  "@streakMomentUnit": {

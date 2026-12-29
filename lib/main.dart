@@ -23,7 +23,7 @@ import 'cloud.dart';
 import 'data/topics.dart' show DayGround, kTopicOrder;
 import 'data/levels.dart' show LevelMemory;
 import 'data/pill_bank.dart';
-import 'data/reader_profile.dart' show kMostLoved;
+import 'data/reader_profile.dart' show kLovesMost;
 import 'data/pills_repository.dart' show dateKey;
 import 'debug_flags.dart';
 import 'screens/comeback_screen.dart';
@@ -548,15 +548,15 @@ class _AstutoRootState extends State<AstutoRoot> {
   /// starts in this session can be told from one the phone already knew.
   bool? _hadTrial;
 
-  /// The beat between the reminder sheet's moment arriving and the sheet
-  /// rising, so what the reader just did — the shelf coming up, a paywall
-  /// closing — lands first.
-  static const Duration _kReminderAskBeat = Duration(milliseconds: 1500);
+  /// The beat between a sheet's moment arriving and the sheet rising, so
+  /// what the reader just did — the shelf coming up, a paywall closing —
+  /// lands first (`asks.waitMs`).
+  static Duration get _askBeat => Duration(milliseconds: AppState.asksWaitMs);
 
   /// On a later day the finished shelf has its own line to read first
-  /// ("Hold a card you like"): the sheet waits longer, so the two never
-  /// arrive together (the owner, 17 December 2026).
-  static const Duration _kReminderAskLaterBeat = Duration(milliseconds: 4500);
+  /// ("Hold a card you like"): the reminder's sheet waits three seconds
+  /// longer, so the two never arrive together (the owner, 17 December 2026).
+  static Duration get _askLaterBeat => _askBeat + const Duration(seconds: 3);
   Timer? _reminderAskTimer;
 
   /// The tip after the first finished day, that everything is in Profile
@@ -630,8 +630,9 @@ class _AstutoRootState extends State<AstutoRoot> {
   bool _handover = false;
   bool _stageResolved = false;
 
-  /// The card the first run plays before its offer, while it does.
-  Pill? _firstRunCard;
+  /// The cards the first run plays before its offer, while it does: one,
+  /// as built (AppState.kFirstRunCards).
+  List<Pill> _firstRunCards = const [];
 
   /// True while the first run is the one that opens on a card
   /// (`firstRun.contact`): the card, the pairs, the three loved, the
@@ -927,6 +928,14 @@ class _AstutoRootState extends State<AstutoRoot> {
     _considerProfileTip();
   }
 
+  /// Notes that a question is being put: nothing else asks in this sitting,
+  /// and the days the server keeps free between two of them
+  /// (AppState.kAsksGap) start again from today.
+  void _noteAsked() {
+    _askedThisSitting = true;
+    unawaited(_app.notedAsk());
+  }
+
   /// Whether the app's own sheet can lead anywhere here: a phone, whose
   /// reminders can be delivered, with a system prompt behind the sheet to
   /// put. The web build has neither, and a test has no Firebase.
@@ -947,7 +956,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     // The sheet is a question too, and the store's rating prompt never
     // follows one in the same session.
     _pushAskedThisSession = true;
-    _askedThisSitting = true;
+    _noteAsked();
     _trialAskDue = false;
     // Where the sheet starts, and whether the reader's habit chose it: read
     // against the time answered, it says whether the habit was the right
@@ -1077,7 +1086,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     final bool laterDay =
         _reminderAskReason() == 'day done' && _app.completedDates.length > 1;
     _reminderAskTimer = Timer(
-      laterDay ? _kReminderAskLaterBeat : _kReminderAskBeat,
+      laterDay ? _askLaterBeat : _askBeat,
       () {
         _reminderAskTimer = null;
         if (!mounted || _askingForPush) return;
@@ -1126,7 +1135,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_skillsTimer?.isActive ?? false) return;
-    _skillsTimer = Timer(_kReminderAskBeat, () async {
+    _skillsTimer = Timer(_askBeat, () async {
       _skillsTimer = null;
       if (!mounted || !_skillsAskDue()) return;
       _askingSkills = true;
@@ -1135,7 +1144,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         _askingSkills = false;
         return;
       }
-      _askedThisSitting = true;
+      _noteAsked();
       await _app.notedSkillsAsked();
       if (mounted) {
         await showSkillsSheet(context, _app, from: 'evening', asked: true);
@@ -1165,7 +1174,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_tipTimer?.isActive ?? false) return;
-    _tipTimer = Timer(_kReminderAskBeat, () async {
+    _tipTimer = Timer(_askBeat, () async {
       _tipTimer = null;
       if (!mounted || !_profileTipDue()) return;
       _showingTip = true;
@@ -1235,7 +1244,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_placeAskTimer?.isActive ?? false) return;
-    _placeAskTimer = Timer(_kReminderAskBeat, () {
+    _placeAskTimer = Timer(_askBeat, () {
       _placeAskTimer = null;
       if (!mounted || _placeAskReason() == null) return;
       _offerPlace();
@@ -1280,7 +1289,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_widgetAskTimer?.isActive ?? false) return;
-    _widgetAskTimer = Timer(_kReminderAskBeat, () {
+    _widgetAskTimer = Timer(_askBeat, () {
       _widgetAskTimer = null;
       if (!mounted || _widgetAskReason() == null) return;
       _offerWidget();
@@ -1293,7 +1302,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     try {
       // A phone with a widget placed, or nothing to ask, has had its turn
       // without a sheet: the sitting is still free for anything else.
-      if (await offerWidget(context, _app)) _askedThisSitting = true;
+      if (await offerWidget(context, _app)) _noteAsked();
     } finally {
       _askingForWidget = false;
     }
@@ -1307,6 +1316,7 @@ class _AstutoRootState extends State<AstutoRoot> {
     _askedThisSitting = true;
     try {
       _placeAskedThisSitting = await offerPlace(context, _app);
+      if (_placeAskedThisSitting) _noteAsked();
     } finally {
       _askingForPlace = false;
     }
@@ -1400,7 +1410,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _askForReview() async {
     if (_askingForReview) return;
     _askingForReview = true;
-    _askedThisSitting = true;
+    _noteAsked();
     await _app.notedReviewAsked();
     await Future<void>.delayed(const Duration(seconds: 2));
     // The store's sheet is the phone's own, drawn over everything: never
@@ -1511,7 +1521,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_accountAskTimer?.isActive ?? false) return;
-    _accountAskTimer = Timer(_kReminderAskBeat, () {
+    _accountAskTimer = Timer(_askBeat, () {
       _accountAskTimer = null;
       if (!mounted || _accountAskReason() == null) return;
       _offerAccount();
@@ -1522,7 +1532,7 @@ class _AstutoRootState extends State<AstutoRoot> {
   Future<void> _offerAccount() async {
     if (_askingForAccount) return;
     _askingForAccount = true;
-    _askedThisSitting = true;
+    _noteAsked();
     try {
       await _app.notedAccountOffered();
       if (!mounted) return;
@@ -1575,7 +1585,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_weekAskTimer?.isActive ?? false) return;
-    _weekAskTimer = Timer(_kReminderAskBeat, () {
+    _weekAskTimer = Timer(_askBeat, () {
       _weekAskTimer = null;
       if (!mounted || _weekAskReason() == null) return;
       _offerWeek();
@@ -1633,7 +1643,7 @@ class _AstutoRootState extends State<AstutoRoot> {
       return;
     }
     if (_updateAskTimer?.isActive ?? false) return;
-    _updateAskTimer = Timer(_kReminderAskBeat, () {
+    _updateAskTimer = Timer(_askBeat, () {
       _updateAskTimer = null;
       if (!mounted) return;
       final int? build = _updateAskBuild();
@@ -1721,9 +1731,9 @@ class _AstutoRootState extends State<AstutoRoot> {
     if (_app.contactFirst) {
       // A card in the hand before anything is asked.
       _contact = true;
-      final Pill? card = _app.firstRunCard;
-      if (card == null) return _toPairs();
-      _firstRunCard = card;
+      final List<Pill> cards = _app.firstRunCards;
+      if (cards.isEmpty) return _toPairs();
+      _firstRunCards = cards;
       _go(_Stage.firstCard);
       return;
     }
@@ -1835,16 +1845,21 @@ class _AstutoRootState extends State<AstutoRoot> {
     // offer of the trial would: after the one card, or at once when the
     // opening has no card left for this reader.
     final bool gift = giftDue(_app);
-    final Pill? card = gift || trialOfferDue(_app) ? _app.firstRunCard : null;
-    if (card == null) {
-      if (_app.firstDayOn) return _afterFirstCard(offers: true);
+    final List<Pill> cards = gift || trialOfferDue(_app)
+        ? _app.firstRunCards
+        : const [];
+    if (cards.isEmpty) {
+      // Nor where the server plays none: the offer or the gift comes at once.
+      if (_app.firstDayOn || AppState.kFirstRunCards.value == 0) {
+        return _afterFirstCard(offers: true);
+      }
       if (gift) {
         _go(_Stage.gift);
         return;
       }
       return _finishOnboarding();
     }
-    _firstRunCard = card;
+    _firstRunCards = cards;
     _go(_Stage.firstCard);
   }
 
@@ -2086,12 +2101,12 @@ class _AstutoRootState extends State<AstutoRoot> {
       // Behind `trial.firstRun`: one real card, the opening's best for this
       // reader, before anything is offered to them.
       case _Stage.firstCard:
-        final Pill? card = _firstRunCard;
-        if (card == null) return const SizedBox.shrink();
+        if (_firstRunCards.isEmpty) return const SizedBox.shrink();
         return FirstCardScreen(
-          key: ValueKey('first-card-${card.id}'),
+          key: ValueKey('first-card-${_firstRunCards.first.id}'),
           app: _app,
-          card: card,
+          card: _firstRunCards.first,
+          more: _firstRunCards.sublist(1),
           onDone: _afterFirstCard,
         );
 
@@ -2099,7 +2114,7 @@ class _AstutoRootState extends State<AstutoRoot> {
         return FirstPairsScreen(
           cards: _pairCards,
           onDone: (picked) {
-            _guessed = picked.take(kMostLoved).toList();
+            _guessed = picked.take(kLovesMost.value).toList();
             _go(_Stage.loves);
           },
         );

@@ -2667,6 +2667,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get nudgeTitle => '今日の5枚が届いています';
 
   @override
+  String get nudgeEveningTitle => '今日の5枚、まだ間に合います';
+
+  @override
   String get nudgeBookTitle => '今週は無料';
 
   @override

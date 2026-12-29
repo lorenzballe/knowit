@@ -614,6 +614,7 @@
   "holdToLikeLandsHere": "Houd een kaart vast die je goed vindt en hij komt hier — en de app geeft je er meer van.",
   "tapTheBookmarkLandsHere": "Tik op de bladwijzer van een kaart en hij komt hier — de kaarten die je denken veranderden, bewaard.",
   "nudgeTitle": "Je vijf staan klaar",
+  "nudgeEveningTitle": "Nog tijd voor je vijf",
   "nudgeBookTitle": "Gratis deze week",
   "nudgeBookBody": "{title} van {author}: de grote ideeën in {minutes} minuten.",
   "nudgeFreezeTitle": "Je freeze houdt stand",

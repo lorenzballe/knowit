@@ -24,6 +24,7 @@ import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
 import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/deeper_sheet.dart' show kDeeperParts;
+import 'package:astuto/data/reader_profile.dart' show kLovesMost;
 import 'package:astuto/widgets/level_up.dart' show kLevelMoment;
 import 'package:astuto/screens/intro_screen.dart' show kIntroParts;
 import 'package:astuto/widgets/reveal_body.dart' show kBackParts;
@@ -204,6 +205,23 @@ final List<Object> _declared = [
   TodayDoneView.kSixthAlways,
   TodayDoneView.kParts,
   kTrialPerks,
+  AppState.kAccountOfferDay,
+  AppState.kAsksGap,
+  AppState.kAsksWait,
+  AppState.kDoneMoment,
+  AppState.kEveningDays,
+  AppState.kEveningFlag,
+  AppState.kEveningHour,
+  AppState.kFirstRunCards,
+  AppState.kFirstTheme,
+  AppState.kFreezeFree,
+  AppState.kFreezePlus,
+  AppState.kPushDaysAhead,
+  AppState.kReviewLaterKnob,
+  AppState.kStreakMoments,
+  AppState.kSurePct,
+  AppState.kWidgetAskDay,
+  kLovesMost,
   kLevelMoment,
   kIntroParts,
   JourneyScreen.kChapters,

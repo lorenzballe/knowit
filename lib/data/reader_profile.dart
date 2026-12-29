@@ -56,10 +56,20 @@ library;
 
 import 'dart:math' as math;
 
+import '../remote/knobs.dart';
 import 'genres.dart';
 
-/// How many subjects the first run lets the reader say they love.
+/// How many subjects the first run lets the reader say they love, as built.
 const int kMostLoved = 3;
+
+/// The same, as the server may set it (`firstRun.lovesMost`). The question's
+/// own words say three, and are the server's to change with it.
+const RemoteNumber kLovesMost = RemoteNumber(
+  'firstRun.lovesMost',
+  fallback: kMostLoved,
+  min: 1,
+  max: 6,
+);
 
 /// How much more a subject the reader loves is dealt of their own cards,
 /// from the first day on (AppState.leanedWeights): twice as much as it would
@@ -186,7 +196,7 @@ class ReaderProfile {
       for (final String key in loved.toSet())
         if (kGenres.containsKey(key) && (said.isEmpty || said.containsKey(key)))
           key,
-    ].take(kMostLoved).toList();
+    ].take(kLovesMost.value).toList();
     final bool pruned = genresOff.isNotEmpty || strandsOff.isNotEmpty;
     final bool moved =
         said.length < kGenres.length || said.values.any((w) => w < 0.99);

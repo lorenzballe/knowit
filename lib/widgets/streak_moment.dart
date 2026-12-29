@@ -1,12 +1,13 @@
-/// The streak reaching two days in a row, three, or seven, told once, small,
-/// as a level is (lib/widgets/level_up.dart): a screen of its own, black
-/// whatever the app's theme, "In a row" over the number in the app's
-/// display face, the day before's number giving way to today's, and one
-/// line: that a missed day is covered and how many freezes the reader
-/// holds, or, at seven on the free plan, the one more card of their own
-/// the week has earned for tomorrow. One firm tap as the number lands.
-/// Nothing else moves, and for a reader who asked for less motion nothing
-/// moves at all. A tap anywhere closes it.
+/// The streak reaching seven days in a row, or another of the days the
+/// server names (`streak.moments`), told once, small, as a level is
+/// (lib/widgets/level_up.dart): a screen of its own, black whatever the
+/// app's theme, "In a row" over the number in the app's display face, the
+/// day before's number giving way to today's, and one line: at seven on the
+/// free plan, the one more card of their own the week has earned for
+/// tomorrow; otherwise the goal the reader set, or that a missed day is
+/// covered and how many freezes they hold. One firm tap as the number
+/// lands. Nothing else moves, and for a reader who asked for less motion
+/// nothing moves at all. A tap anywhere closes it.
 ///
 /// It rises only at the calm moment after the five (TodayScreen), and only
 /// when the day was finished there: never on the evening a level rose or
@@ -67,7 +68,7 @@ class StreakMomentScreen extends StatefulWidget {
     required this.plus,
   });
 
-  /// The streak reached: two, three or seven.
+  /// The streak reached.
   final int days;
 
   /// The freezes the reader holds, as the moment rises.

@@ -77,7 +77,8 @@
   "explore.usefulFor": {"default": false},
   "less.understood": {"default": true},
   "suggest.weekly": {"default": true},
-  "level.moment": {"default": true}
+  "level.moment": {"default": true},
+  "push.evening": {"default": false}
  },
  "tunables": {
   "deal.best": {"type": "count", "default": 12, "min": 1, "max": 60},
@@ -363,6 +364,26 @@
    "type": "parts",
    "default": ["learn", "practice", "week", "subjects", "coach", "reason"],
    "of": ["learn", "practice", "week", "weekGoal", "subjects", "coach", "know", "reason", "habits", "story", "review"]
+  },
+  "account.offerDay": {"type": "count", "default": 2, "min": 2, "max": 30},
+  "asks.gapDays": {"type": "count", "default": 0, "min": 0, "max": 14},
+  "asks.waitMs": {"type": "count", "default": 1500, "min": 500, "max": 10000, "after": "done.momentMs"},
+  "cards.surePct": {"type": "count", "default": 100, "min": 0, "max": 100},
+  "done.momentMs": {"type": "count", "default": 650, "min": 0, "max": 5000},
+  "firstRun.cards": {"type": "count", "default": 1, "min": 0, "max": 3},
+  "firstRun.lovesMost": {"type": "count", "default": 3, "min": 1, "max": 6},
+  "freeze.free": {"type": "count", "default": 1, "min": 0, "max": 5},
+  "freeze.plus": {"type": "count", "default": 3, "min": 1, "max": 7},
+  "push.daysAhead": {"type": "count", "default": 14, "min": 3, "max": 30},
+  "push.eveningDays": {"type": "count", "default": 1, "min": 1, "max": 7},
+  "push.eveningHour": {"type": "count", "default": 20, "min": 17, "max": 22},
+  "review.laterDay": {"type": "count", "default": 30, "min": 14, "max": 99},
+  "theme.first": {"type": "count", "default": 0, "min": 0, "max": 2},
+  "widgetAsk.day": {"type": "count", "default": 2, "min": 2, "max": 30},
+  "streak.moments": {
+   "type": "names",
+   "default": ["7"],
+   "of": ["2", "3", "5", "7", "10", "14", "21", "30", "50", "75", "100", "150", "200", "250", "300", "365", "500", "1000"]
   }
  },
  "experiments": {

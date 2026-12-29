@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../data/reader_profile.dart' show kMostLoved;
+import '../data/reader_profile.dart' show kLovesMost;
 import '../data/subject_icons.dart';
 import '../data/topics.dart' show inkOn;
 import '../l10n/l10n.dart';
@@ -112,7 +112,7 @@ class _LovesScreenState extends State<LovesScreen> {
   ].take(_most).toList();
 
   bool get _out => widget.skips > 0;
-  int get _most => _out ? widget.skips : kMostLoved;
+  int get _most => _out ? widget.skips : kLovesMost.value;
 
   /// True for a moment after a fourth subject was tapped: the line under
   /// the title says three is the most.

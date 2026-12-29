@@ -2801,6 +2801,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nudgeTitle => 'As tuas cinco estão prontas';
 
   @override
+  String get nudgeEveningTitle => 'Ainda há tempo para as tuas cinco';
+
+  @override
   String get nudgeBookTitle => 'Grátis esta semana';
 
   @override

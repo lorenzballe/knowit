@@ -3078,6 +3078,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nudgeTitle => 'Твои пять готовы';
 
   @override
+  String get nudgeEveningTitle => 'Ещё есть время на твои пять';
+
+  @override
   String get nudgeBookTitle => 'Бесплатно на этой неделе';
 
   @override
