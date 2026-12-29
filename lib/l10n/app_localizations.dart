@@ -1860,7 +1860,7 @@ abstract class AppLocalizations {
   /// The five widget's heading, in capitals.
   ///
   /// In en, this message translates to:
-  /// **'TODAY\'S FIVE'**
+  /// **'Today’s five'**
   String get widgetFiveTitle;
 
   /// The five widget's count of today's cards read.
@@ -1884,13 +1884,13 @@ abstract class AppLocalizations {
   /// No description provided for @widgetShelfTitle.
   ///
   /// In en, this message translates to:
-  /// **'TODAY\'S SHELF'**
+  /// **'Explore'**
   String get widgetShelfTitle;
 
   /// No description provided for @widgetShelfFrom.
   ///
   /// In en, this message translates to:
-  /// **'From today\'s shelf'**
+  /// **'From Explore'**
   String get widgetShelfFrom;
 
   /// No description provided for @dayStreakCaps.
@@ -14702,6 +14702,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New ones every Monday'**
   String get booksNewMonday;
+
+  /// Today's challenge, on a question the reader just got right: how many of the others got it wrong, under the verdict. {wrong} decides the form, {said} is it as written, {of} is how many answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{wrong, plural, =0{Everyone else got this right too} other{{said} of {of} got this wrong}}'**
+  String threeGotWrong(int wrong, String said, String of);
+
+  /// Today's challenge, on a question the reader just got wrong: how many of the others got it wrong too, under the verdict. {wrong} decides the form, {said} is it as written, {of} is how many answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{wrong, plural, =0{Everyone else got this right} other{{said} of {of} got this wrong too}}'**
+  String threeGotWrongToo(int wrong, String said, String of);
+
+  /// Today's challenge, on a share the reader just guessed: how many of the others guessed further from the answer. {beaten} decides the form, {said} is it as written, {of} is how many answered.
+  ///
+  /// In en, this message translates to:
+  /// **'{beaten, plural, =0{Everyone else was closer} other{Closer than {said} of {of}}}'**
+  String threeCloserThan(int beaten, String said, String of);
+
+  /// Today's challenge, under the verdict of a question too few people have answered yet to say how the others did.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re among the first to answer today'**
+  String get threeAmongFirst;
+
+  /// The streak widget's heading, over the number of days in a row.
+  ///
+  /// In en, this message translates to:
+  /// **'Day streak'**
+  String get widgetStreakTitle;
+
+  /// The title of the day's notification on the day the answer comes out to a question of the week the reader has answered. The question itself is the body.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is in'**
+  String get nudgeAnswerTitle;
 }
 
 class _AppLocalizationsDelegate

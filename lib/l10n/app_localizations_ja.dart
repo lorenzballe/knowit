@@ -1285,10 +1285,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get widgetFiveWaiting => '新しい5枚が待っています';
 
   @override
-  String get widgetShelfTitle => '今日の棚';
+  String get widgetShelfTitle => '探す';
 
   @override
-  String get widgetShelfFrom => '今日の棚から';
+  String get widgetShelfFrom => '「探す」から';
 
   @override
   String get dayStreakCaps => '日連続';
@@ -9972,4 +9972,46 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get booksNewMonday => '毎週月曜に入れ替え';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of人中$said人が不正解',
+      zero: 'ほかの人も全員正解',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of人中$said人も不正解',
+      zero: 'ほかの人は全員正解',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: '$of人中$said人より近い予想',
+      zero: 'ほかの人のほうが近い予想でした',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => '今日は早い回答者のひとりです';
+
+  @override
+  String get widgetStreakTitle => '連続日数';
+
+  @override
+  String get nudgeAnswerTitle => '答えが出ました';
 }

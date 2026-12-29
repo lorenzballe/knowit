@@ -290,12 +290,12 @@
   "widgetFootStreak": "{n, plural, =1{1 dag op rij} other{{n} dagen op rij}}",
   "widgetFootDone": "Klaar voor vandaag",
   "widgetStreakStart": "Lees de vijf van vandaag om een reeks te starten.",
-  "widgetFiveTitle": "DE VIJF VAN VANDAAG",
+  "widgetFiveTitle": "De vijf van vandaag",
   "widgetFiveRead": "{n} van 5 gelezen",
   "widgetFiveDone": "Alle vijf gelezen",
   "widgetFiveWaiting": "Er wachten vijf nieuwe kaarten",
-  "widgetShelfTitle": "DE PLANK VAN VANDAAG",
-  "widgetShelfFrom": "Van de plank van vandaag",
+  "widgetShelfTitle": "Ontdek",
+  "widgetShelfFrom": "Uit Ontdek",
   "dayStreakCaps": "DAGEN OP RIJ",
   "sourceLabel": "Bron · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "Met het gratis abonnement gaat elke stap open als je de vorige af hebt. Met Astute+ kun je vooruit springen.",
   "pathSkipAhead": "Spring vooruit met Astute+",
   "booksOfTheWeek": "Boeken van de week",
-  "booksNewMonday": "Elke maandag nieuwe"
+  "booksNewMonday": "Elke maandag nieuwe",
+  "threeGotWrong": "{wrong, plural, =0{Alle anderen hadden het ook goed} other{{said} van de {of} hadden het fout}}",
+  "threeGotWrongToo": "{wrong, plural, =0{Alle anderen hadden het goed} other{{said} van de {of} hadden het ook fout}}",
+  "threeCloserThan": "{beaten, plural, =0{Alle anderen zaten dichterbij} other{Dichterbij dan {said} van de {of}}}",
+  "threeAmongFirst": "Je bent vandaag een van de eersten",
+  "widgetStreakTitle": "Dagen op rij",
+  "nudgeAnswerTitle": "Het antwoord is er"
 }

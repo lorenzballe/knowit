@@ -525,7 +525,13 @@ abstract final class GamesRemote {
 /// ```
 abstract final class NudgeRemote {
   /// The lapse's messages the server can switch off.
-  static const List<String> kinds = ['freeze', 'sure', 'twoWeeks', 'book'];
+  static const List<String> kinds = [
+    'freeze',
+    'sure',
+    'twoWeeks',
+    'book',
+    'answer',
+  ];
 
   /// Whether the nudge's message [kind] is sent.
   static bool on(String kind, {RemoteContext? at}) =>

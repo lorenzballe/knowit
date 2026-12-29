@@ -294,8 +294,8 @@
   "widgetFiveRead": "已读 {n}/5",
   "widgetFiveDone": "五张全部读完",
   "widgetFiveWaiting": "新的五张在等你",
-  "widgetShelfTitle": "今日书架",
-  "widgetShelfFrom": "来自今日书架",
+  "widgetShelfTitle": "探索",
+  "widgetShelfFrom": "来自“探索”",
   "dayStreakCaps": "天连续",
   "sourceLabel": "来源 · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "在免费方案中，完成前一步才会开启下一步。有了 Astute+，你可以直接跳到后面。",
   "pathSkipAhead": "用 Astute+ 跳到后面",
   "booksOfTheWeek": "本周图书",
-  "booksNewMonday": "每周一更新"
+  "booksNewMonday": "每周一更新",
+  "threeGotWrong": "{wrong, plural, =0{其他人也都答对了} other{{of} 人中有 {said} 人答错}}",
+  "threeGotWrongToo": "{wrong, plural, =0{其他人都答对了} other{{of} 人中有 {said} 人也答错}}",
+  "threeCloserThan": "{beaten, plural, =0{其他人都更接近} other{比 {of} 人中的 {said} 人更接近}}",
+  "threeAmongFirst": "你是今天最早作答的人之一",
+  "widgetStreakTitle": "连续天数",
+  "nudgeAnswerTitle": "答案揭晓"
 }

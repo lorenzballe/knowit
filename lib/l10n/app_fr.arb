@@ -290,12 +290,12 @@
   "widgetFootStreak": "{n, plural, one{Série de {n} jour} other{Série de {n} jours}}",
   "widgetFootDone": "Terminé pour aujourd'hui",
   "widgetStreakStart": "Lis les cinq du jour pour lancer une série.",
-  "widgetFiveTitle": "LES CINQ DU JOUR",
+  "widgetFiveTitle": "Les cinq du jour",
   "widgetFiveRead": "{n} sur 5 lues",
   "widgetFiveDone": "Les cinq sont lues",
   "widgetFiveWaiting": "Cinq nouvelles cartes t'attendent",
-  "widgetShelfTitle": "L'ÉTAGÈRE DU JOUR",
-  "widgetShelfFrom": "De l'étagère du jour",
+  "widgetShelfTitle": "Explorer",
+  "widgetShelfFrom": "Depuis Explorer",
   "dayStreakCaps": "JOURS DE SÉRIE",
   "sourceLabel": "Source · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "Avec le forfait gratuit, chaque étape s’ouvre quand tu as fini la précédente. Avec Astute+, tu peux sauter des étapes.",
   "pathSkipAhead": "Sauter des étapes avec Astute+",
   "booksOfTheWeek": "Les livres de la semaine",
-  "booksNewMonday": "De nouveaux chaque lundi"
+  "booksNewMonday": "De nouveaux chaque lundi",
+  "threeGotWrong": "{wrong, plural, =0{Tous les autres ont bon aussi} other{{said} sur {of} se sont trompés}}",
+  "threeGotWrongToo": "{wrong, plural, =0{Tous les autres ont bon} other{{said} sur {of} se sont trompés aussi}}",
+  "threeCloserThan": "{beaten, plural, =0{Tous les autres étaient plus proches} other{Plus proche que {said} sur {of}}}",
+  "threeAmongFirst": "Tu es parmi les premiers à répondre aujourd’hui",
+  "widgetStreakTitle": "Jours de série",
+  "nudgeAnswerTitle": "La réponse est là"
 }

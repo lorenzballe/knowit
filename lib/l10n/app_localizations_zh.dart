@@ -1278,10 +1278,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get widgetFiveWaiting => '新的五张在等你';
 
   @override
-  String get widgetShelfTitle => '今日书架';
+  String get widgetShelfTitle => '探索';
 
   @override
-  String get widgetShelfFrom => '来自今日书架';
+  String get widgetShelfFrom => '来自“探索”';
 
   @override
   String get dayStreakCaps => '天连续';
@@ -9967,4 +9967,46 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get booksNewMonday => '每周一更新';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of 人中有 $said 人答错',
+      zero: '其他人也都答对了',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$of 人中有 $said 人也答错',
+      zero: '其他人都答对了',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: '比 $of 人中的 $said 人更接近',
+      zero: '其他人都更接近',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => '你是今天最早作答的人之一';
+
+  @override
+  String get widgetStreakTitle => '连续天数';
+
+  @override
+  String get nudgeAnswerTitle => '答案揭晓';
 }

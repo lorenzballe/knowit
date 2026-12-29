@@ -290,12 +290,12 @@
   "widgetFootStreak": "{n, plural, =1{Seria: 1 dzień} few{Seria: {n} dni} many{Seria: {n} dni} other{Seria: {n} dni}}",
   "widgetFootDone": "Na dziś gotowe",
   "widgetStreakStart": "Przeczytaj dzisiejszą piątkę, by zacząć serię.",
-  "widgetFiveTitle": "DZISIEJSZA PIĄTKA",
+  "widgetFiveTitle": "Dzisiejsza piątka",
   "widgetFiveRead": "Przeczytane: {n} z 5",
   "widgetFiveDone": "Wszystkie pięć przeczytane",
   "widgetFiveWaiting": "Czeka nowa piątka",
-  "widgetShelfTitle": "DZISIEJSZA PÓŁKA",
-  "widgetShelfFrom": "Z dzisiejszej półki",
+  "widgetShelfTitle": "Odkrywaj",
+  "widgetShelfFrom": "Z sekcji Odkrywaj",
   "dayStreakCaps": "DNI SERII",
   "sourceLabel": "Źródło · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "W planie darmowym każdy krok otwiera się, gdy skończysz poprzedni. Z Astute+ możesz przeskoczyć dalej.",
   "pathSkipAhead": "Przeskocz dalej z Astute+",
   "booksOfTheWeek": "Książki tygodnia",
-  "booksNewMonday": "Nowe w każdy poniedziałek"
+  "booksNewMonday": "Nowe w każdy poniedziałek",
+  "threeGotWrong": "{wrong, plural, =0{Wszyscy inni też trafili} other{{said} z {of} się pomyliło}}",
+  "threeGotWrongToo": "{wrong, plural, =0{Wszyscy inni trafili} other{{said} z {of} też się pomyliło}}",
+  "threeCloserThan": "{beaten, plural, =0{Wszyscy inni byli bliżej} other{Bliżej niż {said} z {of}}}",
+  "threeAmongFirst": "Odpowiadasz dziś jako jedna z pierwszych osób",
+  "widgetStreakTitle": "Dni serii",
+  "nudgeAnswerTitle": "Jest już odpowiedź"
 }

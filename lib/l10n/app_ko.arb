@@ -294,8 +294,8 @@
   "widgetFiveRead": "5장 중 {n}장 읽음",
   "widgetFiveDone": "다섯 장 모두 읽음",
   "widgetFiveWaiting": "새로운 다섯 장이 기다려요",
-  "widgetShelfTitle": "오늘의 선반",
-  "widgetShelfFrom": "오늘의 선반에서",
+  "widgetShelfTitle": "탐색",
+  "widgetShelfFrom": "탐색에서",
   "dayStreakCaps": "일 연속",
   "sourceLabel": "출처 · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "무료 요금제에서는 앞 단계를 마치면 다음 단계가 열려요. Astute+라면 건너뛸 수 있어요.",
   "pathSkipAhead": "Astute+로 건너뛰기",
   "booksOfTheWeek": "이번 주의 책",
-  "booksNewMonday": "매주 월요일 새로 공개"
+  "booksNewMonday": "매주 월요일 새로 공개",
+  "threeGotWrong": "{wrong, plural, =0{다른 사람들도 모두 맞혔어요} other{{of}명 중 {said}명이 틀렸어요}}",
+  "threeGotWrongToo": "{wrong, plural, =0{다른 사람들은 모두 맞혔어요} other{{of}명 중 {said}명도 틀렸어요}}",
+  "threeCloserThan": "{beaten, plural, =0{다른 사람들이 더 가까웠어요} other{{of}명 중 {said}명보다 가까웠어요}}",
+  "threeAmongFirst": "오늘 가장 먼저 답한 사람 중 하나예요",
+  "widgetStreakTitle": "연속 일수",
+  "nudgeAnswerTitle": "정답이 나왔어요"
 }

@@ -290,12 +290,12 @@
   "widgetFootStreak": "{n, plural, =0{{n} dias seguidos} =1{1 dia seguido} other{{n} dias seguidos}}",
   "widgetFootDone": "Feito por hoje",
   "widgetStreakStart": "Lê as cinco de hoje para começar uma sequência.",
-  "widgetFiveTitle": "AS CINCO DE HOJE",
+  "widgetFiveTitle": "As cinco de hoje",
   "widgetFiveRead": "{n} de 5 lidas",
   "widgetFiveDone": "As cinco, lidas",
   "widgetFiveWaiting": "Esperam-te cinco cartas novas",
-  "widgetShelfTitle": "A ESTANTE DE HOJE",
-  "widgetShelfFrom": "Da estante de hoje",
+  "widgetShelfTitle": "Explorar",
+  "widgetShelfFrom": "De Explorar",
   "dayStreakCaps": "DIAS SEGUIDOS",
   "sourceLabel": "Fonte · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "No plano gratuito, cada passo abre quando terminas o anterior. Com o Astute+ podes saltar à frente.",
   "pathSkipAhead": "Saltar à frente com o Astute+",
   "booksOfTheWeek": "Livros da semana",
-  "booksNewMonday": "Novos todas as segundas"
+  "booksNewMonday": "Novos todas as segundas",
+  "threeGotWrong": "{wrong, plural, =0{Todos os outros também acertaram} other{{said} em {of} erraram}}",
+  "threeGotWrongToo": "{wrong, plural, =0{Todos os outros acertaram} other{{said} em {of} também erraram}}",
+  "threeCloserThan": "{beaten, plural, =0{Todos os outros ficaram mais perto} other{Mais perto do que {said} em {of}}}",
+  "threeAmongFirst": "És das primeiras pessoas a responder hoje",
+  "widgetStreakTitle": "Dias seguidos",
+  "nudgeAnswerTitle": "Já há resposta"
 }

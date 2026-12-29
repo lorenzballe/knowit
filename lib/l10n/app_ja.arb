@@ -294,8 +294,8 @@
   "widgetFiveRead": "5枚中{n}枚読了",
   "widgetFiveDone": "5枚すべて読了",
   "widgetFiveWaiting": "新しい5枚が待っています",
-  "widgetShelfTitle": "今日の棚",
-  "widgetShelfFrom": "今日の棚から",
+  "widgetShelfTitle": "探す",
+  "widgetShelfFrom": "「探す」から",
   "dayStreakCaps": "日連続",
   "sourceLabel": "出典 · {source}",
   "sourceLabelKind": "{kind}・{source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "無料プランでは、前のステップを終えると次が開きます。Astute+なら、先のステップへ進めます。",
   "pathSkipAhead": "Astute+で先へ進む",
   "booksOfTheWeek": "今週の本",
-  "booksNewMonday": "毎週月曜に入れ替え"
+  "booksNewMonday": "毎週月曜に入れ替え",
+  "threeGotWrong": "{wrong, plural, =0{ほかの人も全員正解} other{{of}人中{said}人が不正解}}",
+  "threeGotWrongToo": "{wrong, plural, =0{ほかの人は全員正解} other{{of}人中{said}人も不正解}}",
+  "threeCloserThan": "{beaten, plural, =0{ほかの人のほうが近い予想でした} other{{of}人中{said}人より近い予想}}",
+  "threeAmongFirst": "今日は早い回答者のひとりです",
+  "widgetStreakTitle": "連続日数",
+  "nudgeAnswerTitle": "答えが出ました"
 }

@@ -290,12 +290,12 @@
   "widgetFootStreak": "{n, plural, =1{Serie di 1 giorno} other{Serie di {n} giorni}}",
   "widgetFootDone": "Fatto per oggi",
   "widgetStreakStart": "Leggi le cinque di oggi per iniziare una serie.",
-  "widgetFiveTitle": "LE CINQUE DI OGGI",
+  "widgetFiveTitle": "Le cinque di oggi",
   "widgetFiveRead": "{n} su 5 lette",
   "widgetFiveDone": "Tutte e cinque lette",
   "widgetFiveWaiting": "Ti aspettano cinque carte nuove",
-  "widgetShelfTitle": "LO SCAFFALE DI OGGI",
-  "widgetShelfFrom": "Dallo scaffale di oggi",
+  "widgetShelfTitle": "Esplora",
+  "widgetShelfFrom": "Da Esplora",
   "dayStreakCaps": "GIORNI DI SERIE",
   "sourceLabel": "Fonte · {source}",
   "sourceLabelKind": "{kind} · {source}",
@@ -2431,5 +2431,11 @@
   "pathFirstLine": "Nel piano gratuito ogni tappa si apre quando finisci quella prima. Con Astute+ puoi saltare avanti.",
   "pathSkipAhead": "Salta avanti con Astute+",
   "booksOfTheWeek": "I libri della settimana",
-  "booksNewMonday": "Nuovi ogni lunedì"
+  "booksNewMonday": "Nuovi ogni lunedì",
+  "threeGotWrong": "{wrong, plural, =0{L’hanno indovinata anche tutti gli altri} other{{said} su {of} hanno sbagliato}}",
+  "threeGotWrongToo": "{wrong, plural, =0{Tutti gli altri l’hanno indovinata} other{{said} su {of} hanno sbagliato come te}}",
+  "threeCloserThan": "{beaten, plural, =0{Tutti gli altri erano più vicini} other{Meglio di {said} persone su {of}}}",
+  "threeAmongFirst": "Sei tra i primi a rispondere oggi",
+  "widgetStreakTitle": "Giorni di serie",
+  "nudgeAnswerTitle": "È arrivata la risposta"
 }

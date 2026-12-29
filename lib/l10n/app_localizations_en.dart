@@ -1323,7 +1323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetStreakStart => 'Read today\'s five to start a streak.';
 
   @override
-  String get widgetFiveTitle => 'TODAY\'S FIVE';
+  String get widgetFiveTitle => 'Today’s five';
 
   @override
   String widgetFiveRead(int n) {
@@ -1337,10 +1337,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetFiveWaiting => 'A new five is waiting';
 
   @override
-  String get widgetShelfTitle => 'TODAY\'S SHELF';
+  String get widgetShelfTitle => 'Explore';
 
   @override
-  String get widgetShelfFrom => 'From today\'s shelf';
+  String get widgetShelfFrom => 'From Explore';
 
   @override
   String get dayStreakCaps => 'DAY STREAK';
@@ -10492,4 +10492,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get booksNewMonday => 'New ones every Monday';
+
+  @override
+  String threeGotWrong(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$said of $of got this wrong',
+      zero: 'Everyone else got this right too',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeGotWrongToo(int wrong, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      wrong,
+      locale: localeName,
+      other: '$said of $of got this wrong too',
+      zero: 'Everyone else got this right',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String threeCloserThan(int beaten, String said, String of) {
+    String _temp0 = intl.Intl.pluralLogic(
+      beaten,
+      locale: localeName,
+      other: 'Closer than $said of $of',
+      zero: 'Everyone else was closer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get threeAmongFirst => 'You’re among the first to answer today';
+
+  @override
+  String get widgetStreakTitle => 'Day streak';
+
+  @override
+  String get nudgeAnswerTitle => 'The answer is in';
 }
