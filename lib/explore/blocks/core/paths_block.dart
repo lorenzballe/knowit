@@ -5,7 +5,7 @@
 /// way a lock is not.
 ///
 /// A path is a genre of the bank (lib/data/genres.dart) with ten cards or
-/// more: its first ten, opening on its best, then easy before hard
+/// more: its best ten, opening on two of them, then easy before hard
 /// ([partsOf]). The row turns over once a week, the same for every reader, and
 /// follows the subject Explore is narrowed to. Each tile says how many of
 /// its ten the reader has read; a tap opens the ten at full size, a card at
@@ -63,7 +63,7 @@ const RemoteNumber kPathOpeners = RemoteNumber(
 
 /// One path: a genre, its subject's key, and its ten. A theme with twenty
 /// cards or more goes on in a second [part], with thirty in a third: the
-/// same theme, deeper, each part harder than the one before.
+/// same theme, deeper, the best of it first.
 class CardPath {
   const CardPath({
     required this.genre,
@@ -85,42 +85,44 @@ class CardPath {
 /// The parts of [genre], of subject [topicKey], from [bank]: its cards in
 /// tens, a part for every whole ten, [kPathParts] at most. A part opens on
 /// the cards the document names for it ([openingOf]) or, where it names
-/// none, on [kPathOpeners] of the theme's best that are not hard; the others
-/// follow easy before hard and, among cards as hard as each other, the best
-/// and the drawn first, two on the same thing never in a row while another
-/// as easy is waiting. None for a theme of fewer than ten. A book's ideas are read
-/// in the book, not in a path.
-List<CardPath> partsOf(Genre genre, String topicKey, List<Pill> bank) {
+/// none, on [kPathOpeners] of the theme's best that are not hard. The others
+/// are chosen for what they are worth before how easy they are: the first
+/// part has the ones judged good, then the ones that ask or are drawn, and a
+/// page of words alone is taken when nothing else is left. Once chosen they
+/// go from easy to hard ([_inTurn]). None for a theme of fewer than ten. A
+/// book's ideas are read in the book, not in a path.
+///
+/// The cards that a step made by hand shows on the subject's own path
+/// ([namedOn]) are left for the end, wherever the theme's tens are read, and
+/// so are the ones in [last].
+List<CardPath> partsOf(
+  Genre genre,
+  String topicKey,
+  List<Pill> bank, {
+  Set<String> last = const {},
+}) {
   final Map<String, Pill> left = {
     for (final Pill p in cardsByGenre(bank)[genre.id] ?? const <Pill>[])
       p.id: p,
   };
   final int parts = (left.length ~/ kPathLength).clamp(0, kPathParts);
   if (parts == 0) return const [];
-  final List<List<Pill>> tens = [
+  final List<List<Pill>> opening = [
     for (int part = 1; part <= parts; part++)
       [
         for (final String id in openingOf(genre.id, part).take(kPathLength))
           ?left.remove(id),
       ],
   ];
-  int byLevel(Pill a, Pill b) =>
-      a.difficulty.index.compareTo(b.difficulty.index);
-  int byWorth(Pill a, Pill b) {
-    final int worth = _worth(b).compareTo(_worth(a));
-    return worth != 0 ? worth : b.pick.compareTo(a.pick);
-  }
-
-  int first(List<int> marks) =>
-      marks.firstWhere((m) => m != 0, orElse: () => 0);
-  final List<Pill> best =
-      [
-        for (final Pill p in left.values)
-          if (p.pick > 0 && p.difficulty != Difficulty.hard) p,
-      ]..sort(
-        (a, b) => first([byWorth(a, b), byLevel(a, b), a.id.compareTo(b.id)]),
-      );
-  for (final List<Pill> ten in tens) {
+  final List<Pill> shown = [
+    for (final String id in {..._shownFirst(topicKey), ...last})
+      ?left.remove(id),
+  ];
+  final List<Pill> best = [
+    for (final Pill p in left.values)
+      if (p.pick > 0 && p.difficulty != Difficulty.hard) p,
+  ]..sort((a, b) => _first([_byWorth(a, b), _byLevel(a, b), _byId(a, b)]));
+  for (final List<Pill> ten in opening) {
     if (ten.isNotEmpty) continue;
     for (final Pill p in best.take(kPathOpeners.value).toList()) {
       ten.add(left.remove(p.id)!);
@@ -129,29 +131,118 @@ List<CardPath> partsOf(Genre genre, String topicKey, List<Pill> bank) {
   }
   final List<Pill> rest = left.values.toList()
     ..sort(
-      (a, b) => first([byLevel(a, b), byWorth(a, b), a.id.compareTo(b.id)]),
+      (a, b) => _first([
+        _kind(a).compareTo(_kind(b)),
+        _byLevel(a, b),
+        _byWorth(a, b),
+        _byId(a, b),
+      ]),
     );
-  for (final List<Pill> ten in tens) {
-    while (ten.length < kPathLength) {
-      final String strand = ten.lastOrNull?.strand ?? '';
-      final int other = rest.indexWhere(
-        (p) =>
-            p.difficulty == rest.first.difficulty &&
-            (strand.isEmpty || p.strand != strand),
-      );
-      ten.add(rest.removeAt(other < 0 ? 0 : other));
-    }
-  }
-  return [
-    for (final (int i, List<Pill> ten) in tens.indexed)
+  final List<CardPath> out = [];
+  for (final (int i, List<Pill> open) in opening.indexed) {
+    final List<Pill> ten = _taken(rest, kPathLength - open.length, open);
+    // A small theme may need the cards already shown to make its ten: they
+    // close it.
+    final List<Pill> again = shown
+        .take(kPathLength - open.length - ten.length)
+        .toList();
+    shown.removeRange(0, again.length);
+    out.add(
       CardPath(
         genre: genre,
         topicKey: topicKey,
-        cards: ten,
+        cards: [..._inTurn(open, ten), ...again],
         part: i + 1,
         parts: parts,
       ),
-  ];
+    );
+  }
+  return out;
+}
+
+int _first(List<int> marks) => marks.firstWhere((m) => m != 0, orElse: () => 0);
+
+int _byLevel(Pill a, Pill b) =>
+    a.difficulty.index.compareTo(b.difficulty.index);
+
+int _byWorth(Pill a, Pill b) =>
+    _first([_worth(b).compareTo(_worth(a)), b.pick.compareTo(a.pick)]);
+
+int _byId(Pill a, Pill b) => a.id.compareTo(b.id);
+
+/// What a card is chosen by before anything else: 0 for one judged good, 1
+/// for one that asks or is drawn, 2 for a page of words alone.
+int _kind(Pill p) => p.pick > 0
+    ? 0
+    : isWordsAlone(p)
+    ? 2
+    : 1;
+
+/// Whether [p] is a page of words and nothing else: it asks nothing and
+/// nothing is drawn on it.
+bool isWordsAlone(Pill p) =>
+    !p.asksSomething &&
+    !p.hasPage &&
+    p.scene == null &&
+    p.diagram == null &&
+    p.watch == null;
+
+/// Takes [count] cards off [rest], which has the best first: the next one,
+/// or another as good and as hard on the thing the part (from [open] on) has
+/// said least about.
+List<Pill> _taken(List<Pill> rest, int count, List<Pill> open) {
+  final Map<String, int> said = {};
+  void say(Pill p) => said[p.strand] = (said[p.strand] ?? 0) + 1;
+  open.forEach(say);
+  final List<Pill> out = [];
+  while (out.length < count && rest.isNotEmpty) {
+    final Pill next = rest.first;
+    int at = 0;
+    for (int i = 1; i < rest.length; i++) {
+      final Pill p = rest[i];
+      if (_kind(p) != _kind(next) || p.difficulty != next.difficulty) break;
+      if ((said[p.strand] ?? 0) < (said[rest[at].strand] ?? 0)) at = i;
+    }
+    final Pill taken = rest.removeAt(at);
+    say(taken);
+    out.add(taken);
+  }
+  return out;
+}
+
+/// A part in the order it is read: [open] first, then [others] from easy to
+/// hard. Two pages of words alone never come in a row while a card that asks
+/// or is drawn is waiting, nor two on the same thing while another as hard
+/// is.
+List<Pill> _inTurn(List<Pill> open, List<Pill> others) {
+  final List<Pill> out = [...open];
+  final List<Pill> rest = [...others]
+    ..sort((a, b) => _first([_byLevel(a, b), _byWorth(a, b), _byId(a, b)]));
+  while (rest.isNotEmpty) {
+    final int words = rest.where(isWordsAlone).length;
+    final Pill? before = out.lastOrNull;
+    // One of words is due when more of them wait than of the others.
+    final bool? wanted = before != null && isWordsAlone(before)
+        ? (words < rest.length ? false : null)
+        : words > rest.length - words
+        ? true
+        : null;
+    final List<Pill> can = [
+      for (final Pill p in rest)
+        if (wanted == null || isWordsAlone(p) == wanted) p,
+    ];
+    final Pill next = can.firstWhere(
+      (p) =>
+          p.difficulty == can.first.difficulty &&
+          (before == null ||
+              before.strand.isEmpty ||
+              p.strand != before.strand),
+      orElse: () => can.first,
+    );
+    out.add(next);
+    rest.remove(next);
+  }
+  return out;
 }
 
 /// What a card is worth at the head of a part: how good it was judged
@@ -175,6 +266,27 @@ List<String> openingOf(String genre, int part) {
     }
   }
   return const [];
+}
+
+/// The cards that the steps made by hand of [path], a subject's or a skill's
+/// as the document writes it, name one by one.
+Set<String> namedOn(Object? path) => {
+  if (path case {'chapters': final List<Object?> chapters})
+    for (final Object? chapter in chapters)
+      if (chapter case {'steps': final List<Object?> steps})
+        for (final Object? step in steps)
+          if (step case {'cards': final List<Object?> cards})
+            ...cards.whereType<String>(),
+};
+
+/// [namedOn] of subject [topicKey]'s path, in the document in use.
+Set<String> _shownFirst(String topicKey) {
+  for (final RemoteConfig c in {Remote.config, Remote.embedded}) {
+    if (c.part('paths')['subjects'] case final Map<Object?, Object?> all) {
+      if (all[topicKey] case final Object path) return namedOn(path);
+    }
+  }
+  return const {};
 }
 
 /// [bank]'s cards by theme, a book's ideas left out: counted once a bank.

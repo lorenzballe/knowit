@@ -100,18 +100,26 @@ void main() {
   setUp(PillBank.reset);
 
   group('paths go deeper', () {
-    test('a theme of thirty cards is three parts of ten, easier first', () {
+    test('a theme of thirty cards is three parts of ten, the best first', () {
       final (Genre g, String key) = deepTheme();
       final List<CardPath> parts = partsOf(g, key, PillBank.live);
       expect(parts, hasLength(kPathParts));
-      // Past the best ones each ten opens on (`path.openers`).
-      final List<int> levels = [
+      // No part has more pages of words alone than the one after it, and none
+      // has two in a row while it has as many of the others.
+      final List<int> words = [
         for (final CardPath part in parts)
-          for (final Pill p in part.cards.skip(kPathOpeners.value))
-            p.difficulty.index,
+          part.cards.where(isWordsAlone).length,
       ];
-      expect(levels, orderedEquals([...levels]..sort()));
+      expect(words, orderedEquals([...words]..sort()));
       for (final (int i, CardPath part) in parts.indexed) {
+        if (words[i] <= kPathLength ~/ 2) {
+          for (int c = 1; c < kPathLength; c++) {
+            expect(
+              isWordsAlone(part.cards[c]) && isWordsAlone(part.cards[c - 1]),
+              isFalse,
+            );
+          }
+        }
         expect(part.cards, hasLength(kPathLength));
         expect(part.part, i + 1);
         expect(part.parts, kPathParts);

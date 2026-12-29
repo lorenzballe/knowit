@@ -9,6 +9,7 @@ import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/data/pill_bank.dart';
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/data/topics.dart';
+import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/paths/paths.dart';
 import 'package:astuto/remote/remote.dart';
@@ -99,6 +100,47 @@ void main() {
     }
   });
 
+  test('the first step of every path is the best of it, made by hand, and its '
+      'cards do not come back', () {
+    int again = 0;
+    for (final LearnPath path in [...everySubjectPath(), ...everySkillPath()]) {
+      final List<CardsStep> steps = path.steps.whereType<CardsStep>().toList();
+      final CardsStep first = steps.first;
+      expect(first.title, isNotNull, reason: path.id);
+      expect(first.cards.every((p) => p.pick > 0), isTrue, reason: path.id);
+      for (int i = 1; i < first.cards.length; i++) {
+        expect(
+          isWordsAlone(first.cards[i]) && isWordsAlone(first.cards[i - 1]),
+          isFalse,
+          reason: '${path.id} $i',
+        );
+      }
+      final Set<String> met = {for (final Pill p in first.cards) p.id};
+      // A small theme may need one of them to make its ten: it closes it.
+      for (final CardsStep step in steps.skip(1)) {
+        if (step.title != null) continue;
+        final int fresh = step.cards.takeWhile((p) => met.add(p.id)).length;
+        expect(fresh, greaterThan(kPathFree), reason: '${path.id} ${step.id}');
+        again += step.cards.length - fresh;
+      }
+    }
+    expect(again, lessThan(10));
+  });
+
+  test('a theme’s tens are the same on its path and wherever it is opened', () {
+    for (final LearnPath path in everySubjectPath()) {
+      for (final CardsStep step in path.steps.whereType<CardsStep>()) {
+        if (step.title != null) continue;
+        final CardPath ten = step.path;
+        expect(
+          step.cards,
+          partsOf(ten.genre, ten.topicKey, PillBank.live)[ten.part - 1].cards,
+          reason: step.id,
+        );
+      }
+    }
+  });
+
   test('the next step follows the reader', () async {
     final AppState app = await _reader({'knowit.plus': true});
     final PathReader reader = PathReader(app);
@@ -178,7 +220,8 @@ void main() {
           'schema': 1,
           'hash': 'x',
           'app': {
-            'tunables': {'path.freeSteps': 3},
+            // Every step of cards of its first chapter.
+            'tunables': {'path.freeSteps': 4},
           },
         }),
       ),

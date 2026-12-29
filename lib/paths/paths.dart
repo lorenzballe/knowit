@@ -30,7 +30,7 @@ import '../data/topics.dart';
 import '../explore/blocks/core/continue_block.dart'
     show OpenedPath, parseOpenedPath;
 import '../explore/blocks/core/paths_block.dart'
-    show CardPath, cardsByGenre, kPathParts, partsOf;
+    show CardPath, cardsByGenre, kPathParts, namedOn, partsOf;
 import '../models/pill.dart';
 import '../remote/knobs.dart';
 import '../remote/remote.dart';
@@ -418,13 +418,14 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
   final String id = skill == null ? name : 'skill.$name';
   final Set<String> taken = {};
   final Set<String> shelved = {};
+  final Set<String> named = namedOn(raw);
   final List<PathChapter> chapters = [];
   for (final Object? c in raw['chapters'] as List) {
     if (c is! Map || c['id'] is! String || c['steps'] is! List) continue;
     final List<PathStep> steps = [
       for (final Object? s in c['steps'] as List)
-        if (_step(skill == null ? name : null, s) case final PathStep step
-            when taken.add(step.id))
+        if (_step(skill == null ? name : null, s, named)
+            case final PathStep step when taken.add(step.id))
           step,
     ];
     if (steps.isEmpty) continue;
@@ -453,20 +454,22 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
     art: picture?.art,
     tone: picture?.tone,
     chapters: chapters,
-    deeper: _deeper(skill, name, chapters, taken, shelved),
+    deeper: _deeper(skill, name, chapters, taken, shelved, named),
   );
 }
 
 /// A step as the document writes it: `pricing_tricks`, `pricing_tricks/2`,
 /// `economics.pricing_tricks`, `course:<id>`, or cards named one by one.
-PathStep? _step(String? topicKey, Object? raw) {
+/// [named] are the cards the path's steps name one by one: its themes leave
+/// them for the end, or a reader would meet them twice.
+PathStep? _step(String? topicKey, Object? raw, Set<String> named) {
   if (raw is Map) {
     final Object? id = raw['id'], cards = raw['cards'];
     if (id is! String || cards is! List) return null;
-    final Set<Object?> named = cards.toSet();
+    final Set<Object?> ids = cards.toSet();
     final List<Pill> found = [
       for (final Pill p in PillBank.live)
-        if (named.contains(p.id)) p,
+        if (ids.contains(p.id)) p,
     ]..sort((a, b) => cards.indexOf(a.id).compareTo(cards.indexOf(b.id)));
     if (found.length < 3) return null;
     final String title = remoteText(raw['title'], 'en', max: 120) ?? id;
@@ -492,7 +495,7 @@ PathStep? _step(String? topicKey, Object? raw) {
   final Genre? genre = genreById(id);
   final int part = at.length > 1 ? int.tryParse(at[1]) ?? 0 : 1;
   if (genre == null) return null;
-  final List<CardPath> parts = _parts(genre);
+  final List<CardPath> parts = _parts(genre, named);
   return part >= 1 && part <= parts.length ? CardsStep(parts[part - 1]) : null;
 }
 
@@ -525,6 +528,7 @@ PathChapter? _deeper(
   List<PathChapter> chapters,
   Set<String> taken,
   Set<String> shelved,
+  Set<String> named,
 ) {
   final List<Genre> themes = [
     for (final PathChapter c in chapters)
@@ -542,7 +546,8 @@ PathChapter? _deeper(
         if (taken.add('course:${c.id}')) LessonsStep(c),
     for (int part = 0; part < kPathParts; part++)
       for (final Genre g in themes)
-        if (_parts(g) case final List<CardPath> parts when part < parts.length)
+        if (_parts(g, named) case final List<CardPath> parts
+            when part < parts.length)
           if (taken.add('${g.id}/${part + 1}')) CardsStep(parts[part]),
   ];
   final List<CardBook> books = [
@@ -558,11 +563,19 @@ PathChapter? _deeper(
 final Map<String, List<CardPath>> _partsMade = {};
 List<CardBook>? _booksMade;
 
-List<CardPath> _parts(Genre genre) => _partsMade[genre.id] ??= partsOf(
-  genre,
-  genre.id.split('.').first,
-  PillBank.live,
-);
+/// The tens of [genre] on a path whose own steps name [named].
+List<CardPath> _parts(Genre genre, Set<String> named) {
+  final Set<String> last = {
+    for (final Pill p in cardsByGenre(PillBank.live)[genre.id] ?? const [])
+      if (named.contains(p.id)) p.id,
+  };
+  return _partsMade['${genre.id} ${last.join(' ')}'] ??= partsOf(
+    genre,
+    genre.id.split('.').first,
+    PillBank.live,
+    last: last,
+  );
+}
 
 /// Every book, in the order of their names: the week's turn is the shelves'.
 List<CardBook> _books() =>

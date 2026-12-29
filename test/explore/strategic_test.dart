@@ -658,7 +658,7 @@ void main() {
     });
   });
   group('paths', () {
-    test('ten cards of one genre, easy before hard, turning over weekly', () {
+    test('ten cards of one genre, words alone last, turning over weekly', () {
       final List<CardPath> week = pathsOf(
         PillBank.live,
         today: DateTime(2026, 11, 16),
@@ -667,10 +667,11 @@ void main() {
       for (final CardPath path in week) {
         expect(path.cards, hasLength(kPathLength));
         expect(path.cards.map((p) => p.genre).toSet(), {path.genre.id});
-        // Past the best ones each ten opens on (`path.openers`).
+        // Among the cards that ask or are drawn, easy before hard, past the
+        // best ones each ten opens on (`path.openers`).
         final List<int> levels = [
           for (final p in path.cards.skip(kPathOpeners.value))
-            p.difficulty.index,
+            if (!isWordsAlone(p)) p.difficulty.index,
         ];
         expect(levels, orderedEquals([...levels]..sort()));
       }

@@ -413,7 +413,7 @@ The knobs this build reads:
 | `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
 | `path.ahead` | number | 0 | 0 to 40 | with `path.inOrder`, how many steps past the one a reader on the free plan is at they may open all the same | `kPathAhead` (lib/paths/paths.dart) |
 | `path.shade` | number | 100 | 0 to 100 | how much of its chapter's `shade` a card read on a subject's path wears, in hundredths; at 0 every card is its subject's own colour | `kPathShade` (lib/paths/paths.dart) |
-| `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others go from easy to hard; 0 keeps every ten from easy to hard. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
+| `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others, which go from easy to hard; at 0 the best stand among them. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
 | `search.books` | number | 3 | 0 to 20 | how many books a search by a title or a writer shows, over the cards | `kSearchBooks` (lib/paths/path_search.dart) |
@@ -1499,12 +1499,23 @@ there has every one.
      {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
 ```
 
-A step is ten cards of a theme, two of its best and then from the easiest
-(`path.openers`; `pricing_tricks`; `/2` and `/3` are the ten after them; in a
-skill the theme comes with its subject), a
-course (`course:<id>`), or cards named one by one with a title of their own
-(`{"id", "title", "cards"}`). The checker (`tool/remote/parts/paths.py`) says
-what each may hold. The app adds by itself the check at a chapter's end
+A step is ten cards of a theme (`pricing_tricks`; `/2` and `/3` are the ten
+after them; in a skill the theme comes with its subject), a course
+(`course:<id>`), or cards named one by one with a title of their own
+(`{"id", "title", "cards"}`).
+
+The first step of every path is of that last sort: the best of its subject,
+named by hand, since it is the one everybody reads whole (`path.freeSteps`).
+To change it, change its `cards`, three to twenty; the title says what they
+have in common, in every language.
+
+A theme's ten open on two of its best (`path.openers`). The others are the
+cards judged good (`"pick"`), then the ones that ask or are drawn, then pages
+of words alone: once chosen they go from easy to hard, and two pages of words
+are not in a row while another card waits. A card that a step made by hand
+shows on the same path comes after all the others of its theme.
+
+The checker (`tool/remote/parts/paths.py`) says what each may hold. The app adds by itself the check at a chapter's end
 (`path.questions` questions from its cards) and, after the last chapter, Go
 deeper: the parts of its themes the path does not name. What it cannot find
 it passes over, and a subject or a skill left out has the path the app makes
