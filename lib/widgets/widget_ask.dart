@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../analytics.dart';
 import '../data/pill_bank.dart';
+import '../data/pills_repository.dart' show dateKey;
 import '../data/topics.dart';
 import '../l10n/l10n.dart';
 import '../models/pill.dart';
@@ -13,8 +14,7 @@ import '../theme.dart';
 import '../utils/home_widget.dart';
 import '../remote/knobs.dart';
 import 'give_column.dart';
-import 'scaled_text.dart';
-import 'subject_icon.dart';
+import 'home_widget_face.dart';
 import 'sheet_actions.dart';
 
 /// Shows how to put Astute on the home screen, once, at the app's own
@@ -47,16 +47,19 @@ Future<bool> offerWidget(BuildContext context, AppState app) async {
   final bool apple = defaultTargetPlatform == TargetPlatform.iOS;
   Analytics.capture('widget asked', {'can_pin': canPin, 'apple': apple});
   if (!context.mounted) return false;
+  final Pill? card = _preview(app);
   final String? choice = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x8C141416),
     builder: (_) => WidgetAsk(
-      card: _preview(app),
+      card: card,
+      hard: card != null && app.hardOnWidget(card),
       canPin: canPin,
       apple: apple,
       streak: math.max(1, app.liveStreak),
+      read: _lastDays(app),
     ),
   );
   bool pinned = false;
@@ -68,14 +71,27 @@ Future<bool> offerWidget(BuildContext context, AppState app) async {
   return true;
 }
 
-/// The card the preview shows: tomorrow's first, which is what the widget
-/// will hold when the reader next looks; failing that, a card with a
-/// drawing from the bank.
+/// The card the preview shows: tomorrow's first, as the widget will hold it
+/// in the morning, which is never the one about where the reader lives
+/// ([AppState.homeWidgetData]); failing that, a card with a drawing from the
+/// bank.
 Pill? _preview(AppState app) {
-  final Pill? lead = app.tomorrowsDeck.firstOrNull;
+  final Pill? lead = app.tomorrowsDeck
+      .where((p) => !p.isAboutAPlace)
+      .firstOrNull;
   if (lead != null) return lead;
   return PillBank.live.where((p) => p.hasPage).firstOrNull ??
       PillBank.live.firstOrNull;
+}
+
+/// The six days up to today, oldest first, read through or not.
+List<bool> _lastDays(AppState app) {
+  final DateTime now = DateTime.now();
+  final Set<String> read = app.completedDates.toSet();
+  return [
+    for (int i = 5; i >= 0; i--)
+      read.contains(dateKey(DateTime(now.year, now.month, now.day - i))),
+  ];
 }
 
 /// The sheet: the widget as it will look, what it gives, how to put it
@@ -87,7 +103,9 @@ class WidgetAsk extends StatelessWidget {
     required this.card,
     required this.canPin,
     required this.apple,
+    this.hard = false,
     this.streak = 2,
+    this.read,
   });
 
   /// How tall the phone is drawn at most, in points (`widgetAsk.phone`); on
@@ -102,8 +120,15 @@ class WidgetAsk extends StatelessWidget {
   /// The reader's days in a row, as the streak's widget will say them.
   final int streak;
 
+  /// The six days up to today, oldest first, read through or not, as the
+  /// streak's widget will have them; without them, the streak's own.
+  final List<bool>? read;
+
   /// The card the widget is drawn holding, or null for none to hand.
   final Pill? card;
+
+  /// Whether the widget draws it as a hard one, dark and ringed.
+  final bool hard;
 
   /// Whether the phone's launcher puts the widget down when asked.
   final bool canPin;
@@ -175,7 +200,12 @@ class WidgetAsk extends StatelessWidget {
             const SizedBox(height: 18),
           ],
         ),
-        picture: _WidgetPreview(card: card, streak: streak),
+        picture: _WidgetPreview(
+          card: card,
+          hard: hard,
+          streak: streak,
+          read: read ?? [for (int i = 6; i > 0; i--) i <= streak],
+        ),
         below: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -265,7 +295,14 @@ class _Step extends StatelessWidget {
         width: 28,
         height: 28,
         alignment: Alignment.center,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: fill),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: fill,
+          // Thinking's near-white would vanish on paper without an edge.
+          border: fill.computeLuminance() > 0.8
+              ? Border.all(color: ink.withValues(alpha: 0.16))
+              : null,
+        ),
         child: Text(
           '$number',
           style: AppText.body(size: 14, weight: FontWeight.w800, color: ink),
@@ -290,15 +327,22 @@ class _Step extends StatelessWidget {
   );
 }
 
-/// The top of a phone, standing in a light of the card's own colour: the
-/// day's card across its Home Screen and the streak under it, drawn as the
-/// real widgets are (ios/AstutWidget/AstutWidgetViews.swift), the phone's
-/// foot fading into the sheet.
+/// The top of a phone, standing in a light of the card's own colour:
+/// tomorrow's card across its Home Screen and the streak under it, the very
+/// widgets that arrive (home_widget_face.dart), made as small as the phone
+/// they stand on is drawn, its foot fading into the sheet.
 class _WidgetPreview extends StatelessWidget {
-  const _WidgetPreview({required this.card, required this.streak});
+  const _WidgetPreview({
+    required this.card,
+    required this.hard,
+    required this.streak,
+    required this.read,
+  });
 
   final Pill? card;
+  final bool hard;
   final int streak;
+  final List<bool> read;
 
   static const double _phone = 296;
   static const double _shown = 328;
@@ -342,7 +386,7 @@ class _WidgetPreview extends StatelessWidget {
                 shaderCallback: (r) => const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0.9, 1],
+                  stops: [0.95, 1],
                   colors: [Colors.white, Color(0x00FFFFFF)],
                 ).createShader(r),
                 child: ClipRect(
@@ -423,15 +467,7 @@ class _WidgetPreview extends StatelessWidget {
                 children: [
                   _status(),
                   const SizedBox(height: 16),
-                  _cardWidget(context),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(child: _streakWidget(context)),
-                      const SizedBox(width: 14),
-                      Expanded(child: _apps()),
-                    ],
-                  ),
+                  _homeScreen(context),
                 ],
               ),
             ),
@@ -487,136 +523,50 @@ class _WidgetPreview extends StatelessWidget {
     );
   }
 
-  Widget _cardWidget(BuildContext context) {
+  /// The widgets where the phone puts them, at the size it gives them, and
+  /// then as small as this phone is drawn.
+  Widget _homeScreen(BuildContext context) {
+    final l = context.l10n;
+    final Size screen = MediaQuery.sizeOf(context);
+    final Size wide = HomeWidgetSize.medium(screen);
+    final Size square = HomeWidgetSize.small(screen);
+    final double between = wide.width - 2 * square.width;
+    // The week as it stands tomorrow morning, tomorrow the open one.
+    final List<String> initials = MaterialLocalizations.of(context)
+        .narrowWeekdays;
+    final int tomorrow = DateTime.now().weekday + 1;
     final Pill? c = card;
-    final (Color ground, Color ink) = _colours(c);
-    final String subject = c?.topic ?? kTopics['science']!.name;
-    return Container(
-      height: 122,
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(15, 13, 15, 12),
-      decoration: BoxDecoration(
-        color: ground,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              SubjectIcon(subject: subject, size: 14, ink: ink),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  context.l10n.subjectOf(subject),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textScaler: TextScaler.noScaling,
-                  style: AppText.body(
-                    size: 12,
-                    weight: FontWeight.w700,
-                    color: ink.withValues(alpha: 0.75),
-                  ),
-                ),
-              ),
-              Text(
-                'Astute',
-                textScaler: TextScaler.noScaling,
-                style: AppText.display(
-                  size: 12.5,
-                  weight: FontWeight.w600,
-                  color: ink.withValues(alpha: 0.7),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          // As large as the box takes and never cut, as the widget itself
-          // sets it.
-          Expanded(
-            child: ScaledText(
-              text: c?.question ?? '',
-              min: 9,
-              max: 20,
-              alignment: Alignment.topLeft,
-              styleFor: (size) => AppText.display(
-                size: size,
-                weight: FontWeight.w600,
-                height: 1.15,
-                spacing: -0.3,
-                color: ink,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// The days in a row, large, and the week under it.
-  Widget _streakWidget(BuildContext context) {
-    const Color cream = Color(0xFFF2F1EC);
-    return AspectRatio(
-      aspectRatio: 1,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-            stops: [0, 0.6],
-            colors: [Color(0xFF4A3B8C), Color(0xFF121017)],
-          ),
-        ),
+    return FittedBox(
+      child: SizedBox(
+        width: wide.width,
+        height: wide.height + between + square.height,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '$streak',
-                      style: AppText.display(
-                        size: 46,
-                        weight: FontWeight.w600,
-                        height: 1,
-                        spacing: -1.6,
-                        color: cream,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      context.l10n.widgetFootStreak(streak),
-                      style: AppText.body(
-                        size: 12,
-                        weight: FontWeight.w600,
-                        color: cream.withValues(alpha: 0.7),
-                      ),
-                    ),
-                  ],
-                ),
+            if (c == null)
+              SizedBox.fromSize(size: wide)
+            else
+              HomeCardFace(
+                card: c,
+                subject: l.subjectOf(c.topic),
+                size: wide,
+                foot: l.widgetFootStreak(streak),
+                dots: const [false, false, false, false, false],
+                hard: hard,
               ),
-            ),
-            const SizedBox(height: 8),
+            SizedBox(height: between),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                for (int i = 0; i < 7; i++)
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: cream.withValues(
-                        alpha: i >= 7 - streak ? 1 : 0.22,
-                      ),
-                    ),
-                  ),
+                HomeStreakFace(
+                  streak: streak,
+                  title: l.widgetStreakTitle,
+                  week: [
+                    for (int i = 0; i < 7; i++)
+                      (i < 6 && read[i], initials[(tomorrow + 1 + i) % 7]),
+                  ],
+                  size: square,
+                ),
+                SizedBox(width: between),
+                SizedBox.fromSize(size: square, child: _apps()),
               ],
             ),
           ],
@@ -626,36 +576,33 @@ class _WidgetPreview extends StatelessWidget {
   }
 
   /// The reader's own apps, as four tiles of glass.
-  Widget _apps() => AspectRatio(
-    aspectRatio: 1,
-    child: Column(
-      children: [
-        for (int r = 0; r < 2; r++) ...[
-          if (r > 0) const SizedBox(height: 14),
-          Expanded(
-            child: Row(
-              children: [
-                for (int c = 0; c < 2; c++) ...[
-                  if (c > 0) const SizedBox(width: 14),
-                  Expanded(
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        gradient: const LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [Color(0x47FFFFFF), Color(0x1AFFFFFF)],
-                        ),
+  Widget _apps() => Column(
+    children: [
+      for (int r = 0; r < 2; r++) ...[
+        if (r > 0) const SizedBox(height: 20),
+        Expanded(
+          child: Row(
+            children: [
+              for (int c = 0; c < 2; c++) ...[
+                if (c > 0) const SizedBox(width: 20),
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0x47FFFFFF), Color(0x1AFFFFFF)],
                       ),
-                      child: const SizedBox.expand(),
                     ),
+                    child: const SizedBox.expand(),
                   ),
-                ],
+                ),
               ],
-            ),
+            ],
           ),
-        ],
+        ),
       ],
-    ),
+    ],
   );
 }

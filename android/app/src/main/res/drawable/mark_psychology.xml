@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/widget_marks.py. Psychology: M20 11a8 8 0 1 0-4 6.93V21 M12 8a3 3 0 1 0 2.12 5.12 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M20 11C20 7.38 17.57 4.21 14.07 3.27C10.57 2.34 6.88 3.87 5.07 7C3.26 10.14 3.78 14.1 6.34 16.66C8.9 19.22 12.86 19.74 16 17.93L16 21M12 8C10.64 8 9.45 8.91 9.1 10.22C8.75 11.53 9.32 12.92 10.5 13.6C11.67 14.28 13.16 14.08 14.12 13.12"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

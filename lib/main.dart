@@ -2440,12 +2440,12 @@ class _AstutoShellState extends State<AstutoShell>
 
   /// Where a widget's tap lands: exactly on the card it showed.
   ///
-  /// One of today's five still to read is the deck on Today — the five are
-  /// read in order, so the deck is where it is waiting. One already read
-  /// opens over Today, read back, among the cards read so far: the ones
-  /// still to come stay face down where they are. A card of today's shelf
-  /// opens in Explore, among the shelf it came from. Anything else — the
-  /// streak, a card from a day that is over — is Today.
+  /// One of today's five still to read comes to the front of the deck on
+  /// Today, wherever in the five it was. One already read opens over Today,
+  /// read back, among the cards read so far: the ones still to come stay
+  /// face down where they are. One of Explore's opens there, among the
+  /// cards it came with. One from a day that is over opens over Today, on
+  /// its own. Anything else — the streak, a card that is no more — is Today.
   void _land() {
     final ValueNotifier<WidgetOpen?>? pending = widget.widgetOpen;
     final WidgetOpen? open = pending?.value;
@@ -2503,18 +2503,32 @@ class _AstutoShellState extends State<AstutoShell>
     }
 
     _goTo(0, by: 'widget');
-    final int at = id == null
-        ? -1
-        : app.todaysDeck.indexWhere((p) => p.id == id);
-    if (at < 0 || at >= app.todayIndex) return;
-    final List<Pill> read = app.todaysDeck.take(app.todayIndex).toList();
+    if (id == null) return;
+    final int at = app.todaysDeck.indexWhere((p) => p.id == id);
+    if (at >= app.todayIndex) {
+      // Still to read: in front, wherever in the five it was.
+      app.bringForward(id);
+      return;
+    }
+    // Read already, it opens among the ones read so far, and only those. One
+    // that is not today's — tapped on a widget still on the day before, or
+    // on a morning the app has dealt otherwise since — opens on its own.
+    final Pill? other = at >= 0 || PillBank.isRetired(id)
+        ? null
+        : PillBank.byId(id);
+    if (at < 0 && other == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => DeckViewerScreen(
           app: app,
-          deck: read,
-          title: context.l10n.tabToday,
-          initialIndex: at,
+          deck: other != null
+              ? [other]
+              : app.todaysDeck.take(app.todayIndex).toList(),
+          title: other != null
+              ? context.l10n.subjectOf(other.topic)
+              : context.l10n.tabToday,
+          initialIndex: other != null ? 0 : at,
+          countsAsRead: other != null,
           source: 'widget',
         ),
       ),

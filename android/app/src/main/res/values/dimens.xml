@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The corners of a widget, and of a card eight dp inside one: the
+         phone's own from Android 12 (values-v31), the app's before it. -->
+    <dimen name="widget_corner">24dp</dimen>
+    <dimen name="widget_corner_inner">16dp</dimen>
+</resources>

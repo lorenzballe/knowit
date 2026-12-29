@@ -8,7 +8,7 @@
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
     android:initialLayout="@layout/astut_widget"
-    android:previewLayout="@layout/astut_widget"
+    android:previewImage="@drawable/widget_preview_card"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:description="@string/widget_description" />

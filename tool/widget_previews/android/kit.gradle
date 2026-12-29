@@ -1,0 +1,23 @@
+// What draw.sh runs Android's widgets with, away from a phone: Robolectric
+// and the Android it carries, copied beside each other where it says.
+plugins { id 'java-library' }
+
+repositories {
+    maven { url = 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    mavenCentral()
+    google()
+}
+
+configurations { phone { transitive = false } }
+
+dependencies {
+    implementation 'org.robolectric:robolectric:4.18.1'
+    implementation 'junit:junit:4.13.2'
+    phone 'org.robolectric:android-all-instrumented:14-robolectric-10818077-i7'
+}
+
+tasks.register('kit', Copy) {
+    into System.getenv('KIT')
+    into('lib') { from configurations.runtimeClasspath }
+    into('phone') { from configurations.phone }
+}

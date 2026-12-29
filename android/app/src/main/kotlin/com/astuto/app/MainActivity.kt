@@ -85,10 +85,37 @@ class MainActivity : AudioServiceActivity() {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             AppWidgetManager.getInstance(this).isRequestPinAppWidgetSupported
 
+    /// The launcher's own dialog, which puts the card widget on the home
+    /// screen, with the reader's own card in it: drawn first, as the widgets
+    /// are, away from this thread. [asked] is told whether the dialog came.
+    private fun pinWidget(asked: (Boolean) -> Unit) {
+        if (!canPinWidget() || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return asked(false)
+        DrawnWidget.queue.execute {
+            val card = try {
+                val views = AstutWidget().sample(applicationContext)
+                Bundle().apply { putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, views) }
+            } catch (e: RuntimeException) {
+                null
+            }
+            runOnUiThread {
+                fun ask(shown: Bundle?) = AppWidgetManager.getInstance(this)
+                    .requestPinAppWidget(ComponentName(this, AstutWidget::class.java), shown, null)
+                asked(
+                    try {
+                        ask(card)
+                    } catch (e: RuntimeException) {
+                        // Too much picture for this phone, then without it.
+                        card != null && ask(null)
+                    }
+                )
+            }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // The home-screen widgets cannot run Dart, so the app hands them what
-        // they will need — today's cards and today's shelf, and the same for
+        // they will need — today's cards and Explore's, and the same for
         // each of the next fourteen mornings, the streak and the week — and
         // asks them all to redraw. It also asks which widgets are placed, and
         // which one opened the app and on which card, so it can open it.
@@ -108,15 +135,9 @@ class MainActivity : AudioServiceActivity() {
                 "installed" -> result.success(AstutWidget.installed(this))
                 // Whether the launcher puts a widget on the home screen when
                 // the app asks (Android 8 and later, where it says so), and
-                // the asking: the launcher's own dialog, with the card widget.
+                // the asking.
                 "canPin" -> result.success(canPinWidget())
-                "pin" -> result.success(
-                    canPinWidget() &&
-                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-                        AppWidgetManager.getInstance(this).requestPinAppWidget(
-                            ComponentName(this, AstutWidget::class.java), null, null
-                        )
-                )
+                "pin" -> pinWidget { result.success(it) }
                 "takeOpenedFrom" -> {
                     result.success(widgetOpen)
                     widgetOpen = null

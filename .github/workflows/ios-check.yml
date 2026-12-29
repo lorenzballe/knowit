@@ -88,8 +88,8 @@ jobs:
 
   # The widgets alone: checked against the oldest iPhone the app runs on,
   # then drawn to pictures by their own code from what the app hands them
-  # (tool/widget_previews), and every question of the bank measured on every
-  # size of widget. The pictures are kept with the run.
+  # (tool/widget_previews), and a twelfth of the bank's questions measured on
+  # every size of widget. The pictures are kept with the run.
   widgets:
     if: inputs.only != 'icon'
     runs-on: ${{ inputs.runner }}

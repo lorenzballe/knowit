@@ -396,11 +396,14 @@ class _PillCardStackState extends State<PillCardStack>
     final String? was = old.index < old.deck.length
         ? old.deck[old.index].id
         : null;
-    if (was != _top?.id) {
+    final bool another = was != _top?.id;
+    if (another) {
       _dealt = _top?.id != _rising;
       _rising = null;
     }
-    if (old.index != widget.index) {
+    // Moved on, or another card in front at the same place in the day: one
+    // asked for from a widget (AppState.bringForward).
+    if (old.index != widget.index || another) {
       _drag = Offset.zero;
       _flipped = _upOnBack;
       _answeredHere = false;

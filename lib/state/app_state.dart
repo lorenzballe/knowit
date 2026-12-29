@@ -50,6 +50,7 @@ import '../remote/remote.dart';
 import '../remote/remote_books.dart';
 import '../remote/remote_cards.dart';
 import '../remote/today_plan.dart';
+import '../remote/widget_knobs.dart';
 import '../data/video_cards.dart' show videoPills;
 import '../sync/crowd.dart';
 import '../sync/place_finder.dart';
@@ -2031,6 +2032,16 @@ class AppState extends ChangeNotifier {
     return gap > 1 ? gap - 1 : 0;
   }
 
+  /// The last day [liveStreak] still stands on with nothing more read, or
+  /// null with no streak: the day after the last finished one, and a day
+  /// more for each freeze and jolly the app would spend on the gap
+  /// ([_spendFreezeIfMissed]).
+  DateTime? get streakStandsUntil {
+    final DateTime? last = _dateOf(lastCompletionDate);
+    if (last == null || liveStreak < 1) return null;
+    return dayShift(last, 1 + freezes + (weekGoalOn ? jollies : 0));
+  }
+
   /// True when a streak lapsed and the come-back screen has not been shown
   /// yet today.
   bool get shouldShowComeback {
@@ -2119,6 +2130,29 @@ class AppState extends ChangeNotifier {
   /// When the card in front of the reader came up, for how long they
   /// stayed on it.
   DateTime? _cardUpAt;
+
+  /// Puts [id], one of today's cards still to read, in front: the card a
+  /// tap on a widget asked for. The others keep their order behind it.
+  /// Nothing for the one in front already, one read, or one that is not
+  /// today's.
+  Future<void> bringForward(String id) async {
+    final int at = todaysDeck.indexWhere((p) => p.id == id);
+    if (at <= todayIndex) return;
+    todaysDeck = [
+      ...todaysDeck.take(todayIndex),
+      todaysDeck[at],
+      for (final (int i, Pill p) in todaysDeck.indexed)
+        if (i >= todayIndex && i != at) p,
+    ];
+    _sayCardUp();
+    notifyListeners();
+    await _prefs.setStringList(_kDeckIds, todaysDeck.map((p) => p.id).toList());
+    await _prefs.setString(
+      _kDeckCards,
+      jsonEncode([for (final p in todaysDeck) cardToJson(p)]),
+    );
+    await _noteDealt(today, todaysDeck);
+  }
 
   /// The card now in front of the reader, said as seen. [resumed] when the
   /// app opened on a day already under way.
@@ -5589,24 +5623,27 @@ class AppState extends ChangeNotifier {
   /// changed: at launch, on coming back, after every card, and on leaving.
   ///
   /// Every widget is cards, and every card on one opens that card: one of
-  /// today's five, or one of today's shelf at the top of Explore, the same
-  /// for everybody. So each card goes over with its id, and the widget
-  /// draws it the way the app does — the subject's colour for a ground, the
-  /// subject as an eyebrow, the question set large — with every line
-  /// already in the reader's language, since the widget has no translations
-  /// of its own.
+  /// today's five, or one of the day's cards from Explore, the same for
+  /// everybody. So each card goes over with its id, and the widget draws it
+  /// the way the app does — the subject's colour for a ground, its mark and
+  /// its name over the question, a hard card dark and ringed — with every
+  /// line already in the reader's language, since the widget has no
+  /// translations of its own.
   ///
   /// Today's card is the next of the five to read, which is the card Today
-  /// opens on; once they are read, the widget turns to today's shelf. Each
-  /// of the next fourteen mornings goes over too — the card it opens on and
-  /// its shelf — so the widgets turn over at midnight on their own, and go
-  /// quiet after a fortnight rather than lying. Nothing about the reader
-  /// beyond the streak: the widget is on the home screen, where anyone can
-  /// read it. So no card about where the reader lives is ever handed over:
-  /// it would say where their home is to anyone who picked up the phone.
-  /// The five widget shows the day's others, and the card it would have
-  /// opened on gives way to the next.
-  Map<String, Object?> homeWidgetData() {
+  /// opens on; once they are read, the widget turns to Explore's. Each of
+  /// the next fourteen mornings goes over too — its five, the one it opens
+  /// on, and its cards from Explore — so the widgets turn over at midnight
+  /// on their own, and go quiet after a fortnight rather than lying. Nothing
+  /// about the reader beyond the streak: the widget is on the home screen,
+  /// where anyone can read it. So no card about where the reader lives is
+  /// ever handed over: it would say where their home is to anyone who picked
+  /// up the phone. The five widget shows the day's others, and the card it
+  /// would have opened on gives way to the next.
+  ///
+  /// In the phone's own words, or in [words], for whoever draws a widget as
+  /// it is in another language.
+  Map<String, Object?> homeWidgetData({AppLocalizations? words}) {
     // The card the widget shows today: the next to read, or, the five read,
     // the one the morning opened on, for a widget with no shelf to turn to.
     final bool fiveRead = todayIndex >= todaysDeck.length;
@@ -5618,41 +5655,62 @@ class AppState extends ChangeNotifier {
                   .firstOrNull ??
               leadOn(today);
     final List<Pill> tomorrows = tomorrowsDeck;
+    final AppLocalizations l = words ?? _strings;
+
+    // A card as the widgets draw one: its subject's name as the reader
+    // reads it, and as the bank files it, which finds its mark.
+    Map<String, Object> drawn(Pill p) => {
+      'id': p.id,
+      'topic': l.subjectOf(p.topic),
+      'subject': p.topic,
+      'color': hexOf(p.color),
+      'ink': hexOf(p.ink),
+      'question': p.question,
+      if (hardOnWidget(p)) 'hard': true,
+    };
+
+    // A day's five in the order they are read, less a card about home.
+    List<Map<String, Object>> five(List<Pill> deck, int read) => [
+      for (final (int i, Pill p) in deck.indexed)
+        if (!p.isAboutAPlace) {...drawn(p), 'read': i < read},
+    ];
 
     final ahead = <String, String>{};
     final aheadId = <String, String>{};
     final aheadTopic = <String, String>{};
+    final aheadSubject = <String, String>{};
     final aheadColor = <String, String>{};
     final aheadInk = <String, String>{};
+    final aheadHard = <String, String>{};
+    final fiveAhead = <String, String>{};
     final shelf = <String, String>{};
     for (var i = 0; i <= kPlannedDays; i++) {
       final day = DateTime(today.year, today.month, today.day + i);
+      final List<Pill> deck = i == 0
+          ? todaysDeck
+          : i == 1
+          ? tomorrows
+          : _deckAhead(day);
       // Each later morning by the card it opens on — the first of its five,
       // which is what the deck will show — so a tap on it lands on it.
       final Pill opens = i == 0
           ? card
-          : (i == 1 ? tomorrows : _deckAhead(day))
-                    .where((p) => !p.isAboutAPlace)
-                    .firstOrNull ??
-                leadOn(day);
+          : deck.where((p) => !p.isAboutAPlace).firstOrNull ?? leadOn(day);
       final String key = dateKey(day);
       ahead[key] = opens.question;
       aheadId[key] = opens.id;
-      aheadTopic[key] = opens.topic;
+      aheadTopic[key] = l.subjectOf(opens.topic);
+      aheadSubject[key] = opens.topic;
       aheadColor[key] = hexOf(opens.color);
       aheadInk[key] = hexOf(opens.ink);
+      if (hardOnWidget(opens)) aheadHard[key] = '1';
+      // And by its whole five, so the five widget has each new day's cards
+      // at midnight without the app.
+      if (i > 0) fiveAhead[key] = jsonEncode(five(deck, 0));
       shelf[key] = jsonEncode([
-        for (final Pill p in widgetShelfOn(day))
-          {
-            'id': p.id,
-            'topic': p.topic,
-            'color': hexOf(p.color),
-            'ink': hexOf(p.ink),
-            'question': p.question,
-          },
+        for (final Pill p in widgetShelfOn(day)) drawn(p),
       ]);
     }
-    final AppLocalizations l = _strings;
 
     // The streak widget's week: the last seven days, oldest first, as a
     // row of 1s and 0s for read through or not, and each day's initial in
@@ -5671,21 +5729,6 @@ class AppState extends ChangeNotifier {
       weekLabels.add(initials[day.weekday % 7]);
     }
 
-    // Today's five in the order they are read, and tomorrow's, so the five
-    // widget has the new day's cards at midnight without the app — each
-    // with its id, so a tap opens it, and its question, for the large one.
-    List<Map<String, Object>> five(List<Pill> deck, int read) => [
-      for (final (int i, Pill p) in deck.indexed)
-        if (!p.isAboutAPlace)
-          {
-            'id': p.id,
-            'topic': p.topic,
-            'color': hexOf(p.color),
-            'ink': hexOf(p.ink),
-            'read': i < read,
-            'question': p.question,
-          },
-    ];
     final int readToday = todayIndex.clamp(0, todaysDeck.length);
     // The widget says all five are read once every card it shows is. On a
     // day whose card about home is left off, that is not yet the day's
@@ -5695,15 +5738,20 @@ class AppState extends ChangeNotifier {
         readToday < todaysDeck.length &&
         !dayClosed;
 
+    final DateTime? until = streakStandsUntil;
     return {
-      'edition': editionOf(today),
       'date': dateKey(today),
       'cardId': card.id,
       'question': card.question,
-      'topic': card.topic,
+      'topic': l.subjectOf(card.topic),
+      'subject': card.topic,
       'color': hexOf(card.color),
       'ink': hexOf(card.ink),
+      'hard': hardOnWidget(card),
       'streak': liveStreak,
+      // The last day it still stands on by itself, the freezes counted, so
+      // the widget goes on showing it for as long as the app would.
+      'streakUntil': until == null ? '' : dateKey(until),
       'done': dayClosed,
       'footPlain': l.widgetFootPlain,
       'footStreak': l.widgetFootStreak(liveStreak),
@@ -5711,15 +5759,17 @@ class AppState extends ChangeNotifier {
       'ahead': ahead,
       'aheadId': aheadId,
       'aheadTopic': aheadTopic,
+      'aheadSubject': aheadSubject,
       'aheadColor': aheadColor,
       'aheadInk': aheadInk,
-      'streakCaption': l.dayStreakCaps,
+      'aheadHard': aheadHard,
+      'streakTitle': l.widgetStreakTitle,
       'streakText': l.streakDays(liveStreak),
       'streakStart': l.widgetStreakStart,
       'weekDone': week.toString(),
       'weekLabels': jsonEncode(weekLabels),
       'fiveJson': jsonEncode(five(todaysDeck, readToday)),
-      'fiveTomorrowJson': jsonEncode(five(tomorrows, 0)),
+      'fiveAhead': fiveAhead,
       'fiveRead': readToday,
       'fiveTitle': l.widgetFiveTitle,
       'fiveReadText': l.widgetFiveRead(readToday),
@@ -5728,16 +5778,24 @@ class AppState extends ChangeNotifier {
       'shelf': shelf,
       'shelfTitle': l.widgetShelfTitle,
       'shelfFrom': l.widgetShelfFrom,
-      'shelfLine': l.sameForEveryone,
+      // The widgets' own sizes and switches, as the server has them.
+      'knobs': WidgetKnobs.json(_here),
     };
   }
 
-  /// How many of today's shelf the widgets are handed: as many as the shelf
-  /// at the top of Explore holds.
+  /// Whether a widget draws [p] as a hard card, dark and ringed in its
+  /// colour, as the app does (HardRing), while the server has it so.
+  bool hardOnWidget(Pill p) =>
+      p.difficulty == Difficulty.hard &&
+      WidgetKnobs.kHard.on(_here) &&
+      DebugLooks.hardCardsPicked == HardCardLook.ringed;
+
+  /// How many of a day's cards from Explore the widgets are handed: enough
+  /// for a day of turns.
   static const int kWidgetShelf = 8;
 
-  /// Today's shelf on [day] as the widgets show it: the cards at the top of
-  /// Explore, the same for everybody — the server's for today when it has
+  /// Explore's cards of [day] as the widgets show them, the same for
+  /// everybody — the server's for today when it has
   /// answered, and otherwise the phone's own pick, which is the server's
   /// too, from the same bank — less what this reader has read, so the
   /// widget always has something new to offer.

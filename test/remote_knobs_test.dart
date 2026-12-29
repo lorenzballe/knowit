@@ -29,6 +29,7 @@ import 'package:astuto/explore/blocks/core/cards_see_all.dart';
 import 'package:astuto/widgets/less_more.dart';
 import 'package:astuto/widgets/news/news_ask.dart';
 import 'package:astuto/widgets/skills_sheet.dart' show SkillRow;
+import 'package:astuto/remote/widget_knobs.dart';
 import 'package:astuto/widgets/widget_ask.dart';
 import 'package:astuto/widgets/deeper_sheet.dart' show kDeeperParts;
 import 'package:astuto/books/sharpen_view.dart'
@@ -307,6 +308,21 @@ final List<Object> _declared = [
   JourneyScreen.kSubjects,
   ScoreSun.kSize,
   WidgetAsk.kPhone,
+  WidgetKnobs.kSmall,
+  WidgetKnobs.kMedium,
+  WidgetKnobs.kLarge,
+  WidgetKnobs.kTile,
+  WidgetKnobs.kLock,
+  WidgetKnobs.kLeast,
+  WidgetKnobs.kAir,
+  WidgetKnobs.kEdge,
+  WidgetKnobs.kHead,
+  WidgetKnobs.kFoot,
+  WidgetKnobs.kFootEnd,
+  WidgetKnobs.kWaiting,
+  WidgetKnobs.kHours,
+  WidgetKnobs.kExplore,
+  WidgetKnobs.kHard,
   PillCard.kTitleGap,
   kCardSmallPrint,
   TrainingChapter.kSkills,

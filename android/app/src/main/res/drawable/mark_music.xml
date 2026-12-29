@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made by tool/widget_marks.py. Music: M9.5 17.75V5.75l10-2v12 M9.5 17.75a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M19.5 15.75a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z M9.5 8.75l10-2 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M9.5 17.75L9.5 5.75L19.5 3.75L19.5 15.75M9.5 17.75C9.5 19.13 8.38 20.25 7 20.25C5.62 20.25 4.5 19.13 4.5 17.75C4.5 16.37 5.62 15.25 7 15.25C8.38 15.25 9.5 16.37 9.5 17.75ZM19.5 15.75C19.5 17.13 18.38 18.25 17 18.25C15.62 18.25 14.5 17.13 14.5 15.75C14.5 14.37 15.62 13.25 17 13.25C18.38 13.25 19.5 14.37 19.5 15.75ZM9.5 8.75L19.5 6.75"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>
