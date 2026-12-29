@@ -69,6 +69,9 @@ const String _dirGiven = String.fromEnvironment('WEEK_DIR');
 const String _dir = _dirGiven == '' ? 'shots/explore-tour/week' : _dirGiven;
 const int _tall = int.fromEnvironment('WEEK_TALL', defaultValue: 16000);
 
+/// Pixels a point: 2, or 3 for a picture the owner is to see.
+const int _ratio = int.fromEnvironment('WEEK_RATIO', defaultValue: 2);
+
 /// WEEK_FRESH=1: the app in its first weeks, with no readers' counts to make
 /// a list of, and no paper this morning.
 const bool _fresh = String.fromEnvironment('WEEK_FRESH') != '';
@@ -402,7 +405,7 @@ void main() {
         await _open(
           tester,
           height: _tall.toDouble(),
-          ratio: 2,
+          ratio: _ratio.toDouble(),
           subject: _subject,
         );
         _write(name, _measure(tester));
