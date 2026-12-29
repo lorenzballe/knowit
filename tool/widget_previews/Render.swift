@@ -6,7 +6,9 @@
 //   render <fonts> <samples.json> <out> [questions.txt]
 //
 // With the bank's questions, one to a line, it also says how large each
-// would be set on every widget of every phone, and how many would be cut.
+// would be set on every widget of every phone, and how many would be cut: of
+// one question in twelve, or of as many as EVERY says (1, all of them, takes
+// ten minutes).
 //
 // It is compiled for iOS and run on a Mac: draw.sh, which
 // .github/workflows/widget-previews.yml runs on every change to the widgets
@@ -69,7 +71,10 @@ struct Reader {
     now = Calendar.current.date(byAdding: .hour, value: hour, to: day)!
   }
 
-  var card: CardEntry { CardProvider.entries(snap, from: now)[0] }
+  var card: CardEntry {
+    CardProvider.entries(snap, from: now).first
+      ?? CardEntry(date: now, data: CardProvider.resting)
+  }
   var streak: StreakEntry { StreakProvider.entries(snap, from: now)[0] }
   var five: FiveEntry { FiveProvider.entries(snap, from: now)[0] }
   var explore: ExploreEntry {
@@ -455,7 +460,9 @@ struct Render {
     }
 
     if args.count > 4, let text = try? String(contentsOfFile: args[4], encoding: .utf8) {
-      let questions = text.split(separator: "\n").map(String.init)
+      let every = max(1, Int(ProcessInfo.processInfo.environment["EVERY"] ?? "") ?? 12)
+      let questions = text.split(separator: "\n").map(String.init).enumerated()
+        .filter { $0.offset % every == 0 }.map { $0.element }
       let measured = Date()
       Census.say(questions)
       print(

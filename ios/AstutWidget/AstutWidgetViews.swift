@@ -191,14 +191,25 @@ enum Typeset {
     while at < all.length {
       let count = CTTypesetterSuggestLineBreak(setter, at, Double(width))
       guard count > 0 else { return nil }
-      let end = at + count
+      let end = together(all, from: at, to: at + count)
       if end < all.length && !mayEnd(all, at: end) { return nil }
       out.append(
-        all.substring(with: NSRange(location: at, length: count))
+        all.substring(with: NSRange(location: at, length: end - at))
           .trimmingCharacters(in: .whitespacesAndNewlines))
       at = end
     }
     return out
+  }
+
+  /// The end of a line suggested at [end], or the space before it where the
+  /// line would leave a number from what it counts: "8-inch" stays together.
+  private static func together(_ text: NSString, from start: Int, to end: Int) -> Int {
+    guard end < text.length, end - start > 2, text.character(at: end - 1) == 0x2D,
+      (0x30...0x39).contains(text.character(at: end - 2))
+    else { return end }
+    let space = text.range(
+      of: " ", options: .backwards, range: NSRange(location: start, length: end - start))
+    return space.location == NSNotFound ? end : space.location + 1
   }
 
   /// Whether a line may end at [i]: after a space or a dash, or anywhere in a
@@ -601,21 +612,19 @@ struct Dress {
 /// The ground of a card that fills its widget.
 struct CardGround: View {
   let card: WidgetCard
-  /// The corners to ring, where the system does not say what they are.
-  var corner: CGFloat? = nil
 
   var body: some View {
     let dress = Dress(card, .full, Knobs())
-    ZStack {
-      (dress.ground ?? .night).color
-      if let ring = dress.ring {
-        if let corner {
-          RoundedRectangle(cornerRadius: corner, style: .continuous)
-            .strokeBorder(ring.color, lineWidth: 2)
-        } else {
-          ContainerRelativeShape().strokeBorder(ring.color, lineWidth: 2)
-        }
+    let ground = (dress.ground ?? .night).color
+    if let ring = dress.ring {
+      // The ring's colour to the very edge, and the dark inside it, so that
+      // none of the dark shows round the ring's own corners.
+      ZStack {
+        ring.color
+        ContainerRelativeShape().inset(by: 2).fill(ground)
       }
+    } else {
+      ground
     }
   }
 }
@@ -741,10 +750,10 @@ struct FootRow: View {
       if wide && knobs.footEnd == 1 && !foot.dots.isEmpty {
         HStack(spacing: 5) {
           ForEach(Array(foot.dots.enumerated()), id: \.offset) { _, read in
-            Circle()
-              .strokeBorder(lineWidth: 1.4)
-              .background(Circle().fill().opacity(read ? 1 : 0))
-              .frame(width: 8, height: 8)
+            ZStack {
+              if read { Circle().fill() } else { Circle().strokeBorder(lineWidth: 1.4) }
+            }
+            .frame(width: 8, height: 8)
           }
         }
         .accessibilityHidden(true)
