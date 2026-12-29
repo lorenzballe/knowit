@@ -26,4 +26,14 @@ tasks.register('kit', Copy) {
     into('lib') { from configurations.runtimeClasspath }
     into('phone') { from configurations.phone }
     into('kotlin') { from configurations.compiler }
+    doLast {
+        // An Android library comes as an .aar, with its code in a jar inside.
+        for (File aar in new File(destinationDir, 'lib').listFiles().findAll { it.name.endsWith('.aar') }) {
+            def all = new java.util.zip.ZipFile(aar)
+            new File(aar.parentFile, aar.name.replace('.aar', '.jar')).bytes =
+                all.getInputStream(all.getEntry('classes.jar')).bytes
+            all.close()
+            aar.delete()
+        }
+    }
 }

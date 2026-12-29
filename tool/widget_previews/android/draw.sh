@@ -9,7 +9,7 @@
 #
 # It asks for Java 17 or later, Gradle, and the Android SDK's platform 35 or
 # later and build tools (ANDROID_HOME; or ANDROID_JAR and AAPT2 on their
-# own). What else it runs with, some 350 MB, it fetches the first time and
+# own). What else it runs with, some 400 MB, it fetches the first time and
 # keeps in KIT.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
