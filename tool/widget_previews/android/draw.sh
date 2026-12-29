@@ -9,7 +9,7 @@
 #
 # It asks for Java 17 or later, Gradle, and the Android SDK's platform 35 or
 # later and build tools (ANDROID_HOME; or ANDROID_JAR and AAPT2 on their
-# own). What else it runs with, some 300 MB, it fetches the first time and
+# own). What else it runs with, some 350 MB, it fetches the first time and
 # keeps in KIT.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
@@ -28,14 +28,12 @@ if [ -n "${ANDROID_HOME:-}" ]; then
   ANDROID_JAR="${ANDROID_JAR:-$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)}"
   AAPT2="${AAPT2:-$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)}"
 fi
-if [ ! -d "$KIT/lib" ]; then
+if [ ! -d "$KIT/kotlin" ]; then
   mkdir "$work/kit" && cp "$here/kit.gradle" "$work/kit/build.gradle" && touch "$work/kit/settings.gradle"
   gradle -q --no-daemon -p "$work/kit" kit
 fi
-# Gradle carries a Kotlin compiler.
-gradle="${GRADLE_LIB:-$(cd "$(dirname "$(readlink -f "$(command -v gradle)")")/../lib" && pwd)}"
-kotlinc="$(ls "$gradle"/{kotlin-compiler-embeddable,kotlin-stdlib,kotlin-script-runtime,kotlin-reflect,kotlin-daemon-embeddable,kotlinx-coroutines-core-jvm,annotations,trove4j}-*.jar 2>/dev/null | tr '\n' ':')"
-kotlin="$(ls "$gradle"/kotlin-stdlib-[0-9]*.jar | head -1)"
+kotlinc="$(ls "$KIT"/kotlin/*.jar | tr '\n' ':')"
+kotlin="$(ls "$KIT"/kotlin/kotlin-stdlib-[0-9]*.jar | head -1)"
 lib="$(ls "$KIT"/lib/*.jar | grep -v parameter-injector | tr '\n' ':')"
 
 echo "== the widgets' layouts and code"

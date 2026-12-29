@@ -1,5 +1,6 @@
-// What draw.sh runs Android's widgets with, away from a phone: Robolectric
-// and the Android it carries, copied beside each other where it says.
+// What draw.sh runs Android's widgets with, away from a phone: Robolectric,
+// the Android it carries and a Kotlin compiler, copied beside each other
+// where it says.
 plugins { id 'java-library' }
 
 repositories {
@@ -8,16 +9,21 @@ repositories {
     google()
 }
 
-configurations { phone { transitive = false } }
+configurations {
+    phone { transitive = false }
+    compiler
+}
 
 dependencies {
     implementation 'org.robolectric:robolectric:4.18.1'
     implementation 'junit:junit:4.13.2'
     phone 'org.robolectric:android-all-instrumented:14-robolectric-10818077-i7'
+    compiler 'org.jetbrains.kotlin:kotlin-compiler-embeddable:2.0.21'
 }
 
 tasks.register('kit', Copy) {
     into System.getenv('KIT')
     into('lib') { from configurations.runtimeClasspath }
     into('phone') { from configurations.phone }
+    into('kotlin') { from configurations.compiler }
 }

@@ -14,16 +14,16 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "icon = only draw and compile the icon (two minutes); widgets = only check and draw the widgets (four minutes); all = the whole app too"
+        description: "app = only build the whole app; icon = only draw and compile the icon (two minutes); widgets = only check and draw the widgets (four minutes); all = the three"
         type: choice
-        options: [all, icon, widgets]
+        options: [all, app, icon, widgets]
         default: all
       grounds:
         description: "With icon: other grounds to draw beside ours, e.g. 43,21,.62 33,13,1 system-dark"
         type: string
         default: ""
       runner:
-        description: "With icon or widgets: the Mac to draw on, when GitHub has none of the usual ones free"
+        description: "The Mac to run on, when GitHub has none of the usual ones free"
         type: choice
         options: [macos-15, macos-15-intel, macos-26]
         default: macos-15
@@ -39,7 +39,7 @@ jobs:
   # the run, and the log says the greys of the ground from top to bottom, to
   # set beside the ones measured on a phone (tool/icons/fan20.py).
   icon:
-    if: inputs.only != 'widgets'
+    if: inputs.only == 'all' || inputs.only == 'icon'
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 15
     steps:
@@ -91,7 +91,7 @@ jobs:
   # (tool/widget_previews), and a twelfth of the bank's questions measured on
   # every size of widget. The pictures are kept with the run.
   widgets:
-    if: inputs.only != 'icon'
+    if: inputs.only == 'all' || inputs.only == 'widgets'
     runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     steps:
@@ -115,8 +115,8 @@ jobs:
           retention-days: 7
 
   build:
-    if: inputs.only != 'icon' && inputs.only != 'widgets'
-    runs-on: macos-15
+    if: inputs.only == 'all' || inputs.only == 'app'
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
