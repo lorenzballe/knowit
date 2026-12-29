@@ -60,7 +60,7 @@ test('the shelves that turn over are the phone\'s, card for card', () => {
     'space-gps-relativity-clocks', 'sport-ancient-2', 'economics-slot-payback', 'weird_facts-marble-football-fields', 'technology-messina-record-span', 'thinking-the-blame-trap',
   ]);
   assert.deepEqual(pickedCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
-    'language-italian-9', 'economics-slot-payback', 'nature-glass-co2-savings', 'technology-messina-record-span', 'thinking-the-blame-trap', 'medicine-headline-18-percent',
+    'language-internet-slang-7', 'economics-slot-payback', 'nature-glass-co2-savings', 'technology-messina-record-span', 'thinking-the-blame-trap', 'medicine-headline-18-percent',
   ]);
   // Reference values printed by askingPills (lib/data/pills_repository.dart).
   assert.deepEqual(askingCards(bank, ALL_TIME_SEED, 6).map((c) => c.id), [
