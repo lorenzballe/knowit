@@ -41,7 +41,9 @@ SERVER_KNOBS = HERE / "server_knobs.json"
 LANGUAGES = sorted(p.stem[len("app_"):] for p in (ROOT / "lib" / "l10n").glob("app_*.arb"))
 
 PARTS = ("gate", "flags", "tunables", "experiments")
-GATE_KEYS = ("minBuild", "blocked", "suggestBuild", "pause", "message")
+GATE_KEYS = (
+    "minBuild", "blocked", "suggestBuild", "again", "times", "pause", "title", "message", "news", "picture",
+)
 PAUSE_KEYS = ("on", "audience")
 FLAG_KEYS = ("on", "audience")
 EXPERIMENT_KEYS = ("variants", "weights", "audience")
@@ -55,6 +57,16 @@ PLATFORMS = ("ios", "android", "web")
 # Long enough for two or three sentences under a title; past that, the
 # screen should be a different screen.
 MESSAGE_MAX = 300
+
+# The window's title, and what the new version brings: three lines, each a
+# few strong words and a quieter line on them (lib/remote/gate.dart).
+TITLE_MAX = 60
+NEWS_MAX = 3
+NEWS_TITLE_MAX = 60
+NEWS_LINE_MAX = 120
+
+# The only host a picture of the gate's may come from: our own site.
+OWN_SITE = ("https://astutetheapp.com/", "https://www.astutetheapp.com/")
 
 AUDIENCE_KEYS = (
     "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
@@ -242,30 +254,62 @@ def check_gate(gate) -> list[str]:
             if not isinstance(pause.get("on"), bool):
                 problems.append("gate.pause.on: is true or false")
             problems += check_audience(pause.get("audience"), "gate.pause.audience")
-    if "message" in gate:
-        message = gate["message"]
-        if not isinstance(message, dict):
-            problems.append("gate.message: is the words per screen and language, like {\"pause\": {\"en\": \"…\"}}")
+    for key, most in (("title", TITLE_MAX), ("message", MESSAGE_MAX)):
+        if key not in gate:
+            continue
+        said = gate[key]
+        if not isinstance(said, dict):
+            problems.append(f"gate.{key}: is the words per screen and language, like {{\"pause\": {{\"en\": \"…\"}}}}")
+            continue
+        for screen, words in said.items():
+            where = f"gate.{key}.{screen}"
+            if screen not in SCREENS:
+                problems.append(f"{where}: is not one of the gate's screens ({_listed(SCREENS)})")
+                continue
+            _by_language(words, where, most, problems)
+    for key, least, most in (("again", 1, 90), ("times", 1, 20)):
+        if key in gate and (not _whole(gate[key]) or not least <= gate[key] <= most):
+            problems.append(f"gate.{key}: is a whole number from {least} to {most}")
+    if "news" in gate:
+        news = gate["news"]
+        if not isinstance(news, list) or not news:
+            problems.append("gate.news: is a list of lines, like [{\"title\": {\"en\": \"…\"}, \"line\": {\"en\": \"…\"}}]")
         else:
-            for screen, words in message.items():
-                where = f"gate.message.{screen}"
-                if screen not in SCREENS:
-                    problems.append(f"{where}: is not one of the gate's screens ({_listed(SCREENS)})")
+            if len(news) > NEWS_MAX:
+                problems.append(f"gate.news: has {len(news)} lines; the window holds {NEWS_MAX}")
+            for i, point in enumerate(news):
+                where = f"gate.news[{i}]"
+                if not isinstance(point, dict) or "title" not in point:
+                    problems.append(f"{where}: is {{\"title\": {{\"en\": \"…\"}}}}, with a \"line\" where there is one")
                     continue
-                if not isinstance(words, dict):
-                    problems.append(f"{where}: is the words by language, like {{\"en\": \"…\"}}")
-                    continue
-                for language, text in words.items():
-                    at = f"{where}.{language}"
-                    if language not in LANGUAGES:
-                        problems.append(f"{at}: is not one of the app's languages ({_listed(LANGUAGES)})")
-                    elif not isinstance(text, str) or not text.strip():
-                        problems.append(f"{at}: is empty")
-                    elif len(text) > MESSAGE_MAX:
-                        problems.append(f"{at}: is {len(text)} characters; a screen's line takes {MESSAGE_MAX} at most")
-                    elif "{" in text or "}" in text:
-                        problems.append(f"{at}: is said as it is written, so a brace would show")
+                problems += [f"{where}: {k!r} is not part of a line (title, line)" for k in point if k not in ("title", "line")]
+                _by_language(point["title"], f"{where}.title", NEWS_TITLE_MAX, problems, english=True)
+                if "line" in point:
+                    _by_language(point["line"], f"{where}.line", NEWS_LINE_MAX, problems, english=True)
+    if "picture" in gate:
+        picture = gate["picture"]
+        if not isinstance(picture, str) or not picture.startswith(OWN_SITE):
+            problems.append(f"gate.picture: is a picture on our own site ({OWN_SITE[0]}…)")
     return problems
+
+
+def _by_language(words, where: str, most: int, problems: list[str], english: bool = False) -> None:
+    """Words the gate says as they are written, one text for each language."""
+    if not isinstance(words, dict):
+        problems.append(f"{where}: is the words by language, like {{\"en\": \"…\"}}")
+        return
+    if english and "en" not in words:
+        problems.append(f"{where}: needs English, which every language left out falls back to")
+    for language, text in words.items():
+        at = f"{where}.{language}"
+        if language not in LANGUAGES:
+            problems.append(f"{at}: is not one of the app's languages ({_listed(LANGUAGES)})")
+        elif not isinstance(text, str) or not text.strip():
+            problems.append(f"{at}: is empty")
+        elif len(text) > most:
+            problems.append(f"{at}: is {len(text)} characters; it takes {most} at most")
+        elif "{" in text or "}" in text:
+            problems.append(f"{at}: is said as it is written, so a brace would show")
 
 
 def check_flags(flags, known: dict) -> list[str]:

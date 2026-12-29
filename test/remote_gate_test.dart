@@ -298,7 +298,7 @@ void main() {
       expect(UpdateGate.suggestion(_at(days: 1)), 8);
     });
 
-    test('a newer build, once for each build suggested', () async {
+    test('a newer build, not twice in the same week', () async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       UpdateGate.restore(prefs);
@@ -309,9 +309,12 @@ void main() {
       expect(UpdateGate.suggestion(_at(build: 8)), isNull);
       expect(UpdateGate.suggestion(_at(build: 0)), isNull);
       expect(UpdateGate.suggestion(_at(platform: 'android')), isNull);
-      await UpdateGate.noteSuggested(8);
+      await UpdateGate.noteSuggested(8, now: _at().now);
       expect(UpdateGate.suggestion(_at(build: 7)), isNull);
       expect(prefs.getInt('knowit.updateSuggested'), 8);
+      // The row in Profile stands on this, shown or not.
+      expect(UpdateGate.newer(_at(build: 7)), 8);
+      expect(UpdateGate.newer(_at(build: 8)), isNull);
       // Kept across launches.
       UpdateGate.resetForTest();
       UpdateGate.restore(prefs);
@@ -321,6 +324,79 @@ void main() {
         'suggestBuild': {'ios': 9},
       });
       expect(UpdateGate.suggestion(_at(build: 7)), 9);
+    });
+
+    test('said again after some days, a few times and no more', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      UpdateGate.restore(prefs);
+      _take({
+        'suggestBuild': {'ios': 8},
+        'again': 5,
+        'times': 2,
+      });
+      final DateTime day = DateTime(2026, 12, 1, 9);
+      RemoteContext on(int later) => RemoteContext(
+        platform: 'ios',
+        build: 7,
+        language: 'en',
+        plus: false,
+        daysSinceInstall: 30,
+        now: day.add(Duration(days: later)),
+      );
+      expect(UpdateGate.suggestion(on(0)), 8);
+      await UpdateGate.noteSuggested(8, now: day);
+      expect(UpdateGate.suggestion(on(4)), isNull);
+      expect(UpdateGate.suggestion(on(5)), 8);
+      // Kept across launches, the day and the count with it.
+      UpdateGate.resetForTest();
+      UpdateGate.restore(prefs);
+      expect(UpdateGate.suggestion(on(4)), isNull);
+      expect(UpdateGate.suggestion(on(5)), 8);
+      await UpdateGate.noteSuggested(8, now: on(5).now);
+      expect(UpdateGate.suggestion(on(60)), isNull);
+      // A newer build starts the count again.
+      _take({
+        'suggestBuild': {'ios': 9},
+        'times': 2,
+      });
+      expect(UpdateGate.suggestion(on(60)), 9);
+      await UpdateGate.noteSuggested(9, now: on(60).now);
+      expect(UpdateGate.suggestion(on(61)), isNull);
+      expect(UpdateGate.suggestion(on(67)), 9);
+    });
+
+    test('what the new version brings, in the reader\'s language', () {
+      _take({
+        'suggestBuild': {'ios': 8},
+        'title': {
+          'soft': {'en': 'Astute 1.1 is here'},
+        },
+        'news': [
+          {
+            'title': {'en': 'New widgets', 'it': 'Widget nuovi'},
+            'line': {'en': 'Your day on the Home Screen.'},
+          },
+          {
+            'title': {'en': 'Others, at once'},
+          },
+          'not a line',
+          {
+            'title': {'en': 'A fourth has no room'},
+          },
+        ],
+        'picture': 'https://astutetheapp.com/remote/one.jpg',
+      });
+      expect(UpdateGate.title('soft', 'en'), 'Astute 1.1 is here');
+      expect(UpdateGate.title('soft', 'it'), isNull);
+      expect(UpdateGate.news('it'), [
+        (title: 'Widget nuovi', line: 'Your day on the Home Screen.'),
+        (title: 'Others, at once', line: null),
+      ]);
+      expect(UpdateGate.picture?.path, '/remote/one.jpg');
+      _take({'picture': 'https://example.com/one.jpg'});
+      expect(UpdateGate.picture, isNull);
+      expect(UpdateGate.news('en'), isEmpty);
     });
 
     test('never while the gate is closed', () {

@@ -66,6 +66,24 @@ class GateTest(unittest.TestCase):
         self.assertTrue(problems({"gate": {"message": {"pause": {"en": "x" * 301}}}}))
         self.assertTrue(problems({"gate": {"message": {"pause": {"en": "Back at {time}"}}}}))
 
+    def test_what_the_window_says_of_a_new_version(self):
+        line = {"title": {"en": "New widgets"}, "line": {"en": "Your day on the Home Screen.", "it": "La tua giornata."}}
+        good = {
+            "suggestBuild": {"ios": 9}, "again": 5, "times": 2,
+            "title": {"soft": {"en": "Astute 1.1 is here"}},
+            "news": [line, {"title": {"en": "Questions that settle later"}}],
+            "picture": "https://astutetheapp.com/remote/news/one.jpg",
+        }
+        self.assertEqual(problems({"gate": good}), [])
+        self.assertTrue(problems({"gate": {**good, "news": [line] * 4}}), "a fourth line has no room")
+        self.assertTrue(problems({"gate": {**good, "news": [{"line": {"en": "x"}}]}}), "a line needs its strong words")
+        self.assertTrue(problems({"gate": {**good, "news": [{"title": {"it": "Solo in italiano"}}]}}), "and English")
+        self.assertTrue(problems({"gate": {**good, "news": [{"title": {"en": "x" * 61}}]}}))
+        self.assertTrue(problems({"gate": {**good, "title": {"soft": {"en": "x" * 61}}}}))
+        self.assertTrue(problems({"gate": {**good, "again": 0}}))
+        self.assertTrue(problems({"gate": {**good, "times": "2"}}))
+        self.assertTrue(problems({"gate": {**good, "picture": "https://example.com/one.jpg"}}), "our own site only")
+
     def test_unknown_keys_are_named(self):
         said = problems({"gate": {"minimum": {"ios": 3}}, "switches": {}})
         self.assertTrue(any("'minimum'" in p for p in said), said)

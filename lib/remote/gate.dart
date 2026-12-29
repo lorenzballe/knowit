@@ -9,15 +9,19 @@
 ///   in the other, can no longer be used. A full screen asks the reader to
 ///   update and nothing of the app is under it.
 /// * **suggest** — `suggestBuild` (`{"ios": 8}`): a newer build is out and
-///   worth having. A sheet says so, once for each build suggested.
+///   worth having. A window says so, and says it again after `again` days,
+///   `times` times at most for the same build.
 /// * **pause** — `{"on": true, "audience": {…}}`: the app is closed for a
 ///   while, for an emergency the app cannot ride out — a backend that is
 ///   down, a release that does damage — with a way to try again.
 ///
-/// `message` holds the server's own words for each screen, by language
-/// (`{"pause": {"it": "…", "en": "…"}}`), said in place of the build's line
-/// under the title; the titles and buttons are the build's, and change, as
-/// every string does, through the `strings` part.
+/// `title` and `message` hold the server's own words for each screen, by
+/// language (`{"pause": {"it": "…", "en": "…"}}`), said in place of the
+/// build's title and of the line under it; the buttons are the build's, and
+/// change, as every string does, through the `strings` part. `news` is what
+/// the new version brings, three lines at most (`[{"title": {"en": "…"},
+/// "line": {"en": "…"}}]`), and `picture` a picture of it from our site, in
+/// place of the fan of cards.
 ///
 /// It is decided from what the phone knows before anything else is read —
 /// its platform, its build, its language and the document kept from the
@@ -31,6 +35,10 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'remote.dart';
+import 'remote_screens.dart' show remoteText;
+
+/// The one host a picture of the gate's may come from: our own site.
+const String _kHost = 'astutetheapp.com';
 
 /// What the gate does to the app.
 enum GateKind {
@@ -79,18 +87,31 @@ class GateVerdict {
 
 /// The gate, read from the document in use (Remote.config).
 abstract final class UpdateGate {
-  /// The highest build the sheet has already been shown for, kept so that
-  /// a suggestion is made once — and made again when a newer build is.
+  /// The highest build the window has been shown for, on which day last and
+  /// how many times: a suggestion is made again some days later, and from
+  /// the start when a newer build is out.
   static const String _kSuggested = 'knowit.updateSuggested';
+  static const String _kSuggestedOn = 'knowit.updateSuggestedOn';
+  static const String _kSuggestedTimes = 'knowit.updateSuggestedTimes';
+
+  /// The days before the window comes back for a build it was shown for,
+  /// and how many times at most, where the server does not say.
+  static const int kAgain = 7;
+  static const int kTimes = 3;
 
   static SharedPreferences? _prefs;
   static int _suggestedUpTo = 0;
+  static int _suggestedTimes = 0;
+  static String? _suggestedOn;
 
   /// Reads what the phone keeps for the gate: the builds already suggested.
   /// From main(), with the document itself (Remote.restore).
   static void restore(SharedPreferences prefs) {
     _prefs = prefs;
     _suggestedUpTo = prefs.getInt(_kSuggested) ?? 0;
+    _suggestedOn = prefs.getString(_kSuggestedOn);
+    _suggestedTimes =
+        prefs.getInt(_kSuggestedTimes) ?? (_suggestedUpTo > 0 ? 1 : 0);
   }
 
   /// Forgets what [restore] read. Tests, and nothing else.
@@ -98,6 +119,8 @@ abstract final class UpdateGate {
   static void resetForTest() {
     _prefs = null;
     _suggestedUpTo = 0;
+    _suggestedTimes = 0;
+    _suggestedOn = null;
   }
 
   /// The gate as the document in use writes it, or nothing.
@@ -151,40 +174,97 @@ abstract final class UpdateGate {
     return null;
   }
 
-  /// The newest build the server suggests for the phone [at] describes,
-  /// when it is newer than the one it runs and the sheet has not been shown
-  /// for it; null otherwise. Never while the gate closes the app, and
-  /// never on the first day: a reader who just installed has the newest
-  /// build the store had for them, and owes the app nothing yet.
-  static int? suggestion(RemoteContext at) {
-    if (at.build < 1 || at.daysSinceInstall < 1 || verdict(at).closes) {
-      return null;
-    }
+  /// The newer build the server suggests to the phone [at] describes, shown
+  /// already or not: what the row in Profile stands on. Null while there is
+  /// none, or while the gate closes the app.
+  static int? newer(RemoteContext at) {
+    if (at.build < 1 || verdict(at).closes) return null;
     final int? suggested = _forPlatform(_gate['suggestBuild'], at.platform);
-    if (suggested == null || suggested <= at.build) return null;
-    if (suggested <= _suggestedUpTo) return null;
+    return suggested == null || suggested <= at.build ? null : suggested;
+  }
+
+  /// The build the window says is out, when this is a day to say it: a newer
+  /// one than the phone runs ([newer]), not said yet, or said `again` days
+  /// ago or more and fewer than `times` times. Never on the first day: a
+  /// reader who just installed has the newest build the store had for them,
+  /// and owes the app nothing yet.
+  static int? suggestion(RemoteContext at) {
+    if (at.daysSinceInstall < 1) return null;
+    final int? suggested = newer(at);
+    if (suggested == null || suggested < _suggestedUpTo) return null;
+    if (suggested == _suggestedUpTo) {
+      final int again = _whole(_gate['again']) ?? kAgain;
+      final int times = _whole(_gate['times']) ?? kTimes;
+      if (_suggestedTimes >= times) return null;
+      final DateTime? on = DateTime.tryParse(_suggestedOn ?? '');
+      final DateTime day = DateTime.utc(at.now.year, at.now.month, at.now.day);
+      if (on != null &&
+          day.difference(DateTime.utc(on.year, on.month, on.day)).inDays <
+              again) {
+        return null;
+      }
+    }
     return suggested;
   }
 
-  /// The sheet was shown for [build]: it is not shown again for it, or for
-  /// any build before it.
-  static Future<void> noteSuggested(int build) async {
-    if (build <= _suggestedUpTo) return;
+  /// The window was shown for [build] at [now]: once more for it, or the
+  /// first time for a newer one.
+  static Future<void> noteSuggested(int build, {DateTime? now}) async {
+    if (build < _suggestedUpTo) return;
+    _suggestedTimes = build == _suggestedUpTo ? _suggestedTimes + 1 : 1;
     _suggestedUpTo = build;
+    final DateTime at = now ?? DateTime.now();
+    _suggestedOn =
+        '${at.year.toString().padLeft(4, '0')}-'
+        '${at.month.toString().padLeft(2, '0')}-'
+        '${at.day.toString().padLeft(2, '0')}';
     try {
-      await (_prefs ?? await SharedPreferences.getInstance()).setInt(
-        _kSuggested,
-        build,
-      );
+      final SharedPreferences prefs =
+          _prefs ?? await SharedPreferences.getInstance();
+      await prefs.setInt(_kSuggested, build);
+      await prefs.setString(_kSuggestedOn, _suggestedOn!);
+      await prefs.setInt(_kSuggestedTimes, _suggestedTimes);
     } catch (_) {
-      // Not remembering costs one more sheet, at the next launch at most.
+      // Not remembering costs one more window, at the next launch at most.
     }
+  }
+
+  /// The server's own title for [screen] — `hard`, `soft` or `pause` — in
+  /// [language], or null for the build's.
+  static String? title(String screen, String language) =>
+      _words('title', screen, language);
+
+  /// What the new version brings, in [language] or in English: three lines
+  /// at most, each a few words and, where there is one, a line on them.
+  static List<({String title, String? line})> news(String language) {
+    final Object? list = _gate['news'];
+    if (list is! List) return const [];
+    return [
+      for (final Object? raw in list.take(3))
+        if (raw is Map)
+          if (remoteText(raw['title'], language, max: 60) case final String t)
+            (title: t, line: remoteText(raw['line'], language, max: 120)),
+    ];
+  }
+
+  /// A picture of the new version from our site, or null for the app's own.
+  static Uri? get picture {
+    final Object? raw = _gate['picture'];
+    final Uri? uri = raw is String ? Uri.tryParse(raw) : null;
+    return uri != null &&
+            uri.scheme == 'https' &&
+            (uri.host == _kHost || uri.host == 'www.$_kHost')
+        ? uri
+        : null;
   }
 
   /// The server's own words for [screen] — `hard`, `soft` or `pause` — in
   /// [language], or null for the build's.
-  static String? message(String screen, String language) {
-    final Object? all = _gate['message'];
+  static String? message(String screen, String language) =>
+      _words('message', screen, language);
+
+  static String? _words(String kind, String screen, String language) {
+    final Object? all = _gate[kind];
     if (all is! Map) return null;
     final Object? forScreen = all[screen];
     if (forScreen is! Map) return null;

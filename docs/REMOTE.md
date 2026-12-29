@@ -131,12 +131,21 @@ which no `minBuild` lets in and no gate sends to the store.
   with one button to its store page (`lib/store_links.dart`, the site's own
   addresses, held to `tool/site/chrome.py` by `tool/remote/test_app.py`).
   Nothing of the app is built under it.
-- **Suggest** — `suggestBuild` per store: a sheet, "A new version of Astute
-  is ready", Update or Later, once for each build suggested (the phone keeps
-  the highest it was shown, `knowit.updateSuggested`), at a moment that costs
-  the reader nothing: never on the day of the install, the tabs on top, nothing else asked in the sitting,
-  before the first card is thrown or once the day is done. Nothing else is
-  asked in the sitting it rises in.
+- **Suggest** — `suggestBuild` per store: a window, "A new version of Astute
+  is ready", Update or Later. The same build is said again `again` days later
+  (7), `times` times in all (3); a newer one starts the count again. It rises
+  at a moment that costs the reader nothing: never on the day of the install,
+  the tabs on top, nothing else asked in the sitting, before the first card is
+  thrown or once the day is done. Nothing else is asked in the sitting it
+  rises in.
+- **What the new version brings** — `news`, three lines at most, each a few
+  strong words (`title`, 60 characters) and where there is one a quieter line
+  (`line`, 120), by language, English for a language left out; they stand
+  under the title of the window and of the update's full screen. `title` says
+  the server's own title for a screen (`hard`, `soft`, `pause`; 60), and
+  `picture` puts a picture from our own site across the top in place of the
+  fan of cards (3 wide to 2 tall, about 1200 points; the window opens without
+  it when it does not come in four seconds).
 - **Pause** — `{"on": true, "audience": {…}}`: a full screen, "Astute is
   taking a short break", for an emergency the app cannot ride out (a backend
   that is down, a release that does damage), with Try again, which asks the
@@ -145,7 +154,8 @@ which no `minBuild` lets in and no gate sends to the store.
 - **Message** — the server's own line for a screen (`hard`, `soft`,
   `pause`), by language, in place of the build's line under the title; plain
   text, 300 characters at most. A language it leaves out keeps the build's
-  line. Titles and buttons are words like any other (`strings`).
+  line. Buttons, and a title the server does not set, are words like any
+  other (`strings`).
 
 An update goes before a pause: it is the one thing the reader can do about
 either. The gate is decided before the first frame — `main()` restores the
@@ -161,6 +171,19 @@ can reach it.
 **Careful:** a `minBuild` above the newest build in the store locks every
 reader out until the document is put right, and no checker can know which
 build the store has. Check it against App Store Connect and the Play Console.
+
+**On the day a new version is in the store** (and not before: until then the
+store has nothing newer to give), write its build number and what it brings:
+
+```json
+"gate": {
+  "suggestBuild": {"ios": 60, "android": 18},
+  "news": [
+    {"title": {"en": "See where everyone stands", "it": "Guarda da che parte stanno gli altri"},
+     "line": {"en": "Lock your answer in, and theirs come up at once.", "it": "Conferma la tua risposta: arrivano subito le loro."}}
+  ]
+}
+```
 
 Changing it from the server:
 
@@ -516,6 +539,7 @@ The knobs this build reads:
 | `hard.answers` | number | 100 | 30 to 100000 | the first answers, every reader's, a card needs to be on it | `kHardAnswers` (lib/explore/blocks/core/hard_block.dart) |
 | `hard.share` | number | 35 | 5 to 49 | the most readers, out of a hundred, who may have had it right | `kHardShare` (lib/explore/blocks/core/hard_block.dart) |
 | `crowd.dailyMin` | number | 5 | 3 to 100000 | the players today the day's challenge needs before it sets the score among them and shows each card's breakdown | `threeCrowdFloor` (lib/explore/blocks/bets/three.dart) |
+| `level.moment` | switch | on | — | a level of the Astute score told on a screen of its own as it is reached, at the end of the day or as Your journey opens; off, the levels still count and stand in Your journey, and the one reached meanwhile is told once the switch is on again | `kLevelMoment` (lib/widgets/level_up.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `deck` | `orbits`, `deck`, `twenty` | which of its three ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), or over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`); the scenes after the first are the same in all three. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
 
@@ -531,6 +555,10 @@ well, `below` in `remote/paywall.json`.
 |---|---|---|---|
 | `done.parts` | `shelf`, `tomorrow`, `actions`, `suggestion`, `ask`, `message` | the finished day on Today: the day's cards with their dots (`shelf`, always there), the line about tomorrow, the way to Your journey with the share, the subject the week suggests more of, what is asked there (usage data, Which parts: without it neither is asked), and the server's message. A part written before `shelf` stands over the cards | `TodayDoneView.kParts` (lib/screens/today_done_view.dart) |
 | `trial.perks` | `five`, `ask`, `books` | the things named on the free days' offer and on the gift's page, four at most; also `listen`, `coach`, `gap` and `read`, as in the paywall's `points`. What is switched off for the reader is never named | `kTrialPerks` (lib/screens/trial_offer.dart) |
+| `cards.back` | `trap`, `simply`, `other`, `crowd`, `useful`, `keep`, `ask` | the back of a card in words, under its answer: the trap, the lines that open something in the answer's place (the idea put simply, what the other side says, how the readers answered), then at the foot where in a life it is useful, the box "What to keep" and the box "Ask yourself". The room a back has to spare goes over the first of the last three. The answer, the working, Go deeper and the source are always there; a card drawn by its own page has its own back. The page a saved card opens on follows the same list | `kBackParts` (lib/widgets/reveal_body.dart) |
+| `deeper.parts` | `simply`, `why`, `sides`, `example`, `quiz`, `take`, `ask` | Go deeper, between the card's head and its source: the idea said simply, why it matters, the two views, an everyday example, a question on a new case, the reader's own reasoning looked at, a question of theirs. The last four are Claude's answers and stand only where the switch `cardAi` is on | `kDeeperParts` (lib/widgets/deeper_sheet.dart) |
+| `intro.scenes` | `subjects`, `sure`, `source`, `tomorrow` | the scenes of the opening after its first: the twenty subjects and the mix, how sure against how often right, the source under every card with the way to how the cards are written (`source`, always there: it is where the opening says they are written with AI), and tomorrow's five. The first scene is always the name over the picture `intro.look` gives. Read once as the opening comes up | `kIntroParts` (lib/screens/intro_screen.dart) |
+| `journey.chapters` | `learn`, `practice`, `week`, `subjects`, `coach`, `reason` | the chapters of Your journey: what the reader trains with the Astute score, what to practise first, the week with its goal, the subjects' levels, the coach (where `cardAi` is on), how you reason. Also `weekGoal` (the week's goal as a chapter of its own), `know` (what the reader knows, in tiles), `habits`, `story` and `review` (the week gone over again), which only the whole journey (`journey.whole`) has as built. A chapter with nothing to say yet leaves no gap; on the free plan the preview's figure and its door stand over them | `JourneyScreen.kChapters` (lib/screens/journey_screen.dart) |
 
 Changing them from the server:
 

@@ -11,12 +11,9 @@ import '../remote/remote.dart';
 import '../state/app_state.dart';
 import '../store_links.dart';
 import '../theme.dart';
-import '../widgets/ambient.dart';
-import '../widgets/balanced_text.dart';
-import '../widgets/brand_mark.dart';
-import '../widgets/chunky.dart' show chunkyEdge;
+import '../widgets/astute_sheet.dart' show showAstuteSheet;
+import '../widgets/astute_window.dart';
 import '../widgets/ui.dart';
-import '../widgets/sheet_actions.dart';
 
 /// Keeps the app behind the update gate (lib/remote/gate.dart): the screen
 /// that asks for an update, or the one that says the app is paused, in
@@ -198,9 +195,10 @@ class _GateScope extends InheritedWidget {
 }
 
 /// The gate's full screen: "Update Astute", with the way to the store, or
-/// "Astute is taking a short break", with a way to try again. Calm, in the
-/// light the app opens in — the splash's blooms — and nothing on it but the
-/// mark, the words and one button.
+/// "Astute is taking a short break", with a way to try again. The picture of
+/// the window that suggests an update (lib/widgets/astute_window.dart) over
+/// the whole phone: the twenty cards fanned out behind the A, folded while
+/// the app rests, then the words, and one button at the foot.
 ///
 /// Public so a test, and the camera, can lay it out in every language.
 class GateScreen extends StatefulWidget {
@@ -251,271 +249,201 @@ class _GateScreenState extends State<GateScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Palette p = context.p;
+    final String language = Localizations.localeOf(context).languageCode;
     final String store = storeWordFor(widget.platform);
-    final String title = _updating ? l.gateUpdateTitle : l.gatePauseTitle;
+    final String title =
+        UpdateGate.title(_updating ? 'hard' : 'pause', language) ??
+        (_updating ? l.gateUpdateTitle : l.gatePauseTitle);
     final String line =
         widget.verdict.message ??
         (_updating ? l.gateUpdateLine(store) : l.gatePauseLine);
+    final Uri? picture = _updating ? UpdateGate.picture : null;
     return ScreenView(
       name: _updating ? 'update gate' : 'pause',
       child: Material(
         color: p.surface,
-        child: Stack(
-          children: [
-            // The splash's light for an update, a cooler one for a pause:
-            // the same app, waiting rather than starting.
-            Positioned.fill(
-              child: AmbientBlooms(
-                colors: _updating ? kSceneBlooms.first : _kPauseBlooms,
-              ),
+        child: SafeArea(
+          top: false,
+          child: CustomMultiChildLayout(
+            delegate: _GatePage(
+              top: picture == null ? MediaQuery.paddingOf(context).top : 0,
             ),
-            SafeArea(
-              child: LayoutBuilder(
-                builder: (context, box) {
-                  const EdgeInsets pad = EdgeInsets.fromLTRB(28, 20, 28, 18);
-                  // The screen's whole height, and a scroll past it at the
-                  // largest text — with no Spacer, which would ask the
-                  // balanced lines for heights they cannot give before they
-                  // are laid out: the room left over goes above the words
-                  // and below them in equal parts.
-                  return SingleChildScrollView(
-                    padding: pad,
+            children: [
+              LayoutId(
+                id: _GateSlot.picture,
+                child: picture == null
+                    ? FanScene(folded: !_updating)
+                    : PictureScene(url: picture),
+              ),
+              LayoutId(
+                id: _GateSlot.words,
+                child: SingleChildScrollView(
+                  child: Center(
                     child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: math.max(0, box.maxHeight - pad.vertical),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          const SizedBox.shrink(),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              GateMark(kind: widget.verdict.kind),
-                              const SizedBox(height: 34),
-                              // Balanced, so a centred title never ends on
-                              // one word alone, in any of the languages.
-                              BalancedText(
-                                title,
-                                key: const ValueKey('gate-title'),
-                                textAlign: TextAlign.center,
-                                style: AppText.display(
-                                  size: 32,
-                                  weight: FontWeight.w700,
-                                  height: 1.1,
-                                  spacing: -1.1,
-                                  color: p.ink,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              BalancedText(
-                                line,
-                                key: const ValueKey('gate-line'),
-                                textAlign: TextAlign.center,
-                                style: AppText.body(
-                                  size: 15.5,
-                                  height: 1.5,
-                                  color: p.inkMuted,
-                                ),
-                              ),
-                              const SizedBox(height: 24),
-                            ],
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(28, 22, 28, 20),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: WindowWords(
+                            size: kWindowTitle.value + 6,
+                            title: title,
+                            titleKey: const ValueKey('gate-title'),
+                            body: line,
+                            bodyKey: const ValueKey('gate-line'),
+                            points: _updating ? updateNews(language) : const [],
                           ),
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (_updating)
-                                PrimaryButton(
-                                  key: const ValueKey('gate-update'),
-                                  label: l.gateUpdateButton,
-                                  onPressed: widget.onUpdate,
-                                )
-                              else
-                                PrimaryButton(
-                                  key: const ValueKey('gate-retry'),
-                                  label: _trying
-                                      ? l.gatePauseTrying
-                                      : l.tryAgain,
-                                  onPressed: _trying ? null : _retry,
-                                ),
-                              // A line's room is kept under the button either
-                              // way, so the words above do not move when one
-                              // is said there.
-                              SizedBox(
-                                height: 44,
-                                child: Center(
-                                  child: AnimatedOpacity(
-                                    opacity: _still ? 1 : 0,
-                                    duration: const Duration(milliseconds: 240),
-                                    child: Text(
-                                      _still ? l.gatePauseStill : '',
-                                      key: const ValueKey('gate-still'),
-                                      textAlign: TextAlign.center,
-                                      style: AppText.body(
-                                        size: 13,
-                                        height: 1.35,
-                                        color: p.inkMuted,
-                                      ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              LayoutId(
+                id: _GateSlot.foot,
+                child: Center(
+                  heightFactor: 1,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 480),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_updating)
+                            PrimaryButton(
+                              key: const ValueKey('gate-update'),
+                              label: l.gateUpdateButton,
+                              onPressed: widget.onUpdate,
+                            )
+                          else
+                            PrimaryButton(
+                              key: const ValueKey('gate-retry'),
+                              label: _trying ? l.gatePauseTrying : l.tryAgain,
+                              onPressed: _trying ? null : _retry,
+                            ),
+                          // A line's room is kept under the pause's button, so
+                          // the words above do not move when one is said there.
+                          if (_updating)
+                            const SizedBox(height: 14)
+                          else
+                            SizedBox(
+                              height: 44,
+                              child: Center(
+                                child: AnimatedOpacity(
+                                  opacity: _still ? 1 : 0,
+                                  duration: const Duration(milliseconds: 240),
+                                  child: Text(
+                                    _still ? l.gatePauseStill : '',
+                                    key: const ValueKey('gate-still'),
+                                    textAlign: TextAlign.center,
+                                    style: AppText.body(
+                                      size: 13,
+                                      height: 1.35,
+                                      color: p.inkMuted,
                                     ),
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
                         ],
                       ),
                     ),
-                  );
-                },
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// A cooler light than the splash's, for the app at rest.
-const List<Color> _kPauseBlooms = [
-  Color(0xFF7A5CFF),
-  Color(0xFF2B4BFF),
-  Color(0xFF00C2A8),
-];
+enum _GateSlot { picture, words, foot }
 
-/// The app's own mark, with what the gate says about it on its corner: an
-/// arrow up for a newer version, two bars for a pause. Around it, a ring of
-/// light breathes slowly — still when the phone asks for less motion.
-class GateMark extends StatelessWidget {
-  const GateMark({
-    super.key,
-    required this.kind,
-    this.size = 96,
-    this.glow = true,
-  });
+/// The page in one screen, never a little longer than the phone: the button
+/// at the foot, the words at their own height, and the picture in what is
+/// left over them, up to a little under half. Only words too tall for the
+/// phone, at the largest text, scroll in their own room.
+class _GatePage extends MultiChildLayoutDelegate {
+  _GatePage({required this.top});
 
-  final GateKind kind;
+  /// The status bar's height, kept clear of the app's own picture.
+  final double top;
 
-  /// The mark's own side; with [glow], the light around it takes more.
-  final double size;
-
-  /// Whether the ring of light is drawn: on the full screen, not in a row.
-  final bool glow;
+  /// The most of the page the picture takes, and the least it is worth.
+  static const double _share = .45, _least = 120;
 
   @override
-  Widget build(BuildContext context) {
-    final Palette p = context.p;
-    // A small mark carries a larger badge, or its arrow is a speck.
-    final double badge = size * (glow ? 0.36 : 0.42);
-    final double radius = size * 0.225;
-    // The tile's thickness: the mark sits on an edge of its own, as the
-    // app's buttons do (ChunkyButton) — drawn rather than blurred, so it is
-    // the same on every screen it lands on.
-    final double depth = size * 0.065;
-    final Color edge = p.isDark
-        ? const Color(0xFF2E2E35)
-        : chunkyEdge(const Color(0xFFF3F2EE), 0.13);
-    // From the mark's corner to the edge of the room the light takes.
-    final double inset = glow ? size * 0.35 : 0;
-    final Color light = kind == GateKind.update
-        ? const Color(0xFFFF2E9C)
-        : const Color(0xFF2B4BFF);
-    return SizedBox(
-      width: size + 2 * inset,
-      height: size + 2 * inset,
-      child: Stack(
-        alignment: Alignment.center,
-        clipBehavior: Clip.none,
-        children: [
-          if (glow)
-            AmbientLoop(
-              period: const Duration(seconds: 4),
-              builder: (context, t) => Container(
-                width: size * (1.32 + 0.16 * t),
-                height: size * (1.32 + 0.16 * t),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      light.withValues(
-                        alpha: (p.isDark ? 0.26 : 0.18) * (1 - t * 0.35),
-                      ),
-                      light.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          Transform.translate(
-            offset: Offset(0, depth),
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                color: edge,
-                borderRadius: BorderRadius.circular(radius),
-              ),
-            ),
-          ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(radius),
-            child: BrandMark(size: size),
-          ),
-          Positioned(
-            right: inset - badge * 0.35,
-            top: inset - badge * 0.35,
-            child: ExcludeSemantics(
-              child: Container(
-                width: badge,
-                height: badge,
-                decoration: BoxDecoration(
-                  color: p.inverse,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: p.surface, width: glow ? 3 : 2),
-                ),
-                alignment: Alignment.center,
-                child: Icon(
-                  kind == GateKind.update
-                      ? Icons.arrow_upward_rounded
-                      : Icons.pause_rounded,
-                  size: badge * 0.56,
-                  color: p.onInverse,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+  void performLayout(Size size) {
+    final BoxConstraints wide = BoxConstraints.tightFor(width: size.width);
+    final Size foot = layoutChild(_GateSlot.foot, wide);
+    final double room = size.height - foot.height;
+    final Size words = layoutChild(
+      _GateSlot.words,
+      wide.copyWith(minHeight: 0, maxHeight: math.max(0, room - top - _least)),
     );
+    final double picture = math.min(
+      size.height * _share,
+      math.max(_least, room - top - words.height),
+    );
+    layoutChild(
+      _GateSlot.picture,
+      BoxConstraints.tight(Size(size.width, picture)),
+    );
+    positionChild(_GateSlot.picture, Offset(0, top));
+    positionChild(_GateSlot.words, Offset(0, top + picture));
+    positionChild(_GateSlot.foot, Offset(0, room));
   }
+
+  @override
+  bool shouldRelayout(_GatePage old) => old.top != top;
 }
 
-/// Says that a newer version is out, once for each build the server
-/// suggests (UpdateGate.suggestion): what it is, and Update or Later.
-/// True when the reader chose to update; the caller opens the store.
+/// What the new version brings, as the window's lines (`gate.news`).
+List<WindowPoint> updateNews(String language) => [
+  for (final n in UpdateGate.news(language)) WindowPoint(n.title, n.line),
+];
+
+/// Says that a newer version is out, on the days the server's suggestion is
+/// due (UpdateGate.suggestion): what it brings, and Update or Later. True
+/// when the reader chose to update; the caller opens the store.
 ///
-/// A sheet rather than a screen: the build still works, and the reader is
+/// A window rather than a screen: the build still works, and the reader is
 /// free to go on with it. main.dart chooses the moment, as for every other
-/// sheet the app puts of its own accord.
+/// sheet.
 Future<bool> showUpdateSheet(
   BuildContext context, {
   required String platform,
   String? message,
 }) async {
-  final bool? update = await showModalBottomSheet<bool>(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: const Color(0x8C141416),
-    builder: (_) => UpdateSheet(platform: platform, message: message),
+  // With its picture already here, or with the app's own: never a hole that
+  // fills in after the window has risen.
+  final Uri? picture = UpdateGate.picture;
+  final bool here =
+      picture != null && await PictureScene.ready(context, picture);
+  if (!context.mounted) return false;
+  final bool? update = await showAstuteSheet<bool>(
+    context,
+    builder: (_) => UpdateSheet(
+      platform: platform,
+      message: message,
+      picture: here ? picture : null,
+    ),
   );
   return update ?? false;
 }
 
-/// The sheet itself. Public so a test, and the camera, can lay it out in
+/// The window itself. Public so a test, and the camera, can lay it out in
 /// every language.
 class UpdateSheet extends StatelessWidget {
-  const UpdateSheet({super.key, required this.platform, this.message});
+  const UpdateSheet({
+    super.key,
+    required this.platform,
+    this.message,
+    this.picture,
+  });
 
   /// `ios`, `android`: which store the words name.
   final String platform;
@@ -523,77 +451,28 @@ class UpdateSheet extends StatelessWidget {
   /// The server's own words, said in place of the build's line.
   final String? message;
 
+  /// The server's picture of the new version, in place of the fan.
+  final Uri? picture;
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final Palette p = context.p;
-    return Container(
+    final String language = Localizations.localeOf(context).languageCode;
+    final List<WindowPoint> points = updateNews(language);
+    return AstuteWindow(
       key: const ValueKey('update-sheet'),
-      decoration: BoxDecoration(
-        color: p.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      padding: EdgeInsets.fromLTRB(
-        22,
-        14,
-        22,
-        MediaQuery.paddingOf(context).bottom + 18,
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 38,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: p.lineStrong,
-                  borderRadius: BorderRadius.circular(9),
-                ),
-              ),
-            ),
-            const SizedBox(height: 22),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const GateMark(kind: GateKind.update, size: 50, glow: false),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: BalancedText(
-                      l.gateSoftTitle,
-                      style: AppText.display(
-                        size: 20,
-                        weight: FontWeight.w600,
-                        height: 1.2,
-                        spacing: -0.6,
-                        color: p.ink,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            BalancedText(
-              message ?? l.gateSoftLine(storeWordFor(platform)),
-              style: AppText.body(size: 13.5, height: 1.45, color: p.inkMuted),
-            ),
-            const SizedBox(height: 20),
-            SheetActions(
-              primaryKey: const ValueKey('update-yes'),
-              primary: l.gateUpdateButton,
-              onPrimary: () => Navigator.of(context).pop(true),
-              secondaryKey: const ValueKey('update-later'),
-              secondary: l.gateSoftLater,
-              onSecondary: () => Navigator.of(context).pop(false),
-            ),
-          ],
-        ),
-      ),
+      title: UpdateGate.title('soft', language) ?? l.gateSoftTitle,
+      // What it brings says enough by itself; without it, where it is and
+      // that nothing is lost.
+      body:
+          message ??
+          (points.isEmpty ? l.gateSoftLine(storeWordFor(platform)) : null),
+      points: points,
+      scene: picture == null ? const FanScene() : PictureScene(url: picture!),
+      button: l.gateUpdateButton,
+      goKey: const ValueKey('update-yes'),
+      later: l.gateSoftLater,
+      laterKey: const ValueKey('update-later'),
     );
   }
 }
