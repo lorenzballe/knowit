@@ -12,11 +12,12 @@ cd "$(dirname "$0")/../.."
 out="${1:?where to}"
 mkdir -p "$out"
 work="$(mktemp -d)"
+chip="$(uname -m)"
 widgets=(ios/AstutWidget/AstutWidget.swift ios/AstutWidget/AstutWidgetViews.swift ios/AstutWidget/AstutMarks.swift)
 
 echo "== the widgets, as the extension compiles them, for iOS 15"
 xcrun -sdk iphonesimulator swiftc -typecheck -parse-as-library \
-  -target arm64-apple-ios15.0-simulator "${widgets[@]}"
+  -target "$chip-apple-ios15.0-simulator" "${widgets[@]}"
 
 # Every question of the bank, one to a line.
 python3 - "$work/questions.txt" <<'P'
@@ -31,13 +32,13 @@ P
 files=("${widgets[@]}" tool/widget_previews/Render.swift)
 if [ -n "${SIMULATOR:-}" ]; then
   xcrun -sdk iphonesimulator swiftc -O -parse-as-library -D ASTUT_PREVIEWS \
-    -target arm64-apple-ios17.0-simulator "${files[@]}" -o "$work/render"
+    -target "$chip-apple-ios17.0-simulator" "${files[@]}" -o "$work/render"
   xcrun simctl spawn "$SIMULATOR" "$work/render" "$PWD/assets/fonts" \
     "$PWD/tool/widget_previews/samples.json" "$out" "$work/questions.txt"
 else
   sdk="$(xcrun --sdk macosx --show-sdk-path)"
   xcrun -sdk macosx swiftc -O -parse-as-library -D ASTUT_PREVIEWS \
-    -target arm64-apple-ios17.0-macabi \
+    -target "$chip-apple-ios17.0-macabi" \
     -Fsystem "$sdk/System/iOSSupport/System/Library/Frameworks" \
     -I "$sdk/System/iOSSupport/usr/lib/swift" -L "$sdk/System/iOSSupport/usr/lib/swift" \
     "${files[@]}" -o "$work/render"

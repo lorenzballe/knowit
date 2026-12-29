@@ -22,10 +22,15 @@ on:
         description: "With icon: other grounds to draw beside ours, e.g. 43,21,.62 33,13,1 system-dark"
         type: string
         default: ""
+      runner:
+        description: "With widgets: the Mac to draw on, when GitHub has none of the usual ones free"
+        type: choice
+        options: [macos-15, macos-15-intel, macos-14, macos-26]
+        default: macos-15
 
 # A run of the icon does not stop one of the widgets.
 concurrency:
-  group: ios-check-${{ github.ref }}-${{ inputs.only }}
+  group: ios-check-${{ github.ref }}-${{ inputs.only }}-${{ inputs.runner }}
   cancel-in-progress: true
 
 jobs:
@@ -87,7 +92,7 @@ jobs:
   # size of widget. The pictures are kept with the run.
   widgets:
     if: inputs.only != 'icon'
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
