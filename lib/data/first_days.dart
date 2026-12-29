@@ -44,6 +44,7 @@ import '../models/pill.dart';
 import '../remote/remote_screens.dart' show OnboardingRemote;
 import '../models/place.dart';
 import 'daily.dart';
+import 'day_rules.dart';
 import 'local_cards.dart';
 import 'pill_bank.dart';
 import 'pills_repository.dart';
@@ -455,6 +456,7 @@ Deal? dealOpening({
   int own = kOwnCardsFree,
   Place? home,
   int? asking,
+  DayRecipe recipe = const DayRecipe(),
 }) => _dealFrom(
   (Set<String> taken) => _withLoved(
     openingFor(
@@ -474,6 +476,7 @@ Deal? dealOpening({
     genresOff: genresOff,
     strandsOff: strandsOff,
     taken: taken,
+    recipe: recipe,
   ),
   most: count,
   asks: asking ?? asksInADay(count),
@@ -489,6 +492,7 @@ Deal? dealOpening({
   count: count,
   own: own,
   home: home,
+  recipe: recipe,
 );
 
 /// The drawings the rest of a reader's first week is dealt from
@@ -576,6 +580,7 @@ Deal? dealFirstWeek({
   int count = kPillsPerDay,
   int own = kOwnCardsFree,
   Place? home,
+  DayRecipe recipe = const DayRecipe(),
 }) {
   final int drawn = firstWeekDrawnOn(day);
   if (drawn == 0) return null;
@@ -603,6 +608,7 @@ Deal? dealFirstWeek({
     count: count,
     own: own,
     home: home,
+    recipe: recipe,
   );
 }
 
@@ -626,6 +632,7 @@ Deal? _dealFrom(
   int count = kPillsPerDay,
   int own = kOwnCardsFree,
   Place? home,
+  DayRecipe recipe = const DayRecipe(),
 }) {
   asks = asks.clamp(0, count);
   final int ownCount = own.clamp(0, count);
@@ -712,6 +719,8 @@ Deal? _dealFrom(
         asking: max(0, askSlots - asking()),
         debatesDealt: local?.challenge is TakeASide ? 1 : 0,
         day: 0,
+        recipe: recipe,
+        held: [...review, ...picked, ?local],
       ).where((p) => !held.contains(p.id) && !unfit(p)),
     );
     // A bank too small to fill the day is no bank to open on.
@@ -761,6 +770,7 @@ List<Pill> _withLoved(
   Set<String> genresOff = const {},
   Set<String> strandsOff = const {},
   Set<String> taken = const {},
+  DayRecipe recipe = const DayRecipe(),
 }) {
   if (opening.isEmpty || loved.isEmpty) return opening;
   final List<Pill> pool = [...opening];
@@ -790,6 +800,7 @@ List<Pill> _withLoved(
         genresOff: genresOff,
         strandsOff: strandsOff,
         exclude: inPool,
+        recipe: recipe,
       ))
         if (p.asksSomething ? !asks : !reads) p,
     ];
@@ -813,6 +824,7 @@ List<Pill> _bestOf(
   Set<String> genresOff = const {},
   Set<String> strandsOff = const {},
   Set<String> exclude = const {},
+  DayRecipe recipe = const DayRecipe(),
 }) {
   bool fit(Pill p) =>
       p.topic == name &&
@@ -841,6 +853,7 @@ List<Pill> _bestOf(
     count: 2,
     asking: 1,
     day: 0,
+    recipe: recipe,
   ).where((p) => fit(p) && !exclude.contains(p.id)).toList();
 }
 

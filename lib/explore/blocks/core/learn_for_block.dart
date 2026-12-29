@@ -153,7 +153,6 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
           )
         : const [];
     if (cards.length < 3 && books.isEmpty && learn.isEmpty) return null;
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
     final List<Widget> rows = [];
     void gap() {
@@ -179,7 +178,7 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
           _Label(
             l.learnBooksTitle,
             allKey: ValueKey('learn-for-books-all-${skill.name}'),
-            onAll: () => openLibrary(context, app, weekly: weekly),
+            onAll: () => openLibrary(context, app),
           ),
         )
         ..add(
@@ -195,7 +194,7 @@ class LearnForBlock extends ExploreBlock with SectionLayout {
                   'book': books[i].id,
                   'skill': skill.name,
                 });
-                openBookPage(context, app, books[i], weekly: weekly);
+                openBookPage(context, app, books[i]);
               },
             ),
           ),

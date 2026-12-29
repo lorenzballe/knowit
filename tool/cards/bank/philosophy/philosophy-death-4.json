@@ -35,7 +35,7 @@
           {
             "label": "Yes, tell me",
             "share": 12,
-            "mirror": "Like about 1 in 10. You'd rather plan the years you have than wonder how many there are."
+            "mirror": "About 1 in 10, counting the unsure. You'd rather plan your years than wonder how many are left."
           },
           {
             "label": "No, I'd rather not",
@@ -50,5 +50,6 @@
   "source": "Gigerenzer & Garcia-Retamero, Psychological Review, 2017",
   "source_kind": "paper",
   "reference": "Gigerenzer & Garcia-Retamero, Cassandra's regret: the psychology of not wanting to know, Psychological Review 124 (2017): 179-196, doi:10.1037/rev0000055",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

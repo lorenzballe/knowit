@@ -178,7 +178,6 @@ class _ReaderLibraryScreenState extends State<ReaderLibraryScreen> {
             children: _nothing(context, app, l.libraryEmptyMyList),
           );
         }
-        final String? weekly = bookOfTheWeek(PillBank.live, app.today);
         final List<CardBook> started = booksOnShelf(app, BookShelf.started);
         final CardBook? reading = _shelf == null && started.isNotEmpty
             ? started.first
@@ -190,13 +189,8 @@ class _ReaderLibraryScreenState extends State<ReaderLibraryScreen> {
           })
             if (b.id != reading?.id) b,
         ];
-        void open(CardBook b, String from) => openBookPage(
-          context,
-          app,
-          b,
-          weekly: weekly,
-          from: 'library $from',
-        );
+        void open(CardBook b, String from) =>
+            openBookPage(context, app, b, from: 'library $from');
         return _Page(
           title: l.libraryTitle,
           padded: false,
@@ -217,7 +211,6 @@ class _ReaderLibraryScreenState extends State<ReaderLibraryScreen> {
               _Reading(
                 app: app,
                 book: reading,
-                weekly: weekly,
                 onOpen: () => open(reading, 'reading'),
               ),
             if (books.isEmpty && reading == null)
@@ -443,27 +436,17 @@ List<Widget> _nothing(BuildContext context, AppState app, String line) => [
     child: PrimaryButton(
       key: const ValueKey('library-browse'),
       label: context.l10n.libraryBrowseBooks,
-      onPressed: () => openLibrary(
-        context,
-        app,
-        weekly: bookOfTheWeek(PillBank.live, app.today),
-      ),
+      onPressed: () => openLibrary(context, app),
     ),
   ),
 ];
 
 /// The book being read: its cover large, how far along, and Continue.
 class _Reading extends StatelessWidget {
-  const _Reading({
-    required this.app,
-    required this.book,
-    required this.weekly,
-    required this.onOpen,
-  });
+  const _Reading({required this.app, required this.book, required this.onOpen});
 
   final AppState app;
   final CardBook book;
-  final String? weekly;
   final VoidCallback onOpen;
 
   @override
@@ -544,7 +527,6 @@ class _Reading extends StatelessWidget {
                           context,
                           app,
                           book,
-                          weekly: weekly,
                           from: next < 0 ? 0 : next,
                         ),
                         child: Container(

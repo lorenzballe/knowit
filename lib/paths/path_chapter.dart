@@ -23,6 +23,7 @@ import '../theme.dart';
 import '../widgets/astute_sheet.dart';
 import '../widgets/balanced_text.dart';
 import '../widgets/premium.dart';
+import 'path_order.dart';
 import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
@@ -247,7 +248,7 @@ class ChapterSteps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final PathLook look = lookOf(context, path);
+    final PathLook look = lookOf(context, path, chapter);
     final int count = chapter.steps.length;
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -264,12 +265,14 @@ class ChapterSteps extends StatelessWidget {
               ink: look.ink,
               now: s.id == next?.id,
               done: reader.isDone(s),
-              locked: false,
+              locked: reader.isWaiting(path, s),
               first: i == 0,
               last: i == count - 1,
               trailing: _end(context, s),
               rest: rest,
-              onTap: () => openStep(context, app, path, s),
+              onTap: () => reader.isWaiting(path, s)
+                  ? openEarly(context, app, path, s)
+                  : openStep(context, app, path, s),
             ),
           for (final CardBook b in chapter.books)
             _BookRow(app: app, book: b, first: b == chapter.books.first),
@@ -279,7 +282,7 @@ class ChapterSteps extends StatelessWidget {
   }
 
   /// What a row ends on: the course's cover, or the padlock of a step that
-  /// Astute+ opens whole.
+  /// Astute+ opens whole. One that waits for its turn has it on its mark.
   Widget? _end(BuildContext context, PathStep step) {
     if (step is LessonsStep) {
       final Course c = step.course;
@@ -290,7 +293,7 @@ class ChapterSteps extends StatelessWidget {
         width: 38,
       );
     }
-    return reader.isLocked(path, step)
+    return reader.isLocked(path, step) && !reader.isWaiting(path, step)
         ? Icon(Icons.lock_rounded, size: 16, color: context.p.inkFaint)
         : null;
   }

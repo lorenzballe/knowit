@@ -108,6 +108,10 @@ export interface Profile {
   met: Set<string>;
   /** Every strand the reader has met at all, by a card seen on the phone or in the trace: the explorer avoids these. */
   metStrands: Set<string>;
+  /** The last cards they met, two days' worth: today's steer round what is like them. */
+  lately: Card[];
+  /** Whether their last day went badly: nothing answered right, or two cards thrown down. The next is an easier one. */
+  rough: boolean;
   /** Where the reader lives, from the backup, or null: what the day's card about a place, and Explore's shelf of them, are dealt from. */
   place: Place | null;
   /** How the trace was read, for the record. */
@@ -277,6 +281,8 @@ export const RECENT_STRAND_DAYS = 7;
 
 /** What a card's gestures in the trace say, in the backup's points (LIKED_POINTS and the rest). */
 const TRACE_POINTS: Record<string, number> = { said: 1, share: 2, open: 1, xo: 1 };
+/** Two openings of a card closer than this are one tap told twice. */
+const ONE_TAP_MS = 5000;
 
 export interface TraceReading {
   /** What the trace says of each card met, 0 for one met in silence: what the taste is learned from (taste.ts). */
@@ -314,11 +320,18 @@ export function readTrace(days: Map<string, Event[]>, bank: Bank, now: number): 
   // and the last word where a like or a throw was taken back.
   const points = new Map<string, number>();
   const verdict = new Map<string, number>();
+  const opened = new Map<string, number>();
   for (const e of all) {
     if (!e.c || !bank.byId.has(e.c)) continue;
     const add = (by: number) => points.set(e.c as string, Math.max(-1, Math.min(2, (points.get(e.c as string) ?? 0) + by)));
     if (e.e === 'view' || e.e === 'next' || e.e === 'read') add(0);
-    if (TRACE_POINTS[e.e]) add(TRACE_POINTS[e.e]);
+    // A card opened from the ranking is said twice, once as a card opened
+    // and once as the ranking's: one tap, one word for it.
+    if (e.e === 'open' || e.e === 'xo') {
+      const last = opened.get(e.c);
+      opened.set(e.c, e.t);
+      if (last === undefined || e.t - last > ONE_TAP_MS) add(TRACE_POINTS[e.e]);
+    } else if (TRACE_POINTS[e.e]) add(TRACE_POINTS[e.e]);
     if (e.e === 'next' && typeof e.ms === 'number' && medianMs > 0) {
       const card = bank.byId.get(e.c) as Card;
       if (e.ms >= medianMs * HELD) add(1);
@@ -330,6 +343,35 @@ export function readTrace(days: Map<string, Event[]>, bank: Bank, now: number): 
   }
   for (const [id, v] of verdict) if (v !== 0) points.set(id, v);
   return { points, events: all.length, days: days.size, medianMs, recentStrands, met };
+}
+
+/** How many of the cards last met a day steers round: two days of five. */
+export const LATELY = 10;
+
+/** Cards thrown down in a day, or answers given and none right, that make it a bad one. */
+const ROUGH_THROWS = 2;
+const ROUGH_ANSWERS = 2;
+
+/**
+ * Whether the last day of the trace went badly: two cards thrown down and
+ * not taken back, or two questions answered and none of them right. Not a
+ * judgement on the reader: the day was dealt wrong, and the next makes up
+ * for it.
+ */
+export function roughDay(days: Map<string, Event[]>): boolean {
+  const last = [...days.keys()].sort().pop();
+  if (!last) return false;
+  const thrown = new Set<string>();
+  let answers = 0, right = 0;
+  for (const e of [...(days.get(last) ?? [])].sort((a, b) => a.t - b.t)) {
+    if (e.e === 'skip' && e.c) thrown.add(e.c);
+    if (e.e === 'unskip' && e.c) thrown.delete(e.c);
+    if (e.e === 'ans' && typeof e.ok === 'boolean') {
+      answers++;
+      if (e.ok) right++;
+    }
+  }
+  return thrown.size >= ROUGH_THROWS || (answers >= ROUGH_ANSWERS && right === 0);
 }
 
 // ── The whole ────────────────────────────────────────────────────────────
@@ -402,6 +444,8 @@ export function buildProfile(snapshot: Snapshot, activity: Map<string, Event[]>,
     recentStrands: traced.recentStrands,
     met: traced.met,
     metStrands: metStrandsOf(bank, [...(snapshot.seenIds ?? []), ...traced.met]),
+    lately: (snapshot.seenIds ?? []).slice(-LATELY).map((id) => bank.byId.get(id)).filter((c): c is Card => !!c),
+    rough: roughDay(activity),
     place: placeFromJson(snapshot.place),
     signals: { events: traced.events, days: traced.days, medianMs: traced.medianMs },
   };

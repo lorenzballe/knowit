@@ -17,12 +17,17 @@
 //   report made before it, and the card comes back;
 // - the scorecard the tools read (tool/quality/): numbers per card, and
 //   nothing about who.
+// - what readers teach the dealer (crowd.ts): the cards they keep and throw
+//   down, how often a question is really answered right, what works; and how
+//   the cards chosen for a reader do beside the ones dealt at random.
 //
 // The thinking is here without a database and is tested without one; the
 // reading and the writing are at the bottom, and thin.
 
 import type { Firestore } from 'firebase-admin/firestore';
 import { Bank, Card, Difficulty, graded, shiftDate } from './bank.js';
+import { type DealtDay, type Fared, addFared, crowdDocOf, faredOf, trialsFor } from './crowd.js';
+import { RULES } from './deal.js';
 import type { Event } from './profile.js';
 
 // ── What is counted ──────────────────────────────────────────────────────
@@ -433,16 +438,22 @@ function toMillis(v: unknown): number {
 }
 
 /** Every reader's day [day], added up card by card. */
-export async function countDay(db: Firestore, day: string): Promise<{ counted: Map<string, Counted>; readers: number }> {
+export async function countDay(db: Firestore, bank: Bank, day: string): Promise<{ counted: Map<string, Counted>; readers: number; fared: Record<string, Fared> }> {
   const start = Date.parse(`${day}T00:00:00Z`);
   // Everybody who was here on the day was here on or after it.
   const here = await db.collection('presence').where('lastSeen', '>=', start).select().get();
   const counted = new Map<string, Counted>();
+  const fared: Record<string, Fared> = {};
   let readers = 0;
-  const refs = here.docs.map((d) => db.collection('readers').doc(d.id).collection('activity').doc(day));
+  const refs = here.docs.map((d) => db.collection('readers').doc(d.id));
   for (let i = 0; i < refs.length; i += 100) {
-    const snaps = await db.getAll(...refs.slice(i, i + 100), { fieldMask: ['ev'] });
-    for (const snap of snaps) {
+    const some = refs.slice(i, i + 100);
+    // And the five they were dealt, for how each way of dealing did (crowd.ts).
+    const [snaps, dealt] = await Promise.all([
+      db.getAll(...some.map((r) => r.collection('activity').doc(day)), { fieldMask: ['ev'] }),
+      db.getAll(...some.map((r) => r.collection('days').doc(day)), { fieldMask: ['cards', 'own', 'reviews', 'explorer', 'trial', 'local'] }),
+    ]);
+    for (const [n, snap] of snaps.entries()) {
       const ev = snap.get('ev');
       if (!Array.isArray(ev) || ev.length === 0) continue;
       readers++;
@@ -451,9 +462,10 @@ export async function countDay(db: Firestore, day: string): Promise<{ counted: M
         const into = counted.get(id);
         counted.set(id, into ? addCounted(into, c) : c);
       }
+      if (dealt[n]?.exists) addFared(fared, faredOf(dealt[n].data() as DealtDay, events, bank));
     }
   }
-  return { counted, readers };
+  return { counted, readers, fared };
 }
 
 /** Adds a day's counts into the running totals, once: a shard that has the day already is left alone. */
@@ -631,14 +643,16 @@ async function ledger(db: Firestore): Promise<string[]> {
  * read, and the notes readers wrote to quality/notes, which only the people
  * who fix cards read (in the Firebase console: the rules let no phone).
  */
-export async function runScorecard(db: Firestore, bank: Bank, nowMs: number): Promise<{ days: string[]; readers: number; assessment: Assessment }> {
+export async function runScorecard(db: Firestore, bank: Bank, nowMs: number, trialEvery = RULES.trialEvery): Promise<{ days: string[]; readers: number; assessment: Assessment }> {
   const done = new Set(await ledger(db));
   const counted: string[] = [];
+  const dealt: Record<string, Record<string, Fared>> = {};
   let readers = 0;
   for (const day of daysToCount(nowMs)) {
     if (done.has(day)) continue;
-    const { counted: cards, readers: n } = await countDay(db, day);
+    const { counted: cards, readers: n, fared } = await countDay(db, bank, day);
     await addDay(db, day, cards);
+    if (n > 0) dealt[day] = fared;
     done.add(day);
     await db.collection('quality').doc('ledger').set({ days: [...done].sort().slice(-90) });
     counted.push(day);
@@ -660,6 +674,17 @@ export async function runScorecard(db: Firestore, bank: Bank, nowMs: number): Pr
     },
     ...assessment,
   });
+  // What the dealer takes of it, and how the dealer itself is doing (crowd.ts).
+  // How many cards are on trial goes by how many readers a day there are; a
+  // night with no new day to count goes by the last one that had.
+  const crowd = db.collection('quality').doc('crowd');
+  const aDay = counted.length > 0 ? readers / counted.length : Number((await crowd.get()).get('readers')) || 0;
+  await crowd.set({ at: nowMs, readers: aDay, ...crowdDocOf(bank, assessment, trialsFor(aDay, trialEvery)) });
+  if (Object.keys(dealt).length > 0) {
+    const had = ((await db.collection('quality').doc('deal').get()).get('days') ?? {}) as Record<string, Record<string, Fared>>;
+    const days = Object.fromEntries(Object.entries({ ...had, ...dealt }).sort(([a], [b]) => (a < b ? -1 : 1)).slice(-90));
+    await db.collection('quality').doc('deal').set({ at: nowMs, days, all: Object.values(days).reduce<Record<string, Fared>>((all, d) => addFared(all, d), {}) });
+  }
   await db.collection('quality').doc('notes').set({ at: nowMs, cards: notesOf(standing(bank, reports)) });
   // Beside Explore's lists, which every signed-in phone reads (firestore.rules, explore/{doc}).
   await db.collection('explore').doc('crowd').set({ at: nowMs, min: MIN_ANSWERS, cards: crowdOf(totals) });
@@ -714,38 +739,16 @@ export const QUALITY_HALF = 30;
  * A card's weight on the draw, from how the readers who met it left it:
  * kept (liked, saved, shared, told) against thrown down. A half while
  * nothing is known, believed as the exposures add up, and never more than
- * QUALITY_SWING either side of 1.
+ * QUALITY_SWING either side of 1. Until they do it weighs what cards like it
+ * would ([expected], crowd.ts).
  */
-export function qualityOf(c: Pick<PublicCard, 'exposures' | 'kept' | 'thrown'>): number {
+export function qualityOf(c: Pick<PublicCard, 'exposures' | 'kept' | 'thrown'>, expected = 1): number {
   const kept = Math.max(0, c.kept || 0);
   const thrown = Math.max(0, c.thrown || 0);
   const met = Math.max(0, c.exposures || 0);
   const liking = (kept + 2) / (kept + thrown + 4);
-  return 1 + (liking * 2 - 1) * (met / (met + QUALITY_HALF)) * QUALITY_SWING;
-}
-
-let qualityBy: ReadonlyMap<string, number> = new Map();
-let qualityAt = 0;
-const QUALITY_FRESH_MS = 60 * 60 * 1000;
-
-/** Every counted card's weight, read at most every hour. Never throws: the last read stands. */
-export async function currentQuality(db: Firestore, nowMs = Date.now()): Promise<ReadonlyMap<string, number>> {
-  if (nowMs - qualityAt < QUALITY_FRESH_MS) return qualityBy;
-  qualityAt = nowMs;
-  try {
-    const [snap] = await db.getAll(db.collection('quality').doc('latest'), { fieldMask: ['cards'] });
-    const cards = snap.get('cards');
-    if (cards && typeof cards === 'object') {
-      const out = new Map<string, number>();
-      for (const [id, c] of Object.entries(cards as Record<string, PublicCard>)) {
-        if (c && typeof c === 'object') out.set(id, qualityOf(c));
-      }
-      qualityBy = out;
-    }
-  } catch {
-    // The last weights read stand.
-  }
-  return qualityBy;
+  const known = met / (met + QUALITY_HALF);
+  return 1 + (liking * 2 - 1) * known * QUALITY_SWING + (expected - 1) * (1 - known);
 }
 
 let withheldIds: ReadonlySet<string> = new Set();

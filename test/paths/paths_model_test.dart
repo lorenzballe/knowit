@@ -100,7 +100,7 @@ void main() {
   });
 
   test('the next step follows the reader', () async {
-    final AppState app = await _reader();
+    final AppState app = await _reader({'knowit.plus': true});
     final PathReader reader = PathReader(app);
     final LearnPath path = subjectPath('economics')!;
     final List<PathStep> steps = path.steps.toList();
@@ -115,7 +115,8 @@ void main() {
     expect(reader.read(first), 4);
     expect(reader.next(path), same(first));
 
-    // One begun further on and left halfway comes first.
+    // One begun further on and left halfway comes first, with Astute+ (the
+    // free plan takes a path in its order: the tests above).
     final CardsStep later = path.chapters[2].steps.first as CardsStep;
     app.seenIds.add(later.cards.first.id);
     await app.notePathOpened(later.path.genre.id, 'economics', 1);
@@ -187,6 +188,79 @@ void main() {
     expect(again.chapters, hasLength(path.chapters.length));
     expect(reader.isLocked(again, again.steps.elementAt(2)), isFalse);
     expect(reader.isLocked(again, again.chapters.first.steps.last), isFalse);
+  });
+
+  /// The build's own document with [flags] and [tunables] of its own.
+  void says(
+    String hash, {
+    Map<String, Object> flags = const {},
+    Map<String, Object> tunables = const {},
+  }) => Remote.adopt(
+    RemoteConfig.parse(
+      jsonEncode({
+        'schema': 1,
+        'hash': hash,
+        'app': {'flags': flags, 'tunables': tunables},
+      }),
+    ),
+  );
+
+  test('on the free plan a step opens once the one before it is done, and '
+      'with Astute+ in any order', () async {
+    final AppState app = await _reader();
+    final PathReader reader = PathReader(app);
+    final LearnPath path = subjectPath('economics')!;
+    final List<PathStep> steps = path.steps.toList();
+    List<int> waiting() => [
+      for (final (int i, PathStep s) in steps.indexed)
+        if (reader.isWaiting(path, s)) i,
+    ];
+    void done(PathStep s) => app.pathMarks['done:${s.id}'] = '1';
+
+    expect(waiting(), [for (int i = 1; i < steps.length; i++) i]);
+    expect(reader.isShut(path, path.chapters[0]), isFalse);
+    expect(reader.isShut(path, path.chapters[1]), isTrue);
+    expect(reader.isShut(path, path.deeper!), isTrue);
+    done(steps[0]);
+    expect(waiting(), [for (int i = 2; i < steps.length; i++) i]);
+    // A step done out of its turn, in a day or with Astute+, stays open, and
+    // does not open the ones after it.
+    done(steps[2]);
+    expect(waiting(), [for (int i = 3; i < steps.length; i++) i]);
+
+    // How many more are open, and the order itself, are the document's.
+    says('ahead', tunables: {'path.ahead': 2});
+    expect(waiting(), [for (int i = 5; i < steps.length; i++) i]);
+    says('any order', flags: {'path.inOrder': false});
+    expect(waiting(), isEmpty);
+    expect(reader.isShut(path, path.chapters[1]), isFalse);
+
+    Remote.reset();
+    final AppState plus = await _reader({'knowit.plus': true});
+    expect(steps.any((s) => PathReader(plus).isWaiting(path, s)), isFalse);
+    expect(PathReader(plus).isShut(path, path.deeper!), isFalse);
+  });
+
+  test('a step begun out of its turn stays open, and is not where the path '
+      'goes on', () async {
+    final AppState app = await _reader();
+    final PathReader reader = PathReader(app);
+    final LearnPath path = subjectPath('economics')!;
+    final CardsStep later = path.chapters[1].steps.first as CardsStep;
+    // Cards of it that came up in a day begin nothing.
+    app.seenIds.addAll(later.cards.take(2).map((p) => p.id));
+    expect(reader.isWaiting(path, later), isTrue);
+    app.notePathOpened(
+      later.path.genre.id,
+      later.path.topicKey,
+      later.path.part,
+    );
+    expect(reader.isWaiting(path, later), isFalse);
+    // Its free cards are read, and the first step is free and still to do.
+    expect(reader.next(path), same(path.steps.first));
+    // Taken in any order, it is the one left halfway.
+    says('any order', flags: {'path.inOrder': false});
+    expect(reader.next(path), same(later));
   });
 
   test('a path the server breaks is read from the build', () {
@@ -276,6 +350,68 @@ void main() {
     says({});
     expect(subjectPath('maths')!.art, ours.art);
     expect(subjectPath('maths')!.tone, ours.tone);
+  });
+
+  test('every chapter after the first has its shade of its subject, and the '
+      'ink reads on it', () {
+    double contrast(Color a, Color b) {
+      final double x = a.computeLuminance(), y = b.computeLuminance();
+      return x > y ? (x + 0.05) / (y + 0.05) : (y + 0.05) / (x + 0.05);
+    }
+
+    for (final LearnPath path in everySubjectPath()) {
+      final TopicStyle style = kTopics[path.name]!;
+      expect(path.chapters.first.shade, isNull, reason: path.id);
+      final Set<Color> worn = {style.color};
+      for (final PathChapter c in path.chapters.skip(1)) {
+        expect(c.shade, isNotNull, reason: '${path.id} ${c.id}');
+        expect(worn.add(c.shade!), isTrue, reason: '${path.id} ${c.id}');
+        // No worse than the palest of the subjects written in white.
+        expect(
+          contrast(c.shade!, style.ink),
+          greaterThan(3.2),
+          reason: '${path.id} ${c.id}',
+        );
+      }
+      expect(path.deeper?.shade, isNull, reason: path.id);
+    }
+    // A skill's cards are of many subjects, each in its own colour.
+    for (final LearnPath path in everySkillPath()) {
+      expect(path.chapters.every((c) => c.shade == null), isTrue);
+    }
+  });
+
+  test('a shade that is no colour is passed over, and the chapter stays', () {
+    for (final (Object? said, Color? worn) in <(Object?, Color?)>[
+      ('#123456', const Color(0xFF123456)),
+      ('blue', null),
+      (12, null),
+      (null, null),
+    ]) {
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'shade-$said',
+            'paths': {
+              'subjects': {
+                'maths': {
+                  'chapters': [
+                    {
+                      'id': 'only',
+                      'title': {'en': 'Only'},
+                      'shade': said,
+                      'steps': ['statistics'],
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+        ),
+      );
+      expect(subjectPath('maths')!.chapters.single.shade, worn);
+    }
   });
 
   test('your paths: the ones taken up, then the ones asked for', () async {

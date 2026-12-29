@@ -14,9 +14,9 @@
 // the site and read only when its hash is the one the bank names. What the
 // phone sends is a book and a part, never words.
 //
-// Who hears what, as for reading. The week's free book is free to read and
-// to hear, worked out as every phone works it out (lib/data/books.dart,
-// bookOfTheWeek), and so is the first part of any book. The rest is
+// Who hears what, as for reading. The week's free books are free to read and
+// to hear, worked out as every phone works them out (lib/data/books.dart,
+// freeBooksOf), and so is the first part of any book. The rest is
 // Astute+, the plan the server gives the reader (plan.ts). Every plan has so
 // many parts a day it may ask to hear (`books.freePartsPerDay`,
 // `books.trialPartsPerDay`, `books.plusPartsPerDay`, knobs.ts), counted with
@@ -216,54 +216,80 @@ export function memoryLibrary(summaries: Summary[]): Library {
 
 // ── Who hears what ───────────────────────────────────────────────────────
 
-/** The day the weeks of books are counted from, as the phones count them. */
-const WEEK_ZERO = Date.UTC(2026, 0, 1);
+/** The Monday the weeks of books are counted from, as the phones count them. */
+const WEEK_ZERO = Date.UTC(2025, 11, 29);
+
+/** The day the builds before 29 December 2026 count them from: a Thursday. */
+const WEEK_ZERO_BEFORE = Date.UTC(2026, 0, 1);
 
 /**
- * The book every reader reads and hears whole in the week of [date] (the
- * reader's own day, yyyy-mm-dd), as every phone works it out
- * (lib/data/books.dart, booksOf and bookOfTheWeek): the books of the bank
- * with four ideas or more among the cards still dealt, in the order of their
- * ids, turned one place a week from the first week of 2026.
+ * Where in the turn the week's free books stand, in sixths of it, as the
+ * phones have them (lib/data/books.dart, freeBooksOf). A phone shows as many
+ * as the remote document says (`books.free`, three), the first ones of these:
+ * every one is let through here, so a number raised from the document needs
+ * no deploy, and no book a phone calls free is ever refused.
  */
-export function bookOfTheWeek(bank: Bank, date: string): string | null {
-  const p = parseDate(date);
-  if (!p) return null;
+const FREE_SIXTHS = [0, 2, 4, 1, 3, 5];
+
+/** The bank's books in the order of their ids, which the weeks turn through:
+ * the ones with four ideas or more among the cards still dealt. */
+function turnOf(bank: Bank): string[] {
   const counts = new Map<string, number>();
   for (const c of bank.cards) {
     const id = (c.book as { id?: unknown } | undefined)?.id;
     if (c.disabled || typeof id !== 'string') continue;
     counts.set(id, (counts.get(id) ?? 0) + 1);
   }
-  const books = [...counts.entries()].filter(([, n]) => n >= 4).map(([id]) => id).sort();
-  if (books.length === 0) return null;
-  const days = Math.floor((Date.UTC(p.y, p.m - 1, p.d) - WEEK_ZERO) / 86_400_000);
-  const week = Math.floor(days / 7);
-  return books[((week % books.length) + books.length) % books.length];
+  return [...counts.entries()].filter(([, n]) => n >= 4).map(([id]) => id).sort();
+}
+
+/** The place of [date]'s week in a turn of [length] books, counted from [zero]. */
+function weekAt(date: string, length: number, zero: number): number | null {
+  const p = parseDate(date);
+  if (!p || length === 0) return null;
+  const week = Math.floor((Date.UTC(p.y, p.m - 1, p.d) - zero) / (7 * 86_400_000));
+  return ((week % length) + length) % length;
 }
 
 /**
- * The books free this week for a reader whose day is [date]: the week's, and
- * the one before it on the day the week turns. A phone counts its days in
- * its own time, and in summer, where clocks go forward, it turns to the next
- * book a day later than the calendar; a day's grace means no phone is ever
- * told a book is free that the server then refuses.
+ * The book of the week of [date] (the reader's own day, yyyy-mm-dd), as every
+ * phone works it out (lib/data/books.dart, booksOf and bookOfTheWeek): one
+ * place on a week, from the Monday of the week 2026 began in.
+ */
+export function bookOfTheWeek(bank: Bank, date: string): string | null {
+  const books = turnOf(bank);
+  const at = weekAt(date, books.length, WEEK_ZERO);
+  return at === null ? null : books[at];
+}
+
+/**
+ * The books free this week for a reader whose day is [date], and the ones of
+ * the day before, on the day the week turns: a phone can be a few hours
+ * behind the day it sends, and is never told a book is free that the server
+ * then refuses. With them the one book the builds before 29 December 2026
+ * show as free: their week turns on a Thursday, and in summer, where clocks
+ * go forward, a day later still.
  */
 export function freeBooks(bank: Bank, date: string): Set<string> {
   const p = parseDate(date);
   const out = new Set<string>();
   if (!p) return out;
+  const books = turnOf(bank);
   const before = new Date(Date.UTC(p.y, p.m - 1, p.d - 1));
   const yesterday = `${before.getUTCFullYear()}-${String(before.getUTCMonth() + 1).padStart(2, '0')}-${String(before.getUTCDate()).padStart(2, '0')}`;
   for (const d of [date, yesterday]) {
-    const book = bookOfTheWeek(bank, d);
-    if (book) out.add(book);
+    const now = weekAt(d, books.length, WEEK_ZERO);
+    if (now === null) continue;
+    for (const sixth of FREE_SIXTHS) {
+      out.add(books[(now + Math.floor((books.length * sixth) / 6)) % books.length]);
+    }
+    out.add(books[weekAt(d, books.length, WEEK_ZERO_BEFORE)!]);
   }
   return out;
 }
 
 /** Whether a reader may hear part [part] of [book]: with Astute+, every
- * part; otherwise the first part of any book, and the week's book whole. */
+ * part; otherwise the first part of any book, and the week's books whole. */
 export function mayHear(plus: boolean, book: string, part: number, free: ReadonlySet<string>): boolean {
   return plus || part === 0 || free.has(book);
 }

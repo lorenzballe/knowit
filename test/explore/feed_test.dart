@@ -1,6 +1,8 @@
-// The feed at the end of Explore: the whole bank in the day's order, the
-// same for every reader, laid band after band for as long as the reader
-// scrolls, never the same card twice and never one read already, a tap
+// The feed at the end of Explore: each card chosen for the reader as it
+// comes (lib/data/next_cards.dart), or the whole bank in the day's order,
+// the same for every reader, with `explore.forYou` off; laid band after
+// band for as long as the reader scrolls, never the same card twice and
+// never one read already, what was laid staying as it was laid all day; a tap
 // opening a card among the cards laid so far; anywhere but last, its first
 // round of bands; not one question cut, at a large text size too; and every
 // card as tall as its question, the columns of a band level, none left half
@@ -12,10 +14,14 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:astuto/data/video_cards.dart';
 import 'package:astuto/explore/blocks/core/feed_block.dart';
 import 'package:astuto/explore/blocks/core/own_explore.dart';
+import 'package:astuto/explore/blocks/core/shelves.dart';
 import 'package:astuto/explore/explore_block.dart';
+import 'package:astuto/explore/feed_memory.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/served.dart';
 import 'package:astuto/widgets/explore/card_tiles.dart';
 import 'package:astuto/widgets/explore/poster_card.dart';
@@ -69,8 +75,10 @@ void main() {
   setUpAll(loadFonts);
   setUp(() => Served.useForTest(Served()));
 
-  testWidgets('the whole bank in the day\'s order: never the same card twice, '
-      'never one read already, the same for every reader', (tester) async {
+  testWidgets('with nothing chosen, the whole bank in the day\'s order: never '
+      'the same card twice, never one read already, the same for every '
+      'reader', (tester) async {
+    serverSays(flags: {'explore.forYou': false});
     final CoreHost one = CoreHost(await readyApp());
     await pumpSections(tester, one, const []);
     final List<Pill> laid = _laid(tester, one, 120);
@@ -98,6 +106,84 @@ void main() {
     };
     final Set<String> them = {for (final p in theirs.take(100)) p.id};
     expect(mine.difference(them).length, lessThanOrEqualTo(3));
+  });
+
+  testWidgets('chosen for the reader: good cards first, no two of a subject '
+      'in a band, and two readers who did the same see the same', (
+    tester,
+  ) async {
+    final CoreHost one = CoreHost(await readyApp());
+    await pumpSections(tester, one, const []);
+    final BuildContext context = tester.element(find.byType(Scaffold));
+    final FeedDeal deal = feedDeal(one, ExploreSection.fromJson(_feed));
+    final FeedGrid grid = FeedGrid(375 - 40);
+    int alike = 0;
+    for (int i = 0; i < 50; i++) {
+      final FeedLaid band = deal.band(context, i, grid, isRead: one.isRead)!;
+      alike += band.cards.length - {for (final p in band.cards) p.topic}.length;
+    }
+    expect(deal.laid.length, greaterThan(100));
+    expect({for (final p in deal.laid) p.id}, hasLength(deal.laid.length));
+    // The day's film opens it among the cards; every other one is good.
+    expect(deal.laid.where((p) => p.pick <= 0).length, lessThanOrEqualTo(1));
+    expect(alike, lessThanOrEqualTo(2));
+
+    final List<Pill> again = _laid(tester, CoreHost(await readyApp()), 50);
+    expect([for (final p in again) p.id], [for (final p in deal.laid) p.id]);
+  });
+
+  testWidgets('left and come back to the same day, the feed is as it was '
+      'laid; what the reader did meanwhile changes what comes after it, and '
+      'a pull at the top brings other cards', (tester) async {
+    final AppState app = await readyApp();
+    await pumpSections(tester, CoreHost(app), const []);
+    final List<Pill> morning = _laid(tester, CoreHost(app), 12);
+
+    // A card opened from it, and two of its genre liked.
+    app.reached(morning[4].id);
+    await app.toggleLiked(morning[4].id);
+    final List<Pill> back = _laid(tester, CoreHost(app), 30);
+    expect(
+      [for (final p in back.take(morning.length)) p.id],
+      [for (final p in morning) p.id],
+    );
+    // What comes after is chosen by now: another reader, who did nothing,
+    // meets other cards there.
+    final List<Pill> still = _laid(tester, CoreHost(await readyApp()), 30);
+    expect(
+      [for (final p in still.take(morning.length)) p.id],
+      [for (final p in morning) p.id],
+    );
+    expect([for (final p in still) p.id], isNot([for (final p in back) p.id]));
+
+    // The app closed and opened again: the bands are kept on the phone.
+    app.keepFeedMemory();
+    final FeedMemory kept = FeedMemory.decode(app.feedMemory.encode());
+    expect(kept.pages.values.single, hasLength(30));
+
+    // Pulled, the page is dealt again: none of what it showed comes back
+    // while there is a good card it has not shown, but the day's film, which
+    // opens it until it is watched. As with a new day.
+    final CoreHost pulled = CoreHost(app);
+    ExploreShelves.of(pulled).nextRound();
+    final Set<String> shown = {for (final p in back) p.id};
+    final List<Pill> after = _laid(tester, pulled, 12);
+    expect(
+      after.where((p) => shown.contains(p.id) && videoCardOf(p) == null),
+      isEmpty,
+    );
+  });
+
+  testWidgets('on a subject\'s page only the subject, its good cards first', (
+    tester,
+  ) async {
+    final CoreHost host = CoreHost(await readyApp(), subject: 'Psychology');
+    await pumpSections(tester, host, const []);
+    final List<Pill> laid = _laid(tester, host, 14);
+    expect(laid.every((p) => p.topic == 'Psychology'), isTrue);
+    int firstPlain = laid.indexWhere((p) => p.pick <= 0 && p.question != '');
+    if (firstPlain < 0) firstPlain = laid.length;
+    expect(firstPlain, greaterThan(15));
   });
 
   testWidgets('standing last, it goes on as far as the reader scrolls, and '

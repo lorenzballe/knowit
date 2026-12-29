@@ -356,7 +356,6 @@ class _PathSceneState extends State<PathScene>
     final PathStep? next = _reader.next(path);
     final PathChapter now = _reader.chapterNow(path);
     final List<PathChapter> chapters = path.everyChapter.toList();
-    final PathLook look = lookOf(context, path);
 
     // The picture is as wide as the card. What does not fit is cut from the
     // foot more than from the sky, where the promise stands over the sun.
@@ -393,7 +392,8 @@ class _PathSceneState extends State<PathScene>
           words: chapterTitle(context, c),
           now: c.id == now.id,
           done: _reader.isWhole(c),
-          look: look,
+          shut: _reader.isShut(path, c),
+          look: lookOf(context, path, c),
         ),
     ];
     return Stack(
@@ -421,6 +421,7 @@ class _PathSceneState extends State<PathScene>
                   context.l10n.pathChapterOf(i + 1, path.chapters.length),
                 s.words,
                 chapterLine(context, _reader, chapters[i]),
+                if (s.shut) context.l10n.lessonLockedA11y,
               ].join('. '),
               child: GestureDetector(
                 key: ValueKey('path-open-${chapters[i].id}'),
@@ -436,7 +437,7 @@ class _PathSceneState extends State<PathScene>
                   animation: _walk,
                   builder: (context, _) => _StopView(
                     stop: s,
-                    look: look,
+                    look: lookOf(context, path, chapters[i]),
                     at: Interval(
                       0.08 + 0.55 * i / placed.length,
                       math.min(1, 0.42 + 0.55 * i / placed.length),
@@ -506,6 +507,7 @@ class _PathSceneState extends State<PathScene>
     required String words,
     required bool now,
     required bool done,
+    required bool shut,
     required PathLook look,
   }) {
     final PathRoad road = pathRoad()!;
@@ -554,6 +556,7 @@ class _PathSceneState extends State<PathScene>
       words: words,
       now: now,
       done: done,
+      shut: shut,
       left: left,
       edge: edge,
       room: math.max(40, room),
@@ -589,6 +592,7 @@ class _Stop {
     required this.words,
     required this.now,
     required this.done,
+    required this.shut,
     required this.left,
     required this.edge,
     required this.room,
@@ -605,6 +609,9 @@ class _Stop {
   final String words;
   final bool now;
   final bool done;
+
+  /// Whether every step of it waits for its turn.
+  final bool shut;
 
   /// Whether its name is on the road's left, and where the name begins: the
   /// road's edge there, and the room from it to the card's.
@@ -695,6 +702,8 @@ class _StopView extends StatelessWidget {
           ? Icon(Icons.check_rounded, size: r * 1.2, color: ink)
           : stop.now
           ? Icon(Icons.play_arrow_rounded, size: r * 1.25, color: ink)
+          : stop.shut
+          ? Icon(Icons.lock_rounded, size: r * 0.98, color: ink)
           : stop.number == null
           ? Icon(Icons.add_rounded, size: r * 1.2, color: ink)
           : Text(

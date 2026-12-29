@@ -2992,7 +2992,7 @@
  "holdToLikeLandsHere": "Hold any card you like and it lands here — and the app deals you more of the same.",
  "tapTheBookmarkLandsHere": "Tap the bookmark on any card and it lands here — the ones that changed how you think, kept.",
  "nudgeTitle": "Your five are ready",
- "nudgeBookTitle": "This week's free book",
+ "nudgeBookTitle": "Free this week",
  "nudgeBookBody": "{title}, by {author}: the big ideas in {minutes} minutes.",
  "@nudgeBookBody": {
   "description": "The Monday reminder: the week's free book, its author, and how long its big ideas take.",
@@ -7952,7 +7952,7 @@
    }
   }
  },
- "bookMoreLine": "The whole book with Astute+, and a new book free every week.",
+ "bookMoreLine": "The whole book with Astute+, and new free books every week.",
  "@bookMoreLine": {
   "description": "Books in pills, the Explore row of books in a few cards: bookMoreLine"
  },
@@ -8452,7 +8452,7 @@
  "@summaryGateTitle": {
   "description": "The reader, on the free plan, at a part past the first of a book that is not the week's: what the rest is."
  },
- "summaryGateLine": "All {parts} parts, to read and to hear, for every book. The week’s book is free for everyone.",
+ "summaryGateLine": "All {parts} parts, to read and to hear, for every book. The week’s books are free for everyone.",
  "@summaryGateLine": {
   "description": "Under it: what Astute+ opens. parts is how many parts the summary has.",
   "placeholders": {
@@ -9781,7 +9781,7 @@
  "@paywallCompareFree": {"description": "Paywall comparison table: the free plan's column."},
  "paywallCompareDaily": "Five cards a day",
  "@paywallCompareDaily": {"description": "Paywall comparison row: five daily cards, on both plans."},
- "paywallCompareWeekly": "This week’s book",
+ "paywallCompareWeekly": "This week’s books",
  "@paywallCompareWeekly": {"description": "Paywall comparison row: the free book of the week, on both plans."},
  "libraryTitle": "Library",
  "@libraryTitle": {"description": "Reader's Library (Profile and Explore books): libraryTitle"},
@@ -10296,7 +10296,7 @@
   "@paywallBooksTitle": {"description": "Paywall headline for a reader who came from a book. The line break stands where the headline turns; keep it, and keep each half short."},
   "paywallBooksMark": "15 minutes.",
   "@paywallBooksMark": {"description": "The painted part of paywallBooksTitle, exactly as it stands there."},
-  "paywallBooksLine": "Free, this week’s book. With Astute+, all of them, to read or listen to.",
+  "paywallBooksLine": "Free, this week’s books. With Astute+, all of them, to read or listen to.",
   "@paywallBooksLine": {"description": "Under paywallBooksTitle: one book a week is free, all of them with Astute+."},
   "restoreShort": "Restore",
   "@restoreShort": {"description": "The smallest link at the foot of the paywall, beside Terms and Privacy: brings back a purchase already made. One word where the language allows."},
@@ -10452,7 +10452,7 @@
   "@giftEndRight": {"description": "The page the morning after the gift: under a figure like 19/25, the answers got right of the questions answered in the gift's days."},
   "giftEndSubjects": "{n, plural, =1{subject} other{subjects}}",
   "@giftEndSubjects": {"description": "That page: under a count, how many of the twenty subjects the cards read in the gift's days were about.", "placeholders": {"n": {"type": "int"}}},
-  "giftLossBooks": "One free book a week and your first course. The others stay with Astute+.",
+  "giftLossBooks": "The week’s free books and your first course. The others stay with Astute+.",
   "@giftLossBooks": {"description": "That page, under the heading of what changes with the free plan: the week's book is free, and the first course the reader began; every other book and course is Astute+'s."},
   "topTenTitle": "Astute’s top ten",
   "@topTenTitle": {"description": "Explore: the name of the week's numbered list of ten cards, chosen by Astute (the app), until readers' own counts make a list. The name must say the list is Astute's: never that readers voted, liked or read anything. Short: it stands on one line at the head of a shelf."},
@@ -10465,5 +10465,15 @@
   "topTenAllReadMonday": "All ten read. Ten new ones on Monday.",
   "@topTenAllReadMonday": {"description": "The line once the reader has read all ten of this week."},
   "dailyTomorrow": "Tomorrow: {what}",
-  "@dailyTomorrow": {"description": "Explore, under the day's card (each weekday has its own: One number, Where do you stand?, Take a guess…): what tomorrow's is, by its name. {what} is that name as it stands over the card tomorrow, sometimes a question.", "placeholders": {"what": {"type": "String"}}}
+  "@dailyTomorrow": {"description": "Explore, under the day's card (each weekday has its own: One number, Where do you stand?, Take a guess…): what tomorrow's is, by its name. {what} is that name as it stands over the card tomorrow, sometimes a question.", "placeholders": {"what": {"type": "String"}}},
+  "pathFirst": "First, {step}.",
+  "@pathFirst": {"description": "The title of the sheet over a step of a path reached for before its turn: which step comes first. {step} is that step's name, e.g. “Pricing tricks”.", "placeholders": {"step": {"type": "String"}}},
+  "pathFirstLine": "On the free plan, each step opens once you finish the one before it. With Astute+ you can skip ahead.",
+  "@pathFirstLine": {"description": "Under it: how a path is taken on the free plan, and what Astute+ changes."},
+  "pathSkipAhead": "Skip ahead with Astute+",
+  "@pathSkipAhead": {"description": "The other way on, on the same sheet: the offer of Astute+, which takes a path's steps in any order."},
+  "booksOfTheWeek": "Books of the week",
+  "@booksOfTheWeek": {"description": "Over the week's books, side by side at the head of the books, for a reader with Astute+ (one on the free plan reads bookFreeThisWeek there)."},
+  "booksNewMonday": "New ones every Monday",
+  "@booksNewMonday": {"description": "Beside the name of the week's free books: when others take their place. Short."}
 }

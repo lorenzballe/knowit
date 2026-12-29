@@ -6,7 +6,7 @@
 const String kEmbeddedRemote = r'''
 {
  "schema": 1,
- "hash": "c21ede41a9504146",
+ "hash": "947b3e1e5d9de94b",
  "app": {
   "gate": null,
   "flags": {
@@ -34,7 +34,8 @@ const String kEmbeddedRemote = r'''
    "crowd.daily": true,
    "retention.dayEnd": false,
    "retention.cardLevel": false,
-   "retention.improving": false
+   "retention.improving": false,
+   "books.wall": false
   },
   "tunables": {
    "review.streakDays": 3,
@@ -456,7 +457,7 @@ const String kEmbeddedRemote = r'''
    "after": "line-of-day"
   },
   "events": [],
-  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, one row of pictures to go on with (`going`: the course under way, the books left halfway, their paths with the next step of each; See all has every path, the skills' and the subjects'), one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the news, the top list, the courses, the books, what the founders read, the line of the day, the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. Each kind of thing has a shape of its own, so that a glance says what it is: a path is a road, a course a wide card, a book its cover, a founder a face. Before the feed it is under four screens of the phone (it was over five until 29 December 2026, with nothing taken away: two rows became one, the covers lost the words said twice, and six titles the grey line under them, `quiet`). A subject: its path first (a road with a stop for each chapter, what the reader can do at its end and the next step: remote/paths.json), then the day's three, the news, its top list, the theme of the day, its courses, its books, a line of its own, and the feed. Books & courses (`pages` below): what was begun, the week's free book, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (continue, your-paths, longer, inside, learn-for-1, skills, courses, paths, learn-begun): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
+  "_": "Explore in three places, each a chip that stays lit and changes the page under it; none opens a page over it. All, from the top: today's three (the day's challenge, the same for everyone), the reader's own five once read, one row of pictures to go on with (`going`: the course under way, the books left halfway, their paths with the next step of each; See all has every path, the skills' and the subjects'), one card of the day (Monday a number, Tuesday and Sunday a side to pick, Wednesday and Saturday an estimate, Thursday a person, Friday hard ones; Sunday was true stories until 28 December 2026, when the owner threw out all eleven of their cards: the kind is still in the app, so a section of kind `story` brings the day back once there are cards for it), the news, the top list, the courses, the books, what the founders read, the line of the day, the Astute+ offer on four days in seven for a reader on the free plan from the third day, then the endless feed. Each kind of thing has a shape of its own, so that a glance says what it is: a path is a road, a course a wide card, a book its cover, a founder a face. Before the feed it is about four screens of the phone and a half (it was over five until 29 December 2026, with nothing taken away: two rows became one, and six titles lost the grey line under them, `quiet`; the evening of that day the owner had the books' two rows back with their words, and the week's three free books over them). A subject: its path first (a road with a stop for each chapter, what the reader can do at its end and the next step: remote/paths.json), then the day's three, the news, its top list, the theme of the day, its courses, its books, a line of its own, and the feed. Books & courses (`pages` below): what was begun, the week's free books, the courses, what the founders read, then every book, narrowed in place. A section with `replacedBy` stays in the list for the builds that do not draw the block it names (continue, your-paths, longer, inside, learn-for-1, skills, courses, paths, learn-begun): take it out and those builds lose it. The shelves marked ios and maxBuild 54 are for builds 54 and older, which keep the page they knew. Pages before this one: remote/examples/explore-lean-v1.json and, before it, remote/examples/explore-long.json: either, copied over this file and bundled, is back. \"daily\": the app adds the day's own rows over this list (lib/explore/daily_rows.dart): three themed rows a day from a rota of thirteen (true stories, Pick a side, did you know, where it came from, true or false, something to use, for the sharpest, what if, a series, charts that mislead, how sure, sixty seconds, one card from anywhere), the same for everyone, never two days alike, each back every four or five days; the area of the day for a reader who aims nowhere; and one or two shelves of what the reader wants to learn. \"dailyThemes\": the builds that read it hand the weekday rows (surprise-mon to surprise-sun, kept for the builds before) over to that rota.",
   "pages": [
    {
     "_": "Pages of Explore of its own, each a chip after All that stays lit while the page changes under it (never a page that opens). id, title (its chip), find (what else a search finds it by), icon (book or course), audience, sections read as the ones below. Without `pages` the app has its own Books & courses; [] takes it away, and `explore.doors` can put the two old chips back.",
@@ -4700,6 +4701,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Dünya nasıl işliyor",
        "zh": "世界如何运转"
       },
+      "shade": "#00e581",
       "steps": [
        "physics",
        "materials",
@@ -4723,6 +4725,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Sezgiden kanıta",
        "zh": "从直觉到证据"
       },
+      "shade": "#00e5bf",
       "steps": [
        "how_science_knows",
        "numbers_and_chance"
@@ -4748,6 +4751,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İyi bilimi kötüsünden ayır",
        "zh": "分辨好科学和坏科学"
       },
+      "shade": "#00ce86",
       "steps": [
        "read_a_study",
        "spot_bad_science"
@@ -4824,6 +4828,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Sayılara kanma",
        "zh": "别被数字骗了"
       },
+      "shade": "#078f62",
       "steps": [
        "statistics",
        "growth"
@@ -4849,6 +4854,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Şekiller ve bulmacalar",
        "zh": "图形与谜题"
       },
+      "shade": "#008255",
       "steps": [
        "shapes",
        "puzzles"
@@ -4925,6 +4931,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Dünya’dan ayrıl",
        "zh": "离开地球"
       },
+      "shade": "#1e53ed",
       "steps": [
        "rockets",
        "mars_and_rovers"
@@ -4947,6 +4954,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Yıldızların ışığını oku",
        "zh": "读懂星光"
       },
+      "shade": "#134bdc",
       "steps": [
        "stars_and_light",
        "black_holes",
@@ -4973,6 +4981,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kimsenin kesin bilmediği",
        "zh": "没人能确定的事"
       },
+      "shade": "#0843c9",
       "steps": [
        "edge_of_the_universe",
        "are_we_alone",
@@ -5052,6 +5061,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kalıcı alışkanlıklar kur",
        "zh": "养成能坚持的习惯"
       },
+      "shade": "#9053f6",
       "steps": [
        "habits",
        "motivation"
@@ -5077,6 +5087,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Odaklan ve hatırla",
        "zh": "专注，并记住"
       },
+      "shade": "#864bed",
       "steps": [
        "attention",
        "memory",
@@ -5100,6 +5111,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Berrak bir kafayla karar ver",
        "zh": "冷静地做决定"
       },
+      "shade": "#7b43e3",
       "steps": [
        "think_under_pressure",
        "change_your_mind",
@@ -5127,6 +5139,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İnsanları anla",
        "zh": "理解他人"
       },
+      "shade": "#713bd9",
       "steps": [
        "emotions",
        "other_people",
@@ -5205,6 +5218,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Paran daha uzun dayansın",
        "zh": "让你的钱更经花"
       },
+      "shade": "#ffd100",
       "steps": [
        "money_and_banks",
        "your_money_decisions",
@@ -5231,6 +5245,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Balonlar, çöküşler ve manşetler",
        "zh": "泡沫、崩盘与头条"
       },
+      "shade": "#fff529",
       "steps": [
        "read_money_news",
        "markets_and_hype",
@@ -5257,6 +5272,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Ekonomi nasıl işliyor",
        "zh": "经济如何运转"
       },
+      "shade": "#ffec5c",
       "steps": [
        "think_in_incentives",
        "work_and_wages",
@@ -5336,6 +5352,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İnternet nasıl çalışır",
        "zh": "互联网如何运作"
       },
+      "shade": "#00c4ff",
       "steps": [
        "the_internet",
        "the_internet/2"
@@ -5361,6 +5378,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Yapay zekâyı anla",
        "zh": "理解AI"
       },
+      "shade": "#0088ff",
       "steps": [
        "ai",
        "ai/2"
@@ -5386,6 +5404,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Bazı icatlar neden kazanır",
        "zh": "为什么有些发明会赢"
       },
+      "shade": "#009de6",
       "steps": [
        "old_machines",
        "old_machines/2"
@@ -5465,6 +5484,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Güç nasıl doğar ve yıkılır",
        "zh": "权力的兴衰"
       },
+      "shade": "#ff9600",
       "steps": [
        "empires",
        "revolutions",
@@ -5491,6 +5511,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Harita nasıl çizildi",
        "zh": "地图是怎样画成的"
       },
+      "shade": "#eda000",
       "steps": [
        {
         "id": "maps-that-lie",
@@ -5621,6 +5642,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Beynin ve duyuların",
        "zh": "你的大脑与感官"
       },
+      "shade": "#ef2257",
       "steps": [
        "the_brain",
        "senses"
@@ -5646,6 +5668,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kendine iyi bak",
        "zh": "照顾好自己"
       },
+      "shade": "#df174f",
       "steps": [
        "your_body_your_choices",
        "stress_and_the_body",
@@ -5670,6 +5693,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Sağlık mitlerine kanma",
        "zh": "别信健康谣言"
       },
+      "shade": "#cf0d47",
       "steps": [
        "health_claims",
        "your_body_in_numbers"
@@ -5745,6 +5769,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Doğru ve yanlış",
        "zh": "对与错"
       },
+      "shade": "#3f65f1",
       "steps": [
        "ethics",
        "justice"
@@ -5770,6 +5795,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Sonuna kadar düşün",
        "zh": "把问题想透"
       },
+      "shade": "#335ce1",
       "steps": [
        "arguments",
        "paradoxes",
@@ -5793,6 +5819,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kimsenin kesin bilmediği",
        "zh": "没人能确定的事"
       },
+      "shade": "#2753d1",
       "steps": [
        "free_will",
        "time",
@@ -5870,6 +5897,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İnternette hayat",
        "zh": "网上的生活"
       },
+      "shade": "#f13176",
       "steps": [
        "social_media",
        "internet_culture"
@@ -5892,6 +5920,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Şöhret, TV ve iyi hikâyeler",
        "zh": "名气、电视与好故事"
       },
+      "shade": "#e1266d",
       "steps": [
        "tv",
        "fame",
@@ -5970,6 +5999,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Yaşam nasıl değişir",
        "zh": "生命如何演变"
       },
+      "shade": "#00d431",
       "steps": [
        "evolution",
        "extinction",
@@ -5996,6 +6026,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Denizler, gökyüzü ve iklim",
        "zh": "海洋、天空与气候"
       },
+      "shade": "#00d471",
       "steps": [
        "oceans",
        "weather",
@@ -6019,6 +6050,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Her şey nasıl bağlı",
        "zh": "万物如何相连"
       },
+      "shade": "#00c71e",
       "steps": [
        "systems_thinking"
       ],
@@ -6094,6 +6126,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Nasıl konuşur, nasıl yazarız",
        "zh": "我们如何说和写"
       },
+      "shade": "#00d9bc",
       "steps": [
        "accents",
        "grammar_oddities",
@@ -6120,6 +6153,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Sözlerinle ikna et",
        "zh": "用语言打动人"
       },
+      "shade": "#00bcd9",
       "steps": [
        "words_that_persuade"
       ],
@@ -6194,6 +6228,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Tuhaf yerler ve kurallar",
        "zh": "奇怪的地方和规矩"
       },
+      "shade": "#d136ef",
       "steps": [
        "odd_places",
        "strange_laws",
@@ -6217,6 +6252,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Tuhaf şeyler neden olur",
        "zh": "怪事为何发生"
       },
+      "shade": "#c22ce3",
       "steps": [
        "coincidences",
        "coincidences/2"
@@ -6294,6 +6330,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Şampiyonu şampiyon yapan",
        "zh": "冠军是怎样炼成的"
       },
+      "shade": "#c8ff00",
       "steps": [
        "training",
        "records",
@@ -6321,6 +6358,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Şans, sayılar ve para",
        "zh": "运气、数字与金钱"
       },
+      "shade": "#80ff00",
       "steps": [
        "luck_or_skill",
        "sport_and_numbers",
@@ -6401,6 +6439,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Yönetmen gözüyle izle",
        "zh": "用导演的眼光看"
       },
+      "shade": "#6030f3",
       "steps": [
        "directors",
        "watch_smarter",
@@ -6424,6 +6463,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Para, tarih ve kayıp filmler",
        "zh": "金钱、历史与失落的电影"
       },
+      "shade": "#5226e5",
       "steps": [
        "box_office",
        "films_and_history",
@@ -6501,6 +6541,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Bir şarkı seni neden etkiler",
        "zh": "为什么一首歌会打动你"
       },
+      "shade": "#b330f3",
       "steps": [
        "why_we_like_what_we_like",
        "music_and_the_brain"
@@ -6526,6 +6567,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Müziği yapanlar",
        "zh": "创作音乐的人"
       },
+      "shade": "#a327e6",
       "steps": [
        "instruments",
        "genres",
@@ -6603,6 +6645,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Rönesans’tan bugüne",
        "zh": "从文艺复兴到今天"
       },
+      "shade": "#ed00a2",
       "steps": [
        "renaissance",
        "sculpture",
@@ -6630,6 +6673,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Para, güç ve sahteler",
        "zh": "金钱、权力与赝品"
       },
+      "shade": "#db009b",
       "steps": [
        "what_makes_it_valuable",
        "forgeries",
@@ -6704,6 +6748,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Tedaviler nasıl işler",
        "zh": "治疗如何起效"
       },
+      "shade": "#f12c25",
       "steps": [
        "vaccines",
        "antibiotics",
@@ -6727,6 +6772,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Tedaviyi mitten ayır",
        "zh": "分辨疗法与谣传"
       },
+      "shade": "#e11e1b",
       "steps": [
        {
         "id": "judge-a-treatment",
@@ -6780,6 +6826,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Tıp hayatı nasıl değiştirdi",
        "zh": "医学如何改变生活"
       },
+      "shade": "#d11112",
       "steps": [
        "medical_history",
        "public_health"
@@ -6859,6 +6906,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Mitlere kanmadan iyi beslen",
        "zh": "吃得好，不信谣"
       },
+      "shade": "#ff631a",
       "steps": [
        "eat_smarter",
        "food_claims",
@@ -6882,6 +6930,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Yemeğin nereden gelir",
        "zh": "你的食物从哪来"
       },
+      "shade": "#ff911a",
       "steps": [
        "food_history",
        "spices",
@@ -6962,6 +7011,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Seçmeden önce düşün",
        "zh": "选择之前先想清楚"
       },
+      "shade": "#ffb89b",
       "steps": [
        "clear_thinking",
        "decisions",
@@ -6985,6 +7035,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İnsanlarla iyi geçin",
        "zh": "与人好好相处"
       },
+      "shade": "#ffd09b",
       "steps": [
        "people",
        "relationships"
@@ -7010,6 +7061,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İşinde geliş",
        "zh": "在工作中成长"
       },
+      "shade": "#ffae9b",
       "steps": [
        "work_and_career",
        "learn_anything"
@@ -7035,6 +7087,7 @@ const String kEmbeddedRemote = r'''
        "tr": "İşler zorlaşınca",
        "zh": "当生活变难时"
       },
+      "shade": "#ffda9b",
       "steps": [
        "handle_setbacks",
        "growth",
@@ -7194,6 +7247,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kanıtları oku",
        "zh": "读懂证据"
       },
+      "shade": "#e2ebf4",
       "steps": [
        {
         "id": "cause-or-coincidence",
@@ -7303,6 +7357,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Olasılıklarla düşün",
        "zh": "用概率思考"
       },
+      "shade": "#f5e8d3",
       "steps": [
        {
         "id": "rare-things",
@@ -7434,6 +7489,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Kime güveneceğini bil",
        "zh": "知道该相信谁"
       },
+      "shade": "#e0ecdb",
       "steps": [
        {
         "id": "spot-a-lie",
@@ -7505,6 +7561,7 @@ const String kEmbeddedRemote = r'''
        "tr": "Bilim insanı gibi düşün",
        "zh": "像科学家一样思考"
       },
+      "shade": "#f4e2e7",
       "steps": [
        {
         "id": "earning-trust",

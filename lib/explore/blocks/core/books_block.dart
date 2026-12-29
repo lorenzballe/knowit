@@ -66,6 +66,7 @@ import '../../../widgets/ui.dart' show BackCircle;
 import '../../../widgets/web/card_thumb.dart';
 import '../../explore_block.dart';
 import 'book_wall.dart';
+import 'week_books.dart';
 import 'founders_block.dart' show FounderFace, FounderPhotoCredit, FounderWords;
 import '../../../widgets/explore/explore_engine.dart' show seeAllPage;
 import '../../../widgets/explore/first_shelves.dart' show ShelfLink;
@@ -112,15 +113,14 @@ class BooksBlock extends ExploreBlock with SectionLayout {
         return null;
       }
     }
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-    // The week's book at the head when it is among them (on a subject's
-    // page it may not be), the others in a row under it.
-    final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
+    // The week's free books at the head, the ones among them (on a
+    // subject's page there may be none), the others in the rows under them.
+    final List<CardBook> free = weekBooks(app, books);
     // The books for what the reader wants to learn today first, then those of
     // their areas (lib/data/book_areas.dart), the week's turn kept.
     final List<CardBook> turn = favouring([
       for (final CardBook b in books)
-        if (b.id != weekly) b,
+        if (!free.contains(b)) b,
     ], app.aims);
     final List<CardBook> rest = {
       if (host.subject == null)
@@ -158,9 +158,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             label: context.l10n.booksSeeAll,
             onTap: () {
               final String? page = seeAllPage(host, section);
-              page != null
-                  ? host.openPage(page)
-                  : openLibrary(context, app, weekly: weekly);
+              page != null ? host.openPage(page) : openLibrary(context, app);
             },
           ),
         ],
@@ -182,6 +180,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
           ? kBookShelfRows.value
           : 1;
       final bool larger = MediaQuery.textScalerOf(context).scale(10) > 10;
+      final bool begun = rest.any((b) => readOf(b) > 0);
       // A little over where the reader's type is larger: a title set a step
       // smaller there keeps its lines a fraction taller.
       final double tall =
@@ -193,6 +192,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             // small it is set.
             lines: MediaQuery.textScalerOf(context).scale(10) > 13 ? 3 : 2,
             aboutOf: aboutOf,
+            dashes: begun,
           ) +
           (larger ? 10 : 0);
       const double between = 14;
@@ -203,10 +203,11 @@ class BooksBlock extends ExploreBlock with SectionLayout {
         width: width,
         about: aboutOf(b),
         boxes: boxes,
+        dashes: begun,
         read: readOf(b),
         weekly: false,
-        locked: !app.isPlus,
-        onTap: () => openBookPage(context, app, b, weekly: weekly),
+        locked: !bookWhole(app, b),
+        onTap: () => openBookPage(context, app, b),
       );
       return SizedBox(
         height: tall * rows + between * (rows - 1),
@@ -236,20 +237,21 @@ class BooksBlock extends ExploreBlock with SectionLayout {
       );
     }
 
-    void open(CardBook b) => openBookPage(context, app, b, weekly: weekly);
-    // A window of covers for every subject, each book wide on a subject's
-    // own page (book_wall.dart); or the shelf they were on.
+    void open(CardBook b) => openBookPage(context, app, b);
+    // On a subject's own page, where they are a few, each book wide. For
+    // every subject, the week's free books over the shelf, or, with
+    // `books.wall`, a window of covers (book_wall.dart).
     final bool wall = kBookWall.on(app.remoteHere);
     Widget window() => BookWall(
-      week: week,
-      rest: rest,
+      week: free.firstOrNull,
+      rest: [...free.skip(1), ...rest],
       readOf: readOf,
       heard: (b) => BookCover.canListen(app, b),
       free: !app.isPlus,
       onTap: open,
     );
     Widget wide() {
-      final List<CardBook> all = [?week, ...rest];
+      final List<CardBook> all = [...free, ...rest];
       return LayoutBuilder(
         builder: (context, box) {
           final double room = box.maxWidth - 40;
@@ -270,7 +272,7 @@ class BooksBlock extends ExploreBlock with SectionLayout {
                   read: readOf(all[i]),
                   heard: BookCover.canListen(app, all[i]),
                   about: aboutOf(all[i]),
-                  badge: all[i].id == weekly && !app.isPlus
+                  badge: free.contains(all[i]) && !app.isPlus
                       ? context.l10n.bookFreeThisWeek
                       : null,
                   onTap: () => open(all[i]),
@@ -301,21 +303,19 @@ class BooksBlock extends ExploreBlock with SectionLayout {
             child: BookReviewCard(app: app, titleOf: bookTitleOf),
           ),
           if (app.sharpen.due(app.today).isNotEmpty) const SizedBox(height: 16),
-          if (wall) host.subject == null ? window() : wide(),
-          if (!wall && week != null)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: WeekBook(
-                book: week,
-                read: readOf(week),
-                heard: BookCover.canListen(app, week),
-                free: !app.isPlus,
-                onTap: () => openBookPage(context, app, week, weekly: weekly),
+          if (host.subject != null)
+            wide()
+          else if (wall)
+            window()
+          else ...[
+            if (free.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: _weekHead(context, app, free),
               ),
-            ),
-          if (!wall && week != null && rest.isNotEmpty)
-            const SizedBox(height: 16),
-          if (!wall && rest.isNotEmpty) shelf(),
+            if (free.isNotEmpty && rest.isNotEmpty) const SizedBox(height: 20),
+            if (rest.isNotEmpty) shelf(),
+          ],
         ],
       ),
     );
@@ -326,13 +326,32 @@ class BooksBlock extends ExploreBlock with SectionLayout {
 int _readOf(AppState app, CardBook book) =>
     book.cards.where((p) => app.seenIds.contains(p.id)).length;
 
-/// The week's book on its own, under the question a book finished lately
+/// The week's free books at the head of the books: side by side on one
+/// ground ([WeekBooks]), or, where the document has one alone, that one
+/// large ([WeekBook]).
+Widget _weekHead(BuildContext context, AppState app, List<CardBook> free) =>
+    free.length > 1
+    ? WeekBooks(
+        books: free,
+        readOf: (b) => _readOf(app, b),
+        heard: (b) => BookCover.canListen(app, b),
+        free: !app.isPlus,
+        onTap: (b) => openBookPage(context, app, b),
+      )
+    : WeekBook(
+        book: free.single,
+        read: _readOf(app, free.single),
+        heard: BookCover.canListen(app, free.single),
+        free: !app.isPlus,
+        onTap: () => openBookPage(context, app, free.single),
+      );
+
+/// The week's books on their own, under the question a book finished lately
 /// comes back with, when one is due; null when there is neither.
 Widget? _week(BuildContext context, AppState app, List<CardBook> books) {
-  final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-  final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
+  final List<CardBook> free = weekBooks(app, books);
   final bool due = app.sharpen.due(app.today).isNotEmpty;
-  if (week == null && !due) return null;
+  if (free.isEmpty && !due) return null;
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 20),
     child: Column(
@@ -340,16 +359,9 @@ Widget? _week(BuildContext context, AppState app, List<CardBook> books) {
       children: [
         if (due) ...[
           BookReviewCard(app: app, titleOf: bookTitleOf),
-          if (week != null) const SizedBox(height: 16),
+          if (free.isNotEmpty) const SizedBox(height: 16),
         ],
-        if (week != null)
-          WeekBook(
-            book: week,
-            read: _readOf(app, week),
-            heard: BookCover.canListen(app, week),
-            free: !app.isPlus,
-            onTap: () => openBookPage(context, app, week, weekly: weekly),
-          ),
+        if (free.isNotEmpty) _weekHead(context, app, free),
       ],
     ),
   );
@@ -652,17 +664,32 @@ double wordsHeight(
   return height;
 }
 
+/// Whether [book] is one of the week's: read whole by everybody.
+bool freeThisWeek(AppState app, CardBook book) =>
+    freeBooksOf(PillBank.live, app.today).contains(book.id);
+
+/// The week's free books among [books], the book of the week first.
+List<CardBook> weekBooks(AppState app, List<CardBook> books) => [
+  for (final String id in freeBooksOf(PillBank.live, app.today))
+    for (final CardBook b in books)
+      if (b.id == id) b,
+];
+
+/// Whether [book] is whole for [app]'s reader: Astute+, or one of the
+/// week's.
+bool bookWhole(AppState app, CardBook book) =>
+    app.isPlus || freeThisWeek(app, book);
+
 /// Opens [book] at full size, an idea at a time, counted as read as they
-/// go: whole on Astute+ and for the book of the week, from [from]; on the
+/// go: whole on Astute+ and for the week's books, from [from]; on the
 /// free plan its first [kBookFree], then the card that offers the rest.
 Future<void> openBook(
   BuildContext context,
   AppState app,
   CardBook book, {
-  String? weekly,
   int from = 0,
 }) {
-  final bool whole = app.isPlus || book.id == weekly;
+  final bool whole = bookWhole(app, book);
   return Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => DeckViewerScreen(
@@ -675,7 +702,7 @@ Future<void> openBook(
         source: 'book',
         of: book.cards.length,
         end: whole
-            ? BookDone(app: app, book: book, weekly: weekly)
+            ? BookDone(app: app, book: book)
             : BookMore(app: app, book: book),
       ),
     ),
@@ -935,14 +962,14 @@ class _BookTile extends StatelessWidget {
     BuildContext context,
     Iterable<CardBook> books,
     double width, {
-    String? marked,
+    bool Function(CardBook)? marked,
     int lines = 3,
     String? Function(CardBook)? aboutOf,
   }) {
     final Palette p = context.p;
     double line = 0, words = 0;
     for (final CardBook b in books) {
-      if (b.id == marked) {
+      if (marked?.call(b) ?? false) {
         line =
             wordsHeight(
               context,
@@ -1005,9 +1032,10 @@ class _BookTile extends StatelessWidget {
     BuildContext context,
     Iterable<CardBook> books,
     double width, {
-    String? marked,
+    bool Function(CardBook)? marked,
     int lines = 3,
     String? Function(CardBook)? aboutOf,
+    bool dashes = true,
   }) {
     final boxes = boxesOf(
       context,
@@ -1018,7 +1046,11 @@ class _BookTile extends StatelessWidget {
       aboutOf: aboutOf,
     );
     final double most =
-        width * 1.5 + _underCover + 3 + _underDashes + boxes.line + boxes.words;
+        width * 1.5 +
+        (dashes ? _underCover + 3 : 0) +
+        _underDashes +
+        boxes.line +
+        boxes.words;
     return (most + 6).ceilToDouble();
   }
 
@@ -1077,13 +1109,13 @@ class _BookTile extends StatelessWidget {
                     ),
                 ],
               ),
-              // In the library, a book not begun shows no dashes: only the
-              // books under way carry them (beside one, the room is kept, so
-              // the row's titles still start on one line).
+              // A book not begun shows no dashes: only the books under way
+              // carry them (beside one, the room is kept, so the row's titles
+              // still start on one line).
               if (dashes) ...[
                 const SizedBox(height: _underCover),
                 Opacity(
-                  opacity: line && read == 0 ? 0 : 1,
+                  opacity: read == 0 ? 0 : 1,
                   child: BookProgress(of: book.cards.length, read: read),
                 ),
               ],
@@ -1196,31 +1228,22 @@ class _Chip extends StatelessWidget {
 /// title and the author, why it is worth the minutes, how long it takes,
 /// its ideas in order (read, still to read, or for Astute+), and the way in.
 class BookScreen extends StatelessWidget {
-  const BookScreen({
-    super.key,
-    required this.app,
-    required this.book,
-    this.weekly,
-  });
+  const BookScreen({super.key, required this.app, required this.book});
 
   final AppState app;
   final CardBook book;
 
-  /// The book of the week's id: whole for everybody.
-  final String? weekly;
-
   /// Opens the book at idea [i]. An idea past the free ones goes through
   /// the plans first and then straight to it, not back to the first two.
   void _openAt(BuildContext context, int i) {
-    final bool whole = app.isPlus || book.id == weekly;
-    if (whole || i < kBookFree) {
-      openBook(context, app, book, weekly: weekly, from: i);
+    if (bookWhole(app, book) || i < kBookFree) {
+      openBook(context, app, book, from: i);
       return;
     }
     requirePlus(
       context,
       app,
-      () => openBook(context, app, book, weekly: weekly, from: i),
+      () => openBook(context, app, book, from: i),
       source: 'book idea',
     );
   }
@@ -1235,7 +1258,7 @@ class BookScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: Listenable.merge([app, BookPlayer.current]),
       builder: (context, _) {
-        final bool whole = app.isPlus || book.id == weekly;
+        final bool whole = bookWhole(app, book);
         final List<bool> read = [
           for (final Pill c in book.cards) app.seenIds.contains(c.id),
         ];
@@ -1335,7 +1358,7 @@ class BookScreen extends StatelessWidget {
                           color: p.inkMuted,
                         ),
                       ),
-                    if (book.id == weekly)
+                    if (freeThisWeek(app, book))
                       _Chip(
                         text: l.bookFreeThisWeek,
                         ground: p.inverse,
@@ -1350,7 +1373,6 @@ class BookScreen extends StatelessWidget {
                     app: app,
                     book: book,
                     summaryRef: summary,
-                    weekly: weekly,
                   )
                 else
                   SheetPrimary(
@@ -1669,19 +1691,18 @@ Future<void> openBookPage(
   BuildContext context,
   AppState app,
   CardBook book, {
-  String? weekly,
   String from = 'books',
 }) {
   Analytics.capture('book opened', {
     'book': book.id,
     'from': from,
-    'weekly': book.id == weekly,
+    'weekly': freeThisWeek(app, book),
     'is_plus': app.isPlus,
     'read': book.cards.where((p) => app.seenIds.contains(p.id)).length,
   });
   return Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => BookScreen(app: app, book: book, weekly: weekly),
+      builder: (_) => BookScreen(app: app, book: book),
     ),
   );
 }
@@ -1801,16 +1822,10 @@ bool bookRead(AppState app, CardBook book) =>
 /// how many ideas in how long, how many books the reader has finished, and
 /// the next book to open.
 class BookDone extends StatefulWidget {
-  const BookDone({
-    super.key,
-    required this.app,
-    required this.book,
-    this.weekly,
-  });
+  const BookDone({super.key, required this.app, required this.book});
 
   final AppState app;
   final CardBook book;
-  final String? weekly;
 
   @override
   State<BookDone> createState() => _BookDoneState();
@@ -1950,12 +1965,7 @@ class _BookDoneState extends State<BookDone> {
                 onPressed: () {
                   final NavigatorState nav = Navigator.of(context);
                   nav.pop();
-                  openBookPage(
-                    nav.context,
-                    widget.app,
-                    next,
-                    weekly: widget.weekly,
-                  );
+                  openBookPage(nav.context, widget.app, next);
                 },
                 child: Text(
                   l.bookDoneGo,
@@ -1972,31 +1982,25 @@ class _BookDoneState extends State<BookDone> {
 
 /// Opens the library: every book, covers in a grid.
 /// [skill]'s books stand first, where it is opened from a skill's page.
-Future<void> openLibrary(
-  BuildContext context,
-  AppState app, {
-  String? weekly,
-  Skill? skill,
-}) {
+Future<void> openLibrary(BuildContext context, AppState app, {Skill? skill}) {
   Analytics.capture('books library opened', {'is_plus': app.isPlus});
   return Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => LibraryScreen(app: app, weekly: weekly, skill: skill),
+      builder: (_) => LibraryScreen(app: app, skill: skill),
     ),
   );
 }
 
-/// Every book in pills at once: the week's first, then the rest in their
-/// weekly turn, each with its cover, how far the reader has read, a tick
+/// Every book in pills at once: the week's free ones first, then the rest in
+/// their weekly turn, each with its cover, how far the reader has read, a tick
 /// when read whole and a lock where Astute+ opens it.
 class LibraryScreen extends StatefulWidget {
-  const LibraryScreen({super.key, required this.app, this.weekly, this.skill});
+  const LibraryScreen({super.key, required this.app, this.skill});
 
   final AppState app;
 
   /// The skill whose books open the shelves, before the reader's own.
   final Skill? skill;
-  final String? weekly;
 
   /// Whether a book not paid for carries a lock on its cover (1) or not
   /// (0): its first ideas are free whoever reads, and the lock stays
@@ -2081,30 +2085,29 @@ class LibraryShelves {
   static double coverOf(double width) =>
       (width - side * 2 - gap * (acrossOf(width) - 1)) / acrossOf(width);
 
-  /// The books of [app]'s reader on a page [width] wide: the week's first
-  /// ([weekly]), then those of the reader's own areas
+  /// The books of [app]'s reader on a page [width] wide: the week's free ones
+  /// first, then those of the reader's own areas
   /// (lib/data/book_areas.dart), then the rest, each in the turn; laid in
   /// groups, a book stands in the first it belongs to: the ones that train
   /// [skill], the reader's own, then each skill they chose, then the rest.
-  /// [picked] narrows them to one chip's. Under the week's book itself, the
-  /// week's comes last, not first again ([weekFirst]).
+  /// [picked] narrows them to one chip's. Under the week's books themselves,
+  /// they come last, not first again ([weekFirst]).
   static LibraryShelves of(
     AppLocalizations l,
     AppState app, {
     required double width,
-    String? weekly,
     bool weekFirst = true,
     Skill? skill,
     String? picked,
   }) {
     final int across = acrossOf(width);
     final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
-    final Iterable<CardBook> weeks = turn.where((b) => b.id == weekly);
+    final List<CardBook> weeks = weekBooks(app, turn);
     final List<CardBook> every = [
       if (weekFirst) ...weeks,
       ...favouring([
         for (final CardBook b in turn)
-          if (b.id != weekly) b,
+          if (!weeks.contains(b)) b,
         if (!weekFirst) ...weeks,
       ], app.aims),
     ];
@@ -2212,7 +2215,6 @@ class LibraryItem extends StatelessWidget {
     required this.item,
     required this.first,
     required this.width,
-    this.weekly,
   });
 
   final AppState app;
@@ -2221,7 +2223,6 @@ class LibraryItem extends StatelessWidget {
   /// Whether it stands right under the chips.
   final bool first;
   final double width;
-  final String? weekly;
 
   @override
   Widget build(BuildContext context) {
@@ -2256,11 +2257,16 @@ class LibraryItem extends StatelessWidget {
                 width: cover,
                 line: true,
                 dashes: read.any((n) => n > 0),
-                boxes: _BookTile.boxesOf(context, row, cover, marked: weekly),
+                boxes: _BookTile.boxesOf(
+                  context,
+                  row,
+                  cover,
+                  marked: (b) => freeThisWeek(app, b),
+                ),
                 read: read[c],
-                weekly: row[c].id == weekly,
-                locked: !app.isPlus && row[c].id != weekly,
-                onTap: () => openBookPage(context, app, row[c], weekly: weekly),
+                weekly: freeThisWeek(app, row[c]),
+                locked: !bookWhole(app, row[c]),
+                onTap: () => openBookPage(context, app, row[c]),
               )
             else
               SizedBox(width: cover),
@@ -2290,7 +2296,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
               context.l10n,
               app,
               width: box.maxWidth,
-              weekly: widget.weekly,
               skill: widget.skill,
               picked: _subject,
             );
@@ -2333,7 +2338,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         item: shelves.items[at - 1],
                         first: at == 1,
                         width: box.maxWidth,
-                        weekly: widget.weekly,
                       ),
               ),
             );

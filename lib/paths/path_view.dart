@@ -243,7 +243,7 @@ class _NextStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final PathLook look = lookOf(context, path);
+    final PathLook look = lookOf(context, path, reader.chapterOf(path, step));
     final String verb = reader.read(step) > 0 && step is! CheckStep
         ? l.pathContinue
         : reader.isBegun(path)
@@ -351,6 +351,14 @@ class _Chapter extends StatelessWidget {
         if (whole) ...[
           Icon(Icons.check_rounded, size: 17, color: pathLine(context, path)),
           const SizedBox(width: 5),
+        ] else if (reader.isShut(path, chapter)) ...[
+          Icon(
+            Icons.lock_rounded,
+            size: 14,
+            color: p.inkMuted,
+            semanticLabel: context.l10n.lessonLockedA11y,
+          ),
+          const SizedBox(width: 6),
         ],
         Flexible(
           child: Text(

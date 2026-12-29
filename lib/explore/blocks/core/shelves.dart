@@ -18,6 +18,7 @@ import '../../../data/dated_lines.dart';
 import '../../../data/explore_mix.dart';
 import '../../../data/learn_for.dart' show readerLeanOf;
 import '../../../data/local_cards.dart';
+import '../../../data/next_cards.dart';
 import '../../../data/pill_bank.dart';
 import '../../../data/pills_repository.dart';
 import '../../../data/themed_shelves.dart';
@@ -125,9 +126,9 @@ class ExploreShelves {
       if (row.key != section.id) ...row.value,
   };
 
-  /// The top list's window, the week or the month: the reader's to switch,
-  /// kept as long as the screen is.
-  final ValueNotifier<bool> topMonth = ValueNotifier<bool>(false);
+  /// The top list's window, the month or the week: the reader's to switch,
+  /// kept as long as the screen is. Null until they do.
+  final ValueNotifier<bool?> topMonth = ValueNotifier<bool?>(null);
 
   /// Starts a build: the subject in view, the server's Explore as last
   /// read, and every shelf worked out afresh when it is next asked for. The
@@ -151,6 +152,7 @@ class ExploreShelves {
     _top.clear();
     _picked = null;
     _topTen = null;
+    _topTenMonth = null;
     _third = null;
     _thirdKnown = false;
     _mine = null;
@@ -219,6 +221,57 @@ class ExploreShelves {
     _cards.clear();
     _mix = null;
   }
+
+  /// The reader as Explore's stream chooses for them
+  /// (lib/data/next_cards.dart): their mix and taste by now, what they
+  /// reached for, what they have met. Worked out again only when something
+  /// they did moved it.
+  FlowReader get flowReader {
+    final int stamp = Object.hashAll([
+      app.seenIds.length,
+      app.likedIds.length,
+      app.savedIds.length,
+      app.dislikedIds.length,
+      app.reachedIds.length,
+      app.reachedIds.lastOrNull,
+      app.readingLog.length,
+      app.readingLog.lastOrNull?.at,
+      identityHashCode(app.topicWeights),
+      app.genresOff.length,
+      app.strandsOff.length,
+      app.genresMore.length,
+      app.aims.length,
+      app.feedMemory.dealt,
+      identityHashCode(_served),
+      PillBank.version,
+    ]);
+    if (_reader != null && _readerStamp == stamp) return _reader!;
+    _readerStamp = stamp;
+    return _reader = FlowReader.of(
+      weights: app.leanedWeights,
+      taste: app.taste,
+      genresOff: app.genresOff,
+      strandsOff: app.strandsOff,
+      met: [for (final String id in app.seenIds) ?PillBank.byId(id)],
+      reached: [
+        for (final String id in app.reachedIds.reversed.take(12))
+          if (!app.dislikedIds.contains(id)) ?pillById(id),
+      ],
+      held: {
+        if (_servedLists)
+          for (final r in [
+            ...?_served?.loved,
+            ...?_served?.topMonth,
+            ...?_served?.topWeek,
+          ])
+            r.pill.id: r.readers,
+      },
+      shown: app.feedMemory.before.toSet(),
+    );
+  }
+
+  FlowReader? _reader;
+  int? _readerStamp;
 
   /// Whether [pill] was not read when the shelves were dealt: a find.
   bool unread(Pill pill) => !_readWhenDealt.contains(pill.id);
@@ -385,6 +438,14 @@ class ExploreShelves {
   /// Shown under Astute's own name: the order is Astute's, and the shelf
   /// never says it is anybody else's.
   List<Pill> get topTen => _topTen ??= topTenPills(_clock(), topic: _subject);
+
+  List<Pill>? _topTenMonth;
+
+  /// Astute's ten of the month, on the other side of the list's switch: none
+  /// of the week's among them, and empty where the subject has too few cards
+  /// for two lists ([topTenOfMonth]).
+  List<Pill> get topTenMonth =>
+      _topTenMonth ??= topTenOfMonth(_clock(), topic: _subject);
 
   List<Pill>? _loved;
 
@@ -1013,34 +1074,33 @@ class ExploreShelves {
         (!unreadOnly || unread(p));
   }
 
-  /// For you, worked out on the phone: the cards not read yet that lean
-  /// most toward what the reader held, liked and kept (their taste, see
-  /// [leanOf]), two to a subject at most, a little stirred by the day and the
-  /// round so a pull brings others. Nothing until there is a taste to lean
-  /// on: a shelf called "for you" that is not is worse than none.
+  /// For you, worked out on the phone: good cards not read yet, chosen as
+  /// the feed's are for this reader ([NextCards]), two to a subject at most,
+  /// others with the day and with a pull. Nothing until there is a taste to
+  /// lean on: a shelf called "for you" that is not is worse than none.
   List<Pill> _forYou() {
-    final Map<String, double> taste = app.taste;
-    if (taste.isEmpty) return const [];
+    if (app.taste.isEmpty) return const [];
     // Not keyed on what was read since: a card read from the shelf keeps
     // its place until the next deal, rather than leaving the row.
     final String key = 'forYou|$dealtOn|${PillBank.version}';
     return _queries[key] ??= () {
-      final String salt = 'forYou:$dealtOn';
-      final List<(Pill, double)> scored = [
+      final NextCards next = NextCards(
+        seed: 'forYou:$dealtOn',
+        reader: () => flowReader,
+        only: FlowPart.mine,
+      );
+      final List<Pill> left = [
         for (final Pill p in PillBank.cards)
-          if (unread(p) && reachesReader(p, app.place))
-            (
-              p,
-              math.log(leanOf(p, taste)) +
-                  shelfHash('$salt:${p.id}') % 1000 / 2000,
-            ),
-      ]..sort((a, b) => b.$2.compareTo(a.$2));
+          if (unread(p) && reachesReader(p, app.place)) p,
+      ];
       final Map<String, int> perSubject = {};
       final List<Pill> out = [];
-      for (final (Pill p, double _) in scored) {
+      while (out.length < 20) {
+        final Pill? p = next.of(left, before: out);
+        if (p == null) break;
+        out.add(p);
         final int n = perSubject[p.topic] = (perSubject[p.topic] ?? 0) + 1;
-        if (n <= 2) out.add(p);
-        if (out.length >= 20) break;
+        left.removeWhere((c) => c == p || (n >= 2 && c.topic == p.topic));
       }
       return out;
     }();

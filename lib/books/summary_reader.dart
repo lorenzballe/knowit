@@ -23,7 +23,8 @@ import '../analytics.dart';
 import '../data/book_summaries.dart';
 import '../data/books.dart';
 import '../data/pill_bank.dart';
-import '../explore/blocks/core/books_block.dart' show openBook;
+import '../explore/blocks/core/books_block.dart'
+    show bookWhole, freeThisWeek, openBook;
 import '../l10n/l10n.dart';
 import '../models/book_summary.dart';
 import '../screens/today_done_view.dart' show plusActionOf;
@@ -43,7 +44,6 @@ Future<void> openSummary(
   BuildContext context,
   AppState app,
   CardBook book, {
-  String? weekly,
   int? at,
   String from = 'book',
 }) async {
@@ -56,7 +56,6 @@ Future<void> openSummary(
         app: app,
         book: book,
         summaryRef: ref,
-        weekly: weekly,
         at: at,
         from: from,
       ),
@@ -71,7 +70,6 @@ class SummaryReaderScreen extends StatefulWidget {
     required this.app,
     required this.book,
     required this.summaryRef,
-    this.weekly,
     this.at,
     this.from = 'book',
   });
@@ -79,9 +77,6 @@ class SummaryReaderScreen extends StatefulWidget {
   final AppState app;
   final CardBook book;
   final SummaryRef summaryRef;
-
-  /// The book of the week's id: whole for everybody.
-  final String? weekly;
 
   /// The part to open at; where the reader left it when null.
   final int? at;
@@ -105,7 +100,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
 
   AppState get _app => widget.app;
   String get _book => widget.book.id;
-  bool get _whole => _app.isPlus || _book == widget.weekly;
+  bool get _whole => bookWhole(_app, widget.book);
 
   @override
   void initState() {
@@ -164,7 +159,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
       'from': widget.from,
       'part': start + 1,
       'of': s.parts.length,
-      'weekly': _book == widget.weekly,
+      'weekly': freeThisWeek(_app, widget.book),
       'is_plus': _app.isPlus,
       'resumed': resumed,
     });
@@ -302,12 +297,7 @@ class _SummaryReaderScreenState extends State<SummaryReaderScreen> {
                       onPageChanged: _turned,
                       itemCount: s.parts.length + 1,
                       itemBuilder: (context, i) => i == s.parts.length
-                          ? _End(
-                              app: _app,
-                              book: widget.book,
-                              summary: s,
-                              weekly: widget.weekly,
-                            )
+                          ? _End(app: _app, book: widget.book, summary: s)
                           : _locked(i)
                           ? _Gate(
                               app: _app,
@@ -835,17 +825,11 @@ class _Gate extends StatelessWidget {
 
 /// The end: the book read, and its cards, to make its ideas stay.
 class _End extends StatelessWidget {
-  const _End({
-    required this.app,
-    required this.book,
-    required this.summary,
-    required this.weekly,
-  });
+  const _End({required this.app, required this.book, required this.summary});
 
   final AppState app;
   final CardBook book;
   final BookSummary summary;
-  final String? weekly;
 
   @override
   Widget build(BuildContext context) {
@@ -905,7 +889,7 @@ class _End extends StatelessWidget {
           onPrimary: () {
             final NavigatorState nav = Navigator.of(context);
             nav.pop();
-            openBook(nav.context, app, book, weekly: weekly);
+            openBook(nav.context, app, book);
           },
           secondaryKey: const ValueKey('summary-back'),
           secondary: l.summaryBackToBook,

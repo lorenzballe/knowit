@@ -17,6 +17,7 @@ import check
 import generate
 import genres
 import sources
+import stock
 import tag
 
 TODAY = dt.date(2026, 9, 18)
@@ -1028,6 +1029,31 @@ class TheScenes(unittest.TestCase):
             self.assertTrue(problems and "not JSON" in problems[0])
             other = generate.SceneChoice(type="rank", scene_json=generate.canned_scene("").scene_json)
             self.assertIn("the scene says 'count'", generate.parse_scene(other, "2026-09-18")[1][0])
+
+
+class TheStock(unittest.TestCase):
+    """How long the good cards last, and what to make next (stock.py)."""
+
+    @staticmethod
+    def card(topic, kind="read", pick=0, **more):
+        return {"topic": topic, "kind": kind, "pick": pick, "genre": f"{topic}.a", **more}
+
+    def test_good_cards_are_counted_by_subject_and_the_rest_is_left_out(self):
+        by, empty = stock.stock([
+            self.card("space", pick=2), self.card("space", "pickOne", 1), self.card("space"),
+            self.card("space", pick=1, disabled=True), self.card("food", pick=1, place={"country": "IT"}),
+            self.card("art", genre="art.b"),
+        ])
+        self.assertEqual((by["space"]["loved"], by["space"]["kept"], by["space"]["asks"], by["space"]["reads"]), (1, 1, 1, 1))
+        self.assertNotIn("food", by)
+        self.assertEqual((empty["space"], empty["art"]), ([], ["b"]))
+
+    def test_what_is_missing_for_a_length_of_days(self):
+        by, _ = stock.stock([self.card("space", pick=2)] * 30 + [self.card("art", "pickOne", 1)] * 5)
+        need = stock.missing(by, 60)
+        self.assertEqual(need["subjects"], {"art": stock.BAR - 5})
+        self.assertEqual(need["loved"], stock.FIRST_WEEK_LOVED + 53 - 30)
+        self.assertEqual((need["reads"], need["asks"]), (3 * 60 - 30, 2 * 60 - 5))
 
 
 if __name__ == "__main__":

@@ -21,6 +21,10 @@ const double kHeldPoints = 1;
 const double kSkippedPoints = -1;
 const double kThrownPoints = -2;
 
+/// A card opened of the reader's own choice, from a page of many: what the
+/// server's trace says of it too (TRACE_POINTS, functions/src/profile.ts).
+const double kReachedPoints = 1;
+
 /// And what a read says without a word: gone back to, an answer changed
 /// before it was given, held to its end, passed over unread.
 const double kRereadPoints = 3;

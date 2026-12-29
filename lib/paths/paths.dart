@@ -47,6 +47,28 @@ const RemoteNumber kPathFreeSteps = RemoteNumber(
   max: 40,
 );
 
+/// Whether the free plan takes a path in its order, each step once the one
+/// before it is done (`path.inOrder`). Astute+ takes its steps in any.
+const RemoteFlag kPathInOrder = RemoteFlag('path.inOrder', fallback: true);
+
+/// How many steps past the one the reader is at are open too, on the free
+/// plan taken in order (`path.ahead`).
+const RemoteNumber kPathAhead = RemoteNumber(
+  'path.ahead',
+  fallback: 0,
+  min: 0,
+  max: 40,
+);
+
+/// How much of its shade a chapter's cards wear, in hundredths
+/// (`path.shade`): at 0 every card of a path is its subject's own colour.
+const RemoteNumber kPathShade = RemoteNumber(
+  'path.shade',
+  fallback: 100,
+  min: 0,
+  max: 100,
+);
+
 /// How long a card takes, in seconds, for the minutes a path says
 /// (`path.cardSeconds`).
 const RemoteNumber kPathCardSeconds = RemoteNumber(
@@ -126,6 +148,7 @@ class PathChapter {
     required this.title,
     required this.steps,
     this.books = const [],
+    this.shade,
   });
 
   final String id;
@@ -134,6 +157,11 @@ class PathChapter {
   final Object? title;
   final List<PathStep> steps;
   final List<CardBook> books;
+
+  /// The shade of its subject's colour its cards wear (`shade`); null where
+  /// they wear the colour itself: the first chapter, and a skill's path,
+  /// whose cards are of many subjects, each in its own.
+  final Color? shade;
 
   bool get isDeeper => id == kDeeper;
 
@@ -371,11 +399,17 @@ List<Color>? pathTone(Object? raw) {
   if (raw is! List || raw.length != kPathTones) return null;
   final List<Color> out = [];
   for (final Object? c in raw) {
-    if (c is! String || !_colour.hasMatch(c)) return null;
-    out.add(Color(0xFF000000 | int.parse(c.substring(1), radix: 16)));
+    final Color? colour = _colourOf(c);
+    if (colour == null) return null;
+    out.add(colour);
   }
   return out;
 }
+
+/// A colour as the document writes one (`"#241006"`), or null.
+Color? _colourOf(Object? raw) => raw is String && _colour.hasMatch(raw)
+    ? Color(0xFF000000 | int.parse(raw.substring(1), radix: 16))
+    : null;
 
 final RegExp _colour = RegExp(r'^#[0-9a-fA-F]{6}$');
 
@@ -399,6 +433,7 @@ LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
         id: c['id'] as String,
         title: c['title'],
         steps: [...steps, ?_check('$id/${c['id']}', steps)],
+        shade: skill == null ? _colourOf(c['shade']) : null,
         books: [
           if (c['books'] case final List<Object?> books)
             for (final Object? b in books)
@@ -620,16 +655,62 @@ class PathReader {
     return !path.isFree(step);
   }
 
+  /// Whether this reader takes a path in its order, a step at a time.
+  bool get inOrder => !app.isPlus && kPathInOrder.on(app.remoteHere);
+
+  /// Whether [step] waits for its turn: on the free plan a step opens once
+  /// the ones before it are done. What the reader has done stays open, and
+  /// so does what they had begun.
+  bool isWaiting(LearnPath path, PathStep step) {
+    if (!inOrder || isDone(step) || _begun(step)) return false;
+    int before = 0;
+    for (final PathChapter c in path.everyChapter) {
+      for (final PathStep s in c.steps) {
+        if (s.id == step.id) return false;
+        if (!isDone(s) && ++before > kPathAhead.value) return true;
+      }
+    }
+    return false;
+  }
+
+  /// Whether all of [chapter] waits for its turn: a chapter of books alone
+  /// is always open.
+  bool isShut(LearnPath path, PathChapter chapter) =>
+      chapter.steps.isNotEmpty &&
+      chapter.steps.every((s) => isWaiting(path, s));
+
+  /// Whether the reader opened [step] themselves and read some of it: cards
+  /// that came up in a day of theirs begin nothing.
+  bool _begun(PathStep step) => switch (step) {
+    CardsStep() =>
+      read(step) > 0 &&
+          app.pathsOpened.any(
+            (raw) => switch (parseOpenedPath(raw)) {
+              final OpenedPath o => '${o.genre}/${o.part}' == step.id,
+              null => false,
+            },
+          ),
+    LessonsStep() => read(step) > 0,
+    CheckStep() => false,
+  };
+
   /// What to do next: the step begun last and left halfway, or the first
   /// not done; past the last chapter, the first of [LearnPath.deeper]. Null
-  /// when nothing is left.
+  /// when nothing is left. Where the path is taken in order, a step begun
+  /// out of its turn is not where it goes on: past its first cards it is
+  /// Astute+'s, and the way led to the offer with a free step still to do.
   PathStep? next(LearnPath path) {
     for (final String raw in app.pathsOpened) {
       final OpenedPath? opened = parseOpenedPath(raw);
       if (opened == null) continue;
       final String id = '${opened.genre}/${opened.part}';
       for (final PathStep s in path.steps) {
-        if (s.id == id && !isDone(s) && read(s) > 0) return s;
+        if (s.id == id &&
+            !isDone(s) &&
+            read(s) > 0 &&
+            !(inOrder && isLocked(path, s))) {
+          return s;
+        }
       }
     }
     for (final PathStep s in path.steps) {

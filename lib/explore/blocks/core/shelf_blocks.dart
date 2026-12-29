@@ -274,22 +274,22 @@ class TodayBlock extends ExploreBlock with SectionLayout {
   }
 }
 
-/// The readers' top list: what readers liked, saved and said, counted
-/// across everyone, each card standing on its number — this week or this
-/// month, as the reader switches it. Real readers only, and only once they
-/// make a list worth showing ([Tallies.worthShowing]): five cards, three
-/// readers each.
+/// The top list, of the week or of the month, as the reader switches it:
+/// what readers liked, saved and said, counted across everyone, each card
+/// standing on its number. Real readers only, and only once they make a
+/// list worth showing ([Tallies.worthShowing]): five cards, three readers
+/// each.
 ///
-/// Until they do, the shelf is Astute's own list ([ExploreShelves.topTen]):
-/// ten cards on their numbers, in the same frame and the same row, at the
-/// same height, so nothing moves when the readers' list takes its place. Its
-/// name says whose it is, and nothing on it speaks of readers. (Numbered
-/// since 29 December 2026: the owner had missed the list three times, and
-/// ten cards with no numbers did not look like one. `explore.topTen` off
-/// brings those back.) A window with no list of its own is not offered: when
-/// only the month has one, the shelf is the month's, with no switch to an
-/// empty week. A head with no switch keeps the switch's room, for the same
-/// reason.
+/// Until they do, a window has Astute's own ten ([ExploreShelves.topTen],
+/// [ExploreShelves.topTenMonth]): ten cards on their numbers, in the same
+/// frame and the same row, at the same height, so nothing moves when the
+/// readers' list takes its place. Its name says whose it is, and nothing on
+/// it speaks of readers. (Numbered since 29 December 2026: the owner had
+/// missed the list three times, and ten cards with no numbers did not look
+/// like one. The same evening they missed the week and the month, which only
+/// the readers' lists had: Astute's has both, two lists with no card in
+/// common.) A window with nothing of its own is not offered: a subject with
+/// few cards marked has the week's ten and no switch.
 class TopBlock extends ExploreBlock with SectionLayout {
   const TopBlock();
 
@@ -297,6 +297,12 @@ class TopBlock extends ExploreBlock with SectionLayout {
   /// place, until there is one.
   static const RemoteFlag kTopTen = RemoteFlag(
     'explore.topTen',
+    fallback: true,
+  );
+
+  /// Whether Astute's own ten have a month beside the week.
+  static const RemoteFlag kTopTenMonth = RemoteFlag(
+    'explore.topTenMonth',
     fallback: true,
   );
 
@@ -310,43 +316,73 @@ class TopBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final ExploreShelves shelves = ExploreShelves.of(host);
-    final bool weekHasList = shelves.top(month: false).isNotEmpty;
-    final bool monthHasList = shelves.top(month: true).isNotEmpty;
-    if (!weekHasList && !monthHasList) {
-      return kTopTen.on(host.app.remoteContext(host.language)) &&
-              shelves.topTen.length == kTopTenCards
-          ? _topTen(context, host, section, shelves)
-          : _picks(context, host, section, shelves);
-    }
+    final List<Pill> readersWeek = [
+      for (final (Pill p, _) in shelves.top(month: false)) p,
+    ];
+    final List<Pill> readersMonth = [
+      for (final (Pill p, _) in shelves.top(month: true)) p,
+    ];
+    final bool ten = kTopTen.on(host.app.remoteContext(host.language));
+    List<Pill> ours(List<Pill> cards, List<Pill> readers) =>
+        ten && readers.isEmpty && cards.length == kTopTenCards
+        ? cards
+        : const [];
+    final List<Pill> oursWeek = ours(shelves.topTen, readersWeek);
+    final List<Pill> oursMonth = kTopTenMonth.on(host.app.remoteHere)
+        ? ours(shelves.topTenMonth, readersMonth)
+        : const [];
+    final bool week = readersWeek.isNotEmpty || oursWeek.isNotEmpty;
+    final bool month = readersMonth.isNotEmpty || oursMonth.isNotEmpty;
+    if (!week && !month) return _picks(context, host, section, shelves);
     // Said here, and both windows: the list under the switch is built after
     // the feed is dealt, and a card in either must not come again there.
     shelves.lay(section, [
-      for (final (Pill p, _) in [
-        ...shelves.top(month: false),
-        ...shelves.top(month: true),
-      ])
-        p,
+      ...readersWeek,
+      ...readersMonth,
+      ...oursWeek,
+      ...oursMonth,
     ]);
-    // One window with a list: that one, and no switch to an empty other.
-    if (!weekHasList || !monthHasList) {
-      return _list(context, host, section, shelves, month: monthHasList);
+    Widget window({required bool month, bool both = false}) {
+      final Widget? turn = both
+          ? WindowSwitch(
+              month: month,
+              onPick: (month) {
+                Analytics.capture('explore top window', {
+                  'window': month ? 'month' : 'week',
+                  'subject': host.subject ?? 'all',
+                });
+                shelves.topMonth.value = month;
+              },
+            )
+          : null;
+      final List<Pill> own = month ? oursMonth : oursWeek;
+      return own.isEmpty
+          ? _list(context, host, section, shelves, month: month, turn: turn)
+          : _topTen(context, host, section, own, month: month, turn: turn);
     }
-    return ValueListenableBuilder<bool>(
+
+    // One window with a list: that one, and no switch to an empty other.
+    if (!week || !month) return window(month: month);
+    return ValueListenableBuilder<bool?>(
       valueListenable: shelves.topMonth,
-      builder: (context, month, _) =>
-          _list(context, host, section, shelves, month: month, both: true),
+      // Until the reader picks: the week, or the month where readers have
+      // made a list of it and not one of the week yet.
+      builder: (context, picked, _) => window(
+        month: picked ?? (readersWeek.isEmpty && readersMonth.isNotEmpty),
+        both: true,
+      ),
     );
   }
 
   /// The readers' list for the week or the [month], with the switch to the
-  /// other window when [both] have a list.
+  /// other window ([turn]) when both have a list.
   Widget _list(
     BuildContext context,
     ExploreHost host,
     ExploreSection section,
     ExploreShelves shelves, {
     required bool month,
-    bool both = false,
+    Widget? turn,
   }) {
     final l = context.l10n;
     final String? subject = host.subject;
@@ -373,19 +409,10 @@ class TopBlock extends ExploreBlock with SectionLayout {
               'subtitle',
               month ? l.topLineMonth : l.topLineWeek,
             ),
-      trailing: both
-          ? WindowSwitch(
-              month: month,
-              onPick: (month) {
-                Analytics.capture('explore top window', {
-                  'window': month ? 'month' : 'week',
-                  'subject': subject ?? 'all',
-                });
-                shelves.topMonth.value = month;
-              },
-            )
-          : null,
+      trailing: turn,
       child: TopRow(
+        // Another window is another list: it opens on its number one.
+        key: ValueKey('top-row-${month ? 'month' : 'week'}'),
         pills: cards,
         named: subject == null,
         posters: kPosters.on(host.app.remoteHere),
@@ -404,54 +431,65 @@ class TopBlock extends ExploreBlock with SectionLayout {
     );
   }
 
-  /// Astute's ten of the week, each on its number. Always in its own words:
-  /// a section's `title` and `subtitle` name the readers' list, and must
-  /// never stand over this one. At the right, once one is read, how many of
-  /// the ten are; the line says when the next ten come, where others do.
+  /// Astute's ten of the week or of the [month], each on its number. Always
+  /// in its own words: a section's `title` and `subtitle` name the readers'
+  /// list, and must never stand over this one. At the right the switch to
+  /// the other window ([turn]), or, where there is one list alone, how many
+  /// of the ten are read once one is; the line says when the next ten come,
+  /// where others do.
   Widget _topTen(
     BuildContext context,
     ExploreHost host,
     ExploreSection section,
-    ExploreShelves shelves,
-  ) {
+    List<Pill> cards, {
+    required bool month,
+    Widget? turn,
+  }) {
     final bool posters = kPosters.on(host.app.remoteHere);
-    final List<Pill> ten = posters
-        ? drawnFirst(shelves.topTen)
-        : shelves.topTen;
-    final bool turns = topTenTurns(topic: host.subject);
+    final List<Pill> ten = posters ? drawnFirst(cards) : cards;
+    final bool monday = !month && topTenTurns(topic: host.subject);
     final int read = ten.where(host.isRead).length;
     final l = context.l10n;
     final String line = read == ten.length
-        ? (turns ? l.topTenAllReadMonday : l.topTenAllRead)
-        : (turns ? l.topTenLineMonday : l.topTenLine);
-    shelves.lay(section, ten);
+        ? (monday ? l.topTenAllReadMonday : l.topTenAllRead)
+        : (monday ? l.topTenLineMonday : l.topTenLine);
     return ShelfFrame(
       key: const ValueKey('top-picks'),
       title: l.topTenTitle,
       line: section.quiet ? '' : line,
-      trailing: read == 0
-          ? null
-          : Semantics(
-              label: l.doneOf(read, ten.length),
-              excludeSemantics: true,
-              child: Text(
-                '$read/${ten.length}',
-                key: const ValueKey('top-ten-read'),
-                style: AppText.label(
-                  size: 12,
-                  spacing: 1.1,
-                  color: context.p.inkFaint,
-                ),
-              ),
-            ),
+      trailing:
+          turn ??
+          (read == 0
+              ? null
+              : Semantics(
+                  label: l.doneOf(read, ten.length),
+                  excludeSemantics: true,
+                  child: Text(
+                    '$read/${ten.length}',
+                    key: const ValueKey('top-ten-read'),
+                    style: AppText.label(
+                      size: 12,
+                      spacing: 1.1,
+                      color: context.p.inkFaint,
+                    ),
+                  ),
+                )),
       child: TopRow(
+        key: ValueKey('top-row-${month ? 'month' : 'week'}'),
         pills: ten,
         kind: 'picks',
         named: host.subject == null,
         posters: posters,
         isRead: host.isRead,
         onShown: _shower(host, section),
-        onOpen: (i) => host.open(section, ten, ten[i]),
+        onOpen: (i) {
+          Analytics.capture('explore top opened', {
+            'rank': i + 1,
+            'window': month ? 'month' : 'week',
+            'subject': host.subject ?? 'all',
+          });
+          host.open(section, ten, ten[i]);
+        },
       ),
     );
   }

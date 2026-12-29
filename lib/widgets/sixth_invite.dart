@@ -21,7 +21,8 @@ import '../courses/lesson_stops.dart' show CourseObject;
 import '../data/books.dart';
 import '../data/pill_bank.dart';
 import '../data/topics.dart';
-import '../explore/blocks/core/books_block.dart' show BookCover, openBookPage;
+import '../explore/blocks/core/books_block.dart'
+    show BookCover, openBookPage, weekBooks;
 import '../l10n/l10n.dart';
 import '../paths/path_rows.dart' show subjectsWanted;
 import '../paths/path_steps.dart';
@@ -280,16 +281,18 @@ class SixthInviteCard extends StatelessWidget {
     onTap: () {},
   );
 
-  /// The week's book, whole for everybody this week, unless it is read.
+  /// The first of the week's books not read yet, whole for everybody.
   Widget? _book(BuildContext context) {
     final l = context.l10n;
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-    if (weekly == null) return null;
     final List<CardBook> books = booksOf(PillBank.live, today: app.today);
-    final CardBook? week = books.where((b) => b.id == weekly).firstOrNull;
+    int readOf(CardBook b) =>
+        b.cards.where((p) => app.seenIds.contains(p.id)).length;
+    final CardBook? week = weekBooks(
+      app,
+      books,
+    ).where((b) => readOf(b) < b.cards.length).firstOrNull;
     if (week == null) return null;
-    final int read = week.cards.where((p) => app.seenIds.contains(p.id)).length;
-    if (read >= week.cards.length) return null;
+    final int read = readOf(week);
     return MagicCard(
       key: const ValueKey('sixth-book'),
       eyebrow: l.tabExplore,
@@ -313,7 +316,7 @@ class SixthInviteCard extends StatelessWidget {
       action: read > 0 ? l.bookContinue : l.bookStart,
       onAction: () {
         _went('book', id: week.id);
-        openBookPage(context, app, week, weekly: weekly, from: 'sixth card');
+        openBookPage(context, app, week, from: 'sixth card');
       },
     );
   }

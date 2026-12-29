@@ -28,7 +28,7 @@
   "figure": "none",
   "scene": {
     "type": "poll",
-    "who": "Office workers, Read & van Leeuwen 1998",
+    "who": "Office workers after lunch, 1998",
     "questions": [
       {
         "prompt": "A snack to be handed to you a week from now. Which?",
@@ -66,5 +66,6 @@
   "source": "Read & van Leeuwen, OBHDP, 1998",
   "source_kind": "paper",
   "reference": "Read & van Leeuwen, Predicting hunger: the effects of appetite and delay on choice, Organizational Behavior and Human Decision Processes 76 (1998): 189-205, doi:10.1006/obhd.1998.2803",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

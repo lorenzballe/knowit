@@ -24,6 +24,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:ui' show Color;
 
 import 'package:flutter/services.dart';
 
@@ -123,6 +124,19 @@ final RegExp _googleFonts = RegExp(
   r'^https?://fonts\.googleapis\.com/css2?\b',
   caseSensitive: false,
 );
+
+/// [html] with every [own] it writes out as `#rrggbb` turned to [shade]. What
+/// follows the six digits, how much of the colour, stays as it was.
+String dyed(String html, Color own, Color shade) {
+  String hex(Color c) =>
+      '#${(c.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+  return own == shade
+      ? html
+      : html.replaceAll(
+          RegExp(hex(own), caseSensitive: false),
+          hex(shade).toUpperCase(),
+        );
+}
 
 /// The kit file a link in a page stands for, or null when it stands for
 /// nothing the kit has: then the page will not get it, and nothing else.

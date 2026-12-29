@@ -3,8 +3,8 @@
 // list worth showing — five cards, three readers each — Astute's own top
 // ten stands in its place, in the same frame and the same row, on the same
 // numbers and under its own name: ten of the best cards, the same for
-// everyone, ten others every Monday. Once readers make their list, it is the
-// one it always was. A server's Explore from before has its lists dropped,
+// everyone, ten others every Monday, with a month beside the week that is ten
+// others again. Once readers make their list, it is the one it always was. A server's Explore from before has its lists dropped,
 // and the phone ranks its own counts; loved since the start keeps to the
 // same numbers.
 //
@@ -85,7 +85,7 @@ void main() {
 
   group('until real readers make a list', () {
     testWidgets('Astute\'s top ten stands in its place, said to be Astute\'s, '
-        'on its numbers and with no window to switch', (tester) async {
+        'on its numbers, with the week and the month', (tester) async {
       await _counted(tester, {});
       final CoreHost host = CoreHost(await readyApp());
       // Wide enough for all ten at once.
@@ -99,18 +99,33 @@ void main() {
       );
       expect(_readers, findsNothing);
       expect(find.text('Top of the week'), findsNothing);
-      expect(find.byType(WindowSwitch), findsNothing);
       // One to ten, as this week has them, and keyed apart from the list's.
       final List<Pill> ten = drawnFirst(topTenPills(DateTime.now()));
-      expect(
+      void stands(List<Pill> cards) => expect(
         [
           for (final TopPlaced p in tester.widgetList<TopPlaced>(
             find.byType(TopPlaced),
           ))
             (p.rank, p.pill.id),
         ],
-        [for (final (int i, Pill p) in ten.indexed) (i + 1, p.id)],
+        [for (final (int i, Pill p) in cards.indexed) (i + 1, p.id)],
       );
+      stands(ten);
+      // The month's are ten others, still said to be Astute's, and not that
+      // Monday changes them.
+      expect(find.byType(WindowSwitch), findsOneWidget);
+      await tester.tap(find.text('Month'));
+      await tester.pump();
+      final List<Pill> month = drawnFirst(topTenOfMonth(DateTime.now()));
+      stands(month);
+      expect(find.text('Astute’s top ten'), findsOneWidget);
+      expect(find.text('The ten we’d show a friend first.'), findsOneWidget);
+      await tester.tap(find.byKey(ValueKey('picks-${month.first.id}')));
+      expect(host.opened, [('top', month.first.id)]);
+      host.opened.clear();
+      await tester.tap(find.text('Week'));
+      await tester.pump();
+      stands(ten);
       expect(find.byKey(ValueKey('top-${ten.first.id}')), findsNothing);
       // Nothing read yet: no count.
       expect(find.byKey(const ValueKey('top-ten-read')), findsNothing);
@@ -119,8 +134,11 @@ void main() {
       expect(host.opened, [('top', ten.first.id)]);
     });
 
-    testWidgets('a card read keeps its place, the ten are counted, and all ten '
-        'read say when others come', (tester) async {
+    testWidgets('a card read keeps its place, all ten read say when others '
+        'come, and where there is the week alone the ten are counted', (
+      tester,
+    ) async {
+      serverSays(flags: {'explore.topTenMonth': false});
       await _counted(tester, {});
       final List<Pill> ten = drawnFirst(topTenPills(DateTime.now()));
       final AppState app = await readyApp({
@@ -132,6 +150,7 @@ void main() {
         top,
         size: const Size(2200, 844),
       );
+      expect(find.byType(WindowSwitch), findsNothing);
       expect(find.text('1/10'), findsOneWidget);
       expect(
         tester
@@ -269,8 +288,52 @@ void main() {
       ];
       expect(keys, isNotEmpty);
       expect(keys.every((id) => PillBank.byId(id)!.topic == 'History'), isTrue);
+      expect(find.byType(WindowSwitch), findsOneWidget);
       // Its page says the subject already: the cards carry its mark alone.
       expect(find.text('HISTORY'), findsNothing);
+    });
+  });
+
+  testWidgets('a subject with too few of the best for two lists has its week '
+      'alone', (tester) async {
+    await _counted(tester, {});
+    final String few = kTopics.values
+        .map((t) => t.name)
+        .firstWhere((t) => topTenOfMonth(DateTime.now(), topic: t).isEmpty);
+    await pumpSections(tester, CoreHost(await readyApp(), subject: few), top);
+    expect(_picks, findsOneWidget);
+    expect(find.byType(WindowSwitch), findsNothing);
+  });
+
+  group('Astute\'s ten of the month', () {
+    test('are ten of the best too, none of the week\'s among them on any day, '
+        'and others the next month', () {
+      for (final DateTime first in [
+        DateTime(2026, 12),
+        DateTime(2027),
+        DateTime(2027, 2),
+      ]) {
+        final List<Pill> month = topTenOfMonth(first);
+        expect({for (final Pill p in month) p.id}, hasLength(kTopTenCards));
+        expect({for (final Pill p in month) p.topic}.length, greaterThan(4));
+        for (int day = 0; day < 28; day++) {
+          final DateTime on = DateTime(first.year, first.month, 1 + day, 9);
+          final Set<String> week = {for (final Pill p in topTenPills(on)) p.id};
+          expect(
+            topTenOfMonth(on).where((p) => week.contains(p.id)),
+            isEmpty,
+            reason: '$on',
+          );
+        }
+        final Set<String> now = {for (final Pill p in month) p.id};
+        expect(
+          topTenOfMonth(DateTime(first.year, first.month + 1))
+              .where((p) => now.contains(p.id))
+              .length,
+          lessThan(kTopTenCards ~/ 2),
+          reason: '$first',
+        );
+      }
     });
   });
 
@@ -364,8 +427,8 @@ void main() {
       expect(find.textContaining(RegExp(r'\d+ readers?')), findsNothing);
     });
 
-    testWidgets('only the month has a list: the month\'s, with no switch to '
-        'an empty week', (tester) async {
+    testWidgets('only the month has a list: it opens on the month\'s, and the '
+        'week is Astute\'s ten', (tester) async {
       await _counted(tester, {
         _ago(Tallies.closedAfter + 12): _held(_cards(5), 3),
       });
@@ -377,12 +440,29 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Top of the week'), findsNothing);
+      expect(_numbered, findsWidgets);
+      await tester.tap(find.text('Week'));
+      await tester.pump();
+      expect(find.text('Astute’s top ten'), findsOneWidget);
+      expect(_readers, findsNothing);
+    });
+
+    testWidgets('and with Astute\'s ten off, no switch to an empty week', (
+      tester,
+    ) async {
+      serverSays(flags: {'explore.topTen': false});
+      await _counted(tester, {
+        _ago(Tallies.closedAfter + 12): _held(_cards(5), 3),
+      });
+      await pumpSections(tester, CoreHost(await readyApp()), top);
+      expect(find.text('Top of the month'), findsOneWidget);
       expect(find.byType(WindowSwitch), findsNothing);
       expect(_numbered, findsWidgets);
     });
 
     testWidgets('a head with no switch keeps no room for one: the picks '
         'and the month alone stand at the same height', (tester) async {
+      serverSays(flags: {'explore.topTen': false});
       const Size phone = Size(390, 844);
       await _counted(tester, {});
       await pumpSections(tester, CoreHost(await readyApp()), top, size: phone);

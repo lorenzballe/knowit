@@ -120,7 +120,6 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
     ExploreSection section,
   ) {
     final AppState app = host.app;
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
     final String title =
         section.title(host.language) ?? context.l10n.foundersTitle;
     final String? subject = host.subject;
@@ -137,7 +136,7 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
         trailing: ShelfLink(
           key: const ValueKey('founders-all'),
           label: context.l10n.booksSeeAll,
-          onTap: () => openLibrary(context, app, weekly: weekly),
+          onTap: () => openLibrary(context, app),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -151,7 +150,6 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
                   pick: k.picks.first.$2,
                   by: k.picks.first.$1,
                   also: [for (final (f, _) in k.picks.skip(1)) f],
-                  weekly: weekly,
                   from: section.id,
                 ),
             ],
@@ -169,7 +167,7 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
         ? FounderSmall.heightOf(context)
         : FounderTile.heightOf(context, people);
     void open(FounderShelf shelf) =>
-        openFounder(context, app, shelf, weekly: weekly, from: section.id);
+        openFounder(context, app, shelf, from: section.id);
     return SectionFrame(
       title: title,
       line: section.subtitle(host.language),
@@ -178,9 +176,7 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
         label: context.l10n.booksSeeAll,
         onTap: () {
           final String? page = seeAllPage(host, section);
-          page != null
-              ? host.openPage(page)
-              : openLibrary(context, app, weekly: weekly);
+          page != null ? host.openPage(page) : openLibrary(context, app);
         },
       ),
       child: SizedBox(
@@ -749,7 +745,6 @@ Future<void> openFounder(
   BuildContext context,
   AppState app,
   FounderShelf shelf, {
-  String? weekly,
   String from = 'founders',
 }) {
   Analytics.capture('founder opened', {
@@ -761,7 +756,7 @@ Future<void> openFounder(
   });
   return Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => FounderScreen(app: app, shelf: shelf, weekly: weekly),
+      builder: (_) => FounderScreen(app: app, shelf: shelf),
     ),
   );
 }
@@ -772,18 +767,12 @@ Future<void> openFounder(
 /// tap opens; at its foot, that these are books they recommended in public
 /// and that they have no connection with Astute, and who took the photo.
 class FounderScreen extends StatelessWidget {
-  const FounderScreen({
-    super.key,
-    required this.app,
-    required this.shelf,
-    this.weekly,
-  });
+  const FounderScreen({super.key, required this.app, required this.shelf});
 
   final AppState app;
   final FounderShelf shelf;
 
   /// The book of the week's id: whole for everybody.
-  final String? weekly;
 
   @override
   Widget build(BuildContext context) {
@@ -864,7 +853,6 @@ class FounderScreen extends StatelessWidget {
                   app: app,
                   book: book,
                   pick: pick,
-                  weekly: weekly,
                   who: f,
                   from: 'founder',
                 ),
@@ -910,7 +898,6 @@ class FounderPickCard extends StatelessWidget {
     required this.app,
     required this.book,
     required this.pick,
-    required this.weekly,
     required this.from,
     this.who,
     this.by,
@@ -920,7 +907,6 @@ class FounderPickCard extends StatelessWidget {
   final AppState app;
   final CardBook book;
   final BookPick pick;
-  final String? weekly;
 
   /// Where the card is: `founder` (a person's page) or the section's id.
   final String from;
@@ -941,7 +927,7 @@ class FounderPickCard extends StatelessWidget {
     final Founder? said = by ?? who;
     final int read = book.cards.where((c) => app.seenIds.contains(c.id)).length;
     final bool done = read >= book.cards.length;
-    final bool locked = !app.isPlus && book.id != weekly;
+    final bool locked = !bookWhole(app, book);
     final Widget source = Semantics(
       link: true,
       child: InkWell(
@@ -979,8 +965,7 @@ class FounderPickCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onTap: () =>
-              openBookPage(context, app, book, weekly: weekly, from: from),
+          onTap: () => openBookPage(context, app, book, from: from),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
             child: Row(
@@ -1068,7 +1053,7 @@ class FounderPickCard extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              book.id == weekly && !app.isPlus
+                              freeThisWeek(app, book) && !app.isPlus
                                   ? l.bookFreeThisWeek
                                   : bookLength(l, book),
                               style: AppText.body(

@@ -32,12 +32,37 @@ import 'paths.dart';
 /// skill's.
 typedef PathLook = ({Color colour, Color ink});
 
-PathLook lookOf(BuildContext context, LearnPath path) {
+/// With [chapter], as that chapter's cards wear it ([shadeOf]).
+PathLook lookOf(BuildContext context, LearnPath path, [PathChapter? chapter]) {
   final Skill? skill = path.skill;
   // The bright one on paper too: dark ink reads on it, as on a card.
   if (skill != null) return (colour: skill.colour, ink: inkOn(skill.colour));
   final TopicStyle style = kTopics[path.name]!;
-  return (colour: style.color, ink: style.ink);
+  return (colour: shadeOf(path, chapter) ?? style.color, ink: style.ink);
+}
+
+/// The shade of its subject's colour that [chapter]'s cards wear, as much of
+/// it as the remote document lays on ([kPathShade]); null where they wear the
+/// colour itself.
+Color? shadeOf(LearnPath path, PathChapter? chapter) {
+  final Color? shade = chapter?.shade;
+  if (shade == null || kPathShade.value == 0) return null;
+  // Thinking by day is graphite (DayGround), and its papers are for the night.
+  if (DayGround.on && path.name == 'thinking') return null;
+  return Color.lerp(kTopics[path.name]!.color, shade, kPathShade.value / 100);
+}
+
+/// [cards] as they are read on [path], in [chapter]'s shade. A card of
+/// another subject keeps its own colour.
+List<Pill> shaded(LearnPath path, PathChapter? chapter, List<Pill> cards) {
+  final Color? shade = shadeOf(path, chapter);
+  if (shade == null) return cards;
+  return [
+    for (final Pill p in cards)
+      topicKeyForName(p.topic) == path.name
+          ? p.withColours(color: shade, ink: p.ink, tint: tintOf(shade))
+          : p,
+  ];
 }
 
 /// The mark of a path's subject, or of its skill.
@@ -138,10 +163,11 @@ Future<void> openStep(
   final bool atHome = home ?? from == 'path';
   final PathReader reader = PathReader(app);
   final bool locked = reader.isLocked(path, step);
+  final PathChapter chapter = reader.chapterOf(path, step);
   Analytics.capture('path step opened', {
     'from': from,
     'path': path.id,
-    'chapter': reader.chapterOf(path, step).id,
+    'chapter': chapter.id,
     'step': step.id,
     'locked': locked,
     'is_plus': app.isPlus,
@@ -165,9 +191,11 @@ Future<void> openStep(
     case CardsStep():
       reader.follow(path);
       final int free = kPathFree;
-      final List<Pill> deck = locked
-          ? step.cards.take(free).toList()
-          : step.cards;
+      final List<Pill> deck = shaded(
+        path,
+        chapter,
+        locked ? step.cards.take(free).toList() : step.cards,
+      );
       final int from = deck.indexWhere((p) => !app.seenIds.contains(p.id));
       app.notePathOpened(
         step.path.genre.id,
@@ -198,6 +226,7 @@ Future<void> openStep(
                     title: context.l10n.pathStepMore(step.cards.length - free),
                     line: context.l10n.pathStepMoreLine,
                     go: context.l10n.pathOpenAll,
+                    shade: shadeOf(path, chapter),
                     onOpen: (context) =>
                         openStep(context, app, path, step, home: atHome),
                   )
@@ -220,7 +249,11 @@ Future<void> _ask(
   required bool home,
 }) {
   final PathReader reader = PathReader(app)..follow(path);
-  final List<Pill> asked = reader.questions(check, turn: _turn++);
+  final List<Pill> asked = shaded(
+    path,
+    reader.chapterOf(path, check),
+    reader.questions(check, turn: _turn++),
+  );
   final Map<String, bool> said = {};
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
@@ -354,8 +387,8 @@ class _PathStepEndState extends State<PathStepEnd> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _reader.settle(path);
       });
-      final PathLook look = lookOf(context, path);
       final PathChapter chapter = _reader.chapterOf(path, widget.step);
+      final PathLook look = lookOf(context, path, chapter);
       final PathStep? next = _reader.next(path);
       final bool whole = _reader.isWhole(chapter) && !chapter.isDeeper;
       // A step done is said, a chapter done is said large; after a step the
@@ -433,6 +466,7 @@ class _PathStepEndState extends State<PathStepEnd> {
                 app: widget.app,
                 path: path,
                 step: next,
+                look: look,
                 home: widget.home,
               ),
             _Back(
@@ -463,13 +497,14 @@ String stepAsks(AppState app, PathStep step) => switch (step) {
 };
 
 /// The next step's name, how long it takes, and the button to it, in the
-/// ink of the path's own ground.
+/// ink of the ground it is on.
 class PathGo extends StatelessWidget {
   const PathGo({
     super.key,
     required this.app,
     required this.path,
     required this.step,
+    required this.look,
     this.home = true,
   });
 
@@ -477,12 +512,14 @@ class PathGo extends StatelessWidget {
   final LearnPath path;
   final PathStep step;
 
+  /// The ground it is on, and its ink.
+  final PathLook look;
+
   /// Whether the path is the page under this one.
   final bool home;
 
   @override
   Widget build(BuildContext context) {
-    final PathLook look = lookOf(context, path);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -602,8 +639,8 @@ class PathCheckEnd extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final PathReader reader = PathReader(app);
-    final PathLook look = lookOf(context, path);
     final PathChapter chapter = reader.chapterOf(path, check);
+    final PathLook look = lookOf(context, path, chapter);
     final PathStep? next = reader.next(path);
     final int good = right.where((r) => r).length;
     final bool most = good * 5 >= right.length * 3;
@@ -631,7 +668,13 @@ class PathCheckEnd extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
                     if (most && next != null)
-                      PathGo(app: app, path: path, step: next, home: home)
+                      PathGo(
+                        app: app,
+                        path: path,
+                        step: next,
+                        look: look,
+                        home: home,
+                      )
                     else
                       ChunkyButton(
                         key: const ValueKey('path-again'),

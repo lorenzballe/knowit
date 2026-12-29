@@ -4,9 +4,13 @@ what the app would leave out is named.
     cd tool/remote && python3 -m unittest -q test_paths
 """
 import json
+import sys
 import unittest
 
 from parts import kit, paths
+
+sys.path.insert(0, str(kit.ROOT / "tool" / "paths"))
+import shades  # noqa: E402
 
 LIVE = json.loads((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
 CHAPTER = {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["pricing_tricks"]}
@@ -60,6 +64,29 @@ class PathsTest(unittest.TestCase):
         self.assertEqual(said(CHAPTER, tone=["#0a141e"] * 6), "")
         for bad in (["#0a141e"] * 5, ["#0a141e"] * 5 + ["red"], ["#0A141E"] * 6, "#0a141e", None):
             self.assertIn("6 colours", said(CHAPTER, tone=bad), bad)
+
+    def test_every_chapter_after_the_first_has_its_shade(self):
+        for name, path in LIVE["subjects"].items():
+            self.assertNotIn("shade", path["chapters"][0], name)
+            worn = [c.get("shade") for c in path["chapters"][1:]]
+            self.assertTrue(all(worn), name)
+            # Each its own, and told from the one before it.
+            colours = [paths._colours()[name][0].lower(), *worn]
+            for i, a in enumerate(colours):
+                for b in colours[:i]:
+                    self.assertGreater(paths.apart(a, b), 2, f"{name}: {a} {b}")
+        # The tool that writes them has nothing to add.
+        self.assertEqual(shades.told((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8")),
+                         (kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
+
+    def test_what_a_shade_is(self):
+        self.assertEqual(said({**CHAPTER, "shade": "#ffd100"}), "")
+        for bad in ("gold", "#FFD100", "#fd1", 3, None):
+            self.assertIn("is a colour, #rrggbb", said({**CHAPTER, "shade": bad}), bad)
+        self.assertIn("no shade of economics's", said({**CHAPTER, "shade": "#00a6ff"}))
+        self.assertIn("does not read on it", said({**CHAPTER, "steps": ["pop_songs"], "shade": "#d977ff"}, name="music"))
+        skill = {**CHAPTER, "steps": ["economics.pricing_tricks"], "shade": "#ffd100"}
+        self.assertIn("is for a subject's path", said(skill, group="skills", name="money"))
 
     def test_what_a_picture_is(self):
         art = LIVE["subjects"]["economics"]["art"]

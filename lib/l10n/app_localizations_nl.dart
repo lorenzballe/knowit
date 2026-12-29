@@ -2788,7 +2788,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get nudgeTitle => 'Je vijf staan klaar';
 
   @override
-  String get nudgeBookTitle => 'Het gratis boek van deze week';
+  String get nudgeBookTitle => 'Gratis deze week';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -7088,7 +7088,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get bookMoreLine =>
-      'Het hele boek met Astute+, en elke week een gratis boek.';
+      'Het hele boek met Astute+, en elke week nieuwe gratis boeken.';
 
   @override
   String get bookMoreGo => 'Lees het hele boek';
@@ -7504,7 +7504,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String summaryGateLine(int parts) {
-    return 'Alle $parts delen, om te lezen en te beluisteren, van elk boek. Het boek van de week is gratis voor iedereen.';
+    return 'Alle $parts delen, om te lezen en te beluisteren, van elk boek. De boeken van de week zijn gratis voor iedereen.';
   }
 
   @override
@@ -9108,7 +9108,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get paywallCompareDaily => 'Vijf kaarten per dag';
 
   @override
-  String get paywallCompareWeekly => 'Het boek van de week';
+  String get paywallCompareWeekly => 'De boeken van de week';
 
   @override
   String get libraryTitle => 'Bibliotheek';
@@ -10183,7 +10183,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywallBooksLine =>
-      'Gratis het boek van de week. Met Astute+ allemaal, om te lezen of te beluisteren.';
+      'Gratis de boeken van de week. Met Astute+ allemaal, om te lezen of te beluisteren.';
 
   @override
   String get restoreShort => 'Herstellen';
@@ -10524,7 +10524,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get giftLossBooks =>
-      'Eén gratis boek per week en je eerste cursus. De andere blijven bij Astute+.';
+      'De gratis boeken van de week en je eerste cursus. De andere blijven bij Astute+.';
 
   @override
   String get topTenTitle => 'De top tien van Astute';
@@ -10546,4 +10546,22 @@ class AppLocalizationsNl extends AppLocalizations {
   String dailyTomorrow(String what) {
     return 'Morgen: $what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return 'Eerst $step.';
+  }
+
+  @override
+  String get pathFirstLine =>
+      'Met het gratis abonnement gaat elke stap open als je de vorige af hebt. Met Astute+ kun je vooruit springen.';
+
+  @override
+  String get pathSkipAhead => 'Spring vooruit met Astute+';
+
+  @override
+  String get booksOfTheWeek => 'Boeken van de week';
+
+  @override
+  String get booksNewMonday => 'Elke maandag nieuwe';
 }

@@ -332,7 +332,7 @@ void main() {
       final List<CardBook> all = booksOf(PillBank.live, today: app.today);
       final Set<String> lead = booksShelfLead(
         all,
-        bookOfTheWeek(PillBank.live, app.today),
+        freeBooksOf(PillBank.live, app.today),
         app.aims,
       );
       expect(lead, isNotEmpty);

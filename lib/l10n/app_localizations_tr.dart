@@ -2753,7 +2753,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nudgeTitle => 'Beşin hazır';
 
   @override
-  String get nudgeBookTitle => 'Bu haftanın ücretsiz kitabı';
+  String get nudgeBookTitle => 'Bu hafta ücretsiz';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -6950,7 +6950,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get bookMoreLine =>
-      'Kitabın tamamı Astute+ ile; her hafta bir kitap ücretsiz.';
+      'Kitabın tamamı Astute+ ile; her hafta yeni ücretsiz kitaplar.';
 
   @override
   String get bookMoreGo => 'Kitabın tamamını oku';
@@ -7358,7 +7358,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String summaryGateLine(int parts) {
-    return 'Her kitabın $parts bölümünün tamamı, okumak ve dinlemek için. Haftanın kitabı herkese ücretsiz.';
+    return 'Her kitabın $parts bölümünün tamamı, okumak ve dinlemek için. Haftanın kitapları herkese ücretsiz.';
   }
 
   @override
@@ -8925,7 +8925,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallCompareDaily => 'Günde beş kart';
 
   @override
-  String get paywallCompareWeekly => 'Haftanın kitabı';
+  String get paywallCompareWeekly => 'Haftanın kitapları';
 
   @override
   String get libraryTitle => 'Kitaplık';
@@ -9977,7 +9977,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBooksLine =>
-      'Ücretsizde haftanın kitabı. Astute+ ile hepsi, oku ya da dinle.';
+      'Ücretsizde haftanın kitapları. Astute+ ile hepsi, oku ya da dinle.';
 
   @override
   String get restoreShort => 'Geri yükle';
@@ -10273,7 +10273,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get giftLossBooks =>
-      'Haftada bir ücretsiz kitap ve ilk kursun. Diğerleri Astute+’ta kalır.';
+      'Haftanın ücretsiz kitapları ve ilk kursun. Diğerleri Astute+’ta kalır.';
 
   @override
   String get topTenTitle => 'Astute’un ilk onu';
@@ -10295,4 +10295,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String dailyTomorrow(String what) {
     return 'Yarın: $what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return 'Önce $step.';
+  }
+
+  @override
+  String get pathFirstLine =>
+      'Ücretsiz planda her adım, bir öncekini bitirince açılır. Astute+ ile ileri atlayabilirsin.';
+
+  @override
+  String get pathSkipAhead => 'Astute+ ile ileri atla';
+
+  @override
+  String get booksOfTheWeek => 'Haftanın kitapları';
+
+  @override
+  String get booksNewMonday => 'Her pazartesi yenileri';
 }

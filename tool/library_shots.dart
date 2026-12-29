@@ -116,6 +116,6 @@ void main() {
       ReaderLibraryScreen(key: UniqueKey(), app: app, shelf: BookShelf.started),
       'started',
     );
-    await shot(BookScreen(app: app, book: all[4], weekly: null), 'book-page');
+    await shot(BookScreen(app: app, book: all[4]), 'book-page');
   });
 }

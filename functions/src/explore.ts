@@ -12,7 +12,7 @@
 
 import { Bank, Card, asks, graded, isPlaceCard, dateKey, topicName } from './bank.js';
 import { Profile } from './profile.js';
-import { fit, leanOf, placeCards } from './deal.js';
+import { fit, leanOf, markOf, placeCards } from './deal.js';
 import { fitRank } from './place.js';
 import { keyed } from './rng.js';
 
@@ -256,6 +256,8 @@ export function whereYouLive(bank: Bank, profile: Profile, monthKey: string, lim
     .map((k) => k.card);
 }
 
+const goodness = (c: Card) => Math.min(1, markOf(c));
+
 export function buildPersonalExplore(bank: Bank, profile: Profile, monthKey: string, nowMs: number): PersonalExplore {
   const unread = (c: Card) => !profile.seen.has(c.id);
   const weights = Object.entries(profile.weights).sort((a, b) => b[1] - a[1]);
@@ -272,7 +274,8 @@ export function buildPersonalExplore(bank: Bank, profile: Profile, monthKey: str
   const scored = bank.live
     .filter((c) => unread(c) && profile.topics.has(c.topic))
     .map((c) => ({ c, s: (profile.weights[c.topic] ?? 1) * fit(c, profile.levels[c.topic]) * leanOf(c, profile.taste) }))
-    .sort((a, b) => b.s - a.s || a.c.id.localeCompare(b.c.id));
+    // Good cards before the ones nobody has judged, the thrown ones last, and in each part what leans to the reader.
+    .sort((a, b) => goodness(b.c) - goodness(a.c) || b.s - a.s || a.c.id.localeCompare(b.c.id));
   // One per strand and at most two per subject, so "for you" is a spread and not one strand eight times.
   const forYou: Card[] = [];
   const strands = new Set<string>();

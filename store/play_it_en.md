@@ -76,7 +76,7 @@ A path for every subject
 Every subject has its path, and so do twelve skills, from critical thinking to money. Short chapters, a few steps each, in order: one theme at a time, then five questions at the end of the chapter, to see what stayed. You always know where you are and what comes next. The first step of every path is free.
 
 Explore, when your five are done
-Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Something new every day: a number to remember, a question with no right answer, a guess, a person worth knowing. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A maths problem a day. The big ideas of a bestseller in five cards, one book free every week. Short courses, five lessons each: the first you start is free.
+Today's challenge: the same five questions for everyone, a score out of 500, and a link to challenge a friend. Something new every day: a number to remember, a question with no right answer, a guess, a person worth knowing. The latest news, a story to a card, with the reports each one comes from. A line of the day, checked against where it was first written. A maths problem a day. The big ideas of a bestseller in five cards, three books free every week. Short courses, five lessons each: the first you start is free.
 
 A habit that stays small
 Five cards and you are done for the day. One notification a day, with a question from your cards; a streak with freezes for the day you forget; and widgets for your home screen.
@@ -127,7 +127,7 @@ Un percorso per ogni materia
 Ogni materia ha il suo percorso, e ce l'hanno anche dodici abilità, dal pensiero critico ai soldi. Capitoli brevi, poche tappe ciascuno, in ordine: un tema alla volta e, alla fine del capitolo, cinque domande per vedere cosa ti è rimasto. Sai sempre dove sei e cosa viene dopo. La prima tappa di ogni percorso è gratis.
 
 Esplora, quando hai finito le tue cinque
-La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Una cosa nuova ogni giorno: un numero da ricordare, una domanda senza risposta giusta, una stima, una persona da conoscere. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Un problema di matematica al giorno. Le grandi idee di un bestseller in cinque carte, un libro gratis ogni settimana. Corsi brevi, cinque lezioni l'uno: il primo che cominci è gratis.
+La sfida di oggi: le stesse cinque domande per tutti, un punteggio su 500 e un link per sfidare un amico. Una cosa nuova ogni giorno: un numero da ricordare, una domanda senza risposta giusta, una stima, una persona da conoscere. Le ultime notizie, una storia per carta, con gli articoli da cui viene ognuna. La frase del giorno, verificata là dove fu scritta per la prima volta. Un problema di matematica al giorno. Le grandi idee di un bestseller in cinque carte, tre libri gratis ogni settimana. Corsi brevi, cinque lezioni l'uno: il primo che cominci è gratis.
 
 Un'abitudine che resta piccola
 Cinque carte e per oggi hai finito. Una notifica al giorno, con una domanda dalle tue carte; una serie di giorni con i jolly per il giorno in cui te ne dimentichi; e i widget per la schermata Home.

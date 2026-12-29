@@ -1,7 +1,7 @@
 // Books in pills (explore/blocks/core/books_block.dart): a book's big ideas,
-// a card each, in the book's order; one book a week whole for everybody, set
-// apart at the head of the section, the rest two ideas free and then the way
-// to Astute+.
+// a card each, in the book's order; three books a week whole for everybody,
+// side by side at the head of the section, the rest two ideas free and then
+// the way to Astute+.
 //
 //   flutter test test/explore/books_test.dart
 import 'package:flutter/material.dart';
@@ -9,12 +9,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/data/topics.dart' show topicKeyForName;
 import 'package:astuto/explore/blocks/core/book_wall.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart';
+import 'package:astuto/explore/blocks/core/week_books.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/paths/path_steps.dart' show PathBars;
+import 'package:astuto/paths/paths.dart' show subjectPath;
+import 'package:astuto/remote/remote.dart';
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
@@ -31,6 +35,9 @@ Future<AppState> _app({bool plus = false, List<String> seen = const []}) async {
   await app.init();
   return app;
 }
+
+/// The minutes a book's page says.
+int _minutes(CardBook b) => PillBank.summaryOf(b.id)?.minutes ?? bookMinutes(b);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -64,6 +71,46 @@ void main() {
     expect(booksOf(PillBank.live, today: monday).first.id, now);
   });
 
+  test('three books a week are whole for everyone, the same from Monday to '
+      'Sunday, and none is back within a third of the turn', () {
+    final int books = booksOf(PillBank.live, today: monday).length;
+    final Map<String, int> last = {};
+    for (int week = 0; week < books; week++) {
+      final DateTime on = DateTime(2026, 12, 28 + 7 * week);
+      final List<String> free = freeBooksOf(PillBank.live, on);
+      expect(free.toSet(), hasLength(3), reason: '$on');
+      expect(free.first, bookOfTheWeek(PillBank.live, on));
+      final DateTime sunday = DateTime(on.year, on.month, on.day + 6, 23, 59);
+      expect(freeBooksOf(PillBank.live, sunday), free, reason: '$on');
+      for (final String b in free) {
+        if (last[b] case final int before) {
+          expect(week - before, greaterThanOrEqualTo(books ~/ 3), reason: b);
+        }
+        last[b] = week;
+      }
+    }
+    // Every book has had its turn.
+    expect(last, hasLength(books));
+  });
+
+  test('how many is the server\'s to say, and more only add to the same', () {
+    final DateTime on = DateTime(2026, 12, 30);
+    final List<String> three = freeBooksOf(PillBank.live, on);
+    // The ones the server lets be heard whole that week too
+    // (functions/src/books.test.ts).
+    expect(three, [
+      'this-is-your-brain-on-music',
+      'hit-makers',
+      'the-black-swan',
+    ]);
+    serverSays(numbers: {'books.free': 6});
+    final List<String> six = freeBooksOf(PillBank.live, on);
+    expect(six.toSet(), hasLength(6));
+    expect(six.take(3), three);
+    serverSays(numbers: {'books.free': 1});
+    expect(freeBooksOf(PillBank.live, on), [three.first]);
+  });
+
   test('a subject in view keeps only its books', () {
     final CardBook any = booksOf(PillBank.live, today: monday).first;
     final List<CardBook> only = booksOf(
@@ -82,8 +129,7 @@ void main() {
     addTearDown(tester.view.reset);
     final AppState app = await _app();
     final List<CardBook> books = booksOf(PillBank.live, today: app.today);
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-    final CardBook other = books.firstWhere((b) => b.id != weekly);
+    final CardBook other = books.firstWhere((b) => !freeThisWeek(app, b));
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -115,11 +161,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAstutoTheme(Brightness.light),
-        home: BookScreen(
-          app: app,
-          book: book,
-          weekly: bookOfTheWeek(PillBank.live, app.today),
-        ),
+        home: BookScreen(app: app, book: book),
       ),
     );
     for (var i = 0; i < 5; i++) {
@@ -130,11 +172,9 @@ void main() {
   testWidgets('a book\'s page: why it is worth the minutes, its ideas in '
       'order, the free ones open and the rest for Astute+', (tester) async {
     final AppState app = await _app();
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-    final CardBook other = booksOf(
-      PillBank.live,
-      today: app.today,
-    ).firstWhere((b) => b.id != weekly && PillBank.summaryOf(b.id) == null);
+    final CardBook other = booksOf(PillBank.live, today: app.today).firstWhere(
+      (b) => !freeThisWeek(app, b) && PillBank.summaryOf(b.id) == null,
+    );
     await page(tester, app, other);
     expect(find.text(other.book.title), findsWidgets);
     expect(find.text(other.book.badge), findsOneWidget);
@@ -168,13 +208,20 @@ void main() {
     );
   });
 
-  testWidgets('the book of the week, and every book on Astute+, open whole', (
-    tester,
-  ) async {
+  testWidgets('each of the week\'s books, and every book on Astute+, open '
+      'whole', (tester) async {
     final AppState free = await _app();
-    final CardBook weekly = booksOf(PillBank.live, today: free.today).first;
-    await page(tester, free, weekly);
-    expect(find.byIcon(Icons.lock_rounded), findsNothing);
+    final List<CardBook> week = weekBooks(
+      free,
+      booksOf(PillBank.live, today: free.today),
+    );
+    expect(week, hasLength(3));
+    for (final CardBook b in week) {
+      await page(tester, free, b);
+      expect(find.byIcon(Icons.lock_rounded), findsNothing, reason: b.id);
+      expect(find.text('Free this week'), findsOneWidget, reason: b.id);
+      await tester.pumpWidget(const SizedBox());
+    }
 
     final AppState plus = await _app(plus: true);
     final CardBook other = booksOf(PillBank.live, today: plus.today).last;
@@ -225,10 +272,16 @@ void main() {
     expect(find.textContaining(books[2].book.title), findsOneWidget);
   });
 
-  /// The library, the week's book the first of the turn, on a page tall
-  /// enough for every row of covers.
+  /// The library, the week's books first, on a page tall enough for every
+  /// row of covers.
   Future<List<CardBook>> library(WidgetTester tester, AppState app) async {
-    final List<CardBook> books = booksOf(PillBank.live, today: app.today);
+    final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
+    final List<CardBook> week = weekBooks(app, turn);
+    final List<CardBook> books = [
+      ...week,
+      for (final CardBook b in turn)
+        if (!week.contains(b)) b,
+    ];
     tester.view.physicalSize = Size(
       402,
       320.0 * ((books.length + 2) ~/ 3) + 400,
@@ -240,7 +293,7 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: buildAstutoTheme(Brightness.dark),
-        home: LibraryScreen(app: app, weekly: books.first.id),
+        home: LibraryScreen(app: app),
       ),
     );
     await tester.pump();
@@ -264,21 +317,21 @@ void main() {
       expect(find.byKey(ValueKey('book-${b.id}')), findsOneWidget);
     }
     expect(find.byType(BookProgress), findsNothing);
-    // In the first row the week's book says so, and the others keep that
-    // line's room, so the titles start on one line.
+    // The first row is the week's, and each says so over its title.
     final Finder weekly = find.byKey(const ValueKey('book-weekly'));
-    expect(weekly, findsOneWidget);
+    expect(weekly, findsNWidgets(3));
     final Set<double> titles = {
       for (final CardBook b in books.take(3))
         topIn(tester, b, find.text(b.book.title)),
     };
     expect(titles, hasLength(1));
-    expect(tester.getRect(weekly).top, lessThan(titles.first));
+    expect(tester.getRect(weekly.first).top, lessThan(titles.first));
+    expect(tester.getRect(weekly.last).top, lessThan(titles.first));
   });
 
   testWidgets('in the library, a row with a book begun has its dashes, on one '
       'line, over the titles', (tester) async {
-    final CardBook begun = booksOf(PillBank.live, today: DateTime.now())[1];
+    final CardBook begun = booksOf(PillBank.live, today: DateTime.now())[4];
     final List<CardBook> books = await library(
       tester,
       await _app(seen: [begun.cards.first.id]),
@@ -315,12 +368,25 @@ void main() {
     },
   ]);
 
-  testWidgets('on Explore the books are a window: the week\'s large, free '
-      'this week on the free plan, the others beside it in two rows of covers '
-      'as tall as it, with nothing written twice under them', (tester) async {
+  /// The week's free books, then the others, as the section lays them.
+  List<CardBook> laid(AppState app) {
+    final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
+    final List<CardBook> week = weekBooks(app, turn);
+    return [
+      ...week,
+      for (final CardBook b in turn)
+        if (!week.contains(b)) b,
+    ];
+  }
+
+  testWidgets('with books.wall on, the books are a window: the first of the '
+      'week\'s large, free this week on the free plan, the others beside it '
+      'in two rows of covers as tall as it, with nothing written twice under '
+      'them', (tester) async {
+    serverSays(flags: {'books.wall': true});
     final AppState app = await _app();
     final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
-    final List<CardBook> books = booksOf(PillBank.live, today: app.today);
+    final List<CardBook> books = laid(app);
     for (final (Size phone, double type) in const [
       (Size(390, 844), 1.0),
       (Size(320, 568), 1.0),
@@ -366,7 +432,8 @@ void main() {
 
   testWidgets('in the window a book begun says how far on the foot of its '
       'cover, one read whole has its tick', (tester) async {
-    final List<CardBook> books = booksOf(PillBank.live, today: monday);
+    serverSays(flags: {'books.wall': true});
+    final List<CardBook> books = laid(await readyApp({}, () => monday));
     final CardBook begun = books[1], whole = books[2];
     final AppState app = await readyApp({
       'knowit.seenIds': [
@@ -437,13 +504,155 @@ void main() {
     }
   });
 
-  testWidgets('with the shelf back (books.wall off) the book of the week is '
-      'set apart at the head, free this week on the free plan, and the others '
-      'follow in two rows', (tester) async {
-    serverSays(flags: {'books.wall': false});
+  testWidgets('on Explore the week\'s free books stand side by side at the '
+      'head, with nothing said twice, whole on a small phone in long '
+      'languages', (tester) async {
     final AppState app = await _app();
-    final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
-    final List<CardBook> books = booksOf(PillBank.live, today: app.today);
+    final List<CardBook> books = laid(app);
+    final List<CardBook> week = books.take(3).toList();
+    for (final (Size phone, double type, String tongue) in const [
+      (Size(390, 844), 1.0, 'en'),
+      (Size(320, 568), 1.0, 'de'),
+      (Size(320, 568), 2.0, 'fr'),
+    ]) {
+      await pumpSections(
+        tester,
+        CoreHost(app, language: tongue),
+        section,
+        size: phone,
+        text: type,
+        locale: Locale(tongue),
+      );
+      final String at = '$phone $type $tongue';
+      expect(tester.takeException(), isNull, reason: at);
+      final Finder panel = find.byKey(const ValueKey('week-books'));
+      final Rect ground = tester.getRect(panel);
+      final List<Rect> covers = [
+        for (final CardBook b in week)
+          tester.getRect(
+            find.descendant(
+              of: find.descendant(
+                of: panel,
+                matching: find.byKey(ValueKey('book-week-${b.id}')),
+              ),
+              matching: find.byType(BookCover),
+            ),
+          ),
+      ];
+      // On one line, as wide as one another, inside the panel.
+      expect(covers.map((c) => c.top).toSet(), hasLength(1), reason: at);
+      expect(covers[1].width, closeTo(covers[0].width, 0.5), reason: at);
+      expect(covers[0].right, lessThan(covers[1].left), reason: at);
+      expect(covers[1].right, lessThan(covers[2].left), reason: at);
+      for (final Rect c in covers) {
+        expect(ground.expandToInclude(c), ground, reason: at);
+      }
+      // The cover has the title: it is not written again under it.
+      for (final CardBook b in week) {
+        expect(
+          find.descendant(
+            of: find.byKey(ValueKey('book-week-${b.id}')),
+            matching: find.text('${_minutes(b)} min'),
+          ),
+          tongue == 'en' ? findsOneWidget : anything,
+          reason: b.id,
+        );
+        // Nor does the book stand again in the rows.
+        expect(
+          find.byKey(ValueKey('book-${b.id}'), skipOffstage: false),
+          findsNothing,
+          reason: b.id,
+        );
+      }
+      if (tongue == 'en') {
+        expect(find.text('Free this week'), findsOneWidget);
+        expect(find.text('New ones every Monday'), findsOneWidget);
+        expect(ground.height, lessThan(270));
+      }
+      expect(find.byType(BookWall), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a tap on one of the week\'s opens its page; one begun has its '
+      'bars, one read whole its tick', (tester) async {
+    final DateTime today = DateTime(2026, 12, 30);
+    final List<CardBook> books = laid(await readyApp({}, () => today));
+    final AppState app = await readyApp({
+      'knowit.seenIds': [
+        books[1].cards.first.id,
+        for (final Pill p in books[2].cards) p.id,
+      ],
+    }, () => today);
+    await pumpSections(tester, CoreHost(app), section);
+    Finder on(int i, Type what) => find.descendant(
+      of: find.byKey(ValueKey('book-week-${books[i].id}')),
+      matching: find.byType(what),
+    );
+    expect(on(0, BookProgress), findsNothing);
+    expect(on(1, BookProgress), findsOneWidget);
+    expect(on(2, BookProgress), findsNothing);
+    expect(on(1, BookStateBadge), findsNothing);
+    expect(on(2, BookStateBadge), findsOneWidget);
+    expect(
+      tester
+          .getSemantics(find.byKey(ValueKey('book-week-${books[1].id}')))
+          .label,
+      contains('1 of ${books[1].cards.length}'),
+    );
+    await tester.tap(find.byKey(ValueKey('book-week-${books[1].id}')));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      tester.widget<BookScreen>(find.byType(BookScreen)).book.id,
+      books[1].id,
+    );
+  });
+
+  testWidgets('the panel wears the deep colour of the first one\'s subject, '
+      'never Thinking\'s grey while another has a colour', (tester) async {
+    Remote.adopt(Remote.embedded);
+    addTearDown(Remote.reset);
+    for (int week = 0; week < 56; week++) {
+      final AppState app = await readyApp(
+        {},
+        () => DateTime(2026, 12, 28 + 7 * week),
+      );
+      final List<CardBook> books = weekBooks(
+        app,
+        booksOf(PillBank.live, today: app.today),
+      );
+      final List<Color> ground = weekGround(books);
+      // White words read on all of it, to its lightest.
+      for (final Color c in ground) {
+        expect(c.computeLuminance(), lessThan(0.19), reason: '$week $c');
+      }
+      expect(
+        ground[1],
+        isIn([
+          for (final CardBook b in books)
+            subjectPath(topicKeyForName(b.first.topic)!)!.tone![4],
+        ]),
+      );
+      if (books.any((b) => b.first.topic != 'Thinking')) {
+        final HSLColor land = HSLColor.fromColor(ground[1]);
+        expect(land.saturation, greaterThan(0.2), reason: 'week $week');
+      }
+    }
+  });
+
+  testWidgets('with one book free (books.free 1) it is set apart at the head, '
+      'large, and the others follow in two rows', (tester) async {
+    serverSays(numbers: {'books.free': 1});
+    final List<CardBook> turn = booksOf(PillBank.live, today: monday);
+    final String weekly = bookOfTheWeek(PillBank.live, monday)!;
+    // One of the rows under way: its row has the dashes.
+    final AppState app = await readyApp({
+      'knowit.seenIds': [turn[1].cards.first.id],
+    }, () => monday);
+    final List<CardBook> books = laid(app);
+    expect(books.first.id, weekly);
     await pumpSections(
       tester,
       CoreHost(app),
@@ -538,34 +747,33 @@ void main() {
     expect(tester.widget<BookScreen>(find.byType(BookScreen)).book.id, weekly);
   });
 
-  testWidgets('on Astute+ the week\'s book is set apart without the word '
+  testWidgets('on Astute+ the week\'s books are set apart without the word '
       'free, which is every book for them', (tester) async {
     final AppState app = await _app(plus: true);
-    final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
     await pumpSections(tester, CoreHost(app), section);
-    expect(find.byKey(ValueKey('book-week-$weekly')), findsOneWidget);
+    expect(find.byKey(const ValueKey('week-books')), findsOneWidget);
+    expect(find.text('Books of the week'), findsOneWidget);
     expect(find.text('Free this week'), findsNothing);
   });
 
-  testWidgets('on a subject\'s page without the week\'s book, its books are a '
-      'row and nothing is set apart', (tester) async {
+  testWidgets('on a subject\'s page without a book of the week, its books are '
+      'a row and nothing is set apart', (tester) async {
     final AppState app = await _app();
-    final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
-    final String weeklyTopic = booksOf(
-      PillBank.live,
-      today: app.today,
-    ).firstWhere((b) => b.id == weekly).first.topic;
-    final String topic = PillBank.live
-        .firstWhere((p) => p.book != null && p.topic != weeklyTopic)
-        .topic;
+    final List<CardBook> turn = booksOf(PillBank.live, today: app.today);
+    final Set<String> free = {
+      for (final CardBook b in weekBooks(app, turn)) b.first.topic,
+    };
+    final String topic = turn
+        .map((b) => b.first.topic)
+        .firstWhere((k) => !free.contains(k));
     final List<CardBook> theirs = booksOf(
       PillBank.live,
       today: app.today,
       subject: topic,
     );
-    expect(theirs.any((b) => b.id == weekly), isFalse);
     await pumpSections(tester, CoreHost(app, subject: topic), section);
-    expect(find.byKey(ValueKey('book-week-$weekly')), findsNothing);
+    expect(find.byKey(const ValueKey('week-books')), findsNothing);
+    expect(find.text('Free this week'), findsNothing);
     expect(find.byKey(ValueKey('book-${theirs.first.id}')), findsOneWidget);
   });
 

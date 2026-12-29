@@ -20,7 +20,7 @@ import '../courses/voice_player_view.dart' show showNowPlaying, voiceMiniShown;
 import '../data/book_summaries.dart';
 import '../data/books.dart';
 import '../data/pill_bank.dart';
-import '../explore/blocks/core/books_block.dart' show BookCover;
+import '../explore/blocks/core/books_block.dart' show BookCover, bookWhole;
 import '../l10n/l10n.dart';
 import '../models/book_summary.dart';
 import '../state/app_state.dart';
@@ -28,7 +28,6 @@ import 'book_player.dart';
 import 'book_player_view.dart' show bookHeard, startBookAudio;
 import 'player_room.dart';
 import 'resume_kept.dart';
-import 'summary_entry.dart' show summaryWhole;
 
 /// What is waiting, found in the bank or the courses; null when nothing is,
 /// when it is too old ([kResumeDays]), or when it cannot be heard now.
@@ -225,11 +224,7 @@ class ResumeDock extends StatelessWidget {
     }
     final BuildContext? under = BookPlayerRoom.navigator.currentContext;
     if (under == null || !under.mounted) return;
-    final bool whole = summaryWhole(
-      app,
-      book,
-      bookOfTheWeek(PillBank.live, app.today),
-    );
+    final bool whole = bookWhole(app, book);
     final SummaryPlace? place = app.summaries.placeOf(book.id);
     int at = place != null && place.underway ? place.part : 0;
     if (at >= summary.parts.length || (!whole && at > 0)) at = 0;

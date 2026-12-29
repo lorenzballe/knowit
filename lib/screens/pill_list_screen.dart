@@ -87,15 +87,18 @@ class _PillListScreenState extends State<PillListScreen> {
             Semantics(
               button: true,
               child: GestureDetector(
-                onTap: () => openDeckViewer(
-                  context,
-                  widget.app,
-                  _pills,
-                  widget.title,
-                  initialIndex: at + k,
-                  countsAsRead: true,
-                  source: widget.source,
-                ),
+                onTap: () {
+                  noteOpened(widget.app, c, widget.source);
+                  openDeckViewer(
+                    context,
+                    widget.app,
+                    _pills,
+                    widget.title,
+                    initialIndex: at + k,
+                    countsAsRead: true,
+                    source: widget.source,
+                  );
+                },
                 child: BoxTile(pill: c, box: Size(wide, tall), read: read(c)),
               ),
             ),

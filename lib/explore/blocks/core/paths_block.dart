@@ -356,10 +356,15 @@ class PathMore extends StatelessWidget {
     this.line,
     this.go,
     this.onOpen,
+    this.shade,
   });
 
   final AppState app;
   final CardPath path;
+
+  /// The shade the cards before it wore (lib/paths/path_steps.dart), where
+  /// it is not their subject's own colour.
+  final Color? shade;
 
   /// The words of whoever opened the cards, when they are not a course on
   /// its own but a step of a path (lib/paths/path_steps.dart): the step's
@@ -379,7 +384,7 @@ class PathMore extends StatelessWidget {
     return Container(
       key: const ValueKey('path-more'),
       decoration: BoxDecoration(
-        color: style.color,
+        color: shade ?? style.color,
         borderRadius: BorderRadius.circular(34),
       ),
       padding: const EdgeInsets.fromLTRB(28, 28, 28, 22),
@@ -488,7 +493,7 @@ class PathMore extends StatelessWidget {
             key: const ValueKey('path-more-go'),
             label: go ?? context.l10n.pathMoreGo,
             ink: ink,
-            ground: style.color,
+            ground: shade ?? style.color,
             onTap: () => requirePlus(context, app, () {
               // Back through the plans with Astute+: the rest of the path,
               // where the free cards left it.

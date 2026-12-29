@@ -3078,7 +3078,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get nudgeTitle => 'Твои пять готовы';
 
   @override
-  String get nudgeBookTitle => 'Бесплатная книга этой недели';
+  String get nudgeBookTitle => 'Бесплатно на этой неделе';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -7612,7 +7612,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get bookMoreLine =>
-      'Вся книга с Astute+, а каждую неделю одна книга бесплатно.';
+      'Вся книга с Astute+, а каждую неделю новые книги бесплатно.';
 
   @override
   String get bookMoreGo => 'Читать всю книгу';
@@ -8038,7 +8038,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String summaryGateLine(int parts) {
-    return 'Все части ($parts), чтобы читать и слушать, в каждой книге. Книга недели бесплатна для всех.';
+    return 'Все части ($parts), чтобы читать и слушать, в каждой книге. Книги недели бесплатны для всех.';
   }
 
   @override
@@ -9695,7 +9695,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paywallCompareDaily => 'Пять карточек в день';
 
   @override
-  String get paywallCompareWeekly => 'Книга недели';
+  String get paywallCompareWeekly => 'Книги недели';
 
   @override
   String get libraryTitle => 'Библиотека';
@@ -10801,7 +10801,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBooksLine =>
-      'Бесплатно — книга недели. С Astute+ — все, читать или слушать.';
+      'Бесплатно — книги недели. С Astute+ — все, читать или слушать.';
 
   @override
   String get restoreShort => 'Восстановить';
@@ -11164,7 +11164,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get giftLossBooks =>
-      'Одна бесплатная книга в неделю и твой первый курс. Остальное — в Astute+.';
+      'Бесплатные книги недели и твой первый курс. Остальное — в Astute+.';
 
   @override
   String get topTenTitle => 'Топ-10 от Astute';
@@ -11187,4 +11187,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String dailyTomorrow(String what) {
     return 'Завтра: $what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return 'Сначала — «$step».';
+  }
+
+  @override
+  String get pathFirstLine =>
+      'В бесплатном плане каждый шаг открывается, когда пройден предыдущий. С Astute+ можно забежать вперёд.';
+
+  @override
+  String get pathSkipAhead => 'Забежать вперёд с Astute+';
+
+  @override
+  String get booksOfTheWeek => 'Книги недели';
+
+  @override
+  String get booksNewMonday => 'Новые каждый понедельник';
 }

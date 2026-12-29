@@ -563,7 +563,7 @@ void main() {
       await open(tester, 'paths');
       expect(line(tester), startsWith('Your first course is free, all of it.'));
       await open(tester, 'book summary');
-      expect(line(tester), startsWith('Free, this week’s book.'));
+      expect(line(tester), startsWith('Free, this week’s books.'));
       await open(tester, 'listen');
       expect(line(tester), startsWith('Free, the first of the day.'));
     });

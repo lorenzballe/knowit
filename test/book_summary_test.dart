@@ -105,10 +105,10 @@ CardBook _book(AppState app, String id) =>
 BookSummary _summaryOf(String id) =>
     BookSummaries.instance.inHand(PillBank.summaryOf(id)!)!;
 
-/// A summarised book that is not this week's free one.
+/// A summarised book that is not free this week.
 String _notWeekly(AppState app) {
-  final String? weekly = bookOfTheWeek(PillBank.live, app.today);
-  return _summarised.firstWhere((b) => b != weekly);
+  final List<String> free = freeBooksOf(PillBank.live, app.today);
+  return _summarised.firstWhere((b) => !free.contains(b));
 }
 
 void main() {
@@ -178,14 +178,13 @@ void main() {
     WidgetTester tester,
     AppState app,
     CardBook book, {
-    String? weekly,
     Size size = const Size(420, 2200),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      frame(app, BookScreen(app: app, book: book, weekly: weekly)),
+      frame(app, BookScreen(app: app, book: book)),
     );
     await settle(tester, 5);
   }
@@ -293,7 +292,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      frame(app, BookScreen(app: app, book: book, weekly: null)),
+      frame(app, BookScreen(app: app, book: book)),
     );
     await settle(tester, 4);
     await tester.tap(find.byKey(const ValueKey('summary-read')));
@@ -358,7 +357,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      frame(app, BookScreen(app: app, book: book, weekly: null)),
+      frame(app, BookScreen(app: app, book: book)),
     );
     await settle(tester, 4);
     await tester.tap(find.byKey(const ValueKey('summary-read')));
@@ -390,11 +389,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('the week\'s free book reads whole on the free plan: no lock, '
-      'no offer', (tester) async {
-    final AppState app = await readyApp();
+  testWidgets('each of the week\'s free books reads whole on the free plan: '
+      'no lock, no offer', (tester) async {
     const String id = 'influence';
-    await bookPage(tester, app, _book(app, id), weekly: id);
+    final DateTime week = weekFree(id);
+    final AppState app = await readyApp({}, () => week);
+    await bookPage(tester, app, _book(app, id));
     expect(find.byKey(const ValueKey('summary-free-note')), findsNothing);
     expect(find.byIcon(Icons.lock_rounded), findsNothing);
     expect(tester.takeException(), isNull);
@@ -765,7 +765,7 @@ void main() {
       }
 
       // The book's page, the part being read lit, scrolled through.
-      await show(BookScreen(app: app, book: book, weekly: null));
+      await show(BookScreen(app: app, book: book));
       final Finder page = find.byType(Scrollable).first;
       bool sawRead = false, sawParts = false;
       for (int i = 0; i < 12; i++) {

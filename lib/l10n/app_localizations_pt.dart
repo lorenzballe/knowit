@@ -2801,7 +2801,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nudgeTitle => 'As tuas cinco estão prontas';
 
   @override
-  String get nudgeBookTitle => 'O livro grátis desta semana';
+  String get nudgeBookTitle => 'Grátis esta semana';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -7143,7 +7143,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get bookMoreLine =>
-      'O livro inteiro com o Astute+, e todas as semanas um livro grátis.';
+      'O livro inteiro com o Astute+, e todas as semanas livros novos grátis.';
 
   @override
   String get bookMoreGo => 'Ler o livro inteiro';
@@ -7558,7 +7558,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String summaryGateLine(int parts) {
-    return 'As $parts partes, para ler e ouvir, de cada livro. O livro da semana é grátis para todos.';
+    return 'As $parts partes, para ler e ouvir, de cada livro. Os livros da semana são grátis para todos.';
   }
 
   @override
@@ -9158,7 +9158,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get paywallCompareDaily => 'Cinco cartas por dia';
 
   @override
-  String get paywallCompareWeekly => 'O livro da semana';
+  String get paywallCompareWeekly => 'Os livros da semana';
 
   @override
   String get libraryTitle => 'Biblioteca';
@@ -10236,7 +10236,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallBooksLine =>
-      'Grátis, o livro da semana. Com Astute+, todos, para ler ou ouvir.';
+      'Grátis, os livros da semana. Com Astute+, todos, para ler ou ouvir.';
 
   @override
   String get restoreShort => 'Restaurar';
@@ -10583,7 +10583,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get giftLossBooks =>
-      'Um livro grátis por semana e o teu primeiro curso. Os outros ficam no Astute+.';
+      'Os livros grátis da semana e o teu primeiro curso. Os outros ficam no Astute+.';
 
   @override
   String get topTenTitle => 'O top 10 da Astute';
@@ -10606,4 +10606,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String dailyTomorrow(String what) {
     return 'Amanhã: $what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return 'Primeiro, $step.';
+  }
+
+  @override
+  String get pathFirstLine =>
+      'No plano gratuito, cada passo abre quando terminas o anterior. Com o Astute+ podes saltar à frente.';
+
+  @override
+  String get pathSkipAhead => 'Saltar à frente com o Astute+';
+
+  @override
+  String get booksOfTheWeek => 'Livros da semana';
+
+  @override
+  String get booksNewMonday => 'Novos todas as segundas';
 }

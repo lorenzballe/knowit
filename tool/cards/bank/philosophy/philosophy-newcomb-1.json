@@ -29,7 +29,7 @@
   "figure": "none",
   "scene": {
     "type": "poll",
-    "who": "31,000 Guardian readers, Bellos 2016",
+    "who": "32,000 Guardian readers, Bellos 2016",
     "questions": [
       {
         "options": [
@@ -51,5 +51,6 @@
   "source": "Nozick, 1969; Bellos, The Guardian, 2016",
   "source_kind": "book",
   "reference": "Nozick, Newcomb's Problem and Two Principles of Choice, in Rescher (ed.), Essays in Honor of Carl G. Hempel, Reidel, 1969; Alex Bellos, Newcomb's problem poll, The Guardian, 2016",
-  "written": "2026-10-06"
+  "written": "2026-10-06",
+  "pick": 1
 }

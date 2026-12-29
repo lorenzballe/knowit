@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import '../models/pill.dart';
 import '../models/place.dart';
 import '../remote/knobs.dart';
+import 'day_rules.dart';
 import 'pill_bank.dart';
 import 'topics.dart';
 
@@ -161,6 +162,190 @@ bool dealableOn(Pill p, DateTime date) {
   return scene is! NewsScene || !scene.expiredOn(date);
 }
 
+/// The reader's mix, as every draw of theirs reads it.
+///
+/// Thinking is on every deck for its cards that ask, which are the training,
+/// and never on the wheel: it weighs what the subject held highest does. One
+/// of its cards that only tells is dealt once the mix runs out, as a card of
+/// a subject given no weight is.
+class _Mix {
+  _Mix({
+    required Set<String>? topics,
+    required this.weights,
+    required this.genresOff,
+    required this.strandsOff,
+    required this.exclude,
+  }) : _wanted = {
+         for (final String key in topics ?? const <String>{})
+           ?kTopics[key]?.name,
+       };
+
+  /// The mix as the reader set it, 0..1 by topic key; empty, every subject
+  /// alike.
+  final Map<String, double> weights;
+  final Set<String> genresOff;
+  final Set<String> strandsOff;
+
+  /// The ids already read.
+  final Set<String> exclude;
+  final Set<String> _wanted;
+
+  static final Map<String, String> _keyOf = {
+    for (final e in kTopics.entries) e.value.name: e.key,
+  };
+  static final String _thinking = kTopics['thinking']!.name;
+
+  bool _training(Pill p) =>
+      p.topic == _thinking && !weights.containsKey('thinking');
+
+  // A strand is on unless it, or the genre it sits under, was turned off.
+  bool _strandOn(String strand) =>
+      !strandsOff.contains(strand) &&
+      !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
+
+  bool onTopic(Pill p) => _wanted.isEmpty || _wanted.contains(p.topic);
+
+  /// On the mix through any strand it is about: a card on tides is the Moon
+  /// and also Gravity, and a reader who kept either keeps it. A subject the
+  /// reader picked but gave no weight waits until the weighted ones run out.
+  bool onMix(Pill p) =>
+      onTopic(p) &&
+      (_training(p)
+          ? p.asksSomething
+          : weights.isEmpty || (weights[_keyOf[p.topic]] ?? 0) > 0) &&
+      (p.strands.isEmpty || p.strands.any(_strandOn));
+
+  /// A card that builds on others waits for them, where the day can spare
+  /// it: it goes behind the cards that stand alone, not out of the deck.
+  bool ready(Pill p) => p.buildsOn.every(exclude.contains);
+
+  /// How much of its subject [said] asks for: the mix itself, or the mix as
+  /// the reader's gestures leaned it.
+  double weightOf(Map<String, double> said, Pill p) {
+    if (said.isEmpty) return 1;
+    if (_training(p) && !said.containsKey('thinking')) {
+      return p.asksSomething ? said.values.reduce(math.max) : 0;
+    }
+    return said[_keyOf[p.topic]] ?? 0;
+  }
+
+  /// How many tiers the cards not read yet stand in; those already read
+  /// come after them all, in the same order.
+  static const int tiers = 6;
+
+  /// Where [p] stands before any weight is counted. On the mix, ready and
+  /// good; on the mix and ready but a loved one whose day this is not
+  /// ([hold]); on the mix and ready but judged by nobody; on the mix but
+  /// waiting for a card it builds on; on a subject of the reader's but under
+  /// a genre turned off; and last off the subjects altogether, which is how
+  /// a day stays full when the mix is narrow.
+  int tierOf(Pill p, {required bool goodFirst, required bool hold}) {
+    final int read = exclude.contains(p.id) ? tiers : 0;
+    if (!onMix(p)) return read + (onTopic(p) ? 4 : 5);
+    if (!ready(p)) return read + 3;
+    if (!goodFirst) return read;
+    final int mark = markOf(p);
+    return read + (mark >= 2 && hold ? 1 : (mark > 0 ? 0 : 2));
+  }
+}
+
+/// The good cards, and the loved among them, the reader has not read on
+/// their mix and is ready for: how many ask, and how many tell.
+({AskTell good, AskTell loved}) stockOf(
+  DateTime date, {
+  Set<String>? topics,
+  Map<String, double> mix = const {},
+  Set<String> genresOff = const {},
+  Set<String> strandsOff = const {},
+  Set<String> exclude = const {},
+}) {
+  final _Mix theirs = _Mix(
+    topics: topics,
+    weights: mix,
+    genresOff: genresOff,
+    strandsOff: strandsOff,
+    exclude: exclude,
+  );
+  int goodAsks = 0, goodReads = 0, lovedAsks = 0, lovedReads = 0;
+  for (final Pill p in PillBank.cards) {
+    final int mark = markOf(p);
+    if (mark <= 0 ||
+        exclude.contains(p.id) ||
+        !dealableOn(p, date) ||
+        !theirs.onMix(p) ||
+        !theirs.ready(p)) {
+      continue;
+    }
+    p.asksSomething ? goodAsks++ : goodReads++;
+    if (mark >= 2) p.asksSomething ? lovedAsks++ : lovedReads++;
+  }
+  return (
+    good: (asks: goodAsks, reads: goodReads),
+    loved: (asks: lovedAsks, reads: lovedReads),
+  );
+}
+
+/// The draw both halves of a day are dealt from: every card of the bank that
+/// may be dealt on [date] in its tier ([_Mix.tierOf]), its lot drawn by
+/// [rng] before anything is weighed, so what is weighed never moves it.
+/// [weigh] is what the reader makes of a card; [inOrder] deals a tier as it
+/// was shuffled instead, one card of each subject first.
+DayRace _raceOf(
+  DateTime date,
+  _Mix mix,
+  double Function(Pill) weigh, {
+  required math.Random rng,
+  required DayRecipe recipe,
+  required bool hold,
+  required int? day,
+  required List<Pill> held,
+  bool inOrder = false,
+}) {
+  final List<Pill> pool = [
+    for (final Pill p in PillBank.cards)
+      if (dealableOn(p, date)) p,
+  ]..shuffle(rng);
+  final List<List<Pill>> tiers = List.generate(_Mix.tiers * 2, (_) => []);
+  final List<List<double>> lots = List.generate(_Mix.tiers * 2, (_) => []);
+  for (final Pill p in pool) {
+    final int tier = mix.tierOf(p, goodFirst: recipe.goodFirst, hold: hold);
+    tiers[tier].add(p);
+    lots[tier].add(rng.nextDouble().clamp(1e-12, 1.0));
+  }
+  return DayRace(
+    tiers,
+    (tier, cards) {
+      if (inOrder) {
+        final Map<Pill, int> at = {
+          for (final (int i, Pill p) in _oneTopicFirst(cards).indexed) p: i,
+        };
+        return [for (final Pill p in cards) at[p]! + 1];
+      }
+      final double Function(Pill) drawing = cardWeights(cards, day);
+      // A subject weighs what the mix asks for it, however many cards it has
+      // left here: with a hundred good cards of one and seven of another,
+      // the one that has more of them is not the one asked for more.
+      final Map<String, int> left = {};
+      for (final Pill p in cards) {
+        left[p.topic] = (left[p.topic] ?? 0) + 1;
+      }
+      double keyOf(Pill p, double lot) {
+        final double share = recipe.goodFirst ? 100 / left[p.topic]! : 1;
+        final double w = weigh(p) * drawing(p) * share;
+        // A subject pushed all the way in still exists: it just goes last,
+        // which is what keeps a day full when the mix is narrow.
+        return -math.log(lot) / (w <= 0 ? 1e-6 : w);
+      }
+
+      return [
+        for (final (int i, Pill p) in cards.indexed) keyOf(p, lots[tier][i]),
+      ];
+    },
+    held: held,
+    lately: recipe.lately,
+  );
+}
+
 /// Deterministic pills for a day — the same date, topic mix and reading
 /// history always yield the same set and order, so the deck doesn't reshuffle
 /// mid-day or across devices.
@@ -169,6 +354,13 @@ bool dealableOn(Pill p, DateTime date) {
 /// holds the ids already read on earlier days, which are kept out until the
 /// pool runs dry. When too few pills match, the rest of the pool tops the deck
 /// back up so a day is never short.
+///
+/// The same dealer as the server's (dealOwn, functions/src/deal.ts): unread
+/// before read, good before what nobody has judged, on the mix before off it,
+/// ready before waiting for a card it builds on; and among equals a race over
+/// how much of its subject the mix asks for, how well it suits the reader's
+/// level and their taste, a card like the ones before it waiting
+/// (lib/data/day_rules.dart).
 List<Pill> pillsForDate(
   DateTime date, {
   Set<String>? topics,
@@ -178,6 +370,11 @@ List<Pill> pillsForDate(
   /// How much of each subject the reader asked for, 0..1 by topic key. When
   /// this is empty the deck spreads evenly, which is what it always did.
   Map<String, double> weights = const {},
+
+  /// The mix as the reader set it, where [weights] is that mix leaned or
+  /// sharpened: a subject they gave nothing stays off it, whatever the lean
+  /// made of it. Without it, [weights] says.
+  Map<String, double>? mix,
 
   /// How much of each subject the reader says they already know, by topic
   /// key: 0 curious, 1 some, 2 solid. Absent means 1. It does not change
@@ -214,73 +411,50 @@ List<Pill> pillsForDate(
   /// Which of the reader's days this is, 0 for the first: a drawn card
   /// weighs most in their first week ([cardWeights]).
   int? day,
+
+  /// What is said of the day before a card is drawn.
+  DayRecipe recipe = const DayRecipe(),
+
+  /// How many of the day's loved cards are among these, dealt first; null
+  /// deals them as the draw brings them.
+  int? loved,
+
+  /// How many of these may be good cards ([goodToday]); null, as many as
+  /// there are.
+  AskTell? good,
+
+  /// The cards the day already holds: the draw steers round what is like
+  /// them.
+  List<Pill> held = const [],
 }) {
   final seed = date.year * 10000 + date.month * 100 + date.day;
-  final pool = PillBank.cards.where((p) => dealableOn(p, date)).toList();
-  pool.shuffle(Random(seed));
-
-  final wanted = <String>{};
-  for (final key in topics ?? const <String>{}) {
-    final style = kTopics[key];
-    if (style != null) wanted.add(style.name);
-  }
-
-  bool onTopic(Pill p) => wanted.isEmpty || wanted.contains(p.topic);
-  // A strand is on unless it, or the genre it sits under, was turned off.
-  bool strandOn(String strand) =>
-      !strandsOff.contains(strand) &&
-      !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
-  // On the mix through any strand it is about: a card on tides is the
-  // Moon and also Gravity, and a reader who kept either keeps it.
-  bool onMix(Pill p) =>
-      onTopic(p) && (p.strands.isEmpty || p.strands.any(strandOn));
-  // A card that builds on others waits for them, where the day can spare
-  // it: it goes behind the cards that stand alone, not out of the deck.
-  bool ready(Pill p) => p.buildsOn.every(exclude.contains);
-
-  // Best to worst. Unread before read, and inside each: on the mix and
-  // ready, on the mix but waiting for a card it builds on, on the subject
-  // but under a genre turned off, off the subject altogether — the last
-  // three being how a day stays full when the mix is narrow.
-  int tierOf(Pill p) {
-    final int read = exclude.contains(p.id) ? 4 : 0;
-    if (onMix(p)) return read + (ready(p) ? 0 : 1);
-    if (onTopic(p)) return read + 2;
-    return read + 3;
-  }
-
-  final tiers = List.generate(8, (_) => <Pill>[]);
-  for (final p in pool) {
-    tiers[tierOf(p)].add(p);
-  }
-
-  // With a mix, a level or a taste to honour, order by it. Without any,
-  // spread the topics out so a day never opens with two of the same
-  // subject running together.
-  final byName = {
-    for (final entry in kTopics.entries)
-      entry.value.name: weights[entry.key] ?? 0.0,
-  };
-  final levelByName = {
+  final _Mix theirs = _Mix(
+    topics: topics,
+    weights: mix ?? weights,
+    genresOff: genresOff,
+    strandsOff: strandsOff,
+    exclude: exclude,
+  );
+  final Map<String, int> levelByName = {
     for (final entry in kTopics.entries)
       if (levels[entry.key] != null) entry.value.name: levels[entry.key]!,
   };
-  final bool plain = weights.isEmpty && levels.isEmpty && taste.isEmpty;
-  final ordered = [
-    for (final tier in tiers)
-      plain
-          ? _oneTopicFirst(tier)
-          : _weightedOrder(
-              tier,
-              weights.isEmpty
-                  ? {for (final name in byName.keys) name: 1.0}
-                  : byName,
-              Random(seed),
-              levels: levelByName,
-              taste: taste,
-              day: day,
-            ),
-  ];
+  final DayRace race = _raceOf(
+    date,
+    theirs,
+    (p) =>
+        theirs.weightOf(weights, p) *
+        _fit(p, levelByName[p.topic], gentle: recipe.gentle) *
+        leanOf(p, taste),
+    rng: Random(seed),
+    recipe: recipe,
+    hold: loved != null,
+    day: day,
+    held: held,
+    // With no mix, level or taste to honour, spread the topics out so a day
+    // never opens with two of the same subject running together.
+    inOrder: weights.isEmpty && levels.isEmpty && taste.isEmpty,
+  );
 
   // Fill the asking slots first, then top the day up with reading. Both
   // fall back to whatever is left, so a reader who has turned every asking
@@ -295,64 +469,68 @@ List<Pill> pillsForDate(
   const maxDebates = 1;
   var debates = debatesDealt;
   final strands = {...strandsDealt};
+  final ration = GoodRation(good);
+  final deck = <Pill>[];
+  int asked() => deck.where((p) => p.asksSomething).length;
+  bool room(Pill p) => p.asksSomething
+      ? asked() < wantAsks
+      : deck.length - asked() < count - wantAsks;
+  void admit(Pill p) {
+    if (p.challenge is TakeASide) debates++;
+    ration.spend(p);
+    race.take(p);
+    deck.add(p);
+    if (p.strand.isNotEmpty) strands.add(p.strand);
+  }
 
   // Takes up to [n] cards a tier at a time, and inside a tier the ones on
   // a strand the day has not got yet before a second card of the same
   // strand: two cards on tides is one card on tides told twice. The rule
   // never crosses a tier — a reader who asked for one subject gets a
   // second card of a strand before a card of another subject.
-  List<Pill> take(int n, bool Function(Pill) wants) {
-    final picked = <Pill>[];
-    bool admit(Pill p) {
-      if (p.challenge is TakeASide) {
-        if (debates >= maxDebates) return false;
-        debates++;
-      }
-      picked.add(p);
-      if (p.strand.isNotEmpty) strands.add(p.strand);
-      return true;
-    }
-
-    for (final tier in ordered) {
-      final held = <Pill>[];
-      for (final p in tier.where(wants)) {
-        if (picked.length >= n) break;
-        if (p.strand.isNotEmpty && strands.contains(p.strand)) {
-          held.add(p);
-          continue;
+  void take(int n, bool Function(Pill) wants, {int? to}) {
+    var got = 0;
+    for (var tier = 0; tier < (to ?? race.tiers) && got < n; tier++) {
+      for (final again in const [false, true]) {
+        while (got < n) {
+          final Pill? p = race.best(
+            tier,
+            (x) =>
+                wants(x) &&
+                (x.challenge is! TakeASide || debates < maxDebates) &&
+                ration.allows(x) &&
+                (again || x.strand.isEmpty || !strands.contains(x.strand)),
+          );
+          if (p == null) break;
+          admit(p);
+          got++;
         }
-        admit(p);
       }
-      for (final p in held) {
-        if (picked.length >= n) break;
-        admit(p);
-      }
-      if (picked.length >= n) break;
     }
-    return picked;
   }
 
+  // The day's loved card first, where the day has one: it takes a
+  // question's place or a read's, whichever it is.
+  take(min(loved ?? 0, count), (p) => markOf(p) >= 2 && room(p), to: 2);
+  // Then one from the subjects the reader loves, when the day has none yet:
+  // a good one while there is one, any after that. A reader who loves art
+  // and has read every good card of it is still a reader who loves art.
+  final Set<String> claimed = {
+    for (final String key in recipe.claimed) ?kTopics[key]?.name,
+  };
+  bool isTheirs(Pill p) => claimed.contains(p.topic);
+  if (recipe.goodFirst && ![...deck, ...held].any(isTheirs)) {
+    take(min(1, count - deck.length), (p) => isTheirs(p) && room(p), to: 3);
+  }
   // The first question the day asks is one its page marks, when there is
   // one: a page that asks and marks nothing is a question, but a day of
-  // them only would grade nothing. As the server deals it (functions/src/deal.ts).
-  final marked = take(min(1, wantAsks), (p) => p.asksSomething && p.isGraded);
-  final asks = [
-    ...marked,
-    ...take(
-      wantAsks - marked.length,
-      (p) => p.asksSomething && !marked.contains(p),
-    ),
-  ];
-  final reads = take(count - asks.length, (p) => !p.asksSomething);
-
-  final deck = [...asks, ...reads];
+  // them only would grade nothing.
+  bool marked(Pill p) => p.asksSomething && p.isGraded;
+  if (!deck.any(marked)) take(min(1, wantAsks - asked()), marked);
+  take(wantAsks - asked(), (p) => p.asksSomething);
+  take(count - deck.length, (p) => !p.asksSomething);
   if (deck.length < count) {
-    deck.addAll(
-      ordered
-          .expand((tier) => tier)
-          .where((p) => !deck.contains(p))
-          .take(count - deck.length),
-    );
+    deck.addAll(race.rest.take(count - deck.length).toList());
   }
   return arrangeDay(deck);
 }
@@ -364,7 +542,8 @@ List<Pill> pillsForDate(
 /// subjects they kept on, as much of each as the mix asks for, and never a
 /// genre or a strand they turned off. The mix is theirs on either plan.
 /// No level, no taste and no review, which is the difference with the
-/// cards chosen for them, and the reason it can be seen every morning.
+/// cards chosen for them, and the reason it can be seen every morning. At
+/// random among the good ones, while one is unread.
 ///
 /// Never a card already read while one is unread, never a card before the
 /// one it builds on, and a subject or a strand the day already holds only
@@ -392,6 +571,10 @@ List<Pill> pillsAtRandom(
   /// what they keep throwing down. A dislike counts here, a liking does not.
   Map<String, double> taste = const {},
 
+  /// How much of a subject is left of what the mix asks, 0 to 1 by topic
+  /// key, where the reader's gestures turned them away from it.
+  Map<String, double> cooled = const {},
+
   /// Subjects and strands the day already holds, by the name a card
   /// carries and by strand id.
   Set<String> topicsDealt = const {},
@@ -400,88 +583,37 @@ List<Pill> pillsAtRandom(
   /// Which of the reader's days this is, 0 for the first: inside a
   /// subject, a drawn card weighs most in their first week.
   int? day,
+
+  /// What is said of the day before a card is drawn, how many of its loved
+  /// cards are among these, how many of these may be good ones, and what
+  /// the day already holds: as in [pillsForDate].
+  DayRecipe recipe = const DayRecipe(),
+  int? loved,
+  AskTell? good,
+  List<Pill> held = const [],
 }) {
   if (count <= 0) return const [];
-  // Summed rather than chained, so the order the history is held in
-  // cannot change the seed.
-  var seed = stableHash(dateKey(date));
-  for (final id in exclude) {
-    seed = (seed + stableHash(id)) & 0x1FFFFFFF;
-  }
-  final rng = Random(seed);
-  final pool = PillBank.cards.where((p) => dealableOn(p, date)).toList()
-    ..shuffle(rng);
+  final _Mix theirs = _Mix(
+    topics: topics,
+    weights: weights,
+    genresOff: genresOff,
+    strandsOff: strandsOff,
+    exclude: exclude,
+  );
+  final DayRace race = _raceOf(
+    date,
+    theirs,
+    (p) =>
+        theirs.weightOf(weights, p) *
+        math.min(1, math.min(leanOf(p, taste), cooled[_Mix._keyOf[p.topic]] ?? 1)),
+    rng: Random(historySeed(dateKey(date), exclude)),
+    recipe: recipe,
+    hold: loved != null,
+    day: day,
+    held: held,
+  );
 
-  final wanted = <String>{
-    for (final key in topics ?? const <String>{}) ?kTopics[key]?.name,
-  };
-  bool onTopic(Pill p) => wanted.isEmpty || wanted.contains(p.topic);
-  bool strandOn(String strand) =>
-      !strandsOff.contains(strand) &&
-      !genresOff.contains(strand.substring(0, strand.lastIndexOf('.')));
-  // A subject the reader picked but gave no weight is drawn only once the
-  // weighted ones run out: the cards at random follow the mix as it was set.
-  bool weighted(Pill p) {
-    if (weights.isEmpty) return true;
-    final String? key = kTopics.entries
-        .where((e) => e.value.name == p.topic)
-        .firstOrNull
-        ?.key;
-    return (weights[key] ?? 0) > 0;
-  }
-
-  // Thinking is on every deck for its cards that ask: they are the
-  // training. One of its cards that only tells is drawn at random only
-  // once the mix runs out, as a subject given no weight is.
-  final String thinking = kTopics['thinking']!.name;
-  bool training(Pill p) => p.topic != thinking || p.asksSomething;
-  bool onMix(Pill p) =>
-      onTopic(p) &&
-      weighted(p) &&
-      training(p) &&
-      (p.strands.isEmpty || p.strands.any(strandOn));
-  bool ready(Pill p) => p.buildsOn.every(exclude.contains);
-
-  // The same tiers as the reader's own: unread before read, and inside
-  // each on the mix and ready, on the mix but waiting, on the subject
-  // under a genre turned off, off the subject altogether.
-  int tierOf(Pill p) {
-    final int read = exclude.contains(p.id) ? 4 : 0;
-    if (onMix(p)) return read + (ready(p) ? 0 : 1);
-    if (onTopic(p)) return read + 2;
-    return read + 3;
-  }
-
-  // Inside a tier, the exponential race on the mix alone: every card keeps
-  // a chance in proportion to how much of its subject the reader asked for.
-  final Map<String, double> mixByName = {
-    for (final entry in kTopics.entries)
-      entry.value.name: weights.isEmpty ? 1.0 : weights[entry.key] ?? 0.0,
-  };
-  // And inside a subject a drawn card ahead of words alone, which is the
-  // card, not the reader.
-  final tierCards = List.generate(8, (_) => <Pill>[]);
-  for (final p in pool) {
-    tierCards[tierOf(p)].add(p);
-  }
-  final drawing = [for (final cards in tierCards) cardWeights(cards, day)];
-  final tiers = List.generate(8, (_) => <(double, Pill)>[]);
-  for (final p in pool) {
-    final double w =
-        (mixByName[p.topic] ?? (weights.isEmpty ? 1.0 : 0.0)) *
-        math.min(1, leanOf(p, taste)) *
-        drawing[tierOf(p)](p);
-    final double u = rng.nextDouble().clamp(1e-12, 1.0);
-    tiers[tierOf(p)].add((-math.log(u) / (w <= 0 ? 1e-6 : w), p));
-  }
-  final ordered = [
-    for (final tier in tiers)
-      [
-        for (final entry in tier..sort((a, b) => a.$1.compareTo(b.$1)))
-          entry.$2,
-      ],
-  ];
-
+  final ration = GoodRation(good);
   final picked = <Pill>[];
   final heldTopics = {...topicsDealt};
   final heldStrands = {...strandsDealt};
@@ -492,42 +624,61 @@ List<Pill> pillsAtRandom(
     return heldTopics.contains(p.topic) ? 1 : 0;
   }
 
-  void admit(Pill p) {
-    picked.add(p);
-    heldTopics.add(p.topic);
-    if (p.strand.isNotEmpty) heldStrands.add(p.strand);
-  }
+  int asked() => picked.where((p) => p.asksSomething).length;
+  bool room(Pill p) => p.asksSomething
+      ? asked() < asking
+      : picked.length - asked() < count - asking;
 
   // A tier at a time, and inside it the freshest cards first: a reader who
   // kept one subject gets a second card of it before a card of a subject
   // they turned off.
-  void take(int n, bool Function(Pill) wants) {
+  void take(int n, bool Function(Pill) wants, {int? to}) {
     var got = 0;
-    for (final tier in ordered) {
+    for (var tier = 0; tier < (to ?? race.tiers) && got < n; tier++) {
       for (var allowed = 0; allowed <= 2 && got < n; allowed++) {
-        for (final p in tier) {
-          if (got >= n) break;
-          if (!wants(p) || picked.contains(p) || repeatOf(p) > allowed) {
-            continue;
-          }
-          admit(p);
+        while (got < n) {
+          final Pill? p = race.best(
+            tier,
+            (x) =>
+                wants(x) &&
+                x.challenge is! TakeASide &&
+                ration.allows(x) &&
+                repeatOf(x) <= allowed,
+          );
+          if (p == null) break;
+          ration.spend(p);
+          race.take(p);
+          picked.add(p);
+          heldTopics.add(p.topic);
+          if (p.strand.isNotEmpty) heldStrands.add(p.strand);
           got++;
         }
       }
-      if (got >= n) break;
     }
   }
 
-  bool debate(Pill p) => p.challenge is TakeASide;
-  take(min(asking, count), (p) => p.asksSomething && !debate(p));
+  take(min(loved ?? 0, count), (p) => markOf(p) >= 2 && room(p), to: 2);
+  take(min(asking, count) - asked(), (p) => p.asksSomething);
   take(count - picked.length, (p) => !p.asksSomething);
   if (picked.length < count) {
-    for (final p in ordered.expand((tier) => tier)) {
-      if (picked.length >= count) break;
-      if (!picked.contains(p) && !debate(p)) admit(p);
-    }
+    picked.addAll(
+      race.rest
+          .where((p) => p.challenge is! TakeASide)
+          .take(count - picked.length)
+          .toList(),
+    );
   }
   return picked;
+}
+
+/// A seed of [text] and of the reader's history. Summed rather than chained,
+/// so the order the history is held in cannot change it.
+int historySeed(String text, Iterable<String> history) {
+  int seed = stableHash(text);
+  for (final String id in history) {
+    seed = (seed + stableHash(id)) & 0x1FFFFFFF;
+  }
+  return seed;
 }
 
 /// A hash that is the same on every run and every platform, which
@@ -722,38 +873,6 @@ bool _isLetter(int c) =>
     (c >= 0x41 && c <= 0x5a) ||
     (c >= 0xc0 && c != 0xd7 && c != 0xf7 && (c < 0x2000 || c > 0x206f));
 
-/// Orders pills so each subject turns up about as often as it was asked for.
-///
-/// This is the exponential race: draw a key of -ln(u) / w for each item and
-/// sort ascending, which samples without replacement in proportion to the
-/// weights. Seeded, so a day does not reshuffle under the reader.
-List<Pill> _weightedOrder(
-  List<Pill> pills,
-  Map<String, double> byName,
-  Random rng, {
-  Map<String, int> levels = const {},
-  Map<String, double> taste = const {},
-  int? day,
-}) {
-  if (pills.isEmpty) return pills;
-  final double Function(Pill) drawing = cardWeights(pills, day);
-  final keyed = <(double, Pill)>[];
-  for (final pill in pills) {
-    final w =
-        (byName[pill.topic] ?? 0.0) *
-        _fit(pill, levels[pill.topic]) *
-        leanOf(pill, taste) *
-        drawing(pill);
-    // A subject pushed all the way in still exists — it just goes last,
-    // which is what keeps a day full when the mix is narrow.
-    final weight = w <= 0 ? 1e-6 : w;
-    final u = rng.nextDouble().clamp(1e-12, 1.0);
-    keyed.add((-math.log(u) / weight, pill));
-  }
-  keyed.sort((a, b) => a.$1.compareTo(b.$1));
-  return [for (final entry in keyed) entry.$2];
-}
-
 /// The most a taste moves one card against another, and one over the least.
 const double kMostLean = 500;
 
@@ -787,8 +906,9 @@ double leanOf(Pill pill, Map<String, double> taste) {
 ///
 /// It is a lean on the draw, not a rule — a reader solid on history still
 /// meets a history fact, only later in the queue than the question about
-/// it. Nothing said counts as some.
-double _fit(Pill pill, int? level) {
+/// it. Nothing said counts as some. On a [gentle] day a hard question waits
+/// ([kGentleHard]).
+double _fit(Pill pill, int? level, {bool gentle = false}) {
   final int l = level ?? 1;
   if (!pill.asksSomething) {
     return switch (l) {
@@ -800,11 +920,12 @@ double _fit(Pill pill, int? level) {
   final bool hard = pill.difficulty == Difficulty.hard;
   // Hard cards are about one ask in fourteen, so a lean on them has to be
   // strong to be felt at all.
-  return switch (l) {
+  final double fit = switch (l) {
     0 => hard ? 0.5 : 1.0,
     1 => hard ? 1.5 : 1.3,
     _ => hard ? 3.0 : 1.2,
   };
+  return gentle && hard ? fit * kGentleHard : fit;
 }
 
 /// A rotating pick of cards, the same for everybody.
@@ -951,6 +1072,42 @@ List<Pill> topTenPills(DateTime on, {String? topic}) {
   ];
 }
 
+/// Astute's ten of the month, beside the week's ([topTenPills]): the same
+/// marked cards in another order, ten a month, and none of the ten the week
+/// has at the time, so that the two windows of the list never show the same
+/// card. Empty where the cards marked are too few for two lists
+/// ([topTenTurns]): the week's own ten would be all there is to say.
+List<Pill> topTenOfMonth(DateTime on, {String? topic}) {
+  if (!topTenTurns(topic: topic)) return const [];
+  const int count = kTopTenCards;
+  final int month = on.year * 12 + on.month - 1;
+  final Set<String> week = {
+    for (final Pill p in topTenPills(on, topic: topic)) p.id,
+  };
+  // Ten a month along the order, the week's passed over.
+  List<Pill> turn(List<Pill> from, int take) {
+    if (from.isEmpty || take <= 0) return const [];
+    final int start = month * take % from.length;
+    return [
+      for (int i = 0; i < from.length; i++) from[(start + i) % from.length],
+    ].where((p) => !week.contains(p.id)).take(take).toList();
+  }
+
+  final List<Pill> best = _topTenOrder(topic, 2, key: 'month');
+  final List<Pill> good = _topTenOrder(topic, 1, key: 'month');
+  final int all = best.length + good.length;
+  final int first = topic == null
+      ? count
+      : math.max(kTopTenBest.value, (best.length * count / all).round());
+  final List<Pill> top = turn(best, first);
+  final List<Pill> after = turn(good, count - top.length);
+  return [
+    ...top,
+    for (int cost = 0; cost <= kHeadlineWorst; cost++)
+      ...after.where((p) => headlineCost(p.question) == cost),
+  ];
+}
+
 /// Whether next Monday brings other cards than this week's: a subject with
 /// few cards marked keeps the same ten.
 bool topTenTurns({String? topic}) {
@@ -970,8 +1127,9 @@ int _weekOf(DateTime on) =>
         .floor();
 
 /// The cards marked [pick], of [topic] or of every subject, each subject's
-/// own at even steps along the list, so that any ten in a row are of many.
-List<Pill> _topTenOrder(String? topic, int pick) {
+/// own at even steps along the list, so that any ten in a row are of many. [key]
+/// is which order: the week's list has one, the month's another.
+List<Pill> _topTenOrder(String? topic, int pick, {String key = 'ten'}) {
   final Map<String, List<Pill>> bySubject = {};
   for (final Pill p in PillBank.cards) {
     if (p.pick == pick && (topic == null || p.topic == topic)) {
@@ -982,11 +1140,11 @@ List<Pill> _topTenOrder(String? topic, int pick) {
   for (final MapEntry<String, List<Pill>> e in bySubject.entries) {
     final List<Pill> own = e.value
       ..sort((a, b) {
-        final int by = _keyed('ten${a.id}').compareTo(_keyed('ten${b.id}'));
+        final int by = _keyed('$key${a.id}').compareTo(_keyed('$key${b.id}'));
         return by != 0 ? by : a.id.compareTo(b.id);
       });
     // Where the subject starts, between nothing and one step of its own.
-    final double from = _keyed('ten${e.key}') / 0x20000000;
+    final double from = _keyed('$key${e.key}') / 0x20000000;
     for (int i = 0; i < own.length; i++) {
       placed.add((pill: own[i], at: (i + from) / own.length));
     }

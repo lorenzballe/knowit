@@ -226,11 +226,10 @@ and a `source`.
 
 ### `feed`
 
-Explore without an end. After the shelves, the whole bank in the day's
-order — the same on every phone, turning with the day, never chosen for the
-reader — in a mosaic of two columns that goes on for as long as the reader
-scrolls: one card across, two side by side, a tall one beside two, two, two
-beside a tall one, two, and round again. A card read already is left out,
+Explore without an end. After the shelves, card after card in a mosaic of
+two columns that goes on for as long as the reader scrolls: one card across,
+two side by side, a tall one beside two, two, two beside a tall one, two, and
+round again. A card read already is left out,
 and one about a place reaches only the readers who live there, as on every
 shelf. Under a cover, the cover's cards are left out too, and the first band
 is never in the cover's shape. The films are cards of the feed like the
@@ -239,6 +238,35 @@ the reader has not watched, opens the feed, and a film watched is a card
 read. It is built a band at a time as each band comes near the screen, so
 the whole bank costs what the screen shows; a tap opens a card among the
 ones laid so far, and a film plays out of its box.
+
+Each card is chosen for the reader as it comes (lib/data/next_cards.dart;
+switch `explore.forYou`):
+
+1. **good cards first**, the loved and the kept (`pick`), before any nobody
+   has judged; in each part the ones the feed has not shown before
+   (`explore.memory` of them are remembered); what the reader turned off
+   last;
+2. of every hundred, `explore.forYouShare` **for the reader** (their mix,
+   sharpened, their taste, what they opened, liked or kept a moment ago, by
+   `explore.echo`, and a little less of a subject that keeps going by
+   unopened), `explore.newShare` from **what they have met least**, and the
+   rest from **what everybody holds**;
+3. **never two alike close together**: not two of a subject running, nor two
+   of a strand within eight, and in a band two of a subject only where no
+   other choice is level.
+
+Among tiles a short question goes before a long one (`explore.headlines`;
+`headlineCost`, lib/data/pills_repository.dart): a tile is passed, not read,
+and has to stop a thumb.
+
+The ones not laid yet are chosen again after every card opened, liked, kept
+or thrown down; the ones laid stay as they were laid until the day turns or
+the page is pulled, also after the app is closed (lib/explore/
+feed_memory.dart). The deck that goes on past a card opened on Explore
+(lib/explore/endless_deck.dart) is chosen the same way, the cards near the
+row sooner; opened on a subject's page it stays in the subject while it has a
+card not read. With `explore.forYou` off both are the bank in the day's
+order, the same on every phone, turning with the day.
 
 The drawn cards the owner loves stand in it whole, as their own picture
 (`PosterCard`, lib/widgets/explore/poster_card.dart), two side by side, one
@@ -258,8 +286,8 @@ path"). No `source`: it is the whole bank.
 ```json
 {"id": "feed", "block": "feed",
  "title": {"en": "Keep exploring", "it": "Continua a esplorare"},
- "subtitle": {"en": "The same for everyone. Nothing here is picked for you.",
-              "it": "Uguale per tutti. Niente qui è scelto per te."}}
+ "subtitle": {"en": "Something new from every subject.",
+              "it": "Qualcosa di nuovo da ogni materia."}}
 ```
 
 ## Not cards

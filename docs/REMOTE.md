@@ -242,12 +242,16 @@ The knobs this build reads:
 | `today.cardRim` | switch | on | — | the card after the fifth wears the turning rim of every colour, with its light; off, a quiet panel | `MagicCard.kRim` (lib/widgets/magic_card.dart) |
 | `explore.feedCalm` | switch | on | — | in Explore's endless mosaic the large cards keep their colour and the others stand on dark paper, their mark coloured; off, every card in full colour | `kFeedCalm` (lib/explore/blocks/core/feed_block.dart) |
 | `explore.topTen` | switch | on | — | until readers make a list of their own, Explore has Astute's top ten: ten of the best cards, numbered, the same for everyone, new every Monday; off, a plain row of picks with no numbers | `TopBlock.kTopTen` (lib/explore/blocks/core/shelf_blocks.dart) |
+| `explore.topTenMonth` | switch | on | — | Astute's top ten has a month beside the week, with the switch between them: ten others, none of the week's among them; off, the week alone, as where a subject has too few cards marked for two lists | `TopBlock.kTopTenMonth` (lib/explore/blocks/core/shelf_blocks.dart) |
 | `explore.posters` | switch | on | — | the best drawn cards stand on Explore as posters, their drawing whole: on the top list and in the endless feed; off, every card there is in words | `kPosters` (lib/widgets/explore/poster_card.dart) |
 | `path.contents` | switch | on | — | on a subject’s page in Explore its path is a page of contents: what it promises, the next step, and its chapters a line each, opened with a tap; off, the chapter the reader is in stands open under it, a screen and a half in all | `kPathContents` (lib/paths/path_view.dart) |
 | `path.road` | switch | on | — | a path is its picture: a road made of the subject's own thing, its chapters the stops on it, the next step at the foot; off, the same page in words (the page of contents of `path.contents`) | `kPathRoad` (lib/paths/path_road.dart) |
+| `path.inOrder` | switch | on | — | on the free plan a path opens in its order, each step once the one before it is done; Astute+ and the week given open any of them. Off, any step opens for everyone, and only what is Astute+'s asks for it | `kPathInOrder` (lib/paths/paths.dart) |
+| `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
+| `explore.forYou` | switch | on | — | Explore's endless feed, and the deck that goes on past a card opened there, are chosen for the reader one card at a time (docs/explore/core.md, the feed); off, both go by the day's order, the same for everybody | `kFlowForYou` (lib/data/next_cards.dart) |
 | `courses.wide` | switch | on | — | a course is a wide card, its picture on the right and its words on the left: one after the other in Explore's row, one under the other on the page of all of them; off, the covers, two to a row there | `kCoursesWide` (lib/courses/course_wide.dart) |
 | `founders.faces` | switch | on | — | What founders read is a row of faces, each with the name under it; off, tall tiles with the role, how many books and how many are read | `kFounderFaces` (lib/explore/blocks/core/founders_block.dart) |
-| `books.wall` | switch | on | — | the books are a window of covers: the week's large, the others beside it in two rows; on a subject's page each is wide, its cover beside what it gives; off, the shelf with the words under every cover | `kBookWall` (lib/explore/blocks/core/book_wall.dart) |
+| `books.wall` | switch | off | — | the books on Explore are a window of covers, the week's large and the others beside it in two rows with no words under them; off, the week's free books side by side (`books.free`) and under them two rows, the words under every cover | `kBookWall` (lib/explore/blocks/core/book_wall.dart) |
 | `challenge.line` | switch | off | — | under the head of Today's challenge, before it is played, the grey line that the five are the same for everyone | `kChallengeLine` (lib/explore/blocks/bets/challenge_play.dart) |
 | `daily.weekday` | switch | on | — | the card of the day on Explore says the day of the week by its name | `kDailyWeekday` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.tomorrow` | switch | on | — | under the card of the day, what tomorrow brings ("Tomorrow: Take a guess") | `kDailyTomorrow` (same file) |
@@ -268,12 +272,21 @@ The knobs this build reads:
 | `explore.topTenBest` | number | 3 | 0 to 10 | how many of a subject’s best cards its own top ten opens with every week at the least, where it has so many | `kTopTenBest` (lib/data/pills_repository.dart) |
 | `explore.posterTop` | number | 156 | 146 to 220 | how wide a poster stands on the top list, in points; every card of a list with one in it is as large as it | `TopRow.kPoster` (lib/widgets/explore/first_shelves.dart) |
 | `explore.feedPosters` | number | 3 | 0 to 12 | one band of the endless feed in how many is two posters side by side, the first with them; 0, none | `kFeedPosters` (lib/explore/blocks/core/feed_block.dart) |
+| `explore.forYouShare` | number | 60 | 0 to 100 | with `explore.forYou`: of a hundred cards of the feed, how many are chosen for this reader (their mix, their taste, what they opened a moment ago) | `kFlowMine` (lib/data/next_cards.dart) |
+| `explore.newShare` | number | 20 | 0 to 100 | and how many from the subjects and corners they have met least; what is left of the hundred are the ones that please everybody | `kFlowNew` (lib/data/next_cards.dart) |
+| `explore.echo` | number | 100 | 0 to 300 | how far a card opened, liked or kept brings others like it in the ones that follow, in percent; 0, not at all | `kFlowEcho` (lib/data/next_cards.dart) |
+| `explore.memory` | number | 240 | 0 to 600 | how many of the cards the feed has shown wait behind the ones it has not, so tomorrow's does not open on today's; 0, none | `kFlowMemory` (lib/data/next_cards.dart) |
+| `explore.headlines` | number | 100 | 0 to 200 | how far a short question goes before a long one among the feed's tiles, in percent of what the build does (a headline first, four lines with figures in them last); 0, a question's length says nothing |
 | `explore.posterOff` | list of cards | life-death-penalty-homosexuality, philosophy-zeno-4, technology-louvre-blind-spots, maths-two-tiles-never, psychology-who-holds-wheel, technology-messina-record-span, thinking-airport-tells | cards by id | the drawn cards never shown as posters: a grid of dots, an empty chart or an empty road waiting for a finger, a screen of small labels; they stand in words | `kPosterOff` (lib/widgets/explore/poster_card.dart) |
 | `firstDays.formats` | list of names | beauty, draw, hold, match, music, poll, rank, sample, slider, timeline | `beauty`, `clues`, `count`, `diagram`, `draw`, `hold`, `match`, `music`, `poll`, `rank`, `sample`, `slider`, `sort`, `story`, `timeline`, `translate`, `trick`, `why` | the formats the app draws by itself that count as drawn in a new reader's first days, as a page does: a card in one of them may stand in the opening the server names (`onboarding.opening`) and is dealt among the drawings on days four to seven; `[]` leaves those days to the pages, as they were | `kFirstDaysFormats` (lib/data/pills_repository.dart) |
 | `deal.best` | number | 12 | 1 to 60 | how many times more one of the best cards (`"pick": 2` in the bank) is dealt than any other of its subject, every day; 1 deals them alike | `kBestWeight` (lib/data/pills_repository.dart) |
 | `deal.good` | number | 6 | 1 to 60 | the same for a good card (`"pick": 1`) | `kGoodWeight` (lib/data/pills_repository.dart) |
 | `deal.drawn` | number | 3 | 1 to 10 | how many times more a picked card with a drawing is dealt than a picked one of words alone, past the first week | `kDrawnWeight` (lib/data/pills_repository.dart) |
 | `deal.taste` | number | 12 | 0 to 30 | how far what a reader likes and throws down moves their own cards, where the phone deals them: 0 learns nothing, higher follows the taste more closely and varies less | `kTastePower` (lib/data/pills_repository.dart); set `deal.serverTaste` with it |
+| `deal.loved` | number | 1 | 0 to 5 | how many loved cards (`"pick": 2`) a day holds past the first week, while the reader's mix has one unread: there are few of them, and this is how long they last; one more on the day a reader comes back; 0 deals them as the draw brings them | `kLovedDaily` (lib/data/day_rules.dart); set `deal.serverLoved` with it |
+| `deal.pace` | number | 10 | 0 to 60 | over how many days the last good cards of a reader's mix are spread, so they thin out and never stop from one day to the next; 0 deals them while there are any | `kGoodPace` (lib/data/day_rules.dart); set `deal.serverPace` with it |
+| `deal.away` | number | 3 | 0 to 60 | past how many days away a reader's next day is one of coming back: a loved card more, the subjects they hold highest, no hard question; 0, never | `kAwayDays` (lib/data/day_rules.dart); set `deal.serverAway` with it |
+| `deal.variety` | number | 100 | 0 to 300 | how far a card like the day's others (its genre, the move it trains, true or false, how it opens, its mood), and a little less one like the last two days', waits its turn, in percent; 0, not at all | `kVariety` (lib/data/day_rules.dart); set `deal.serverVariety` with it |
 | `push.askGapDays` | number | 3 | 1 to 30 | the days a "Not now" holds the reminder sheet back | `AppState.shouldAskForPush` |
 | `push.deferralsAllowed` | number | 3 | 1 to 10 | how many "Not now"s the sheet takes before it stops coming | `AppState.shouldAskForPush` |
 | `push.times` | three times | 08:00, 12:30, 20:30 | 05:00–11:00, 11:00–15:00, 17:00–23:00 (the last minute out) | the times the first run's "When do you usually read?" and the reminder sheet offer, and the first of them on the welcome's notification, each where its word ("Morning", "Lunchtime", "Evening") stays true | `lib/state/reminder_times.dart` |
@@ -342,6 +355,7 @@ The knobs this build reads:
 | `dock.solid` | number | 66 | 40 to 100 | how solid the small player's glass is, in hundredths; lower lets more of the page through | `kDockSolid` (lib/courses/mini_dock.dart) |
 | `books.shelfWidth` | number | 136 | 104 to 180 | how wide a book stands on Explore's shelf, in points; the words under it are the section's `lines` in `remote/explore.json` | `kBookShelfWidth` (lib/explore/blocks/core/books_block.dart) |
 | `books.shelfRows` | number | 2 | 1 to 3 | how many rows of books stand on Explore's shelf, one over another; a shelf of fewer than three to a row keeps to one | `kBookShelfRows` (lib/explore/blocks/core/books_block.dart) |
+| `books.free` | number | 3 | 1 to 6 | how many books everybody reads whole each week, the same for all, others every Monday; the server lets all six be heard, whatever the number says (functions/src/books.ts) | `kBooksFree` (lib/data/books.dart) |
 | `founders.photo` | number | 164 | 96 to 220 | how tall a person's photo stands on their tile in What founders read, in points | `kFounderPhoto` (lib/explore/blocks/core/founders_block.dart) |
 | `books.weekDark` | number | 58 | 45 to 85 | how dark the book of the week's panel is made over its cover's colours, in hundredths | `kBookWeekDark` (lib/explore/blocks/core/books_block.dart) |
 | `courses.text` | number | 19 | 16 to 24 | the size a lesson's words are set in, in points | `kLessonText` (lib/courses/lesson_page.dart) |
@@ -397,6 +411,8 @@ The knobs this build reads:
 | `skills.pageCourses` | number | 8 | 0 to 12 | how many courses a skill's page shows before See all; 0 shows none | `SkillScreen.kPageCourses` (lib/screens/skills_hub_screen.dart) |
 | `path.freeSteps` | number | 1 | 0 to 40 | how many steps of cards of every path are open to everyone, whole, from its first; the others open on their first cards (`path.freeCards`). The courses among its steps keep their own rule, and a chapter's check opens once its steps are done | `kPathFreeSteps` (lib/paths/paths.dart) |
 | `path.freeCards` | number | 2 | 1 to 9 | how many cards of a step past the open ones, and of a ten-card theme, a reader on the free plan reads before the card that offers the rest | `kPathFreeCards` (lib/explore/blocks/core/paths_block.dart) |
+| `path.ahead` | number | 0 | 0 to 40 | with `path.inOrder`, how many steps past the one a reader on the free plan is at they may open all the same | `kPathAhead` (lib/paths/paths.dart) |
+| `path.shade` | number | 100 | 0 to 100 | how much of its chapter's `shade` a card read on a subject's path wears, in hundredths; at 0 every card is its subject's own colour | `kPathShade` (lib/paths/paths.dart) |
 | `path.openers` | number | 2 | 0 to 5 | how many of its best cards (`"pick"` in the bank, none of the hard ones) every ten cards of a path opens on, before the others go from easy to hard; 0 keeps every ten from easy to hard. A step whose cards `first` names opens on those (A path for everything, below) | `kPathOpeners` (lib/explore/blocks/core/paths_block.dart) |
 | `path.questions` | number | 5 | 0 to 10 | how many questions the check at a chapter's end asks; 0 leaves the checks out, and a chapter is done with its last step | `kPathQuestions` (lib/paths/paths.dart) |
 | `search.paths` | number | 3 | 0 to 8 | how many answers of the paths (a path, a chapter, a step, a course on one) stand over the books and the cards in Explore's search, in the reader's language and in English; 0, only books and cards | `kSearchPaths` (lib/paths/path_search.dart) |
@@ -585,6 +601,12 @@ paid for.
 | `deal.serverBest` | number | 12 | 1 to 60 | the phone's `deal.best`, for the days the server deals (functions/src/deal.ts); set the two together |
 | `deal.serverGood` | number | 6 | 1 to 60 | the phone's `deal.good`, the same way |
 | `deal.serverDrawn` | number | 3 | 1 to 10 | the phone's `deal.drawn`, the same way |
+| `deal.serverLoved` | number | 1 | 0 to 5 | the phone's `deal.loved`, for the days the server deals (functions/src/deal.ts); set the two together |
+| `deal.serverPace` | number | 10 | 0 to 60 | the phone's `deal.pace`, the same way |
+| `deal.serverAway` | number | 3 | 0 to 60 | the phone's `deal.away`, the same way |
+| `deal.serverVariety` | number | 100 | 0 to 300 | the phone's `deal.variety`, the same way |
+| `deal.serverTrialEvery` | number | 4 | 0 to 60 | one day in how many has a card nobody has judged yet, the one that promises most (functions/src/crowd.ts): readers judge it, and from enough of them it counts as a good card or as one thrown out. How many cards are on trial goes by how many readers a day there are, none under nine at this setting, two with twenty, forty at most; 0, never |
+| `deal.serverGoodFirst` | switch | on | — | the phone's `deal.goodFirst`, the same way |
 | `audio.elevenlabs` | switch | off | — | the voice of every clip (Listen, books, the news and the courses): off, Google Cloud Text-to-Speech, Chirp 3: HD Charon, as the functions' own service account with no key (functions/src/tts.ts); on, ElevenLabs with ELEVENLABS_API_KEY, as it was (and "not configured" without a key). Each voice keeps its own clips, so switching reads anew what is asked for next |
 | `appCheck.enforce` | switch | off | — | the calls that spend money or give Astute+ (Go deeper, the coach, Listen, books read aloud, the invitation) refuse a phone App Check has not vouched for. On only once the consoles are set up and build 6 is the oldest most readers use (docs/COSTS.md) |
 
@@ -1507,6 +1529,17 @@ nothing flashes (`python3 tool/paths/pictures.py --tones` reads them again for
 every picture; without them the path's own colour stands there). `road`, over the paths, is where the road is in every
 picture: from its foot up, `[across, down, half its width]`, shares of the
 picture. A path without a picture is shown in words, as before.
+
+A chapter of a subject's path may say its `shade`, the colour its cards wear in
+place of the subject's own: a shade of it, which the chapter's ticks, its
+buttons and its last card wear too. A chapter that does not say one wears the
+subject's colour. `python3 tool/paths/shades.py --write` writes them all by
+rule; one changed by hand is what the app draws. How much of it is laid on is
+`path.shade`.
+
+```json
+{"id": "money", "shade": "#ffd100", "title": {}, "steps": []}
+```
 
 `first` names the cards a ten opens on, by theme and part, where the app's own
 choice is not the right one. They stand first in the order given, and the

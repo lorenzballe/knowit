@@ -22,7 +22,8 @@ import '../explore/catalogue.dart' show kExploreBlocks;
 import '../data/pill_bank.dart' show PillBank;
 import '../data/profile_marks.dart' show ProfileMarks;
 import '../data/book_areas.dart' show favouring;
-import '../data/books.dart' show CardBook, bookOfTheWeek, booksOf;
+import '../data/books.dart' show CardBook, booksOf;
+import '../data/next_cards.dart' show kFlowForYou;
 import '../data/skills.dart' show Skill;
 import '../explore/blocks/core/books_block.dart'
     show BookCover, openBookPage, openLibrary;
@@ -531,11 +532,7 @@ class ExploreScreenState extends State<ExploreScreen>
     _sight.forgetTouch();
     switch (door) {
       case 'books':
-        openLibrary(
-          context,
-          widget.app,
-          weekly: bookOfTheWeek(PillBank.live, widget.app.today),
-        );
+        openLibrary(context, widget.app);
       case 'courses':
         openMiniCourses(context, widget.app);
     }
@@ -1238,6 +1235,7 @@ class ExploreScreenState extends State<ExploreScreen>
     }
     // Opened from the shelf a finger was last on, which the shelf counts.
     _sight.opened();
+    noteOpened(widget.app, pill, 'explore');
     // A film among the cards is played from its tile, never swiped to as
     // a card with nothing on it.
     final List<Pill> cards = [
@@ -1292,8 +1290,8 @@ class ExploreScreenState extends State<ExploreScreen>
   }
 
   /// The dealer after a row opened from Explore: the cards it has not
-  /// shown, nearest the row first, unread before read, read longest ago
-  /// before read lately.
+  /// shown, chosen for the reader one by one ([kFlowForYou]), or nearest the
+  /// row first; unread before read, read longest ago before read lately.
   EndlessDeal _endless(List<Pill> row) {
     final AppState app = widget.app;
     final Map<String, int> lastRead = {};
@@ -1310,6 +1308,8 @@ class ExploreScreenState extends State<ExploreScreen>
       done: (p) => app.seenIds.contains(p.id) || app.answerFor(p.id) != null,
       lastSeen: (p) => lastRead[p.id],
       day: app.today,
+      reader: kFlowForYou.on(app.remoteHere) ? () => shelves.flowReader : null,
+      within: _subject,
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../analytics.dart';
 import '../books/dock_foot.dart' show DockFootless;
 import '../remote/knobs.dart';
 import '../books/player_room.dart';
@@ -181,7 +182,9 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
   void _topUp() {
     final more = widget.more;
     if (more == null || _index + 3 < _deck.length) return;
-    final List<Pill> dealt = more(8);
+    // A few at a time: what the reader does with one card is known before
+    // the ones after the next are chosen.
+    final List<Pill> dealt = more(4);
     for (final Pill p in dealt) {
       if (_isDone(p)) _doneBefore.add(p.id);
     }
@@ -546,7 +549,9 @@ class _DeckViewerScreenState extends State<DeckViewerScreen> {
                       onAdvance: _advance,
                       trailing: widget.end != null
                           ? widget.end!
-                          : widget.onEnd == null && !_endless && _deck.length > 1
+                          : widget.onEnd == null &&
+                                !_endless &&
+                                _deck.length > 1
                           ? DeckEnd(
                               key: const ValueKey('deck-end'),
                               deck: _deck,
@@ -884,6 +889,15 @@ class DeckSubjects extends StatelessWidget {
 ///
 /// A route rather than a tab, so the card gets the whole window with no tab
 /// bar under it.
+/// Notes that the reader opened [pill] of their own choice from a page of
+/// many, on [where]: the clearest thing a feed is told without a word, and
+/// it was told to nobody. The server hears it in the trace ('open') and the
+/// phone keeps it (AppState.reached).
+void noteOpened(AppState app, Pill pill, String where) {
+  app.reached(pill.id);
+  Analytics.capture('pill opened', {...app.cardFacts(pill.id), 'where': where});
+}
+
 Future<void> openDeckViewer(
   BuildContext context,
   AppState app,

@@ -37,12 +37,10 @@ class LibraryBlock extends ExploreBlock
       return null;
     }
     final double width = MediaQuery.sizeOf(context).width;
-    final String? weekly = bookOfTheWeek(PillBank.live, host.app.today);
     final LibraryShelves shelves = LibraryShelves.of(
       context.l10n,
       host.app,
       width: width,
-      weekly: weekly,
       weekFirst: false,
       picked: host.subject,
     );
@@ -57,7 +55,6 @@ class LibraryBlock extends ExploreBlock
               item: item,
               first: i == 0,
               width: width,
-              weekly: weekly,
             ),
           ),
       ],
@@ -129,12 +126,10 @@ class _LibrarySliverState extends State<LibrarySliver> {
   Widget build(BuildContext context) {
     final ExploreHost host = widget.host;
     final double width = MediaQuery.sizeOf(context).width;
-    final String? weekly = bookOfTheWeek(PillBank.live, host.app.today);
     final LibraryShelves shelves = LibraryShelves.of(
       context.l10n,
       host.app,
       width: width,
-      weekly: weekly,
       // The page set it apart at its top.
       weekFirst: false,
       picked: host.subject ?? _picked,
@@ -166,7 +161,6 @@ class _LibrarySliverState extends State<LibrarySliver> {
             item: shelves.items[i - 2],
             first: i == 2,
             width: width,
-            weekly: weekly,
           ),
         );
       }, childCount: shelves.items.length + 2),

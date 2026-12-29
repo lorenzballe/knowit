@@ -63,6 +63,8 @@ export function dayDocument(deal: Deal, bank: Bank, profile: Profile, nowMs: num
     // Which of the reader's own was dealt from a strand they had never met,
     // so tomorrow's trace can be read for whether it took.
     explorer: deal.explorer,
+    // And the one on trial, which nobody has judged yet (deal.ts).
+    trial: deal.trial,
     local: deal.local,
     ownCount: deal.ownCount,
     day: deal.day,

@@ -19,9 +19,10 @@ import '../../../theme.dart';
 import '../../../widgets/fit_text.dart';
 import 'books_block.dart';
 
-/// Whether the books stand as a window (`books.wall`); off, the shelf they
-/// were on.
-const RemoteFlag kBookWall = RemoteFlag('books.wall', fallback: true);
+/// Whether the books stand as a window (`books.wall`); off, as they do since
+/// the evening of 29 December 2026, the week's free ones side by side and
+/// the shelf under them: the owner missed the two rows with their words.
+const RemoteFlag kBookWall = RemoteFlag('books.wall', fallback: false);
 
 /// How tall the window is, in points (`books.wallTall`): two covers and the
 /// room between them; the week's book is as tall as both.

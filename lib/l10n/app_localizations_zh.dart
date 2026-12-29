@@ -2659,7 +2659,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nudgeTitle => '今天的五张已就绪';
 
   @override
-  String get nudgeBookTitle => '本周免费书';
+  String get nudgeBookTitle => '本周免费';
 
   @override
   String nudgeBookBody(String title, String author, int minutes) {
@@ -6735,7 +6735,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get bookMoreLine => '整本书在 Astute+ 中，每周还有一本免费。';
+  String get bookMoreLine => '整本书在 Astute+ 中，每周还有新的免费图书。';
 
   @override
   String get bookMoreGo => '阅读整本书';
@@ -7134,7 +7134,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String summaryGateLine(int parts) {
-    return '每本书的全部 $parts 个部分，都能读也能听。本周之书对所有人免费。';
+    return '每本书的全部 $parts 个部分，都能读也能听。本周图书对所有人免费。';
   }
 
   @override
@@ -8614,7 +8614,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallCompareDaily => '每天五张卡片';
 
   @override
-  String get paywallCompareWeekly => '本周之书';
+  String get paywallCompareWeekly => '本周图书';
 
   @override
   String get libraryTitle => '书库';
@@ -9926,7 +9926,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get giftLossBooks => '每周一本免费书，加上你的第一门课程。其余的仅限 Astute+。';
+  String get giftLossBooks => '本周免费图书，加上你的第一门课程。其余的仅限 Astute+。';
 
   @override
   String get topTenTitle => 'Astute 十佳';
@@ -9947,4 +9947,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String dailyTomorrow(String what) {
     return '明天：$what';
   }
+
+  @override
+  String pathFirst(String step) {
+    return '先完成“$step”。';
+  }
+
+  @override
+  String get pathFirstLine => '在免费方案中，完成前一步才会开启下一步。有了 Astute+，你可以直接跳到后面。';
+
+  @override
+  String get pathSkipAhead => '用 Astute+ 跳到后面';
+
+  @override
+  String get booksOfTheWeek => '本周图书';
+
+  @override
+  String get booksNewMonday => '每周一更新';
 }

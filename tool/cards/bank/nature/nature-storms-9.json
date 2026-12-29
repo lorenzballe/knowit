@@ -44,5 +44,6 @@
   "source": "US National Weather Service, Lightning Safety",
   "source_kind": "institution",
   "reference": "https://www.weather.gov/safety/lightning",
-  "written": "2026-10-07"
+  "written": "2026-10-07",
+  "pick": 1
 }

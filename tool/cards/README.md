@@ -12,6 +12,7 @@ tool/cards/
   check.py                 the gate
   genres.py                the genres and strands, read off lib/data/genres.dart
   sources.py               domains, source kinds, and the verbatim check on a quote
+  stock.py                 how long the good cards last, and which ones to make next
   domains.txt              sites blocked, sites never a reference, sites trusted per subject
   generate.py              scout, reader, writer, gate, critic, files
   tag.py                   tags for cards that have none
@@ -142,6 +143,7 @@ pip install -r tool/cards/requirements.txt
 export ANTHROPIC_API_KEY=...            # never in the repo, never in the app
 
 python3 tool/cards/check.py                          # the bank passes its gate
+python3 tool/cards/stock.py                          # good cards by subject, how many days they last, what to make
 python3 tool/cards/generate.py --plan --count 20 --dry-run     # what would be asked
 python3 tool/cards/generate.py --topic space --kind pickOne --principle baseRate
 python3 tool/cards/generate.py --strand space.the_moon.tides --kind read

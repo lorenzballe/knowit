@@ -18,6 +18,7 @@ import 'package:flutter/material.dart';
 import '../widgets/play_wait.dart';
 import '../data/book_summaries.dart';
 import '../data/books.dart';
+import '../explore/blocks/core/books_block.dart' show bookWhole;
 import '../l10n/l10n.dart';
 import '../models/book_summary.dart';
 import '../state/app_state.dart';
@@ -29,11 +30,6 @@ import 'book_player.dart';
 import 'book_player_view.dart';
 import 'summary_reader.dart';
 
-/// Whether [book]'s summary is whole for the reader: Astute+, or the week's
-/// book.
-bool summaryWhole(AppState app, CardBook book, String? weekly) =>
-    app.isPlus || book.id == weekly;
-
 /// The block on a book's page: the two ways into the summary, and its parts.
 class SummaryBlock extends StatelessWidget {
   const SummaryBlock({
@@ -41,15 +37,11 @@ class SummaryBlock extends StatelessWidget {
     required this.app,
     required this.book,
     required this.summaryRef,
-    required this.weekly,
   });
 
   final AppState app;
   final CardBook book;
   final SummaryRef summaryRef;
-
-  /// The book of the week's id: whole for everybody.
-  final String? weekly;
 
   @override
   Widget build(BuildContext context) {
@@ -77,7 +69,7 @@ class SummaryBlock extends StatelessWidget {
   Widget _build(BuildContext context, BookSummary? summary, BookPlayer? mine) {
     final l = context.l10n;
     final Palette p = context.p;
-    final bool whole = summaryWhole(app, book, weekly);
+    final bool whole = bookWhole(app, book);
     final SummaryPlace? place = app.summaries.placeOf(book.id);
     final bool underway = place != null && place.underway;
     final bool finished = place != null && place.finished && !underway;
@@ -95,7 +87,7 @@ class SummaryBlock extends StatelessWidget {
           key: const ValueKey('summary-read'),
           label: read,
           leading: const Icon(Icons.menu_book_rounded),
-          onTap: () => openSummary(context, app, book, weekly: weekly),
+          onTap: () => openSummary(context, app, book),
         ),
         if (underway && summary != null) ...[
           const SizedBox(height: 10),
@@ -203,13 +195,13 @@ class SummaryBlock extends StatelessWidget {
   /// straight to it.
   void _openPart(BuildContext context, int i, bool whole) {
     if (whole || i == 0) {
-      openSummary(context, app, book, weekly: weekly, at: i);
+      openSummary(context, app, book, at: i);
       return;
     }
     requirePlus(
       context,
       app,
-      () => openSummary(context, app, book, weekly: weekly, at: i),
+      () => openSummary(context, app, book, at: i),
       source: 'book summary',
     );
   }

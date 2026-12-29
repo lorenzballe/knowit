@@ -99,7 +99,6 @@ class LearnBlock extends ExploreBlock with SectionLayout {
             summarised.isEmpty ? allBooks : summarised,
             host.subject == null ? booksShownOnPage(app) : const {},
           ).take(10).toList();
-    final String? weekly = bookOfTheWeek(PillBank.live, app.today);
 
     if (shelf.isEmpty && books.isEmpty) return null;
 
@@ -170,7 +169,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
             title: l.learnBooksTitle,
             line: l.learnBooksLine,
             duration: l.learnBookDuration,
-            onAll: () => openLibrary(context, app, weekly: weekly),
+            onAll: () => openLibrary(context, app),
           ),
         )
         ..add(
@@ -183,7 +182,7 @@ class LearnBlock extends ExploreBlock with SectionLayout {
               heard: BookCover.canListen(app, books[i]),
               onTap: () {
                 host.note(section, 'book opened', {'book': books[i].id});
-                openBookPage(context, app, books[i], weekly: weekly);
+                openBookPage(context, app, books[i]);
               },
             ),
           ),

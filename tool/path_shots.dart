@@ -4,7 +4,7 @@
 //
 //   OUT=/some/dir WHO=economics,skill.money STATE=start,mid,end \
 //     ONLY=view,step,check,poor,page,every PAPER=true PLUS=true TONGUE=it \
-//     TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> \
+//     TALL=1900 WIDE=390 DPR=3 OPEN=<chapter ids> TAP=<keys> \
 //     flutter test tool/path_shots.dart --update-goldens
 import 'dart:io';
 import 'dart:typed_data';
@@ -168,6 +168,15 @@ void main() {
       final Finder open = find.byKey(ValueKey('path-open-$c'));
       if (open.evaluate().isEmpty) continue;
       await tester.tap(open);
+      await settle(tester);
+    }
+    // Then anything else by its key, one after the other: a step of the
+    // chapter that is open.
+    for (final String k
+        in _asked('TAP', '').split(',').where((k) => k.isNotEmpty)) {
+      final Finder at = find.byKey(ValueKey(k));
+      if (at.evaluate().isEmpty) continue;
+      await tester.tap(at);
       await settle(tester);
     }
     // The page of every path opens on the skills' side: the subjects' with
