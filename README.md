@@ -1844,10 +1844,11 @@ Two things the tree cannot do by itself:
   from the web, still opening the card tapped, and the streak and the five
   ask for the app to be opened.
 - **Compiling it needs a Mac**, so `.github/workflows/ios-check.yml` runs
-  `flutter build ios --release --no-codesign` on a GitHub macOS runner on
-  every push to `main` that touches `ios/` or `lib/`, and lists what was
-  embedded. It signs nothing and uploads nothing; it only says whether the
-  project as checked in still compiles, which a phone cannot.
+  `flutter build ios --release --no-codesign` on a GitHub macOS runner, by
+  hand, and lists what was embedded. It signs nothing and uploads nothing; it
+  only says whether the project as checked in still compiles, which a phone
+  cannot. Its `widgets` job builds the extension by itself in a minute, beside
+  its pictures.
 
 ## Selling Astute+
 
