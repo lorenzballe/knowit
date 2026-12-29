@@ -11,7 +11,8 @@ notice, and never of the warning before a trial's charge, which is the
 build's and the law's); `{question}` in the body is the question of the card
 that morning opens on, and a day with no body says that question. `off`
 holds back the lapse's messages (NudgeRemote.kinds: `freeze`, `sure`,
-`twoWeeks`, `book`); a day they would have spoken says the plain nudge.
+`twoWeeks`, `book`, `answer`); a day they would have spoken says the plain
+nudge.
 The nudge is planned a fortnight ahead at every launch and return, so a
 change reaches a phone the next time it is opened. Layouts by audience as
 everywhere.

@@ -896,7 +896,9 @@ people, money), and none on a page with none. Each line is checked against
 the book, letter or talk it comes from, never a line passed around under a
 famous name.
 
-Fields: `title`, `subtitle`.
+Fields: `title`, `subtitle`. The server adds lines to the build's sixty,
+writes one for a day (`on`) or takes one away: the key `lines`, beside
+`sections` (docs/REMOTE.md, "Beside `sections`, the part may say:").
 
 ```json
 {"id": "line-of-day", "block": "line-of-day",
@@ -906,16 +908,40 @@ Fields: `title`, `subtitle`.
 ### `daily-card`
 
 One large card of the day (lib/explore/blocks/core/daily_card_block.dart),
-one of six by its `kind`:
+one of seven by its `kind`:
 
 | `kind` | The card | Each item |
 |---|---|---|
 | `person` | a photo in the person's colour; opens their story | `name`, `line`, `image`, `story` (paragraphs), `accent`, `take`, `source`, `url`, `credit` |
 | `number` | a figure over a field of dots that lights up, or a picture; opens where it comes from | `card`, `figure`, `line`, `lit` (the line in the accent), `colour`, `accent`, `dots` (`count`, `lit`, `pace`, seconds the lit ones take, for a figure that is a pace, and `shape` and `litShape`, what each mark is: person, baby, coin, rocket, food, truck, cake, recycle, bottle) or `image`, `story` |
-| `side` | wide cards in a row (`daily.claims` of them a day), each a claim and a scale from Disagree to Agree, the middle too; once the reader has said where they stand, a page has the best case each way, the far one first, and a question to leave with | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
+| `side` | cards in a row (`daily.claims` of them a day), each a claim and a scale from Disagree to Agree, the middle too; once the reader has locked in where they stand, everybody else is drawn on the same scale, the reader keeps their place on it and may move it, and the best case each way is a tap away | `card`, `question` (the claim), `sides` (two: `label`, `title`, `text`; the first for the claim, the second against, as the card's own two sides are), `ask`, `left` and `right` (the colours of disagreeing and agreeing) |
 | `hard` | a diamond that turns, and a hard question; opens its card | `card`, `question`, `note`, `colour` |
 | `story` | a painting or a photo; plays the card's story | `card`, `question`, `image`, `colour` |
-| `estimate` | cards in a row (`daily.guesses`), each a bar to pull to a guess; the answer is told on the card, and no page opens | `card` (where the figure is from), `question`, `value`, `line` (what is told with it), `low` (0), `high` (100), `step` (1), `unit`, `colour` |
+| `estimate` | cards in a row (`daily.guesses`), each a bar to pull to a guess; the answer is told on the card with everybody’s guesses on the same bar, and no page opens | `card` (where the figure is from), `question`, `value`, `line` (what is told with it), `low` (0), `high` (100), `step` (1), `unit`, `colour` |
+| `poll` | a question with a few answers under a drawing of its own; one is tapped and locked in, and each answer fills to the part of the others that picked it. With no `correct` nobody is right; with one it is told at once, or on the day of `reveal` | `id` (its answers are counted under it), `question`, `options` (two to five), `correct` (0 for the first), `line` (why), `colour`, `art` (an SVG written out, letters as paths; 320 by 128 fills it), `reveal` (a day, as 2027-01-03) |
+
+A `poll` whose answer comes later: `reveal` on the section, with `"per":
+"week"`, is the weekday it is told (1 Monday to 7 Sunday), and a `reveal` on
+an item is a day of its own. Until then the card says when it comes and how
+many have answered, never who is right; on the day it opens on the answer
+and who got it wrong, and the morning's notification says it is in, to those
+who had answered. An answer nobody knows yet is left out (`correct` and
+`line`), and written into the document on its day: the card says it is on
+its way until it arrives. From the day after it was answered the card is
+folded to a line, which opens it again (`daily.pollFold`); an answer out
+while the reader was away waits `daily.owedDays` days for them. `daily.poll`
+is how tall it stands with three answers, `daily.pollArt` how tall its
+drawing, `daily.polls` how many come at a turn, `daily.ask` whether it can be
+sent to a friend.
+
+What everybody says on a `side`, an `estimate` and a `poll` is counted by the
+server as they lock it in (sayDaily, functions/src/says.ts) and moves on the
+card while it is open (`daily.live`, in seconds). With fewer than
+`daily.othersMin` the card says the reader is among the first, and never
+makes a number up; `daily.others` off leaves the others out. `daily.confirm`
+off takes a tap, or a lifted finger, for the answer. `daily.goOn` goes on to
+the next card by itself after so many seconds, `daily.resume` opens a row on
+the first card not answered.
 
 `look` gives a kind its shape: `card` (the default) one large card; `open`,
 for a number, no card at all, its dots lighting the black of the page; `row`,
@@ -945,7 +971,10 @@ and shows this card on those days too, so its day is never empty.
 
 Fields: `title`, `subtitle`, `kind`, `look`, `per`, `start`, `items`, `givesWay`,
 and the words of its buttons and lines: `button`, `take`, `sourceWord`,
-`photoWord`, those of `side`, `lock`, `said` and `away` (with `{n}`), `exact`.
+`photoWord`, those of `side` (`share` with `{n}`, `alone`, `first`), `lock`,
+`next`, those of `estimate` (`said`, `away` and `closer` with `{n}`, `exact`,
+`first`) and those of `poll` (`many`, `same`, `wrong` and `wrongToo` with
+`{n}`, `later` with `{day}`, `got`, `missed`, `soon`, `back`, `first`, `ask`).
 
 ### `daily-drawn`
 

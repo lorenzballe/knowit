@@ -165,6 +165,7 @@ class SideRow extends StatelessWidget {
     required this.count,
     required this.itemBuilder,
     this.gap = 10,
+    this.controller,
   });
 
   final double height;
@@ -172,12 +173,16 @@ class SideRow extends StatelessWidget {
   final IndexedWidgetBuilder itemBuilder;
   final double gap;
 
+  /// For a row something else moves along.
+  final ScrollController? controller;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       // A shelf the document sizes (ShelfScale) is as much taller.
       height: height * ShelfScale.of(context),
       child: ListView.separated(
+        controller: controller,
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
         itemCount: count,

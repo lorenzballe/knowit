@@ -81,20 +81,17 @@ void main() {
       final Finder scale = find.byKey(const ValueKey('stance-scale'));
       final Rect at = tester.getRect(scale.first);
       await tester.dragFrom(at.center, Offset(at.width / 2 * lean / 100, 0));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('stance-lock')).first);
       await shot('0-card');
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const ValueKey('both')).first,
-          matching: find.byType(GestureDetector),
-        ),
-      );
+      await tester.tap(find.byKey(const ValueKey('stance-both')).first);
       await shot('1-far');
       await tester.tap(find.byKey(const ValueKey('stance-voice')));
       await shot('2-near');
       await tester.tap(find.byKey(const ValueKey('stance-voice')));
       await shot('3-ask');
       final Rect on = tester.getRect(scale.last);
-      await tester.tapAt(on.center + Offset(-on.width * .18, 0));
+      await tester.tapAt(on.center + Offset(-on.width * .26, 0));
       await shot('4-moved');
       await tester.tap(find.byKey(const ValueKey('stance-next')));
       await shot('5-next');

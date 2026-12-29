@@ -59,6 +59,7 @@ import 'bet_host.dart';
 import 'bets_day.dart';
 import 'block.dart';
 import 'daily_deal.dart';
+import 'day_others.dart';
 import 'daily_slot.dart';
 import 'deal.dart';
 import 'five_challenge.dart';
@@ -603,8 +604,19 @@ class _DailyStep extends StatelessWidget {
   bool get _last => at == cards.length - 1;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => DayOthers(
+    game: game,
+    cards: cards,
+    pill: cards[at],
+    on: kThreeOthers.on(host.app.remoteHere),
+    answered: bet != null,
+    onNext: onNext,
+    builder: _build,
+  );
+
+  Widget _build(BuildContext context, OthersSaid others) {
     final l = context.l10n;
+    final bool withOthers = kThreeOthers.on(host.app.remoteHere);
     final Pill pill = cards[at];
     final DailyKind kind = dailyKindOf(pill) ?? DailyKind.pick;
     final BetsDay day = BetsDay.instance;
@@ -622,8 +634,10 @@ class _DailyStep extends StatelessWidget {
         ? int.tryParse(bet!.said)
         : (draft['o'] as num?)?.toInt();
 
-    Future<void> lockIn() async {
-      final String response = share != null ? plainResponse(guess) : '$chosen';
+    Future<void> lockIn([int? picked]) async {
+      final String response = share != null
+          ? plainResponse(guess)
+          : '${picked ?? chosen}';
       BetFeel.lay();
       final int points = dailyPoints(pill, response);
       // A card already answered elsewhere is played all the same, as the
@@ -668,6 +682,7 @@ class _DailyStep extends StatelessWidget {
             laid: laid,
             ink: ink,
             numbers: n,
+            others: withOthers ? others : null,
             onChanged: (v) => day.keepDraft(key, {'g': v}),
           )
         : _PickGame(
@@ -677,10 +692,34 @@ class _DailyStep extends StatelessWidget {
             ink: ink,
             big: bare,
             tile: tile,
+            others: withOthers ? others : null,
             onPick: (i) {
+              // Where the server asks for no "Lock in", the tap is the
+              // answer.
+              if (!kThreeConfirm.on(host.app.remoteHere)) {
+                unawaited(lockIn(i));
+                return;
+              }
               BetFeel.tick();
               day.keepDraft(key, {'o': i});
             },
+          );
+    // What the others said, under the verdict; its room is kept from the
+    // start, so nothing moves when it comes.
+    final Widget? crowd = !withOthers
+        ? null
+        : SizedBox(
+            height: OthersLine.height * scale,
+            child: laid
+                ? OthersLine(
+                    pill: pill,
+                    others: others,
+                    right: bet!.right,
+                    ink: ink,
+                    answer: share?.value,
+                    guess: share == null ? null : guess,
+                  )
+                : null,
           );
 
     List<Widget> laidFoot(Bet bet) {
@@ -710,6 +749,7 @@ class _DailyStep extends StatelessWidget {
             ),
           ),
         ),
+        if (crowd != null && !bare) ...[const SizedBox(height: 4), crowd],
         SizedBox(height: bare ? 10 : 6),
         if (bare)
           Align(
@@ -817,6 +857,7 @@ class _DailyStep extends StatelessWidget {
         scale: scale,
         laid: laid,
         lockIn: lockIn,
+        crowd: crowd,
         ready: share != null || chosen != null,
       );
     }
@@ -955,6 +996,7 @@ class _DailyStep extends StatelessWidget {
     required bool laid,
     required Future<void> Function() lockIn,
     required bool ready,
+    Widget? crowd,
   }) {
     final l = context.l10n;
     final BetNumbers n = BetNumbers(
@@ -971,7 +1013,12 @@ class _DailyStep extends StatelessWidget {
           // The least the page needs: below it, the page scrolls rather
           // than squeeze.
           final double least =
-              72 + 68 + (3 * BetButton.kTile.value + 104) * scale;
+              72 +
+              68 +
+              (3 * BetButton.kTile.value +
+                      104 +
+                      (crowd == null ? 0 : OthersLine.height + 2)) *
+                  scale;
           final double height = math.max(box.maxHeight, least);
           Widget? came;
           // The why waits for the end, where "See the why" tells each card in
@@ -1187,6 +1234,10 @@ class _DailyStep extends StatelessWidget {
                             child: verdict,
                           ),
                         ),
+                        if (crowd != null) ...[
+                          SizedBox(height: 2 * scale),
+                          crowd,
+                        ],
                       ],
                     ),
                   ),
@@ -1252,6 +1303,7 @@ class _ShareGame extends StatelessWidget {
     required this.ink,
     required this.numbers,
     required this.onChanged,
+    this.others,
   });
 
   final Pill pill;
@@ -1262,22 +1314,48 @@ class _ShareGame extends StatelessWidget {
   final BetNumbers numbers;
   final ValueChanged<double> onChanged;
 
+  /// What the others guessed, along the track once the reader's own is
+  /// locked in; null where they are not shown.
+  final OthersSaid? others;
+
   @override
   Widget build(BuildContext context) {
+    final List<int>? hill = laid && (others?.stats?.hasShares ?? false)
+        ? others!.stats!.shares
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          numbers.percent(guess),
-          style: AppText.display(
-            size: 40,
-            weight: FontWeight.w600,
-            height: 1,
-            spacing: -1,
-            color: ink.ink,
-          ),
+        // The reader's figure gives its place to everybody's guesses once it
+        // is locked in: the line above says what it was.
+        Stack(
+          children: [
+            AnimatedOpacity(
+              duration: betMotion(context, 260),
+              opacity: hill == null ? 1 : 0,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    numbers.percent(guess),
+                    style: AppText.display(
+                      size: 40,
+                      weight: FontWeight.w600,
+                      height: 1,
+                      spacing: -1,
+                      color: ink.ink,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            if (hill != null)
+              Positioned.fill(
+                child: GuessHill(guesses: hill, answer: answer.value, ink: ink),
+              ),
+          ],
         ),
-        const SizedBox(height: 12),
         BetTrack(
           key: ValueKey('three-track-${pill.id}'),
           ink: ink,
@@ -1305,6 +1383,7 @@ class _PickGame extends StatelessWidget {
     required this.onPick,
     this.big = false,
     this.tile,
+    this.others,
   });
 
   final Pill pill;
@@ -1319,6 +1398,13 @@ class _PickGame extends StatelessWidget {
 
   /// On the challenge's own page: taller targets, each with its letter.
   final bool big;
+
+  /// What the others picked, on each option once the reader's own is locked
+  /// in; null where they are not shown.
+  final OthersSaid? others;
+
+  /// The share of the others who picked the option [i], once it may be said.
+  double? _share(int i) => laid ? others?.stats?.pickShare(i) : null;
 
   /// Whether two short answers (true or false, yes or no) stand side by side.
   bool _pair(BuildContext context) {
@@ -1337,7 +1423,7 @@ class _PickGame extends StatelessWidget {
     double size = BetButton.kAnswer.value.toDouble();
     final double room = _pair(context)
         ? (width - 10) / 2 - _Option.beside - 24
-        : width - _Option.beside;
+        : width - _Option.beside - (others == null ? 0 : _Option.figure);
     if (!room.isFinite || room <= 0) return size;
     final TextScaler scaler = MediaQuery.textScalerOf(context);
     final TextDirection direction = Directionality.of(context);
@@ -1376,16 +1462,19 @@ class _PickGame extends StatelessWidget {
     final l = context.l10n;
     final PickOne pick = pill.challenge as PickOne;
     final bool letters = big && BetButton.kLetters.value == 1;
-    Widget option(int i) => _Option(
+    Widget option(int i, {bool? centred}) => _Option(
       key: ValueKey('three-option-${pill.id}-$i'),
       label: pick.options[i],
       ink: ink,
       big: big,
       // Two short words side by side stand in the middle of their halves.
-      centred: !letters,
+      centred: centred ?? !letters,
       letter: letters ? String.fromCharCode(65 + i) : null,
       height: tile,
       size: size,
+      figures: others != null && !_pair(context),
+      share: _share(i),
+      mine: i == chosen,
       state: !laid
           ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
           : i == pick.correct
@@ -1434,30 +1523,7 @@ class _PickGame extends StatelessWidget {
       children: [
         for (int i = 0; i < pick.options.length; i++) ...[
           if (i > 0) SizedBox(height: big ? 10 : 8),
-          _Option(
-            key: ValueKey('three-option-${pill.id}-$i'),
-            label: pick.options[i],
-            ink: ink,
-            big: big,
-            letter: letters ? String.fromCharCode(65 + i) : null,
-            height: tile,
-            size: size,
-            state: !laid
-                ? (i == chosen ? _OptionState.chosen : _OptionState.idle)
-                : i == pick.correct
-                ? _OptionState.right
-                : i == chosen
-                ? _OptionState.wrong
-                : _OptionState.out,
-            said: !laid
-                ? null
-                : i == pick.correct
-                ? l.betsRight
-                : i == chosen
-                ? l.betsYourPick
-                : null,
-            onTap: laid ? null : () => onPick(i),
-          ),
+          option(i, centred: false),
         ],
       ],
     );
@@ -1482,6 +1548,9 @@ class _Option extends StatelessWidget {
     this.size,
     this.big = false,
     this.centred = false,
+    this.figures = false,
+    this.share,
+    this.mine = false,
   });
 
   final String label;
@@ -1506,12 +1575,34 @@ class _Option extends StatelessWidget {
   /// and the tick's room.
   static const double beside = 18 + 14 + 8 + 20;
 
+  /// The room a share of the others takes at the option's end, before the
+  /// tick.
+  static const double figure = 44;
+
+  /// Whether the option keeps [figure]'s room from the start, so its words
+  /// never rewrap when the others come.
+  final bool figures;
+
+  /// The share of the others who picked it, 0 to 1; null while the question
+  /// is open, or where it is not known.
+  final double? share;
+
+  /// Whether the reader picked it.
+  final bool mine;
+
   static TextStyle words(double size, Color? color) => AppText.body(
     size: size,
     weight: FontWeight.w600,
     height: 1.2,
     color: color,
   );
+
+  static TextStyle _figures(Color color) => AppText.body(
+    size: 15,
+    weight: FontWeight.w700,
+    height: 1.2,
+    color: color,
+  ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
   /// The option's letter in a round mark at its left, on the challenge's
   /// own page; null on a shelf.
@@ -1533,17 +1624,120 @@ class _Option extends StatelessWidget {
       _OptionState.wrong => Icons.close_rounded,
       _ => null,
     };
+    final double? share = this.share;
+    final String? percent = share == null
+        ? null
+        : BetNumbers(Localizations.localeOf(context).languageCode).percent(
+            (share * 100).roundToDouble(),
+          );
+    final EdgeInsets insets = height != null
+        ? const EdgeInsets.fromLTRB(18, 3, 14, 3)
+        : letter != null
+        ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
+        : big
+        ? const EdgeInsets.fromLTRB(18, 12, 14, 12)
+        : const EdgeInsets.fromLTRB(16, 12, 14, 12);
+
+    // What stands on the option, in [fg]: once the others' share is known it
+    // is drawn on two grounds, the fill's and the option's.
+    Widget row(Color fg) => Padding(
+      padding: insets,
+      child: Row(
+        children: [
+          // As much room as the tick's, so the words stand in the option's
+          // own middle.
+          if (centred) SizedBox(width: height == null ? 30 : 24),
+          if (letter case final String mark) ...[
+            AnimatedContainer(
+              duration: motion,
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: lit && share == null
+                    ? ink.onInk.withValues(alpha: 0.16)
+                    : fg.withValues(alpha: 0.1),
+              ),
+              child: Text(
+                mark,
+                style: AppText.body(
+                  size: 14,
+                  weight: FontWeight.w800,
+                  color: fg,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
+          Expanded(
+            child: Column(
+              // As tall as its words, so they stand in the middle.
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (height != null)
+                  BalancedText(
+                    label,
+                    textAlign: centred ? TextAlign.center : TextAlign.start,
+                    style: words(size ?? 16, fg),
+                  )
+                else
+                  Text(
+                    label,
+                    textAlign: centred ? TextAlign.center : null,
+                    style: AppText.body(
+                      size: big ? 17 : 15,
+                      weight: FontWeight.w600,
+                      height: 1.3,
+                      color: fg,
+                    ),
+                  ),
+                // Two short answers side by side have no room at their end:
+                // the share stands under the word.
+                if (percent != null && centred)
+                  Text(
+                    percent,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    style: _figures(fg),
+                  ),
+              ],
+            ),
+          ),
+          if (figures || (percent != null && !centred))
+            SizedBox(
+              width: figure,
+              child: percent == null
+                  ? null
+                  : FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Text(percent, maxLines: 1, style: _figures(fg)),
+                    ),
+            ),
+          // The tick's room kept from the start, so the words never rewrap,
+          // nor the option grow, once the pick is locked in.
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 20,
+            child: icon == null ? null : Icon(icon, size: 20, color: fg),
+          ),
+        ],
+      ),
+    );
     return Semantics(
       button: onTap != null,
       selected: state == _OptionState.chosen,
-      label: said == null ? label : '$label. $said',
+      label: [label, ?said, ?percent].join('. '),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedOpacity(
           duration: motion,
-          opacity: state == _OptionState.out ? 0.45 : 1,
+          // Stepped back, but still read where it says who picked it.
+          opacity: state != _OptionState.out ? 1 : (share == null ? 0.45 : 0.8),
           child: AnimatedContainer(
             duration: motion,
             curve: Curves.easeOutCubic,
@@ -1551,15 +1745,11 @@ class _Option extends StatelessWidget {
             constraints: height != null
                 ? null
                 : BoxConstraints(minHeight: big ? 60 : 48),
-            padding: height != null
-                ? const EdgeInsets.fromLTRB(18, 3, 14, 3)
-                : letter != null
-                ? const EdgeInsets.fromLTRB(12, 12, 16, 12)
-                : big
-                ? const EdgeInsets.fromLTRB(18, 12, 14, 12)
-                : const EdgeInsets.fromLTRB(16, 12, 14, 12),
+            clipBehavior: share == null ? Clip.none : Clip.antiAlias,
             decoration: BoxDecoration(
-              color: lit
+              color: share != null
+                  ? ink.fill
+                  : lit
                   ? ink.ink
                   : state == _OptionState.wrong
                   // The wrong pick is a deeper fill, never a line.
@@ -1567,70 +1757,15 @@ class _Option extends StatelessWidget {
                   : ink.fill,
               borderRadius: BorderRadius.circular(big ? 18 : 14),
             ),
-            child: Row(
-              children: [
-                // As much room as the tick's, so the words stand in the
-                // option's own middle.
-                if (centred) SizedBox(width: height == null ? 30 : 24),
-                if (letter case final String mark) ...[
-                  AnimatedContainer(
-                    duration: motion,
-                    width: 34,
-                    height: 34,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: lit
-                          ? ink.onInk.withValues(alpha: 0.16)
-                          : ink.ink.withValues(alpha: 0.1),
-                    ),
-                    child: Text(
-                      mark,
-                      style: AppText.body(
-                        size: 14,
-                        weight: FontWeight.w800,
-                        color: fg,
-                      ),
-                    ),
+            child: share == null
+                ? row(fg)
+                : OptionShare(
+                    share: share,
+                    right: state == _OptionState.right,
+                    mine: mine,
+                    ink: ink,
+                    words: (context, color) => row(color),
                   ),
-                  const SizedBox(width: 12),
-                ],
-                Expanded(
-                  child: height != null
-                      ? Column(
-                          // As tall as its words, so they stand in the middle.
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            BalancedText(
-                              label,
-                              textAlign: centred
-                                  ? TextAlign.center
-                                  : TextAlign.start,
-                              style: words(size ?? 16, fg),
-                            ),
-                          ],
-                        )
-                      : Text(
-                          label,
-                          textAlign: centred ? TextAlign.center : null,
-                          style: AppText.body(
-                            size: big ? 17 : 15,
-                            weight: FontWeight.w600,
-                            height: 1.3,
-                            color: fg,
-                          ),
-                        ),
-                ),
-                // The tick's room kept from the start, so the words never
-                // rewrap, nor the option grow, once the pick is locked in.
-                const SizedBox(width: 8),
-                SizedBox(
-                  width: 20,
-                  child: icon == null ? null : Icon(icon, size: 20, color: fg),
-                ),
-              ],
-            ),
           ),
         ),
       ),

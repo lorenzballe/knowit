@@ -33,6 +33,9 @@
 // - `playDaily` (callable): a play of Today's five or a subject's three,
 //   judged here and added once to the counts of everybody who played the
 //   same cards that day (daily.ts), which the phone shows on the result.
+// - `sayDaily` (callable): where a reader stands on a claim of the day, or
+//   what they guessed, added once to what everybody said (says.ts), which
+//   the card shows the moment they have confirmed.
 // - `listenCard` (callable): a card of the reader's day read aloud by
 //   Google Cloud Text-to-Speech (tts.ts; ElevenLabs while the server switch
 //   `audio.elevenlabs` is on) (listen.ts): its question and its answer as two clips in
@@ -111,6 +114,7 @@ import { type Allowance, addressGate, firestoreMeter, pruneCounts } from './mete
 import { type Plan, firestorePlans, planOf, revenueCatCustomers } from './plan.js';
 import { coachNote, coachWorst, readCoach } from './coach.js';
 import { countPlay, readPlay } from './daily.js';
+import { countSay, readSay } from './says.js';
 import { STEPS_PER_ADDRESS_HOUR, countStep as addStep, readStep } from './steps.js';
 import { backupHasADay, inviteState as invitesOf, redeem as redeemCode, storeFor, type Reader } from './invite.js';
 import { Tallies, buildGlobalExplore, CLOSED_AFTER, MONTH_DAYS } from './explore.js';
@@ -557,6 +561,26 @@ export const playDaily = onCall({ enforceAppCheck: false, maxInstances: 10 }, as
     return out;
   } catch (e) {
     logger.error('daily failed', { day: play.day, game: play.game, error: String(e) });
+    throw new HttpsError('unavailable', 'Try again in a moment.');
+  }
+});
+
+// Where a reader stands on a claim, or what they guessed, the moment they
+// confirm it; the answer is where everybody else is, with them among it.
+export const sayDaily = onCall({ enforceAppCheck: false, maxInstances: 10 }, async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in, even anonymously.');
+  const say = readSay(request.data, (await knobs()).says);
+  if (typeof say === 'string') {
+    logger.warn('say refused', { why: say });
+    throw new HttpsError('invalid-argument', say);
+  }
+  try {
+    const out = await countSay(db, uid, say);
+    logger.info('say', { key: say.key, counted: out.counted, said: out.counts.n });
+    return out;
+  } catch (e) {
+    logger.error('say failed', { key: say.key, error: String(e) });
     throw new HttpsError('unavailable', 'Try again in a moment.');
   }
 });

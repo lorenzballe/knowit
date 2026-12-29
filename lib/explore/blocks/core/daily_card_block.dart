@@ -39,7 +39,9 @@ import '../bets/bet_host.dart';
 import 'shelves.dart';
 import 'daily_card_art.dart';
 import 'daily_card_page.dart';
+import 'daily_card_line.dart';
 import 'daily_card_play.dart';
+import 'daily_card_poll.dart';
 import 'daily_card_rows.dart';
 import 'daily_card_stance.dart';
 import 'layout.dart';
@@ -92,6 +94,7 @@ const Set<String> kDailyKinds = {
   'hard',
   'story',
   'estimate',
+  'poll',
 };
 
 /// Which of [count] things is shown on [today]: the week's, counted from
@@ -152,8 +155,18 @@ class DailyItem {
     _ => 0,
   };
 
-  /// What it is kept by, once played.
-  String get id => (json['card'] ?? text('question') ?? '').toString();
+  /// What it is kept by, once played: its card, or an id of its own, which
+  /// outlives a question put in other words.
+  String get id =>
+      (json['card'] ?? json['id'] ?? text('question') ?? '').toString();
+
+  /// The name the server counts what is said on it by (functions/src/says.ts):
+  /// its card, or an id of its own; null for a thing with neither.
+  String? get sayId => switch (json['card'] ?? json['id']) {
+    final String name when _name.hasMatch(name) => name,
+    _ => null,
+  };
+  static final RegExp _name = RegExp(r'^[a-z0-9_-]{1,64}$');
 
   double? number(String field) => switch (json[field]) {
     final num n => n.toDouble(),
@@ -169,6 +182,37 @@ class DailyItem {
       for (final Object? p in all) ?wordsOf(p, language),
   ];
 
+  /// The answers to pick from, on a question with a few; none when one of
+  /// them says nothing.
+  List<String> get options {
+    if (json['options'] case final List<Object?> all) {
+      final List<String> said = [
+        for (final Object? o in all) ?wordsOf(o, language),
+      ];
+      if (said.length == all.length) return said;
+    }
+    return const [];
+  }
+
+  /// Which of [options] is right, counted from 0 as on the cards; null on a
+  /// poll, or while the answer is not known.
+  int? get correct => switch (json['correct']) {
+    final int at when at >= 0 && at < options.length => at,
+    _ => null,
+  };
+
+  /// A drawing of its own, an SVG written out.
+  String? get art => switch (json['art']) {
+    final String svg when svg.startsWith('<svg') => svg,
+    _ => null,
+  };
+
+  /// The day its answer is told, where it has one of its own.
+  DateTime? get reveal => switch (json['reveal']) {
+    final String day => DateTime.tryParse(day),
+    _ => null,
+  };
+
   /// Whether it says all that [kind] draws.
   bool fits(String kind) => switch (kind) {
     'person' =>
@@ -183,6 +227,11 @@ class DailyItem {
           text('line') != null &&
           number('value') != null &&
           (number('high') ?? 100) > (number('low') ?? 0),
+    'poll' =>
+      text('question') != null &&
+          options.length >= 2 &&
+          options.length <= 5 &&
+          (json['correct'] == null || correct != null),
     'hard' || 'story' => pill != null && text('question') != null,
     'drawn' => pill != null && PosterCard.fits(pill!),
     _ => false,
@@ -333,6 +382,10 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
             both: card._word('both', 'See both sides'),
             now: card._word('now', 'And now, where do you stand?'),
             moved: card._word('moved', 'You changed your mind'),
+            lock: card._word('lock', 'Lock it in'),
+            share: card._word('share', '{n} stand with you'),
+            alone: card._word('alone', 'Nobody else stands here yet'),
+            first: card._word('first', 'You’re among the first to say'),
           ),
         ),
       );
@@ -357,6 +410,9 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         said: card._word('said', 'You said {n}'),
         away: card._word('away', 'off by {n}'),
         exact: card._word('exact', 'Spot on'),
+        closer: card._word('closer', 'Closer than {n} of people'),
+        first: card._word('first', 'You’re among the first to guess'),
+        next: card._word('next', 'Next question'),
       );
       return _DayFrame(
         host: host,
@@ -364,12 +420,43 @@ class DailyCardBlock extends ExploreBlock with SectionLayout {
         child: PlayRow(
           height: kDailyGuess,
           items: items,
-          itemBuilder: (item) => GuessCard(
+          resume: kDailyResume.on(host.app.remoteHere),
+          itemBuilder: (item, next) => GuessCard(
             key: ValueKey('guess-${item.id}'),
             host: host,
             section: section,
             item: item,
             words: guessWords,
+            onNext: next,
+          ),
+        ),
+      );
+    }
+    if (kind == 'poll') {
+      if (pollRowOf(section, host.app.today, host.language).isEmpty)
+        return null;
+      String word(String field, String fallback) =>
+          section.text(field, host.language) ?? fallback;
+      return _DayFrame(
+        host: host,
+        section: section,
+        child: PollRow(
+          host: host,
+          section: section,
+          words: (
+            lock: word('lock', 'Lock it in'),
+            next: word('next', 'Next question'),
+            first: word('first', 'You’re among the first to answer'),
+            many: word('many', '{n} have answered so far'),
+            same: word('same', '{n} said the same'),
+            got: word('got', 'You got it'),
+            missed: word('missed', 'Not quite'),
+            wrong: word('wrong', '{n} got it wrong'),
+            wrongToo: word('wrongToo', '{n} got it wrong too'),
+            later: word('later', 'The answer comes on {day}'),
+            soon: word('soon', 'The answer is on its way'),
+            back: word('back', 'The answer is in'),
+            ask: word('ask', 'Ask a friend'),
           ),
         ),
       );

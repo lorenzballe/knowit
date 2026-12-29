@@ -1,9 +1,12 @@
 /// Something to have a view on (daily_card_block.dart, the kind `side`):
 /// wide cards in a row, each a claim and a scale from one end to the other
-/// to stand anywhere on, the middle too. Once the reader has said, a page
-/// has the best that can be said each way, one voice at a time and the far
-/// one first, then a question to leave with; the scale stays over them, and
-/// who moves after reading sees where they began.
+/// to stand anywhere on, the middle too. The reader locks their place in, and
+/// stays there while everybody else comes to stand on the same line, a dot
+/// each, with the part of them on the reader's side; an arrow brings the next
+/// claim in (daily_card_line.dart). A page has the best that can be said each
+/// way, one voice at a time and the far one first, then a question to leave
+/// with; the scale stays over them, and who moves after reading sees where
+/// they began.
 library;
 
 import 'dart:math' as math;
@@ -14,12 +17,14 @@ import 'package:flutter/services.dart';
 import '../../../l10n/l10n.dart';
 import '../../../models/pill.dart';
 import '../../../remote/knobs.dart';
+import '../../../remote/remote.dart' show RemoteContext;
+import '../../../sync/daily_says.dart';
 import '../../../theme.dart';
-import '../../../widgets/explore/parts.dart';
 import '../../../widgets/ui.dart' show BackCircle;
 import '../../explore_block.dart';
 import 'daily_card_art.dart';
 import 'daily_card_block.dart';
+import 'daily_card_line.dart';
 import 'daily_card_rows.dart' show DailyHeadline;
 
 /// How many claims a day has.
@@ -34,9 +39,25 @@ const RemoteNumber kDailyClaims = RemoteNumber(
 /// but for a glimpse of the next.
 const RemoteNumber kDailyClaim = RemoteNumber(
   'daily.claim',
-  fallback: 302,
-  min: 264,
-  max: 400,
+  fallback: 350,
+  min: 300,
+  max: 460,
+);
+
+/// How large a claim is set on its card where it fits.
+const RemoteNumber kDailyClaimWords = RemoteNumber(
+  'daily.claimWords',
+  fallback: 28,
+  min: 20,
+  max: 36,
+);
+
+/// How tall the scale on a claim's card stands, and the crowd in its place.
+const RemoteNumber kDailyScale = RemoteNumber(
+  'daily.scale',
+  fallback: 80,
+  min: 64,
+  max: 120,
 );
 
 /// How large the page behind a claim is set where it fits: 0 the largest of
@@ -62,6 +83,10 @@ typedef StanceWords = ({
   String both,
   String now,
   String moved,
+  String lock,
+  String share,
+  String alone,
+  String first,
 });
 
 /// Where a reader stands, -1 against to 1 for: where they began, and now.
@@ -76,6 +101,14 @@ int _place(double at) => switch (at) {
   <= .8 => 3,
   _ => 4,
 };
+
+/// Which of the three sides a place is on: against, neither, for.
+int _sideOf(double at) => (_place(at) - 2).sign;
+
+/// A place on the scale as it is counted, 0 at one end and 100 at the other,
+/// and back.
+int _hundredth(double at) => ((at.clamp(-1, 1) + 1) * 50).round();
+double _placeAt(int hundredth) => hundredth / 50 - 1;
 
 Color _noOf(DailyItem item) => item.colour('left', const Color(0xFF5B8CFF));
 Color _yesOf(DailyItem item) => item.colour('right', const Color(0xFFFFB23E));
@@ -101,6 +134,12 @@ class StanceRow extends StatefulWidget {
 class _StanceRowState extends State<StanceRow> {
   final Map<String, Stance> _said = {};
 
+  @override
+  void initState() {
+    super.initState();
+    DailySays.resend();
+  }
+
   Stance? _of(Pill pill) {
     if (_said[pill.id] case final Stance s) return s;
     final Answer? given = widget.host.app.answerFor(pill.id);
@@ -112,8 +151,12 @@ class _StanceRowState extends State<StanceRow> {
     };
   }
 
-  void _settle(Pill pill, double at) {
+  void _settle(DailyItem item, double at) {
+    final Pill pill = item.pill!;
     final Stance? was = _of(pill);
+    if (item.sayId case final String id) {
+      DailySays.say('side', id, _hundredth(at));
+    }
     if (was == null) {
       HapticFeedback.mediumImpact();
       setState(() => _said[pill.id] = (first: at, at: at));
@@ -128,55 +171,58 @@ class _StanceRowState extends State<StanceRow> {
     });
   }
 
-  void _open(int i) {
+  void _open(int i, VoidCallback? next) {
     HapticFeedback.lightImpact();
+    final DailyItem item = widget.items[i];
+    final Pill pill = item.pill!;
     widget.host.note(widget.section, 'daily card opened', {
       'kind': 'side',
-      'pill_id': widget.items[i].pill!.id,
+      'pill_id': pill.id,
     });
-    widget.host.openScreen(
-      widget.section,
-      PageRouteBuilder<void>(
-        transitionDuration: const Duration(milliseconds: 460),
-        reverseTransitionDuration: const Duration(milliseconds: 320),
-        pageBuilder: (_, _, _) => StancePage(
-          items: widget.items,
-          start: i,
-          words: widget.words,
-          of: _of,
-          onSettle: _settle,
-        ),
-        transitionsBuilder: (_, a, _, child) => FadeTransition(
-          opacity: CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
-          child: child,
-        ),
+    final PageRouteBuilder<bool> page = PageRouteBuilder<bool>(
+      transitionDuration: const Duration(milliseconds: 460),
+      reverseTransitionDuration: const Duration(milliseconds: 320),
+      pageBuilder: (_, _, _) => StancePage(
+        item: item,
+        words: widget.words,
+        of: () => _of(pill)!,
+        onSettle: (at) => _settle(item, at),
+        last: next == null,
+      ),
+      transitionsBuilder: (_, a, _, child) => FadeTransition(
+        opacity: CurvedAnimation(parent: a, curve: Curves.easeOutCubic),
+        child: child,
       ),
     );
+    // Both sides heard: back where the reader was, and on to the next claim.
+    page.popped.then((onward) {
+      if (onward == true && mounted) next?.call();
+    });
+    widget.host.openScreen(widget.section, page);
   }
 
   @override
   Widget build(BuildContext context) {
     final double more =
         (MediaQuery.textScalerOf(context).scale(16) / 16 - 1).clamp(0, 1) * .5;
-    final double wide = math.min(420, MediaQuery.sizeOf(context).width - 56);
-    return SideRow(
+    return DealtRow(
       height: kDailyClaim.value * (1 + more) + 4,
-      gap: 12,
       count: widget.items.length,
-      itemBuilder: (context, i) {
+      resume: kDailyResume.on(widget.host.app.remoteHere),
+      done: (i) => _of(widget.items[i].pill!) != null,
+      itemBuilder: (context, i, next) {
         final DailyItem item = widget.items[i];
         final Pill pill = item.pill!;
         widget.host.seen(widget.section, pill);
-        return SizedBox(
-          width: wide,
-          child: _StanceTile(
-            key: ValueKey('stance-${pill.id}'),
-            item: item,
-            said: _of(pill),
-            words: widget.words,
-            onSettle: (at) => _settle(pill, at),
-            onOpen: () => _open(i),
-          ),
+        return _StanceTile(
+          key: ValueKey('stance-${pill.id}'),
+          here: widget.host.app.remoteHere,
+          item: item,
+          said: _of(pill),
+          words: widget.words,
+          onSettle: (at) => _settle(item, at),
+          onOpen: () => _open(i, next),
+          onNext: next,
         );
       },
     );
@@ -184,44 +230,70 @@ class _StanceRowState extends State<StanceRow> {
 }
 
 /// A claim and its scale. The card is lit from its two lower corners, cold
-/// on one side and warm on the other, and the side leant to comes up.
+/// on one side and warm on the other, and the side leant to comes up. Once
+/// the place is locked in it stays, and the others come to stand around it.
 class _StanceTile extends StatefulWidget {
   const _StanceTile({
     super.key,
+    required this.here,
     required this.item,
     required this.said,
     required this.words,
     required this.onSettle,
     required this.onOpen,
+    required this.onNext,
   });
 
+  final RemoteContext here;
   final DailyItem item;
   final Stance? said;
   final StanceWords words;
   final ValueChanged<double> onSettle;
   final VoidCallback onOpen;
+  final VoidCallback? onNext;
 
   @override
   State<_StanceTile> createState() => _StanceTileState();
 }
 
-class _StanceTileState extends State<_StanceTile> {
-  /// Where the finger is, while it is down.
-  double? _finger;
+class _StanceTileState extends State<_StanceTile>
+    with TickerProviderStateMixin, ToldByOthers {
+  /// Where the finger is, or was lifted, before it is locked in.
+  double? _held;
+
+  @override
+  String get sayKind => 'side';
+  @override
+  String? get sayId => widget.item.sayId;
+  @override
+  int? get me => switch (widget.said) {
+    final Stance said => _hundredth(said.at),
+    null => null,
+  };
+  @override
+  VoidCallback? get onNext => widget.onNext;
+  @override
+  RemoteContext get here => widget.here;
 
   void _move(double at) {
+    if (widget.said != null) return;
     final double to = at.clamp(-1, 1);
-    final double? was = _finger ?? widget.said?.at;
+    final double? was = _held;
     if (was == null || _place(was) != _place(to)) {
       HapticFeedback.selectionClick();
     }
-    setState(() => _finger = to);
+    setState(() => _held = to);
   }
 
-  void _settle() {
-    final double? at = _finger;
-    if (at == null) return;
-    _finger = null;
+  /// The finger is lifted: the place waits to be locked in, or is said at
+  /// once where the document asks for no button.
+  void _lifted() {
+    if (!kDailyConfirm.on(here)) _lock();
+  }
+
+  void _lock() {
+    final double? at = _held;
+    if (at == null || widget.said != null) return;
     widget.onSettle(at);
   }
 
@@ -230,12 +302,12 @@ class _StanceTileState extends State<_StanceTile> {
     final StanceWords words = widget.words;
     final Color no = _noOf(widget.item);
     final Color yes = _yesOf(widget.item);
-    final double? at = _finger ?? widget.said?.at;
-    final double lean = at ?? 0;
-    final bool still = MediaQuery.disableAnimationsOf(context);
+    final Stance? said = widget.said;
+    final double? at = said?.at ?? _held;
+    final double scale = kDailyScale.value.toDouble();
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: widget.said == null ? null : widget.onOpen,
+      onTap: said == null ? null : widget.onOpen,
       child: Container(
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
@@ -243,74 +315,405 @@ class _StanceTileState extends State<_StanceTile> {
           borderRadius: BorderRadius.circular(28),
         ),
         child: CustomPaint(
-          painter: _TwoLights(lean, no, yes),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(22, 22, 18, 10),
-                  child: DailyHeadline(
-                    text: widget.item.text('question')!,
-                    min: 18,
-                    max: 28,
-                    height: 1.08,
-                    low: false,
+          painter: _TwoLights(at ?? 0, no, yes),
+          child: AnimatedBuilder(
+            animation: Listenable.merge([shut, come]),
+            builder: (context, _) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      kDailyPad,
+                      22,
+                      kDailyPad,
+                      8,
+                    ),
+                    child: DailyHeadline(
+                      text: widget.item.text('question')!,
+                      min: 17,
+                      max: kDailyClaimWords.value.toDouble(),
+                      height: 1.08,
+                      low: false,
+                    ),
                   ),
                 ),
-              ),
-              _PlaceWord(at: at, words: words, no: no, yes: yes),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: _Scale(
-                  key: const ValueKey('stance-scale'),
-                  at: at,
-                  first: widget.said?.first,
-                  no: no,
-                  yes: yes,
-                  tall: 78,
-                  says: (to) => words.places[_place(to.clamp(-1, 1))],
-                  onMove: _move,
-                  onSettle: _settle,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  child: _Standing(
+                    at: at,
+                    others: said == null ? null : others,
+                    enough: enough,
+                    come: come.value,
+                    words: words,
+                    no: no,
+                    yes: yes,
+                  ),
                 ),
-              ),
-              SizedBox(
-                height: 70,
-                child: AnimatedSwitcher(
-                  duration: Duration(milliseconds: still ? 0 : 320),
-                  child: widget.said == null
-                      ? Padding(
-                          key: const ValueKey('ends'),
-                          padding: const EdgeInsets.fromLTRB(22, 8, 22, 0),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: _End(
-                                  words.disagree,
-                                  no,
-                                  TextAlign.start,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  child: said == null
+                      ? _Scale(
+                          key: const ValueKey('stance-scale'),
+                          at: at,
+                          first: null,
+                          no: no,
+                          yes: yes,
+                          tall: scale,
+                          says: (to) => words.places[_place(to.clamp(-1, 1))],
+                          onMove: _move,
+                          onSettle: _lifted,
+                        )
+                      : ExcludeSemantics(
+                          child: SizedBox(
+                            height: scale,
+                            child: LayoutBuilder(
+                              builder: (context, box) => CustomPaint(
+                                size: Size(box.maxWidth, scale),
+                                painter: StandPainter(
+                                  at: said.at,
+                                  first: said.first,
+                                  no: no,
+                                  yes: yes,
+                                  crowd: others == null
+                                      ? Crowd.none
+                                      : Crowd.of(
+                                          others!,
+                                          columns: StandPainter.columns(
+                                            box.maxWidth,
+                                          ),
+                                          rows: StandPainter.rows(scale),
+                                        ),
+                                  shut: Curves.easeInOutCubic.transform(
+                                    shut.value,
+                                  ),
+                                  come: come.value,
                                 ),
                               ),
-                              Expanded(
-                                child: _End(words.agree, yes, TextAlign.end),
-                              ),
-                            ],
+                            ),
                           ),
-                        )
-                      : Padding(
-                          key: const ValueKey('both'),
-                          padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
-                          child: DailyButton(words.both, onTap: widget.onOpen),
                         ),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: kDailyPad),
+                  child: Row(
+                    children: [
+                      Expanded(child: _end(context, words.disagree, -1, no)),
+                      Expanded(child: _end(context, words.agree, 1, yes)),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    kDailyPad,
+                    12,
+                    kDailyPad,
+                    kDailyPad,
+                  ),
+                  child: SizedBox(
+                    height: DailyLock.tall,
+                    child: DailyLock(
+                      name: 'stance',
+                      label: words.lock,
+                      nextLabel: words.next,
+                      ready: _held != null,
+                      locked: said != null,
+                      at: openedTold ? 1 : null,
+                      onLock: _lock,
+                      onNext: widget.onNext,
+                      beside: DailyButton(
+                        words.both,
+                        key: const ValueKey('stance-both'),
+                        quiet: widget.onNext != null,
+                        onTap: widget.onOpen,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
+
+  /// An end of the scale, and once the others are told, how many of them are
+  /// on its side: not on the reader's own, which the line over the scale has
+  /// just said.
+  Widget _end(BuildContext context, String word, int side, Color colour) {
+    final Stance? said = widget.said;
+    final String? part = said != null && enough && _sideOf(said.at) != side
+        ? percentOf(
+            context,
+            others!.share((p) => _sideOf(_placeAt(p)) == side) *
+                Curves.easeOutCubic.transform(come.value),
+          )
+        : null;
+    return Text.rich(
+      TextSpan(
+        children: [
+          if (part != null && side > 0)
+            TextSpan(text: '$part  ', style: _End.figure),
+          TextSpan(text: word),
+          if (part != null && side < 0)
+            TextSpan(text: '  $part', style: _End.figure),
+        ],
+      ),
+      textAlign: side < 0 ? TextAlign.start : TextAlign.end,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: _End.style.copyWith(color: colour),
+    );
+  }
+}
+
+/// Over the scale, one line that always says what matters now: what to do,
+/// then where the reader stands, in words, and once it is locked in how many
+/// stand with them, the figure large and counting up as they come. Before
+/// there are enough of them it says that the reader is early. The line keeps
+/// its height, so nothing moves under the finger.
+class _Standing extends StatelessWidget {
+  const _Standing({
+    required this.at,
+    required this.others,
+    required this.enough,
+    required this.come,
+    required this.words,
+    required this.no,
+    required this.yes,
+  });
+
+  final double? at;
+  final SayCounts? others;
+  final bool enough;
+  final double come;
+  final StanceWords words;
+  final Color no, yes;
+
+  static TextStyle get _words => AppText.body(
+    size: 19,
+    weight: FontWeight.w600,
+    spacing: -.2,
+    color: const Color(0xFFF2F1EC),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final double? at = this.at;
+    final bool told = others != null;
+    return SizedBox(
+      height:
+          (kDailyShareType.value + 8) *
+          (MediaQuery.textScalerOf(context).scale(16) / 16),
+      width: double.infinity,
+      child: AnimatedSwitcher(
+        duration: Duration(
+          milliseconds: MediaQuery.disableAnimationsOf(context) ? 0 : 200,
+        ),
+        layoutBuilder: (now, before) => Stack(
+          alignment: AlignmentDirectional.centerStart,
+          children: [...before, ?now],
+        ),
+        child: FittedBox(
+          key: ValueKey(
+            told
+                ? 'told'
+                : at == null
+                ? 'asks'
+                : '${_place(at)}',
+          ),
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: told && enough
+              ? _share(context, others!)
+              : Text(
+                  told
+                      ? words.first
+                      : at == null
+                      ? words.slide
+                      : words.places[_place(at)],
+                  maxLines: 1,
+                  style: _words.copyWith(
+                    color: at == null || told ? null : stanceTone(at, no, yes),
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+
+  Widget _share(BuildContext context, SayCounts others) {
+    final double at = this.at!;
+    final double beside = others.share(
+      (p) => _sideOf(_placeAt(p)) == _sideOf(at),
+    );
+    if (beside == 0) return Text(words.alone, maxLines: 1, style: _words);
+    final double now = math.max(
+      .01,
+      beside * Curves.easeOutCubic.transform(come),
+    );
+    final String line = words.share;
+    final int cut = line.indexOf('{n}');
+    return Text.rich(
+      key: const ValueKey('stance-share'),
+      TextSpan(
+        children: [
+          if (cut > 0) TextSpan(text: line.substring(0, cut)),
+          TextSpan(
+            text: percentOf(context, now),
+            style: AppText.display(
+              size: kDailyShareType.value.toDouble(),
+              weight: FontWeight.w600,
+              height: 1,
+              spacing: -1.4,
+              color: stanceTone(at.sign * math.max(.7, at.abs()), no, yes),
+            ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+          ),
+          TextSpan(text: cut < 0 ? ' $line' : line.substring(cut + 3)),
+        ],
+      ),
+      maxLines: 1,
+      style: _words,
+    );
+  }
+}
+
+/// The scale once a place on it is locked in: its marks sink to a ground, the
+/// reader stays where they stood, and the others come down to stand on the
+/// same line, piled where there are many; whoever stands with the reader is
+/// lit, and the reader rises on them.
+class StandPainter extends CustomPainter {
+  const StandPainter({
+    required this.at,
+    required this.first,
+    required this.no,
+    required this.yes,
+    required this.crowd,
+    required this.shut,
+    required this.come,
+  });
+
+  final double at, first;
+  final Color no, yes;
+  final Crowd crowd;
+  final double shut, come;
+
+  static const double _pitch = 6.2;
+  static const double _dot = 2.55;
+  static const double _me = 8.5;
+  static const double _under = 5;
+
+  static int columns(double wide) =>
+      math.max(9, ((wide - 2 * _me) / _pitch).round() + 1);
+
+  /// How many stand on one another before the piles are brought down to fit:
+  /// the reader stands on top of them.
+  static int rows(double tall) =>
+      math.max(3, ((tall - _under - 2 * _me - 6) / _pitch).floor());
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double mid = size.height / 2;
+    final double ground = size.height - _under;
+    final double radius = _mix(ScalePainter.knob, _me, shut);
+    // Drawing itself in, the knob keeps to the end it stands at.
+    double x(double v) => ScalePainter.across(v, size.width, radius);
+    final double here = x(at);
+    final Color tone = stanceTone(at, no, yes);
+    ScalePainter.light(canvas, Offset(here, mid), at, tone);
+    // The marks sink and become what everybody stands on.
+    final Paint line = Paint()
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round;
+    for (int i = 0; i < ScalePainter.marks; i++) {
+      final double v = i / (ScalePainter.marks - 1) * 2 - 1;
+      final double to = ScalePainter.across(v, size.width);
+      final double near = ScalePainter.nearness(to - here);
+      final double half = _mix(ScalePainter.half(near), .4, shut);
+      final double y = _mix(mid, ground, shut);
+      line.color = stanceTone(
+        v,
+        no,
+        yes,
+      ).withValues(alpha: _mix(.34 + .66 * near, .55, shut));
+      canvas.drawLine(Offset(to, y - half), Offset(to, y + half), line);
+    }
+    // The others, each to their place.
+    final int count = crowd.piles.length;
+    final int mine = count < 2 ? 0 : ((at + 1) / 2 * (count - 1)).round();
+    final double floor = ground - _dot - 3.6;
+    if (count > 1 && come > 0) {
+      final int side = _sideOf(at);
+      final Paint dot = Paint();
+      for (final CrowdDot d in crowd.dots(mine)) {
+        final double t = ((come - d.when * .6) / .4).clamp(0, 1).toDouble();
+        if (t <= 0) continue;
+        final double v = d.column / (count - 1) * 2 - 1;
+        final double to = floor - d.row * _pitch;
+        dot.color = stanceTone(v, no, yes).withValues(
+          alpha: (_sideOf(v) == side ? 1.0 : .42) * math.min(1, t * 2.5),
+        );
+        canvas.drawCircle(
+          Offset(x(v), _mix(-12, to, Curves.easeOutBack.transform(t))),
+          _dot,
+          dot,
+        );
+      }
+    }
+    if ((first - at).abs() > .06) {
+      canvas
+        ..drawCircle(
+          Offset(x(first), ground - 7),
+          6.5,
+          Paint()..color = const Color(0xFF0C0C10),
+        )
+        ..drawCircle(
+          Offset(x(first), ground - 7),
+          4,
+          Paint()
+            ..color = stanceTone(first, no, yes)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2,
+        );
+    }
+    // The reader, lifted by whoever comes to stand where they do.
+    final int under = [
+      crowd.pile(mine - 1),
+      crowd.pile(mine),
+      crowd.pile(mine + 1),
+    ].reduce(math.max);
+    final double lifted =
+        under *
+        _pitch *
+        Curves.easeInOut.transform(((come - .1) / .55).clamp(0, 1));
+    final Offset stands = Offset(
+      here,
+      _mix(mid, ground - _me - 2 - lifted, shut),
+    );
+    canvas
+      ..drawCircle(
+        stands,
+        radius + 3 * shut,
+        Paint()..color = const Color(0xFF0C0C10).withValues(alpha: shut),
+      )
+      ..drawCircle(stands, radius, Paint()..color = Colors.white);
+    if (shut < .4) {
+      ScalePainter.ways(canvas, stands, 1 - shut * 2.5);
+    }
+  }
+
+  static double _mix(double a, double b, double t) => a + (b - a) * t;
+
+  @override
+  bool shouldRepaint(StandPainter old) =>
+      old.at != at ||
+      old.first != first ||
+      old.crowd != crowd ||
+      old.shut != shut ||
+      old.come != come ||
+      old.no != no ||
+      old.yes != yes;
 }
 
 /// Where the reader stands, in words, over the scale.
@@ -387,84 +790,73 @@ class _TwoLights extends CustomPainter {
       old.at != at || old.no != no || old.yes != yes;
 }
 
-/// A claim's page, whole on a phone without scrolling. The claim and its
-/// scale stay at the top; under them the reasons come one at a time, the
-/// far side's first, then the near one's, then a question to leave with.
-/// Whoever speaks lights the page from its own edge, the case against from
-/// the left and the case for from the right, as they stand on the scale.
-/// The scale can be moved at any moment, and who moves sees where they
-/// began.
+/// A claim's page, whole on a phone without scrolling, for who has said where
+/// they stand. The claim and its scale stay at the top; under them the
+/// reasons come one at a time, the far side's first, then the near one's,
+/// then a question to leave with. Whoever speaks lights the page from its own
+/// edge, the case against from the left and the case for from the right, as
+/// they stand on the scale. The scale can be moved at any moment, and who
+/// moves sees where they began. Heard to the end, it closes on the row it
+/// came from, true for the next claim to come in.
 class StancePage extends StatefulWidget {
   const StancePage({
     super.key,
-    required this.items,
-    required this.start,
+    required this.item,
     required this.words,
     required this.of,
     required this.onSettle,
+    required this.last,
   });
 
-  final List<DailyItem> items;
-  final int start;
+  final DailyItem item;
   final StanceWords words;
-  final Stance? Function(Pill pill) of;
-  final void Function(Pill pill, double at) onSettle;
+  final Stance Function() of;
+  final ValueChanged<double> onSettle;
+
+  /// Whether no claim comes after this one.
+  final bool last;
 
   @override
   State<StancePage> createState() => _StancePageState();
 }
 
 class _StancePageState extends State<StancePage> {
-  late int _on = widget.start;
-
-  void _next() {
-    HapticFeedback.selectionClick();
-    setState(() => _on++);
-  }
-
   @override
-  Widget build(BuildContext context) {
-    final Pill pill = widget.items[_on].pill!;
-    final bool last = _on == widget.items.length - 1;
-    final bool still = MediaQuery.disableAnimationsOf(context);
+  Widget build(BuildContext context) => Theme(
     // Always at night, as the card it comes from.
-    return Theme(
-      data: buildAstutoTheme(Brightness.dark),
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
-        child: Scaffold(
-          backgroundColor: Colors.black,
-          body: Stack(
-            fit: StackFit.expand,
-            children: [
-              AnimatedSwitcher(
-                duration: Duration(milliseconds: still ? 0 : 420),
-                child: _StanceWhole(
-                  key: ValueKey('whole-${pill.id}'),
-                  item: widget.items[_on],
-                  said: widget.of(pill),
-                  words: widget.words,
-                  onSettle: (at) {
-                    widget.onSettle(pill, at);
-                    setState(() {});
-                  },
-                  onNext: last ? null : _next,
-                ),
+    data: buildAstutoTheme(Brightness.dark),
+    child: AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: Colors.black,
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            _StanceWhole(
+              item: widget.item,
+              said: widget.of(),
+              words: widget.words,
+              onSettle: (at) {
+                widget.onSettle(at);
+                setState(() {});
+              },
+              onNext: widget.last
+                  ? null
+                  : () => Navigator.of(context).pop(true),
+            ),
+            Positioned(
+              left: 16,
+              top: MediaQuery.paddingOf(context).top + 6,
+              child: BackCircle(
+                floating: true,
+                onPressed: () => Navigator.of(context).maybePop(),
               ),
-              Positioned(
-                left: 16,
-                top: MediaQuery.paddingOf(context).top + 6,
-                child: BackCircle(
-                  floating: true,
-                  onPressed: () => Navigator.of(context).maybePop(),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// What one voice says: its label, its headline, its reasons.
@@ -490,7 +882,6 @@ const List<_Set> _sets = [
 
 class _StanceWhole extends StatefulWidget {
   const _StanceWhole({
-    super.key,
     required this.item,
     required this.said,
     required this.words,
@@ -499,7 +890,7 @@ class _StanceWhole extends StatefulWidget {
   });
 
   final DailyItem item;
-  final Stance? said;
+  final Stance said;
   final StanceWords words;
   final ValueChanged<double> onSettle;
   final VoidCallback? onNext;
@@ -529,8 +920,7 @@ class _StanceWholeState extends State<_StanceWhole> {
 
   void _move(double at) {
     final double to = at.clamp(-1, 1);
-    final double? was = _finger ?? widget.said?.at;
-    if (was == null || _place(was) != _place(to)) {
+    if (_place(_finger ?? widget.said.at) != _place(to)) {
       HapticFeedback.selectionClick();
     }
     setState(() {
@@ -574,13 +964,6 @@ class _StanceWholeState extends State<_StanceWhole> {
 
   /// How strongly each edge is lit: the left one, the right one.
   (double, double) _lit(List<_Voice> voices) {
-    if (voices.isEmpty) {
-      final double at = _finger ?? 0;
-      return (
-        (.34 - .66 * at).clamp(0, 1).toDouble(),
-        (.34 + .66 * at).clamp(0, 1).toDouble(),
-      );
-    }
     double left(double side) => side < 0 ? 1 : (side > 0 ? 0 : .5);
     final double page =
         _pages.hasClients && _pages.position.hasContentDimensions
@@ -603,21 +986,19 @@ class _StanceWholeState extends State<_StanceWhole> {
     final StanceWords words = widget.words;
     final Color no = _noOf(widget.item);
     final Color yes = _yesOf(widget.item);
-    final Stance? said = widget.said;
-    final double? at = _finger ?? said?.at;
+    final Stance said = widget.said;
+    final double at = _finger ?? said.at;
     final EdgeInsets safe = MediaQuery.paddingOf(context);
-    final bool still = MediaQuery.disableAnimationsOf(context);
-    final List<_Voice> voices = said == null ? const [] : _voices(said);
+    final List<_Voice> voices = _voices(said);
     return LayoutBuilder(
       builder: (context, box) {
         final double top = safe.top + 64;
         final double room = box.maxHeight - top - safe.bottom - _foot;
-        final bool low = room < 640;
         final double wide = math.min(box.maxWidth, 560);
         Widget scale(double tall) => _Scale(
           key: const ValueKey('stance-scale'),
           at: at,
-          first: said?.first,
+          first: said.first,
           no: no,
           yes: yes,
           tall: tall,
@@ -633,11 +1014,7 @@ class _StanceWholeState extends State<_StanceWhole> {
           ],
         );
         // At the end the scale asks again, until it is taken.
-        final bool asks =
-            said != null &&
-            voices[_page].side == 0 &&
-            _finger == null &&
-            !_again;
+        final bool asks = voices[_page].side == 0 && _finger == null && !_again;
         final Widget place = _PlaceWord(
           at: at,
           words: words,
@@ -659,9 +1036,8 @@ class _StanceWholeState extends State<_StanceWhole> {
                       right: lit.$2,
                       no: no,
                       yes: yes,
-                      // Beside whoever speaks: under the scale, or level
-                      // with it while the claim waits for an answer.
-                      at: said == null ? .62 : .68,
+                      // Beside whoever speaks, under the scale.
+                      at: .68,
                     ),
                   );
                 },
@@ -676,34 +1052,17 @@ class _StanceWholeState extends State<_StanceWhole> {
                 child: Center(
                   child: SizedBox(
                     width: wide,
-                    child: AnimatedSwitcher(
-                      duration: Duration(milliseconds: still ? 0 : 560),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: const Interval(.6, 1),
-                      transitionBuilder: (child, a) => FadeTransition(
-                        opacity: a,
-                        child: SlideTransition(
-                          position: Tween<Offset>(
-                            begin: const Offset(0, .03),
-                            end: Offset.zero,
-                          ).animate(a),
-                          child: child,
-                        ),
-                      ),
-                      child: said == null
-                          ? _asked(room, low, place, scale, ends)
-                          : _heard(
-                              context,
-                              voices: voices,
-                              room: room,
-                              wide: wide,
-                              moved:
-                                  _finger == null &&
-                                  _place(said.first) != _place(said.at),
-                              place: place,
-                              scale: scale,
-                              ends: ends,
-                            ),
+                    child: _heard(
+                      context,
+                      voices: voices,
+                      room: room,
+                      wide: wide,
+                      moved:
+                          _finger == null &&
+                          _place(said.first) != _place(said.at),
+                      place: place,
+                      scale: scale,
+                      ends: ends,
                     ),
                   ),
                 ),
@@ -714,37 +1073,6 @@ class _StanceWholeState extends State<_StanceWhole> {
       },
     );
   }
-
-  /// A claim met here first: say where you stand, then hear both. The
-  /// scale stands where a thumb reaches it.
-  Widget _asked(
-    double room,
-    bool low,
-    Widget place,
-    Widget Function(double tall) scale,
-    Widget ends,
-  ) => ConstrainedBox(
-    key: const ValueKey('asked'),
-    constraints: BoxConstraints(minHeight: room),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(_side, low ? 10 : 24, _side, 24),
-          child: DailyTitle(widget.item.text('question')!, size: low ? 34 : 42),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: _side),
-          child: Column(
-            children: [place, const SizedBox(height: 4), scale(108), ends],
-          ),
-        ),
-        const SizedBox(height: 24),
-      ],
-    ),
-  );
 
   Widget _heard(
     BuildContext context, {
@@ -816,7 +1144,6 @@ class _StanceWholeState extends State<_StanceWhole> {
         ? words.next
         : context.l10n.skillsDone;
     return Column(
-      key: const ValueKey('heard'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
@@ -1089,6 +1416,10 @@ class _End extends StatelessWidget {
 
   static TextStyle get style => AppText.body(size: 14, weight: FontWeight.w600);
 
+  /// How many are on its side, beside its word.
+  static TextStyle get figure =>
+      const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFFF2F1EC));
+
   @override
   Widget build(BuildContext context) => Text(
     word,
@@ -1184,33 +1515,21 @@ class ScalePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double wide = size.width - 2 * knob;
     final double mid = size.height / 2;
-    double x(double v) => knob + (v + 1) / 2 * wide;
+    double x(double v) => across(v, size.width, knob);
     final double here = x(at);
     final Color tone = stanceTone(at, no, yes);
-    // The light it throws on the page.
-    canvas.drawCircle(
-      Offset(here, mid),
-      150,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            tone.withValues(alpha: .1 + .22 * at.abs()),
-            tone.withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: Offset(here, mid), radius: 150)),
-    );
+    light(canvas, Offset(here, mid), at, tone);
     final Paint line = Paint()
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round;
     for (int i = 0; i < marks; i++) {
       final double v = i / (marks - 1) * 2 - 1;
-      final double off = (x(v) - here) / 46;
-      final double near = math.exp(-off * off);
-      final double half = 7 + 25 * near;
+      final double to = across(v, size.width);
+      final double near = nearness(to - here);
+      final double tall = half(near);
       line.color = stanceTone(v, no, yes).withValues(alpha: .34 + .66 * near);
-      canvas.drawLine(Offset(x(v), mid - half), Offset(x(v), mid + half), line);
+      canvas.drawLine(Offset(to, mid - tall), Offset(to, mid + tall), line);
     }
     if (first case final double began when (began - at).abs() > .06) {
       canvas.drawCircle(
@@ -1233,9 +1552,38 @@ class ScalePainter extends CustomPainter {
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
       )
       ..drawCircle(Offset(here, mid), knob, Paint()..color = Colors.white);
-    // Which way it goes.
+    ways(canvas, Offset(here, mid), 1);
+  }
+
+  /// Where a place stands across a line [wide] long, for a thing that takes
+  /// [half] on either side of it: whole at both ends. The marks run from one
+  /// end of the line to the other.
+  static double across(double v, double wide, [double half = 1.2]) =>
+      half + (v + 1) / 2 * (wide - 2 * half);
+
+  /// The light standing at [at] throws on the page.
+  static void light(Canvas canvas, Offset here, double at, Color tone) =>
+      canvas.drawCircle(
+        here,
+        150,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              tone.withValues(alpha: .1 + .22 * at.abs()),
+              tone.withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: here, radius: 150)),
+      );
+
+  /// How near a mark [off] points away is, 1 being under the finger, and how
+  /// tall it stands for it.
+  static double nearness(double off) => math.exp(-off * off / (46 * 46));
+  static double half(double near) => 7 + 25 * near;
+
+  /// Which way the knob goes.
+  static void ways(Canvas canvas, Offset at, double alpha) {
     final Paint arrow = Paint()
-      ..color = const Color(0xFF0A0A0C)
+      ..color = Color.fromRGBO(10, 10, 12, alpha.clamp(0, 1))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.4
       ..strokeCap = StrokeCap.round
@@ -1243,9 +1591,9 @@ class ScalePainter extends CustomPainter {
     for (final int way in const [-1, 1]) {
       canvas.drawPath(
         Path()
-          ..moveTo(here + way * 5, mid - 5)
-          ..lineTo(here + way * 10, mid)
-          ..lineTo(here + way * 5, mid + 5),
+          ..moveTo(at.dx + way * 5, at.dy - 5)
+          ..lineTo(at.dx + way * 10, at.dy)
+          ..lineTo(at.dx + way * 5, at.dy + 5),
         arrow,
       );
     }

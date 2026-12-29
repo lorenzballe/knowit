@@ -36,6 +36,7 @@ import {
 } from './limits.js';
 import { BEST_WEIGHT, DRAWN_WEIGHT, GOOD_WEIGHT, RULES } from './deal.js';
 import { TASTE_POWER } from './profile.js';
+import { type SayKeys, sayKeysOf } from './says.js';
 
 /** A number the server tunes by: what it keeps without a document, and the range a document may set. */
 export interface Tunable {
@@ -130,12 +131,14 @@ export class Knobs {
   private constructor(
     private readonly numbers: ReadonlyMap<string, number>,
     private readonly switches: ReadonlyMap<string, boolean>,
+    /** What the document asks readers to answer in front of everybody, by key (says.ts). */
+    readonly says: SayKeys,
     /** The document's own name (its hash), or null for none. */
     readonly hash: string | null,
   ) {}
 
   /** Every knob as declared here: no document at all. */
-  static readonly built = new Knobs(new Map(), new Map(), null);
+  static readonly built = new Knobs(new Map(), new Map(), new Map(), null);
 
   number(name: TunableName): number {
     return this.numbers.get(name) ?? TUNABLES[name].default;
@@ -169,7 +172,7 @@ export class Knobs {
         switches.set(name, (v as { on: boolean }).on);
       }
     }
-    return new Knobs(numbers, switches, typeof d.hash === 'string' ? d.hash : null);
+    return new Knobs(numbers, switches, sayKeysOf(doc), typeof d.hash === 'string' ? d.hash : null);
   }
 }
 
