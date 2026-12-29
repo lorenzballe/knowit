@@ -176,13 +176,13 @@ build the store has. Check it against App Store Connect and the Play Console.
 store has nothing newer to give), write its build number and what it brings:
 
 ```json
-"gate": {
+{"gate": {
   "suggestBuild": {"ios": 60, "android": 18},
   "news": [
     {"title": {"en": "See where everyone stands", "it": "Guarda da che parte stanno gli altri"},
      "line": {"en": "Lock your answer in, and theirs come up at once.", "it": "Conferma la tua risposta: arrivano subito le loro."}}
   ]
-}
+}}
 ```
 
 Changing it from the server:
@@ -278,6 +278,13 @@ The knobs this build reads:
 | `challenge.line` | switch | off | — | under the head of Today's challenge, before it is played, the grey line that the five are the same for everyone | `kChallengeLine` (lib/explore/blocks/bets/challenge_play.dart) |
 | `daily.weekday` | switch | on | — | the card of the day on Explore says the day of the week by its name | `kDailyWeekday` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.tomorrow` | switch | on | — | under the card of the day, what tomorrow brings ("Tomorrow: Take a guess") | `kDailyTomorrow` (same file) |
+| `daily.others` | switch | on | — | once the reader has locked in a claim, a guess or an answer, the card says what everybody else said; off, only the reader's own | `kDailyOthers` (lib/sync/daily_says.dart) |
+| `daily.confirm` | switch | on | — | a claim and a guess wait for "Lock it in"; off, they are said as the finger lifts | `kDailyConfirm` (lib/explore/blocks/core/daily_card_line.dart) |
+| `daily.resume` | switch | on | — | a row of claims or guesses opens on the first not answered yet | `kDailyResume` (same file) |
+| `daily.pollFold` | switch | on | — | the week's question, answered, is one short line from the day after, which a tap opens, until its answer is out | `kDailyPollFold` (lib/explore/blocks/core/daily_card_poll.dart) |
+| `daily.ask` | switch | on | — | "Ask a friend" under the week's question once answered: it sends the question and its answers, never which one was picked | `kDailyAsk` (same file) |
+| `three.others` | switch | on | — | each question of Today's challenge says how many got it wrong, or how many the guess was closer than, as soon as it is answered | `kThreeOthers` (lib/explore/blocks/bets/day_others.dart) |
+| `three.confirm` | switch | on | — | an answer picked in the challenge waits for "Lock it in"; off, the tap is the answer | `kThreeConfirm` (same file) |
 | `books.oneList` | switch | on | — | a book with a summary lists the summary's parts alone, its cards a door under them; off, both lists | `kOneList` (lib/explore/blocks/core/books_block.dart) |
 | `books.wholeRows` | switch | on | — | All the books' groups hold whole rows of covers, the last group taking the rest | `kWholeRows` (lib/explore/blocks/core/books_block.dart) |
 | `search.skills` | switch | on | — | the search, before anything is typed, lists the skills; off, the areas by need | `SearchStart.kSkills` (lib/widgets/explore/search_start.dart) |
@@ -507,6 +514,7 @@ The knobs this build reads:
 | `three.question` | number | 30 | 22 to 40 | the largest its question is set, in points | `BetButton.kQuestion` (lib/explore/blocks/bets/parts.dart) |
 | `three.button` | number | 17 | 13 to 20 | the words of its button (Lock it in, Next), in points | `BetButton.kWords` (lib/explore/blocks/bets/parts.dart) |
 | `three.explain` | number | 0 | 0 to 1 | 1: the why is written under each answer of the day's challenge; 0: only the verdict and the points, the why told at the end (See the why) | `BetButton.kExplain` (lib/explore/blocks/bets/parts.dart) |
+| `three.goOn` | number | 0 | 0 to 30 | after how many seconds the next question of the challenge comes by itself once one is answered; 0 waits for the button | `kThreeGoOn` (lib/explore/blocks/bets/day_others.dart) |
 | `game.endColour` | number | 1 | 0 to 1 | 1: the report at the end of a game stands on a card of the challenge's own colour; 0: the quiet grey panel | `ChallengeScreen.kEndColour` (lib/widgets/explore/challenge_screen.dart) |
 | `game.confettiFrom` | number | 60 | 0 to 101 | The share of a round got right, in hundredths, from which the end of a game throws confetti; 101: never | `ChallengeScreen.kConfettiFrom` (lib/widgets/explore/challenge_screen.dart) |
 | `inside.count` | number | 10 | 3 to 24 | how many themes the "Inside your subjects" shelf shows on all of Explore | `InsideBlock.kCount` (lib/explore/blocks/core/inside_block.dart) |
@@ -524,14 +532,27 @@ The knobs this build reads:
 | `daily.motion` | number | 1 | 0 or 1 | Whether its pictures move: 0 stands them still | `kDailyMotion` (same file) |
 | `daily.poster` | number | 356 | 280 to 460 | How tall a poster of True stories stands, in points | `kDailyPoster` (lib/explore/blocks/core/daily_card_rows.dart) |
 | `daily.hard` | number | 264 | 210 to 380 | How tall a card of For the sharpest stands, in points | `kDailyHard` (same file) |
+| `daily.hardMore` | number | 4 | 0 to 12 | how many more hard cards, the reader's own, follow the ones the document names in For the sharpest | `kDailyHardMore` (same file) |
 | `daily.drawn` | number | 408 | 300 to 520 | How tall the drawn cards of Saturday and Sunday stand (Hands on, True stories), in points | `kDailyDrawn` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.dots` | number | 288 | 200 to 360 | How tall the dots of One number stand, in points | `kDailyDots` (same file) |
 | `daily.row` | number | 4 | 2 to 10 | How many of its own cards a row of the day shows at a time | `kDailyRow` (same file) |
 | `daily.guesses` | number | 4 | 1 to 8 | how many estimates Take a guess has on its day | `kDailyGuesses` (lib/explore/blocks/core/daily_card_play.dart) |
-| `daily.guess` | number | 332 | 310 to 440 | how tall a card of Take a guess is, in points | `kDailyGuess` (lib/explore/blocks/core/daily_card_play.dart) |
+| `daily.guess` | number | 366 | 330 to 460 | how tall a card of Take a guess is, in points | `kDailyGuess` (lib/explore/blocks/core/daily_card_play.dart) |
 | `daily.claims` | number | 4 | 1 to 8 | How many claims Where do you stand? has in a day | `kDailyClaims` (daily_card_stance.dart) |
-| `daily.claim` | number | 302 | 264 to 400 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
+| `daily.claim` | number | 350 | 300 to 460 | How tall a claim's card stands, in points | `kDailyClaim` (same file) |
+| `daily.claimWords` | number | 28 | 20 to 36 | How large the claim itself is written, at the most, in points | `kDailyClaimWords` (same file) |
+| `daily.scale` | number | 80 | 64 to 120 | How tall the scale on a claim's card stands, and the others' dots on it, in points | `kDailyScale` (same file) |
 | `daily.claimType` | number | 0 | 0 to 5 | how large the page behind a claim is set where it fits: 0 the largest of six sizes, 5 the smallest | `kDailyClaimType` (same file) |
+| `daily.goOn` | number | 0 | 0 to 30 | after how many seconds the next claim, guess or question comes by itself once one is answered; 0 waits for the button | `kDailyGoOn` (lib/explore/blocks/core/daily_card_line.dart) |
+| `daily.shareType` | number | 40 | 22 to 56 | how large the part of the others is written over a claim's scale, in points | `kDailyShareType` (same file) |
+| `daily.othersMin` | number | 5 | 1 to 1000 | how many others must have answered before their part is told; under it the card says the reader is among the first | `kDailyOthersMin` (lib/sync/daily_says.dart) |
+| `daily.live` | number | 20 | 0 to 600 | every how many seconds a card that has told the others asks for them again while it is looked at; 0 never | `kDailyLive` (same file) |
+| `daily.poll` | number | 440 | 390 to 540 | how tall the week's question stands with three answers, in points; a fourth adds its own row | `kDailyPoll` (lib/explore/blocks/core/daily_card_poll.dart) |
+| `daily.pollArt` | number | 124 | 0 to 200 | how tall the drawing over the week's question stands, in points; 0 leaves it out | `kDailyPollArt` (same file) |
+| `daily.polls` | number | 1 | 1 to 4 | how many questions come at each turn | `kDailyPolls` (same file) |
+| `daily.owedDays` | number | 14 | 0 to 60 | for how many days an answer that has come out waits, first in the row, for a reader who has not been back since | `kDailyOwed` (same file) |
+| `window.picture` | number | 236 | 120 to 360 | how tall the picture at the head of the app's own window stands, in points | `kWindowPicture` (lib/widgets/astute_window.dart) |
+| `window.title` | number | 30 | 22 to 38 | how large that window's title is written, in points | `kWindowTitle` (same file) |
 | `trial.offerDay` | number | 2 | 2 to 30 | the finished day the first days' page (the full offer of Astute+) comes on, or one of the three after it when that evening is something else's. It says "Your first days"; of 7 to 10 days, "Your first week". A build before 28 December 2026 says the week whatever the day: with one of those still about, leave it out of the document, and each build uses its own | `firstOfferWindow` (lib/state/first_offers.dart) |
 | `trial.giftDay` | number | 7 | 2 to 30 | with `trial.late` on, the finished day the new reader's gift (`trial.reverse`) is given on, right after the five, instead of in the first run | `lateGiftDue` (lib/state/gift.dart) |
 | `trial.giftDays` | number | 14 | 0 to 30 | how many days the new reader's gift lasts (0: no gift). Read as the gift is given and kept with it, in the account's backup too, so a change never moves the end of a gift already given. A build from before 28 December 2026 always gives fourteen | `AppState.kGiftDaysKnob`, `AppState.giftDays` |
@@ -539,7 +560,9 @@ The knobs this build reads:
 | `onboarding.handoverMs` | number | 1400 | 0 to 4000 | how long the end of the first run takes to turn from its dark steps into the app's own ground | `AppState.kHandoverKnob` (lib/main.dart) |
 | `onboarding.magicMs` | number | 3400 | 0 to 9000 | the light that rises from the foot and closes round the edge of the screen between the first run's last question and the first card, with one line in the middle: how long all of it takes (0: left out) | `CraftingScreen.kMs` (lib/screens/crafting_screen.dart) |
 | `onboarding.magicThick` | number | 100 | 40 to 300 | that light's thickness, in hundredths of the owner's picture | `CraftingScreen.kThick` |
-| `onboarding.magicLook` | number | 0 | 0 to 1 | that light's colours: 0 blue, as in the picture; 1 the app's whole spectrum | `CraftingScreen.kLook` |
+| `onboarding.magicLook` | number | 2 | 0 to 2 | that light's colours: 0 blue, as in the picture; 1 the app's whole spectrum, running round the edge; 2 one colour at a time, the whole edge turning through the rainbow together | `CraftingScreen.kLook` |
+| `onboarding.magicTurns` | number | 100 | 0 to 400 | with look 2, how many times it goes round the rainbow while it is up, in hundredths | `CraftingScreen.kTurns` |
+| `onboarding.magicSubjects` | number | 12 | 0 to 21 | how many of the subjects the reader has just picked stand under the line, each lighting as its colour goes by; 0 for none | `CraftingScreen.kSubjects` |
 | `review.streakDays` | number | 7 | 3 to 60 | the days in a row that end in the rating prompt | `AppState.shouldAskForReview` |
 | `explore.freeCards` | number | 0 | 0 to 500 | the cards a reader on the free plan reads in a day beyond the day's five before Explore's endless flow ends on a calm card that names Astute+ (0: no end). A soft end: what is on the page stays open, and the shelves above it are as they were | `AppState.exploreCapped` (lib/explore/blocks/core/feed_cap.dart) |
 | `crowd.cards` | switch | on | — | how the other readers answered, on the back of a card once the reader has answered it and never before: a line under the answer ("How readers answered", "What others say" on a debate) opens it in the answer's place — the share who got it right, which option each took as filled bars with the reader's own and the right one picked out, where the numbers fell around the answer with the middle guess, the share who took the reader's side. Off: no line, no panel, and no "64% of readers got it right" beside the verdict. Counts from the scorecard (functions/src/scorecard.ts, crowdDetailOf: explore/crowd-{subject}, two days behind) | `CardCrowd.shows` (lib/sync/crowd.dart, lib/widgets/crowd_panel.dart) |
@@ -1417,7 +1440,8 @@ true-or-false cards picked by hand for that day).
 the nudge on those dates (`date` for one; title up to 60, body 180, an
 optional `audience`), `{question}` standing for the day's question.
 `off`: the lapse's own messages not sent (`freeze`, `sure`, `twoWeeks`,
-`book`). The warning before a trial charges is never changed. The times
+`book`, and `answer`: the day the answer to a question of the week comes
+out, to who has answered it). The warning before a trial charges is never changed. The times
 the reader chose stay theirs.
 
 #### `looks` — which finished look is worn

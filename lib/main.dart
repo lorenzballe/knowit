@@ -2096,7 +2096,13 @@ class _AstutoRootState extends State<AstutoRoot> {
       // The questions over, and before the first card: a light round the
       // edge, and one line.
       case _Stage.crafting:
-        return CraftingScreen(onDone: () => unawaited(_endOnboarding()));
+        return CraftingScreen(
+          // The three loved, or everything they said they want to learn.
+          subjects: _app.lovedTopics.isNotEmpty
+              ? _app.lovedTopics
+              : _app.pickedTopics.toList(),
+          onDone: () => unawaited(_endOnboarding()),
+        );
 
       // Behind `trial.firstRun`: one real card, the opening's best for this
       // reader, before anything is offered to them.

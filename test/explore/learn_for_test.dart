@@ -185,8 +185,12 @@ void main() {
         final List<ExploreSection> seen = out.where(shown).toList();
         final List<String> blocks = [for (final s in seen) s.block];
         // One shelf of every kind: the reader's paths, the courses, what
-        // founders read, the books, the top list, the day's themed row.
-        expect(blocks.toSet(), hasLength(blocks.length), reason: '$day');
+        // founders read, the books, the top list, the day's themed row. The
+        // week's puzzle is a daily card too, of another kind than the day's.
+        final List<String> kinds = [
+          for (final s in seen) s.id == 'daily-week' ? s.id : s.block,
+        ];
+        expect(kinds.toSet(), hasLength(kinds.length), reason: '$day');
         // The day's skill is a path of the reader's: its own shelf is not
         // brought back beside it.
         expect(blocks, isNot(contains('learn-for')));
@@ -266,7 +270,11 @@ void main() {
         goalPicked: true,
         shown: shown,
       );
-      final List<String> blocks = [for (final s in kept.where(shown)) s.block];
+      // The week's puzzle is a daily card too, beside the day's own.
+      final List<String> blocks = [
+        for (final s in kept.where(shown))
+          if (s.json['per'] != 'week') s.block,
+      ];
       expect(blocks.where((b) => b == 'debates'), hasLength(1));
       expect(kept.where(shown).map((s) => s.id), contains('surprise-wed'));
       expect(

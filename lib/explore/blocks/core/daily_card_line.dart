@@ -388,7 +388,9 @@ class DailyLock extends StatelessWidget {
         duration: const Duration(milliseconds: 220),
         builder: (context, lit, _) => DecoratedBox(
           decoration: BoxDecoration(
-            color: ink.withValues(alpha: .16 + .84 * lit),
+            // Sunk into the card until there is a place to lock in: a veil
+            // of the button's own colour took its words' contrast away.
+            color: Color.lerp(ground.withValues(alpha: .16), ink, lit),
             borderRadius: BorderRadius.circular(tall / 2),
           ),
           child: Stack(
@@ -410,7 +412,7 @@ class DailyLock extends StatelessWidget {
                           height: 1.15,
                           spacing: -.2,
                           color: Color.lerp(
-                            ink.withValues(alpha: .62),
+                            ink.withValues(alpha: .78),
                             ground,
                             lit,
                           ),

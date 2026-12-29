@@ -2157,6 +2157,7 @@
         "ko": "{n}도 틀렸어요",
         "zh": "{n} 的人也答错"
       },
+      "same": {"en": "{n} said the same", "it": "{n} ha risposto come te", "de": "{n} sagen dasselbe", "es": "el {n} respondió lo mismo", "fr": "{n} ont répondu pareil", "pt": "{n} responderam o mesmo", "nl": "{n} zei hetzelfde", "pl": "tak samo odpowiedziało {n}", "ru": "так же ответили {n}", "tr": "{n} aynı yanıtı verdi", "ja": "{n}が同じ回答", "ko": "{n}가 같은 답을 골랐어요", "zh": "{n} 的人答案一样"},
       "later": {
         "en": "The answer comes on {day}",
         "it": "La soluzione arriva {day}",

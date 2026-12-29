@@ -35,6 +35,15 @@ const RemoteNumber kDailyHard = RemoteNumber(
   max: 380,
 );
 
+/// How many more hard cards, the reader's own, follow the ones the document
+/// names in For the sharpest.
+const RemoteNumber kDailyHardMore = RemoteNumber(
+  'daily.hardMore',
+  fallback: 4,
+  min: 0,
+  max: 12,
+);
+
 /// How tall the dots of One number stand, in points.
 const RemoteNumber kDailyDots = RemoteNumber(
   'daily.dots',
@@ -209,7 +218,7 @@ class HardRow extends StatelessWidget {
       for (final Pill p
           in ExploreShelves.of(host).mix.sharpest?.pills ?? const <Pill>[])
         if (!own.contains(p.id) && p.question.length <= 130) p,
-    ].take(4).toList();
+    ].take(kDailyHardMore.value).toList();
     final List<Pill> shelf = [
       for (final DailyItem i in items) i.pill!,
       ...more,

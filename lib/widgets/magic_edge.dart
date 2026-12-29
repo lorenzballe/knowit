@@ -12,6 +12,11 @@ enum MagicEdgeLook {
 
   /// The app's own spectrum.
   spectrum,
+
+  /// One colour at a time, the whole way round: all of it turns together
+  /// through the spectrum (the owner, 29 December 2026). Where it has got to
+  /// is [MagicEdgeFrame.hue].
+  turning,
 }
 
 /// One instant of the light round the edge of the screen: what
@@ -28,6 +33,7 @@ class MagicEdgeFrame {
     this.strength = 1,
     this.thick = 1,
     this.corner = 55,
+    this.hue = 0,
     this.look = MagicEdgeLook.blue,
   });
 
@@ -59,6 +65,9 @@ class MagicEdgeFrame {
   /// How round the screen's own corners are, which the light follows.
   final double corner;
 
+  /// Where on the spectrum a light of one colour is, 0 to 1 and round again.
+  final double hue;
+
   final MagicEdgeLook look;
 }
 
@@ -83,7 +92,7 @@ const List<Color> _kBlues = [
 
 List<Color> _wheel(MagicEdgeLook look) => switch (look) {
   MagicEdgeLook.blue => _kBlues,
-  MagicEdgeLook.spectrum => kSpectrum,
+  MagicEdgeLook.spectrum || MagicEdgeLook.turning => kSpectrum,
 };
 
 /// Draws the light of [f] over [size], on whatever is already there. [ground]
@@ -151,7 +160,8 @@ void _paintRing(
       soft: 13,
       after: 3,
       strong: 0.75,
-      colour: (u) => blue ? _kNight : _travelling(f, u + 0.06),
+      colour: (u) =>
+          blue ? _kNight : _shade(f, u + 0.06, const Color(0xFF000000), 0.22),
     );
     band(
       inset: 6.4,
@@ -188,7 +198,9 @@ void _paintRing(
     soft: 8,
     after: 3,
     strong: 0.62,
-    colour: (u) => blue ? const Color(0xFF6CC8FF) : _travelling(f, u + 0.05),
+    colour: (u) => blue
+        ? const Color(0xFF6CC8FF)
+        : _shade(f, u + 0.05, const Color(0xFFFFFFFF), 0.3),
   );
   band(
     inset: 8.4,
@@ -210,10 +222,14 @@ void _paintRing(
   );
 }
 
-/// The colour at [u] of the way round, travelling.
+/// The colour at [u] of the way round, travelling; or, all the way round, the
+/// one the light has turned to.
 Color _travelling(MagicEdgeFrame f, double u) {
   final List<Color> wheel = _wheel(f.look);
-  final double at = ((u - f.seconds * 0.17) % 1) * wheel.length;
+  final double at =
+      (f.look == MagicEdgeLook.turning ? f.hue : u - f.seconds * 0.17) %
+      1 *
+      wheel.length;
   final int i = at.floor();
   final double x = at - i;
   return Color.lerp(
@@ -221,6 +237,13 @@ Color _travelling(MagicEdgeFrame f, double u) {
     wheel[(i + 1) % wheel.length],
     x * x * (3 - 2 * x),
   )!;
+}
+
+/// The same colour, and with one colour all round a shade of it, or the
+/// light would be flat.
+Color _shade(MagicEdgeFrame f, double u, Color to, double by) {
+  final Color c = _travelling(f, u);
+  return f.look == MagicEdgeLook.turning ? Color.lerp(c, to, by)! : c;
 }
 
 /// A sweep about the middle that lays [colour] evenly along the edge — by

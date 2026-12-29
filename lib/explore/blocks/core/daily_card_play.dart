@@ -342,7 +342,7 @@ class _GuessCardState extends State<GuessCard>
                 weight: FontWeight.w600,
                 height: 1,
                 spacing: -4,
-                color: ink.withValues(alpha: waits ? .56 : 1),
+                color: ink.withValues(alpha: waits ? .7 : 1),
               ).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
             ),
           ),

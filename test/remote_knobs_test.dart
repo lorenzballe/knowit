@@ -9,9 +9,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:astuto/screens/profile_screen.dart' show kProfileTopics;
 import 'package:astuto/books/resume_kept.dart' show kResumeDays;
 import 'package:astuto/courses/mini_dock.dart' show kDockSolid;
+import 'package:astuto/explore/blocks/bets/day_others.dart';
 import 'package:astuto/explore/blocks/core/daily_card_block.dart';
+import 'package:astuto/explore/blocks/core/daily_card_line.dart';
+import 'package:astuto/explore/blocks/core/daily_card_poll.dart';
 import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
+import 'package:astuto/sync/daily_says.dart';
+import 'package:astuto/widgets/astute_window.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
 import 'package:astuto/explore/blocks/bets/three.dart'
@@ -418,10 +423,31 @@ final List<Object> _declared = [
   kDailyMotion,
   kDailyPoster,
   kDailyHard,
+  kDailyHardMore,
   kDailyDots,
   kDailyRow,
   kDailyClaims,
+  kDailyClaimWords,
+  kDailyScale,
   kDailyGuesses,
+  kDailyConfirm,
+  kDailyResume,
+  kDailyGoOn,
+  kDailyShareType,
+  kDailyOthers,
+  kDailyOthersMin,
+  kDailyLive,
+  kDailyPoll,
+  kDailyPollArt,
+  kDailyPolls,
+  kDailyOwed,
+  kDailyAsk,
+  kDailyPollFold,
+  kThreeOthers,
+  kThreeConfirm,
+  kThreeGoOn,
+  kWindowPicture,
+  kWindowTitle,
   kDailyGuess,
   kDailyClaim,
   kDailyClaimType,
@@ -516,6 +542,8 @@ final List<Object> _declared = [
   CraftingScreen.kMs,
   CraftingScreen.kThick,
   CraftingScreen.kLook,
+  CraftingScreen.kTurns,
+  CraftingScreen.kSubjects,
   AppState.kHandoverKnob,
   AppState.kPushFirstAskExperiment,
   AppState.kIntroLookExperiment,
