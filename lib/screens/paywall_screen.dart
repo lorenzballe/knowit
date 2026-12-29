@@ -583,10 +583,22 @@ class _PaywallScreenState extends State<PaywallScreen> {
     });
   }
 
-  static List<PaywallReview> get _reviews => [
-    for (final PaywallReview r in kPaywallReviews)
-      if (!r.placeholder || kDebugMode) r,
-  ];
+  /// Readers' reviews, the server's, each on the phones of the store it was
+  /// left on; while it has none, none, but for the stand-ins a debug build
+  /// shows the layout with.
+  static List<PaywallReview> _reviewsIn(String language) {
+    final List<PaywallReview> left = PaywallRemote.reviews(language);
+    if (left.isEmpty) {
+      return [
+        for (final PaywallReview r in kPaywallReviews)
+          if (!r.placeholder || kDebugMode) r,
+      ];
+    }
+    return [
+      for (final PaywallReview r in left)
+        if (PaywallScreen._web || r.store == _storeName) r,
+    ];
+  }
 
   String _priceFor(Plan plan) => planPrice(plan);
 
@@ -1158,59 +1170,13 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
     // Under the fold, for the reader who wants to be sure: what the free
     // plan has and what Astute+ adds, how the free days go, what they get,
-    // readers' words, and the questions people ask before they start a trial.
+    // readers' words, and the questions people ask before they start a
+    // trial. In the server's order, and without what it leaves out
+    // (PaywallRemote.below).
+    final List<String> under = PaywallRemote.below();
     final List<Widget> below = [
-      if (trialDays != null) ...[
-        _SectionTitle(l.paywallTrialHowTitle),
-        _FoldTimeline(
-          key: const ValueKey('paywall-timeline'),
-          today: _today,
-          days: trialDays,
-          remind: _canRemind,
-        ),
-      ],
-      _SectionTitle(l.paywallGetTitle),
-      KeyedSubtree(
-        key: const ValueKey('paywall-features'),
-        child: _FeatureList(
-          features: _features(l, _variant, ai: _ai, listen: _listen),
-        ),
-      ),
-      const SizedBox(height: 14),
-      const _ScienceLine(key: ValueKey('paywall-science')),
-      _SectionTitle(l.paywallCompareTitle),
-      _Compare(
-        key: const ValueKey('paywall-compare'),
-        rows: [
-          (Icons.layers_rounded, l.paywallCompareDaily, true),
-          (Icons.menu_book_rounded, l.paywallCompareWeekly, true),
-          if (_ai) (Icons.forum_rounded, l.perkAskTitle, false),
-          (Icons.local_library_rounded, l.perkShelvesTitle, false),
-          (Icons.auto_awesome_rounded, l.perkOwnFiveTitle, false),
-          if (_listen) (Icons.headphones_rounded, l.perkListenTitle, false),
-          if (_ai) (Icons.event_note_rounded, l.perkCoachTitle, false),
-          (Icons.insights_rounded, l.perkGapTitle, false),
-          (Icons.history_rounded, l.perkReadTitle, false),
-        ],
-      ),
-      // Readers' own words, from Google Play. Stand-ins for the layout
-      // show only in a debug build, never as if a reader wrote them.
-      if (_reviews.isNotEmpty) ...[
-        _SectionTitle(l.paywallReviewsTitle),
-        _Reviews(key: const ValueKey('paywall-reviews'), reviews: _reviews),
-      ],
-      _SectionTitle(l.paywallFaqTitle),
-      _Faq(
-        key: const ValueKey('paywall-faq'),
-        items: [
-          (l.paywallFaqIncludeQ, l.paywallFaqIncludeA),
-          (l.paywallFaqRefundQ, l.paywallFaqRefundA),
-          (l.paywallFaqForgetQ, l.paywallFaqForgetA),
-          (l.paywallFaqCancelQ, l.paywallFaqCancelA),
-          (l.paywallFaqBeginnerQ, l.paywallFaqBeginnerA),
-          (l.paywallFaqMissQ, l.paywallFaqMissA),
-        ],
-      ),
+      for (final (int i, String part) in under.indexed)
+        ..._under(l, part, after: i == 0 ? null : under[i - 1], days: trialDays),
       const SizedBox(height: 28),
     ];
 
@@ -1356,6 +1322,91 @@ class _PaywallScreenState extends State<PaywallScreen> {
         ),
       ),
     );
+  }
+
+  /// A part of the page under its first screen, by its name in
+  /// [PaywallRemote.under]: nothing for the free days' timeline where the
+  /// store gives none ([days]), nor for readers' words while there are none.
+  /// [after] is the part it stands under.
+  List<Widget> _under(
+    AppLocalizations l,
+    String part, {
+    required String? after,
+    required int? days,
+  }) {
+    switch (part) {
+      case 'timeline':
+        if (days == null) return const [];
+        return [
+          _SectionTitle(l.paywallTrialHowTitle),
+          _FoldTimeline(
+            key: const ValueKey('paywall-timeline'),
+            today: _today,
+            days: days,
+            remind: _canRemind,
+          ),
+        ];
+      case 'features':
+        return [
+          _SectionTitle(l.paywallGetTitle),
+          KeyedSubtree(
+            key: const ValueKey('paywall-features'),
+            child: _FeatureList(
+              features: _features(l, _variant, ai: _ai, listen: _listen),
+            ),
+          ),
+        ];
+      case 'science':
+        return [
+          // Close under what Astute+ gives, which it is the evidence for;
+          // a part of its own anywhere else.
+          SizedBox(height: after == 'features' ? 14 : 28),
+          const _ScienceLine(key: ValueKey('paywall-science')),
+        ];
+      case 'compare':
+        return [
+          _SectionTitle(l.paywallCompareTitle),
+          _Compare(
+            key: const ValueKey('paywall-compare'),
+            rows: [
+              (Icons.layers_rounded, l.paywallCompareDaily, true),
+              (Icons.menu_book_rounded, l.paywallCompareWeekly, true),
+              if (_ai) (Icons.forum_rounded, l.perkAskTitle, false),
+              (Icons.local_library_rounded, l.perkShelvesTitle, false),
+              (Icons.auto_awesome_rounded, l.perkOwnFiveTitle, false),
+              if (_listen) (Icons.headphones_rounded, l.perkListenTitle, false),
+              if (_ai) (Icons.event_note_rounded, l.perkCoachTitle, false),
+              (Icons.insights_rounded, l.perkGapTitle, false),
+              (Icons.history_rounded, l.perkReadTitle, false),
+            ],
+          ),
+        ];
+      case 'reviews':
+        // Readers' own words, from the store. Stand-ins for the layout show
+        // only in a debug build, never as if a reader wrote them.
+        final List<PaywallReview> reviews = _reviewsIn(l.localeName);
+        if (reviews.isEmpty) return const [];
+        return [
+          _SectionTitle(l.paywallReviewsTitle),
+          _Reviews(key: const ValueKey('paywall-reviews'), reviews: reviews),
+        ];
+      case 'faq':
+        return [
+          _SectionTitle(l.paywallFaqTitle),
+          _Faq(
+            key: const ValueKey('paywall-faq'),
+            items: [
+              (l.paywallFaqIncludeQ, l.paywallFaqIncludeA),
+              (l.paywallFaqRefundQ, l.paywallFaqRefundA),
+              (l.paywallFaqForgetQ, l.paywallFaqForgetA),
+              (l.paywallFaqCancelQ, l.paywallFaqCancelA),
+              (l.paywallFaqBeginnerQ, l.paywallFaqBeginnerA),
+              (l.paywallFaqMissQ, l.paywallFaqMissA),
+            ],
+          ),
+        ];
+    }
+    return const [];
   }
 
   /// The first screen where it shows what it sells
@@ -3693,7 +3744,10 @@ class _Reviews extends StatelessWidget {
                         color: p.ink,
                       ),
                     ),
-                    Text(l.paywallReviewSource, style: small),
+                    Text(
+                      r.store == 'apple' ? 'App Store' : l.paywallReviewSource,
+                      style: small,
+                    ),
                     if (r.original != null && r.original != app)
                       Text(
                         l.paywallReviewTranslated(

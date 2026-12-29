@@ -519,8 +519,23 @@ The knobs this build reads:
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
 | `intro.look` | experiment | `deck` | `orbits`, `deck`, `twenty` | which of its three ways the welcome opens on, the first screen a new reader sees: the name over the mark in two orbits that carry the twenty subjects (`orbits`), over five real cards fanned (`deck`), or over the twenty subjects fanned from the mark like a book of colour swatches, five standing out (`twenty`); the scenes after the first are the same in all three. Read once as the welcome opens; the developer tools' pick overrides it | `AppState.introLook` (lib/screens/intro_screen.dart) |
 
+**What a screen holds, and in what order.** These are lists in `tunables`
+too: write the parts wanted, in the order wanted, and the parts left out are
+gone. A name a build does not know is passed over, and an empty list is the
+screen as built, so nothing can be emptied by mistake; the checker refuses a
+name that is no part, one said twice, and a list without a part the screen
+cannot do without. What stands under the paywall's first screen is a list as
+well, `below` in `remote/paywall.json`.
+
+| Name | The parts, in the build's order | What it is | Read in |
+|---|---|---|---|
+| `done.parts` | `shelf`, `tomorrow`, `actions`, `suggestion`, `ask`, `message` | the finished day on Today: the day's cards with their dots (`shelf`, always there), the line about tomorrow, the way to Your journey with the share, the subject the week suggests more of, what is asked there (usage data, Which parts: without it neither is asked), and the server's message. A part written before `shelf` stands over the cards | `TodayDoneView.kParts` (lib/screens/today_done_view.dart) |
+| `trial.perks` | `five`, `ask`, `books` | the things named on the free days' offer and on the gift's page, four at most; also `listen`, `coach`, `gap` and `read`, as in the paywall's `points`. What is switched off for the reader is never named | `kTrialPerks` (lib/screens/trial_offer.dart) |
+
 Changing them from the server:
 
+- the way to Your journey over the finished day's cards, and nothing asked there:
+  `"tunables": {"done.parts": ["actions", "shelf", "tomorrow", "message"]}`;
 - no rating prompt on Android builds up to 9: `"flags": {"review.ask": {"on": false, "audience": {"platforms": ["android"], "maxBuild": 9}}}`;
 - ask about reminders again two days after a "Not now", at 07:45 rather than 08:00:
   `"tunables": {"push.askGapDays": 2, "push.times": ["07:45", "12:30", "20:30"]}`;
@@ -1232,10 +1247,23 @@ in order: `ask`, `books`, `five`, `listen`, `coach`, `gap`, `read`; the
 first `paywall.showPoints` of them), `cards`, `courses` and `books` (the ids
 the hand over the headline is dealt from, one of each a day, in place of the
 build's own lists; a card there asks 60 characters at most, for it is read
-whole), and `headlines` by door: the `source` the paywall was opened from (`journey`, `explore end`, `book summary`,
+whole), `below` (what stands under the first screen of the looks `a` and `c`,
+in order: `timeline`,
+`features`, `science`, `compare`, `reviews`, `faq`; what is left out is gone;
+the plans, the price and its terms, Restore and the way out are not in it,
+because they are always there), `reviews` (below), and `headlines` by door: the
+`source` the paywall was opened from (`journey`, `explore end`, `book summary`,
 `sixth card`, `first run`, `see the plans`, `message`, …) or `*` for every
 door. A headline has `title` (80), `mark` (the painted word, which must be
 in the title) and `line` (220).
+
+`reviews` are for real ones only, copied from the store as they were left,
+and there are none until there are: an invented or touched-up review is
+against Apple's and Google's rules and the law. Each is `stars` (1 to 5),
+`quote` (240), `name` (as it was signed), `store` (`apple` or `google`) and,
+once the quote is given in more than one language, `original`, the one it was
+written in; the page then says it is translated. A reader sees the reviews
+left on their own phone's store, with the store's name under each.
 
 Never here: prices, free days, discounts and renewal terms. They come from
 the store through RevenueCat, and the renewal text Apple asks for
@@ -1293,6 +1321,19 @@ Each key a look's name, or `{"look": …, "audience": …}`: `shareDay`
 `firstDayEnd` (`celebration`, `asBefore`), `learn` (`today`, `score`, `aim`,
 `profile`, `aimProfile`, `weekly`, `mix`). The paywall's look is in
 `paywall`. On a phone with the developer tools on, the look picked there wins.
+
+- `cardFoot`: the foot of a card's back, where Go deeper, Why this card and
+  the source stand. `d` as built (two links, the source under them); `a` one
+  line that wraps, `b` one link large and Why this card on the card's front,
+  `c` two pills. The pictures of drawn cards on the shelf were taken with `d`.
+- `deeper`: how Go deeper's page is set. `app` as built; `playful` a colour
+  and a drawing to each part, `column` one plain column, `panels` lit panels,
+  `magazine` a magazine page.
+- `profileTop`: what Profile opens on. `auto` as built (the score on the free
+  plan, the board on Astute+); `a` the score, `b` the week, `c` the board.
+- `doneHead`: what stands over the finished day's cards. `none` as built;
+  `title` "Day 12" and the share, `masthead` the day and its date in the
+  middle.
 
 #### Switches added with the kit
 

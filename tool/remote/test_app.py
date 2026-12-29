@@ -179,6 +179,12 @@ class KnobsTest(unittest.TestCase):
                 self.assertTrue(t["min"] <= t["default"] <= t["max"], name)
             elif t["type"] == "names":
                 self.assertIsNone(app._names_problem(t["default"], t), name)
+            elif t["type"] == "parts":
+                self.assertIsNone(app._parts_problem(t["default"], t), name)
+                # What is written is what says something: a list of every
+                # part only when the build's own leaves some out.
+                self.assertNotEqual(t.get("of"), t["default"], name)
+                self.assertTrue(set(t.get("always", [])) <= set(t.get("of", t["default"])), name)
             elif t["type"] == "cards":
                 self.assertIsNone(app._cards_problem(t["default"]), name)
             else:
@@ -202,6 +208,30 @@ class KnobsTest(unittest.TestCase):
         for bad in ("poll", ["poll", 3], ["pool"], ["poll", "poll"]):
             with self.subTest(bad=bad):
                 self.assertTrue(problems({"tunables": {"firstDays.formats": bad}}))
+
+    def test_parts_are_a_screen_s_own_in_any_order(self):
+        """A list of a screen's parts (RemoteParts): any order, some left
+        out, never a stranger, a double, an empty list or a list without the
+        part the screen cannot do without."""
+        spec = {"type": "parts", "default": ["head", "list", "foot"], "always": ["foot"]}
+        for good in (["head", "list", "foot"], ["foot", "head"], ["foot"]):
+            with self.subTest(good=good):
+                self.assertIsNone(app._parts_problem(good, spec))
+        for bad, why in (
+            ([], "leave the key out"),
+            ("foot", "leave the key out"),
+            (["foot", 3], "leave the key out"),
+            (["foot", "fot"], "not one of"),
+            (["foot", "head", "foot"], "twice"),
+            (["head", "list"], "cannot do without"),
+        ):
+            with self.subTest(bad=bad):
+                said = app._parts_problem(bad, spec)
+                self.assertIsNotNone(said)
+                self.assertIn(why, said)
+        # More parts than the build shows, and parts that may come back.
+        self.assertIsNone(app._parts_problem(["b"], {"default": ["a"], "of": ["a", "b"]}))
+        self.assertIsNone(app._parts_problem(["a", "b", "a"], {"default": ["a", "b"], "repeats": True}))
 
     def test_cards_are_a_list_of_ids(self):
         for good in ([], ["philosophy-zeno-4"]):

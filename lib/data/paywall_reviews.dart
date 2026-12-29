@@ -1,4 +1,6 @@
-/// Readers' reviews the paywall quotes, as left on Google Play.
+/// Readers' reviews the paywall quotes, as left on a store: the server's
+/// (`reviews` in remote/paywall.json, PaywallRemote.reviews), of which there
+/// are none until there are real ones.
 ///
 /// Every entry is quoted only as written (or translated, with [original]
 /// naming the language it was written in), with its real star rating and
@@ -8,6 +10,7 @@ class PaywallReview {
     required this.stars,
     required this.quote,
     required this.name,
+    this.store = 'google',
     this.original,
     this.placeholder = false,
   });
@@ -18,6 +21,11 @@ class PaywallReview {
   /// "First L."
   final String name;
 
+  /// The store it was left on, `apple` or `google`, named under it. Each is
+  /// shown on that store's own phones, and all of them on the web: Apple
+  /// takes no app that names another store.
+  final String store;
+
   /// The language code the review was written in, when it is shown
   /// translated; null when shown as written.
   final String? original;
@@ -26,7 +34,8 @@ class PaywallReview {
   final bool placeholder;
 }
 
-// PLACEHOLDER — replace with real Google Play reviews before release
+// PLACEHOLDER — never shown in a release build: the real ones come from the
+// server.
 const List<PaywallReview> kPaywallReviews = [
   PaywallReview(
     stars: 5,

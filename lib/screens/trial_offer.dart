@@ -36,6 +36,50 @@ bool trialOfferDue(AppState app, {Subscription? store}) {
       s.trialDays != null;
 }
 
+/// What the trial's offer and the gift's page say the free days open, in
+/// order (`trial.perks`), by the names the paywall's part has for them
+/// (PaywallRemote.things). Three things a reader can feel in the free days,
+/// as built: every card of the day chosen for them, the assistant on any
+/// card, and every path and book whole.
+const RemoteParts kTrialPerks = RemoteParts(
+  'trial.perks',
+  fallback: ['five', 'ask', 'books'],
+  of: PaywallRemote.things,
+);
+
+/// The most of them those pages say: past four the free days' dates are
+/// pushed off a small phone.
+const int _perksMost = 4;
+
+/// The things of [kTrialPerks], said as the paywall says them, the day's
+/// own cards at more length. What is switched off for this reader ([ai],
+/// [listen]) is never named; a list of nothing else is as built.
+List<_Feature> _trialPerks(
+  AppLocalizations l, {
+  required bool ai,
+  required bool listen,
+}) {
+  final Map<String, _Feature> all = {
+    for (final _Feature f in _features(
+      l,
+      PaywallVariant.outcome,
+      ai: ai,
+      listen: listen,
+    ))
+      f.glyph.name: f,
+    _Glyph.five.name: (
+      glyph: _Glyph.five,
+      title: l.perkOwnFiveTitle,
+      sub: l.perkOwnFiveLine,
+    ),
+  };
+  List<_Feature> named(List<String> names) => [
+    for (final String name in names) ?all[name],
+  ].take(_perksMost).toList();
+  final List<_Feature> said = named(kTrialPerks.value);
+  return said.isEmpty ? named(kTrialPerks.fallback) : said;
+}
+
 /// Whether the screen is one of the smallest: an iPhone SE of the first
 /// kind, or a phone set to show everything larger.
 bool _tinyPhone(BuildContext context) =>
@@ -221,19 +265,15 @@ class _TrialOfferScreenState extends State<TrialOfferScreen> {
             MediaQuery.paddingOf(context).vertical <
         700;
 
-    // Three things a reader can feel in the free days: every card of the
-    // day chosen for them, the assistant on any card, and every path and
-    // book whole. Said as the paywall says them, without its "new": to a
-    // reader on their first day, all of it is.
     final bool ai = cardAiOn(
       widget.app,
       Localizations.localeOf(context).languageCode,
     );
-    final List<_Feature> perks = [
-      (glyph: _Glyph.five, title: l.perkOwnFiveTitle, sub: l.perkOwnFiveLine),
-      if (ai) (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
-      (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
-    ];
+    final List<_Feature> perks = _trialPerks(
+      l,
+      ai: ai,
+      listen: widget.app.listenOn && widget.app.bookAudioOn,
+    );
     final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);
     // On the smallest phones the three things step aside, so the days and
     // the price are on the screen with the button that starts them.

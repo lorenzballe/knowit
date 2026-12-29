@@ -176,7 +176,7 @@ void main() {
   final String? onlyPhone = Platform.environment['PHONE'];
   final String? onlyTheme = Platform.environment['THEME'];
   final String style = Platform.environment['DEEPER_STYLE'] ?? 'app';
-  deeperStyle = DeeperStyle.values.byName(style);
+  deeperStyleForShots = DeeperStyle.values.byName(style);
 
   // The card with all three written: the one bank card whose file holds
   // its simple version, why it matters and two views, an idea of a book.

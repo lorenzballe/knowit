@@ -25,6 +25,8 @@
 /// one. Who the reader is comes from [Remote.who].
 library;
 
+import '../data/paywall_reviews.dart' show PaywallReview;
+import 'knobs.dart' show RemoteParts;
 import 'remote.dart';
 
 /// Words from the document: one string for every language, or one per
@@ -210,6 +212,7 @@ abstract final class ProfileLayout {
 /// ```json
 /// {"look": "c", "plan": "year", "offering": "winter",
 ///  "points": ["ask", "books"], "cards": ["nature-2"],
+///  "below": ["compare", "features", "faq"],
 ///  "headlines": {"*": {"title": {"en": "…"}, "mark": {"en": "…"}, "line": {"en": "…"}},
 ///                "journey": {…}}}
 /// ```
@@ -265,6 +268,61 @@ abstract final class PaywallRemote {
   static List<String> cards({RemoteContext? at}) => _names('cards', at);
   static List<String> courses({RemoteContext? at}) => _names('courses', at);
   static List<String> books({RemoteContext? at}) => _names('books', at);
+
+  /// What stands under the first screen, in the build's own order: how the
+  /// free days go (where the store gives any), what Astute+ gives, the
+  /// evidence for it, the free plan beside it, readers' words (where there
+  /// are any) and the questions. Never here what must always be there: the
+  /// plans, the price and its terms, the way back to a purchase, the way
+  /// out.
+  static const List<String> under = [
+    'timeline',
+    'features',
+    'science',
+    'compare',
+    'reviews',
+    'faq',
+  ];
+
+  /// The parts under the first screen in the server's order (`below`), the
+  /// ones it leaves out gone; the build's own while it names none.
+  static List<String> below({RemoteContext? at}) => RemoteParts.arrange(
+    remoteLayout('paywall', at: at)?['below'],
+    fallback: under,
+  );
+
+  /// The stores a review can have been left on.
+  static const List<String> reviewStores = ['apple', 'google'];
+
+  /// Readers' reviews, as they were left on a store (`reviews`), in
+  /// [language] where the server has it so: only ever real ones, quoted as
+  /// written, or translated with the language they were written in named
+  /// (`original`). One without its stars, its words, its name or its store is
+  /// passed over.
+  static List<PaywallReview> reviews(String language, {RemoteContext? at}) {
+    final Object? raw = remoteLayout('paywall', at: at)?['reviews'];
+    if (raw is! List) return const [];
+    final List<PaywallReview> out = [];
+    for (final Object? r in raw) {
+      if (r is! Map) continue;
+      final Object? stars = r['stars'], name = r['name'], store = r['store'];
+      final String? quote = remoteText(r['quote'], language, max: 240);
+      if (stars is! int || stars < 1 || stars > 5) continue;
+      if (name is! String || name.trim().isEmpty || name.length > 40) continue;
+      if (quote == null || !reviewStores.contains(store)) continue;
+      final Object? original = r['original'];
+      out.add(
+        PaywallReview(
+          stars: stars,
+          quote: quote,
+          name: name,
+          store: store! as String,
+          original: original is String ? original : null,
+        ),
+      );
+    }
+    return out;
+  }
 
   static List<String> _names(String key, RemoteContext? at) {
     final Object? raw = remoteLayout('paywall', at: at)?[key];
@@ -513,7 +571,8 @@ abstract final class NudgeRemote {
 
 /// Which of the app's finished looks is worn, from the server (`looks`):
 /// `{"shareDay": "b", "sharePicture": "c", "hardCards": "ringed",
-///   "firstDayEnd": "celebration", "learn": "mix"}`,
+///   "firstDayEnd": "celebration", "learn": "mix", "cardFoot": "d",
+///   "deeper": "app", "profileTop": "auto", "doneHead": "none"}`,
 /// each a look's name or `{"look": "…", "audience": {…}}`. Every look is
 /// one the build carries (lib/state/debug_looks.dart); the developer tools'
 /// pick still wins on a phone that has them on. The paywall's look is the
@@ -534,6 +593,17 @@ abstract final class LooksRemote {
       'weekly',
       'mix',
     ],
+    // How a card's foot is set (SourceFoot, lib/widgets/source_foot.dart).
+    'cardFoot': ['a', 'b', 'c', 'd'],
+    // How Go deeper's parts are set (DeeperStyle, lib/widgets/deeper/
+    // editorial.dart).
+    'deeper': ['app', 'playful', 'column', 'panels', 'magazine'],
+    // What Profile opens on (ProfileTop, lib/widgets/profile_top.dart):
+    // auto is the plan's own.
+    'profileTop': ['auto', 'a', 'b', 'c'],
+    // What stands over the finished day's cards (DoneHead,
+    // lib/screens/today_done_view.dart).
+    'doneHead': ['none', 'title', 'masthead'],
   };
 
   /// The look named for [kind], or null for the build's.

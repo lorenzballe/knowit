@@ -198,6 +198,8 @@ final List<Object> _declared = [
   TodayDoneView.kWarmBack,
   TodayDoneView.kTallMost,
   TodayDoneView.kSixthAlways,
+  TodayDoneView.kParts,
+  kTrialPerks,
   kVividChallenges,
   CardMark.kSecondMark,
   kShelfMark,
@@ -529,6 +531,20 @@ Map<String, Object?> _asListed(List<Object> knobs) {
         :final List<String> of,
       ):
         tunables[name] = {'type': 'names', 'default': fallback, 'of': of};
+      case RemoteParts(
+        :final String name,
+        :final List<String> fallback,
+        :final List<String>? of,
+        :final List<String> always,
+        :final bool repeats,
+      ):
+        tunables[name] = {
+          'type': 'parts',
+          'default': fallback,
+          'of': ?of,
+          if (always.isNotEmpty) 'always': always,
+          if (repeats) 'repeats': true,
+        };
       case RemoteCardList(:final String name, :final List<String> fallback):
         tunables[name] = {'type': 'cards', 'default': fallback};
       case RemoteExperiment(
@@ -648,7 +664,7 @@ void main() {
 
     test('and no knob is declared in lib/ that the list above leaves out', () {
       final RegExp declaration = RegExp(
-        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
+        r"\b(?:RemoteFlag|RemoteNumber|RemoteNames|RemoteParts|RemoteCardList|RemoteTimes|RemoteExperiment)\(\s*'([^']+)'",
       );
       final Set<String> inCode = {
         for (final FileSystemEntity f in Directory(
@@ -789,6 +805,63 @@ void main() {
         });
         expect(kFirstDaysFormats.value, kFirstDaysFormats.fallback);
       }
+    });
+
+    test('a screen\'s parts come in the server\'s order, and a list that says '
+        'nothing this build knows leaves them as built', () {
+      const RemoteParts page = RemoteParts(
+        'page.parts',
+        fallback: ['head', 'list', 'note', 'foot'],
+        always: ['list', 'foot'],
+      );
+      void set(Object? to) => _take({
+        'tunables': {'page.parts': to},
+      });
+      expect(page.value, ['head', 'list', 'note', 'foot']);
+      set(['foot', 'note', 'list', 'head']);
+      expect(page.value, ['foot', 'note', 'list', 'head']);
+      set(['list', 'foot']);
+      expect(page.value, ['list', 'foot'], reason: 'the others are gone');
+      set(['foot', 'list', 'foot', 'a part of next year']);
+      expect(page.value, ['foot', 'list']);
+      // What the page cannot do without goes back where it was built.
+      set(['head', 'note']);
+      expect(page.value, ['head', 'list', 'note', 'foot']);
+      set(['note']);
+      expect(page.value, ['list', 'note', 'foot']);
+      // And no list at all is the page as built.
+      for (final Object? bad in [
+        <String>[],
+        ['a part of next year'],
+        'foot',
+        ['foot', 3],
+        null,
+      ]) {
+        set(bad);
+        expect(page.value, page.fallback, reason: '$bad');
+      }
+    });
+
+    test('a part the build leaves out can be asked for, and one can come '
+        'back when parts repeat', () {
+      const RemoteParts page = RemoteParts(
+        'page.parts',
+        fallback: ['a', 'b'],
+        of: ['a', 'b', 'c'],
+      );
+      const RemoteParts round = RemoteParts(
+        'round.parts',
+        fallback: ['a', 'b', 'a'],
+        repeats: true,
+      );
+      _take({
+        'tunables': {
+          'page.parts': ['c', 'a', 'c'],
+          'round.parts': ['b', 'b', 'a'],
+        },
+      });
+      expect(page.value, ['c', 'a']);
+      expect(round.value, ['b', 'b', 'a']);
     });
 
     test('the reminder times stay inside their parts of the day', () {

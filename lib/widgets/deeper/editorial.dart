@@ -1,7 +1,7 @@
 /// Go deeper's parts set as a serious reading app sets them, under the
 /// card's coloured head (header.dart), which stays as it is.
 ///
-/// Three ways, for the owner to choose between ([deeperStyle]):
+/// Three ways, which the server can pick between ([deeperStyle]):
 ///
 ///   column    one clean column: a hairline over each part, its name in
 ///             small capitals, the words in Figtree; the two views one under
@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 
 import '../../l10n/l10n.dart';
+import '../../remote/remote_screens.dart' show LooksRemote;
 import '../../theme.dart';
 import 'app_style.dart';
 import 'look.dart';
@@ -40,9 +41,18 @@ enum DeeperStyle {
   magazine,
 }
 
-/// The way the parts are set: a prototype switch, moved by the screenshot
-/// tool (tool/deeper_shots.dart, DEEPER_STYLE) and by nothing in the app.
-DeeperStyle deeperStyle = DeeperStyle.app;
+/// The way the parts are set: the app's own language, unless the server
+/// picks another (`looks`, `deeper`: LooksRemote) or the camera asks for
+/// one.
+DeeperStyle get deeperStyle =>
+    deeperStyleForShots ??
+    DeeperStyle.values.asNameMap()[LooksRemote.of('deeper')] ??
+    DeeperStyle.app;
+
+/// The way the camera photographs instead (tool/deeper_shots.dart,
+/// DEEPER_STYLE). Null everywhere else.
+@visibleForTesting
+DeeperStyle? deeperStyleForShots;
 
 /// Whether the parts are set in one of the editorial ways.
 bool get deeperEditorial => deeperStyle != DeeperStyle.playful;

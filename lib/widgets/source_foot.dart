@@ -116,11 +116,12 @@ const SourceFoot builtSourceFoot = _sourceFootName == 'line'
 
 /// The way being tried in this run: the one picked in the developer tools,
 /// so the owner can try the four on his own phone (Profile → Debug, "Card
-/// foot"); else the build's own. Read wherever the foot is drawn — a card
+/// foot"); else the server's (`looks`, `cardFoot`); else the build's own.
+/// Read wherever the foot is drawn — a card
 /// in words, the sheets that carry the report, and a drawn card's page,
 /// which is told it as `foot` ([PageEnv]) — and listened to
 /// ([DebugLooks.cardFoot]) where a card is on the screen, so a change shows
-/// at once. A build without the tools never reads the pick.
+/// at once. A build without the tools reads the server's alone.
 SourceFoot get sourceFoot => switch (DebugLooks.cardFootPicked) {
   CardFootPick.a => SourceFoot.line,
   CardFootPick.b => SourceFoot.stack,

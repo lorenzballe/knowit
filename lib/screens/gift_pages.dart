@@ -77,14 +77,12 @@ class _GiftScreenState extends State<GiftScreen> {
       Localizations.localeOf(context).languageCode,
     );
 
-    // What the days open, as the trial's offer says it: every card of the
-    // day chosen for the reader, the assistant where it is on, and every
-    // path and book whole.
-    final List<_Feature> perks = [
-      (glyph: _Glyph.five, title: l.perkOwnFiveTitle, sub: l.perkOwnFiveLine),
-      if (ai) (glyph: _Glyph.ask, title: l.perkAskTitle, sub: l.perkAskLine),
-      (glyph: _Glyph.books, title: l.perkShelvesTitle, sub: l.perkShelvesLine),
-    ];
+    // What the days open, as the trial's offer says it (`trial.perks`).
+    final List<_Feature> perks = _trialPerks(
+      l,
+      ai: ai,
+      listen: widget.app.listenOn && widget.app.bookAudioOn,
+    );
 
     final int days = widget.app.giftDays;
     final bool shows = kPaywallShowFlag.on(widget.app.remoteHere);

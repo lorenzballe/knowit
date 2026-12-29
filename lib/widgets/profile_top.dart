@@ -61,8 +61,8 @@ ProfileTop profileTopFor({required bool plus}) =>
     plus ? ProfileTop.board : ProfileTop.score;
 
 /// The top the profile opens on for [app]'s reader: the camera's, when it
-/// photographs them; the one picked in the developer tools; else their
-/// plan's own.
+/// photographs them; the one picked in the developer tools; the server's
+/// (`looks`, `profileTop`); else their plan's own.
 ProfileTop profileTopOf(AppState app) =>
     profileTopForShots ??
     switch (DebugLooks.profileTopPicked) {

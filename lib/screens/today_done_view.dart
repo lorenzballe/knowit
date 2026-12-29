@@ -44,6 +44,7 @@ import '../widgets/subject_icon.dart';
 import '../widgets/web/card_thumb.dart';
 import '../l10n/dates.dart';
 import '../remote/knobs.dart';
+import '../remote/remote_screens.dart' show LooksRemote;
 import '../widgets/remote_message.dart';
 
 /// The Today tab once the five are done, from artboard 66a.
@@ -116,12 +117,13 @@ enum DoneHead {
 
   /// The day's name in the middle and its date under it, as a phone's
   /// photos name the day of the one in front; the day sent at the end of
-  /// the row. Only the camera draws it now.
+  /// the row.
   masthead,
 }
 
 /// The head the app ships: [DoneHead.none], no row over the shelf, so the
-/// card is bigger; the owner's choice on 29 November 2026.
+/// card is bigger; the owner's choice on 29 November 2026. The server can
+/// pick another (`looks`, `doneHead`).
 const DoneHead kDoneHead = DoneHead.none;
 
 class TodayDoneView extends StatefulWidget {
@@ -351,10 +353,23 @@ class TodayDoneView extends StatefulWidget {
   @visibleForTesting
   static DoneHead? headForShots;
 
-  /// How the head is drawn: the camera's, when it asks for one; none while
-  /// the developer tools ask for the day without its top row; else
-  /// [kDoneHead].
-  static DoneHead get head => headForShots ?? kDoneHead;
+  /// How the head is drawn: the camera's, when it asks for one; the
+  /// server's (`looks`, `doneHead`); else [kDoneHead].
+  static DoneHead get head =>
+      headForShots ??
+      DoneHead.values.asNameMap()[LooksRemote.of('doneHead')] ??
+      kDoneHead;
+
+  /// What the finished day holds, from the top (`done.parts`): the day's
+  /// cards on their shelf with the dots under them, the line about
+  /// tomorrow, the way to Your journey with the share beside it, the
+  /// theme the week suggests more of, what the shelf asks ([ShelfAsk]) and
+  /// the server's message. The shelf is the page, so no list leaves it out.
+  static const RemoteParts kParts = RemoteParts(
+    'done.parts',
+    fallback: ['shelf', 'tomorrow', 'actions', 'suggestion', 'ask', 'message'],
+    always: ['shelf'],
+  );
 
   /// Where the finished day is sent from (DebugLooks.shareDay): as it
   /// ships, A, "See again" and the share's mark at the end of the row; B,
@@ -705,48 +720,69 @@ class _TodayDoneViewState extends State<TodayDoneView>
     final int count = _count(deck);
     final int at = widget.at.clamp(0, count - 1);
     final DoneHead head = TodayDoneView.head;
+    final List<String> parts = TodayDoneView.kParts.value;
+    // The cards rise into the empty slack under the status bar, so only
+    // where nothing stands between the two.
+    _clear = parts.first == 'shelf' && head == DoneHead.none;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        ?_head(context, deck, head),
-        Expanded(child: _shelf(context, deck, at)),
-        _dots(deck, count, at, head),
-        // Close under the dots: they count the deck, but they read as
-        // belonging to whatever line they sit nearest, and that line is
-        // the one about tomorrow.
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
-          child: TomorrowLine(lead: _tomorrowsLead(app)),
-        ),
-        // The way on is the journey: where the day just went, on the
-        // ladder. Beside it, the day sent as five squares.
-        Padding(
-          padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
-          child: _Actions(app: app),
-        ),
-        // What the shelf asks, when it asks anything: the question about
-        // usage data, or Which parts, once. A card among the rest, never a
-        // sheet over them (lib/widgets/shelf_ask.dart).
-        // Once a week at most: the theme read to the end most, and whether
-        // to deal more of it (lib/widgets/less_more.dart).
-        WeeklySuggestion(
-          app: app,
-          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-        ),
-        ShelfAsk(app: app, padding: const EdgeInsets.fromLTRB(24, 14, 24, 0)),
-        // And a message from the server, when one is due on the finished
-        // day (lib/widgets/remote_message.dart): nothing otherwise.
-        RemoteMessageSlot(
-          app: app,
-          place: 'today',
-          padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
-        ),
+        for (final String part in parts)
+          if (part == 'shelf') ...[
+            ?_head(context, deck, head),
+            Expanded(child: _shelf(context, deck, at)),
+            _dots(deck, count, at, head),
+          ] else
+            _part(app, part),
         // What the canvas leaves between the last line and the tab bar.
         const SizedBox(height: 16),
       ],
     );
   }
+
+  /// A part of the page by its name in [TodayDoneView.kParts], every one
+  /// but the shelf.
+  Widget _part(AppState app, String name) => switch (name) {
+    // Close under the dots: they count the deck, but they read as
+    // belonging to whatever line they sit nearest, and that line is the
+    // one about tomorrow.
+    'tomorrow' => Padding(
+      padding: const EdgeInsets.fromLTRB(24, 6, 24, 0),
+      child: TomorrowLine(lead: _tomorrowsLead(app)),
+    ),
+    // The way on is the journey: where the day just went, on the ladder.
+    // Beside it, the day sent as five squares.
+    'actions' => Padding(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+      child: _Actions(app: app),
+    ),
+    // Once a week at most: the theme read to the end most, and whether to
+    // deal more of it (lib/widgets/less_more.dart).
+    'suggestion' => WeeklySuggestion(
+      app: app,
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    // What the shelf asks, when it asks anything: the question about usage
+    // data, or Which parts, once. A card among the rest, never a sheet over
+    // them (lib/widgets/shelf_ask.dart).
+    'ask' => ShelfAsk(
+      app: app,
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    // And a message from the server, when one is due on the finished day
+    // (lib/widgets/remote_message.dart): nothing otherwise.
+    'message' => RemoteMessageSlot(
+      app: app,
+      place: 'today',
+      padding: const EdgeInsets.fromLTRB(24, 14, 24, 0),
+    ),
+    _ => const SizedBox.shrink(),
+  };
+
+  /// Whether nothing stands over the shelf: neither a part the server put
+  /// there nor a head with a row of its own.
+  bool _clear = true;
 
   /// What stands over the shelf, as [head] draws it: never "five read",
   /// which the shelf under it says. "See again" is back beside the day
@@ -1057,7 +1093,9 @@ class _TodayDoneViewState extends State<TodayDoneView>
           final double rise = riseFor(
             MediaQueryData.fromView(View.of(context)).viewPadding.top,
           );
-          _rise = widget.heading?.aside == null
+          _rise = !_clear
+              ? 0
+              : widget.heading?.aside == null
               ? rise
               : (rise + TodayDoneView.kRiseOverHint.value) * quiet;
           final double room = math.max(

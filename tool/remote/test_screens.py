@@ -121,6 +121,36 @@ class PaywallTest(unittest.TestCase):
         self.assertTrue(_said(p, f"{retired!r} is retired"), p)
         self.assertTrue(_said(p, f"{long!r} asks"), p)
 
+    def test_what_stands_under_the_first_screen(self):
+        self.assertEqual(paywall.check({"below": ["compare", "features", "faq"]}), [])
+        self.assertEqual(paywall.check({"below": list(kit.screens("under"))}), [])
+        p = paywall.check({"below": ["compare", "restore", "compare"]})
+        self.assertTrue(_said(p, "below: 'restore' is not one of"), p)
+        self.assertTrue(_said(p, "names one twice"), p)
+        self.assertTrue(_said(paywall.check({"below": []}), "names at least one"))
+
+    def test_reviews_say_whose_and_from_where(self):
+        """The shape alone: there is no review in the repository, and none is
+        ever written by anybody but a reader."""
+        good = {"stars": 5, "quote": "x", "name": "x", "store": "google"}
+        self.assertEqual(paywall.check({"reviews": [good]}), [])
+        self.assertEqual(paywall.check({"reviews": [{**good, "quote": {"it": "x", "en": "x"}, "original": "it"}]}), [])
+        for bad, why in (
+            ([], "leave the key out while there are none"),
+            ([{**good, "stars": 6}], "1 to 5"),
+            ([{**good, "stars": True}], "1 to 5"),
+            ([{**good, "quote": "x" * 241}], "at most 240"),
+            ([{**good, "name": " "}], "name it was left under"),
+            ([{**good, "store": "amazon"}], "the store it was left on"),
+            ([{**good, "quote": {"it": "x", "en": "x"}}], "does not say which it was written in"),
+            ([{**good, "quote": "Placeholder review text"}], "stand-in"),
+            ([{**good, "date": "2027-01-01"}], "is not a key of a review"),
+            (["five stars"], "is {"),
+            ([good] * 13, "12 is the most"),
+        ):
+            with self.subTest(why=why):
+                self.assertTrue(_said(paywall.check({"reviews": bad}), why), paywall.check({"reviews": bad}))
+
     def test_the_build_s_own_hand_would_pass_too(self):
         text = (kit.ROOT / "lib" / "screens" / "paywall_show.dart").read_text(encoding="utf-8")
         named = {}

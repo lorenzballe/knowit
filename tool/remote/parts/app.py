@@ -321,6 +321,25 @@ def _names_problem(value, spec: dict) -> str | None:
     return None
 
 
+def _parts_problem(value, spec: dict) -> str | None:
+    """The parts of a screen, in the order they stand (RemoteParts): the ones
+    there are, none of them twice unless they repeat, never an empty list,
+    which the app would take for no list at all, and none of the parts the
+    screen cannot do without left out."""
+    of = spec.get("of", spec["default"])
+    if not isinstance(value, list) or not value or any(not isinstance(v, str) for v in value):
+        return f"is a list of the parts to show, in order ({', '.join(of)}); leave the key out for the build's own"
+    strangers = [v for v in value if v not in of]
+    if strangers:
+        return f"{_listed(strangers)}: not one of {', '.join(of)}"
+    if not spec.get("repeats") and len(set(value)) != len(value):
+        return "names one twice"
+    missing = [v for v in spec.get("always", []) if v not in value]
+    if missing:
+        return f"leaves out {', '.join(missing)}, which the screen cannot do without"
+    return None
+
+
 CARD_ID = re.compile(r"^[a-z_]+-[a-z0-9-]+$")
 
 
@@ -359,6 +378,10 @@ def check_tunables(tunables, known: dict) -> list[str]:
                 problems.append(f"{where}: {said}")
         elif kind == "names":
             said = _names_problem(value, spec)
+            if said:
+                problems.append(f"{where}: {said}")
+        elif kind == "parts":
+            said = _parts_problem(value, spec)
             if said:
                 problems.append(f"{where}: {said}")
         elif kind == "cards":

@@ -5,6 +5,9 @@ and names, and its headline by door.
     {"look": "c", "plan": "year", "offering": "winter",
      "points": ["ask", "books"],
      "cards": ["nature-2"], "courses": ["body-sleep"], "books": ["quiet"],
+     "below": ["compare", "features", "science", "faq"],
+     "reviews": [{"stars": 5, "quote": {"it": "…", "en": "…"}, "name": "…",
+                  "store": "google", "original": "it"}],
      "headlines": {"*": {"title": {"en": "Know more by spring"},
                          "mark": {"en": "spring"},
                          "line": {"en": "Every card, every day."}},
@@ -19,7 +22,15 @@ and have no key here. `look` is one of the four the build carries
 under the headline (PaywallRemote.things), in order; `cards`, `courses` and
 `books` are what the hand over it is dealt from, one of each a day, in place
 of the build's own lists: a card stands at the middle and is read whole, so
-its question is short. Layouts by audience as everywhere.
+its question is short. `below` is what stands under the first screen
+(PaywallRemote.under), in order; what must always be there (the plans, the
+price and its terms, restoring a purchase, the way out) has no name here.
+Layouts by audience as everywhere.
+
+`reviews` are readers' own, left on a store under their name, and nothing
+else ever: quoted as written, or translated with the language they were
+written in (`original`). Invented or touched-up ones are against both
+stores' rules and the law. Each shows on the phones of its own store.
 """
 from __future__ import annotations
 
@@ -29,7 +40,13 @@ from parts import kit
 from parts.explore import bank
 from parts.messages import books, courses
 
-KEYS = ("look", "plan", "offering", "points", "cards", "courses", "books", "headlines")
+KEYS = ("look", "plan", "offering", "points", "cards", "courses", "books", "below", "reviews", "headlines")
+REVIEW_KEYS = ("stars", "quote", "name", "store", "original")
+# The most of a review the card it stands on holds, of a name, and the most
+# reviews the row takes.
+REVIEW = 240
+NAME = 40
+REVIEWS = 12
 # The most a card at the middle of the hand can ask and still be read there,
 # in its five short lines, and the most ids a list takes.
 QUESTION = 60
@@ -90,6 +107,41 @@ def _hand(layout: dict, where: str) -> list[str]:
     return problems
 
 
+def _reviews(value, where: str) -> list[str]:
+    """Readers' reviews: each with its stars, its words, its name and its
+    store, and the language it was written in once it is shown in others."""
+    if not isinstance(value, list) or not value:
+        return [f"{where}: is a list of real reviews; leave the key out while there are none"]
+    problems = []
+    if len(value) > REVIEWS:
+        problems.append(f"{where}: holds {len(value)}; {REVIEWS} is the most")
+    for i, review in enumerate(value):
+        w = f"{where}[{i}]"
+        if not isinstance(review, dict):
+            problems.append(f"{w}: is {{\"stars\", \"quote\", \"name\", \"store\"}}")
+            continue
+        problems += [f"{w}: {k!r} is not a key of a review ({', '.join(REVIEW_KEYS)})" for k in review if k not in REVIEW_KEYS]
+        stars = review.get("stars")
+        if not isinstance(stars, int) or isinstance(stars, bool) or not 1 <= stars <= 5:
+            problems.append(f"{w}.stars: is the stars it was given, 1 to 5")
+        problems += kit.words(review.get("quote"), f"{w}.quote", REVIEW)
+        name = review.get("name")
+        if not isinstance(name, str) or not name.strip() or len(name) > NAME:
+            problems.append(f"{w}.name: is the name it was left under, {NAME} characters at most")
+        if review.get("store") not in kit.screens("reviewStores"):
+            problems.append(f"{w}.store: is the store it was left on, {kit.listed(kit.screens('reviewStores'))}")
+        original = review.get("original")
+        if original is not None and (not isinstance(original, str) or not re.match(r"^[a-z]{2}$", original)):
+            problems.append(f"{w}.original: is the language it was written in, like \"it\"")
+        quote = review.get("quote")
+        if original is None and isinstance(quote, dict) and len(quote) > 1:
+            problems.append(f"{w}: is in {len(quote)} languages and does not say which it was written in (`original`)")
+        for lang, text in kit.each_word(quote):
+            if "placeholder" in text.lower():
+                problems.append(f"{w}.quote.{lang}: is a stand-in, not a review")
+    return problems
+
+
 def _layout(layout: dict, where: str) -> list[str]:
     problems = [f"{kit.at(where, k)}: is not a key of the paywall's part ({', '.join(KEYS)}): prices, trials and terms are the store's" for k in layout if k not in KEYS]
     look = layout.get("look")
@@ -102,6 +154,10 @@ def _layout(layout: dict, where: str) -> list[str]:
     if offering is not None and (not isinstance(offering, str) or not re.match(r"^[A-Za-z0-9_.\-]{1,64}$", offering)):
         problems.append(f"{kit.at(where, 'offering')}: is a RevenueCat offering's identifier, like \"winter\"")
     problems += _hand(layout, where)
+    if "below" in layout:
+        problems += kit.name_list(layout["below"], kit.at(where, "below"), kit.screens("under"), empty_ok=False)
+    if "reviews" in layout:
+        problems += _reviews(layout["reviews"], kit.at(where, "reviews"))
     heads = layout.get("headlines")
     if heads is not None:
         if not isinstance(heads, dict) or not heads:

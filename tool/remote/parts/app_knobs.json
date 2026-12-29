@@ -334,7 +334,17 @@
   "daily.guess": {"type": "count", "default": 332, "min": 310, "max": 440},
   "daily.claim": {"type": "count", "default": 302, "min": 264, "max": 400},
   "daily.claimType": {"type": "count", "default": 0, "min": 0, "max": 5},
-  "firstDay.type": {"type": "count", "default": 32, "min": 20, "max": 40}
+  "firstDay.type": {"type": "count", "default": 32, "min": 20, "max": 40},
+  "done.parts": {
+   "type": "parts",
+   "default": ["shelf", "tomorrow", "actions", "suggestion", "ask", "message"],
+   "always": ["shelf"]
+  },
+  "trial.perks": {
+   "type": "parts",
+   "default": ["five", "ask", "books"],
+   "of": ["ask", "books", "five", "listen", "coach", "gap", "read"]
+  }
  },
  "experiments": {
   "push.firstAsk": {"variants": ["cameBack", "firstDay"], "default": "cameBack"},
