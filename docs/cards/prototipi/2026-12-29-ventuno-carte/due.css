@@ -1,0 +1,9 @@
+#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.in{pointer-events:none}.in .foot,.in .keep{pointer-events:auto}
+.kit-app .card .q{font-size:max(3.4cqh,18.5px);position:relative;text-wrap:balance}
+#head{position:absolute;left:28px;right:28px;top:calc(26px + 16px + 2.1cqh);font:900 min(max(5.4cqh,29px),9.4cqw)/1 var(--display);letter-spacing:-.034em;margin:0;opacity:0;text-wrap:balance;pointer-events:none}
+#sum{font:600 max(2.3cqh,14px)/1.36 var(--body);margin:0;text-wrap:pretty}
+.hint{position:absolute;left:28px;right:130px;bottom:27px;font:700 14px/1.3 var(--body);margin:0;text-wrap:balance}
+.kit-app .card .keep{background:#fff;color:#10100c}
+.kit-app .card .keep b{opacity:.62}
+.on-dark .hint{color:#fff}
