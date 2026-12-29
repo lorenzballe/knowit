@@ -9,6 +9,7 @@ library;
 import 'dart:convert';
 
 import 'package:astuto/courses/course_progress.dart';
+import 'package:astuto/courses/cover_print.dart' show CoverPrint;
 import 'package:astuto/data/skills.dart';
 import 'package:astuto/data/topics.dart';
 import 'package:astuto/explore/blocks/core/path_block.dart';
@@ -355,6 +356,28 @@ void main() {
             expect(_key('path-step-${s.id}'), findsNothing, reason: s.id);
           }
         }
+      }
+    });
+
+    testWidgets('until its picture is there, the picture’s own light stands '
+        'in its place', (tester) async {
+      final AppState app = await readyApp();
+      for (final LearnPath path in everySubjectPath().take(3)) {
+        await _page(tester, app, path);
+        final Finder dusk = _key('path-dusk-${path.id}');
+        final BoxDecoration light =
+            tester.widget<DecoratedBox>(dusk).decoration as BoxDecoration;
+        expect((light.gradient! as LinearGradient).colors, path.tone);
+        // Where the picture will be, so that nothing moves when it comes.
+        expect(
+          tester.getRect(dusk),
+          tester.getRect(
+            find.descendant(
+              of: _key('path-road-${path.id}'),
+              matching: find.byType(CoverPrint),
+            ),
+          ),
+        );
       }
     });
 

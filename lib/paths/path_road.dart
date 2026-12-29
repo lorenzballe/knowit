@@ -167,23 +167,34 @@ class PathCrop extends StatelessWidget {
       return Stack(
         clipBehavior: Clip.hardEdge,
         children: [
-          // What is seen before the picture comes, and with no network where
-          // the build does not carry it: the dusk of its own colour.
-          Positioned.fill(child: _Dusk(path: path)),
-          if (path.art case final String art?)
-            Positioned(
-              left: (box.maxWidth - width) / 2,
-              top: -cut,
-              width: width,
-              height: height,
-              child: CoverPrint(art, shape: kPathShape),
-            ),
+          Positioned(
+            left: (box.maxWidth - width) / 2,
+            top: -cut,
+            width: width,
+            height: height,
+            child: _picture(path),
+          ),
         ],
       );
     },
   );
 }
 
+/// The picture of [path] over its own dusk, the whole of it.
+Widget _picture(LearnPath path) => switch (path.art) {
+  final String art => CoverPrint(
+    art,
+    shape: kPathShape,
+    under: _Dusk(path: path),
+  ),
+  null => _Dusk(path: path),
+};
+
+/// What is seen before the picture comes, and with no network where the build
+/// does not carry it: the picture's own light, its sky down to where the sun
+/// is and its land from there to its foot, so that what is drawn comes up out
+/// of it and nothing flashes; the path's colour where the document does not
+/// say it.
 class _Dusk extends StatelessWidget {
   const _Dusk({required this.path});
 
@@ -193,13 +204,19 @@ class _Dusk extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color c = lookOf(context, path).colour;
     Color deep(double by) => Color.lerp(c, const Color(0xFF07060B), by)!;
+    final List<Color>? tone = path.tone;
     return DecoratedBox(
+      key: ValueKey('path-dusk-${path.id}'),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          stops: const [0, 0.4, 0.41, 1],
-          colors: [deep(0.9), deep(0.45), deep(0.7), deep(0.92)],
+          // Where tool/paths/pictures.py read them, the land's edge between
+          // the third and the fourth.
+          stops: tone == null
+              ? const [0, 0.4, 0.41, 1]
+              : const [0.02, 0.2, 0.395, 0.41, 0.66, 0.97],
+          colors: tone ?? [deep(0.9), deep(0.45), deep(0.7), deep(0.92)],
         ),
       ),
     );
@@ -381,13 +398,12 @@ class _PathSceneState extends State<PathScene>
     ];
     return Stack(
       children: [
-        Positioned.fill(child: _Dusk(path: path)),
         Positioned(
           left: side,
           top: -cut,
           width: wide,
           height: tall,
-          child: CoverPrint(path.art!, shape: kPathShape),
+          child: _picture(path),
         ),
         for (final (int i, _Stop s) in placed.indexed) ...[
           Positioned(

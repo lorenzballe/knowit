@@ -53,6 +53,14 @@ class PathsTest(unittest.TestCase):
         art = [p["art"] for g in ("subjects", "skills") for p in LIVE[g].values()]
         self.assertEqual(len(art), len(set(art)))
 
+    def test_every_picture_has_its_colours(self):
+        for group in ("subjects", "skills"):
+            for name, path in LIVE[group].items():
+                self.assertIn("tone", path, name)
+        self.assertEqual(said(CHAPTER, tone=["#0a141e"] * 6), "")
+        for bad in (["#0a141e"] * 5, ["#0a141e"] * 5 + ["red"], ["#0A141E"] * 6, "#0a141e", None):
+            self.assertIn("6 colours", said(CHAPTER, tone=bad), bad)
+
     def test_what_a_picture_is(self):
         art = LIVE["subjects"]["economics"]["art"]
         self.assertEqual(said(CHAPTER, art=art), "")

@@ -17,6 +17,7 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:ui' show Color;
 
 import '../courses/course_progress.dart';
 import '../courses/courses.dart';
@@ -146,6 +147,7 @@ class LearnPath {
     this.skill,
     this.line,
     this.art,
+    this.tone,
     required this.chapters,
     this.deeper,
   });
@@ -165,6 +167,10 @@ class LearnPath {
   /// pictures (`paths/economics-1a2b3c4d.webp`); null, it is told in words
   /// (path_road.dart).
   final String? art;
+
+  /// The colours of that picture, from its sky to its foot, which stand in
+  /// its place until it is there; null, the path's own colour does.
+  final List<Color>? tone;
   final List<PathChapter> chapters;
 
   /// The chapter after the last one: more of the same themes, harder, and
@@ -314,7 +320,7 @@ LearnPath? _paths(String group, String name) {
               group == 'skills' ? Skill.of(name) : null,
               name,
               all[name],
-              _artOf(Remote.embedded, group, name),
+              _pictureIn(Remote.embedded, group, name),
             )
           : null;
       if (path != null) return path;
@@ -323,11 +329,20 @@ LearnPath? _paths(String group, String name) {
   });
 }
 
+/// A path's picture and its colours.
+typedef _Picture = ({String art, List<Color>? tone});
+
+/// The picture the document's [path] names, or null.
+_Picture? _pictureOf(Object? path) {
+  if (path is! Map) return null;
+  final String? art = pathArtRef(path['art']);
+  return art == null ? null : (art: art, tone: pathTone(path['tone']));
+}
+
 /// The picture [config] gives a path, or null.
-String? _artOf(RemoteConfig config, String group, String name) {
+_Picture? _pictureIn(RemoteConfig config, String group, String name) {
   final Object? all = config.part('paths')[group];
-  final Object? path = all is Map ? all[name] : null;
-  return path is Map ? pathArtRef(path['art']) : null;
+  return _pictureOf(all is Map ? all[name] : null);
 }
 
 /// The pictures the build ships with, every path's.
@@ -347,7 +362,24 @@ String? pathArtRef(Object? raw) =>
 
 final RegExp _art = RegExp(r'^paths/[a-z0-9-]+\.webp$');
 
-LearnPath? _read(Skill? skill, String name, Object? raw, String? carried) {
+/// How many colours a picture is told by (tool/paths/pictures.py).
+const int kPathTones = 6;
+
+/// A picture's colours as the document writes them (`["#241006", …]`, from
+/// its top to its foot), or null for anything else.
+List<Color>? pathTone(Object? raw) {
+  if (raw is! List || raw.length != kPathTones) return null;
+  final List<Color> out = [];
+  for (final Object? c in raw) {
+    if (c is! String || !_colour.hasMatch(c)) return null;
+    out.add(Color(0xFF000000 | int.parse(c.substring(1), radix: 16)));
+  }
+  return out;
+}
+
+final RegExp _colour = RegExp(r'^#[0-9a-fA-F]{6}$');
+
+LearnPath? _read(Skill? skill, String name, Object? raw, _Picture? carried) {
   if (raw is! Map || raw['chapters'] is! List) return null;
   final String id = skill == null ? name : 'skill.$name';
   final Set<String> taken = {};
@@ -377,12 +409,14 @@ LearnPath? _read(Skill? skill, String name, Object? raw, String? carried) {
     );
   }
   if (chapters.isEmpty) return null;
+  final _Picture? picture = _pictureOf(raw) ?? carried;
   return LearnPath(
     id: id,
     name: name,
     skill: skill,
     line: raw['line'],
-    art: pathArtRef(raw['art']) ?? carried,
+    art: picture?.art,
+    tone: picture?.tone,
     chapters: chapters,
     deeper: _deeper(skill, name, chapters, taken, shelved),
   );

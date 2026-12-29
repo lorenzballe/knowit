@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 
 import '../remote/knobs.dart';
 import '../theme.dart';
+import '../widgets/balanced_text.dart';
 import '../widgets/scaled_text.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
 import '../widgets/ui.dart' show BackCircle;
@@ -225,6 +226,7 @@ class _CoursePageState extends State<CoursePage> {
                     min: 18,
                     max: 42,
                     alignment: Alignment.topLeft,
+                    even: true,
                     styleFor: (size) => AppText.display(
                       size: size,
                       weight: FontWeight.w600,
@@ -446,7 +448,7 @@ class CourseStep extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          BalancedText(
                             title,
                             style: AppText.display(
                               size: line == null ? 19 : 22,

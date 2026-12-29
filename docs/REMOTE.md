@@ -1467,6 +1467,7 @@ there has every one.
 ```json
 {"subjects": {"economics": {
    "art": "paths/economics-ba85b874.webp",
+   "tone": ["#241006", "#6b3a0f", "#d9972b", "#5f9440", "#17502f", "#0b2a20"],
    "line": {"en": "See through prices, money and the news.", "it": "…"},
    "chapters": [
      {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
@@ -1500,7 +1501,10 @@ python3 tool/remote/bundle.py
 ```
 
 The picture goes to the site under the name of its bytes, and the phones take
-it from there: no build. `road`, over the paths, is where the road is in every
+it from there: no build. `tone`, which the same tool writes, is its colours,
+six from its sky to its foot: they stand in its place until it is there, so
+nothing flashes (`python3 tool/paths/pictures.py --tones` reads them again for
+every picture; without them the path's own colour stands there). `road`, over the paths, is where the road is in every
 picture: from its foot up, `[across, down, half its width]`, shares of the
 picture. A path without a picture is shown in words, as before.
 

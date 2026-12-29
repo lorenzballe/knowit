@@ -15,6 +15,7 @@ import '../legal.dart' show openLink;
 import '../remote/knobs.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/balanced_text.dart';
 import '../widgets/chunky.dart';
 import '../widgets/hand_glass.dart' show LiquidGlass;
 import '../widgets/premium.dart' show requirePlus;
@@ -251,7 +252,7 @@ class LessonRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    BalancedText(
                       lesson.title,
                       style: AppText.display(
                         size: 21,

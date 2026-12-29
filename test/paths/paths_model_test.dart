@@ -3,6 +3,7 @@
 library;
 
 import 'dart:convert';
+import 'dart:ui' show Color;
 
 import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/data/pill_bank.dart';
@@ -41,7 +42,11 @@ void main() {
     for (final LearnPath path in [...everySubjectPath(), ...everySkillPath()]) {
       expect(path.chapters.length, inInclusiveRange(3, 5), reason: path.id);
       for (final PathChapter c in path.chapters) {
-        expect(pathWords(c.title, 'it'), isNotNull, reason: '${path.id} ${c.id}');
+        expect(
+          pathWords(c.title, 'it'),
+          isNotNull,
+          reason: '${path.id} ${c.id}',
+        );
         // Never a chapter of one thing: something to read, then the check.
         expect(
           c.steps.length,
@@ -99,7 +104,8 @@ void main() {
     final PathReader reader = PathReader(app);
     final LearnPath path = subjectPath('economics')!;
     final List<PathStep> steps = path.steps.toList();
-    final CardsStep first = steps[0] as CardsStep, second = steps[1] as CardsStep;
+    final CardsStep first = steps[0] as CardsStep,
+        second = steps[1] as CardsStep;
 
     expect(reader.next(path), same(first));
     expect(reader.isBegun(path), isFalse);
@@ -223,6 +229,53 @@ void main() {
       maths.deeper!.steps.map((s) => s.id),
       contains('maths.everyday_maths/1'),
     );
+  });
+
+  test('every picture has its colours, and a document’s that has none leaves '
+      'the path its own', () {
+    for (final LearnPath path in [...everySubjectPath(), ...everySkillPath()]) {
+      expect(path.art, isNotNull, reason: path.id);
+      expect(path.tone, hasLength(kPathTones), reason: path.id);
+    }
+    expect(
+      pathTone(['#0a141e', ...List.filled(5, '#FFFFFF')])!.first,
+      const Color(0xFF0A141E),
+    );
+    expect(pathTone(List.filled(5, '#0a141e')), isNull);
+    expect(pathTone([...List.filled(5, '#0a141e'), 'red']), isNull);
+    expect(pathTone('#0a141e'), isNull);
+
+    // Another picture from the server comes with its own colours, or none:
+    // never with the ones of the build's.
+    void says(Map<String, Object> path) => Remote.adopt(
+      RemoteConfig.parse(
+        jsonEncode({
+          'schema': 1,
+          'hash': 'tone-${path.length}',
+          'paths': {
+            'subjects': {
+              'maths': {
+                ...path,
+                'chapters': [
+                  {
+                    'id': 'only',
+                    'title': {'en': 'Only'},
+                    'steps': ['statistics'],
+                  },
+                ],
+              },
+            },
+          },
+        }),
+      ),
+    );
+    final LearnPath ours = subjectPath('maths')!;
+    says({'art': 'paths/maths-00000000.webp'});
+    expect(subjectPath('maths')!.art, 'paths/maths-00000000.webp');
+    expect(subjectPath('maths')!.tone, isNull);
+    says({});
+    expect(subjectPath('maths')!.art, ours.art);
+    expect(subjectPath('maths')!.tone, ours.tone);
   });
 
   test('your paths: the ones taken up, then the ones asked for', () async {
