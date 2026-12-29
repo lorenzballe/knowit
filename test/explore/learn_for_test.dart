@@ -194,7 +194,7 @@ void main() {
           blocks,
           containsAll([
             'news-today',
-            'your-paths',
+            'going',
             'learn',
             'founders',
             'books',

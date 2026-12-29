@@ -212,12 +212,14 @@ class _Dusk extends StatelessWidget {
 List<double> stopsOn(int count, {double first = 0.79}) {
   if (count <= 0) return const [];
   if (count == 1) return [first];
-  const List<double> last = [0.56, 0.52, 0.5, 0.478, 0.462, 0.452];
+  const List<double> last = [0.56, 0.52, 0.5, 0.478, 0.455, 0.45];
   final double end = math.min(
     last[math.min(count - 2, last.length - 1)],
     first,
   );
-  const double nearer = 0.85;
+  // Many of them stand more evenly: the far ones were too close to one
+  // another for a finger.
+  final double nearer = count > 5 ? 0.93 : 0.85;
   final double whole = 1 - math.pow(nearer, count - 1).toDouble();
   return [
     for (int i = 0; i < count; i++)
@@ -392,7 +394,7 @@ class _PathSceneState extends State<PathScene>
             left: 0,
             right: 0,
             top: i == placed.length - 1
-                ? s.y - math.max(22, s.radius + 8)
+                ? s.y - math.max(30, s.radius + 14)
                 : (s.y + placed[i + 1].y) / 2,
             bottom:
                 size.height - (i == 0 ? floor : (s.y + placed[i - 1].y) / 2),

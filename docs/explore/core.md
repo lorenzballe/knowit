@@ -589,6 +589,31 @@ Fields: `title` ("Continue" by default, in the reader's language),
  "title": {"en": "Continue", "it": "Continua"}}
 ```
 
+### `going`
+
+One row of pictures to go on with, on Explore for every subject and on Books
+& courses: the course under way (the lesson that comes next, its picture),
+the goals, the books begun (the cover whole, how many of its ideas are read)
+and the reader's paths (the road of each, its next step, its chapters as
+bars), a card each. What was begun is first, the latest first; then the paths
+of the skills and subjects they asked for. Nothing is there twice: a path
+whose next step is a course already in the row is left out. The disc goes
+straight on; the rest of a path's card opens the path. It says "Continue"
+once something is begun, "Your paths" before; "See all" opens every path as a
+page of posters, the skills' and the subjects'.
+
+It takes the place of `continue` and `your-paths`, which stay in the document
+(`"replacedBy": "going"`) for the builds that do not draw it.
+
+Fields: `title` (in place of its own), `subtitle`, `limit` (cards, 5 by
+default), `books` (at most how many books, 2 by default), `paths` (`false`,
+no paths: Books & courses). Its size is `going.wide` and `going.tall`
+(docs/REMOTE.md).
+
+```json
+{"id": "going", "block": "going", "gap": 24, "limit": 5, "books": 2}
+```
+
 ### `path`
 
 A subject's path, first on its page of Explore: what the reader can do at
@@ -601,6 +626,14 @@ done when its steps are and three of the five are right; the bar never
 counts what cannot be done yet. On the free plan the first step of the path
 is free whole (`path.freeSteps`), the others open on their first cards
 (`path.freeCards`) and then offer the rest; courses keep their own rules.
+
+It is a picture (switch `path.road`): a road made of the subject's own thing
+(a till receipt for economics, a film strip for cinema) winding up to its own
+sun, the chapters the stops on it, the promise in its sky and the next step at
+its foot. A tap on a stop opens the chapter, its steps and its book on a
+sheet. The picture and the road are the path's `art` and the document's `road`
+(docs/REMOTE.md). Where a path has no picture, or the reader's type is very
+large, it is in words:
 
 On the page of Explore it is a page of contents (switch `path.contents`):
 every chapter on a line of its own with its minutes, closed, so that the

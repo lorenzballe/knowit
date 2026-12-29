@@ -181,7 +181,7 @@ List<ExploreSection> withDailyRows(
   }
   var at = 0;
   for (final (int i, ExploreSection s) in kept.indexed) {
-    if (s.id == 'cover' || s.id == 'continue' || s.id == 'your-five') {
+    if (const {'cover', 'going', 'continue', 'your-five'}.contains(s.id)) {
       at = i + 1;
     }
   }

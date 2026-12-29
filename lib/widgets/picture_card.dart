@@ -41,6 +41,7 @@ class PictureCard extends StatelessWidget {
     required this.kicker,
     required this.title,
     required this.line,
+    this.short,
     this.shares = const [],
     this.colour = Colors.white,
     this.ground = Colors.black,
@@ -57,6 +58,9 @@ class PictureCard extends StatelessWidget {
   final String kicker;
   final String title;
   final String line;
+
+  /// What [line] says where there is no room for all of it; null, it is cut.
+  final String? short;
 
   /// How far each part of it is, of 1, and the colour of what is done; none,
   /// no bars.
@@ -162,10 +166,9 @@ class PictureCard extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(
+                                _Line(
                                   line,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  short: short,
                                   style: small.copyWith(
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -200,6 +203,39 @@ class PictureCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A line that is never cut in the middle of what it says: [short] stands in
+/// its place where the whole of it does not fit (a small phone, German).
+class _Line extends StatelessWidget {
+  const _Line(this.text, {required this.short, required this.style});
+
+  final String text;
+  final String? short;
+  final TextStyle style;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final TextPainter painter = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: DefaultTextStyle.of(context).style.merge(style),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout(maxWidth: box.maxWidth);
+      final bool whole = !painter.didExceedMaxLines;
+      painter.dispose();
+      return Text(
+        whole ? text : short ?? text,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    },
+  );
 }
 
 /// The way on: an arrow on a disc of paper, over a picture.

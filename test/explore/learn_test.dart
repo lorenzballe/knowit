@@ -6,16 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:astuto/courses/course_box.dart' show CourseBox;
+import 'package:astuto/courses/course_progress.dart';
+import 'package:astuto/courses/course_wide.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/theme_course.dart';
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/blocks/core/books_block.dart' show SubjectChips;
 import 'package:astuto/explore/blocks/core/learn_block.dart'
-    show LearnCourseCard;
+    show LearnCourseCard, MiniCoursesScreen;
 import 'package:astuto/explore/blocks/core/paths_block.dart';
 import 'package:astuto/explore/catalogue.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/widgets/explore/explore_engine.dart' show isReplaced;
 import 'package:astuto/l10n/app_localizations.dart';
+import 'package:astuto/l10n/l10n.dart';
+import 'package:astuto/paths/path_steps.dart' show PathBars;
 import 'package:astuto/theme.dart';
 import 'package:astuto/screens/card_path_screen.dart';
 import 'package:astuto/state/app_state.dart';
@@ -26,9 +31,158 @@ void main() {
   // The app's own faces: the test's square ones are twice as wide.
   setUpAll(loadFonts);
   learnCompat();
-  testWidgets('Learn shows every kind of course on one shelf, and the books', (
+  testWidgets('the courses stand wide, one beside the other, the next one\'s '
+      'edge in sight: each its picture, its subject, how long; a tap opens '
+      'it', (tester) async {
+    CourseProgress.instance.resetForTests();
+    final AppState app = await readyApp();
+    for (final (Size phone, double type, String tongue) in const [
+      (Size(390, 844), 1.0, 'en'),
+      (Size(320, 568), 1.0, 'de'),
+      (Size(320, 568), 1.6, 'pl'),
+    ]) {
+      final CoreHost host = CoreHost(app, language: tongue);
+      await pumpSections(
+        tester,
+        host,
+        [
+          ExploreSection.fromJson({
+            'id': 'learn',
+            'block': 'learn',
+            'books': false,
+          }),
+        ],
+        size: phone,
+        text: type,
+        locale: Locale(tongue),
+      );
+      expect(tester.takeException(), isNull, reason: '$phone $type $tongue');
+      expect(find.byType(LearnCourseCard), findsNothing);
+      final Rect first = tester.getRect(find.byType(CourseWide).first);
+      final Rect second = tester.getRect(find.byType(CourseWide).at(1));
+      // Wide, never the covers two to a row; larger words take the height
+      // they need.
+      expect(first.width, greaterThan(first.height * (type > 1 ? 1 : 1.3)));
+      expect(first.left, 20);
+      expect(second.left, greaterThan(first.right));
+      expect(second.left, lessThan(phone.width - 6));
+      final Course course = tester
+          .widget<CourseWide>(find.byType(CourseWide).first)
+          .course;
+      final AppLocalizations l = lookupAppLocalizations(Locale(tongue));
+      expect(find.text(l.subjectOf(course.subject.name)), findsWidgets);
+      if (type > 1) {
+        await tester.pumpWidget(const SizedBox());
+        continue;
+      }
+      await tester.tap(find.byType(CourseWide).first);
+      await tester.pump();
+      expect(host.notes.last.$2, 'course opened');
+      expect(host.notes.last.$3, {'course': course.id});
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('every course on its page, one to a row and as wide as it, the '
+      'subjects over them; one picked leaves its own, All brings them back', (
     tester,
   ) async {
+    CourseProgress.instance.resetForTests();
+    final AppState app = await readyApp();
+    tester.view.physicalSize = const Size(390, 1900) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: buildAstutoTheme(Brightness.dark),
+        home: MiniCoursesScreen(app: app),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    List<Course> shown() => [
+      for (final CourseWide w in tester.widgetList<CourseWide>(
+        find.byType(CourseWide),
+      ))
+        w.course,
+    ];
+    expect(shown().toSet(), kCourses.toSet());
+    final List<Rect> at = [
+      for (int i = 0; i < kCourses.length; i++)
+        tester.getRect(find.byType(CourseWide).at(i)),
+    ];
+    for (final (int i, Rect r) in at.indexed) {
+      expect(r.left, 20);
+      expect(r.width, 350);
+      if (i > 0) expect(r.top - at[i - 1].bottom, 14);
+    }
+    // The subjects are over the first of them.
+    final Finder chips = find.byType(SubjectChips);
+    expect(tester.getRect(chips).bottom, lessThanOrEqualTo(at.first.top));
+
+    final Course one = kCourses.last;
+    final Finder chip = find.byKey(
+      ValueKey('library-subject-${one.subject.name}'),
+    );
+    final Finder row = find.descendant(
+      of: chips,
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(chip, 120, scrollable: row);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(chip);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(shown().toSet(), {
+      for (final Course c in kCourses)
+        if (c.subject == one.subject) c,
+    });
+    final Finder all = find.byKey(const ValueKey('library-subject-all'));
+    await tester.drag(chips, const Offset(2000, 0));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(all);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(shown().toSet(), kCourses.toSet());
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a course under way says how many of its lessons are done, one '
+      'finished that it is done', (tester) async {
+    final AppState app = await readyApp();
+    final Course begun = kCourses.first, whole = kCourses[1];
+    CourseProgress.instance.resetForTests([
+      begun.lessons.first.id,
+      for (final Lesson x in whole.lessons) x.id,
+    ]);
+    addTearDown(CourseProgress.instance.resetForTests);
+    await pumpSections(tester, CoreHost(app), [
+      ExploreSection.fromJson({
+        'id': 'learn',
+        'block': 'learn',
+        'books': false,
+      }),
+    ], size: const Size(2400, 844));
+    Finder on(Course c) => find.byKey(ValueKey('course-${c.id}'));
+    expect(
+      find.descendant(
+        of: on(begun),
+        matching: find.text('1 of ${begun.lessons.length} lessons'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: on(begun), matching: find.byType(PathBars)),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: on(whole), matching: find.byType(PathBars)),
+      findsNothing,
+    );
+  });
+
+  testWidgets('with the covers back (courses.wide off) Learn shows every kind '
+      'of course on one shelf, and the books', (tester) async {
+    serverSays(flags: {'courses.wide': false});
     final AppState app = await readyApp();
     await pumpSections(tester, CoreHost(app), [
       ExploreSection.fromJson({'id': 'learn', 'block': 'learn'}),
@@ -41,10 +195,10 @@ void main() {
     expect(find.byType(LearnCourseCard), findsWidgets);
   });
 
-  testWidgets('a subject with one course says what it gives beside its cover, '
-      'and that opens it too; where there is no room, the cover alone', (
-    tester,
-  ) async {
+  testWidgets('with the covers back, a subject with one course says what it '
+      'gives beside its cover, and that opens it too; where there is no room, '
+      'the cover alone', (tester) async {
+    serverSays(flags: {'courses.wide': false});
     final AppState app = await readyApp();
     final Course only = kCourses.firstWhere(
       (c) => kCourses.where((o) => o.subject == c.subject).length == 1,

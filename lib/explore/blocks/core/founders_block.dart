@@ -623,7 +623,6 @@ class FounderSmall extends StatelessWidget {
                       f.name,
                       maxLines: 2,
                       minSize: 13,
-                      ellipsis: true,
                       wholeWords: true,
                       style: AppText.display(
                         size: 16,

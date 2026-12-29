@@ -61,6 +61,37 @@ Future<AppState> readyApp([
   return app;
 }
 
+int _docs = 0;
+
+/// The document the test began with, but with the server's [flags] and
+/// [numbers] of the app in place of the build's, until the test is over:
+/// what a look the server can put back is tested with.
+void serverSays({
+  Map<String, bool> flags = const {},
+  Map<String, num> numbers = const {},
+}) {
+  final RemoteConfig before = Remote.config;
+  addTearDown(() => Remote.adopt(before));
+  final Map<String, Object?> app = {...?before['app'] as Map<String, Object?>?};
+  Remote.adopt(
+    RemoteConfig(
+      hash: 'server-says-${_docs++}',
+      schema: kRemoteSchema,
+      parts: {
+        ...before.parts,
+        'app': {
+          ...app,
+          'flags': {...?app['flags'] as Map<String, Object?>?, ...flags},
+          'tunables': {
+            ...?app['tunables'] as Map<String, Object?>?,
+            ...numbers,
+          },
+        },
+      },
+    ),
+  );
+}
+
 /// The reader's judgements as they are kept (`knowit.judgements`): an answer
 /// on each of [cards], [right] or not, made [daysAgo] days before [today]
 /// (today when not given).

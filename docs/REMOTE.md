@@ -244,6 +244,11 @@ The knobs this build reads:
 | `explore.topTen` | switch | on | — | until readers make a list of their own, Explore has Astute's top ten: ten of the best cards, numbered, the same for everyone, new every Monday; off, a plain row of picks with no numbers | `TopBlock.kTopTen` (lib/explore/blocks/core/shelf_blocks.dart) |
 | `explore.posters` | switch | on | — | the best drawn cards stand on Explore as posters, their drawing whole: on the top list and in the endless feed; off, every card there is in words | `kPosters` (lib/widgets/explore/poster_card.dart) |
 | `path.contents` | switch | on | — | on a subject’s page in Explore its path is a page of contents: what it promises, the next step, and its chapters a line each, opened with a tap; off, the chapter the reader is in stands open under it, a screen and a half in all | `kPathContents` (lib/paths/path_view.dart) |
+| `path.road` | switch | on | — | a path is its picture: a road made of the subject's own thing, its chapters the stops on it, the next step at the foot; off, the same page in words (the page of contents of `path.contents`) | `kPathRoad` (lib/paths/path_road.dart) |
+| `courses.wide` | switch | on | — | a course is a wide card, its picture on the right and its words on the left: one after the other in Explore's row, one under the other on the page of all of them; off, the covers, two to a row there | `kCoursesWide` (lib/courses/course_wide.dart) |
+| `founders.faces` | switch | on | — | What founders read is a row of faces, each with the name under it; off, tall tiles with the role, how many books and how many are read | `kFounderFaces` (lib/explore/blocks/core/founders_block.dart) |
+| `books.wall` | switch | on | — | the books are a window of covers: the week's large, the others beside it in two rows; on a subject's page each is wide, its cover beside what it gives; off, the shelf with the words under every cover | `kBookWall` (lib/explore/blocks/core/book_wall.dart) |
+| `challenge.line` | switch | off | — | under the head of Today's challenge, before it is played, the grey line that the five are the same for everyone | `kChallengeLine` (lib/explore/blocks/bets/challenge_play.dart) |
 | `daily.weekday` | switch | on | — | the card of the day on Explore says the day of the week by its name | `kDailyWeekday` (lib/explore/blocks/core/daily_card_block.dart) |
 | `daily.tomorrow` | switch | on | — | under the card of the day, what tomorrow brings ("Tomorrow: Take a guess") | `kDailyTomorrow` (same file) |
 | `books.oneList` | switch | on | — | a book with a summary lists the summary's parts alone, its cards a door under them; off, both lists | `kOneList` (lib/explore/blocks/core/books_block.dart) |
@@ -325,7 +330,7 @@ The knobs this build reads:
 | `courses.round` | number | 26 | 0 to 60 | how round the lower corners of the scene at the top of a lesson are, in points | `kLessonRound` (lib/courses/lesson_page.dart) |
 | `courses.fog` | number | 0 | 0 to 100 | how much of a fade into the page lies over the foot of that scene, in hundredths; 0 shows the drawing whole | `kLessonFog` (lib/courses/lesson_page.dart) |
 | `courses.next` | number | 340 | 160 to 440 | how tall the next lesson's scene stands at the foot of a lesson, in points | `kLessonNext` (lib/courses/lesson_page.dart) |
-| `courses.filters` | number | 12 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
+| `courses.filters` | number | 2 | 2 to 200 | from how many courses the page of all of them has its subjects to narrow it by | `kCoursesFilters` (lib/explore/blocks/core/learn_block.dart) |
 | `story.picture` | number | 68 | 45 to 100 | how much of the screen a story's painting takes, in hundredths of its height | `kStoryPicture` (lib/widgets/explore/story_picture.dart) |
 | `story.pan` | number | 5200 | 0 to 12000 | how long the look takes to move over a story's painting at a new stop, in milliseconds | `kStoryPan` (lib/widgets/explore/story_picture.dart) |
 | `skills.ring` | number | 0 | 0 to 30 | how much the empty place for a skill's check shows, in hundredths of ink | `SkillRow.kRing` (lib/widgets/skills_sheet.dart) |
@@ -400,6 +405,21 @@ The knobs this build reads:
 | `path.cardSeconds` | number | 35 | 10 to 90 | how long a card takes, in seconds, for the minutes a path says of its steps and chapters | `kPathCardSeconds` (lib/paths/paths.dart) |
 | `path.titleSize` | number | 30 | 22 to 42 | how large what a path promises is set over it, in points | `kPathTitleSize` (lib/paths/path_view.dart) |
 | `path.contentsSize` | number | 19 | 15 to 25 | how large a chapter’s name is set in that page of contents, in points | `kPathContentsSize` (lib/paths/path_view.dart) |
+| `path.roadTall` | number | 162 | 110 to 200 | how tall a path's picture stands on its page, in hundredths of its width | `kPathRoadTall` (lib/paths/path_road.dart) |
+| `path.roadRoom` | number | 180 | 80 to 400 | how much of the phone's height that picture leaves to what is over and under it, in points, on a short phone | `kPathRoadRoom` (lib/paths/path_road.dart) |
+| `path.roadTitle` | number | 27 | 20 to 36 | how large what a path promises is set on its picture, in points | `kPathRoadTitle` (lib/paths/path_road.dart) |
+| `path.cardTop` | number | 16 | 0 to 40 | from how far down a path's picture shows on its card in the row to go on with, in hundredths of the picture's height | `kPathCardTop` (lib/paths/path_cards.dart) |
+| `path.posterTop` | number | 18 | 0 to 40 | the same, on the posters of the page of every path | `kPathPosterTop` (lib/paths/path_cards.dart) |
+| `path.posterTall` | number | 126 | 90 to 160 | how tall a path's poster stands on that page, in hundredths of its width | `kPathPosterTall` (lib/paths/path_cards.dart) |
+| `courses.wideTall` | number | 57 | 44 to 90 | how tall a wide course stands, in hundredths of its width | `kCourseWideTall` (lib/courses/course_wide.dart) |
+| `courses.wideRow` | number | 304 | 220 to 360 | how wide a course stands in a row, in points | `kCourseWideRow` (lib/courses/course_wide.dart) |
+| `courses.wideFrom` | number | 74 | 0 to 100 | which part of its picture a wide course shows, from the top (0) to the foot (100) | `kCourseWideFrom` (lib/courses/course_wide.dart) |
+| `challenge.invite` | number | 404 | 340 to 560 | how tall Today's challenge stands before it is played, in points: lower than the card it opens into (490), so the first screen shows what comes under it | `kChallengeInvite` (lib/explore/blocks/bets/challenge_play.dart) |
+| `founders.face` | number | 116 | 88 to 180 | how wide a face stands in What founders read, in points | `kFounderFaceWide` (lib/explore/blocks/core/founders_block.dart) |
+| `books.wallTall` | number | 320 | 240 to 440 | how tall the window of books stands, in points: two covers and the room between them | `kBookWallTall` (lib/explore/blocks/core/book_wall.dart) |
+| `books.wide` | number | 304 | 230 to 360 | how wide a book stands on a subject's page, in points | `kBookWide` (lib/explore/blocks/core/book_wall.dart) |
+| `going.wide` | number | 300 | 220 to 360 | how wide a card of the row to go on with stands (a course, a book, a path), in points | `kGoingWide` (lib/widgets/picture_card.dart) |
+| `going.tall` | number | 236 | 180 to 320 | how tall it stands, in points | `kGoingTall` (lib/widgets/picture_card.dart) |
 | `column.width` | number | 460 | 390 to 700 | how wide the app stands, in points, on a screen wider than a phone's: a column in the middle of a tablet, or of the web page at a desk. A phone fills its screen whatever this says | `kColumnWidth` (lib/main.dart) |
 | `skills.atPath` | number | 1 | 0 to 9 | where the skill's path stands on its page, the lowest first; 0 leaves it out | `SkillScreen.kAtPath` (lib/screens/skills_hub_screen.dart) |
 | `skills.atToday` | number | 0 | 0 to 9 | where the day's training stands on a skill's page, the lowest first; 0 leaves it out | `SkillScreen.kAtToday` (lib/screens/skills_hub_screen.dart) |

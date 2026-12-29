@@ -9,10 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/data/pill_bank.dart';
+import 'package:astuto/explore/blocks/core/book_wall.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart';
 import 'package:astuto/explore/explore_block.dart';
 import 'package:astuto/l10n/app_localizations.dart';
 import 'package:astuto/models/pill.dart';
+import 'package:astuto/paths/path_steps.dart' show PathBars;
 import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
@@ -313,10 +315,132 @@ void main() {
     },
   ]);
 
-  testWidgets('on Explore the book of the week is set apart at the head, '
-      'free this week on the free plan, and the others follow in two rows', (
+  testWidgets('on Explore the books are a window: the week\'s large, free '
+      'this week on the free plan, the others beside it in two rows of covers '
+      'as tall as it, with nothing written twice under them', (tester) async {
+    final AppState app = await _app();
+    final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
+    final List<CardBook> books = booksOf(PillBank.live, today: app.today);
+    for (final (Size phone, double type) in const [
+      (Size(390, 844), 1.0),
+      (Size(320, 568), 1.0),
+      (Size(320, 568), 2.0),
+    ]) {
+      await pumpSections(
+        tester,
+        CoreHost(app),
+        section,
+        size: phone,
+        text: type,
+      );
+      expect(tester.takeException(), isNull, reason: '$phone $type');
+      final Finder week = find.byKey(ValueKey('book-week-$weekly'));
+      final Rect large = tester.getRect(week);
+      expect(
+        find.descendant(of: week, matching: find.text('Free this week')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('books-see-all')), findsOneWidget);
+      expect(find.byKey(ValueKey('book-$weekly')), findsNothing);
+      // The next two, one over the other, as tall together as the week's.
+      final Rect over = tester.getRect(
+        find.byKey(ValueKey('book-${books[1].id}')),
+      );
+      final Rect under = tester.getRect(
+        find.byKey(ValueKey('book-${books[2].id}')),
+      );
+      expect(over.left, under.left);
+      expect(over.top, large.top);
+      expect(under.bottom, closeTo(large.bottom, 0.5));
+      expect(under.top - over.bottom, closeTo(12, 0.5));
+      // Their covers show at the edge of the screen: the row goes on.
+      expect(over.left, lessThan(phone.width));
+      // A cover carries its own title.
+      expect(find.byType(BookProgress), findsNothing);
+      if (type == 1) {
+        expect(tester.getRect(find.byType(BookWall)).height, lessThan(340));
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('in the window a book begun says how far on the foot of its '
+      'cover, one read whole has its tick', (tester) async {
+    final List<CardBook> books = booksOf(PillBank.live, today: monday);
+    final CardBook begun = books[1], whole = books[2];
+    final AppState app = await readyApp({
+      'knowit.seenIds': [
+        begun.cards.first.id,
+        for (final Pill p in whole.cards) p.id,
+      ],
+    }, () => monday);
+    await pumpSections(
+      tester,
+      CoreHost(app),
+      section,
+      size: const Size(700, 844),
+    );
+    Finder on(CardBook b, Type what) => find.descendant(
+      of: find.byKey(ValueKey('book-${b.id}')),
+      matching: find.byType(what),
+    );
+    expect(on(begun, PathBars), findsOneWidget);
+    expect(on(begun, BookStateBadge), findsNothing);
+    expect(on(whole, PathBars), findsNothing);
+    expect(on(whole, BookStateBadge), findsOneWidget);
+    expect(
+      tester.getSemantics(find.byKey(ValueKey('book-${begun.id}'))).label,
+      contains('1 of ${begun.cards.length} read'),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('on a subject\'s page each book stands wide, its cover beside '
+      'what it gives, whole on a small phone in the longest languages', (
     tester,
   ) async {
+    final AppState app = await _app();
+    final String topic = booksOf(PillBank.live, today: app.today)
+        .map((b) => b.first.topic)
+        .firstWhere(
+          (k) =>
+              booksOf(PillBank.live, today: app.today, subject: k).length > 1,
+        );
+    final List<CardBook> theirs = booksOf(
+      PillBank.live,
+      today: app.today,
+      subject: topic,
+    );
+    for (final (Size phone, double type, String tongue) in const [
+      (Size(390, 844), 1.0, 'en'),
+      (Size(320, 568), 1.0, 'de'),
+      (Size(320, 568), 1.6, 'fr'),
+    ]) {
+      await pumpSections(
+        tester,
+        CoreHost(app, subject: topic, language: tongue),
+        section,
+        size: phone,
+        text: type,
+        locale: Locale(tongue),
+      );
+      expect(tester.takeException(), isNull, reason: '$phone $type $tongue');
+      final Finder first = find.byKey(ValueKey('book-${theirs.first.id}'));
+      final Rect at = tester.getRect(first);
+      expect(at.width, greaterThan(phone.width * 0.7));
+      expect(at.right, lessThan(phone.width));
+      final Rect cover = tester.getRect(
+        find.descendant(of: first, matching: find.byType(BookCover)),
+      );
+      expect(at.expandToInclude(cover), at);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('with the shelf back (books.wall off) the book of the week is '
+      'set apart at the head, free this week on the free plan, and the others '
+      'follow in two rows', (tester) async {
+    serverSays(flags: {'books.wall': false});
     final AppState app = await _app();
     final String weekly = bookOfTheWeek(PillBank.live, app.today)!;
     final List<CardBook> books = booksOf(PillBank.live, today: app.today);

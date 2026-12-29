@@ -14,7 +14,8 @@ import 'package:astuto/explore/blocks/core/daily_card_rows.dart';
 import 'package:astuto/explore/blocks/core/daily_card_stance.dart';
 import 'package:astuto/explore/blocks/core/continue_block.dart'
     show kContinueCourses;
-import 'package:astuto/explore/blocks/bets/three.dart' show FiveInline;
+import 'package:astuto/explore/blocks/bets/three.dart'
+    show FiveInline, kChallengeInvite, kChallengeLine;
 import 'package:astuto/explore/blocks/core/shelf_blocks.dart' show TopBlock;
 import 'package:astuto/explore/blocks/core/skills_row_block.dart';
 import 'package:astuto/explore/blocks/core/cards_see_all.dart';
@@ -49,13 +50,16 @@ import 'package:astuto/widgets/training.dart' show ScoreSun, TrainingChapter;
 import 'package:astuto/screens/deck_viewer_screen.dart';
 import 'package:astuto/explore/blocks/core/books_block.dart'
     show LibraryScreen, kBookShelfRows, kBookShelfWidth, kBookWeekDark;
+import 'package:astuto/explore/blocks/core/book_wall.dart'
+    show kBookWall, kBookWallTall, kBookWide;
 import 'package:astuto/explore/blocks/core/founders_block.dart'
-    show kFounderPhoto;
+    show kFounderFaceWide, kFounderFaces, kFounderPhoto;
 import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
     show kCourseDecks, kCoursesFilters;
+import 'package:astuto/courses/course_wide.dart';
 import 'package:astuto/courses/course_page.dart'
     show kCourseHead, kCoursePageLine, kCoursePageObject;
 import 'package:astuto/courses/lesson_page.dart'
@@ -82,6 +86,10 @@ import 'package:astuto/data/pills_repository.dart';
 import 'package:astuto/explore/blocks/core/paths_block.dart'
     show kPathFreeCards, kPathOpeners;
 import 'package:astuto/main.dart' show kColumnWidth;
+import 'package:astuto/paths/path_cards.dart'
+    show kPathCardTop, kPathPosterTall, kPathPosterTop;
+import 'package:astuto/paths/path_road.dart'
+    show kPathRoad, kPathRoadRoom, kPathRoadTall, kPathRoadTitle;
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
 import 'package:astuto/paths/path_search.dart'
@@ -116,6 +124,7 @@ import 'package:astuto/widgets/explore/poster_card.dart'
     show kPosterOff, kPosters;
 import 'package:astuto/widgets/first_day.dart'
     show kFirstDayAskAgain, kFirstDayCard, kFirstDayRing, kFirstDayType;
+import 'package:astuto/widgets/picture_card.dart' show kGoingTall, kGoingWide;
 import 'package:astuto/widgets/profile_tip.dart' show kProfileTipDay;
 import 'package:astuto/widgets/reminder_ask.dart';
 
@@ -320,6 +329,26 @@ final List<Object> _declared = [
   kFeedPosters,
   kPathContents,
   kPathContentsSize,
+  kPathRoad,
+  kCoursesWide,
+  kFounderFaces,
+  kBookWall,
+  kChallengeLine,
+  kPathRoadTall,
+  kPathRoadRoom,
+  kPathRoadTitle,
+  kPathCardTop,
+  kPathPosterTop,
+  kPathPosterTall,
+  kCourseWideTall,
+  kCourseWideRow,
+  kCourseWideFrom,
+  kChallengeInvite,
+  kFounderFaceWide,
+  kBookWallTall,
+  kBookWide,
+  kGoingWide,
+  kGoingTall,
   kDailyDrawn,
   FirstRunLights.kEverywhere,
   TrainingChapter.kReading,

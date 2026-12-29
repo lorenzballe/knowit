@@ -91,6 +91,7 @@ Future<void> show(
   Brightness brightness = Brightness.dark,
   double text = 1,
   double width = 375,
+  bool open = true,
 }) async {
   tester.view.physicalSize = Size(width * 2, 6000 * 2);
   tester.view.devicePixelRatio = 2;
@@ -105,6 +106,7 @@ Future<void> show(
     ),
   );
   await settle(tester);
+  if (!open) return;
   // Today's challenge is played on a page of its own, one tap from its
   // invitation on Explore.
   final Finder start = find.byKey(const ValueKey('five-start'));
@@ -539,6 +541,42 @@ void main() {
     await tapKey(tester, 'five-short');
     await settle(tester);
     expect(find.byKey(const ValueKey('three-result')), findsOneWidget);
+  });
+
+  testWidgets('the invitation takes its own height, and opens into the card '
+      'the questions are played in, the page moving down with it', (
+    tester,
+  ) async {
+    Future<double> tall() async => tester
+        .getSize(
+          find
+              .ancestor(
+                of: find.byType(FiveFrame).last,
+                matching: find.byType(FiveInline),
+              )
+              .first,
+        )
+        .height;
+    final BetsTestHost host = await start(tester);
+    await show(tester, host, open: false);
+    final double invited = await tall();
+    expect(invited, kChallengeInvite.value);
+    // The grey sentence under the head is off unless the server wants it.
+    expect(find.text(l.fiveIntroLine), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('five-start')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 170));
+    // On its way: neither the one nor the other.
+    final double between = await tall();
+    expect(between, greaterThan(invited));
+    expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump(const Duration(milliseconds: 100));
+    final double played = await tall();
+    expect(played, greaterThan(between));
+    expect(find.byKey(const ValueKey('five-start')), findsNothing);
+    expect(find.byKey(const ValueKey('five-frame-0')), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('played through: scored, kept, and sent once to be counted', (

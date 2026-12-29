@@ -49,19 +49,26 @@ String stepWhere(
 ) {
   final l = context.l10n;
   final PathChapter chapter = reader.chapterOf(path, step);
-  final int read = reader.read(step);
   return [
     if (chapter.isDeeper)
       l.deeperTitle
     else
       l.pathChapterOf(path.chapters.indexOf(chapter) + 1, path.chapters.length),
-    switch (step) {
-      CardsStep() when read > 0 => l.pathReadOf(read, reader.of(step)),
-      LessonsStep() when read > 0 => l.sjLessons(read, reader.of(step)),
-      CheckStep() => l.pathQuestionsCount(reader.of(step)),
-      _ => l.minutesLabel(step.minutes),
-    },
+    stepFar(context, reader, step),
   ].join(' · ');
+}
+
+/// How far the reader is in [step], or how long it takes before it is begun:
+/// "4 of 10 read", "6 min".
+String stepFar(BuildContext context, PathReader reader, PathStep step) {
+  final l = context.l10n;
+  final int read = reader.read(step);
+  return switch (step) {
+    CardsStep() when read > 0 => l.pathReadOf(read, reader.of(step)),
+    LessonsStep() when read > 0 => l.sjLessons(read, reader.of(step)),
+    CheckStep() => l.pathQuestionsCount(reader.of(step)),
+    _ => l.minutesLabel(step.minutes),
+  };
 }
 
 /// A path the reader is on, or could be: its road, what comes next, and the
@@ -90,6 +97,7 @@ class PathCard extends StatelessWidget {
     kicker: pathName(context, path),
     title: stepTitle(context, step),
     line: stepWhere(context, reader, path, step),
+    short: stepFar(context, reader, step),
     shares: [for (final PathChapter c in path.chapters) reader.shareOf(c)],
     colour: pathLine(context, path),
     onTap: onTap,

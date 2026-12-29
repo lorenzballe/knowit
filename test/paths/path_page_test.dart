@@ -97,6 +97,42 @@ Future<void> _page(
   ),
 );
 
+int _docs = 0;
+
+/// The build's own document, but with a path's page in words, as it was
+/// before its picture and still is where there is none.
+void _inWords() {
+  final Map<String, Object?> app =
+      Remote.embedded.parts['app']! as Map<String, Object?>;
+  Remote.adopt(
+    RemoteConfig(
+      schema: 1,
+      hash: 'path-words-${_docs++}',
+      parts: {
+        ...Remote.embedded.parts,
+        'app': {
+          ...app,
+          'flags': {
+            ...?app['flags'] as Map<String, Object?>?,
+            'path.road': false,
+          },
+        },
+      },
+    ),
+  );
+}
+
+/// Opens [step] of [path] from the path's picture: its chapter's stop, then
+/// its line on the chapter's sheet.
+Future<void> _step(WidgetTester tester, LearnPath path, PathStep step) async {
+  final PathChapter chapter = path.everyChapter.firstWhere(
+    (c) => c.steps.contains(step),
+  );
+  await _tap(tester, 'path-open-${chapter.id}');
+  await _settle(tester);
+  await _tap(tester, 'path-step-${step.id}');
+}
+
 /// Taps the thing with [key], wherever on the page it is.
 Future<void> _tap(WidgetTester tester, String key) async {
   final Finder at = _key(key);
@@ -129,7 +165,9 @@ void main() {
   });
   tearDown(Remote.reset);
 
-  group('its page', () {
+  group('its page in words', () {
+    setUp(_inWords);
+
     testWidgets('says what it leads to, where the reader is, and what to do '
         'now; the chapter they are in stands open, another opens on a tap', (
       tester,
@@ -283,6 +321,114 @@ void main() {
     });
   });
 
+  group('its picture', () {
+    testWidgets('every path has one: what it promises, the next step, and a '
+        'stop for each chapter, all on the first screen', (tester) async {
+      final AppState app = await readyApp();
+      for (final LearnPath path in [
+        ...everySubjectPath(),
+        ...everySkillPath(),
+      ]) {
+        await _page(tester, app, path);
+        expect(tester.takeException(), isNull, reason: path.id);
+        expect(_key('path-road-${path.id}'), findsOneWidget, reason: path.id);
+        expect(find.text(pathWords(path.line, 'en')!), findsOneWidget);
+        expect(_key('path-go'), findsOneWidget, reason: path.id);
+        final Rect scene = tester.getRect(_key('path-road-${path.id}'));
+        expect(scene.height, lessThan(844 * 0.82), reason: path.id);
+        for (final PathChapter c in path.everyChapter) {
+          final Finder stop = _key('path-open-${c.id}');
+          expect(stop, findsOneWidget, reason: c.id);
+          // Whole on the picture, a band as wide as it and large enough for
+          // a finger, with nothing between one and the next.
+          final Rect at = tester.getRect(stop);
+          expect(scene.expandToInclude(at), scene, reason: c.id);
+          expect(at.width, scene.width, reason: c.id);
+          expect(at.height, greaterThanOrEqualTo(31), reason: c.id);
+          // Its steps are on the sheet it opens, not here.
+          for (final PathStep s in c.steps) {
+            expect(_key('path-step-${s.id}'), findsNothing, reason: s.id);
+          }
+        }
+      }
+    });
+
+    testWidgets('a stop opens its chapter, with every step and the book that '
+        'goes with it', (tester) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      await _page(tester, app, path);
+      final PathChapter second = path.chapters[1];
+      await _tap(tester, 'path-open-${second.id}');
+      expect(_key('path-chapter-sheet'), findsOneWidget);
+      for (final PathStep s in second.steps) {
+        expect(_key('path-step-${s.id}'), findsOneWidget, reason: s.id);
+      }
+      for (final book in second.books) {
+        expect(_key('path-book-${book.id}'), findsOneWidget, reason: book.id);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('opens at once on the chapter that was asked for', (
+      tester,
+    ) async {
+      final AppState app = await readyApp();
+      final LearnPath path = _path;
+      final PathChapter last = path.chapters.last;
+      await _pump(
+        tester,
+        Scaffold(
+          body: SingleChildScrollView(
+            child: PathView(app: app, path: path, chapter: last.id),
+          ),
+        ),
+      );
+      await _settle(tester);
+      expect(_key('path-chapter-sheet'), findsOneWidget);
+      expect(_key('path-step-${last.steps.first.id}'), findsOneWidget);
+    });
+
+    testWidgets('fits a small phone in the longest languages, and gives way '
+        'to the words where the type is too large for it', (tester) async {
+      final AppState app = await readyApp();
+      for (final (String tongue, double type) in [
+        for (final String t in ['de', 'pl', 'ru', 'pt', 'fr', 'tr'])
+          for (final double s in [1, 1.2, 1.6]) (t, s),
+      ]) {
+        tester.view.physicalSize = const Size(320, 568) * 2;
+        tester.view.devicePixelRatio = 2;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey('$tongue $type'),
+            locale: Locale(tongue),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            theme: buildAstutoTheme(Brightness.dark),
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(type)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: PathView(app: app, path: _path),
+              ),
+            ),
+          ),
+        );
+        await _settle(tester);
+        expect(tester.takeException(), isNull, reason: '$tongue $type');
+        expect(
+          _key('path-road-${_path.id}'),
+          type > 1.5 ? findsNothing : findsOneWidget,
+          reason: '$tongue $type',
+        );
+      }
+    });
+  });
+
   group('a step', () {
     testWidgets('the first is free whole: read to its end, it says so and '
         'leads on to the next', (tester) async {
@@ -325,7 +471,7 @@ void main() {
       final CardsStep second = path.chapters.first.steps[1] as CardsStep;
       await _page(tester, app, path);
       expect(_key('path-open-all'), findsNothing);
-      await _tap(tester, 'path-step-${second.id}');
+      await _step(tester, path, second);
       expect(_deck(tester).deck, second.cards);
       expect(_deck(tester).end, isA<PathStepEnd>());
     });
@@ -337,7 +483,7 @@ void main() {
       final CardsStep second = path.chapters.first.steps[1] as CardsStep;
       app.seenIds.addAll(second.cards.take(kPathFree).map((p) => p.id));
       await _page(tester, app, path);
-      await _tap(tester, 'path-step-${second.id}');
+      await _step(tester, path, second);
       expect(_deck(tester).initialIndex, kPathFree);
       expect(find.byType(PathMore).hitTestable(), findsOneWidget);
       await tester.tap(find.text(en.pathOpenAll).last);
@@ -354,7 +500,7 @@ void main() {
       final PathChapter first = path.chapters.first;
       final CheckStep check = first.steps.last as CheckStep;
       await _page(tester, app, path);
-      await _tap(tester, 'path-step-${check.id}');
+      await _step(tester, path, check);
       final DeckViewerScreen deck = _deck(tester);
       expect(deck.deck, hasLength(kPathQuestions.value));
       expect(deck.answering, isTrue);
@@ -394,7 +540,7 @@ void main() {
       final LearnPath path = _path;
       final CheckStep check = path.chapters.first.steps.last as CheckStep;
       await _page(tester, app, path);
-      await _tap(tester, 'path-step-${check.id}');
+      await _step(tester, path, check);
       final DeckViewerScreen deck = _deck(tester);
       for (final Pill p in deck.deck) {
         deck.onAnswered!(p, 'zz', null);
@@ -414,7 +560,7 @@ void main() {
       final CheckStep check = first.steps.last as CheckStep;
       expect(PathReader(app).isLocked(path, check), isTrue);
       await _page(tester, app, path);
-      await _tap(tester, 'path-step-${check.id}');
+      await _step(tester, path, check);
       expect(find.byType(PaywallScreen), findsOneWidget);
       for (final PathStep s in first.steps) {
         if (s is! CheckStep) app.pathMarks['done:${s.id}'] = '1';
@@ -522,22 +668,29 @@ void main() {
         'its page', (tester) async {
       final AppState app = await readyApp();
       await _pump(tester, EveryPathScreen(app: app));
-      final Finder list = find.descendant(
-        of: _key('every-path'),
-        matching: find.byType(Scrollable),
-      );
+      final Set<String> ids = {
+        for (final LearnPath p in [...everySkillPath(), ...everySubjectPath()])
+          'every-path-${p.id}',
+      };
       final Set<String> met = {};
-      for (int i = 0; i < 30; i++) {
-        for (final Element e in find.byWidgetPredicate((w) {
-          final Key? k = w.key;
-          return k is ValueKey<String> && k.value.startsWith('every-path-');
-        }).evaluate()) {
-          met.add((e.widget.key! as ValueKey<String>).value);
+      // The skills', then the subjects': a switch over the posters.
+      for (int side = 0; side < 2; side++) {
+        if (side > 0) await _tap(tester, 'every-path-side-$side');
+        for (int i = 0; i < 12; i++) {
+          for (final Element e in find.byWidgetPredicate((w) {
+            final Key? k = w.key;
+            return k is ValueKey<String> && ids.contains(k.value);
+          }).evaluate()) {
+            met.add((e.widget.key! as ValueKey<String>).value);
+          }
+          await tester.drag(_key('every-path'), const Offset(0, -500));
+          await _settle(tester, 2);
         }
-        await tester.drag(list.first, const Offset(0, -500));
-        await _settle(tester, 2);
+        await tester.drag(_key('every-path'), const Offset(0, 9000));
+        await _settle(tester, 4);
       }
-      expect(met, hasLength(Skill.values.length + kTopics.length));
+      expect(met, ids);
+      expect(ids, hasLength(Skill.values.length + kTopics.length));
 
       await _pump(tester, EveryPathScreen(key: UniqueKey(), app: app));
       await _tap(tester, 'every-path-${everySkillPath().first.id}');
