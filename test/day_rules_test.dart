@@ -22,6 +22,7 @@ import 'package:astuto/data/topics.dart';
 import 'package:astuto/models/pill.dart';
 import 'package:astuto/remote/remote.dart';
 import 'package:astuto/state/app_state.dart';
+import 'package:astuto/sync/served.dart';
 
 final DateTime _from = DateTime(2027, 1, 4);
 
@@ -95,6 +96,45 @@ Future<AppState> _open(DateTime at, Map<String, Object> prefs) async {
 Future<Map<String, Object>> _kept() async {
   final SharedPreferences p = await SharedPreferences.getInstance();
   return {for (final String k in p.getKeys()) k: p.get(k)!};
+}
+
+/// The server, handing the same day to whoever asks.
+class _Hands implements ServedStore {
+  _Hands(this.cards);
+  final List<Pill> cards;
+  @override
+  Future<ServedDay?> day(String uid, String date) async =>
+      ServedDay(date: date, cards: cards, own: const {}, reviews: const {});
+  @override
+  Future<ServedDay?> askDay(String uid, String date, {required int tz}) =>
+      day(uid, date);
+  @override
+  Future<ServedExplore?> explore(String uid) async => null;
+  @override
+  Future<List<Pill>> search(String query) async => const [];
+}
+
+/// The morning of a reader past the first week who loves [loves], opened on
+/// the [five] the server dealt.
+Future<AppState> _served(List<String> loves, List<Pill> five) async {
+  final Served before = Served.instance;
+  Served.useForTest(Served(storeOverride: _Hands(five), uidOverride: 'u'));
+  addTearDown(() => Served.useForTest(before));
+  final DateTime on = _from.add(const Duration(days: 20, hours: 9));
+  final AppState app = await _open(on, {
+    'knowit.onboarded': true,
+    'knowit.firstDays': true,
+    'knowit.loved': loves,
+    'knowit.lovesSeeded': true,
+    'knowit.topics': [..._mix(loves).keys, 'thinking'],
+    'knowit.topicWeights': jsonEncode(_mix(loves)),
+    'knowit.completedDates': [
+      for (int back = 1; back <= 14; back++)
+        dateKey(on.subtract(Duration(days: back))),
+    ],
+  });
+  addTearDown(app.dispose);
+  return app;
 }
 
 /// A reader's [days] mornings of the whole app, from the first, each opened
@@ -172,11 +212,11 @@ void main() {
       for (final int own in [kPillsPerDay, kOwnCardsFree]) {
         for (final List<Pill> day in _run(_mix(loves), days: 30, own: own)) {
           expect(day.where((p) => p.asksSomething), hasLength(2));
+          expect(day.where((p) => p.asksSomething && p.isGraded), isNotEmpty);
           expect(
-            day.where((p) => p.asksSomething && p.isGraded),
-            isNotEmpty,
+            day.where((p) => p.challenge is TakeASide).length,
+            lessThan(2),
           );
-          expect(day.where((p) => p.challenge is TakeASide).length, lessThan(2));
         }
       }
     });
@@ -184,10 +224,7 @@ void main() {
     test('the last good cards thin out: never five one day and none the '
         'next', () {
       // Three subjects alone hold few good ones: they run out in the month.
-      final List<List<Pill>> days = _run(
-        _mix(loves, also: loves),
-        days: 60,
-      );
+      final List<List<Pill>> days = _run(_mix(loves, also: loves), days: 60);
       final List<int> good = [
         for (final List<Pill> d in days) _marked(d, (m) => m > 0),
       ];
@@ -199,22 +236,22 @@ void main() {
     });
 
     test('goodToday: all while there are plenty, one of each at the end', () {
-      expect(
-        goodToday((asks: 100, reads: 100), asking: 2, telling: 3),
-        (asks: 2, reads: 3),
-      );
-      expect(
-        goodToday((asks: 11, reads: 21), asking: 2, telling: 3),
-        (asks: 2, reads: 3),
-      );
-      expect(
-        goodToday((asks: 10, reads: 20), asking: 2, telling: 3),
-        (asks: 1, reads: 2),
-      );
-      expect(
-        goodToday((asks: 0, reads: 1), asking: 2, telling: 3),
-        (asks: 1, reads: 1),
-      );
+      expect(goodToday((asks: 100, reads: 100), asking: 2, telling: 3), (
+        asks: 2,
+        reads: 3,
+      ));
+      expect(goodToday((asks: 11, reads: 21), asking: 2, telling: 3), (
+        asks: 2,
+        reads: 3,
+      ));
+      expect(goodToday((asks: 10, reads: 20), asking: 2, telling: 3), (
+        asks: 1,
+        reads: 2,
+      ));
+      expect(goodToday((asks: 0, reads: 1), asking: 2, telling: 3), (
+        asks: 1,
+        reads: 1,
+      ));
     });
   });
 
@@ -223,11 +260,7 @@ void main() {
       for (final int own in [kPillsPerDay, kOwnCardsFree]) {
         final List<List<Pill>> days = _run(_mix(loves), days: 40, own: own);
         for (final (int d, List<Pill> day) in days.indexed) {
-          expect(
-            _marked(day, (m) => m >= 2),
-            1,
-            reason: 'own $own, day $d',
-          );
+          expect(_marked(day, (m) => m >= 2), 1, reason: 'own $own, day $d');
         }
       }
     });
@@ -381,6 +414,70 @@ void main() {
       expect(besides(far, a), 1);
       expect(besides(a, a), lessThan(0.2));
     });
+  });
+
+  group('a day the server dealt, opened on the phone', () {
+    final Set<String> theirs = {for (final String k in loves) kTopics[k]!.name};
+    // As the server deals it: good cards, of a subject each, one of them
+    // loved.
+    List<Pill> five(int Function(int i) mark, bool Function(Pill) of) {
+      final List<Pill> out = [];
+      for (int i = 0; i < kPillsPerDay; i++) {
+        out.add(
+          PillBank.cards.firstWhere(
+            (p) =>
+                markOf(p) == mark(i) &&
+                of(p) &&
+                p.place == null &&
+                p.buildsOn.isEmpty &&
+                out.every((q) => q.topic != p.topic && q.genre != p.genre),
+          ),
+        );
+      }
+      return out;
+    }
+
+    test(
+      'stays as good as it came, with a card of a subject they love',
+      () async {
+        final List<Pill> dealt = five(
+          (i) => i == 0 ? 2 : 1,
+          (p) => !theirs.contains(p.topic),
+        );
+        final AppState app = await _served(loves, dealt);
+        expect(app.dealtBy, isNot('phone'));
+        final List<Pill> day = app.todaysDeck;
+        expect(day, hasLength(kPillsPerDay));
+        expect(_marked(day, (m) => m <= 0), 0);
+        expect(_marked(day, (m) => m >= 2), 1);
+        expect(day.where((p) => theirs.contains(p.topic)), isNotEmpty);
+        // What came in took the place of a card or two, not of the day.
+        final Set<String> came = {for (final p in dealt) p.id};
+        expect(
+          day.where((p) => came.contains(p.id)).length,
+          greaterThanOrEqualTo(kPillsPerDay - AppState.kLovedADay),
+        );
+      },
+    );
+
+    test(
+      'is the server\'s own where the subjects they love are in it',
+      () async {
+        final List<Pill> dealt = [
+          ...five(
+            (i) => i == 0 ? 2 : 1,
+            (p) => !theirs.contains(p.topic),
+          ).take(3),
+          for (final String name in theirs.take(2))
+            PillBank.cards.firstWhere((p) => p.topic == name && markOf(p) == 1),
+        ];
+        final AppState app = await _served(loves, dealt);
+        expect(
+          {for (final p in app.todaysDeck) p.id},
+          {for (final p in dealt) p.id},
+        );
+      },
+    );
   });
 
   group('a month of mornings of the whole app', () {

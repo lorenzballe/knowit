@@ -88,6 +88,10 @@ const String _reader = String.fromEnvironment('WEEK_READER');
 /// was.
 const String _off = String.fromEnvironment('WEEK_OFF');
 
+/// WEEK_TAP: the key of something on the page to tap before the picture
+/// (`top-month-off`, the ranking's month).
+const String _tap = String.fromEnvironment('WEEK_TAP');
+
 /// WEEK_MIX=all: a reader of every subject, three of them loved.
 const String _mix = String.fromEnvironment('WEEK_MIX');
 
@@ -397,6 +401,10 @@ Future<void> _open(
     );
     await _settle(tester);
     await tester.tap(chip);
+    await _settle(tester, 20);
+  }
+  if (_tap.isNotEmpty) {
+    await tester.tap(find.byKey(const ValueKey(_tap)).first);
     await _settle(tester, 20);
   }
 }
