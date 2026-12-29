@@ -428,6 +428,8 @@ enum Census {
 struct Render {
   @MainActor
   static func main() {
+    // Said line by line, so that what was drawn before a fall is known.
+    setvbuf(stdout, nil, _IOLBF, 0)
     let args = CommandLine.arguments
     guard args.count >= 4 else {
       print("render <fonts> <samples.json> <out> [questions.txt]")
@@ -452,13 +454,36 @@ struct Render {
       exit(1)
     }
 
+    if args.count > 4, let text = try? String(contentsOfFile: args[4], encoding: .utf8) {
+      let questions = text.split(separator: "\n").map(String.init)
+      let measured = Date()
+      Census.say(questions)
+      print(
+        String(
+          format: "%d questions measured in %.1f s", questions.count,
+          Date().timeIntervalSince(measured)))
+    }
+
     var failed = 0
+    // Drawn through Core Graphics and not as the renderer's own picture,
+    // which asks for a graphics card the Macs these run on may not have.
     func draw<V: View>(_ name: String, scale: CGFloat = 2, _ view: V) {
       let renderer = ImageRenderer(content: view)
-      renderer.scale = scale
-      renderer.isOpaque = true
       let url = out.appendingPathComponent("\(name).png")
-      guard let image = renderer.cgImage,
+      var picture: CGImage?
+      renderer.render(rasterizationScale: scale) { size, draw in
+        guard
+          let page = CGContext(
+            data: nil, width: Int((size.width * scale).rounded(.up)),
+            height: Int((size.height * scale).rounded(.up)), bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return }
+        page.scaleBy(x: scale, y: scale)
+        draw(page)
+        picture = page.makeImage()
+      }
+      guard let image = picture,
         let file = CGImageDestinationCreateWithURL(
           url as CFURL, UTType.png.identifier as CFString, 1, nil)
       else {
@@ -496,16 +521,6 @@ struct Render {
     draw("unknown", UnknownSheet(phone: .usual))
     draw("marks", MarksSheet())
     print(String(format: "drawn in %.1f s, %d failed", Date().timeIntervalSince(started), failed))
-
-    if args.count > 4, let text = try? String(contentsOfFile: args[4], encoding: .utf8) {
-      let questions = text.split(separator: "\n").map(String.init)
-      let measured = Date()
-      Census.say(questions)
-      print(
-        String(
-          format: "%d questions measured in %.1f s", questions.count,
-          Date().timeIntervalSince(measured)))
-    }
     exit(failed == 0 ? 0 : 1)
   }
 }
