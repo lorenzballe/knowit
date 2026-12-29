@@ -788,8 +788,9 @@ the investors who built Berkshire Hathaway (lib/data/founders.dart), with
 the books in pills they recommended in public.
 
 On Explore for every subject, a row of the people, each their face and their
-name under it, `founders.face` points wide, as an artist stands in a music
-app (the switch `founders.faces` off: the large tiles from before, with how
+name under it, `founders.face` points wide at the most (a little less where
+the next one would not look in from the edge), as an artist stands in a
+music app (the switch `founders.faces` off: the large tiles from before, with how
 many of the books they recommended are in pills, what they built, and a dash
 for each book, filled for the ones read whole). A tap
 opens their page: the face, name and what they built, how many books and

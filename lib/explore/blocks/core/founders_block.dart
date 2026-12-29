@@ -187,9 +187,9 @@ class FoundersBlock extends ExploreBlock with SectionLayout {
         height: height,
         child: ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: _faceEdge),
           itemCount: people.length,
-          separatorBuilder: (_, _) => const SizedBox(width: 10),
+          separatorBuilder: (_, _) => const SizedBox(width: _faceGap),
           itemBuilder: (context, i) => faces
               ? FounderSmall(
                   key: ValueKey('founder-${people[i].founder.id}'),
@@ -525,13 +525,18 @@ class FounderTile extends StatelessWidget {
 /// Off, the tall tiles that said it all in the row.
 const RemoteFlag kFounderFaces = RemoteFlag('founders.faces', fallback: true);
 
-/// How wide a face of the row is, in points (`founders.face`).
+/// How wide a face of the row is at the most, in points (`founders.face`):
+/// a little less where the row would end on a whole one ([FounderSmall.wideIn]).
 const RemoteNumber kFounderFaceWide = RemoteNumber(
   'founders.face',
   fallback: 116,
   min: 88,
   max: 180,
 );
+
+/// What stands before the first face, and between one and the next.
+const double _faceEdge = 20;
+const double _faceGap = 10;
 
 /// The ground a face of the row goes into at its foot, where the name is:
 /// dark in both themes, as a photo is.
@@ -545,16 +550,34 @@ class FounderSmall extends StatelessWidget {
   final FounderShelf shelf;
   final VoidCallback onTap;
 
+  /// How much of the next face looks in from the edge, at the least.
+  static const double _peek = 24;
+
+  /// How wide a face stands on a screen [room] wide. Three of them filled a
+  /// phone to the last point, and the row looked finished at three people:
+  /// where the last one in view would be whole, or cut by a hair, they are
+  /// all a little narrower and the next one looks in.
+  static double wideIn(double room) {
+    final double most = kFounderFaceWide.value.toDouble();
+    final int whole = math.max(
+      1,
+      ((room - _faceEdge + _faceGap + _peek) / (most + _faceGap)).floor(),
+    );
+    final double fits = (room - _faceEdge - _peek) / whole - _faceGap;
+    return math.min(most, math.max(kFounderFaceWide.min.toDouble(), fits));
+  }
+
   static double heightOf(BuildContext context) {
     final TextScaler t = MediaQuery.textScalerOf(context);
-    return kFounderFaceWide.value * 1.4 + (t.scale(32) - 32).clamp(0, 60);
+    return wideIn(MediaQuery.sizeOf(context).width) * 1.4 +
+        (t.scale(32) - 32).clamp(0, 60);
   }
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final Founder f = shelf.founder;
-    final double width = kFounderFaceWide.value.toDouble();
+    final double width = wideIn(MediaQuery.sizeOf(context).width);
     return Semantics(
       button: true,
       label:

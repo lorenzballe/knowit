@@ -31,6 +31,7 @@ import 'package:astuto/screens/skills_hub_screen.dart' show SkillScreen;
 import 'package:astuto/screens/subject_home_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/web/card_thumb.dart' show CardThumb;
 
 /// What the picture is asked to be, from the environment: `OUT=… WHO=… flutter
 /// test tool/path_shots.dart --update-goldens`.
@@ -48,6 +49,18 @@ final int tall = int.parse(_asked('TALL', '844'));
 final int wide = int.parse(_asked('WIDE', '390'));
 final int dpr = int.parse(_asked('DPR', '2'));
 final String all = _asked('OPEN', '');
+
+final Map<String, ImageProvider> _pictures = {};
+ImageProvider _served(Uri url) {
+  final List<String> path = url.pathSegments;
+  final String rel = path.sublist(path.indexOf('cards') + 1).join('/');
+  return _pictures.putIfAbsent(rel, () {
+    final File file = File('web/cards/$rel');
+    return MemoryImage(
+      file.existsSync() ? file.readAsBytesSync() : Uint8List(0),
+    );
+  });
+}
 
 void main() {
   setUpAll(() async {
@@ -115,6 +128,8 @@ void main() {
     addTearDown(tester.view.reset);
     // The shadows as a phone draws them: off, they are hard grey shapes.
     debugDisableShadows = false;
+    // The site's pictures (a book's own cover) from the folder it serves.
+    CardThumb.image = _served;
     CourseProgress.instance.resetForTests();
     SharedPreferences.setMockInitialValues({
       'knowit.onboarded': true,

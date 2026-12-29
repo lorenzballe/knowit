@@ -315,6 +315,8 @@ void main() {
     final AppState app = await _app();
     for (final (Size phone, double type) in const [
       (Size(390, 844), 1.0),
+      (Size(375, 667), 1.0),
+      (Size(430, 932), 1.0),
       (Size(320, 568), 1.0),
       (Size(320, 568), 1.6),
     ]) {
@@ -335,6 +337,11 @@ void main() {
       );
       // Small enough for three of them, and the face stays clear of the name.
       expect(tile.width, lessThan(130));
+      // The row says that it goes on: some of a face is always cut by the
+      // edge, neither whole nor cut by a hair.
+      final double step = tile.width + 10;
+      final double seen = (phone.width - 20) % step;
+      expect(seen, inInclusiveRange(20, tile.width - 20), reason: '$phone');
       expect(tile.height, lessThan(230));
       expect(name.top, greaterThan(face.top + face.height * 0.72));
       expect(find.text('6 BOOKS'), findsNothing);

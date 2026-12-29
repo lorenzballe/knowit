@@ -415,7 +415,7 @@ The knobs this build reads:
 | `courses.wideRow` | number | 304 | 220 to 360 | how wide a course stands in a row, in points | `kCourseWideRow` (lib/courses/course_wide.dart) |
 | `courses.wideFrom` | number | 74 | 0 to 100 | which part of its picture a wide course shows, from the top (0) to the foot (100) | `kCourseWideFrom` (lib/courses/course_wide.dart) |
 | `challenge.invite` | number | 404 | 340 to 560 | how tall Today's challenge stands before it is played, in points: lower than the card it opens into (490), so the first screen shows what comes under it | `kChallengeInvite` (lib/explore/blocks/bets/challenge_play.dart) |
-| `founders.face` | number | 116 | 88 to 180 | how wide a face stands in What founders read, in points | `kFounderFaceWide` (lib/explore/blocks/core/founders_block.dart) |
+| `founders.face` | number | 116 | 88 to 180 | how wide a face stands in What founders read at the most, in points: a little less where the row would end on a whole one | `kFounderFaceWide` (lib/explore/blocks/core/founders_block.dart) |
 | `books.wallTall` | number | 320 | 240 to 440 | how tall the window of books stands, in points: two covers and the room between them | `kBookWallTall` (lib/explore/blocks/core/book_wall.dart) |
 | `books.wide` | number | 304 | 230 to 360 | how wide a book stands on a subject's page, in points | `kBookWide` (lib/explore/blocks/core/book_wall.dart) |
 | `going.wide` | number | 300 | 220 to 360 | how wide a card of the row to go on with stands (a course, a book, a path), in points | `kGoingWide` (lib/widgets/picture_card.dart) |
