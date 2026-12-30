@@ -210,7 +210,7 @@ class SixthInviteCard extends StatelessWidget {
   Widget? _course(BuildContext context, int at) {
     final l = context.l10n;
     final List<Course> begun = coursesBegun();
-    final List<Course> all = shelfCourses();
+    final List<Course> all = shelfCourses(most: null);
     final Course? going = begun.reversed
         .where((c) => _nextOf(c) >= 0 && lessonOpen(c, _nextOf(c)))
         .firstOrNull;

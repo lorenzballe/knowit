@@ -36,6 +36,7 @@ import 'package:astuto/widgets/magic_card.dart';
 import 'package:astuto/widgets/sixth_card.dart';
 
 import 'explore/core_harness.dart' show loadFonts;
+import 'paths/plain.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
@@ -498,11 +499,11 @@ void main() {
   // the document has none.
   group('the reader\'s path', () {
     // One of the tests' own courses as the first step of its subject's path,
-    // beside the paths of the document.
+    // beside the paths of the document, of cards alone (plain.dart).
     final Course course = kCourses.first;
     setUp(() {
       final Map<String, Object?> paths = {
-        ...Remote.embedded.parts['paths']! as Map<String, Object?>,
+        ...plain.parts['paths']! as Map<String, Object?>,
       };
       paths['subjects'] = {
         ...paths['subjects']! as Map<String, Object?>,

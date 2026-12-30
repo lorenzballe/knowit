@@ -10612,4 +10612,12 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get trialEndEyebrow => 'Je gratis dagen zijn voorbij';
+
+  @override
+  String courseNextIn(String subject) {
+    return 'Hierna in $subject';
+  }
+
+  @override
+  String get courseAnother => 'Een andere kiezen';
 }

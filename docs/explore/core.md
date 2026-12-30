@@ -809,15 +809,28 @@ the page on the page of all, `courses.wideTall` hundredths of that tall; the
 picture shows from `courses.wideFrom` hundredths of its spare height down.
 The switch `courses.wide` off brings back the covers side by side.
 
-"See all" opens every course (`MiniCoursesScreen`): one a row, with the
-subjects to choose from over them (All first, then only the subjects that
-have a course; the row stands from `courses.filters` courses on, 2). A tap
-opens the course's own page.
+On the page for every subject the row holds one course of each subject, then
+a second of each, the reader's own subjects first. Every `courses.turnDays`
+days (7) another subject leads, and a subject with many courses leads with
+another of them, so each has its turn.
 
-Fields: `title`, `subtitle`, `limit`, `page` (as `books`).
+"See all" opens every course (`MiniCoursesScreen`), with the subjects to
+choose from over them (All first, then only the subjects that have a course;
+the row stands from `courses.filters` courses on, 2). Under a dozen
+(`courses.bySubject`) they stand one under the other; from a dozen they stand
+by subject, a row each under its name, the reader's own first, and "See all"
+beside a name leaves that subject's alone. A tap opens the course's own page,
+and a course finished offers the next of its subject that is not.
+
+A course reaches the phones from the site with no build (docs/COURSES.md):
+as many to a subject as there are written.
+
+Fields: `title`, `subtitle`, `limit`, `page` (as `books`), `first` (courses,
+by id, to put before the others in this order: a new one, the week's).
 
 ```json
-{"id": "learn", "block": "learn", "quiet": true, "page": "learn", "limit": 12}
+{"id": "learn", "block": "learn", "quiet": true, "page": "learn", "limit": 12,
+ "first": ["space-how-we-know"]}
 ```
 
 ### `founders`

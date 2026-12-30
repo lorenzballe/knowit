@@ -10605,4 +10605,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get trialEndEyebrow => 'Tus días gratis han terminado';
+
+  @override
+  String courseNextIn(String subject) {
+    return 'Siguiente en $subject';
+  }
+
+  @override
+  String get courseAnother => 'Elegir otro';
 }

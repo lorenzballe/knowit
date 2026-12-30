@@ -11253,4 +11253,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get trialEndEyebrow => 'Твои бесплатные дни закончились';
+
+  @override
+  String courseNextIn(String subject) {
+    return 'Дальше: $subject';
+  }
+
+  @override
+  String get courseAnother => 'Выбрать другой';
 }

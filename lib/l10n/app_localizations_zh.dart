@@ -10012,4 +10012,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get trialEndEyebrow => '你的免费试用已结束';
+
+  @override
+  String courseNextIn(String subject) {
+    return '$subject的下一门课';
+  }
+
+  @override
+  String get courseAnother => '选择其他课程';
 }

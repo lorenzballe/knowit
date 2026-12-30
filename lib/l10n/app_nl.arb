@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "Je bent vandaag een van de eersten",
   "widgetStreakTitle": "Dagen op rij",
   "nudgeAnswerTitle": "Het antwoord is er",
-  "trialEndEyebrow": "Je gratis dagen zijn voorbij"
+  "trialEndEyebrow": "Je gratis dagen zijn voorbij",
+  "courseNextIn": "Hierna in {subject}",
+  "courseAnother": "Een andere kiezen"
 }

@@ -94,7 +94,7 @@ import 'package:astuto/explore/blocks/core/goal_block.dart';
 import 'package:astuto/courses/course_box.dart';
 import 'package:astuto/widgets/explore/story_picture.dart';
 import 'package:astuto/explore/blocks/core/learn_block.dart'
-    show kCourseDecks, kCoursesFilters;
+    show kCourseDecks, kCoursesBySubject, kCoursesFilters, kCoursesTurn;
 import 'package:astuto/courses/course_wide.dart';
 import 'package:astuto/courses/course_page.dart'
     show kCourseHead, kCoursePageLine, kCoursePageObject;
@@ -392,7 +392,9 @@ final List<Object> _declared = [
   kLessonRound,
   kLessonFog,
   kLessonNext,
+  kCoursesBySubject,
   kCoursesFilters,
+  kCoursesTurn,
   kStoryPicture,
   kStoryPan,
   SkillRow.kDisc,

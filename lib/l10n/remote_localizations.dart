@@ -10678,4 +10678,14 @@ class RemoteLocalizations extends AppLocalizations {
   @override
   String get trialEndEyebrow =>
       _words.text('trialEndEyebrow') ?? _base.trialEndEyebrow;
+
+  @override
+  String courseNextIn(String subject) => elided(
+    _words.format('courseNextIn', localeName, {'subject': subject}) ??
+        _base.courseNextIn(subject),
+  );
+
+  @override
+  String get courseAnother =>
+      _words.text('courseAnother') ?? _base.courseAnother;
 }

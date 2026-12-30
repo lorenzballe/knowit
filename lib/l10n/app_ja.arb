@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "今日は早い回答者のひとりです",
   "widgetStreakTitle": "連続日数",
   "nudgeAnswerTitle": "答えが出ました",
-  "trialEndEyebrow": "無料期間が終わりました"
+  "trialEndEyebrow": "無料期間が終わりました",
+  "courseNextIn": "{subject}の次のコース",
+  "courseAnother": "ほかのコースを選ぶ"
 }

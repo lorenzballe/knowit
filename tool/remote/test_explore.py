@@ -318,6 +318,13 @@ class CoreBlocksTest(unittest.TestCase):
         self.assertEqual(problems({"id": "b", "block": "books", "only": "week"}), [])
         self.assertTrue(one(problems({"id": "b", "block": "books", "only": "best"}), "`only` is week"))
 
+    def test_the_courses_the_document_puts_first_are_courses(self):
+        learn = {"id": "l", "block": "learn", "limit": 12}
+        self.assertEqual(problems({**learn, "first": ["space-how-we-know", "body-sleep"]}), [])
+        self.assertTrue(one(problems({**learn, "first": ["space-travel"]}), "there is no course 'space-travel'"))
+        self.assertTrue(one(problems({**learn, "first": ["body-sleep", "body-sleep"]}), "names a course twice"))
+        self.assertTrue(one(problems({**learn, "first": "body-sleep"}), "`first` is the courses to put before"))
+
     def test_the_library_goes_on_and_stands_last(self):
         self.assertEqual(problems(
             {"id": "t", "block": "top"},

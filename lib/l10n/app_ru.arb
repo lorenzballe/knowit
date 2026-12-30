@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "Ты среди первых, кто ответил сегодня",
   "widgetStreakTitle": "Дней подряд",
   "nudgeAnswerTitle": "Ответ готов",
-  "trialEndEyebrow": "Твои бесплатные дни закончились"
+  "trialEndEyebrow": "Твои бесплатные дни закончились",
+  "courseNextIn": "Дальше: {subject}",
+  "courseAnother": "Выбрать другой"
 }

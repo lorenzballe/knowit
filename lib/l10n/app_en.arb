@@ -10493,5 +10493,9 @@
   "nudgeAnswerTitle": "The answer is in",
   "@nudgeAnswerTitle": {"description": "The title of the day's notification on the day the answer comes out to a question of the week the reader has answered. The question itself is the body."},
   "trialEndEyebrow": "Your free days have ended",
-  "@trialEndEyebrow": {"description": "Over the page that says the store's free days are over, for a reader who did not stay: in capitals, like giftEndEyebrow beside it."}
+  "@trialEndEyebrow": {"description": "Over the page that says the store's free days are over, for a reader who did not stay: in capitals, like giftEndEyebrow beside it."},
+  "courseNextIn": "Next in {subject}",
+  "@courseNextIn": {"description": "Over the next course of the same subject, on the page at the end of a course.", "placeholders": {"subject": {"type": "String"}}},
+  "courseAnother": "Choose another",
+  "@courseAnother": {"description": "At the end of a course, under the next of its subject: the way to all the courses, to choose another."}
 }

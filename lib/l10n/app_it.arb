@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "Sei tra i primi a rispondere oggi",
   "widgetStreakTitle": "Giorni di serie",
   "nudgeAnswerTitle": "È arrivata la risposta",
-  "trialEndEyebrow": "I tuoi giorni gratis sono finiti"
+  "trialEndEyebrow": "I tuoi giorni gratis sono finiti",
+  "courseNextIn": "Il prossimo in {subject}",
+  "courseAnother": "Scegline un altro"
 }

@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "오늘 가장 먼저 답한 사람 중 하나예요",
   "widgetStreakTitle": "연속 일수",
   "nudgeAnswerTitle": "정답이 나왔어요",
-  "trialEndEyebrow": "무료 이용 기간이 끝났어요"
+  "trialEndEyebrow": "무료 이용 기간이 끝났어요",
+  "courseNextIn": "{subject}, 다음 코스",
+  "courseAnother": "다른 코스 고르기"
 }

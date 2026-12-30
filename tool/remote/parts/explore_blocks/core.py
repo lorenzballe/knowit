@@ -216,6 +216,21 @@ def _with_page(*fields: str):
     return check
 
 
+def learn(section: dict) -> list[str]:
+    from parts import messages
+
+    problems = _with_page("limit", "books", "first")(section)
+    first = section.get("first", [])
+    if not isinstance(first, list) or any(not isinstance(c, str) for c in first):
+        problems.append("`first` is the courses to put before the others, by id: [\"space-how-we-know\"]")
+    else:
+        for unknown in sorted(set(first) - messages.courses()):
+            problems.append(f"`first`: there is no course {unknown!r}")
+        if len(set(first)) < len(first):
+            problems.append("`first` names a course twice")
+    return problems
+
+
 def books(section: dict) -> list[str]:
     problems = _with_page("library", "givesWay", "lines", "only")(section)
     if section.get("only", "week") != "week":
@@ -782,8 +797,9 @@ BLOCKS: dict[str, Callable[[dict], list[str]]] = {
     "paths": shelf("limit"),
     # Learn: mini-courses (the paths, renamed), courses and books, a row
     # each, each with how long it takes. `limit` is the mini-courses'.
-    # `books: false` leaves the books to the Books shelf.
-    "learn": _with_page("limit", "books"),
+    # `books: false` leaves the books to the Books shelf; `first` names the
+    # courses that stand before the others.
+    "learn": learn,
     # Books in pills: the week's book set apart, the others in a row. Works
     # out its own from the bank.
     # `givesWay`: weekdays (1, Monday, to 7) on which another row of the page

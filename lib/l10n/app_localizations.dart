@@ -14744,6 +14744,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your free days have ended'**
   String get trialEndEyebrow;
+
+  /// Over the next course of the same subject, on the page at the end of a course.
+  ///
+  /// In en, this message translates to:
+  /// **'Next in {subject}'**
+  String courseNextIn(String subject);
+
+  /// At the end of a course, under the next of its subject: the way to all the courses, to choose another.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another'**
+  String get courseAnother;
 }
 
 class _AppLocalizationsDelegate

@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "Bugün ilk yanıtlayanlardan birisin",
   "widgetStreakTitle": "Günlük seri",
   "nudgeAnswerTitle": "Cevap geldi",
-  "trialEndEyebrow": "Ücretsiz günlerin bitti"
+  "trialEndEyebrow": "Ücretsiz günlerin bitti",
+  "courseNextIn": "Sırada: {subject}",
+  "courseAnother": "Başka bir kurs seç"
 }

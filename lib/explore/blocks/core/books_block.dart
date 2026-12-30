@@ -2363,8 +2363,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
 /// The library's subjects, side by side over the shelf: every book, or one
 /// subject's. No line round any of them: the one picked filled in ink, the
 /// rest a quiet tone.
-class SubjectChips extends StatelessWidget {
+class SubjectChips extends StatefulWidget {
   const SubjectChips({
+    super.key,
     required this.subjects,
     required this.picked,
     required this.onPick,
@@ -2381,6 +2382,50 @@ class SubjectChips extends StatelessWidget {
   final bool forYou;
   final String? picked;
   final ValueChanged<String?> onPick;
+
+  @override
+  State<SubjectChips> createState() => _SubjectChipsState();
+}
+
+class _SubjectChipsState extends State<SubjectChips> {
+  final ScrollController _row = ScrollController();
+  final Map<String, GlobalKey> _chips = {};
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.picked != null) _show();
+  }
+
+  @override
+  void didUpdateWidget(SubjectChips old) {
+    super.didUpdateWidget(old);
+    if (old.picked != widget.picked) _show();
+  }
+
+  @override
+  void dispose() {
+    _row.dispose();
+    super.dispose();
+  }
+
+  /// Brings the chip picked into the middle of the row: one picked from
+  /// further down the page would light past the edge, where nobody sees it.
+  void _show() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final String picked = widget.picked ?? 'all';
+    final RenderObject? chip = _chips[picked == _kForYou ? 'for-you' : picked]
+        ?.currentContext
+        ?.findRenderObject();
+    if (!mounted || chip == null || !_row.hasClients) return;
+    _row.position.ensureVisible(
+      chip,
+      alignment: 0.5,
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+    );
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -2400,6 +2445,8 @@ class SubjectChips extends StatelessWidget {
       VoidCallback tap, {
       Skill? skill,
     }) => Pad(
+      key: _chips[skill == null ? key : '$_kSkill${skill.name}'] ??=
+          GlobalKey(),
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: Semantics(
         button: true,
@@ -2466,33 +2513,46 @@ class SubjectChips extends StatelessWidget {
         // Runs to the screen's edges, past the shelf's margins.
         child: OverflowBox(
           maxWidth: MediaQuery.sizeOf(context).width,
-          child: ListView(
+          child: SingleChildScrollView(
             key: const ValueKey('library-subjects'),
+            controller: _row,
             scrollDirection: Axis.horizontal,
             padding: margins(
               context,
               const EdgeInsets.symmetric(horizontal: 20),
             ),
-            children: [
-              chip('all', l.all, picked == null, () => onPick(null)),
-              if (forYou)
+            child: Row(
+              children: [
                 chip(
-                  'for-you',
-                  l.libraryForYou,
-                  picked == _kForYou,
-                  () => onPick(_kForYou),
+                  'all',
+                  l.all,
+                  widget.picked == null,
+                  () => widget.onPick(null),
                 ),
-              for (final Skill s in skills)
-                chip(
-                  'skill-${s.name}',
-                  l.skillName(s.name),
-                  picked == '$_kSkill${s.name}',
-                  () => onPick('$_kSkill${s.name}'),
-                  skill: s,
-                ),
-              for (final String s in subjects)
-                chip(s, l.subjectOf(s), picked == s, () => onPick(s)),
-            ],
+                if (widget.forYou)
+                  chip(
+                    'for-you',
+                    l.libraryForYou,
+                    widget.picked == _kForYou,
+                    () => widget.onPick(_kForYou),
+                  ),
+                for (final Skill s in widget.skills)
+                  chip(
+                    'skill-${s.name}',
+                    l.skillName(s.name),
+                    widget.picked == '$_kSkill${s.name}',
+                    () => widget.onPick('$_kSkill${s.name}'),
+                    skill: s,
+                  ),
+                for (final String s in widget.subjects)
+                  chip(
+                    s,
+                    l.subjectOf(s),
+                    widget.picked == s,
+                    () => widget.onPick(s),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

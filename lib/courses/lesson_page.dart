@@ -21,10 +21,11 @@ import '../widgets/hand_glass.dart' show LiquidGlass;
 import '../widgets/premium.dart' show requirePlus;
 import '../widgets/press_scale.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
-import '../widgets/ui.dart' show BackCircle, ScreenView;
+import '../widgets/ui.dart' show BackCircle, QuietButton, ScreenView;
 import 'course_progress.dart';
 import 'courses.dart';
-import 'cover_print.dart' show kSceneShape;
+import 'courses_screen.dart' show openCourse;
+import 'cover_print.dart' show CoverPrint, kFrontShape, kHeadShape, kSceneShape;
 import 'lesson_stops.dart';
 import 'voice.dart';
 
@@ -887,6 +888,13 @@ class CourseEndPage extends StatelessWidget implements NamedScreen {
     final Palette p = context.p;
     final l = context.l10n;
     final MediaQueryData media = MediaQuery.of(context);
+    final Course? next = courseAfter(course);
+    // Back past the course's own page, to where the others are.
+    void others() {
+      int left = 2;
+      Navigator.of(context).popUntil((r) => r.isFirst || left-- == 0);
+    }
+
     return ScreenView(
       name: 'course end',
       child: Scaffold(
@@ -929,24 +937,137 @@ class CourseEndPage extends StatelessWidget implements NamedScreen {
                 20,
                 media.padding.bottom + 12,
               ),
-              child: SizedBox(
-                width: double.infinity,
-                child: ChunkyButton(
-                  key: const ValueKey('course-end-go'),
-                  label: l.goalNext,
-                  fill: p.inverse,
-                  ink: p.onInverse,
-                  height: 56,
-                  // Back past the course's own page, to where the others are.
-                  onPressed: () {
-                    int left = 2;
-                    Navigator.of(context)
-                        .popUntil((r) => r.isFirst || left-- == 0);
-                  },
-                ),
-              ),
+              child: next != null
+                  ? Column(
+                      children: [
+                        _NextCourse(course: next),
+                        const Gap(2),
+                        QuietButton(
+                          key: const ValueKey('course-end-go'),
+                          label: l.courseAnother,
+                          onPressed: others,
+                        ),
+                      ],
+                    )
+                  : SizedBox(
+                      width: double.infinity,
+                      child: ChunkyButton(
+                        key: const ValueKey('course-end-go'),
+                        label: l.goalNext,
+                        fill: p.inverse,
+                        ink: p.onInverse,
+                        height: 56,
+                        onPressed: others,
+                      ),
+                    ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The next course of the subject, where there is one: the end's own button,
+/// with its cover, its name and whose it is. It opens in the place of the one
+/// just finished.
+class _NextCourse extends StatelessWidget {
+  const _NextCourse({required this.course});
+
+  final Course course;
+
+  void _open(BuildContext context) {
+    Analytics.capture('course opened', {
+      'course': course.id,
+      'from': 'course end',
+    });
+    final NavigatorState nav = Navigator.of(context);
+    int left = 2;
+    nav.popUntil((r) => r.isFirst || left-- == 0);
+    openCourse(nav.context, course);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final String of = context.l10n.courseNextIn(
+      context.l10n.subjectName(course.subject.key),
+    );
+    final String? front = course.front ?? course.head;
+    return Semantics(
+      button: true,
+      label: '$of. ${course.title}',
+      excludeSemantics: true,
+      child: PressScale(
+        live: true,
+        child: GestureDetector(
+          key: ValueKey('course-next-${course.id}'),
+          behavior: HitTestBehavior.opaque,
+          onTap: () => _open(context),
+          child: Container(
+            padding: margins(context, const EdgeInsets.fromLTRB(9, 9, 20, 9)),
+            decoration: BoxDecoration(
+              color: p.inverse,
+              borderRadius: rounded(28),
+            ),
+            child: Row(
+              children: [
+                ClipRRect(
+                  borderRadius: rounded(20),
+                  child: SizedBox.square(
+                    dimension: 64,
+                    child: ColoredBox(
+                      color: course.color,
+                      child: front == null
+                          ? Pad(
+                              padding: const EdgeInsets.all(12),
+                              child: CourseObject(course: course),
+                            )
+                          : CoverPrint(
+                              front,
+                              shape: course.front == null
+                                  ? kHeadShape
+                                  : kFrontShape,
+                            ),
+                    ),
+                  ),
+                ),
+                const Gap.across(14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        of,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.body(
+                          size: 13,
+                          weight: FontWeight.w600,
+                          color: p.onInverse.withValues(alpha: 0.62),
+                        ),
+                      ),
+                      const Gap(3),
+                      Text(
+                        course.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppText.display(
+                          size: 20,
+                          weight: FontWeight.w600,
+                          height: 1.12,
+                          spacing: -0.4,
+                          color: p.onInverse,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Gap.across(12),
+                Icon(Icons.arrow_forward_rounded, size: 22, color: p.onInverse),
+              ],
+            ),
+          ),
         ),
       ),
     );

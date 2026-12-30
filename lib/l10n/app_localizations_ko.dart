@@ -10061,4 +10061,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get trialEndEyebrow => '무료 이용 기간이 끝났어요';
+
+  @override
+  String courseNextIn(String subject) {
+    return '$subject, 다음 코스';
+  }
+
+  @override
+  String get courseAnother => '다른 코스 고르기';
 }

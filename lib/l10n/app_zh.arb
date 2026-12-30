@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "你是今天最早作答的人之一",
   "widgetStreakTitle": "连续天数",
   "nudgeAnswerTitle": "答案揭晓",
-  "trialEndEyebrow": "你的免费试用已结束"
+  "trialEndEyebrow": "你的免费试用已结束",
+  "courseNextIn": "{subject}的下一门课",
+  "courseAnother": "选择其他课程"
 }

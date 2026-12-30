@@ -2438,5 +2438,7 @@
   "threeAmongFirst": "Eres de los primeros en responder hoy",
   "widgetStreakTitle": "Días de racha",
   "nudgeAnswerTitle": "Ya está la respuesta",
-  "trialEndEyebrow": "Tus días gratis han terminado"
+  "trialEndEyebrow": "Tus días gratis han terminado",
+  "courseNextIn": "Siguiente en {subject}",
+  "courseAnother": "Elegir otro"
 }
