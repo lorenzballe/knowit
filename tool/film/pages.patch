@@ -1,8 +1,8 @@
 diff --git a/lib/data/books.dart b/lib/data/books.dart
-index df147980d..0113db39a 100644
+index b8146c63a..c4ca84ab3 100644
 --- a/lib/data/books.dart
 +++ b/lib/data/books.dart
-@@ -107,7 +107,7 @@ List<CardBook> booksOf(
+@@ -119,7 +119,7 @@ List<CardBook> booksOf(
    final Map<String, List<Pill>> byBook = {};
    for (final Pill p in bank) {
      final PillBook? b = p.book;
@@ -11,24 +11,58 @@ index df147980d..0113db39a 100644
      byBook.putIfAbsent(b.id, () => []).add(p);
    }
    final List<CardBook> every = [
+diff --git a/lib/data/levels.dart b/lib/data/levels.dart
+index c8795c3ce..1072eb7aa 100644
+--- a/lib/data/levels.dart
++++ b/lib/data/levels.dart
+@@ -38,8 +38,10 @@ import 'skills.dart';
+ /// climbing back unseen to a line the reader cannot see. When the shown
+ /// scale changes, this is the line to change, and the ladder and every
+ /// figure follow.
+-int shownScore(num kept, {num lowest = kScoreStart}) =>
+-    math.max(0, (kept - math.min(lowest, kScoreStart)).round());
++int shownScore(num kept, {num lowest = kScoreStart}) {
++  final int v = math.max(0, (kept - math.min(lowest, kScoreStart)).round());
++  return v > 60 ? v + const int.fromEnvironment('LIFT') : v;
++}
+ 
+ /// One level: its name, looked up by [id] in the reader's language
+ /// (AppLocalizations.scoreLevel), and the shown score it is reached at.
 diff --git a/lib/data/pill_bank.dart b/lib/data/pill_bank.dart
-index defc2356e..4d99375c0 100644
+index defc2356e..eaef3ee36 100644
 --- a/lib/data/pill_bank.dart
 +++ b/lib/data/pill_bank.dart
-@@ -322,7 +322,7 @@ class PillBank {
+@@ -17,6 +17,7 @@
+ library;
+ 
+ import 'dart:convert';
++import 'dart:io' show File;
+ 
+ import 'package:flutter/foundation.dart';
+ import 'package:http/http.dart' as http;
+@@ -311,6 +312,8 @@ class PillBank {
+   /// idea of a book (Books in pills): a book is read whole, in its order,
+   /// from its own row of Explore, which reads [live], not one idea at a time
+   /// among the day's five.
++  // the film's: only the cards the owner kept
++  static final Set<String> _filmKept = {...(jsonDecode(File('kept_film.json').readAsStringSync()) as List).cast<String>()};
+   static List<Pill> get cards {
+     _checkLayer();
+     return _dealable ??= List.unmodifiable(
+@@ -322,7 +325,7 @@ class PillBank {
              !_bundle.retired.contains(p.id) &&
              !p.isAboutAPlace &&
              !p.needsLaterKit &&
 -            p.book == null,
-+            p.book == null && p.challenge is! TakeASide && !p.question.startsWith('True or false') && !RegExp(r'Holocaust|Nazi|Hitler|genocide|slave|lynch|abortion|suicid|rape|murder|kill|dead|death|died|terror|cancer|sex|porn|drug|cocaine|heroin|gun|bomb|war |Israel|Palest|Ukrain|Putin|Trump|Biden|Musk|Bezos|corps', caseSensitive: false).hasMatch(p.question),
++            p.book == null && (!const bool.fromEnvironment('KEPT') || _filmKept.contains(p.id)) && p.challenge is! TakeASide && !p.question.startsWith('True or false') && !RegExp(r'Holocaust|Nazi|Hitler|genocide|slave|lynch|abortion|suicid|rape|murder|kill|dead|death|died|terror|cancer|sex|porn|drug|cocaine|heroin|gun|bomb|war |Israel|Palest|Ukrain|Putin|Trump|Biden|Musk|Bezos|corps', caseSensitive: false).hasMatch(p.question),
        ),
      );
    }
 diff --git a/lib/explore/blocks/bets/challenge_play.dart b/lib/explore/blocks/bets/challenge_play.dart
-index cad854c25..b97c2401f 100644
+index 21d8cb0fb..c83832b6d 100644
 --- a/lib/explore/blocks/bets/challenge_play.dart
 +++ b/lib/explore/blocks/bets/challenge_play.dart
-@@ -43,6 +43,7 @@ class FiveIntro extends StatelessWidget {
+@@ -90,6 +90,7 @@ class FiveIntro extends StatelessWidget {
      String date;
      try {
        date = formatDay(DateFormat.MMMMd(locale), now);
@@ -37,10 +71,10 @@ index cad854c25..b97c2401f 100644
        date = DateFormat.MMMMd('en').format(now);
      }
 diff --git a/lib/explore/blocks/core/feed_block.dart b/lib/explore/blocks/core/feed_block.dart
-index c0e1fae50..41d1b9470 100644
+index c9b5600d8..0f09dd444 100644
 --- a/lib/explore/blocks/core/feed_block.dart
 +++ b/lib/explore/blocks/core/feed_block.dart
-@@ -767,7 +767,7 @@ Set<String> coverAbove(ExploreHost host) => {
+@@ -1062,7 +1062,7 @@ Set<String> coverAbove(ExploreHost host) => {
  /// the subject in view, so the same page has the same shapes on every phone
  /// all day, and another page, or tomorrow, others.
  String feedSeed(ExploreHost host, ExploreSection section) =>
@@ -49,6 +83,17 @@ index c0e1fae50..41d1b9470 100644
  
  /// The feed: see the library's own words.
  class FeedBlock extends ExploreBlock
+diff --git a/lib/screens/profile_screen.dart b/lib/screens/profile_screen.dart
+index b213ee88d..19c721153 100644
+--- a/lib/screens/profile_screen.dart
++++ b/lib/screens/profile_screen.dart
+@@ -1,5 +1,5 @@
+ import 'package:flutter/material.dart';
+-import 'package:flutter/rendering.dart' show ScrollDirection;
++import 'package:flutter/rendering.dart' show ScrollCacheExtent, ScrollDirection;
+ import 'package:intl/intl.dart' show DateFormat;
+ import 'package:purchases_flutter/purchases_flutter.dart';
+ 
 diff --git a/tool/film_book.dart b/tool/film_book.dart
 new file mode 100644
 index 000000000..d62ec2984
@@ -374,10 +419,10 @@ index 000000000..d62ec2984
 +}
 diff --git a/tool/film_pages.dart b/tool/film_pages.dart
 new file mode 100644
-index 000000000..9abbfacf4
+index 000000000..b75af1b51
 --- /dev/null
 +++ b/tool/film_pages.dart
-@@ -0,0 +1,807 @@
+@@ -0,0 +1,939 @@
 +// Photographs the app for the store listings: the screens the listings
 +// show, as the device DEVICE names shows them (an Android phone, a 7- or
 +// 10-inch Android tablet, a 6.9- or 6.5-inch iPhone, a 13-inch iPad; see
@@ -420,7 +465,10 @@ index 000000000..9abbfacf4
 +import 'dart:math' as math;
 +
 +import 'package:flutter/foundation.dart';
++import 'dart:ui' as ui;
++
 +import 'package:flutter/material.dart';
++import 'package:flutter/rendering.dart';
 +import 'package:flutter_test/flutter_test.dart';
 +import 'package:shared_preferences/shared_preferences.dart';
 +
@@ -867,7 +915,7 @@ index 000000000..9abbfacf4
 +  'knowit.lastCompletionDate': _back(1),
 +  'knowit.completedDates': [for (int d = 6; d >= 1; d--) _back(d)],
 +  'knowit.seenIds': [
-+    ...PillBank.cards.skip(300).take(30).map((p) => p.id),
++    ...PillBank.cards.skip(300).take(30).map((p) => p.id).where((id) => id != 'sport-ancient-2'),
 +    ...deck.take(read),
 +  ],
 +};
@@ -1115,6 +1163,135 @@ index 000000000..9abbfacf4
 +      await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
 +      await _settle(tester, 24);
 +      await shoot(tester, 'explore');
++    });
++  }
++
++  if (mode == 'play') {
++    testWidgets('explore, played with a finger', (tester) async {
++      await open(tester, _day(_five, read: 2));
++      final RemoteConfig base = _withoutFounders(Remote.config);
++      final Map<String, Object?> explore =
++          jsonDecode(jsonEncode(base.part('explore'))) as Map<String, Object?>;
++      for (final Object? o in explore['sections']! as List<Object?>) {
++        final Map<String, Object?> one = o! as Map<String, Object?>;
++        if (one['id'] != 'daily-estimate') continue;
++        final List<Object?> all = one['items']! as List<Object?>;
++        Object? by(String id) => all.firstWhere((x) => (x! as Map)['card'] == id);
++        one['items'] = [by('psychology-first-impressions-2'), by('art-museums-1'), by('medicine-scans-1')];
++        one['start'] = _back(0);
++        one.remove('audience');
++        one.remove('givesWay');
++      }
++      Remote.adopt(RemoteConfig(hash: 'film', schema: base.schema, parts: {...base.parts, 'explore': explore}));
++      await tester.tap(find.byKey(const ValueKey('tab-Explore')).first);
++      await _settle(tester, 24);
++      await shoot(tester, 'explore');
++      if (Platform.environment['STILL'] == '1') return;
++      RenderRepaintBoundary near(Finder f) {
++        RenderObject r = tester.renderObject(f);
++        while (r is! RenderRepaintBoundary) {
++          r = r.parent!;
++        }
++        return r;
++      }
++
++      Future<void> film(String folder, RenderRepaintBoundary b, int n) => tester.runAsync(() async {
++        final ui.Image im = await b.toImage(pixelRatio: _ratio);
++        final ByteData? png = await im.toByteData(format: ui.ImageByteFormat.png);
++        File('$out/$folder/${'$n'.padLeft(5, '0')}.png')
++          ..parent.createSync(recursive: true)
++          ..writeAsBytesSync(png!.buffer.asUint8List());
++        im.dispose();
++      });
++      Rect where(RenderRepaintBoundary b) => b.localToGlobal(Offset.zero) & b.size;
++      final Map<String, Object> notes = {};
++      List<double> r4(Rect r) => [r.left, r.top, r.width, r.height];
++
++      // the guess: 120 looks a second. the finger takes the handle, pulls it, thinks again, locks it in
++      final Finder bar = find.byKey(const ValueKey('guess-bar')).first;
++      final Rect rail = tester.getRect(bar);
++      final RenderRepaintBoundary card = near(bar);
++      notes['card'] = r4(where(card));
++      notes['bar'] = r4(rail);
++      double io(double x) => x < .5 ? 4 * x * x * x : 1 - math.pow(-2 * x + 2, 3) / 2;
++      double seg(double t, double a, double b) => ((t - a) / (b - a)).clamp(0, 1).toDouble();
++      final double top = double.parse(Platform.environment['TO'] ?? '.70');
++      // where the finger is along the bar, 0 to 1
++      double at(double t) => .5 + (top + .07 - .5) * io(seg(t, .10, .72)) - .07 * io(seg(t, .80, 1.02));
++      Offset finger(double t) => Offset(rail.left + rail.width * at(t), rail.center.dy);
++      const Duration tick = Duration(microseconds: 8333);
++      final TestGesture g = await tester.startGesture(finger(0));
++      var n = 0;
++      final List<List<double>> path = [];
++      const double lift = 1.10, tap = 1.60, end = 4.2;
++      late final Rect lock = tester.getRect(find.byKey(const ValueKey('guess-lock')).first);
++      var up = false, tapped = false;
++      TestGesture? g2;
++      for (double t = 0; t < end; t += 1 / 120, n++) {
++        if (t < lift) {
++          await g.moveTo(finger(t));
++        } else if (!up) {
++          up = true;
++          await g.up();
++        }
++        if (t >= tap - .06 && g2 == null) g2 = await tester.startGesture(lock.center);
++        if (t >= tap && !tapped) {
++          tapped = true;
++          await g2!.up();
++        }
++        await tester.pump(tick);
++        path.add([t, finger(t).dx, finger(t).dy]);
++        await film('guess', card, n);
++      }
++      notes['lock'] = r4(lock);
++      notes['times'] = {'lift': lift, 'tap': tap, 'end': end, 'fps': 120};
++      notes['finger'] = path;
++
++      // the top ten: a real swipe, 240 looks a second
++      final Finder ten = find.byKey(const ValueKey('top-picks'));
++      final Rect tr = tester.getRect(ten);
++      final RenderRepaintBoundary row = near(ten);
++      notes['ten'] = r4(where(row));
++      const Duration tiny = Duration(microseconds: 4167);
++      final Offset from = Offset(tr.left + 330, tr.top + 190);
++      final TestGesture s = await tester.startGesture(from);
++      const double pull = .22;
++      n = 0;
++      final List<List<double>> trail = [];
++      for (double t = 0; t < 1.7; t += 1 / 240, n++) {
++        final Offset p = from - Offset(250 * Curves.easeInOutSine.transform(seg(t, 0, pull * 1.35)), 0);
++        if (t < pull) {
++          await s.moveTo(p, timeStamp: Duration(microseconds: (t * 1e6).round()));
++          trail.add([t, p.dx, p.dy]);
++        } else if (trail.length.isFinite && t - 1 / 240 < pull) {
++          await s.up(timeStamp: Duration(microseconds: (t * 1e6).round()));
++        }
++        await tester.pump(tiny);
++        await film('ten', row, n);
++      }
++      notes['swipe'] = trail;
++      File('$out/notes.json').writeAsStringSync(jsonEncode(notes));
++    }, timeout: const Timeout(Duration(minutes: 20)));
++  }
++
++  if (mode == 'journey') {
++    testWidgets('your journey, the whole page', (tester) async {
++      _hold(tester);
++      final reader = _twelveWeeks();
++      final AppState app = await readyApp(reader.prefs);
++      final JourneyRecord before = app.record;
++      app.dayLog = {
++        for (final e in reader.log.entries)
++          e.key: [before.scoreOn(e.key), ...e.value.skip(1)],
++      };
++      await LevelMemory.keep(levelStandingOf(app, null).reached);
++      await tester.pumpWidget(
++        _onPhone(_page(JourneyScreen(app: app, onBack: () {}))),
++      );
++      for (int f = 0; f < 50; f++) {
++        await tester.pump(const Duration(milliseconds: 100));
++      }
++      await shoot(tester, 'journey');
 +    });
 +  }
 +
