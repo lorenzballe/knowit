@@ -372,33 +372,43 @@ class PathBars extends StatelessWidget {
       decoration: BoxDecoration(color: colour, borderRadius: round),
     );
     return ExcludeSemantics(
-      child: Row(
-        children: [
-          for (final (int i, double share) in shares.indexed) ...[
-            if (i > 0) const Gap.across(5),
-            Expanded(
-              child: ClipRRect(
-                borderRadius: round,
-                child: ColoredBox(
-                  color: track,
-                  child: Stack(
-                    children: [
-                      Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        widthFactor: 1,
-                        child: FractionallySizedBox(
-                          widthFactor: share.clamp(0, 1).toDouble(),
-                          child: fill(),
-                        ),
+      child: LayoutBuilder(
+        builder: (context, room) {
+          // A long chapter's bars stand closer: at most a third of the row is
+          // the gaps between them.
+          final int gaps = shares.length - 1;
+          final double gap = gaps < 1
+              ? 0
+              : math.min(5, room.maxWidth / 3 / gaps);
+          return Row(
+            children: [
+              for (final (int i, double share) in shares.indexed) ...[
+                if (i > 0) SizedBox(width: gap),
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: round,
+                    child: ColoredBox(
+                      color: track,
+                      child: Stack(
+                        children: [
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            widthFactor: 1,
+                            child: FractionallySizedBox(
+                              widthFactor: share.clamp(0, 1).toDouble(),
+                              child: fill(),
+                            ),
+                          ),
+                          if (share > 0) SizedBox(width: height, child: fill()),
+                        ],
                       ),
-                      if (share > 0) SizedBox(width: height, child: fill()),
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ),
-          ],
-        ],
+              ],
+            ],
+          );
+        },
       ),
     );
   }

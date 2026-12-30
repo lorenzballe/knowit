@@ -53,8 +53,8 @@ late final Map<String, Object?> _steps =
     (jsonDecode(File(file).readAsStringSync()) as Map<String, Object?>)['steps']!
         as Map<String, Object?>;
 
-/// The app's own document with the steps of [file] in it, and all of them in
-/// one chapter.
+/// The app's own document with the steps of [file] in it, and the ones to be
+/// photographed in one chapter.
 RemoteConfig _document() {
   final Map<String, Object?> doc =
       jsonDecode(File('web/remote/config.json').readAsStringSync())
@@ -72,7 +72,9 @@ RemoteConfig _document() {
         o['steps'] = [
           for (final Object? s in o['steps']! as List<Object?>)
             if (s is! String || !s.startsWith('step:')) s,
-          for (final String id in _steps.keys) 'step:$id',
+          // Of a file of many, the ones asked for: a chapter is never of ninety.
+          for (final String id in only.isEmpty ? _steps.keys : only.split(','))
+            'step:$id',
         ];
       }
       o.values.forEach(put);
@@ -289,6 +291,9 @@ Future<void> _play(WidgetTester tester, PathAct act, int things) async {
         await _tap(tester, 'sort-side-${wrong && i == 0 ? 1 - side : side}');
         await _settle(tester);
       }
+    case PageAct():
+      // A page is a browser's to draw: tool/remote/page_shots.cjs.
+      break;
     case SideAct():
       for (int i = 0; i < things; i++) {
         if (i > 0) await _tap(tester, 'stance-next');

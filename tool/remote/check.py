@@ -34,7 +34,7 @@ if str(HERE) not in sys.path:
 PARTS = (
     "app", "strings", "explore", "looks", "today", "cards", "books",
     "messages", "profile", "paywall", "onboarding", "games", "notifications",
-    "goals", "people", "paths", "steps",
+    "goals", "people", "paths", "steps", "style", "pages",
 )
 
 
@@ -42,7 +42,8 @@ def load_part(name: str):
     """A part's sources, as one JSON value: `remote/<part>.json`, or for the
     strings one object per language from `remote/strings/<language>.json`,
     or whatever the part's own `load()` reads (the cards, from
-    `remote/cards/<id>/`; the books, from `remote/books/<id>/`)."""
+    `remote/cards/<id>/`; the books, from `remote/books/<id>/`; whole
+    screens, from `remote/pages/<id>/`)."""
     module = importlib.import_module(f"parts.{name}")
     if hasattr(module, "load"):
         return module.load()

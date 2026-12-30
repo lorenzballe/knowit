@@ -1,0 +1,3 @@
+{
+  "_": "How the app is dressed: colours, sizes, gaps, corners, pace, for the whole app or one screen. Nothing said here is as the app was built. How to: docs/REMOTE.md, \"The look\"; what a screen is set in: python3 tool/remote/look.py <screen>."
+}

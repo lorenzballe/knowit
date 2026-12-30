@@ -1,0 +1,9 @@
+{
+  "title": {
+    "en": "Trust your eyes", "it": "Fidati dei tuoi occhi", "de": "Trau deinen Augen", "es": "Fíate de tus ojos",
+    "fr": "Fie-toi à tes yeux", "ja": "目を信じる？", "ko": "눈을 믿어 봐", "nl": "Vertrouw je ogen",
+    "pl": "Zaufaj swoim oczom", "pt": "Confia nos teus olhos", "ru": "Верь своим глазам", "tr": "Gözlerine güven", "zh": "相信你的眼睛？"
+  },
+  "bar": true,
+  "ground": {"light": "#F5F3EE", "dark": "#000000"}
+}

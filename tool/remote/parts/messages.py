@@ -1,5 +1,7 @@
 """Messages from the server (remote/messages.json): a banner, a card or a
-sheet, placed on Today's finished day, Explore, Profile or the library.
+sheet, placed on Today's finished day, Explore, Profile or the library; or,
+as the app opens and is at rest (`open`), a sheet, a window with a picture and
+up to three lines, or a whole page of ours (remote/pages/).
 
     {"messages": [
       {"id": "winter-books", "place": "explore", "style": "card",
@@ -17,7 +19,9 @@ Where (kMessagePlaces), how (kMessageStyles) and what a button opens
 (kMessageActions) are read from lib/remote/remote_messages.dart. An action
 that names a card, a book, a course or a subject is held to what there is:
 the bank's cards, the books (the bank's and the server's), the subjects. A
-link goes to our own site only (https://astutetheapp.com/…). The app passes
+link goes to our own site only (https://astutetheapp.com/…). The words can
+name what the app knows of the reader, `{until}`, `{left}`, `{streak}`,
+`{read}`, `{days}`, `{month}`, `{year}` (kMessageValues). The app passes
 over a message it cannot show whole; this is stricter, so nothing is
 written that a phone would quietly drop.
 """
@@ -33,8 +37,18 @@ from parts.app import check_audience
 from parts.explore import bank, subjects
 
 KEYS = ("id", "place", "style", "subject", "kicker", "title", "body", "button", "action",
-        "audience", "subjects", "times", "everyDays", "priority", "dismissible", "name")
-LIMITS = {"kicker": 28, "title": 90, "body": 240, "button": 24}
+        "audience", "subjects", "times", "everyDays", "priority", "dismissible", "name",
+        "later", "points", "picture", "page")
+LIMITS = {"kicker": 28, "title": 90, "body": 240, "button": 24, "later": 24}
+# A window's: the title large, a line or two, and at most three things to say.
+WINDOW = {"title": 60, "body": 170}
+POINT = {"title": 60, "line": 120}
+# What only a window has, and only a page.
+ONLY = {"later": "window", "points": "window", "picture": "window", "page": "page"}
+# The parts of an audience a build before these cannot read, and so lets
+# nobody in by: what keeps such a build from showing the braces themselves.
+SINCE = ("gift", "lapsed", "freeLeft", "doneToday", "doneDays", "streak", "read")
+_NAMED = re.compile(r"\{([^{}]*)\}")
 # A banner's room: a title and a line in two lines each.
 BANNER = {"title": 70, "body": 120}
 MOST = 40
@@ -68,7 +82,21 @@ def courses() -> set[str]:
     return out
 
 
-def _action(action, where: str) -> list[str]:
+@lru_cache(maxsize=1)
+def paths() -> frozenset[str]:
+    """The paths there are, by the ids an action names them by: a subject's
+    key, and `skill.<its key>` (pathById in lib/paths/paths.dart)."""
+    doc = json.loads((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
+    return frozenset(subjects()) | {f"skill.{k}" for k in (doc.get("skills") or {})}
+
+
+@lru_cache(maxsize=1)
+def tabs() -> tuple[str, ...]:
+    return kit.dart_strings(str(kit.ROOT / "lib" / "widgets" / "remote_action.dart"), "names")
+
+
+def action(action, where: str) -> list[str]:
+    """What a button, a section or a page opens."""
     actions = kit.messages("kMessageActions")
     if not isinstance(action, dict):
         return [f"{where}: is {{\"open\": …}}, one of {kit.listed(actions)}"]
@@ -77,7 +105,7 @@ def _action(action, where: str) -> list[str]:
     if open_ not in actions:
         return problems + [f"{where}.open: is one of {kit.listed(actions)}"]
     cid = action.get("id")
-    if open_ in ("card", "book", "course", "subject") and not isinstance(cid, str):
+    if open_ in ("card", "book", "course", "subject", "path", "page", "tab") and not isinstance(cid, str):
         return problems + [f"{where}.id: names the {open_} to open"]
     if open_ == "card":
         c = bank().get(cid)
@@ -91,11 +119,41 @@ def _action(action, where: str) -> list[str]:
         problems.append(f"{where}.id: {cid!r} is not a course the app has")
     elif open_ in ("subject", "courses") and cid is not None and cid not in subjects():
         problems.append(f"{where}.id: {cid!r} is not a subject ({kit.listed(sorted(subjects()))})")
+    elif open_ == "path" and cid not in paths():
+        problems.append(f"{where}.id: {cid!r} is not a path (a subject's key, or skill.<its key>)")
+    elif open_ == "tab" and cid not in tabs():
+        problems.append(f"{where}.id: {cid!r} is not a tab ({kit.listed(tabs())})")
+    elif open_ == "page":
+        problems += _page(cid, f"{where}.id")
     if open_ == "url":
         url = action.get("url")
         u = urlparse(url) if isinstance(url, str) else None
         if u is None or u.scheme != "https" or u.netloc not in (HOST, f"www.{HOST}"):
             problems.append(f"{where}.url: is a page of our own site, https://{HOST}/…; a message never sends a reader anywhere else")
+    return problems
+
+
+def _page(page, where: str) -> list[str]:
+    from parts import pages
+
+    if page in pages.ids():
+        return []
+    return [f"{where}: {page!r} is not one of remote/pages/ ({kit.listed(pages.ids()) or 'there are none'})"]
+
+
+def _values(m: dict, w: str) -> list[str]:
+    """The names in braces: ones the app fills in, and never before a build
+    that would write the braces out."""
+    values = kit.messages("kMessageValues")
+    said = [text for k in ("kicker", "title", "body", "button", "later") for _, text in kit.each_word(m.get(k))]
+    points = m.get("points") if isinstance(m.get("points"), list) else []
+    said += [text for p in points if isinstance(p, dict) for k in POINT for _, text in kit.each_word(p.get(k))]
+    named = {n for text in said for n in _NAMED.findall(text)}
+    problems = [f"{w}: {{{n}}} is not something the app fills in ({kit.listed(f'{{{v}}}' for v in values)})" for n in sorted(named - set(values))]
+    audience = m.get("audience") if isinstance(m.get("audience"), dict) else {}
+    new = m.get("place") == "open" or m.get("style") in ("window", "page") or any(k in audience for k in SINCE) or "minBuild" in audience
+    if named and not new:
+        problems.append(f"{w}: an older build would write the braces out: say who it is for by one of {kit.listed(SINCE)}, or by minBuild")
     return problems
 
 
@@ -110,6 +168,7 @@ def check(doc) -> list[str]:
     if len(msgs) > MOST:
         return [f"messages: holds {len(msgs)}; at most {MOST} — take down the ones that are over"]
     places, styles = kit.messages("kMessagePlaces"), kit.messages("kMessageStyles")
+    rises = kit.messages("kMessageRises")
     problems, ids = [], set()
     for i, m in enumerate(msgs):
         w = f"messages[{i}]"
@@ -129,19 +188,44 @@ def check(doc) -> list[str]:
         style = m.get("style", "card")
         if style not in styles:
             problems.append(f"{w}.style: is one of {kit.listed(styles)}")
+        if m.get("place") == "open" and style in styles and style not in rises:
+            problems.append(f"{w}: as the app opens a message rises over it: {kit.listed(rises)}")
+        if m.get("place") != "open" and style in ("window", "page"):
+            problems.append(f"{w}: a {style} comes as the app opens: `place` is `open`")
         problems += kit.words(m.get("title"), f"{w}.title", LIMITS["title"])
-        for k in ("kicker", "body", "button"):
+        for k, whose in ONLY.items():
+            if k in m and style != whose:
+                problems.append(f"{w}.{k}: only a {whose} has one")
+        for k in ("kicker", "body", "button", "later"):
             if k in m:
                 problems += kit.words(m[k], f"{w}.{k}", LIMITS[k])
-        if style == "banner":
-            for k, limit in BANNER.items():
+        for kind, room, instead in (("banner", BANNER, "make it a card"), ("window", WINDOW, "say the rest in its `points`")):
+            for k, limit in room.items() if style == kind else ():
                 for lang, text in kit.each_word(m.get(k)):
                     if len(text) > limit:
-                        problems.append(f"{w}.{k}.{lang}: a banner holds {limit} characters here ({len(text)}); make it a card")
+                        problems.append(f"{w}.{k}.{lang}: a {kind} holds {limit} characters here ({len(text)}); {instead}")
+        if style == "page":
+            problems += _page(m.get("page"), f"{w}.page")
+        if "points" in m:
+            points = m["points"]
+            if not isinstance(points, list) or not 1 <= len(points) <= 3:
+                problems.append(f"{w}.points: is one to three things to say, each a title and a line")
+            else:
+                for n, point in enumerate(points):
+                    if not isinstance(point, dict) or set(point) - set(POINT):
+                        problems.append(f"{w}.points[{n}]: is {{\"title\": …, \"line\": …}}")
+                        continue
+                    problems += kit.words(point.get("title"), f"{w}.points[{n}].title", POINT["title"])
+                    problems += kit.words(point.get("line"), f"{w}.points[{n}].line", POINT["line"], required=False)
+        if "picture" in m:
+            u = urlparse(m["picture"]) if isinstance(m["picture"], str) else None
+            if u is None or u.scheme != "https" or u.netloc not in (HOST, f"www.{HOST}"):
+                problems.append(f"{w}.picture: is a picture of our own site, https://{HOST}/…")
+        problems += _values(m, w)
         if "button" in m and "action" not in m:
             problems.append(f"{w}.button: a button needs an action to open")
         if "action" in m:
-            problems += _action(m["action"], f"{w}.action")
+            problems += action(m["action"], f"{w}.action")
         subject = m.get("subject")
         if subject is not None and subject not in subjects():
             problems.append(f"{w}.subject: {subject!r} is not a subject ({kit.listed(sorted(subjects()))})")
@@ -153,6 +237,8 @@ def check(doc) -> list[str]:
                 problems.append(f"{w}.{k}: is a whole number, {low} to {high}")
         if "dismissible" in m and not isinstance(m["dismissible"], bool):
             problems.append(f"{w}.dismissible: is true or false")
-        if style == "sheet" and m.get("dismissible") is False:
-            problems.append(f"{w}: a sheet can always be closed; leave dismissible out")
+        if style in rises and m.get("dismissible") is False:
+            problems.append(f"{w}: a {style} can always be closed; leave dismissible out")
+        if m.get("place") == "open" and "audience" not in m and "times" not in m:
+            problems.append(f"{w}: what rises over the app is for somebody, or for so many times: `audience` or `times`")
     return problems

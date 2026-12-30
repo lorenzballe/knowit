@@ -12,7 +12,9 @@ of Today played by hand (`remote/today.json`), cards published from the
 server (`remote/cards/<id>/`, whose pages go to `web/cards/remote/`) and
 books (`remote/books/<id>/`: covers, new books, their summaries and voice,
 whose files go to `web/cards/remote/books/`, and whose covers and summaries
-the build carries too, in `assets/books/`).
+the build carries too, in `assets/books/`), how the app is dressed
+(`remote/style.json`) and whole screens (`remote/pages/<id>/`, whose pages go
+to `web/cards/remote/screens/`).
 Each is checked by its own part of `tool/remote/check.py` first; nothing is
 written while any of them fails.
 
@@ -39,6 +41,7 @@ sys.path.insert(0, str(HERE))
 import check  # noqa: E402
 from parts import books as books_part  # noqa: E402
 from parts import cards as cards_part  # noqa: E402
+from parts import pages as pages_part  # noqa: E402
 
 # The pages of the cards published from the server (parts/cards.py), each
 # named in the document by the hash of what is in it.
@@ -60,6 +63,8 @@ def build(parts: dict) -> dict:
     body["cards"] = cards_part.published(body.get("cards"))
     # And the books without their files.
     body["books"] = books_part.published(body.get("books"))
+    # And the whole screens without theirs.
+    body["pages"] = pages_part.published(body.get("pages"))
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
     return {"schema": SCHEMA, "hash": digest, **{k: v for k, v in body.items() if k != "schema"}}
@@ -178,27 +183,31 @@ def main(argv: list[str] | None = None) -> int:
     book_files = books_part.files_of(parts.get("books"))
     book_assets = books_part.assets_of(parts.get("books"))
     books_ok = tree_current(books_part.PUBLISHED, book_files) and tree_current(books_part.ASSETS, book_assets)
+    screens = pages_part.files_of(parts.get("pages"))
+    screens_ok = tree_current(pages_part.PUBLISHED, screens)
     embedded_ok = read_embedded() == text
     published_ok = PUBLISHED.exists() and PUBLISHED.read_text(encoding="utf-8") == text
     version_ok = VERSION.exists() and VERSION.read_text(encoding="utf-8") == version_note(doc)
     if args.check:
-        if embedded_ok and published_ok and version_ok and pages_ok and books_ok:
+        if embedded_ok and published_ok and version_ok and pages_ok and books_ok and screens_ok:
             print(f"remote document {doc['hash']}: both copies current")
             return 0
         print("stale:" + ("" if embedded_ok else " lib/remote/embedded_config.dart")
               + ("" if published_ok else " web/remote/config.json")
               + ("" if version_ok else " web/remote/version.json")
               + ("" if pages_ok else " web/cards/remote/")
-              + ("" if books_ok else " web/cards/remote/books/ assets/books/"))
+              + ("" if books_ok else " web/cards/remote/books/ assets/books/")
+              + ("" if screens_ok else " web/cards/remote/screens/"))
         print("run python3 tool/remote/bundle.py")
         return 1
 
-    if embedded_ok and published_ok and version_ok and pages_ok and books_ok:
+    if embedded_ok and published_ok and version_ok and pages_ok and books_ok and screens_ok:
         print(f"remote document {doc['hash']}: nothing to do")
         return 0
     write_pages(pages)
     write_tree(books_part.PUBLISHED, book_files)
     write_tree(books_part.ASSETS, book_assets)
+    write_tree(pages_part.PUBLISHED, screens)
     EMBEDDED.parent.mkdir(parents=True, exist_ok=True)
     PUBLISHED.parent.mkdir(parents=True, exist_ok=True)
     EMBEDDED.write_text(render_dart(text), encoding="utf-8")

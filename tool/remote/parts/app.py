@@ -71,7 +71,11 @@ OWN_SITE = ("https://astutetheapp.com/", "https://www.astutetheapp.com/")
 AUDIENCE_KEYS = (
     "platforms", "minBuild", "maxBuild", "languages", "plus", "trial", "minDays", "maxDays",
     "from", "until", "weekdays", "hours", "rollout", "salt", "all", "any", "not",
+    "gift", "lapsed", "doneToday", "freeLeft", "doneDays", "streak", "read",
 )
+# What the app counts of its reader, and the most each can be: at least so
+# many, `3`, or from so many to so many, `[3, 7]`.
+COUNTED = {"freeLeft": 90, "doneDays": 30, "streak": 3650, "read": 10000}
 
 _TIME = re.compile(r"^(\d{2}):(\d{2})$")
 
@@ -155,6 +159,13 @@ def check_audience(rule, where: str) -> list[str]:
         elif key == "trial":
             if not isinstance(value, bool):
                 problems.append(f"{at}: is true (Astute+ on a trial or a gift) or false (everybody else)")
+        elif key in ("gift", "lapsed", "doneToday"):
+            if not isinstance(value, bool):
+                problems.append(f"{at}: is true or false")
+        elif key in COUNTED:
+            ends = value if isinstance(value, list) else [value]
+            if not 1 <= len(ends) <= 2 or any(not _whole(n) or not 0 <= n <= COUNTED[key] for n in ends) or ends != sorted(ends):
+                problems.append(f"{at}: is the least there are, or [the least, the most], 0 to {COUNTED[key]}")
         elif key in ("from", "until"):
             if _day(value) is None:
                 problems.append(f"{at}: is a date, like \"2026-10-20\"")

@@ -646,8 +646,24 @@ def divider(section: dict) -> list[str]:
 
 
 def web(section: dict) -> list[str]:
-    problems = _fields(section, WORDS | {"html", "height"})
-    problems += _words(section, "html", required=True)
+    problems = _fields(section, WORDS | {"html", "page", "height", "action", "label", "wide"})
+    if ("html" in section) == ("page" in section):
+        problems.append("holds a page written out, `html`, or names one of ours, `page` (remote/pages/<id>/)")
+    problems += _words(section, "html")
+    problems += _words(section, "label")
+    if "page" in section:
+        from parts import pages
+
+        if section["page"] not in pages.ids():
+            problems.append(f"`page` {section['page']!r} is not one of remote/pages/ ({kit.listed(pages.ids()) or 'there are none'})")
+    if "wide" in section and not isinstance(section["wide"], bool):
+        problems.append("`wide` is true or false: from side to side, or with the page's margins")
+    if "action" in section:
+        from parts import messages
+
+        problems += messages.action(section["action"], "`action`")
+        if "label" not in section and "title" not in section and "page" not in section:
+            problems.append("the whole section is one button: `label` says to a screen reader what it opens")
     if "height" not in section:
         problems.append("needs `height`, how tall the page is shown, 40 to 1200 points")
     problems += _number(section, "height", 40, 1200, "how tall the page is shown, 40 to 1200 points")

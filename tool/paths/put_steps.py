@@ -10,7 +10,8 @@ its courses).
     {"steps": {"prices-tricks": {"kind": "match", …}},
      "chapters": {"prices": {"prices-tricks": 1}}}
 
-A chapter in two paths gets them in both. A step already there is written
+A chapter in two paths gets them in both; where one of the two has fewer
+steps than that, the step stands last in it. A step already there is written
 again, in its new place. Then: python3 tool/remote/check.py, and
 python3 tool/remote/bundle.py.
 """
@@ -67,7 +68,7 @@ def _end(text: str, start: int) -> int:
 
 def placed(steps: list, where: dict[str, int]) -> list:
     """[steps] of a chapter with the ones [where] names among them, each
-    after so many of the others."""
+    after so many of the others, or last where there are not so many."""
     kept = [s for s in steps if not (isinstance(s, str) and s.startswith("step:") and s[5:] in where)]
     out, met = [f"step:{n}" for n, at in where.items() if at == 0], 0
     for s in kept:
@@ -75,10 +76,7 @@ def placed(steps: list, where: dict[str, int]) -> list:
         if not (isinstance(s, str) and s.startswith("step:")):
             met += 1
             out += [f"step:{n}" for n, at in where.items() if at == met]
-    missing = [n for n in where if f"step:{n}" not in out]
-    if missing:
-        raise ValueError(f"there are {met} other steps, and {', '.join(missing)} is after more than that")
-    return out
+    return out + [f"step:{n}" for n, at in where.items() if at > met]
 
 
 def put(text: str, chapters: dict[str, dict[str, int]]) -> str:

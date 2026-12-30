@@ -53,7 +53,7 @@ ART_NOT = re.compile(r"<script|<image|<text|<foreignObject|\bon\w+=|https?://(?!
 
 TITLE, ASK = 34, 84
 
-KINDS = ("read", "match", "order", "sort", "guess", "side", "spot", "talk")
+KINDS = ("read", "match", "order", "sort", "guess", "side", "spot", "talk", "page")
 LOOKS = ("ad", "mail", "post", "news", "letter")
 
 # The words the steps say of themselves, whatever is in them, and the most
@@ -142,7 +142,7 @@ def _match(step: dict, where: str) -> list[str]:
     if out:
         return out
     for i, pair in enumerate(pairs):
-        out += _row(pair, f"{where}.pairs[{i}]", (28, 58, 130))
+        out += _row(pair, f"{where}.pairs[{i}]", (30, 58, 130))
     if not out:
         out += _twice([p[0] for p in pairs], where, "each has one place to go")
         out += _twice([p[1] for p in pairs], where, "each has one place to go")
@@ -324,7 +324,45 @@ def _talk(step: dict, where: str) -> list[str]:
     return out
 
 
+@lru_cache(maxsize=1)
+def signs() -> tuple[str, ...]:
+    """The small drawings a step can be told by (kStepSigns)."""
+    text = (kit.ROOT / "lib" / "paths" / "act_icon.dart").read_text(encoding="utf-8")
+    start = text.index("kStepSigns = {")
+    return tuple(re.findall(r"^  '([a-z]+)':", text[start : text.index("\n};", start)], re.M))
+
+
+def _page(step: dict, where: str) -> list[str]:
+    """A page of ours that is the whole step (remote/pages/<id>/): it says how
+    far the reader is, `Astute.at`, and that it is over, `Astute.done`."""
+    from parts import pages
+
+    out = []
+    page = step.get("page")
+    if page not in pages.ids():
+        out.append(f"{where}.page: {page!r} is not one of remote/pages/ ({kit.listed(pages.ids()) or 'there are none'})")
+    else:
+        html = (pages.SOURCES / page / "page.html").read_text(encoding="utf-8")
+        if "Astute.done(" not in html:
+            out.append(f"{where}.page: {page} never says it is over (Astute.done), and a step waits for it")
+        if step.get("count", 1) != 1 and "Astute.at(" not in html:
+            out.append(f"{where}.count: {page} never says how far it is (Astute.at)")
+        if step.get("scored") and not re.search(r"Astute\.done\([^)\s]", html):
+            out.append(f"{where}.scored: {page} never says how many were right (Astute.done(right))")
+    for key, low, high in (("count", 1, 12), ("minutes", 1, 15)):
+        n = step.get(key, low)
+        if not isinstance(n, int) or isinstance(n, bool) or not low <= n <= high:
+            out.append(f"{where}.{key}: is a whole number, {low} to {high}")
+    out += kit.words(step.get("says"), f"{where}.says", 22, required=False)
+    if "sign" in step and step["sign"] not in signs():
+        out.append(f"{where}.sign: is one of {kit.listed(signs())}")
+    if "scored" in step and not isinstance(step["scored"], bool):
+        out.append(f"{where}.scored: is true or false (whether it says how many were right)")
+    return out
+
+
 FIELDS = {
+    "page": {"page", "count", "minutes", "says", "sign", "scored"},
     "read": {"pages", "source"}, "match": {"pairs"}, "order": {"items", "from", "to", "why"}, "sort": {"sides", "items"},
     "guess": {"items"}, "side": {"items"}, "spot": {"look", "from", "head", "lines", "marks"}, "talk": {"who", "turns"},
 }
@@ -353,9 +391,11 @@ def _step(name: str, step, taken: dict) -> list[str]:
         for k in sorted(set(step) - {"kind", "title", "ask", "cards"} - FIELDS[kind]) if not k.startswith("_")
     ]
     out += kit.words(step.get("title"), f"{where}.title", TITLE) + kit.words(step.get("ask"), f"{where}.ask", ASK)
-    out += _cards(step.get("cards"), f"{where}.cards")
+    # A page that shows a thing for itself takes it from nobody.
+    if kind != "page" or "cards" in step:
+        out += _cards(step.get("cards"), f"{where}.cards")
     out += kit.words(step.get("source"), f"{where}.source", 120, required=False)
-    own = {"read": _read, "match": _match, "order": _order, "sort": _sort, "spot": _spot, "talk": _talk}
+    own = {"read": _read, "match": _match, "order": _order, "sort": _sort, "spot": _spot, "talk": _talk, "page": _page}
     if kind in own:
         return out + own[kind](step, where)
     return out + (_guess if kind == "guess" else _side)(step, where, taken)
