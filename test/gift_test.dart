@@ -913,6 +913,179 @@ void main() {
     });
   });
 
+  // The store's own free days, over and never paid past: the same page, the
+  // day after, for whoever tried the plan and let it go.
+  group('the morning after the store\'s free days', () {
+    /// What the store holds for a reader whose free days began on [from] and
+    /// ended [days] later, [now] or not.
+    EntitlementInfo tried(
+      DateTime from, {
+      int days = 14,
+      bool active = false,
+      PeriodType as = PeriodType.trial,
+    }) => EntitlementInfo(
+      kPlusEntitlement,
+      active,
+      false,
+      from.toUtc().toIso8601String(),
+      from.toUtc().toIso8601String(),
+      'com.astuto.app.plus.yearly',
+      true,
+      periodType: as,
+      expirationDate: from.add(Duration(days: days)).toUtc().toIso8601String(),
+    );
+
+    /// The reader on [now], past the first run, with no gift behind them.
+    Future<AppState> on(
+      DateTime now, {
+      Map<String, Object> prefs = const {},
+    }) async {
+      SharedPreferences.setMockInitialValues({
+        'knowit.onboarded': true,
+        'knowit.installedOn': '2026-10-01',
+        ...prefs,
+      });
+      final AppState app = AppState(
+        hasPermission: () async => true,
+        askPermission: () async => true,
+        arm: (_) async {},
+        disarm: () async {},
+        pushWidget: (_) async {},
+        clock: () => now,
+      );
+      await app.init();
+      return app;
+    }
+
+    final DateTime from = _at(_first, hour: 9);
+    DateTime after(int days) =>
+        DateTime(from.year, from.month, from.day + days, 11);
+
+    test(
+      'due once they are over, for two weeks, and not while they run',
+      () async {
+        store.holdForTest(tried(from));
+        expect(trialEndDue(await on(after(14))), isTrue);
+        expect(trialEndDue(await on(after(27))), isTrue);
+        expect(trialEndDue(await on(after(28))), isFalse, reason: 'long gone');
+        // The last day, before the hour it ends at.
+        final AppState last = await on(
+          DateTime(from.year, from.month, from.day + 14, 8),
+        );
+        expect(trialEndDue(last), isFalse);
+        store.holdForTest(tried(from, active: true));
+        expect(trialEndDue(await on(after(3))), isFalse);
+      },
+    );
+
+    test('never to who paid, who never tried, who has begun the day, nor '
+        'with the switch off', () async {
+      store.holdForTest(tried(from, as: PeriodType.normal));
+      expect(trialEndDue(await on(after(14))), isFalse);
+      store.holdForTest(null);
+      expect(trialEndDue(await on(after(14))), isFalse);
+
+      store.holdForTest(tried(from));
+      final AppState begun = await on(after(14));
+      begun.todayIndex = 1;
+      expect(trialEndDue(begun), isFalse);
+
+      Remote.adopt(
+        RemoteConfig.parse(
+          jsonEncode({
+            'schema': 1,
+            'hash': 'trial-end-off',
+            'app': {
+              'flags': {'trial.endPage': false},
+            },
+          }),
+        ),
+      );
+      expect(trialEndDue(await on(after(14))), isFalse);
+    });
+
+    test('said once for each: the same free days never again, others '
+        'another time', () async {
+      store.holdForTest(tried(from));
+      final AppState app = await on(after(14));
+      await app.notedTrialEnd(store.freeDays!.ends);
+      expect(trialEndDue(app), isFalse);
+      // The phone remembers it.
+      final AppState reopened = AppState(
+        hasPermission: () async => true,
+        askPermission: () async => true,
+        arm: (_) async {},
+        disarm: () async {},
+        pushWidget: (_) async {},
+        clock: () => after(15),
+      );
+      await reopened.init();
+      expect(trialEndDue(reopened), isFalse);
+      store.holdForTest(tried(from.add(const Duration(days: 1)), days: 14));
+      expect(trialEndDue(reopened), isTrue);
+    });
+
+    testWidgets('rises over Today with their numbers, and "Keep Astute+" is '
+        'the paywall; one page where the gift is over too', (tester) async {
+      final said = _Said();
+      Analytics.useForTest(said);
+      final DateTime now = DateTime.now();
+      final DateTime start = DateTime(now.year, now.month, now.day - 15, 9);
+      store.holdForTest(tried(start));
+      final List<String> read = [
+        for (int i = 2; i < 12; i++)
+          dateKey(DateTime(start.year, start.month, start.day + i)),
+      ];
+      SharedPreferences.setMockInitialValues({
+        'knowit.onboarded': true,
+        'knowit.installedOn': dateKey(
+          DateTime(start.year, start.month, start.day - 8),
+        ),
+        // The new reader's week, over before the store's days began.
+        'knowit.giftFrom': dateKey(
+          DateTime(start.year, start.month, start.day - 8),
+        ),
+        'knowit.giftDays': 7,
+        'knowit.giftGiven': true,
+        'knowit.completedDates': read,
+        'knowit.lastCompletionDate': read.last,
+        'knowit.pushAsked': true,
+        'knowit.accountOffered': true,
+        'knowit.widgetAsked': true,
+        'knowit.reviewAsked': true,
+        'knowit.placeAsks': 9,
+      });
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester, 30);
+
+      expect(find.byType(GiftEndScreen), findsOneWidget);
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('gift-end-eyebrow')))
+            .data,
+        _en.trialEndEyebrow.toUpperCase(),
+      );
+      expect(said.of('gift end shown').single['of'], 'trial');
+      final AppState app = tester
+          .widget<AstutoRoot>(find.byType(AstutoRoot, skipOffstage: false))
+          .app;
+      expect(app.trialEndShownFor, dateKey(store.freeDays!.ends));
+      expect(app.giftEndShownOn, isNotNull, reason: 'one page for both');
+
+      await tester.tap(find.byKey(const ValueKey('gift-end-keep')));
+      await _settle(tester, 14);
+      expect(find.byType(PaywallScreen), findsOneWidget);
+      expect(said.of('paywall shown').last['source'], 'trial end');
+
+      Navigator.of(tester.element(find.byType(PaywallScreen))).pop();
+      await _settle(tester, 14);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(const AstutoApp());
+      await _settle(tester, 30);
+      expect(find.byType(GiftEndScreen), findsNothing);
+    });
+  });
+
   group('the profile', () {
     testWidgets('says the gift and until when, and opens the paywall, not the '
         'store\'s screen', (tester) async {

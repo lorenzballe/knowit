@@ -483,11 +483,10 @@ abstract final class Audience {
     }
   }
 
-  /// Whether [n] is in [range]: `[least, most]`, or one number for exactly
-  /// that many; no most, `[least]`, for that many or more.
+  /// Whether [n] is in [range]: one number, `3` or `[3]`, for that many or
+  /// more; `[3, 7]` from the least to the most, `[3, 3]` for three alone.
   static bool _between(int n, Object? range) => switch (range) {
-    final num only => n == only,
-    [final num least] => n >= least,
+    final num least || [final num least] => n >= least,
     [final num least, final num most] => n >= least && n <= most,
     _ => false,
   };

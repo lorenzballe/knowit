@@ -1652,8 +1652,13 @@ void main() {
         final shelf = data['shelf'] as Map<String, String>;
         expect(shelf.keys, orderedEquals((data['ahead'] as Map).keys));
         final DateTime now = DateTime.now();
-        List<Pill> wheel(DateTime day) =>
-            wheelOn(day, many: AppState.kWidgetShelf);
+        // None for grown-ups only, none that says where the reader lives: a
+        // home screen is seen by whoever is near it.
+        List<Pill> wheel(DateTime day) => wheelOn(
+          day,
+          many: AppState.kWidgetShelf,
+          left: (p) => p.mature || p.isAboutAPlace,
+        );
         final List<Pill> picked = wheel(now);
         final today = cardsIn(shelf[dateKey(now)]);
         expect(today, hasLength(AppState.kWidgetShelf));
