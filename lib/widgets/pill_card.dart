@@ -38,6 +38,7 @@ import 'source_foot.dart';
 import 'subject_icon.dart';
 import 'web/page_messages.dart';
 import 'web/web_card_face.dart';
+import 'web/page_turn.dart';
 import 'web/web_card_page.dart';
 
 /// Full-bleed, one-colour-per-topic card — the "card is the screen" look,
@@ -303,7 +304,7 @@ class PillCard extends StatelessWidget {
       ink: pill.ink,
       ground: pill.color,
       onToggle: onLike,
-      child: card,
+      child: TurningCard(page: flipped ? null : page, child: card),
     );
   }
 
@@ -560,10 +561,13 @@ class PillCard extends StatelessWidget {
                       if (isReview || isOwn) ...[
                         const Gap.across(9),
                         Container(
-                          padding: margins(context, const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 4,
-                          )),
+                          padding: margins(
+                            context,
+                            const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 4,
+                            ),
+                          ),
                           decoration: BoxDecoration(
                             color: pill.wash,
                             borderRadius: rounded(999),
@@ -724,10 +728,7 @@ class PlacePill extends StatelessWidget {
     final Color muted = quietInk(ink, 0.72);
     final Widget pill = Container(
       padding: margins(context, const EdgeInsets.fromLTRB(7, 4, 10, 4)),
-      decoration: BoxDecoration(
-        color: wash,
-        borderRadius: rounded(999),
-      ),
+      decoration: BoxDecoration(color: wash, borderRadius: rounded(999)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1465,9 +1466,8 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
 
   /// Whether an answer taken asks for something more before the card turns:
   /// how sure, on a card with a right answer; why, on one without.
-  bool get _asksMore => widget.pill.isGraded
-      ? SureAsk.of(widget.pill)
-      : kCardsWhy.value > 0;
+  bool get _asksMore =>
+      widget.pill.isGraded ? SureAsk.of(widget.pill) : kCardsWhy.value > 0;
 
   void _commit(String response) {
     // Taken already: nothing more is, until the card has turned.
@@ -1917,7 +1917,10 @@ class _AskFaceState extends State<_AskFace> with TickerProviderStateMixin {
         if (_hintOpen)
           Container(
             width: double.infinity,
-            padding: margins(context, const EdgeInsets.fromLTRB(14, 12, 14, 13)),
+            padding: margins(
+              context,
+              const EdgeInsets.fromLTRB(14, 12, 14, 13),
+            ),
             decoration: BoxDecoration(
               color: pill.wash,
               borderRadius: rounded(14),
@@ -2422,7 +2425,10 @@ class _NumberInputState extends State<_NumberInput> {
           child: LayoutBuilder(
             builder: (context, box) => Container(
               height: 54,
-              padding: margins(context, const EdgeInsets.symmetric(horizontal: 16)),
+              padding: margins(
+                context,
+                const EdgeInsets.symmetric(horizontal: 16),
+              ),
               decoration: BoxDecoration(
                 // Filled, never outlined: a touch deeper than the panels'
                 // wash, which leaned on a hairline to stand off the card.
@@ -2653,10 +2659,10 @@ class _ChoiceButton extends StatelessWidget {
           // Filled at once, not faded in: a key that is down is down.
           child: Container(
             width: double.infinity,
-            padding: margins(context, const EdgeInsets.symmetric(
-              horizontal: padX,
-              vertical: padY,
-            )),
+            padding: margins(
+              context,
+              const EdgeInsets.symmetric(horizontal: padX, vertical: padY),
+            ),
             // Filled, never outlined: the option a touch deeper than the
             // card's panels, the reader's own read again deeper still. The
             // edge keeps its width, clear, so nothing inside moves.
@@ -2831,7 +2837,10 @@ class _ConfidenceStep extends StatelessWidget {
         child: _Press(
           onTap: onPick == null ? null : () => onPick!(level),
           child: Container(
-            padding: margins(context, EdgeInsets.symmetric(horizontal: padX, vertical: 13)),
+            padding: margins(
+              context,
+              EdgeInsets.symmetric(horizontal: padX, vertical: 13),
+            ),
             alignment: padX == 0 ? Alignment.center : null,
             decoration: BoxDecoration(
               // Filled, never outlined (see _ChoiceButton).
@@ -2994,10 +3003,7 @@ class _ReasonStepState extends State<_ReasonStep> {
           child: Container(
             height: 46,
             width: double.infinity,
-            decoration: BoxDecoration(
-              color: ink,
-              borderRadius: rounded(14),
-            ),
+            decoration: BoxDecoration(color: ink, borderRadius: rounded(14)),
             alignment: Alignment.center,
             child: Text(
               written

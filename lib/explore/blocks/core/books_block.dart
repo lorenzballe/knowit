@@ -1303,11 +1303,9 @@ class BookScreen extends StatelessWidget implements NamedScreen {
               ),
               children: [
                 Center(
-                  child: BookCover(
-                    book: book,
-                    width: 168,
-                    listenMark: BookCover.canListen(app, book),
-                  ),
+                  // No headphones on its foot, as on a shelf: Listen stands
+                  // right under it, and they lay over the author's name.
+                  child: BookCover(book: book, width: 168),
                 ),
                 const Gap(22),
                 Text(

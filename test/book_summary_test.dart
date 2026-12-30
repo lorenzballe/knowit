@@ -7,6 +7,7 @@
 // times the text, at night and on paper. No sound and no server: the queue is
 // silent and walked by hand (test/listen/silent_audio.dart), and the
 // function's answers are made up.
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ import 'package:astuto/screens/paywall_screen.dart';
 import 'package:astuto/state/app_state.dart';
 import 'package:astuto/sync/book_audio_client.dart';
 import 'package:astuto/theme.dart';
+import 'package:astuto/widgets/play_wait.dart';
 
 import 'explore/core_harness.dart';
 import 'listen/silent_audio.dart';
@@ -683,6 +685,31 @@ void main() {
         BookAudioWhyNot.unavailable,
       ),
     );
+  });
+
+  testWidgets('while a part is on its way the small player turns, as the '
+      'button on the page does, and shows play or pause once it is here', (
+    tester,
+  ) async {
+    final AppState app = await readyApp({'knowit.plus': true});
+    final Completer<BookAudioReply> late = Completer();
+    BookAudioClient.call = (book, part, {required date, required tz}) =>
+        late.future;
+    await tester.pumpWidget(frame(app, const Scaffold()));
+    final Finder wait = find.descendant(
+      of: find.byKey(const ValueKey('book-mini-player')),
+      matching: find.byType(PlayWait),
+    );
+    final Future<BookPlayer> playing = play(app, 'sapiens');
+    await settle(tester, 3);
+    expect(wait, findsOneWidget);
+    late.complete(BookAudioClip(url: Uri.parse('https://clips.test/a.mp3')));
+    final BookPlayer player = await playing;
+    await settle(tester, 3);
+    expect(wait, findsNothing);
+    await player.stop();
+    await settle(tester, 3);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a page under the host makes room for the small player as a '

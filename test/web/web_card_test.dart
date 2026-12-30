@@ -14,6 +14,7 @@ import 'package:astuto/widgets/web/card_kit.dart';
 import 'package:astuto/widgets/web/fake_web_surface.dart';
 import 'package:astuto/widgets/web/page_gestures.dart';
 import 'package:astuto/widgets/web/page_messages.dart';
+import 'package:astuto/widgets/web/page_turn.dart';
 import 'package:astuto/widgets/web/web_card_face.dart';
 import 'package:astuto/widgets/web/web_card_page.dart';
 import 'package:astuto/widgets/web/web_surface.dart';
@@ -186,6 +187,45 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
   }
+
+  testWidgets('a page that answers turns its card over: the card narrows to '
+      'its edge, the page is told to change face there, and it opens again', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_Deck(deck: [_card('a')], answers: [], stints: []));
+    await settle(tester);
+    expect(kit.asked.single.turns, isTrue);
+    final FakeWebSurface page = FakeWebSurface.made.single;
+    Iterable<Object?> halves() => page.told.where((m) => m['t'] == 'half');
+    double width() => tester
+        .widget<Transform>(
+          find
+              .descendant(
+                of: find.byType(TurningCard),
+                matching: find.byType(Transform),
+              )
+              .first,
+        )
+        .transform
+        .storage[0];
+
+    page.say(const PageTurn());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(width(), lessThan(.95));
+    expect(halves(), isEmpty);
+    await tester.pump(const Duration(milliseconds: 40));
+    expect(halves(), hasLength(1));
+    expect(width(), lessThan(.05));
+    await settle(tester);
+    expect(width(), 1);
+
+    // And again at a tap, which the page asks for in the same way.
+    page.say(const PageTurn());
+    await settle(tester);
+    expect(halves(), hasLength(2));
+    expect(width(), 1);
+  });
 
   testWidgets('a card is held out of sight until its page has drawn, then '
       'comes in whole', (tester) async {

@@ -239,6 +239,8 @@
   "courses.text": {"type": "count", "default": 19, "min": 16, "max": 24},
   "courses.decks": {"type": "count", "default": 0, "min": 0, "max": 1},
   "goals.head": {"type": "count", "default": 412, "min": 280, "max": 520},
+  "card.turnMs": {"type": "count", "default": 360, "min": 0, "max": 900},
+  "mix.glow": {"type": "count", "default": 0, "min": 0, "max": 100},
   "card.waits": {"type": "count", "default": 1, "min": 0, "max": 1},
   "continue.courses": {"type": "count", "default": 1, "min": 0, "max": 3},
   "card.retryEvery": {"type": "count", "default": 4, "min": 2, "max": 60},
@@ -454,6 +456,7 @@
   "act.tile": {"type": "count", "default": 19, "min": 14, "max": 26},
   "act.foot": {"type": "count", "default": 96, "min": 64, "max": 160},
   "act.read": {"type": "count", "default": 24, "min": 16, "max": 30},
+  "act.readAt": {"type": "count", "default": 42, "min": 0, "max": 100},
   "act.readTitle": {"type": "count", "default": 70, "min": 32, "max": 96},
   "act.talk": {"type": "count", "default": 42, "min": 24, "max": 60},
   "sixth.says": {

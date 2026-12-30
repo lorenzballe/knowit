@@ -31,6 +31,7 @@ import 'today_cover.dart';
 import 'place_line.dart';
 import 'source_foot.dart';
 import 'web/page_messages.dart';
+import 'web/page_turn.dart';
 import 'web/web_card_face.dart';
 import 'web/web_card_page.dart';
 import 'web/web_surface.dart';
@@ -522,6 +523,7 @@ class _PillCardStackState extends State<PillCardStack>
         ? context.l10n.forYouChip
         : null,
     sure: SureAsk.of(pill),
+    turns: kCardTurnMs.value > 0,
     // The foot being tried, the same on a page as on a card in words, led
     // by Go deeper's name in the reader's language, with Why this card
     // beside it where the deck has one to open (source_foot.dart).

@@ -30,6 +30,7 @@ import 'hard_ring.dart';
 import 'pill_card.dart';
 import 'source_foot.dart';
 import 'web/page_messages.dart';
+import 'web/page_turn.dart';
 import 'web/web_card_page.dart';
 import 'web/web_surface.dart';
 
@@ -214,6 +215,7 @@ class _FullCardScreenState extends State<FullCardScreen> {
       final Answer a => pill.challenge.accepts(a.response) ? 'right' : 'wrong',
     },
     sure: SureAsk.of(pill),
+    turns: kCardTurnMs.value > 0,
     foot: sourceFoot.name,
     deeper: context.l10n.deeperTitle,
     hard: HardRing.pageOf(context, pill),
