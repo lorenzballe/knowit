@@ -74,13 +74,21 @@ const List<String> kMessageValues = [
 /// What a message's button can open.
 const List<String> kMessageActions = [
   'card',
+  'cards',
   'book',
   'course',
   'courses',
+  'lesson',
   'subject',
   'path',
   'paths',
+  'step',
+  'person',
   'skills',
+  'saved',
+  'liked',
+  'archive',
+  'notes',
   'library',
   'journey',
   'invite',
@@ -96,14 +104,20 @@ const String kMessageHost = 'astutetheapp.com';
 /// What a message opens.
 @immutable
 class MessageAction {
-  const MessageAction(this.open, {this.id, this.url});
+  const MessageAction(this.open, {this.id, this.url, this.at = 0, this.title});
 
   /// One of [kMessageActions].
   final String open;
 
-  /// The card's, book's, course's, subject's, path's or page's id, or the
-  /// tab's name, where it names one.
+  /// The card's, book's, course's, lesson's, subject's, path's, founder's or
+  /// page's id, or the tab's name, where it names one. The cards of a deck,
+  /// one after another with a comma between; a path's chapter after a slash,
+  /// `economics/prices`, and so a step of it, `economics/<the step's id>`.
   final String? id;
+
+  /// Which card of a deck it opens on, from 0, and what stands at its head.
+  final int at;
+  final String? title;
 
   /// The page, for `url`: on [kMessageHost], https.
   final String? url;
@@ -118,12 +132,26 @@ class MessageAction {
       case 'card' ||
           'book' ||
           'course' ||
+          'lesson' ||
           'subject' ||
           'path' ||
+          'step' ||
+          'person' ||
           'page' ||
           'tab':
         if (id is! String || id.isEmpty) return null;
         return MessageAction(open, id: id);
+      case 'cards':
+        if (id is! String || id.isEmpty) return null;
+        final Object? at = raw['at'], title = raw['title'];
+        return MessageAction(
+          open,
+          id: id,
+          at: at is num && at.isFinite && at > 0 ? at.round() : 0,
+          title: title is String && title.isNotEmpty && title.length <= 40
+              ? title
+              : null,
+        );
       case 'url':
         final Object? url = raw['url'];
         if (url is! String) return null;

@@ -68,7 +68,7 @@ class TheChecksKnowWhatTheAppKnows(unittest.TestCase):
         self.assertEqual(set(purpose.MOVES), names)
 
     def test_the_subjects_are_the_apps(self):
-        topics = re.search(r"kTopics = \{(.*?)\n\};", dart("lib/data/topics.dart"), re.S).group(1)
+        topics = re.search(r"kBuiltTopics = \{(.*?)\n\};", dart("lib/data/topics.dart"), re.S).group(1)
         self.assertEqual(purpose.SUBJECTS, set(re.findall(r"^  '(\w+)':", topics, re.M)))
 
     def test_the_parts_of_life_are_the_apps(self):

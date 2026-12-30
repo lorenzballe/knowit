@@ -17,6 +17,7 @@ import '../widgets/web/card_thumb.dart';
 import '../widgets/share_sheet.dart';
 import '../widgets/fit_text.dart';
 import '../widgets/quick_return.dart' show BackHeaderPage;
+import '../widgets/remote_action.dart' show TabDoor;
 import '../widgets/ui.dart';
 import 'archive_screen.dart';
 import 'pill_detail_screen.dart';
@@ -25,6 +26,34 @@ import '../analytics.dart';
 /// Which of the reader's two shelves this is: the cards they bookmarked
 /// to find again, or the cards they held down because they liked them.
 enum Shelf { saved, liked }
+
+/// Opens [shelf] over what is there. The empty shelf's way on leads to
+/// Today: by [onToday], or by the app's own door to its tabs.
+Future<void> openShelf(
+  BuildContext context,
+  AppState app,
+  Shelf shelf, {
+  void Function(BuildContext context)? onToday,
+}) => Navigator.of(context).push(
+  AstuteRoute<void>(
+    screen: shelf == Shelf.liked ? 'liked' : 'saved',
+    builder: (page) => Scaffold(
+      backgroundColor: page.p.surface,
+      body: SafeArea(
+        child: SavedScreen(
+          app: app,
+          shelf: shelf,
+          onBack: () => Navigator.of(page).pop(),
+          onBackToToday: () {
+            if (onToday != null) return onToday(page);
+            Navigator.of(page).popUntil((route) => route.isFirst);
+            TabDoor.open?.call('today');
+          },
+        ),
+      ),
+    ),
+  ),
+);
 
 class SavedScreen extends StatefulWidget implements NamedScreen {
   final AppState app;
@@ -153,14 +182,7 @@ class _SavedScreenState extends State<SavedScreen> {
                 behavior: HitTestBehavior.opaque,
                 // The archive, on either plan: the free plan's week, and
                 // inside it the lock on the days before.
-                onTap: () => Navigator.of(context).push(
-                  AstuteRoute(
-                    builder: (routeContext) => ArchiveScreen(
-                      app: app,
-                      onBack: () => Navigator.of(routeContext).pop(),
-                    ),
-                  ),
-                ),
+                onTap: () => openArchive(context, app),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 44),
                   padding: margins(context, const EdgeInsets.only(left: 10)),

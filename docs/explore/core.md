@@ -394,12 +394,23 @@ marks it (`data-drag`), and every other drag scrolls Explore. Where the phone
 has no WebView, the section is passed over, as a block the build does not know
 would be.
 
-Fields: `html` (required, one page or one per language, at most 200 KB each),
-`height` (required, 40–1200).
+Fields: `html` (one page or one per language, at most 200 KB each) or `page`
+(one of `remote/pages/`, by its id: docs/REMOTE.md, Whole screens and games of
+ours), one of the two; `height` (required, 40–1200); `wide` (`true`: from side
+to side, with no corners); `action`, as a message's button has one (the whole
+section is then one button, and the page itself hears no touch), with `label`,
+what a screen reader says of it.
 
 ```json
 {"id": "kit-page", "block": "web", "height": 220,
  "html": {"en": "<!doctype html>…", "it": "<!doctype html>…"}}
+```
+
+A page of ours small in Explore, which opens whole:
+
+```json
+{"id": "eyes", "block": "web", "page": "trust-your-eyes", "height": 260,
+ "action": {"open": "page", "id": "trust-your-eyes"}}
 ```
 
 ## The reader's own

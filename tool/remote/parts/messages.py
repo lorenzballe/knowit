@@ -91,8 +91,40 @@ def paths() -> frozenset[str]:
 
 
 @lru_cache(maxsize=1)
+def lessons() -> set[str]:
+    """Every lesson's id, as the courses' own sources have them."""
+    out = set()
+    for p in (kit.ROOT / "tool" / "courses" / "src").glob("*.json"):
+        for part in json.loads(p.read_text(encoding="utf-8")).get("parts", []):
+            out |= {lesson["id"] for lesson in part.get("lessons", [])}
+    return out
+
+
+@lru_cache(maxsize=1)
+def founders() -> set[str]:
+    """The people whose books the app has: the build's, and the server's."""
+    from parts import people
+
+    doc = json.loads((kit.ROOT / "remote" / "people.json").read_text(encoding="utf-8")) or {}
+    added = doc.get("people") if isinstance(doc, dict) else None
+    return people._built() | {p["id"] for p in added or [] if isinstance(p, dict) and "id" in p}
+
+
+@lru_cache(maxsize=None)
+def chapters(path: str) -> tuple[str, ...]:
+    """The chapters of [path], by its action's id."""
+    doc = json.loads((kit.ROOT / "remote" / "paths.json").read_text(encoding="utf-8"))
+    kind, key = ("skills", path[6:]) if path.startswith("skill.") else ("subjects", path)
+    return tuple(c["id"] for c in ((doc.get(kind) or {}).get(key) or {}).get("chapters", []))
+
+
+@lru_cache(maxsize=1)
 def tabs() -> tuple[str, ...]:
     return kit.dart_strings(str(kit.ROOT / "lib" / "widgets" / "remote_action.dart"), "names")
+
+
+# The actions that open one thing, and so name it.
+NAMED = ("card", "cards", "book", "course", "lesson", "subject", "path", "step", "person", "page", "tab")
 
 
 def action(action, where: str) -> list[str]:
@@ -100,27 +132,45 @@ def action(action, where: str) -> list[str]:
     actions = kit.messages("kMessageActions")
     if not isinstance(action, dict):
         return [f"{where}: is {{\"open\": …}}, one of {kit.listed(actions)}"]
-    problems = [f"{where}: {k!r} is not a key of an action (open, id, url)" for k in action if k not in ("open", "id", "url")]
     open_ = action.get("open")
+    keys = ("open", "id", "url") + (("at", "title") if open_ == "cards" else ())
+    problems = [f"{where}: {k!r} is not a key of an action ({', '.join(keys)})" for k in action if k not in keys]
     if open_ not in actions:
         return problems + [f"{where}.open: is one of {kit.listed(actions)}"]
     cid = action.get("id")
-    if open_ in ("card", "book", "course", "subject", "path", "page", "tab") and not isinstance(cid, str):
+    if open_ in NAMED and not isinstance(cid, str):
         return problems + [f"{where}.id: names the {open_} to open"]
-    if open_ == "card":
-        c = bank().get(cid)
-        if c is None:
-            problems.append(f"{where}.id: {cid!r} is not in tool/cards/bank")
-        elif c["disabled"]:
-            problems.append(f"{where}.id: {cid!r} is retired")
+    if open_ in ("card", "cards"):
+        deck = [i.strip() for i in cid.split(",")] if open_ == "cards" else [cid]
+        for one in deck:
+            c = bank().get(one)
+            if c is None:
+                problems.append(f"{where}.id: {one!r} is not in tool/cards/bank")
+            elif c["disabled"]:
+                problems.append(f"{where}.id: {one!r} is retired")
+        at, title = action.get("at", 0), action.get("title")
+        if isinstance(at, bool) or not isinstance(at, int) or not 0 <= at < len(deck):
+            problems.append(f"{where}.at: is the card it opens on, from 0 to {len(deck) - 1}")
+        if title is not None and (not isinstance(title, str) or not 0 < len(title) <= 40):
+            problems.append(f"{where}.title: is what stands over the cards, up to 40 letters")
     elif open_ == "book" and cid not in books():
         problems.append(f"{where}.id: {cid!r} is not a book the app has")
     elif open_ == "course" and cid not in courses():
         problems.append(f"{where}.id: {cid!r} is not a course the app has")
     elif open_ in ("subject", "courses") and cid is not None and cid not in subjects():
         problems.append(f"{where}.id: {cid!r} is not a subject ({kit.listed(sorted(subjects()))})")
-    elif open_ == "path" and cid not in paths():
-        problems.append(f"{where}.id: {cid!r} is not a path (a subject's key, or skill.<its key>)")
+    elif open_ == "lesson" and cid not in lessons():
+        problems.append(f"{where}.id: {cid!r} is not a lesson of a course the app has")
+    elif open_ == "person" and cid not in founders():
+        problems.append(f"{where}.id: {cid!r} is not one of the founders ({kit.listed(founders())})")
+    elif open_ in ("path", "step"):
+        path, _, inside = cid.partition("/")
+        if path not in paths():
+            problems.append(f"{where}.id: {path!r} is not a path (a subject's key, or skill.<its key>)")
+        elif open_ == "path" and inside and inside not in chapters(path):
+            problems.append(f"{where}.id: {inside!r} is not a chapter of {path} ({kit.listed(chapters(path))})")
+        elif open_ == "step" and not inside:
+            problems.append(f"{where}.id: names a step after its path, {path}/<the step's id>")
     elif open_ == "tab" and cid not in tabs():
         problems.append(f"{where}.id: {cid!r} is not a tab ({kit.listed(tabs())})")
     elif open_ == "page":

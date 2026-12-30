@@ -6,6 +6,7 @@
   "review.ask": {"default": true},
   "trial.firstRun": {"default": false},
   "trial.firstDay": {"default": false},
+  "trial.endPage": {"default": true},
   "trial.reverse": {"default": false},
   "trial.late": {"default": true},
   "offer.firstWeek": {"default": false},

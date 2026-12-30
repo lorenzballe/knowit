@@ -50,6 +50,7 @@ Future<void> showSkillsSheet(
   return Navigator.of(context, rootNavigator: asked)
       .push(
         AstuteRoute<void>(
+          screen: 'skills picker',
           fullscreenDialog: asked,
           builder: (page) => asked
               ? SkillsSheet.asked(

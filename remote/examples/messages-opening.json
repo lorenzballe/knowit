@@ -1,0 +1,26 @@
+{"_": "Three things that need the build of January 2027: a window over the app as it is opened, once; the line under the finished day while the gift lasts, with its last day written by the app; and a whole page of ours, one Sunday. Older builds pass over all three. Copy any of them into remote/messages.json, check and bundle.",
+ "messages": [
+  {"id": "paths-do", "place": "open", "style": "window",
+   "subject": "psychology",
+   "kicker": {"en": "New in paths", "it": "Novità nei percorsi"},
+   "title": {"en": "Paths are not only cards any more", "it": "I percorsi non sono più solo carte"},
+   "points": [
+    {"title": {"en": "Short lessons", "it": "Lezioni brevi"}, "line": {"en": "Five pages, two minutes, one idea you keep.", "it": "Cinque pagine, due minuti, un'idea che resta."}},
+    {"title": {"en": "Things to do", "it": "Cose da fare"}, "line": {"en": "Spot what is wrong in an ad, put a story in order, say where you stand.", "it": "Trova cosa non va in una pubblicità, metti in ordine una storia, di' da che parte stai."}}
+   ],
+   "button": {"en": "See the paths", "it": "Guarda i percorsi"},
+   "later": {"en": "Later", "it": "Dopo"},
+   "action": {"open": "paths"},
+   "audience": {"minDays": 3, "minBuild": 60},
+   "times": 1, "priority": 10},
+  {"id": "gift-line", "place": "today", "style": "banner",
+   "title": {"en": "Everything is open until {until}", "it": "Tutto aperto fino al {until}"},
+   "body": {"en": "See what stays, and what Astute+ keeps.", "it": "Guarda cosa resta e cosa tiene Astute+."},
+   "action": {"open": "paywall"},
+   "audience": {"gift": true, "freeLeft": [1, 3]}},
+  {"id": "sunday-eyes", "place": "open", "style": "page",
+   "page": "trust-your-eyes",
+   "title": {"en": "Trust your eyes", "it": "Fidati dei tuoi occhi"},
+   "audience": {"weekdays": [7], "read": 20, "minBuild": 60},
+   "times": 1}
+ ]}

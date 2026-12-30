@@ -45,6 +45,15 @@ int _daysBefore(DateTime today, DateTime day) => DateTime.utc(
   today.day,
 ).difference(DateTime.utc(day.year, day.month, day.day)).inDays;
 
+/// Opens the reader's archive over what is there.
+Future<void> openArchive(BuildContext context, AppState app) =>
+    Navigator.of(context).push(
+      AstuteRoute<void>(
+        builder: (page) =>
+            ArchiveScreen(app: app, onBack: () => Navigator.of(page).pop()),
+      ),
+    );
+
 /// Everything the reader has seen — artboard 70e, with the search that was
 /// already here kept over it.
 ///

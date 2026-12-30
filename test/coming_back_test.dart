@@ -29,6 +29,7 @@ import 'package:astuto/theme.dart';
 import 'package:astuto/widgets/leaving.dart';
 
 import 'explore/core_harness.dart';
+import 'paths/plain.dart';
 
 Future<void> _settle(WidgetTester tester, [int times = 12]) async {
   for (int i = 0; i < times; i++) {
@@ -92,7 +93,7 @@ LearnPath get _path => everySubjectPath().firstWhere(
 void main() {
   setUpAll(loadFonts);
   setUp(() {
-    Remote.adopt(Remote.embedded);
+    Remote.adopt(plain);
     CourseProgress.instance.resetForTests();
     BookPlayerRoom.reset();
   });

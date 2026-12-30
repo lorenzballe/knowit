@@ -3,22 +3,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A whole screen of ours</title>
-<!-- A screen that arrives from the server, with no build: remote/pages/<id>/page.html (docs/REMOTE.md, "Pages").
+<!-- A screen that arrives from the server, with no build: remote/pages/<id>/page.html (docs/REMOTE.md, "Whole screens and games of ours").
      The app puts the bridge in (window.Astute) and hands over the kit's fonts and libraries; the page reaches
      nothing else. It is shown edge to edge, or, as a step of a path, under the step's bar.
-     Look at it on three phones, day and night: node tool/remote/page_shots.cjs <id> <folder> -->
+     The colours are the app's own, by name, day and night: --app-surface, --app-raised, --app-ink, --app-muted,
+     --app-faint, --app-line, --app-line-strong, --app-inverse, --app-on-inverse, --app-link, --app-alert; and
+     --app-colour with --app-on-colour, the chapter's when it is a step. --app-text is how large the reader has the
+     phone's letters, 1 as designed.
+     Look at it on three phones, day and night: node tool/remote/page_shots.cjs <id> <folder>
+     Ready ones to start from: remote/pages/trust-your-eyes (a game), remote/examples/pages-saved-wall (a screen of
+     the app redone, with the reader's own cards). -->
 <link rel="stylesheet" href="kit/fonts.css">
 <style>
-  :root { --bg: #000; --ink: #F2F1EC; --muted: #9E9EA6; --go: #F2F1EC; --on: #08080A; }
-  :root[data-theme="light"] { --bg: #F5F3EE; --ink: #131316; --muted: #5C5C62; --go: #131316; --on: #FFF; }
   * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
-  body { background: var(--bg); color: var(--ink); font: 400 17px/1.45 Figtree, system-ui, sans-serif; overflow: hidden; }
+  body { background: var(--app-surface); color: var(--app-ink); font: 400 calc(17px * var(--app-text))/1.45 Figtree, system-ui, sans-serif; overflow: hidden; }
   /* --top clears the phone's bar and the app's own way out; --bottom the line at the foot. */
   main { height: 100%; display: flex; flex-direction: column; padding: calc(var(--top, 0px) + 10px) 24px calc(var(--bottom, 0px) + 14px); }
   h1 { font: 600 34px/1.1 Fraunces, serif; letter-spacing: -.02em; text-wrap: balance; }
   .art { flex: 1 1 0; min-height: 0; }
-  button { font: 600 17px/1 Figtree, system-ui, sans-serif; background: var(--go); color: var(--on); border: 0; border-radius: 99px; height: 54px; width: 100%; }
+  button { font: 600 17px/1 Figtree, system-ui, sans-serif; background: var(--app-inverse); color: var(--app-on-inverse); border: 0; border-radius: 99px; height: 54px; width: 100%; }
 </style>
 <main>
   <h1>One thing, said large</h1>
@@ -35,12 +39,19 @@
   }
   dress();
   Astute.on(m => { if (m.t === 'env') dress(); });
-  // env.lang, env.calm (less motion, asked for), env.reader ({plus, trial, days, streak, read, subjects}), env.kept.
+  // env.lang, env.calm (less motion, asked for), env.reader ({plus, trial, days, streak, read, subjects}), env.kept,
+  // env.place (screen, step, section).
   // Astute.at(n)          n things are behind the reader (the bar over a step)
   // Astute.done(right)    it is over, with how many were right where any can be
   // Astute.keep(value)    up to 4,000 letters of JSON, in env.kept the next time
-  // Astute.go('card', id) another place of the app, named as a message's button names one
+  // Astute.go('card', id) another place of the app, named as a message's button names one: go('book', id),
+  //                       go('cards', [ids], {at: 2, title: 'Saved'}), go('step', 'economics/' + step.id), go('tab', 'today')
   // Astute.close()        the way out
+  // await Astute.say('square', 2)  the reader's answer, and everybody else's: {n, at: [...], enough}; page.json: asks
+  // await Astute.get('cards', {of: 'saved', subject: 'space', count: 20})  saved, liked, read, today, back or new
+  // await Astute.get('subjects'), get('books', {of: 'week'}), get('courses'), get('paths', {of: 'begun'}), get('people'),
+  // get('record')         the reader's own numbers; each is written out in docs/REMOTE.md, "Whole screens and games of ours"
+  // img.src = await Astute.get('picture', {book: id})   a book's, a course's, a path's, a founder's or a card's, or null
   document.getElementById('go').addEventListener('click', () => { Astute.done(); Astute.close(); });
   // The letters first, then the first frame: the app shows the page as it says it is ready.
   Promise.all(['600 34px Fraunces', '400 17px Figtree'].map(f => document.fonts.load(f, 'Aa')))

@@ -426,6 +426,16 @@ abstract final class RemoteBooks {
     return older == null ? null : AssetImage(_assetOf(id, older));
   }
 
+  /// The bytes of the server's cover of [id] kept on the phone, for what the
+  /// app does not draw itself (a page of ours, page_answers.dart); null where
+  /// the cover is the build's or the site's, or not here yet.
+  static Future<Uint8List?> coverBytes(String id) async {
+    final RemoteBookFile? cover = _current().books[id]?.cover;
+    if (cover == null || !_ready.contains(cover.file)) return null;
+    final Uint8List? bytes = await store.read(cover.file);
+    return bytes != null && cover.matches(bytes) ? bytes : null;
+  }
+
   // ------------------------------------------------------------------
   // Reading the part
 

@@ -137,6 +137,27 @@ mother. They say something, you choose among three replies.
   with the reason in it. Nobody is told off.
 - The best reply is not always in the same place.
 
+### `page`: anything else
+
+When the thing to do is none of these eight (a picture to look at twice, a
+machine to work with a finger, a small game), it is a page of ours:
+`remote/pages/<id>/`, drawn as it likes in the kit's letters and the app's
+colours (docs/REMOTE.md, Whole screens and games of ours). The step only says
+which, and what the path has to know:
+
+- `page`, its id; `count`, how many things there are in it (the bar at the top
+  moves as it says `Astute.at`); `minutes`; `scored`, whether some are right
+  and some wrong (`Astute.done(right)`);
+- `says`, what the row calls it, in 13 languages ("Look twice"); left out,
+  "Try it"; `sign`, which of the small drawings it wears (`spot` for looking,
+  `guess` for a number, …).
+
+A page is worth its trouble when the hand or the eye finds out something no
+sentence can say. If the same thing works as one of the eight, it is one of
+the eight. It draws no bar and no last button of its own: the step has them.
+The chapter's colour is `var(--app-colour)`, and means what it means in the
+others, right or done.
+
 ## Before it goes in
 
 1. `python3 tool/remote/check_steps.py <file>` is all clear.

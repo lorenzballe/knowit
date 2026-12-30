@@ -54,7 +54,7 @@ class CardPages {
   static const int held = 16;
 
   final LinkedHashMap<String, String> _held = LinkedHashMap();
-  final Map<String, Future<String>> _coming = {};
+  final Map<String, Future<(String?, Object?)>> _coming = {};
 
   /// How long a page the server published in place of the bank's
   /// ([WebFace.fallback]) is waited for before the bank's own is shown: it
@@ -86,11 +86,21 @@ class CardPages {
       _held[ref] = hit;
       return Future.value(hit);
     }
-    // The block, not an arrow: an arrow would return the removed future,
-    // and whenComplete would wait for itself.
-    return _coming[ref] ??= _load(ref).whenComplete(() {
-      _coming.remove(ref);
-    });
+    // What went wrong is handed over as a value and thrown by each who asked:
+    // an error nobody is there to hear any more is nobody's to report.
+    final Future<(String?, Object?)> coming = _coming[ref] ??= _load(ref)
+        .then<(String?, Object?)>(
+          (String page) => (page, null),
+          onError: (Object error) => (null, error),
+        )
+        // The block, not an arrow: an arrow would return the removed future,
+        // and whenComplete would wait for itself.
+        .whenComplete(() {
+          _coming.remove(ref);
+        });
+    return coming.then(
+      ((String?, Object?) came) => came.$1 ?? (throw came.$2!),
+    );
   }
 
   /// Whether the page of [face] is in hand, so its card can be drawn

@@ -601,23 +601,29 @@ bool giftEndMayBeDue(AppState app) =>
 
 /// [showGiftEndIfDue], once the store has answered — a few seconds at the
 /// most, at launch — so that a plan bought on another phone is heard of
-/// before the page says the gift is over. A store that does not answer
-/// leaves the page for another morning.
+/// before the page says the gift is over. A store that does not answer, or
+/// answers when the reader has long been doing something else, leaves the
+/// page for another morning.
 Future<bool> showGiftEndWhenDue(BuildContext context, AppState app) async {
   final Subscription store = Subscription.instance;
   if (store.hasStore && !store.ready) {
+    final Stopwatch waited = Stopwatch()..start();
     final Completer<void> answered = Completer<void>();
     void heard() {
-      if (store.ready && !answered.isCompleted) answered.complete();
+      if (!store.ready || answered.isCompleted) return;
+      store.removeListener(heard);
+      answered.complete();
     }
 
     store.addListener(heard);
-    await answered.future.timeout(const Duration(seconds: 8), onTimeout: () {});
-    store.removeListener(heard);
-    if (!context.mounted) return false;
+    await answered.future;
+    if (waited.elapsed > _giftEndWaits || !context.mounted) return false;
   }
   return showGiftEndIfDue(context, app);
 }
+
+/// How long after Today is there the store's answer still raises the page.
+const Duration _giftEndWaits = Duration(seconds: 8);
 
 /// True while the gift's end is being looked for: one at a time.
 bool _giftEndLooking = false;

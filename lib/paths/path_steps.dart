@@ -106,17 +106,23 @@ String pathPromise(BuildContext context, LearnPath path) => path.skill == null
     : context.l10n.skillLine(path.name);
 
 String chapterTitle(BuildContext context, PathChapter chapter) =>
-    chapter.isDeeper
-    ? context.l10n.deeperTitle
-    : pathWords(chapter.title, languageOf(context.l10n)) ?? '';
+    chapterTitleIn(context.l10n, chapter);
 
-String stepTitle(BuildContext context, PathStep step) => switch (step) {
+String chapterTitleIn(AppLocalizations l, PathChapter chapter) =>
+    chapter.isDeeper
+    ? l.deeperTitle
+    : pathWords(chapter.title, languageOf(l)) ?? '';
+
+String stepTitle(BuildContext context, PathStep step) =>
+    stepTitleIn(context.l10n, step);
+
+String stepTitleIn(AppLocalizations l, PathStep step) => switch (step) {
   CardsStep(:final Object title) =>
-    pathWords(title, languageOf(context.l10n)) ?? step.path.genre.label,
-  CardsStep() => context.l10n.themeOf(step.path.genre),
+    pathWords(title, languageOf(l)) ?? step.path.genre.label,
+  CardsStep() => l.themeOf(step.path.genre),
   LessonsStep() => step.course.title,
-  ActStep() => step.inLanguage(languageOf(context.l10n)).title,
-  CheckStep() => context.l10n.pathCheck,
+  ActStep() => step.inLanguage(languageOf(l)).title,
+  CheckStep() => l.pathCheck,
 };
 
 /// What a step has the reader do, in a word or two: "Match", "Read"; empty

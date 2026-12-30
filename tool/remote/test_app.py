@@ -173,6 +173,14 @@ class AudienceTest(unittest.TestCase):
             with self.subTest(key=key, bad=bad):
                 self.assertTrue(app.check_audience({key: bad}, "a"))
 
+    def test_how_far_the_reader_is(self):
+        good = {"gift": True, "lapsed": False, "doneToday": True, "freeLeft": [1, 3], "doneDays": 7, "streak": [3, 30], "read": 100}
+        self.assertEqual(app.check_audience(good, "a"), [])
+        for key, bad in (("gift", 1), ("lapsed", "yes"), ("doneToday", None), ("freeLeft", [3, 1]), ("freeLeft", 200),
+                         ("doneDays", 31), ("streak", -1), ("read", "100"), ("read", [1, 2, 3])):
+            with self.subTest(key=key, bad=bad):
+                self.assertTrue(app.check_audience({key: bad}, "a"))
+
     def test_a_rule_nobody_is_in(self):
         self.assertTrue(app.check_audience({"minBuild": 9, "maxBuild": 3}, "a"))
         self.assertTrue(app.check_audience({"from": "2026-11-02", "until": "2026-11-01"}, "a"))
@@ -189,7 +197,7 @@ class KnobsTest(unittest.TestCase):
         self.assertEqual(set(spec), {"flags", "tunables", "experiments"})
         # A sanity bound on how many knobs the app reads, not a budget: it
         # grows as features land behind their own switches.
-        self.assertTrue(8 <= sum(len(v) for v in spec.values()) <= 400)
+        self.assertTrue(8 <= sum(len(v) for v in spec.values()) <= 800)
         for name, flag in spec["flags"].items():
             self.assertIsInstance(flag["default"], bool, name)
         for name, t in spec["tunables"].items():

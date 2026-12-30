@@ -289,6 +289,51 @@ class MessagesTest(unittest.TestCase):
     def test_audience_with_trial(self):
         self.assertEqual(messages.check({"messages": [self._m(audience={"trial": True, "platforms": ["ios"]})]}), [])
 
+    # ── over the app, as it is opened ──
+
+    def _w(self, **over):
+        return self._m(**{"place": "open", "style": "window", "title": {"en": "Paths have things to do"},
+                          "times": 1, **over})
+
+    def test_a_window_with_its_points_and_its_two_ways_out(self):
+        m = self._w(later={"en": "Later"}, button={"en": "See the paths"}, action={"open": "paths"},
+                    points=[{"title": {"en": "Short lessons"}, "line": {"en": "Two minutes each."}}])
+        self.assertEqual(messages.check({"messages": [m]}), [])
+
+    def test_what_rises_stands_at_open_and_not_for_ever(self):
+        self.assertTrue(messages.check({"messages": [self._m(style="window")]}))
+        self.assertTrue(messages.check({"messages": [self._m(place="open", style="banner", times=1)]}))
+        endless = self._w()
+        del endless["times"]
+        self.assertTrue(messages.check({"messages": [endless]}))
+
+    def test_a_window_says_little(self):
+        point = {"title": {"en": "One"}, "line": {"en": "A line."}}
+        for over in ({"title": {"en": "x" * 61}}, {"body": {"en": "x" * 171}}, {"points": [point] * 4},
+                     {"points": [{"line": {"en": "No title"}}]}, {"picture": "https://example.com/a.png"}):
+            self.assertTrue(messages.check({"messages": [self._w(**over)]}), over)
+
+    def test_a_page_is_one_of_ours(self):
+        self.assertEqual(messages.check({"messages": [self._w(style="page", page="trust-your-eyes")]}), [])
+        self.assertTrue(messages.check({"messages": [self._w(style="page", page="no-such-page")]}))
+        self.assertTrue(messages.check({"messages": [self._w(style="page")]}))
+
+    def test_words_the_app_fills_in_are_for_builds_that_do(self):
+        title = {"en": "Everything is open until {until}"}
+        self.assertEqual(messages.check({"messages": [self._m(title=title, audience={"gift": True})]}), [])
+        self.assertTrue(_said(messages.check({"messages": [self._m(title=title)]}), "write the braces out"))
+        said = messages.check({"messages": [self._m(title={"en": "Hello {name}"}, audience={"gift": True})]})
+        self.assertTrue(_said(said, "is not something the app fills in"), said)
+
+    def test_the_new_doors(self):
+        msgs = [self._m(id=f"d{i}", action=a) for i, a in enumerate([
+            {"open": "path", "id": "economics"}, {"open": "path", "id": "skill.money"}, {"open": "paths"},
+            {"open": "skills"}, {"open": "invite"}, {"open": "page", "id": "trust-your-eyes"},
+            {"open": "tab", "id": "explore"}])]
+        self.assertEqual(messages.check({"messages": msgs}), [])
+        for wrong in ({"open": "path", "id": "astrology"}, {"open": "tab", "id": "settings"}, {"open": "page"}):
+            self.assertTrue(messages.check({"messages": [self._m(action=wrong)]}), wrong)
+
 
 if __name__ == "__main__":
     unittest.main()

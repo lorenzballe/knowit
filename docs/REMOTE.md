@@ -1,9 +1,11 @@
 # The app, from the server
 
 Almost everything a reader sees can change without a release: the words, the
-shelves of Explore and their sizes, which switches are on and for whom, and
-the cards themselves — whose insides can be anything at all. This page is
-how that works, and the rules every part keeps.
+shelves of Explore and their sizes, which switches are on and for whom, how
+every screen is dressed, whole screens and games that no build has ever seen,
+and the cards themselves — whose insides can be anything at all. This page is
+how that works, and the rules every part keeps. What still needs a build is
+said at the end.
 
 ## The road
 
@@ -22,6 +24,8 @@ remote/                     the sources, reviewed like code
   people.json               What founders read: people, photos, books, order (null: as built)
   paths.json                a path for every subject and every skill: promises, chapters, steps, books, search words
   steps.json                the steps of the paths that are not cards: things to read and things to do
+  style.json                how the app is dressed: colours, letters, gaps, corners, pace, screen by screen
+  pages/<id>/               whole screens and games of ours: page.html, page.json, assets/
   examples/                 a ready example of each, to copy
   today.json                days of Today played by hand (null: every day the reader's own)
   cards/<id>/               cards published from the server: card.json, page.html, assets/
@@ -33,6 +37,7 @@ tool/remote/bundle.py       one document, written twice from the same bytes:
   web/remote/version.json           a note naming it by hash
   web/cards/remote/<id>.html        each server card's page, named in the document by its hash
   web/cards/remote/books/           each book's cover, summary and recordings, named by hash
+  web/cards/remote/screens/         each whole screen of ours, named by hash
   assets/books/                     the same covers and summaries, carried in the build
 ```
 
@@ -84,12 +89,20 @@ know makes the rule false.
 | `languages` | the app's language is listed: `it`, `en`, … |
 | `plus` | `true`: Astute+ only; `false`: free plan only |
 | `trial` | `true`: in a free trial or the gift now; `false`: not (builds with the screens kit) |
+| `gift` | `true`: in the gift now; `false`: not |
+| `lapsed` | `true`: had Astute+, a trial or the gift, and has it no more |
+| `freeLeft` | so many days are left of the trial or the gift, today among them: at least `3`, or `[1, 3]`; never holds outside one |
+| `doneToday` | `true`: the day's five are finished; `false`: not yet |
+| `doneDays`, `streak`, `read` | days finished in the last thirty, the streak, the cards read: at least `7`, or `[7, 14]` |
 | `minDays`, `maxDays` | days since the install are in range, inclusive |
 | `from`, `until` | today, on the phone's calendar, is in range: `2026-10-20` |
 | `weekdays` | today is listed; Monday is 1, Sunday 7 |
 | `hours` | the hour is in `[from, to)`; `[22, 3]` runs across midnight |
 | `rollout` | the phone is in the first n% (0–100), split by `salt` or the thing's own name |
 | `all`, `any`, `not` | lists of rules, and one rule negated |
+
+The seven from `gift` on are read by builds from January 2027; an older one does
+not know them, and so leaves out what carries them.
 
 Experiments: `Audience.variantOf(name, variants, weights)` gives each phone
 one variant, the same every time.
@@ -228,6 +241,7 @@ The knobs this build reads:
 | `review.ask` | switch | on | — | the store's rating prompt | `AppState.shouldAskForReview` |
 | `trial.firstRun` | switch | off | — | the first run's free trial: after the onboarding, one real card, then the offer of the year's free days, then the day's five (never to a reader with Astute+, never twice a day, never without the store's own year on sale) | `trialOfferDue` (lib/screens/trial_offer.dart) |
 | `trial.firstDay` | switch | off | — | Astute+ on the first day (the owner's model, 28 December 2026): after the onboarding one real card, then the offer whole with its way out ("Continue for free"), then, for the reader who said no or whom the store had nothing to offer, the gift of `trial.giftDays` days, every one of them; the morning after the gift the offer comes back with their own numbers. Needs `trial.firstRun`; it stands over `trial.late` and `trial.reverse`, which a build from before it still follows. On in `remote/app.json`: turned off, the model before it is back | `AppState.firstDayOn` (lib/main.dart, lib/state/gift.dart) |
+| `trial.endPage` | switch | on | — | the page of the morning after a store's free trial that was not kept: what the free days came to in the reader's own numbers, what stays free, and the offer once more, whole; once for each trial. The gift has its own (`trial.firstDay`) | `trialEndDue` (lib/state/gift.dart) |
 | `trial.reverse` | switch | off | — | the new reader's gift: where the first run would offer the trial, after its one card, Astute+ given for fourteen days, held on the phone, with no purchase, no card and nothing to cancel; one quiet line on the finished day's shelf in its last two days, the thirteenth's nudge saying it to a reader with the nudge on, and the morning after it, before the five, what the days came to and what goes back to free, then the paywall. Never to a reader with Astute+, one the store ever held it for, or a phone or an account that had a gift; a gift given is never taken back by the switch | `giftDue` (lib/state/gift.dart) |
 | `offer.firstWeek` | switch | off | — | the first week's page: after the five on the seventh day the five are finished (up to the tenth), a reader on the free plan who never had a trial sees what the week came to in their own numbers, and the year's free days under them; once, never on Astute+, never without the store's year with free days for this reader, never on a day with another full-screen moment (a level wins), never on the evening of the reminder sheet or the rating prompt | `firstOfferDue` (lib/state/first_offers.dart) |
 | `offer.firstMonth` | switch | off | — | its twin: after the five on a day 30 to 44 days after the install, with seven days of reading at least and two weeks at least after the week's page, "Your first month", with the month's numbers; the same rules | `firstOfferDue` (lib/state/first_offers.dart) |
@@ -1334,20 +1348,25 @@ of every part is in `remote/examples/`: copy one over the part's file
 5. Commit, pull request, merge. Phones take it at their next launch.
 6. To undo: put `null` back, bundle, merge.
 
-#### `messages` — banners, cards and sheets
+#### `messages` — banners, cards, sheets, windows
 
 Up to 40 messages, each shown in one place: `today` (under the finished
 day), `explore` (under the head of Explore), `profile` (under the record),
-`library` (top of the library). One message per place at a time: the
-highest `priority`, the first in the list on a tie.
+`library` (top of the library), or `open`: over the app as it is opened and is
+at rest, never in the middle of the five, one a sitting. One message per place
+at a time: the highest `priority`, the first in the list on a tie.
 
 | Key | |
 |---|---|
 | `id` | lower-case letters, digits, hyphens; never reuse one (the phone remembers it) |
-| `place` | `today`, `explore`, `profile`, `library` |
-| `style` | `banner` (a slim line), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day) |
-| `title` | up to 90 characters; a banner, 70 |
-| `kicker`, `body`, `button` | optional; 28, 240 (banner 120), 24 characters |
+| `place` | `today`, `explore`, `profile`, `library`, `open` |
+| `style` | `banner` (a slim line), `card` (a full card in the subject's colour), `sheet` (rises from below, once a day); at `open` only: `sheet`, `window` (a picture, a title, up to three things to say, a button) and `page` (a whole page of ours) |
+| `title` | up to 90 characters; a banner, 70; a window, 60 |
+| `kicker`, `body`, `button` | optional; 28, 240 (banner 120, window 170), 24 characters |
+| `points` | a window's: one to three of `{"title": …, "line": …}`, 60 and 120 characters |
+| `picture` | a window's: an https address on astutetheapp.com; without one, the `subject`'s colour, or the fan of all of them |
+| `later` | a window's quiet way out, 24 characters; without one, "Not now" |
+| `page` | a `page`'s: its id in `remote/pages/` |
 | `subject` | the colour and mark: a subject id (`space`, `history`, …) |
 | `action` | what a tap opens, below; no action, no tap |
 | `audience` | who and when (dates with `from`/`until`; `trial`, `plus`, `minDays`, …) |
@@ -1357,11 +1376,37 @@ highest `priority`, the first in the list on a tie.
 | `priority` | higher wins the place |
 | `dismissible` | `false` hides the ×; the reader's × puts it away for good |
 
-Actions, `{"open": …}`: `card` (`id` of a card), `book` (`id`), `course`
-(`id`), `courses`, `subject` (`id`), `library`, `journey`, `paywall`, `url`
-(`url`, https on astutetheapp.com only). The checker refuses an id the bank
-or the server does not have; a phone that does not have it skips the
-message. Taps, showings and ×s go to PostHog as `message shown`,
+What rises over the app is put away for good when it is closed, unless `times`
+says it may come back; one whose button was tapped never does.
+
+The words can name what the app knows of the reader: `{until}` (the last day of
+what they have for free), `{left}` (how many days of it, today among them),
+`{streak}`, `{read}` (cards), `{days}` (finished in the last thirty), `{month}`
+and `{year}` (what Astute+ costs them, from the store). A message that names
+one the reader has not got is not shown. A build from before 2027 would write
+the braces out: the checker asks for an audience such a build cannot read.
+
+```json
+{"messages": [
+  {"id": "gift-line", "place": "today", "style": "banner",
+   "title": {"en": "Everything is open until {until}", "it": "Tutto aperto fino al {until}"},
+   "action": {"open": "paywall"},
+   "audience": {"gift": true}}]}
+```
+
+Actions, `{"open": …}`: `card` (`id` of a card), `cards` (`id`: a deck, the
+cards' ids with a comma between; `at`, the one it opens on, from 0; `title`,
+what stands over it), `book` (`id`), `course` (`id`), `courses`, `lesson`
+(`id`), `subject` (`id`), `path` (`id`: a subject's, or `skill.money`; a
+chapter of it after a slash, `economics/prices`), `paths`, `step` (`id`: a step
+after its path, `economics/<the step's id>`), `person` (`id` of a founder),
+`skills`, `saved`, `liked`, `archive`, `notes`, `library`, `journey`,
+`invite`, `paywall`, `page` (`id`: a page of ours), `tab` (`id`: `today`,
+`explore`, `profile`), `url` (`url`, https on astutetheapp.com only). A build
+from before January 2027 does not know `cards`, `lesson`, `step`, `person`,
+`saved`, `liked`, `archive` and `notes`, nor a chapter after its path, and skips
+the message. The checker refuses an id the bank or the server does not have; a
+phone that does not have it skips the message. Taps, showings and ×s go to PostHog as `message shown`,
 `message tapped`, `message dismissed` with the id.
 
 #### `profile` — Profile's sections
@@ -1802,6 +1847,7 @@ called by name from a chapter of `remote/paths.json`, `step:` before it.
 | `side` | says how much they agree, sees the best case for each side and where the others stand | `items` |
 | `spot` | taps what gives away an advert, an email, a post, a headline, a letter | `look`, `from`, `head`, `lines`, `marks` |
 | `talk` | picks what to say, and reads what comes of it | `who`, `turns` |
+| `page` | whatever a page of ours has them do: any game that is none of the eight above | `page`, `count`, `minutes`, `says`, `sign`, `scored` |
 
 A step of each kind, whole, is in `remote/examples/steps-one-of-each.json`;
 how to write a good one, and how long each part may be, in
@@ -1827,6 +1873,155 @@ among everybody's, by the item's `id`: it is never given to another question.
 How many are open to everyone, whether a chapter's rows wear their signs, and
 the sizes of everything on these screens are switches and numbers of `app`:
 `path.freeActs`, `path.signs`, `path.roomy` and all of `act.*`, above.
+
+## The look: any screen's colours, letters and gaps (`remote/style.json`)
+
+Every screen of the app takes its colours, the size of its letters, the room
+between things, its corners and the pace of its movements from one place, and
+that place asks the server first. With nothing said here, everything is as the
+build has it.
+
+```json
+{"colours": {"light": {"surface": "#F7F5F0"}, "dark": {"raised": "#141418"}},
+ "subjects": {"art": {"colour": "#FF1FA9"}},
+ "letters": {"display": {"34": 32}, "body": {"*": 1.03}},
+ "gaps": {"24": 20},
+ "corners": {"22": 18},
+ "pace": 110,
+ "screens": {
+   "saved": {"letters": {"26": 30}, "gaps": {"14": 20}, "dark": {"surface": "#08080A"}}}}
+```
+
+| Key | |
+|---|---|
+| `colours` | the app's own, for the `light` theme and the `dark`: `surface`, `raised`, `ink`, `muted`, `faint`, `line`, `lineStrong`, `inverse`, `onInverse`, `link`, `alert` |
+| `subjects` | a subject's `colour`, the `ink` on it (left out, black or white, whichever reads), and its `mark`, a path on a grid of 24. Its cards, its covers and its shades follow |
+| `order` | the subjects' order wherever they are listed; the ones left out come after |
+| `letters` | by voice: `display` (Fraunces, the titles), `body` and `label` (Figtree). Each size as built, and what it becomes: `{"34": 32}`; `"*"` is a share of every one not named, 0.7 to 1.4 |
+| `gaps` | the room between two things, the same way |
+| `margins` | the room round a thing, the same way, without `"*"`: some of it is the phone's own bars |
+| `corners` | how round: a card's 22, a tile's 14 |
+| `pace` | 60 to 160: 100 as built, 120 a fifth faster |
+| `screens` | the same for one screen alone, by its name: `letters` (whatever the voice), `gaps`, `margins`, `light`, `dark`; and `page`, below. Its sizes are what the rest of this file makes of them, so say the size that is seen |
+
+A screen is called by the name it is measured by. To see them all, and to see
+what one is set in:
+
+```
+python3 tool/remote/look.py
+python3 tool/remote/look.py saved
+```
+
+The checker refuses a size nothing is set in, a letter under 12, a size changed
+by more than twice, and colours that cannot be read on one another. What a
+native view of the phone draws by itself (the home screen's widgets, the
+system's own sheets) has its own numbers, `widget.*`, or none.
+
+**A whole screen redone.** `"page": "<id>"` puts a page of ours in the place of
+the build's own screen, for as long as the document says so: a page that opens
+over the others, never a tab, never a sheet, and never what is bought or the
+reader's own settings (`kNeverStoodIn`, lib/screens/remote_page_screen.dart).
+
+## Whole screens and games of ours (`remote/pages/`)
+
+A folder is a screen the app has never seen: `page.html`, made with the card
+kit, `page.json`, and `assets/` for its pictures and sounds. Phones fetch every
+page as the document arrives, so nothing that opens one is shown until it is
+there; it works with no network after that.
+
+```json
+{"title": {"en": "Trust your eyes", "it": "Fidati dei tuoi occhi"},
+ "bar": true,
+ "ground": {"light": "#F5F3EE", "dark": "#000000"},
+ "asks": {"square": 3}}
+```
+
+| Key | |
+|---|---|
+| `title` | what a screen reader calls it, by language |
+| `bar` | whether the app lays its own way out over it (left out: yes). A page that draws one calls `Astute.close()` |
+| `ground` | what stands there before its first frame; left out, the app's |
+| `asks` | what it asks in front of everybody, each question with how many answers it has |
+
+**Where one can stand:** a step of a path (the kind `page`, above), a section of
+Explore (the block `web`, `page` for `html`), what a message opens (the style
+`page`, or the action), and a screen of the build's (`style.screens`).
+
+**What it can do** (docs/cards/kit/astute-bridge.js; a page to start from,
+docs/cards/kit/template-screen.html):
+
+| It says | |
+|---|---|
+| `Astute.ready()` | its first frame is drawn |
+| `Astute.at(n)` | so many of its things are behind the reader: the bar over a step |
+| `Astute.done(right)` | it is over, with how many were right where any can be |
+| `Astute.keep(value)` | up to 4,000 letters of JSON kept on the phone, in `Astute.env.kept` the next time |
+| `Astute.go('card', id)` | another place of the app, named as a message's button names one: `go('book', id)`, `go('cards', [ids], {at: 2, title: 'Saved'})` a whole deck from its third card on, `go('path', 'economics/prices')` a path at a chapter, `go('step', 'economics/' + step.id)`, `go('tab', 'today')` |
+| `Astute.close()` | the way out |
+| `Astute.haptic(kind)` | a tap of the phone under the finger |
+| `await Astute.say('square', 2)` | the reader's answer, counted once, and what everybody else said: `{n, at: [how many at each answer], enough}`, or null |
+
+**What it can ask for** (`await Astute.get(what, {…})`, answered by
+lib/remote/page_answers.dart; null for whatever the build on the phone does not
+have, so a page always has something to show without it):
+
+| It asks | and is given |
+|---|---|
+| `'cards', {of, subject, count, from}` | `of` is `saved`, `liked`, `read` (the newest first), `today`, `back` (due again) or `new` (not read, the best first): `{id, subject, colour, onColour, question, answer, read, saved, liked, right}`, the answer only of one they have read |
+| `'subjects'` | in the app's order: `{id, name, colour, onColour, mark, mine, read}`, the mark as a path on a grid of 24 |
+| `'books', {of, subject, count, from}` | `of` is `week` (the free ones), `mine`, `begun`, `done`, or all: `{id, title, author, year, subject, colour, onColour, ideas, read, minutes, parts, part, done, mine, free}` |
+| `'courses', {of, subject}` | `begun`, `done`, or all: `{id, title, line, subject, colour, onColour, minutes, lessons: [{id, title, minutes, done}], done}` |
+| `'paths', {of, id}` | `subjects`, `skills`, `begun`, or all, or the one `id`: `{id, name, line, colour, onColour, steps, done, next, chapters: [{id, title, colour, steps: [{id, title, kind, done, waits, locked}], done}]}` |
+| `'people'` | the founders: `{id, name, role, books}` |
+| `'record'` | the reader's own numbers: `{score, week, days, streak, best, finished, read, saved, liked, answered, right, held, skills: [{id, name, colour, score, week, mine}]}` |
+| `'picture', {book: id}` | its picture as an address an `<img>` can have, or null; so `{course: id, head: true}`, `{path: id}`, `{person: id}`, `{card: id, side: 'back'}` |
+| `'others', {id: 'square'}` | what everybody else said to one of its own questions, without answering |
+
+It is told, in `Astute.env`: the theme, the language, whether less motion was
+asked for, whether sound is on, the room the phone's bars take (`safe`), where
+it stands (`place`), how far the reader is (`reader`: `plus`, `trial`, `days`,
+`streak`, `read`, `subjects`), and the app's colours, which are in its
+stylesheet too: `var(--app-surface)`, `--app-raised`, `--app-ink`,
+`--app-muted`, `--app-faint`, `--app-line`, `--app-line-strong`,
+`--app-inverse`, `--app-on-inverse`, `--app-link`, `--app-alert`;
+`--app-colour` and `--app-on-colour`, a step's chapter's; `--app-text`, how
+large the reader has the phone's letters. Set in those, a page changes with the
+rest of the app.
+
+It has no road to the network, is never told who the reader is, asks for no
+permission, and sells nothing: the checker refuses one that tries.
+
+```
+node tool/remote/page_shots.cjs my-page /tmp/seen --press "Left;Next"
+node tool/remote/page_shots.cjs my-page /tmp/seen --step --subject psychology
+python3 tool/remote/check.py && python3 tool/remote/bundle.py
+```
+
+A changed `asks` needs the server's own copy of the document, which every
+deploy of the functions takes with it: until then a new question counts nobody.
+
+**What the stores ask.** These are pages of the app's own, made by us, in what
+the app is already for: things to read and to play on the same subjects. Apple's
+rules take in content and small games in HTML that are not in the build
+([4.7](https://developer.apple.com/app-store/review/guidelines/#third-party-software)),
+so long as nothing is sold there, and refuse an app that changes what it is
+after it was approved (2.5.2, 2.3.1). So: never a page that makes the app into
+something else, never one a reviewer was not told such pages exist for, and
+the note for review says so (store/GUIDA.md).
+
+## What always needs a build
+
+- a gesture or a movement of the app's own that no page can do as well: the
+  deck's throw, the way a page opens;
+- what the phone itself draws or asks: permissions and their words, the icon,
+  the launch screen, the home screen's widgets beyond `widget.*`, the
+  notifications' kinds;
+- what is bought: the paywall's plans are the stores' and RevenueCat's, its look
+  and words are `paywall`;
+- the bridge and the kit's libraries: a page can use what the build on the
+  phone has;
+- a switch, a number or a kind of step nobody has made yet. When something new
+  is built, whatever may want tuning later goes here with it (CLAUDE.md).
 
 ## What founders read (`remote/people.json`)
 

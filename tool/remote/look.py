@@ -41,6 +41,8 @@ _NAMED = (
     re.compile(r"\b_tabNames = \[(.*?)\]", re.S),
     re.compile(r"\bscreenName(?:: | = )('(?:[^'\\]|\\.)*')"),
 )
+# A page named as it is opened, for one that is not itself a NamedScreen.
+_OPENED = re.compile(r"\bscreen:\s*('(?:[^'\\]|\\.)*')")
 _NUM = r"(\d+(?:\.\d+)?)"
 
 # The files a name is drawn in besides the one that says it: the tabs and the
@@ -83,7 +85,30 @@ def screens() -> dict[str, tuple[Path, ...]]:
                         out.setdefault(name, [])
                         if path not in out[name]:
                             out[name].append(path)
+    for path, text in _files():
+        if "AstuteRoute" in text:
+            for said in _OPENED.findall(text):
+                out.setdefault(_WORD.findall(said)[0], [path])
     return {k: tuple(v) for k, v in sorted(out.items())}
+
+
+def unnamed() -> list[str]:
+    """Where a page is opened without anybody saying which screen it is: out
+    of the server's reach, its look and a page of ours in its place alike."""
+    named = {n for _, text in _files() for n in re.findall(r"class (\w+)[^{]*?implements[^{]*?NamedScreen", text)}
+    out = []
+    for path, text in _files():
+        if path.name == "dress.dart":
+            continue
+        for m in re.finditer(r"\bAstuteRoute(?:Builder)?(?:<[^(]*>)?\(", text):
+            route = _expression(text, m.end(), whole=True)
+            made = re.search(r"(?:pageBuilder|builder):\s*\([^)]*\)\s*(?:=>|\{)\s*(.*)", route, re.S)
+            first = re.search(r"\b[A-Z]\w*(?=[.(])", _expression(made.group(1), 0) if made else "")
+            # A page handed in (`builder: (_) => page`) says it itself.
+            if first and first.group(0) not in named and not _OPENED.search(route):
+                line = text[:m.start()].count("\n") + 1
+                out.append(f"{path.relative_to(ROOT)}:{line} opens {first.group(0)}")
+    return out
 
 
 def drawn_in(name: str) -> tuple[Path, ...]:
@@ -104,11 +129,11 @@ def _count(pattern: str, text: str) -> list[tuple[float, int]]:
     return sorted(found.items())
 
 
-def _expression(text: str, start: int) -> str:
+def _expression(text: str, start: int, whole: bool = False) -> str:
     """[text] from [start] to the comma, or the bracket, that ends what is
-    there."""
+    there; the bracket alone when [whole]."""
     depth = 0
-    for i in range(start, min(len(text), start + 400)):
+    for i in range(start, min(len(text), start + (4000 if whole else 400))):
         c = text[i]
         if c in "([{":
             depth += 1
@@ -116,9 +141,9 @@ def _expression(text: str, start: int) -> str:
             if depth == 0:
                 return text[start:i]
             depth -= 1
-        elif c == "," and depth == 0:
+        elif c == "," and depth == 0 and not whole:
             return text[start:i]
-    return ""
+    return text[start:start + 400] if whole or start == 0 else ""
 
 
 def _voice(voice: str, text: str) -> list[tuple[float, int]]:

@@ -68,7 +68,8 @@
   }
   wear();
 
-  // What the page asks of the app comes back as a promise: null for whatever this app has not got.
+  // What the page asks of the app comes back as a promise: null for whatever this app has not got. What there is to
+  // ask for, and what each of it holds, is written where it is answered, lib/remote/page_answers.dart.
   const waiting = new Map(); let asked = 0;
   function get(what, of) {
     return new Promise(got => {
@@ -130,7 +131,8 @@
     tap: () => send({t: 'tap'}),
     done: right => send(Number.isFinite(right) ? {t: 'done', right: Math.round(right)} : {t: 'done'}),
     close: () => send({t: 'close'}),
-    go: (open, id) => send({t: 'go', open: String(open), id: id == null ? null : String(id)}),
+    // Another place of the app: go('book', id), go('cards', [ids], {at: 2, title: 'Saved'}), go('step', 'economics/' + step.id).
+    go: (open, id, more) => send(Object.assign({}, more, {t: 'go', open: String(open), id: id == null ? null : String(id)})),
     at: things => send({t: 'at', at: Number(things) || 0}),
     keep: value => { env.kept = value; send({t: 'keep', value}); },
     get,

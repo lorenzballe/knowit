@@ -482,20 +482,8 @@ class ProfileScreen extends StatelessWidget {
           hint: context.l10n.emptySavedHint,
           tint: kSpectrum[8],
           ids: app.savedIds,
-          onTap: () => Navigator.of(context).push(
-            AstuteRoute(
-              builder: (routeContext) => Scaffold(
-                backgroundColor: context.p.surface,
-                body: SafeArea(
-                  child: SavedScreen(
-                    app: app,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                    onBackToToday: () => _backToToday(routeContext),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          onTap: () =>
+              openShelf(context, app, Shelf.saved, onToday: _backToToday),
         ),
         const Gap(10),
         // And the other shelf: not what you want to find again, but
@@ -508,21 +496,8 @@ class ProfileScreen extends StatelessWidget {
           // Human body's red, whose heart the like is.
           tint: kSpectrum[14],
           ids: app.likedIds,
-          onTap: () => Navigator.of(context).push(
-            AstuteRoute(
-              builder: (routeContext) => Scaffold(
-                backgroundColor: context.p.surface,
-                body: SafeArea(
-                  child: SavedScreen(
-                    app: app,
-                    shelf: Shelf.liked,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                    onBackToToday: () => _backToToday(routeContext),
-                  ),
-                ),
-              ),
-            ),
-          ),
+          onTap: () =>
+              openShelf(context, app, Shelf.liked, onToday: _backToToday),
         ),
       ],
     ),
@@ -541,14 +516,7 @@ class ProfileScreen extends StatelessWidget {
               mark: ProfileMarks.clock,
               label: context.l10n.archive,
               value: _archiveHolds(context, app),
-              onTap: () => Navigator.of(context).push(
-                AstuteRoute(
-                  builder: (routeContext) => ArchiveScreen(
-                    app: app,
-                    onBack: () => Navigator.of(routeContext).pop(),
-                  ),
-                ),
-              ),
+              onTap: () => openArchive(context, app),
             ),
             // The reader's notes on cards, each written on a card's own
             // page: all of them in one place.

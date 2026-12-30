@@ -137,12 +137,14 @@ abstract interface class NamedScreen {
 /// lib/screens/remote_page_screen.dart), null where nothing can.
 Widget Function(String name, Widget page)? standIn;
 
-/// [page] dressed by its own name, all of it: what it reads of the palette
-/// and of its margins before it draws a thing included. Every page the app
-/// opens goes through here ([AstuteRoute], [AstuteRouteBuilder]).
-Widget dressedPage(Widget page) {
-  if (page is! NamedScreen) return page;
-  final String name = (page as NamedScreen).screenName;
+/// [page] dressed by its own name, or by [screen] where it stands in
+/// something that has none, all of it: what it reads of the palette and of
+/// its margins before it draws a thing included. Every page the app opens
+/// goes through here ([AstuteRoute], [AstuteRouteBuilder]).
+Widget dressedPage(Widget page, [String? screen]) {
+  final String? name =
+      screen ?? (page is NamedScreen ? (page as NamedScreen).screenName : null);
+  if (name == null) return page;
   return Dressed(name: name, child: standIn?.call(name, page) ?? page);
 }
 
@@ -156,6 +158,7 @@ WidgetBuilder dressed(String name, WidgetBuilder builder) =>
 /// The way every page is opened: the phone's own, with the page dressed.
 class AstuteRoute<T> extends MaterialPageRoute<T> {
   AstuteRoute({
+    this.screen,
     required super.builder,
     super.settings,
     super.requestFocus,
@@ -165,9 +168,15 @@ class AstuteRoute<T> extends MaterialPageRoute<T> {
     super.barrierDismissible,
   });
 
+  /// Which screen it is, where what the builder makes is not itself a
+  /// [NamedScreen]: a page laid in a `Scaffold` as it is opened.
+  final String? screen;
+
   @override
-  Widget buildContent(BuildContext context) =>
-      dressedPage(super.buildContent(context));
+  Widget buildContent(BuildContext context) => screen == null
+      ? dressedPage(super.buildContent(context))
+      // Built under its own dress, as a screen that has a name is.
+      : dressedPage(Builder(builder: builder), screen);
 }
 
 /// The same for a page that comes in its own way.
