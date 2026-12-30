@@ -585,9 +585,6 @@ PathChapter? _deeper(
   final Set<String> seen = {};
   themes.retainWhere((g) => seen.add(g.id));
   final List<PathStep> steps = [
-    if (skill == null)
-      for (final Course c in coursesOf(name))
-        if (taken.add('course:${c.id}')) LessonsStep(c),
     for (int part = 0; part < kPathParts; part++)
       for (final Genre g in themes)
         if (_parts(g, named) case final List<CardPath> parts

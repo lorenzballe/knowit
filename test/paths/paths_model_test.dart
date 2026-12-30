@@ -229,7 +229,8 @@ void main() {
       }
     }
     expect(reader.isFinished(path), isTrue);
-    expect(reader.next(path)!.id, path.deeper!.steps.first.id);
+    // On to what goes deeper, where the subject has more than its chapters.
+    expect(reader.next(path)?.id, path.deeper?.steps.firstOrNull?.id);
   });
 
   test('on the free plan the first step is whole, the others open', () async {

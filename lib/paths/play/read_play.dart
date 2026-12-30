@@ -1,9 +1,12 @@
-/// A few pages to read, one idea on each and each a poster: its headline as
+/// Something to read: one page read down, in a book's letter; or, with
+/// `act.readDown` off, a few short ones, one idea on each and each a poster: its headline as
 /// large as the page takes, or a figure across the whole of it, or somebody's
 /// own words; the lines about it stand right under it. Every other page is the
 /// chapter's colour from edge to edge. A tap on the right goes on, one on the
 /// left goes back, and a finger drags them.
 library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,6 +16,7 @@ import '../../l10n/l10n.dart';
 import '../../remote/knobs.dart';
 import '../../theme.dart';
 import '../../widgets/balanced_text.dart';
+import '../../widgets/chunky.dart';
 import '../../widgets/scaled_text.dart';
 import '../acts.dart';
 import 'stage.dart';
@@ -46,17 +50,246 @@ const RemoteNumber kActReadAt = RemoteNumber(
   max: 100,
 );
 
-class ReadPlay extends StatefulWidget {
+/// Whether what there is to read is one page, read down, in a book's letter
+/// (`act.readDown`); off, a few short pages, one after the other.
+const RemoteFlag kActReadDown = RemoteFlag('act.readDown', fallback: true);
+
+/// How large the lines of it are (`act.readText`).
+const RemoteNumber kActReadText = RemoteNumber(
+  'act.readText',
+  fallback: 20,
+  min: 16,
+  max: 26,
+);
+
+/// How tall the picture over it is, in points (`act.readPicture`); 0, none.
+const RemoteNumber kActReadPicture = RemoteNumber(
+  'act.readPicture',
+  fallback: 190,
+  min: 0,
+  max: 320,
+);
+
+/// Something to read: down one page, or over a few short ones.
+class ReadPlay extends StatelessWidget {
   const ReadPlay({super.key, required this.act, required this.stage});
 
   final ReadAct act;
   final ActStage stage;
 
   @override
-  State<ReadPlay> createState() => _ReadPlayState();
+  Widget build(BuildContext context) => kActReadDown.on(stage.app.remoteHere)
+      ? _ReadDown(act: act, stage: stage)
+      : _ReadPages(act: act, stage: stage);
 }
 
-class _ReadPlayState extends State<ReadPlay> {
+/// The whole of it on one page, under the path's picture. Done at its foot.
+class _ReadDown extends StatefulWidget {
+  const _ReadDown({required this.act, required this.stage});
+
+  final ReadAct act;
+  final ActStage stage;
+
+  @override
+  State<_ReadDown> createState() => _ReadDownState();
+}
+
+class _ReadDownState extends State<_ReadDown> {
+  final ScrollController _scroll = ScrollController();
+  double _far = 0;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scroll.addListener(_moved);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _moved());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _moved() {
+    if (!mounted || _done || !_scroll.hasClients) return;
+    final ScrollPosition at = _scroll.position;
+    final double most = at.maxScrollExtent;
+    if (most <= 0 || at.pixels >= most - 48) {
+      _done = true;
+      return widget.stage.done();
+    }
+    // The bar never goes back, and moves by what the eye can see.
+    final double far = at.pixels / most;
+    if (far < _far + 0.01) return;
+    _far = far;
+    widget.stage.at(far * widget.act.count);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final Palette p = context.p;
+    final ActStage stage = widget.stage;
+    final Color struck = struckOn(context, stage.look.colour);
+    final double tall = kActReadPicture.value.toDouble();
+    final TextStyle prose = AppText.reading(
+      size: kActReadText.value.toDouble(),
+      color: p.ink.withValues(alpha: 0.9),
+    );
+    final int minutes = math.max(1, (widget.act.seconds / 60).round());
+    // The words go into the ground at both ends, and are not cut by it.
+    return ShaderMask(
+      blendMode: BlendMode.dstIn,
+      shaderCallback: (box) => LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: const [
+          Color(0x00000000),
+          Color(0xFF000000),
+          Color(0xFF000000),
+          Color(0x00000000),
+        ],
+        stops: [0, 12 / box.height, 1 - 36 / box.height, 1],
+      ).createShader(box),
+      child: SingleChildScrollView(
+        key: const ValueKey('read-down'),
+        controller: _scroll,
+        padding: EdgeInsets.fromLTRB(
+          kActPad,
+          12,
+          kActPad,
+          MediaQuery.paddingOf(context).bottom + 40,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (stage.picture case final Widget picture when tall > 0) ...[
+              ClipRRect(
+                borderRadius: rounded(22),
+                child: SizedBox(
+                  height: tall,
+                  child: ExcludeSemantics(child: picture),
+                ),
+              ),
+              const Gap(24),
+            ],
+            Semantics(
+              header: true,
+              child: BalancedText(
+                widget.act.title,
+                style: AppText.display(
+                  size: 34,
+                  height: 1.06,
+                  spacing: -1.1,
+                  color: p.ink,
+                ),
+              ),
+            ),
+            const Gap(8),
+            Text(
+              context.l10n.minutesLabel(minutes),
+              style: AppText.body(size: 14, color: p.inkMuted),
+            ),
+            const Gap(22),
+            for (final (int i, ReadPage page) in widget.act.pages.indexed)
+              ..._part(context, page, prose, struck, first: i == 0),
+            if (widget.act.source case final String source) ...[
+              Text(
+                source,
+                style: AppText.body(size: 13, height: 1.4, color: p.inkMuted),
+              ),
+              const Gap(24),
+            ],
+            ChunkyButton(
+              key: const ValueKey('act-next'),
+              label: context.l10n.pathContinue,
+              fill: stage.look.colour,
+              ink: stage.look.ink,
+              onPressed: stage.leave,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  List<Widget> _part(
+    BuildContext context,
+    ReadPage page,
+    TextStyle prose,
+    Color struck, {
+    required bool first,
+  }) => [
+    if (page.art case final String art) ...[
+      SizedBox(height: 180, child: SvgPicture.string(art)),
+      const Gap(18),
+    ],
+    // Its first page's headline says what the step's own title does.
+    if (page.title case final String title when !first) ...[
+      const Gap(12),
+      Semantics(
+        header: true,
+        child: BalancedText(
+          title,
+          style: AppText.display(
+            size: 25,
+            height: 1.14,
+            spacing: -0.6,
+            color: context.p.ink,
+          ),
+        ),
+      ),
+      const Gap(10),
+    ],
+    if (page.figure case final String figure) ...[
+      Text(
+        figure,
+        style: AppText.display(
+          size: 58,
+          height: 1.05,
+          spacing: -2,
+          color: struck,
+        ),
+      ),
+      const Gap(8),
+    ],
+    if (page.quote case final String quote) ...[
+      const Gap(4),
+      Text(
+        '\u201c$quote\u201d',
+        style: AppText.display(
+          size: 25,
+          weight: FontWeight.w500,
+          height: 1.3,
+          spacing: -0.4,
+          color: struck,
+        ),
+      ),
+      const Gap(8),
+    ],
+    if (page.by case final String by) ...[
+      Text(by, style: AppText.body(size: 15, color: context.p.inkMuted)),
+      const Gap(16),
+    ],
+    for (final String said in [?page.text, ...page.more]) ...[
+      Text(countsHeld(said), style: prose),
+      const Gap(18),
+    ],
+  ];
+}
+
+class _ReadPages extends StatefulWidget {
+  const _ReadPages({required this.act, required this.stage});
+
+  final ReadAct act;
+  final ActStage stage;
+
+  @override
+  State<_ReadPages> createState() => _ReadPagesState();
+}
+
+class _ReadPagesState extends State<_ReadPages> {
   final PageController _pages = PageController();
   int _on = 0;
 
@@ -316,6 +549,7 @@ class _Page extends StatelessWidget {
                             text: _,
                             quote: _,
                             by: _,
+                            more: _,
                             art: _,
                           ) ||
                           (
@@ -324,6 +558,7 @@ class _Page extends StatelessWidget {
                             text: _,
                             quote: _,
                             by: _,
+                            more: _,
                             figure: _,
                           ) => 40,
                           (
@@ -332,6 +567,7 @@ class _Page extends StatelessWidget {
                             text: _,
                             figure: _,
                             by: _,
+                            more: _,
                             art: _,
                           ) =>
                             46,

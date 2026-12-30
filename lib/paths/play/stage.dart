@@ -64,6 +64,7 @@ class ActStage {
     required this.at,
     required this.done,
     required this.leave,
+    this.picture,
   });
 
   final AppState app;
@@ -90,6 +91,9 @@ class ActStage {
 
   /// On to what stands after it.
   final VoidCallback leave;
+
+  /// The path's own picture, for what has room for one.
+  final Widget? picture;
 
   /// Words of its own, under [key] in the document.
   String say(String key, String fallback) => actWord(key, language, fallback);

@@ -50,18 +50,19 @@ final double dpr = double.parse(_asked('DPR', '2'));
 final double text = double.parse(_asked('TEXT', '1'));
 
 late final Map<String, Object?> _steps =
-    (jsonDecode(File(file).readAsStringSync()) as Map<String, Object?>)['steps']!
+    (jsonDecode(File(file).readAsStringSync())
+            as Map<String, Object?>)['steps']!
         as Map<String, Object?>;
 
 /// The app's own document with the steps of [file] in it, and the ones to be
 /// photographed in one chapter.
 RemoteConfig _document() {
-  final Map<String, Object?> doc =
-      jsonDecode(File('web/remote/config.json').readAsStringSync())
-          as Map<String, Object?>;
-  final Map<String, Object?> own =
-      jsonDecode(File('remote/steps.json').readAsStringSync())
-          as Map<String, Object?>;
+  final Map<String, Object?> doc = jsonDecode(
+    File('web/remote/config.json').readAsStringSync(),
+  ) as Map<String, Object?>;
+  final Map<String, Object?> own = jsonDecode(
+    File('remote/steps.json').readAsStringSync(),
+  ) as Map<String, Object?>;
   doc['steps'] = {
     'words': own['words'],
     'steps': {...own['steps']! as Map<String, Object?>, ..._steps},
@@ -139,9 +140,10 @@ Future<void> _shot(WidgetTester tester, String id, String where) async {
   DayGround.on = paper;
   final AppState app = AppState();
   DailyPlayed.reset();
-  final LearnPath path = [...everySubjectPath(), ...everySkillPath()].firstWhere(
-    (p) => p.steps.any((s) => s is ActStep && s.act.id == id),
-  );
+  final LearnPath path = [
+    ...everySubjectPath(),
+    ...everySkillPath(),
+  ].firstWhere((p) => p.steps.any((s) => s is ActStep && s.act.id == id));
   final ActStep step = path.steps.whereType<ActStep>().firstWhere(
     (s) => s.act.id == id,
   );
@@ -155,9 +157,8 @@ Future<void> _shot(WidgetTester tester, String id, String where) async {
         theme: buildAstutoTheme(paper ? Brightness.light : Brightness.dark),
         debugShowCheckedModeBanner: false,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(text),
-          ),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(text)),
           child: child!,
         ),
         home: ActScreen(app: app, path: path, step: step),
@@ -213,8 +214,14 @@ Future<void> _tap(WidgetTester tester, String key) async {
 Future<void> _play(WidgetTester tester, PathAct act, int things) async {
   switch (act) {
     case ReadAct():
+      final Finder down = find.byKey(const ValueKey('read-down'));
       for (int i = 0; i < things && i < act.count - 1; i++) {
-        await _tap(tester, 'act-next');
+        if (down.evaluate().isEmpty) {
+          await _tap(tester, 'act-next');
+        } else {
+          await tester.drag(down, const Offset(0, -900));
+          await _settle(tester, 3);
+        }
       }
     case MatchAct():
       for (int i = 0; i < things; i++) {

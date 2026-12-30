@@ -332,7 +332,8 @@ def _targets(doc) -> set[str]:
 def _find(find, doc) -> list[str]:
     if not isinstance(find, dict):
         return ["find: is an object, words by language under each path, chapter, theme or course"]
-    out, known = [], _targets(doc)
+    # A course stands by the paths, and a search leads to it all the same.
+    out, known = [], _targets(doc) | {f"course:{c}" for c in courses()}
     for target, by in find.items():
         if target not in known:
             out.append(f"find: {target!r} is no path, chapter, theme or course of these paths")

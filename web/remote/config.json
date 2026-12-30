@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "hash": "edf5efde54d7db75",
+ "hash": "49b65e136c3d2ee3",
  "app": {
   "gate": null,
   "flags": {
@@ -784,6 +784,47 @@
     "id": "path",
     "block": "path",
     "gap": 8
+   },
+   {
+    "_": "Where a subject's path ends and what is free of it begins: today's three, the top list, the theme, the courses and the books, none of which the path asks for. On a subject's page only: on Explore for every subject the day's three takes its place.",
+    "id": "outside",
+    "block": "text",
+    "replacedBy": {
+     "all": "three"
+    },
+    "kind": "headline",
+    "chapter": true,
+    "gap": 44,
+    "text": {
+     "en": "Outside the path",
+     "it": "Fuori dal percorso",
+     "de": "Abseits des Pfads",
+     "es": "Fuera de la ruta",
+     "fr": "Hors du parcours",
+     "pt": "Fora do percurso",
+     "nl": "Buiten het pad",
+     "pl": "Poza ścieżką",
+     "ru": "Вне маршрута",
+     "tr": "Yolun dışında",
+     "ja": "コースの外で",
+     "ko": "길 밖에서",
+     "zh": "路线之外"
+    },
+    "line": {
+     "en": "Something new every day. Take what you like, in any order.",
+     "it": "Ogni giorno qualcosa di nuovo. Prendi quello che vuoi, in qualsiasi ordine.",
+     "de": "Jeden Tag etwas Neues. Nimm, was dir gefällt, in beliebiger Reihenfolge.",
+     "es": "Cada día algo nuevo. Elige lo que quieras, en cualquier orden.",
+     "fr": "Du nouveau chaque jour. Prends ce qui te plaît, dans l’ordre que tu veux.",
+     "pt": "Todos os dias algo novo. Escolhe o que quiseres, por qualquer ordem.",
+     "nl": "Elke dag iets nieuws. Kies wat je wilt, in elke volgorde.",
+     "pl": "Codziennie coś nowego. Wybierz, co chcesz, w dowolnej kolejności.",
+     "ru": "Каждый день что-то новое. Бери что хочешь, в любом порядке.",
+     "tr": "Her gün yeni bir şey. İstediğini, istediğin sırayla seç.",
+     "ja": "毎日新しいものが届きます。好きなものを、好きな順番で。",
+     "ko": "매일 새로운 것이 있어요. 원하는 것을 원하는 순서로.",
+     "zh": "每天都有新内容。喜欢什么就看什么，顺序随意。"
+    }
    },
    {
     "id": "three",
@@ -5529,8 +5570,7 @@
        "everyday_maths",
        "step:ma-day-roughly",
        "estimation",
-       "step:ma-day-paper",
-       "course:maths-read-numbers"
+       "step:ma-day-paper"
       ]
      },
      {
@@ -5712,8 +5752,7 @@
       "shade": "#134bdc",
       "steps": [
        "stars_and_light",
-       "black_holes",
-       "course:space-how-we-know"
+       "black_holes"
       ],
       "books": [
        "cosmos"
@@ -5903,8 +5942,7 @@
       "steps": [
        "think_under_pressure",
        "change_your_mind",
-       "resist_persuasion",
-       "course:psychology-decide-better"
+       "resist_persuasion"
       ],
       "books": [
        "influence"
@@ -6018,8 +6056,7 @@
        "step:prices-first-number",
        "everyday_costs",
        "step:prices-sale",
-       "spot_a_bad_deal",
-       "course:economics-price-tricks"
+       "spot_a_bad_deal"
       ]
      },
      {
@@ -6042,8 +6079,7 @@
       "shade": "#ffd100",
       "steps": [
        "money_and_banks",
-       "your_money_decisions",
-       "course:economics-money-grows"
+       "your_money_decisions"
       ],
       "books": [
        "the-psychology-of-money"
@@ -6593,8 +6629,7 @@
       "steps": [
        "your_body_your_choices",
        "stress_and_the_body",
-       "ageing",
-       "course:body-sleep"
+       "ageing"
       ]
      },
      {
@@ -9126,8 +9161,7 @@
        "life.decisions",
        "step:de-before-stuck",
        "life.clear_thinking",
-       "step:de-before-gut",
-       "course:psychology-decide-better"
+       "step:de-before-gut"
       ]
      },
      {
@@ -9294,8 +9328,7 @@
        "step:prices-first-number",
        "economics.spot_a_bad_deal",
        "step:prices-sale",
-       "economics.everyday_costs",
-       "course:economics-price-tricks"
+       "economics.everyday_costs"
       ]
      },
      {
@@ -9317,8 +9350,7 @@
       },
       "steps": [
        "life.money_and_time",
-       "economics.your_money_decisions",
-       "course:economics-money-grows"
+       "economics.your_money_decisions"
       ],
       "books": [
        "the-psychology-of-money"
@@ -9416,8 +9448,7 @@
        "maths.everyday_maths",
        "step:ma-day-roughly",
        "maths.estimation",
-       "step:ma-day-paper",
-       "course:maths-read-numbers"
+       "step:ma-day-paper"
       ]
      },
      {
@@ -10100,8 +10131,7 @@
        "nature.climate",
        "nature.systems_thinking",
        "space.are_we_alone",
-       "space.questions_with_no_answer_yet",
-       "course:space-how-we-know"
+       "space.questions_with_no_answer_yet"
       ]
      }
     ]
@@ -10241,7 +10271,6 @@
        "zh": "休息，再出发"
       },
       "steps": [
-       "course:body-sleep",
        "psychology.sleep_and_dreams",
        "human_body.stress_and_the_body",
        "life.handle_setbacks"
@@ -20910,24 +20939,44 @@
     "pages": [
      {
       "title": "The first number sticks",
-      "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one."
+      "text": "Before you know what a thing is worth, somebody shows you a number. Every price after it is judged against that one.",
+      "more": [
+       "Think of a jacket in a shop window, €100 crossed out and €70 underneath. You haven’t touched the cloth or looked at the seams, and you already feel you are €30 ahead. The €100 did that. It told you nothing about the jacket, and yet it set the point from which you now measure everything else.",
+       "This is called anchoring. When we don’t know what something is worth, we don’t start from nothing. We start from the nearest number and move away from it, and we usually stop too soon. Whoever writes that first number has a hand in where we end up."
+      ]
      },
      {
       "figure": "$985m",
       "title": "The price of honesty",
-      "text": "In 2012 J.C. Penney dropped its endless sales for steady, fair prices. Shoppers left. By spring the old sale tags were back."
+      "text": "In 2012 J.C. Penney dropped its endless sales for steady, fair prices. Shoppers left. By spring the old sale tags were back.",
+      "more": [
+       "That is what $985 million looks like: the company’s loss in a single year. Most coupons and sale events had gone, and the prices were simply the prices. Sales fell by about a quarter, and by April 2013 the chief executive was out.",
+       "It would be easy to say that shoppers were foolish. But take away the old price and you take away the thing they used to judge the new one. A fair price on its own looks like any other price. A crossed-out one tells you a story, and in the story you win."
+      ]
      },
      {
       "title": "Experts fall for it too",
-      "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it."
+      "text": "Estate agents walked through the same house. The higher the list price they were handed, the higher they valued it. Then most of them said they had ignored it.",
+      "more": [
+       "Students did the same exercise, and the number pulled them about as much. The difference came afterwards. The students admitted that the list price had swayed them. The agents, who value houses for a living, mostly did not.",
+       "So feeling unmoved is no proof that you were. An anchor doesn’t feel like pressure. It feels like your own opinion, arrived at calmly."
+      ]
      },
      {
       "title": "Knowing is not enough",
-      "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less."
+      "text": "Being warned hardly helps. This does: before you look at the price again, find three reasons it might be wrong. Car dealers who did were pulled far less.",
+      "more": [
+       "The dealers and mechanics were looking at a used car with the seller’s price in hand. Asking them for reasons against that price made them do what an anchor quietly prevents: look for what doesn’t fit. The tyres, the mileage, the same car for less down the road.",
+       "You can do it in half a minute, and it works better out loud. Say a different number, then defend it as if it were yours."
+      ]
      },
      {
       "title": "So, at the next sale",
-      "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number."
+      "text": "Ask what it cost last month. In the EU a shop that announces a discount must show its lowest price of the last 30 days. That is your first number.",
+      "more": [
+       "Take a jacket that sells for €80. The shop puts it up to €100 for two weeks, then cuts it to €70 and would love to write “30% off”. Under the EU rule it has to count from €80, and the discount is 12.5%. It is the same jacket at the same €70, and it is a good deal less exciting.",
+       "Where no rule helps you, bring your own number. Decide what the thing is worth to you before you look at the tag. Then the first number in the room is yours."
+      ]
      }
     ]
    },

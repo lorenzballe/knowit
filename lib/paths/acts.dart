@@ -48,7 +48,8 @@ sealed class PathAct {
 
 /// A page of a short read: a headline and a few lines; or a figure as large
 /// as the page and what it is; or somebody's own words. A drawing can stand
-/// over any of them.
+/// over any of them. [more] is what a page to read down goes on to say: the
+/// short pages leave it out.
 typedef ReadPage = ({
   String? title,
   String? text,
@@ -56,6 +57,7 @@ typedef ReadPage = ({
   String? quote,
   String? by,
   String? art,
+  List<String> more,
 });
 
 /// A few pages, one idea on each, none longer than the screen.
@@ -84,7 +86,7 @@ class ReadAct extends PathAct {
   int get seconds {
     int words = 0;
     for (final ReadPage p in pages) {
-      for (final String? said in [p.title, p.text, p.quote]) {
+      for (final String? said in [p.title, p.text, p.quote, ...p.more]) {
         words += said?.split(' ').length ?? 0;
       }
     }
@@ -349,6 +351,10 @@ PathAct? readAct(String id, Object? raw, String language) {
           figure: say(one['figure']),
           quote: say(one['quote']),
           by: say(one['by']),
+          more: [
+            if (one['more'] case final List<Object?> more)
+              for (final Object? m in more) ?say(m),
+          ],
           art: switch (one['art']) {
             final String svg when svg.startsWith('<svg') => svg,
             _ => null,

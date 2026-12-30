@@ -85,6 +85,9 @@ const RemoteNumber kLessonNext = RemoteNumber(
   max: 440,
 );
 
+/// Whether a lesson is set in the serif, as a book is (`courses.serif`).
+const RemoteFlag kLessonSerif = RemoteFlag('courses.serif', fallback: true);
+
 /// The size a lesson is set in (`courses.text`).
 const RemoteNumber kLessonText = RemoteNumber(
   'courses.text',
@@ -396,16 +399,21 @@ class _ReadingPageState extends State<ReadingPage> {
       media.size.height * 0.56,
     );
     final double size = kLessonText.value.toDouble();
-    final TextStyle prose = AppText.body(
-      size: size,
-      height: 1.58,
-      color: p.ink.withValues(alpha: 0.86),
-    );
+    final AppState? reader = courseReader;
+    final bool serif = reader == null
+        ? kLessonSerif.fallback
+        : kLessonSerif.on(reader.remoteHere);
+    final TextStyle prose = serif
+        ? AppText.reading(size: size, color: p.ink.withValues(alpha: 0.9))
+        : AppText.body(
+            size: size,
+            height: 1.58,
+            color: p.ink.withValues(alpha: 0.86),
+          );
     // The clock and the battery read on whatever is under them.
     final Color under = _past
         ? p.surface
         : artGround(lesson.art) ?? course.color;
-    final AppState? reader = courseReader;
     final bool heard = reader == null
         ? kLessonAudio.fallback
         : kLessonAudio.on(reader.remoteHere);
@@ -494,7 +502,7 @@ class _ReadingPageState extends State<ReadingPage> {
                           Text(
                             said,
                             // It opens in the voice of its title.
-                            style: i == 0
+                            style: i == 0 && !serif
                                 ? AppText.display(
                                     size: size + 3,
                                     weight: FontWeight.w400,

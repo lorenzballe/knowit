@@ -233,6 +233,28 @@ class AppText {
     );
   }
 
+  /// Something long to read: the serif in the cut made for small sizes, whose
+  /// strokes are even and whose letters stand open, as on a book's page.
+  static TextStyle reading({
+    required double size,
+    FontWeight weight = FontWeight.w400,
+    double height = 1.52,
+    Color? color,
+  }) => TextStyle(
+    fontFamily: 'Fraunces',
+    fontSize: AppStyle.now.body(size),
+    fontWeight: weight,
+    height: height,
+    letterSpacing: -0.003 * size,
+    color: color,
+    fontVariations: [
+      FontVariation('wght', weight.value.toDouble()),
+      const FontVariation('opsz', 14),
+      const FontVariation('SOFT', 0),
+      const FontVariation('WONK', 0),
+    ],
+  );
+
   /// Running text.
   static TextStyle body({
     required double size,

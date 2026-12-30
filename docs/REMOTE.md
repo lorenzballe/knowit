@@ -293,6 +293,8 @@ The knobs this build reads:
 | `path.inOrder` | switch | on | — | on the free plan a path opens in its order, each step once the one before it is done; Astute+ and the week given open any of them. Off, any step opens for everyone, and only what is Astute+'s asks for it | `kPathInOrder` (lib/paths/paths.dart) |
 | `path.signs` | switch | on | — | a step of a chapter has what it is drawn on its mark (cards, a page to read, a match, an order…), and its padlock at the row's end; off, its number | `kPathSigns` (lib/paths/path_chapter.dart) |
 | `act.readColour` | switch | on | — | every other page of a short read on a path takes the chapter's colour whole; off, all of them stand on the page's own ground | `kActReadColour` (lib/paths/play/read_play.dart) |
+| `act.readDown` | switch | on | — | what there is to read on a path is one page, read down, in the serif, under the path’s picture; off, a few short pages one after the other | `kActReadDown` (same file) |
+| `courses.serif` | switch | on | — | a lesson is set in the serif, as a book is; off, in the app’s own sans | `kLessonSerif` (lib/courses/lesson_page.dart) |
 | `sheet.whole` | switch | on | — | a sheet that holds a page, as a chapter of a path does, stands on the foot of the screen, edge to edge. Off, it floats a little above it as the small ones do | `kSheetWhole` (lib/widgets/astute_sheet.dart) |
 | `deal.goodFirst` | switch | on | — | in the day the phone deals, a good card (`"pick"` in the bank) always comes before one nobody has judged, on the reader's mix; off, how good a card is only weighs on the draw (`deal.best`, `deal.good`), as it did | `kGoodFirst` (lib/data/day_rules.dart); set `deal.serverGoodFirst` with it |
 | `explore.forYou` | switch | on | — | Explore's endless feed, and the deck that goes on past a card opened there, are chosen for the reader one card at a time (docs/explore/core.md, the feed); off, both go by the day's order, the same for everybody | `kFlowForYou` (lib/data/next_cards.dart) |
@@ -649,6 +651,8 @@ The knobs this build reads:
 | `act.foot` | number | 96 | 64 to 160 | how tall its foot stands, in points | `kActFoot` (same file) |
 | `act.read` | number | 24 | 16 to 30 | how large the lines of a short read are at the most | `kActRead` (lib/paths/play/read_play.dart) |
 | `act.readAt` | number | 42 | 0 to 100 | where the words of a page of a short read stand, headline and lines together: 0 at the top, 100 at the foot | `kActReadAt` (lib/paths/play/read_play.dart) |
+| `act.readText` | number | 20 | 16 to 26 | how large the lines of the page read down are | `kActReadText` (same file) |
+| `act.readPicture` | number | 190 | 0 to 320 | how tall the picture over it is, in points; 0, none | `kActReadPicture` (same file) |
 | `act.readTitle` | number | 70 | 32 to 96 | how large the headline of a page of it is at the most | `kActReadTitle` (same file) |
 | `act.talk` | number | 42 | 24 to 60 | how large what the other person says in a talk can be set | `kActTalk` (lib/paths/play/talk_play.dart) |
 | `push.firstAsk` | experiment | `cameBack` | `cameBack`, `firstDay` | whether the reminder sheet comes at the end of the very first finished day, or waits for a reader who came back | `AppState.shouldAskForPush` |
@@ -1744,7 +1748,7 @@ there has every one.
    "line": {"en": "See through prices, money and the news.", "it": "…"},
    "chapters": [
      {"id": "prices", "title": {"en": "Never overpay", "it": "…"},
-      "steps": ["pricing_tricks", "everyday_costs/2", "course:economics-price-tricks"],
+      "steps": ["pricing_tricks", "everyday_costs/2", "step:prices-sale"],
       "books": ["nudge"]}]}},
  "skills": {"money": {"chapters": [
      {"id": "prices", "title": {"en": "Never overpay"}, "steps": ["economics.pricing_tricks"]}]}}}
@@ -1755,6 +1759,11 @@ after them; in a skill the theme comes with its subject), a course
 (`course:<id>`), something to read or to do (`step:<name>`: Steps, below), or
 cards named one by one with a title of their own (`{"id", "title", "cards"}`).
 A chapter has nine steps at the most, so that all of them are seen at once.
+
+Since 30 December 2026 no path names a course. A path is what is done in
+order; the courses, the books and what is new each day are free of it, and on
+a subject's page they stand under it, behind a heading of their own (`outside`
+in remote/explore.json). A course named in `steps` is a step again.
 
 The first step of every path is of that last sort: the best of its subject,
 named by hand, since it is the one everybody reads whole (`path.freeSteps`).

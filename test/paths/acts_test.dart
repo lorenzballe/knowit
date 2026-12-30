@@ -281,7 +281,22 @@ void main() {
       return (PathReader(app), app);
     }
 
+    testWidgets('a read, down one page to its foot', (tester) async {
+      final ReadAct act = _step('prices-first-number').act as ReadAct;
+      await played(tester, 'prices-first-number', () async {
+        expect(find.text(act.title), findsOneWidget);
+        expect(find.text(act.pages[1].title!), findsOneWidget);
+        expect(find.textContaining(act.pages.last.more.last), findsOneWidget);
+        await tester.drag(
+          find.byKey(const ValueKey('read-down')),
+          const Offset(0, -9000),
+        );
+        await tester.pump();
+      });
+    });
+
     testWidgets('a read, page after page, there and back', (tester) async {
+      serverSays(flags: {'act.readDown': false});
       final ReadAct act = _step('prices-first-number').act as ReadAct;
       final (PathReader reader, _) = await played(
         tester,

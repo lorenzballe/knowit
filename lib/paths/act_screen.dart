@@ -18,6 +18,7 @@ import '../theme.dart';
 import '../widgets/glass_round.dart';
 import '../widgets/pill_card_stack.dart' show kDeckMargin;
 import 'acts.dart';
+import 'path_road.dart' show PathCrop;
 import 'path_steps.dart';
 import 'paths.dart';
 import 'play/line_play.dart';
@@ -124,6 +125,7 @@ class _ActScreenState extends State<ActScreen> {
       at: _go,
       done: _finish,
       leave: _leave,
+      picture: PathCrop(widget.path, top: 0.165),
     );
     final PathAct act = widget.step.inLanguage(stage.language);
     return ListenableBuilder(

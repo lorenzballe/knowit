@@ -105,6 +105,7 @@ import 'package:astuto/courses/lesson_page.dart'
         kLessonAudio,
         kLessonFog,
         kLessonHeading,
+        kLessonSerif,
         kLessonNext,
         kLessonRound,
         kLessonRow,
@@ -132,7 +133,14 @@ import 'package:astuto/paths/path_road.dart'
 import 'package:astuto/paths/path_view.dart'
     show kPathContents, kPathContentsSize, kPathTitleSize;
 import 'package:astuto/paths/play/read_play.dart'
-    show kActRead, kActReadAt, kActReadColour, kActReadTitle;
+    show
+        kActRead,
+        kActReadAt,
+        kActReadColour,
+        kActReadDown,
+        kActReadPicture,
+        kActReadText,
+        kActReadTitle;
 import 'package:astuto/paths/play/stage.dart'
     show kActFoot, kActTile, kActTitle, kActWhy;
 import 'package:astuto/paths/play/talk_play.dart' show kActTalk;
@@ -263,9 +271,13 @@ final List<Object> _declared = [
   kActRead,
   kActReadTitle,
   kActReadAt,
+  kActReadText,
+  kActReadPicture,
   kCardTurnMs,
   kMixGlow,
   kActReadColour,
+  kActReadDown,
+  kLessonSerif,
   kActTalk,
   kSheetWhole,
   kSixthSays,

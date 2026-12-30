@@ -356,7 +356,7 @@ void main() {
       expect(ids('비행선만들기', 'ko'), ['space']);
     });
 
-    test('every course is on a subject\'s path, each once', () {
+    test('every course is found with its subject, each once', () {
       expect(
         coursesFound().map((f) => (f.step! as LessonsStep).course.id).toSet(),
         kCourses.map((c) => c.id).toSet(),

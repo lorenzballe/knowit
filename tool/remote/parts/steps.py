@@ -20,7 +20,8 @@ question it opens on (`ask`), which the step before it ends on, and the
 the bank has checked. What else it holds is its kind's own:
 
     read    `pages`, 3 to 7: {"title", "text"}, {"figure", "title", "text"},
-            {"quote", "by"}, each with a drawing (`art`, an SVG) or without
+            {"quote", "by"}, each with a drawing (`art`, an SVG) or without;
+            `more`, a list of paragraphs, is said on the page read down only
     match   `pairs`, 4 to 6: [one, what goes with it, why]
     order   `items`, 4 to 6, in their right order: [what, its value], with
             `from` and `to`, what the top and the bottom are, and `why`
@@ -111,7 +112,7 @@ def _read(step: dict, where: str) -> list[str]:
         return out
     for i, page in enumerate(pages):
         at = f"{where}.pages[{i}]"
-        if not isinstance(page, dict) or set(page) - {"title", "text", "figure", "quote", "by", "art"}:
+        if not isinstance(page, dict) or set(page) - {"title", "text", "figure", "quote", "by", "art", "more"}:
             out.append(f"{at}: is a title and a text; a figure and what it is; or a quote and who said it")
             continue
         out += kit.words(page.get("title"), f"{at}.title", 62, required=False)
@@ -122,6 +123,14 @@ def _read(step: dict, where: str) -> list[str]:
         most = 170 if "figure" in page or "quote" in page or "art" in page else 240
         out += kit.words(page.get("text"), f"{at}.text", most, required=False)
         out += _art(page.get("art"), f"{at}.art")
+        # What the page read down goes on to say; the short pages leave it out.
+        if "more" in page:
+            more = page["more"]
+            if not isinstance(more, list) or not 1 <= len(more) <= 4:
+                out.append(f"{at}.more: is a list of 1 to 4 paragraphs")
+            else:
+                for n, said in enumerate(more):
+                    out += kit.words(said, f"{at}.more[{n}]", 700)
         if "quote" in page:
             if "by" not in page:
                 out.append(f"{at}: whose words these are goes in `by`")
