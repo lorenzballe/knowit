@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:astuto/courses/course_box.dart';
+import 'package:astuto/courses/course_progress.dart';
 import 'package:astuto/courses/courses.dart';
 import 'package:astuto/courses/courses_screen.dart';
 import 'package:astuto/courses/cover.dart';
@@ -180,6 +181,12 @@ void main() {
       Course find1() => courseById(id)!;
       group('page', 'page $id ${b.name}', (t) async {
         await shot(t, b, 'page-$id', (app) => CourseScreen(course: find1()));
+        // Two lessons in: their ticks.
+        CourseProgress.instance.resetForTests([
+          for (final l in find1().lessons.take(2)) l.id,
+        ]);
+        addTearDown(CourseProgress.instance.resetForTests);
+        await shot(t, b, 'page-$id-mid', (app) => CourseScreen(course: find1()));
       });
       group('head', 'head $id ${b.name}', (t) async {
         for (int i = 0; i < find1().lessons.length; i++) {

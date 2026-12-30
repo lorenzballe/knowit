@@ -282,10 +282,25 @@ class LessonRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (line == null && (done || !open)) ...[
+              if (line == null) ...[
                 const Gap.across(12),
-                done
+                // Where its tick goes is there from the first day, empty.
+                open && !done
                     ? Container(
+                        key: ValueKey('lesson-to-do-${lesson.id}'),
+                        width: 28,
+                        height: 28,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: p.inkMuted.withValues(alpha: 0.5),
+                            width: 1.5,
+                          ),
+                        ),
+                      )
+                    : done
+                    ? Container(
+                        key: ValueKey('lesson-ticked-${lesson.id}'),
                         width: 28,
                         height: 28,
                         decoration: BoxDecoration(
