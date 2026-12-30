@@ -5337,7 +5337,7 @@ class AppState extends ChangeNotifier {
   List<Reminder> reminderPlan({DateTime? now}) {
     final l = _strings;
     final (int hour, int minute) = _notifyClock;
-    final DateTime clock = now ?? DateTime.now();
+    final DateTime clock = now ?? _clock();
     final DateTime? lastDone = dayClosed
         ? DateTime(today.year, today.month, today.day)
         : _dateOf(lastCompletionDate);
